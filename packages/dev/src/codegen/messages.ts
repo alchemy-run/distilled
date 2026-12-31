@@ -20,7 +20,11 @@
 import { errorUnionAlias, operationConst } from "./emit.ts";
 import type { OperationEmit, SdkSpec } from "./generator.ts";
 import { MESSAGE_TRAIT } from "./message-trait.ts";
-import { convertOpenApiToSmithy, type OpenApiConvertOptions } from "./openapi.ts";
+import {
+  convertOpenApiToSmithy,
+  RAW_RESPONSE_TRAIT,
+  type OpenApiConvertOptions,
+} from "./openapi.ts";
 
 export { MESSAGE_TRAIT };
 
@@ -115,11 +119,16 @@ export const convertMessagesToSmithy = (
     }
     const { "smithy.api#http": _http, ...traits } = operation.traits ?? {};
     // The converter wraps a union or a scalar in a structure, for an HTTP body.
-    const members = Object.values(
-      (model.shapes[operation.input?.target] as any)?.members ?? {},
-    ) as any[];
-    if (members.length === 1 && members[0].traits?.["smithy.api#httpPayload"] !== undefined) {
-      operation.input = { target: members[0].target };
+    for (const [side, trait] of [
+      ["input", "smithy.api#httpPayload"],
+      ["output", RAW_RESPONSE_TRAIT],
+    ] as const) {
+      const members = Object.values(
+        (model.shapes[operation[side]?.target] as any)?.members ?? {},
+      ) as any[];
+      if (members.length === 1 && members[0].traits?.[trait] !== undefined) {
+        operation[side] = { target: members[0].target };
+      }
     }
     operation.traits = {
       ...traits,

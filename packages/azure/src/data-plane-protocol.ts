@@ -40,6 +40,7 @@ import { fromBase64Url } from "@distilled.cloud/core/base64";
 import type { Checked } from "@distilled.cloud/core/config";
 import { Crypto, hex } from "@distilled.cloud/core/crypto";
 import { ConfigError, InvalidInput } from "@distilled.cloud/core/errors";
+import { recordPageHeaders } from "@distilled.cloud/core/pagination";
 import type { DecodeArgs, EncodeArgs, Protocol, ProtocolOf } from "@distilled.cloud/core/protocol";
 import {
   buildRequest,
@@ -53,6 +54,7 @@ import { unwrapRedactedDeep, validateSuccess } from "@distilled.cloud/core/proto
 import * as Send from "@distilled.cloud/core/send";
 import { refreshing } from "@distilled.cloud/core/token-cache";
 import { httpSymbol } from "@distilled.cloud/core/trait";
+import type * as Context from "effect/Context";
 import * as Effect from "effect/Effect";
 import * as HttpBody from "effect/http/HttpBody";
 import * as HttpClient from "effect/http/HttpClient";
@@ -780,6 +782,11 @@ const decode = ({ response, outputAst, errors }: DecodeArgs) =>
   Effect.gen(function* () {
     const status = response.status;
     const headers = response.headers as Record<string, string | undefined>;
+    // Link-mode pagination (Container Registry's `Link: <...>; rel="next"`)
+    // reads the next page from the response headers.
+    yield* Effect.withFiber((fiber) =>
+      Effect.sync(() => recordPageHeaders(fiber.context as Context.Context<never>, headers)),
+    );
 
     // A raw-bytes body (Storage download, Service Bus message): the body is
     // the bytes, the rest are headers. A 204 (no message within the

@@ -121,7 +121,7 @@ export type GetServerAgentContainerMetricsRequestRange = "1h" | "12h" | "24h" | 
 export interface GetServerAgentContainerMetricsRequest {
   serverId?: string | undefined;
   serviceId?: string | undefined;
-  appName: string;
+  appName?: string | undefined;
   range: GetServerAgentContainerMetricsRequestRange | (string & {});
 }
 export type GetServerAgentContainerMetricsResponse = unknown;
@@ -766,7 +766,7 @@ function __c1(j: number): any {
         S.Struct({
           serverId: S.optional(S.String.pipe(T.Query())),
           serviceId: S.optional(S.String.pipe(T.Query())),
-          appName: S.String.pipe(T.Query()),
+          appName: S.optional(S.String.pipe(T.Query())),
           range: S.String.pipe(T.Query()),
         }).pipe(T.Http({ method: "GET", uri: "/server.getAgentContainerMetrics", code: 200 })),
       ).annotate({ identifier: "GetServerAgentContainerMetricsRequest" });

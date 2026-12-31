@@ -87,9 +87,10 @@ export type AnthropicBeta =
   | "user-profiles-billing-2026-10-01"
   | (string & {});
 export type AddSessionResourceRequestAnthropicBetaList = Array<AnthropicBeta>;
+export type BetaManagedAgentsFileResourceParamsType = "file";
 /** Mount a file uploaded via the Files API into the session. */
 export interface BetaManagedAgentsFileResourceParams {
-  type: string;
+  type: BetaManagedAgentsFileResourceParamsType;
   /** ID of a previously uploaded file. */
   file_id: string;
   /** Mount path in the container. Defaults to `/mnt/session/uploads/<file_id>`. */
@@ -105,8 +106,9 @@ export interface AddSessionResourceRequest {
   anthropicWorkspaceId?: string | undefined;
   body: BetaManagedAgentsFileResourceParams;
 }
+export type BetaManagedAgentsFileResourceType = "file";
 export interface BetaManagedAgentsFileResource {
-  type: string;
+  type: BetaManagedAgentsFileResourceType;
   id: string;
   file_id: string;
   mount_path: string;
@@ -124,8 +126,10 @@ export interface ArchiveSessionRequest {
   /** Optional header to select the Workspace for this request. The value is a Workspace ID (for example, `wrkspc_011CZkZaBF1tNoB5wlCeusgy`). Only needed for credentials that can act on more than one Workspace. A credential that belongs to a specific Workspace may omit it; if sent, it must match that Workspace. */
   anthropicWorkspaceId?: string | undefined;
 }
+export type BetaManagedAgentsSessionType = "session";
 export type BetaManagedAgentsSessionStatus = "rescheduling" | "running" | "idle" | "terminated";
 export type BetaManagedAgentsSessionMetadataMap = { [key: string]: string | undefined };
+export type BetaManagedAgentsSessionAgentType = "agent";
 /** The model that will power your agent. See [models](https://docs.anthropic.com/en/docs/models-overview) for additional details and options. */
 export type BetaManagedAgentsModel =
   | "claude-opus-5-6"
@@ -148,25 +152,38 @@ export type BetaManagedAgentsModel =
   | "claude-opus-4-5-20251101"
   | (string & {});
 export type BetaManagedAgentsSpeed = "standard" | "fast";
+export type BetaManagedAgentsEffortLowType = "low";
 /** Low effort. Favors latency over reasoning depth. */
 export interface BetaManagedAgentsEffortLow {
-  type: string;
+  type: BetaManagedAgentsEffortLowType;
 }
+export type BetaManagedAgentsEffortMediumType = "medium";
 /** Medium effort. Balances latency and reasoning depth. */
-export type BetaManagedAgentsEffortMedium = BetaManagedAgentsEffortLow;
+export interface BetaManagedAgentsEffortMedium {
+  type: BetaManagedAgentsEffortMediumType;
+}
+export type BetaManagedAgentsEffortHighType = "high";
 /** High effort. Favors reasoning depth. */
-export type BetaManagedAgentsEffortHigh = BetaManagedAgentsEffortLow;
+export interface BetaManagedAgentsEffortHigh {
+  type: BetaManagedAgentsEffortHighType;
+}
+export type BetaManagedAgentsEffortXhighType = "xhigh";
 /** Extra-high effort. Not all models accept this level. */
-export type BetaManagedAgentsEffortXhigh = BetaManagedAgentsEffortLow;
+export interface BetaManagedAgentsEffortXhigh {
+  type: BetaManagedAgentsEffortXhighType;
+}
+export type BetaManagedAgentsEffortMaxType = "max";
 /** Maximum effort. Favors reasoning depth over latency. */
-export type BetaManagedAgentsEffortMax = BetaManagedAgentsEffortLow;
+export interface BetaManagedAgentsEffortMax {
+  type: BetaManagedAgentsEffortMaxType;
+}
 /** How hard Claude works on each turn. Sets `output_config.effort` on every Messages call the session makes. */
 export type BetaManagedAgentsEffort =
   | BetaManagedAgentsEffortLow
-  | BetaManagedAgentsEffortLow
-  | BetaManagedAgentsEffortLow
-  | BetaManagedAgentsEffortLow
-  | BetaManagedAgentsEffortLow;
+  | BetaManagedAgentsEffortMedium
+  | BetaManagedAgentsEffortHigh
+  | BetaManagedAgentsEffortXhigh
+  | BetaManagedAgentsEffortMax;
 /** Model identifier and configuration. */
 export interface BetaManagedAgentsModelConfig {
   id: BetaManagedAgentsModel;
@@ -177,53 +194,111 @@ export interface BetaManagedAgentsModelConfig {
   /** Geographic region for model inference. When unset, requests fall through to the workspace's default_inference_geo. */
   inference_geo?: string | undefined;
 }
+export type BetaManagedAgentsAgentToolset20260401Type = "agent_toolset_20260401";
+export type BetaManagedAgentsAlwaysAllowPolicyType = "always_allow";
 /** Tool calls are automatically approved without user confirmation. */
-export type BetaManagedAgentsAlwaysAllowPolicy = BetaManagedAgentsEffortLow;
+export interface BetaManagedAgentsAlwaysAllowPolicy {
+  type: BetaManagedAgentsAlwaysAllowPolicyType;
+}
+export type BetaManagedAgentsAlwaysAskPolicyType = "always_ask";
 /** Tool calls require user confirmation before execution. */
-export type BetaManagedAgentsAlwaysAskPolicy = BetaManagedAgentsEffortLow;
+export interface BetaManagedAgentsAlwaysAskPolicy {
+  type: BetaManagedAgentsAlwaysAskPolicyType;
+}
+export type BetaManagedAgentsAutoPolicyType = "auto";
 /** The server decides each tool call individually: it judges, from the tool, its input, and the session content so far, whether the call is safe to execute or high-risk, and evaluates it to allow when judged safe and to deny when judged high-risk. A call the server cannot reach a judgement on evaluates to ask, or for some causes to deny, for example when the organization is out of credits or has reached a spend limit. */
-export type BetaManagedAgentsAutoPolicy = BetaManagedAgentsEffortLow;
+export interface BetaManagedAgentsAutoPolicy {
+  type: BetaManagedAgentsAutoPolicyType;
+}
 /** Permission policy for tool execution. */
 export type BetaManagedAgentsPermissionPolicy =
-  | BetaManagedAgentsEffortLow
-  | BetaManagedAgentsEffortLow
-  | BetaManagedAgentsEffortLow;
+  | BetaManagedAgentsAlwaysAllowPolicy
+  | BetaManagedAgentsAlwaysAskPolicy
+  | BetaManagedAgentsAutoPolicy;
 /** Resolved default configuration for agent tools. */
 export interface BetaManagedAgentsAgentToolsetDefaultConfig {
   enabled: boolean;
   permission_policy: BetaManagedAgentsPermissionPolicy;
 }
+export type BetaManagedAgentsBashToolConfigType = "bash";
+export type BetaManagedAgentsBashToolConfigName = "bash";
 /** Configuration for the bash tool. */
 export interface BetaManagedAgentsBashToolConfig {
-  type: string;
-  name: string;
+  type: BetaManagedAgentsBashToolConfigType;
+  name: BetaManagedAgentsBashToolConfigName;
   enabled: boolean;
   permission_policy: BetaManagedAgentsPermissionPolicy;
 }
+export type BetaManagedAgentsEditToolConfigType = "edit";
+export type BetaManagedAgentsEditToolConfigName = "edit";
 /** Configuration for the edit tool. */
-export type BetaManagedAgentsEditToolConfig = BetaManagedAgentsBashToolConfig;
+export interface BetaManagedAgentsEditToolConfig {
+  type: BetaManagedAgentsEditToolConfigType;
+  name: BetaManagedAgentsEditToolConfigName;
+  enabled: boolean;
+  permission_policy: BetaManagedAgentsPermissionPolicy;
+}
+export type BetaManagedAgentsReadToolConfigType = "read";
+export type BetaManagedAgentsReadToolConfigName = "read";
 /** Configuration for the read tool. */
-export type BetaManagedAgentsReadToolConfig = BetaManagedAgentsBashToolConfig;
+export interface BetaManagedAgentsReadToolConfig {
+  type: BetaManagedAgentsReadToolConfigType;
+  name: BetaManagedAgentsReadToolConfigName;
+  enabled: boolean;
+  permission_policy: BetaManagedAgentsPermissionPolicy;
+}
+export type BetaManagedAgentsWriteToolConfigType = "write";
+export type BetaManagedAgentsWriteToolConfigName = "write";
 /** Configuration for the write tool. */
-export type BetaManagedAgentsWriteToolConfig = BetaManagedAgentsBashToolConfig;
+export interface BetaManagedAgentsWriteToolConfig {
+  type: BetaManagedAgentsWriteToolConfigType;
+  name: BetaManagedAgentsWriteToolConfigName;
+  enabled: boolean;
+  permission_policy: BetaManagedAgentsPermissionPolicy;
+}
+export type BetaManagedAgentsGlobToolConfigType = "glob";
+export type BetaManagedAgentsGlobToolConfigName = "glob";
 /** Configuration for the glob tool. */
-export type BetaManagedAgentsGlobToolConfig = BetaManagedAgentsBashToolConfig;
+export interface BetaManagedAgentsGlobToolConfig {
+  type: BetaManagedAgentsGlobToolConfigType;
+  name: BetaManagedAgentsGlobToolConfigName;
+  enabled: boolean;
+  permission_policy: BetaManagedAgentsPermissionPolicy;
+}
+export type BetaManagedAgentsGrepToolConfigType = "grep";
+export type BetaManagedAgentsGrepToolConfigName = "grep";
 /** Configuration for the grep tool. */
-export type BetaManagedAgentsGrepToolConfig = BetaManagedAgentsBashToolConfig;
+export interface BetaManagedAgentsGrepToolConfig {
+  type: BetaManagedAgentsGrepToolConfigType;
+  name: BetaManagedAgentsGrepToolConfigName;
+  enabled: boolean;
+  permission_policy: BetaManagedAgentsPermissionPolicy;
+}
+export type BetaManagedAgentsWebFetchToolConfigType = "web_fetch";
+export type BetaManagedAgentsWebFetchToolConfigName = "web_fetch";
 export type BetaManagedAgentsWebFetchToolConfigAllowedDomainsList = Array<string>;
 export type BetaManagedAgentsWebFetchToolConfigBlockedDomainsList = Array<string>;
+export type BetaManagedAgentsWebFetchUrlSourceAllType = "all";
 /** Every URL from this source may be fetched. This is the default. */
-export type BetaManagedAgentsWebFetchUrlSourceAll = BetaManagedAgentsEffortLow;
+export interface BetaManagedAgentsWebFetchUrlSourceAll {
+  type: BetaManagedAgentsWebFetchUrlSourceAllType;
+}
+export type BetaManagedAgentsWebFetchUrlSourceNoneType = "none";
 /** This source contributes no URLs that may be fetched. */
-export type BetaManagedAgentsWebFetchUrlSourceNone = BetaManagedAgentsEffortLow;
+export interface BetaManagedAgentsWebFetchUrlSourceNone {
+  type: BetaManagedAgentsWebFetchUrlSourceNoneType;
+}
 /** Whether URLs in the text of user messages may be fetched. */
 export type BetaManagedAgentsWebFetchUrlSourceUserInput =
-  | BetaManagedAgentsEffortLow
-  | BetaManagedAgentsEffortLow;
+  | BetaManagedAgentsWebFetchUrlSourceAll
+  | BetaManagedAgentsWebFetchUrlSourceNone;
+export type BetaManagedAgentsWebFetchUrlSourceOnlyType = "only";
+/** Must be "tool_reference". */
+export type BetaManagedAgentsWebFetchUrlSourceToolReferenceType = "tool_reference";
 /** Names one tool in an only or except list. */
 export interface BetaManagedAgentsWebFetchUrlSourceToolReference {
   /** Must be "tool_reference". */
-  type: string;
+  type: BetaManagedAgentsWebFetchUrlSourceToolReferenceType | (string & {});
   /** Name of the tool. Compared exactly, so upper and lower case letters are different. */
   name: string;
 }
@@ -232,23 +307,24 @@ export type BetaManagedAgentsWebFetchUrlSourceOnlyToolsList =
   Array<BetaManagedAgentsWebFetchUrlSourceToolReference>;
 /** Only the named tools' results contribute URLs that may be fetched. */
 export interface BetaManagedAgentsWebFetchUrlSourceOnly {
-  type: string;
+  type: BetaManagedAgentsWebFetchUrlSourceOnlyType;
   /** The tools whose results contribute. Between 1 and 128 entries, each with a different name. An empty list is rejected; use "none" to allow no tool's results. */
   tools: BetaManagedAgentsWebFetchUrlSourceOnlyToolsList;
 }
+export type BetaManagedAgentsWebFetchUrlSourceExceptType = "except";
 /** The tools whose results do not contribute. Between 1 and 128 entries, each with a different name. An empty list is rejected; use "all" to leave out no tool's results. */
 export type BetaManagedAgentsWebFetchUrlSourceExceptToolsList =
   Array<BetaManagedAgentsWebFetchUrlSourceToolReference>;
 /** Every tool's results contribute URLs that may be fetched, except the named tools' results. */
 export interface BetaManagedAgentsWebFetchUrlSourceExcept {
-  type: string;
+  type: BetaManagedAgentsWebFetchUrlSourceExceptType;
   /** The tools whose results do not contribute. Between 1 and 128 entries, each with a different name. An empty list is rejected; use "all" to leave out no tool's results. */
   tools: BetaManagedAgentsWebFetchUrlSourceExceptToolsList;
 }
 /** Which tools' results contribute URLs that may be fetched. */
 export type BetaManagedAgentsWebFetchUrlSourceToolFilter =
-  | BetaManagedAgentsEffortLow
-  | BetaManagedAgentsEffortLow
+  | BetaManagedAgentsWebFetchUrlSourceAll
+  | BetaManagedAgentsWebFetchUrlSourceNone
   | BetaManagedAgentsWebFetchUrlSourceOnly
   | BetaManagedAgentsWebFetchUrlSourceExcept;
 /** Which sources contribute URLs the web_fetch tool may fetch. A key that is null was not set and allows every URL from that source. */
@@ -262,8 +338,8 @@ export interface BetaManagedAgentsWebFetchUrlSources {
 }
 /** Configuration for the web_fetch tool. */
 export interface BetaManagedAgentsWebFetchToolConfig {
-  type: string;
-  name: string;
+  type: BetaManagedAgentsWebFetchToolConfigType;
+  name: BetaManagedAgentsWebFetchToolConfigName;
   enabled: boolean;
   permission_policy: BetaManagedAgentsPermissionPolicy;
   allowed_domains?: BetaManagedAgentsWebFetchToolConfigAllowedDomainsList | undefined;
@@ -272,12 +348,16 @@ export interface BetaManagedAgentsWebFetchToolConfig {
   /** Which sources contribute URLs the tool may fetch, always in the object form. Null when not set, which allows every source. */
   url_sources: BetaManagedAgentsWebFetchUrlSources | null;
 }
+export type BetaManagedAgentsWebSearchToolConfigType = "web_search";
+export type BetaManagedAgentsWebSearchToolConfigName = "web_search";
 export type BetaManagedAgentsWebSearchToolConfigAllowedDomainsList = Array<string>;
 export type BetaManagedAgentsWebSearchToolConfigBlockedDomainsList = Array<string>;
+/** Location precision. Only "approximate" is supported. */
+export type BetaManagedAgentsUserLocationType = "approximate";
 /** Approximate user location for search result localization. */
 export interface BetaManagedAgentsUserLocation {
   /** Location precision. Only "approximate" is supported. */
-  type: string;
+  type: BetaManagedAgentsUserLocationType | (string & {});
   /** City name. */
   city?: string | null | undefined;
   /** Region or state name. */
@@ -289,8 +369,8 @@ export interface BetaManagedAgentsUserLocation {
 }
 /** Configuration for the web_search tool. */
 export interface BetaManagedAgentsWebSearchToolConfig {
-  type: string;
-  name: string;
+  type: BetaManagedAgentsWebSearchToolConfigType;
+  name: BetaManagedAgentsWebSearchToolConfigName;
   enabled: boolean;
   permission_policy: BetaManagedAgentsPermissionPolicy;
   allowed_domains?: BetaManagedAgentsWebSearchToolConfigAllowedDomainsList | undefined;
@@ -300,20 +380,21 @@ export interface BetaManagedAgentsWebSearchToolConfig {
 /** Configuration for a specific agent tool. */
 export type BetaManagedAgentsAgentToolConfigUnion =
   | BetaManagedAgentsBashToolConfig
-  | BetaManagedAgentsBashToolConfig
-  | BetaManagedAgentsBashToolConfig
-  | BetaManagedAgentsBashToolConfig
-  | BetaManagedAgentsBashToolConfig
-  | BetaManagedAgentsBashToolConfig
+  | BetaManagedAgentsEditToolConfig
+  | BetaManagedAgentsReadToolConfig
+  | BetaManagedAgentsWriteToolConfig
+  | BetaManagedAgentsGlobToolConfig
+  | BetaManagedAgentsGrepToolConfig
   | BetaManagedAgentsWebFetchToolConfig
   | BetaManagedAgentsWebSearchToolConfig;
 export type BetaManagedAgentsAgentToolset20260401ConfigsList =
   Array<BetaManagedAgentsAgentToolConfigUnion>;
 export interface BetaManagedAgentsAgentToolset20260401 {
-  type: string;
+  type: BetaManagedAgentsAgentToolset20260401Type;
   default_config: BetaManagedAgentsAgentToolsetDefaultConfig;
   configs: BetaManagedAgentsAgentToolset20260401ConfigsList;
 }
+export type BetaManagedAgentsMCPToolsetType = "mcp_toolset";
 /** Resolved default configuration for all tools from an MCP server. */
 export type BetaManagedAgentsMCPToolsetDefaultConfig = BetaManagedAgentsAgentToolsetDefaultConfig;
 /** Resolved configuration for a specific MCP tool. */
@@ -324,25 +405,27 @@ export interface BetaManagedAgentsMCPToolConfig {
 }
 export type BetaManagedAgentsMCPToolsetConfigsList = Array<BetaManagedAgentsMCPToolConfig>;
 export interface BetaManagedAgentsMCPToolset {
-  type: string;
+  type: BetaManagedAgentsMCPToolsetType;
   mcp_server_name: string;
   default_config: BetaManagedAgentsAgentToolsetDefaultConfig;
   configs: BetaManagedAgentsMCPToolsetConfigsList;
 }
+export type BetaManagedAgentsCustomToolType = "custom";
 export type BetaManagedAgentsCustomToolInputSchemaPropertiesMap = {
   [key: string]: unknown | undefined;
 };
 export type BetaManagedAgentsCustomToolInputSchemaRequiredList = Array<string>;
+export type BetaManagedAgentsCustomToolInputSchemaType = "object";
 /** JSON Schema for custom tool input parameters. */
 export interface BetaManagedAgentsCustomToolInputSchema {
   properties?: BetaManagedAgentsCustomToolInputSchemaPropertiesMap | null | undefined;
   required?: BetaManagedAgentsCustomToolInputSchemaRequiredList | null | undefined;
-  type: string;
+  type: BetaManagedAgentsCustomToolInputSchemaType | (string & {});
   [key: string]: unknown;
 }
 /** A custom tool as returned in API responses. */
 export interface BetaManagedAgentsCustomTool {
-  type: string;
+  type: BetaManagedAgentsCustomToolType;
   name: string;
   description: string;
   input_schema: BetaManagedAgentsCustomToolInputSchema;
@@ -355,46 +438,57 @@ export type BetaManagedAgentsAgentTool =
   | BetaManagedAgentsMCPToolset
   | BetaManagedAgentsCustomTool;
 export type BetaManagedAgentsSessionAgentToolsList = Array<BetaManagedAgentsAgentTool>;
+export type BetaManagedAgentsMCPServerURLDefinitionType = "url";
 /** URL-based MCP server connection as returned in API responses. */
 export interface BetaManagedAgentsMCPServerURLDefinition {
-  type: string;
+  type: BetaManagedAgentsMCPServerURLDefinitionType;
   name: string;
   url: string;
 }
 export type BetaManagedAgentsSessionAgentMcpServersList =
   Array<BetaManagedAgentsMCPServerURLDefinition>;
+export type BetaManagedAgentsAnthropicSkillType = "anthropic";
 /** A resolved Anthropic-managed skill. */
 export interface BetaManagedAgentsAnthropicSkill {
-  type: string;
+  type: BetaManagedAgentsAnthropicSkillType;
   skill_id: string;
   version: string;
 }
+export type BetaManagedAgentsCustomSkillType = "custom";
 /** A resolved user-created custom skill. */
-export type BetaManagedAgentsCustomSkill = BetaManagedAgentsAnthropicSkill;
+export interface BetaManagedAgentsCustomSkill {
+  type: BetaManagedAgentsCustomSkillType;
+  skill_id: string;
+  version: string;
+}
 /** Resolved skill as returned in API responses. */
-export type BetaManagedAgentsSkill =
-  | BetaManagedAgentsAnthropicSkill
-  | BetaManagedAgentsAnthropicSkill;
+export type BetaManagedAgentsSkill = BetaManagedAgentsAnthropicSkill | BetaManagedAgentsCustomSkill;
 export type BetaManagedAgentsSessionAgentSkillsList = Array<BetaManagedAgentsSkill>;
+export type BetaManagedAgentsSessionMultiagentCoordinatorType = "coordinator";
+export type BetaManagedAgentsSessionThreadAgentType = "agent";
 export type BetaManagedAgentsSessionThreadAgentToolsList = Array<BetaManagedAgentsAgentTool>;
 export type BetaManagedAgentsSessionThreadAgentMcpServersList =
   Array<BetaManagedAgentsMCPServerURLDefinition>;
 export type BetaManagedAgentsSessionThreadAgentSkillsList = Array<BetaManagedAgentsSkill>;
+export type BetaManagedAgentsAwsRoleExecutionIdentityType = "aws_role";
 /** An AWS IAM role principal as returned in API responses. */
 export interface BetaManagedAgentsAwsRoleExecutionIdentity {
-  type: string;
+  type: BetaManagedAgentsAwsRoleExecutionIdentityType;
   /** The IAM role's ARN. */
   role_arn: string;
 }
+export type BetaManagedAgentsServiceAccountExecutionIdentityType = "service_account";
 /** The Anthropic-managed service account as returned in API responses. */
-export type BetaManagedAgentsServiceAccountExecutionIdentity = BetaManagedAgentsEffortLow;
+export interface BetaManagedAgentsServiceAccountExecutionIdentity {
+  type: BetaManagedAgentsServiceAccountExecutionIdentityType;
+}
 /** Execution principal for runs of this agent as returned in API responses. */
 export type BetaManagedAgentsExecutionIdentity =
   | BetaManagedAgentsAwsRoleExecutionIdentity
-  | BetaManagedAgentsEffortLow;
+  | BetaManagedAgentsServiceAccountExecutionIdentity;
 /** Resolved `agent` definition for a single `session_thread`. Snapshot of the agent at thread creation time. The multiagent roster is not repeated here; read it from `Session.agent`. */
 export interface BetaManagedAgentsSessionThreadAgent {
-  type: string;
+  type: BetaManagedAgentsSessionThreadAgentType;
   id: string;
   version: number;
   name: string;
@@ -407,9 +501,10 @@ export interface BetaManagedAgentsSessionThreadAgent {
   /** Execution principal snapshotted from the agent at session creation. Always present; `{"type": "service_account"}` when runs carry no customer-named principal. */
   execution_identity: BetaManagedAgentsExecutionIdentity;
 }
+export type BetaManagedAgentsAdvisorType = "advisor";
 /** Platform advisor roster entry: a model the session's primary thread may consult mid-turn. */
 export interface BetaManagedAgentsAdvisor {
-  type: string;
+  type: BetaManagedAgentsAdvisorType;
   /** The advisor model id. */
   model: string;
 }
@@ -422,63 +517,86 @@ export type BetaManagedAgentsSessionMultiagentCoordinatorAgentsList =
   Array<BetaManagedAgentsSessionRosterEntry>;
 /** Resolved coordinator topology with full agent definitions for each roster member. */
 export interface BetaManagedAgentsSessionMultiagentCoordinator {
-  type: string;
+  type: BetaManagedAgentsSessionMultiagentCoordinatorType;
   /** Full `agent` definitions the coordinator may spawn as session threads. */
   agents: BetaManagedAgentsSessionMultiagentCoordinatorAgentsList;
 }
+export type BetaManagedAgentsSessionMultiagent20261001Type = "multiagent_20261001";
+export type BetaManagedAgentsSessionMultiagentWorkflowsEnabledType = "enabled";
+export type BetaManagedAgentsMultiagentInlineAgentsEnabledType = "enabled";
 /** The agent can define inline agents. */
-export type BetaManagedAgentsMultiagentInlineAgentsEnabled = BetaManagedAgentsEffortLow;
+export interface BetaManagedAgentsMultiagentInlineAgentsEnabled {
+  type: BetaManagedAgentsMultiagentInlineAgentsEnabledType;
+}
+export type BetaManagedAgentsMultiagentInlineAgentsDisabledType = "disabled";
 /** The agent cannot define inline agents. */
-export type BetaManagedAgentsMultiagentInlineAgentsDisabled = BetaManagedAgentsEffortLow;
+export interface BetaManagedAgentsMultiagentInlineAgentsDisabled {
+  type: BetaManagedAgentsMultiagentInlineAgentsDisabledType;
+}
 /** Whether the agent can define inline agents. The agent defines an inline agent itself, in a workflow run's plan or when it spawns a session thread, and the inline agent is not saved. */
 export type BetaManagedAgentsMultiagentInlineAgents =
-  | BetaManagedAgentsEffortLow
-  | BetaManagedAgentsEffortLow;
+  | BetaManagedAgentsMultiagentInlineAgentsEnabled
+  | BetaManagedAgentsMultiagentInlineAgentsDisabled;
 /** Full `agent` definitions of the predefined agents, which are saved agents that a run's plan can use. */
 export type BetaManagedAgentsSessionMultiagentWorkflowsEnabledPredefinedAgentsList =
   Array<BetaManagedAgentsSessionThreadAgent>;
 /** The agent can start workflow runs. */
 export interface BetaManagedAgentsSessionMultiagentWorkflowsEnabled {
-  type: string;
+  type: BetaManagedAgentsSessionMultiagentWorkflowsEnabledType;
   /** Whether a run's plan can define inline agents, which are not saved. */
   inline_agents: BetaManagedAgentsMultiagentInlineAgents;
   /** Full `agent` definitions of the predefined agents, which are saved agents that a run's plan can use. */
   predefined_agents: BetaManagedAgentsSessionMultiagentWorkflowsEnabledPredefinedAgentsList;
 }
+export type BetaManagedAgentsMultiagentWorkflowsDisabledType = "disabled";
 /** The agent cannot start workflow runs. */
-export type BetaManagedAgentsMultiagentWorkflowsDisabled = BetaManagedAgentsEffortLow;
+export interface BetaManagedAgentsMultiagentWorkflowsDisabled {
+  type: BetaManagedAgentsMultiagentWorkflowsDisabledType;
+}
 /** Whether the agent can start workflow runs. */
 export type BetaManagedAgentsSessionMultiagentWorkflows =
   | BetaManagedAgentsSessionMultiagentWorkflowsEnabled
-  | BetaManagedAgentsEffortLow;
+  | BetaManagedAgentsMultiagentWorkflowsDisabled;
+export type BetaManagedAgentsSessionMultiagentSubagentsEnabledType = "enabled";
 /** Full `agent` definitions of the predefined agents, which are saved agents that this agent can spawn as session threads. */
 export type BetaManagedAgentsSessionMultiagentSubagentsEnabledPredefinedAgentsList =
   Array<BetaManagedAgentsSessionThreadAgent>;
 /** The agent can spawn session threads. */
 export interface BetaManagedAgentsSessionMultiagentSubagentsEnabled {
-  type: string;
+  type: BetaManagedAgentsSessionMultiagentSubagentsEnabledType;
   /** Whether the agent can define inline agents, which are not saved, when it spawns session threads. */
   inline_agents: BetaManagedAgentsMultiagentInlineAgents;
   /** Full `agent` definitions of the predefined agents, which are saved agents that this agent can spawn as session threads. */
   predefined_agents: BetaManagedAgentsSessionMultiagentSubagentsEnabledPredefinedAgentsList;
 }
+export type BetaManagedAgentsMultiagentSubagentsDisabledType = "disabled";
 /** The agent cannot spawn session threads. */
-export type BetaManagedAgentsMultiagentSubagentsDisabled = BetaManagedAgentsEffortLow;
+export interface BetaManagedAgentsMultiagentSubagentsDisabled {
+  type: BetaManagedAgentsMultiagentSubagentsDisabledType;
+}
 /** Whether the agent can spawn session threads. */
 export type BetaManagedAgentsSessionMultiagentSubagents =
   | BetaManagedAgentsSessionMultiagentSubagentsEnabled
-  | BetaManagedAgentsEffortLow;
+  | BetaManagedAgentsMultiagentSubagentsDisabled;
+export type BetaManagedAgentsMultiagentAdvisorEnabledType = "enabled";
 /** The session's primary thread can consult `model` mid-turn. */
-export type BetaManagedAgentsMultiagentAdvisorEnabled = BetaManagedAgentsAdvisor;
+export interface BetaManagedAgentsMultiagentAdvisorEnabled {
+  type: BetaManagedAgentsMultiagentAdvisorEnabledType;
+  /** The advisor model id. */
+  model: string;
+}
+export type BetaManagedAgentsMultiagentAdvisorDisabledType = "disabled";
 /** The agent has no advisor. */
-export type BetaManagedAgentsMultiagentAdvisorDisabled = BetaManagedAgentsEffortLow;
+export interface BetaManagedAgentsMultiagentAdvisorDisabled {
+  type: BetaManagedAgentsMultiagentAdvisorDisabledType;
+}
 /** Whether the session's primary thread can consult an advisor model. */
 export type BetaManagedAgentsMultiagentAdvisor =
-  | BetaManagedAgentsAdvisor
-  | BetaManagedAgentsEffortLow;
+  | BetaManagedAgentsMultiagentAdvisorEnabled
+  | BetaManagedAgentsMultiagentAdvisorDisabled;
 /** Resolved multiagent configuration with three members, as copied to the `session` at creation. */
 export interface BetaManagedAgentsSessionMultiagent20261001 {
-  type: string;
+  type: BetaManagedAgentsSessionMultiagent20261001Type;
   /** Whether the agent can start workflow runs. */
   workflows: BetaManagedAgentsSessionMultiagentWorkflows;
   /** Whether the agent can spawn session threads. */
@@ -492,7 +610,7 @@ export type BetaManagedAgentsSessionMultiagent =
   | BetaManagedAgentsSessionMultiagent20261001;
 /** Resolved `agent` definition for a `session`. Snapshot of the `agent` at `session` creation time. */
 export interface BetaManagedAgentsSessionAgent {
-  type: string;
+  type: BetaManagedAgentsSessionAgentType;
   id: string;
   version: number;
   name: string;
@@ -507,13 +625,16 @@ export interface BetaManagedAgentsSessionAgent {
   /** Execution principal snapshotted from the agent at session creation. Always present; `{"type": "service_account"}` when runs carry no customer-named principal. */
   execution_identity: BetaManagedAgentsExecutionIdentity;
 }
+export type BetaManagedAgentsGitHubRepositoryResourceType = "github_repository";
+export type BetaManagedAgentsBranchCheckoutType = "branch";
 export interface BetaManagedAgentsBranchCheckout {
-  type: string;
+  type: BetaManagedAgentsBranchCheckoutType;
   /** Branch name to check out. */
   name: string;
 }
+export type BetaManagedAgentsCommitCheckoutType = "commit";
 export interface BetaManagedAgentsCommitCheckout {
-  type: string;
+  type: BetaManagedAgentsCommitCheckoutType;
   /** Full commit SHA to check out. */
   sha: string;
 }
@@ -521,7 +642,7 @@ export type BetaManagedAgentsRepositoryCheckout =
   | BetaManagedAgentsBranchCheckout
   | BetaManagedAgentsCommitCheckout;
 export interface BetaManagedAgentsGitHubRepositoryResource {
-  type: string;
+  type: BetaManagedAgentsGitHubRepositoryResourceType;
   id: string;
   url: string;
   mount_path: string;
@@ -529,11 +650,12 @@ export interface BetaManagedAgentsGitHubRepositoryResource {
   created_at: string;
   updated_at: string;
 }
+export type BetaManagedAgentsMemoryStoreResourceType = "memory_store";
 /** Access mode for an attached memory store. */
 export type BetaManagedAgentsMountMode = "read_write" | "read_only";
 /** A memory store attached to an agent session. */
 export interface BetaManagedAgentsMemoryStoreResource {
-  type: string;
+  type: BetaManagedAgentsMemoryStoreResourceType;
   /** The memory store ID (memstore_...). Must belong to the caller's organization and workspace. */
   memory_store_id: string;
   /** Access mode for the mounted store. Defaults to `read_write`. `read_only` mounts the store as a read-only filesystem. */
@@ -554,9 +676,10 @@ export type BetaManagedAgentsSessionResource =
 export type BetaManagedAgentsSessionResourcesList = Array<BetaManagedAgentsSessionResource>;
 /** Vault IDs attached to the session at creation. Empty when no vaults were supplied. */
 export type BetaManagedAgentsSessionVaultIdsList = Array<string>;
+export type BetaManagedAgentsOutcomeEvaluationResourceType = "outcome_evaluation";
 /** Evaluation state for a single outcome defined via a `define_outcome` event. */
 export interface BetaManagedAgentsOutcomeEvaluationResource {
-  type: string;
+  type: BetaManagedAgentsOutcomeEvaluationResourceType;
   /** Server-generated outc_ ID for this outcome. */
   outcome_id: string;
   /** What the agent should produce. */
@@ -619,23 +742,30 @@ export interface BetaManagedAgentsSessionStats {
   /** Cumulative time in seconds the session spent in `running` status. Excludes idle time. */
   active_seconds?: number | undefined;
 }
+export type BetaManagedAgentsBudgetLimitType = "limit";
 /** A hard spend ceiling. The session stops issuing new model requests once the tracked list cost reaches `max_list_cost`. */
 export interface BetaManagedAgentsBudgetLimit {
-  type: string;
+  type: BetaManagedAgentsBudgetLimitType | (string & {});
   /** Maximum list cost the session may accrue. List price is used regardless of any negotiated discount, so the cap fires at or before the actual charge. */
   max_list_cost: BetaMonetaryAmount;
 }
+export type BetaManagedAgentsSessionAsyncToolsEnabledType = "enabled";
 /** The agent can keep working while its tool calls run. */
-export type BetaManagedAgentsSessionAsyncToolsEnabled = BetaManagedAgentsEffortLow;
+export interface BetaManagedAgentsSessionAsyncToolsEnabled {
+  type: BetaManagedAgentsSessionAsyncToolsEnabledType;
+}
+export type BetaManagedAgentsSessionAsyncToolsDisabledType = "disabled";
 /** The agent waits for the results of its tool calls before resuming work. */
-export type BetaManagedAgentsSessionAsyncToolsDisabled = BetaManagedAgentsEffortLow;
+export interface BetaManagedAgentsSessionAsyncToolsDisabled {
+  type: BetaManagedAgentsSessionAsyncToolsDisabledType;
+}
 /** Whether the agent can keep working and respond to messages while its tool calls run. Open union: clients must tolerate unknown variants. */
 export type BetaManagedAgentsSessionAsyncTools =
-  | BetaManagedAgentsEffortLow
-  | BetaManagedAgentsEffortLow;
+  | BetaManagedAgentsSessionAsyncToolsEnabled
+  | BetaManagedAgentsSessionAsyncToolsDisabled;
 /** A Managed Agents `session`. */
 export interface BetaManagedAgentsSession {
-  type: string;
+  type: BetaManagedAgentsSessionType;
   id: string;
   status: BetaManagedAgentsSessionStatus;
   created_at: string;
@@ -673,18 +803,20 @@ export interface ArchiveSessionThreadRequest {
   /** Optional header to select the Workspace for this request. The value is a Workspace ID (for example, `wrkspc_011CZkZaBF1tNoB5wlCeusgy`). Only needed for credentials that can act on more than one Workspace. A credential that belongs to a specific Workspace may omit it; if sent, it must match that Workspace. */
   anthropicWorkspaceId?: string | undefined;
 }
+export type BetaManagedAgentsSessionThreadType = "session_thread";
 export type BetaManagedAgentsSessionThreadStatus =
   | "running"
   | "idle"
   | "rescheduling"
   | "terminated";
+export type BetaManagedAgentsInlineAgentType = "inline";
 export type BetaManagedAgentsInlineAgentToolsList = Array<BetaManagedAgentsAgentTool>;
 export type BetaManagedAgentsInlineAgentMcpServersList =
   Array<BetaManagedAgentsMCPServerURLDefinition>;
 export type BetaManagedAgentsInlineAgentSkillsList = Array<BetaManagedAgentsSkill>;
 /** An agent that has no Agent resource, and so no `id` or `version`. It is defined inline, in a workflow run's plan or when a session thread is spawned, and is not saved. */
 export interface BetaManagedAgentsInlineAgent {
-  type: string;
+  type: BetaManagedAgentsInlineAgentType;
   /** The name that the agent's definition gave, or one that the server assigned. */
   name: string;
   description: string | null;
@@ -729,7 +861,7 @@ export interface BetaManagedAgentsSessionThreadStats {
 }
 /** An execution thread within a `session`. Each session has one primary thread plus zero or more child threads. */
 export interface BetaManagedAgentsSessionThread {
-  type: string;
+  type: BetaManagedAgentsSessionThreadType;
   /** Unique identifier for this thread. */
   id: string;
   /** The session this thread belongs to. */
@@ -754,14 +886,16 @@ export interface BetaManagedAgentsSessionThread {
   stats: BetaManagedAgentsSessionThreadStats | null;
 }
 export type CreateSessionRequestAnthropicBetaList = Array<AnthropicBeta>;
+export type BetaManagedAgentsAgentParamsType = "agent";
 /** Specification for an Agent. Provide a specific `version` or use the short-form `agent="agent_id"` for the most recent version */
 export interface BetaManagedAgentsAgentParams {
-  type: string;
+  type: BetaManagedAgentsAgentParamsType;
   /** The `agent` ID. */
   id: string;
   /** The specific `agent` version to use. Omit to use the latest version. Must be at least 1 if specified. */
   version?: number | undefined;
 }
+export type BetaManagedAgentsAgentWithOverridesParamsType = "agent_with_overrides";
 /** How hard Claude works on each turn. Higher levels favor reasoning depth over latency. Not all models accept every level; invalid combinations are rejected at create time. */
 export type BetaManagedAgentsEffortLevel = "low" | "medium" | "high" | "xhigh" | "max";
 export type BetaManagedAgentsEffortParams = BetaManagedAgentsEffortLevel | BetaManagedAgentsEffort;
@@ -778,6 +912,7 @@ export interface BetaManagedAgentsModelConfigParams {
 export type BetaManagedAgentsModelParams =
   | BetaManagedAgentsModel
   | BetaManagedAgentsModelConfigParams;
+export type BetaManagedAgentsAgentToolset20260401ParamsType = "agent_toolset_20260401";
 /** Default configuration for all tools in a toolset. */
 export interface BetaManagedAgentsAgentToolsetDefaultConfigParams {
   /** Whether tools are enabled and available to Claude by default. Defaults to true if not specified. */
@@ -785,66 +920,87 @@ export interface BetaManagedAgentsAgentToolsetDefaultConfigParams {
   /** Default permission policy for tools. Controls whether tool calls are auto-approved or require confirmation. */
   permission_policy?: BetaManagedAgentsPermissionPolicy | null | undefined;
 }
+export type BetaManagedAgentsBashToolConfigParamsType = "bash";
+/** Must be "bash". */
+export type BetaManagedAgentsBashToolConfigParamsName = "bash";
 /** Configuration override for the bash tool. */
 export interface BetaManagedAgentsBashToolConfigParams {
-  type?: string | undefined;
+  type?: BetaManagedAgentsBashToolConfigParamsType | (string & {}) | undefined;
   /** Must be "bash". */
-  name: string;
+  name: BetaManagedAgentsBashToolConfigParamsName;
   /** Whether this tool is enabled and available to Claude. Overrides the default_config setting. */
   enabled?: boolean | null | undefined;
   /** Permission policy for this tool. Controls whether tool calls are auto-approved or require confirmation. */
   permission_policy?: BetaManagedAgentsPermissionPolicy | null | undefined;
 }
+export type BetaManagedAgentsEditToolConfigParamsType = "edit";
+/** Must be "edit". */
+export type BetaManagedAgentsEditToolConfigParamsName = "edit";
 /** Configuration override for the edit tool. */
 export interface BetaManagedAgentsEditToolConfigParams {
-  type?: string | undefined;
+  type?: BetaManagedAgentsEditToolConfigParamsType | (string & {}) | undefined;
   /** Must be "edit". */
-  name: string;
+  name: BetaManagedAgentsEditToolConfigParamsName;
   /** Whether this tool is enabled and available to Claude. Overrides the default_config setting. */
   enabled?: boolean | null | undefined;
   /** Permission policy for this tool. Controls whether tool calls are auto-approved or require confirmation. */
   permission_policy?: BetaManagedAgentsPermissionPolicy | null | undefined;
 }
+export type BetaManagedAgentsReadToolConfigParamsType = "read";
+/** Must be "read". */
+export type BetaManagedAgentsReadToolConfigParamsName = "read";
 /** Configuration override for the read tool. */
 export interface BetaManagedAgentsReadToolConfigParams {
-  type?: string | undefined;
+  type?: BetaManagedAgentsReadToolConfigParamsType | (string & {}) | undefined;
   /** Must be "read". */
-  name: string;
+  name: BetaManagedAgentsReadToolConfigParamsName;
   /** Whether this tool is enabled and available to Claude. Overrides the default_config setting. */
   enabled?: boolean | null | undefined;
   /** Permission policy for this tool. Controls whether tool calls are auto-approved or require confirmation. */
   permission_policy?: BetaManagedAgentsPermissionPolicy | null | undefined;
 }
+export type BetaManagedAgentsWriteToolConfigParamsType = "write";
+/** Must be "write". */
+export type BetaManagedAgentsWriteToolConfigParamsName = "write";
 /** Configuration override for the write tool. */
 export interface BetaManagedAgentsWriteToolConfigParams {
-  type?: string | undefined;
+  type?: BetaManagedAgentsWriteToolConfigParamsType | (string & {}) | undefined;
   /** Must be "write". */
-  name: string;
+  name: BetaManagedAgentsWriteToolConfigParamsName;
   /** Whether this tool is enabled and available to Claude. Overrides the default_config setting. */
   enabled?: boolean | null | undefined;
   /** Permission policy for this tool. Controls whether tool calls are auto-approved or require confirmation. */
   permission_policy?: BetaManagedAgentsPermissionPolicy | null | undefined;
 }
+export type BetaManagedAgentsGlobToolConfigParamsType = "glob";
+/** Must be "glob". */
+export type BetaManagedAgentsGlobToolConfigParamsName = "glob";
 /** Configuration override for the glob tool. */
 export interface BetaManagedAgentsGlobToolConfigParams {
-  type?: string | undefined;
+  type?: BetaManagedAgentsGlobToolConfigParamsType | (string & {}) | undefined;
   /** Must be "glob". */
-  name: string;
+  name: BetaManagedAgentsGlobToolConfigParamsName;
   /** Whether this tool is enabled and available to Claude. Overrides the default_config setting. */
   enabled?: boolean | null | undefined;
   /** Permission policy for this tool. Controls whether tool calls are auto-approved or require confirmation. */
   permission_policy?: BetaManagedAgentsPermissionPolicy | null | undefined;
 }
+export type BetaManagedAgentsGrepToolConfigParamsType = "grep";
+/** Must be "grep". */
+export type BetaManagedAgentsGrepToolConfigParamsName = "grep";
 /** Configuration override for the grep tool. */
 export interface BetaManagedAgentsGrepToolConfigParams {
-  type?: string | undefined;
+  type?: BetaManagedAgentsGrepToolConfigParamsType | (string & {}) | undefined;
   /** Must be "grep". */
-  name: string;
+  name: BetaManagedAgentsGrepToolConfigParamsName;
   /** Whether this tool is enabled and available to Claude. Overrides the default_config setting. */
   enabled?: boolean | null | undefined;
   /** Permission policy for this tool. Controls whether tool calls are auto-approved or require confirmation. */
   permission_policy?: BetaManagedAgentsPermissionPolicy | null | undefined;
 }
+export type BetaManagedAgentsWebFetchToolConfigParamsType = "web_fetch";
+/** Must be "web_fetch". */
+export type BetaManagedAgentsWebFetchToolConfigParamsName = "web_fetch";
 /** Only fetch URLs whose host is one of these domains or a subdomain of one. Each entry is a plain hostname like "docs.example.com" (no scheme, port, or path). At most 64 entries; an empty list is rejected (omit the field instead). Cannot be combined with blocked_domains. */
 export type BetaManagedAgentsWebFetchToolConfigParamsAllowedDomainsList = Array<string>;
 /** Never fetch URLs whose host is one of these domains or a subdomain of one. Each entry is a plain hostname like "ads.example.com" (no scheme, port, or path). At most 64 entries; an empty list is rejected (omit the field instead). Cannot be combined with allowed_domains. */
@@ -870,9 +1026,9 @@ export interface BetaManagedAgentsWebFetchUrlSourcesParams {
 }
 /** Configuration override for the web_fetch tool. */
 export interface BetaManagedAgentsWebFetchToolConfigParams {
-  type?: string | undefined;
+  type?: BetaManagedAgentsWebFetchToolConfigParamsType | (string & {}) | undefined;
   /** Must be "web_fetch". */
-  name: string;
+  name: BetaManagedAgentsWebFetchToolConfigParamsName;
   /** Whether this tool is enabled and available to Claude. Overrides the default_config setting. */
   enabled?: boolean | null | undefined;
   /** Permission policy for this tool. Controls whether tool calls are auto-approved or require confirmation. */
@@ -886,15 +1042,18 @@ export interface BetaManagedAgentsWebFetchToolConfigParams {
   /** Which sources contribute URLs the tool may fetch. Omit to allow every source. */
   url_sources?: BetaManagedAgentsWebFetchUrlSourcesParams | null | undefined;
 }
+export type BetaManagedAgentsWebSearchToolConfigParamsType = "web_search";
+/** Must be "web_search". */
+export type BetaManagedAgentsWebSearchToolConfigParamsName = "web_search";
 /** Only return search results whose host is one of these domains or a subdomain of one. Each entry is a plain hostname like "docs.example.com" (no scheme or port; an optional path suffix is accepted). At most 64 entries; an empty list is rejected (omit the field instead). Cannot be combined with blocked_domains. */
 export type BetaManagedAgentsWebSearchToolConfigParamsAllowedDomainsList = Array<string>;
 /** Never return search results whose host is one of these domains or a subdomain of one. Each entry is a plain hostname like "ads.example.com" (no scheme or port; an optional path suffix is accepted). At most 64 entries; an empty list is rejected (omit the field instead). Cannot be combined with allowed_domains. */
 export type BetaManagedAgentsWebSearchToolConfigParamsBlockedDomainsList = Array<string>;
 /** Configuration override for the web_search tool. */
 export interface BetaManagedAgentsWebSearchToolConfigParams {
-  type?: string | undefined;
+  type?: BetaManagedAgentsWebSearchToolConfigParamsType | (string & {}) | undefined;
   /** Must be "web_search". */
-  name: string;
+  name: BetaManagedAgentsWebSearchToolConfigParamsName;
   /** Whether this tool is enabled and available to Claude. Overrides the default_config setting. */
   enabled?: boolean | null | undefined;
   /** Permission policy for this tool. Controls whether tool calls are auto-approved or require confirmation. */
@@ -921,12 +1080,13 @@ export type BetaManagedAgentsAgentToolset20260401ParamsConfigsList =
   Array<BetaManagedAgentsAgentToolConfigUnionParams>;
 /** Configuration for built-in agent tools. Use this to enable or disable groups of tools available to the agent. */
 export interface BetaManagedAgentsAgentToolset20260401Params {
-  type: string;
+  type: BetaManagedAgentsAgentToolset20260401ParamsType;
   /** Default configuration applied to all tools in this set. */
   default_config?: BetaManagedAgentsAgentToolsetDefaultConfigParams | null | undefined;
   /** Per-tool configuration overrides. */
   configs?: BetaManagedAgentsAgentToolset20260401ParamsConfigsList | undefined;
 }
+export type BetaManagedAgentsMCPToolsetParamsType = "mcp_toolset";
 /** Default configuration for all tools from an MCP server. */
 export interface BetaManagedAgentsMCPToolsetDefaultConfigParams {
   /** Whether tools are enabled by default. Defaults to true if not specified. */
@@ -948,7 +1108,7 @@ export type BetaManagedAgentsMCPToolsetParamsConfigsList =
   Array<BetaManagedAgentsMCPToolConfigParams>;
 /** Configuration for tools from an MCP server defined in `mcp_servers`. */
 export interface BetaManagedAgentsMCPToolsetParams {
-  type: string;
+  type: BetaManagedAgentsMCPToolsetParamsType;
   /** Name of the MCP server. Must match a server name from the mcp_servers array. 1-255 characters. */
   mcp_server_name: string;
   /** Default configuration for all tools from this server. */
@@ -956,9 +1116,10 @@ export interface BetaManagedAgentsMCPToolsetParams {
   /** Per-tool configuration overrides. */
   configs?: BetaManagedAgentsMCPToolsetParamsConfigsList | undefined;
 }
+export type BetaManagedAgentsCustomToolParamsType = "custom";
 /** A custom tool that the API client runs rather than the agent. Calls reach the client as `agent.custom_tool_use` events, and each event says what the client does next. The tool's `permission_policy` sets how the server decides each call: it allows the call (`always_allow`), asks for a `user.tool_confirmation` first (`always_ask`), or judges each call and can allow it, ask or refuse it (`auto`). */
 export interface BetaManagedAgentsCustomToolParams {
-  type: string;
+  type: BetaManagedAgentsCustomToolParamsType;
   /** Unique name for the tool. 1-128 characters; letters, digits, underscores, and hyphens. */
   name: string;
   /** Description of what the tool does, shown to the agent to help it decide when to use the tool. */
@@ -976,9 +1137,10 @@ export type BetaManagedAgentsAgentToolParams =
 /** Replacement tool list. Full replacement: the provided array becomes the tool configuration. Send an empty array to clear; omit to preserve the agent's tools. */
 export type BetaManagedAgentsAgentWithOverridesParamsToolsList =
   Array<BetaManagedAgentsAgentToolParams>;
+export type BetaManagedAgentsURLMCPServerParamsType = "url";
 /** URL-based MCP server connection. */
 export interface BetaManagedAgentsURLMCPServerParams {
-  type: string;
+  type: BetaManagedAgentsURLMCPServerParamsType | (string & {});
   /** Unique name for this server, referenced by mcp_toolset configurations. 1-255 characters. */
   name: string;
   /** Endpoint URL for the MCP server. */
@@ -987,17 +1149,19 @@ export interface BetaManagedAgentsURLMCPServerParams {
 /** Replacement MCP server list. Full replacement: the provided array becomes the MCP servers. Send an empty array to clear; omit to preserve the agent's servers. */
 export type BetaManagedAgentsAgentWithOverridesParamsMcpServersList =
   Array<BetaManagedAgentsURLMCPServerParams>;
+export type BetaManagedAgentsAnthropicSkillParamsType = "anthropic";
 /** An Anthropic-managed skill. */
 export interface BetaManagedAgentsAnthropicSkillParams {
-  type: string;
+  type: BetaManagedAgentsAnthropicSkillParamsType;
   /** Identifier of the Anthropic skill (e.g., "xlsx"). */
   skill_id: string;
   /** Version to pin. Defaults to latest if omitted. */
   version?: string | null | undefined;
 }
+export type BetaManagedAgentsCustomSkillParamsType = "custom";
 /** A user-created custom skill. */
 export interface BetaManagedAgentsCustomSkillParams {
-  type: string;
+  type: BetaManagedAgentsCustomSkillParamsType;
   /** Tagged ID of the custom skill (e.g., "skill_01XJ5..."). */
   skill_id: string;
   /** Version to pin. Defaults to latest if omitted. */
@@ -1012,7 +1176,7 @@ export type BetaManagedAgentsAgentWithOverridesParamsSkillsList =
   Array<BetaManagedAgentsSkillParams>;
 /** Reference to an `agent` plus optional configuration overrides. Each provided field replaces the agent's value for the caller's use; the agent resource is unchanged. */
 export interface BetaManagedAgentsAgentWithOverridesParams {
-  type: string;
+  type: BetaManagedAgentsAgentWithOverridesParamsType;
   /** The `agent` ID. */
   id: string;
   /** The specific `agent` version to use. Omit to use the latest version. */
@@ -1036,9 +1200,10 @@ export type BetaManagedAgentsCreateSessionAgentUnionParams =
   | BetaManagedAgentsCreateSessionAgentUnionParamsCase1;
 /** Arbitrary key-value metadata attached to the session. Maximum 16 pairs, keys up to 64 chars, values up to 512 chars. */
 export type CreateSessionRequestMetadataMap = { [key: string]: string | undefined };
+export type BetaManagedAgentsGitHubRepositoryResourceParamsType = "github_repository";
 /** Mount a GitHub repository into the session's container. */
 export interface BetaManagedAgentsGitHubRepositoryResourceParams {
-  type: string;
+  type: BetaManagedAgentsGitHubRepositoryResourceParamsType;
   /** Github URL of the repository */
   url: string;
   /** GitHub authorization token used to clone the repository. Required for private repositories; optional for public ones. */
@@ -1048,9 +1213,10 @@ export interface BetaManagedAgentsGitHubRepositoryResourceParams {
   /** Branch or commit to check out. Defaults to the repository's default branch. */
   checkout?: BetaManagedAgentsRepositoryCheckout | null | undefined;
 }
+export type BetaManagedAgentsMemoryStoreResourceParamType = "memory_store";
 /** Parameters for attaching a memory store to an agent session. */
 export interface BetaManagedAgentsMemoryStoreResourceParam {
-  type: string;
+  type: BetaManagedAgentsMemoryStoreResourceParamType;
   /** The memory store ID (memstore_...). Must belong to the caller's organization and workspace. */
   memory_store_id: string;
   /** Access mode for the mounted store. Defaults to read_write. read_only mounts the store as a read-only filesystem. */
@@ -1067,29 +1233,35 @@ export type BetaManagedAgentsSessionResourceParams =
 export type CreateSessionRequestResourcesList = Array<BetaManagedAgentsSessionResourceParams>;
 /** Vault IDs for stored credentials the agent can use during the session. */
 export type CreateSessionRequestVaultIdsList = Array<string>;
+export type BetaManagedAgentsUserMessageEventParamsType = "user.message";
+export type BetaManagedAgentsTextBlockType = "text";
 /** Regular text content. */
 export interface BetaManagedAgentsTextBlock {
-  type: string;
+  type: BetaManagedAgentsTextBlockType;
   /** The text content. */
   text: string;
 }
+export type BetaManagedAgentsImageBlockType = "image";
+export type BetaManagedAgentsBase64ImageSourceType = "base64";
 /** Base64-encoded image data. */
 export interface BetaManagedAgentsBase64ImageSource {
-  type: string;
+  type: BetaManagedAgentsBase64ImageSourceType;
   /** MIME type of the image (e.g., "image/png", "image/jpeg", "image/gif", "image/webp"). */
   media_type: string;
   /** Base64-encoded image data. */
   data: string;
 }
+export type BetaManagedAgentsURLImageSourceType = "url";
 /** Image referenced by URL. */
 export interface BetaManagedAgentsURLImageSource {
-  type: string;
+  type: BetaManagedAgentsURLImageSourceType;
   /** URL of the image to fetch. */
   url: string;
 }
+export type BetaManagedAgentsFileImageSourceType = "file";
 /** Image referenced by file ID. */
 export interface BetaManagedAgentsFileImageSource {
-  type: string;
+  type: BetaManagedAgentsFileImageSourceType;
   /** ID of a previously uploaded file. */
   file_id: string;
 }
@@ -1100,43 +1272,54 @@ export type BetaManagedAgentsImageSource =
   | BetaManagedAgentsFileImageSource;
 /** Image content specified directly as base64 data or as a reference via a URL. */
 export interface BetaManagedAgentsImageBlock {
-  type: string;
+  type: BetaManagedAgentsImageBlockType;
   /** The source of the image data. */
   source: BetaManagedAgentsImageSource;
 }
+export type BetaManagedAgentsDocumentBlockType = "document";
+export type BetaManagedAgentsBase64DocumentSourceType = "base64";
 /** Base64-encoded document data. */
 export interface BetaManagedAgentsBase64DocumentSource {
-  type: string;
+  type: BetaManagedAgentsBase64DocumentSourceType;
   /** MIME type of the document (e.g., "application/pdf"). */
   media_type: string;
   /** Base64-encoded document data. */
   data: string;
 }
+export type BetaManagedAgentsPlainTextDocumentSourceType = "text";
+/** MIME type of the text content. Must be "text/plain". */
+export type BetaManagedAgentsPlainTextDocumentSourceMediaType = "text/plain";
 /** Plain text document content. */
 export interface BetaManagedAgentsPlainTextDocumentSource {
-  type: string;
+  type: BetaManagedAgentsPlainTextDocumentSourceType;
   /** MIME type of the text content. Must be "text/plain". */
-  media_type: string;
+  media_type: BetaManagedAgentsPlainTextDocumentSourceMediaType;
   /** The plain text content. */
   data: string;
 }
+export type BetaManagedAgentsURLDocumentSourceType = "url";
 /** Document referenced by URL. */
 export interface BetaManagedAgentsURLDocumentSource {
-  type: string;
+  type: BetaManagedAgentsURLDocumentSourceType;
   /** URL of the document to fetch. */
   url: string;
 }
+export type BetaManagedAgentsFileDocumentSourceType = "file";
 /** Document referenced by file ID. */
-export type BetaManagedAgentsFileDocumentSource = BetaManagedAgentsFileImageSource;
+export interface BetaManagedAgentsFileDocumentSource {
+  type: BetaManagedAgentsFileDocumentSourceType;
+  /** ID of a previously uploaded file. */
+  file_id: string;
+}
 /** Union type for document source variants. */
 export type BetaManagedAgentsDocumentSource =
   | BetaManagedAgentsBase64DocumentSource
   | BetaManagedAgentsPlainTextDocumentSource
   | BetaManagedAgentsURLDocumentSource
-  | BetaManagedAgentsFileImageSource;
+  | BetaManagedAgentsFileDocumentSource;
 /** Document content, either specified directly as base64 data, as text, or as a reference via a URL. */
 export interface BetaManagedAgentsDocumentBlock {
-  type: string;
+  type: BetaManagedAgentsDocumentBlockType;
   /** The source of the document data. */
   source: BetaManagedAgentsDocumentSource;
   /** The title of the document. */
@@ -1144,32 +1327,38 @@ export interface BetaManagedAgentsDocumentBlock {
   /** Additional context about the document for the model. */
   context?: string | null | undefined;
 }
+export type BetaManagedAgentsRedactedBlockType = "redacted";
 /** Placeholder for content withheld by Anthropic model policy. */
-export type BetaManagedAgentsRedactedBlock = BetaManagedAgentsEffortLow;
+export interface BetaManagedAgentsRedactedBlock {
+  type: BetaManagedAgentsRedactedBlockType;
+}
 /** Content block in a user message. Can be `text`, `image`, or `document`. */
 export type BetaManagedAgentsUserContentBlock =
   | BetaManagedAgentsTextBlock
   | BetaManagedAgentsImageBlock
   | BetaManagedAgentsDocumentBlock
-  | BetaManagedAgentsEffortLow;
+  | BetaManagedAgentsRedactedBlock;
 /** Array of content blocks for the user message. */
 export type BetaManagedAgentsUserMessageEventParamsContentList =
   Array<BetaManagedAgentsUserContentBlock>;
 /** Parameters for sending a user message to the session. */
 export interface BetaManagedAgentsUserMessageEventParams {
-  type: string;
+  type: BetaManagedAgentsUserMessageEventParamsType;
   /** Array of content blocks for the user message. */
   content: BetaManagedAgentsUserMessageEventParamsContentList;
 }
+export type BetaManagedAgentsUserDefineOutcomeEventParamsType = "user.define_outcome";
+export type BetaManagedAgentsFileRubricParamsType = "file";
 /** Rubric referenced by a file uploaded via the Files API. */
 export interface BetaManagedAgentsFileRubricParams {
-  type: string;
+  type: BetaManagedAgentsFileRubricParamsType;
   /** ID of the rubric file. */
   file_id: string;
 }
+export type BetaManagedAgentsTextRubricParamsType = "text";
 /** Rubric content provided inline as text. */
 export interface BetaManagedAgentsTextRubricParams {
-  type: string;
+  type: BetaManagedAgentsTextRubricParamsType;
   /** Rubric content. Plain text or markdown -- the grader treats it as freeform text. Maximum 262144 characters. */
   content: string;
 }
@@ -1179,7 +1368,7 @@ export type BetaManagedAgentsRubricParams =
   | BetaManagedAgentsTextRubricParams;
 /** Parameters for defining an outcome the agent should work toward. The agent begins work on receipt. */
 export interface BetaManagedAgentsUserDefineOutcomeEventParams {
-  type: string;
+  type: BetaManagedAgentsUserDefineOutcomeEventParamsType;
   /** What the agent should produce. This is the task specification. */
   description: string;
   /** How to grade the outcome. Text or file reference. */
@@ -1194,14 +1383,20 @@ export type BetaManagedAgentsSessionInitialEventParams =
 /** Initial events to send to the `session` at creation, processed in order. Supports `user.message` and `user.define_outcome` events. Maximum 50 events. */
 export type CreateSessionRequestInitialEventsList =
   Array<BetaManagedAgentsSessionInitialEventParams>;
+export type BetaManagedAgentsSessionAsyncToolsEnabledParamsType = "enabled";
 /** The agent can keep working while its tool calls run. */
-export type BetaManagedAgentsSessionAsyncToolsEnabledParams = BetaManagedAgentsEffortLow;
+export interface BetaManagedAgentsSessionAsyncToolsEnabledParams {
+  type: BetaManagedAgentsSessionAsyncToolsEnabledParamsType;
+}
+export type BetaManagedAgentsSessionAsyncToolsDisabledParamsType = "disabled";
 /** The agent waits for the results of its tool calls before resuming work. */
-export type BetaManagedAgentsSessionAsyncToolsDisabledParams = BetaManagedAgentsEffortLow;
+export interface BetaManagedAgentsSessionAsyncToolsDisabledParams {
+  type: BetaManagedAgentsSessionAsyncToolsDisabledParamsType;
+}
 /** Whether the agent can keep working and respond to messages while its tool calls run. */
 export type BetaManagedAgentsSessionAsyncToolsParams =
-  | BetaManagedAgentsEffortLow
-  | BetaManagedAgentsEffortLow;
+  | BetaManagedAgentsSessionAsyncToolsEnabledParams
+  | BetaManagedAgentsSessionAsyncToolsDisabledParams;
 export interface CreateSessionRequest {
   /** The version of the Claude API you want to use. Read more about versioning and our version history [here](https://platform.claude.com/docs/en/api/versioning). */
   anthropicVersion?: string | undefined;
@@ -1238,9 +1433,10 @@ export interface DeleteSessionRequest {
   /** Optional header to select the Workspace for this request. The value is a Workspace ID (for example, `wrkspc_011CZkZaBF1tNoB5wlCeusgy`). Only needed for credentials that can act on more than one Workspace. A credential that belongs to a specific Workspace may omit it; if sent, it must match that Workspace. */
   anthropicWorkspaceId?: string | undefined;
 }
+export type BetaManagedAgentsDeletedSessionType = "session_deleted";
 /** Confirmation that a `session` has been permanently deleted. */
 export interface BetaManagedAgentsDeletedSession {
-  type: string;
+  type: BetaManagedAgentsDeletedSessionType;
   id: string;
 }
 export type DeleteSessionResourceRequestAnthropicBetaList = Array<AnthropicBeta>;
@@ -1254,9 +1450,10 @@ export interface DeleteSessionResourceRequest {
   /** Optional header to select the Workspace for this request. The value is a Workspace ID (for example, `wrkspc_011CZkZaBF1tNoB5wlCeusgy`). Only needed for credentials that can act on more than one Workspace. A credential that belongs to a specific Workspace may omit it; if sent, it must match that Workspace. */
   anthropicWorkspaceId?: string | undefined;
 }
+export type BetaManagedAgentsDeleteSessionResourceType = "session_resource_deleted";
 /** Confirmation of resource deletion. */
 export interface BetaManagedAgentsDeleteSessionResource {
-  type: string;
+  type: BetaManagedAgentsDeleteSessionResourceType;
   /** ID of the deleted session resource. */
   session_resource_id: string;
   id: string;
@@ -1371,11 +1568,12 @@ export interface ListSessionEventsRequest {
   /** Optional header to select the Workspace for this request. The value is a Workspace ID (for example, `wrkspc_011CZkZaBF1tNoB5wlCeusgy`). Only needed for credentials that can act on more than one Workspace. A credential that belongs to a specific Workspace may omit it; if sent, it must match that Workspace. */
   anthropicWorkspaceId?: string | undefined;
 }
+export type BetaManagedAgentsUserMessageEventType = "user.message";
 /** Array of content blocks comprising the user message. */
 export type BetaManagedAgentsUserMessageEventContentList = Array<BetaManagedAgentsUserContentBlock>;
 /** A user message event in the session conversation. */
 export interface BetaManagedAgentsUserMessageEvent {
-  type: string;
+  type: BetaManagedAgentsUserMessageEventType;
   /** Unique identifier for this event. */
   id: string;
   /** Array of content blocks comprising the user message. */
@@ -1383,9 +1581,10 @@ export interface BetaManagedAgentsUserMessageEvent {
   /** Timestamp when the agent finished processing this message. */
   processed_at?: string | null | undefined;
 }
+export type BetaManagedAgentsUserInterruptEventType = "user.interrupt";
 /** An interrupt event that pauses agent execution and returns control to the user. */
 export interface BetaManagedAgentsUserInterruptEvent {
-  type: string;
+  type: BetaManagedAgentsUserInterruptEventType;
   /** Unique identifier for this event. */
   id: string;
   /** Timestamp when the interrupt was processed. */
@@ -1393,10 +1592,11 @@ export interface BetaManagedAgentsUserInterruptEvent {
   /** If absent, interrupts every non-archived thread in a multiagent session (or the primary alone in a single-agent session). If present, interrupts only the named thread. */
   session_thread_id?: string | null | undefined;
 }
+export type BetaManagedAgentsUserToolConfirmationEventType = "user.tool_confirmation";
 export type BetaManagedAgentsUserToolConfirmationResult = "allow" | "deny";
 /** A tool confirmation event that approves or denies a pending tool execution. */
 export interface BetaManagedAgentsUserToolConfirmationEvent {
-  type: string;
+  type: BetaManagedAgentsUserToolConfirmationEventType;
   /** Unique identifier for this event. */
   id: string;
   /** The id of the `agent.tool_use`, `agent.mcp_tool_use` or `agent.custom_tool_use` event this confirmation answers. That event has `evaluated_permission` `ask`. A `session.status_idle` [event's](https://platform.claude.com/docs/en/api/beta/sessions/events/list#beta_managed_agents_session_requires_action.event_ids) `stop_reason.event_ids` field can also list the id, but that event can come much later, or never. */
@@ -1410,10 +1610,18 @@ export interface BetaManagedAgentsUserToolConfirmationEvent {
   /** Set by the server to the subagent thread this confirmation was routed to. Omitted when it was routed to the primary thread. */
   session_thread_id?: string | null | undefined;
 }
+export type BetaManagedAgentsUserCustomToolResultEventType = "user.custom_tool_result";
+export type BetaManagedAgentsSearchResultBlockType = "search_result";
+export type BetaManagedAgentsSearchResultContentType = "text";
 /** Text content within a search result. */
-export type BetaManagedAgentsSearchResultContent = BetaManagedAgentsTextBlock;
+export interface BetaManagedAgentsSearchResultContent {
+  type: BetaManagedAgentsSearchResultContentType | (string & {});
+  /** The text content. */
+  text: string;
+}
 /** Array of text content blocks from the search result. */
-export type BetaManagedAgentsSearchResultBlockContentList = Array<BetaManagedAgentsTextBlock>;
+export type BetaManagedAgentsSearchResultBlockContentList =
+  Array<BetaManagedAgentsSearchResultContent>;
 /** Citation settings for a search result. */
 export interface BetaManagedAgentsSearchResultCitations {
   /** Whether citations are enabled for this search result. */
@@ -1421,7 +1629,7 @@ export interface BetaManagedAgentsSearchResultCitations {
 }
 /** A block containing a web search result. */
 export interface BetaManagedAgentsSearchResultBlock {
-  type: string;
+  type: BetaManagedAgentsSearchResultBlockType;
   /** The URL source of the search result. */
   source: string;
   /** The title of the search result. */
@@ -1442,7 +1650,7 @@ export type BetaManagedAgentsUserCustomToolResultEventContentList =
   Array<BetaManagedAgentsToolResultContentBlock>;
 /** Event sent by the client providing the result of a custom tool execution. */
 export interface BetaManagedAgentsUserCustomToolResultEvent {
-  type: string;
+  type: BetaManagedAgentsUserCustomToolResultEventType;
   /** Unique identifier for this event. */
   id: string;
   /** The id of the `agent.custom_tool_use` event this result corresponds to. A `session.status_idle` [event's](https://platform.claude.com/docs/en/api/beta/sessions/events/list#beta_managed_agents_session_requires_action.event_ids) `stop_reason.event_ids` field can also list the id, but that event can come much later, or never. */
@@ -1456,45 +1664,58 @@ export interface BetaManagedAgentsUserCustomToolResultEvent {
   /** Set by the server to the subagent thread this result was routed to. Omitted when it was routed to the primary thread. */
   session_thread_id?: string | null | undefined;
 }
+export type BetaManagedAgentsAgentCustomToolUseEventType = "agent.custom_tool_use";
 export type BetaManagedAgentsStruct = { [key: string]: unknown | undefined };
 export type BetaManagedAgentsAgentEvaluatedPermission = "allow" | "ask" | "deny";
+export type BetaManagedAgentsAgentToolEvaluationAlwaysAllowType = "always_allow";
 /** The resolved permission_policy was always_allow; accompanies evaluated_permission "allow". */
-export type BetaManagedAgentsAgentToolEvaluationAlwaysAllow = BetaManagedAgentsEffortLow;
+export interface BetaManagedAgentsAgentToolEvaluationAlwaysAllow {
+  type: BetaManagedAgentsAgentToolEvaluationAlwaysAllowType;
+}
+export type BetaManagedAgentsAgentToolEvaluationAlwaysAskType = "always_ask";
 /** The resolved permission_policy was always_ask; accompanies evaluated_permission "ask". */
-export type BetaManagedAgentsAgentToolEvaluationAlwaysAsk = BetaManagedAgentsEffortLow;
+export interface BetaManagedAgentsAgentToolEvaluationAlwaysAsk {
+  type: BetaManagedAgentsAgentToolEvaluationAlwaysAskType;
+}
+export type BetaManagedAgentsAgentToolEvaluationAutoType = "auto";
+export type BetaManagedAgentsAgentAutoEvaluatedPermissionAllowType = "allow";
 /** The server judged the invocation safe to execute without client approval. */
-export type BetaManagedAgentsAgentAutoEvaluatedPermissionAllow = BetaManagedAgentsEffortLow;
+export interface BetaManagedAgentsAgentAutoEvaluatedPermissionAllow {
+  type: BetaManagedAgentsAgentAutoEvaluatedPermissionAllowType;
+}
+export type BetaManagedAgentsAgentAutoEvaluatedPermissionAskType = "ask";
 /** The server reached no judgement; the invocation is held for client approval. */
 export interface BetaManagedAgentsAgentAutoEvaluatedPermissionAsk {
-  type: string;
+  type: BetaManagedAgentsAgentAutoEvaluatedPermissionAskType;
   /** The judgement's grounds in registry-bound terms, for client branching and audit rather than end-user display. Open registry; currently "indeterminate" (no judgement was reached). Clients must tolerate values outside this set. */
   reason_code: string;
 }
+export type BetaManagedAgentsAgentAutoEvaluatedPermissionDenyType = "deny";
 /** The server judged the invocation high-risk, or reached no judgement and did not hold it for client approval (for example, because the organization is out of credits or has reached a spend limit): it is not executed, and an error tool result is appended in its place. */
 export interface BetaManagedAgentsAgentAutoEvaluatedPermissionDeny {
-  type: string;
+  type: BetaManagedAgentsAgentAutoEvaluatedPermissionDenyType;
   /** The judgement's grounds in registry-bound terms. Open registry; currently "high_risk" (judged high-risk; the call does not run) and "indeterminate" (no judgement was reached; the call does not run). Clients must tolerate values outside this set. */
   reason_code: string;
 }
 /** The server's per-invocation judgement under the auto permission policy. Its type always equals the event's top-level evaluated_permission. Open union: clients must tolerate unknown variants. */
 export type BetaManagedAgentsAgentAutoEvaluatedPermission =
-  | BetaManagedAgentsEffortLow
+  | BetaManagedAgentsAgentAutoEvaluatedPermissionAllow
   | BetaManagedAgentsAgentAutoEvaluatedPermissionAsk
   | BetaManagedAgentsAgentAutoEvaluatedPermissionDeny;
 /** The resolved permission_policy was auto: the server judged this invocation individually. */
 export interface BetaManagedAgentsAgentToolEvaluationAuto {
-  type: string;
+  type: BetaManagedAgentsAgentToolEvaluationAutoType;
   /** The server's judgement for this invocation. */
   evaluated_permission: BetaManagedAgentsAgentAutoEvaluatedPermission;
 }
 /** Names the resolved permission_policy that produced evaluated_permission, and under auto carries the judgement. Open union: clients must tolerate unknown variants. */
 export type BetaManagedAgentsAgentToolEvaluation =
-  | BetaManagedAgentsEffortLow
-  | BetaManagedAgentsEffortLow
+  | BetaManagedAgentsAgentToolEvaluationAlwaysAllow
+  | BetaManagedAgentsAgentToolEvaluationAlwaysAsk
   | BetaManagedAgentsAgentToolEvaluationAuto;
 /** Event emitted when the agent calls a custom tool. When `evaluated_permission` is present, act on it as soon as this event arrives, without waiting for `session.status_idle`: on `allow`, run the tool and send `user.custom_tool_result`; on `ask`, send `user.tool_confirmation`; on `deny`, do not run the tool. The session stays `running` while it has other work to do, so an idle event for this call can come much later, or never. When `evaluated_permission` is absent, no decision is shown and the server may have refused the call: run it only once a `session.status_idle` lists its id in `stop_reason.event_ids`, even if that takes a long time or never happens. In either case, the server can close a call before the client answers it, for example at an interrupt: a result for this event's id that the client did not send then appears on the thread that made the call. The call is then over: do not start the tool, stop it if it is running, and send nothing more for this id. */
 export interface BetaManagedAgentsAgentCustomToolUseEvent {
-  type: string;
+  type: BetaManagedAgentsAgentCustomToolUseEventType;
   /** Unique identifier for this event. */
   id: string;
   /** Name of the custom tool being called. */
@@ -1510,16 +1731,17 @@ export interface BetaManagedAgentsAgentCustomToolUseEvent {
   /** Which resolved permission_policy produced evaluated_permission: always_allow, always_ask, or auto (with the server's per-invocation judgement). Absent when evaluated_permission is absent, and when the server refused the call before any policy applied (for example, the tool was removed from the session); such a refusal has evaluated_permission deny. */
   evaluation?: BetaManagedAgentsAgentToolEvaluation | undefined;
 }
+export type BetaManagedAgentsAgentMessageEventType = "agent.message";
 /** Content block in an agent message. */
 export type BetaManagedAgentsAgentMessageContentBlock =
   | BetaManagedAgentsTextBlock
-  | BetaManagedAgentsEffortLow;
+  | BetaManagedAgentsRedactedBlock;
 /** Array of text blocks comprising the agent response. */
 export type BetaManagedAgentsAgentMessageEventContentList =
   Array<BetaManagedAgentsAgentMessageContentBlock>;
 /** An agent response event in the session conversation. */
 export interface BetaManagedAgentsAgentMessageEvent {
-  type: string;
+  type: BetaManagedAgentsAgentMessageEventType;
   /** Unique identifier for this event. */
   id: string;
   /** Array of text blocks comprising the agent response. */
@@ -1527,17 +1749,19 @@ export interface BetaManagedAgentsAgentMessageEvent {
   /** Timestamp when this response was generated. */
   processed_at: string;
 }
+export type BetaManagedAgentsAgentThinkingEventType = "agent.thinking";
 /** Indicates the agent is making forward progress via extended thinking. A progress signal, not a content carrier. */
 export interface BetaManagedAgentsAgentThinkingEvent {
-  type: string;
+  type: BetaManagedAgentsAgentThinkingEventType;
   /** Unique identifier for this event. */
   id: string;
   /** Timestamp when this thinking was produced. */
   processed_at: string;
 }
+export type BetaManagedAgentsAgentMcpToolUseEventType = "agent.mcp_tool_use";
 /** Event emitted when the agent invokes a tool provided by an MCP server. */
 export interface BetaManagedAgentsAgentMcpToolUseEvent {
-  type: string;
+  type: BetaManagedAgentsAgentMcpToolUseEventType;
   /** Unique identifier for this event. */
   id: string;
   /** Name of the MCP tool being used. */
@@ -1555,12 +1779,13 @@ export interface BetaManagedAgentsAgentMcpToolUseEvent {
   /** Which resolved permission_policy produced evaluated_permission: always_allow, always_ask, or auto (with the server's per-invocation judgement). Absent only when the server refused the call before any policy applied (for example, the named tool is not enabled in the session); such a refusal has evaluated_permission deny. An event recorded before this field existed reads as the arm its evaluated_permission implies (always_allow for allow, always_ask for ask). */
   evaluation?: BetaManagedAgentsAgentToolEvaluation | undefined;
 }
+export type BetaManagedAgentsAgentMcpToolResultEventType = "agent.mcp_tool_result";
 /** The result content returned by the tool. */
 export type BetaManagedAgentsAgentMcpToolResultEventContentList =
   Array<BetaManagedAgentsToolResultContentBlock>;
 /** Event representing the result of an MCP tool execution. */
 export interface BetaManagedAgentsAgentMcpToolResultEvent {
-  type: string;
+  type: BetaManagedAgentsAgentMcpToolResultEventType;
   /** Unique identifier for this event. */
   id: string;
   /** The id of the `agent.mcp_tool_use` event this result corresponds to. */
@@ -1572,9 +1797,10 @@ export interface BetaManagedAgentsAgentMcpToolResultEvent {
   /** Timestamp when this event was processed. */
   processed_at: string;
 }
+export type BetaManagedAgentsAgentToolUseEventType = "agent.tool_use";
 /** Event emitted when the agent invokes a built-in agent tool. */
 export interface BetaManagedAgentsAgentToolUseEvent {
-  type: string;
+  type: BetaManagedAgentsAgentToolUseEventType;
   /** Unique identifier for this event. */
   id: string;
   /** Name of the agent tool being used. */
@@ -1590,12 +1816,13 @@ export interface BetaManagedAgentsAgentToolUseEvent {
   /** Which resolved permission_policy produced evaluated_permission: always_allow, always_ask, or auto (with the server's per-invocation judgement). Absent only when the server refused the call before any policy applied (for example, the named tool is not enabled in the session); such a refusal has evaluated_permission deny. An event recorded before this field existed reads as the arm its evaluated_permission implies (always_allow for allow, always_ask for ask). */
   evaluation?: BetaManagedAgentsAgentToolEvaluation | undefined;
 }
+export type BetaManagedAgentsAgentToolResultEventType = "agent.tool_result";
 /** The result content returned by the tool. */
 export type BetaManagedAgentsAgentToolResultEventContentList =
   Array<BetaManagedAgentsToolResultContentBlock>;
 /** Event representing the result of an agent tool execution. */
 export interface BetaManagedAgentsAgentToolResultEvent {
-  type: string;
+  type: BetaManagedAgentsAgentToolResultEventType;
   /** Unique identifier for this event. */
   id: string;
   /** The id of the `agent.tool_use` event this result corresponds to. */
@@ -1607,12 +1834,13 @@ export interface BetaManagedAgentsAgentToolResultEvent {
   /** Timestamp when this event was processed. */
   processed_at: string;
 }
+export type BetaManagedAgentsAgentThreadMessageReceivedEventType = "agent.thread_message_received";
 /** Message content blocks. */
 export type BetaManagedAgentsAgentThreadMessageReceivedEventContentList =
   Array<BetaManagedAgentsUserContentBlock>;
 /** Delivery event written to the target thread's input stream when an agent-to-agent message arrives. */
 export interface BetaManagedAgentsAgentThreadMessageReceivedEvent {
-  type: string;
+  type: BetaManagedAgentsAgentThreadMessageReceivedEventType;
   /** Unique identifier for this event. */
   id: string;
   /** Timestamp when the message was received. */
@@ -1624,12 +1852,13 @@ export interface BetaManagedAgentsAgentThreadMessageReceivedEvent {
   /** Public `sthr_` ID of the thread that sent the message. */
   from_session_thread_id: string;
 }
+export type BetaManagedAgentsAgentThreadMessageSentEventType = "agent.thread_message_sent";
 /** Message content blocks. */
 export type BetaManagedAgentsAgentThreadMessageSentEventContentList =
   Array<BetaManagedAgentsUserContentBlock>;
 /** Observability event emitted to the sender's output stream when an agent-to-agent message is sent. */
 export interface BetaManagedAgentsAgentThreadMessageSentEvent {
-  type: string;
+  type: BetaManagedAgentsAgentThreadMessageSentEventType;
   /** Unique identifier for this event. */
   id: string;
   /** Timestamp when the message was sent. */
@@ -1641,42 +1870,77 @@ export interface BetaManagedAgentsAgentThreadMessageSentEvent {
   /** Public `sthr_` ID of the thread the message was sent to. */
   to_session_thread_id: string;
 }
+export type BetaManagedAgentsAgentThreadContextCompactedEventType =
+  "agent.thread_context_compacted";
 /** Indicates that context compaction (summarization) occurred during the session. */
 export interface BetaManagedAgentsAgentThreadContextCompactedEvent {
-  type: string;
+  type: BetaManagedAgentsAgentThreadContextCompactedEventType;
   /** Unique identifier for this event. */
   id: string;
   /** Timestamp when compaction was processed. */
   processed_at: string;
 }
+export type BetaManagedAgentsSessionErrorEventType = "session.error";
+export type BetaManagedAgentsUnknownErrorType = "unknown_error";
+export type BetaManagedAgentsRetryStatusRetryingType = "retrying";
 /** The server is retrying automatically. Client should wait; the same error type may fire again as retrying, then once as exhausted when the retry budget runs out. */
-export type BetaManagedAgentsRetryStatusRetrying = BetaManagedAgentsEffortLow;
+export interface BetaManagedAgentsRetryStatusRetrying {
+  type: BetaManagedAgentsRetryStatusRetryingType;
+}
+export type BetaManagedAgentsRetryStatusExhaustedType = "exhausted";
 /** This turn is dead and the session returns to idle. Client may send a new prompt. User messages that the agent has not yet read stay queued for a later turn. If the session has `async_tools` enabled, it can stay `running` with no time limit. The client can send a new prompt before it goes idle, which can end open tool calls. It can also go idle with `requires_action` if a tool call still waits on the client. */
-export type BetaManagedAgentsRetryStatusExhausted = BetaManagedAgentsEffortLow;
+export interface BetaManagedAgentsRetryStatusExhausted {
+  type: BetaManagedAgentsRetryStatusExhaustedType;
+}
+export type BetaManagedAgentsRetryStatusTerminalType = "terminal";
 /** The session encountered a terminal error and will transition to `terminated` state. */
-export type BetaManagedAgentsRetryStatusTerminal = BetaManagedAgentsEffortLow;
+export interface BetaManagedAgentsRetryStatusTerminal {
+  type: BetaManagedAgentsRetryStatusTerminalType;
+}
 /** What the client should do next in response to this error. */
 export type BetaManagedAgentsRetryStatus =
-  | BetaManagedAgentsEffortLow
-  | BetaManagedAgentsEffortLow
-  | BetaManagedAgentsEffortLow;
+  | BetaManagedAgentsRetryStatusRetrying
+  | BetaManagedAgentsRetryStatusExhausted
+  | BetaManagedAgentsRetryStatusTerminal;
 /** An unknown or unexpected error occurred during session execution. A fallback variant; clients that don't recognize a new error code can match on `retry_status` and `message` alone. */
 export interface BetaManagedAgentsUnknownError {
-  type: string;
+  type: BetaManagedAgentsUnknownErrorType;
   /** Human-readable error description. */
   message: string;
   /** What the client should do next. */
   retry_status: BetaManagedAgentsRetryStatus;
 }
+export type BetaManagedAgentsModelOverloadedErrorType = "model_overloaded_error";
 /** The model is currently overloaded. Emitted after automatic retries are exhausted. */
-export type BetaManagedAgentsModelOverloadedError = BetaManagedAgentsUnknownError;
+export interface BetaManagedAgentsModelOverloadedError {
+  type: BetaManagedAgentsModelOverloadedErrorType;
+  /** Human-readable error description. */
+  message: string;
+  /** What the client should do next. */
+  retry_status: BetaManagedAgentsRetryStatus;
+}
+export type BetaManagedAgentsModelRateLimitedErrorType = "model_rate_limited_error";
 /** The model request was rate-limited. */
-export type BetaManagedAgentsModelRateLimitedError = BetaManagedAgentsUnknownError;
+export interface BetaManagedAgentsModelRateLimitedError {
+  type: BetaManagedAgentsModelRateLimitedErrorType;
+  /** Human-readable error description. */
+  message: string;
+  /** What the client should do next. */
+  retry_status: BetaManagedAgentsRetryStatus;
+}
+export type BetaManagedAgentsModelRequestFailedErrorType = "model_request_failed_error";
 /** A model request failed for a reason other than overload or rate-limiting. */
-export type BetaManagedAgentsModelRequestFailedError = BetaManagedAgentsUnknownError;
+export interface BetaManagedAgentsModelRequestFailedError {
+  type: BetaManagedAgentsModelRequestFailedErrorType;
+  /** Human-readable error description. */
+  message: string;
+  /** What the client should do next. */
+  retry_status: BetaManagedAgentsRetryStatus;
+}
+export type BetaManagedAgentsMcpConnectionFailedErrorType = "mcp_connection_failed_error";
 /** Failed to connect to an MCP server. */
 export interface BetaManagedAgentsMcpConnectionFailedError {
-  type: string;
+  type: BetaManagedAgentsMcpConnectionFailedErrorType;
   /** Human-readable error description. */
   message: string;
   /** What the client should do next. */
@@ -1684,9 +1948,10 @@ export interface BetaManagedAgentsMcpConnectionFailedError {
   /** Name of the MCP server that failed to connect. */
   mcp_server_name: string;
 }
+export type BetaManagedAgentsMcpAuthenticationFailedErrorType = "mcp_authentication_failed_error";
 /** Authentication to an MCP server failed. */
 export interface BetaManagedAgentsMcpAuthenticationFailedError {
-  type: string;
+  type: BetaManagedAgentsMcpAuthenticationFailedErrorType;
   /** Human-readable error description. */
   message: string;
   /** What the client should do next. */
@@ -1694,11 +1959,20 @@ export interface BetaManagedAgentsMcpAuthenticationFailedError {
   /** Name of the MCP server that failed authentication. */
   mcp_server_name: string;
 }
+export type BetaManagedAgentsBillingErrorType = "billing_error";
 /** The caller's organization or workspace cannot make model requests -- out of credits or spend limit reached. Retrying with the same credentials will not succeed; the caller must resolve the billing state. */
-export type BetaManagedAgentsBillingError = BetaManagedAgentsUnknownError;
+export interface BetaManagedAgentsBillingError {
+  type: BetaManagedAgentsBillingErrorType;
+  /** Human-readable error description. */
+  message: string;
+  /** What the client should do next. */
+  retry_status: BetaManagedAgentsRetryStatus;
+}
+export type BetaManagedAgentsCredentialHostUnreachableErrorType =
+  "credential_host_unreachable_error";
 /** An `environment_variable` credential's `auth.networking.allowed_hosts` includes a host the environment's network policy does not permit. */
 export interface BetaManagedAgentsCredentialHostUnreachableError {
-  type: string;
+  type: BetaManagedAgentsCredentialHostUnreachableErrorType;
   /** Human-readable error description. */
   message: string;
   /** What the client should do next. */
@@ -1708,13 +1982,28 @@ export interface BetaManagedAgentsCredentialHostUnreachableError {
   /** ID of the affected credential. */
   credential_id: string;
 }
+export type BetaManagedAgentsToolUseLimitReachedErrorType = "tool_use_limit_reached_error";
 /** The turn stopped at one of two limits on tool use, not because a request failed. One limit is on tool-use rounds (one model response that calls tools, plus running those tools, is one round). The other is on model responses in a row that each request a single tool call and are cut off by the model's output or context limit before the call is complete. None of those calls runs. `message` states the limit that applied. The thread goes idle with `stop_reason: retries_exhausted` (a child thread then terminates); the next `user.message` starts a new turn. If the session has `async_tools` enabled, the thread can stay `running` first. It can also go idle with `requires_action`, without terminating, if a tool call still waits on the client. */
-export type BetaManagedAgentsToolUseLimitReachedError = BetaManagedAgentsUnknownError;
+export interface BetaManagedAgentsToolUseLimitReachedError {
+  type: BetaManagedAgentsToolUseLimitReachedErrorType;
+  /** Human-readable error description. */
+  message: string;
+  /** What the client should do next. */
+  retry_status: BetaManagedAgentsRetryStatus;
+}
+export type BetaManagedAgentsCompactionLimitReachedErrorType = "compaction_limit_reached_error";
 /** The turn stopped because the context was compacted the maximum number of times in a row without the model producing a message or a tool call, not because a request failed. The thread goes idle with `stop_reason: retries_exhausted` (a child thread then terminates); the next `user.message` starts a new turn. If the session has `async_tools` enabled, the thread can stay `running` first. It can also go idle with `requires_action`, without terminating, if a tool call still waits on the client. */
-export type BetaManagedAgentsCompactionLimitReachedError = BetaManagedAgentsUnknownError;
+export interface BetaManagedAgentsCompactionLimitReachedError {
+  type: BetaManagedAgentsCompactionLimitReachedErrorType;
+  /** Human-readable error description. */
+  message: string;
+  /** What the client should do next. */
+  retry_status: BetaManagedAgentsRetryStatus;
+}
+export type BetaManagedAgentsRepositoryAuthenticationErrorType = "repository_authentication_error";
 /** The repository host rejected the credentials, or required credentials and received none. */
 export interface BetaManagedAgentsRepositoryAuthenticationError {
-  type: string;
+  type: BetaManagedAgentsRepositoryAuthenticationErrorType;
   /** Human-readable error description. */
   message: string;
   /** What the client should do next. Always `retrying`: the session keeps running without the repository. */
@@ -1722,20 +2011,54 @@ export interface BetaManagedAgentsRepositoryAuthenticationError {
   /** URL of the repository that could not be cloned. Null when it could not be identified. */
   repository_url: string | null;
 }
+export type BetaManagedAgentsRepositoryForbiddenErrorType = "repository_forbidden_error";
 /** The repository host refused access to the repository. */
-export type BetaManagedAgentsRepositoryForbiddenError =
-  BetaManagedAgentsRepositoryAuthenticationError;
+export interface BetaManagedAgentsRepositoryForbiddenError {
+  type: BetaManagedAgentsRepositoryForbiddenErrorType;
+  /** Human-readable error description. */
+  message: string;
+  /** What the client should do next. Always `retrying`: the session keeps running without the repository. */
+  retry_status: BetaManagedAgentsRetryStatus;
+  /** URL of the repository that could not be cloned. Null when it could not be identified. */
+  repository_url: string | null;
+}
+export type BetaManagedAgentsRepositoryNotFoundErrorType = "repository_not_found_error";
 /** The repository host reported the repository as not found. */
-export type BetaManagedAgentsRepositoryNotFoundError =
-  BetaManagedAgentsRepositoryAuthenticationError;
+export interface BetaManagedAgentsRepositoryNotFoundError {
+  type: BetaManagedAgentsRepositoryNotFoundErrorType;
+  /** Human-readable error description. */
+  message: string;
+  /** What the client should do next. Always `retrying`: the session keeps running without the repository. */
+  retry_status: BetaManagedAgentsRetryStatus;
+  /** URL of the repository that could not be cloned. Null when it could not be identified. */
+  repository_url: string | null;
+}
+export type BetaManagedAgentsRepositoryCheckoutErrorType = "repository_checkout_error";
 /** The requested branch or commit does not exist in the repository. */
-export type BetaManagedAgentsRepositoryCheckoutError =
-  BetaManagedAgentsRepositoryAuthenticationError;
+export interface BetaManagedAgentsRepositoryCheckoutError {
+  type: BetaManagedAgentsRepositoryCheckoutErrorType;
+  /** Human-readable error description. */
+  message: string;
+  /** What the client should do next. Always `retrying`: the session keeps running without the repository. */
+  retry_status: BetaManagedAgentsRetryStatus;
+  /** URL of the repository that could not be cloned. Null when it could not be identified. */
+  repository_url: string | null;
+}
+export type BetaManagedAgentsRepositoryCloneErrorType = "repository_clone_error";
 /** The repository could not be cloned. */
-export type BetaManagedAgentsRepositoryCloneError = BetaManagedAgentsRepositoryAuthenticationError;
+export interface BetaManagedAgentsRepositoryCloneError {
+  type: BetaManagedAgentsRepositoryCloneErrorType;
+  /** Human-readable error description. */
+  message: string;
+  /** What the client should do next. Always `retrying`: the session keeps running without the repository. */
+  retry_status: BetaManagedAgentsRetryStatus;
+  /** URL of the repository that could not be cloned. Null when it could not be identified. */
+  repository_url: string | null;
+}
+export type BetaManagedAgentsMediaDownloadFailedErrorType = "media_download_failed_error";
 /** The agent went on without an image or document, because its URL could not be downloaded. */
 export interface BetaManagedAgentsMediaDownloadFailedError {
-  type: string;
+  type: BetaManagedAgentsMediaDownloadFailedErrorType;
   /** Human-readable error description. */
   message: string;
   /** What the client should do next. Always `retrying`: the session keeps running without the content block. */
@@ -1745,56 +2068,108 @@ export interface BetaManagedAgentsMediaDownloadFailedError {
   /** The block's zero-based position in that event's `content`. Null when the position is not known. */
   content_index: number | null;
 }
+export type BetaManagedAgentsMediaProcessingFailedErrorType = "media_processing_failed_error";
 /** The agent went on without an image or document, because its content could not be read. */
-export type BetaManagedAgentsMediaProcessingFailedError = BetaManagedAgentsMediaDownloadFailedError;
+export interface BetaManagedAgentsMediaProcessingFailedError {
+  type: BetaManagedAgentsMediaProcessingFailedErrorType;
+  /** Human-readable error description. */
+  message: string;
+  /** What the client should do next. Always `retrying`: the session keeps running without the content block. */
+  retry_status: BetaManagedAgentsRetryStatus;
+  /** The `id` of the event whose `content` holds the block. Null when the event is not known. */
+  event_id: string | null;
+  /** The block's zero-based position in that event's `content`. Null when the position is not known. */
+  content_index: number | null;
+}
+export type BetaManagedAgentsImageDimensionsTooLargeErrorType = "image_dimensions_too_large_error";
 /** The agent went on without an image, because its width or height is over the limit. The limit is lower on a model request with many images. */
-export type BetaManagedAgentsImageDimensionsTooLargeError =
-  BetaManagedAgentsMediaDownloadFailedError;
+export interface BetaManagedAgentsImageDimensionsTooLargeError {
+  type: BetaManagedAgentsImageDimensionsTooLargeErrorType;
+  /** Human-readable error description. */
+  message: string;
+  /** What the client should do next. Always `retrying`: the session keeps running without the content block. */
+  retry_status: BetaManagedAgentsRetryStatus;
+  /** The `id` of the event whose `content` holds the block. Null when the event is not known. */
+  event_id: string | null;
+  /** The block's zero-based position in that event's `content`. Null when the position is not known. */
+  content_index: number | null;
+}
+export type BetaManagedAgentsFileNotFoundErrorType = "file_not_found_error";
 /** The agent went on without an image or document, because its File no longer exists or the session cannot access it. */
-export type BetaManagedAgentsFileNotFoundError = BetaManagedAgentsMediaDownloadFailedError;
+export interface BetaManagedAgentsFileNotFoundError {
+  type: BetaManagedAgentsFileNotFoundErrorType;
+  /** Human-readable error description. */
+  message: string;
+  /** What the client should do next. Always `retrying`: the session keeps running without the content block. */
+  retry_status: BetaManagedAgentsRetryStatus;
+  /** The `id` of the event whose `content` holds the block. Null when the event is not known. */
+  event_id: string | null;
+  /** The block's zero-based position in that event's `content`. Null when the position is not known. */
+  content_index: number | null;
+}
+export type BetaManagedAgentsMediaRejectedErrorType = "media_rejected_error";
 /** The agent went on without an image or document, because a model request was rejected for a cause that has no type of its own. The image or document may be fine. */
-export type BetaManagedAgentsMediaRejectedError = BetaManagedAgentsMediaDownloadFailedError;
+export interface BetaManagedAgentsMediaRejectedError {
+  type: BetaManagedAgentsMediaRejectedErrorType;
+  /** Human-readable error description. */
+  message: string;
+  /** What the client should do next. Always `retrying`: the session keeps running without the content block. */
+  retry_status: BetaManagedAgentsRetryStatus;
+  /** The `id` of the event whose `content` holds the block. Null when the event is not known. */
+  event_id: string | null;
+  /** The block's zero-based position in that event's `content`. Null when the position is not known. */
+  content_index: number | null;
+}
 export type BetaManagedAgentsSessionErrorEventError =
   | BetaManagedAgentsUnknownError
-  | BetaManagedAgentsUnknownError
-  | BetaManagedAgentsUnknownError
-  | BetaManagedAgentsUnknownError
+  | BetaManagedAgentsModelOverloadedError
+  | BetaManagedAgentsModelRateLimitedError
+  | BetaManagedAgentsModelRequestFailedError
   | BetaManagedAgentsMcpConnectionFailedError
   | BetaManagedAgentsMcpAuthenticationFailedError
-  | BetaManagedAgentsUnknownError
+  | BetaManagedAgentsBillingError
   | BetaManagedAgentsCredentialHostUnreachableError
-  | BetaManagedAgentsUnknownError
-  | BetaManagedAgentsUnknownError
+  | BetaManagedAgentsToolUseLimitReachedError
+  | BetaManagedAgentsCompactionLimitReachedError
   | BetaManagedAgentsRepositoryAuthenticationError
-  | BetaManagedAgentsRepositoryAuthenticationError
-  | BetaManagedAgentsRepositoryAuthenticationError
-  | BetaManagedAgentsRepositoryAuthenticationError
-  | BetaManagedAgentsRepositoryAuthenticationError
+  | BetaManagedAgentsRepositoryForbiddenError
+  | BetaManagedAgentsRepositoryNotFoundError
+  | BetaManagedAgentsRepositoryCheckoutError
+  | BetaManagedAgentsRepositoryCloneError
   | BetaManagedAgentsMediaDownloadFailedError
-  | BetaManagedAgentsMediaDownloadFailedError
-  | BetaManagedAgentsMediaDownloadFailedError
-  | BetaManagedAgentsMediaDownloadFailedError
-  | BetaManagedAgentsMediaDownloadFailedError;
+  | BetaManagedAgentsMediaProcessingFailedError
+  | BetaManagedAgentsImageDimensionsTooLargeError
+  | BetaManagedAgentsFileNotFoundError
+  | BetaManagedAgentsMediaRejectedError;
 /** An error event indicating a problem occurred during session execution. */
 export interface BetaManagedAgentsSessionErrorEvent {
-  type: string;
+  type: BetaManagedAgentsSessionErrorEventType;
   /** Unique identifier for this event. */
   id: string;
   /** Timestamp when the error occurred. */
   processed_at: string;
   error: BetaManagedAgentsSessionErrorEventError;
 }
+export type BetaManagedAgentsSessionStatusRescheduledEventType = "session.status_rescheduled";
 /** Indicates the session is recovering from an error state and is rescheduled for execution. */
 export interface BetaManagedAgentsSessionStatusRescheduledEvent {
-  type: string;
+  type: BetaManagedAgentsSessionStatusRescheduledEventType;
   /** Unique identifier for this event. */
   id: string;
   /** Timestamp of status change. */
   processed_at: string;
 }
+export type BetaManagedAgentsSessionStatusRunningEventType = "session.status_running";
 /** Indicates the session is actively running and the agent is working. */
-export type BetaManagedAgentsSessionStatusRunningEvent =
-  BetaManagedAgentsSessionStatusRescheduledEvent;
+export interface BetaManagedAgentsSessionStatusRunningEvent {
+  type: BetaManagedAgentsSessionStatusRunningEventType;
+  /** Unique identifier for this event. */
+  id: string;
+  /** Timestamp of status change. */
+  processed_at: string;
+}
+export type BetaManagedAgentsSessionStatusIdleEventType = "session.status_idle";
+export type BetaManagedAgentsSessionRefusalStopDetailsType = "refusal";
 export type BetaManagedAgentsSessionRefusalStopDetailsCategory =
   | "cyber"
   | "bio"
@@ -1804,37 +2179,50 @@ export type BetaManagedAgentsSessionRefusalStopDetailsCategory =
   | "cryptanalysis";
 /** Structured information about a refusal. */
 export interface BetaManagedAgentsSessionRefusalStopDetails {
-  type: string;
+  type: BetaManagedAgentsSessionRefusalStopDetailsType;
   /** The policy category that triggered the refusal, or `null` when there is no named category. New values can be added over time. */
   category: BetaManagedAgentsSessionRefusalStopDetailsCategory | null;
   /** Human-readable explanation of the refusal, or `null` when none is available. The wording can change, so do not parse it. */
   explanation: string | null;
 }
+export type BetaManagedAgentsSessionEndTurnType = "end_turn";
 /** The agent completed its turn naturally and is ready for the next user message. */
-export type BetaManagedAgentsSessionEndTurn = BetaManagedAgentsEffortLow;
+export interface BetaManagedAgentsSessionEndTurn {
+  type: BetaManagedAgentsSessionEndTurnType;
+}
+export type BetaManagedAgentsSessionRequiresActionType = "requires_action";
 /** The ids of events the agent is blocked on. Resolving fewer than all re-emits `session.status_idle` with the remainder. If the session has `async_tools` enabled, it can go to `running` first, and the next idle event can list other ids. Several idle events can list the same id, so execute each call only once. */
 export type BetaManagedAgentsSessionRequiresActionEventIdsList = Array<string>;
 /** The agent is idle waiting on one or more blocking user-input events (tool confirmation, custom tool result, etc.). Resolving all of them transitions the session back to running. If the session has `async_tools` enabled, it can also go back to running after some of them are resolved, after an accepted `user.message`, or with no input from the client. */
 export interface BetaManagedAgentsSessionRequiresAction {
-  type: string;
+  type: BetaManagedAgentsSessionRequiresActionType;
   /** The ids of events the agent is blocked on. Resolving fewer than all re-emits `session.status_idle` with the remainder. If the session has `async_tools` enabled, it can go to `running` first, and the next idle event can list other ids. Several idle events can list the same id, so execute each call only once. */
   event_ids: BetaManagedAgentsSessionRequiresActionEventIdsList;
 }
+export type BetaManagedAgentsSessionRetriesExhaustedType = "retries_exhausted";
 /** The turn ended because repeated errors exhausted the retry budget or an error escalated to `retry_status: 'exhausted'`. */
-export type BetaManagedAgentsSessionRetriesExhausted = BetaManagedAgentsEffortLow;
+export interface BetaManagedAgentsSessionRetriesExhausted {
+  type: BetaManagedAgentsSessionRetriesExhaustedType;
+}
+export type BetaManagedAgentsSessionBudgetReachedType = "budget_reached";
 /** The agent stopped because the session's tracked list cost reached its budget, or because its usage includes a model with no list price (which the budget cannot measure). Raise the budget to continue -- or, if raising is rejected because a model has no list price, remove the budget. */
-export type BetaManagedAgentsSessionBudgetReached = BetaManagedAgentsEffortLow;
+export interface BetaManagedAgentsSessionBudgetReached {
+  type: BetaManagedAgentsSessionBudgetReachedType;
+}
+export type BetaManagedAgentsSessionRefusalType = "refusal";
 /** The turn ended because the model's response was refused, for example by a safety classifier. */
-export type BetaManagedAgentsSessionRefusal = BetaManagedAgentsEffortLow;
+export interface BetaManagedAgentsSessionRefusal {
+  type: BetaManagedAgentsSessionRefusalType;
+}
 export type BetaManagedAgentsSessionStatusIdleEventStopReason =
-  | BetaManagedAgentsEffortLow
+  | BetaManagedAgentsSessionEndTurn
   | BetaManagedAgentsSessionRequiresAction
-  | BetaManagedAgentsEffortLow
-  | BetaManagedAgentsEffortLow
-  | BetaManagedAgentsEffortLow;
+  | BetaManagedAgentsSessionRetriesExhausted
+  | BetaManagedAgentsSessionBudgetReached
+  | BetaManagedAgentsSessionRefusal;
 /** Indicates the agent has paused and is awaiting user input. */
 export interface BetaManagedAgentsSessionStatusIdleEvent {
-  type: string;
+  type: BetaManagedAgentsSessionStatusIdleEventType;
   /** Unique identifier for this event. */
   id: string;
   /** Timestamp of status change. */
@@ -1843,12 +2231,19 @@ export interface BetaManagedAgentsSessionStatusIdleEvent {
   stop_details: BetaManagedAgentsSessionRefusalStopDetails | null;
   stop_reason: BetaManagedAgentsSessionStatusIdleEventStopReason;
 }
+export type BetaManagedAgentsSessionStatusTerminatedEventType = "session.status_terminated";
 /** Indicates the session has terminated, either due to an error or completion. */
-export type BetaManagedAgentsSessionStatusTerminatedEvent =
-  BetaManagedAgentsSessionStatusRescheduledEvent;
+export interface BetaManagedAgentsSessionStatusTerminatedEvent {
+  type: BetaManagedAgentsSessionStatusTerminatedEventType;
+  /** Unique identifier for this event. */
+  id: string;
+  /** Timestamp of status change. */
+  processed_at: string;
+}
+export type BetaManagedAgentsSessionThreadCreatedEventType = "session.thread_created";
 /** Emitted when a child thread is created. Written to the parent thread's output stream so clients observing the session see child creation. */
 export interface BetaManagedAgentsSessionThreadCreatedEvent {
-  type: string;
+  type: BetaManagedAgentsSessionThreadCreatedEventType;
   /** Unique identifier for this event. */
   id: string;
   /** Timestamp when the thread was created. */
@@ -1860,9 +2255,10 @@ export interface BetaManagedAgentsSessionThreadCreatedEvent {
   /** Identifier of the workflow run that created the thread, or `null` for any other thread. */
   workflow_run_id: string | null;
 }
+export type BetaManagedAgentsSpanOutcomeEvaluationStartEventType = "span.outcome_evaluation_start";
 /** Emitted when an outcome evaluation cycle begins. */
 export interface BetaManagedAgentsSpanOutcomeEvaluationStartEvent {
-  type: string;
+  type: BetaManagedAgentsSpanOutcomeEvaluationStartEventType;
   /** Unique identifier for this event. */
   id: string;
   /** Timestamp when outcome evaluation started. */
@@ -1872,6 +2268,7 @@ export interface BetaManagedAgentsSpanOutcomeEvaluationStartEvent {
   /** The `outc_` ID of the outcome being evaluated. */
   outcome_id: string;
 }
+export type BetaManagedAgentsSpanOutcomeEvaluationEndEventType = "span.outcome_evaluation_end";
 /** Token usage for a single model request. */
 export interface BetaManagedAgentsSpanModelUsage {
   /** Input tokens consumed by this request. */
@@ -1887,7 +2284,7 @@ export interface BetaManagedAgentsSpanModelUsage {
 }
 /** Emitted when an outcome evaluation cycle completes. Carries the verdict and aggregate token usage. A verdict of `needs_revision` means another evaluation cycle follows; `satisfied`, `max_iterations_reached`, `failed`, or `interrupted` are terminal -- no further evaluation cycles follow. */
 export interface BetaManagedAgentsSpanOutcomeEvaluationEndEvent {
-  type: string;
+  type: BetaManagedAgentsSpanOutcomeEvaluationEndEventType;
   /** Unique identifier for this event. */
   id: string;
   /** Timestamp when outcome evaluation ended. */
@@ -1905,17 +2302,19 @@ export interface BetaManagedAgentsSpanOutcomeEvaluationEndEvent {
   /** The `outc_` ID of the outcome being evaluated. */
   outcome_id: string;
 }
+export type BetaManagedAgentsSpanModelRequestStartEventType = "span.model_request_start";
 /** Emitted when a model request is initiated by the agent. */
 export interface BetaManagedAgentsSpanModelRequestStartEvent {
-  type: string;
+  type: BetaManagedAgentsSpanModelRequestStartEventType;
   /** Unique identifier for this event. */
   id: string;
   /** Timestamp when the model request started. */
   processed_at: string;
 }
+export type BetaManagedAgentsSpanModelRequestEndEventType = "span.model_request_end";
 /** Emitted when a model request completes. */
 export interface BetaManagedAgentsSpanModelRequestEndEvent {
-  type: string;
+  type: BetaManagedAgentsSpanModelRequestEndEventType;
   /** Unique identifier for this event. */
   id: string;
   /** Timestamp when the model request completed. */
@@ -1927,9 +2326,11 @@ export interface BetaManagedAgentsSpanModelRequestEndEvent {
   /** The id of the corresponding `span.model_request_start` event. */
   model_request_start_id: string;
 }
+export type BetaManagedAgentsSpanOutcomeEvaluationOngoingEventType =
+  "span.outcome_evaluation_ongoing";
 /** Periodic heartbeat emitted while an outcome evaluation cycle is in progress. Distinguishes 'evaluation is actively running' from 'evaluation is stuck' between the corresponding `span.outcome_evaluation_start` and `span.outcome_evaluation_end` events. */
 export interface BetaManagedAgentsSpanOutcomeEvaluationOngoingEvent {
-  type: string;
+  type: BetaManagedAgentsSpanOutcomeEvaluationOngoingEventType;
   /** Unique identifier for this event. */
   id: string;
   /** Timestamp when this heartbeat was emitted. */
@@ -1939,21 +2340,26 @@ export interface BetaManagedAgentsSpanOutcomeEvaluationOngoingEvent {
   /** The `outc_` ID of the outcome being evaluated. */
   outcome_id: string;
 }
+export type BetaManagedAgentsUserDefineOutcomeEventType = "user.define_outcome";
+export type BetaManagedAgentsFileRubricType = "file";
 /** Rubric referenced by a file uploaded via the Files API. */
-export type BetaManagedAgentsFileRubric = BetaManagedAgentsFileRubricParams;
+export interface BetaManagedAgentsFileRubric {
+  type: BetaManagedAgentsFileRubricType;
+  /** ID of the rubric file. */
+  file_id: string;
+}
+export type BetaManagedAgentsTextRubricType = "text";
 /** Rubric content provided inline as text. */
 export interface BetaManagedAgentsTextRubric {
-  type: string;
+  type: BetaManagedAgentsTextRubricType;
   /** Rubric content. Plain text or markdown -- the grader treats it as freeform text. */
   content: string;
 }
 /** Rubric for grading the quality of an outcome. */
-export type BetaManagedAgentsRubric =
-  | BetaManagedAgentsFileRubricParams
-  | BetaManagedAgentsTextRubric;
+export type BetaManagedAgentsRubric = BetaManagedAgentsFileRubric | BetaManagedAgentsTextRubric;
 /** Echo of a `user.define_outcome` input event. Carries the server-generated `outcome_id` that subsequent `span.outcome_evaluation_*` events reference. */
 export interface BetaManagedAgentsUserDefineOutcomeEvent {
-  type: string;
+  type: BetaManagedAgentsUserDefineOutcomeEventType;
   /** Unique identifier for this event. */
   id: string;
   /** Timestamp when the outcome was accepted. */
@@ -1967,17 +2373,19 @@ export interface BetaManagedAgentsUserDefineOutcomeEvent {
   /** How to grade the outcome. File rubrics are currently resolved to their text content; clients should handle both variants. */
   rubric: BetaManagedAgentsRubric;
 }
+export type BetaManagedAgentsSessionDeletedEventType = "session.deleted";
 /** Emitted when a session has been deleted. Terminates any active event stream -- no further events will be emitted for this session. */
 export interface BetaManagedAgentsSessionDeletedEvent {
-  type: string;
+  type: BetaManagedAgentsSessionDeletedEventType;
   /** Unique identifier for this event. */
   id: string;
   /** Timestamp when the session was deleted. */
   processed_at: string;
 }
+export type BetaManagedAgentsSessionThreadStatusRunningEventType = "session.thread_status_running";
 /** A session thread has begun executing. Emitted on the thread's own stream and cross-posted to the primary stream for child threads. */
 export interface BetaManagedAgentsSessionThreadStatusRunningEvent {
-  type: string;
+  type: BetaManagedAgentsSessionThreadStatusRunningEventType;
   /** Unique identifier for this event. */
   id: string;
   /** Public sthr_ ID of the thread that started running. */
@@ -1987,15 +2395,16 @@ export interface BetaManagedAgentsSessionThreadStatusRunningEvent {
   /** Name of the agent the thread runs. */
   agent_name: string;
 }
+export type BetaManagedAgentsSessionThreadStatusIdleEventType = "session.thread_status_idle";
 export type BetaManagedAgentsSessionThreadStatusIdleEventStopReason =
-  | BetaManagedAgentsEffortLow
+  | BetaManagedAgentsSessionEndTurn
   | BetaManagedAgentsSessionRequiresAction
-  | BetaManagedAgentsEffortLow
-  | BetaManagedAgentsEffortLow
-  | BetaManagedAgentsEffortLow;
+  | BetaManagedAgentsSessionRetriesExhausted
+  | BetaManagedAgentsSessionBudgetReached
+  | BetaManagedAgentsSessionRefusal;
 /** A session thread has yielded and is awaiting input. Emitted on the thread's own stream and cross-posted to the primary stream for child threads. */
 export interface BetaManagedAgentsSessionThreadStatusIdleEvent {
-  type: string;
+  type: BetaManagedAgentsSessionThreadStatusIdleEventType;
   /** Unique identifier for this event. */
   id: string;
   /** Public sthr_ ID of the thread that went idle. */
@@ -2008,9 +2417,11 @@ export interface BetaManagedAgentsSessionThreadStatusIdleEvent {
   stop_details: BetaManagedAgentsSessionRefusalStopDetails | null;
   stop_reason: BetaManagedAgentsSessionThreadStatusIdleEventStopReason;
 }
+export type BetaManagedAgentsSessionThreadStatusTerminatedEventType =
+  "session.thread_status_terminated";
 /** A session thread has terminated and will accept no further input. Emitted on the thread's own stream and cross-posted to the primary stream for child threads. */
 export interface BetaManagedAgentsSessionThreadStatusTerminatedEvent {
-  type: string;
+  type: BetaManagedAgentsSessionThreadStatusTerminatedEventType;
   /** Unique identifier for this event. */
   id: string;
   /** Public sthr_ ID of the thread that terminated. */
@@ -2020,12 +2431,13 @@ export interface BetaManagedAgentsSessionThreadStatusTerminatedEvent {
   /** Name of the agent the thread runs. */
   agent_name: string;
 }
+export type BetaManagedAgentsUserToolResultEventType = "user.tool_result";
 /** The result content returned by the tool. */
 export type BetaManagedAgentsUserToolResultEventContentList =
   Array<BetaManagedAgentsToolResultContentBlock>;
 /** Event sent by the client providing the result of an agent-toolset tool execution. Only valid on `self_hosted` environments, where sandbox-routed tools are executed by the client rather than the server. */
 export interface BetaManagedAgentsUserToolResultEvent {
-  type: string;
+  type: BetaManagedAgentsUserToolResultEventType;
   /** Unique identifier for this event. */
   id: string;
   /** The id of the `agent.tool_use` event this result corresponds to, which can be found in the last `session.status_idle` [event's](https://platform.claude.com/docs/en/api/beta/sessions/events/list#beta_managed_agents_session_requires_action.event_ids) `stop_reason.event_ids` field. If the session has `async_tools` enabled, the session may never enter the idle state, so watch for `agent.tool_use` events and not session status. Run a call only if its `evaluated_permission` is `allow`, or after a `user.tool_confirmation` allows it. */
@@ -2039,9 +2451,11 @@ export interface BetaManagedAgentsUserToolResultEvent {
   /** Set by the server to the subagent thread this result was routed to. Omitted when it was routed to the primary thread. */
   session_thread_id?: string | null | undefined;
 }
+export type BetaManagedAgentsSessionThreadStatusRescheduledEventType =
+  "session.thread_status_rescheduled";
 /** A session thread hit a transient error and is retrying automatically. Emitted on the thread's own stream and cross-posted to the primary stream for child threads. */
 export interface BetaManagedAgentsSessionThreadStatusRescheduledEvent {
-  type: string;
+  type: BetaManagedAgentsSessionThreadStatusRescheduledEventType;
   /** Unique identifier for this event. */
   id: string;
   /** Public sthr_ ID of the thread that is retrying. */
@@ -2051,11 +2465,12 @@ export interface BetaManagedAgentsSessionThreadStatusRescheduledEvent {
   /** Name of the agent the thread runs. */
   agent_name: string;
 }
+export type BetaManagedAgentsSessionUpdatedEventType = "session.updated";
 /** The session's full metadata bag after the update. Present when the update set non-empty metadata; absent when metadata was unchanged or cleared to empty. */
 export type BetaManagedAgentsSessionUpdatedEventMetadataMap = { [key: string]: string | undefined };
 /** Emitted when an UpdateSession request changed at least one field. Carries only the fields that changed; absent fields were not part of the update. The new configuration applies from the next turn. */
 export interface BetaManagedAgentsSessionUpdatedEvent {
-  type: string;
+  type: BetaManagedAgentsSessionUpdatedEventType;
   /** Unique identifier for this event. */
   id: string;
   /** Timestamp when the update was applied. */
@@ -2069,11 +2484,12 @@ export interface BetaManagedAgentsSessionUpdatedEvent {
   /** The session's budget after the update: the new budget when set or replaced, or null when the update removed it. Present only when the update changed the budget. */
   budget?: BetaManagedAgentsBudgetLimit | null | undefined;
 }
+export type BetaManagedAgentsSystemMessageEventType = "system.message";
 /** System content blocks. Text-only. */
 export type BetaManagedAgentsSystemMessageEventContentList = Array<BetaManagedAgentsTextBlock>;
 /** A mid-conversation system message event. Carries system-role content that is appended to the session as a `role: "system"` turn. */
 export interface BetaManagedAgentsSystemMessageEvent {
-  type: string;
+  type: BetaManagedAgentsSystemMessageEventType;
   /** Unique identifier for this event. */
   id: string;
   /** System content blocks. Text-only. */
@@ -2081,6 +2497,7 @@ export interface BetaManagedAgentsSystemMessageEvent {
   /** Timestamp when this system message was processed. */
   processed_at?: string | null | undefined;
 }
+export type BetaManagedAgentsSessionUsageEventType = "session.usage";
 /** Point-in-time snapshot of a session's cumulative usage. */
 export interface BetaManagedAgentsSessionUsageSnapshot {
   /** Total input tokens consumed across all turns. */
@@ -2100,7 +2517,7 @@ export interface BetaManagedAgentsSessionUsageSnapshot {
 }
 /** Periodic snapshot of the session's cumulative usage and tracked list cost. */
 export interface BetaManagedAgentsSessionUsageEvent {
-  type: string;
+  type: BetaManagedAgentsSessionUsageEventType;
   /** Unique identifier for this event. */
   id: string;
   /** Timestamp when the snapshot was taken. */
@@ -2110,6 +2527,7 @@ export interface BetaManagedAgentsSessionUsageEvent {
   /** The session's configured budget at the snapshot time, or null when the session has no budget. */
   budget?: BetaManagedAgentsBudgetLimit | null | undefined;
 }
+export type BetaManagedAgentsWorkflowRunCreatedEventType = "workflow_run.created";
 /** A phase that a workflow run's plan declares. */
 export interface BetaManagedAgentsWorkflowRunPhase {
   /** Unique identifier for the phase. */
@@ -2124,7 +2542,7 @@ export type BetaManagedAgentsWorkflowRunCreatedEventPhasesList =
   Array<BetaManagedAgentsWorkflowRunPhase>;
 /** A workflow run was created. A workflow run is background work that the session's agent starts. Emitted once per run, before the run's other `workflow_run.*` events. */
 export interface BetaManagedAgentsWorkflowRunCreatedEvent {
-  type: string;
+  type: BetaManagedAgentsWorkflowRunCreatedEventType;
   /** Unique identifier for this event. */
   id: string;
   /** Timestamp when this event was processed. */
@@ -2138,46 +2556,74 @@ export interface BetaManagedAgentsWorkflowRunCreatedEvent {
   /** The phases that the run's plan declares, in the plan's order. Can be empty. */
   phases: BetaManagedAgentsWorkflowRunCreatedEventPhasesList;
 }
+export type BetaManagedAgentsWorkflowRunStatusEndedEventType = "workflow_run.status_ended";
+export type BetaManagedAgentsWorkflowRunResultCompletedType = "completed";
 /** The run's plan, a program that the agent wrote, finished. This does not say whether the work succeeded. */
-export type BetaManagedAgentsWorkflowRunResultCompleted = BetaManagedAgentsEffortLow;
+export interface BetaManagedAgentsWorkflowRunResultCompleted {
+  type: BetaManagedAgentsWorkflowRunResultCompletedType;
+}
+export type BetaManagedAgentsWorkflowRunResultErrorType = "error";
+export type BetaManagedAgentsTimeoutWorkflowRunErrorType = "timeout_error";
 /** The run reached its time limit. */
 export interface BetaManagedAgentsTimeoutWorkflowRunError {
-  type: string;
+  type: BetaManagedAgentsTimeoutWorkflowRunErrorType;
   /** Short explanation written by the server. It never contains content from the run or its agents. */
   message: string;
 }
+export type BetaManagedAgentsProgramWorkflowRunErrorType = "program_error";
 /** The plan, a program that the agent wrote, failed, or the server refused it. */
-export type BetaManagedAgentsProgramWorkflowRunError = BetaManagedAgentsTimeoutWorkflowRunError;
+export interface BetaManagedAgentsProgramWorkflowRunError {
+  type: BetaManagedAgentsProgramWorkflowRunErrorType;
+  /** Short explanation written by the server. It never contains content from the run or its agents. */
+  message: string;
+}
+export type BetaManagedAgentsUnknownWorkflowRunErrorType = "unknown_error";
 /** A failure that has no type of its own. */
-export type BetaManagedAgentsUnknownWorkflowRunError = BetaManagedAgentsTimeoutWorkflowRunError;
+export interface BetaManagedAgentsUnknownWorkflowRunError {
+  type: BetaManagedAgentsUnknownWorkflowRunErrorType;
+  /** Short explanation written by the server. It never contains content from the run or its agents. */
+  message: string;
+}
+export type BetaManagedAgentsThreadLimitWorkflowRunErrorType = "thread_limit_error";
 /** The run exceeded the limit on the number of threads that a run can create. */
-export type BetaManagedAgentsThreadLimitWorkflowRunError = BetaManagedAgentsTimeoutWorkflowRunError;
+export interface BetaManagedAgentsThreadLimitWorkflowRunError {
+  type: BetaManagedAgentsThreadLimitWorkflowRunErrorType;
+  /** Short explanation written by the server. It never contains content from the run or its agents. */
+  message: string;
+}
+export type BetaManagedAgentsMaxWorkflowRunsWorkflowRunErrorType = "max_workflow_runs_error";
 /** No run was created, because the session was at its limit of open workflow runs, which are runs that have not ended. Only `workflow_run.error` carries this type. */
-export type BetaManagedAgentsMaxWorkflowRunsWorkflowRunError =
-  BetaManagedAgentsTimeoutWorkflowRunError;
+export interface BetaManagedAgentsMaxWorkflowRunsWorkflowRunError {
+  type: BetaManagedAgentsMaxWorkflowRunsWorkflowRunErrorType;
+  /** Short explanation written by the server. It never contains content from the run or its agents. */
+  message: string;
+}
 /** Why a workflow run did not finish, or was not created. More types may be added. On `workflow_run.status_ended`, for a `type` you do not recognize, rely on the event's `result.type`. */
 export type BetaManagedAgentsWorkflowRunError =
   | BetaManagedAgentsTimeoutWorkflowRunError
-  | BetaManagedAgentsTimeoutWorkflowRunError
-  | BetaManagedAgentsTimeoutWorkflowRunError
-  | BetaManagedAgentsTimeoutWorkflowRunError
-  | BetaManagedAgentsTimeoutWorkflowRunError;
+  | BetaManagedAgentsProgramWorkflowRunError
+  | BetaManagedAgentsUnknownWorkflowRunError
+  | BetaManagedAgentsThreadLimitWorkflowRunError
+  | BetaManagedAgentsMaxWorkflowRunsWorkflowRunError;
 /** The run failed or reached its time limit. */
 export interface BetaManagedAgentsWorkflowRunResultError {
-  type: string;
+  type: BetaManagedAgentsWorkflowRunResultErrorType;
   /** Why the run did not finish. */
   error: BetaManagedAgentsWorkflowRunError;
 }
+export type BetaManagedAgentsWorkflowRunResultStoppedType = "stopped";
 /** The agent stopped the run. */
-export type BetaManagedAgentsWorkflowRunResultStopped = BetaManagedAgentsEffortLow;
+export interface BetaManagedAgentsWorkflowRunResultStopped {
+  type: BetaManagedAgentsWorkflowRunResultStoppedType;
+}
 /** How a workflow run ended. */
 export type BetaManagedAgentsWorkflowRunResult =
-  | BetaManagedAgentsEffortLow
+  | BetaManagedAgentsWorkflowRunResultCompleted
   | BetaManagedAgentsWorkflowRunResultError
-  | BetaManagedAgentsEffortLow;
+  | BetaManagedAgentsWorkflowRunResultStopped;
 /** A workflow run ended. Emitted once per run, as the last of the run's `workflow_run.*` events. */
 export interface BetaManagedAgentsWorkflowRunStatusEndedEvent {
-  type: string;
+  type: BetaManagedAgentsWorkflowRunStatusEndedEventType;
   /** Unique identifier for this event. */
   id: string;
   /** Timestamp when this event was processed. */
@@ -2187,9 +2633,10 @@ export interface BetaManagedAgentsWorkflowRunStatusEndedEvent {
   /** How the run ended. */
   result: BetaManagedAgentsWorkflowRunResult;
 }
+export type BetaManagedAgentsWorkflowRunPhaseStartedEventType = "workflow_run.phase_started";
 /** A workflow run's plan entered a phase. */
 export interface BetaManagedAgentsWorkflowRunPhaseStartedEvent {
-  type: string;
+  type: BetaManagedAgentsWorkflowRunPhaseStartedEventType;
   /** Unique identifier for this event. */
   id: string;
   /** Timestamp when this event was processed. */
@@ -2199,9 +2646,10 @@ export interface BetaManagedAgentsWorkflowRunPhaseStartedEvent {
   /** Identifier of the phase, as in `phases` on the run's `workflow_run.created` event. */
   workflow_run_phase_id: string;
 }
+export type BetaManagedAgentsWorkflowRunPhaseEndedEventType = "workflow_run.phase_ended";
 /** A workflow run's plan left a phase, or the run's end closed it. Emitted once for every `workflow_run.phase_started` event, before the run's `workflow_run.status_ended` event. The event does not say whether the plan finished the phase's work, or why it left. */
 export interface BetaManagedAgentsWorkflowRunPhaseEndedEvent {
-  type: string;
+  type: BetaManagedAgentsWorkflowRunPhaseEndedEventType;
   /** Unique identifier for this event. */
   id: string;
   /** Timestamp when this event was processed. */
@@ -2213,9 +2661,10 @@ export interface BetaManagedAgentsWorkflowRunPhaseEndedEvent {
   /** Identifier of the `workflow_run.phase_started` event that opened the phase. */
   phase_started_id: string;
 }
+export type BetaManagedAgentsWorkflowRunStatusRunningEventType = "workflow_run.status_running";
 /** A workflow run is running. Emitted when the run starts to execute, and each time it resumes after being idle. A run that starts idle emits `workflow_run.status_idle` first. */
 export interface BetaManagedAgentsWorkflowRunStatusRunningEvent {
-  type: string;
+  type: BetaManagedAgentsWorkflowRunStatusRunningEventType;
   /** Unique identifier for this event. */
   id: string;
   /** Timestamp when this event was processed. */
@@ -2223,12 +2672,21 @@ export interface BetaManagedAgentsWorkflowRunStatusRunningEvent {
   /** Identifier of the run. The same value is on all of the run's `workflow_run.*` events. */
   workflow_run_id: string;
 }
+export type BetaManagedAgentsWorkflowRunStatusIdleEventType = "workflow_run.status_idle";
 /** A workflow run is idle. Emitted each time the run goes idle, whatever the cause. If the run ends while idle, no `workflow_run.status_running` comes between this event and its `workflow_run.status_ended`. */
-export type BetaManagedAgentsWorkflowRunStatusIdleEvent =
-  BetaManagedAgentsWorkflowRunStatusRunningEvent;
+export interface BetaManagedAgentsWorkflowRunStatusIdleEvent {
+  type: BetaManagedAgentsWorkflowRunStatusIdleEventType;
+  /** Unique identifier for this event. */
+  id: string;
+  /** Timestamp when this event was processed. */
+  processed_at: string;
+  /** Identifier of the run. The same value is on all of the run's `workflow_run.*` events. */
+  workflow_run_id: string;
+}
+export type BetaManagedAgentsWorkflowRunErrorEventType = "workflow_run.error";
 /** A workflow run met an error, or an error kept a run from being created. A run that ends with a `result.type` of `error` emits this event before its `workflow_run.status_ended`, with the same `error`. */
 export interface BetaManagedAgentsWorkflowRunErrorEvent {
-  type: string;
+  type: BetaManagedAgentsWorkflowRunErrorEventType;
   /** Unique identifier for this event. */
   id: string;
   /** Timestamp when this event was processed. */
@@ -2256,9 +2714,9 @@ export type BetaManagedAgentsSessionEvent =
   | BetaManagedAgentsAgentThreadContextCompactedEvent
   | BetaManagedAgentsSessionErrorEvent
   | BetaManagedAgentsSessionStatusRescheduledEvent
-  | BetaManagedAgentsSessionStatusRescheduledEvent
+  | BetaManagedAgentsSessionStatusRunningEvent
   | BetaManagedAgentsSessionStatusIdleEvent
-  | BetaManagedAgentsSessionStatusRescheduledEvent
+  | BetaManagedAgentsSessionStatusTerminatedEvent
   | BetaManagedAgentsSessionThreadCreatedEvent
   | BetaManagedAgentsSpanOutcomeEvaluationStartEvent
   | BetaManagedAgentsSpanOutcomeEvaluationEndEvent
@@ -2280,7 +2738,7 @@ export type BetaManagedAgentsSessionEvent =
   | BetaManagedAgentsWorkflowRunPhaseStartedEvent
   | BetaManagedAgentsWorkflowRunPhaseEndedEvent
   | BetaManagedAgentsWorkflowRunStatusRunningEvent
-  | BetaManagedAgentsWorkflowRunStatusRunningEvent
+  | BetaManagedAgentsWorkflowRunStatusIdleEvent
   | BetaManagedAgentsWorkflowRunErrorEvent;
 /** Events for the session, ordered by `processed_at`. */
 export type BetaManagedAgentsListSessionEventsDataList = Array<BetaManagedAgentsSessionEvent>;
@@ -2412,15 +2870,17 @@ export interface BetaManagedAgentsListSessionThreads {
   next_page?: string | null | undefined;
 }
 export type SendSessionEventsRequestAnthropicBetaList = Array<AnthropicBeta>;
+export type BetaManagedAgentsUserInterruptEventParamsType = "user.interrupt";
 /** Parameters for sending an interrupt to pause the agent. */
 export interface BetaManagedAgentsUserInterruptEventParams {
-  type: string;
+  type: BetaManagedAgentsUserInterruptEventParamsType;
   /** If absent, interrupts every non-archived thread in a multiagent session (or the primary alone in a single-agent session). If present, interrupts only the named thread. */
   session_thread_id?: string | null | undefined;
 }
+export type BetaManagedAgentsUserToolConfirmationEventParamsType = "user.tool_confirmation";
 /** Parameters for confirming or denying a tool execution request. */
 export interface BetaManagedAgentsUserToolConfirmationEventParams {
-  type: string;
+  type: BetaManagedAgentsUserToolConfirmationEventParamsType;
   /** The id of the `agent.tool_use`, `agent.mcp_tool_use` or `agent.custom_tool_use` event this confirmation answers. That event has `evaluated_permission` `ask`. Answer as soon as it arrives. A `session.status_idle` [event's](https://platform.claude.com/docs/en/api/beta/sessions/events/list#beta_managed_agents_session_requires_action.event_ids) `stop_reason.event_ids` field can also list the id, but that event can come much later, or never. */
   tool_use_id: string;
   /** The confirmation result: 'allow' or 'deny'. */
@@ -2428,12 +2888,13 @@ export interface BetaManagedAgentsUserToolConfirmationEventParams {
   /** Optional message providing context for a 'deny' decision. Only allowed when result is 'deny'. */
   deny_message?: string | null | undefined;
 }
+export type BetaManagedAgentsUserCustomToolResultEventParamsType = "user.custom_tool_result";
 /** The result content returned by the tool. */
 export type BetaManagedAgentsUserCustomToolResultEventParamsContentList =
   Array<BetaManagedAgentsToolResultContentBlock>;
 /** Parameters for providing the result of a custom tool execution. */
 export interface BetaManagedAgentsUserCustomToolResultEventParams {
-  type: string;
+  type: BetaManagedAgentsUserCustomToolResultEventParamsType;
   /** The id of the `agent.custom_tool_use` event this result corresponds to. A `session.status_idle` [event's](https://platform.claude.com/docs/en/api/beta/sessions/events/list#beta_managed_agents_session_requires_action.event_ids) `stop_reason.event_ids` field can also list the id, but that event can come much later, or never. */
   custom_tool_use_id: string;
   /** The result content returned by the tool. */
@@ -2441,12 +2902,13 @@ export interface BetaManagedAgentsUserCustomToolResultEventParams {
   /** Whether the tool execution resulted in an error. */
   is_error?: boolean | null | undefined;
 }
+export type BetaManagedAgentsUserToolResultEventParamsType = "user.tool_result";
 /** The result content returned by the tool. */
 export type BetaManagedAgentsUserToolResultEventParamsContentList =
   Array<BetaManagedAgentsToolResultContentBlock>;
 /** Parameters for providing the result of an agent-toolset tool execution. Only valid on `self_hosted` environments, where sandbox-routed tools are executed by the client rather than the server. */
 export interface BetaManagedAgentsUserToolResultEventParams {
-  type: string;
+  type: BetaManagedAgentsUserToolResultEventParamsType;
   /** The id of the `agent.tool_use` event this result corresponds to, which can be found in the last `session.status_idle` [event's](https://platform.claude.com/docs/en/api/beta/sessions/events/list#beta_managed_agents_session_requires_action.event_ids) `stop_reason.event_ids` field. If the session has `async_tools` enabled, the session may never enter the idle state, so watch for `agent.tool_use` events and not session status. Run a call only if its `evaluated_permission` is `allow`, or after a `user.tool_confirmation` allows it. */
   tool_use_id: string;
   /** The result content returned by the tool. */
@@ -2454,12 +2916,13 @@ export interface BetaManagedAgentsUserToolResultEventParams {
   /** Whether the tool execution resulted in an error. */
   is_error?: boolean | null | undefined;
 }
+export type BetaManagedAgentsSystemMessageEventParamsType = "system.message";
 /** System content blocks to append. Text-only. */
 export type BetaManagedAgentsSystemMessageEventParamsContentList =
   Array<BetaManagedAgentsTextBlock>;
 /** Privileged context for the accompanying turn and all subsequent turns, appended to the session's system context as a `role: "system"` turn rather than replacing the top-level system prompt. At most one per request: it must be the final event and immediately follow the `user.message`, `user.tool_result`, or `user.custom_tool_result` it accompanies. Only supported on models that accept mid-conversation system messages. */
 export interface BetaManagedAgentsSystemMessageEventParams {
-  type: string;
+  type: BetaManagedAgentsSystemMessageEventParamsType;
   /** System content blocks to append. Text-only. */
   content: BetaManagedAgentsSystemMessageEventParamsContentList;
 }
@@ -2500,6 +2963,180 @@ export type BetaManagedAgentsSendSessionEventsDataList = Array<BetaManagedAgents
 export interface BetaManagedAgentsSendSessionEvents {
   /** Sent events */
   data?: BetaManagedAgentsSendSessionEventsDataList | undefined;
+}
+export type BetaManagedAgentsEventDeltaType = "agent.message" | "agent.thinking";
+export type StreamSessionEventsRequestEventDeltasList = Array<
+  BetaManagedAgentsEventDeltaType | (string & {})
+>;
+export type StreamSessionEventsRequestAnthropicBetaList = Array<AnthropicBeta>;
+export interface StreamSessionEventsRequest {
+  session_id: string;
+  /** When set, this connection also receives streaming deltas (`event_start`, `event_delta`) while an event is being produced, before the event itself arrives. Deltas are best-effort; when the final event is produced it carries the complete content. A model request that ends early (an error or interrupt) produces no final event -- its terminal `span.model_request_end` closes the preview. Accepts one or more event types to preview and may be repeated: `agent.message` streams `content_delta` fragments; `agent.thinking` is start-only -- a signal that the agent has begun extended thinking, concluded by the `agent.thinking` event itself. Only previews of the requested event types are sent. */
+  event_deltas__?: StreamSessionEventsRequestEventDeltasList | undefined;
+  /** The version of the Claude API you want to use. Read more about versioning and our version history [here](https://platform.claude.com/docs/en/api/versioning). */
+  anthropicVersion?: string | undefined;
+  /** This endpoint is in beta: requests must send `managed-agents-2026-04-01` in this header. */
+  anthropicBeta?: StreamSessionEventsRequestAnthropicBetaList | undefined;
+  /** Optional header to select the Workspace for this request. The value is a Workspace ID (for example, `wrkspc_011CZkZaBF1tNoB5wlCeusgy`). Only needed for credentials that can act on more than one Workspace. A credential that belongs to a specific Workspace may omit it; if sent, it must match that Workspace. */
+  anthropicWorkspaceId?: string | undefined;
+}
+export type BetaManagedAgentsEventStartEventType = "event_start";
+export type BetaManagedAgentsEventStartEventAgentMessagePreviewType = "agent.message";
+export interface BetaManagedAgentsEventStartEventAgentMessagePreview {
+  type: BetaManagedAgentsEventStartEventAgentMessagePreviewType;
+  /** The id the buffered agent.message will carry if it is emitted. Matches the event_id on this preview's event_delta events. */
+  id: string;
+}
+export type BetaManagedAgentsEventStartEventAgentThinkingPreviewType = "agent.thinking";
+export interface BetaManagedAgentsEventStartEventAgentThinkingPreview {
+  type: BetaManagedAgentsEventStartEventAgentThinkingPreviewType;
+  /** The id the buffered agent.thinking will carry if it is emitted. Start-only -- no event_delta events follow. */
+  id: string;
+}
+export type BetaManagedAgentsEventStartEventEvent =
+  | BetaManagedAgentsEventStartEventAgentMessagePreview
+  | BetaManagedAgentsEventStartEventAgentThinkingPreview;
+/** Opens a preview of a buffered event. Carries the previewed event's type and id only. Followed by zero or more event_delta events with the same event id, normally concluded by the buffered event carrying that id. If the producing model request ends without that event (an error or interrupt mid-stream), its terminal span.model_request_end closes the preview. Only sent on stream connections that opt in via event_deltas; never appears in event history. */
+export interface BetaManagedAgentsEventStartEvent {
+  type: BetaManagedAgentsEventStartEventType;
+  /** The previewed event's type and id. The event type determines which delta types the preview's event_delta events carry: agent.message events stream content_delta fragments; agent.thinking previews are start-only -- no deltas follow, and the buffered agent.thinking with the same id concludes them. */
+  event: BetaManagedAgentsEventStartEventEvent;
+}
+export type BetaManagedAgentsEventDeltaEventType = "event_delta";
+export type BetaManagedAgentsEventDeltaEventContentDeltaType = "content_delta";
+export interface BetaManagedAgentsEventDeltaEventContentDelta {
+  type: BetaManagedAgentsEventDeltaEventContentDeltaType;
+  /** Which entry in the previewed event's content array this fragment lands in. Insert content as that entry when the index is new; append to the existing entry otherwise. */
+  index?: number | undefined;
+  /** A partial element of the content array at index, typed like the element itself -- the same shape the buffered agent.message carries in content. */
+  content: BetaManagedAgentsTextBlock;
+}
+/** An incremental update to an event that is still being streamed. Deltas are best-effort and may stop early; when the buffered event with id == event_id is produced it carries the complete content. A model request that ends early (an error or interrupt) produces no buffered event -- its terminal span.model_request_end closes the preview. Only sent on stream connections that opt in via event_deltas; never appears in event history. */
+export interface BetaManagedAgentsEventDeltaEvent {
+  type: BetaManagedAgentsEventDeltaEventType;
+  /** The id of the event being previewed. Matches event.id on the corresponding event_start and the buffered event that reconciles the preview. */
+  event_id: string;
+  /** One fragment of the previewed event. The delta type is named for the previewed event's field it streams into: agent.message events stream content_delta fragments, each a partial element of the content array. */
+  delta: BetaManagedAgentsEventDeltaEventContentDelta;
+}
+/** Server-sent event in the session stream. */
+export type BetaManagedAgentsStreamSessionEvents =
+  | BetaManagedAgentsUserMessageEvent
+  | BetaManagedAgentsUserInterruptEvent
+  | BetaManagedAgentsUserToolConfirmationEvent
+  | BetaManagedAgentsUserCustomToolResultEvent
+  | BetaManagedAgentsAgentCustomToolUseEvent
+  | BetaManagedAgentsAgentMessageEvent
+  | BetaManagedAgentsAgentThinkingEvent
+  | BetaManagedAgentsAgentMcpToolUseEvent
+  | BetaManagedAgentsAgentMcpToolResultEvent
+  | BetaManagedAgentsAgentToolUseEvent
+  | BetaManagedAgentsAgentToolResultEvent
+  | BetaManagedAgentsAgentThreadMessageReceivedEvent
+  | BetaManagedAgentsAgentThreadMessageSentEvent
+  | BetaManagedAgentsAgentThreadContextCompactedEvent
+  | BetaManagedAgentsSessionErrorEvent
+  | BetaManagedAgentsSessionStatusRescheduledEvent
+  | BetaManagedAgentsSessionStatusRunningEvent
+  | BetaManagedAgentsSessionStatusIdleEvent
+  | BetaManagedAgentsSessionStatusTerminatedEvent
+  | BetaManagedAgentsSessionThreadCreatedEvent
+  | BetaManagedAgentsSpanOutcomeEvaluationStartEvent
+  | BetaManagedAgentsSpanOutcomeEvaluationEndEvent
+  | BetaManagedAgentsSpanModelRequestStartEvent
+  | BetaManagedAgentsSpanModelRequestEndEvent
+  | BetaManagedAgentsSpanOutcomeEvaluationOngoingEvent
+  | BetaManagedAgentsUserDefineOutcomeEvent
+  | BetaManagedAgentsSessionDeletedEvent
+  | BetaManagedAgentsSessionThreadStatusRunningEvent
+  | BetaManagedAgentsSessionThreadStatusIdleEvent
+  | BetaManagedAgentsSessionThreadStatusTerminatedEvent
+  | BetaManagedAgentsUserToolResultEvent
+  | BetaManagedAgentsSessionThreadStatusRescheduledEvent
+  | BetaManagedAgentsSessionUpdatedEvent
+  | BetaManagedAgentsEventStartEvent
+  | BetaManagedAgentsEventDeltaEvent
+  | BetaManagedAgentsSystemMessageEvent
+  | BetaManagedAgentsSessionUsageEvent
+  | BetaManagedAgentsWorkflowRunCreatedEvent
+  | BetaManagedAgentsWorkflowRunStatusEndedEvent
+  | BetaManagedAgentsWorkflowRunPhaseStartedEvent
+  | BetaManagedAgentsWorkflowRunPhaseEndedEvent
+  | BetaManagedAgentsWorkflowRunStatusRunningEvent
+  | BetaManagedAgentsWorkflowRunStatusIdleEvent
+  | BetaManagedAgentsWorkflowRunErrorEvent;
+export type BetaStreamSessionEventsResponseItems = Array<BetaManagedAgentsStreamSessionEvents>;
+export interface StreamSessionEventsResponse {
+  /** Every event of the stream, in order, as the server wrote them. */
+  items: BetaStreamSessionEventsResponseItems;
+}
+export type StreamSessionThreadEventsRequestEventDeltasList = Array<
+  BetaManagedAgentsEventDeltaType | (string & {})
+>;
+export type StreamSessionThreadEventsRequestAnthropicBetaList = Array<AnthropicBeta>;
+export interface StreamSessionThreadEventsRequest {
+  session_id: string;
+  thread_id: string;
+  /** When set, this connection also receives streaming deltas (`event_start`, `event_delta`) while an event is being produced, before the event itself arrives. Deltas are best-effort; when the final event is produced it carries the complete content. A model request that ends early (an error or interrupt) produces no final event -- its terminal `span.model_request_end` closes the preview. Accepts one or more event types to preview and may be repeated: `agent.message` streams `content_delta` fragments; `agent.thinking` is start-only -- a signal that the agent has begun extended thinking, concluded by the `agent.thinking` event itself. Only previews of the requested event types are sent. */
+  event_deltas__?: StreamSessionThreadEventsRequestEventDeltasList | undefined;
+  /** The version of the Claude API you want to use. Read more about versioning and our version history [here](https://platform.claude.com/docs/en/api/versioning). */
+  anthropicVersion?: string | undefined;
+  /** This endpoint is in beta: requests must send `managed-agents-2026-04-01` in this header. */
+  anthropicBeta?: StreamSessionThreadEventsRequestAnthropicBetaList | undefined;
+  /** Optional header to select the Workspace for this request. The value is a Workspace ID (for example, `wrkspc_011CZkZaBF1tNoB5wlCeusgy`). Only needed for credentials that can act on more than one Workspace. A credential that belongs to a specific Workspace may omit it; if sent, it must match that Workspace. */
+  anthropicWorkspaceId?: string | undefined;
+}
+/** Server-sent event in a single thread's stream. */
+export type BetaManagedAgentsStreamSessionThreadEvents =
+  | BetaManagedAgentsUserMessageEvent
+  | BetaManagedAgentsUserInterruptEvent
+  | BetaManagedAgentsUserToolConfirmationEvent
+  | BetaManagedAgentsUserCustomToolResultEvent
+  | BetaManagedAgentsAgentCustomToolUseEvent
+  | BetaManagedAgentsAgentMessageEvent
+  | BetaManagedAgentsAgentThinkingEvent
+  | BetaManagedAgentsAgentMcpToolUseEvent
+  | BetaManagedAgentsAgentMcpToolResultEvent
+  | BetaManagedAgentsAgentToolUseEvent
+  | BetaManagedAgentsAgentToolResultEvent
+  | BetaManagedAgentsAgentThreadMessageReceivedEvent
+  | BetaManagedAgentsAgentThreadMessageSentEvent
+  | BetaManagedAgentsAgentThreadContextCompactedEvent
+  | BetaManagedAgentsSessionErrorEvent
+  | BetaManagedAgentsSessionStatusRescheduledEvent
+  | BetaManagedAgentsSessionStatusRunningEvent
+  | BetaManagedAgentsSessionStatusIdleEvent
+  | BetaManagedAgentsSessionStatusTerminatedEvent
+  | BetaManagedAgentsSessionThreadCreatedEvent
+  | BetaManagedAgentsSpanOutcomeEvaluationStartEvent
+  | BetaManagedAgentsSpanOutcomeEvaluationEndEvent
+  | BetaManagedAgentsSpanModelRequestStartEvent
+  | BetaManagedAgentsSpanModelRequestEndEvent
+  | BetaManagedAgentsSpanOutcomeEvaluationOngoingEvent
+  | BetaManagedAgentsUserDefineOutcomeEvent
+  | BetaManagedAgentsSessionDeletedEvent
+  | BetaManagedAgentsSessionThreadStatusRunningEvent
+  | BetaManagedAgentsSessionThreadStatusIdleEvent
+  | BetaManagedAgentsSessionThreadStatusTerminatedEvent
+  | BetaManagedAgentsUserToolResultEvent
+  | BetaManagedAgentsSessionThreadStatusRescheduledEvent
+  | BetaManagedAgentsSessionUpdatedEvent
+  | BetaManagedAgentsEventStartEvent
+  | BetaManagedAgentsEventDeltaEvent
+  | BetaManagedAgentsSystemMessageEvent
+  | BetaManagedAgentsSessionUsageEvent
+  | BetaManagedAgentsWorkflowRunCreatedEvent
+  | BetaManagedAgentsWorkflowRunStatusEndedEvent
+  | BetaManagedAgentsWorkflowRunPhaseStartedEvent
+  | BetaManagedAgentsWorkflowRunPhaseEndedEvent
+  | BetaManagedAgentsWorkflowRunStatusRunningEvent
+  | BetaManagedAgentsWorkflowRunStatusIdleEvent
+  | BetaManagedAgentsWorkflowRunErrorEvent;
+export type BetaStreamSessionThreadEventsResponseItems =
+  Array<BetaManagedAgentsStreamSessionThreadEvents>;
+export interface StreamSessionThreadEventsResponse {
+  /** Every event of the stream, in order, as the server wrote them. */
+  items: BetaStreamSessionThreadEventsResponseItems;
 }
 export type UpdateSessionRequestAnthropicBetaList = Array<AnthropicBeta>;
 export type UpdateSessionRequestMetadataMap = { [key: string]: string | null | undefined };
@@ -2599,8 +3236,8 @@ export const archiveSessionThread: API.OperationMethod<
   ArchiveSessionThreadError,
   AnthropicOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(208, __c13, 0) as any as S.Schema<ArchiveSessionThreadRequest>,
-  output: __S(226, __c14, 2) as any as S.Schema<BetaManagedAgentsSessionThread>,
+  input: __S(240, __c15, 0) as any as S.Schema<ArchiveSessionThreadRequest>,
+  output: __S(258, __c16, 2) as any as S.Schema<BetaManagedAgentsSessionThread>,
   errors: [],
   serviceErrors: AnthropicServiceErrors,
   protocol: AnthropicProtocol,
@@ -2617,7 +3254,7 @@ export const createSession: API.OperationMethod<
   CreateSessionError,
   AnthropicOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(242, __c15, 2) as any as S.Schema<CreateSessionRequest>,
+  input: __S(274, __c17, 2) as any as S.Schema<CreateSessionRequest>,
   output: __S(93, __c5, 13) as any as S.Schema<BetaManagedAgentsSession>,
   errors: [],
   serviceErrors: AnthropicServiceErrors,
@@ -2635,8 +3272,8 @@ export const deleteSession: API.OperationMethod<
   DeleteSessionError,
   AnthropicOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(256, __c16, 0) as any as S.Schema<DeleteSessionRequest>,
-  output: __S(257, __c16, 1) as any as S.Schema<BetaManagedAgentsDeletedSession>,
+  input: __S(288, __c18, 0) as any as S.Schema<DeleteSessionRequest>,
+  output: __S(289, __c18, 1) as any as S.Schema<BetaManagedAgentsDeletedSession>,
   errors: [],
   serviceErrors: AnthropicServiceErrors,
   protocol: AnthropicProtocol,
@@ -2653,8 +3290,8 @@ export const deleteSessionResource: API.OperationMethod<
   DeleteSessionResourceError,
   AnthropicOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(272, __c17, 0) as any as S.Schema<DeleteSessionResourceRequest>,
-  output: __S(273, __c17, 1) as any as S.Schema<BetaManagedAgentsDeleteSessionResource>,
+  input: __S(304, __c19, 0) as any as S.Schema<DeleteSessionResourceRequest>,
+  output: __S(305, __c19, 1) as any as S.Schema<BetaManagedAgentsDeleteSessionResource>,
   errors: [],
   serviceErrors: AnthropicServiceErrors,
   protocol: AnthropicProtocol,
@@ -2671,7 +3308,7 @@ export const getSession: API.OperationMethod<
   GetSessionError,
   AnthropicOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(288, __c18, 0) as any as S.Schema<GetSessionRequest>,
+  input: __S(320, __c20, 0) as any as S.Schema<GetSessionRequest>,
   output: __S(93, __c5, 13) as any as S.Schema<BetaManagedAgentsSession>,
   errors: [],
   serviceErrors: AnthropicServiceErrors,
@@ -2689,8 +3326,8 @@ export const getSessionResource: API.OperationMethod<
   GetSessionResourceError,
   AnthropicOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(304, __c19, 0) as any as S.Schema<GetSessionResourceRequest>,
-  output: __S(305, __c19, 1) as any as S.Schema<GetSessionResourceResponse>,
+  input: __S(336, __c21, 0) as any as S.Schema<GetSessionResourceRequest>,
+  output: __S(337, __c21, 1) as any as S.Schema<GetSessionResourceResponse>,
   errors: [],
   serviceErrors: AnthropicServiceErrors,
   protocol: AnthropicProtocol,
@@ -2707,8 +3344,8 @@ export const getSessionThread: API.OperationMethod<
   GetSessionThreadError,
   AnthropicOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(320, __c20, 0) as any as S.Schema<GetSessionThreadRequest>,
-  output: __S(226, __c14, 2) as any as S.Schema<BetaManagedAgentsSessionThread>,
+  input: __S(352, __c22, 0) as any as S.Schema<GetSessionThreadRequest>,
+  output: __S(258, __c16, 2) as any as S.Schema<BetaManagedAgentsSessionThread>,
   errors: [],
   serviceErrors: AnthropicServiceErrors,
   protocol: AnthropicProtocol,
@@ -2727,8 +3364,8 @@ export const listSessionEvents: API.PaginatedOperationMethod<
   BetaManagedAgentsSessionEvent
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(336, __c21, 0) as any as S.Schema<ListSessionEventsRequest>,
-    output: __S(353, __c22, 1) as any as S.Schema<BetaManagedAgentsListSessionEvents>,
+    input: __S(368, __c23, 0) as any as S.Schema<ListSessionEventsRequest>,
+    output: __S(385, __c24, 1) as any as S.Schema<BetaManagedAgentsListSessionEvents>,
     errors: [],
     serviceErrors: AnthropicServiceErrors,
     protocol: AnthropicProtocol,
@@ -2815,7 +3452,7 @@ export const listSessionThreadEvents: API.PaginatedOperationMethod<
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
     input: __S(128, __c8, 0) as any as S.Schema<ListSessionThreadEventsRequest>,
-    output: __S(353, __c22, 1) as any as S.Schema<BetaManagedAgentsListSessionThreadEvents>,
+    output: __S(385, __c24, 1) as any as S.Schema<BetaManagedAgentsListSessionThreadEvents>,
     errors: [],
     serviceErrors: AnthropicServiceErrors,
     protocol: AnthropicProtocol,
@@ -2880,6 +3517,44 @@ export const sendSessionEvents: API.OperationMethod<
   span: "SendSessionEvents",
 }));
 
+export type StreamSessionEventsError = AnthropicOpError;
+/** Stream Events */
+export const streamSessionEvents: API.StreamingOperationMethod<
+  StreamSessionEventsRequest,
+  StreamSessionEventsResponse,
+  StreamSessionEventsError,
+  AnthropicOpContext
+> = /*@__PURE__*/ API.makeStreaming(() => ({
+  input: __S(176, __c11, 0) as any as S.Schema<StreamSessionEventsRequest>,
+  output: __S(178, __c11, 2) as any as S.Schema<StreamSessionEventsResponse>,
+  errors: [],
+  serviceErrors: AnthropicServiceErrors,
+  protocol: AnthropicProtocol,
+  retry: Retry.Retry,
+  framing: T.sse,
+  telemetry: TELEMETRY,
+  span: "StreamSessionEvents",
+}));
+
+export type StreamSessionThreadEventsError = AnthropicOpError;
+/** Stream Session Thread Events */
+export const streamSessionThreadEvents: API.StreamingOperationMethod<
+  StreamSessionThreadEventsRequest,
+  StreamSessionThreadEventsResponse,
+  StreamSessionThreadEventsError,
+  AnthropicOpContext
+> = /*@__PURE__*/ API.makeStreaming(() => ({
+  input: __S(192, __c12, 0) as any as S.Schema<StreamSessionThreadEventsRequest>,
+  output: __S(194, __c12, 2) as any as S.Schema<StreamSessionThreadEventsResponse>,
+  errors: [],
+  serviceErrors: AnthropicServiceErrors,
+  protocol: AnthropicProtocol,
+  retry: Retry.Retry,
+  framing: T.sse,
+  telemetry: TELEMETRY,
+  span: "StreamSessionThreadEvents",
+}));
+
 export type UpdateSessionError = AnthropicOpError;
 /** Update Session */
 export const updateSession: API.OperationMethod<
@@ -2888,7 +3563,7 @@ export const updateSession: API.OperationMethod<
   UpdateSessionError,
   AnthropicOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(179, __c11, 3) as any as S.Schema<UpdateSessionRequest>,
+  input: __S(211, __c13, 3) as any as S.Schema<UpdateSessionRequest>,
   output: __S(93, __c5, 13) as any as S.Schema<BetaManagedAgentsSession>,
   errors: [],
   serviceErrors: AnthropicServiceErrors,
@@ -2906,8 +3581,8 @@ export const updateSessionResource: API.OperationMethod<
   UpdateSessionResourceError,
   AnthropicOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(192, __c12, 0) as any as S.Schema<UpdateSessionResourceRequest>,
-  output: __S(193, __c12, 1) as any as S.Schema<UpdateSessionResourceResponse>,
+  input: __S(224, __c14, 0) as any as S.Schema<UpdateSessionResourceRequest>,
+  output: __S(225, __c14, 1) as any as S.Schema<UpdateSessionResourceResponse>,
   errors: [],
   serviceErrors: AnthropicServiceErrors,
   protocol: AnthropicProtocol,
@@ -3209,7 +3884,7 @@ function __c9(j: number): any {
         }).pipe(T.Http({ method: "GET", uri: "/v1/sessions/{session_id}/threads", code: 200 })),
       ).annotate({ identifier: "ListSessionThreadsRequest" });
     case 1:
-      return S.Array(__S(226, __c14, 2));
+      return S.Array(__S(258, __c16, 2));
     case 2:
       return S.suspend(() =>
         S.Struct({
@@ -3246,13 +3921,66 @@ function __c10(j: number): any {
 function __c11(j: number): any {
   switch (j) {
     case 0:
+      return S.suspend(() =>
+        S.Struct({
+          session_id: S.String.pipe(T.Label()),
+          event_deltas__: S.optional(__S(16, __c1, 0).pipe(T.Query("event_deltas[]"))),
+          anthropicVersion: S.optional(S.String.pipe(T.Header("anthropic-version"))),
+          anthropicBeta: S.optional(__S(16, __c1, 0).pipe(T.Header("anthropic-beta"))),
+          anthropicWorkspaceId: S.optional(S.String.pipe(T.Header("anthropic-workspace-id"))),
+        }).pipe(
+          T.Http({ method: "GET", uri: "/v1/sessions/{session_id}/events/stream", code: 200 }),
+        ),
+      ).annotate({ identifier: "StreamSessionEventsRequest" });
+    case 1:
+      return S.Array(S.Unknown);
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          items: __S(177, __c11, 1),
+        }),
+      ).annotate({ identifier: "StreamSessionEventsResponse" });
+  }
+}
+function __c12(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          session_id: S.String.pipe(T.Label()),
+          thread_id: S.String.pipe(T.Label()),
+          event_deltas__: S.optional(__S(16, __c1, 0).pipe(T.Query("event_deltas[]"))),
+          anthropicVersion: S.optional(S.String.pipe(T.Header("anthropic-version"))),
+          anthropicBeta: S.optional(__S(16, __c1, 0).pipe(T.Header("anthropic-beta"))),
+          anthropicWorkspaceId: S.optional(S.String.pipe(T.Header("anthropic-workspace-id"))),
+        }).pipe(
+          T.Http({
+            method: "GET",
+            uri: "/v1/sessions/{session_id}/threads/{thread_id}/stream",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "StreamSessionThreadEventsRequest" });
+    case 1:
+      return S.Array(S.Unknown);
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          items: __S(193, __c12, 1),
+        }),
+      ).annotate({ identifier: "StreamSessionThreadEventsResponse" });
+  }
+}
+function __c13(j: number): any {
+  switch (j) {
+    case 0:
       return S.Array(S.Unknown);
     case 1:
       return S.Record(S.String, /*@__PURE__*/ S.NullOr(S.String));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          tools: S.optional(__S(176, __c11, 0)),
+          tools: S.optional(__S(208, __c13, 0)),
           mcp_servers: S.optional(__S(85, __c5, 5)),
         }),
       ).annotate({ identifier: "BetaManagedAgentsSessionAgentUpdate" });
@@ -3264,15 +3992,15 @@ function __c11(j: number): any {
           anthropicBeta: S.optional(__S(16, __c1, 0).pipe(T.Header("anthropic-beta"))),
           anthropicWorkspaceId: S.optional(S.String.pipe(T.Header("anthropic-workspace-id"))),
           title: S.optional(S.NullOr(S.String)),
-          metadata: S.optional(S.NullOr(__S(177, __c11, 1))),
+          metadata: S.optional(S.NullOr(__S(209, __c13, 1))),
           vault_ids: S.optional(__S(82, __c5, 2)),
-          agent: S.optional(__S(178, __c11, 2)),
+          agent: S.optional(__S(210, __c13, 2)),
           budget: S.optional(S.NullOr(__S(92, __c5, 12))),
         }).pipe(T.Http({ method: "POST", uri: "/v1/sessions/{session_id}", code: 200 })),
       ).annotate({ identifier: "UpdateSessionRequest" });
   }
 }
-function __c12(j: number): any {
+function __c14(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3297,7 +4025,7 @@ function __c12(j: number): any {
       });
   }
 }
-function __c13(j: number): any {
+function __c15(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3317,7 +4045,7 @@ function __c13(j: number): any {
       ).annotate({ identifier: "ArchiveSessionThreadRequest" });
   }
 }
-function __c14(j: number): any {
+function __c16(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3352,13 +4080,13 @@ function __c14(j: number): any {
           created_at: S.String,
           updated_at: S.String,
           archived_at: S.NullOr(S.String),
-          usage: S.NullOr(__S(224, __c14, 0)),
-          stats: S.NullOr(__S(225, __c14, 1)),
+          usage: S.NullOr(__S(256, __c16, 0)),
+          stats: S.NullOr(__S(257, __c16, 1)),
         }),
       ).annotate({ identifier: "BetaManagedAgentsSessionThread" });
   }
 }
-function __c15(j: number): any {
+function __c17(j: number): any {
   switch (j) {
     case 0:
       return S.Array(S.Unknown);
@@ -3374,16 +4102,16 @@ function __c15(j: number): any {
           environment_id: S.String,
           title: S.optional(S.NullOr(S.String)),
           metadata: S.optional(__S(80, __c5, 0)),
-          resources: S.optional(__S(240, __c15, 0)),
+          resources: S.optional(__S(272, __c17, 0)),
           vault_ids: S.optional(__S(82, __c5, 2)),
-          initial_events: S.optional(__S(241, __c15, 1)),
+          initial_events: S.optional(__S(273, __c17, 1)),
           budget: S.optional(__S(92, __c5, 12)),
           async_tools: S.optional(S.Unknown),
         }).pipe(T.Http({ method: "POST", uri: "/v1/sessions", code: 200 })),
       ).annotate({ identifier: "CreateSessionRequest" });
   }
 }
-function __c16(j: number): any {
+function __c18(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3403,7 +4131,7 @@ function __c16(j: number): any {
       ).annotate({ identifier: "BetaManagedAgentsDeletedSession" });
   }
 }
-function __c17(j: number): any {
+function __c19(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3431,7 +4159,7 @@ function __c17(j: number): any {
       ).annotate({ identifier: "BetaManagedAgentsDeleteSessionResource" });
   }
 }
-function __c18(j: number): any {
+function __c20(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3444,7 +4172,7 @@ function __c18(j: number): any {
       ).annotate({ identifier: "GetSessionRequest" });
   }
 }
-function __c19(j: number): any {
+function __c21(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3468,7 +4196,7 @@ function __c19(j: number): any {
       });
   }
 }
-function __c20(j: number): any {
+function __c22(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3488,7 +4216,7 @@ function __c20(j: number): any {
       ).annotate({ identifier: "GetSessionThreadRequest" });
   }
 }
-function __c21(j: number): any {
+function __c23(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3509,14 +4237,14 @@ function __c21(j: number): any {
       ).annotate({ identifier: "ListSessionEventsRequest" });
   }
 }
-function __c22(j: number): any {
+function __c24(j: number): any {
   switch (j) {
     case 0:
       return S.Array(S.Unknown);
     case 1:
       return S.suspend(() =>
         S.Struct({
-          data: __S(352, __c22, 0),
+          data: __S(384, __c24, 0),
           next_page: S.optional(S.NullOr(S.String)),
         }),
       ).annotate({ identifier: "BetaManagedAgentsListSessionEvents" });

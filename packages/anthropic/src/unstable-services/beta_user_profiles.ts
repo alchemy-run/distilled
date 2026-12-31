@@ -97,6 +97,8 @@ export interface CreateEnrollmentUrlRequest {
   /** Optional header to select the Workspace for this request. The value is a Workspace ID (for example, `wrkspc_011CZkZaBF1tNoB5wlCeusgy`). Only needed for credentials that can act on more than one Workspace. A credential that belongs to a specific Workspace may omit it; if sent, it must match that Workspace. */
   anthropicWorkspaceId?: string | undefined;
 }
+/** Object type. Always `enrollment_url`. */
+export type BetaEnrollmentUrlType = "enrollment_url";
 /** A URL to give to the entity that a user profile represents, so that the entity can enroll in a program. */
 export interface BetaEnrollmentUrl {
   /** Enrollment URL to send to the end user. Valid until `expires_at`. */
@@ -104,20 +106,22 @@ export interface BetaEnrollmentUrl {
   /** When this enrollment URL expires, in RFC 3339 format. */
   expires_at: string;
   /** Object type. Always `enrollment_url`. */
-  type: string;
+  type: BetaEnrollmentUrlType;
 }
 export type CreateUserProfileRequestAnthropicBetaList = Array<AnthropicBeta>;
 /** How the platform uses the API on behalf of the entity this profile represents. `application`: the platform sells a product that uses the API behind the scenes, and the profile represents an individual end-user of that product. `passthrough`: the platform resells raw inference, and the profile identifies the resold-to company. */
 export type BetaUserProfileAccessType = "application" | "passthrough";
+export type BetaUserProfilePolicyAttestationListMatchType = "list";
 /** The platform found the end customer in a version of the attestation key's eligibility list. */
 export interface BetaUserProfilePolicyAttestationListMatch {
-  type: string;
+  type: BetaUserProfilePolicyAttestationListMatchType;
   /** ID of the version of the attestation key's eligibility list in which the platform found the end customer, prefixed `elst_`. */
   eligibility_list_id: string;
 }
+export type BetaUserProfilePolicyAttestationDefinitionType = "policy";
 /** The platform itself applied the definition in the attestation key's policy. Only platforms that Anthropic has approved to apply the definition themselves may use this type. Others use `list`. */
 export interface BetaUserProfilePolicyAttestationDefinition {
-  type: string;
+  type: BetaUserProfilePolicyAttestationDefinitionType;
 }
 /** A policy attestation to record and how the platform established it, discriminated by `type`: `list` or `policy`. */
 export type BetaUserProfilePolicyAttestationParams =
@@ -171,14 +175,18 @@ export interface CreateUserProfileRequest {
   /** Free-form key-value data to attach to this user profile. Maximum 16 keys, with keys up to 64 characters and values up to 512 characters. Values must be non-empty strings. */
   metadata?: CreateUserProfileRequestMetadataMap | undefined;
 }
+/** Object type. Always `user_profile`. */
+export type BetaUserProfileType = "user_profile";
+export type BetaUserProfilePolicyAttestationUnspecifiedType = "unspecified";
 /** The attestation was recorded without saying how it was established. */
-export type BetaUserProfilePolicyAttestationUnspecified =
-  BetaUserProfilePolicyAttestationDefinition;
+export interface BetaUserProfilePolicyAttestationUnspecified {
+  type: BetaUserProfilePolicyAttestationUnspecifiedType;
+}
 /** A recorded policy attestation and how the platform established it, discriminated by `type`: `list`, `policy` or `unspecified`. Treat a `type` you do not recognize as `unspecified`; more may be added. */
 export type BetaUserProfilePolicyAttestation =
   | BetaUserProfilePolicyAttestationListMatch
   | BetaUserProfilePolicyAttestationDefinition
-  | BetaUserProfilePolicyAttestationDefinition;
+  | BetaUserProfilePolicyAttestationUnspecified;
 /** Policy attestations recorded on this profile, keyed by attestation key (for example `efs_edc_20261119`). Each value says how the platform established the attestation. Send the `platform-efs-attestation-2026-11-05` beta header to read these; without that header this can be `{}` whatever the profile holds. */
 export type BetaUserProfilePolicyAttestationsMap = {
   [key: string]: BetaUserProfilePolicyAttestation | undefined;
@@ -202,6 +210,7 @@ export interface BetaUserProfileExternalUserDetails {
 }
 /** Anthropic's enforcement status of this profile: `unrestricted`, `pending`, `restricted` or `banned`. More values may be added; read a value you do not recognize as `restricted`. */
 export type BetaUserProfileEnforcementStatus = "unrestricted" | "pending" | "restricted" | "banned";
+export type BetaUserProfileEnforcementActionRestrictionType = "restriction";
 /** Why Anthropic placed this enforcement action: `unsupported_region`, `fraud_or_abuse`, `high_harm`, `usage_policy_violation`, `account_compromise` or `unspecified`. More values may be added; read a value you do not recognize as `unspecified`. */
 export type BetaUserProfileEnforcementActionReason =
   | "unsupported_region"
@@ -214,7 +223,7 @@ export type BetaUserProfileEnforcementActionReason =
 export type BetaUserProfileEnforcementActionNextStep = "verify";
 /** Anthropic has limited how it serves the end user until the action is resolved. The end user may still be served in part. */
 export interface BetaUserProfileEnforcementActionRestriction {
-  type: string;
+  type: BetaUserProfileEnforcementActionRestrictionType;
   /** The action's ID (`enac_...`), stable while the action is open. */
   id: string;
   /** Why Anthropic placed the limit: `unsupported_region`, `fraud_or_abuse`, `high_harm`, `usage_policy_violation`, `account_compromise` or `unspecified`. */
@@ -226,9 +235,10 @@ export interface BetaUserProfileEnforcementActionRestriction {
   /** When the action ends on its own, in RFC 3339 format; it stops showing once this time has passed. `null` when it has no end date, and always `null` when `reason` is `account_compromise`. */
   expires_at: string | null;
 }
+export type BetaUserProfileEnforcementActionBanType = "ban";
 /** Anthropic has stopped serving the end user where the ban applies and does not plan to serve them there again. */
 export interface BetaUserProfileEnforcementActionBan {
-  type: string;
+  type: BetaUserProfileEnforcementActionBanType;
   /** The action's ID (`enac_...`), stable while the action is open. */
   id: string;
   /** Why Anthropic placed the limit: `unsupported_region`, `fraud_or_abuse`, `high_harm`, `usage_policy_violation`, `account_compromise` or `unspecified`. */
@@ -307,7 +317,7 @@ export interface BetaUserProfile {
   /** Unique identifier for this user profile, prefixed `uprof_`. */
   id: string;
   /** Object type. Always `user_profile`. */
-  type: string;
+  type: BetaUserProfileType;
   /** Real-world name of the entity this profile represents (company or individual). For a company the platform resells Claude access to (`access_type` `passthrough`) this is that company's name. `null` until the platform supplies one. */
   name: string | null;
   /** How the platform uses the API for this entity: `application` (default) or `passthrough`. Absent under the legacy `user-profiles-2026-03-24` beta header. */
@@ -330,8 +340,11 @@ export interface BetaUserProfile {
   updated_at: string;
 }
 export type CreateUserProfileActionUrlRequestAnthropicBetaList = Array<AnthropicBeta>;
+export type BetaUserProfileEnrollEndUserActionType = "enroll_end_user";
 /** The end-user that the profile represents enrolls in a program. */
-export type BetaUserProfileEnrollEndUserAction = BetaUserProfilePolicyAttestationDefinition;
+export interface BetaUserProfileEnrollEndUserAction {
+  type: BetaUserProfileEnrollEndUserActionType | (string & {});
+}
 export interface CreateUserProfileActionUrlRequest {
   /** The ID of the user profile the action is for (`uprof_...`). */
   user_profile_id: string;
@@ -342,12 +355,14 @@ export interface CreateUserProfileActionUrlRequest {
   /** Optional header to select the Workspace for this request. The value is a Workspace ID (for example, `wrkspc_011CZkZaBF1tNoB5wlCeusgy`). Only needed for credentials that can act on more than one Workspace. A credential that belongs to a specific Workspace may omit it; if sent, it must match that Workspace. */
   anthropicWorkspaceId?: string | undefined;
   /** The action that the person who opens the URL takes. */
-  action: BetaUserProfilePolicyAttestationDefinition;
+  action: BetaUserProfileEnrollEndUserAction;
 }
+/** Object type. Always `user_profile_action_url`. */
+export type BetaUserProfileActionUrlType = "user_profile_action_url";
 /** A URL to give to the person who takes the requested action. */
 export interface BetaUserProfileActionUrl {
   /** Object type. Always `user_profile_action_url`. */
-  type: string;
+  type: BetaUserProfileActionUrlType;
   /** The URL to give to the person who takes the action. Anyone who holds it can open it until `expires_at`. */
   url: string;
   /** When the URL stops working, in RFC 3339 format. */
@@ -364,13 +379,15 @@ export interface DeleteUserProfileRequest {
   /** Optional header to select the Workspace for this request. The value is a Workspace ID (for example, `wrkspc_011CZkZaBF1tNoB5wlCeusgy`). Only needed for credentials that can act on more than one Workspace. A credential that belongs to a specific Workspace may omit it; if sent, it must match that Workspace. */
   anthropicWorkspaceId?: string | undefined;
 }
+/** Object type. Always `user_profile_deleted`. */
+export type BetaDeletedUserProfileType = "user_profile_deleted";
 export interface BetaDeletedUserProfile {
   /** Identifier of the deleted user profile, prefixed `uprof_`. */
   user_profile_id: string;
   /** Identifier of the deleted user profile, prefixed `uprof_`. */
   id: string;
   /** Object type. Always `user_profile_deleted`. */
-  type: string;
+  type: BetaDeletedUserProfileType;
 }
 export type DownloadEligibilityListRequestAnthropicBetaList = Array<AnthropicBeta>;
 export interface DownloadEligibilityListRequest {
@@ -399,6 +416,8 @@ export interface GetEligibilityListRequest {
   /** Optional header to select the Workspace for this request. The value is a Workspace ID (for example, `wrkspc_011CZkZaBF1tNoB5wlCeusgy`). Only needed for credentials that can act on more than one Workspace. A credential that belongs to a specific Workspace may omit it; if sent, it must match that Workspace. */
   anthropicWorkspaceId?: string | undefined;
 }
+/** Object type. Always `eligibility_list`. */
+export type BetaEligibilityListType = "eligibility_list";
 /** The length and hash of a version's file: of the file itself, not of a compressed transfer. */
 export interface BetaEligibilityListFile {
   /** The file's length in bytes. */
@@ -409,7 +428,7 @@ export interface BetaEligibilityListFile {
 /** One version of an eligibility list: the organizations that Anthropic has determined meet the definition in one of its policies. Each version is complete, is one file, and never changes. */
 export interface BetaEligibilityList {
   /** Object type. Always `eligibility_list`. */
-  type: string;
+  type: BetaEligibilityListType;
   /** Unique identifier for this version, prefixed `elst_`. Each version of a list has a new one. */
   id: string;
   /** The policy attestation key that names this version's list. */
@@ -430,6 +449,9 @@ export interface GetGoogleManagedDataControlsRequest {
   /** Optional header to select the Workspace for this request. The value is a Workspace ID (for example, `wrkspc_011CZkZaBF1tNoB5wlCeusgy`). Only needed for credentials that can act on more than one Workspace. A credential that belongs to a specific Workspace may omit it; if sent, it must match that Workspace. */
   anthropicWorkspaceId?: string | undefined;
 }
+/** Object type. Always `google_managed_data_controls`. */
+export type BetaGoogleManagedDataControlsType = "google_managed_data_controls";
+export type BetaGoogleManagedCmekDisabledType = "disabled";
 /** A key that a region has retired. Keep the key usable until `expires_at`. */
 export interface BetaGoogleManagedRetiredKey {
   /** The ID of the retired External Key (`ekey_...`). */
@@ -443,29 +465,33 @@ export interface BetaGoogleManagedRetiredKey {
 export type BetaGoogleManagedCmekDisabledRetiredKeysList = Array<BetaGoogleManagedRetiredKey>;
 /** The control is off and has no keys. */
 export interface BetaGoogleManagedCmekDisabled {
-  type: string;
+  type: BetaGoogleManagedCmekDisabledType;
   /** Keys that a region has retired, earliest `expires_at` first. */
   retired_keys: BetaGoogleManagedCmekDisabledRetiredKeysList;
 }
+export type BetaGoogleManagedCmekEnabledType = "enabled";
 /** The ID of the External Key configured for each region (`ekey_...`), keyed by region code. A region with no key is left out. */
 export type BetaGoogleManagedCmekEnabledExternalKeyIdsMap = { [key: string]: string | undefined };
+export type BetaGoogleManagedCmekRegionNotConfiguredType = "not_configured";
 /** No key is set for this region. */
 export interface BetaGoogleManagedCmekRegionNotConfigured {
-  type: string;
+  type: BetaGoogleManagedCmekRegionNotConfiguredType;
   /** The ID of the External Key that the region applies now (`ekey_...`). While a replacement key is `pending` or `failed`, this is the previous key. `null` when the region applies no key. */
   effective_external_key_id: string | null;
 }
+export type BetaGoogleManagedCmekRegionPendingType = "pending";
 /** The region is validating the configured key, or the key has passed validation and the region has not started to apply it. */
 export interface BetaGoogleManagedCmekRegionPending {
-  type: string;
+  type: BetaGoogleManagedCmekRegionPendingType;
   /** The ID of the External Key that the region applies now (`ekey_...`). While a replacement key is `pending` or `failed`, this is the previous key. `null` when the region applies no key. */
   effective_external_key_id: string | null;
   /** Why the latest validation attempt failed. `null` when no attempt has failed. */
   error: string | null;
 }
+export type BetaGoogleManagedCmekRegionActiveType = "active";
 /** The configured key passed validation, and the region applies it. */
 export interface BetaGoogleManagedCmekRegionActive {
-  type: string;
+  type: BetaGoogleManagedCmekRegionActiveType;
   /** The ID of the External Key that the region applies now (`ekey_...`). While a replacement key is `pending` or `failed`, this is the previous key. `null` when the region applies no key. */
   effective_external_key_id: string | null;
   /** When the status last became `active`, in RFC 3339 format. */
@@ -475,23 +501,29 @@ export interface BetaGoogleManagedCmekRegionActive {
   /** Why Google Cloud KMS refused the region's latest use of the key. `null` when the region has no refusal to report. A `null` does not mean that the key works. */
   error: string | null;
 }
+export type BetaGoogleManagedCmekRegionFailedType = "failed";
 /** The region stopped retrying validation before the configured key passed. To restart validation, send the region a key again. It can be the same key. */
 export interface BetaGoogleManagedCmekRegionFailed {
-  type: string;
+  type: BetaGoogleManagedCmekRegionFailedType;
   /** The ID of the External Key that the region applies now (`ekey_...`). While a replacement key is `pending` or `failed`, this is the previous key. `null` when the region applies no key. */
   effective_external_key_id: string | null;
   /** Why the region cannot use the configured key. */
   error: string;
 }
+export type BetaGoogleManagedCmekRegionSuspendedType = "suspended";
 /** Anthropic has withdrawn or paused its approval of customer-managed keys for this profile, so the region does not apply the control. */
-export type BetaGoogleManagedCmekRegionSuspended = BetaGoogleManagedCmekRegionNotConfigured;
+export interface BetaGoogleManagedCmekRegionSuspended {
+  type: BetaGoogleManagedCmekRegionSuspendedType;
+  /** The ID of the External Key that the region applies now (`ekey_...`). While a replacement key is `pending` or `failed`, this is the previous key. `null` when the region applies no key. */
+  effective_external_key_id: string | null;
+}
 /** One region's status for the `cmek` control, discriminated by `type`. */
 export type BetaGoogleManagedCmekRegionStatus =
   | BetaGoogleManagedCmekRegionNotConfigured
   | BetaGoogleManagedCmekRegionPending
   | BetaGoogleManagedCmekRegionActive
   | BetaGoogleManagedCmekRegionFailed
-  | BetaGoogleManagedCmekRegionNotConfigured;
+  | BetaGoogleManagedCmekRegionSuspended;
 /** One status for each region, keyed by region code. */
 export type BetaGoogleManagedCmekRegionStatuses = {
   [key: string]: BetaGoogleManagedCmekRegionStatus | undefined;
@@ -500,7 +532,7 @@ export type BetaGoogleManagedCmekRegionStatuses = {
 export type BetaGoogleManagedCmekEnabledRetiredKeysList = Array<BetaGoogleManagedRetiredKey>;
 /** The control is on and has a key for at least one region. */
 export interface BetaGoogleManagedCmekEnabled {
-  type: string;
+  type: BetaGoogleManagedCmekEnabledType;
   /** The ID of the External Key configured for each region (`ekey_...`), keyed by region code. A region with no key is left out. */
   external_key_ids: BetaGoogleManagedCmekEnabledExternalKeyIdsMap;
   /** Each region's status for the control, keyed by region code. A region that your organization is not offered may have no entry, and Anthropic may add regions. */
@@ -512,6 +544,7 @@ export interface BetaGoogleManagedCmekEnabled {
 export type BetaGoogleManagedCmekControl =
   | BetaGoogleManagedCmekDisabled
   | BetaGoogleManagedCmekEnabled;
+export type BetaGoogleManagedStorageDisabledType = "disabled";
 /** A bucket that a region has retired. Until `expires_at`, keep the bucket and Anthropic's access to it as they were when the bucket passed verification. */
 export interface BetaGoogleManagedRetiredBucket {
   /** The number of the Google Cloud project that holds the bucket, in decimal. */
@@ -528,10 +561,11 @@ export type BetaGoogleManagedStorageDisabledRetiredBucketsList =
   Array<BetaGoogleManagedRetiredBucket>;
 /** The control is off and has no buckets. */
 export interface BetaGoogleManagedStorageDisabled {
-  type: string;
+  type: BetaGoogleManagedStorageDisabledType;
   /** Buckets that a region has retired, earliest `expires_at` first. */
   retired_buckets: BetaGoogleManagedStorageDisabledRetiredBucketsList;
 }
+export type BetaGoogleManagedStorageEnabledType = "enabled";
 /** The bucket configured for a region. */
 export interface BetaGoogleManagedStorageBucket {
   /** The number of the Google Cloud project that holds the bucket, in decimal. */
@@ -549,6 +583,7 @@ export interface BetaGoogleManagedStorageBucket {
 export type BetaGoogleManagedStorageEnabledBucketsMap = {
   [key: string]: BetaGoogleManagedStorageBucket | undefined;
 };
+export type BetaGoogleManagedStorageRegionNotConfiguredType = "not_configured";
 /** A Cloud Storage bucket, named by the project that holds it and by its own name. */
 export interface BetaGoogleManagedBucketReference {
   /** The number of the Google Cloud project that holds the bucket, in decimal. */
@@ -558,10 +593,11 @@ export interface BetaGoogleManagedBucketReference {
 }
 /** No bucket is set for this region. */
 export interface BetaGoogleManagedStorageRegionNotConfigured {
-  type: string;
+  type: BetaGoogleManagedStorageRegionNotConfiguredType;
   /** The bucket that the region applies now. While a replacement bucket is `pending` or `failed`, this is the previous bucket. `null` when the region applies no bucket. */
   effective_bucket: BetaGoogleManagedBucketReference | null;
 }
+export type BetaGoogleManagedStorageRegionPendingType = "pending";
 /** Which check failed, such as `label_mismatch` or `grant_mismatch`. Anthropic may add values. */
 export type BetaGoogleManagedStorageFailedCheckCheck =
   | "label_mismatch"
@@ -595,18 +631,19 @@ export type BetaGoogleManagedStorageRegionPendingFailedChecksList =
   Array<BetaGoogleManagedStorageFailedCheck>;
 /** The region is verifying the configured bucket. */
 export interface BetaGoogleManagedStorageRegionPending {
-  type: string;
+  type: BetaGoogleManagedStorageRegionPendingType;
   /** The bucket that the region applies now. While a replacement bucket is `pending` or `failed`, this is the previous bucket. `null` when the region applies no bucket. */
   effective_bucket: BetaGoogleManagedBucketReference | null;
   /** The checks that the latest reported verification attempt failed. Empty when none has failed. */
   failed_checks: BetaGoogleManagedStorageRegionPendingFailedChecksList;
 }
+export type BetaGoogleManagedStorageRegionActiveType = "active";
 /** The checks that the latest reported daily verification failed. Empty when it passed. */
 export type BetaGoogleManagedStorageRegionActiveFailedChecksList =
   Array<BetaGoogleManagedStorageFailedCheck>;
 /** The configured bucket passed verification, and the region applies it. */
 export interface BetaGoogleManagedStorageRegionActive {
-  type: string;
+  type: BetaGoogleManagedStorageRegionActiveType;
   /** The bucket that the region applies now. While a replacement bucket is `pending` or `failed`, this is the previous bucket. `null` when the region applies no bucket. */
   effective_bucket: BetaGoogleManagedBucketReference | null;
   /** When the status last became `active`, in RFC 3339 format. */
@@ -614,26 +651,32 @@ export interface BetaGoogleManagedStorageRegionActive {
   /** The checks that the latest reported daily verification failed. Empty when it passed. */
   failed_checks: BetaGoogleManagedStorageRegionActiveFailedChecksList;
 }
+export type BetaGoogleManagedStorageRegionFailedType = "failed";
 /** The checks that the last reported verification attempt failed. */
 export type BetaGoogleManagedStorageRegionFailedFailedChecksList =
   Array<BetaGoogleManagedStorageFailedCheck>;
 /** The region stopped retrying verification before the configured bucket passed. To restart verification, send the region a bucket again. It can be the same bucket. */
 export interface BetaGoogleManagedStorageRegionFailed {
-  type: string;
+  type: BetaGoogleManagedStorageRegionFailedType;
   /** The bucket that the region applies now. While a replacement bucket is `pending` or `failed`, this is the previous bucket. `null` when the region applies no bucket. */
   effective_bucket: BetaGoogleManagedBucketReference | null;
   /** The checks that the last reported verification attempt failed. */
   failed_checks: BetaGoogleManagedStorageRegionFailedFailedChecksList;
 }
+export type BetaGoogleManagedStorageRegionSuspendedType = "suspended";
 /** Anthropic has withdrawn or paused its approval of customer-owned storage for this profile, so the region does not apply the control. */
-export type BetaGoogleManagedStorageRegionSuspended = BetaGoogleManagedStorageRegionNotConfigured;
+export interface BetaGoogleManagedStorageRegionSuspended {
+  type: BetaGoogleManagedStorageRegionSuspendedType;
+  /** The bucket that the region applies now. While a replacement bucket is `pending` or `failed`, this is the previous bucket. `null` when the region applies no bucket. */
+  effective_bucket: BetaGoogleManagedBucketReference | null;
+}
 /** One region's status for the `storage` control, discriminated by `type`. */
 export type BetaGoogleManagedStorageRegionStatus =
   | BetaGoogleManagedStorageRegionNotConfigured
   | BetaGoogleManagedStorageRegionPending
   | BetaGoogleManagedStorageRegionActive
   | BetaGoogleManagedStorageRegionFailed
-  | BetaGoogleManagedStorageRegionNotConfigured;
+  | BetaGoogleManagedStorageRegionSuspended;
 /** One status for each region, keyed by region code. */
 export type BetaGoogleManagedStorageRegionStatuses = {
   [key: string]: BetaGoogleManagedStorageRegionStatus | undefined;
@@ -643,7 +686,7 @@ export type BetaGoogleManagedStorageEnabledRetiredBucketsList =
   Array<BetaGoogleManagedRetiredBucket>;
 /** The control is on and has a bucket for at least one region. */
 export interface BetaGoogleManagedStorageEnabled {
-  type: string;
+  type: BetaGoogleManagedStorageEnabledType;
   /** The bucket configured for each region, keyed by region code. A region with no bucket is left out. */
   buckets: BetaGoogleManagedStorageEnabledBucketsMap;
   /** Each region's status for the control, keyed by region code. A region that your organization is not offered may have no entry, and Anthropic may add regions. */
@@ -658,7 +701,7 @@ export type BetaGoogleManagedStorageControl =
 /** A user profile's encryption key and storage bucket settings for Claude on Google Cloud's Agent Platform. Every user profile has one of these objects. You can read and update it, but not create or delete it. Keys and buckets are set for each region. A request's region depends on the Google endpoint it is sent to: `us` is the US multi-region endpoint and the regional endpoint of every location whose name starts with `us-`, `eu` is the EU multi-region endpoint and the regional endpoint of every location whose name starts with `europe-`, `sg` is the `asia-southeast1` regional endpoint, and `global` is the global endpoint, wherever Google serves the request. Anthropic may add regions. */
 export interface BetaGoogleManagedDataControls {
   /** Object type. Always `google_managed_data_controls`. */
-  type: string;
+  type: BetaGoogleManagedDataControlsType;
   /** The ID of the user profile that these controls belong to (`uprof_...`). */
   user_profile_id: string;
   /** The customer-managed encryption key control: the key in the end customer's Google Cloud KMS that is set for each region. */
@@ -741,36 +784,44 @@ export interface BetaListUserProfilesResponse {
   next_page: string | null;
 }
 export type UpdateGoogleManagedDataControlsRequestAnthropicBetaList = Array<AnthropicBeta>;
+export type BetaGoogleManagedCmekDisabledParamsType = "disabled";
 /** Turns the control off and removes every region's key. */
-export type BetaGoogleManagedCmekDisabledParams = BetaUserProfilePolicyAttestationDefinition;
+export interface BetaGoogleManagedCmekDisabledParams {
+  type: BetaGoogleManagedCmekDisabledParamsType;
+}
+export type BetaGoogleManagedCmekEnabledParamsType = "enabled";
 export type BetaGoogleManagedCmekEnabledParamsExternalKeyIdsMap = {
   [key: string]: string | null | undefined;
 };
 /** Turns the control on, or changes its keys while it is on. */
 export interface BetaGoogleManagedCmekEnabledParams {
-  type: string;
+  type: BetaGoogleManagedCmekEnabledParamsType;
   /** The External Key to use in each region, keyed by region code, such as `us` or `eu`. An External Key ID (`ekey_...`) sets that region's key, `null` removes it, and a region you leave out keeps its key. While the control is on, at least one region must have a key. */
   external_key_ids?: BetaGoogleManagedCmekEnabledParamsExternalKeyIdsMap | null | undefined;
 }
 /** How to set the `cmek` control, discriminated by `type`. */
 export type BetaGoogleManagedCmekControlParams =
-  | BetaUserProfilePolicyAttestationDefinition
+  | BetaGoogleManagedCmekDisabledParams
   | BetaGoogleManagedCmekEnabledParams;
+export type BetaGoogleManagedStorageDisabledParamsType = "disabled";
 /** Turns the control off and removes every region's bucket. */
-export type BetaGoogleManagedStorageDisabledParams = BetaUserProfilePolicyAttestationDefinition;
+export interface BetaGoogleManagedStorageDisabledParams {
+  type: BetaGoogleManagedStorageDisabledParamsType;
+}
+export type BetaGoogleManagedStorageEnabledParamsType = "enabled";
 /** The bucket to use in each region, keyed by region code, such as `us` or `eu`. An object with `project_number` and `bucket_name` sets that region's bucket, `null` removes it, and a region you leave out keeps its bucket. A bucket can serve only one region. While the control is on, at least one region must have a bucket. */
 export type BetaGoogleManagedStorageEnabledParamsBucketsMap = {
   [key: string]: BetaGoogleManagedBucketReference | null | undefined;
 };
 /** Turns the control on, or changes its buckets while it is on. */
 export interface BetaGoogleManagedStorageEnabledParams {
-  type: string;
+  type: BetaGoogleManagedStorageEnabledParamsType;
   /** The bucket to use in each region, keyed by region code, such as `us` or `eu`. An object with `project_number` and `bucket_name` sets that region's bucket, `null` removes it, and a region you leave out keeps its bucket. A bucket can serve only one region. While the control is on, at least one region must have a bucket. */
   buckets?: BetaGoogleManagedStorageEnabledParamsBucketsMap | undefined;
 }
 /** How to set the `storage` control, discriminated by `type`. */
 export type BetaGoogleManagedStorageControlParams =
-  | BetaUserProfilePolicyAttestationDefinition
+  | BetaGoogleManagedStorageDisabledParams
   | BetaGoogleManagedStorageEnabledParams;
 export interface UpdateGoogleManagedDataControlsRequest {
   /** The ID of the user profile whose Google-managed data controls to update (`uprof_...`). */

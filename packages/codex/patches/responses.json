@@ -1,0 +1,82 @@
+{
+  "description": "The schema bundle does not pair a request with its response; convert pairs `<X>Params` with `<X>Response`. These 11 requests break that rule or take no params. Each response is the `response:` of the request in `client_request_definitions!` (openai/codex codex-rs/app-server-protocol/src/protocol/common.rs, rust-v0.180.0).",
+  "patches": [
+    {
+      "op": "replace",
+      "path": "/shapes/com.openai.codex#AccountGatewayOAuthCancel/output",
+      "value": {
+        "target": "com.openai.codex#GatewayOAuthCancelResponse"
+      }
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.openai.codex#ModelProviderDefaultSet/output",
+      "value": {
+        "target": "com.openai.codex#ConfigWriteResponse"
+      }
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.openai.codex#ConfigMcpServerReload/output",
+      "value": {
+        "target": "com.openai.codex#McpServerRefreshResponse"
+      }
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.openai.codex#ReadWindowsSandboxReadiness/output",
+      "value": {
+        "target": "com.openai.codex#WindowsSandboxReadinessResponse"
+      }
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.openai.codex#AccountLogout/output",
+      "value": {
+        "target": "com.openai.codex#LogoutAccountResponse"
+      }
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.openai.codex#AccountSecuritySetupRead/output",
+      "value": {
+        "target": "com.openai.codex#GetAccountSecuritySetupResponse"
+      }
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.openai.codex#AccountWorkspaceMessagesRead/output",
+      "value": {
+        "target": "com.openai.codex#GetWorkspaceMessagesResponse"
+      }
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.openai.codex#ExternalAgentConfigImportReadHistories/output",
+      "value": {
+        "target": "com.openai.codex#ExternalAgentConfigImportHistoriesReadResponse"
+      }
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.openai.codex#ConfigValueWrite/output",
+      "value": {
+        "target": "com.openai.codex#ConfigWriteResponse"
+      }
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.openai.codex#ConfigBatchWrite/output",
+      "value": {
+        "target": "com.openai.codex#ConfigWriteResponse"
+      }
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.openai.codex#ConfigRequirementsRead/output",
+      "value": {
+        "target": "com.openai.codex#ConfigRequirementsReadResponse"
+      }
+    }
+  ]
+}

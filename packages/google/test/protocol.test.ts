@@ -2,10 +2,12 @@ import { isTransientError } from "@distilled.cloud/core/category";
 import * as ResponseValidation from "@distilled.cloud/core/response-validation";
 import * as Effect from "effect/Effect";
 import * as HttpClient from "effect/http/HttpClient";
+import * as HttpClientRequest from "effect/http/HttpClientRequest";
 import * as HttpClientResponse from "effect/http/HttpClientResponse";
 import * as Layer from "effect/Layer";
 import * as Option from "effect/Option";
 import * as Redacted from "effect/Redacted";
+import * as Stream from "effect/Stream";
 import { describe, expect, test } from "vitest";
 import { fromAccessToken } from "../src/credential-providers/from-access-token.ts";
 import { Credentials } from "../src/credentials-service.ts";
@@ -38,6 +40,7 @@ import {
 } from "../src/services/secretmanager_v1.ts";
 import {
   getObjects,
+  getObjectsMetadata,
   insertBuckets,
   testIamPermissionsBuckets,
 } from "../src/services/storage_v1.ts";
@@ -137,7 +140,7 @@ describe("request encoding", () => {
 
   test("prefixes the per-service base URL including its service path", async () => {
     const { calls, layer } = fakeGoogle();
-    await run(getObjects({ bucket: "my-bucket", object: "file.txt" }), layer);
+    await run(getObjectsMetadata({ bucket: "my-bucket", object: "file.txt" }), layer);
     expect(calls[0].method).toBe("GET");
     expect(calls[0].url.href).toBe(
       "https://storage.googleapis.com/storage/v1/b/my-bucket/o/file.txt?alt=json",
@@ -170,7 +173,7 @@ describe("request encoding", () => {
 
   test("plain {param} labels are fully percent-encoded, including '/'", async () => {
     const { calls, layer } = fakeGoogle();
-    await run(getObjects({ bucket: "b", object: "dir/sub file.txt" }), layer);
+    await run(getObjectsMetadata({ bucket: "b", object: "dir/sub file.txt" }), layer);
     expect(calls[0].url.pathname).toBe("/storage/v1/b/b/o/dir%2Fsub%20file.txt");
   });
 
@@ -313,7 +316,7 @@ describe("endpoint selection", () => {
   test("an Endpoint override replaces the origin and keeps the service path", async () => {
     const { calls, layer } = fakeGoogle();
     await run(
-      getObjects({ bucket: "b", object: "o" }).pipe(
+      getObjectsMetadata({ bucket: "b", object: "o" }).pipe(
         Effect.provide(Endpoint.of("http://localhost:4443/proxy/")),
       ),
       layer,
@@ -335,7 +338,7 @@ describe("endpoint selection", () => {
   test("an Endpoint override resolving undefined is ignored", async () => {
     const { calls, layer } = fakeGoogle();
     await run(
-      getObjects({ bucket: "b", object: "o" }).pipe(
+      getObjectsMetadata({ bucket: "b", object: "o" }).pipe(
         Effect.provide(Layer.succeed(Endpoint.Endpoint, Option.none())),
       ),
       layer,
@@ -512,12 +515,44 @@ describe("success decoding", () => {
   });
 });
 
+describe("media download", () => {
+  const bytes = new Uint8Array([0xff, 0xd8, 0xff, 0x00, 0x01]);
+  const input = { bucket: "my-bucket", object: "photo.jpg" };
+
+  test("streams the bytes unchanged, also through a wrapped client", async () => {
+    const urls: string[] = [];
+    const client = HttpClient.make((request, url) => {
+      urls.push(url.href);
+      return Effect.succeed(
+        HttpClientResponse.fromWeb(
+          request,
+          new Response(bytes, { headers: { "content-type": "image/jpeg" } }),
+        ),
+      );
+    }).pipe(HttpClient.mapRequest(HttpClientRequest.setHeader("x-test", "1")));
+    const out = await run(getObjects(input), Layer.succeed(HttpClient.HttpClient, client));
+    expect(out.contentType).toBe("image/jpeg");
+    expect(await Effect.runPromise(Stream.mkUint8Array(out.body))).toEqual(bytes);
+    expect(urls).toEqual([
+      "https://storage.googleapis.com/storage/v1/b/my-bucket/o/photo.jpg?alt=media",
+    ]);
+  });
+
+  test("a failed download is the operation's typed error", async () => {
+    const { layer } = fakeGoogle(404, envelope(404, "NOT_FOUND", "No such object"));
+    expect(await runFlip(getObjects(input), layer)).toMatchObject({
+      _tag: "NotFound",
+      message: "No such object",
+    });
+  });
+});
+
 describe("64-bit integers", () => {
   const generation = 1777031138824767043n;
 
   test("go out as strings of digits, in the URL and in the body", async () => {
     const { calls, layer } = fakeGoogle();
-    await run(getObjects({ bucket: "b", object: "o", generation }), layer);
+    await run(getObjectsMetadata({ bucket: "b", object: "o", generation }), layer);
     await run(
       insertBuckets({ project: "p", retentionPolicy: { retentionPeriod: generation } }),
       layer,
@@ -530,7 +565,7 @@ describe("64-bit integers", () => {
 
   test("come back as bigint, in every validation mode", async () => {
     const { layer } = fakeGoogle(200, JSON.stringify({ name: "o", generation: `${generation}` }));
-    const call = getObjects({ bucket: "b", object: "o" });
+    const call = getObjectsMetadata({ bucket: "b", object: "o" });
     expect(await run(call, layer)).toEqual({ name: "o", generation });
     expect(await run(Effect.provide(call, ResponseValidation.strict), layer)).toEqual({
       name: "o",

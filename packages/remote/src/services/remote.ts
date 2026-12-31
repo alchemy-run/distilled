@@ -3841,15 +3841,15 @@ export type WebhookTriggerBillingParamsDocumentType =
   | "supplemental_service_credit_note"
   | "prefunding_credit_note"
   | "reconciliation_credit_note"
-  | "eor_reserve_credit_note"
-  | "eor_reserve_invoice"
-  | "remote_plan_invoice"
-  | "contractor_management_invoice"
+  | "cor_service_invoice"
   | "credit_note"
   | "peo_service_invoice"
-  | "payroll_service_invoice"
-  | "cor_service_invoice"
-  | "peo_payroll_invoice";
+  | "eor_reserve_credit_note"
+  | "eor_reserve_invoice"
+  | "peo_payroll_invoice"
+  | "contractor_management_invoice"
+  | "remote_plan_invoice"
+  | "payroll_service_invoice";
 export type WebhookTriggerBillingParamsEventType = "billing_document.issued";
 export interface WebhookTriggerBillingParams {
   document_type: WebhookTriggerBillingParamsDocumentType | (string & {});
@@ -4720,21 +4720,21 @@ export interface GetBillingDocumentPdfRequest {
 }
 export interface GetBillingDocumentPdfResponse {}
 export type GetBillingDocumentsRequestType =
-  | "supplemental_service_invoice"
-  | "reconciliation_credit_note"
-  | "eor_reserve_credit_note"
-  | "supplemental_service_credit_note"
-  | "eor_reserve_invoice"
-  | "prefunding_invoice"
-  | "remote_plan_invoice"
-  | "contractor_management_invoice"
-  | "credit_note"
-  | "prefunding_credit_note"
-  | "peo_service_invoice"
-  | "reconciliation_invoice"
-  | "payroll_service_invoice"
   | "cor_service_invoice"
-  | "peo_payroll_invoice";
+  | "credit_note"
+  | "peo_service_invoice"
+  | "reconciliation_credit_note"
+  | "prefunding_invoice"
+  | "eor_reserve_credit_note"
+  | "supplemental_service_invoice"
+  | "eor_reserve_invoice"
+  | "reconciliation_invoice"
+  | "peo_payroll_invoice"
+  | "contractor_management_invoice"
+  | "remote_plan_invoice"
+  | "supplemental_service_credit_note"
+  | "prefunding_credit_note"
+  | "payroll_service_invoice";
 export interface GetBillingDocumentsRequest {
   /** The month for the billing documents (in ISO-8601 format) */
   period?: string | undefined;
@@ -4746,21 +4746,21 @@ export interface GetBillingDocumentsRequest {
   page_size?: number | undefined;
 }
 export type BillingDocumentsResponseDataBillingDocumentsItemBillingDocumentType =
-  | "supplemental_service_invoice"
-  | "reconciliation_credit_note"
-  | "eor_reserve_credit_note"
-  | "supplemental_service_credit_note"
-  | "eor_reserve_invoice"
-  | "prefunding_invoice"
-  | "remote_plan_invoice"
-  | "contractor_management_invoice"
-  | "credit_note"
-  | "prefunding_credit_note"
-  | "peo_service_invoice"
-  | "reconciliation_invoice"
-  | "payroll_service_invoice"
   | "cor_service_invoice"
-  | "peo_payroll_invoice";
+  | "credit_note"
+  | "peo_service_invoice"
+  | "reconciliation_credit_note"
+  | "prefunding_invoice"
+  | "eor_reserve_credit_note"
+  | "supplemental_service_invoice"
+  | "eor_reserve_invoice"
+  | "reconciliation_invoice"
+  | "peo_payroll_invoice"
+  | "contractor_management_invoice"
+  | "remote_plan_invoice"
+  | "supplemental_service_credit_note"
+  | "prefunding_credit_note"
+  | "payroll_service_invoice";
 export interface BillingDocumentsResponseDataBillingDocumentsItem {
   /** The entity issuing the billing document. Null if not applicable. */
   bill_from?: string | null | undefined;
@@ -11536,7 +11536,14 @@ export interface PutEmployeeEmergencyContactRequest {
   /** Emergency contact information. As its properties may vary depending on the country, you must query the [Show form schema](#tag/Countries/operation/get_show_form_country) endpoint passing the country code and `emergency_contact_details` as path parameters. */
   emergency_contact_details: unknown;
 }
+/** Use latest version */
+export type PutEmployeeFederalTaxesRequestJsonSchemaVersionCase1 = "latest";
+export type PutEmployeeFederalTaxesRequestJsonSchemaVersion =
+  | number
+  | PutEmployeeFederalTaxesRequestJsonSchemaVersionCase1;
 export interface PutEmployeeFederalTaxesRequest {
+  /** Version of the form schema */
+  json_schema_version?: PutEmployeeFederalTaxesRequestJsonSchemaVersion | undefined;
   /** Federal taxes params. As its properties may vary depending on the country, you must query the [Show form schema](#tag/Countries/operation/get_show_form_country) endpoint passing the country code and `global_payroll_federal_taxes` as path parameters. */
   federal_taxes: unknown;
 }
@@ -11692,15 +11699,29 @@ export interface PutEmploymentEmergencyContactRequest {
   /** Emergency contact information. As its properties may vary depending on the country, you must query the [Show form schema](#tag/Countries/operation/get_show_form_country) endpoint passing the country code and `emergency_contact_details` as path parameters. */
   emergency_contact_details: unknown;
 }
+/** Use latest version */
+export type PutEmploymentFederalTaxesRequestJsonSchemaVersionCase1 = "latest";
+export type PutEmploymentFederalTaxesRequestJsonSchemaVersion =
+  | number
+  | PutEmploymentFederalTaxesRequestJsonSchemaVersionCase1;
 export interface PutEmploymentFederalTaxesRequest {
   /** Employment ID */
   employment_id: string;
+  /** Version of the form schema */
+  json_schema_version?: PutEmploymentFederalTaxesRequestJsonSchemaVersion | undefined;
   /** Federal taxes params. As its properties may vary depending on the country, you must query the [Show form schema](#tag/Countries/operation/get_show_form_country) endpoint passing the country code and `global_payroll_federal_taxes` as path parameters. */
   federal_taxes: unknown;
 }
+/** Use latest version */
+export type PutEmploymentFederalTaxesRequestJsonSchemaVersionCase12 = "latest";
+export type PutEmploymentFederalTaxesRequestJsonSchemaVersion2 =
+  | number
+  | PutEmploymentFederalTaxesRequestJsonSchemaVersionCase12;
 export interface PutEmploymentFederalTaxesRequest2 {
   /** Employment ID */
   employment_id: string;
+  /** Version of the form schema */
+  json_schema_version?: PutEmploymentFederalTaxesRequestJsonSchemaVersion2 | undefined;
   /** Federal taxes params. As its properties may vary depending on the country, you must query the [Show form schema](#tag/Countries/operation/get_show_form_country) endpoint passing the country code and `global_payroll_federal_taxes` as path parameters. */
   federal_taxes: unknown;
 }
@@ -12076,26 +12097,26 @@ export interface ConflictResponse {
 }
 /** A machine-readable error code identifying the specific type of resource error. */
 export type ResourceErrorResponseMessageCode =
-  | "resource_not_eligible"
-  | "resource_already_exists"
-  | "action_unrecognized"
   | "action_invalid"
-  | "parameter_value_invalid"
+  | "action_unrecognized"
   | "parameter_invalid_date"
-  | "parameter_required_missing"
-  | "resource_not_found"
-  | "resource_restricted"
-  | "resource_invalid_state"
-  | "parameter_value_unknown"
-  | "request_body_empty"
-  | "request_internal_server_error"
+  | "parameter_map_empty"
   | "parameter_one_of_required_missing"
+  | "parameter_required_missing"
   | "parameter_too_many"
   | "parameter_unknown"
-  | "parameter_map_empty"
+  | "parameter_value_invalid"
+  | "parameter_value_unknown"
+  | "request_body_empty"
   | "request_idempotency_in_progress"
   | "request_idempotency_key_reused"
-  | "resource_not_supported_for_country";
+  | "request_internal_server_error"
+  | "resource_already_exists"
+  | "resource_invalid_state"
+  | "resource_not_eligible"
+  | "resource_not_found"
+  | "resource_not_supported_for_country"
+  | "resource_restricted";
 export interface ResourceErrorResponseMessage {
   /** A machine-readable error code identifying the specific type of resource error. */
   code?: ResourceErrorResponseMessageCode | undefined;
@@ -14369,7 +14390,7 @@ export const getBillingDocumentPdf: API.OperationMethod<
 }));
 
 export type GetBillingDocumentsError = NotFound | UnprocessableEntity | RemoteOpError;
-/** List Billing Documents List billing documents for a company ## Authentication This endpoint accepts any one of the following token types: - **Company-scoped access token** (`OAuth2AuthorizationCode`) -- obtained by a company manager through the Authorization Code flow or the Refresh Token flow. See [Authentication for partners](https://developer.remote.com/docs/authentication-for-partners). - **Company-scoped access token (assertion)** (`OAuth2CompanyManagerAssertion`) -- obtained through the `urn:ietf:params:oauth:grant-type:jwt-bearer` grant for a company manager. See [OAuth Assertion](https://developer.remote.com/docs/authorization-method-oauth-assertion). - **Customer API token** (`CustomerAPIToken`) -- generated by the customer on their Integration Settings page, with the scopes they choose there. See [Authorization for customers](https://developer.remote.com/docs/authorization-for-customers). ## Scopes Any one of the scopes in a token type's row is enough. `all:read` and `all:write` work too. */
+/** List Billing Documents List billing documents for a company. A company manager whose role is limited to assigned billing legal entities only sees documents billed to those entities. ## Authentication This endpoint accepts any one of the following token types: - **Company-scoped access token** (`OAuth2AuthorizationCode`) -- obtained by a company manager through the Authorization Code flow or the Refresh Token flow. See [Authentication for partners](https://developer.remote.com/docs/authentication-for-partners). - **Company-scoped access token (assertion)** (`OAuth2CompanyManagerAssertion`) -- obtained through the `urn:ietf:params:oauth:grant-type:jwt-bearer` grant for a company manager. See [OAuth Assertion](https://developer.remote.com/docs/authorization-method-oauth-assertion). - **Customer API token** (`CustomerAPIToken`) -- generated by the customer on their Integration Settings page, with the scopes they choose there. See [Authorization for customers](https://developer.remote.com/docs/authorization-for-customers). ## Scopes Any one of the scopes in a token type's row is enough. `all:read` and `all:write` work too. */
 export const getBillingDocuments: API.OperationMethod<
   GetBillingDocumentsRequest,
   BillingDocumentsResponse,
@@ -25990,6 +26011,7 @@ function __c276(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          json_schema_version: S.optional(S.Unknown.pipe(T.Query())),
           federal_taxes: S.Unknown,
         }).pipe(T.Http({ method: "PUT", uri: "/v1/employee/federal-taxes", code: 200 })),
       ).annotate({ identifier: "PutEmployeeFederalTaxesRequest" });
@@ -26226,6 +26248,7 @@ function __c290(j: number): any {
       return S.suspend(() =>
         S.Struct({
           employment_id: S.String.pipe(T.Label()),
+          json_schema_version: S.optional(S.Unknown.pipe(T.Query())),
           federal_taxes: S.Unknown,
         }).pipe(
           T.Http({
@@ -26243,6 +26266,7 @@ function __c291(j: number): any {
       return S.suspend(() =>
         S.Struct({
           employment_id: S.String.pipe(T.Label()),
+          json_schema_version: S.optional(S.Unknown.pipe(T.Query())),
           federal_taxes: S.Unknown,
         }).pipe(
           T.Http({

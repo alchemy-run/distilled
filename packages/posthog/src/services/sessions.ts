@@ -83,6 +83,7 @@ export interface GetSessionsPropertyDefinitionRequest {
   project_id: string;
 }
 export interface GetSessionsPropertyDefinitionResponse {}
+export type GetSessionsTextRequestProjectRules = "generic" | "active";
 export interface GetSessionsTextRequest {
   /** Project ID of the project you're trying to access. To find the ID of the project, make a call to /api/projects/. */
   project_id: string;
@@ -94,6 +95,8 @@ export interface GetSessionsTextRequest {
   date_to?: string | undefined;
   /** Most lines to render, between 1 and 2000. Defaults to 500. */
   max_lines?: number | undefined;
+  /** `generic` (the default) uses the renderer without project rules. `active` applies the active revision of project rules to label matching events. If no revision is active, the text stays generic. Omit `renderer_version` to use the version pinned by the active revision. * `generic` - Generic * `active` - Active */
+  project_rules?: GetSessionsTextRequestProjectRules | (string & {}) | undefined;
   /** Line format to render. Defaults to the project's default version. Version 2 can put a run of equivalent events on one line. Version 3 also shows custom event and screen names in quotes, with emails, URLs, IDs and long digit runs masked as `*`. A version that is not enabled for the project returns 400. Read the same session with two versions and the same range and `max_lines` to compare them. */
   renderer_version?: number | undefined;
 }
@@ -177,6 +180,8 @@ export interface SessionTextResponse {
   property_policy_version: number;
   /** The limits that apply to every request. */
   bounds: SessionTextBounds;
+  /** Revision of the project rules used by the renderer, or null for a generic reading. */
+  project_rules_revision: number | null;
 }
 export interface GetSessionsValueRequest {
   /** Project ID of the project you're trying to access. To find the ID of the project, make a call to /api/projects/. */
@@ -284,6 +289,7 @@ function __c3(j: number): any {
           date_from: S.optional(S.String.pipe(T.Query())),
           date_to: S.optional(S.String.pipe(T.Query())),
           max_lines: S.optional(S.Number.pipe(T.Query())),
+          project_rules: S.optional(S.String.pipe(T.Query())),
           renderer_version: S.optional(S.Number.pipe(T.Query())),
         }).pipe(
           T.Http({
@@ -346,6 +352,7 @@ function __c3(j: number): any {
           renderer_settings: __S(29, __c3, 5),
           property_policy_version: S.Number,
           bounds: __S(30, __c3, 6),
+          project_rules_revision: S.NullOr(S.Number),
         }),
       ).annotate({ identifier: "SessionTextResponse" });
   }

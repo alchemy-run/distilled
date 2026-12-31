@@ -1743,7 +1743,13 @@ export const ListFileSystemPaths: API.PaginatedOperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListFileSystemPaths",
-  pagination: { mode: "single", items: "paths" } as const,
+  pagination: {
+    mode: "cursor",
+    inputToken: "continuation",
+    outputToken: "xMsContinuation",
+    items: "paths",
+    pageSize: "maxResults",
+  } as const,
 })) as any;
 
 export type ListServiceFileSystemsError =
@@ -1789,7 +1795,13 @@ export const ListServiceFileSystems: API.PaginatedOperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListServiceFileSystems",
-  pagination: { mode: "single", items: "filesystems" } as const,
+  pagination: {
+    mode: "cursor",
+    inputToken: "continuation",
+    outputToken: "xMsContinuation",
+    items: "filesystems",
+    pageSize: "maxResults",
+  } as const,
 })) as any;
 
 export type PathAppendDataError =

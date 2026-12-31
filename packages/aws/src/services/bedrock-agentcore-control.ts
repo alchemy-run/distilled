@@ -1094,10 +1094,15 @@ export interface InferenceConfiguration {
   stopSequences?: string[] | undefined;
 }
 export type AdditionalModelRequestFields = unknown;
+export type PromptCachingMode = "MODEL_DEFAULT" | "SERVICE_MANAGED" | "DISABLED" | (string & {});
+export interface PromptCachingConfiguration {
+  mode: PromptCachingMode;
+}
 export interface BedrockEvaluatorModelConfig {
   modelId: string;
   inferenceConfig?: InferenceConfiguration | undefined;
   additionalModelRequestFields?: any | undefined;
+  promptCachingConfig?: PromptCachingConfiguration | undefined;
 }
 export interface ReasoningConfiguration {
   effort?: string | undefined;
@@ -1108,6 +1113,7 @@ export interface OpenResponsesEvaluatorModelConfig {
   temperature?: number | undefined;
   topP?: number | undefined;
   reasoning?: ReasoningConfiguration | undefined;
+  promptCachingConfig?: PromptCachingConfiguration | undefined;
 }
 export type EvaluatorModelConfig =
   | {
@@ -8755,9 +8761,7 @@ export type GetAgentInsightStoreError =
   | ValidationException
   | CommonErrors;
 /**
- * Returns the account's service-defined default Agent Insight Store. The
- * logical default exists for every enrolled account; its backing state may be
- * initialized on first access.
+ * Gets the default Agent Insight Store for your account. AgentCore provides one Agent Insight Store for each account, so you don't create it yourself.
  */
 export const getAgentInsightStore: API.OperationMethod<
   GetAgentInsightStoreRequest & RegionInput,
@@ -9968,8 +9972,7 @@ export type ListAgentInsightStoresError =
   | ValidationException
   | CommonErrors;
 /**
- * Lists the account's service-defined default Agent Insight Store. The
- * singleton backing state may be initialized on first access.
+ * Lists the Agent Insight Stores in your account. Each account has one default Agent Insight Store, so the response contains at most one store.
  */
 export const listAgentInsightStores: API.PaginatedOperationMethod<
   ListAgentInsightStoresRequest & RegionInput,
@@ -15452,7 +15455,7 @@ function __c94(j: number): any {
           clientToken: S.optional(S.String).pipe(T.IdempotencyToken()),
           evaluatorId: S.String.pipe(T.HttpLabel("evaluatorId")),
           description: S.optional(SensitiveString),
-          evaluatorConfig: S.optional(__S(4625, __c144, 17)),
+          evaluatorConfig: S.optional(__S(4626, __c144, 18)),
           level: S.optional(S.String),
           kmsKeyArn: S.optional(S.String),
         }).pipe(
@@ -17018,7 +17021,7 @@ function __c143(j: number): any {
           clientToken: S.optional(S.String).pipe(T.IdempotencyToken()),
           evaluatorName: S.String,
           description: S.optional(SensitiveString),
-          evaluatorConfig: __S(4625, __c144, 17),
+          evaluatorConfig: __S(4626, __c144, 18),
           level: S.String,
           kmsKeyArn: S.optional(S.String),
           tags: S.optional(__S(2880, __c90, 0)),
@@ -17089,55 +17092,61 @@ function __c144(j: number): any {
         }),
       ).annotate({ identifier: "InferenceConfiguration" });
     case 9:
+      return S.suspend(() => S.Struct({ mode: S.String })).annotate({
+        identifier: "PromptCachingConfiguration",
+      });
+    case 10:
       return S.suspend(() =>
         S.Struct({
           modelId: S.String,
           inferenceConfig: S.optional(__S(4616, __c144, 8)),
           additionalModelRequestFields: S.optional(S.Any),
+          promptCachingConfig: S.optional(__S(4617, __c144, 9)),
         }),
       ).annotate({ identifier: "BedrockEvaluatorModelConfig" });
-    case 10:
+    case 11:
       return S.suspend(() => S.Struct({ effort: S.optional(S.String) })).annotate({
         identifier: "ReasoningConfiguration",
       });
-    case 11:
+    case 12:
       return S.suspend(() =>
         S.Struct({
           modelId: S.String,
           maxOutputTokens: S.optional(S.Number),
           temperature: S.optional(S.Number),
           topP: S.optional(S.Number),
-          reasoning: S.optional(__S(4618, __c144, 10)),
+          reasoning: S.optional(__S(4619, __c144, 11)),
+          promptCachingConfig: S.optional(__S(4617, __c144, 9)),
         }),
       ).annotate({ identifier: "OpenResponsesEvaluatorModelConfig" });
-    case 12:
-      return S.Union([
-        /*@__PURE__*/ S.Struct({ bedrockEvaluatorModelConfig: __S(4617, __c144, 9) }),
-        /*@__PURE__*/ S.Struct({ responsesEvaluatorModelConfig: __S(4619, __c144, 11) }),
-      ]);
     case 13:
+      return S.Union([
+        /*@__PURE__*/ S.Struct({ bedrockEvaluatorModelConfig: __S(4618, __c144, 10) }),
+        /*@__PURE__*/ S.Struct({ responsesEvaluatorModelConfig: __S(4620, __c144, 12) }),
+      ]);
+    case 14:
       return S.suspend(() =>
         S.Struct({
           instructions: SensitiveString,
           ratingScale: __S(4615, __c144, 7),
-          modelConfig: __S(4620, __c144, 12),
+          modelConfig: __S(4621, __c144, 13),
         }),
       ).annotate({ identifier: "LlmAsAJudgeEvaluatorConfig" });
-    case 14:
+    case 15:
       return S.suspend(() =>
         S.Struct({ lambdaArn: S.String, lambdaTimeoutInSeconds: S.optional(S.Number) }),
       ).annotate({ identifier: "LambdaEvaluatorConfig" });
-    case 15:
-      return S.Union([/*@__PURE__*/ S.Struct({ lambdaConfig: __S(4622, __c144, 14) })]);
     case 16:
-      return S.suspend(() =>
-        S.Struct({ baseEvaluatorId: S.String, modelConfig: __S(4620, __c144, 12) }),
-      ).annotate({ identifier: "DerivedEvaluatorConfig" });
+      return S.Union([/*@__PURE__*/ S.Struct({ lambdaConfig: __S(4623, __c144, 15) })]);
     case 17:
+      return S.suspend(() =>
+        S.Struct({ baseEvaluatorId: S.String, modelConfig: __S(4621, __c144, 13) }),
+      ).annotate({ identifier: "DerivedEvaluatorConfig" });
+    case 18:
       return S.Union([
-        /*@__PURE__*/ S.Struct({ llmAsAJudge: __S(4621, __c144, 13) }),
-        /*@__PURE__*/ S.Struct({ codeBased: __S(4623, __c144, 15) }),
-        /*@__PURE__*/ S.Struct({ derived: __S(4624, __c144, 16) }),
+        /*@__PURE__*/ S.Struct({ llmAsAJudge: __S(4622, __c144, 14) }),
+        /*@__PURE__*/ S.Struct({ codeBased: __S(4624, __c144, 16) }),
+        /*@__PURE__*/ S.Struct({ derived: __S(4625, __c144, 17) }),
       ]);
   }
 }
@@ -20699,7 +20708,7 @@ function __c240(j: number): any {
           evaluatorId: S.String,
           evaluatorName: S.String,
           description: S.optional(SensitiveString),
-          evaluatorConfig: __S(4625, __c144, 17),
+          evaluatorConfig: __S(4626, __c144, 18),
           evaluatorType: S.optional(S.String),
           provider: S.optional(S.String),
           level: S.String,

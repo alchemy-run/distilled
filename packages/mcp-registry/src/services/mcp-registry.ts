@@ -581,6 +581,10 @@ export interface GetServerVersionRequest {
 export interface GetServerVersionsRequest {
   /** URL-encoded server name */
   serverName: string;
+  /** Pagination cursor from metadata.nextCursor */
+  cursor?: string | undefined;
+  /** Number of versions per page (default 100). Specify a limit when paging through deleted versions. */
+  limit?: number | undefined;
   /** Include deleted servers in results (default: false) */
   include_deleted?: boolean | undefined;
 }
@@ -601,6 +605,10 @@ export interface ServerListResponse {
 export interface GetServerVersionsV0Request {
   /** URL-encoded server name */
   serverName: string;
+  /** Pagination cursor from metadata.nextCursor */
+  cursor?: string | undefined;
+  /** Number of versions per page (default 100). Specify a limit when paging through deleted versions. */
+  limit?: number | undefined;
   /** Include deleted servers in results (default: false) */
   include_deleted?: boolean | undefined;
 }
@@ -816,6 +824,7 @@ export interface SweepPreview {
   existenceUnknown: number;
   hosted?: SweepPreviewHostedMap | undefined;
   observedAt: string;
+  osvOnly?: boolean | undefined;
   packages: number;
   paused: SweepPreviewPausedList;
   policyRevision?: number | undefined;
@@ -1771,40 +1780,62 @@ export const getServerVersion: API.OperationMethod<
 }));
 
 export type GetServerVersionsError = McpRegistryOpError;
-/** Get all versions of an MCP server Get all available versions for a specific MCP server */
-export const getServerVersions: API.OperationMethod<
+/** List versions of an MCP server List versions newest first. Follow metadata.nextCursor with the same include_deleted setting to retrieve additional pages. */
+export const getServerVersions: API.PaginatedOperationMethod<
   GetServerVersionsRequest,
   ServerListResponse,
   GetServerVersionsError,
-  McpRegistryOpContext
-> = /*@__PURE__*/ API.make(() => ({
-  input: __S(992, __c31, 0) as any as S.Schema<GetServerVersionsRequest>,
-  output: __S(1025, __c32, 1) as any as S.Schema<ServerListResponse>,
-  errors: [],
-  serviceErrors: McpRegistryServiceErrors,
-  protocol: McpRegistryProtocol,
-  retry: Retry.Retry,
-  telemetry: TELEMETRY,
-  span: "GetServerVersions",
-}));
+  McpRegistryOpContext,
+  ServerResponse
+> = /*@__PURE__*/ API.makePaginated(
+  () => ({
+    input: __S(992, __c31, 0) as any as S.Schema<GetServerVersionsRequest>,
+    output: __S(1025, __c32, 1) as any as S.Schema<ServerListResponse>,
+    errors: [],
+    serviceErrors: McpRegistryServiceErrors,
+    protocol: McpRegistryProtocol,
+    retry: Retry.Retry,
+    telemetry: TELEMETRY,
+    span: "GetServerVersions",
+    pagination: {
+      mode: "cursor",
+      inputToken: "cursor",
+      outputToken: "metadata.nextCursor",
+      items: "servers",
+      pageSize: "limit",
+    } as const,
+  }),
+  paginateCursor,
+) as any;
 
 export type GetServerVersionsV0Error = McpRegistryOpError;
-/** Get all versions of an MCP server Get all available versions for a specific MCP server */
-export const getServerVersionsV0: API.OperationMethod<
+/** List versions of an MCP server List versions newest first. Follow metadata.nextCursor with the same include_deleted setting to retrieve additional pages. */
+export const getServerVersionsV0: API.PaginatedOperationMethod<
   GetServerVersionsV0Request,
   ServerListResponse,
   GetServerVersionsV0Error,
-  McpRegistryOpContext
-> = /*@__PURE__*/ API.make(() => ({
-  input: __S(1088, __c34, 0) as any as S.Schema<GetServerVersionsV0Request>,
-  output: __S(1025, __c32, 1) as any as S.Schema<ServerListResponse>,
-  errors: [],
-  serviceErrors: McpRegistryServiceErrors,
-  protocol: McpRegistryProtocol,
-  retry: Retry.Retry,
-  telemetry: TELEMETRY,
-  span: "GetServerVersionsV0",
-}));
+  McpRegistryOpContext,
+  ServerResponse
+> = /*@__PURE__*/ API.makePaginated(
+  () => ({
+    input: __S(1088, __c34, 0) as any as S.Schema<GetServerVersionsV0Request>,
+    output: __S(1025, __c32, 1) as any as S.Schema<ServerListResponse>,
+    errors: [],
+    serviceErrors: McpRegistryServiceErrors,
+    protocol: McpRegistryProtocol,
+    retry: Retry.Retry,
+    telemetry: TELEMETRY,
+    span: "GetServerVersionsV0",
+    pagination: {
+      mode: "cursor",
+      inputToken: "cursor",
+      outputToken: "metadata.nextCursor",
+      items: "servers",
+      pageSize: "limit",
+    } as const,
+  }),
+  paginateCursor,
+) as any;
 
 export type GetServerVersionV0Error = McpRegistryOpError;
 /** Get specific MCP server version Get detailed information about a specific version of an MCP server. Use the special version 'latest' to get the latest version. */
@@ -3003,6 +3034,8 @@ function __c31(j: number): any {
       return S.suspend(() =>
         S.Struct({
           serverName: S.String.pipe(T.Label()),
+          cursor: S.optional(S.String.pipe(T.Query())),
+          limit: S.optional(S.Number.pipe(T.Query())),
           include_deleted: S.optional(S.Boolean.pipe(T.Query())),
         }).pipe(T.Http({ method: "GET", uri: "/v0.1/servers/{serverName}/versions", code: 200 })),
       ).annotate({ identifier: "GetServerVersionsRequest" });
@@ -3038,6 +3071,8 @@ function __c34(j: number): any {
       return S.suspend(() =>
         S.Struct({
           serverName: S.String.pipe(T.Label()),
+          cursor: S.optional(S.String.pipe(T.Query())),
+          limit: S.optional(S.Number.pipe(T.Query())),
           include_deleted: S.optional(S.Boolean.pipe(T.Query())),
         }).pipe(T.Http({ method: "GET", uri: "/v0/servers/{serverName}/versions", code: 200 })),
       ).annotate({ identifier: "GetServerVersionsV0Request" });
@@ -3336,6 +3371,7 @@ function __c38(j: number): any {
           existenceUnknown: S.Number,
           hosted: S.optional(__S(1236, __c38, 20)),
           observedAt: S.String,
+          osvOnly: S.optional(S.Boolean),
           packages: S.Number,
           paused: __S(128, __c4, 0),
           policyRevision: S.optional(S.Number),

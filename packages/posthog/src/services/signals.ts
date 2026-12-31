@@ -2505,11 +2505,12 @@ export interface CreateSignalsReportPrReviewCommentReactionRequest {
 export interface PullRequestReviewCommentReactionCreateResponse {
   reaction: PullRequestCommentReaction;
 }
-/** * `get_it_merged` - Get it merged * `make_it_green` - Make it green * `resolve_conflicts` - Resolve conflicts * `implement` - Implement * `suggested_prompt` - Suggested prompt * `recommended_action` - Recommended action * `ask` - Ask */
+/** * `get_it_merged` - Get it merged * `make_it_green` - Make it green * `resolve_conflicts` - Resolve conflicts * `fix_review_blockers` - Fix review blockers * `implement` - Implement * `suggested_prompt` - Suggested prompt * `recommended_action` - Recommended action * `ask` - Ask */
 export type ReportTaskActionKindEnum =
   | "get_it_merged"
   | "make_it_green"
   | "resolve_conflicts"
+  | "fix_review_blockers"
   | "implement"
   | "suggested_prompt"
   | "recommended_action"
@@ -2519,11 +2520,11 @@ export interface CreateSignalsReportsActionsRunRequest {
   project_id: string;
   /** A UUID string identifying this signal report. */
   id: string;
-  /** The action to run. Use a value from the actions list, or `ask` to send your own `message`. * `get_it_merged` - Get it merged * `make_it_green` - Make it green * `resolve_conflicts` - Resolve conflicts * `implement` - Implement * `suggested_prompt` - Suggested prompt * `recommended_action` - Recommended action * `ask` - Ask */
+  /** The action to run. Use a value from the actions list, or `ask` to send your own `message`. * `get_it_merged` - Get it merged * `make_it_green` - Make it green * `resolve_conflicts` - Resolve conflicts * `fix_review_blockers` - Fix review blockers * `implement` - Implement * `suggested_prompt` - Suggested prompt * `recommended_action` - Recommended action * `ask` - Ask */
   action: ReportTaskActionKindEnum | (string & {});
   /** Required for `suggested_prompt`: the `suggested_prompt_index` from the actions list. */
   suggested_prompt_index?: number | undefined;
-  /** Your own request for the run. Required for `ask`, where it is the question or the work you want done on the report. Optional for `get_it_merged`, `make_it_green`, and `resolve_conflicts`, where it replaces the action's fixed request and keeps its instructions and gates: pass it when you know something the report does not, such as a merge order, a failure that is already on the base branch, or an expected conflict. Optional for `implement`, where it is added to the prompt as extra instructions. Not accepted for `suggested_prompt` or `recommended_action`. */
+  /** Your own request for the run. Required for `ask`, where it is the question or the work you want done on the report. Optional for `get_it_merged`, `make_it_green`, `resolve_conflicts`, and `fix_review_blockers`, where it replaces the action's fixed request and keeps its instructions and gates: pass it when you know something the report does not, such as a merge order, a failure that is already on the base branch, or an expected conflict. Optional for `implement`, where it is added to the prompt as extra instructions. Not accepted for `suggested_prompt` or `recommended_action`. */
   message?: string | undefined;
   /** Only for `implement`: the repository to implement in, in 'owner/repo' format (case-insensitive). It must be connected to the project, and it becomes the report's repo selection. Omit it to use the report's own repository. A report whose repository cannot be resolved returns `report_implementation_repository_unresolved`. */
   repository?: string | undefined;
@@ -8346,7 +8347,7 @@ export interface ListSignalsReportsActionsRequest {
 }
 /** One report action that starts an agent run, with whether the report offers it now. */
 export interface SignalReportTaskAction {
-  /** The action. `get_it_merged` fixes CI on the report's open, approved pull request and merges it. `make_it_green` fixes failing CI and resolves merge conflicts on the report's open pull request, and stops without merging it. `resolve_conflicts` updates the report's open pull request from its base branch, resolves the conflicts, pushes, and stops without merging it or fixing unrelated CI. `implement` starts the run the inbox's Implement button starts: it claims the report, implements the fix, and opens a pull request that is attached to the report. `recommended_action` runs the action the report recommends: a `pull_request` action starts the `implement` run, and any other kind starts a run that carries the action out. `suggested_prompt` sends one of the prompts the report suggests. * `get_it_merged` - Get it merged * `make_it_green` - Make it green * `resolve_conflicts` - Resolve conflicts * `implement` - Implement * `suggested_prompt` - Suggested prompt * `recommended_action` - Recommended action * `ask` - Ask */
+  /** The action. `get_it_merged` fixes CI on the report's open, approved pull request and merges it. `make_it_green` fixes failing CI and resolves merge conflicts on the report's open pull request, and stops without merging it. `resolve_conflicts` updates the report's open pull request from its base branch, resolves the conflicts, pushes, and stops without merging it or fixing unrelated CI. `fix_review_blockers` fixes the outstanding review blockers on the report's open pull request, pushes the fixes, replies to the reviewers with links to the commits, and stops without approving or merging it. `implement` starts the run the inbox's Implement button starts: it claims the report, implements the fix, and opens a pull request that is attached to the report. `recommended_action` runs the action the report recommends: a `pull_request` action starts the `implement` run, and any other kind starts a run that carries the action out. `suggested_prompt` sends one of the prompts the report suggests. * `get_it_merged` - Get it merged * `make_it_green` - Make it green * `resolve_conflicts` - Resolve conflicts * `fix_review_blockers` - Fix review blockers * `implement` - Implement * `suggested_prompt` - Suggested prompt * `recommended_action` - Recommended action * `ask` - Ask */
   action: ReportTaskActionKindEnum;
   /** Whether a run of this action can start now. */
   available: boolean;
@@ -13088,7 +13089,7 @@ export const listSignalsReports: API.OperationMethod<
 }));
 
 export type ListSignalsReportsActionsError = PosthogOpError;
-/** List the report actions that start an agent run List the actions on this report that start an agent run, read from the report's current state. `get_it_merged` is available only while the report has an open, approved pull request. `make_it_green` is available only while CI fails on the report's open pull request, or while it conflicts with its base branch. `resolve_conflicts` is available only while the report's open pull request conflicts with its base branch. `implement` is available only while the report is ready and actionable, or waiting on input, has no pull request, is not a plan, has no implementation run in progress, and nobody else holds its claim. `recommended_action` is listed only when the report recommends an action. A `pull_request` action has the gates of `implement`. Any other kind is available only while the report is ready and actionable, or waiting on input, is not already addressed, has no pull request, and has no implementation run in progress. `suggested_prompt` has one entry per prompt the report suggests. Start one with the run endpoint. */
+/** List the report actions that start an agent run List the actions on this report that start an agent run, read from the report's current state. `get_it_merged` is available only while the report has an open, approved pull request. `make_it_green` is available only while CI fails on the report's open pull request, or while it conflicts with its base branch. `resolve_conflicts` is available only while the report's open pull request conflicts with its base branch. `fix_review_blockers` is available while the report has an open pull request, whatever its CI or approval state. `implement` is available only while the report is ready and actionable, or waiting on input, has no pull request, is not a plan, has no implementation run in progress, and nobody else holds its claim. `recommended_action` is listed only when the report recommends an action. A `pull_request` action has the gates of `implement`. Any other kind is available only while the report is ready and actionable, or waiting on input, is not already addressed, has no pull request, and has no implementation run in progress. `suggested_prompt` has one entry per prompt the report suggests. Start one with the run endpoint. */
 export const listSignalsReportsActions: API.OperationMethod<
   ListSignalsReportsActionsRequest,
   SignalReportTaskActionListResponse,

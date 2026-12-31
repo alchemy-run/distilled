@@ -46,7 +46,7 @@ export class BadRequest
 {
   declare readonly code: number;
   declare readonly message: string;
-  declare readonly body?: ErrorResponse | V1ValidationError | string;
+  declare readonly body?: ErrorResponse | ApiValidationErrorResponse | string;
   declare readonly headers?: { readonly [key: string]: string };
 }
 
@@ -69,7 +69,7 @@ export class Conflict
 {
   declare readonly code: number;
   declare readonly message: string;
-  declare readonly body?: ErrorResponse | V1Error | string;
+  declare readonly body?: ErrorResponse | ApiErrorResponse | string;
   declare readonly headers?: { readonly [key: string]: string };
 }
 
@@ -92,7 +92,7 @@ export class Forbidden
 {
   declare readonly code: number;
   declare readonly message: string;
-  declare readonly body?: ErrorResponse | V1Error | string;
+  declare readonly body?: ErrorResponse | ApiErrorResponse | string;
   declare readonly headers?: { readonly [key: string]: string };
 }
 
@@ -115,7 +115,7 @@ export class NotFound
 {
   declare readonly code: number;
   declare readonly message: string;
-  declare readonly body?: ErrorResponse | V1Error | string;
+  declare readonly body?: ErrorResponse | ApiErrorResponse | string;
   declare readonly headers?: { readonly [key: string]: string };
 }
 
@@ -134,7 +134,7 @@ export class UnprocessableEntity
 {
   declare readonly code: number;
   declare readonly message: string;
-  declare readonly body?: V1Error | string;
+  declare readonly body?: ApiErrorResponse | string;
   declare readonly headers?: { readonly [key: string]: string };
 }
 
@@ -229,7 +229,7 @@ export type BatchRequestItemBodyMap = { [key: string]: JsonValue | null | undefi
 export interface BatchRequestItem {
   /** Your unique handle for this request; keys the result and must be unique in the batch. */
   customId: string;
-  /** HTTP method of the batched request. POST-only in v1. */
+  /** HTTP method of the batched request. */
   method: string;
   /** Target API route for the request. */
   url: BatchRequestItemUrl | (string & {});
@@ -547,7 +547,7 @@ export interface UpdateApiKeyRequest {
   /** Spending limit per billing cycle in USD, with up to two decimal places. Budget changes can take up to an hour to take effect. Omit to leave unchanged. `null` clears the value, and a value sets it. */
   budgetDollars?: number | null | undefined;
 }
-/** Standard error envelope returned by the Exa API for failed requests. */
+/** Error response whose `error` is a string and whose `tag` identifies the failure. Endpoints that return `ApiErrorResponse` send `error` as an object instead. */
 export interface ErrorResponse {
   /** Unique identifier for the request. */
   requestId: string;
@@ -557,47 +557,47 @@ export interface ErrorResponse {
   tag: string;
 }
 /** A single field-level validation failure. */
-export interface V1ErrorDetail {
+export interface ApiErrorDetail {
   /** JSON path to the request field that failed validation. */
   path: string;
-  /** Machine-readable validation failure code. This is an OPEN set: new values may be added at any time, so treat unrecognized values as a generic member of the set. Known values: REQUIRED, INVALID_TYPE, INVALID_VALUE, OUT_OF_RANGE, UNKNOWN_FIELD, CONVERSATION_TOO_LONG. */
+  /** Machine-readable validation failure code. This is an OPEN set: new values may be added at any time, so treat unrecognized values as a generic member of the set. Known values: REQUIRED, INVALID_TYPE, INVALID_VALUE, OUT_OF_RANGE, UNKNOWN_FIELD. */
   code: string;
   /** Human-readable description of this validation failure. */
   message: string;
 }
-/** Field-level failure details; at least one entry per failing field. */
-export type V1ValidationErrorObjectDetailsList = Array<V1ErrorDetail>;
-/** The v1 error object of a validation (400) failure. */
-export interface V1ValidationErrorObject {
-  /** Machine-readable error code identifying the failure. This is an OPEN set: new values may be added at any time, so treat unrecognized values as a generic member of the set. Known values: INTERNAL_ERROR, INVALID_API_KEY, INVALID_REQUEST, INSUFFICIENT_SCOPE, PERMISSION_DENIED, NOT_FOUND, CONFLICT, FAILED_PRECONDITION, RATE_LIMIT_EXCEEDED, NO_MORE_CREDITS, BUDGET_EXCEEDED, QUOTA_EXCEEDED, PROHIBITED_CONTENT, FEATURE_DISABLED, IDEMPOTENCY_KEY_REUSED, SERVICE_OVERLOADED, SERVICE_UNAVAILABLE, TEAM_NOT_FOUND, RUN_NOT_FOUND, PREVIOUS_RUN_NOT_FOUND, PREVIOUS_RUN_NOT_COMPLETED, CONCURRENCY_LIMIT_REACHED, INVALID_OUTPUT_SCHEMA, INVALID_DATA_SOURCE, TIMEOUT, TIMEOUT_ERROR, SERVER_ERROR, FILE_TOO_LARGE, TEAM_BLOCKED, TEAM_BUDGET_EXCEEDED, API_KEY_BUDGET_EXCEEDED, REGION_UNAVAILABLE, BUDGET_EXHAUSTED, OUTPUT_TOO_LARGE, PAYLOAD_LOST, INTERRUPTED, BROWSER_CAPACITY_UNAVAILABLE, BROWSER_UNREACHABLE, MANAGED_KEY, PREVIOUS_SECRET_ACTIVE, KEY_DISABLED, KEY_IN_USE, KEY_LIMIT_REACHED, BUDGETS_NOT_ENABLED, TEAM_BUDGET_SET. */
+/** Field-level failure details, with at least one entry per failing field. */
+export type ApiValidationErrorObjectDetailsList = Array<ApiErrorDetail>;
+/** The error of an invalid request, with the fields that failed. */
+export interface ApiValidationErrorObject {
+  /** Machine-readable error code identifying the failure. This is an OPEN set: new values may be added at any time, so treat unrecognized values as a generic member of the set. Known values: INTERNAL_ERROR, INVALID_API_KEY, INVALID_REQUEST, INSUFFICIENT_SCOPE, PERMISSION_DENIED, NOT_FOUND, CONFLICT, FAILED_PRECONDITION, RATE_LIMIT_EXCEEDED, NO_MORE_CREDITS, BUDGET_EXCEEDED, QUOTA_EXCEEDED, PROHIBITED_CONTENT, FEATURE_DISABLED, IDEMPOTENCY_KEY_REUSED, SERVICE_OVERLOADED, SERVICE_UNAVAILABLE, TEAM_NOT_FOUND, RUN_NOT_FOUND, PREVIOUS_RUN_NOT_FOUND, PREVIOUS_RUN_NOT_COMPLETED, CONCURRENCY_LIMIT_REACHED, INVALID_OUTPUT_SCHEMA, INVALID_DATA_SOURCE, TIMEOUT, TIMEOUT_ERROR, SERVER_ERROR, TEAM_BLOCKED, TEAM_BUDGET_EXCEEDED, API_KEY_BUDGET_EXCEEDED, REGION_UNAVAILABLE, OUTPUT_TOO_LARGE, MANAGED_KEY, PREVIOUS_SECRET_ACTIVE, KEY_DISABLED, KEY_IN_USE, KEY_LIMIT_REACHED, BUDGETS_NOT_ENABLED, TEAM_BUDGET_SET. */
   code: string;
   /** Human-readable message describing the error. */
   message: string;
-  /** Field-level failure details; at least one entry per failing field. */
-  details: V1ValidationErrorObjectDetailsList;
+  /** Field-level failure details, with at least one entry per failing field. */
+  details: ApiValidationErrorObjectDetailsList;
 }
-/** Error envelope returned by every v1 400 response. `error.details` lists the failing fields. */
-export interface V1ValidationError {
+/** Error response to an invalid request. `error.details` lists the failing fields. */
+export interface ApiValidationErrorResponse {
   /** Unique identifier for the request, for support and debugging. */
   requestId: string;
-  error: V1ValidationErrorObject;
+  error: ApiValidationErrorObject;
 }
-/** Field-level failure details. Present on validation errors; absent otherwise. */
-export type V1ErrorObjectDetailsList = Array<V1ErrorDetail>;
-/** The v1 error object. */
-export interface V1ErrorObject {
-  /** Machine-readable error code identifying the failure. This is an OPEN set: new values may be added at any time, so treat unrecognized values as a generic member of the set. Known values: INTERNAL_ERROR, INVALID_API_KEY, INVALID_REQUEST, INSUFFICIENT_SCOPE, PERMISSION_DENIED, NOT_FOUND, CONFLICT, FAILED_PRECONDITION, RATE_LIMIT_EXCEEDED, NO_MORE_CREDITS, BUDGET_EXCEEDED, QUOTA_EXCEEDED, PROHIBITED_CONTENT, FEATURE_DISABLED, IDEMPOTENCY_KEY_REUSED, SERVICE_OVERLOADED, SERVICE_UNAVAILABLE, TEAM_NOT_FOUND, RUN_NOT_FOUND, PREVIOUS_RUN_NOT_FOUND, PREVIOUS_RUN_NOT_COMPLETED, CONCURRENCY_LIMIT_REACHED, INVALID_OUTPUT_SCHEMA, INVALID_DATA_SOURCE, TIMEOUT, TIMEOUT_ERROR, SERVER_ERROR, FILE_TOO_LARGE, TEAM_BLOCKED, TEAM_BUDGET_EXCEEDED, API_KEY_BUDGET_EXCEEDED, REGION_UNAVAILABLE, BUDGET_EXHAUSTED, OUTPUT_TOO_LARGE, PAYLOAD_LOST, INTERRUPTED, BROWSER_CAPACITY_UNAVAILABLE, BROWSER_UNREACHABLE, MANAGED_KEY, PREVIOUS_SECRET_ACTIVE, KEY_DISABLED, KEY_IN_USE, KEY_LIMIT_REACHED, BUDGETS_NOT_ENABLED, TEAM_BUDGET_SET. */
+/** Field-level failure details. Present only on validation errors. */
+export type ApiErrorObjectDetailsList = Array<ApiErrorDetail>;
+/** The error of a failed request. */
+export interface ApiErrorObject {
+  /** Machine-readable error code identifying the failure. This is an OPEN set: new values may be added at any time, so treat unrecognized values as a generic member of the set. Known values: INTERNAL_ERROR, INVALID_API_KEY, INVALID_REQUEST, INSUFFICIENT_SCOPE, PERMISSION_DENIED, NOT_FOUND, CONFLICT, FAILED_PRECONDITION, RATE_LIMIT_EXCEEDED, NO_MORE_CREDITS, BUDGET_EXCEEDED, QUOTA_EXCEEDED, PROHIBITED_CONTENT, FEATURE_DISABLED, IDEMPOTENCY_KEY_REUSED, SERVICE_OVERLOADED, SERVICE_UNAVAILABLE, TEAM_NOT_FOUND, RUN_NOT_FOUND, PREVIOUS_RUN_NOT_FOUND, PREVIOUS_RUN_NOT_COMPLETED, CONCURRENCY_LIMIT_REACHED, INVALID_OUTPUT_SCHEMA, INVALID_DATA_SOURCE, TIMEOUT, TIMEOUT_ERROR, SERVER_ERROR, TEAM_BLOCKED, TEAM_BUDGET_EXCEEDED, API_KEY_BUDGET_EXCEEDED, REGION_UNAVAILABLE, OUTPUT_TOO_LARGE, MANAGED_KEY, PREVIOUS_SECRET_ACTIVE, KEY_DISABLED, KEY_IN_USE, KEY_LIMIT_REACHED, BUDGETS_NOT_ENABLED, TEAM_BUDGET_SET. */
   code: string;
   /** Human-readable message describing the error. */
   message: string;
-  /** Field-level failure details. Present on validation errors; absent otherwise. */
-  details?: V1ErrorObjectDetailsList | undefined;
+  /** Field-level failure details. Present only on validation errors. */
+  details?: ApiErrorObjectDetailsList | undefined;
 }
-/** Standard error envelope returned by every failed v1 request. */
-export interface V1Error {
+/** Error response whose `error` is an object. Endpoints that return `ErrorResponse` send `error` as a string instead. */
+export interface ApiErrorResponse {
   /** Unique identifier for the request, for support and debugging. */
   requestId: string;
-  error: V1ErrorObject;
+  error: ApiErrorObject;
 }
 export type CancelBatchError = BadRequest | Forbidden | NotFound | Conflict | ExaOpError;
 /** Cancel a batch Request cancellation of a batch. The batch stops scheduling new requests and drains in-flight work before settling to `cancelled`. Cancelling a batch that is already `cancelling` or `cancelled` is idempotent and returns the batch unchanged. A batch that has already reached a terminal status (`completed` or `expired`) cannot be cancelled and the request fails with a 409. */
@@ -708,7 +708,7 @@ export const getApiKey: API.OperationMethod<
 }));
 
 export type GetBalanceError = BadRequest | Forbidden | Conflict | ExaOpError;
-/** Get the balance Your team's remaining prepaid credit. Requires an admin key. Beta: requires the `Exa-Beta: admin-api-2026-12-09` request header. Required permission: Billing: Read */
+/** Get balance Your team's remaining prepaid credit. Requires an admin key. Beta: requires the `Exa-Beta: admin-api-2026-12-09` request header. Required permission: Billing: Read */
 export const getBalance: API.OperationMethod<
   GetBalanceRequest,
   Balance,
@@ -909,7 +909,7 @@ function __c0(j: number): any {
           code: S.String,
           message: S.String,
         }),
-      ).annotate({ identifier: "V1ErrorDetail" });
+      ).annotate({ identifier: "ApiErrorDetail" });
     case 1:
       return S.Array(__S(0, __c0, 0));
   }
@@ -935,14 +935,14 @@ function __c2(j: number): any {
           message: S.String,
           details: __S(1, __c0, 1),
         }),
-      ).annotate({ identifier: "V1ValidationErrorObject" });
+      ).annotate({ identifier: "ApiValidationErrorObject" });
     case 1:
       return S.suspend(() =>
         S.Struct({
           requestId: S.String,
           error: __S(8, __c2, 0),
         }),
-      ).annotate({ identifier: "V1ValidationError" });
+      ).annotate({ identifier: "ApiValidationErrorResponse" });
   }
 }
 function __c3(j: number): any {
@@ -954,14 +954,14 @@ function __c3(j: number): any {
           message: S.String,
           details: S.optional(__S(1, __c0, 1)),
         }),
-      ).annotate({ identifier: "V1ErrorObject" });
+      ).annotate({ identifier: "ApiErrorObject" });
     case 1:
       return S.suspend(() =>
         S.Struct({
           requestId: S.String,
           error: __S(12, __c3, 0),
         }),
-      ).annotate({ identifier: "V1Error" });
+      ).annotate({ identifier: "ApiErrorResponse" });
   }
 }
 function __c4(j: number): any {

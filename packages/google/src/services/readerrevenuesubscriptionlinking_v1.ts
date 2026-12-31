@@ -119,10 +119,10 @@ export class NotFound
 export interface DeletePublicationsReadersRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  /** Required. The resource name of the reader. Format: publications/{publication_id}/readers/{ppid} */
-  name: string;
   /** If set to true, any entitlements under the reader will also be purged. */
   force?: boolean | undefined;
+  /** Required. The resource name of the reader. Format: publications/{publication_id}/readers/{ppid} */
+  name: string;
 }
 /** Response to deleting a reader of a publication. */
 export interface DeleteReaderResponse {}
@@ -159,8 +159,6 @@ export interface GetPublicationsReadersRequest {
 }
 /** A reader of a publication. */
 export interface Reader {
-  /** Output only. The SwG publication id that the reader has linked their subscription to. */
-  publicationId?: string | undefined;
   /** Output only. Time the publication reader was created and associated with a Google user. */
   createTime?: string | undefined;
   /** Output only. The resource name of the reader. The last part of ppid in the resource name is the publisher provided id. */
@@ -169,6 +167,8 @@ export interface Reader {
   ppid?: string | undefined;
   /** Output only. The SwG publication id that the reader's subscription linking was originating from. */
   originatingPublicationId?: string | undefined;
+  /** Output only. The SwG publication id that the reader has linked their subscription to. */
+  publicationId?: string | undefined;
 }
 export interface UpdateEntitlementsPublicationsReadersRequest extends Omit<
   ReaderEntitlements,
@@ -270,8 +270,8 @@ function __c0(j: number): any {
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
-          name: S.String.pipe(T.Label()),
           force: S.optional(S.Boolean.pipe(T.Query())),
+          name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
             method: "DELETE",
@@ -341,11 +341,11 @@ function __c3(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          publicationId: S.optional(S.String),
           createTime: S.optional(S.String),
           name: S.optional(S.String),
           ppid: S.optional(S.String),
           originatingPublicationId: S.optional(S.String),
+          publicationId: S.optional(S.String),
         }),
       ).annotate({ identifier: "Reader" });
   }

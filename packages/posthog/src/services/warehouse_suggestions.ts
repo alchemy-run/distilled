@@ -60,6 +60,10 @@ export interface WarehouseSuggestionDeprecatePayload {
   /** Whether the view is materialized. A plain view has no refreshes, so both refresh costs are 0. */
   materialized?: boolean | undefined;
 }
+export interface WarehouseSuggestionCreateMetricPayload {
+  /** Drafted name of the metric to create. */
+  subject_name: string;
+}
 /** Names of the sources the caller may see. */
 export type WarehouseSuggestionVisibleSourcesNamesList = Array<string>;
 export interface WarehouseSuggestionVisibleSources {
@@ -138,6 +142,7 @@ export interface WarehouseSuggestionUnmaterializePayload {
 export type WarehouseSuggestionPayload =
   | WarehouseSuggestionCertifyPayload
   | WarehouseSuggestionDeprecatePayload
+  | WarehouseSuggestionCreateMetricPayload
   | WarehouseSuggestionMaterializePayload
   | WarehouseSuggestionUnmaterializePayload;
 /** Queries people ran per place they ran them, such as sql_editor, dashboard, insight or mcp. */
@@ -157,8 +162,12 @@ export interface WarehouseSuggestionEvidence {
   requests_by_surface?: WarehouseSuggestionEvidenceRequestsBySurfaceMap | undefined;
   /** When any query last read the subject, including queries PostHog ran on its own. */
   last_read_at?: string | undefined;
+  /** For a metric: the distinct people who wrote a query for it. */
+  people?: number | undefined;
+  /** For a metric: how often a person or an agent wrote a query for it, saved charts included. */
+  built?: number | undefined;
 }
-/** What accepting this suggestion created. Null until accepted. */
+/** What accepting this suggestion created. Null until accepted, and for a metric that is deleted or that you cannot read. */
 export type WarehouseSuggestionCreatedAssetMap = { [key: string]: unknown | undefined };
 export interface WarehouseSuggestionReviewer {
   /** User id. */
@@ -168,10 +177,15 @@ export interface WarehouseSuggestionReviewer {
   /** User email. */
   email: string;
 }
-/** * `certify` - Certify * `deprecate` - Deprecate * `materialize` - Materialize * `unmaterialize` - Unmaterialize */
-export type WarehouseSuggestionKindEnum = "certify" | "deprecate" | "materialize" | "unmaterialize";
-/** * `saved_query` - Saved query * `table` - Table */
-export type WarehouseSuggestionSubjectKindEnum = "saved_query" | "table";
+/** * `certify` - Certify * `deprecate` - Deprecate * `materialize` - Materialize * `unmaterialize` - Unmaterialize * `create_metric` - Create metric */
+export type WarehouseSuggestionKindEnum =
+  | "certify"
+  | "deprecate"
+  | "materialize"
+  | "unmaterialize"
+  | "create_metric";
+/** * `saved_query` - Saved query * `table` - Table * `metric_draft` - Metric draft */
+export type WarehouseSuggestionSubjectKindEnum = "saved_query" | "table" | "metric_draft";
 /** * `proposed` - Proposed * `accepted` - Accepted * `dismissed` - Dismissed * `expired` - Expired * `auto_resolved` - Auto-resolved */
 export type WarehouseSuggestionStatusEnum =
   | "proposed"
@@ -186,25 +200,25 @@ export interface WarehouseSuggestion {
   payload: WarehouseSuggestionPayload;
   /** The read counts that led to this suggestion. A field is missing when the subject had no reads. */
   evidence: WarehouseSuggestionEvidence;
-  /** What accepting this suggestion created. Null until accepted. */
+  /** What accepting this suggestion created. Null until accepted, and for a metric that is deleted or that you cannot read. */
   created_asset: WarehouseSuggestionCreatedAssetMap | null;
   /** Who accepted or dismissed this suggestion. Null while it is open. */
   reviewed_by: WarehouseSuggestionReviewer | null;
   /** Who should accept or dismiss this suggestion. When a view's suggestion is first shown, it goes to the person who created the view, if they can accept it. Null when nobody is assigned. */
   assignee: WarehouseSuggestionReviewer | null;
-  /** What the suggestion proposes: certify, deprecate, materialize or unmaterialize the subject. unmaterialize turns a rarely read materialized view back into a plain view computed on read. * `certify` - Certify * `deprecate` - Deprecate * `materialize` - Materialize * `unmaterialize` - Unmaterialize */
+  /** What the suggestion proposes: certify, deprecate, materialize or unmaterialize the subject, or create_metric to create a metric from a draft. unmaterialize turns a rarely read materialized view back into a plain view computed on read. * `certify` - Certify * `deprecate` - Deprecate * `materialize` - Materialize * `unmaterialize` - Unmaterialize * `create_metric` - Create metric */
   kind: WarehouseSuggestionKindEnum;
-  /** Whether the subject is a saved query (view) or a warehouse table. * `saved_query` - Saved query * `table` - Table */
+  /** Whether the subject is a saved query (view), a warehouse table or a metric draft. * `saved_query` - Saved query * `table` - Table * `metric_draft` - Metric draft */
   subject_kind: WarehouseSuggestionSubjectKindEnum;
   /** proposed until someone accepts or dismisses it, or the job expires it. * `proposed` - Proposed * `accepted` - Accepted * `dismissed` - Dismissed * `expired` - Expired * `auto_resolved` - Auto-resolved */
   status: WarehouseSuggestionStatusEnum;
   /** Why the suggestion was dismissed. * `not_useful` - Not useful * `not_now` - Not now * `wrong_estimate` - Wrong estimate * `already_handled` - Already handled * `not_owner` - Someone else decides * `other` - Other */
   dismissal_reason: WarehouseSuggestionDismissalReasonEnum | null;
-  /** What happened to the asset an accepted suggestion created. * `live` - Live * `deleted` - Deleted * `unused` - Unused */
+  /** What happened to the asset an accepted suggestion created. Null for a metric that is deleted or that you cannot read. * `live` - Live * `deleted` - Deleted * `unused` - Unused */
   asset_outcome: WarehouseSuggestionAssetOutcomeEnum | null;
   /** Suggestion identifier. */
   id: string;
-  /** Id of the view or table the suggestion is about. */
+  /** Id of the view, table or metric draft the suggestion is about. */
   subject_id: string;
   /** Version of the payload shape for this kind. */
   payload_version: number;
@@ -212,7 +226,7 @@ export interface WarehouseSuggestion {
   evidence_window_start: string;
   /** End of the usage window the evidence covers. */
   evidence_window_end: string;
-  /** When the daily job last found evidence for this suggestion. */
+  /** When a run last found evidence for this suggestion: a weekly run for a metric, a daily run otherwise. */
   last_seen_at: string;
   /** When the suggestion was first shown. Null while it waits for a slot. */
   surfaced_at: string | null;
@@ -272,12 +286,15 @@ export interface WarehouseSuggestionStatus {
   waiting: number;
   /** Whether a surface_more call would show at least one waiting suggestion now. False while the open limits are full. */
   can_show_more: boolean;
+  /** Whether this project tracks its suggested metrics as suggestions, open or decided. False when you can read none of the suggested metrics. */
+  tracks_metrics: boolean;
 }
 export type ListWarehouseSuggestionsRequestKind =
   | "certify"
   | "deprecate"
   | "materialize"
-  | "unmaterialize";
+  | "unmaterialize"
+  | "create_metric";
 export type ListWarehouseSuggestionsRequestStatus =
   | "proposed"
   | "accepted"
@@ -290,7 +307,7 @@ export interface ListWarehouseSuggestionsRequest {
   project_id: string;
   /** Only return suggestions assigned to the user with this ID. */
   assignee_id?: number | undefined;
-  /** Only return suggestions of this kind. * `certify` - Certify * `deprecate` - Deprecate * `materialize` - Materialize * `unmaterialize` - Unmaterialize */
+  /** Only return suggestions of this kind. * `certify` - Certify * `deprecate` - Deprecate * `materialize` - Materialize * `unmaterialize` - Unmaterialize * `create_metric` - Create metric */
   kind?: ListWarehouseSuggestionsRequestKind | (string & {}) | undefined;
   /** Number of results to return per page. */
   limit?: number | undefined;
@@ -298,9 +315,9 @@ export interface ListWarehouseSuggestionsRequest {
   offset?: number | undefined;
   /** Only return suggestions in this status. * `proposed` - Proposed * `accepted` - Accepted * `dismissed` - Dismissed * `expired` - Expired * `auto_resolved` - Auto-resolved */
   status?: ListWarehouseSuggestionsRequestStatus | (string & {}) | undefined;
-  /** Only return suggestions about the view or table with this ID. */
+  /** Only return suggestions about the view, table or metric draft with this ID. */
   subject_id?: string | undefined;
-  /** Only return the kinds of suggestions this page shows. models: materialize, stop materializing and view deprecations. catalog: certify and deprecate. * `models` - Models * `catalog` - Data catalog */
+  /** Only return the kinds of suggestions this page shows. models: materialize, stop materializing and view deprecations. catalog: certify, deprecate and create_metric. * `models` - Models * `catalog` - Data catalog */
   surface?: ListWarehouseSuggestionsRequestSurface | (string & {}) | undefined;
 }
 export type PaginatedWarehouseSuggestionListResultsList = Array<WarehouseSuggestion>;
@@ -337,12 +354,14 @@ export interface WarehouseSuggestionsAcceptCreateRequest {
   delete_view?: boolean | undefined;
   /** Deprecate only: false to stop a materialized view's refreshes and delete its stored table without marking it deprecated in the data catalog. If the view is still unread 30 days later, the deprecate suggestion is shown again. Refused with a 400 when the view is not materialized, or with keep_materialized or delete_view. Refused with a 409 when another view, a sync, a destination or a workflow reads it, or when it reads a direct-connection source. */
   mark_deprecated?: boolean | undefined;
+  /** Create metric only, and required for it: ID of the metric created from the draft. Create the metric in the data catalog first. Accepting records the metric and creates nothing. */
+  metric_id?: string | undefined;
 }
 export interface WarehouseSuggestionsAssignCreateRequest {
   /** Project ID of the project you're trying to access. To find the ID of the project, make a call to /api/projects/. */
   project_id: string;
   id: string;
-  /** ID of the user to assign. They must be able to accept the suggestion: edit access to the view or table, and to the data catalog for certify and deprecate suggestions. Null removes the assignee. The assignee gets a notification unless they assign themselves. */
+  /** ID of the user to assign. They must be able to accept the suggestion: edit access to the view or table, and to the data catalog for certify, deprecate and create_metric suggestions. Null removes the assignee. The assignee gets a notification unless they assign themselves. */
   assignee_id: number | null;
 }
 export interface WarehouseSuggestionsResumeCreateRequest {
@@ -522,6 +541,8 @@ function __c1(j: number): any {
           background_requests: S.optional(S.Number),
           requests_by_surface: S.optional(__S(8, __c1, 0)),
           last_read_at: S.optional(S.String),
+          people: S.optional(S.Number),
+          built: S.optional(S.Number),
         }),
       ).annotate({ identifier: "WarehouseSuggestionEvidence" });
     case 2:
@@ -631,6 +652,7 @@ function __c4(j: number): any {
           refreshed_at: S.NullOr(S.String),
           waiting: S.Number,
           can_show_more: S.Boolean,
+          tracks_metrics: S.Boolean,
         }),
       ).annotate({ identifier: "WarehouseSuggestionStatus" });
   }
@@ -688,6 +710,7 @@ function __c6(j: number): any {
           keep_materialized: S.optional(S.Boolean),
           delete_view: S.optional(S.Boolean),
           mark_deprecated: S.optional(S.Boolean),
+          metric_id: S.optional(S.String),
         }).pipe(
           T.Http({
             method: "POST",

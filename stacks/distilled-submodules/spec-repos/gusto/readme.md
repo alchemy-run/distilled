@@ -1,13 +1,9 @@
 # spec-mirror-gusto
 
-A git mirror of Gusto's public API description, assembled from the
-[App Integrations](https://docs.gusto.com/app-integrations/llms.txt) and
-[Embedded Payroll](https://docs.gusto.com/embedded-payroll/llms.txt)
-documentation catalogs on docs.gusto.com.
+A git mirror of Gusto's OpenAPI documents for API version `2026-06-15`, the version [`@distilled.cloud/gusto`](https://github.com/alchemy-run/distilled) sends:
 
-Gusto does not publish a downloadable OpenAPI document. Each reference page
-embeds an OpenAPI 3.1 path snippet (ReadMe). `fetch-specs.ts` snapshots those
-markdown pages and merges the snippets into a single `openapi.json`.
+- `specs/embedded-payroll.json` — https://docs.gusto.com/embedded-payroll/v2026-06-15/openapi/gusto-api.json
+- `specs/app-integrations.json` — https://docs.gusto.com/app-integrations/v2026-06-15/openapi/gusto-api.json
 
 The mirror is updated every 24 hours and is designed to be used as a stable git submodule.
 

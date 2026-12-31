@@ -21,10 +21,16 @@
  *     discovery method (same HTTP method and path)
  *   ../specs/googleapis/hosts.json  – `<package>.<Service>` → its
  *     `google.api.default_host`, which scopes that match to one API
+ *   ../specs/googleapis/streaming.json  – `<package>.<Service>/<Method>` →
+ *     `{ host, http, response }` for each server-streaming method (`returns (stream
+ *     …)` from one request). Discovery documents describe such a method's
+ *     response as one message; over REST Google answers a JSON array of
+ *     them. Read from every .proto at or below a service config's directory
  *
  * googleapis is pulled with a blobless, depth-1 clone: the tree listing
  * picks the directories that have a service config, and only their
- * `*_grpc_service_config.json` and `*.proto` blobs are fetched.
+ * `*_grpc_service_config.json` blobs and the `*.proto` blobs at or below
+ * them are fetched.
  */
 
 import { spawn } from "child_process";
@@ -167,24 +173,41 @@ interface HttpBinding {
 }
 
 /**
- * `<package>.<Service>/<Method>` → the method's `google.api.http` bindings
- * (the primary one first, then `additional_bindings`) in one .proto file.
+ * A server-streaming method with an HTTP binding: its service's host, its
+ * bindings, and the message type it streams as written in the proto
+ * (`google.api.HttpBody` streams raw bytes, not JSON).
  */
-const httpRulesOf = (
-  proto: string,
-  hosts: Record<string, string>,
-): Record<string, HttpBinding[]> => {
+interface StreamingRule {
+  readonly host: string;
+  readonly http: HttpBinding[];
+  readonly response: string;
+}
+
+/** What one .proto file declares, keyed `<package>.<Service>/<Method>`. */
+interface ProtoRules {
+  /** Each method's `google.api.http` bindings (the primary one first, then `additional_bindings`). */
+  readonly rules: Record<string, HttpBinding[]>;
+  /** `<package>.<Service>` → its `google.api.default_host`. */
+  readonly hosts: Record<string, string>;
+  /**
+   * The methods that return `stream <Message>` from a single request. Over
+   * REST, Google answers them with a JSON array of messages.
+   */
+  readonly streaming: Record<string, StreamingRule>;
+}
+
+const protoRulesOf = (proto: string): ProtoRules => {
   const text = stripComments(proto);
   const pkg = /\bpackage\s+([\w.]+)\s*;/.exec(text)?.[1];
-  const rules: Record<string, HttpBinding[]> = {};
-  if (pkg === undefined) return rules;
+  const out: ProtoRules = { rules: {}, hosts: {}, streaming: {} };
+  if (pkg === undefined) return out;
   for (const service of text.matchAll(/\bservice\s+(\w+)\s*\{/g)) {
     const [body] = block(text, service.index + service[0].length - 1);
     const host = /option\s*\(\s*google\.api\.default_host\s*\)\s*=\s*"([^"]+)"/.exec(body)?.[1];
-    if (host !== undefined) hosts[`${pkg}.${service[1]}`] = host;
-    const rpcs = /\brpc\s+(\w+)\s*\([^)]*\)\s*returns\s*\([^)]*\)\s*([{;])/g;
+    if (host !== undefined) out.hosts[`${pkg}.${service[1]}`] = host;
+    const rpcs = /\brpc\s+(\w+)\s*\(([^)]*)\)\s*returns\s*\(([^)]*)\)\s*([{;])/g;
     for (let rpc = rpcs.exec(body); rpc !== null; rpc = rpcs.exec(body)) {
-      if (rpc[2] !== "{") continue;
+      if (rpc[4] !== "{") continue;
       const [rpcBody, end] = block(body, rpc.index + rpc[0].length - 1);
       rpcs.lastIndex = end;
       const option = /option\s*\(\s*google\.api\.http\s*\)\s*=\s*\{/.exec(rpcBody);
@@ -193,11 +216,26 @@ const httpRulesOf = (
       const bindings = [...http.matchAll(/\b(get|put|post|delete|patch)\s*:\s*"([^"]*)"/g)].map(
         (m) => ({ method: m[1]!.toUpperCase(), path: m[2]! }),
       );
-      if (bindings.length > 0) rules[`${pkg}.${service[1]}/${rpc[1]}`] = bindings;
+      if (bindings.length === 0) continue;
+      const name = `${pkg}.${service[1]}/${rpc[1]}`;
+      out.rules[name] = bindings;
+      // A client-streaming or bidi method has no REST form that streams.
+      const streams = (part: string) => /^\s*stream\s/.test(part);
+      if (host !== undefined && streams(rpc[3]!) && !streams(rpc[2]!)) {
+        const response = rpc[3]!.replace(/^\s*stream\s+/, "").trim();
+        out.streaming[name] = { host, http: bindings, response };
+      }
     }
   }
-  return rules;
+  return out;
 };
+
+const sortedJson = (record: Record<string, unknown>): string =>
+  JSON.stringify(
+    Object.fromEntries(Object.entries(record).sort(([a], [b]) => a.localeCompare(b))),
+    null,
+    2,
+  );
 
 async function fetchServiceConfigs() {
   const workdir = mkdtempSync(join(tmpdir(), "spec-mirror-gcp-"));
@@ -219,8 +257,17 @@ async function fetchServiceConfigs() {
     const dirs = new Set(
       paths.filter((p) => p.endsWith(SERVICE_CONFIG_SUFFIX)).map((p) => dirname(p)),
     );
+    // A proto next to a service config feeds `http-rules.json`. Protos
+    // further down (Google Ads keeps its services in `v26/services/`) feed
+    // only `streaming.json`, so the retry matches stay as they were.
+    const underConfig = (p: string): boolean => {
+      for (let d = dirname(p); d !== "." && d !== ""; d = dirname(d)) if (dirs.has(d)) return true;
+      return false;
+    };
     const keep = paths.filter(
-      (p) => dirs.has(dirname(p)) && (p.endsWith(SERVICE_CONFIG_SUFFIX) || p.endsWith(".proto")),
+      (p) =>
+        (p.endsWith(SERVICE_CONFIG_SUFFIX) && dirs.has(dirname(p))) ||
+        (p.endsWith(".proto") && underConfig(p)),
     );
     console.log(`Checking out ${keep.length} files from ${dirs.size} directories...`);
     await git(
@@ -235,25 +282,29 @@ async function fetchServiceConfigs() {
     await rm(dest, { recursive: true, force: true });
     const rules: Record<string, HttpBinding[]> = {};
     const hosts: Record<string, string> = {};
+    const streaming: Record<string, StreamingRule> = {};
     for (const path of keep) {
       if (path.endsWith(SERVICE_CONFIG_SUFFIX)) {
         await mkdir(join(dest, dirname(path)), { recursive: true });
         await cp(join(repo, path), join(dest, path));
-      } else {
-        Object.assign(rules, httpRulesOf(await readFile(join(repo, path), "utf8"), hosts));
+        continue;
+      }
+      const found = protoRulesOf(await readFile(join(repo, path), "utf8"));
+      Object.assign(streaming, found.streaming);
+      if (dirs.has(dirname(path))) {
+        Object.assign(rules, found.rules);
+        Object.assign(hosts, found.hosts);
       }
     }
-    const sorted = Object.fromEntries(Object.entries(rules).sort(([a], [b]) => a.localeCompare(b)));
-    await writeFile(`${dest}/http-rules.json`, JSON.stringify(sorted, null, 2));
-    const sortedHosts = Object.fromEntries(
-      Object.entries(hosts).sort(([a], [b]) => a.localeCompare(b)),
-    );
-    await writeFile(`${dest}/hosts.json`, JSON.stringify(sortedHosts, null, 2));
+    await writeFile(`${dest}/http-rules.json`, sortedJson(rules));
+    await writeFile(`${dest}/hosts.json`, sortedJson(hosts));
+    await writeFile(`${dest}/streaming.json`, sortedJson(streaming));
     const configs = (await readdir(dest, { recursive: true })).filter((p) =>
       String(p).endsWith(SERVICE_CONFIG_SUFFIX),
     );
     console.log(
-      `Wrote ${configs.length} service configs and ${Object.keys(sorted).length} HTTP rules to ${dest}/`,
+      `Wrote ${configs.length} service configs, ${Object.keys(rules).length} HTTP rules and ` +
+        `${Object.keys(streaming).length} server-streaming methods to ${dest}/`,
     );
   } finally {
     rmSync(workdir, { recursive: true, force: true });

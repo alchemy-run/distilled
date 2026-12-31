@@ -250,11 +250,6 @@ export interface LogInOrganizationsRequest {
   /** WebAuthn response to the authentication ceremony. Precisely one of otp, webauthn can be set. */
   webauthn?: FinishWebAuthnAuthenticationRequest2 | null | undefined;
 }
-export interface NotifyAccountRequest {
-  /** Email associated to the user account. */
-  email: string;
-}
-export interface NotifyAccountResponse {}
 export interface RejectEmailUpdateRequest {
   /** ID of the user. */
   account_root_user_id: string;
@@ -517,8 +512,8 @@ export const finishWebAuthnAuthentication: API.OperationMethod<
   FinishWebAuthnAuthenticationError,
   ScalewayOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(96, __c12, 0) as any as S.Schema<FinishWebAuthnAuthenticationRequest>,
-  output: __S(121, __c15, 1) as any as S.Schema<LogInOrganizationsResponse>,
+  input: __S(88, __c11, 0) as any as S.Schema<FinishWebAuthnAuthenticationRequest>,
+  output: __S(113, __c14, 1) as any as S.Schema<LogInOrganizationsResponse>,
   errors: [],
   serviceErrors: ScalewayServiceErrors,
   protocol: ScalewayProtocol,
@@ -535,8 +530,8 @@ export const initiateOIDCSignup: API.OperationMethod<
   InitiateOIDCSignupError,
   ScalewayOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(136, __c17, 0) as any as S.Schema<InitiateOIDCSignupRequest>,
-  output: __S(144, __c18, 0) as any as S.Schema<InitiateOIDCSignupResponse>,
+  input: __S(128, __c16, 0) as any as S.Schema<InitiateOIDCSignupRequest>,
+  output: __S(136, __c17, 0) as any as S.Schema<InitiateOIDCSignupResponse>,
   errors: [],
   serviceErrors: ScalewayServiceErrors,
   protocol: ScalewayProtocol,
@@ -553,8 +548,8 @@ export const logIn: API.OperationMethod<
   LogInError,
   ScalewayOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(152, __c19, 0) as any as S.Schema<LogInRequest>,
-  output: __S(153, __c19, 1) as any as S.Schema<LogInResponse>,
+  input: __S(144, __c18, 0) as any as S.Schema<LogInRequest>,
+  output: __S(145, __c18, 1) as any as S.Schema<LogInResponse>,
   errors: [],
   serviceErrors: ScalewayServiceErrors,
   protocol: ScalewayProtocol,
@@ -571,8 +566,8 @@ export const loginInitiateAuthenticationCode: API.OperationMethod<
   LoginInitiateAuthenticationCodeError,
   ScalewayOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(168, __c21, 0) as any as S.Schema<LoginInitiateAuthenticationCodeRequest>,
-  output: __S(169, __c21, 1) as any as S.Schema<LoginInitiateAuthenticationCodeResponse>,
+  input: __S(160, __c20, 0) as any as S.Schema<LoginInitiateAuthenticationCodeRequest>,
+  output: __S(161, __c20, 1) as any as S.Schema<LoginInitiateAuthenticationCodeResponse>,
   errors: [],
   serviceErrors: ScalewayServiceErrors,
   protocol: ScalewayProtocol,
@@ -589,8 +584,8 @@ export const loginInitiateOIDC: API.OperationMethod<
   LoginInitiateOIDCError,
   ScalewayOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(176, __c22, 0) as any as S.Schema<LoginInitiateOIDCRequest>,
-  output: __S(144, __c18, 0) as any as S.Schema<InitiateOIDCLoginResponse>,
+  input: __S(168, __c21, 0) as any as S.Schema<LoginInitiateOIDCRequest>,
+  output: __S(136, __c17, 0) as any as S.Schema<InitiateOIDCLoginResponse>,
   errors: [],
   serviceErrors: ScalewayServiceErrors,
   protocol: ScalewayProtocol,
@@ -607,8 +602,8 @@ export const loginInitiatePasswordless: API.OperationMethod<
   LoginInitiatePasswordlessError,
   ScalewayOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(184, __c23, 0) as any as S.Schema<LoginInitiatePasswordlessRequest>,
-  output: __S(192, __c24, 0) as any as S.Schema<LoginInitiatePasswordlessResponse>,
+  input: __S(176, __c22, 0) as any as S.Schema<LoginInitiatePasswordlessRequest>,
+  output: __S(184, __c23, 0) as any as S.Schema<LoginInitiatePasswordlessResponse>,
   errors: [],
   serviceErrors: ScalewayServiceErrors,
   protocol: ScalewayProtocol,
@@ -625,32 +620,14 @@ export const logInOrganizations: API.OperationMethod<
   LogInOrganizationsError,
   ScalewayOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(200, __c25, 0) as any as S.Schema<LogInOrganizationsRequest>,
-  output: __S(121, __c15, 1) as any as S.Schema<LogInOrganizationsResponse>,
+  input: __S(192, __c24, 0) as any as S.Schema<LogInOrganizationsRequest>,
+  output: __S(113, __c14, 1) as any as S.Schema<LogInOrganizationsResponse>,
   errors: [],
   serviceErrors: ScalewayServiceErrors,
   protocol: ScalewayProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "LogInOrganizations",
-}));
-
-export type NotifyAccountError = ScalewayOpError;
-/** Send the validation email for the user request */
-export const notifyAccount: API.OperationMethod<
-  NotifyAccountRequest,
-  NotifyAccountResponse,
-  NotifyAccountError,
-  ScalewayOpContext
-> = /*@__PURE__*/ API.make(() => ({
-  input: __S(208, __c26, 0) as any as S.Schema<NotifyAccountRequest>,
-  output: __S(192, __c24, 0) as any as S.Schema<NotifyAccountResponse>,
-  errors: [],
-  serviceErrors: ScalewayServiceErrors,
-  protocol: ScalewayProtocol,
-  retry: Retry.Retry,
-  telemetry: TELEMETRY,
-  span: "NotifyAccount",
 }));
 
 export type RejectEmailUpdateError = ScalewayOpError;
@@ -661,8 +638,8 @@ export const rejectEmailUpdate: API.OperationMethod<
   RejectEmailUpdateError,
   ScalewayOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(24, __c3, 0) as any as S.Schema<RejectEmailUpdateRequest>,
-  output: __S(192, __c24, 0) as any as S.Schema<RejectEmailUpdateResponse>,
+  input: __S(200, __c25, 0) as any as S.Schema<RejectEmailUpdateRequest>,
+  output: __S(184, __c23, 0) as any as S.Schema<RejectEmailUpdateResponse>,
   errors: [],
   serviceErrors: ScalewayServiceErrors,
   protocol: ScalewayProtocol,
@@ -679,8 +656,8 @@ export const resendAuthenticationCode: API.OperationMethod<
   ResendAuthenticationCodeError,
   ScalewayOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(32, __c4, 0) as any as S.Schema<ResendAuthenticationCodeRequest>,
-  output: __S(192, __c24, 0) as any as S.Schema<ResendAuthenticationCodeResponse>,
+  input: __S(24, __c3, 0) as any as S.Schema<ResendAuthenticationCodeRequest>,
+  output: __S(184, __c23, 0) as any as S.Schema<ResendAuthenticationCodeResponse>,
   errors: [],
   serviceErrors: ScalewayServiceErrors,
   protocol: ScalewayProtocol,
@@ -697,8 +674,8 @@ export const resetPassword: API.OperationMethod<
   ResetPasswordError,
   ScalewayOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(40, __c5, 0) as any as S.Schema<ResetPasswordRequest>,
-  output: __S(192, __c24, 0) as any as S.Schema<ResetPasswordResponse>,
+  input: __S(32, __c4, 0) as any as S.Schema<ResetPasswordRequest>,
+  output: __S(184, __c23, 0) as any as S.Schema<ResetPasswordResponse>,
   errors: [],
   serviceErrors: ScalewayServiceErrors,
   protocol: ScalewayProtocol,
@@ -715,8 +692,8 @@ export const sendResetPasswordEmail: API.OperationMethod<
   SendResetPasswordEmailError,
   ScalewayOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(48, __c6, 0) as any as S.Schema<SendResetPasswordEmailRequest>,
-  output: __S(192, __c24, 0) as any as S.Schema<SendResetPasswordEmailResponse>,
+  input: __S(40, __c5, 0) as any as S.Schema<SendResetPasswordEmailRequest>,
+  output: __S(184, __c23, 0) as any as S.Schema<SendResetPasswordEmailResponse>,
   errors: [],
   serviceErrors: ScalewayServiceErrors,
   protocol: ScalewayProtocol,
@@ -733,8 +710,8 @@ export const startWebAuthnAuthentication: API.OperationMethod<
   StartWebAuthnAuthenticationError,
   ScalewayOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(56, __c7, 0) as any as S.Schema<StartWebAuthnAuthenticationRequest>,
-  output: __S(59, __c7, 3) as any as S.Schema<StartWebAuthnAuthenticationResponse>,
+  input: __S(48, __c6, 0) as any as S.Schema<StartWebAuthnAuthenticationRequest>,
+  output: __S(51, __c6, 3) as any as S.Schema<StartWebAuthnAuthenticationResponse>,
   errors: [],
   serviceErrors: ScalewayServiceErrors,
   protocol: ScalewayProtocol,
@@ -751,8 +728,8 @@ export const validateAccount: API.OperationMethod<
   ValidateAccountError,
   ScalewayOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(66, __c8, 2) as any as S.Schema<ValidateAccountRequest>,
-  output: __S(70, __c8, 6) as any as S.Schema<ValidateAccountResponse>,
+  input: __S(58, __c7, 2) as any as S.Schema<ValidateAccountRequest>,
+  output: __S(62, __c7, 6) as any as S.Schema<ValidateAccountResponse>,
   errors: [],
   serviceErrors: ScalewayServiceErrors,
   protocol: ScalewayProtocol,
@@ -769,8 +746,8 @@ export const validateAuthenticationCodeSignUp: API.OperationMethod<
   ValidateAuthenticationCodeSignUpError,
   ScalewayOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(72, __c9, 0) as any as S.Schema<ValidateAuthenticationCodeSignUpRequest>,
-  output: __S(73, __c9, 1) as any as S.Schema<ValidateAuthenticationCodeSignUpResponse>,
+  input: __S(64, __c8, 0) as any as S.Schema<ValidateAuthenticationCodeSignUpRequest>,
+  output: __S(65, __c8, 1) as any as S.Schema<ValidateAuthenticationCodeSignUpResponse>,
   errors: [],
   serviceErrors: ScalewayServiceErrors,
   protocol: ScalewayProtocol,
@@ -787,8 +764,8 @@ export const validateEmailUpdate: API.OperationMethod<
   ValidateEmailUpdateError,
   ScalewayOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(80, __c10, 0) as any as S.Schema<ValidateEmailUpdateRequest>,
-  output: __S(192, __c24, 0) as any as S.Schema<ValidateEmailUpdateResponse>,
+  input: __S(72, __c9, 0) as any as S.Schema<ValidateEmailUpdateRequest>,
+  output: __S(184, __c23, 0) as any as S.Schema<ValidateEmailUpdateResponse>,
   errors: [],
   serviceErrors: ScalewayServiceErrors,
   protocol: ScalewayProtocol,
@@ -805,8 +782,8 @@ export const validateOIDCSignup: API.OperationMethod<
   ValidateOIDCSignupError,
   ScalewayOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(88, __c11, 0) as any as S.Schema<ValidateOIDCSignupRequest>,
-  output: __S(89, __c11, 1) as any as S.Schema<ValidateOIDCSignupResponse>,
+  input: __S(80, __c10, 0) as any as S.Schema<ValidateOIDCSignupRequest>,
+  output: __S(81, __c10, 1) as any as S.Schema<ValidateOIDCSignupResponse>,
   errors: [],
   serviceErrors: ScalewayServiceErrors,
   protocol: ScalewayProtocol,
@@ -921,24 +898,6 @@ function __c3(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          account_root_user_id: S.String.pipe(T.Label()),
-          token: S.optional(S.String.pipe(T.SensitiveValue({}))),
-        }).pipe(
-          T.Http({
-            method: "POST",
-            uri: "/account/v3/users/{account_root_user_id}/reject-email-update",
-            code: 200,
-            baseUrl: "https://api.scaleway.com",
-          }),
-        ),
-      ).annotate({ identifier: "RejectEmailUpdateRequest" });
-  }
-}
-function __c4(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
           email: S.optional(S.String),
           operation: S.optional(S.String),
         }).pipe(
@@ -952,7 +911,7 @@ function __c4(j: number): any {
       ).annotate({ identifier: "ResendAuthenticationCodeRequest" });
   }
 }
-function __c5(j: number): any {
+function __c4(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -970,7 +929,7 @@ function __c5(j: number): any {
       ).annotate({ identifier: "ResetPasswordRequest" });
   }
 }
-function __c6(j: number): any {
+function __c5(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -988,7 +947,7 @@ function __c6(j: number): any {
       ).annotate({ identifier: "SendResetPasswordEmailRequest" });
   }
 }
-function __c7(j: number): any {
+function __c6(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1011,7 +970,7 @@ function __c7(j: number): any {
         S.Struct({
           challenge: S.optional(S.String),
           timeout: S.optional(S.Number),
-          allow_credentials: S.optional(__S(57, __c7, 1)),
+          allow_credentials: S.optional(__S(49, __c6, 1)),
           user_verification: S.optional(S.String),
         }),
       ).annotate({ identifier: "PublicKeyCredentialRequestOptions" });
@@ -1019,12 +978,12 @@ function __c7(j: number): any {
       return S.suspend(() =>
         S.Struct({
           id: S.optional(S.String),
-          public_key_credential_request: S.optional(__S(58, __c7, 2)),
+          public_key_credential_request: S.optional(__S(50, __c6, 2)),
         }),
       ).annotate({ identifier: "StartWebAuthnAuthenticationResponse" });
   }
 }
-function __c8(j: number): any {
+function __c7(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1043,8 +1002,8 @@ function __c8(j: number): any {
         S.Struct({
           email: S.optional(S.String),
           token: S.optional(S.String.pipe(T.SensitiveValue({}))),
-          professional_organization: S.optional(S.NullOr(__S(64, __c8, 0))),
-          personal_organization: S.optional(S.NullOr(__S(65, __c8, 1))),
+          professional_organization: S.optional(S.NullOr(__S(56, __c7, 0))),
+          personal_organization: S.optional(S.NullOr(__S(57, __c7, 1))),
           account_type: S.optional(S.String),
           organization_name: S.optional(S.String),
           country_code: S.optional(S.NullOr(S.String)),
@@ -1075,7 +1034,7 @@ function __c8(j: number): any {
           created_at: S.optional(S.NullOr(S.String)),
           updated_at: S.optional(S.NullOr(S.String)),
           mfa: S.optional(S.Boolean),
-          mfa_methods: S.optional(__S(67, __c8, 3)),
+          mfa_methods: S.optional(__S(59, __c7, 3)),
           locale: S.optional(S.String),
           has_password: S.optional(S.Boolean),
           is_professional_email: S.optional(S.Boolean),
@@ -1100,14 +1059,14 @@ function __c8(j: number): any {
     case 6:
       return S.suspend(() =>
         S.Struct({
-          user: S.optional(__S(68, __c8, 4)),
-          organization_summary: S.optional(__S(69, __c8, 5)),
-          login_informations: S.optional(__S(129, __c16, 1)),
+          user: S.optional(__S(60, __c7, 4)),
+          organization_summary: S.optional(__S(61, __c7, 5)),
+          login_informations: S.optional(__S(121, __c15, 1)),
         }),
       ).annotate({ identifier: "ValidateAccountResponse" });
   }
 }
-function __c9(j: number): any {
+function __c8(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1133,7 +1092,7 @@ function __c9(j: number): any {
       ).annotate({ identifier: "ValidateAuthenticationCodeSignUpResponse" });
   }
 }
-function __c10(j: number): any {
+function __c9(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1151,7 +1110,7 @@ function __c10(j: number): any {
       ).annotate({ identifier: "ValidateEmailUpdateRequest" });
   }
 }
-function __c11(j: number): any {
+function __c10(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1179,13 +1138,13 @@ function __c11(j: number): any {
       ).annotate({ identifier: "ValidateOIDCSignupResponse" });
   }
 }
-function __c12(j: number): any {
+function __c11(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           ceremony_id: S.optional(S.String),
-          authentication_response: __S(105, __c13, 1),
+          authentication_response: __S(97, __c12, 1),
           origin: S.optional(S.String),
         }).pipe(
           T.Http({
@@ -1198,7 +1157,7 @@ function __c12(j: number): any {
       ).annotate({ identifier: "FinishWebAuthnAuthenticationRequest" });
   }
 }
-function __c13(j: number): any {
+function __c12(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1212,12 +1171,12 @@ function __c13(j: number): any {
       return S.suspend(() =>
         S.Struct({
           raw_id: S.optional(S.String),
-          response: __S(104, __c13, 0),
+          response: __S(96, __c12, 0),
         }),
       ).annotate({ identifier: "AuthenticationResponse" });
   }
 }
-function __c14(j: number): any {
+function __c13(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1234,7 +1193,7 @@ function __c14(j: number): any {
       ).annotate({ identifier: "JWT" });
   }
 }
-function __c15(j: number): any {
+function __c14(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1245,29 +1204,29 @@ function __c15(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          organizations_login_information: S.optional(__S(129, __c16, 1)),
-          webauthn: S.optional(S.NullOr(__S(120, __c15, 0))),
+          organizations_login_information: S.optional(__S(121, __c15, 1)),
+          webauthn: S.optional(S.NullOr(__S(112, __c14, 0))),
         }),
       ).annotate({ identifier: "LogInOrganizationsResponse" });
   }
 }
-function __c16(j: number): any {
+function __c15(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           organization_id: S.optional(S.String),
           organization_name: S.optional(S.String),
-          jwt: S.optional(__S(112, __c14, 0)),
+          jwt: S.optional(__S(104, __c13, 0)),
           token: S.optional(S.String.pipe(T.SensitiveValue({}))),
           renew_token: S.optional(S.String.pipe(T.SensitiveValue({}))),
         }),
       ).annotate({ identifier: "OrganizationLogin" });
     case 1:
-      return S.Array(__S(128, __c16, 0));
+      return S.Array(__S(120, __c15, 0));
   }
 }
-function __c17(j: number): any {
+function __c16(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1286,7 +1245,7 @@ function __c17(j: number): any {
       ).annotate({ identifier: "InitiateOIDCSignupRequest" });
   }
 }
-function __c18(j: number): any {
+function __c17(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1297,7 +1256,7 @@ function __c18(j: number): any {
       ).annotate({ identifier: "InitiateOIDCSignupResponse" });
   }
 }
-function __c19(j: number): any {
+function __c18(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1305,7 +1264,7 @@ function __c19(j: number): any {
           login_session_id: S.optional(S.String),
           otp: S.optional(S.NullOr(S.String).pipe(T.SensitiveValue({}))),
           organization_id: S.optional(S.NullOr(S.String)),
-          webauthn: S.optional(S.NullOr(__S(160, __c20, 0))),
+          webauthn: S.optional(S.NullOr(__S(152, __c19, 0))),
         }).pipe(
           T.Http({
             method: "POST",
@@ -1318,26 +1277,26 @@ function __c19(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          jwt: S.optional(__S(112, __c14, 0)),
+          jwt: S.optional(__S(104, __c13, 0)),
           token: S.optional(S.String.pipe(T.SensitiveValue({}))),
           renew_token: S.optional(S.String.pipe(T.SensitiveValue({}))),
         }),
       ).annotate({ identifier: "LogInResponse" });
   }
 }
-function __c20(j: number): any {
+function __c19(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           ceremony_id: S.optional(S.String),
-          authentication_response: __S(105, __c13, 1),
+          authentication_response: __S(97, __c12, 1),
           origin: S.optional(S.String),
         }),
       ).annotate({ identifier: "FinishWebAuthnAuthenticationRequest2" });
   }
 }
-function __c21(j: number): any {
+function __c20(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1358,7 +1317,7 @@ function __c21(j: number): any {
       });
   }
 }
-function __c22(j: number): any {
+function __c21(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1377,7 +1336,7 @@ function __c22(j: number): any {
       ).annotate({ identifier: "LoginInitiateOIDCRequest" });
   }
 }
-function __c23(j: number): any {
+function __c22(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1395,7 +1354,7 @@ function __c23(j: number): any {
       ).annotate({ identifier: "LoginInitiatePasswordlessRequest" });
   }
 }
-function __c24(j: number): any {
+function __c23(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() => S.Struct({})).annotate({
@@ -1403,14 +1362,14 @@ function __c24(j: number): any {
       });
   }
 }
-function __c25(j: number): any {
+function __c24(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           login_session_id: S.optional(S.String),
           otp: S.optional(S.NullOr(S.String).pipe(T.SensitiveValue({}))),
-          webauthn: S.optional(S.NullOr(__S(160, __c20, 0))),
+          webauthn: S.optional(S.NullOr(__S(152, __c19, 0))),
         }).pipe(
           T.Http({
             method: "POST",
@@ -1422,21 +1381,22 @@ function __c25(j: number): any {
       ).annotate({ identifier: "LogInOrganizationsRequest" });
   }
 }
-function __c26(j: number): any {
+function __c25(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          email: S.String.pipe(T.Label()),
+          account_root_user_id: S.String.pipe(T.Label()),
+          token: S.optional(S.String.pipe(T.SensitiveValue({}))),
         }).pipe(
           T.Http({
             method: "POST",
-            uri: "/account/v3/accounts/{email}/notify",
+            uri: "/account/v3/users/{account_root_user_id}/reject-email-update",
             code: 200,
             baseUrl: "https://api.scaleway.com",
           }),
         ),
-      ).annotate({ identifier: "NotifyAccountRequest" });
+      ).annotate({ identifier: "RejectEmailUpdateRequest" });
   }
 }
 // Schema table: entry i is schema j of builder f, made on first reach.

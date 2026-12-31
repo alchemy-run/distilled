@@ -116,24 +116,61 @@ export class NotFound
   declare readonly headers?: { readonly [key: string]: string };
 }
 
-/** Configuration for the Cloud Storage Fuse CSI driver. */
-export interface GcsFuseCsiDriverConfig {
-  /** Whether the Cloud Storage Fuse CSI driver is enabled for this cluster. */
+/** Configuration for the Wiz Sensor add-on. */
+export interface WizSensorConfig {
+  /** Optional. The GCP Secret Manager URI for the Wiz API key secret. Format: "projects/{project_id}/secrets/{secret_name}/versions/{version}" or Format: "projects/{project_id}/locations/{location_id}/secrets/{secret_name}/versions/{version}" */
+  apiKeySecretUri?: string | undefined;
+  /** Output only. The image tag GKE runs for the Wiz Sensor: "v1" when `image_tag` is unset, otherwise `image_tag`, unless a pinned version is below GKE's minimum supported sensor version, in which case it is that minimum. */
+  effectiveImageTag?: string | undefined;
+  /** Optional. The Wiz Sensor image tag to run. Use "v1" or "v1-prev" to follow Wiz's auto-update tags, or a sensor version such as "1.0.12603" to pin the sensor to that release. If unset, the sensor runs the "v1" tag; GKE doesn't fill in this field. If a pinned version is below GKE's minimum supported sensor version, GKE runs the minimum instead and reports it in `effective_image_tag`. */
+  imageTag?: string | undefined;
+  /** Optional. When true, the Wiz Sensor DaemonSet runs with the system-node-critical priority class, so it can preempt lower-priority pods to get scheduled and is among the last pods evicted under node pressure. Defaults to false. */
+  systemCriticalPriorityEnabled?: boolean | undefined;
+  /** Optional. Whether the Wiz Sensor add-on is enabled for this cluster. */
   enabled?: boolean | undefined;
+  /** Optional. The GCP Secret Manager URI for the Wiz proxy configuration. Format: "projects/{project_id}/secrets/{secret_name}/versions/{version}" or Format: "projects/{project_id}/locations/{location_id}/secrets/{secret_name}/versions/{version}" */
+  proxySecretUri?: string | undefined;
+  /** Optional. The GCP Secret Manager URI for the Wiz registry secret. Format: "projects/{project_id}/secrets/{secret_name}/versions/{version}" or Format: "projects/{project_id}/locations/{location_id}/secrets/{secret_name}/versions/{version}" */
+  registrySecretUri?: string | undefined;
+}
+/** Configuration for NodeLocal DNSCache */
+export interface DnsCacheConfig {
+  /** Whether NodeLocal DNSCache is enabled for this cluster. */
+  enabled?: boolean | undefined;
+}
+/** Configuration for the Compute Engine PD CSI driver. */
+export interface GcePersistentDiskCsiDriverConfig {
+  /** Whether the Compute Engine PD CSI driver is enabled for this cluster. */
+  enabled?: boolean | undefined;
+}
+/** Deprecated: The Parallelstore CSI driver is no longer supported. Configuration for the Cloud Storage Parallelstore CSI driver. */
+export interface ParallelstoreCsiDriverConfig {
+  /** Whether the Cloud Storage Parallelstore CSI driver is enabled for this cluster. */
+  enabled?: boolean | undefined;
+}
+/** Configuration for the Backup for GKE Agent. */
+export interface GkeBackupAgentConfig {
+  /** Whether the Backup for GKE agent is enabled for this cluster. */
+  enabled?: boolean | undefined;
+}
+/** Configuration for NetworkPolicy. This only tracks whether the addon is enabled or not on the Master, it does not track whether network policy is enabled for the nodes. */
+export interface NetworkPolicyConfig {
+  /** Whether NetworkPolicy is enabled for this cluster. */
+  disabled?: boolean | undefined;
 }
 /** Configuration for the Stateful HA add-on. */
 export interface StatefulHAConfig {
   /** Whether the Stateful HA add-on is enabled for this cluster. */
   enabled?: boolean | undefined;
 }
-/** Configuration options for the HTTP (L7) load balancing controller addon, which makes it easy to set up HTTP load balancers for services in a cluster. */
-export interface HttpLoadBalancing {
-  /** Whether the HTTP Load Balancing controller is enabled in the cluster. When enabled, it runs a small pod in the cluster that manages the load balancers. */
-  disabled?: boolean | undefined;
-}
 /** Configuration for the High Scale Checkpointing. */
 export interface HighScaleCheckpointingConfig {
   /** Whether the High Scale Checkpointing is enabled for this cluster. */
+  enabled?: boolean | undefined;
+}
+/** Configuration for the Cloud Storage Fuse CSI driver. */
+export interface GcsFuseCsiDriverConfig {
+  /** Whether the Cloud Storage Fuse CSI driver is enabled for this cluster. */
   enabled?: boolean | undefined;
 }
 /** PodSnapshotConfig is the configuration for GKE Pod Snapshots feature. */
@@ -141,10 +178,19 @@ export interface PodSnapshotConfig {
   /** Whether or not the Pod Snapshots feature is enabled. */
   enabled?: boolean | undefined;
 }
-/** Configuration for NetworkPolicy. This only tracks whether the addon is enabled or not on the Master, it does not track whether network policy is enabled for the nodes. */
-export interface NetworkPolicyConfig {
-  /** Whether NetworkPolicy is enabled for this cluster. */
-  disabled?: boolean | undefined;
+/** Configuration for the Lustre CSI driver. */
+export interface LustreCsiDriverConfig {
+  /** Whether the Lustre CSI driver is enabled for this cluster. */
+  enabled?: boolean | undefined;
+  /** When set to true, this disables multi-NIC support for the Lustre CSI driver. By default, GKE enables multi-NIC support, which allows the Lustre CSI driver to automatically detect and configure all suitable network interfaces on a node to maximize I/O performance for demanding workloads. */
+  disableMultiNic?: boolean | undefined;
+  /** If set to true, the Lustre CSI driver will install Lustre kernel modules using port 6988. This serves as a workaround for a port conflict with the gke-metadata-server. This field is required ONLY under the following conditions: 1. The GKE node version is older than 1.33.2-gke.4655000. 2. You're connecting to a Lustre instance that has the 'gke-support-enabled' flag. Deprecated: This flag is no longer required as of GKE node version 1.33.2-gke.4655000, unless you are connecting to a Lustre instance that has the `gke-support-enabled` flag. */
+  enableLegacyLustrePort?: boolean | undefined;
+}
+/** Configuration for the AgentSandbox addon. */
+export interface AgentSandboxConfig {
+  /** Optional. Whether AgentSandbox is enabled for this cluster. */
+  enabled?: boolean | undefined;
 }
 export type IstioConfigAuthEnum = "AUTH_NONE" | "AUTH_MUTUAL_TLS";
 /** Configuration options for Istio addon. */
@@ -154,71 +200,26 @@ export interface IstioConfig {
   /** Whether Istio is enabled for this cluster. */
   disabled?: boolean | undefined;
 }
-/** Configuration for the Slurm Operator. */
-export interface SlurmOperatorConfig {
-  /** Whether the Slurm Operator is enabled in the cluster. */
+export type CloudRunConfigLoadBalancerTypeEnum =
+  | "LOAD_BALANCER_TYPE_UNSPECIFIED"
+  | "LOAD_BALANCER_TYPE_EXTERNAL"
+  | "LOAD_BALANCER_TYPE_INTERNAL";
+/** Configuration options for the Cloud Run feature. */
+export interface CloudRunConfig {
+  /** Whether Cloud Run addon is enabled for this cluster. */
+  disabled?: boolean | undefined;
+  /** Which load balancer type is installed for Cloud Run. */
+  loadBalancerType?: CloudRunConfigLoadBalancerTypeEnum | (string & {}) | undefined;
+}
+/** Configuration options for the Config Connector add-on. */
+export interface ConfigConnectorConfig {
+  /** Whether Cloud Connector is enabled for this cluster. */
   enabled?: boolean | undefined;
-}
-/** Configuration options for the horizontal pod autoscaling feature, which increases or decreases the number of replica pods a replication controller has based on the resource usage of the existing pods. */
-export interface HorizontalPodAutoscaling {
-  /** Whether the Horizontal Pod Autoscaling feature is enabled in the cluster. When enabled, it ensures that metrics are collected into Stackdriver Monitoring. */
-  disabled?: boolean | undefined;
-}
-/** Configuration for the Kubernetes Dashboard. */
-export interface KubernetesDashboard {
-  /** Whether the Kubernetes Dashboard is enabled for this cluster. */
-  disabled?: boolean | undefined;
 }
 /** Configuration for the GKE Node Readiness Controller. */
 export interface NodeReadinessConfig {
   /** Optional. Whether the GKE Node Readiness Controller is enabled for this cluster. */
   enabled?: boolean | undefined;
-}
-/** Configuration for the Backup for GKE Agent. */
-export interface GkeBackupAgentConfig {
-  /** Whether the Backup for GKE agent is enabled for this cluster. */
-  enabled?: boolean | undefined;
-}
-/** Configuration for the Lustre CSI driver. */
-export interface LustreCsiDriverConfig {
-  /** If set to true, the Lustre CSI driver will install Lustre kernel modules using port 6988. This serves as a workaround for a port conflict with the gke-metadata-server. This field is required ONLY under the following conditions: 1. The GKE node version is older than 1.33.2-gke.4655000. 2. You're connecting to a Lustre instance that has the 'gke-support-enabled' flag. Deprecated: This flag is no longer required as of GKE node version 1.33.2-gke.4655000, unless you are connecting to a Lustre instance that has the `gke-support-enabled` flag. */
-  enableLegacyLustrePort?: boolean | undefined;
-  /** When set to true, this disables multi-NIC support for the Lustre CSI driver. By default, GKE enables multi-NIC support, which allows the Lustre CSI driver to automatically detect and configure all suitable network interfaces on a node to maximize I/O performance for demanding workloads. */
-  disableMultiNic?: boolean | undefined;
-  /** Whether the Lustre CSI driver is enabled for this cluster. */
-  enabled?: boolean | undefined;
-}
-/** Configuration for NodeLocal DNSCache */
-export interface DnsCacheConfig {
-  /** Whether NodeLocal DNSCache is enabled for this cluster. */
-  enabled?: boolean | undefined;
-}
-/** Configuration for the AgentSandbox addon. */
-export interface AgentSandboxConfig {
-  /** Optional. Whether AgentSandbox is enabled for this cluster. */
-  enabled?: boolean | undefined;
-}
-/** Configuration for the Compute Engine PD CSI driver. */
-export interface GcePersistentDiskCsiDriverConfig {
-  /** Whether the Compute Engine PD CSI driver is enabled for this cluster. */
-  enabled?: boolean | undefined;
-}
-/** Configuration for the Wiz Sensor add-on. */
-export interface WizSensorConfig {
-  /** Optional. The GCP Secret Manager URI for the Wiz API key secret. Format: "projects/{project_id}/secrets/{secret_name}/versions/{version}" or Format: "projects/{project_id}/locations/{location_id}/secrets/{secret_name}/versions/{version}" */
-  apiKeySecretUri?: string | undefined;
-  /** Optional. When true, the Wiz Sensor DaemonSet runs with the system-node-critical priority class, so it can preempt lower-priority pods to get scheduled and is among the last pods evicted under node pressure. Defaults to false. */
-  systemCriticalPriorityEnabled?: boolean | undefined;
-  /** Optional. The GCP Secret Manager URI for the Wiz proxy configuration. Format: "projects/{project_id}/secrets/{secret_name}/versions/{version}" or Format: "projects/{project_id}/locations/{location_id}/secrets/{secret_name}/versions/{version}" */
-  proxySecretUri?: string | undefined;
-  /** Optional. Whether the Wiz Sensor add-on is enabled for this cluster. */
-  enabled?: boolean | undefined;
-  /** Optional. The GCP Secret Manager URI for the Wiz registry secret. Format: "projects/{project_id}/secrets/{secret_name}/versions/{version}" or Format: "projects/{project_id}/locations/{location_id}/secrets/{secret_name}/versions/{version}" */
-  registrySecretUri?: string | undefined;
-  /** Output only. The image tag GKE runs for the Wiz Sensor: "v1" when `image_tag` is unset, otherwise `image_tag`, unless a pinned version is below GKE's minimum supported sensor version, in which case it is that minimum. */
-  effectiveImageTag?: string | undefined;
-  /** Optional. The Wiz Sensor image tag to run. Use "v1" or "v1-prev" to follow Wiz's auto-update tags, or a sensor version such as "1.0.12603" to pin the sensor to that release. If unset, the sensor runs the "v1" tag; GKE doesn't fill in this field. If a pinned version is below GKE's minimum supported sensor version, GKE runs the minimum instead and reports it in `effective_image_tag`. */
-  imageTag?: string | undefined;
 }
 /** RayClusterLoggingConfig specifies logging configuration for Ray clusters. */
 export interface RayClusterLoggingConfig {
@@ -234,9 +235,34 @@ export interface RayClusterMonitoringConfig {
 export interface RayOperatorConfig {
   /** Optional. Logging configuration for Ray clusters. */
   rayClusterLoggingConfig?: RayClusterLoggingConfig | undefined;
+  /** Whether the Ray addon is enabled for this cluster. */
+  enabled?: boolean | undefined;
   /** Optional. Monitoring configuration for Ray clusters. */
   rayClusterMonitoringConfig?: RayClusterMonitoringConfig | undefined;
-  /** Whether the Ray addon is enabled for this cluster. */
+}
+/** Configuration options for the horizontal pod autoscaling feature, which increases or decreases the number of replica pods a replication controller has based on the resource usage of the existing pods. */
+export interface HorizontalPodAutoscaling {
+  /** Whether the Horizontal Pod Autoscaling feature is enabled in the cluster. When enabled, it ensures that metrics are collected into Stackdriver Monitoring. */
+  disabled?: boolean | undefined;
+}
+/** Configuration options for the HTTP (L7) load balancing controller addon, which makes it easy to set up HTTP load balancers for services in a cluster. */
+export interface HttpLoadBalancing {
+  /** Whether the HTTP Load Balancing controller is enabled in the cluster. When enabled, it runs a small pod in the cluster that manages the load balancers. */
+  disabled?: boolean | undefined;
+}
+/** Configuration options for the KALM addon. */
+export interface KalmConfig {
+  /** Whether KALM is enabled for this cluster. */
+  enabled?: boolean | undefined;
+}
+/** Configuration for the Kubernetes Dashboard. */
+export interface KubernetesDashboard {
+  /** Whether the Kubernetes Dashboard is enabled for this cluster. */
+  disabled?: boolean | undefined;
+}
+/** Configuration for the Filestore CSI driver. */
+export interface GcpFilestoreCsiDriverConfig {
+  /** Whether the Filestore CSI driver is enabled for this cluster. */
   enabled?: boolean | undefined;
 }
 /** Configuration for the Slice Controller. */
@@ -244,104 +270,78 @@ export interface SliceControllerConfig {
   /** Optional. Indicates whether Slice Controller is enabled in the cluster. */
   enabled?: boolean | undefined;
 }
-export type CloudRunConfigLoadBalancerTypeEnum =
-  | "LOAD_BALANCER_TYPE_UNSPECIFIED"
-  | "LOAD_BALANCER_TYPE_EXTERNAL"
-  | "LOAD_BALANCER_TYPE_INTERNAL";
-/** Configuration options for the Cloud Run feature. */
-export interface CloudRunConfig {
-  /** Whether Cloud Run addon is enabled for this cluster. */
-  disabled?: boolean | undefined;
-  /** Which load balancer type is installed for Cloud Run. */
-  loadBalancerType?: CloudRunConfigLoadBalancerTypeEnum | (string & {}) | undefined;
-}
-/** Configuration options for the KALM addon. */
-export interface KalmConfig {
-  /** Whether KALM is enabled for this cluster. */
-  enabled?: boolean | undefined;
-}
-/** Configuration for the Filestore CSI driver. */
-export interface GcpFilestoreCsiDriverConfig {
-  /** Whether the Filestore CSI driver is enabled for this cluster. */
-  enabled?: boolean | undefined;
-}
-/** Deprecated: The Parallelstore CSI driver is no longer supported. Configuration for the Cloud Storage Parallelstore CSI driver. */
-export interface ParallelstoreCsiDriverConfig {
-  /** Whether the Cloud Storage Parallelstore CSI driver is enabled for this cluster. */
-  enabled?: boolean | undefined;
-}
-/** Configuration options for the Config Connector add-on. */
-export interface ConfigConnectorConfig {
-  /** Whether Cloud Connector is enabled for this cluster. */
+/** Configuration for the Slurm Operator. */
+export interface SlurmOperatorConfig {
+  /** Whether the Slurm Operator is enabled in the cluster. */
   enabled?: boolean | undefined;
 }
 /** Configuration for the addons that can be automatically spun up in the cluster, enabling additional functionality. */
 export interface AddonsConfig {
-  /** Configuration for the Cloud Storage Fuse CSI driver. */
-  gcsFuseCsiDriverConfig?: GcsFuseCsiDriverConfig | undefined;
-  /** Optional. Configuration for the StatefulHA add-on. */
-  statefulHaConfig?: StatefulHAConfig | undefined;
-  /** Configuration for the HTTP (L7) load balancing controller addon, which makes it easy to set up HTTP load balancers for services in a cluster. */
-  httpLoadBalancing?: HttpLoadBalancing | undefined;
-  /** Configuration for the High Scale Checkpointing add-on. */
-  highScaleCheckpointingConfig?: HighScaleCheckpointingConfig | undefined;
-  /** Configuration for the Pod Snapshot feature. */
-  podSnapshotConfig?: PodSnapshotConfig | undefined;
-  /** Configuration for NetworkPolicy. This only tracks whether the addon is enabled or not on the Master, it does not track whether network policy is enabled for the nodes. */
-  networkPolicyConfig?: NetworkPolicyConfig | undefined;
-  /** Configuration for Istio, an open platform to connect, manage, and secure microservices. */
-  istioConfig?: IstioConfig | undefined;
-  /** Configuration for the Slurm Operator. */
-  slurmOperatorConfig?: SlurmOperatorConfig | undefined;
-  /** Configuration for the horizontal pod autoscaling feature, which increases or decreases the number of replica pods a replication controller has based on the resource usage of the existing pods. */
-  horizontalPodAutoscaling?: HorizontalPodAutoscaling | undefined;
-  /** Configuration for the Kubernetes Dashboard. This addon is deprecated, and will be disabled in 1.15. It is recommended to use the Cloud Console to manage and monitor your Kubernetes clusters, workloads and applications. For more information, see: https://cloud.google.com/kubernetes-engine/docs/concepts/dashboards */
-  kubernetesDashboard?: KubernetesDashboard | undefined;
-  /** Optional. Configuration for NodeReadinessController add-on. */
-  nodeReadinessConfig?: NodeReadinessConfig | undefined;
-  /** Configuration for the Backup for GKE agent addon. */
-  gkeBackupAgentConfig?: GkeBackupAgentConfig | undefined;
-  /** Configuration for the Lustre CSI driver. */
-  lustreCsiDriverConfig?: LustreCsiDriverConfig | undefined;
-  /** Configuration for NodeLocalDNS, a dns cache running on cluster nodes */
-  dnsCacheConfig?: DnsCacheConfig | undefined;
-  /** Optional. Configuration for the AgentSandbox addon. */
-  agentSandboxConfig?: AgentSandboxConfig | undefined;
-  /** Configuration for the Compute Engine Persistent Disk CSI driver. */
-  gcePersistentDiskCsiDriverConfig?: GcePersistentDiskCsiDriverConfig | undefined;
   /** Optional. Configuration for the Wiz Sensor add-on. */
   wizSensorConfig?: WizSensorConfig | undefined;
-  /** Optional. Configuration for Ray Operator addon. */
-  rayOperatorConfig?: RayOperatorConfig | undefined;
-  /** Optional. Configuration for the slice controller add-on. */
-  sliceControllerConfig?: SliceControllerConfig | undefined;
-  /** Configuration for the Cloud Run addon. The `IstioConfig` addon must be enabled in order to enable Cloud Run addon. This option can only be enabled at cluster creation time. */
-  cloudRunConfig?: CloudRunConfig | undefined;
-  /** Configuration for the KALM addon, which manages the lifecycle of k8s applications. */
-  kalmConfig?: KalmConfig | undefined;
-  /** Configuration for the Filestore CSI driver. */
-  gcpFilestoreCsiDriverConfig?: GcpFilestoreCsiDriverConfig | undefined;
+  /** Configuration for NodeLocalDNS, a dns cache running on cluster nodes */
+  dnsCacheConfig?: DnsCacheConfig | undefined;
+  /** Configuration for the Compute Engine Persistent Disk CSI driver. */
+  gcePersistentDiskCsiDriverConfig?: GcePersistentDiskCsiDriverConfig | undefined;
   /** Deprecated: The Parallelstore CSI driver is no longer supported. Configuration for the Cloud Storage Parallelstore CSI driver. */
   parallelstoreCsiDriverConfig?: ParallelstoreCsiDriverConfig | undefined;
+  /** Configuration for the Backup for GKE agent addon. */
+  gkeBackupAgentConfig?: GkeBackupAgentConfig | undefined;
+  /** Configuration for NetworkPolicy. This only tracks whether the addon is enabled or not on the Master, it does not track whether network policy is enabled for the nodes. */
+  networkPolicyConfig?: NetworkPolicyConfig | undefined;
+  /** Optional. Configuration for the StatefulHA add-on. */
+  statefulHaConfig?: StatefulHAConfig | undefined;
+  /** Configuration for the High Scale Checkpointing add-on. */
+  highScaleCheckpointingConfig?: HighScaleCheckpointingConfig | undefined;
+  /** Configuration for the Cloud Storage Fuse CSI driver. */
+  gcsFuseCsiDriverConfig?: GcsFuseCsiDriverConfig | undefined;
+  /** Configuration for the Pod Snapshot feature. */
+  podSnapshotConfig?: PodSnapshotConfig | undefined;
+  /** Configuration for the Lustre CSI driver. */
+  lustreCsiDriverConfig?: LustreCsiDriverConfig | undefined;
+  /** Optional. Configuration for the AgentSandbox addon. */
+  agentSandboxConfig?: AgentSandboxConfig | undefined;
+  /** Configuration for Istio, an open platform to connect, manage, and secure microservices. */
+  istioConfig?: IstioConfig | undefined;
+  /** Configuration for the Cloud Run addon. The `IstioConfig` addon must be enabled in order to enable Cloud Run addon. This option can only be enabled at cluster creation time. */
+  cloudRunConfig?: CloudRunConfig | undefined;
   /** Configuration for the ConfigConnector add-on, a Kubernetes extension to manage hosted Google Cloud services through the Kubernetes API. */
   configConnectorConfig?: ConfigConnectorConfig | undefined;
+  /** Optional. Configuration for NodeReadinessController add-on. */
+  nodeReadinessConfig?: NodeReadinessConfig | undefined;
+  /** Optional. Configuration for Ray Operator addon. */
+  rayOperatorConfig?: RayOperatorConfig | undefined;
+  /** Configuration for the horizontal pod autoscaling feature, which increases or decreases the number of replica pods a replication controller has based on the resource usage of the existing pods. */
+  horizontalPodAutoscaling?: HorizontalPodAutoscaling | undefined;
+  /** Configuration for the HTTP (L7) load balancing controller addon, which makes it easy to set up HTTP load balancers for services in a cluster. */
+  httpLoadBalancing?: HttpLoadBalancing | undefined;
+  /** Configuration for the KALM addon, which manages the lifecycle of k8s applications. */
+  kalmConfig?: KalmConfig | undefined;
+  /** Configuration for the Kubernetes Dashboard. This addon is deprecated, and will be disabled in 1.15. It is recommended to use the Cloud Console to manage and monitor your Kubernetes clusters, workloads and applications. For more information, see: https://cloud.google.com/kubernetes-engine/docs/concepts/dashboards */
+  kubernetesDashboard?: KubernetesDashboard | undefined;
+  /** Configuration for the Filestore CSI driver. */
+  gcpFilestoreCsiDriverConfig?: GcpFilestoreCsiDriverConfig | undefined;
+  /** Optional. Configuration for the slice controller add-on. */
+  sliceControllerConfig?: SliceControllerConfig | undefined;
+  /** Configuration for the Slurm Operator. */
+  slurmOperatorConfig?: SlurmOperatorConfig | undefined;
 }
 /** SetAddonsRequest sets the addons associated with the cluster. */
 export interface SetAddonsConfigRequest {
+  /** Deprecated. The Google Developers Console [project ID or project number](https://cloud.google.com/resource-manager/docs/creating-managing-projects). This field has been deprecated and replaced by the name field. */
+  projectId?: string | undefined;
+  /** The name (project, location, cluster) of the cluster to set addons. Specified in the format `projects/*\/locations/*\/clusters/*`. */
+  name?: string | undefined;
+  /** Deprecated. The name of the Google Compute Engine [zone](https://cloud.google.com/compute/docs/zones#available) in which the cluster resides. This field has been deprecated and replaced by the name field. */
+  zone?: string | undefined;
   /** Deprecated. The name of the cluster to upgrade. This field has been deprecated and replaced by the name field. */
   clusterId?: string | undefined;
   /** Required. The desired configurations for the various addons available to run in the cluster. */
   addonsConfig?: AddonsConfig | undefined;
-  /** The name (project, location, cluster) of the cluster to set addons. Specified in the format `projects/*\/locations/*\/clusters/*`. */
-  name?: string | undefined;
-  /** Deprecated. The Google Developers Console [project ID or project number](https://cloud.google.com/resource-manager/docs/creating-managing-projects). This field has been deprecated and replaced by the name field. */
-  projectId?: string | undefined;
-  /** Deprecated. The name of the Google Compute Engine [zone](https://cloud.google.com/compute/docs/zones#available) in which the cluster resides. This field has been deprecated and replaced by the name field. */
-  zone?: string | undefined;
 }
 export interface AddonsProjectsZonesClustersRequest extends Omit<
   SetAddonsConfigRequest,
-  "clusterId" | "projectId" | "zone"
+  "projectId" | "zone" | "clusterId"
 > {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
@@ -384,12 +384,53 @@ export type StatusConditionCodeEnum =
 export interface StatusCondition {
   /** Canonical code of the condition. */
   canonicalCode?: StatusConditionCanonicalCodeEnum | (string & {}) | undefined;
-  /** Human-friendly representation of the condition */
-  message?: string | undefined;
   /** Machine-friendly representation of the condition Deprecated. Use canonical_code instead. */
   code?: StatusConditionCodeEnum | (string & {}) | undefined;
+  /** Human-friendly representation of the condition */
+  message?: string | undefined;
 }
 export type StatusConditionList = Array<StatusCondition>;
+export type DocumentMap = { [key: string]: unknown | undefined };
+export type DocumentMapList = Array<DocumentMap>;
+/** The `Status` type defines a logical error model that is suitable for different programming environments, including REST APIs and RPC APIs. It is used by [gRPC](https://github.com/grpc). Each `Status` message contains three pieces of data: error code, error message, and error details. You can find out more about this error model and how to work with it in the [API Design Guide](https://cloud.google.com/apis/design/errors). */
+export interface Status {
+  /** A developer-facing error message, which should be in English. Any user-facing error message should be localized and sent in the google.rpc.Status.details field, or localized by the client. */
+  message?: string | undefined;
+  /** A list of messages that carry the error details. There is a common set of message types for APIs to use. */
+  details?: DocumentMapList | undefined;
+  /** The status code, which should be an enum value of google.rpc.Code. */
+  code?: number | undefined;
+}
+export type OperationProgressStatusEnum =
+  | "STATUS_UNSPECIFIED"
+  | "PENDING"
+  | "RUNNING"
+  | "DONE"
+  | "ABORTING";
+/** Progress metric is (string, int|float|string) pair. */
+export interface Metric {
+  /** For metrics with integer value. */
+  intValue?: bigint | undefined;
+  /** Required. Metric name, e.g., "nodes total", "percent done". */
+  name?: string | undefined;
+  /** For metrics with floating point value. */
+  doubleValue?: number | undefined;
+  /** For metrics with custom values (ratios, visual progress, etc.). */
+  stringValue?: string | undefined;
+}
+export type MetricList = Array<Metric>;
+export type OperationProgressList = Array<OperationProgress>;
+/** Information about operation (or operation stage) progress. */
+export interface OperationProgress {
+  /** Status of an operation stage. Unset for single-stage operations. */
+  status?: OperationProgressStatusEnum | undefined;
+  /** Progress metric bundle, for example: metrics: [{name: "nodes done", int_value: 15}, {name: "nodes total", int_value: 32}] or metrics: [{name: "progress", double_value: 0.56}, {name: "progress scale", double_value: 1.0}] */
+  metrics?: MetricList | undefined;
+  /** Substages of an operation or a stage. */
+  stages?: OperationProgressList | undefined;
+  /** A non-parameterized string describing an operation stage. Unset for single-stage operations. */
+  name?: string | undefined;
+}
 export type OperationStatusEnum =
   | "STATUS_UNSPECIFIED"
   | "PENDING"
@@ -418,79 +459,38 @@ export type OperationOperationTypeEnum =
   | "FLEET_FEATURE_UPGRADE"
   | "CREATE_ACCELERATOR_NETWORK_PROFILE"
   | "DELETE_ACCELERATOR_NETWORK_PROFILE";
-export type DocumentMap = { [key: string]: unknown | undefined };
-export type DocumentMapList = Array<DocumentMap>;
-/** The `Status` type defines a logical error model that is suitable for different programming environments, including REST APIs and RPC APIs. It is used by [gRPC](https://github.com/grpc). Each `Status` message contains three pieces of data: error code, error message, and error details. You can find out more about this error model and how to work with it in the [API Design Guide](https://cloud.google.com/apis/design/errors). */
-export interface Status {
-  /** A developer-facing error message, which should be in English. Any user-facing error message should be localized and sent in the google.rpc.Status.details field, or localized by the client. */
-  message?: string | undefined;
-  /** A list of messages that carry the error details. There is a common set of message types for APIs to use. */
-  details?: DocumentMapList | undefined;
-  /** The status code, which should be an enum value of google.rpc.Code. */
-  code?: number | undefined;
-}
-export type OperationProgressList = Array<OperationProgress>;
-/** Progress metric is (string, int|float|string) pair. */
-export interface Metric {
-  /** For metrics with integer value. */
-  intValue?: bigint | undefined;
-  /** Required. Metric name, e.g., "nodes total", "percent done". */
-  name?: string | undefined;
-  /** For metrics with custom values (ratios, visual progress, etc.). */
-  stringValue?: string | undefined;
-  /** For metrics with floating point value. */
-  doubleValue?: number | undefined;
-}
-export type MetricList = Array<Metric>;
-export type OperationProgressStatusEnum =
-  | "STATUS_UNSPECIFIED"
-  | "PENDING"
-  | "RUNNING"
-  | "DONE"
-  | "ABORTING";
-/** Information about operation (or operation stage) progress. */
-export interface OperationProgress {
-  /** Substages of an operation or a stage. */
-  stages?: OperationProgressList | undefined;
-  /** Progress metric bundle, for example: metrics: [{name: "nodes done", int_value: 15}, {name: "nodes total", int_value: 32}] or metrics: [{name: "progress", double_value: 0.56}, {name: "progress scale", double_value: 1.0}] */
-  metrics?: MetricList | undefined;
-  /** A non-parameterized string describing an operation stage. Unset for single-stage operations. */
-  name?: string | undefined;
-  /** Status of an operation stage. Unset for single-stage operations. */
-  status?: OperationProgressStatusEnum | undefined;
-}
 /** This operation resource represents operations that may have happened or are happening on the cluster. All fields are output only. */
 export interface Operation {
-  /** Output only. If an error has occurred, a textual description of the error. Deprecated. Use field error instead. */
-  statusMessage?: string | undefined;
-  /** Output only. Detailed operation progress, if available. */
-  detail?: string | undefined;
-  /** Output only. The name of the Google Compute Engine [zone](https://cloud.google.com/compute/docs/zones#available) in which the operation is taking place. This field is deprecated, use location instead. */
-  zone?: string | undefined;
   /** Which conditions caused the current node pool state. Deprecated. Use field error instead. */
   nodepoolConditions?: StatusConditionList | undefined;
-  /** Which conditions caused the current cluster state. Deprecated. Use field error instead. */
-  clusterConditions?: StatusConditionList | undefined;
-  /** Output only. The current status of the operation. */
-  status?: OperationStatusEnum | undefined;
-  /** Output only. The operation type. */
-  operationType?: OperationOperationTypeEnum | undefined;
+  /** The error result of the operation in case of failure. */
+  error?: Status | undefined;
+  /** Output only. Progress information for an operation. */
+  progress?: OperationProgress | undefined;
+  /** Output only. If an error has occurred, a textual description of the error. Deprecated. Use field error instead. */
+  statusMessage?: string | undefined;
+  /** Output only. Server-defined URI for the target of the operation. The format of this is a URI to the resource being modified (such as a cluster, node pool, or node). For node pool repairs, there may be multiple nodes being repaired, but only one will be the target. Examples: - ## `https://container.googleapis.com/v1/projects/123/locations/us-central1/clusters/my-cluster` ## `https://container.googleapis.com/v1/projects/123/zones/us-central1-c/clusters/my-cluster/nodePools/my-np` `https://container.googleapis.com/v1/projects/123/zones/us-central1-c/clusters/my-cluster/nodePools/my-np/node/my-node` */
+  targetLink?: string | undefined;
   /** Output only. The time the operation completed, in [RFC3339](https://www.ietf.org/rfc/rfc3339.txt) text format. */
   endTime?: string | undefined;
+  /** Output only. The name of the Google Compute Engine [zone](https://cloud.google.com/compute/docs/zones#available) in which the operation is taking place. This field is deprecated, use location instead. */
+  zone?: string | undefined;
+  /** Output only. The current status of the operation. */
+  status?: OperationStatusEnum | undefined;
+  /** Which conditions caused the current cluster state. Deprecated. Use field error instead. */
+  clusterConditions?: StatusConditionList | undefined;
+  /** Output only. The name of the Google Compute Engine [zone](https://cloud.google.com/compute/docs/regions-zones/regions-zones#available) or [region](https://cloud.google.com/compute/docs/regions-zones/regions-zones#available) in which the cluster resides. */
+  location?: string | undefined;
   /** Output only. The time the operation started, in [RFC3339](https://www.ietf.org/rfc/rfc3339.txt) text format. */
   startTime?: string | undefined;
   /** Output only. The server-assigned ID for the operation. */
   name?: string | undefined;
   /** Output only. Server-defined URI for the operation. Example: `https://container.googleapis.com/v1alpha1/projects/123/locations/us-central1/operations/operation-123`. */
   selfLink?: string | undefined;
-  /** The error result of the operation in case of failure. */
-  error?: Status | undefined;
-  /** Output only. Progress information for an operation. */
-  progress?: OperationProgress | undefined;
-  /** Output only. Server-defined URI for the target of the operation. The format of this is a URI to the resource being modified (such as a cluster, node pool, or node). For node pool repairs, there may be multiple nodes being repaired, but only one will be the target. Examples: - ## `https://container.googleapis.com/v1/projects/123/locations/us-central1/clusters/my-cluster` ## `https://container.googleapis.com/v1/projects/123/zones/us-central1-c/clusters/my-cluster/nodePools/my-np` `https://container.googleapis.com/v1/projects/123/zones/us-central1-c/clusters/my-cluster/nodePools/my-np/node/my-node` */
-  targetLink?: string | undefined;
-  /** Output only. The name of the Google Compute Engine [zone](https://cloud.google.com/compute/docs/regions-zones/regions-zones#available) or [region](https://cloud.google.com/compute/docs/regions-zones/regions-zones#available) in which the cluster resides. */
-  location?: string | undefined;
+  /** Output only. Detailed operation progress, if available. */
+  detail?: string | undefined;
+  /** Output only. The operation type. */
+  operationType?: OperationOperationTypeEnum | undefined;
 }
 export type NodePoolAutoscalingLocationPolicyEnum =
   | "LOCATION_POLICY_UNSPECIFIED"
@@ -498,61 +498,61 @@ export type NodePoolAutoscalingLocationPolicyEnum =
   | "ANY";
 /** NodePoolAutoscaling contains information required by cluster autoscaler to adjust the size of the node pool to the current cluster usage. */
 export interface NodePoolAutoscaling {
-  /** Is autoscaling enabled for this node pool. */
-  enabled?: boolean | undefined;
-  /** Can this node pool be deleted automatically. */
-  autoprovisioned?: boolean | undefined;
-  /** Minimum number of nodes for one location in the node pool. Must be greater than or equal to 0 and less than or equal to max_node_count. */
-  minNodeCount?: number | undefined;
   /** Minimum number of nodes in the node pool. Must be greater than or equal to 0 and less than or equal to total_max_node_count. The total_*_node_count fields are mutually exclusive with the *_node_count fields. */
   totalMinNodeCount?: number | undefined;
-  /** Maximum number of nodes in the node pool. Must be greater than or equal to total_min_node_count. There has to be enough quota to scale up the cluster. The total_*_node_count fields are mutually exclusive with the *_node_count fields. */
-  totalMaxNodeCount?: number | undefined;
-  /** Location policy used when scaling up a node pool. */
-  locationPolicy?: NodePoolAutoscalingLocationPolicyEnum | (string & {}) | undefined;
   /** Maximum number of nodes for one location in the node pool. Must be >= min_node_count. There has to be enough quota to scale up the cluster. */
   maxNodeCount?: number | undefined;
+  /** Maximum number of nodes in the node pool. Must be greater than or equal to total_min_node_count. There has to be enough quota to scale up the cluster. The total_*_node_count fields are mutually exclusive with the *_node_count fields. */
+  totalMaxNodeCount?: number | undefined;
+  /** Minimum number of nodes for one location in the node pool. Must be greater than or equal to 0 and less than or equal to max_node_count. */
+  minNodeCount?: number | undefined;
+  /** Can this node pool be deleted automatically. */
+  autoprovisioned?: boolean | undefined;
+  /** Is autoscaling enabled for this node pool. */
+  enabled?: boolean | undefined;
+  /** Location policy used when scaling up a node pool. */
+  locationPolicy?: NodePoolAutoscalingLocationPolicyEnum | (string & {}) | undefined;
 }
 /** SetNodePoolAutoscalingRequest sets the autoscaler settings of a node pool. */
 export interface SetNodePoolAutoscalingRequest {
-  /** Deprecated. The Google Developers Console [project ID or project number](https://cloud.google.com/resource-manager/docs/creating-managing-projects). This field has been deprecated and replaced by the name field. */
-  projectId?: string | undefined;
   /** Deprecated. The name of the Google Compute Engine [zone](https://cloud.google.com/compute/docs/zones#available) in which the cluster resides. This field has been deprecated and replaced by the name field. */
   zone?: string | undefined;
+  /** Required. Autoscaling configuration for the node pool. */
+  autoscaling?: NodePoolAutoscaling | undefined;
+  /** Deprecated. The Google Developers Console [project ID or project number](https://cloud.google.com/resource-manager/docs/creating-managing-projects). This field has been deprecated and replaced by the name field. */
+  projectId?: string | undefined;
+  /** Deprecated. The name of the node pool to upgrade. This field has been deprecated and replaced by the name field. */
+  nodePoolId?: string | undefined;
   /** Deprecated. The name of the cluster to upgrade. This field has been deprecated and replaced by the name field. */
   clusterId?: string | undefined;
   /** The name (project, location, cluster, node pool) of the node pool to set autoscaler settings. Specified in the format `projects/*\/locations/*\/clusters/*\/nodePools/*`. */
   name?: string | undefined;
-  /** Required. Autoscaling configuration for the node pool. */
-  autoscaling?: NodePoolAutoscaling | undefined;
-  /** Deprecated. The name of the node pool to upgrade. This field has been deprecated and replaced by the name field. */
-  nodePoolId?: string | undefined;
 }
 export interface AutoscalingProjectsZonesClustersNodePoolsRequest extends Omit<
   SetNodePoolAutoscalingRequest,
-  "projectId" | "zone" | "clusterId" | "nodePoolId"
+  "zone" | "projectId" | "nodePoolId" | "clusterId"
 > {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  /** Deprecated. The name of the node pool to upgrade. This field has been deprecated and replaced by the name field. */
-  nodePoolId: string;
-  /** Deprecated. The Google Developers Console [project ID or project number](https://cloud.google.com/resource-manager/docs/creating-managing-projects). This field has been deprecated and replaced by the name field. */
-  projectId: string;
   /** Deprecated. The name of the Google Compute Engine [zone](https://cloud.google.com/compute/docs/zones#available) in which the cluster resides. This field has been deprecated and replaced by the name field. */
   zone: string;
   /** Deprecated. The name of the cluster to upgrade. This field has been deprecated and replaced by the name field. */
   clusterId: string;
+  /** Deprecated. The Google Developers Console [project ID or project number](https://cloud.google.com/resource-manager/docs/creating-managing-projects). This field has been deprecated and replaced by the name field. */
+  projectId: string;
+  /** Deprecated. The name of the node pool to upgrade. This field has been deprecated and replaced by the name field. */
+  nodePoolId: string;
 }
 /** CancelOperationRequest cancels a single operation. */
 export interface CancelOperationRequest {
-  /** Deprecated. The server-assigned `name` of the operation. This field has been deprecated and replaced by the name field. */
-  operationId?: string | undefined;
-  /** Deprecated. The Google Developers Console [project ID or project number](https://cloud.google.com/resource-manager/docs/creating-managing-projects). This field has been deprecated and replaced by the name field. */
-  projectId?: string | undefined;
   /** Deprecated. The name of the Google Compute Engine [zone](https://cloud.google.com/compute/docs/zones#available) in which the operation resides. This field has been deprecated and replaced by the name field. */
   zone?: string | undefined;
   /** The name (project, location, operation id) of the operation to cancel. Specified in the format `projects/*\/locations/*\/operations/*`. */
   name?: string | undefined;
+  /** Deprecated. The server-assigned `name` of the operation. This field has been deprecated and replaced by the name field. */
+  operationId?: string | undefined;
+  /** Deprecated. The Google Developers Console [project ID or project number](https://cloud.google.com/resource-manager/docs/creating-managing-projects). This field has been deprecated and replaced by the name field. */
+  projectId?: string | undefined;
 }
 export interface CancelProjectsLocationsOperationsRequest extends Omit<
   CancelOperationRequest,
@@ -567,16 +567,16 @@ export interface CancelProjectsLocationsOperationsRequest extends Omit<
 export interface Empty {}
 export interface CancelProjectsZonesOperationsRequest extends Omit<
   CancelOperationRequest,
-  "operationId" | "projectId" | "zone"
+  "zone" | "operationId" | "projectId"
 > {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
+  /** Deprecated. The Google Developers Console [project ID or project number](https://cloud.google.com/resource-manager/docs/creating-managing-projects). This field has been deprecated and replaced by the name field. */
+  projectId: string;
   /** Deprecated. The name of the Google Compute Engine [zone](https://cloud.google.com/compute/docs/zones#available) in which the operation resides. This field has been deprecated and replaced by the name field. */
   zone: string;
   /** Deprecated. The server-assigned `name` of the operation. This field has been deprecated and replaced by the name field. */
   operationId: string;
-  /** Deprecated. The Google Developers Console [project ID or project number](https://cloud.google.com/resource-manager/docs/creating-managing-projects). This field has been deprecated and replaced by the name field. */
-  projectId: string;
 }
 export interface CheckAutopilotCompatibilityProjectsLocationsClustersRequest {
   /** Selector specifying which fields to include in a partial response. */
@@ -592,18 +592,18 @@ export type AutopilotCompatibilityIssueIncompatibilityTypeEnum =
   | "PASSED_WITH_OPTIONAL_CONFIG";
 /** AutopilotCompatibilityIssue contains information about a specific compatibility issue with Autopilot mode. */
 export interface AutopilotCompatibilityIssue {
-  /** The constraint type of the issue. */
-  constraintType?: string | undefined;
   /** The last time when this issue was observed. */
   lastObservation?: string | undefined;
-  /** The name of the resources which are subject to this issue. */
-  subjects?: StringList | undefined;
-  /** A URL to a public documentation, which addresses resolving this issue. */
-  documentationUrl?: string | undefined;
-  /** The incompatibility type of this issue. */
-  incompatibilityType?: AutopilotCompatibilityIssueIncompatibilityTypeEnum | undefined;
   /** The description of the issue. */
   description?: string | undefined;
+  /** The name of the resources which are subject to this issue. */
+  subjects?: StringList | undefined;
+  /** The incompatibility type of this issue. */
+  incompatibilityType?: AutopilotCompatibilityIssueIncompatibilityTypeEnum | undefined;
+  /** A URL to a public documentation, which addresses resolving this issue. */
+  documentationUrl?: string | undefined;
+  /** The constraint type of the issue. */
+  constraintType?: string | undefined;
 }
 export type AutopilotCompatibilityIssueList = Array<AutopilotCompatibilityIssue>;
 /** CheckAutopilotCompatibilityResponse has a list of compatibility issues. */
@@ -632,14 +632,14 @@ export interface CompleteControlPlaneUpgradeProjectsZonesClustersRequest extends
 }
 /** CompleteIPRotationRequest moves the cluster master back into single-IP mode. */
 export interface CompleteIPRotationRequest {
-  /** Deprecated. The name of the cluster. This field has been deprecated and replaced by the name field. */
-  clusterId?: string | undefined;
-  /** Deprecated. The name of the Google Compute Engine [zone](https://cloud.google.com/compute/docs/zones#available) in which the cluster resides. This field has been deprecated and replaced by the name field. */
-  zone?: string | undefined;
   /** The name (project, location, cluster name) of the cluster to complete IP rotation. Specified in the format `projects/*\/locations/*\/clusters/*`. */
   name?: string | undefined;
+  /** Deprecated. The name of the cluster. This field has been deprecated and replaced by the name field. */
+  clusterId?: string | undefined;
   /** Deprecated. The Google Developers Console [project ID or project number](https://cloud.google.com/resource-manager/docs/creating-managing-projects). This field has been deprecated and replaced by the name field. */
   projectId?: string | undefined;
+  /** Deprecated. The name of the Google Compute Engine [zone](https://cloud.google.com/compute/docs/zones#available) in which the cluster resides. This field has been deprecated and replaced by the name field. */
+  zone?: string | undefined;
 }
 export interface CompleteIpRotationProjectsLocationsClustersRequest extends Omit<
   CompleteIPRotationRequest,
@@ -652,14 +652,14 @@ export interface CompleteIpRotationProjectsLocationsClustersRequest extends Omit
 }
 export interface CompleteIpRotationProjectsZonesClustersRequest extends Omit<
   CompleteIPRotationRequest,
-  "clusterId" | "zone" | "projectId"
+  "clusterId" | "projectId" | "zone"
 > {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  /** Deprecated. The Google Developers Console [project ID or project number](https://cloud.google.com/resource-manager/docs/creating-managing-projects). This field has been deprecated and replaced by the name field. */
-  projectId: string;
   /** Deprecated. The name of the cluster. This field has been deprecated and replaced by the name field. */
   clusterId: string;
+  /** Deprecated. The Google Developers Console [project ID or project number](https://cloud.google.com/resource-manager/docs/creating-managing-projects). This field has been deprecated and replaced by the name field. */
+  projectId: string;
   /** Deprecated. The name of the Google Compute Engine [zone](https://cloud.google.com/compute/docs/zones#available) in which the cluster resides. This field has been deprecated and replaced by the name field. */
   zone: string;
 }
@@ -673,6 +673,25 @@ export interface CompleteUpgradeProjectsLocationsClustersNodePoolsRequest {
   /** Request body */
   body?: CompleteNodePoolUpgradeRequest | undefined;
 }
+export type AcceleratorNetworkProfileLifecycleStateEnum =
+  | "STATE_UNSPECIFIED"
+  | "CREATING"
+  | "ACTIVE"
+  | "DELETING"
+  | "FAILED";
+/** Settings for automatic network configuration based on machine type. */
+export interface AcceleratorAutoConfig {
+  /** Optional. The target machine type (e.g., "a3-highgpu-8g"). */
+  machineType?: string | undefined;
+  /** Optional. Compute Engine Network Profile for MRDMA accelerator NICs. */
+  mrdmaNetworkProfile?: string | undefined;
+  /** Optional. If true, automatically creates non-shareable VPCs for MRDMA. Not supported for bare-metal RDMA machine types, which require a pre-created MRDMA VPC in mrdma_network. For other MRDMA machine types, either provide mrdma_network or set auto_create_local_mrdma_network to true. */
+  autoCreateLocalMrdmaNetwork?: boolean | undefined;
+  /** Optional. Existing Compute Engine VPC to be used by all MRDMA NICs. Bare-metal RDMA machine types require a pre-created MRDMA VPC configured with a roce-metal network profile. For other MRDMA machine types, either provide mrdma_network or set auto_create_local_mrdma_network to true. */
+  mrdmaNetwork?: string | undefined;
+  /** Optional. Whether to place all Host NICs in the default network of the cluster. */
+  hostNicSameVpc?: boolean | undefined;
+}
 export type NicConfigStackTypeEnum =
   | "IP_STACK_TYPE_UNSPECIFIED"
   | "IPV4_ONLY"
@@ -680,184 +699,201 @@ export type NicConfigStackTypeEnum =
   | "IPV6_ONLY";
 /** Configuration for each network interface. */
 export interface NicConfig {
-  /** Optional. The type of the NIC. Currently supports GVNIC, IRDMA, MRDMA and IDPF. This field is OUTPUT_ONLY in the current phase as the network configuration is automatically managed based on the AcceleratorAutoConfig settings. */
-  type?: string | undefined;
-  /** Optional. IP stack type for the NIC. This field is OUTPUT_ONLY in the current phase as the network configuration is automatically managed based on the AcceleratorAutoConfig settings. */
-  stackType?: NicConfigStackTypeEnum | (string & {}) | undefined;
-  /** Optional. Compute Engine Network Profile URL/ID attached to the network. This field is OUTPUT_ONLY in the current phase as the network configuration is automatically managed based on the AcceleratorAutoConfig settings. */
-  networkProfile?: string | undefined;
-  /** Optional. MTU of the NIC. This field is OUTPUT_ONLY in the current phase as the network configuration is automatically managed based on the AcceleratorAutoConfig settings. */
-  mtu?: number | undefined;
   /** Optional. The full resource name of the Compute Engine subnetwork to attach this NIC to. This field is OUTPUT_ONLY in the current phase as the network configuration is automatically managed based on the AcceleratorAutoConfig settings. */
   subnetwork?: string | undefined;
   /** Optional. The full resource name of the Compute Engine Internal Range for allocating the subnet's primary range. This field is OUTPUT_ONLY in the current phase as the network configuration is automatically managed based on the AcceleratorAutoConfig settings. */
   internalRange?: string | undefined;
   /** Optional. The full resource name of the Compute Engine VPC to attach this NIC to. This field is OUTPUT_ONLY in the current phase as the network configuration is automatically managed based on the AcceleratorAutoConfig settings. */
   network?: string | undefined;
+  /** Optional. The type of the NIC. Currently supports GVNIC, IRDMA, MRDMA and IDPF. This field is OUTPUT_ONLY in the current phase as the network configuration is automatically managed based on the AcceleratorAutoConfig settings. */
+  type?: string | undefined;
+  /** Optional. MTU of the NIC. This field is OUTPUT_ONLY in the current phase as the network configuration is automatically managed based on the AcceleratorAutoConfig settings. */
+  mtu?: number | undefined;
+  /** Optional. IP stack type for the NIC. This field is OUTPUT_ONLY in the current phase as the network configuration is automatically managed based on the AcceleratorAutoConfig settings. */
+  stackType?: NicConfigStackTypeEnum | (string & {}) | undefined;
+  /** Optional. Compute Engine Network Profile URL/ID attached to the network. This field is OUTPUT_ONLY in the current phase as the network configuration is automatically managed based on the AcceleratorAutoConfig settings. */
+  networkProfile?: string | undefined;
 }
 export type NicConfigList = Array<NicConfig>;
-/** Settings for automatic network configuration based on machine type. */
-export interface AcceleratorAutoConfig {
-  /** Optional. Existing Compute Engine VPC to be used by all MRDMA NICs. Bare-metal RDMA machine types require a pre-created MRDMA VPC configured with a roce-metal network profile. For other MRDMA machine types, either provide mrdma_network or set auto_create_local_mrdma_network to true. */
-  mrdmaNetwork?: string | undefined;
-  /** Optional. Compute Engine Network Profile for MRDMA accelerator NICs. */
-  mrdmaNetworkProfile?: string | undefined;
-  /** Optional. Whether to place all Host NICs in the default network of the cluster. */
-  hostNicSameVpc?: boolean | undefined;
-  /** Optional. The target machine type (e.g., "a3-highgpu-8g"). */
-  machineType?: string | undefined;
-  /** Optional. If true, automatically creates non-shareable VPCs for MRDMA. Not supported for bare-metal RDMA machine types, which require a pre-created MRDMA VPC in mrdma_network. For other MRDMA machine types, either provide mrdma_network or set auto_create_local_mrdma_network to true. */
-  autoCreateLocalMrdmaNetwork?: boolean | undefined;
-}
-export type AcceleratorNetworkProfileLifecycleStateEnum =
-  | "STATE_UNSPECIFIED"
-  | "CREATING"
-  | "ACTIVE"
-  | "DELETING"
-  | "FAILED";
 export type StringMap = { [key: string]: string | undefined };
 /** Represents a network configuration profile for accelerator-optimized VMs, enabling features like multi-NIC, RDMA, etc. This resource is currently associated with a single GKE cluster. */
 export interface AcceleratorNetworkProfile {
-  /** Output only. [Output Only] Timestamp when this resource was created. */
-  createTime?: string | undefined;
+  /** Output only. [Output Only] The current lifecycle state of this profile. */
+  lifecycleState?: AcceleratorNetworkProfileLifecycleStateEnum | (string & {}) | undefined;
   /** Optional. A human-readable description of the profile. Maximum length is 256 characters. */
   description?: string | undefined;
+  /** Optional. Configuration for automatically generated network settings based on the machine type. */
+  autoConfig?: AcceleratorAutoConfig | undefined;
+  /** Optional. Immutable. The name of the GKE cluster this profile is associated with. */
+  cluster?: string | undefined;
+  /** Output only. A server-assigned unique identifier for this resource. */
+  id?: string | undefined;
+  /** Optional. The list of network configurations that matches the NIC of the node VM. */
+  nicConfigs?: NicConfigList | undefined;
+  /** Optional. Labels for organizing and filtering resources. */
+  labels?: StringMap | undefined;
+  /** Optional. Immutable. Compute zones in which the profile's RDMA network fabric resources are provisioned. Required when creating a profile for an RDMA machine type in a regional `location`; rejected for machine types that do not support RDMA. */
+  rdmaLocations?: StringList | undefined;
+  /** Output only. [Output Only] Timestamp when this resource was created. */
+  createTime?: string | undefined;
+  /** Output only. [Output Only] A human-readable message indicating details about the current state. This field is only used to save the reason why the resource is in a failed state. */
+  errorMessage?: string | undefined;
+  /** Output only. [Output Only] Timestamp when this resource was last updated. */
+  updateTime?: string | undefined;
   /** Identifier. The resource name of the AcceleratorNetworkProfile. The identifier component (the final part of the name) must be unique within the specified location. Format: projects/{project}/locations/{location}/acceleratorNetworkProfiles/{accelerator_network_profile} */
   name?: string | undefined;
   /** Optional. The maximum number of nodes that may use this profile. Guides the sizing of underlying network resources like subnets. If not specified, defaults to 65,536. */
   maxNodeCount?: number | undefined;
-  /** Optional. The list of network configurations that matches the NIC of the node VM. */
-  nicConfigs?: NicConfigList | undefined;
-  /** Output only. [Output Only] A human-readable message indicating details about the current state. This field is only used to save the reason why the resource is in a failed state. */
-  errorMessage?: string | undefined;
-  /** Optional. Configuration for automatically generated network settings based on the machine type. */
-  autoConfig?: AcceleratorAutoConfig | undefined;
-  /** Output only. [Output Only] The current lifecycle state of this profile. */
-  lifecycleState?: AcceleratorNetworkProfileLifecycleStateEnum | (string & {}) | undefined;
-  /** Optional. Labels for organizing and filtering resources. */
-  labels?: StringMap | undefined;
-  /** Output only. A server-assigned unique identifier for this resource. */
-  id?: string | undefined;
-  /** Output only. [Output Only] Timestamp when this resource was last updated. */
-  updateTime?: string | undefined;
   /** Optional. Annotations for client tools to store arbitrary metadata. */
   annotations?: StringMap | undefined;
-  /** Optional. Immutable. Compute zones in which the profile's RDMA network fabric resources are provisioned. Required when creating a profile for an RDMA machine type in a regional `location`; rejected for machine types that do not support RDMA. */
-  rdmaLocations?: StringList | undefined;
-  /** Optional. Immutable. The name of the GKE cluster this profile is associated with. */
-  cluster?: string | undefined;
 }
 export interface CreateProjectsLocationsAcceleratorNetworkProfilesRequest extends AcceleratorNetworkProfile {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  /** Required. The parent resource in which this profile will be created. Format: projects/{project}/locations/{location} */
-  parent: string;
   /** Required. The ID to use for the AcceleratorNetworkProfile, which will become the final component of the profile's resource name. This ID must be unique within the project and location across all clusters. */
   acceleratorNetworkProfileId?: string | undefined;
+  /** Required. The parent resource in which this profile will be created. Format: projects/{project}/locations/{location} */
+  parent: string;
 }
-/** VerticalPodAutoscaling contains global, per-cluster information required by Vertical Pod Autoscaler to automatically adjust the resources of pods controlled by it. */
-export interface VerticalPodAutoscaling {
-  /** Enables vertical pod autoscaling. */
-  enabled?: boolean | undefined;
+export type ClusterStatusEnum =
+  | "STATUS_UNSPECIFIED"
+  | "PROVISIONING"
+  | "RUNNING"
+  | "RECONCILING"
+  | "STOPPING"
+  | "ERROR"
+  | "DEGRADED";
+/** Configuration for the use of Kubernetes Service Accounts in IAM policies. */
+export interface WorkloadIdentityConfig {
+  /** The workload pool to attach all Kubernetes service accounts to. */
+  workloadPool?: string | undefined;
+  /** IAM Identity Namespace to attach all Kubernetes Service Accounts to. */
+  identityNamespace?: string | undefined;
+  /** identity provider is the third party identity provider. */
+  identityProvider?: string | undefined;
 }
-/** PrivilegedAdmissionConfig stores the list of authorized allowlist paths for the cluster. */
-export interface PrivilegedAdmissionConfig {
-  /** The customer allowlist Cloud Storage paths for the cluster. These paths are used with the `--autopilot-privileged-admission` flag to authorize privileged workloads in Autopilot clusters. Paths can be GKE-owned, in the format `gke:////`, or customer-owned, in the format `gs:///`. Wildcards (`*`) are supported to authorize all allowlists under specific paths or directories. Example: `gs://my-bucket/*` will authorize all allowlists under the `my-bucket` bucket. */
-  allowlistPaths?: StringList | undefined;
+export type NodeCreationConfigNodeCreationModeEnum =
+  | "MODE_UNSPECIFIED"
+  | "VIA_KUBELET"
+  | "VIA_CONTROL_PLANE";
+/** NodeCreationConfig defines the settings of node creation mode. */
+export interface NodeCreationConfig {
+  /** The mode of node creation. */
+  nodeCreationMode?: NodeCreationConfigNodeCreationModeEnum | (string & {}) | undefined;
 }
-/** WorkloadPolicyConfig is the configuration related to GCW workload policy */
-export interface WorkloadPolicyConfig {
-  /** If true, enables the GCW Auditor that audits workloads on standard clusters. */
-  autopilotCompatibilityAuditingEnabled?: boolean | undefined;
-  /** If true, workloads can use NET_ADMIN capability. */
-  allowNetAdmin?: boolean | undefined;
-}
-export type AutopilotConversionStatusStateEnum = "STATE_UNSPECIFIED" | "DONE";
-/** AutopilotConversionStatus represents conversion status. */
-export interface AutopilotConversionStatus {
-  /** Output only. The current state of the conversion. */
-  state?: AutopilotConversionStatusStateEnum | (string & {}) | undefined;
-}
-/** ClusterPolicyConfig stores the configuration for cluster wide policies. */
-export interface ClusterPolicyConfig {
-  /** Denotes preventing standard node pools and requiring only autopilot node pools. */
-  noStandardNodePools?: boolean | undefined;
-  /** Denotes preventing impersonation and CSRs for GKE System users. */
-  noSystemImpersonation?: boolean | undefined;
-  /** Denotes that preventing creation and mutation of resources in GKE managed namespaces and cluster-scoped GKE managed resources . */
-  noSystemMutation?: boolean | undefined;
-  /** Denotes preventing unsafe webhooks. */
-  noUnsafeWebhooks?: boolean | undefined;
-}
-/** Autopilot is the configuration for Autopilot settings on the cluster. */
-export interface Autopilot {
-  /** PrivilegedAdmissionConfig is the configuration related to privileged admission control. */
-  privilegedAdmissionConfig?: PrivilegedAdmissionConfig | undefined;
-  /** Enable Autopilot */
-  enabled?: boolean | undefined;
-  /** WorkloadPolicyConfig is the configuration related to GCW workload policy */
-  workloadPolicyConfig?: WorkloadPolicyConfig | undefined;
-  /** Output only. ConversionStatus shows conversion status. */
-  conversionStatus?: AutopilotConversionStatus | undefined;
-  /** ClusterPolicyConfig denotes cluster level policies that are enforced for the cluster. */
-  clusterPolicyConfig?: ClusterPolicyConfig | undefined;
+export type EnterpriseConfigClusterTierEnum =
+  | "CLUSTER_TIER_UNSPECIFIED"
+  | "STANDARD"
+  | "ENTERPRISE";
+export type EnterpriseConfigDesiredTierEnum =
+  | "CLUSTER_TIER_UNSPECIFIED"
+  | "STANDARD"
+  | "ENTERPRISE";
+/** EnterpriseConfig is the cluster enterprise configuration. Deprecated: GKE Enterprise features are now available without an Enterprise tier. */
+export interface EnterpriseConfig {
+  /** Output only. cluster_tier indicates the effective tier of the cluster. */
+  clusterTier?: EnterpriseConfigClusterTierEnum | (string & {}) | undefined;
+  /** desired_tier specifies the desired tier of the cluster. */
+  desiredTier?: EnterpriseConfigDesiredTierEnum | (string & {}) | undefined;
 }
 /** Kubernetes open source beta apis enabled on the cluster. */
 export interface K8sBetaAPIConfig {
   /** api name, e.g. storage.k8s.io/v1beta1/csistoragecapacities. */
   enabledApis?: StringList | undefined;
 }
-/** Configuration for direct-path (via ALTS) with workload identity. This feature is not officially supported for external customers in Kubernetes Engine when using Workload Identity. */
-export interface WorkloadALTSConfig {
-  /** enable_alts controls whether the alts handshaker should be enabled or not for direct-path. Requires Workload Identity (workload_pool must be non-empty). */
-  enableAlts?: boolean | undefined;
+export type NetworkPolicyProviderEnum = "PROVIDER_UNSPECIFIED" | "CALICO";
+/** Configuration options for the NetworkPolicy feature. https://kubernetes.io/docs/concepts/services-networking/networkpolicies/ */
+export interface NetworkPolicy {
+  /** Whether network policy is enabled on the cluster. */
+  enabled?: boolean | undefined;
+  /** The selected network policy provider. */
+  provider?: NetworkPolicyProviderEnum | (string & {}) | undefined;
 }
-/** Constraints applied to pods. */
-export interface MaxPodsConstraint {
-  /** Constraint enforced on the max num of pods per node. */
-  maxPodsPerNode?: bigint | undefined;
+/** Describes the configuration of a DNS endpoint. */
+export interface DNSEndpointConfig {
+  /** Controls whether the k8s token auth is allowed via DNS. */
+  enableK8sTokensViaDns?: boolean | undefined;
+  /** Output only. The cluster's DNS endpoint configuration. A DNS format address. This is accessible from the public internet. Ex: uid.us-central1.gke.goog. Always present, but the behavior may change according to the value of DNSEndpointConfig.allow_external_traffic. */
+  endpoint?: string | undefined;
+  /** Controls whether user traffic is allowed over this endpoint. Note that Google-managed services may still use the endpoint even if this is false. */
+  allowExternalTraffic?: boolean | undefined;
+  /** Controls whether the k8s certs auth is allowed via DNS. */
+  enableK8sCertsViaDns?: boolean | undefined;
 }
-/** AutopilotConfig contains configuration of autopilot feature for this node pool. */
-export interface AutopilotConfig {
-  /** Denotes that nodes belonging to this node pool are Autopilot nodes. */
+/** CidrBlock contains an optional name and one CIDR block. */
+export interface CidrBlock {
+  /** display_name is an optional field for users to identify CIDR blocks. */
+  displayName?: string | undefined;
+  /** cidr_block must be specified in CIDR notation. */
+  cidrBlock?: string | undefined;
+}
+export type CidrBlockList = Array<CidrBlock>;
+/** Configuration options for the master authorized networks feature. Enabled master authorized networks will disallow all external traffic to access Kubernetes master through HTTPS except traffic from the given CIDR blocks, Google Compute Engine Public IPs and Google Prod IPs. */
+export interface MasterAuthorizedNetworksConfig {
+  /** cidr_blocks define up to 10 external networks that could access Kubernetes master through HTTPS. */
+  cidrBlocks?: CidrBlockList | undefined;
+  /** Whether master authorized networks is enforced on private endpoint or not. */
+  privateEndpointEnforcementEnabled?: boolean | undefined;
+  /** Whether master is accessible via Google Compute Engine Public IP addresses. */
+  gcpPublicCidrsAccessEnabled?: boolean | undefined;
+  /** Whether or not master authorized networks is enabled. */
   enabled?: boolean | undefined;
 }
-export type BlueGreenInfoPhaseEnum =
-  | "PHASE_UNSPECIFIED"
-  | "UPDATE_STARTED"
-  | "CREATING_GREEN_POOL"
-  | "CORDONING_BLUE_POOL"
-  | "WAITING_TO_DRAIN_BLUE_POOL"
-  | "DRAINING_BLUE_POOL"
-  | "NODE_POOL_SOAKING"
-  | "DELETING_BLUE_POOL"
-  | "ROLLBACK_STARTED";
-/** Information relevant to blue-green upgrade. */
-export interface BlueGreenInfo {
-  /** Time to start deleting blue pool to complete blue-green upgrade, in [RFC3339](https://www.ietf.org/rfc/rfc3339.txt) text format. */
-  bluePoolDeletionStartTime?: string | undefined;
-  /** The resource URLs of the [managed instance groups] (/compute/docs/instance-groups/creating-groups-of-managed-instances) associated with blue pool. */
-  blueInstanceGroupUrls?: StringList | undefined;
-  /** The resource URLs of the [managed instance groups] (/compute/docs/instance-groups/creating-groups-of-managed-instances) associated with green pool. */
-  greenInstanceGroupUrls?: StringList | undefined;
-  /** Current blue-green upgrade phase. */
-  phase?: BlueGreenInfoPhaseEnum | (string & {}) | undefined;
-  /** Version of green pool. */
-  greenPoolVersion?: string | undefined;
+/** IP endpoints configuration. */
+export interface IPEndpointsConfig {
+  /** Subnet to provision the master's private endpoint during cluster creation. Specified in projects/*\/regions/*\/subnetworks/* format. It is invalid to specify both PrivateClusterConfig.privateEndpointSubnetwork and this field at the same time. */
+  privateEndpointSubnetwork?: string | undefined;
+  /** Controls whether the control plane's private endpoint is accessible from sources in other regions. It is invalid to specify both PrivateClusterMasterGlobalAccessConfig.enabled and this field at the same time. */
+  globalAccess?: boolean | undefined;
+  /** Controls whether the control plane allows access through a public IP. It is invalid to specify both PrivateClusterConfig.enablePrivateEndpoint and this field at the same time. */
+  enablePublicEndpoint?: boolean | undefined;
+  /** Configuration of authorized networks. If enabled, restricts access to the control plane based on source IP. It is invalid to specify both Cluster.masterAuthorizedNetworksConfig and this field at the same time. */
+  authorizedNetworksConfig?: MasterAuthorizedNetworksConfig | undefined;
+  /** Output only. The internal IP address of this cluster's control plane. Only populated if enabled. */
+  privateEndpoint?: string | undefined;
+  /** Output only. The external IP address of this cluster's control plane. Only populated if enabled. */
+  publicEndpoint?: string | undefined;
+  /** Controls whether to allow direct IP access. */
+  enabled?: boolean | undefined;
 }
-/** UpdateInfo contains resource (instance groups, etc), status and other intermediate information relevant to a node pool upgrade. */
-export interface UpdateInfo {
-  /** Information of a blue-green upgrade. */
-  blueGreenInfo?: BlueGreenInfo | undefined;
+/** Configuration for all of the cluster's control plane endpoints. */
+export interface ControlPlaneEndpointsConfig {
+  /** DNS endpoint configuration. */
+  dnsEndpointConfig?: DNSEndpointConfig | undefined;
+  /** IP endpoints configuration. */
+  ipEndpointsConfig?: IPEndpointsConfig | undefined;
 }
-export type NodePoolStatusEnum =
-  | "STATUS_UNSPECIFIED"
-  | "PROVISIONING"
-  | "RUNNING"
-  | "RUNNING_WITH_ERROR"
-  | "RECONCILING"
-  | "STOPPING"
-  | "ERROR";
+export type LoggingComponentConfigEnableComponentsItemEnum =
+  | "COMPONENT_UNSPECIFIED"
+  | "SYSTEM_COMPONENTS"
+  | "WORKLOADS"
+  | "APISERVER"
+  | "SCHEDULER"
+  | "CONTROLLER_MANAGER"
+  | "KCP_SSHD"
+  | "KCP_CONNECTION"
+  | "KCP_HPA"
+  | "KCP_VPA";
+export type LoggingComponentConfigEnableComponentsItemEnumList = Array<
+  LoggingComponentConfigEnableComponentsItemEnum | (string & {})
+>;
+/** LoggingComponentConfig is cluster logging component configuration. */
+export interface LoggingComponentConfig {
+  /** Select components to collect logs. An empty set would disable all logging. */
+  enableComponents?: LoggingComponentConfigEnableComponentsItemEnumList | undefined;
+}
+/** LoggingConfig is cluster logging configuration. */
+export interface LoggingConfig {
+  /** Logging components configuration */
+  componentConfig?: LoggingComponentConfig | undefined;
+}
+/** DefaultComputeClassConfig defines default compute class configuration. */
+export interface DefaultComputeClassConfig {
+  /** Optional. Name of the default compute class. */
+  computeClass?: string | undefined;
+  /** Enables default compute class. */
+  enabled?: boolean | undefined;
+}
 /** AutoUpgradeOptions defines the set of options for the user to control how the Auto Upgrades will proceed. */
 export interface AutoUpgradeOptions {
   /** Output only. This field is set when upgrades are about to commence with the description of the upgrade. */
@@ -874,219 +910,223 @@ export interface NodeManagement {
   /** Specifies the Auto Upgrade knobs for the node pool. */
   upgradeOptions?: AutoUpgradeOptions | undefined;
 }
-/** AdditionalPodNetworkConfig is the configuration for additional pod networks within the NodeNetworkConfig message */
-export interface AdditionalPodNetworkConfig {
-  /** The maximum number of pods per node which use this pod network. */
-  maxPodsPerNode?: MaxPodsConstraint | undefined;
-  /** The name of the secondary range on the subnet which provides IP address for this pod range. */
-  secondaryPodRange?: string | undefined;
-  /** The name of the network attachment for pods to communicate to; cannot be specified along with subnetwork or secondary_pod_range. */
-  networkAttachment?: string | undefined;
-  /** Name of the subnetwork where the additional pod network belongs. */
-  subnetwork?: string | undefined;
+/** A set of Shielded Instance options. */
+export interface ShieldedInstanceConfig {
+  /** Defines whether the instance has Secure Boot enabled. Secure Boot helps ensure that the system only runs authentic software by verifying the digital signature of all boot components, and halting the boot process if signature verification fails. */
+  enableSecureBoot?: boolean | undefined;
+  /** Defines whether the instance has integrity monitoring enabled. Enables monitoring and attestation of the boot integrity of the instance. The attestation is performed against the integrity policy baseline. This baseline is initially derived from the implicitly trusted boot image when the instance is created. */
+  enableIntegrityMonitoring?: boolean | undefined;
 }
-export type AdditionalPodNetworkConfigList = Array<AdditionalPodNetworkConfig>;
-/** [PRIVATE FIELD] Config for pod CIDR size overprovisioning. */
-export interface PodCIDROverprovisionConfig {
-  /** Whether Pod CIDR overprovisioning is disabled. Note: Pod CIDR overprovisioning is enabled by default. */
-  disable?: boolean | undefined;
+/** Standard rollout policy is the default policy for blue-green. */
+export interface StandardRolloutPolicy {
+  /** Number of blue nodes to drain in a batch. */
+  batchNodeCount?: number | undefined;
+  /** Soak time after each batch gets drained. Default to zero. */
+  batchSoakDuration?: string | undefined;
+  /** Percentage of the blue pool nodes to drain in a batch. The range of this field should be (0.0, 1.0]. */
+  batchPercentage?: number | undefined;
 }
-export type AdditionalNodeNetworkConfigStackTypeEnum =
-  | "STACK_TYPE_UNSPECIFIED"
-  | "IPV4"
-  | "IPV4_IPV6"
-  | "IPV6";
-/** AdditionalNodeNetworkConfig is the configuration for additional node networks within the NodeNetworkConfig message */
-export interface AdditionalNodeNetworkConfig {
-  /** Name of the subnetwork where the additional interface belongs */
-  subnetwork?: string | undefined;
-  /** Optional. Additional NIC stack type, configured by the client. */
-  stackType?: AdditionalNodeNetworkConfigStackTypeEnum | (string & {}) | undefined;
-  /** Name of the VPC where the additional interface belongs */
-  network?: string | undefined;
+/** Autoscaled rollout policy utilizes the cluster autoscaler during blue-green upgrade to scale both the blue and green pools. */
+export interface AutoscaledRolloutPolicy {
+  /** Optional. Time to wait after cordoning the blue pool before draining the nodes. Defaults to 3 days. The value can be set between 0 and 7 days, inclusive. */
+  waitForDrainDuration?: string | undefined;
 }
-export type AdditionalNodeNetworkConfigList = Array<AdditionalNodeNetworkConfig>;
-export type NodeNetworkConfigDatapathProviderEnum =
-  | "DATAPATH_PROVIDER_UNSPECIFIED"
-  | "LEGACY_DATAPATH"
-  | "ADVANCED_DATAPATH"
-  | "MIGRATE_TO_ADVANCED_DATAPATH"
-  | "MIGRATE_TO_LEGACY_DATAPATH";
-export type NetworkTierConfigNetworkTierEnum =
-  | "NETWORK_TIER_UNSPECIFIED"
-  | "NETWORK_TIER_DEFAULT"
-  | "NETWORK_TIER_PREMIUM"
-  | "NETWORK_TIER_STANDARD";
-/** NetworkTierConfig contains network tier information. */
-export interface NetworkTierConfig {
-  /** Network tier configuration. */
-  networkTier?: NetworkTierConfigNetworkTierEnum | (string & {}) | undefined;
-}
-export type NetworkPerformanceConfigTotalEgressBandwidthTierEnum = "TIER_UNSPECIFIED" | "TIER_1";
-export type NetworkPerformanceConfigExternalIpEgressBandwidthTierEnum =
-  | "TIER_UNSPECIFIED"
-  | "TIER_1";
-/** Configuration of all network bandwidth tiers */
-export interface NetworkPerformanceConfig {
-  /** Specifies the total network bandwidth tier for the NodePool. */
-  totalEgressBandwidthTier?:
-    | NetworkPerformanceConfigTotalEgressBandwidthTierEnum
-    | (string & {})
-    | undefined;
-  /** Specifies the network bandwidth tier for the NodePool for traffic to external/public IP addresses. */
-  externalIpEgressBandwidthTier?:
-    | NetworkPerformanceConfigExternalIpEgressBandwidthTierEnum
-    | (string & {})
-    | undefined;
-}
-/** Parameters for node pool-level network config. */
-export interface NodeNetworkConfig {
-  /** We specify the additional pod networks for this node pool using this list. Each pod network corresponds to an additional alias IP range for the node */
-  additionalPodNetworkConfigs?: AdditionalPodNetworkConfigList | undefined;
-  /** [PRIVATE FIELD] Pod CIDR size overprovisioning config for the node pool. Pod CIDR size per node depends on max_pods_per_node. By default, the value of max_pods_per_node is rounded off to next power of 2 and we then double that to get the size of pod CIDR block per node. Example: max_pods_per_node of 30 would result in 64 IPs (/26). This config can disable the doubling of IPs (we still round off to next power of 2) Example: max_pods_per_node of 30 will result in 32 IPs (/27) when overprovisioning is disabled. */
-  podCidrOverprovisionConfig?: PodCIDROverprovisionConfig | undefined;
-  /** Whether nodes have internal IP addresses only. If enable_private_nodes is not specified, then the value is derived from Cluster.NetworkConfig.default_enable_private_nodes */
-  enablePrivateNodes?: boolean | undefined;
-  /** We specify the additional node networks for this node pool using this list. Each node network corresponds to an additional interface */
-  additionalNodeNetworkConfigs?: AdditionalNodeNetworkConfigList | undefined;
-  /** Input only. Whether to create a new range for pod IPs in this node pool. Defaults are provided for `pod_range` and `pod_ipv4_cidr_block` if they are not specified. If neither `create_pod_range` or `pod_range` are specified, the cluster-level default (`ip_allocation_policy.cluster_ipv4_cidr_block`) is used. Only applicable if `ip_allocation_policy.use_ip_aliases` is true. This field cannot be changed after the node pool has been created. */
-  createPodRange?: boolean | undefined;
-  /** Immutable. The accelerator network profile for the node pool. Set to "auto" to have GKE create and manage a profile for the node pool's machine type, or set to the name of an existing AcceleratorNetworkProfile that belongs to the same cluster. If specified, the network configuration of the nodes in this node pool is managed by the profile. */
-  acceleratorNetworkProfile?: string | undefined;
-  /** The datapath provider for this node pool. */
-  datapathProvider?: NodeNetworkConfigDatapathProviderEnum | (string & {}) | undefined;
-  /** Optional. The subnetwork name/path for the node pool. Format: projects/{project}/regions/{region}/subnetworks/{subnetwork} If the cluster is associated with multiple subnetworks, the subnetwork can be either: - A user supplied subnetwork name during node pool creation (e.g., `my-subnet`). The name must be between 1 and 63 characters long, start with a letter, contain only letters, numbers, and hyphens, and end with a letter or a number. - A full subnetwork path during node pool creation, such as `projects/gke-project/regions/us-central1/subnetworks/my-subnet` - A subnetwork path picked based on the IP utilization during node pool creation and is immutable. */
-  subnetwork?: string | undefined;
-  /** Output only. The utilization of the IPv4 range for the pod. The ratio is Usage/[Total number of IPs in the secondary range], Usage=numNodes*numZones*podIPsPerNode. */
-  podIpv4RangeUtilization?: number | undefined;
-  /** Optional. Immutable. The VPC network for the node pool. */
-  network?: string | undefined;
-  /** Output only. The network tier configuration for the node pool inherits from the cluster-level configuration and remains immutable throughout the node pool's lifecycle, including during upgrades. */
-  networkTierConfig?: NetworkTierConfig | undefined;
-  /** The IP address range for pod IPs in this node pool. Only applicable if `create_pod_range` is true. Set to blank to have a range chosen with the default size. Set to /netmask (e.g. `/14`) to have a range chosen with a specific netmask. Set to a [CIDR](https://en.wikipedia.org/wiki/Classless_Inter-Domain_Routing) notation (e.g. `10.96.0.0/14`) to pick a specific range to use. Only applicable if `ip_allocation_policy.use_ip_aliases` is true. This field cannot be changed after the node pool has been created. */
-  podIpv4CidrBlock?: string | undefined;
-  /** The ID of the secondary range for pod IPs. If `create_pod_range` is true, this ID is used for the new range. If `create_pod_range` is false, uses an existing secondary range with this ID. Only applicable if `ip_allocation_policy.use_ip_aliases` is true. This field cannot be changed after the node pool has been created. */
-  podRange?: string | undefined;
-  /** Network bandwidth tier configuration. */
-  networkPerformanceConfig?: NetworkPerformanceConfig | undefined;
+/** Settings for blue-green upgrade. */
+export interface BlueGreenSettings {
+  /** Standard policy for the blue-green upgrade. */
+  standardRolloutPolicy?: StandardRolloutPolicy | undefined;
+  /** Time needed after draining entire blue pool. After this period, blue pool will be cleaned up. */
+  nodePoolSoakDuration?: string | undefined;
+  /** Autoscaled policy for cluster autoscaler enabled blue-green upgrade. */
+  autoscaledRolloutPolicy?: AutoscaledRolloutPolicy | undefined;
 }
 export type UpgradeSettingsStrategyEnum =
   | "NODE_POOL_UPDATE_STRATEGY_UNSPECIFIED"
   | "BLUE_GREEN"
   | "SURGE"
   | "SHORT_LIVED";
-/** Autoscaled rollout policy utilizes the cluster autoscaler during blue-green upgrade to scale both the blue and green pools. */
-export interface AutoscaledRolloutPolicy {
-  /** Optional. Time to wait after cordoning the blue pool before draining the nodes. Defaults to 3 days. The value can be set between 0 and 7 days, inclusive. */
-  waitForDrainDuration?: string | undefined;
-}
-/** Standard rollout policy is the default policy for blue-green. */
-export interface StandardRolloutPolicy {
-  /** Percentage of the blue pool nodes to drain in a batch. The range of this field should be (0.0, 1.0]. */
-  batchPercentage?: number | undefined;
-  /** Soak time after each batch gets drained. Default to zero. */
-  batchSoakDuration?: string | undefined;
-  /** Number of blue nodes to drain in a batch. */
-  batchNodeCount?: number | undefined;
-}
-/** Settings for blue-green upgrade. */
-export interface BlueGreenSettings {
-  /** Autoscaled policy for cluster autoscaler enabled blue-green upgrade. */
-  autoscaledRolloutPolicy?: AutoscaledRolloutPolicy | undefined;
-  /** Standard policy for the blue-green upgrade. */
-  standardRolloutPolicy?: StandardRolloutPolicy | undefined;
-  /** Time needed after draining entire blue pool. After this period, blue pool will be cleaned up. */
-  nodePoolSoakDuration?: string | undefined;
-}
 /** These upgrade settings control the level of parallelism and the level of disruption caused by an upgrade. maxUnavailable controls the number of nodes that can be simultaneously unavailable. maxSurge controls the number of additional nodes that can be added to the node pool temporarily for the time of the upgrade to increase the number of available nodes. (maxUnavailable + maxSurge) determines the level of parallelism (how many nodes are being upgraded at the same time). Note: upgrades inevitably introduce some disruption since workloads need to be moved from old nodes to new, upgraded ones. Even if maxUnavailable=0, this holds true. (Disruption stays within the limits of PodDisruptionBudget, if it is configured.) Consider a hypothetical node pool with 5 nodes having maxSurge=2, maxUnavailable=1. This means the upgrade process upgrades 3 nodes simultaneously. It creates 2 additional (upgraded) nodes, then it brings down 3 old (not yet upgraded) nodes at the same time. This ensures that there are always at least 4 nodes available. These upgrade settings configure the upgrade strategy for the node pool. Use strategy to switch between the strategies applied to the node pool. If the strategy is SURGE, use max_surge and max_unavailable to control the level of parallelism and the level of disruption caused by upgrade. 1. maxSurge controls the number of additional nodes that can be added to the node pool temporarily for the time of the upgrade to increase the number of available nodes. 2. maxUnavailable controls the number of nodes that can be simultaneously unavailable. 3. (maxUnavailable + maxSurge) determines the level of parallelism (how many nodes are being upgraded at the same time). If the strategy is BLUE_GREEN, use blue_green_settings to configure the blue-green upgrade related settings. 1. standard_rollout_policy is the default policy. The policy is used to control the way blue pool gets drained. The draining is executed in the batch mode. The batch size could be specified as either percentage of the node pool size or the number of nodes. batch_soak_duration is the soak time after each batch gets drained. 2. node_pool_soak_duration is the soak time after all blue nodes are drained. After this period, the blue pool nodes will be deleted. */
 export interface UpgradeSettings {
-  /** The maximum number of nodes that can be simultaneously unavailable during the upgrade process. A node is considered available if its status is Ready. */
-  maxUnavailable?: number | undefined;
-  /** The maximum number of nodes that can be created beyond the current size of the node pool during the upgrade process. */
-  maxSurge?: number | undefined;
-  /** Update strategy of the node pool. */
-  strategy?: UpgradeSettingsStrategyEnum | (string & {}) | undefined;
   /** Settings for blue-green upgrade strategy. */
   blueGreenSettings?: BlueGreenSettings | undefined;
+  /** The maximum number of nodes that can be simultaneously unavailable during the upgrade process. A node is considered available if its status is Ready. */
+  maxUnavailable?: number | undefined;
+  /** Update strategy of the node pool. */
+  strategy?: UpgradeSettingsStrategyEnum | (string & {}) | undefined;
+  /** The maximum number of nodes that can be created beyond the current size of the node pool during the upgrade process. */
+  maxSurge?: number | undefined;
 }
-/** QueuedProvisioning defines the queued provisioning used by the node pool. */
-export interface QueuedProvisioning {
-  /** Denotes that this node pool is QRM specific, meaning nodes can be only obtained through queuing via the Cluster Autoscaler ProvisioningRequest API. */
+/** AutoprovisioningNodePoolDefaults contains defaults for a node pool created by NAP. */
+export interface AutoprovisioningNodePoolDefaults {
+  /** NodeManagement configuration for this NodePool. */
+  management?: NodeManagement | undefined;
+  /** Size of the disk attached to each node, specified in GB. The smallest allowed disk size is 15 GB for node pools running GKE versions 1.36.3-gke.1480000 or later. Or, for earlier versions, the smallest allowed disk size is 12 GB. If unspecified, the default disk size is 100GB. */
+  diskSizeGb?: number | undefined;
+  /** Type of the disk attached to each node (e.g. 'pd-standard', 'pd-ssd' or 'pd-balanced') If unspecified, the default disk type is 'pd-standard' */
+  diskType?: string | undefined;
+  /** Shielded Instance options. */
+  shieldedInstanceConfig?: ShieldedInstanceConfig | undefined;
+  /** Upgrade settings control disruption and speed of the upgrade. */
+  upgradeSettings?: UpgradeSettings | undefined;
+  /** The set of Google API scopes to be made available on all of the node VMs under the "default" service account. The following scopes are recommended, but not required, and by default are not included: * `https://www.googleapis.com/auth/compute` is required for mounting persistent storage on your nodes. * `https://www.googleapis.com/auth/devstorage.read_only` is required for communicating with **gcr.io** (the [Artifact Registry](https://cloud.google.com/artifact-registry/)). If unspecified, no scopes are added, unless Cloud Logging or Cloud Monitoring are enabled, in which case their required scopes will be added. */
+  oauthScopes?: StringList | undefined;
+  /** The Google Cloud Platform Service Account to be used by the node VMs. Specify the email address of the Service Account; otherwise, if no Service Account is specified, the "default" service account is used. */
+  serviceAccount?: string | undefined;
+  /** Deprecated. Minimum CPU platform to be used for NAP created node pools. The instance may be scheduled on the specified or newer CPU platform. Applicable values are the friendly names of CPU platforms, such as minCpuPlatform: Intel Haswell or minCpuPlatform: Intel Sandy Bridge. For more information, read [how to specify min CPU platform](https://cloud.google.com/compute/docs/instances/specify-min-cpu-platform). This field is deprecated, min_cpu_platform should be specified using `cloud.google.com/requested-min-cpu-platform` label selector on the pod. To unset the min cpu platform field pass "automatic" as field value. */
+  minCpuPlatform?: string | undefined;
+  /** The Customer Managed Encryption Key used to encrypt the boot disk attached to each node in the node pool. This should be of the form projects/[KEY_PROJECT_ID]/locations/[LOCATION]/keyRings/[RING_NAME]/cryptoKeys/[KEY_NAME]. For more information about protecting resources with Cloud KMS Keys please see: https://cloud.google.com/compute/docs/disks/customer-managed-encryption */
+  bootDiskKmsKey?: string | undefined;
+  /** The image type to use for NAP created node. Please see https://cloud.google.com/kubernetes-engine/docs/concepts/node-images for available image types. */
+  imageType?: string | undefined;
+  /** DEPRECATED. Use NodePoolAutoConfig.NodeKubeletConfig instead. */
+  insecureKubeletReadonlyPortEnabled?: boolean | undefined;
+}
+export type ClusterAutoscalingAutoscalingProfileEnum =
+  | "PROFILE_UNSPECIFIED"
+  | "OPTIMIZE_UTILIZATION"
+  | "BALANCED";
+/** Contains information about amount of some resource in the cluster. For memory, value should be in GB. */
+export interface ResourceLimit {
+  /** Resource name "cpu", "memory" or gpu-specific string. */
+  resourceType?: string | undefined;
+  /** Maximum amount of the resource in the cluster. */
+  maximum?: bigint | undefined;
+  /** Minimum amount of the resource in the cluster. */
+  minimum?: bigint | undefined;
+}
+export type ResourceLimitList = Array<ResourceLimit>;
+export type ClusterAutoscalingAutopilotGeneralProfileEnum =
+  | "AUTOPILOT_GENERAL_PROFILE_UNSPECIFIED"
+  | "NO_PERFORMANCE"
+  | "NONE";
+/** ScaleToZeroConfig contains configuration for cluster scale-to-zero. */
+export interface ScaleToZeroConfig {
+  /** Optional. Specifies whether Cluster Autoscaler should scale down the cluster to 0 nodes when there are no non-system workloads running. Defaults to `false` on Standard clusters. On Autopilot clusters, scale-to-zero is always enabled and `enabled` can't be set to `false`. */
+  enabled?: boolean | undefined;
+  /** Optional. Delay before cluster is scaled down to 0 nodes by Cluster Autoscaler. Must be between `0` seconds and `3` hours, inclusive. Default value is `3` hours. On Standard clusters, `delay` can only be set when `enabled` is `true`. */
+  delay?: string | undefined;
+}
+export type AutoprovisioningRestrictionConfigServiceAccountPermissionCheckEnum =
+  | "PERMISSION_CHECK_MODE_UNSPECIFIED"
+  | "DISABLED"
+  | "ENABLED";
+/** AutoprovisioningRestrictionConfig configures restrictions related to autoprovisioning settings. */
+export interface AutoprovisioningRestrictionConfig {
+  /** Optional. Controls whether service account validation checks are enforced for autoprovisioning. */
+  serviceAccountPermissionCheck?:
+    | AutoprovisioningRestrictionConfigServiceAccountPermissionCheckEnum
+    | (string & {})
+    | undefined;
+  /** Optional. Contains the list of service accounts allowed for autoprovisioned node pools / Custom ComputeClasses. */
+  authorizedServiceAccounts?: StringList | undefined;
+}
+/** ClusterAutoscaling contains global, per-cluster information required by Cluster Autoscaler to automatically adjust the size of the cluster and create/delete node pools based on the current needs. */
+export interface ClusterAutoscaling {
+  /** Default compute class is a configuration for default compute class. */
+  defaultComputeClassConfig?: DefaultComputeClassConfig | undefined;
+  /** AutoprovisioningNodePoolDefaults contains defaults for a node pool created by NAP. */
+  autoprovisioningNodePoolDefaults?: AutoprovisioningNodePoolDefaults | undefined;
+  /** Defines autoscaling behaviour. */
+  autoscalingProfile?: ClusterAutoscalingAutoscalingProfileEnum | (string & {}) | undefined;
+  /** Contains global constraints regarding minimum and maximum amount of resources in the cluster. */
+  resourceLimits?: ResourceLimitList | undefined;
+  /** Autopilot general profile for the cluster, which defines the configuration for the cluster. */
+  autopilotGeneralProfile?:
+    | ClusterAutoscalingAutopilotGeneralProfileEnum
+    | (string & {})
+    | undefined;
+  /** Enables automatic node pool creation and deletion. */
+  enableNodeAutoprovisioning?: boolean | undefined;
+  /** Optional. Configuration for scale-to-zero. */
+  scaleToZeroConfig?: ScaleToZeroConfig | undefined;
+  /** The list of Google Compute Engine [zones](https://cloud.google.com/compute/docs/zones#available) in which the NodePool's nodes can be created by NAP. */
+  autoprovisioningLocations?: StringList | undefined;
+  /** Optional. Configures restrictions related to autoprovisioning settings. */
+  autoprovisioningRestrictionConfig?: AutoprovisioningRestrictionConfig | undefined;
+  /** Optional. Disable GKE managed autoscaling in the cluster. This setting disables the CA component in the cluster. It is used to enable self-hosting of GKE CA by customer. */
+  managedAutoscalingDisabled?: boolean | undefined;
+}
+/** Configuration for scheduled upgrades on the cluster. */
+export interface ScheduleUpgradeConfig {
+  /** Optional. Whether or not scheduled upgrades are enabled. */
   enabled?: boolean | undefined;
 }
-/** NodeDrainConfig contains the node drain related configurations for this node pool. */
-export interface NodeDrainConfig {
-  /** The duration of the grace termination period for node drain. */
-  graceTerminationDuration?: string | undefined;
-  /** Whether to respect PDB during node pool deletion. */
-  respectPdbDuringNodePoolDeletion?: boolean | undefined;
-  /** The duration of the PDB timeout period for node drain. */
-  pdbTimeoutDuration?: string | undefined;
+export type PodAutoscalingHpaProfileEnum = "HPA_PROFILE_UNSPECIFIED" | "NONE" | "PERFORMANCE";
+/** PodAutoscaling is used for configuration of parameters for workload autoscaling. */
+export interface PodAutoscaling {
+  /** Selected Horizontal Pod Autoscaling profile. */
+  hpaProfile?: PodAutoscalingHpaProfileEnum | (string & {}) | undefined;
 }
-/** Defines the maintenance exclusion for the node pool. */
-export interface ExclusionUntilEndOfSupport {
-  /** Optional. Indicates whether the exclusion is enabled. */
-  enabled?: boolean | undefined;
-  /** Output only. The end time of the maintenance exclusion. It is output only. It is the cluster control plane version's end of support time, or end of extended support time when the cluster is on extended support channel. */
-  endTime?: string | undefined;
-  /** Output only. The start time of the maintenance exclusion. It is output only. It is the exclusion creation time. */
-  startTime?: string | undefined;
-}
-/** Defines the maintenance policy for the node pool. */
-export interface NodePoolMaintenancePolicy {
-  /** Optional. The exclusion until end of support for the node pool. */
-  exclusionUntilEndOfSupport?: ExclusionUntilEndOfSupport | undefined;
-}
-export type PlacementPolicyTypeEnum = "TYPE_UNSPECIFIED" | "COMPACT";
-/** PlacementPolicy defines the placement policy used by the node pool. */
-export interface PlacementPolicy {
-  /** The type of placement. */
-  type?: PlacementPolicyTypeEnum | (string & {}) | undefined;
-  /** If set, refers to the name of a custom resource policy supplied by the user. The resource policy must be in the same project and region as the node pool. If not found, InvalidArgument error is returned. */
-  policyName?: string | undefined;
-  /** TPU placement topology for pod slice node pool. https://cloud.google.com/tpu/docs/types-topologies#tpu_topologies */
-  tpuTopology?: string | undefined;
-}
-/** Best effort provisioning. */
-export interface BestEffortProvisioning {
-  /** Minimum number of nodes to be provisioned to be considered as succeeded, and the rest of nodes will be provisioned gradually and eventually when stockout issue has been resolved. */
-  minProvisionNodes?: number | undefined;
-  /** When this is enabled, cluster/node pool creations will ignore non-fatal errors like stockout to best provision as many nodes as possible right now and eventually bring up all target number of nodes */
+/** Configuration of Shielded Nodes feature. */
+export interface ShieldedNodes {
+  /** Whether Shielded Nodes features are enabled on all nodes in this cluster. */
   enabled?: boolean | undefined;
 }
-export type WindowsNodeConfigOsVersionEnum =
-  | "OS_VERSION_UNSPECIFIED"
-  | "OS_VERSION_LTSC2019"
-  | "OS_VERSION_LTSC2022"
-  | "OS_VERSION_LTSC2025";
-/** Parameters that can be configured on Windows nodes. Windows Node Config that define the parameters that will be used to configure the Windows node pool settings. */
-export interface WindowsNodeConfig {
-  /** OSVersion specifies the Windows node config to be used on the node. */
-  osVersion?: WindowsNodeConfigOsVersionEnum | (string & {}) | undefined;
+/** SyncRotationConfig is config for secret manager auto rotation. */
+export interface SyncRotationConfig {
+  /** Whether the rotation is enabled. */
+  enabled?: boolean | undefined;
+  /** The interval between two consecutive rotations. Default rotation interval is 2 minutes. */
+  rotationInterval?: string | undefined;
 }
-/** Strategy that will trigger maintenance on behalf of the customer. */
-export interface OpportunisticMaintenanceStrategy {
-  /** The window of time that opportunistic maintenance can run. Example: A setting of 14 days implies that opportunistic maintenance can only be ran in the 2 weeks leading up to the scheduled maintenance date. Setting 28 days allows opportunistic maintenance to run at any time in the scheduled maintenance window (all `PERIODIC` maintenance is set 28 days in advance). */
-  maintenanceAvailabilityWindow?: string | undefined;
-  /** The amount of time that a node can remain idle (no customer owned workloads running), before triggering maintenance. */
-  nodeIdleTimeWindow?: string | undefined;
-  /** The minimum nodes required to be available in a pool. Blocks maintenance if it would cause the number of running nodes to dip below this value. */
-  minNodesPerPool?: bigint | undefined;
+/** Configuration for sync Secret Manager secrets as k8s secrets. */
+export interface SecretSyncConfig {
+  /** Enable/Disable Secret Sync Config. */
+  enabled?: boolean | undefined;
+  /** Rotation config for secret manager. */
+  rotationConfig?: SyncRotationConfig | undefined;
 }
-export type HostMaintenancePolicyMaintenanceIntervalEnum =
-  | "MAINTENANCE_INTERVAL_UNSPECIFIED"
-  | "AS_NEEDED"
-  | "PERIODIC";
-/** HostMaintenancePolicy contains the maintenance policy for the hosts on which the GKE VMs run on. */
-export interface HostMaintenancePolicy {
-  /** Strategy that will trigger maintenance on behalf of the customer. */
-  opportunisticMaintenanceStrategy?: OpportunisticMaintenanceStrategy | undefined;
-  /** Specifies the frequency of planned maintenance events. */
-  maintenanceInterval?: HostMaintenancePolicyMaintenanceIntervalEnum | (string & {}) | undefined;
+/** Configuration for issuance of mTLS keys and certificates to Kubernetes pods. */
+export interface WorkloadCertificates {
+  /** enable_certificates controls issuance of workload mTLS certificates. If set, the GKE Workload Identity Certificates controller and node agent will be deployed in the cluster, which can then be configured by creating a WorkloadCertificateConfig Custom Resource. Requires Workload Identity (workload_pool must be non-empty). */
+  enableCertificates?: boolean | undefined;
 }
-/** EphemeralStorageConfig contains configuration for the ephemeral storage filesystem. */
-export interface EphemeralStorageConfig {
-  /** Number of local SSDs to use to back ephemeral storage. Uses NVMe interfaces. The limit for this value is dependent upon the maximum number of disk available on a machine per zone. See: https://cloud.google.com/compute/docs/disks/local-ssd for more information. A zero (or unset) value has different meanings depending on machine type being used: 1. For pre-Gen3 machines, which support flexible numbers of local ssds, zero (or unset) means to disable using local SSDs as ephemeral storage. 2. For Gen3 machines which dictate a specific number of local ssds, zero (or unset) means to use the default number of local ssds that goes with that machine type. For example, for a c3-standard-8-lssd machine, 2 local ssds would be provisioned. For c3-standard-8 (which doesn't support local ssds), 0 will be provisioned. See https://cloud.google.com/compute/docs/disks/local-ssd#choose_number_local_ssds for more info. */
+/** Constraints applied to pods. */
+export interface MaxPodsConstraint {
+  /** Constraint enforced on the max num of pods per node. */
+  maxPodsPerNode?: bigint | undefined;
+}
+export type NodeAffinityOperatorEnum = "OPERATOR_UNSPECIFIED" | "IN" | "NOT_IN";
+/** Specifies the NodeAffinity key, values, and affinity operator according to [shared sole tenant node group affinities](https://cloud.google.com/compute/docs/nodes/sole-tenant-nodes#node_affinity_and_anti-affinity). */
+export interface NodeAffinity {
+  /** Values for NodeAffinity. */
+  values?: StringList | undefined;
+  /** Operator for NodeAffinity. */
+  operator?: NodeAffinityOperatorEnum | (string & {}) | undefined;
+  /** Key for NodeAffinity. */
+  key?: string | undefined;
+}
+export type NodeAffinityList = Array<NodeAffinity>;
+/** SoleTenantConfig contains the NodeAffinities to specify what shared sole tenant node groups should back the node pool. */
+export interface SoleTenantConfig {
+  /** Optional. The minimum number of virtual CPUs this instance will consume when running on a sole-tenant node. This field can only be set if the node pool is created in a shared sole-tenant node group. */
+  minNodeCpus?: number | undefined;
+  /** NodeAffinities used to match to a shared sole tenant node group. */
+  nodeAffinities?: NodeAffinityList | undefined;
+}
+/** BootDisk specifies the boot disk configuration for node pools. */
+export interface BootDisk {
+  /** Disk size in GB. Replaces NodeConfig.disk_size_gb */
+  sizeGb?: bigint | undefined;
+  /** For Hyperdisk-Balanced only, the provisioned IOPS config value. */
+  provisionedIops?: bigint | undefined;
+  /** For Hyperdisk-Balanced only, the provisioned throughput config value. */
+  provisionedThroughput?: bigint | undefined;
+  /** Disk type of the boot disk. (i.e. Hyperdisk-Balanced, PD-Balanced, etc.) */
+  diskType?: string | undefined;
+}
+/** GcfsConfig contains configurations of Google Container File System. */
+export interface GcfsConfig {
+  /** Whether to use GCFS. */
+  enabled?: boolean | undefined;
+}
+export type NodeConfigLocalSsdEncryptionModeEnum =
+  | "LOCAL_SSD_ENCRYPTION_MODE_UNSPECIFIED"
+  | "STANDARD_ENCRYPTION"
+  | "EPHEMERAL_KEY_ENCRYPTION";
+/** LocalNvmeSsdBlockConfig contains configuration for using raw-block local NVMe SSDs */
+export interface LocalNvmeSsdBlockConfig {
+  /** Number of local NVMe SSDs to use. The limit for this value is dependent upon the maximum number of disk available on a machine per zone. See: https://cloud.google.com/compute/docs/disks/local-ssd for more information. A zero (or unset) value has different meanings depending on machine type being used: 1. For pre-Gen3 machines, which support flexible numbers of local ssds, zero (or unset) means to disable using local SSDs as ephemeral storage. 2. For Gen3 machines which dictate a specific number of local ssds, zero (or unset) means to use the default number of local ssds that goes with that machine type. For example, for a c3-standard-8-lssd machine, 2 local ssds would be provisioned. For c3-standard-8 (which doesn't support local ssds), 0 will be provisioned. See https://cloud.google.com/compute/docs/disks/local-ssd#choose_number_local_ssds for more info. */
   localSsdCount?: number | undefined;
 }
 export type AdvancedMachineFeaturesPerformanceMonitoringUnitEnum =
@@ -1105,6 +1145,178 @@ export interface AdvancedMachineFeatures {
     | undefined;
   /** Whether or not to enable nested virtualization (defaults to false). */
   enableNestedVirtualization?: boolean | undefined;
+}
+/** EphemeralStorageLocalSsdConfig contains configuration for the node ephemeral storage using Local SSDs. */
+export interface EphemeralStorageLocalSsdConfig {
+  /** Capacity set aside for Ephemeral Storage if using mixed Local SSD modes. The remaining capacity is Raw Block. */
+  ephemeralCapacityGb?: bigint | undefined;
+  /** Number of local SSDs to use for GKE Data Cache. */
+  dataCacheCount?: number | undefined;
+  /** Number of local SSDs to use to back ephemeral storage. Uses NVMe interfaces. A zero (or unset) value has different meanings depending on machine type being used: 1. For pre-Gen3 machines, which support flexible numbers of local ssds, zero (or unset) means to disable using local SSDs as ephemeral storage. The limit for this value is dependent upon the maximum number of disk available on a machine per zone. See: https://cloud.google.com/compute/docs/disks/local-ssd for more information. 2. For Gen3 machines which dictate a specific number of local ssds, zero (or unset) means to use the default number of local ssds that goes with that machine type. For example, for a c3-standard-8-lssd machine, 2 local ssds would be provisioned. For c3-standard-8 (which doesn't support local ssds), 0 will be provisioned. See https://cloud.google.com/compute/docs/disks/local-ssd#choose_number_local_ssds for more info. */
+  localSsdCount?: number | undefined;
+}
+/** Configuration of Fast Socket feature. */
+export interface FastSocket {
+  /** Whether Fast Socket features are enabled in the node pool. */
+  enabled?: boolean | undefined;
+}
+export type LoggingVariantConfigVariantEnum = "VARIANT_UNSPECIFIED" | "DEFAULT" | "MAX_THROUGHPUT";
+/** LoggingVariantConfig specifies the behaviour of the logging component. */
+export interface LoggingVariantConfig {
+  /** Logging variant deployed on nodes. */
+  variant?: LoggingVariantConfigVariantEnum | (string & {}) | undefined;
+}
+/** NodePoolLoggingConfig specifies logging configuration for node pools. */
+export interface NodePoolLoggingConfig {
+  /** Logging variant configuration. */
+  variantConfig?: LoggingVariantConfig | undefined;
+}
+/** SecondaryBootDiskUpdateStrategy is a placeholder which will be extended in the future to define different options for updating secondary boot disks. */
+export type SecondaryBootDiskUpdateStrategy = CompleteNodePoolUpgradeRequest;
+/** CertificateConfig configures certificate for the registry. */
+export interface CertificateConfig {
+  /** The URI configures a secret from [Secret Manager](https://cloud.google.com/secret-manager) in the format "projects/$PROJECT_ID/secrets/$SECRET_NAME/versions/$VERSION" for global secret or "projects/$PROJECT_ID/locations/$REGION/secrets/$SECRET_NAME/versions/$VERSION" for regional secret. Version can be fixed (e.g. "2") or "latest" */
+  gcpSecretManagerSecretUri?: string | undefined;
+}
+/** CertificateConfigPair configures pairs of certificates, which is used for client certificate and key pairs under a registry. */
+export interface CertificateConfigPair {
+  /** Cert configures the client certificate. */
+  cert?: CertificateConfig | undefined;
+  /** Key configures the client private key. Optional. */
+  key?: CertificateConfig | undefined;
+}
+export type CertificateConfigPairList = Array<CertificateConfigPair>;
+export type CertificateConfigList = Array<CertificateConfig>;
+export type HostConfigCapabilitiesItemEnum =
+  | "HOST_CAPABILITY_UNSPECIFIED"
+  | "HOST_CAPABILITY_PULL"
+  | "HOST_CAPABILITY_RESOLVE"
+  | "HOST_CAPABILITY_PUSH";
+export type HostConfigCapabilitiesItemEnumList = Array<
+  HostConfigCapabilitiesItemEnum | (string & {})
+>;
+/** RegistryHeader configures headers for the registry. */
+export interface RegistryHeader {
+  /** Key configures the header key. */
+  key?: string | undefined;
+  /** Value configures the header value. */
+  value?: StringList | undefined;
+}
+export type RegistryHeaderList = Array<RegistryHeader>;
+/** HostConfig configures the registry host under a given Server. */
+export interface HostConfig {
+  /** Client configures the registry host client certificate and key. */
+  client?: CertificateConfigPairList | undefined;
+  /** CA configures the registry host certificate. */
+  ca?: CertificateConfigList | undefined;
+  /** Host configures the registry host/mirror. It supports fully qualified domain names (FQDNs) and IP addresses. Specifying scheme, port or path is supported. Scheme can only be http or https. Wildcards are NOT supported. Examples: - `my.customdomain.com` - `https://my.customdomain.com/path` - `10.0.1.2:5000` */
+  host?: string | undefined;
+  /** Capabilities represent the capabilities of the registry host, specifying what operations a host is capable of performing. If not set, containerd enables all capabilities by default. */
+  capabilities?: HostConfigCapabilitiesItemEnumList | undefined;
+  /** Specifies the maximum duration allowed for a connection attempt to complete. A shorter timeout helps reduce delays when falling back to the original registry if the mirror is unreachable. Maximum allowed value is 180s. If not set, containerd sets default 30s. The value should be a decimal number of seconds with an `s` suffix. */
+  dialTimeout?: string | undefined;
+  /** Header configures the registry host headers. */
+  header?: RegistryHeaderList | undefined;
+  /** OverridePath is used to indicate the host's API root endpoint is defined in the URL path rather than by the API specification. This may be used with non-compliant OCI registries which are missing the /v2 prefix. If not set, containerd sets default false. */
+  overridePath?: boolean | undefined;
+}
+export type HostConfigList = Array<HostConfig>;
+/** RegistryHostConfig configures the top-level structure for a single containerd registry server's configuration, which represents one hosts.toml file on the node. It will override the same fqdns in PrivateRegistryAccessConfig. */
+export interface RegistryHostConfig {
+  /** Defines the host name of the registry server, which will be used to create configuration file as /etc/containerd/hosts.d//hosts.toml. It supports fully qualified domain names (FQDN) and IP addresses: Specifying port is supported, while scheme and path are NOT supported. Wildcards are NOT supported. Examples: - `my.customdomain.com` - `10.0.1.2:5000` */
+  server?: string | undefined;
+  /** HostConfig configures a list of host-specific configurations for the server. Each server can have at most 10 host configurations. */
+  hosts?: HostConfigList | undefined;
+}
+export type RegistryHostConfigList = Array<RegistryHostConfig>;
+/** Defines writable cgroups configuration. */
+export interface WritableCgroups {
+  /** Optional. Whether writable cgroups is enabled. */
+  enabled?: boolean | undefined;
+}
+/** GCPSecretManagerCertificateConfig configures a secret from [Secret Manager](https://cloud.google.com/secret-manager). */
+export interface GCPSecretManagerCertificateConfig {
+  /** Secret URI, in the form "projects/$PROJECT_ID/secrets/$SECRET_NAME/versions/$VERSION". Version can be fixed (e.g. "2") or "latest" */
+  secretUri?: string | undefined;
+}
+/** CertificateAuthorityDomainConfig configures one or more fully qualified domain names (FQDN) to a specific certificate. */
+export interface CertificateAuthorityDomainConfig {
+  /** List of fully qualified domain names (FQDN). Specifying port is supported. Wildcards are NOT supported. Examples: - `my.customdomain.com` - `10.0.1.2:5000` */
+  fqdns?: StringList | undefined;
+  /** Secret Manager certificate configuration. */
+  gcpSecretManagerCertificateConfig?: GCPSecretManagerCertificateConfig | undefined;
+}
+export type CertificateAuthorityDomainConfigList = Array<CertificateAuthorityDomainConfig>;
+/** PrivateRegistryAccessConfig contains access configuration for private container registries. */
+export interface PrivateRegistryAccessConfig {
+  /** Private registry access configuration. */
+  certificateAuthorityDomainConfig?: CertificateAuthorityDomainConfigList | undefined;
+  /** Private registry access is enabled. */
+  enabled?: boolean | undefined;
+}
+/** ContainerdConfig contains configuration to customize containerd. */
+export interface ContainerdConfig {
+  /** RegistryHostConfig configures containerd registry host configuration. Each registry_hosts represents a hosts.toml file. At most 25 registry_hosts are allowed. */
+  registryHosts?: RegistryHostConfigList | undefined;
+  /** Optional. WritableCgroups defines writable cgroups configuration for the node pool. */
+  writableCgroups?: WritableCgroups | undefined;
+  /** PrivateRegistryAccessConfig is used to configure access configuration for private container registries. */
+  privateRegistryAccessConfig?: PrivateRegistryAccessConfig | undefined;
+}
+/** EphemeralStorageConfig contains configuration for the ephemeral storage filesystem. */
+export interface EphemeralStorageConfig {
+  /** Number of local SSDs to use to back ephemeral storage. Uses NVMe interfaces. The limit for this value is dependent upon the maximum number of disk available on a machine per zone. See: https://cloud.google.com/compute/docs/disks/local-ssd for more information. A zero (or unset) value has different meanings depending on machine type being used: 1. For pre-Gen3 machines, which support flexible numbers of local ssds, zero (or unset) means to disable using local SSDs as ephemeral storage. 2. For Gen3 machines which dictate a specific number of local ssds, zero (or unset) means to use the default number of local ssds that goes with that machine type. For example, for a c3-standard-8-lssd machine, 2 local ssds would be provisioned. For c3-standard-8 (which doesn't support local ssds), 0 will be provisioned. See https://cloud.google.com/compute/docs/disks/local-ssd#choose_number_local_ssds for more info. */
+  localSsdCount?: number | undefined;
+}
+export type HostMaintenancePolicyMaintenanceIntervalEnum =
+  | "MAINTENANCE_INTERVAL_UNSPECIFIED"
+  | "AS_NEEDED"
+  | "PERIODIC";
+/** Strategy that will trigger maintenance on behalf of the customer. */
+export interface OpportunisticMaintenanceStrategy {
+  /** The amount of time that a node can remain idle (no customer owned workloads running), before triggering maintenance. */
+  nodeIdleTimeWindow?: string | undefined;
+  /** The minimum nodes required to be available in a pool. Blocks maintenance if it would cause the number of running nodes to dip below this value. */
+  minNodesPerPool?: bigint | undefined;
+  /** The window of time that opportunistic maintenance can run. Example: A setting of 14 days implies that opportunistic maintenance can only be ran in the 2 weeks leading up to the scheduled maintenance date. Setting 28 days allows opportunistic maintenance to run at any time in the scheduled maintenance window (all `PERIODIC` maintenance is set 28 days in advance). */
+  maintenanceAvailabilityWindow?: string | undefined;
+}
+/** HostMaintenancePolicy contains the maintenance policy for the hosts on which the GKE VMs run on. */
+export interface HostMaintenancePolicy {
+  /** Specifies the frequency of planned maintenance events. */
+  maintenanceInterval?: HostMaintenancePolicyMaintenanceIntervalEnum | (string & {}) | undefined;
+  /** Strategy that will trigger maintenance on behalf of the customer. */
+  opportunisticMaintenanceStrategy?: OpportunisticMaintenanceStrategy | undefined;
+}
+export type NodeTaintEffectEnum =
+  | "EFFECT_UNSPECIFIED"
+  | "NO_SCHEDULE"
+  | "PREFER_NO_SCHEDULE"
+  | "NO_EXECUTE";
+/** Kubernetes taint is composed of three fields: key, value, and effect. Effect can only be one of three types: NoSchedule, PreferNoSchedule or NoExecute. See [here](https://kubernetes.io/docs/concepts/configuration/taint-and-toleration) for more information, including usage and the valid values. */
+export interface NodeTaint {
+  /** Value for taint. */
+  value?: string | undefined;
+  /** Effect for taint. */
+  effect?: NodeTaintEffectEnum | (string & {}) | undefined;
+  /** Key for taint. */
+  key?: string | undefined;
+}
+export type NodeTaintList = Array<NodeTaint>;
+/** Configuration of gVNIC feature. */
+export interface VirtualNIC {
+  /** Whether gVNIC features are enabled in the node pool. */
+  enabled?: boolean | undefined;
+}
+export type WindowsNodeConfigOsVersionEnum =
+  | "OS_VERSION_UNSPECIFIED"
+  | "OS_VERSION_LTSC2019"
+  | "OS_VERSION_LTSC2022"
+  | "OS_VERSION_LTSC2025";
+/** Parameters that can be configured on Windows nodes. Windows Node Config that define the parameters that will be used to configure the Windows node pool settings. */
+export interface WindowsNodeConfig {
+  /** OSVersion specifies the Windows node config to be used on the node. */
+  osVersion?: WindowsNodeConfigOsVersionEnum | (string & {}) | undefined;
 }
 export type GPUSharingConfigGpuSharingStrategyEnum =
   | "GPU_SHARING_STRATEGY_UNSPECIFIED"
@@ -1132,149 +1344,35 @@ export interface GPUDriverInstallationConfig {
 }
 /** AcceleratorConfig represents a Hardware Accelerator request. */
 export interface AcceleratorConfig {
+  /** The accelerator type resource name. List of supported accelerators [here](https://cloud.google.com/compute/docs/gpus) */
+  acceleratorType?: string | undefined;
+  /** The number of the accelerator cards exposed to an instance. */
+  acceleratorCount?: bigint | undefined;
   /** Size of partitions to create on the GPU. Valid values are described in the NVIDIA [mig user guide](https://docs.nvidia.com/datacenter/tesla/mig-user-guide/#partitioning). */
   gpuPartitionSize?: string | undefined;
   /** The configuration for GPU sharing options. */
   gpuSharingConfig?: GPUSharingConfig | undefined;
   /** The configuration for auto installation of GPU driver. */
   gpuDriverInstallationConfig?: GPUDriverInstallationConfig | undefined;
-  /** The accelerator type resource name. List of supported accelerators [here](https://cloud.google.com/compute/docs/gpus) */
-  acceleratorType?: string | undefined;
   /** The number of time-shared GPU resources to expose for each physical GPU. */
   maxTimeSharedClientsPerGpu?: bigint | undefined;
-  /** The number of the accelerator cards exposed to an instance. */
-  acceleratorCount?: bigint | undefined;
 }
 export type AcceleratorConfigList = Array<AcceleratorConfig>;
-/** TopologyManager defines the configuration options for the [`kubelet` Topology Manager component](https://kubernetes.io/docs/tasks/administer-cluster/topology-manager/). For more information about the supported machine types and versions for the Topology Manager in GKE, see [Customizing node system configuration](https://docs.cloud.google.com/kubernetes-engine/docs/how-to/node-system-config#kubelet-resource-managers). */
-export interface TopologyManager {
-  /** Configures the strategy for resource alignment. Allowed values are: * none: the default policy, and does not perform any topology alignment. * restricted: the topology manager stores the preferred NUMA node affinity for the container, and will reject the pod if the affinity if not preferred. * best-effort: the topology manager stores the preferred NUMA node affinity for the container. If the affinity is not preferred, the topology manager will admit the pod to the node anyway. * single-numa-node: the topology manager determines if the single NUMA node affinity is possible. If it is, Topology Manager will store this and the Hint Providers can then use this information when making the resource allocation decision. If, however, this is not possible then the Topology Manager will reject the pod from the node. This will result in a pod in a Terminated state with a pod admission failure. The default policy value is 'none' if unspecified. Details about each strategy can be found [here](https://kubernetes.io/docs/tasks/administer-cluster/topology-manager/#topology-manager-policies). */
-  policy?: string | undefined;
-  /** The Topology Manager aligns resources in following scopes: * container * pod The default scope is 'container' if unspecified. See https://kubernetes.io/docs/tasks/administer-cluster/topology-manager/#topology-manager-scopes */
-  scope?: string | undefined;
+/** CustomImageConfig contains the information r */
+export interface CustomImageConfig {
+  /** The name of the image to use for this node. */
+  image?: string | undefined;
+  /** The project containing the image to use for this node. */
+  imageProject?: string | undefined;
 }
-/** ReservedResourcesConfig contains the configuration for the reserved resources on the node. */
-export interface ReservedResourcesConfig {
-  /** Optional. The amount of memory to reserve for system daemons (in MiB). This is a user-specified value. If unspecified, GKE decides the default based on node version using different formula. */
-  memoryReservedMib?: bigint | undefined;
-  /** Output only. The effective amount of CPU reserved for system daemons. If `cpu_reserved_millicore` is specified, user-specified value is used. Otherwise the GKE default is applied. */
-  effectiveCpuReservedMillicore?: bigint | undefined;
-  /** Optional. The amount of CPU to reserve for system daemons. This is a user-specified value. If unspecified, GKE decides the default based on node version using different formula. */
-  cpuReservedMillicore?: bigint | undefined;
-  /** Output only. The effective amount of memory reserved for system daemons. If `memory_reserved_mib` is specified, the user-specified value is used. Otherwise the GKE default is applied. */
-  effectiveMemoryReservedMib?: bigint | undefined;
-}
-/** The option enables the Kubernetes NUMA-aware Memory Manager feature. Detailed description about the feature can be found [here](https://kubernetes.io/docs/tasks/administer-cluster/memory-manager/). */
-export interface MemoryManager {
-  /** Controls the memory management policy on the Node. See https://kubernetes.io/docs/tasks/administer-cluster/memory-manager/#policies The following values are allowed. * "none" * "static" The default value is 'none' if unspecified. */
-  policy?: string | undefined;
-}
-/** Contains config to modify node-level parameters for container restart behavior. */
-export interface CrashLoopBackOffConfig {
-  /** Optional. The maximum duration the backoff delay can accrue to for container restarts, minimum 1 second, maximum 300 seconds. If not set, defaults to the internal crashloopbackoff maximum. The string must be a sequence of decimal numbers, each with optional fraction and a unit suffix, such as "300ms". Valid time units are "ns", "us" (or "µs"), "ms", "s", "m", "h". See https://kubernetes.io/docs/concepts/workloads/pods/pod-lifecycle/#configurable-container-restart-delay for more details. */
-  maxContainerRestartPeriod?: string | undefined;
-}
-/** Eviction signals are the current state of a particular resource at a specific point in time. The kubelet uses eviction signals to make eviction decisions by comparing the signals to eviction thresholds, which are the minimum amount of the resource that should be available on the node. */
-export interface EvictionSignals {
-  /** Optional. Memory available (i.e. capacity - workingSet), in bytes. Defines the amount of "memory.available" signal in kubelet. Default is unset, if not specified in the kubelet config. Format: positive number + unit, e.g. 100Ki, 10Mi, 5Gi. Valid units are Ki, Mi, Gi. Must be >= 100Mi and <= 50% of the node's memory. See https://kubernetes.io/docs/concepts/scheduling-eviction/node-pressure-eviction/#eviction-signals */
-  memoryAvailable?: string | undefined;
-  /** Optional. Amount of storage available on filesystem that kubelet uses for volumes, daemon logs, etc. Defines the amount of "nodefs.available" signal in kubelet. Default is unset, if not specified in the kubelet config. Sample format: "30%". Must be >= 10%. See https://kubernetes.io/docs/concepts/scheduling-eviction/node-pressure-eviction/#eviction-signals */
-  nodefsAvailable?: string | undefined;
-  /** Optional. Amount of inodes available on filesystem that container runtime uses for storing images layers. Defines the amount of "imagefs.inodesFree" signal in kubelet. Default is unset, if not specified in the kubelet config. Linux only. Sample format: "30%". Must be >= 5%. See https://kubernetes.io/docs/concepts/scheduling-eviction/node-pressure-eviction/#eviction-signals */
-  imagefsInodesFree?: string | undefined;
-  /** Optional. Amount of storage available on filesystem that container runtime uses for storing images layers. If the container filesystem and image filesystem are not separate, then imagefs can store both image layers and writeable layers. Defines the amount of "imagefs.available" signal in kubelet. Default is unset, if not specified in the kubelet config. Sample format: "30%". Must be >= 15%. See https://kubernetes.io/docs/concepts/scheduling-eviction/node-pressure-eviction/#eviction-signals */
-  imagefsAvailable?: string | undefined;
-  /** Optional. Amount of PID available for pod allocation. Defines the amount of "pid.available" signal in kubelet. Default is unset, if not specified in the kubelet config. Sample format: "30%". Must be >= 10%. See https://kubernetes.io/docs/concepts/scheduling-eviction/node-pressure-eviction/#eviction-signals */
-  pidAvailable?: string | undefined;
-  /** Optional. Amount of inodes available on filesystem that kubelet uses for volumes, daemon logs, etc. Defines the amount of "nodefs.inodesFree" signal in kubelet. Default is unset, if not specified in the kubelet config. Linux only. It takses percentage value for now. Sample format: "30%". Must be >= 5% and <= 50%. See https://kubernetes.io/docs/concepts/scheduling-eviction/node-pressure-eviction/#eviction-signals */
-  nodefsInodesFree?: string | undefined;
-}
-/** Eviction minimum reclaims are the resource amounts of minimum reclaims for each eviction signal. */
-export interface EvictionMinimumReclaim {
-  /** Optional. Minimum reclaim for eviction due to nodefs inodes free signal. Only take percentage value for now. Sample format: "10%". Must be <=10%. See https://kubernetes.io/docs/concepts/scheduling-eviction/node-pressure-eviction/#eviction-signals */
-  nodefsInodesFree?: string | undefined;
-  /** Optional. Minimum reclaim for eviction due to memory available signal. Only take percentage value for now. Sample format: "10%". Must be <=10%. See https://kubernetes.io/docs/concepts/scheduling-eviction/node-pressure-eviction/#eviction-signals */
-  memoryAvailable?: string | undefined;
-  /** Optional. Minimum reclaim for eviction due to nodefs available signal. Only take percentage value for now. Sample format: "10%". Must be <=10%. See https://kubernetes.io/docs/concepts/scheduling-eviction/node-pressure-eviction/#eviction-signals */
-  nodefsAvailable?: string | undefined;
-  /** Optional. Minimum reclaim for eviction due to pid available signal. Only take percentage value for now. Sample format: "10%". Must be <=10%. See https://kubernetes.io/docs/concepts/scheduling-eviction/node-pressure-eviction/#eviction-signals */
-  pidAvailable?: string | undefined;
-  /** Optional. Minimum reclaim for eviction due to imagefs inodes free signal. Only take percentage value for now. Sample format: "10%". Must be <=10%. See https://kubernetes.io/docs/concepts/scheduling-eviction/node-pressure-eviction/#eviction-signals */
-  imagefsInodesFree?: string | undefined;
-  /** Optional. Minimum reclaim for eviction due to imagefs available signal. Only take percentage value for now. Sample format: "10%". Must be <=10%. See https://kubernetes.io/docs/concepts/scheduling-eviction/node-pressure-eviction/#eviction-signals */
-  imagefsAvailable?: string | undefined;
-}
-/** Eviction grace periods are grace periods for each eviction signal. */
-export interface EvictionGracePeriod {
-  /** Optional. Grace period for eviction due to imagefs available signal. Sample format: "10s". Must be >= 0. See https://kubernetes.io/docs/concepts/scheduling-eviction/node-pressure-eviction/#eviction-signals */
-  imagefsAvailable?: string | undefined;
-  /** Optional. Grace period for eviction due to imagefs inodes free signal. Sample format: "10s". Must be >= 0. See https://kubernetes.io/docs/concepts/scheduling-eviction/node-pressure-eviction/#eviction-signals */
-  imagefsInodesFree?: string | undefined;
-  /** Optional. Grace period for eviction due to memory available signal. Sample format: "10s". Must be >= 0. See https://kubernetes.io/docs/concepts/scheduling-eviction/node-pressure-eviction/#eviction-signals */
-  memoryAvailable?: string | undefined;
-  /** Optional. Grace period for eviction due to nodefs available signal. Sample format: "10s". Must be >= 0. See https://kubernetes.io/docs/concepts/scheduling-eviction/node-pressure-eviction/#eviction-signals */
-  nodefsAvailable?: string | undefined;
-  /** Optional. Grace period for eviction due to pid available signal. Sample format: "10s". Must be >= 0. See https://kubernetes.io/docs/concepts/scheduling-eviction/node-pressure-eviction/#eviction-signals */
-  pidAvailable?: string | undefined;
-  /** Optional. Grace period for eviction due to nodefs inodes free signal. Sample format: "10s". Must be >= 0. See https://kubernetes.io/docs/concepts/scheduling-eviction/node-pressure-eviction/#eviction-signals */
-  nodefsInodesFree?: string | undefined;
-}
-/** Node kubelet configs. */
-export interface NodeKubeletConfig {
-  /** Set the Pod PID limits. See https://kubernetes.io/docs/concepts/policy/pid-limiting/#pod-pid-limits Controls the maximum number of processes allowed to run in a pod. The value must be greater than or equal to 1024 and less than 4194304. */
-  podPidsLimit?: bigint | undefined;
-  /** Optional. shutdown_grace_period_seconds is the maximum allowed grace period (in seconds) the total duration that the node should delay the shutdown during a graceful shutdown. This is the total grace period for pod termination for both regular and critical pods. https://kubernetes.io/docs/concepts/cluster-administration/node-shutdown/ If set to 0, node will not enable the graceful node shutdown functionality. This field is only valid for Spot VMs. Allowed values: 0, 30, 120. */
-  shutdownGracePeriodSeconds?: number | undefined;
-  /** Optional. Controls Topology Manager configuration on the node. For more information, see: https://kubernetes.io/docs/tasks/administer-cluster/topology-manager/ */
-  topologyManager?: TopologyManager | undefined;
-  /** Optional. Controls the reserved resources on the node. Only included if any fields are specified. */
-  reservedResourcesConfig?: ReservedResourcesConfig | undefined;
-  /** Optional. Defines the maximum number of image pulls in parallel. The range is 2 to 5, inclusive. The default value is 2 or 3 depending on the disk type. See https://kubernetes.io/docs/concepts/containers/images/#maximum-parallel-image-pulls for more details. */
-  maxParallelImagePulls?: number | undefined;
-  /** Optional. Defines the maximum age an image can be unused before it is garbage collected. The string must be a sequence of decimal numbers, each with optional fraction and a unit suffix, such as "300s", "1.5h", and "2h45m". Valid time units are "ns", "us" (or "µs"), "ms", "s", "m", "h". The value must be a positive duration greater than image_minimum_gc_age or "0s". The default value is "0s" if unspecified, which disables this field, meaning images won't be garbage collected based on being unused for too long. */
-  imageMaximumGcAge?: string | undefined;
-  /** Optional. The reserved_system_cpus option specifies the CPU list reserved for the host system services. Format: a list of CPU IDs (e.g. "0-3", "0,1") that can be parsed as a cpuset. */
-  reservedSystemCpus?: string | undefined;
-  /** Enable or disable Kubelet read only port. */
-  insecureKubeletReadonlyPortEnabled?: boolean | undefined;
-  /** Optional. Defines the minimum age for an unused image before it is garbage collected. The string must be a sequence of decimal numbers, each with optional fraction and a unit suffix, such as "300s", "1.5h", and "2h45m". Valid time units are "ns", "us" (or "µs"), "ms", "s", "m", "h". The value must be a positive duration less than or equal to 2 minutes. The default value is "2m0s" if unspecified. */
-  imageMinimumGcAge?: string | undefined;
-  /** Optional. Defines the maximum size of the container log file before it is rotated. See https://kubernetes.io/docs/concepts/cluster-administration/logging/#log-rotation Valid format is positive number + unit, e.g. 100Ki, 10Mi. Valid units are Ki, Mi, Gi. The value must be between 10Mi and 500Mi, inclusive. Note that the total container log size (container_log_max_size * container_log_max_files) cannot exceed 1% of the total storage of the node, to avoid disk pressure caused by log files. The default value is 10Mi if unspecified. */
-  containerLogMaxSize?: string | undefined;
-  /** Optional. Controls NUMA-aware Memory Manager configuration on the node. For more information, see: https://kubernetes.io/docs/tasks/administer-cluster/memory-manager/ */
-  memoryManager?: MemoryManager | undefined;
-  /** Optional. Defines whether to enable single process OOM killer. If true, will prevent the memory.oom.group flag from being set for container cgroups in cgroups v2. This causes processes in the container to be OOM killed individually instead of as a group. */
-  singleProcessOomKill?: boolean | undefined;
-  /** Optional. Contains configuration options to modify node-level parameters for container restart behavior. */
-  crashLoopBackOff?: CrashLoopBackOffConfig | undefined;
-  /** Set the CPU CFS quota period value 'cpu.cfs_period_us'. The string must be a sequence of decimal numbers, each with optional fraction and a unit suffix, such as "300ms". Valid time units are "ns", "us" (or "µs"), "ms", "s", "m", "h". The value must be a positive duration between 1ms and 1 second, inclusive. */
-  cpuCfsQuotaPeriod?: string | undefined;
-  /** Optional. eviction_soft is a map of signal names to quantities that defines soft eviction thresholds. Each signal is compared to its corresponding threshold to determine if a pod eviction should occur. */
-  evictionSoft?: EvictionSignals | undefined;
-  /** Enable CPU CFS quota enforcement for containers that specify CPU limits. This option is enabled by default which makes kubelet use CFS quota (https://www.kernel.org/doc/Documentation/scheduler/sched-bwc.txt) to enforce container CPU limits. Otherwise, CPU limits will not be enforced at all. Disable this option to mitigate CPU throttling problems while still having your pods to be in Guaranteed QoS class by specifying the CPU limits. The default value is 'true' if unspecified. */
-  cpuCfsQuota?: boolean | undefined;
-  /** Optional. shutdown_grace_period_critical_pods_seconds is the maximum allowed grace period (in seconds) used to terminate critical pods during a node shutdown. This value should be <= shutdown_grace_period_seconds, and is only valid if shutdown_grace_period_seconds is set. https://kubernetes.io/docs/concepts/cluster-administration/node-shutdown/ Range: [0, 120]. */
-  shutdownGracePeriodCriticalPodsSeconds?: number | undefined;
-  /** Optional. Defines the percent of disk usage after which image garbage collection is always run. The percent is calculated as this field value out of 100. The value must be between 10 and 85, inclusive and greater than image_gc_low_threshold_percent. The default value is 85 if unspecified. */
-  imageGcHighThresholdPercent?: number | undefined;
-  /** Optional. Defines a comma-separated allowlist of unsafe sysctls or sysctl patterns (ending in `*`). The unsafe namespaced sysctl groups are `kernel.shm*`, `kernel.msg*`, `kernel.sem`, `fs.mqueue.*`, and `net.*`. Leaving this allowlist empty means they cannot be set on Pods. To allow certain sysctls or sysctl patterns to be set on Pods, list them separated by commas. For example: `kernel.msg*,net.ipv4.route.min_pmtu`. See https://kubernetes.io/docs/tasks/administer-cluster/sysctl-cluster/ for more details. */
-  allowedUnsafeSysctls?: StringList | undefined;
-  /** Optional. Specifies the interval at which the container logs are monitored for performing the log rotate operation. The value must be a positive interval between 3s and 300s, inclusive. The default value is "10s" if unspecified. */
-  containerLogMonitorInterval?: string | undefined;
-  /** Optional. eviction_max_pod_grace_period_seconds is the maximum allowed grace period (in seconds) to use when terminating pods in response to a soft eviction threshold being met. This value effectively caps the Pod's terminationGracePeriodSeconds value during soft evictions. Default: 0. Range: [0, 300]. */
-  evictionMaxPodGracePeriodSeconds?: number | undefined;
-  /** Optional. Defines the percent of disk usage before which image garbage collection is never run. Lowest disk usage to garbage collect to. The percent is calculated as this field value out of 100. The value must be between 10 and 85, inclusive and smaller than image_gc_high_threshold_percent. The default value is 80 if unspecified. */
-  imageGcLowThresholdPercent?: number | undefined;
-  /** Optional. Defines the maximum number of concurrent workers to rotate container log files. See https://kubernetes.io/docs/concepts/cluster-administration/logging/#log-rotation The value must be an integer between 1 and 10, inclusive. The default value is 1 if unspecified. */
-  containerLogMaxWorkers?: number | undefined;
-  /** Optional. Defines the maximum number of container log files that can be present for a container. See https://kubernetes.io/docs/concepts/cluster-administration/logging/#log-rotation The value must be an integer between 2 and 10, inclusive. The default value is 5 if unspecified. */
-  containerLogMaxFiles?: number | undefined;
-  /** Control the CPU management policy on the node. See https://kubernetes.io/docs/tasks/administer-cluster/cpu-management-policies/ The following values are allowed. * "none": the default, which represents the existing scheduling behavior. * "static": allows pods with certain resource characteristics to be granted increased CPU affinity and exclusivity on the node. The default value is 'none' if unspecified. */
-  cpuManagerPolicy?: string | undefined;
-  /** Optional. eviction_minimum_reclaim is a map of signal names to quantities that defines minimum reclaims, which describe the minimum amount of a given resource the kubelet will reclaim when performing a pod eviction while that resource is under pressure. */
-  evictionMinimumReclaim?: EvictionMinimumReclaim | undefined;
-  /** Optional. eviction_soft_grace_period is a map of signal names to quantities that defines grace periods for each soft eviction signal. The grace period is the amount of time that a pod must be under pressure before an eviction occurs. */
-  evictionSoftGracePeriod?: EvictionGracePeriod | undefined;
+export type TaintConfigArchitectureTaintBehaviorEnum =
+  | "ARCHITECTURE_TAINT_BEHAVIOR_UNSPECIFIED"
+  | "NONE"
+  | "ARM";
+/** TaintConfig contains the configuration for the taints of the node pool. */
+export interface TaintConfig {
+  /** Optional. Controls architecture tainting behavior. */
+  architectureTaintBehavior?: TaintConfigArchitectureTaintBehaviorEnum | (string & {}) | undefined;
 }
 export type ReservationAffinityConsumeReservationTypeEnum =
   | "UNSPECIFIED"
@@ -1286,36 +1384,26 @@ export type ReservationAffinityConsumeReservationTypeEnum =
 export interface ReservationAffinity {
   /** Corresponds to the label key of a reservation resource. To target a SPECIFIC_RESERVATION by name, specify "compute.googleapis.com/reservation-name" as the key and specify the name of your reservation as its value. */
   key?: string | undefined;
+  /** Corresponds to the label value(s) of reservation resource(s). */
+  values?: StringList | undefined;
   /** Corresponds to the type of reservation consumption. */
   consumeReservationType?:
     | ReservationAffinityConsumeReservationTypeEnum
     | (string & {})
     | undefined;
-  /** Corresponds to the label value(s) of reservation resource(s). */
-  values?: StringList | undefined;
 }
-/** A map of resource manager tag keys and values to be attached to the nodes for managing Compute Engine firewalls using Network Firewall Policies. Tags must be according to specifications in https://cloud.google.com/vpc/docs/tags-firewalls-overview#specifications. A maximum of 5 tag key-value pairs can be specified. Existing tags will be replaced with new values. */
-export interface ResourceManagerTags {
-  /** Tags must be in one of the following formats ([KEY]=[VALUE]) 1. `tagKeys/{tag_key_id}=tagValues/{tag_value_id}` 2. `{org_id}/{tag_key_name}={tag_value_name}` 3. `{project_id}/{tag_key_name}={tag_value_name}` */
-  tags?: StringMap | undefined;
-}
-/** EphemeralStorageLocalSsdConfig contains configuration for the node ephemeral storage using Local SSDs. */
-export interface EphemeralStorageLocalSsdConfig {
-  /** Number of local SSDs to use for GKE Data Cache. */
-  dataCacheCount?: number | undefined;
-  /** Number of local SSDs to use to back ephemeral storage. Uses NVMe interfaces. A zero (or unset) value has different meanings depending on machine type being used: 1. For pre-Gen3 machines, which support flexible numbers of local ssds, zero (or unset) means to disable using local SSDs as ephemeral storage. The limit for this value is dependent upon the maximum number of disk available on a machine per zone. See: https://cloud.google.com/compute/docs/disks/local-ssd for more information. 2. For Gen3 machines which dictate a specific number of local ssds, zero (or unset) means to use the default number of local ssds that goes with that machine type. For example, for a c3-standard-8-lssd machine, 2 local ssds would be provisioned. For c3-standard-8 (which doesn't support local ssds), 0 will be provisioned. See https://cloud.google.com/compute/docs/disks/local-ssd#choose_number_local_ssds for more info. */
-  localSsdCount?: number | undefined;
-  /** Capacity set aside for Ephemeral Storage if using mixed Local SSD modes. The remaining capacity is Raw Block. */
-  ephemeralCapacityGb?: bigint | undefined;
-}
-export type TaintConfigArchitectureTaintBehaviorEnum =
-  | "ARCHITECTURE_TAINT_BEHAVIOR_UNSPECIFIED"
-  | "NONE"
-  | "ARM";
-/** TaintConfig contains the configuration for the taints of the node pool. */
-export interface TaintConfig {
-  /** Optional. Controls architecture tainting behavior. */
-  architectureTaintBehavior?: TaintConfigArchitectureTaintBehaviorEnum | (string & {}) | undefined;
+export type WorkloadMetadataConfigModeEnum = "MODE_UNSPECIFIED" | "GCE_METADATA" | "GKE_METADATA";
+export type WorkloadMetadataConfigNodeMetadataEnum =
+  | "UNSPECIFIED"
+  | "SECURE"
+  | "EXPOSE"
+  | "GKE_METADATA_SERVER";
+/** WorkloadMetadataConfig defines the metadata configuration to expose to workloads on the node pool. */
+export interface WorkloadMetadataConfig {
+  /** Mode is the configuration for how to expose metadata to workloads running on the node pool. */
+  mode?: WorkloadMetadataConfigModeEnum | (string & {}) | undefined;
+  /** NodeMetadata is the configuration for how to expose metadata to the workloads running on the node. */
+  nodeMetadata?: WorkloadMetadataConfigNodeMetadataEnum | (string & {}) | undefined;
 }
 export type ConfidentialNodesConfidentialInstanceTypeEnum =
   | "CONFIDENTIAL_INSTANCE_TYPE_UNSPECIFIED"
@@ -1324,51 +1412,29 @@ export type ConfidentialNodesConfidentialInstanceTypeEnum =
   | "TDX";
 /** ConfidentialNodes is configuration for the confidential nodes feature, which makes nodes run on confidential VMs. */
 export interface ConfidentialNodes {
+  /** Whether Confidential Nodes feature is enabled. */
+  enabled?: boolean | undefined;
   /** Defines the type of technology used by the confidential node. */
   confidentialInstanceType?:
     | ConfidentialNodesConfidentialInstanceTypeEnum
     | (string & {})
     | undefined;
-  /** Whether Confidential Nodes feature is enabled. */
-  enabled?: boolean | undefined;
 }
-export type LoggingVariantConfigVariantEnum = "VARIANT_UNSPECIFIED" | "DEFAULT" | "MAX_THROUGHPUT";
-/** LoggingVariantConfig specifies the behaviour of the logging component. */
-export interface LoggingVariantConfig {
-  /** Logging variant deployed on nodes. */
-  variant?: LoggingVariantConfigVariantEnum | (string & {}) | undefined;
-}
-/** NodePoolLoggingConfig specifies logging configuration for node pools. */
-export interface NodePoolLoggingConfig {
-  /** Logging variant configuration. */
-  variantConfig?: LoggingVariantConfig | undefined;
-}
-export type LinuxNodeConfigTransparentHugepageEnabledEnum =
-  | "TRANSPARENT_HUGEPAGE_ENABLED_UNSPECIFIED"
-  | "TRANSPARENT_HUGEPAGE_ENABLED_ALWAYS"
-  | "TRANSPARENT_HUGEPAGE_ENABLED_MADVISE"
-  | "TRANSPARENT_HUGEPAGE_ENABLED_NEVER";
 /** Additional entries to be added to resolved.conf. */
 export interface ResolvedConfEntry {
-  /** Optional. The value of resolved.conf */
-  value?: StringList | undefined;
   /** The key of resolved.conf */
   key?: string | undefined;
+  /** Optional. The value of resolved.conf */
+  value?: StringList | undefined;
 }
 export type ResolvedConfEntryList = Array<ResolvedConfEntry>;
-/** Configuration settings for VFIO (Virtual Function I/O) on a node. VFIO allows safe, unprivileged, userspace drivers to access I/O devices. */
-export interface NodeVfioConfig {
-  /** Optional. Specifies the maximum number of DMA entries (pages) that can be mapped by the VFIO IOMMU type 1 driver for a container. This limit affects the total amount of host memory that can be pinned for direct device access, which is often critical for high-performance devices like TPUs and GPUs. This setting corresponds to the kernel parameter at: `/sys/module/vfio_iommu_type1/parameters/dma_entry_limit`. The default value in the kernel is `65535`. Higher values may be needed for workloads mapping large memory regions. Supported values are integers between `65535` and `4194304`. */
-  dmaEntryLimit?: number | undefined;
+/** DiskIoScheduler contains the configuration for the disk IO scheduler. */
+export interface DiskIoScheduler {
+  /** Optional. Configures the IO scheduler for the boot disk or ephemeral lssd that runs node system workloads. Supported values are `mq-deadline`, `bfq`, `kyber`, `none`. */
+  nodeSystemIoScheduler?: string | undefined;
+  /** Optional. Configures the IO scheduler for the attached disks. Supported values are `mq-deadline`, `bfq`, `kyber`, `none`. */
+  nodeAttachedDiskIoScheduler?: string | undefined;
 }
-/** Additional entries to be added to /etc/hosts. */
-export interface EtcHostsEntry {
-  /** The hostname of the host. */
-  host?: string | undefined;
-  /** The IPv4 or IPv6 address of the host. */
-  ip?: string | undefined;
-}
-export type EtcHostsEntryList = Array<EtcHostsEntry>;
 /** Hugepages amount in both 2m and 1g size */
 export interface HugepagesConfig {
   /** Optional. Amount of 1G hugepages */
@@ -1380,12 +1446,34 @@ export type LinuxNodeConfigCgroupModeEnum =
   | "CGROUP_MODE_UNSPECIFIED"
   | "CGROUP_MODE_V1"
   | "CGROUP_MODE_V2";
+/** AccurateTimeConfig contains configuration for the accurate time synchronization feature. */
+export interface AccurateTimeConfig {
+  /** Enables enhanced time synchronization using PTP-KVM. */
+  enablePtpKvmTimeSync?: boolean | undefined;
+}
+export type NodeKernelModuleLoadingPolicyEnum =
+  | "POLICY_UNSPECIFIED"
+  | "ENFORCE_SIGNED_MODULES"
+  | "DO_NOT_ENFORCE_SIGNED_MODULES";
+/** Configuration for kernel module loading on nodes. */
+export interface NodeKernelModuleLoading {
+  /** Set the node module loading policy for nodes in the node pool. */
+  policy?: NodeKernelModuleLoadingPolicyEnum | (string & {}) | undefined;
+}
+/** Additional entries to be added to /etc/hosts. */
+export interface EtcHostsEntry {
+  /** The hostname of the host. */
+  host?: string | undefined;
+  /** The IPv4 or IPv6 address of the host. */
+  ip?: string | undefined;
+}
+export type EtcHostsEntryList = Array<EtcHostsEntry>;
 /** lrugen (Multi-Gen LRU) options See https://docs.kernel.org/admin-guide/mm/multigen_lru.html */
 export interface LRUGen {
-  /** Optional. Enable lrugen. */
-  enabled?: boolean | undefined;
   /** Optional. Users can write N to min_ttl_ms to prevent the working set of N milliseconds from getting evicted. */
   minTtlMs?: number | undefined;
+  /** Optional. Enable lrugen. */
+  enabled?: boolean | undefined;
 }
 export type KernelCommandlineOverridesInitOnAllocEnum =
   | "INIT_ON_ALLOC_UNSPECIFIED"
@@ -1407,47 +1495,45 @@ export interface KernelOverrides {
   /** Optional. Allow setting for optional kernel command line arguments overrides. */
   kernelCommandlineOverrides?: KernelCommandlineOverrides | undefined;
 }
-/** AccurateTimeConfig contains configuration for the accurate time synchronization feature. */
-export interface AccurateTimeConfig {
-  /** Enables enhanced time synchronization using PTP-KVM. */
-  enablePtpKvmTimeSync?: boolean | undefined;
-}
+export type LinuxNodeConfigTransparentHugepageDefragEnum =
+  | "TRANSPARENT_HUGEPAGE_DEFRAG_UNSPECIFIED"
+  | "TRANSPARENT_HUGEPAGE_DEFRAG_ALWAYS"
+  | "TRANSPARENT_HUGEPAGE_DEFRAG_DEFER"
+  | "TRANSPARENT_HUGEPAGE_DEFRAG_DEFER_WITH_MADVISE"
+  | "TRANSPARENT_HUGEPAGE_DEFRAG_MADVISE"
+  | "TRANSPARENT_HUGEPAGE_DEFRAG_NEVER";
+export type LinuxNodeConfigTransparentHugepageEnabledEnum =
+  | "TRANSPARENT_HUGEPAGE_ENABLED_UNSPECIFIED"
+  | "TRANSPARENT_HUGEPAGE_ENABLED_ALWAYS"
+  | "TRANSPARENT_HUGEPAGE_ENABLED_MADVISE"
+  | "TRANSPARENT_HUGEPAGE_ENABLED_NEVER";
 /** InitScript provide a simply bash script to be executed on the node. */
 export interface InitScript {
-  /** The Cloud Storage URI for storing the init script. Format: gs://BUCKET_NAME/OBJECT_NAME The service account on the node pool must have read access to the object. User can't configure both gcs_uri and gcp_secret_manager_secret_uri. */
-  gcsUri?: string | undefined;
-  /** Optional. The optional arguments line to be passed to the init script. */
-  args?: StringList | undefined;
-  /** The generation of the init script stored in Gloud Storage. This is the required field to identify the version of the init script. User can get the genetaion from `gcloud storage objects describe gs://BUCKET_NAME/OBJECT_NAME --format="value(generation)"` or from the "Version history" tab of the object in the Cloud Console UI. */
-  gcsGeneration?: bigint | undefined;
   /** The resource name of the secret manager secret hosting the init script. Both global and regional secrets are supported with format below: Global secret: projects/{project}/secrets/{secret}/versions/{version} Regional secret: projects/{project}/locations/{location}/secrets/{secret}/versions/{version} Example: projects/1234567890/secrets/script_1/versions/1. Accept version number only, not support version alias. User can't configure both gcp_secret_manager_secret_uri and gcs_uri. */
   gcpSecretManagerSecretUri?: string | undefined;
+  /** The Cloud Storage URI for storing the init script. Format: gs://BUCKET_NAME/OBJECT_NAME The service account on the node pool must have read access to the object. User can't configure both gcs_uri and gcp_secret_manager_secret_uri. */
+  gcsUri?: string | undefined;
+  /** The generation of the init script stored in Gloud Storage. This is the required field to identify the version of the init script. User can get the genetaion from `gcloud storage objects describe gs://BUCKET_NAME/OBJECT_NAME --format="value(generation)"` or from the "Version history" tab of the object in the Cloud Console UI. */
+  gcsGeneration?: bigint | undefined;
+  /** Optional. The optional arguments line to be passed to the init script. */
+  args?: StringList | undefined;
 }
 /** Support for running custom init code while bootstrapping nodes. */
 export interface CustomNodeInit {
   /** Optional. The init script to be executed on the node. */
   initScript?: InitScript | undefined;
 }
-/** DiskIoScheduler contains the configuration for the disk IO scheduler. */
-export interface DiskIoScheduler {
-  /** Optional. Configures the IO scheduler for the boot disk or ephemeral lssd that runs node system workloads. Supported values are `mq-deadline`, `bfq`, `kyber`, `none`. */
-  nodeSystemIoScheduler?: string | undefined;
-  /** Optional. Configures the IO scheduler for the attached disks. Supported values are `mq-deadline`, `bfq`, `kyber`, `none`. */
-  nodeAttachedDiskIoScheduler?: string | undefined;
-}
-/** Swap on the local SSD shared with pod ephemeral storage. */
-export interface EphemeralLocalSsdProfile {
-  /** Specifies the size of the swap space as a percentage of the ephemeral local SSD capacity. */
-  swapSizePercent?: number | undefined;
-  /** Specifies the size of the swap space in gibibytes (GiB). */
-  swapSizeGib?: bigint | undefined;
+/** Configuration settings for VFIO (Virtual Function I/O) on a node. VFIO allows safe, unprivileged, userspace drivers to access I/O devices. */
+export interface NodeVfioConfig {
+  /** Optional. Specifies the maximum number of DMA entries (pages) that can be mapped by the VFIO IOMMU type 1 driver for a container. This limit affects the total amount of host memory that can be pinned for direct device access, which is often critical for high-performance devices like TPUs and GPUs. This setting corresponds to the kernel parameter at: `/sys/module/vfio_iommu_type1/parameters/dma_entry_limit`. The default value in the kernel is `65535`. Higher values may be needed for workloads mapping large memory regions. Supported values are integers between `65535` and `4194304`. */
+  dmaEntryLimit?: number | undefined;
 }
 /** Swap on the node's boot disk. */
 export interface BootDiskProfile {
-  /** Specifies the size of the swap space as a percentage of the boot disk size. */
-  swapSizePercent?: number | undefined;
   /** Specifies the size of the swap space in gibibytes (GiB). */
   swapSizeGib?: bigint | undefined;
+  /** Specifies the size of the swap space as a percentage of the boot disk size. */
+  swapSizePercent?: number | undefined;
 }
 /** Defines encryption settings for the swap space. */
 export interface EncryptionConfig {
@@ -1459,473 +1545,386 @@ export interface DedicatedLocalSsdProfile {
   /** The number of physical local NVMe SSD disks to attach. */
   diskCount?: bigint | undefined;
 }
+/** Swap on the local SSD shared with pod ephemeral storage. */
+export interface EphemeralLocalSsdProfile {
+  /** Specifies the size of the swap space as a percentage of the ephemeral local SSD capacity. */
+  swapSizePercent?: number | undefined;
+  /** Specifies the size of the swap space in gibibytes (GiB). */
+  swapSizeGib?: bigint | undefined;
+}
 /** Configuration for swap memory on a node pool. */
 export interface SwapConfig {
-  /** Swap on the local SSD shared with pod ephemeral storage. */
-  ephemeralLocalSsdProfile?: EphemeralLocalSsdProfile | undefined;
   /** Swap on the node's boot disk. */
   bootDiskProfile?: BootDiskProfile | undefined;
-  /** Optional. Enables or disables swap for the node pool. */
-  enabled?: boolean | undefined;
   /** Optional. If omitted, swap space is encrypted by default. */
   encryptionConfig?: EncryptionConfig | undefined;
+  /** Optional. Enables or disables swap for the node pool. */
+  enabled?: boolean | undefined;
   /** Provisions a new, separate local NVMe SSD exclusively for swap. */
   dedicatedLocalSsdProfile?: DedicatedLocalSsdProfile | undefined;
-}
-export type LinuxNodeConfigTransparentHugepageDefragEnum =
-  | "TRANSPARENT_HUGEPAGE_DEFRAG_UNSPECIFIED"
-  | "TRANSPARENT_HUGEPAGE_DEFRAG_ALWAYS"
-  | "TRANSPARENT_HUGEPAGE_DEFRAG_DEFER"
-  | "TRANSPARENT_HUGEPAGE_DEFRAG_DEFER_WITH_MADVISE"
-  | "TRANSPARENT_HUGEPAGE_DEFRAG_MADVISE"
-  | "TRANSPARENT_HUGEPAGE_DEFRAG_NEVER";
-export type NodeKernelModuleLoadingPolicyEnum =
-  | "POLICY_UNSPECIFIED"
-  | "ENFORCE_SIGNED_MODULES"
-  | "DO_NOT_ENFORCE_SIGNED_MODULES";
-/** Configuration for kernel module loading on nodes. */
-export interface NodeKernelModuleLoading {
-  /** Set the node module loading policy for nodes in the node pool. */
-  policy?: NodeKernelModuleLoadingPolicyEnum | (string & {}) | undefined;
+  /** Swap on the local SSD shared with pod ephemeral storage. */
+  ephemeralLocalSsdProfile?: EphemeralLocalSsdProfile | undefined;
 }
 /** Parameters that can be configured on Linux nodes. */
 export interface LinuxNodeConfig {
-  /** Optional. Transparent hugepage support for anonymous memory can be entirely disabled (mostly for debugging purposes) or only enabled inside MADV_HUGEPAGE regions (to avoid the risk of consuming more memory resources) or enabled system wide. See https://docs.kernel.org/admin-guide/mm/transhuge.html for more details. */
-  transparentHugepageEnabled?:
-    | LinuxNodeConfigTransparentHugepageEnabledEnum
-    | (string & {})
-    | undefined;
   /** Optional. Additional entries to be added to /etc/resolv.conf. */
   additionalEtcResolvConf?: ResolvedConfEntryList | undefined;
-  /** Optional. Contains VFIO-related configurations for this node. */
-  nodeVfioConfig?: NodeVfioConfig | undefined;
-  /** Optional. Additional entries to be added to /etc/hosts. */
-  additionalEtcHosts?: EtcHostsEntryList | undefined;
+  /** Optional. Controls the configuration for the disk IO scheduler. */
+  diskIoScheduler?: DiskIoScheduler | undefined;
   /** Optional. Amounts for 2M and 1G hugepages */
   hugepages?: HugepagesConfig | undefined;
   /** cgroup_mode specifies the cgroup mode to be used on the node. */
   cgroupMode?: LinuxNodeConfigCgroupModeEnum | (string & {}) | undefined;
-  /** Optional. Additional entries to be added to /etc/systemd/resolved.conf. */
-  additionalEtcSystemdResolvedConf?: ResolvedConfEntryList | undefined;
   /** The Linux kernel parameters to be applied to the nodes and all pods running on the nodes. The following parameters are supported. net.core.busy_poll net.core.busy_read net.core.netdev_max_backlog net.core.rmem_max net.core.rmem_default net.core.wmem_default net.core.wmem_max net.core.optmem_max net.core.somaxconn net.ipv4.neigh.default.gc_thresh1 net.ipv4.neigh.default.gc_thresh2 net.ipv4.neigh.default.gc_thresh3 net.ipv4.tcp_rmem net.ipv4.tcp_wmem net.ipv4.tcp_tw_reuse net.ipv4.tcp_mtu_probing net.ipv4.tcp_max_orphans net.ipv4.tcp_max_tw_buckets net.ipv4.tcp_syn_retries net.ipv4.tcp_ecn net.ipv4.tcp_congestion_control net.netfilter.nf_conntrack_max net.netfilter.nf_conntrack_buckets net.netfilter.nf_conntrack_tcp_timeout_close_wait net.netfilter.nf_conntrack_tcp_timeout_time_wait net.netfilter.nf_conntrack_tcp_timeout_established net.netfilter.nf_conntrack_acct kernel.keys.maxkeys kernel.keys.maxbytes kernel.shmmni kernel.shmmax kernel.shmall kernel.core_pattern kernel.perf_event_paranoid kernel.sched_rt_runtime_us kernel.softlockup_panic kernel.yama.ptrace_scope kernel.kptr_restrict kernel.dmesg_restrict kernel.sysrq fs.aio-max-nr fs.file-max fs.inotify.max_user_instances fs.inotify.max_user_watches fs.nr_open vm.dirty_background_ratio vm.dirty_background_bytes vm.dirty_expire_centisecs vm.dirty_ratio vm.dirty_bytes vm.dirty_writeback_centisecs vm.max_map_count vm.overcommit_memory vm.overcommit_ratio vm.vfs_cache_pressure vm.swappiness vm.watermark_scale_factor vm.min_free_kbytes */
   sysctls?: StringMap | undefined;
-  /** Optional. Configures the timezone of the node. */
-  timeZone?: string | undefined;
-  /** Optional. Defines the kernel overrides to be applied to the nodes. Note: sysctl changes are defined separately in the sysctls fields. */
-  kernelOverrides?: KernelOverrides | undefined;
   /** Optional. The accurate time configuration for the node pool. */
   accurateTimeConfig?: AccurateTimeConfig | undefined;
-  /** Optional. Allow users to run arbitrary bash script or container on the node. */
-  customNodeInit?: CustomNodeInit | undefined;
-  /** Optional. Controls the configuration for the disk IO scheduler. */
-  diskIoScheduler?: DiskIoScheduler | undefined;
-  /** Optional. Enables and configures swap space on nodes. If omitted, swap is disabled. */
-  swapConfig?: SwapConfig | undefined;
+  /** Optional. Configures the timezone of the node. */
+  timeZone?: string | undefined;
+  /** Optional. Configuration for kernel module loading on nodes. When enabled, the node pool will be provisioned with a Container-Optimized OS image that enforces kernel module signature verification. */
+  nodeKernelModuleLoading?: NodeKernelModuleLoading | undefined;
+  /** Optional. Additional entries to be added to /etc/hosts. */
+  additionalEtcHosts?: EtcHostsEntryList | undefined;
+  /** Optional. Defines the kernel overrides to be applied to the nodes. Note: sysctl changes are defined separately in the sysctls fields. */
+  kernelOverrides?: KernelOverrides | undefined;
   /** Optional. Defines the transparent hugepage defrag configuration on the node. VM hugepage allocation can be managed by either limiting defragmentation for delayed allocation or skipping it entirely for immediate allocation only. See https://docs.kernel.org/admin-guide/mm/transhuge.html for more details. */
   transparentHugepageDefrag?:
     | LinuxNodeConfigTransparentHugepageDefragEnum
     | (string & {})
     | undefined;
-  /** Optional. Configuration for kernel module loading on nodes. When enabled, the node pool will be provisioned with a Container-Optimized OS image that enforces kernel module signature verification. */
-  nodeKernelModuleLoading?: NodeKernelModuleLoading | undefined;
+  /** Optional. Transparent hugepage support for anonymous memory can be entirely disabled (mostly for debugging purposes) or only enabled inside MADV_HUGEPAGE regions (to avoid the risk of consuming more memory resources) or enabled system wide. See https://docs.kernel.org/admin-guide/mm/transhuge.html for more details. */
+  transparentHugepageEnabled?:
+    | LinuxNodeConfigTransparentHugepageEnabledEnum
+    | (string & {})
+    | undefined;
+  /** Optional. Allow users to run arbitrary bash script or container on the node. */
+  customNodeInit?: CustomNodeInit | undefined;
+  /** Optional. Additional entries to be added to /etc/systemd/resolved.conf. */
+  additionalEtcSystemdResolvedConf?: ResolvedConfEntryList | undefined;
+  /** Optional. Contains VFIO-related configurations for this node. */
+  nodeVfioConfig?: NodeVfioConfig | undefined;
+  /** Optional. Enables and configures swap space on nodes. If omitted, swap is disabled. */
+  swapConfig?: SwapConfig | undefined;
 }
-export type NodeAffinityOperatorEnum = "OPERATOR_UNSPECIFIED" | "IN" | "NOT_IN";
-/** Specifies the NodeAffinity key, values, and affinity operator according to [shared sole tenant node group affinities](https://cloud.google.com/compute/docs/nodes/sole-tenant-nodes#node_affinity_and_anti-affinity). */
-export interface NodeAffinity {
-  /** Operator for NodeAffinity. */
-  operator?: NodeAffinityOperatorEnum | (string & {}) | undefined;
-  /** Values for NodeAffinity. */
-  values?: StringList | undefined;
-  /** Key for NodeAffinity. */
-  key?: string | undefined;
+export type SandboxConfigTypeEnum = "UNSPECIFIED" | "GVISOR" | "MICROVM";
+/** SandboxConfig contains configurations of the sandbox to use for the node. */
+export interface SandboxConfig {
+  /** Type of the sandbox to use for the node (e.g. 'gvisor') */
+  sandboxType?: string | undefined;
+  /** Type of the sandbox to use for the node. */
+  type?: SandboxConfigTypeEnum | (string & {}) | undefined;
 }
-export type NodeAffinityList = Array<NodeAffinity>;
-/** SoleTenantConfig contains the NodeAffinities to specify what shared sole tenant node groups should back the node pool. */
-export interface SoleTenantConfig {
-  /** Optional. The minimum number of virtual CPUs this instance will consume when running on a sole-tenant node. This field can only be set if the node pool is created in a shared sole-tenant node group. */
-  minNodeCpus?: number | undefined;
-  /** NodeAffinities used to match to a shared sole tenant node group. */
-  nodeAffinities?: NodeAffinityList | undefined;
+export type SecondaryBootDiskModeEnum = "MODE_UNSPECIFIED" | "CONTAINER_IMAGE_CACHE";
+/** SecondaryBootDisk represents a persistent disk attached to a node with special configurations based on its mode. */
+export interface SecondaryBootDisk {
+  /** Fully-qualified resource ID for an existing disk image. */
+  diskImage?: string | undefined;
+  /** Disk mode (container image cache, etc.) */
+  mode?: SecondaryBootDiskModeEnum | (string & {}) | undefined;
 }
-/** GcfsConfig contains configurations of Google Container File System. */
-export interface GcfsConfig {
-  /** Whether to use GCFS. */
-  enabled?: boolean | undefined;
+export type SecondaryBootDiskList = Array<SecondaryBootDisk>;
+/** A map of resource manager tag keys and values to be attached to the nodes for managing Compute Engine firewalls using Network Firewall Policies. Tags must be according to specifications in https://cloud.google.com/vpc/docs/tags-firewalls-overview#specifications. A maximum of 5 tag key-value pairs can be specified. Existing tags will be replaced with new values. */
+export interface ResourceManagerTags {
+  /** Tags must be in one of the following formats ([KEY]=[VALUE]) 1. `tagKeys/{tag_key_id}=tagValues/{tag_value_id}` 2. `{org_id}/{tag_key_name}={tag_value_name}` 3. `{project_id}/{tag_key_name}={tag_value_name}` */
+  tags?: StringMap | undefined;
 }
-/** Configuration of Fast Socket feature. */
-export interface FastSocket {
-  /** Whether Fast Socket features are enabled in the node pool. */
-  enabled?: boolean | undefined;
-}
-/** BootDisk specifies the boot disk configuration for node pools. */
-export interface BootDisk {
-  /** Disk type of the boot disk. (i.e. Hyperdisk-Balanced, PD-Balanced, etc.) */
-  diskType?: string | undefined;
-  /** For Hyperdisk-Balanced only, the provisioned IOPS config value. */
-  provisionedIops?: bigint | undefined;
-  /** For Hyperdisk-Balanced only, the provisioned throughput config value. */
-  provisionedThroughput?: bigint | undefined;
-  /** Disk size in GB. Replaces NodeConfig.disk_size_gb */
-  sizeGb?: bigint | undefined;
-}
-export type NodeConfigLocalSsdEncryptionModeEnum =
-  | "LOCAL_SSD_ENCRYPTION_MODE_UNSPECIFIED"
-  | "STANDARD_ENCRYPTION"
-  | "EPHEMERAL_KEY_ENCRYPTION";
-/** A set of Shielded Instance options. */
-export interface ShieldedInstanceConfig {
-  /** Defines whether the instance has integrity monitoring enabled. Enables monitoring and attestation of the boot integrity of the instance. The attestation is performed against the integrity policy baseline. This baseline is initially derived from the implicitly trusted boot image when the instance is created. */
-  enableIntegrityMonitoring?: boolean | undefined;
-  /** Defines whether the instance has Secure Boot enabled. Secure Boot helps ensure that the system only runs authentic software by verifying the digital signature of all boot components, and halting the boot process if signature verification fails. */
-  enableSecureBoot?: boolean | undefined;
-}
-/** Configuration of gVNIC feature. */
-export interface VirtualNIC {
-  /** Whether gVNIC features are enabled in the node pool. */
-  enabled?: boolean | undefined;
-}
+export type NodeConfigEffectiveCgroupModeEnum =
+  | "EFFECTIVE_CGROUP_MODE_UNSPECIFIED"
+  | "EFFECTIVE_CGROUP_MODE_V1"
+  | "EFFECTIVE_CGROUP_MODE_V2";
 export type GPUDirectConfigGpuDirectStrategyEnum = "GPU_DIRECT_STRATEGY_UNSPECIFIED" | "RDMA";
 /** GPUDirectConfig specifies the GPU direct strategy on the node pool. */
 export interface GPUDirectConfig {
   /** The type of GPU direct strategy to enable on the node pool. */
   gpuDirectStrategy?: GPUDirectConfigGpuDirectStrategyEnum | (string & {}) | undefined;
 }
-export type NodeConfigEffectiveCgroupModeEnum =
-  | "EFFECTIVE_CGROUP_MODE_UNSPECIFIED"
-  | "EFFECTIVE_CGROUP_MODE_V1"
-  | "EFFECTIVE_CGROUP_MODE_V2";
-/** CustomImageConfig contains the information r */
-export interface CustomImageConfig {
-  /** The name of the image to use for this node. */
-  image?: string | undefined;
-  /** The project containing the image to use for this node. */
-  imageProject?: string | undefined;
+/** Eviction grace periods are grace periods for each eviction signal. */
+export interface EvictionGracePeriod {
+  /** Optional. Grace period for eviction due to nodefs available signal. Sample format: "10s". Must be >= 0. See https://kubernetes.io/docs/concepts/scheduling-eviction/node-pressure-eviction/#eviction-signals */
+  nodefsAvailable?: string | undefined;
+  /** Optional. Grace period for eviction due to imagefs available signal. Sample format: "10s". Must be >= 0. See https://kubernetes.io/docs/concepts/scheduling-eviction/node-pressure-eviction/#eviction-signals */
+  imagefsAvailable?: string | undefined;
+  /** Optional. Grace period for eviction due to imagefs inodes free signal. Sample format: "10s". Must be >= 0. See https://kubernetes.io/docs/concepts/scheduling-eviction/node-pressure-eviction/#eviction-signals */
+  imagefsInodesFree?: string | undefined;
+  /** Optional. Grace period for eviction due to nodefs inodes free signal. Sample format: "10s". Must be >= 0. See https://kubernetes.io/docs/concepts/scheduling-eviction/node-pressure-eviction/#eviction-signals */
+  nodefsInodesFree?: string | undefined;
+  /** Optional. Grace period for eviction due to pid available signal. Sample format: "10s". Must be >= 0. See https://kubernetes.io/docs/concepts/scheduling-eviction/node-pressure-eviction/#eviction-signals */
+  pidAvailable?: string | undefined;
+  /** Optional. Grace period for eviction due to memory available signal. Sample format: "10s". Must be >= 0. See https://kubernetes.io/docs/concepts/scheduling-eviction/node-pressure-eviction/#eviction-signals */
+  memoryAvailable?: string | undefined;
 }
-/** LocalNvmeSsdBlockConfig contains configuration for using raw-block local NVMe SSDs */
-export interface LocalNvmeSsdBlockConfig {
-  /** Number of local NVMe SSDs to use. The limit for this value is dependent upon the maximum number of disk available on a machine per zone. See: https://cloud.google.com/compute/docs/disks/local-ssd for more information. A zero (or unset) value has different meanings depending on machine type being used: 1. For pre-Gen3 machines, which support flexible numbers of local ssds, zero (or unset) means to disable using local SSDs as ephemeral storage. 2. For Gen3 machines which dictate a specific number of local ssds, zero (or unset) means to use the default number of local ssds that goes with that machine type. For example, for a c3-standard-8-lssd machine, 2 local ssds would be provisioned. For c3-standard-8 (which doesn't support local ssds), 0 will be provisioned. See https://cloud.google.com/compute/docs/disks/local-ssd#choose_number_local_ssds for more info. */
-  localSsdCount?: number | undefined;
+/** Eviction minimum reclaims are the resource amounts of minimum reclaims for each eviction signal. */
+export interface EvictionMinimumReclaim {
+  /** Optional. Minimum reclaim for eviction due to imagefs inodes free signal. Only take percentage value for now. Sample format: "10%". Must be <=10%. See https://kubernetes.io/docs/concepts/scheduling-eviction/node-pressure-eviction/#eviction-signals */
+  imagefsInodesFree?: string | undefined;
+  /** Optional. Minimum reclaim for eviction due to memory available signal. Only take percentage value for now. Sample format: "10%". Must be <=10%. See https://kubernetes.io/docs/concepts/scheduling-eviction/node-pressure-eviction/#eviction-signals */
+  memoryAvailable?: string | undefined;
+  /** Optional. Minimum reclaim for eviction due to imagefs available signal. Only take percentage value for now. Sample format: "10%". Must be <=10%. See https://kubernetes.io/docs/concepts/scheduling-eviction/node-pressure-eviction/#eviction-signals */
+  imagefsAvailable?: string | undefined;
+  /** Optional. Minimum reclaim for eviction due to pid available signal. Only take percentage value for now. Sample format: "10%". Must be <=10%. See https://kubernetes.io/docs/concepts/scheduling-eviction/node-pressure-eviction/#eviction-signals */
+  pidAvailable?: string | undefined;
+  /** Optional. Minimum reclaim for eviction due to nodefs available signal. Only take percentage value for now. Sample format: "10%". Must be <=10%. See https://kubernetes.io/docs/concepts/scheduling-eviction/node-pressure-eviction/#eviction-signals */
+  nodefsAvailable?: string | undefined;
+  /** Optional. Minimum reclaim for eviction due to nodefs inodes free signal. Only take percentage value for now. Sample format: "10%". Must be <=10%. See https://kubernetes.io/docs/concepts/scheduling-eviction/node-pressure-eviction/#eviction-signals */
+  nodefsInodesFree?: string | undefined;
 }
-export type SandboxConfigTypeEnum = "UNSPECIFIED" | "GVISOR" | "MICROVM";
-/** SandboxConfig contains configurations of the sandbox to use for the node. */
-export interface SandboxConfig {
-  /** Type of the sandbox to use for the node. */
-  type?: SandboxConfigTypeEnum | (string & {}) | undefined;
-  /** Type of the sandbox to use for the node (e.g. 'gvisor') */
-  sandboxType?: string | undefined;
+/** Contains config to modify node-level parameters for container restart behavior. */
+export interface CrashLoopBackOffConfig {
+  /** Optional. The maximum duration the backoff delay can accrue to for container restarts, minimum 1 second, maximum 300 seconds. If not set, defaults to the internal crashloopbackoff maximum. The string must be a sequence of decimal numbers, each with optional fraction and a unit suffix, such as "300ms". Valid time units are "ns", "us" (or "µs"), "ms", "s", "m", "h". See https://kubernetes.io/docs/concepts/workloads/pods/pod-lifecycle/#configurable-container-restart-delay for more details. */
+  maxContainerRestartPeriod?: string | undefined;
 }
-/** SecondaryBootDiskUpdateStrategy is a placeholder which will be extended in the future to define different options for updating secondary boot disks. */
-export type SecondaryBootDiskUpdateStrategy = CompleteNodePoolUpgradeRequest;
-/** GCPSecretManagerCertificateConfig configures a secret from [Secret Manager](https://cloud.google.com/secret-manager). */
-export interface GCPSecretManagerCertificateConfig {
-  /** Secret URI, in the form "projects/$PROJECT_ID/secrets/$SECRET_NAME/versions/$VERSION". Version can be fixed (e.g. "2") or "latest" */
-  secretUri?: string | undefined;
+/** Eviction signals are the current state of a particular resource at a specific point in time. The kubelet uses eviction signals to make eviction decisions by comparing the signals to eviction thresholds, which are the minimum amount of the resource that should be available on the node. */
+export interface EvictionSignals {
+  /** Optional. Amount of storage available on filesystem that kubelet uses for volumes, daemon logs, etc. Defines the amount of "nodefs.available" signal in kubelet. Default is unset, if not specified in the kubelet config. Sample format: "30%". Must be >= 10%. See https://kubernetes.io/docs/concepts/scheduling-eviction/node-pressure-eviction/#eviction-signals */
+  nodefsAvailable?: string | undefined;
+  /** Optional. Amount of inodes available on filesystem that container runtime uses for storing images layers. Defines the amount of "imagefs.inodesFree" signal in kubelet. Default is unset, if not specified in the kubelet config. Linux only. Sample format: "30%". Must be >= 5%. See https://kubernetes.io/docs/concepts/scheduling-eviction/node-pressure-eviction/#eviction-signals */
+  imagefsInodesFree?: string | undefined;
+  /** Optional. Amount of inodes available on filesystem that kubelet uses for volumes, daemon logs, etc. Defines the amount of "nodefs.inodesFree" signal in kubelet. Default is unset, if not specified in the kubelet config. Linux only. It takses percentage value for now. Sample format: "30%". Must be >= 5% and <= 50%. See https://kubernetes.io/docs/concepts/scheduling-eviction/node-pressure-eviction/#eviction-signals */
+  nodefsInodesFree?: string | undefined;
+  /** Optional. Amount of PID available for pod allocation. Defines the amount of "pid.available" signal in kubelet. Default is unset, if not specified in the kubelet config. Sample format: "30%". Must be >= 10%. See https://kubernetes.io/docs/concepts/scheduling-eviction/node-pressure-eviction/#eviction-signals */
+  pidAvailable?: string | undefined;
+  /** Optional. Amount of storage available on filesystem that container runtime uses for storing images layers. If the container filesystem and image filesystem are not separate, then imagefs can store both image layers and writeable layers. Defines the amount of "imagefs.available" signal in kubelet. Default is unset, if not specified in the kubelet config. Sample format: "30%". Must be >= 15%. See https://kubernetes.io/docs/concepts/scheduling-eviction/node-pressure-eviction/#eviction-signals */
+  imagefsAvailable?: string | undefined;
+  /** Optional. Memory available (i.e. capacity - workingSet), in bytes. Defines the amount of "memory.available" signal in kubelet. Default is unset, if not specified in the kubelet config. Format: positive number + unit, e.g. 100Ki, 10Mi, 5Gi. Valid units are Ki, Mi, Gi. Must be >= 100Mi and <= 50% of the node's memory. See https://kubernetes.io/docs/concepts/scheduling-eviction/node-pressure-eviction/#eviction-signals */
+  memoryAvailable?: string | undefined;
 }
-/** CertificateAuthorityDomainConfig configures one or more fully qualified domain names (FQDN) to a specific certificate. */
-export interface CertificateAuthorityDomainConfig {
-  /** Secret Manager certificate configuration. */
-  gcpSecretManagerCertificateConfig?: GCPSecretManagerCertificateConfig | undefined;
-  /** List of fully qualified domain names (FQDN). Specifying port is supported. Wildcards are NOT supported. Examples: - `my.customdomain.com` - `10.0.1.2:5000` */
-  fqdns?: StringList | undefined;
+/** The option enables the Kubernetes NUMA-aware Memory Manager feature. Detailed description about the feature can be found [here](https://kubernetes.io/docs/tasks/administer-cluster/memory-manager/). */
+export interface MemoryManager {
+  /** Controls the memory management policy on the Node. See https://kubernetes.io/docs/tasks/administer-cluster/memory-manager/#policies The following values are allowed. * "none" * "static" The default value is 'none' if unspecified. */
+  policy?: string | undefined;
 }
-export type CertificateAuthorityDomainConfigList = Array<CertificateAuthorityDomainConfig>;
-/** PrivateRegistryAccessConfig contains access configuration for private container registries. */
-export interface PrivateRegistryAccessConfig {
-  /** Private registry access configuration. */
-  certificateAuthorityDomainConfig?: CertificateAuthorityDomainConfigList | undefined;
-  /** Private registry access is enabled. */
-  enabled?: boolean | undefined;
+/** ReservedResourcesConfig contains the configuration for the reserved resources on the node. */
+export interface ReservedResourcesConfig {
+  /** Output only. The effective amount of CPU reserved for system daemons. If `cpu_reserved_millicore` is specified, user-specified value is used. Otherwise the GKE default is applied. */
+  effectiveCpuReservedMillicore?: bigint | undefined;
+  /** Optional. The amount of memory to reserve for system daemons (in MiB). This is a user-specified value. If unspecified, GKE decides the default based on node version using different formula. */
+  memoryReservedMib?: bigint | undefined;
+  /** Output only. The effective amount of memory reserved for system daemons. If `memory_reserved_mib` is specified, the user-specified value is used. Otherwise the GKE default is applied. */
+  effectiveMemoryReservedMib?: bigint | undefined;
+  /** Optional. The amount of CPU to reserve for system daemons. This is a user-specified value. If unspecified, GKE decides the default based on node version using different formula. */
+  cpuReservedMillicore?: bigint | undefined;
 }
-/** RegistryHeader configures headers for the registry. */
-export interface RegistryHeader {
-  /** Value configures the header value. */
-  value?: StringList | undefined;
-  /** Key configures the header key. */
-  key?: string | undefined;
+/** TopologyManager defines the configuration options for the [`kubelet` Topology Manager component](https://kubernetes.io/docs/tasks/administer-cluster/topology-manager/). For more information about the supported machine types and versions for the Topology Manager in GKE, see [Customizing node system configuration](https://docs.cloud.google.com/kubernetes-engine/docs/how-to/node-system-config#kubelet-resource-managers). */
+export interface TopologyManager {
+  /** Configures the strategy for resource alignment. Allowed values are: * none: the default policy, and does not perform any topology alignment. * restricted: the topology manager stores the preferred NUMA node affinity for the container, and will reject the pod if the affinity if not preferred. * best-effort: the topology manager stores the preferred NUMA node affinity for the container. If the affinity is not preferred, the topology manager will admit the pod to the node anyway. * single-numa-node: the topology manager determines if the single NUMA node affinity is possible. If it is, Topology Manager will store this and the Hint Providers can then use this information when making the resource allocation decision. If, however, this is not possible then the Topology Manager will reject the pod from the node. This will result in a pod in a Terminated state with a pod admission failure. The default policy value is 'none' if unspecified. Details about each strategy can be found [here](https://kubernetes.io/docs/tasks/administer-cluster/topology-manager/#topology-manager-policies). */
+  policy?: string | undefined;
+  /** The Topology Manager aligns resources in following scopes: * container * pod The default scope is 'container' if unspecified. See https://kubernetes.io/docs/tasks/administer-cluster/topology-manager/#topology-manager-scopes */
+  scope?: string | undefined;
 }
-export type RegistryHeaderList = Array<RegistryHeader>;
-/** CertificateConfig configures certificate for the registry. */
-export interface CertificateConfig {
-  /** The URI configures a secret from [Secret Manager](https://cloud.google.com/secret-manager) in the format "projects/$PROJECT_ID/secrets/$SECRET_NAME/versions/$VERSION" for global secret or "projects/$PROJECT_ID/locations/$REGION/secrets/$SECRET_NAME/versions/$VERSION" for regional secret. Version can be fixed (e.g. "2") or "latest" */
-  gcpSecretManagerSecretUri?: string | undefined;
+/** Node kubelet configs. */
+export interface NodeKubeletConfig {
+  /** Optional. eviction_soft_grace_period is a map of signal names to quantities that defines grace periods for each soft eviction signal. The grace period is the amount of time that a pod must be under pressure before an eviction occurs. */
+  evictionSoftGracePeriod?: EvictionGracePeriod | undefined;
+  /** Set the Pod PID limits. See https://kubernetes.io/docs/concepts/policy/pid-limiting/#pod-pid-limits Controls the maximum number of processes allowed to run in a pod. The value must be greater than or equal to 1024 and less than 4194304. */
+  podPidsLimit?: bigint | undefined;
+  /** Optional. Defines the maximum number of image pulls in parallel. The range is 2 to 5, inclusive. The default value is 2 or 3 depending on the disk type. See https://kubernetes.io/docs/concepts/containers/images/#maximum-parallel-image-pulls for more details. */
+  maxParallelImagePulls?: number | undefined;
+  /** Optional. Specifies the interval at which the container logs are monitored for performing the log rotate operation. The value must be a positive interval between 3s and 300s, inclusive. The default value is "10s" if unspecified. */
+  containerLogMonitorInterval?: string | undefined;
+  /** Enable CPU CFS quota enforcement for containers that specify CPU limits. This option is enabled by default which makes kubelet use CFS quota (https://www.kernel.org/doc/Documentation/scheduler/sched-bwc.txt) to enforce container CPU limits. Otherwise, CPU limits will not be enforced at all. Disable this option to mitigate CPU throttling problems while still having your pods to be in Guaranteed QoS class by specifying the CPU limits. The default value is 'true' if unspecified. */
+  cpuCfsQuota?: boolean | undefined;
+  /** Optional. eviction_minimum_reclaim is a map of signal names to quantities that defines minimum reclaims, which describe the minimum amount of a given resource the kubelet will reclaim when performing a pod eviction while that resource is under pressure. */
+  evictionMinimumReclaim?: EvictionMinimumReclaim | undefined;
+  /** Optional. Defines the maximum number of container log files that can be present for a container. See https://kubernetes.io/docs/concepts/cluster-administration/logging/#log-rotation The value must be an integer between 2 and 10, inclusive. The default value is 5 if unspecified. */
+  containerLogMaxFiles?: number | undefined;
+  /** Optional. shutdown_grace_period_critical_pods_seconds is the maximum allowed grace period (in seconds) used to terminate critical pods during a node shutdown. This value should be <= shutdown_grace_period_seconds, and is only valid if shutdown_grace_period_seconds is set. https://kubernetes.io/docs/concepts/cluster-administration/node-shutdown/ Range: [0, 120]. */
+  shutdownGracePeriodCriticalPodsSeconds?: number | undefined;
+  /** Optional. Defines the minimum age for an unused image before it is garbage collected. The string must be a sequence of decimal numbers, each with optional fraction and a unit suffix, such as "300s", "1.5h", and "2h45m". Valid time units are "ns", "us" (or "µs"), "ms", "s", "m", "h". The value must be a positive duration less than or equal to 2 minutes. The default value is "2m0s" if unspecified. */
+  imageMinimumGcAge?: string | undefined;
+  /** Optional. Contains configuration options to modify node-level parameters for container restart behavior. */
+  crashLoopBackOff?: CrashLoopBackOffConfig | undefined;
+  /** Optional. eviction_soft is a map of signal names to quantities that defines soft eviction thresholds. Each signal is compared to its corresponding threshold to determine if a pod eviction should occur. */
+  evictionSoft?: EvictionSignals | undefined;
+  /** Optional. Defines the maximum size of the container log file before it is rotated. See https://kubernetes.io/docs/concepts/cluster-administration/logging/#log-rotation Valid format is positive number + unit, e.g. 100Ki, 10Mi. Valid units are Ki, Mi, Gi. The value must be between 10Mi and 500Mi, inclusive. Note that the total container log size (container_log_max_size * container_log_max_files) cannot exceed 1% of the total storage of the node, to avoid disk pressure caused by log files. The default value is 10Mi if unspecified. */
+  containerLogMaxSize?: string | undefined;
+  /** Optional. Defines a comma-separated allowlist of unsafe sysctls or sysctl patterns (ending in `*`). The unsafe namespaced sysctl groups are `kernel.shm*`, `kernel.msg*`, `kernel.sem`, `fs.mqueue.*`, and `net.*`. Leaving this allowlist empty means they cannot be set on Pods. To allow certain sysctls or sysctl patterns to be set on Pods, list them separated by commas. For example: `kernel.msg*,net.ipv4.route.min_pmtu`. See https://kubernetes.io/docs/tasks/administer-cluster/sysctl-cluster/ for more details. */
+  allowedUnsafeSysctls?: StringList | undefined;
+  /** Optional. Controls NUMA-aware Memory Manager configuration on the node. For more information, see: https://kubernetes.io/docs/tasks/administer-cluster/memory-manager/ */
+  memoryManager?: MemoryManager | undefined;
+  /** Optional. Defines the maximum number of concurrent workers to rotate container log files. See https://kubernetes.io/docs/concepts/cluster-administration/logging/#log-rotation The value must be an integer between 1 and 10, inclusive. The default value is 1 if unspecified. */
+  containerLogMaxWorkers?: number | undefined;
+  /** Set the CPU CFS quota period value 'cpu.cfs_period_us'. The string must be a sequence of decimal numbers, each with optional fraction and a unit suffix, such as "300ms". Valid time units are "ns", "us" (or "µs"), "ms", "s", "m", "h". The value must be a positive duration between 1ms and 1 second, inclusive. */
+  cpuCfsQuotaPeriod?: string | undefined;
+  /** Optional. shutdown_grace_period_seconds is the maximum allowed grace period (in seconds) the total duration that the node should delay the shutdown during a graceful shutdown. This is the total grace period for pod termination for both regular and critical pods. https://kubernetes.io/docs/concepts/cluster-administration/node-shutdown/ If set to 0, node will not enable the graceful node shutdown functionality. This field is only valid for Spot VMs. Allowed values: 0, 30, 120. */
+  shutdownGracePeriodSeconds?: number | undefined;
+  /** Optional. Defines the percent of disk usage after which image garbage collection is always run. The percent is calculated as this field value out of 100. The value must be between 10 and 85, inclusive and greater than image_gc_low_threshold_percent. The default value is 85 if unspecified. */
+  imageGcHighThresholdPercent?: number | undefined;
+  /** Optional. Controls the reserved resources on the node. Only included if any fields are specified. */
+  reservedResourcesConfig?: ReservedResourcesConfig | undefined;
+  /** Control the CPU management policy on the node. See https://kubernetes.io/docs/tasks/administer-cluster/cpu-management-policies/ The following values are allowed. * "none": the default, which represents the existing scheduling behavior. * "static": allows pods with certain resource characteristics to be granted increased CPU affinity and exclusivity on the node. The default value is 'none' if unspecified. */
+  cpuManagerPolicy?: string | undefined;
+  /** Optional. Defines the maximum age an image can be unused before it is garbage collected. The string must be a sequence of decimal numbers, each with optional fraction and a unit suffix, such as "300s", "1.5h", and "2h45m". Valid time units are "ns", "us" (or "µs"), "ms", "s", "m", "h". The value must be a positive duration greater than image_minimum_gc_age or "0s". The default value is "0s" if unspecified, which disables this field, meaning images won't be garbage collected based on being unused for too long. */
+  imageMaximumGcAge?: string | undefined;
+  /** Optional. The reserved_system_cpus option specifies the CPU list reserved for the host system services. Format: a list of CPU IDs (e.g. "0-3", "0,1") that can be parsed as a cpuset. */
+  reservedSystemCpus?: string | undefined;
+  /** Optional. Controls Topology Manager configuration on the node. For more information, see: https://kubernetes.io/docs/tasks/administer-cluster/topology-manager/ */
+  topologyManager?: TopologyManager | undefined;
+  /** Optional. eviction_max_pod_grace_period_seconds is the maximum allowed grace period (in seconds) to use when terminating pods in response to a soft eviction threshold being met. This value effectively caps the Pod's terminationGracePeriodSeconds value during soft evictions. Default: 0. Range: [0, 300]. */
+  evictionMaxPodGracePeriodSeconds?: number | undefined;
+  /** Optional. Defines whether to enable single process OOM killer. If true, will prevent the memory.oom.group flag from being set for container cgroups in cgroups v2. This causes processes in the container to be OOM killed individually instead of as a group. */
+  singleProcessOomKill?: boolean | undefined;
+  /** Enable or disable Kubelet read only port. */
+  insecureKubeletReadonlyPortEnabled?: boolean | undefined;
+  /** Optional. Defines the percent of disk usage before which image garbage collection is never run. Lowest disk usage to garbage collect to. The percent is calculated as this field value out of 100. The value must be between 10 and 85, inclusive and smaller than image_gc_high_threshold_percent. The default value is 80 if unspecified. */
+  imageGcLowThresholdPercent?: number | undefined;
 }
-/** CertificateConfigPair configures pairs of certificates, which is used for client certificate and key pairs under a registry. */
-export interface CertificateConfigPair {
-  /** Cert configures the client certificate. */
-  cert?: CertificateConfig | undefined;
-  /** Key configures the client private key. Optional. */
-  key?: CertificateConfig | undefined;
-}
-export type CertificateConfigPairList = Array<CertificateConfigPair>;
-export type CertificateConfigList = Array<CertificateConfig>;
-export type HostConfigCapabilitiesItemEnum =
-  | "HOST_CAPABILITY_UNSPECIFIED"
-  | "HOST_CAPABILITY_PULL"
-  | "HOST_CAPABILITY_RESOLVE"
-  | "HOST_CAPABILITY_PUSH";
-export type HostConfigCapabilitiesItemEnumList = Array<
-  HostConfigCapabilitiesItemEnum | (string & {})
->;
-/** HostConfig configures the registry host under a given Server. */
-export interface HostConfig {
-  /** Host configures the registry host/mirror. It supports fully qualified domain names (FQDNs) and IP addresses. Specifying scheme, port or path is supported. Scheme can only be http or https. Wildcards are NOT supported. Examples: - `my.customdomain.com` - `https://my.customdomain.com/path` - `10.0.1.2:5000` */
-  host?: string | undefined;
-  /** OverridePath is used to indicate the host's API root endpoint is defined in the URL path rather than by the API specification. This may be used with non-compliant OCI registries which are missing the /v2 prefix. If not set, containerd sets default false. */
-  overridePath?: boolean | undefined;
-  /** Header configures the registry host headers. */
-  header?: RegistryHeaderList | undefined;
-  /** Client configures the registry host client certificate and key. */
-  client?: CertificateConfigPairList | undefined;
-  /** Specifies the maximum duration allowed for a connection attempt to complete. A shorter timeout helps reduce delays when falling back to the original registry if the mirror is unreachable. Maximum allowed value is 180s. If not set, containerd sets default 30s. The value should be a decimal number of seconds with an `s` suffix. */
-  dialTimeout?: string | undefined;
-  /** CA configures the registry host certificate. */
-  ca?: CertificateConfigList | undefined;
-  /** Capabilities represent the capabilities of the registry host, specifying what operations a host is capable of performing. If not set, containerd enables all capabilities by default. */
-  capabilities?: HostConfigCapabilitiesItemEnumList | undefined;
-}
-export type HostConfigList = Array<HostConfig>;
-/** RegistryHostConfig configures the top-level structure for a single containerd registry server's configuration, which represents one hosts.toml file on the node. It will override the same fqdns in PrivateRegistryAccessConfig. */
-export interface RegistryHostConfig {
-  /** Defines the host name of the registry server, which will be used to create configuration file as /etc/containerd/hosts.d//hosts.toml. It supports fully qualified domain names (FQDN) and IP addresses: Specifying port is supported, while scheme and path are NOT supported. Wildcards are NOT supported. Examples: - `my.customdomain.com` - `10.0.1.2:5000` */
-  server?: string | undefined;
-  /** HostConfig configures a list of host-specific configurations for the server. Each server can have at most 10 host configurations. */
-  hosts?: HostConfigList | undefined;
-}
-export type RegistryHostConfigList = Array<RegistryHostConfig>;
-/** Defines writable cgroups configuration. */
-export interface WritableCgroups {
-  /** Optional. Whether writable cgroups is enabled. */
-  enabled?: boolean | undefined;
-}
-/** ContainerdConfig contains configuration to customize containerd. */
-export interface ContainerdConfig {
-  /** PrivateRegistryAccessConfig is used to configure access configuration for private container registries. */
-  privateRegistryAccessConfig?: PrivateRegistryAccessConfig | undefined;
-  /** RegistryHostConfig configures containerd registry host configuration. Each registry_hosts represents a hosts.toml file. At most 25 registry_hosts are allowed. */
-  registryHosts?: RegistryHostConfigList | undefined;
-  /** Optional. WritableCgroups defines writable cgroups configuration for the node pool. */
-  writableCgroups?: WritableCgroups | undefined;
-}
-export type WorkloadMetadataConfigModeEnum = "MODE_UNSPECIFIED" | "GCE_METADATA" | "GKE_METADATA";
-export type WorkloadMetadataConfigNodeMetadataEnum =
-  | "UNSPECIFIED"
-  | "SECURE"
-  | "EXPOSE"
-  | "GKE_METADATA_SERVER";
-/** WorkloadMetadataConfig defines the metadata configuration to expose to workloads on the node pool. */
-export interface WorkloadMetadataConfig {
-  /** Mode is the configuration for how to expose metadata to workloads running on the node pool. */
-  mode?: WorkloadMetadataConfigModeEnum | (string & {}) | undefined;
-  /** NodeMetadata is the configuration for how to expose metadata to the workloads running on the node. */
-  nodeMetadata?: WorkloadMetadataConfigNodeMetadataEnum | (string & {}) | undefined;
-}
-export type SecondaryBootDiskModeEnum = "MODE_UNSPECIFIED" | "CONTAINER_IMAGE_CACHE";
-/** SecondaryBootDisk represents a persistent disk attached to a node with special configurations based on its mode. */
-export interface SecondaryBootDisk {
-  /** Disk mode (container image cache, etc.) */
-  mode?: SecondaryBootDiskModeEnum | (string & {}) | undefined;
-  /** Fully-qualified resource ID for an existing disk image. */
-  diskImage?: string | undefined;
-}
-export type SecondaryBootDiskList = Array<SecondaryBootDisk>;
-export type NodeTaintEffectEnum =
-  | "EFFECT_UNSPECIFIED"
-  | "NO_SCHEDULE"
-  | "PREFER_NO_SCHEDULE"
-  | "NO_EXECUTE";
-/** Kubernetes taint is composed of three fields: key, value, and effect. Effect can only be one of three types: NoSchedule, PreferNoSchedule or NoExecute. See [here](https://kubernetes.io/docs/concepts/configuration/taint-and-toleration) for more information, including usage and the valid values. */
-export interface NodeTaint {
-  /** Effect for taint. */
-  effect?: NodeTaintEffectEnum | (string & {}) | undefined;
-  /** Value for taint. */
-  value?: string | undefined;
-  /** Key for taint. */
-  key?: string | undefined;
-}
-export type NodeTaintList = Array<NodeTaint>;
 /** Parameters that describe the nodes in a cluster. GKE Autopilot clusters do not recognize parameters in `NodeConfig`. Use AutoprovisioningNodePoolDefaults instead. */
 export interface NodeConfig {
-  /** Parameters that can be configured on Windows nodes. */
-  windowsNodeConfig?: WindowsNodeConfig | undefined;
-  /** HostMaintenancePolicy contains the desired maintenance policy for the Google Compute Engine hosts. */
-  hostMaintenancePolicy?: HostMaintenancePolicy | undefined;
-  /** Parameters for the ephemeral storage filesystem. If unspecified, ephemeral storage is backed by the boot disk. */
-  ephemeralStorageConfig?: EphemeralStorageConfig | undefined;
-  /** The number of local SSD disks to be attached to the node. The limit for this value is dependent upon the maximum number of disks available on a machine per zone. See: https://cloud.google.com/compute/docs/disks/local-ssd for more information. */
-  localSsdCount?: number | undefined;
-  /** Minimum CPU platform to be used by this instance. The instance may be scheduled on the specified or newer CPU platform. Applicable values are the friendly names of CPU platforms, such as `minCpuPlatform: "Intel Haswell"` or `minCpuPlatform: "Intel Sandy Bridge"`. For more information, read [how to specify min CPU platform](https://cloud.google.com/compute/docs/instances/specify-min-cpu-platform). */
-  minCpuPlatform?: string | undefined;
-  /** List of Storage Pools where boot disks are provisioned. */
-  storagePools?: StringList | undefined;
-  /** The name of a Google Compute Engine [machine type](https://cloud.google.com/compute/docs/machine-types). If unspecified, the default machine type is `e2-medium`. */
-  machineType?: string | undefined;
-  /** Advanced features for the Compute Engine VM. */
-  advancedMachineFeatures?: AdvancedMachineFeatures | undefined;
-  /** Consolidation delay defines duration after which the Cluster Autoscaler can scale down underutilized nodes. If not set, nodes are scaled down by default behavior, i.e. according to the chosen autoscaling profile. */
-  consolidationDelay?: string | undefined;
-  /** A list of hardware accelerators to be attached to each node. See https://cloud.google.com/compute/docs/gpus for more information about support for GPUs. */
-  accelerators?: AcceleratorConfigList | undefined;
-  /** Node kubelet configs. */
-  kubeletConfig?: NodeKubeletConfig | undefined;
-  /** The Customer Managed Encryption Key used to encrypt the boot disk attached to each node in the node pool. This should be of the form projects/[KEY_PROJECT_ID]/locations/[LOCATION]/keyRings/[RING_NAME]/cryptoKeys/[KEY_NAME]. For more information about protecting resources with Cloud KMS Keys please see: https://cloud.google.com/compute/docs/disks/customer-managed-encryption */
-  bootDiskKmsKey?: string | undefined;
-  /** The optional reservation affinity. Setting this field will apply the specified [Zonal Compute Reservation](https://cloud.google.com/compute/docs/instances/reserving-zonal-resources) to this node pool. */
-  reservationAffinity?: ReservationAffinity | undefined;
-  /** Type of the disk attached to each node (e.g. 'pd-standard', 'pd-ssd' or 'pd-balanced') If unspecified, the default disk type is 'pd-standard' */
-  diskType?: string | undefined;
-  /** A map of resource manager tag keys and values to be attached to the nodes. */
-  resourceManagerTags?: ResourceManagerTags | undefined;
-  /** Parameters for the node ephemeral storage using Local SSDs. If unspecified, ephemeral storage is backed by the boot disk. This field is functionally equivalent to the ephemeral_storage_config */
-  ephemeralStorageLocalSsdConfig?: EphemeralStorageLocalSsdConfig | undefined;
-  /** Optional. The taint configuration for the node pool. */
-  taintConfig?: TaintConfig | undefined;
-  /** Confidential nodes config. All the nodes in the node pool will be Confidential VM once enabled. */
-  confidentialNodes?: ConfidentialNodes | undefined;
-  /** Logging configuration. */
-  loggingConfig?: NodePoolLoggingConfig | undefined;
-  /** The maximum duration for the nodes to exist. If unspecified, the nodes can exist indefinitely. */
-  maxRunDuration?: string | undefined;
-  /** The image type to use for this node. Note that for a given image type, the latest version of it will be used. Please see https://cloud.google.com/kubernetes-engine/docs/concepts/node-images for available image types. */
-  imageType?: string | undefined;
-  /** The set of Google API scopes to be made available on all of the node VMs under the "default" service account. The following scopes are recommended, but not required, and by default are not included: * `https://www.googleapis.com/auth/compute` is required for mounting persistent storage on your nodes. * `https://www.googleapis.com/auth/devstorage.read_only` is required for communicating with **gcr.io** (the [Artifact Registry](https://cloud.google.com/artifact-registry/)). If unspecified, no scopes are added, unless Cloud Logging or Cloud Monitoring are enabled, in which case their required scopes will be added. */
-  oauthScopes?: StringList | undefined;
-  /** Flex Start flag for enabling Flex Start VM. */
-  flexStart?: boolean | undefined;
-  /** Parameters that can be configured on Linux nodes. */
-  linuxNodeConfig?: LinuxNodeConfig | undefined;
   /** Parameters for node pools to be backed by shared sole tenant node groups. */
   soleTenantConfig?: SoleTenantConfig | undefined;
-  /** GCFS (Google Container File System) configs. */
-  gcfsConfig?: GcfsConfig | undefined;
-  /** Setting this field will assign instances of this pool to run on the specified node group. This is useful for running workloads on [sole tenant nodes](https://cloud.google.com/compute/docs/nodes/sole-tenant-nodes). */
-  nodeGroup?: string | undefined;
-  /** Enable or disable NCCL fast socket for the node pool. */
-  fastSocket?: FastSocket | undefined;
-  /** The list of instance tags applied to all nodes. Tags are used to identify valid sources or targets for network firewalls and are specified by the client during cluster or node pool creation. Each tag within the list must comply with RFC1035. */
-  tags?: StringList | undefined;
-  /** Boot disk configuration for the node pool. */
-  bootDisk?: BootDisk | undefined;
-  /** Specifies which method should be used for encrypting the Local SSDs attached to the node. */
-  localSsdEncryptionMode?: NodeConfigLocalSsdEncryptionModeEnum | (string & {}) | undefined;
-  /** Shielded Instance options. */
-  shieldedInstanceConfig?: ShieldedInstanceConfig | undefined;
-  /** Enable or disable gvnic on the node pool. */
-  gvnic?: VirtualNIC | undefined;
-  /** The configuration for GPU Direct */
-  gpuDirectConfig?: GPUDirectConfig | undefined;
-  /** Output only. effective_cgroup_mode is the cgroup mode actually used by the node pool. It is determined by the cgroup mode specified in the LinuxNodeConfig or the default cgroup mode based on the cluster creation version. */
-  effectiveCgroupMode?: NodeConfigEffectiveCgroupModeEnum | (string & {}) | undefined;
-  /** The Kubernetes labels (key/value pairs) to apply to each node. The values in this field are added to the set of default labels Kubernetes applies to nodes. This field has the following restrictions: * Labels must use a valid Kubernetes syntax and character set, as defined in https://kubernetes.io/docs/concepts/overview/working-with-objects/labels/#syntax-and-character-set. * This field supports up to 1,024 total characters in a single request. Depending on the Kubernetes version, keys in this field might conflict with the keys of the default labels, which might change which of your labels are applied to the nodes. Assume that the behavior is unpredictable and avoid label key conflicts. For more information about the default labels, see: https://kubernetes.io/docs/reference/labels-annotations-taints/ */
-  labels?: StringMap | undefined;
-  /** The node image configuration to use for this node pool. Note that this is only applicable for node pools using image_type=CUSTOM. */
-  nodeImageConfig?: CustomImageConfig | undefined;
-  /** Size of the disk attached to each node, specified in GB. The smallest allowed disk size is 15 GB for node pools running GKE versions 1.36.2-gke.2933000 or later. Or, for earlier versions, the smallest allowed disk size is 12 GB. If unspecified, the default disk size is 100GB. */
-  diskSizeGb?: number | undefined;
-  /** The Google Cloud Platform Service Account to be used by the node VMs. Specify the email address of the Service Account; otherwise, if no Service Account is specified, the "default" service account is used. */
-  serviceAccount?: string | undefined;
-  /** Parameters for using raw-block Local NVMe SSDs. */
-  localNvmeSsdBlockConfig?: LocalNvmeSsdBlockConfig | undefined;
   /** The metadata key/value pairs assigned to instances in the cluster. Keys must conform to the regexp `[a-zA-Z0-9-_]+` and be less than 128 bytes in length. These are reflected as part of a URL in the metadata server. Additionally, to avoid ambiguity, keys must not conflict with any other metadata keys for the project or be one of the reserved keys: - "cluster-location" - "cluster-name" - "cluster-uid" - "configure-sh" - "containerd-configure-sh" - "enable-oslogin" - "gci-ensure-gke-docker" - "gci-metrics-enabled" - "gci-update-strategy" - "instance-template" - "kube-env" - "startup-script" - "user-data" - "disable-address-manager" - "windows-startup-script-ps1" - "common-psm1" - "k8s-node-setup-psm1" - "install-ssh-psm1" - "user-profile-psm1" Values are free-form strings, and only have meaning as interpreted by the image running in the instance. The only restriction placed on them is that each value's size must be less than or equal to 32 KB. The total size of all keys and values must be less than 512 KB. */
   metadata?: StringMap | undefined;
-  /** The resource labels for the node pool to use to annotate any related Google Compute Engine resources. */
-  resourceLabels?: StringMap | undefined;
+  /** Boot disk configuration for the node pool. */
+  bootDisk?: BootDisk | undefined;
+  /** Type of the disk attached to each node (e.g. 'pd-standard', 'pd-ssd' or 'pd-balanced') If unspecified, the default disk type is 'pd-standard' */
+  diskType?: string | undefined;
+  /** GCFS (Google Container File System) configs. */
+  gcfsConfig?: GcfsConfig | undefined;
+  /** Specifies which method should be used for encrypting the Local SSDs attached to the node. */
+  localSsdEncryptionMode?: NodeConfigLocalSsdEncryptionModeEnum | (string & {}) | undefined;
+  /** The name of a Google Compute Engine [machine type](https://cloud.google.com/compute/docs/machine-types). If unspecified, the default machine type is `e2-medium`. */
+  machineType?: string | undefined;
+  /** The number of local SSD disks to be attached to the node. The limit for this value is dependent upon the maximum number of disks available on a machine per zone. See: https://cloud.google.com/compute/docs/disks/local-ssd for more information. */
+  localSsdCount?: number | undefined;
+  /** Parameters for using raw-block Local NVMe SSDs. */
+  localNvmeSsdBlockConfig?: LocalNvmeSsdBlockConfig | undefined;
+  /** The maximum duration for the nodes to exist. If unspecified, the nodes can exist indefinitely. */
+  maxRunDuration?: string | undefined;
+  /** Advanced features for the Compute Engine VM. */
+  advancedMachineFeatures?: AdvancedMachineFeatures | undefined;
   /** Spot flag for enabling Spot VM, which is a rebrand of the existing preemptible flag. */
   spot?: boolean | undefined;
-  /** Whether the nodes are created as preemptible VM instances. See: https://cloud.google.com/compute/docs/instances/preemptible for more information about preemptible VM instances. */
-  preemptible?: boolean | undefined;
+  /** The Google Cloud Platform Service Account to be used by the node VMs. Specify the email address of the Service Account; otherwise, if no Service Account is specified, the "default" service account is used. */
+  serviceAccount?: string | undefined;
   /** Optional. Reserved for future use. */
   enableConfidentialStorage?: boolean | undefined;
-  /** Sandbox configuration for this node. */
-  sandboxConfig?: SandboxConfig | undefined;
+  /** Setting this field will assign instances of this pool to run on the specified node group. This is useful for running workloads on [sole tenant nodes](https://cloud.google.com/compute/docs/nodes/sole-tenant-nodes). */
+  nodeGroup?: string | undefined;
+  /** The resource labels for the node pool to use to annotate any related Google Compute Engine resources. */
+  resourceLabels?: StringMap | undefined;
+  /** Parameters for the node ephemeral storage using Local SSDs. If unspecified, ephemeral storage is backed by the boot disk. This field is functionally equivalent to the ephemeral_storage_config */
+  ephemeralStorageLocalSsdConfig?: EphemeralStorageLocalSsdConfig | undefined;
+  /** Enable or disable NCCL fast socket for the node pool. */
+  fastSocket?: FastSocket | undefined;
+  /** Logging configuration. */
+  loggingConfig?: NodePoolLoggingConfig | undefined;
   /** Secondary boot disk update strategy. */
   secondaryBootDiskUpdateStrategy?: CompleteNodePoolUpgradeRequest | undefined;
   /** Parameters for containerd customization. */
   containerdConfig?: ContainerdConfig | undefined;
-  /** The workload metadata configuration for this node. */
-  workloadMetadataConfig?: WorkloadMetadataConfig | undefined;
-  /** List of secondary boot disks attached to the nodes. */
-  secondaryBootDisks?: SecondaryBootDiskList | undefined;
+  /** The list of instance tags applied to all nodes. Tags are used to identify valid sources or targets for network firewalls and are specified by the client during cluster or node pool creation. Each tag within the list must comply with RFC1035. */
+  tags?: StringList | undefined;
+  /** Parameters for the ephemeral storage filesystem. If unspecified, ephemeral storage is backed by the boot disk. */
+  ephemeralStorageConfig?: EphemeralStorageConfig | undefined;
+  /** HostMaintenancePolicy contains the desired maintenance policy for the Google Compute Engine hosts. */
+  hostMaintenancePolicy?: HostMaintenancePolicy | undefined;
   /** List of kubernetes taints to be applied to each node. For more information, including usage and the valid values, see: https://kubernetes.io/docs/concepts/configuration/taint-and-toleration/ */
   taints?: NodeTaintList | undefined;
+  /** Enable or disable gvnic on the node pool. */
+  gvnic?: VirtualNIC | undefined;
+  /** The Kubernetes labels (key/value pairs) to apply to each node. The values in this field are added to the set of default labels Kubernetes applies to nodes. This field has the following restrictions: * Labels must use a valid Kubernetes syntax and character set, as defined in https://kubernetes.io/docs/concepts/overview/working-with-objects/labels/#syntax-and-character-set. * This field supports up to 1,024 total characters in a single request. Depending on the Kubernetes version, keys in this field might conflict with the keys of the default labels, which might change which of your labels are applied to the nodes. Assume that the behavior is unpredictable and avoid label key conflicts. For more information about the default labels, see: https://kubernetes.io/docs/reference/labels-annotations-taints/ */
+  labels?: StringMap | undefined;
+  /** Parameters that can be configured on Windows nodes. */
+  windowsNodeConfig?: WindowsNodeConfig | undefined;
+  /** A list of hardware accelerators to be attached to each node. See https://cloud.google.com/compute/docs/gpus for more information about support for GPUs. */
+  accelerators?: AcceleratorConfigList | undefined;
+  /** The set of Google API scopes to be made available on all of the node VMs under the "default" service account. The following scopes are recommended, but not required, and by default are not included: * `https://www.googleapis.com/auth/compute` is required for mounting persistent storage on your nodes. * `https://www.googleapis.com/auth/devstorage.read_only` is required for communicating with **gcr.io** (the [Artifact Registry](https://cloud.google.com/artifact-registry/)). If unspecified, no scopes are added, unless Cloud Logging or Cloud Monitoring are enabled, in which case their required scopes will be added. */
+  oauthScopes?: StringList | undefined;
+  /** The node image configuration to use for this node pool. Note that this is only applicable for node pools using image_type=CUSTOM. */
+  nodeImageConfig?: CustomImageConfig | undefined;
+  /** Flex Start flag for enabling Flex Start VM. */
+  flexStart?: boolean | undefined;
+  /** Optional. The taint configuration for the node pool. */
+  taintConfig?: TaintConfig | undefined;
+  /** The optional reservation affinity. Setting this field will apply the specified [Zonal Compute Reservation](https://cloud.google.com/compute/docs/instances/reserving-zonal-resources) to this node pool. */
+  reservationAffinity?: ReservationAffinity | undefined;
+  /** Shielded Instance options. */
+  shieldedInstanceConfig?: ShieldedInstanceConfig | undefined;
+  /** The image type to use for this node. Note that for a given image type, the latest version of it will be used. Please see https://cloud.google.com/kubernetes-engine/docs/concepts/node-images for available image types. */
+  imageType?: string | undefined;
+  /** The workload metadata configuration for this node. */
+  workloadMetadataConfig?: WorkloadMetadataConfig | undefined;
+  /** Confidential nodes config. All the nodes in the node pool will be Confidential VM once enabled. */
+  confidentialNodes?: ConfidentialNodes | undefined;
+  /** Parameters that can be configured on Linux nodes. */
+  linuxNodeConfig?: LinuxNodeConfig | undefined;
+  /** Sandbox configuration for this node. */
+  sandboxConfig?: SandboxConfig | undefined;
+  /** List of secondary boot disks attached to the nodes. */
+  secondaryBootDisks?: SecondaryBootDiskList | undefined;
+  /** A map of resource manager tag keys and values to be attached to the nodes. */
+  resourceManagerTags?: ResourceManagerTags | undefined;
+  /** Output only. effective_cgroup_mode is the cgroup mode actually used by the node pool. It is determined by the cgroup mode specified in the LinuxNodeConfig or the default cgroup mode based on the cluster creation version. */
+  effectiveCgroupMode?: NodeConfigEffectiveCgroupModeEnum | (string & {}) | undefined;
+  /** Whether the nodes are created as preemptible VM instances. See: https://cloud.google.com/compute/docs/instances/preemptible for more information about preemptible VM instances. */
+  preemptible?: boolean | undefined;
+  /** Size of the disk attached to each node, specified in GB. The smallest allowed disk size is 15 GB for node pools running GKE versions 1.36.2-gke.2933000 or later. Or, for earlier versions, the smallest allowed disk size is 12 GB. If unspecified, the default disk size is 100GB. */
+  diskSizeGb?: number | undefined;
+  /** The Customer Managed Encryption Key used to encrypt the boot disk attached to each node in the node pool. This should be of the form projects/[KEY_PROJECT_ID]/locations/[LOCATION]/keyRings/[RING_NAME]/cryptoKeys/[KEY_NAME]. For more information about protecting resources with Cloud KMS Keys please see: https://cloud.google.com/compute/docs/disks/customer-managed-encryption */
+  bootDiskKmsKey?: string | undefined;
+  /** The configuration for GPU Direct */
+  gpuDirectConfig?: GPUDirectConfig | undefined;
+  /** List of Storage Pools where boot disks are provisioned. */
+  storagePools?: StringList | undefined;
+  /** Node kubelet configs. */
+  kubeletConfig?: NodeKubeletConfig | undefined;
+  /** Consolidation delay defines duration after which the Cluster Autoscaler can scale down underutilized nodes. If not set, nodes are scaled down by default behavior, i.e. according to the chosen autoscaling profile. */
+  consolidationDelay?: string | undefined;
+  /** Minimum CPU platform to be used by this instance. The instance may be scheduled on the specified or newer CPU platform. Applicable values are the friendly names of CPU platforms, such as `minCpuPlatform: "Intel Haswell"` or `minCpuPlatform: "Intel Sandy Bridge"`. For more information, read [how to specify min CPU platform](https://cloud.google.com/compute/docs/instances/specify-min-cpu-platform). */
+  minCpuPlatform?: string | undefined;
 }
-/** Contains expiry information about the kubelet certificate. */
-export interface KubeletCertInfo {
-  /** Output only. */
-  tpmBootstrapCertExpireTime?: string | undefined;
-  /** Output only. */
-  nonTpmBootstrapCertExpireTime?: string | undefined;
-}
-/** NodePool contains the name and configuration for a cluster's node pool. Node pools are a set of nodes (i.e. VM's), with a common configuration and specification, under the control of the cluster master. They may have a set of Kubernetes labels applied to them, which may be used to reference them during pod scheduling. They may also be resized up or down, to accommodate the workload. */
-export interface NodePool {
-  /** Output only. Deprecated. Use conditions instead. Additional information about the current status of this node pool instance, if available. */
-  statusMessage?: string | undefined;
-  /** The name of the node pool. */
-  name?: string | undefined;
-  /** The constraint on the maximum number of pods that can be run simultaneously on a node in the node pool. */
-  maxPodsConstraint?: MaxPodsConstraint | undefined;
-  /** Output only. The resource URLs of the [managed instance groups](https://cloud.google.com/compute/docs/instance-groups/creating-groups-of-managed-instances) associated with this node pool. During the node pool blue-green upgrade operation, the URLs contain both blue and green resources. */
-  instanceGroupUrls?: StringList | undefined;
-  /** Specifies the autopilot configuration for this node pool. This field is exclusively reserved for Cluster Autoscaler. */
-  autopilotConfig?: AutopilotConfig | undefined;
-  /** Output only. Update info contains relevant information during a node pool update. */
-  updateInfo?: UpdateInfo | undefined;
-  /** The initial node count for the pool. You must ensure that your Compute Engine [resource quota](https://cloud.google.com/compute/quotas) is sufficient for this number of instances. You must also have available firewall and routes quota. */
-  initialNodeCount?: number | undefined;
-  /** Output only. The status of the nodes in this pool instance. */
-  status?: NodePoolStatusEnum | (string & {}) | undefined;
-  /** NodeManagement configuration for this NodePool. */
-  management?: NodeManagement | undefined;
-  /** Autoscaler configuration for this NodePool. Autoscaler is enabled only if a valid configuration is present. */
-  autoscaling?: NodePoolAutoscaling | undefined;
-  /** Networking configuration for this NodePool. If specified, it overrides the cluster-level defaults. */
-  networkConfig?: NodeNetworkConfig | undefined;
-  /** The version of Kubernetes running on this NodePool's nodes. If unspecified, it defaults as described [here](https://cloud.google.com/kubernetes-engine/versioning#specifying_node_version). */
-  version?: string | undefined;
-  /** Upgrade settings control disruption and speed of the upgrade. */
-  upgradeSettings?: UpgradeSettings | undefined;
-  /** Specifies the configuration of queued provisioning. */
-  queuedProvisioning?: QueuedProvisioning | undefined;
-  /** The list of Google Compute Engine [zones](https://cloud.google.com/compute/docs/zones#available) in which the NodePool's nodes should be located. If this value is unspecified during node pool creation, the [Cluster.Locations](https://cloud.google.com/kubernetes-engine/docs/reference/rest/v1/projects.locations.clusters#Cluster.FIELDS.locations) value will be used, instead. Warning: changing node pool locations will result in nodes being added and/or removed. */
-  locations?: StringList | undefined;
-  /** Output only. The pod CIDR block size per node in this node pool. */
-  podIpv4CidrSize?: number | undefined;
-  /** Specifies the node drain configuration for this node pool. */
-  nodeDrainConfig?: NodeDrainConfig | undefined;
-  /** Optional. Specifies the maintenance policy for the node pool. */
-  maintenancePolicy?: NodePoolMaintenancePolicy | undefined;
-  /** Specifies the node placement policy. */
-  placementPolicy?: PlacementPolicy | undefined;
-  /** Enable best effort provisioning for nodes */
-  bestEffortProvisioning?: BestEffortProvisioning | undefined;
-  /** This checksum is computed by the server based on the value of node pool fields, and may be sent on update requests to ensure the client has an up-to-date value before proceeding. */
-  etag?: string | undefined;
-  /** The node configuration of the pool. */
-  config?: NodeConfig | undefined;
-  /** Output only. Contains expiry information about the kubelet certificate. */
-  kubeletCertInfo?: KubeletCertInfo | undefined;
-  /** Which conditions caused the current node pool state. */
-  conditions?: StatusConditionList | undefined;
-  /** Output only. Server-defined URL for the resource. */
-  selfLink?: string | undefined;
-}
-export type NodePoolList = Array<NodePool>;
-export type NetworkPolicyProviderEnum = "PROVIDER_UNSPECIFIED" | "CALICO";
-/** Configuration options for the NetworkPolicy feature. https://kubernetes.io/docs/concepts/services-networking/networkpolicies/ */
-export interface NetworkPolicy {
-  /** The selected network policy provider. */
-  provider?: NetworkPolicyProviderEnum | (string & {}) | undefined;
-  /** Whether network policy is enabled on the cluster. */
+/** RotationConfig is config for secret manager auto rotation. */
+export interface RotationConfig {
+  /** The interval between two consecutive rotations. Default rotation interval is 2 minutes. */
+  rotationInterval?: string | undefined;
+  /** Whether the rotation is enabled. */
   enabled?: boolean | undefined;
 }
-export type DataplaneV2ConfigScalabilityModeEnum =
-  | "SCALABILITY_MODE_UNSPECIFIED"
-  | "DISABLED"
-  | "SCALE_OPTIMIZED";
-/** DataplaneV2Config is the configuration for DPv2. */
-export interface DataplaneV2Config {
-  /** Optional. Scalability mode for the cluster. */
-  scalabilityMode?: DataplaneV2ConfigScalabilityModeEnum | (string & {}) | undefined;
+/** SecretManagerConfig is config for secret manager enablement. */
+export interface SecretManagerConfig {
+  /** Rotation config for secret manager. */
+  rotationConfig?: RotationConfig | undefined;
+  /** Enable/Disable Secret Manager Config. */
+  enabled?: boolean | undefined;
 }
+/** RBACBindingConfig allows user to restrict ClusterRoleBindings an RoleBindings that can be created. */
+export interface RBACBindingConfig {
+  /** Setting this to true will allow any ClusterRoleBinding and RoleBinding with subjects system:authenticated. */
+  enableInsecureBindingSystemAuthenticated?: boolean | undefined;
+  /** Setting this to true will allow any ClusterRoleBinding and RoleBinding with subjets system:anonymous or system:unauthenticated. */
+  enableInsecureBindingSystemUnauthenticated?: boolean | undefined;
+}
+/** VerticalPodAutoscaling contains global, per-cluster information required by Vertical Pod Autoscaler to automatically adjust the resources of pods controlled by it. */
+export interface VerticalPodAutoscaling {
+  /** Enables vertical pod autoscaling. */
+  enabled?: boolean | undefined;
+}
+/** DefaultSnatStatus contains the desired state of whether default sNAT should be disabled on the cluster. */
+export interface DefaultSnatStatus {
+  /** Disables cluster default sNAT rules. */
+  disabled?: boolean | undefined;
+}
+export type DNSConfigClusterDnsEnum =
+  | "PROVIDER_UNSPECIFIED"
+  | "PLATFORM_DEFAULT"
+  | "CLOUD_DNS"
+  | "KUBE_DNS";
+export type DNSConfigClusterDnsScopeEnum = "DNS_SCOPE_UNSPECIFIED" | "CLUSTER_SCOPE" | "VPC_SCOPE";
+/** DNSConfig contains the desired set of options for configuring clusterDNS. */
+export interface DNSConfig {
+  /** Optional. The domain used in Additive VPC scope. */
+  additiveVpcScopeDnsDomain?: string | undefined;
+  /** cluster_dns indicates which in-cluster DNS provider should be used. */
+  clusterDns?: DNSConfigClusterDnsEnum | (string & {}) | undefined;
+  /** cluster_dns_scope indicates the scope of access to cluster DNS records. */
+  clusterDnsScope?: DNSConfigClusterDnsScopeEnum | (string & {}) | undefined;
+  /** cluster_dns_domain is the suffix used for all cluster service records. */
+  clusterDnsDomain?: string | undefined;
+}
+export type NetworkConfigInTransitEncryptionConfigEnum =
+  | "IN_TRANSIT_ENCRYPTION_CONFIG_UNSPECIFIED"
+  | "IN_TRANSIT_ENCRYPTION_DISABLED"
+  | "IN_TRANSIT_ENCRYPTION_INTER_NODE_TRANSPARENT";
 export type ClusterNetworkPerformanceConfigTotalEgressBandwidthTierEnum =
   | "TIER_UNSPECIFIED"
   | "TIER_1";
@@ -1937,38 +1936,25 @@ export interface ClusterNetworkPerformanceConfig {
     | (string & {})
     | undefined;
 }
-/** GranularNATConfig contains the configuration of Granular NAT for the cluster. */
-export interface GranularNATConfig {
-  /** Optional. Enables Granular NAT for this cluster if true. */
-  enabled?: boolean | undefined;
-}
-export type DNSConfigClusterDnsScopeEnum = "DNS_SCOPE_UNSPECIFIED" | "CLUSTER_SCOPE" | "VPC_SCOPE";
-export type DNSConfigClusterDnsEnum =
-  | "PROVIDER_UNSPECIFIED"
-  | "PLATFORM_DEFAULT"
-  | "CLOUD_DNS"
-  | "KUBE_DNS";
-/** DNSConfig contains the desired set of options for configuring clusterDNS. */
-export interface DNSConfig {
-  /** cluster_dns_scope indicates the scope of access to cluster DNS records. */
-  clusterDnsScope?: DNSConfigClusterDnsScopeEnum | (string & {}) | undefined;
-  /** cluster_dns indicates which in-cluster DNS provider should be used. */
-  clusterDns?: DNSConfigClusterDnsEnum | (string & {}) | undefined;
-  /** cluster_dns_domain is the suffix used for all cluster service records. */
-  clusterDnsDomain?: string | undefined;
-  /** Optional. The domain used in Additive VPC scope. */
-  additiveVpcScopeDnsDomain?: string | undefined;
-}
 /** AmbientNetworkingConfig contains the desired config of Ambient Networking on this cluster. */
 export interface AmbientNetworkingConfig {
   /** Optional. If true, enable ambient networking for this cluster. */
   enabled?: boolean | undefined;
 }
-export type NetworkConfigNetworkSuiteEnum =
-  | "NETWORK_SUITE_UNSPECIFIED"
-  | "NETWORK_SUITE_ESSENTIALS"
-  | "NETWORK_SUITE_STANDARD"
-  | "NETWORK_SUITE_ENTERPRISE";
+export type DataplaneV2ConfigScalabilityModeEnum =
+  | "SCALABILITY_MODE_UNSPECIFIED"
+  | "DISABLED"
+  | "SCALE_OPTIMIZED";
+/** DataplaneV2Config is the configuration for DPv2. */
+export interface DataplaneV2Config {
+  /** Optional. Scalability mode for the cluster. */
+  scalabilityMode?: DataplaneV2ConfigScalabilityModeEnum | (string & {}) | undefined;
+}
+/** GranularNATConfig contains the configuration of Granular NAT for the cluster. */
+export interface GranularNATConfig {
+  /** Optional. Enables Granular NAT for this cluster if true. */
+  enabled?: boolean | undefined;
+}
 export type GatewayAPIConfigChannelEnum =
   | "CHANNEL_UNSPECIFIED"
   | "CHANNEL_DISABLED"
@@ -1979,6 +1965,11 @@ export interface GatewayAPIConfig {
   /** The Gateway API release channel to use for Gateway API. */
   channel?: GatewayAPIConfigChannelEnum | (string & {}) | undefined;
 }
+export type NetworkConfigNetworkSuiteEnum =
+  | "NETWORK_SUITE_UNSPECIFIED"
+  | "NETWORK_SUITE_ESSENTIALS"
+  | "NETWORK_SUITE_STANDARD"
+  | "NETWORK_SUITE_ENTERPRISE";
 export type NetworkConfigPrivateIpv6GoogleAccessEnum =
   | "PRIVATE_IPV6_GOOGLE_ACCESS_UNSPECIFIED"
   | "PRIVATE_IPV6_GOOGLE_ACCESS_DISABLED"
@@ -1989,82 +1980,830 @@ export interface ServiceExternalIPsConfig {
   /** Whether Services with ExternalIPs field are allowed or not. */
   enabled?: boolean | undefined;
 }
-/** DefaultSnatStatus contains the desired state of whether default sNAT should be disabled on the cluster. */
-export interface DefaultSnatStatus {
-  /** Disables cluster default sNAT rules. */
-  disabled?: boolean | undefined;
-}
 export type NetworkConfigDatapathProviderEnum =
   | "DATAPATH_PROVIDER_UNSPECIFIED"
   | "LEGACY_DATAPATH"
   | "ADVANCED_DATAPATH"
   | "MIGRATE_TO_ADVANCED_DATAPATH"
   | "MIGRATE_TO_LEGACY_DATAPATH";
-export type NetworkConfigInTransitEncryptionConfigEnum =
-  | "IN_TRANSIT_ENCRYPTION_CONFIG_UNSPECIFIED"
-  | "IN_TRANSIT_ENCRYPTION_DISABLED"
-  | "IN_TRANSIT_ENCRYPTION_INTER_NODE_TRANSPARENT";
 /** NetworkConfig reports the relative names of network & subnetwork. */
 export interface NetworkConfig {
-  /** Whether Intra-node visibility is enabled for this cluster. This makes same node pod to pod traffic visible for VPC network. */
-  enableIntraNodeVisibility?: boolean | undefined;
-  /** Disable L4 load balancer VPC firewalls to enable firewall policies. */
-  disableL4LbFirewallReconciliation?: boolean | undefined;
-  /** Optional. DataplaneV2Config specifies the DPv2 configuration. */
-  dataplaneV2Config?: DataplaneV2Config | undefined;
-  /** Network bandwidth tier configuration. */
-  networkPerformanceConfig?: ClusterNetworkPerformanceConfig | undefined;
-  /** Controls whether by default nodes have private IP addresses only. It is invalid to specify both PrivateClusterConfig.enablePrivateNodes and this field at the same time. To update the default setting, use ClusterUpdate.desired_default_enable_private_nodes */
-  defaultEnablePrivateNodes?: boolean | undefined;
-  /** Optional. Configuration of Granular NAT for this cluster. */
-  granularNatConfig?: GranularNATConfig | undefined;
-  /** Whether CiliumClusterWideNetworkPolicy is enabled on this cluster. */
-  enableCiliumClusterwideNetworkPolicy?: boolean | undefined;
-  /** DNSConfig contains clusterDNS config for this cluster. */
-  dnsConfig?: DNSConfig | undefined;
-  /** Whether multi-networking is enabled for this cluster. */
-  enableMultiNetworking?: boolean | undefined;
-  /** Optional. Contains the desired config of Ambient Networking mode on this cluster. */
-  ambientNetworkingConfig?: AmbientNetworkingConfig | undefined;
-  /** Whether L4ILB Subsetting is enabled for this cluster. */
-  enableL4ilbSubsetting?: boolean | undefined;
-  /** Optional. The network suite tier for this cluster. */
-  networkSuite?: NetworkConfigNetworkSuiteEnum | (string & {}) | undefined;
-  /** Output only. The relative name of the Google Compute Engine [network](https://cloud.google.com/compute/docs/networks-and-firewalls#networks) to which the cluster is connected. Example: projects/my-project/global/networks/my-network */
-  network?: string | undefined;
-  /** GatewayAPIConfig contains the desired config of Gateway API on this cluster. */
-  gatewayApiConfig?: GatewayAPIConfig | undefined;
-  /** The desired state of IPv6 connectivity to Google Services. By default, no private IPv6 access to or from Google Services (all access will be via IPv4) */
-  privateIpv6GoogleAccess?: NetworkConfigPrivateIpv6GoogleAccessEnum | (string & {}) | undefined;
-  /** ServiceExternalIPsConfig specifies if services with externalIPs field are blocked or not. */
-  serviceExternalIpsConfig?: ServiceExternalIPsConfig | undefined;
   /** Whether the cluster disables default in-node sNAT rules. In-node sNAT rules will be disabled when default_snat_status is disabled. When disabled is set to false, default IP masquerade rules will be applied to the nodes to prevent sNAT on cluster internal traffic. */
   defaultSnatStatus?: DefaultSnatStatus | undefined;
+  /** Whether L4ILB Subsetting is enabled for this cluster. */
+  enableL4ilbSubsetting?: boolean | undefined;
   /** Output only. The relative name of the Google Compute Engine [subnetwork](https://cloud.google.com/compute/docs/vpc) to which the cluster is connected. Example: projects/my-project/regions/us-central1/subnetworks/my-subnet */
   subnetwork?: string | undefined;
-  /** Whether FQDN Network Policy is enabled on this cluster. */
-  enableFqdnNetworkPolicy?: boolean | undefined;
-  /** The desired datapath provider for this cluster. By default, uses the IPTables-based kube-proxy implementation. */
-  datapathProvider?: NetworkConfigDatapathProviderEnum | (string & {}) | undefined;
+  /** Disable L4 load balancer VPC firewalls to enable firewall policies. */
+  disableL4LbFirewallReconciliation?: boolean | undefined;
+  /** DNSConfig contains clusterDNS config for this cluster. */
+  dnsConfig?: DNSConfig | undefined;
+  /** Whether Intra-node visibility is enabled for this cluster. This makes same node pod to pod traffic visible for VPC network. */
+  enableIntraNodeVisibility?: boolean | undefined;
   /** Specify the details of in-transit encryption. */
   inTransitEncryptionConfig?:
     | NetworkConfigInTransitEncryptionConfigEnum
     | (string & {})
     | undefined;
+  /** Whether FQDN Network Policy is enabled on this cluster. */
+  enableFqdnNetworkPolicy?: boolean | undefined;
+  /** Network bandwidth tier configuration. */
+  networkPerformanceConfig?: ClusterNetworkPerformanceConfig | undefined;
+  /** Whether CiliumClusterWideNetworkPolicy is enabled on this cluster. */
+  enableCiliumClusterwideNetworkPolicy?: boolean | undefined;
+  /** Controls whether by default nodes have private IP addresses only. It is invalid to specify both PrivateClusterConfig.enablePrivateNodes and this field at the same time. To update the default setting, use ClusterUpdate.desired_default_enable_private_nodes */
+  defaultEnablePrivateNodes?: boolean | undefined;
+  /** Optional. Contains the desired config of Ambient Networking mode on this cluster. */
+  ambientNetworkingConfig?: AmbientNetworkingConfig | undefined;
+  /** Optional. DataplaneV2Config specifies the DPv2 configuration. */
+  dataplaneV2Config?: DataplaneV2Config | undefined;
+  /** Optional. Configuration of Granular NAT for this cluster. */
+  granularNatConfig?: GranularNATConfig | undefined;
+  /** GatewayAPIConfig contains the desired config of Gateway API on this cluster. */
+  gatewayApiConfig?: GatewayAPIConfig | undefined;
+  /** Optional. The network suite tier for this cluster. */
+  networkSuite?: NetworkConfigNetworkSuiteEnum | (string & {}) | undefined;
+  /** The desired state of IPv6 connectivity to Google Services. By default, no private IPv6 access to or from Google Services (all access will be via IPv4) */
+  privateIpv6GoogleAccess?: NetworkConfigPrivateIpv6GoogleAccessEnum | (string & {}) | undefined;
+  /** Whether multi-networking is enabled for this cluster. */
+  enableMultiNetworking?: boolean | undefined;
+  /** ServiceExternalIPsConfig specifies if services with externalIPs field are blocked or not. */
+  serviceExternalIpsConfig?: ServiceExternalIPsConfig | undefined;
+  /** The desired datapath provider for this cluster. By default, uses the IPTables-based kube-proxy implementation. */
+  datapathProvider?: NetworkConfigDatapathProviderEnum | (string & {}) | undefined;
+  /** Output only. The relative name of the Google Compute Engine [network](https://cloud.google.com/compute/docs/networks-and-firewalls#networks) to which the cluster is connected. Example: projects/my-project/global/networks/my-network */
+  network?: string | undefined;
 }
-export type AutoMonitoringConfigScopeEnum = "SCOPE_UNSPECIFIED" | "ALL" | "NONE";
-/** AutoMonitoringConfig defines the configuration for GKE Workload Auto-Monitoring. */
-export interface AutoMonitoringConfig {
-  /** Scope for GKE Workload Auto-Monitoring. */
-  scope?: AutoMonitoringConfigScopeEnum | (string & {}) | undefined;
-}
-/** ManagedPrometheusConfig defines the configuration for Google Cloud Managed Service for Prometheus. */
-export interface ManagedPrometheusConfig {
-  /** GKE Workload Auto-Monitoring Configuration. */
-  autoMonitoringConfig?: AutoMonitoringConfig | undefined;
-  /** Enable Managed Collection. */
+/** ManagedMachineLearningDiagnosticsConfig is the configuration for the GKE Managed Machine Learning Diagnostics pipeline. */
+export interface ManagedMachineLearningDiagnosticsConfig {
+  /** Enable/Disable Managed Machine Learning Diagnostics. */
   enabled?: boolean | undefined;
 }
+/** Configuration for direct-path (via ALTS) with workload identity. This feature is not officially supported for external customers in Kubernetes Engine when using Workload Identity. */
+export interface WorkloadALTSConfig {
+  /** enable_alts controls whether the alts handshaker should be enabled or not for direct-path. Requires Workload Identity (workload_pool must be non-empty). */
+  enableAlts?: boolean | undefined;
+}
+export type FilterEventTypeItemEnum =
+  | "EVENT_TYPE_UNSPECIFIED"
+  | "UPGRADE_AVAILABLE_EVENT"
+  | "UPGRADE_EVENT"
+  | "SECURITY_BULLETIN_EVENT"
+  | "UPGRADE_INFO_EVENT";
+export type FilterEventTypeItemEnumList = Array<FilterEventTypeItemEnum | (string & {})>;
+/** Allows filtering to one or more specific event types. If event types are present, those and only those event types will be transmitted to the cluster. Other types will be skipped. If no filter is specified, or no event types are present, all event types will be sent */
+export interface Filter {
+  /** Event types to allowlist. */
+  eventType?: FilterEventTypeItemEnumList | undefined;
+}
+/** Pub/Sub specific notification config. */
+export interface PubSub {
+  /** Enable notifications for Pub/Sub. */
+  enabled?: boolean | undefined;
+  /** Allows filtering to one or more specific event types. If no filter is specified, or if a filter is specified with no event types, all event types will be sent */
+  filter?: Filter | undefined;
+  /** The desired Pub/Sub topic to which notifications will be sent by GKE. Format is `projects/{project}/topics/{topic}`. */
+  topic?: string | undefined;
+}
+/** NotificationConfig is the configuration of notifications. */
+export interface NotificationConfig {
+  /** Notification config for Pub/Sub. */
+  pubsub?: PubSub | undefined;
+}
+/** Time window specified for daily maintenance operations. */
+export interface DailyMaintenanceWindow {
+  /** Output only. Duration of the time window, automatically chosen to be smallest possible in the given scenario. */
+  duration?: string | undefined;
+  /** Time within the maintenance window to start the maintenance operations. It must be in format "HH:MM", where HH : [00-23] and MM : [00-59] GMT. */
+  startTime?: string | undefined;
+}
+export type MaintenanceExclusionOptionsScopeEnum =
+  | "NO_UPGRADES"
+  | "NO_MINOR_UPGRADES"
+  | "NO_MINOR_OR_NODE_UPGRADES"
+  | "NO_TARGET_NODE_VERSION_UPDATE";
+export type MaintenanceExclusionOptionsEndTimeBehaviorEnum =
+  | "END_TIME_BEHAVIOR_UNSPECIFIED"
+  | "UNTIL_END_OF_SUPPORT";
+/** Represents the Maintenance exclusion option. */
+export interface MaintenanceExclusionOptions {
+  /** Scope specifies the upgrade scope which upgrades are blocked by the exclusion. */
+  scope?: MaintenanceExclusionOptionsScopeEnum | (string & {}) | undefined;
+  /** EndTimeBehavior specifies the behavior of the exclusion end time. */
+  endTimeBehavior?: MaintenanceExclusionOptionsEndTimeBehaviorEnum | (string & {}) | undefined;
+}
+/** Represents an arbitrary window of time. */
+export interface TimeWindow {
+  /** MaintenanceExclusionOptions provides maintenance exclusion related options. */
+  maintenanceExclusionOptions?: MaintenanceExclusionOptions | undefined;
+  /** The time that the window first starts. */
+  startTime?: string | undefined;
+  /** The time that the window ends. The end time should take place after the start time. */
+  endTime?: string | undefined;
+}
+/** Represents an arbitrary window of time that recurs. */
+export interface RecurringTimeWindow {
+  /** An RRULE (https://tools.ietf.org/html/rfc5545#section-3.8.5.3) for how this window reccurs. They go on for the span of time between the start and end time. For example, to have something repeat every weekday, you'd use: `FREQ=WEEKLY;BYDAY=MO,TU,WE,TH,FR` To repeat some window daily (equivalent to the DailyMaintenanceWindow): `FREQ=DAILY` For the first weekend of every month: `FREQ=MONTHLY;BYSETPOS=1;BYDAY=SA,SU` This specifies how frequently the window starts. Eg, if you wanted to have a 9-5 UTC-4 window every weekday, you'd use something like: ``` start time = 2019-01-01T09:00:00-0400 end time = 2019-01-01T17:00:00-0400 recurrence = FREQ=WEEKLY;BYDAY=MO,TU,WE,TH,FR ``` Windows can span multiple days. Eg, to make the window encompass every weekend from midnight Saturday till the last minute of Sunday UTC: ``` start time = 2019-01-05T00:00:00Z end time = 2019-01-07T23:59:00Z recurrence = FREQ=WEEKLY;BYDAY=SA ``` Note the start and end time's specific dates are largely arbitrary except to specify duration of the window and when it first starts. The FREQ values of HOURLY, MINUTELY, and SECONDLY are not supported. */
+  recurrence?: string | undefined;
+  /** The window of the first recurrence. */
+  window?: TimeWindow | undefined;
+}
+export type TimeWindowMap = { [key: string]: TimeWindow | undefined };
+/** Represents a time of day. The date and time zone are either not significant or are specified elsewhere. An API may choose to allow leap seconds. Related types are google.type.Date and `google.protobuf.Timestamp`. */
+export interface TimeOfDay {
+  /** Minutes of an hour. Must be greater than or equal to 0 and less than or equal to 59. */
+  minutes?: number | undefined;
+  /** Fractions of seconds, in nanoseconds. Must be greater than or equal to 0 and less than or equal to 999,999,999. */
+  nanos?: number | undefined;
+  /** Hours of a day in 24 hour format. Must be greater than or equal to 0 and typically must be less than or equal to 23. An API may choose to allow the value "24:00:00" for scenarios like business closing time. */
+  hours?: number | undefined;
+  /** Seconds of a minute. Must be greater than or equal to 0 and typically must be less than or equal to 59. An API may allow the value 60 if it allows leap-seconds. */
+  seconds?: number | undefined;
+}
+/** Represents a whole or partial calendar date, such as a birthday. The time of day and time zone are either specified elsewhere or are insignificant. The date is relative to the Gregorian Calendar. This can represent one of the following: * A full date, with non-zero year, month, and day values. * A month and day, with a zero year (for example, an anniversary). * A year on its own, with a zero month and a zero day. * A year and month, with a zero day (for example, a credit card expiration date). Related types: * google.type.TimeOfDay * google.type.DateTime * google.protobuf.Timestamp */
+export interface Container_Date {
+  /** Day of a month. Must be from 1 to 31 and valid for the year and month, or 0 to specify a year by itself or a year and month where the day isn't significant. */
+  day?: number | undefined;
+  /** Month of a year. Must be from 1 to 12, or 0 to specify a year without a month and day. */
+  month?: number | undefined;
+  /** Year of the date. Must be from 1 to 9999, or 0 to specify a date without a year. */
+  year?: number | undefined;
+}
+/** Represents an arbitrary window of time that recurs. Alternative to RecurringTimeWindow, with renamed fields. */
+export interface RecurringMaintenanceWindow {
+  /** Required. Start time of the window on days that it is scheduled, assuming UTC timezone. */
+  windowStartTime?: TimeOfDay | undefined;
+  /** Required. Duration of the window. */
+  windowDuration?: string | undefined;
+  /** Optional. Windows will not be scheduled before that day. Depending on the recurrence, this may be the date the first window appears. Days are measured in the UTC timezone. This setting must be used when INTERVAL>1 or FREQ=WEEKLY/MONTHLY and no BYDAY specified. */
+  delayUntil?: Container_Date | undefined;
+  /** Required. An RRULE (https://tools.ietf.org/html/rfc5545#section-3.8.5.3) for how this window reccurs. For example, to have something repeat every weekday, you'd use: `FREQ=WEEKLY;BYDAY=MO,TU,WE,TH,FR` To repeat some window daily (equivalent to the DailyMaintenanceWindow): `FREQ=DAILY` For the first weekend of every month: `FREQ=MONTHLY;BYSETPOS=1;BYDAY=SA,SU` The FREQ values of HOURLY, MINUTELY, and SECONDLY are not supported. */
+  recurrence?: string | undefined;
+}
+/** MaintenanceWindow defines the maintenance window to be used for the cluster. */
+export interface MaintenanceWindow {
+  /** DailyMaintenanceWindow specifies a daily maintenance operation window. */
+  dailyMaintenanceWindow?: DailyMaintenanceWindow | undefined;
+  /** RecurringWindow specifies some number of recurring time periods for maintenance to occur. The time windows may be overlapping. If no maintenance windows are set, maintenance can occur at any time. */
+  recurringWindow?: RecurringTimeWindow | undefined;
+  /** Exceptions to maintenance window. Non-emergency maintenance should not occur in these windows. */
+  maintenanceExclusions?: TimeWindowMap | undefined;
+  /** RecurringMaintenanceWindow specifies some number of recurring time periods for maintenance to occur. The time windows may be overlapping. If no maintenance windows are set, maintenance can occur at any time. Alternative to RecurringWindow, with renamed fields. */
+  recurringMaintenanceWindow?: RecurringMaintenanceWindow | undefined;
+}
+/** DisruptionBudget defines the upgrade disruption budget for the cluster control plane. */
+export interface DisruptionBudget {
+  /** Output only. The last time a minor version upgrade was performed on the control plane. */
+  lastMinorVersionDisruptionTime?: string | undefined;
+  /** Optional. The minimum duration between two patch version upgrades of the control plane. */
+  patchVersionDisruptionInterval?: string | undefined;
+  /** Optional. The minimum duration between two minor version upgrades of the control plane. */
+  minorVersionDisruptionInterval?: string | undefined;
+  /** Output only. The last time a disruption was performed on the control plane. */
+  lastDisruptionTime?: string | undefined;
+}
+/** MaintenancePolicy defines the maintenance policy to be used for the cluster. */
+export interface MaintenancePolicy {
+  /** Specifies the maintenance window in which maintenance may be performed. */
+  window?: MaintenanceWindow | undefined;
+  /** Optional. The upgrade disruption budget for the cluster control plane. */
+  disruptionBudget?: DisruptionBudget | undefined;
+  /** A hash identifying the version of this policy, so that updates to fields of the policy won't accidentally undo intermediate changes (and so that users of the API unaware of some fields won't accidentally remove other fields). Make a `get()` request to the cluster to get the current resource version and include it with requests to set the policy. */
+  resourceVersion?: string | undefined;
+}
+export type DatabaseEncryptionCurrentStateEnum =
+  | "CURRENT_STATE_UNSPECIFIED"
+  | "CURRENT_STATE_ENCRYPTED"
+  | "CURRENT_STATE_DECRYPTED"
+  | "CURRENT_STATE_ENCRYPTION_PENDING"
+  | "CURRENT_STATE_ENCRYPTION_ERROR"
+  | "CURRENT_STATE_DECRYPTION_PENDING"
+  | "CURRENT_STATE_DECRYPTION_ERROR"
+  | "CURRENT_STATE_ALL_OBJECTS_ENCRYPTION_ENABLED"
+  | "CURRENT_STATE_ALL_OBJECTS_ENCRYPTION_PENDING"
+  | "CURRENT_STATE_ALL_OBJECTS_ENCRYPTION_ERROR";
+export type DatabaseEncryptionStateEnum =
+  | "UNKNOWN"
+  | "ENCRYPTED"
+  | "DECRYPTED"
+  | "ALL_OBJECTS_ENCRYPTION_ENABLED";
+/** OperationError records errors seen from CloudKMS keys encountered during updates to DatabaseEncryption configuration. */
+export interface OperationError {
+  /** Time when the CloudKMS error was seen. */
+  timestamp?: string | undefined;
+  /** CloudKMS key resource that had the error. */
+  keyName?: string | undefined;
+  /** Description of the error seen during the operation. */
+  errorMessage?: string | undefined;
+}
+export type OperationErrorList = Array<OperationError>;
+/** Configuration of etcd encryption. */
+export interface DatabaseEncryption {
+  /** Name of CloudKMS key to use for the encryption of secrets in etcd. Ex. projects/my-project/locations/global/keyRings/my-ring/cryptoKeys/my-key */
+  keyName?: string | undefined;
+  /** Output only. The current state of etcd encryption. */
+  currentState?: DatabaseEncryptionCurrentStateEnum | (string & {}) | undefined;
+  /** The desired state of etcd encryption. */
+  state?: DatabaseEncryptionStateEnum | (string & {}) | undefined;
+  /** Output only. Records errors seen during DatabaseEncryption update operations. */
+  lastOperationErrors?: OperationErrorList | undefined;
+  /** Output only. Keys in use by the cluster for decrypting existing objects, in addition to the key in `key_name`. Each item is a CloudKMS key resource. */
+  decryptionKeys?: StringList | undefined;
+}
+export type NodePoolStatusEnum =
+  | "STATUS_UNSPECIFIED"
+  | "PROVISIONING"
+  | "RUNNING"
+  | "RUNNING_WITH_ERROR"
+  | "RECONCILING"
+  | "STOPPING"
+  | "ERROR";
+export type AdditionalNodeNetworkConfigStackTypeEnum =
+  | "STACK_TYPE_UNSPECIFIED"
+  | "IPV4"
+  | "IPV4_IPV6"
+  | "IPV6";
+/** AdditionalNodeNetworkConfig is the configuration for additional node networks within the NodeNetworkConfig message */
+export interface AdditionalNodeNetworkConfig {
+  /** Name of the subnetwork where the additional interface belongs */
+  subnetwork?: string | undefined;
+  /** Optional. Additional NIC stack type, configured by the client. */
+  stackType?: AdditionalNodeNetworkConfigStackTypeEnum | (string & {}) | undefined;
+  /** Name of the VPC where the additional interface belongs */
+  network?: string | undefined;
+}
+export type AdditionalNodeNetworkConfigList = Array<AdditionalNodeNetworkConfig>;
+/** [PRIVATE FIELD] Config for pod CIDR size overprovisioning. */
+export interface PodCIDROverprovisionConfig {
+  /** Whether Pod CIDR overprovisioning is disabled. Note: Pod CIDR overprovisioning is enabled by default. */
+  disable?: boolean | undefined;
+}
+export type NetworkTierConfigNetworkTierEnum =
+  | "NETWORK_TIER_UNSPECIFIED"
+  | "NETWORK_TIER_DEFAULT"
+  | "NETWORK_TIER_PREMIUM"
+  | "NETWORK_TIER_STANDARD";
+/** NetworkTierConfig contains network tier information. */
+export interface NetworkTierConfig {
+  /** Network tier configuration. */
+  networkTier?: NetworkTierConfigNetworkTierEnum | (string & {}) | undefined;
+}
+export type NodeNetworkConfigDatapathProviderEnum =
+  | "DATAPATH_PROVIDER_UNSPECIFIED"
+  | "LEGACY_DATAPATH"
+  | "ADVANCED_DATAPATH"
+  | "MIGRATE_TO_ADVANCED_DATAPATH"
+  | "MIGRATE_TO_LEGACY_DATAPATH";
+/** AdditionalPodNetworkConfig is the configuration for additional pod networks within the NodeNetworkConfig message */
+export interface AdditionalPodNetworkConfig {
+  /** The maximum number of pods per node which use this pod network. */
+  maxPodsPerNode?: MaxPodsConstraint | undefined;
+  /** The name of the secondary range on the subnet which provides IP address for this pod range. */
+  secondaryPodRange?: string | undefined;
+  /** Name of the subnetwork where the additional pod network belongs. */
+  subnetwork?: string | undefined;
+  /** The name of the network attachment for pods to communicate to; cannot be specified along with subnetwork or secondary_pod_range. */
+  networkAttachment?: string | undefined;
+}
+export type AdditionalPodNetworkConfigList = Array<AdditionalPodNetworkConfig>;
+export type NetworkPerformanceConfigTotalEgressBandwidthTierEnum = "TIER_UNSPECIFIED" | "TIER_1";
+export type NetworkPerformanceConfigExternalIpEgressBandwidthTierEnum =
+  | "TIER_UNSPECIFIED"
+  | "TIER_1";
+/** Configuration of all network bandwidth tiers */
+export interface NetworkPerformanceConfig {
+  /** Specifies the total network bandwidth tier for the NodePool. */
+  totalEgressBandwidthTier?:
+    | NetworkPerformanceConfigTotalEgressBandwidthTierEnum
+    | (string & {})
+    | undefined;
+  /** Specifies the network bandwidth tier for the NodePool for traffic to external/public IP addresses. */
+  externalIpEgressBandwidthTier?:
+    | NetworkPerformanceConfigExternalIpEgressBandwidthTierEnum
+    | (string & {})
+    | undefined;
+}
+/** Parameters for node pool-level network config. */
+export interface NodeNetworkConfig {
+  /** We specify the additional node networks for this node pool using this list. Each node network corresponds to an additional interface */
+  additionalNodeNetworkConfigs?: AdditionalNodeNetworkConfigList | undefined;
+  /** Optional. Immutable. The VPC network for the node pool. */
+  network?: string | undefined;
+  /** Output only. The utilization of the IPv4 range for the pod. The ratio is Usage/[Total number of IPs in the secondary range], Usage=numNodes*numZones*podIPsPerNode. */
+  podIpv4RangeUtilization?: number | undefined;
+  /** Optional. The subnetwork name/path for the node pool. Format: projects/{project}/regions/{region}/subnetworks/{subnetwork} If the cluster is associated with multiple subnetworks, the subnetwork can be either: - A user supplied subnetwork name during node pool creation (e.g., `my-subnet`). The name must be between 1 and 63 characters long, start with a letter, contain only letters, numbers, and hyphens, and end with a letter or a number. - A full subnetwork path during node pool creation, such as `projects/gke-project/regions/us-central1/subnetworks/my-subnet` - A subnetwork path picked based on the IP utilization during node pool creation and is immutable. */
+  subnetwork?: string | undefined;
+  /** [PRIVATE FIELD] Pod CIDR size overprovisioning config for the node pool. Pod CIDR size per node depends on max_pods_per_node. By default, the value of max_pods_per_node is rounded off to next power of 2 and we then double that to get the size of pod CIDR block per node. Example: max_pods_per_node of 30 would result in 64 IPs (/26). This config can disable the doubling of IPs (we still round off to next power of 2) Example: max_pods_per_node of 30 will result in 32 IPs (/27) when overprovisioning is disabled. */
+  podCidrOverprovisionConfig?: PodCIDROverprovisionConfig | undefined;
+  /** Immutable. The accelerator network profile for the node pool. Set to "auto" to have GKE create and manage a profile for the node pool's machine type, or set to the name of an existing AcceleratorNetworkProfile that belongs to the same cluster. If specified, the network configuration of the nodes in this node pool is managed by the profile. */
+  acceleratorNetworkProfile?: string | undefined;
+  /** Output only. The network tier configuration for the node pool inherits from the cluster-level configuration and remains immutable throughout the node pool's lifecycle, including during upgrades. */
+  networkTierConfig?: NetworkTierConfig | undefined;
+  /** The IP address range for pod IPs in this node pool. Only applicable if `create_pod_range` is true. Set to blank to have a range chosen with the default size. Set to /netmask (e.g. `/14`) to have a range chosen with a specific netmask. Set to a [CIDR](https://en.wikipedia.org/wiki/Classless_Inter-Domain_Routing) notation (e.g. `10.96.0.0/14`) to pick a specific range to use. Only applicable if `ip_allocation_policy.use_ip_aliases` is true. This field cannot be changed after the node pool has been created. */
+  podIpv4CidrBlock?: string | undefined;
+  /** The datapath provider for this node pool. */
+  datapathProvider?: NodeNetworkConfigDatapathProviderEnum | (string & {}) | undefined;
+  /** Input only. Whether to create a new range for pod IPs in this node pool. Defaults are provided for `pod_range` and `pod_ipv4_cidr_block` if they are not specified. If neither `create_pod_range` or `pod_range` are specified, the cluster-level default (`ip_allocation_policy.cluster_ipv4_cidr_block`) is used. Only applicable if `ip_allocation_policy.use_ip_aliases` is true. This field cannot be changed after the node pool has been created. */
+  createPodRange?: boolean | undefined;
+  /** The ID of the secondary range for pod IPs. If `create_pod_range` is true, this ID is used for the new range. If `create_pod_range` is false, uses an existing secondary range with this ID. Only applicable if `ip_allocation_policy.use_ip_aliases` is true. This field cannot be changed after the node pool has been created. */
+  podRange?: string | undefined;
+  /** We specify the additional pod networks for this node pool using this list. Each pod network corresponds to an additional alias IP range for the node */
+  additionalPodNetworkConfigs?: AdditionalPodNetworkConfigList | undefined;
+  /** Whether nodes have internal IP addresses only. If enable_private_nodes is not specified, then the value is derived from Cluster.NetworkConfig.default_enable_private_nodes */
+  enablePrivateNodes?: boolean | undefined;
+  /** Network bandwidth tier configuration. */
+  networkPerformanceConfig?: NetworkPerformanceConfig | undefined;
+}
+export type BlueGreenInfoPhaseEnum =
+  | "PHASE_UNSPECIFIED"
+  | "UPDATE_STARTED"
+  | "CREATING_GREEN_POOL"
+  | "CORDONING_BLUE_POOL"
+  | "WAITING_TO_DRAIN_BLUE_POOL"
+  | "DRAINING_BLUE_POOL"
+  | "NODE_POOL_SOAKING"
+  | "DELETING_BLUE_POOL"
+  | "ROLLBACK_STARTED";
+/** Information relevant to blue-green upgrade. */
+export interface BlueGreenInfo {
+  /** Current blue-green upgrade phase. */
+  phase?: BlueGreenInfoPhaseEnum | (string & {}) | undefined;
+  /** Version of green pool. */
+  greenPoolVersion?: string | undefined;
+  /** Time to start deleting blue pool to complete blue-green upgrade, in [RFC3339](https://www.ietf.org/rfc/rfc3339.txt) text format. */
+  bluePoolDeletionStartTime?: string | undefined;
+  /** The resource URLs of the [managed instance groups] (/compute/docs/instance-groups/creating-groups-of-managed-instances) associated with green pool. */
+  greenInstanceGroupUrls?: StringList | undefined;
+  /** The resource URLs of the [managed instance groups] (/compute/docs/instance-groups/creating-groups-of-managed-instances) associated with blue pool. */
+  blueInstanceGroupUrls?: StringList | undefined;
+}
+/** UpdateInfo contains resource (instance groups, etc), status and other intermediate information relevant to a node pool upgrade. */
+export interface UpdateInfo {
+  /** Information of a blue-green upgrade. */
+  blueGreenInfo?: BlueGreenInfo | undefined;
+}
+export type PlacementPolicyTypeEnum = "TYPE_UNSPECIFIED" | "COMPACT";
+/** PlacementPolicy defines the placement policy used by the node pool. */
+export interface PlacementPolicy {
+  /** TPU placement topology for pod slice node pool. https://cloud.google.com/tpu/docs/types-topologies#tpu_topologies */
+  tpuTopology?: string | undefined;
+  /** If set, refers to the name of a custom resource policy supplied by the user. The resource policy must be in the same project and region as the node pool. If not found, InvalidArgument error is returned. */
+  policyName?: string | undefined;
+  /** The type of placement. */
+  type?: PlacementPolicyTypeEnum | (string & {}) | undefined;
+}
+/** AutopilotConfig contains configuration of autopilot feature for this node pool. */
+export interface AutopilotConfig {
+  /** Denotes that nodes belonging to this node pool are Autopilot nodes. */
+  enabled?: boolean | undefined;
+}
+/** Defines the maintenance exclusion for the node pool. */
+export interface ExclusionUntilEndOfSupport {
+  /** Output only. The end time of the maintenance exclusion. It is output only. It is the cluster control plane version's end of support time, or end of extended support time when the cluster is on extended support channel. */
+  endTime?: string | undefined;
+  /** Optional. Indicates whether the exclusion is enabled. */
+  enabled?: boolean | undefined;
+  /** Output only. The start time of the maintenance exclusion. It is output only. It is the exclusion creation time. */
+  startTime?: string | undefined;
+}
+/** Defines the maintenance policy for the node pool. */
+export interface NodePoolMaintenancePolicy {
+  /** Optional. The exclusion until end of support for the node pool. */
+  exclusionUntilEndOfSupport?: ExclusionUntilEndOfSupport | undefined;
+}
+/** NodeDrainConfig contains the node drain related configurations for this node pool. */
+export interface NodeDrainConfig {
+  /** The duration of the grace termination period for node drain. */
+  graceTerminationDuration?: string | undefined;
+  /** Whether to respect PDB during node pool deletion. */
+  respectPdbDuringNodePoolDeletion?: boolean | undefined;
+  /** The duration of the PDB timeout period for node drain. */
+  pdbTimeoutDuration?: string | undefined;
+}
+/** QueuedProvisioning defines the queued provisioning used by the node pool. */
+export interface QueuedProvisioning {
+  /** Denotes that this node pool is QRM specific, meaning nodes can be only obtained through queuing via the Cluster Autoscaler ProvisioningRequest API. */
+  enabled?: boolean | undefined;
+}
+/** Best effort provisioning. */
+export interface BestEffortProvisioning {
+  /** When this is enabled, cluster/node pool creations will ignore non-fatal errors like stockout to best provision as many nodes as possible right now and eventually bring up all target number of nodes */
+  enabled?: boolean | undefined;
+  /** Minimum number of nodes to be provisioned to be considered as succeeded, and the rest of nodes will be provisioned gradually and eventually when stockout issue has been resolved. */
+  minProvisionNodes?: number | undefined;
+}
+/** Contains expiry information about the kubelet certificate. */
+export interface KubeletCertInfo {
+  /** Output only. */
+  nonTpmBootstrapCertExpireTime?: string | undefined;
+  /** Output only. */
+  tpmBootstrapCertExpireTime?: string | undefined;
+}
+/** NodePool contains the name and configuration for a cluster's node pool. Node pools are a set of nodes (i.e. VM's), with a common configuration and specification, under the control of the cluster master. They may have a set of Kubernetes labels applied to them, which may be used to reference them during pod scheduling. They may also be resized up or down, to accommodate the workload. */
+export interface NodePool {
+  /** Output only. The status of the nodes in this pool instance. */
+  status?: NodePoolStatusEnum | (string & {}) | undefined;
+  /** The node configuration of the pool. */
+  config?: NodeConfig | undefined;
+  /** NodeManagement configuration for this NodePool. */
+  management?: NodeManagement | undefined;
+  /** The constraint on the maximum number of pods that can be run simultaneously on a node in the node pool. */
+  maxPodsConstraint?: MaxPodsConstraint | undefined;
+  /** Networking configuration for this NodePool. If specified, it overrides the cluster-level defaults. */
+  networkConfig?: NodeNetworkConfig | undefined;
+  /** Output only. Update info contains relevant information during a node pool update. */
+  updateInfo?: UpdateInfo | undefined;
+  /** Specifies the node placement policy. */
+  placementPolicy?: PlacementPolicy | undefined;
+  /** Output only. The pod CIDR block size per node in this node pool. */
+  podIpv4CidrSize?: number | undefined;
+  /** Output only. The resource URLs of the [managed instance groups](https://cloud.google.com/compute/docs/instance-groups/creating-groups-of-managed-instances) associated with this node pool. During the node pool blue-green upgrade operation, the URLs contain both blue and green resources. */
+  instanceGroupUrls?: StringList | undefined;
+  /** The name of the node pool. */
+  name?: string | undefined;
+  /** Specifies the autopilot configuration for this node pool. This field is exclusively reserved for Cluster Autoscaler. */
+  autopilotConfig?: AutopilotConfig | undefined;
+  /** Optional. Specifies the maintenance policy for the node pool. */
+  maintenancePolicy?: NodePoolMaintenancePolicy | undefined;
+  /** The version of Kubernetes running on this NodePool's nodes. If unspecified, it defaults as described [here](https://cloud.google.com/kubernetes-engine/versioning#specifying_node_version). */
+  version?: string | undefined;
+  /** Specifies the node drain configuration for this node pool. */
+  nodeDrainConfig?: NodeDrainConfig | undefined;
+  /** The list of Google Compute Engine [zones](https://cloud.google.com/compute/docs/zones#available) in which the NodePool's nodes should be located. If this value is unspecified during node pool creation, the [Cluster.Locations](https://cloud.google.com/kubernetes-engine/docs/reference/rest/v1/projects.locations.clusters#Cluster.FIELDS.locations) value will be used, instead. Warning: changing node pool locations will result in nodes being added and/or removed. */
+  locations?: StringList | undefined;
+  /** Specifies the configuration of queued provisioning. */
+  queuedProvisioning?: QueuedProvisioning | undefined;
+  /** Autoscaler configuration for this NodePool. Autoscaler is enabled only if a valid configuration is present. */
+  autoscaling?: NodePoolAutoscaling | undefined;
+  /** This checksum is computed by the server based on the value of node pool fields, and may be sent on update requests to ensure the client has an up-to-date value before proceeding. */
+  etag?: string | undefined;
+  /** Output only. Server-defined URL for the resource. */
+  selfLink?: string | undefined;
+  /** The initial node count for the pool. You must ensure that your Compute Engine [resource quota](https://cloud.google.com/compute/quotas) is sufficient for this number of instances. You must also have available firewall and routes quota. */
+  initialNodeCount?: number | undefined;
+  /** Which conditions caused the current node pool state. */
+  conditions?: StatusConditionList | undefined;
+  /** Upgrade settings control disruption and speed of the upgrade. */
+  upgradeSettings?: UpgradeSettings | undefined;
+  /** Output only. Deprecated. Use conditions instead. Additional information about the current status of this node pool instance, if available. */
+  statusMessage?: string | undefined;
+  /** Enable best effort provisioning for nodes */
+  bestEffortProvisioning?: BestEffortProvisioning | undefined;
+  /** Output only. Contains expiry information about the kubelet certificate. */
+  kubeletCertInfo?: KubeletCertInfo | undefined;
+}
+export type NodePoolList = Array<NodePool>;
+/** Collection of Compute Engine network tags that can be applied to a node's underlying VM instance. (See `tags` field in [`NodeConfig`](/kubernetes-engine/docs/reference/rest/v1/NodeConfig)). */
+export interface NetworkTags {
+  /** List of network tags. */
+  tags?: StringList | undefined;
+}
+/** node pool configs that apply to all auto-provisioned node pools in autopilot clusters and node auto-provisioning enabled clusters */
+export interface NodePoolAutoConfig {
+  /** Resource manager tag keys and values to be attached to the nodes for managing Compute Engine firewalls using Network Firewall Policies. */
+  resourceManagerTags?: ResourceManagerTags | undefined;
+  /** The list of instance tags applied to all nodes. Tags are used to identify valid sources or targets for network firewalls and are specified by the client during cluster creation. Each tag within the list must comply with RFC1035. */
+  networkTags?: NetworkTags | undefined;
+  /** NodeKubeletConfig controls the defaults for autoprovisioned node-pools. Currently only `insecure_kubelet_readonly_port_enabled` can be set here. */
+  nodeKubeletConfig?: NodeKubeletConfig | undefined;
+  /** Output only. Configuration options for Linux nodes. */
+  linuxNodeConfig?: LinuxNodeConfig | undefined;
+}
+/** NodePoolUpgradeConcurrencyConfig is the configuration for the node pool auto upgrade concurrency. */
+export interface NodePoolUpgradeConcurrencyConfig {
+  /** If set, no more than max_count node pools can be upgraded concurrently. */
+  maxCount?: bigint | undefined;
+}
+/** Configuration for returning group information from authenticators. */
+export interface AuthenticatorGroupsConfig {
+  /** The name of the security group-of-groups to be used. Only relevant if enabled = true. */
+  securityGroup?: string | undefined;
+  /** Whether this cluster should return group membership lookups during authentication using a group of security groups. */
+  enabled?: boolean | undefined;
+}
+/** UserManagedKeysConfig holds the resource address to Keys which are used for signing certs and token that are used for communication within cluster. */
+export interface UserManagedKeysConfig {
+  /** Resource path of the Certificate Authority Service caPool to use for the etcd peer CA in this cluster. */
+  etcdPeerCa?: string | undefined;
+  /** The Certificate Authority Service caPool to use for the cluster CA in this cluster. */
+  clusterCa?: string | undefined;
+  /** The Cloud KMS cryptoKeyVersions to use for verifying service account JWTs issued by this cluster. Format: `projects/{project}/locations/{location}/keyRings/{keyring}/cryptoKeys/{cryptoKey}/cryptoKeyVersions/{cryptoKeyVersion}` */
+  serviceAccountVerificationKeys?: StringList | undefined;
+  /** The Cloud KMS cryptoKey to use for Confidential Hyperdisk on the control plane nodes. */
+  controlPlaneDiskEncryptionKey?: string | undefined;
+  /** Resource path of the Certificate Authority Service caPool to use for the etcd API CA in this cluster. */
+  etcdApiCa?: string | undefined;
+  /** The Certificate Authority Service caPool to use for the aggregation CA in this cluster. */
+  aggregationCa?: string | undefined;
+  /** The Cloud KMS cryptoKeyVersions to use for signing service account JWTs issued by this cluster. Format: `projects/{project}/locations/{location}/keyRings/{keyring}/cryptoKeys/{cryptoKey}/cryptoKeyVersions/{cryptoKeyVersion}` */
+  serviceAccountSigningKeys?: StringList | undefined;
+  /** Output only. All of the versions of the Cloud KMS cryptoKey that are used by Confidential Hyperdisks on the control plane nodes. */
+  controlPlaneDiskEncryptionKeyVersions?: StringList | undefined;
+  /** Resource path of the Cloud KMS cryptoKey to use for encryption of internal etcd backups. */
+  gkeopsEtcdBackupEncryptionKey?: string | undefined;
+}
+/** Configuration for Cloud TPU. This message is deprecated due to the deprecation of 2VM TPU. The end of life date for 2VM TPU is 2025-04-25. */
+export interface TpuConfig {
+  /** Whether to use service networking for Cloud TPU or not. */
+  useServiceNetworking?: boolean | undefined;
+  /** Whether Cloud TPU integration is enabled or not. */
+  enabled?: boolean | undefined;
+  /** IPv4 CIDR block reserved for Cloud TPU in the VPC. */
+  ipv4CidrBlock?: string | undefined;
+}
+export type ControlPlaneEgressModeEnum = "MODE_UNSPECIFIED" | "VIA_CONTROL_PLANE" | "NONE";
+/** ControlPlaneEgress defines the settings needed to enable control plane egress control. */
+export interface ControlPlaneEgress {
+  /** Defines the mode of control plane egress. */
+  mode?: ControlPlaneEgressModeEnum | (string & {}) | undefined;
+}
+/** ParentProductConfig is the configuration of the parent product of the cluster. This field is used by Google internal products that are built on top of a GKE cluster and take the ownership of the cluster. */
+export interface ParentProductConfig {
+  /** Labels contain the configuration of the parent product. */
+  labels?: StringMap | undefined;
+  /** Name of the parent product associated with the cluster. */
+  productName?: string | undefined;
+}
+export type AnonymousAuthenticationConfigModeEnum = "MODE_UNSPECIFIED" | "ENABLED" | "LIMITED";
+/** AnonymousAuthenticationConfig defines the settings needed to limit endpoints that allow anonymous authentication. */
+export interface AnonymousAuthenticationConfig {
+  /** Defines the mode of limiting anonymous access in the cluster. */
+  mode?: AnonymousAuthenticationConfigModeEnum | (string & {}) | undefined;
+}
+export type ClusterTelemetryTypeEnum = "UNSPECIFIED" | "DISABLED" | "ENABLED" | "SYSTEM_ONLY";
+/** Telemetry integration for the cluster. */
+export interface ClusterTelemetry {
+  /** Type of the integration. */
+  type?: ClusterTelemetryTypeEnum | (string & {}) | undefined;
+}
+/** Configuration for controlling master global access settings. */
+export interface PrivateClusterMasterGlobalAccessConfig {
+  /** Whenever master is accessible globally or not. */
+  enabled?: boolean | undefined;
+}
+/** Configuration options for private clusters. */
+export interface PrivateClusterConfig {
+  /** Whether the master's internal IP address is used as the cluster endpoint. Use ControlPlaneEndpointsConfig.IPEndpointsConfig.enable_public_endpoint instead. Note that the value of enable_public_endpoint is reversed: if enable_private_endpoint is false, then enable_public_endpoint will be true. */
+  enablePrivateEndpoint?: boolean | undefined;
+  /** Output only. The peering name in the customer VPC used by this cluster. */
+  peeringName?: string | undefined;
+  /** Output only. The external IP address of this cluster's master endpoint. Deprecated: Use ControlPlaneEndpointsConfig.IPEndpointsConfig.public_endpoint instead. */
+  publicEndpoint?: string | undefined;
+  /** Subnet to provision the master's private endpoint during cluster creation. Specified in projects/*\/regions/*\/subnetworks/* format. Deprecated: Use ControlPlaneEndpointsConfig.IPEndpointsConfig.private_endpoint_subnetwork instead. */
+  privateEndpointSubnetwork?: string | undefined;
+  /** Whether nodes have internal IP addresses only. If enabled, all nodes are given only RFC 1918 private addresses and communicate with the master via private networking. Deprecated: Use NetworkConfig.default_enable_private_nodes instead. */
+  enablePrivateNodes?: boolean | undefined;
+  /** Output only. The internal IP address of this cluster's master endpoint. Deprecated: Use ControlPlaneEndpointsConfig.IPEndpointsConfig.private_endpoint instead. */
+  privateEndpoint?: string | undefined;
+  /** The IP range in CIDR notation to use for the hosted master network. This range will be used for assigning internal IP addresses to the master or set of masters, as well as the ILB VIP. This range must not overlap with any other ranges in use within the cluster's network. */
+  masterIpv4CidrBlock?: string | undefined;
+  /** Controls master global access settings. Deprecated: Use ControlPlaneEndpointsConfig.IPEndpointsConfig.enable_global_access instead. */
+  masterGlobalAccessConfig?: PrivateClusterMasterGlobalAccessConfig | undefined;
+}
+export type SecurityPostureConfigModeEnum =
+  | "MODE_UNSPECIFIED"
+  | "DISABLED"
+  | "BASIC"
+  | "ENTERPRISE";
+export type SecurityPostureConfigVulnerabilityModeEnum =
+  | "VULNERABILITY_MODE_UNSPECIFIED"
+  | "VULNERABILITY_DISABLED"
+  | "VULNERABILITY_BASIC"
+  | "VULNERABILITY_ENTERPRISE";
+/** SecurityPostureConfig defines the flags needed to enable/disable features for the Security Posture API. */
+export interface SecurityPostureConfig {
+  /** Sets which mode to use for Security Posture features. */
+  mode?: SecurityPostureConfigModeEnum | (string & {}) | undefined;
+  /** Deprecated: Vulnerability scanning is no longer supported. For more details, see https://cloud.google.com/kubernetes-engine/docs/deprecations/posture-management-deprecation. Sets which mode to use for vulnerability scanning. */
+  vulnerabilityMode?: SecurityPostureConfigVulnerabilityModeEnum | (string & {}) | undefined;
+}
+export type ReleaseChannelChannelEnum = "UNSPECIFIED" | "RAPID" | "REGULAR" | "STABLE" | "EXTENDED";
+/** ReleaseChannel indicates which release channel a cluster is subscribed to. Release channels are arranged in order of risk. When a cluster is subscribed to a release channel, Google maintains both the master version and the node version. Node auto-upgrade defaults to true and cannot be disabled. */
+export interface ReleaseChannel {
+  /** channel specifies which release channel the cluster is subscribed to. */
+  channel?: ReleaseChannelChannelEnum | (string & {}) | undefined;
+}
+export type GkeAutoUpgradeConfigPatchModeEnum = "PATCH_MODE_UNSPECIFIED" | "ACCELERATED";
+/** GkeAutoUpgradeConfig is the configuration for GKE auto upgrades. */
+export interface GkeAutoUpgradeConfig {
+  /** PatchMode specifies how auto upgrade patch builds should be selected. */
+  patchMode?: GkeAutoUpgradeConfigPatchModeEnum | (string & {}) | undefined;
+}
+/** Configuration for the PodSecurityPolicy feature. */
+export interface PodSecurityPolicyConfig {
+  /** Enable the PodSecurityPolicy controller for this cluster. If enabled, pods must be valid under a PodSecurityPolicy to be created. */
+  enabled?: boolean | undefined;
+}
+/** RollbackSafeUpgrade is the configuration for the rollback safe upgrade. */
+export interface RollbackSafeUpgrade {
+  /** A user-defined period for the cluster remains in the rollbackable state. ex: {seconds: 21600}. */
+  controlPlaneSoakDuration?: string | undefined;
+}
+/** Defines the details of a compliance standard. */
+export interface ComplianceStandard {
+  /** Name of the compliance standard. */
+  standard?: string | undefined;
+}
+export type ComplianceStandardList = Array<ComplianceStandard>;
+export type CompliancePostureConfigModeEnum = "MODE_UNSPECIFIED" | "DISABLED" | "ENABLED";
+/** Deprecated: Compliance Posture is no longer supported. For more details, see https://cloud.google.com/kubernetes-engine/docs/deprecations/posture-management-deprecation. CompliancePostureConfig defines the settings needed to enable/disable features for the Compliance Posture. */
+export interface CompliancePostureConfig {
+  /** List of enabled compliance standards. */
+  complianceStandards?: ComplianceStandardList | undefined;
+  /** Defines the enablement mode for Compliance Posture. */
+  mode?: CompliancePostureConfigModeEnum | (string & {}) | undefined;
+}
+export type FleetMembershipTypeEnum = "MEMBERSHIP_TYPE_UNSPECIFIED" | "LIGHTWEIGHT";
+/** Fleet is the fleet configuration for the cluster. */
+export interface Fleet {
+  /** The type of the cluster's fleet membership. */
+  membershipType?: FleetMembershipTypeEnum | (string & {}) | undefined;
+  /** Output only. The full resource name of the registered fleet membership of the cluster, in the format `//gkehub.googleapis.com/projects/*\/locations/*\/memberships/*`. */
+  membership?: string | undefined;
+  /** Output only. Whether the cluster has been registered through the fleet API. */
+  preRegistered?: boolean | undefined;
+  /** The Fleet host project(project ID or project number) where this cluster will be registered to. This field cannot be changed after the cluster has been registered. */
+  project?: string | undefined;
+}
+export type AdditionalIPRangesConfigStatusEnum = "STATUS_UNSPECIFIED" | "ACTIVE" | "DRAINING";
+/** AdditionalIPRangesConfig is the configuration for individual additional subnetwork attached to the cluster */
+export interface AdditionalIPRangesConfig {
+  /** Name of the subnetwork. This can be the full path of the subnetwork or just the name. Example1: my-subnet Example2: projects/gke-project/regions/us-central1/subnetworks/my-subnet */
+  subnetwork?: string | undefined;
+  /** Draining status of the additional subnet. */
+  status?: AdditionalIPRangesConfigStatusEnum | (string & {}) | undefined;
+  /** List of secondary ranges names within this subnetwork that can be used for pod IPs. Example1: gke-pod-range1 Example2: gke-pod-range1,gke-pod-range2 */
+  podIpv4RangeNames?: StringList | undefined;
+}
+export type AdditionalIPRangesConfigList = Array<AdditionalIPRangesConfig>;
+export type IPAllocationPolicyIpv6AccessTypeEnum =
+  | "IPV6_ACCESS_TYPE_UNSPECIFIED"
+  | "INTERNAL"
+  | "EXTERNAL";
+export type IPAllocationPolicyStackTypeEnum =
+  | "STACK_TYPE_UNSPECIFIED"
+  | "IPV4"
+  | "IPV4_IPV6"
+  | "IPV6";
+/** AutoIpamConfig contains all information related to Auto IPAM */
+export interface AutoIpamConfig {
+  /** The flag that enables Auto IPAM on this cluster */
+  enabled?: boolean | undefined;
+}
+/** RangeInfo contains the range name and the range utilization by this cluster. */
+export interface RangeInfo {
+  /** Output only. The utilization of the range. */
+  utilization?: number | undefined;
+  /** Output only. Name of a range. */
+  rangeName?: string | undefined;
+}
+export type RangeInfoList = Array<RangeInfo>;
+/** AdditionalPodRangesConfig is the configuration for additional pod secondary ranges supporting the ClusterUpdate message. */
+export interface AdditionalPodRangesConfig {
+  /** Output only. Information for additional pod range. */
+  podRangeInfo?: RangeInfoList | undefined;
+  /** Name for pod secondary ipv4 range which has the actual range defined ahead. */
+  podRangeNames?: StringList | undefined;
+}
+/** Configuration for controlling how IPs are allocated in the cluster. */
+export interface IPAllocationPolicy {
+  /** This field is deprecated, use cluster_ipv4_cidr_block. */
+  clusterIpv4Cidr?: string | undefined;
+  /** Output only. The additional IP ranges that are added to the cluster. These IP ranges can be used by new node pools to allocate node and pod IPs automatically. Each AdditionalIPRangesConfig corresponds to a single subnetwork. Once a range is removed it will not show up in IPAllocationPolicy. */
+  additionalIpRangesConfigs?: AdditionalIPRangesConfigList | undefined;
+  /** The name of the secondary range to be used as for the services CIDR block. The secondary range will be used for service ClusterIPs. This must be an existing secondary range associated with the cluster subnetwork. This field is only applicable with use_ip_aliases and create_subnetwork is false. */
+  servicesSecondaryRangeName?: string | undefined;
+  /** Output only. The subnet's IPv6 CIDR block used by nodes and pods. */
+  subnetIpv6CidrBlock?: string | undefined;
+  /** This field is deprecated, use services_ipv4_cidr_block. */
+  servicesIpv4Cidr?: string | undefined;
+  /** The IP address range for the cluster pod IPs. If this field is set, then `cluster.cluster_ipv4_cidr` must be left blank. This field is only applicable when `use_ip_aliases` is true. Set to blank to have a range chosen with the default size. Set to /netmask (e.g. `/14`) to have a range chosen with a specific netmask. Set to a [CIDR](https://en.wikipedia.org/wiki/Classless_Inter-Domain_Routing) notation (e.g. `10.96.0.0/14`) from the RFC-1918 private networks (e.g. `10.0.0.0/8`, `172.16.0.0/12`, `192.168.0.0/16`) to pick a specific range to use. */
+  clusterIpv4CidrBlock?: string | undefined;
+  /** The name of the secondary range to be used for the cluster CIDR block. The secondary range will be used for pod IP addresses. This must be an existing secondary range associated with the cluster subnetwork. This field is only applicable with use_ip_aliases and create_subnetwork is false. */
+  clusterSecondaryRangeName?: string | undefined;
+  /** The ipv6 access type (internal or external) when create_subnetwork is true */
+  ipv6AccessType?: IPAllocationPolicyIpv6AccessTypeEnum | (string & {}) | undefined;
+  /** [PRIVATE FIELD] Pod CIDR size overprovisioning config for the cluster. Pod CIDR size per node depends on max_pods_per_node. By default, the value of max_pods_per_node is doubled and then rounded off to next power of 2 to get the size of pod CIDR block per node. Example: max_pods_per_node of 30 would result in 64 IPs (/26). This config can disable the doubling of IPs (we still round off to next power of 2) Example: max_pods_per_node of 30 will result in 32 IPs (/27) when overprovisioning is disabled. */
+  podCidrOverprovisionConfig?: PodCIDROverprovisionConfig | undefined;
+  /** The IP address range of the instance IPs in this cluster. This is applicable only if `create_subnetwork` is true. Set to blank to have a range chosen with the default size. Set to /netmask (e.g. `/14`) to have a range chosen with a specific netmask. Set to a [CIDR](https://en.wikipedia.org/wiki/Classless_Inter-Domain_Routing) notation (e.g. `10.96.0.0/14`) from the RFC-1918 private networks (e.g. `10.0.0.0/8`, `172.16.0.0/12`, `192.168.0.0/16`) to pick a specific range to use. */
+  nodeIpv4CidrBlock?: string | undefined;
+  /** Output only. The services IPv6 CIDR block for the cluster. */
+  servicesIpv6CidrBlock?: string | undefined;
+  /** Whether a new subnetwork will be created automatically for the cluster. This field is only applicable when `use_ip_aliases` is true. */
+  createSubnetwork?: boolean | undefined;
+  /** If true, allow allocation of cluster CIDR ranges that overlap with certain kinds of network routes. By default we do not allow cluster CIDR ranges to intersect with any user declared routes. With allow_route_overlap == true, we allow overlapping with CIDR ranges that are larger than the cluster CIDR range. If this field is set to true, then cluster and services CIDRs must be fully-specified (e.g. `10.96.0.0/14`, but not `/14`), which means: 1) When `use_ip_aliases` is true, `cluster_ipv4_cidr_block` and `services_ipv4_cidr_block` must be fully-specified. 2) When `use_ip_aliases` is false, `cluster.cluster_ipv4_cidr` muse be fully-specified. */
+  allowRouteOverlap?: boolean | undefined;
+  /** IP stack type */
+  stackType?: IPAllocationPolicyStackTypeEnum | (string & {}) | undefined;
+  /** Optional. AutoIpamConfig contains all information related to Auto IPAM */
+  autoIpamConfig?: AutoIpamConfig | undefined;
+  /** Output only. The utilization of the cluster default IPv4 range for the pod. The ratio is Usage/[Total number of IPs in the secondary range], Usage=numNodes*numZones*podIPsPerNode. */
+  defaultPodIpv4RangeUtilization?: number | undefined;
+  /** The IP address range of the services IPs in this cluster. If blank, a range will be automatically chosen with the default size. This field is only applicable when `use_ip_aliases` is true. Set to blank to have a range chosen with the default size. Set to /netmask (e.g. `/14`) to have a range chosen with a specific netmask. Set to a [CIDR](https://en.wikipedia.org/wiki/Classless_Inter-Domain_Routing) notation (e.g. `10.96.0.0/14`) from the RFC-1918 private networks (e.g. `10.0.0.0/8`, `172.16.0.0/12`, `192.168.0.0/16`) to pick a specific range to use. */
+  servicesIpv4CidrBlock?: string | undefined;
+  /** Whether routes will be used for pod IPs in the cluster. This is used in conjunction with use_ip_aliases. It cannot be true if use_ip_aliases is true. If both use_ip_aliases and use_routes are false, then the server picks the default IP allocation mode */
+  useRoutes?: boolean | undefined;
+  /** A custom subnetwork name to be used if `create_subnetwork` is true. If this field is empty, then an automatic name will be chosen for the new subnetwork. */
+  subnetworkName?: string | undefined;
+  /** This field is deprecated, use node_ipv4_cidr_block. */
+  nodeIpv4Cidr?: string | undefined;
+  /** Output only. The additional pod ranges that are added to the cluster. These pod ranges can be used by new node pools to allocate pod IPs automatically. Once the range is removed it will not show up in IPAllocationPolicy. */
+  additionalPodRangesConfig?: AdditionalPodRangesConfig | undefined;
+  /** Cluster-level network tier configuration is used to determine the default network tier for external IP addresses on cluster resources, such as node pools and load balancers. */
+  networkTierConfig?: NetworkTierConfig | undefined;
+  /** Whether alias IPs will be used for pod IPs in the cluster. This is used in conjunction with use_routes. It cannot be true if use_routes is true. If both use_ip_aliases and use_routes are false, then the server picks the default IP allocation mode */
+  useIpAliases?: boolean | undefined;
+  /** The IP address range of the Cloud TPUs in this cluster. If unspecified, a range will be automatically chosen with the default size. This field is only applicable when `use_ip_aliases` is true. If unspecified, the range will use the default size. Set to /netmask (e.g. `/14`) to have a range chosen with a specific netmask. Set to a [CIDR](https://en.wikipedia.org/wiki/Classless_Inter-Domain_Routing) notation (e.g. `10.96.0.0/14`) from the RFC-1918 private networks (e.g. `10.0.0.0/8`, `172.16.0.0/12`, `192.168.0.0/16`) to pick a specific range to use. This field is deprecated, use cluster.tpu_config.ipv4_cidr_block instead. */
+  tpuIpv4CidrBlock?: string | undefined;
+}
+/** Subset of NodeConfig message that has defaults. */
+export interface NodeConfigDefaults {
+  /** Parameters for containerd customization. */
+  containerdConfig?: ContainerdConfig | undefined;
+  /** NodeKubeletConfig controls the defaults for new node-pools. Currently only `insecure_kubelet_readonly_port_enabled` can be set here. */
+  nodeKubeletConfig?: NodeKubeletConfig | undefined;
+  /** HostMaintenancePolicy contains the desired maintenance policy for the Google Compute Engine hosts. */
+  hostMaintenancePolicy?: HostMaintenancePolicy | undefined;
+  /** Logging configuration for node pools. */
+  loggingConfig?: NodePoolLoggingConfig | undefined;
+  /** GCFS (Google Container File System, also known as Riptide) options. */
+  gcfsConfig?: GcfsConfig | undefined;
+}
+/** Subset of Nodepool message that has defaults. */
+export interface NodePoolDefaults {
+  /** Subset of NodeConfig message that has defaults. */
+  nodeConfigDefaults?: NodeConfigDefaults | undefined;
+}
+/** ClusterPolicyConfig stores the configuration for cluster wide policies. */
+export interface ClusterPolicyConfig {
+  /** Denotes preventing impersonation and CSRs for GKE System users. */
+  noSystemImpersonation?: boolean | undefined;
+  /** Denotes preventing standard node pools and requiring only autopilot node pools. */
+  noStandardNodePools?: boolean | undefined;
+  /** Denotes that preventing creation and mutation of resources in GKE managed namespaces and cluster-scoped GKE managed resources . */
+  noSystemMutation?: boolean | undefined;
+  /** Denotes preventing unsafe webhooks. */
+  noUnsafeWebhooks?: boolean | undefined;
+}
+/** PrivilegedAdmissionConfig stores the list of authorized allowlist paths for the cluster. */
+export interface PrivilegedAdmissionConfig {
+  /** The customer allowlist Cloud Storage paths for the cluster. These paths are used with the `--autopilot-privileged-admission` flag to authorize privileged workloads in Autopilot clusters. Paths can be GKE-owned, in the format `gke:////`, or customer-owned, in the format `gs:///`. Wildcards (`*`) are supported to authorize all allowlists under specific paths or directories. Example: `gs://my-bucket/*` will authorize all allowlists under the `my-bucket` bucket. */
+  allowlistPaths?: StringList | undefined;
+}
+export type AutopilotConversionStatusStateEnum = "STATE_UNSPECIFIED" | "DONE";
+/** AutopilotConversionStatus represents conversion status. */
+export interface AutopilotConversionStatus {
+  /** Output only. The current state of the conversion. */
+  state?: AutopilotConversionStatusStateEnum | (string & {}) | undefined;
+}
+/** WorkloadPolicyConfig is the configuration related to GCW workload policy */
+export interface WorkloadPolicyConfig {
+  /** If true, workloads can use NET_ADMIN capability. */
+  allowNetAdmin?: boolean | undefined;
+  /** If true, enables the GCW Auditor that audits workloads on standard clusters. */
+  autopilotCompatibilityAuditingEnabled?: boolean | undefined;
+}
+/** Autopilot is the configuration for Autopilot settings on the cluster. */
+export interface Autopilot {
+  /** ClusterPolicyConfig denotes cluster level policies that are enforced for the cluster. */
+  clusterPolicyConfig?: ClusterPolicyConfig | undefined;
+  /** PrivilegedAdmissionConfig is the configuration related to privileged admission control. */
+  privilegedAdmissionConfig?: PrivilegedAdmissionConfig | undefined;
+  /** Output only. ConversionStatus shows conversion status. */
+  conversionStatus?: AutopilotConversionStatus | undefined;
+  /** WorkloadPolicyConfig is the configuration related to GCW workload policy */
+  workloadPolicyConfig?: WorkloadPolicyConfig | undefined;
+  /** Enable Autopilot */
+  enabled?: boolean | undefined;
+}
+/** IdentityServiceConfig is configuration for Identity Service which allows customers to use external identity providers with the K8S API */
+export interface IdentityServiceConfig {
+  /** Whether to enable the Identity Service component */
+  enabled?: boolean | undefined;
+}
+export type BinaryAuthorizationEvaluationModeEnum =
+  | "EVALUATION_MODE_UNSPECIFIED"
+  | "DISABLED"
+  | "PROJECT_SINGLETON_POLICY_ENFORCE"
+  | "POLICY_BINDINGS"
+  | "POLICY_BINDINGS_AND_PROJECT_SINGLETON_POLICY_ENFORCE";
+/** Binauthz policy that applies to this cluster. */
+export interface PolicyBinding {
+  /** The relative resource name of the binauthz platform policy to evaluate. GKE platform policies have the following format: `projects/{project_number}/platforms/gke/policies/{policy_id}`. */
+  name?: string | undefined;
+}
+export type PolicyBindingList = Array<PolicyBinding>;
+/** Configuration for Binary Authorization. */
+export interface BinaryAuthorization {
+  /** This field is deprecated. Leave this unset and instead configure BinaryAuthorization using evaluation_mode. If evaluation_mode is set to anything other than EVALUATION_MODE_UNSPECIFIED, this field is ignored. */
+  enabled?: boolean | undefined;
+  /** Mode of operation for binauthz policy evaluation. If unspecified, defaults to DISABLED. */
+  evaluationMode?: BinaryAuthorizationEvaluationModeEnum | (string & {}) | undefined;
+  /** Optional. Binauthz policies that apply to this cluster. */
+  policyBindings?: PolicyBindingList | undefined;
+}
+/** Configuration for issuance of mTLS keys and certificates to Kubernetes pods. */
+export type MeshCertificates = WorkloadCertificates;
 export type MonitoringComponentConfigEnableComponentsItemEnum =
   | "COMPONENT_UNSPECIFIED"
   | "SYSTEM_COMPONENTS"
@@ -2090,6 +2829,19 @@ export interface MonitoringComponentConfig {
   /** Select components to collect metrics. An empty set would disable all monitoring. */
   enableComponents?: MonitoringComponentConfigEnableComponentsItemEnumList | undefined;
 }
+export type AutoMonitoringConfigScopeEnum = "SCOPE_UNSPECIFIED" | "ALL" | "NONE";
+/** AutoMonitoringConfig defines the configuration for GKE Workload Auto-Monitoring. */
+export interface AutoMonitoringConfig {
+  /** Scope for GKE Workload Auto-Monitoring. */
+  scope?: AutoMonitoringConfigScopeEnum | (string & {}) | undefined;
+}
+/** ManagedPrometheusConfig defines the configuration for Google Cloud Managed Service for Prometheus. */
+export interface ManagedPrometheusConfig {
+  /** Enable Managed Collection. */
+  enabled?: boolean | undefined;
+  /** GKE Workload Auto-Monitoring Configuration. */
+  autoMonitoringConfig?: AutoMonitoringConfig | undefined;
+}
 export type AdvancedDatapathObservabilityConfigRelayModeEnum =
   | "RELAY_MODE_UNSPECIFIED"
   | "DISABLED"
@@ -2097,44 +2849,40 @@ export type AdvancedDatapathObservabilityConfigRelayModeEnum =
   | "EXTERNAL_LB";
 /** AdvancedDatapathObservabilityConfig specifies configuration of observability features of advanced datapath. */
 export interface AdvancedDatapathObservabilityConfig {
-  /** Method used to make Relay available */
-  relayMode?: AdvancedDatapathObservabilityConfigRelayModeEnum | (string & {}) | undefined;
-  /** Expose flow metrics on nodes */
-  enableMetrics?: boolean | undefined;
   /** Enable Relay component */
   enableRelay?: boolean | undefined;
+  /** Expose flow metrics on nodes */
+  enableMetrics?: boolean | undefined;
+  /** Method used to make Relay available */
+  relayMode?: AdvancedDatapathObservabilityConfigRelayModeEnum | (string & {}) | undefined;
 }
 /** MonitoringConfig is cluster monitoring configuration. */
 export interface MonitoringConfig {
-  /** Enable Google Cloud Managed Service for Prometheus in the cluster. */
-  managedPrometheusConfig?: ManagedPrometheusConfig | undefined;
   /** Monitoring components configuration */
   componentConfig?: MonitoringComponentConfig | undefined;
+  /** Enable Google Cloud Managed Service for Prometheus in the cluster. */
+  managedPrometheusConfig?: ManagedPrometheusConfig | undefined;
   /** Configuration of Advanced Datapath Observability features. */
   advancedDatapathObservabilityConfig?: AdvancedDatapathObservabilityConfig | undefined;
 }
-/** IdentityServiceConfig is configuration for Identity Service which allows customers to use external identity providers with the K8S API */
-export interface IdentityServiceConfig {
-  /** Whether to enable the Identity Service component */
+/** Parameters for controlling consumption metering. */
+export interface ConsumptionMeteringConfig {
+  /** Whether to enable consumption metering for this cluster. If enabled, a second BigQuery table will be created to hold resource consumption records. */
   enabled?: boolean | undefined;
 }
-export type ReleaseChannelChannelEnum = "UNSPECIFIED" | "RAPID" | "REGULAR" | "STABLE" | "EXTENDED";
-/** ReleaseChannel indicates which release channel a cluster is subscribed to. Release channels are arranged in order of risk. When a cluster is subscribed to a release channel, Google maintains both the master version and the node version. Node auto-upgrade defaults to true and cannot be disabled. */
-export interface ReleaseChannel {
-  /** channel specifies which release channel the cluster is subscribed to. */
-  channel?: ReleaseChannelChannelEnum | (string & {}) | undefined;
+/** Parameters for using BigQuery as the destination of resource usage export. */
+export interface BigQueryDestination {
+  /** The ID of a BigQuery Dataset. */
+  datasetId?: string | undefined;
 }
-/** CompatibilityStatus is the status regarding the control plane's compatibility. */
-export interface CompatibilityStatus {
-  /** Output only. Last time the control plane became available after a minor version binary upgrade with emulated version set. It indicates the last time the cluster entered the rollback safe mode. */
-  emulatedVersionTime?: string | undefined;
-  /** Output only. The GKE version that the cluster can be safely downgraded to if the cluster is emulating the previous minor version. It is usually the cluster's previous version before a minor version upgrade. */
-  downgradableVersion?: string | undefined;
-}
-/** Master is the configuration for components on master. */
-export interface Master {
-  /** Output only. The compatibility status of the control plane. It should be empty if the cluster does not have emulated version. */
-  compatibilityStatus?: CompatibilityStatus | undefined;
+/** Configuration for exporting cluster resource usages. */
+export interface ResourceUsageExportConfig {
+  /** Whether to enable network egress metering for this cluster. If enabled, a daemonset will be created in the cluster to meter network egress traffic. */
+  enableNetworkEgressMetering?: boolean | undefined;
+  /** Configuration to enable resource consumption metering. */
+  consumptionMeteringConfig?: ConsumptionMeteringConfig | undefined;
+  /** Configuration to use BigQuery as usage export destination. */
+  bigqueryDestination?: BigQueryDestination | undefined;
 }
 /** Configuration for client certificates on the cluster. */
 export interface ClientCertificateConfig {
@@ -2143,232 +2891,44 @@ export interface ClientCertificateConfig {
 }
 /** The authentication information for accessing the master endpoint. Authentication can be done using HTTP basic auth or using client certificates. */
 export interface MasterAuth {
-  /** The password to use for HTTP basic authentication to the master endpoint. Because the master endpoint is open to the Internet, you should create a strong password. If a password is provided for cluster creation, username must be non-empty. Warning: basic authentication is deprecated, and will be removed in GKE control plane versions 1.19 and newer. For a list of recommended authentication methods, see: https://cloud.google.com/kubernetes-engine/docs/how-to/api-server-authentication */
-  password?: Redacted.Redacted<string> | undefined;
-  /** Output only. Base64-encoded private key used by clients to authenticate to the cluster endpoint. */
-  clientKey?: Redacted.Redacted<string> | undefined;
-  /** Output only. Base64-encoded public certificate that is the root of trust for the cluster. */
-  clusterCaCertificate?: string | undefined;
-  /** Output only. Base64-encoded public certificate used by clients to authenticate to the cluster endpoint. Issued only if client_certificate_config is set. */
-  clientCertificate?: string | undefined;
-  /** Configuration for client certificate authentication on the cluster. For clusters before v1.12, if no configuration is specified, a client certificate is issued. */
-  clientCertificateConfig?: ClientCertificateConfig | undefined;
   /** The username to use for HTTP basic authentication to the master endpoint. For clusters v1.6.0 and later, basic authentication can be disabled by leaving username unspecified (or setting it to the empty string). Warning: basic authentication is deprecated, and will be removed in GKE control plane versions 1.19 and newer. For a list of recommended authentication methods, see: https://cloud.google.com/kubernetes-engine/docs/how-to/api-server-authentication */
   username?: string | undefined;
+  /** Output only. Base64-encoded private key used by clients to authenticate to the cluster endpoint. */
+  clientKey?: Redacted.Redacted<string> | undefined;
+  /** Output only. Base64-encoded public certificate used by clients to authenticate to the cluster endpoint. Issued only if client_certificate_config is set. */
+  clientCertificate?: string | undefined;
+  /** The password to use for HTTP basic authentication to the master endpoint. Because the master endpoint is open to the Internet, you should create a strong password. If a password is provided for cluster creation, username must be non-empty. Warning: basic authentication is deprecated, and will be removed in GKE control plane versions 1.19 and newer. For a list of recommended authentication methods, see: https://cloud.google.com/kubernetes-engine/docs/how-to/api-server-authentication */
+  password?: Redacted.Redacted<string> | undefined;
+  /** Configuration for client certificate authentication on the cluster. For clusters before v1.12, if no configuration is specified, a client certificate is issued. */
+  clientCertificateConfig?: ClientCertificateConfig | undefined;
+  /** Output only. Base64-encoded public certificate that is the root of trust for the cluster. */
+  clusterCaCertificate?: string | undefined;
 }
-export type BinaryAuthorizationEvaluationModeEnum =
-  | "EVALUATION_MODE_UNSPECIFIED"
-  | "DISABLED"
-  | "PROJECT_SINGLETON_POLICY_ENFORCE"
-  | "POLICY_BINDINGS"
-  | "POLICY_BINDINGS_AND_PROJECT_SINGLETON_POLICY_ENFORCE";
-/** Binauthz policy that applies to this cluster. */
-export interface PolicyBinding {
-  /** The relative resource name of the binauthz platform policy to evaluate. GKE platform policies have the following format: `projects/{project_number}/platforms/gke/policies/{policy_id}`. */
-  name?: string | undefined;
-}
-export type PolicyBindingList = Array<PolicyBinding>;
-/** Configuration for Binary Authorization. */
-export interface BinaryAuthorization {
-  /** Mode of operation for binauthz policy evaluation. If unspecified, defaults to DISABLED. */
-  evaluationMode?: BinaryAuthorizationEvaluationModeEnum | (string & {}) | undefined;
-  /** This field is deprecated. Leave this unset and instead configure BinaryAuthorization using evaluation_mode. If evaluation_mode is set to anything other than EVALUATION_MODE_UNSPECIFIED, this field is ignored. */
-  enabled?: boolean | undefined;
-  /** Optional. Binauthz policies that apply to this cluster. */
-  policyBindings?: PolicyBindingList | undefined;
-}
-export type ClusterAutoscalingAutoscalingProfileEnum =
-  | "PROFILE_UNSPECIFIED"
-  | "OPTIMIZE_UTILIZATION"
-  | "BALANCED";
-/** Contains information about amount of some resource in the cluster. For memory, value should be in GB. */
-export interface ResourceLimit {
-  /** Maximum amount of the resource in the cluster. */
-  maximum?: bigint | undefined;
-  /** Resource name "cpu", "memory" or gpu-specific string. */
-  resourceType?: string | undefined;
-  /** Minimum amount of the resource in the cluster. */
-  minimum?: bigint | undefined;
-}
-export type ResourceLimitList = Array<ResourceLimit>;
-/** DefaultComputeClassConfig defines default compute class configuration. */
-export interface DefaultComputeClassConfig {
-  /** Optional. Name of the default compute class. */
-  computeClass?: string | undefined;
-  /** Enables default compute class. */
+/** Configuration for the legacy Attribute Based Access Control authorization mode. */
+export interface LegacyAbac {
+  /** Whether the ABAC authorizer is enabled for this cluster. When enabled, identities in the system, including service accounts, nodes, and controllers, will have statically granted permissions beyond those provided by the RBAC configuration or IAM. */
   enabled?: boolean | undefined;
 }
-export type ClusterAutoscalingAutopilotGeneralProfileEnum =
-  | "AUTOPILOT_GENERAL_PROFILE_UNSPECIFIED"
-  | "NO_PERFORMANCE"
-  | "NONE";
-/** ScaleToZeroConfig contains configuration for cluster scale-to-zero. */
-export interface ScaleToZeroConfig {
-  /** Optional. Delay before cluster is scaled down to 0 nodes by Cluster Autoscaler. Must be between `0` seconds and `3` hours, inclusive. Default value is `3` hours. On Standard clusters, `delay` can only be set when `enabled` is `true`. */
-  delay?: string | undefined;
-  /** Optional. Specifies whether Cluster Autoscaler should scale down the cluster to 0 nodes when there are no non-system workloads running. Defaults to `false` on Standard clusters. On Autopilot clusters, scale-to-zero is always enabled and `enabled` can't be set to `false`. */
-  enabled?: boolean | undefined;
+/** CompatibilityStatus is the status regarding the control plane's compatibility. */
+export interface CompatibilityStatus {
+  /** Output only. The GKE version that the cluster can be safely downgraded to if the cluster is emulating the previous minor version. It is usually the cluster's previous version before a minor version upgrade. */
+  downgradableVersion?: string | undefined;
+  /** Output only. Last time the control plane became available after a minor version binary upgrade with emulated version set. It indicates the last time the cluster entered the rollback safe mode. */
+  emulatedVersionTime?: string | undefined;
 }
-/** AutoprovisioningNodePoolDefaults contains defaults for a node pool created by NAP. */
-export interface AutoprovisioningNodePoolDefaults {
-  /** Deprecated. Minimum CPU platform to be used for NAP created node pools. The instance may be scheduled on the specified or newer CPU platform. Applicable values are the friendly names of CPU platforms, such as minCpuPlatform: Intel Haswell or minCpuPlatform: Intel Sandy Bridge. For more information, read [how to specify min CPU platform](https://cloud.google.com/compute/docs/instances/specify-min-cpu-platform). This field is deprecated, min_cpu_platform should be specified using `cloud.google.com/requested-min-cpu-platform` label selector on the pod. To unset the min cpu platform field pass "automatic" as field value. */
-  minCpuPlatform?: string | undefined;
-  /** Type of the disk attached to each node (e.g. 'pd-standard', 'pd-ssd' or 'pd-balanced') If unspecified, the default disk type is 'pd-standard' */
-  diskType?: string | undefined;
-  /** Size of the disk attached to each node, specified in GB. The smallest allowed disk size is 15 GB for node pools running GKE versions 1.36.3-gke.1480000 or later. Or, for earlier versions, the smallest allowed disk size is 12 GB. If unspecified, the default disk size is 100GB. */
-  diskSizeGb?: number | undefined;
-  /** The Google Cloud Platform Service Account to be used by the node VMs. Specify the email address of the Service Account; otherwise, if no Service Account is specified, the "default" service account is used. */
-  serviceAccount?: string | undefined;
-  /** The set of Google API scopes to be made available on all of the node VMs under the "default" service account. The following scopes are recommended, but not required, and by default are not included: * `https://www.googleapis.com/auth/compute` is required for mounting persistent storage on your nodes. * `https://www.googleapis.com/auth/devstorage.read_only` is required for communicating with **gcr.io** (the [Artifact Registry](https://cloud.google.com/artifact-registry/)). If unspecified, no scopes are added, unless Cloud Logging or Cloud Monitoring are enabled, in which case their required scopes will be added. */
-  oauthScopes?: StringList | undefined;
-  /** Shielded Instance options. */
-  shieldedInstanceConfig?: ShieldedInstanceConfig | undefined;
-  /** The image type to use for NAP created node. Please see https://cloud.google.com/kubernetes-engine/docs/concepts/node-images for available image types. */
-  imageType?: string | undefined;
-  /** NodeManagement configuration for this NodePool. */
-  management?: NodeManagement | undefined;
-  /** The Customer Managed Encryption Key used to encrypt the boot disk attached to each node in the node pool. This should be of the form projects/[KEY_PROJECT_ID]/locations/[LOCATION]/keyRings/[RING_NAME]/cryptoKeys/[KEY_NAME]. For more information about protecting resources with Cloud KMS Keys please see: https://cloud.google.com/compute/docs/disks/customer-managed-encryption */
-  bootDiskKmsKey?: string | undefined;
-  /** DEPRECATED. Use NodePoolAutoConfig.NodeKubeletConfig instead. */
-  insecureKubeletReadonlyPortEnabled?: boolean | undefined;
-  /** Upgrade settings control disruption and speed of the upgrade. */
-  upgradeSettings?: UpgradeSettings | undefined;
+/** Master is the configuration for components on master. */
+export interface Master {
+  /** Output only. The compatibility status of the control plane. It should be empty if the cluster does not have emulated version. */
+  compatibilityStatus?: CompatibilityStatus | undefined;
 }
-export type AutoprovisioningRestrictionConfigServiceAccountPermissionCheckEnum =
-  | "PERMISSION_CHECK_MODE_UNSPECIFIED"
-  | "DISABLED"
-  | "ENABLED";
-/** AutoprovisioningRestrictionConfig configures restrictions related to autoprovisioning settings. */
-export interface AutoprovisioningRestrictionConfig {
-  /** Optional. Controls whether service account validation checks are enforced for autoprovisioning. */
-  serviceAccountPermissionCheck?:
-    | AutoprovisioningRestrictionConfigServiceAccountPermissionCheckEnum
-    | (string & {})
-    | undefined;
-  /** Optional. Contains the list of service accounts allowed for autoprovisioned node pools / Custom ComputeClasses. */
-  authorizedServiceAccounts?: StringList | undefined;
-}
-/** ClusterAutoscaling contains global, per-cluster information required by Cluster Autoscaler to automatically adjust the size of the cluster and create/delete node pools based on the current needs. */
-export interface ClusterAutoscaling {
-  /** Defines autoscaling behaviour. */
-  autoscalingProfile?: ClusterAutoscalingAutoscalingProfileEnum | (string & {}) | undefined;
-  /** The list of Google Compute Engine [zones](https://cloud.google.com/compute/docs/zones#available) in which the NodePool's nodes can be created by NAP. */
-  autoprovisioningLocations?: StringList | undefined;
-  /** Contains global constraints regarding minimum and maximum amount of resources in the cluster. */
-  resourceLimits?: ResourceLimitList | undefined;
-  /** Default compute class is a configuration for default compute class. */
-  defaultComputeClassConfig?: DefaultComputeClassConfig | undefined;
-  /** Optional. Disable GKE managed autoscaling in the cluster. This setting disables the CA component in the cluster. It is used to enable self-hosting of GKE CA by customer. */
-  managedAutoscalingDisabled?: boolean | undefined;
-  /** Autopilot general profile for the cluster, which defines the configuration for the cluster. */
-  autopilotGeneralProfile?:
-    | ClusterAutoscalingAutopilotGeneralProfileEnum
-    | (string & {})
-    | undefined;
-  /** Optional. Configuration for scale-to-zero. */
-  scaleToZeroConfig?: ScaleToZeroConfig | undefined;
-  /** AutoprovisioningNodePoolDefaults contains defaults for a node pool created by NAP. */
-  autoprovisioningNodePoolDefaults?: AutoprovisioningNodePoolDefaults | undefined;
-  /** Enables automatic node pool creation and deletion. */
-  enableNodeAutoprovisioning?: boolean | undefined;
-  /** Optional. Configures restrictions related to autoprovisioning settings. */
-  autoprovisioningRestrictionConfig?: AutoprovisioningRestrictionConfig | undefined;
-}
-/** AutoIpamConfig contains all information related to Auto IPAM */
-export interface AutoIpamConfig {
-  /** The flag that enables Auto IPAM on this cluster */
-  enabled?: boolean | undefined;
-}
-/** RangeInfo contains the range name and the range utilization by this cluster. */
-export interface RangeInfo {
-  /** Output only. Name of a range. */
-  rangeName?: string | undefined;
-  /** Output only. The utilization of the range. */
-  utilization?: number | undefined;
-}
-export type RangeInfoList = Array<RangeInfo>;
-/** AdditionalPodRangesConfig is the configuration for additional pod secondary ranges supporting the ClusterUpdate message. */
-export interface AdditionalPodRangesConfig {
-  /** Name for pod secondary ipv4 range which has the actual range defined ahead. */
-  podRangeNames?: StringList | undefined;
-  /** Output only. Information for additional pod range. */
-  podRangeInfo?: RangeInfoList | undefined;
-}
-export type AdditionalIPRangesConfigStatusEnum = "STATUS_UNSPECIFIED" | "ACTIVE" | "DRAINING";
-/** AdditionalIPRangesConfig is the configuration for individual additional subnetwork attached to the cluster */
-export interface AdditionalIPRangesConfig {
-  /** Name of the subnetwork. This can be the full path of the subnetwork or just the name. Example1: my-subnet Example2: projects/gke-project/regions/us-central1/subnetworks/my-subnet */
-  subnetwork?: string | undefined;
-  /** Draining status of the additional subnet. */
-  status?: AdditionalIPRangesConfigStatusEnum | (string & {}) | undefined;
-  /** List of secondary ranges names within this subnetwork that can be used for pod IPs. Example1: gke-pod-range1 Example2: gke-pod-range1,gke-pod-range2 */
-  podIpv4RangeNames?: StringList | undefined;
-}
-export type AdditionalIPRangesConfigList = Array<AdditionalIPRangesConfig>;
-export type IPAllocationPolicyIpv6AccessTypeEnum =
-  | "IPV6_ACCESS_TYPE_UNSPECIFIED"
-  | "INTERNAL"
-  | "EXTERNAL";
-export type IPAllocationPolicyStackTypeEnum =
-  | "STACK_TYPE_UNSPECIFIED"
-  | "IPV4"
-  | "IPV4_IPV6"
-  | "IPV6";
-/** Configuration for controlling how IPs are allocated in the cluster. */
-export interface IPAllocationPolicy {
-  /** Optional. AutoIpamConfig contains all information related to Auto IPAM */
-  autoIpamConfig?: AutoIpamConfig | undefined;
-  /** Output only. The additional pod ranges that are added to the cluster. These pod ranges can be used by new node pools to allocate pod IPs automatically. Once the range is removed it will not show up in IPAllocationPolicy. */
-  additionalPodRangesConfig?: AdditionalPodRangesConfig | undefined;
-  /** This field is deprecated, use services_ipv4_cidr_block. */
-  servicesIpv4Cidr?: string | undefined;
-  /** The IP address range of the Cloud TPUs in this cluster. If unspecified, a range will be automatically chosen with the default size. This field is only applicable when `use_ip_aliases` is true. If unspecified, the range will use the default size. Set to /netmask (e.g. `/14`) to have a range chosen with a specific netmask. Set to a [CIDR](https://en.wikipedia.org/wiki/Classless_Inter-Domain_Routing) notation (e.g. `10.96.0.0/14`) from the RFC-1918 private networks (e.g. `10.0.0.0/8`, `172.16.0.0/12`, `192.168.0.0/16`) to pick a specific range to use. This field is deprecated, use cluster.tpu_config.ipv4_cidr_block instead. */
-  tpuIpv4CidrBlock?: string | undefined;
-  /** Output only. The services IPv6 CIDR block for the cluster. */
-  servicesIpv6CidrBlock?: string | undefined;
-  /** Cluster-level network tier configuration is used to determine the default network tier for external IP addresses on cluster resources, such as node pools and load balancers. */
-  networkTierConfig?: NetworkTierConfig | undefined;
-  /** Output only. The additional IP ranges that are added to the cluster. These IP ranges can be used by new node pools to allocate node and pod IPs automatically. Each AdditionalIPRangesConfig corresponds to a single subnetwork. Once a range is removed it will not show up in IPAllocationPolicy. */
-  additionalIpRangesConfigs?: AdditionalIPRangesConfigList | undefined;
-  /** The IP address range of the services IPs in this cluster. If blank, a range will be automatically chosen with the default size. This field is only applicable when `use_ip_aliases` is true. Set to blank to have a range chosen with the default size. Set to /netmask (e.g. `/14`) to have a range chosen with a specific netmask. Set to a [CIDR](https://en.wikipedia.org/wiki/Classless_Inter-Domain_Routing) notation (e.g. `10.96.0.0/14`) from the RFC-1918 private networks (e.g. `10.0.0.0/8`, `172.16.0.0/12`, `192.168.0.0/16`) to pick a specific range to use. */
-  servicesIpv4CidrBlock?: string | undefined;
-  /** A custom subnetwork name to be used if `create_subnetwork` is true. If this field is empty, then an automatic name will be chosen for the new subnetwork. */
-  subnetworkName?: string | undefined;
-  /** Whether alias IPs will be used for pod IPs in the cluster. This is used in conjunction with use_routes. It cannot be true if use_routes is true. If both use_ip_aliases and use_routes are false, then the server picks the default IP allocation mode */
-  useIpAliases?: boolean | undefined;
-  /** The name of the secondary range to be used for the cluster CIDR block. The secondary range will be used for pod IP addresses. This must be an existing secondary range associated with the cluster subnetwork. This field is only applicable with use_ip_aliases and create_subnetwork is false. */
-  clusterSecondaryRangeName?: string | undefined;
-  /** This field is deprecated, use cluster_ipv4_cidr_block. */
-  clusterIpv4Cidr?: string | undefined;
-  /** The ipv6 access type (internal or external) when create_subnetwork is true */
-  ipv6AccessType?: IPAllocationPolicyIpv6AccessTypeEnum | (string & {}) | undefined;
-  /** This field is deprecated, use node_ipv4_cidr_block. */
-  nodeIpv4Cidr?: string | undefined;
-  /** The IP address range of the instance IPs in this cluster. This is applicable only if `create_subnetwork` is true. Set to blank to have a range chosen with the default size. Set to /netmask (e.g. `/14`) to have a range chosen with a specific netmask. Set to a [CIDR](https://en.wikipedia.org/wiki/Classless_Inter-Domain_Routing) notation (e.g. `10.96.0.0/14`) from the RFC-1918 private networks (e.g. `10.0.0.0/8`, `172.16.0.0/12`, `192.168.0.0/16`) to pick a specific range to use. */
-  nodeIpv4CidrBlock?: string | undefined;
-  /** The IP address range for the cluster pod IPs. If this field is set, then `cluster.cluster_ipv4_cidr` must be left blank. This field is only applicable when `use_ip_aliases` is true. Set to blank to have a range chosen with the default size. Set to /netmask (e.g. `/14`) to have a range chosen with a specific netmask. Set to a [CIDR](https://en.wikipedia.org/wiki/Classless_Inter-Domain_Routing) notation (e.g. `10.96.0.0/14`) from the RFC-1918 private networks (e.g. `10.0.0.0/8`, `172.16.0.0/12`, `192.168.0.0/16`) to pick a specific range to use. */
-  clusterIpv4CidrBlock?: string | undefined;
-  /** IP stack type */
-  stackType?: IPAllocationPolicyStackTypeEnum | (string & {}) | undefined;
-  /** Output only. The subnet's IPv6 CIDR block used by nodes and pods. */
-  subnetIpv6CidrBlock?: string | undefined;
-  /** If true, allow allocation of cluster CIDR ranges that overlap with certain kinds of network routes. By default we do not allow cluster CIDR ranges to intersect with any user declared routes. With allow_route_overlap == true, we allow overlapping with CIDR ranges that are larger than the cluster CIDR range. If this field is set to true, then cluster and services CIDRs must be fully-specified (e.g. `10.96.0.0/14`, but not `/14`), which means: 1) When `use_ip_aliases` is true, `cluster_ipv4_cidr_block` and `services_ipv4_cidr_block` must be fully-specified. 2) When `use_ip_aliases` is false, `cluster.cluster_ipv4_cidr` muse be fully-specified. */
-  allowRouteOverlap?: boolean | undefined;
-  /** Output only. The utilization of the cluster default IPv4 range for the pod. The ratio is Usage/[Total number of IPs in the secondary range], Usage=numNodes*numZones*podIPsPerNode. */
-  defaultPodIpv4RangeUtilization?: number | undefined;
-  /** [PRIVATE FIELD] Pod CIDR size overprovisioning config for the cluster. Pod CIDR size per node depends on max_pods_per_node. By default, the value of max_pods_per_node is doubled and then rounded off to next power of 2 to get the size of pod CIDR block per node. Example: max_pods_per_node of 30 would result in 64 IPs (/26). This config can disable the doubling of IPs (we still round off to next power of 2) Example: max_pods_per_node of 30 will result in 32 IPs (/27) when overprovisioning is disabled. */
-  podCidrOverprovisionConfig?: PodCIDROverprovisionConfig | undefined;
-  /** The name of the secondary range to be used as for the services CIDR block. The secondary range will be used for service ClusterIPs. This must be an existing secondary range associated with the cluster subnetwork. This field is only applicable with use_ip_aliases and create_subnetwork is false. */
-  servicesSecondaryRangeName?: string | undefined;
-  /** Whether routes will be used for pod IPs in the cluster. This is used in conjunction with use_ip_aliases. It cannot be true if use_ip_aliases is true. If both use_ip_aliases and use_routes are false, then the server picks the default IP allocation mode */
-  useRoutes?: boolean | undefined;
-  /** Whether a new subnetwork will be created automatically for the cluster. This field is only applicable when `use_ip_aliases` is true. */
-  createSubnetwork?: boolean | undefined;
-}
-/** Configuration of Shielded Nodes feature. */
-export interface ShieldedNodes {
-  /** Whether Shielded Nodes features are enabled on all nodes in this cluster. */
-  enabled?: boolean | undefined;
+export type ManagedOpenTelemetryConfigScopeEnum =
+  | "SCOPE_UNSPECIFIED"
+  | "NONE"
+  | "COLLECTION_AND_INSTRUMENTATION_COMPONENTS";
+/** ManagedOpenTelemetryConfig is the configuration for the GKE Managed OpenTelemetry pipeline. */
+export interface ManagedOpenTelemetryConfig {
+  /** Scope of the Managed OpenTelemetry pipeline. */
+  scope?: ManagedOpenTelemetryConfigScopeEnum | (string & {}) | undefined;
 }
 export type WorkloadConfigAuditModeEnum =
   | "MODE_UNSPECIFIED"
@@ -2395,780 +2955,220 @@ export interface ProtectConfig {
     | (string & {})
     | undefined;
 }
-/** Describes the configuration of a DNS endpoint. */
-export interface DNSEndpointConfig {
-  /** Controls whether user traffic is allowed over this endpoint. Note that Google-managed services may still use the endpoint even if this is false. */
-  allowExternalTraffic?: boolean | undefined;
-  /** Output only. The cluster's DNS endpoint configuration. A DNS format address. This is accessible from the public internet. Ex: uid.us-central1.gke.goog. Always present, but the behavior may change according to the value of DNSEndpointConfig.allow_external_traffic. */
-  endpoint?: string | undefined;
-  /** Controls whether the k8s token auth is allowed via DNS. */
-  enableK8sTokensViaDns?: boolean | undefined;
-  /** Controls whether the k8s certs auth is allowed via DNS. */
-  enableK8sCertsViaDns?: boolean | undefined;
-}
-/** CidrBlock contains an optional name and one CIDR block. */
-export interface CidrBlock {
-  /** display_name is an optional field for users to identify CIDR blocks. */
-  displayName?: string | undefined;
-  /** cidr_block must be specified in CIDR notation. */
-  cidrBlock?: string | undefined;
-}
-export type CidrBlockList = Array<CidrBlock>;
-/** Configuration options for the master authorized networks feature. Enabled master authorized networks will disallow all external traffic to access Kubernetes master through HTTPS except traffic from the given CIDR blocks, Google Compute Engine Public IPs and Google Prod IPs. */
-export interface MasterAuthorizedNetworksConfig {
-  /** Whether master authorized networks is enforced on private endpoint or not. */
-  privateEndpointEnforcementEnabled?: boolean | undefined;
-  /** Whether or not master authorized networks is enabled. */
-  enabled?: boolean | undefined;
-  /** Whether master is accessible via Google Compute Engine Public IP addresses. */
-  gcpPublicCidrsAccessEnabled?: boolean | undefined;
-  /** cidr_blocks define up to 10 external networks that could access Kubernetes master through HTTPS. */
-  cidrBlocks?: CidrBlockList | undefined;
-}
-/** IP endpoints configuration. */
-export interface IPEndpointsConfig {
-  /** Output only. The internal IP address of this cluster's control plane. Only populated if enabled. */
-  privateEndpoint?: string | undefined;
-  /** Output only. The external IP address of this cluster's control plane. Only populated if enabled. */
-  publicEndpoint?: string | undefined;
-  /** Subnet to provision the master's private endpoint during cluster creation. Specified in projects/*\/regions/*\/subnetworks/* format. It is invalid to specify both PrivateClusterConfig.privateEndpointSubnetwork and this field at the same time. */
-  privateEndpointSubnetwork?: string | undefined;
-  /** Controls whether the control plane's private endpoint is accessible from sources in other regions. It is invalid to specify both PrivateClusterMasterGlobalAccessConfig.enabled and this field at the same time. */
-  globalAccess?: boolean | undefined;
-  /** Controls whether the control plane allows access through a public IP. It is invalid to specify both PrivateClusterConfig.enablePrivateEndpoint and this field at the same time. */
-  enablePublicEndpoint?: boolean | undefined;
-  /** Controls whether to allow direct IP access. */
-  enabled?: boolean | undefined;
-  /** Configuration of authorized networks. If enabled, restricts access to the control plane based on source IP. It is invalid to specify both Cluster.masterAuthorizedNetworksConfig and this field at the same time. */
-  authorizedNetworksConfig?: MasterAuthorizedNetworksConfig | undefined;
-}
-/** Configuration for all of the cluster's control plane endpoints. */
-export interface ControlPlaneEndpointsConfig {
-  /** DNS endpoint configuration. */
-  dnsEndpointConfig?: DNSEndpointConfig | undefined;
-  /** IP endpoints configuration. */
-  ipEndpointsConfig?: IPEndpointsConfig | undefined;
-}
-/** Configuration for scheduled upgrades on the cluster. */
-export interface ScheduleUpgradeConfig {
-  /** Optional. Whether or not scheduled upgrades are enabled. */
-  enabled?: boolean | undefined;
-}
-/** Collection of Compute Engine network tags that can be applied to a node's underlying VM instance. (See `tags` field in [`NodeConfig`](/kubernetes-engine/docs/reference/rest/v1/NodeConfig)). */
-export interface NetworkTags {
-  /** List of network tags. */
-  tags?: StringList | undefined;
-}
-/** node pool configs that apply to all auto-provisioned node pools in autopilot clusters and node auto-provisioning enabled clusters */
-export interface NodePoolAutoConfig {
-  /** NodeKubeletConfig controls the defaults for autoprovisioned node-pools. Currently only `insecure_kubelet_readonly_port_enabled` can be set here. */
-  nodeKubeletConfig?: NodeKubeletConfig | undefined;
-  /** Resource manager tag keys and values to be attached to the nodes for managing Compute Engine firewalls using Network Firewall Policies. */
-  resourceManagerTags?: ResourceManagerTags | undefined;
-  /** Output only. Configuration options for Linux nodes. */
-  linuxNodeConfig?: LinuxNodeConfig | undefined;
-  /** The list of instance tags applied to all nodes. Tags are used to identify valid sources or targets for network firewalls and are specified by the client during cluster creation. Each tag within the list must comply with RFC1035. */
-  networkTags?: NetworkTags | undefined;
-}
-export type FleetMembershipTypeEnum = "MEMBERSHIP_TYPE_UNSPECIFIED" | "LIGHTWEIGHT";
-/** Fleet is the fleet configuration for the cluster. */
-export interface Fleet {
-  /** The Fleet host project(project ID or project number) where this cluster will be registered to. This field cannot be changed after the cluster has been registered. */
-  project?: string | undefined;
-  /** Output only. The full resource name of the registered fleet membership of the cluster, in the format `//gkehub.googleapis.com/projects/*\/locations/*\/memberships/*`. */
-  membership?: string | undefined;
-  /** The type of the cluster's fleet membership. */
-  membershipType?: FleetMembershipTypeEnum | (string & {}) | undefined;
-  /** Output only. Whether the cluster has been registered through the fleet API. */
-  preRegistered?: boolean | undefined;
-}
-/** Configuration for Cloud TPU. This message is deprecated due to the deprecation of 2VM TPU. The end of life date for 2VM TPU is 2025-04-25. */
-export interface TpuConfig {
-  /** Whether to use service networking for Cloud TPU or not. */
-  useServiceNetworking?: boolean | undefined;
-  /** Whether Cloud TPU integration is enabled or not. */
-  enabled?: boolean | undefined;
-  /** IPv4 CIDR block reserved for Cloud TPU in the VPC. */
-  ipv4CidrBlock?: string | undefined;
-}
-/** Configuration for controlling master global access settings. */
-export interface PrivateClusterMasterGlobalAccessConfig {
-  /** Whenever master is accessible globally or not. */
-  enabled?: boolean | undefined;
-}
-/** Configuration options for private clusters. */
-export interface PrivateClusterConfig {
-  /** Whether nodes have internal IP addresses only. If enabled, all nodes are given only RFC 1918 private addresses and communicate with the master via private networking. Deprecated: Use NetworkConfig.default_enable_private_nodes instead. */
-  enablePrivateNodes?: boolean | undefined;
-  /** Output only. The external IP address of this cluster's master endpoint. Deprecated: Use ControlPlaneEndpointsConfig.IPEndpointsConfig.public_endpoint instead. */
-  publicEndpoint?: string | undefined;
-  /** The IP range in CIDR notation to use for the hosted master network. This range will be used for assigning internal IP addresses to the master or set of masters, as well as the ILB VIP. This range must not overlap with any other ranges in use within the cluster's network. */
-  masterIpv4CidrBlock?: string | undefined;
-  /** Whether the master's internal IP address is used as the cluster endpoint. Use ControlPlaneEndpointsConfig.IPEndpointsConfig.enable_public_endpoint instead. Note that the value of enable_public_endpoint is reversed: if enable_private_endpoint is false, then enable_public_endpoint will be true. */
-  enablePrivateEndpoint?: boolean | undefined;
-  /** Controls master global access settings. Deprecated: Use ControlPlaneEndpointsConfig.IPEndpointsConfig.enable_global_access instead. */
-  masterGlobalAccessConfig?: PrivateClusterMasterGlobalAccessConfig | undefined;
-  /** Output only. The internal IP address of this cluster's master endpoint. Deprecated: Use ControlPlaneEndpointsConfig.IPEndpointsConfig.private_endpoint instead. */
-  privateEndpoint?: string | undefined;
-  /** Subnet to provision the master's private endpoint during cluster creation. Specified in projects/*\/regions/*\/subnetworks/* format. Deprecated: Use ControlPlaneEndpointsConfig.IPEndpointsConfig.private_endpoint_subnetwork instead. */
-  privateEndpointSubnetwork?: string | undefined;
-  /** Output only. The peering name in the customer VPC used by this cluster. */
-  peeringName?: string | undefined;
-}
-/** RBACBindingConfig allows user to restrict ClusterRoleBindings an RoleBindings that can be created. */
-export interface RBACBindingConfig {
-  /** Setting this to true will allow any ClusterRoleBinding and RoleBinding with subjects system:authenticated. */
-  enableInsecureBindingSystemAuthenticated?: boolean | undefined;
-  /** Setting this to true will allow any ClusterRoleBinding and RoleBinding with subjets system:anonymous or system:unauthenticated. */
-  enableInsecureBindingSystemUnauthenticated?: boolean | undefined;
-}
-/** ManagedMachineLearningDiagnosticsConfig is the configuration for the GKE Managed Machine Learning Diagnostics pipeline. */
-export interface ManagedMachineLearningDiagnosticsConfig {
-  /** Enable/Disable Managed Machine Learning Diagnostics. */
-  enabled?: boolean | undefined;
-}
 /** Configuration for fine-grained cost allocation feature. */
 export interface CostManagementConfig {
   /** Whether the feature is enabled or not. */
   enabled?: boolean | undefined;
 }
-export type ClusterStatusEnum =
-  | "STATUS_UNSPECIFIED"
-  | "PROVISIONING"
-  | "RUNNING"
-  | "RECONCILING"
-  | "STOPPING"
-  | "ERROR"
-  | "DEGRADED";
-/** ParentProductConfig is the configuration of the parent product of the cluster. This field is used by Google internal products that are built on top of a GKE cluster and take the ownership of the cluster. */
-export interface ParentProductConfig {
-  /** Name of the parent product associated with the cluster. */
-  productName?: string | undefined;
-  /** Labels contain the configuration of the parent product. */
-  labels?: StringMap | undefined;
-}
-export type ControlPlaneEgressModeEnum = "MODE_UNSPECIFIED" | "VIA_CONTROL_PLANE" | "NONE";
-/** ControlPlaneEgress defines the settings needed to enable control plane egress control. */
-export interface ControlPlaneEgress {
-  /** Defines the mode of control plane egress. */
-  mode?: ControlPlaneEgressModeEnum | (string & {}) | undefined;
-}
-export type GkeAutoUpgradeConfigPatchModeEnum = "PATCH_MODE_UNSPECIFIED" | "ACCELERATED";
-/** GkeAutoUpgradeConfig is the configuration for GKE auto upgrades. */
-export interface GkeAutoUpgradeConfig {
-  /** PatchMode specifies how auto upgrade patch builds should be selected. */
-  patchMode?: GkeAutoUpgradeConfigPatchModeEnum | (string & {}) | undefined;
-}
-export type SecurityPostureConfigModeEnum =
-  | "MODE_UNSPECIFIED"
-  | "DISABLED"
-  | "BASIC"
-  | "ENTERPRISE";
-export type SecurityPostureConfigVulnerabilityModeEnum =
-  | "VULNERABILITY_MODE_UNSPECIFIED"
-  | "VULNERABILITY_DISABLED"
-  | "VULNERABILITY_BASIC"
-  | "VULNERABILITY_ENTERPRISE";
-/** SecurityPostureConfig defines the flags needed to enable/disable features for the Security Posture API. */
-export interface SecurityPostureConfig {
-  /** Sets which mode to use for Security Posture features. */
-  mode?: SecurityPostureConfigModeEnum | (string & {}) | undefined;
-  /** Deprecated: Vulnerability scanning is no longer supported. For more details, see https://cloud.google.com/kubernetes-engine/docs/deprecations/posture-management-deprecation. Sets which mode to use for vulnerability scanning. */
-  vulnerabilityMode?: SecurityPostureConfigVulnerabilityModeEnum | (string & {}) | undefined;
-}
-export type NodeCreationConfigNodeCreationModeEnum =
-  | "MODE_UNSPECIFIED"
-  | "VIA_KUBELET"
-  | "VIA_CONTROL_PLANE";
-/** NodeCreationConfig defines the settings of node creation mode. */
-export interface NodeCreationConfig {
-  /** The mode of node creation. */
-  nodeCreationMode?: NodeCreationConfigNodeCreationModeEnum | (string & {}) | undefined;
-}
-export type DatabaseEncryptionStateEnum =
-  | "UNKNOWN"
-  | "ENCRYPTED"
-  | "DECRYPTED"
-  | "ALL_OBJECTS_ENCRYPTION_ENABLED";
-/** OperationError records errors seen from CloudKMS keys encountered during updates to DatabaseEncryption configuration. */
-export interface OperationError {
-  /** CloudKMS key resource that had the error. */
-  keyName?: string | undefined;
-  /** Time when the CloudKMS error was seen. */
-  timestamp?: string | undefined;
-  /** Description of the error seen during the operation. */
-  errorMessage?: string | undefined;
-}
-export type OperationErrorList = Array<OperationError>;
-export type DatabaseEncryptionCurrentStateEnum =
-  | "CURRENT_STATE_UNSPECIFIED"
-  | "CURRENT_STATE_ENCRYPTED"
-  | "CURRENT_STATE_DECRYPTED"
-  | "CURRENT_STATE_ENCRYPTION_PENDING"
-  | "CURRENT_STATE_ENCRYPTION_ERROR"
-  | "CURRENT_STATE_DECRYPTION_PENDING"
-  | "CURRENT_STATE_DECRYPTION_ERROR"
-  | "CURRENT_STATE_ALL_OBJECTS_ENCRYPTION_ENABLED"
-  | "CURRENT_STATE_ALL_OBJECTS_ENCRYPTION_PENDING"
-  | "CURRENT_STATE_ALL_OBJECTS_ENCRYPTION_ERROR";
-/** Configuration of etcd encryption. */
-export interface DatabaseEncryption {
-  /** Output only. Keys in use by the cluster for decrypting existing objects, in addition to the key in `key_name`. Each item is a CloudKMS key resource. */
-  decryptionKeys?: StringList | undefined;
-  /** The desired state of etcd encryption. */
-  state?: DatabaseEncryptionStateEnum | (string & {}) | undefined;
-  /** Name of CloudKMS key to use for the encryption of secrets in etcd. Ex. projects/my-project/locations/global/keyRings/my-ring/cryptoKeys/my-key */
-  keyName?: string | undefined;
-  /** Output only. Records errors seen during DatabaseEncryption update operations. */
-  lastOperationErrors?: OperationErrorList | undefined;
-  /** Output only. The current state of etcd encryption. */
-  currentState?: DatabaseEncryptionCurrentStateEnum | (string & {}) | undefined;
-}
-/** Configuration for issuance of mTLS keys and certificates to Kubernetes pods. */
-export interface MeshCertificates {
-  /** enable_certificates controls issuance of workload mTLS certificates. If set, the GKE Workload Identity Certificates controller and node agent will be deployed in the cluster, which can then be configured by creating a WorkloadCertificateConfig Custom Resource. Requires Workload Identity (workload_pool must be non-empty). */
-  enableCertificates?: boolean | undefined;
-}
-export type ManagedOpenTelemetryConfigScopeEnum =
-  | "SCOPE_UNSPECIFIED"
-  | "NONE"
-  | "COLLECTION_AND_INSTRUMENTATION_COMPONENTS";
-/** ManagedOpenTelemetryConfig is the configuration for the GKE Managed OpenTelemetry pipeline. */
-export interface ManagedOpenTelemetryConfig {
-  /** Scope of the Managed OpenTelemetry pipeline. */
-  scope?: ManagedOpenTelemetryConfigScopeEnum | (string & {}) | undefined;
-}
-export type MaintenanceExclusionOptionsScopeEnum =
-  | "NO_UPGRADES"
-  | "NO_MINOR_UPGRADES"
-  | "NO_MINOR_OR_NODE_UPGRADES"
-  | "NO_TARGET_NODE_VERSION_UPDATE";
-export type MaintenanceExclusionOptionsEndTimeBehaviorEnum =
-  | "END_TIME_BEHAVIOR_UNSPECIFIED"
-  | "UNTIL_END_OF_SUPPORT";
-/** Represents the Maintenance exclusion option. */
-export interface MaintenanceExclusionOptions {
-  /** Scope specifies the upgrade scope which upgrades are blocked by the exclusion. */
-  scope?: MaintenanceExclusionOptionsScopeEnum | (string & {}) | undefined;
-  /** EndTimeBehavior specifies the behavior of the exclusion end time. */
-  endTimeBehavior?: MaintenanceExclusionOptionsEndTimeBehaviorEnum | (string & {}) | undefined;
-}
-/** Represents an arbitrary window of time. */
-export interface TimeWindow {
-  /** The time that the window ends. The end time should take place after the start time. */
-  endTime?: string | undefined;
-  /** The time that the window first starts. */
-  startTime?: string | undefined;
-  /** MaintenanceExclusionOptions provides maintenance exclusion related options. */
-  maintenanceExclusionOptions?: MaintenanceExclusionOptions | undefined;
-}
-export type TimeWindowMap = { [key: string]: TimeWindow | undefined };
-/** Represents a time of day. The date and time zone are either not significant or are specified elsewhere. An API may choose to allow leap seconds. Related types are google.type.Date and `google.protobuf.Timestamp`. */
-export interface TimeOfDay {
-  /** Minutes of an hour. Must be greater than or equal to 0 and less than or equal to 59. */
-  minutes?: number | undefined;
-  /** Fractions of seconds, in nanoseconds. Must be greater than or equal to 0 and less than or equal to 999,999,999. */
-  nanos?: number | undefined;
-  /** Seconds of a minute. Must be greater than or equal to 0 and typically must be less than or equal to 59. An API may allow the value 60 if it allows leap-seconds. */
-  seconds?: number | undefined;
-  /** Hours of a day in 24 hour format. Must be greater than or equal to 0 and typically must be less than or equal to 23. An API may choose to allow the value "24:00:00" for scenarios like business closing time. */
-  hours?: number | undefined;
-}
-/** Represents a whole or partial calendar date, such as a birthday. The time of day and time zone are either specified elsewhere or are insignificant. The date is relative to the Gregorian Calendar. This can represent one of the following: * A full date, with non-zero year, month, and day values. * A month and day, with a zero year (for example, an anniversary). * A year on its own, with a zero month and a zero day. * A year and month, with a zero day (for example, a credit card expiration date). Related types: * google.type.TimeOfDay * google.type.DateTime * google.protobuf.Timestamp */
-export interface Container_Date {
-  /** Month of a year. Must be from 1 to 12, or 0 to specify a year without a month and day. */
-  month?: number | undefined;
-  /** Day of a month. Must be from 1 to 31 and valid for the year and month, or 0 to specify a year by itself or a year and month where the day isn't significant. */
-  day?: number | undefined;
-  /** Year of the date. Must be from 1 to 9999, or 0 to specify a date without a year. */
-  year?: number | undefined;
-}
-/** Represents an arbitrary window of time that recurs. Alternative to RecurringTimeWindow, with renamed fields. */
-export interface RecurringMaintenanceWindow {
-  /** Required. Start time of the window on days that it is scheduled, assuming UTC timezone. */
-  windowStartTime?: TimeOfDay | undefined;
-  /** Required. An RRULE (https://tools.ietf.org/html/rfc5545#section-3.8.5.3) for how this window reccurs. For example, to have something repeat every weekday, you'd use: `FREQ=WEEKLY;BYDAY=MO,TU,WE,TH,FR` To repeat some window daily (equivalent to the DailyMaintenanceWindow): `FREQ=DAILY` For the first weekend of every month: `FREQ=MONTHLY;BYSETPOS=1;BYDAY=SA,SU` The FREQ values of HOURLY, MINUTELY, and SECONDLY are not supported. */
-  recurrence?: string | undefined;
-  /** Optional. Windows will not be scheduled before that day. Depending on the recurrence, this may be the date the first window appears. Days are measured in the UTC timezone. This setting must be used when INTERVAL>1 or FREQ=WEEKLY/MONTHLY and no BYDAY specified. */
-  delayUntil?: Container_Date | undefined;
-  /** Required. Duration of the window. */
-  windowDuration?: string | undefined;
-}
-/** Time window specified for daily maintenance operations. */
-export interface DailyMaintenanceWindow {
-  /** Time within the maintenance window to start the maintenance operations. It must be in format "HH:MM", where HH : [00-23] and MM : [00-59] GMT. */
-  startTime?: string | undefined;
-  /** Output only. Duration of the time window, automatically chosen to be smallest possible in the given scenario. */
-  duration?: string | undefined;
-}
-/** Represents an arbitrary window of time that recurs. */
-export interface RecurringTimeWindow {
-  /** An RRULE (https://tools.ietf.org/html/rfc5545#section-3.8.5.3) for how this window reccurs. They go on for the span of time between the start and end time. For example, to have something repeat every weekday, you'd use: `FREQ=WEEKLY;BYDAY=MO,TU,WE,TH,FR` To repeat some window daily (equivalent to the DailyMaintenanceWindow): `FREQ=DAILY` For the first weekend of every month: `FREQ=MONTHLY;BYSETPOS=1;BYDAY=SA,SU` This specifies how frequently the window starts. Eg, if you wanted to have a 9-5 UTC-4 window every weekday, you'd use something like: ``` start time = 2019-01-01T09:00:00-0400 end time = 2019-01-01T17:00:00-0400 recurrence = FREQ=WEEKLY;BYDAY=MO,TU,WE,TH,FR ``` Windows can span multiple days. Eg, to make the window encompass every weekend from midnight Saturday till the last minute of Sunday UTC: ``` start time = 2019-01-05T00:00:00Z end time = 2019-01-07T23:59:00Z recurrence = FREQ=WEEKLY;BYDAY=SA ``` Note the start and end time's specific dates are largely arbitrary except to specify duration of the window and when it first starts. The FREQ values of HOURLY, MINUTELY, and SECONDLY are not supported. */
-  recurrence?: string | undefined;
-  /** The window of the first recurrence. */
-  window?: TimeWindow | undefined;
-}
-/** MaintenanceWindow defines the maintenance window to be used for the cluster. */
-export interface MaintenanceWindow {
-  /** Exceptions to maintenance window. Non-emergency maintenance should not occur in these windows. */
-  maintenanceExclusions?: TimeWindowMap | undefined;
-  /** RecurringMaintenanceWindow specifies some number of recurring time periods for maintenance to occur. The time windows may be overlapping. If no maintenance windows are set, maintenance can occur at any time. Alternative to RecurringWindow, with renamed fields. */
-  recurringMaintenanceWindow?: RecurringMaintenanceWindow | undefined;
-  /** DailyMaintenanceWindow specifies a daily maintenance operation window. */
-  dailyMaintenanceWindow?: DailyMaintenanceWindow | undefined;
-  /** RecurringWindow specifies some number of recurring time periods for maintenance to occur. The time windows may be overlapping. If no maintenance windows are set, maintenance can occur at any time. */
-  recurringWindow?: RecurringTimeWindow | undefined;
-}
-/** DisruptionBudget defines the upgrade disruption budget for the cluster control plane. */
-export interface DisruptionBudget {
-  /** Output only. The last time a minor version upgrade was performed on the control plane. */
-  lastMinorVersionDisruptionTime?: string | undefined;
-  /** Output only. The last time a disruption was performed on the control plane. */
-  lastDisruptionTime?: string | undefined;
-  /** Optional. The minimum duration between two patch version upgrades of the control plane. */
-  patchVersionDisruptionInterval?: string | undefined;
-  /** Optional. The minimum duration between two minor version upgrades of the control plane. */
-  minorVersionDisruptionInterval?: string | undefined;
-}
-/** MaintenancePolicy defines the maintenance policy to be used for the cluster. */
-export interface MaintenancePolicy {
-  /** A hash identifying the version of this policy, so that updates to fields of the policy won't accidentally undo intermediate changes (and so that users of the API unaware of some fields won't accidentally remove other fields). Make a `get()` request to the cluster to get the current resource version and include it with requests to set the policy. */
-  resourceVersion?: string | undefined;
-  /** Specifies the maintenance window in which maintenance may be performed. */
-  window?: MaintenanceWindow | undefined;
-  /** Optional. The upgrade disruption budget for the cluster control plane. */
-  disruptionBudget?: DisruptionBudget | undefined;
-}
-export type FilterEventTypeItemEnum =
-  | "EVENT_TYPE_UNSPECIFIED"
-  | "UPGRADE_AVAILABLE_EVENT"
-  | "UPGRADE_EVENT"
-  | "SECURITY_BULLETIN_EVENT"
-  | "UPGRADE_INFO_EVENT";
-export type FilterEventTypeItemEnumList = Array<FilterEventTypeItemEnum | (string & {})>;
-/** Allows filtering to one or more specific event types. If event types are present, those and only those event types will be transmitted to the cluster. Other types will be skipped. If no filter is specified, or no event types are present, all event types will be sent */
-export interface Filter {
-  /** Event types to allowlist. */
-  eventType?: FilterEventTypeItemEnumList | undefined;
-}
-/** Pub/Sub specific notification config. */
-export interface PubSub {
-  /** Allows filtering to one or more specific event types. If no filter is specified, or if a filter is specified with no event types, all event types will be sent */
-  filter?: Filter | undefined;
-  /** Enable notifications for Pub/Sub. */
-  enabled?: boolean | undefined;
-  /** The desired Pub/Sub topic to which notifications will be sent by GKE. Format is `projects/{project}/topics/{topic}`. */
-  topic?: string | undefined;
-}
-/** NotificationConfig is the configuration of notifications. */
-export interface NotificationConfig {
-  /** Notification config for Pub/Sub. */
-  pubsub?: PubSub | undefined;
-}
-/** NodePoolUpgradeConcurrencyConfig is the configuration for the node pool auto upgrade concurrency. */
-export interface NodePoolUpgradeConcurrencyConfig {
-  /** If set, no more than max_count node pools can be upgraded concurrently. */
-  maxCount?: bigint | undefined;
-}
-export type EnterpriseConfigDesiredTierEnum =
-  | "CLUSTER_TIER_UNSPECIFIED"
-  | "STANDARD"
-  | "ENTERPRISE";
-export type EnterpriseConfigClusterTierEnum =
-  | "CLUSTER_TIER_UNSPECIFIED"
-  | "STANDARD"
-  | "ENTERPRISE";
-/** EnterpriseConfig is the cluster enterprise configuration. Deprecated: GKE Enterprise features are now available without an Enterprise tier. */
-export interface EnterpriseConfig {
-  /** desired_tier specifies the desired tier of the cluster. */
-  desiredTier?: EnterpriseConfigDesiredTierEnum | (string & {}) | undefined;
-  /** Output only. cluster_tier indicates the effective tier of the cluster. */
-  clusterTier?: EnterpriseConfigClusterTierEnum | (string & {}) | undefined;
-}
-/** Subset of NodeConfig message that has defaults. */
-export interface NodeConfigDefaults {
-  /** HostMaintenancePolicy contains the desired maintenance policy for the Google Compute Engine hosts. */
-  hostMaintenancePolicy?: HostMaintenancePolicy | undefined;
-  /** Parameters for containerd customization. */
-  containerdConfig?: ContainerdConfig | undefined;
-  /** GCFS (Google Container File System, also known as Riptide) options. */
-  gcfsConfig?: GcfsConfig | undefined;
-  /** Logging configuration for node pools. */
-  loggingConfig?: NodePoolLoggingConfig | undefined;
-  /** NodeKubeletConfig controls the defaults for new node-pools. Currently only `insecure_kubelet_readonly_port_enabled` can be set here. */
-  nodeKubeletConfig?: NodeKubeletConfig | undefined;
-}
-/** Subset of Nodepool message that has defaults. */
-export interface NodePoolDefaults {
-  /** Subset of NodeConfig message that has defaults. */
-  nodeConfigDefaults?: NodeConfigDefaults | undefined;
-}
-/** SyncRotationConfig is config for secret manager auto rotation. */
-export interface SyncRotationConfig {
-  /** The interval between two consecutive rotations. Default rotation interval is 2 minutes. */
-  rotationInterval?: string | undefined;
-  /** Whether the rotation is enabled. */
-  enabled?: boolean | undefined;
-}
-/** Configuration for sync Secret Manager secrets as k8s secrets. */
-export interface SecretSyncConfig {
-  /** Rotation config for secret manager. */
-  rotationConfig?: SyncRotationConfig | undefined;
-  /** Enable/Disable Secret Sync Config. */
-  enabled?: boolean | undefined;
-}
-/** Configuration for the use of Kubernetes Service Accounts in IAM policies. */
-export interface WorkloadIdentityConfig {
-  /** identity provider is the third party identity provider. */
-  identityProvider?: string | undefined;
-  /** IAM Identity Namespace to attach all Kubernetes Service Accounts to. */
-  identityNamespace?: string | undefined;
-  /** The workload pool to attach all Kubernetes service accounts to. */
-  workloadPool?: string | undefined;
-}
-/** Defines the details of a compliance standard. */
-export interface ComplianceStandard {
-  /** Name of the compliance standard. */
-  standard?: string | undefined;
-}
-export type ComplianceStandardList = Array<ComplianceStandard>;
-export type CompliancePostureConfigModeEnum = "MODE_UNSPECIFIED" | "DISABLED" | "ENABLED";
-/** Deprecated: Compliance Posture is no longer supported. For more details, see https://cloud.google.com/kubernetes-engine/docs/deprecations/posture-management-deprecation. CompliancePostureConfig defines the settings needed to enable/disable features for the Compliance Posture. */
-export interface CompliancePostureConfig {
-  /** List of enabled compliance standards. */
-  complianceStandards?: ComplianceStandardList | undefined;
-  /** Defines the enablement mode for Compliance Posture. */
-  mode?: CompliancePostureConfigModeEnum | (string & {}) | undefined;
-}
-/** Configuration for the legacy Attribute Based Access Control authorization mode. */
-export interface LegacyAbac {
-  /** Whether the ABAC authorizer is enabled for this cluster. When enabled, identities in the system, including service accounts, nodes, and controllers, will have statically granted permissions beyond those provided by the RBAC configuration or IAM. */
-  enabled?: boolean | undefined;
-}
-/** Parameters for controlling consumption metering. */
-export interface ConsumptionMeteringConfig {
-  /** Whether to enable consumption metering for this cluster. If enabled, a second BigQuery table will be created to hold resource consumption records. */
-  enabled?: boolean | undefined;
-}
-/** Parameters for using BigQuery as the destination of resource usage export. */
-export interface BigQueryDestination {
-  /** The ID of a BigQuery Dataset. */
-  datasetId?: string | undefined;
-}
-/** Configuration for exporting cluster resource usages. */
-export interface ResourceUsageExportConfig {
-  /** Whether to enable network egress metering for this cluster. If enabled, a daemonset will be created in the cluster to meter network egress traffic. */
-  enableNetworkEgressMetering?: boolean | undefined;
-  /** Configuration to enable resource consumption metering. */
-  consumptionMeteringConfig?: ConsumptionMeteringConfig | undefined;
-  /** Configuration to use BigQuery as usage export destination. */
-  bigqueryDestination?: BigQueryDestination | undefined;
-}
-/** UserManagedKeysConfig holds the resource address to Keys which are used for signing certs and token that are used for communication within cluster. */
-export interface UserManagedKeysConfig {
-  /** The Cloud KMS cryptoKeyVersions to use for signing service account JWTs issued by this cluster. Format: `projects/{project}/locations/{location}/keyRings/{keyring}/cryptoKeys/{cryptoKey}/cryptoKeyVersions/{cryptoKeyVersion}` */
-  serviceAccountSigningKeys?: StringList | undefined;
-  /** Resource path of the Certificate Authority Service caPool to use for the etcd peer CA in this cluster. */
-  etcdPeerCa?: string | undefined;
-  /** Resource path of the Cloud KMS cryptoKey to use for encryption of internal etcd backups. */
-  gkeopsEtcdBackupEncryptionKey?: string | undefined;
-  /** The Certificate Authority Service caPool to use for the aggregation CA in this cluster. */
-  aggregationCa?: string | undefined;
-  /** Resource path of the Certificate Authority Service caPool to use for the etcd API CA in this cluster. */
-  etcdApiCa?: string | undefined;
-  /** The Cloud KMS cryptoKey to use for Confidential Hyperdisk on the control plane nodes. */
-  controlPlaneDiskEncryptionKey?: string | undefined;
-  /** Output only. All of the versions of the Cloud KMS cryptoKey that are used by Confidential Hyperdisks on the control plane nodes. */
-  controlPlaneDiskEncryptionKeyVersions?: StringList | undefined;
-  /** The Certificate Authority Service caPool to use for the cluster CA in this cluster. */
-  clusterCa?: string | undefined;
-  /** The Cloud KMS cryptoKeyVersions to use for verifying service account JWTs issued by this cluster. Format: `projects/{project}/locations/{location}/keyRings/{keyring}/cryptoKeys/{cryptoKey}/cryptoKeyVersions/{cryptoKeyVersion}` */
-  serviceAccountVerificationKeys?: StringList | undefined;
-}
-export type LoggingComponentConfigEnableComponentsItemEnum =
-  | "COMPONENT_UNSPECIFIED"
-  | "SYSTEM_COMPONENTS"
-  | "WORKLOADS"
-  | "APISERVER"
-  | "SCHEDULER"
-  | "CONTROLLER_MANAGER"
-  | "KCP_SSHD"
-  | "KCP_CONNECTION"
-  | "KCP_HPA"
-  | "KCP_VPA";
-export type LoggingComponentConfigEnableComponentsItemEnumList = Array<
-  LoggingComponentConfigEnableComponentsItemEnum | (string & {})
->;
-/** LoggingComponentConfig is cluster logging component configuration. */
-export interface LoggingComponentConfig {
-  /** Select components to collect logs. An empty set would disable all logging. */
-  enableComponents?: LoggingComponentConfigEnableComponentsItemEnumList | undefined;
-}
-/** LoggingConfig is cluster logging configuration. */
-export interface LoggingConfig {
-  /** Logging components configuration */
-  componentConfig?: LoggingComponentConfig | undefined;
-}
-export type AnonymousAuthenticationConfigModeEnum = "MODE_UNSPECIFIED" | "ENABLED" | "LIMITED";
-/** AnonymousAuthenticationConfig defines the settings needed to limit endpoints that allow anonymous authentication. */
-export interface AnonymousAuthenticationConfig {
-  /** Defines the mode of limiting anonymous access in the cluster. */
-  mode?: AnonymousAuthenticationConfigModeEnum | (string & {}) | undefined;
-}
-/** RollbackSafeUpgrade is the configuration for the rollback safe upgrade. */
-export interface RollbackSafeUpgrade {
-  /** A user-defined period for the cluster remains in the rollbackable state. ex: {seconds: 21600}. */
-  controlPlaneSoakDuration?: string | undefined;
-}
-/** Configuration for the PodSecurityPolicy feature. */
-export interface PodSecurityPolicyConfig {
-  /** Enable the PodSecurityPolicy controller for this cluster. If enabled, pods must be valid under a PodSecurityPolicy to be created. */
-  enabled?: boolean | undefined;
-}
-export type PodAutoscalingHpaProfileEnum = "HPA_PROFILE_UNSPECIFIED" | "NONE" | "PERFORMANCE";
-/** PodAutoscaling is used for configuration of parameters for workload autoscaling. */
-export interface PodAutoscaling {
-  /** Selected Horizontal Pod Autoscaling profile. */
-  hpaProfile?: PodAutoscalingHpaProfileEnum | (string & {}) | undefined;
-}
-export type ClusterTelemetryTypeEnum = "UNSPECIFIED" | "DISABLED" | "ENABLED" | "SYSTEM_ONLY";
-/** Telemetry integration for the cluster. */
-export interface ClusterTelemetry {
-  /** Type of the integration. */
-  type?: ClusterTelemetryTypeEnum | (string & {}) | undefined;
-}
-/** Configuration for returning group information from authenticators. */
-export interface AuthenticatorGroupsConfig {
-  /** The name of the security group-of-groups to be used. Only relevant if enabled = true. */
-  securityGroup?: string | undefined;
-  /** Whether this cluster should return group membership lookups during authentication using a group of security groups. */
-  enabled?: boolean | undefined;
-}
-/** RotationConfig is config for secret manager auto rotation. */
-export interface RotationConfig {
-  /** Whether the rotation is enabled. */
-  enabled?: boolean | undefined;
-  /** The interval between two consecutive rotations. Default rotation interval is 2 minutes. */
-  rotationInterval?: string | undefined;
-}
-/** SecretManagerConfig is config for secret manager enablement. */
-export interface SecretManagerConfig {
-  /** Enable/Disable Secret Manager Config. */
-  enabled?: boolean | undefined;
-  /** Rotation config for secret manager. */
-  rotationConfig?: RotationConfig | undefined;
-}
-/** Configuration for issuance of mTLS keys and certificates to Kubernetes pods. */
-export type WorkloadCertificates = MeshCertificates;
 /** A Google Kubernetes Engine cluster. */
 export interface Cluster {
-  /** Cluster-level Vertical Pod Autoscaling configuration. */
-  verticalPodAutoscaling?: VerticalPodAutoscaling | undefined;
-  /** Output only. Unique id for the cluster. */
-  id?: string | undefined;
-  /** Autopilot configuration for the cluster. */
-  autopilot?: Autopilot | undefined;
-  /** The IP prefix in CIDR notation to use for the hosted master network. This prefix will be used for assigning private IP addresses to the master or set of masters, as well as the ILB VIP. This field is deprecated, use private_cluster_config.master_ipv4_cidr_block instead. */
-  masterIpv4CidrBlock?: string | undefined;
-  /** Kubernetes open source beta apis enabled on the cluster. Only beta apis. */
-  enableK8sBetaApis?: K8sBetaAPIConfig | undefined;
-  /** Configuration for direct-path (via ALTS) with workload identity. This feature is not officially supported for external customers in Kubernetes Engine when using Workload Identity. */
-  workloadAltsConfig?: WorkloadALTSConfig | undefined;
-  /** The node pools associated with this cluster. This field should not be set if "node_config" or "initial_node_count" are specified. This list can be empty, for example for a cluster created without a node pool (see "initial_node_count"). */
-  nodePools?: NodePoolList | undefined;
-  /** Output only. Deprecated. Use node_pools.instance_group_urls. */
-  instanceGroupUrls?: StringList | undefined;
-  /** Output only. The current emulated version of the master endpoint. The version is in minor version format, e.g. 1.30. No value or empty string means the cluster has no emulated version. */
-  currentEmulatedVersion?: string | undefined;
-  /** Configuration options for the NetworkPolicy feature. */
-  networkPolicy?: NetworkPolicy | undefined;
-  /** Enable the ability to use Cloud TPUs in this cluster. This field is deprecated, use tpu_config.enabled instead. This field is deprecated due to the deprecation of 2VM TPU. The end of life date for 2VM TPU is 2025-04-25. */
-  enableTpu?: boolean | undefined;
-  /** Output only. The size of the address space on each node for hosting containers. This is provisioned from within the `container_ipv4_cidr` range. This field will only be set when cluster is in route-based network mode. */
-  nodeIpv4CidrSize?: number | undefined;
-  /** Optional. The cluster-level default node version to be used for newly created node pools where the node version is not explicitly specified. The node version is also used to reconcile existing node pools to this version. */
-  targetNodeVersion?: string | undefined;
-  /** Configuration for cluster networking. */
-  networkConfig?: NetworkConfig | undefined;
-  /** Monitoring configuration for the cluster. */
-  monitoringConfig?: MonitoringConfig | undefined;
-  /** Configuration for Identity Service component. */
-  identityServiceConfig?: IdentityServiceConfig | undefined;
-  /** Release channel configuration. If left unspecified on cluster creation and a version is specified, the cluster is enrolled in the most mature release channel where the version is available (first checking STABLE, then REGULAR, and finally RAPID). Otherwise, if no release channel configuration and no version is specified, the cluster is enrolled in the REGULAR channel with its default version. */
-  releaseChannel?: ReleaseChannel | undefined;
-  /** Output only. The time the cluster will be automatically deleted in [RFC3339](https://www.ietf.org/rfc/rfc3339.txt) text format. */
-  expireTime?: string | undefined;
-  /** Output only. The IP address of this cluster's master endpoint. The endpoint can be accessed from the internet at `https://username:password@endpoint/`. See the `masterAuth` property of this resource for username and password information. */
-  endpoint?: string | undefined;
-  /** Configuration for master components. */
-  master?: Master | undefined;
-  /** The resource labels for the cluster to use to annotate any related Google Compute Engine resources. */
-  resourceLabels?: StringMap | undefined;
-  /** If this is a private cluster setup. Private clusters are clusters that, by default have no external IP addresses on the nodes and where nodes and the master communicate over private IP addresses. This field is deprecated, use private_cluster_config.enable_private_nodes instead. */
-  privateCluster?: boolean | undefined;
-  /** The initial Kubernetes version for this cluster. Valid versions are those found in validMasterVersions returned by getServerConfig. The version can be upgraded over time; such upgrades are reflected in currentMasterVersion and currentNodeVersion. Users may specify either explicit versions offered by Kubernetes Engine or version aliases, which have the following behavior: - "latest": picks the highest valid Kubernetes version - "1.X": picks the highest valid patch+gke.N patch in the 1.X version - "1.X.Y": picks the highest valid gke.N patch in the 1.X.Y version - "1.X.Y-gke.N": picks an explicit Kubernetes version - "","-": picks the default Kubernetes version */
-  initialClusterVersion?: string | undefined;
-  /** Output only. The time the cluster was created, in [RFC3339](https://www.ietf.org/rfc/rfc3339.txt) text format. */
-  createTime?: string | undefined;
-  /** The authentication information for accessing the master endpoint. If unspecified, the defaults are used: For clusters before v1.12, if master_auth is unspecified, `username` will be set to "admin", a random password will be generated, and a client certificate will be issued. */
-  masterAuth?: MasterAuth | undefined;
-  /** Configuration for Binary Authorization. */
-  binaryAuthorization?: BinaryAuthorization | undefined;
-  /** Output only. Reserved for future use. */
-  satisfiesPzs?: boolean | undefined;
-  /** Cluster-level autoscaling configuration. */
-  autoscaling?: ClusterAutoscaling | undefined;
-  /** The list of Google Compute Engine [zones](https://cloud.google.com/compute/docs/zones#available) in which the cluster's nodes should be located. This field provides a default value if [NodePool.Locations](https://cloud.google.com/kubernetes-engine/docs/reference/rest/v1/projects.locations.clusters.nodePools#NodePool.FIELDS.locations) are not specified during node pool creation. Warning: changing cluster locations will update the [NodePool.Locations](https://cloud.google.com/kubernetes-engine/docs/reference/rest/v1/projects.locations.clusters.nodePools#NodePool.FIELDS.locations) of all node pools and will result in nodes being added and/or removed. */
-  locations?: StringList | undefined;
-  /** Configuration for cluster IP allocation. */
-  ipAllocationPolicy?: IPAllocationPolicy | undefined;
-  /** Shielded Nodes configuration. */
-  shieldedNodes?: ShieldedNodes | undefined;
-  /** Deprecated: Use SecurityPostureConfig instead. Enable/Disable Protect API features for the cluster. */
-  protectConfig?: ProtectConfig | undefined;
-  /** Configuration for all cluster's control plane endpoints. */
-  controlPlaneEndpointsConfig?: ControlPlaneEndpointsConfig | undefined;
-  /** The default constraint on the maximum number of pods that can be run simultaneously on a node in the node pool of this cluster. Only honored if cluster created with IP Alias support. */
-  defaultMaxPodsConstraint?: MaxPodsConstraint | undefined;
-  /** Optional. Configuration for scheduled upgrades. */
-  scheduleUpgradeConfig?: ScheduleUpgradeConfig | undefined;
-  /** The list of user specified Kubernetes feature gates. Each string represents the activation status of a feature gate (e.g. "featureX=true" or "featureX=false") */
-  alphaClusterFeatureGates?: StringList | undefined;
-  /** The monitoring service the cluster should use to write metrics. Currently available options: * `monitoring.googleapis.com/kubernetes` - The Cloud Monitoring service with a Kubernetes-native resource model * `monitoring.googleapis.com` - The legacy Cloud Monitoring service (no longer available as of GKE 1.15). * `none` - No metrics will be exported from the cluster. If left as an empty string,`monitoring.googleapis.com/kubernetes` will be used for GKE 1.14+ or `monitoring.googleapis.com` for earlier versions. */
-  monitoringService?: string | undefined;
-  /** Node pool configs that apply to all auto-provisioned node pools in autopilot clusters and node auto-provisioning enabled clusters. */
-  nodePoolAutoConfig?: NodePoolAutoConfig | undefined;
-  /** Fleet information for the cluster. */
-  fleet?: Fleet | undefined;
-  /** Configuration for Cloud TPU support; This field is deprecated due to the deprecation of 2VM TPU. The end of life date for 2VM TPU is 2025-04-25. */
-  tpuConfig?: TpuConfig | undefined;
-  /** Output only. The IP address range of the Cloud TPUs in this cluster, in [CIDR](https://en.wikipedia.org/wiki/Classless_Inter-Domain_Routing) notation (e.g. `1.2.3.4/29`). This field is deprecated due to the deprecation of 2VM TPU. The end of life date for 2VM TPU is 2025-04-25. */
-  tpuIpv4CidrBlock?: string | undefined;
-  /** The name of this cluster. The name must be unique within this project and location (e.g. zone or region), and can be up to 40 characters with the following restrictions: * Lowercase letters, numbers, and hyphens only. * Must start with a letter. * Must end with a number or a letter. */
-  name?: string | undefined;
-  /** Configuration for private cluster. */
-  privateClusterConfig?: PrivateClusterConfig | undefined;
-  /** RBACBindingConfig allows user to restrict ClusterRoleBindings an RoleBindings that can be created. */
-  rbacBindingConfig?: RBACBindingConfig | undefined;
-  /** Configurations for the various addons available to run in the cluster. */
-  addonsConfig?: AddonsConfig | undefined;
-  /** Configuration for managed machine learning diagnostics. */
-  managedMachineLearningDiagnosticsConfig?: ManagedMachineLearningDiagnosticsConfig | undefined;
-  /** Output only. Deprecated. Use conditions instead. Additional information about the current status of this cluster, if available. */
-  statusMessage?: string | undefined;
-  /** Configuration for the fine-grained cost allocation feature. */
-  costManagementConfig?: CostManagementConfig | undefined;
   /** Output only. The current status of this cluster. */
   status?: ClusterStatusEnum | (string & {}) | undefined;
+  /** The initial Kubernetes version for this cluster. Valid versions are those found in validMasterVersions returned by getServerConfig. The version can be upgraded over time; such upgrades are reflected in currentMasterVersion and currentNodeVersion. Users may specify either explicit versions offered by Kubernetes Engine or version aliases, which have the following behavior: - "latest": picks the highest valid Kubernetes version - "1.X": picks the highest valid patch+gke.N patch in the 1.X version - "1.X.Y": picks the highest valid gke.N patch in the 1.X.Y version - "1.X.Y-gke.N": picks an explicit Kubernetes version - "","-": picks the default Kubernetes version */
+  initialClusterVersion?: string | undefined;
+  /** Configuration for the use of Kubernetes Service Accounts in IAM policies. */
+  workloadIdentityConfig?: WorkloadIdentityConfig | undefined;
+  /** The list of Google Compute Engine [zones](https://cloud.google.com/compute/docs/zones#available) in which the cluster's nodes should be located. This field provides a default value if [NodePool.Locations](https://cloud.google.com/kubernetes-engine/docs/reference/rest/v1/projects.locations.clusters.nodePools#NodePool.FIELDS.locations) are not specified during node pool creation. Warning: changing cluster locations will update the [NodePool.Locations](https://cloud.google.com/kubernetes-engine/docs/reference/rest/v1/projects.locations.clusters.nodePools#NodePool.FIELDS.locations) of all node pools and will result in nodes being added and/or removed. */
+  locations?: StringList | undefined;
+  /** Optional. Configuration for Node Creation Mode. */
+  nodeCreationConfig?: NodeCreationConfig | undefined;
+  /** GKE Enterprise Configuration. Deprecated: GKE Enterprise features are now available without an Enterprise tier. */
+  enterpriseConfig?: EnterpriseConfig | undefined;
+  /** Kubernetes open source beta apis enabled on the cluster. Only beta apis. */
+  enableK8sBetaApis?: K8sBetaAPIConfig | undefined;
+  /** Configuration options for the NetworkPolicy feature. */
+  networkPolicy?: NetworkPolicy | undefined;
+  /** Configuration for all cluster's control plane endpoints. */
+  controlPlaneEndpointsConfig?: ControlPlaneEndpointsConfig | undefined;
+  /** Output only. The time the cluster was created, in [RFC3339](https://www.ietf.org/rfc/rfc3339.txt) text format. */
+  createTime?: string | undefined;
+  /** Logging configuration for the cluster. */
+  loggingConfig?: LoggingConfig | undefined;
+  /** Output only. The size of the address space on each node for hosting containers. This is provisioned from within the `container_ipv4_cidr` range. This field will only be set when cluster is in route-based network mode. */
+  nodeIpv4CidrSize?: number | undefined;
+  /** Output only. The IP address of this cluster's master endpoint. The endpoint can be accessed from the internet at `https://username:password@endpoint/`. See the `masterAuth` property of this resource for username and password information. */
+  endpoint?: string | undefined;
+  /** Cluster-level autoscaling configuration. */
+  autoscaling?: ClusterAutoscaling | undefined;
+  /** Optional. Configuration for scheduled upgrades. */
+  scheduleUpgradeConfig?: ScheduleUpgradeConfig | undefined;
+  /** The name of the Google Compute Engine [network](https://cloud.google.com/compute/docs/networks-and-firewalls#networks) to which the cluster is connected. If left unspecified, the `default` network will be used. On output this shows the network ID instead of the name. */
+  network?: string | undefined;
+  /** Output only. The name of the Google Compute Engine [zone](https://cloud.google.com/compute/docs/zones#available) in which the cluster resides. This field is deprecated, use location instead. */
+  zone?: string | undefined;
+  /** Output only. The current software version of the master endpoint. */
+  currentMasterVersion?: string | undefined;
+  /** The config for pod autoscaling. */
+  podAutoscaling?: PodAutoscaling | undefined;
+  /** Shielded Nodes configuration. */
+  shieldedNodes?: ShieldedNodes | undefined;
+  /** Configuration for sync Secret Manager secrets as k8s secrets. */
+  secretSyncConfig?: SecretSyncConfig | undefined;
+  /** Output only. Deprecated. Use node_pools.instance_group_urls. */
+  instanceGroupUrls?: StringList | undefined;
+  /** Output only. The IP address range of the Cloud TPUs in this cluster, in [CIDR](https://en.wikipedia.org/wiki/Classless_Inter-Domain_Routing) notation (e.g. `1.2.3.4/29`). This field is deprecated due to the deprecation of 2VM TPU. The end of life date for 2VM TPU is 2025-04-25. */
+  tpuIpv4CidrBlock?: string | undefined;
+  /** Configuration for issuance of mTLS keys and certificates to Kubernetes pods. */
+  workloadCertificates?: WorkloadCertificates | undefined;
+  /** The default constraint on the maximum number of pods that can be run simultaneously on a node in the node pool of this cluster. Only honored if cluster created with IP Alias support. */
+  defaultMaxPodsConstraint?: MaxPodsConstraint | undefined;
+  /** Output only. Unique id for the cluster. */
+  id?: string | undefined;
+  /** Output only. The name of the Google Compute Engine [zone](https://cloud.google.com/compute/docs/regions-zones/regions-zones#available) or [region](https://cloud.google.com/compute/docs/regions-zones/regions-zones#available) in which the cluster resides. */
+  location?: string | undefined;
+  /** Parameters used in creating the cluster's nodes. For requests, this field should only be used in lieu of a "node_pool" object, since this configuration (along with the "initial_node_count") will be used to create a "NodePool" object with an auto-generated name. Do not use this and a node_pool at the same time. If no node pool is created (see "initial_node_count"), this field is ignored. For responses, this field will be populated with the node configuration of the first node pool, and is unset if the cluster has no node pools. (For configuration of each node pool, see `node_pool.config`) If unspecified, the defaults are used. This field is deprecated, use node_pool.config instead. */
+  nodeConfig?: NodeConfig | undefined;
+  /** Secret CSI driver configuration. */
+  secretManagerConfig?: SecretManagerConfig | undefined;
+  /** The resource labels for the cluster to use to annotate any related Google Compute Engine resources. */
+  resourceLabels?: StringMap | undefined;
+  /** RBACBindingConfig allows user to restrict ClusterRoleBindings an RoleBindings that can be created. */
+  rbacBindingConfig?: RBACBindingConfig | undefined;
+  /** Cluster-level Vertical Pod Autoscaling configuration. */
+  verticalPodAutoscaling?: VerticalPodAutoscaling | undefined;
+  /** If this is a private cluster setup. Private clusters are clusters that, by default have no external IP addresses on the nodes and where nodes and the master communicate over private IP addresses. This field is deprecated, use private_cluster_config.enable_private_nodes instead. */
+  privateCluster?: boolean | undefined;
+  /** Configuration for cluster networking. */
+  networkConfig?: NetworkConfig | undefined;
+  /** Configuration for managed machine learning diagnostics. */
+  managedMachineLearningDiagnosticsConfig?: ManagedMachineLearningDiagnosticsConfig | undefined;
+  /** The fingerprint of the set of labels for this cluster. */
+  labelFingerprint?: string | undefined;
+  /** The IP prefix in CIDR notation to use for the hosted master network. This prefix will be used for assigning private IP addresses to the master or set of masters, as well as the ILB VIP. This field is deprecated, use private_cluster_config.master_ipv4_cidr_block instead. */
+  masterIpv4CidrBlock?: string | undefined;
+  /** Configuration for direct-path (via ALTS) with workload identity. This feature is not officially supported for external customers in Kubernetes Engine when using Workload Identity. */
+  workloadAltsConfig?: WorkloadALTSConfig | undefined;
+  /** Notification configuration of the cluster. */
+  notificationConfig?: NotificationConfig | undefined;
+  /** Configure the maintenance policy for this cluster. */
+  maintenancePolicy?: MaintenancePolicy | undefined;
+  /** Configuration of etcd encryption. */
+  databaseEncryption?: DatabaseEncryption | undefined;
+  /** The node pools associated with this cluster. This field should not be set if "node_config" or "initial_node_count" are specified. This list can be empty, for example for a cluster created without a node pool (see "initial_node_count"). */
+  nodePools?: NodePoolList | undefined;
+  /** Node pool configs that apply to all auto-provisioned node pools in autopilot clusters and node auto-provisioning enabled clusters. */
+  nodePoolAutoConfig?: NodePoolAutoConfig | undefined;
+  /** The node pool upgrade concurrency config of the cluster. This field is used for auto upgrade. */
+  nodePoolUpgradeConcurrencyConfig?: NodePoolUpgradeConcurrencyConfig | undefined;
+  /** The logging service the cluster should use to write logs. Currently available options: * `logging.googleapis.com/kubernetes` - The Cloud Logging service with a Kubernetes-native resource model * `logging.googleapis.com` - The legacy Cloud Logging service (no longer available as of GKE 1.15). * `none` - no logs will be exported from the cluster. If left as an empty string,`logging.googleapis.com/kubernetes` will be used for GKE 1.14+ or `logging.googleapis.com` for earlier versions. */
+  loggingService?: string | undefined;
+  /** Configuration controlling RBAC group membership information. */
+  authenticatorGroupsConfig?: AuthenticatorGroupsConfig | undefined;
   /** The IP address range of the container pods in this cluster, in [CIDR](https://en.wikipedia.org/wiki/Classless_Inter-Domain_Routing) notation (e.g. `10.96.0.0/14`). Leave blank to have one automatically chosen or specify a `/14` block in `10.0.0.0/8`. */
   clusterIpv4Cidr?: string | undefined;
   /** The configuration options for master authorized networks feature. Deprecated: Use ControlPlaneEndpointsConfig.IPEndpointsConfig.authorized_networks_config instead. */
   masterAuthorizedNetworksConfig?: MasterAuthorizedNetworksConfig | undefined;
-  /** The configuration of the parent product of the cluster. This field is used by Google internal products that are built on top of the GKE cluster and take the ownership of the cluster. */
-  parentProductConfig?: ParentProductConfig | undefined;
-  /** Configuration for control plane egress control. */
-  controlPlaneEgress?: ControlPlaneEgress | undefined;
-  /** Configuration for GKE auto upgrades. */
-  gkeAutoUpgradeConfig?: GkeAutoUpgradeConfig | undefined;
-  /** Optional. Enable/Disable Security Posture API features for the cluster. */
-  securityPostureConfig?: SecurityPostureConfig | undefined;
-  /** Output only. Reserved for future use. */
-  satisfiesPzi?: boolean | undefined;
-  /** Optional. Configuration for Node Creation Mode. */
-  nodeCreationConfig?: NodeCreationConfig | undefined;
-  /** Configuration of etcd encryption. */
-  databaseEncryption?: DatabaseEncryption | undefined;
-  /** An optional description of this cluster. */
-  description?: string | undefined;
-  /** Parameters used in creating the cluster's nodes. For requests, this field should only be used in lieu of a "node_pool" object, since this configuration (along with the "initial_node_count") will be used to create a "NodePool" object with an auto-generated name. Do not use this and a node_pool at the same time. If no node pool is created (see "initial_node_count"), this field is ignored. For responses, this field will be populated with the node configuration of the first node pool, and is unset if the cluster has no node pools. (For configuration of each node pool, see `node_pool.config`) If unspecified, the defaults are used. This field is deprecated, use node_pool.config instead. */
-  nodeConfig?: NodeConfig | undefined;
-  /** Output only. The name of the Google Compute Engine [zone](https://cloud.google.com/compute/docs/zones#available) in which the cluster resides. This field is deprecated, use location instead. */
-  zone?: string | undefined;
-  /** The fingerprint of the set of labels for this cluster. */
-  labelFingerprint?: string | undefined;
-  /** Configuration for issuance of mTLS keys and certificates to Kubernetes pods. */
-  meshCertificates?: MeshCertificates | undefined;
-  /** Configuration for Managed OpenTelemetry pipeline. */
-  managedOpentelemetryConfig?: ManagedOpenTelemetryConfig | undefined;
-  /** Configure the maintenance policy for this cluster. */
-  maintenancePolicy?: MaintenancePolicy | undefined;
-  /** Notification configuration of the cluster. */
-  notificationConfig?: NotificationConfig | undefined;
-  /** Output only. Deprecated, use [NodePool.version](https://cloud.google.com/kubernetes-engine/docs/reference/rest/v1beta1/projects.locations.clusters.nodePools) instead. The current version of the node software components. If they are currently at multiple versions because they're in the process of being upgraded, this reflects the minimum version of all nodes. */
-  currentNodeVersion?: string | undefined;
-  /** The name of the Google Compute Engine [network](https://cloud.google.com/compute/docs/networks-and-firewalls#networks) to which the cluster is connected. If left unspecified, the `default` network will be used. On output this shows the network ID instead of the name. */
-  network?: string | undefined;
-  /** Which conditions caused the current cluster state. */
-  conditions?: StatusConditionList | undefined;
-  /** This checksum is computed by the server based on the value of cluster fields, and may be sent on update requests to ensure the client has an up-to-date value before proceeding. */
-  etag?: string | undefined;
-  /** Configuration of Confidential Nodes. All the nodes in the cluster will be Confidential VM once enabled. */
-  confidentialNodes?: ConfidentialNodes | undefined;
-  /** The node pool upgrade concurrency config of the cluster. This field is used for auto upgrade. */
-  nodePoolUpgradeConcurrencyConfig?: NodePoolUpgradeConcurrencyConfig | undefined;
-  /** GKE Enterprise Configuration. Deprecated: GKE Enterprise features are now available without an Enterprise tier. */
-  enterpriseConfig?: EnterpriseConfig | undefined;
-  /** Default NodePool settings for the entire cluster. These settings are overridden if specified on the specific NodePool object. */
-  nodePoolDefaults?: NodePoolDefaults | undefined;
-  /** Configuration for sync Secret Manager secrets as k8s secrets. */
-  secretSyncConfig?: SecretSyncConfig | undefined;
-  /** Configuration for the use of Kubernetes Service Accounts in IAM policies. */
-  workloadIdentityConfig?: WorkloadIdentityConfig | undefined;
-  /** The logging service the cluster should use to write logs. Currently available options: * `logging.googleapis.com/kubernetes` - The Cloud Logging service with a Kubernetes-native resource model * `logging.googleapis.com` - The legacy Cloud Logging service (no longer available as of GKE 1.15). * `none` - no logs will be exported from the cluster. If left as an empty string,`logging.googleapis.com/kubernetes` will be used for GKE 1.14+ or `logging.googleapis.com` for earlier versions. */
-  loggingService?: string | undefined;
-  /** Output only. The IP address range of the Kubernetes services in this cluster, in [CIDR](https://en.wikipedia.org/wiki/Classless_Inter-Domain_Routing) notation (e.g. `1.2.3.4/29`). Service addresses are typically put in the last `/16` from the container CIDR. */
-  servicesIpv4Cidr?: string | undefined;
-  /** Optional. Deprecated: Compliance Posture is no longer supported. For more details, see https://cloud.google.com/kubernetes-engine/docs/deprecations/posture-management-deprecation. Enable/Disable Compliance Posture features for the cluster. */
-  compliancePostureConfig?: CompliancePostureConfig | undefined;
-  /** Output only. The current software version of the master endpoint. */
-  currentMasterVersion?: string | undefined;
-  /** Configuration for the legacy ABAC authorization mode. */
-  legacyAbac?: LegacyAbac | undefined;
-  /** Output only. Server-defined URL for the resource. */
-  selfLink?: string | undefined;
-  /** Configuration for exporting resource usages. Resource usage export is disabled when this config unspecified. */
-  resourceUsageExportConfig?: ResourceUsageExportConfig | undefined;
   /** The Custom keys configuration for the cluster. */
   userManagedKeysConfig?: UserManagedKeysConfig | undefined;
-  /** Logging configuration for the cluster. */
-  loggingConfig?: LoggingConfig | undefined;
-  /** Configuration for limiting anonymous access to all endpoints except the health checks. */
-  anonymousAuthenticationConfig?: AnonymousAuthenticationConfig | undefined;
-  /** The rollback safe upgrade information of the cluster. This field is used when user manually triggers a rollback safe upgrade. */
-  rollbackSafeUpgrade?: RollbackSafeUpgrade | undefined;
-  /** Configuration for the PodSecurityPolicy feature. */
-  podSecurityPolicyConfig?: PodSecurityPolicyConfig | undefined;
-  /** The config for pod autoscaling. */
-  podAutoscaling?: PodAutoscaling | undefined;
-  /** The name of the Google Compute Engine [subnetwork](https://cloud.google.com/compute/docs/subnetworks) to which the cluster is connected. On output this shows the subnetwork ID instead of the name. */
-  subnetwork?: string | undefined;
-  /** Telemetry integration for the cluster. */
-  clusterTelemetry?: ClusterTelemetry | undefined;
-  /** Output only. The number of nodes currently in the cluster. Deprecated. Call Kubernetes API directly to retrieve node information. */
-  currentNodeCount?: number | undefined;
-  /** Configuration controlling RBAC group membership information. */
-  authenticatorGroupsConfig?: AuthenticatorGroupsConfig | undefined;
-  /** Secret CSI driver configuration. */
-  secretManagerConfig?: SecretManagerConfig | undefined;
-  /** Configuration for issuance of mTLS keys and certificates to Kubernetes pods. */
-  workloadCertificates?: MeshCertificates | undefined;
-  /** Kubernetes alpha features are enabled on this cluster. This includes alpha API groups (e.g. v1beta1) and features that may not be production ready in the kubernetes version of the master and nodes. The cluster has no SLA for uptime and master/node upgrades are disabled. Alpha enabled clusters are automatically deleted thirty days after creation. */
-  enableKubernetesAlpha?: boolean | undefined;
-  /** Output only. The name of the Google Compute Engine [zone](https://cloud.google.com/compute/docs/regions-zones/regions-zones#available) or [region](https://cloud.google.com/compute/docs/regions-zones/regions-zones#available) in which the cluster resides. */
-  location?: string | undefined;
   /** The number of nodes to create in this cluster. You must ensure that your Compute Engine [resource quota](https://cloud.google.com/compute/quotas) is sufficient for this number of instances. You must also have available firewall and routes quota. For requests, this field should only be used in lieu of a "node_pool" object, since this configuration (along with the "node_config") will be used to create a "NodePool" object with an auto-generated name. Do not use this and a node_pool at the same time. If this field is unset or 0 and no "node_pool" is specified, the cluster is created without any node pool on GKE versions that support it. On earlier versions, the request is rejected with an INVALID_ARGUMENT error. This field is deprecated, use node_pool.initial_node_count instead. */
   initialNodeCount?: number | undefined;
+  /** Kubernetes alpha features are enabled on this cluster. This includes alpha API groups (e.g. v1beta1) and features that may not be production ready in the kubernetes version of the master and nodes. The cluster has no SLA for uptime and master/node upgrades are disabled. Alpha enabled clusters are automatically deleted thirty days after creation. */
+  enableKubernetesAlpha?: boolean | undefined;
+  /** Output only. Deprecated. Use conditions instead. Additional information about the current status of this cluster, if available. */
+  statusMessage?: string | undefined;
+  /** Output only. Reserved for future use. */
+  satisfiesPzs?: boolean | undefined;
+  /** Output only. The time the cluster will be automatically deleted in [RFC3339](https://www.ietf.org/rfc/rfc3339.txt) text format. */
+  expireTime?: string | undefined;
+  /** Configuration for Cloud TPU support; This field is deprecated due to the deprecation of 2VM TPU. The end of life date for 2VM TPU is 2025-04-25. */
+  tpuConfig?: TpuConfig | undefined;
+  /** Configuration for control plane egress control. */
+  controlPlaneEgress?: ControlPlaneEgress | undefined;
+  /** The configuration of the parent product of the cluster. This field is used by Google internal products that are built on top of the GKE cluster and take the ownership of the cluster. */
+  parentProductConfig?: ParentProductConfig | undefined;
+  /** Configuration for limiting anonymous access to all endpoints except the health checks. */
+  anonymousAuthenticationConfig?: AnonymousAuthenticationConfig | undefined;
+  /** An optional description of this cluster. */
+  description?: string | undefined;
+  /** Telemetry integration for the cluster. */
+  clusterTelemetry?: ClusterTelemetry | undefined;
+  /** The name of this cluster. The name must be unique within this project and location (e.g. zone or region), and can be up to 40 characters with the following restrictions: * Lowercase letters, numbers, and hyphens only. * Must start with a letter. * Must end with a number or a letter. */
+  name?: string | undefined;
+  /** Output only. The IP address range of the Kubernetes services in this cluster, in [CIDR](https://en.wikipedia.org/wiki/Classless_Inter-Domain_Routing) notation (e.g. `1.2.3.4/29`). Service addresses are typically put in the last `/16` from the container CIDR. */
+  servicesIpv4Cidr?: string | undefined;
+  /** Configuration for private cluster. */
+  privateClusterConfig?: PrivateClusterConfig | undefined;
+  /** Optional. Enable/Disable Security Posture API features for the cluster. */
+  securityPostureConfig?: SecurityPostureConfig | undefined;
+  /** This checksum is computed by the server based on the value of cluster fields, and may be sent on update requests to ensure the client has an up-to-date value before proceeding. */
+  etag?: string | undefined;
+  /** Optional. The cluster-level default node version to be used for newly created node pools where the node version is not explicitly specified. The node version is also used to reconcile existing node pools to this version. */
+  targetNodeVersion?: string | undefined;
+  /** Release channel configuration. If left unspecified on cluster creation and a version is specified, the cluster is enrolled in the most mature release channel where the version is available (first checking STABLE, then REGULAR, and finally RAPID). Otherwise, if no release channel configuration and no version is specified, the cluster is enrolled in the REGULAR channel with its default version. */
+  releaseChannel?: ReleaseChannel | undefined;
+  /** Configuration of Confidential Nodes. All the nodes in the cluster will be Confidential VM once enabled. */
+  confidentialNodes?: ConfidentialNodes | undefined;
+  /** Output only. Deprecated, use [NodePool.version](https://cloud.google.com/kubernetes-engine/docs/reference/rest/v1beta1/projects.locations.clusters.nodePools) instead. The current version of the node software components. If they are currently at multiple versions because they're in the process of being upgraded, this reflects the minimum version of all nodes. */
+  currentNodeVersion?: string | undefined;
+  /** Configuration for GKE auto upgrades. */
+  gkeAutoUpgradeConfig?: GkeAutoUpgradeConfig | undefined;
+  /** Configuration for the PodSecurityPolicy feature. */
+  podSecurityPolicyConfig?: PodSecurityPolicyConfig | undefined;
+  /** The rollback safe upgrade information of the cluster. This field is used when user manually triggers a rollback safe upgrade. */
+  rollbackSafeUpgrade?: RollbackSafeUpgrade | undefined;
+  /** Output only. Server-defined URL for the resource. */
+  selfLink?: string | undefined;
+  /** Optional. Deprecated: Compliance Posture is no longer supported. For more details, see https://cloud.google.com/kubernetes-engine/docs/deprecations/posture-management-deprecation. Enable/Disable Compliance Posture features for the cluster. */
+  compliancePostureConfig?: CompliancePostureConfig | undefined;
+  /** Fleet information for the cluster. */
+  fleet?: Fleet | undefined;
+  /** Configuration for cluster IP allocation. */
+  ipAllocationPolicy?: IPAllocationPolicy | undefined;
+  /** Default NodePool settings for the entire cluster. These settings are overridden if specified on the specific NodePool object. */
+  nodePoolDefaults?: NodePoolDefaults | undefined;
+  /** Autopilot configuration for the cluster. */
+  autopilot?: Autopilot | undefined;
+  /** Output only. The number of nodes currently in the cluster. Deprecated. Call Kubernetes API directly to retrieve node information. */
+  currentNodeCount?: number | undefined;
+  /** Configuration for Identity Service component. */
+  identityServiceConfig?: IdentityServiceConfig | undefined;
+  /** Configuration for Binary Authorization. */
+  binaryAuthorization?: BinaryAuthorization | undefined;
+  /** The list of user specified Kubernetes feature gates. Each string represents the activation status of a feature gate (e.g. "featureX=true" or "featureX=false") */
+  alphaClusterFeatureGates?: StringList | undefined;
+  /** Configuration for issuance of mTLS keys and certificates to Kubernetes pods. */
+  meshCertificates?: WorkloadCertificates | undefined;
+  /** Monitoring configuration for the cluster. */
+  monitoringConfig?: MonitoringConfig | undefined;
+  /** Output only. The current emulated version of the master endpoint. The version is in minor version format, e.g. 1.30. No value or empty string means the cluster has no emulated version. */
+  currentEmulatedVersion?: string | undefined;
+  /** Configuration for exporting resource usages. Resource usage export is disabled when this config unspecified. */
+  resourceUsageExportConfig?: ResourceUsageExportConfig | undefined;
+  /** Enable the ability to use Cloud TPUs in this cluster. This field is deprecated, use tpu_config.enabled instead. This field is deprecated due to the deprecation of 2VM TPU. The end of life date for 2VM TPU is 2025-04-25. */
+  enableTpu?: boolean | undefined;
+  /** The authentication information for accessing the master endpoint. If unspecified, the defaults are used: For clusters before v1.12, if master_auth is unspecified, `username` will be set to "admin", a random password will be generated, and a client certificate will be issued. */
+  masterAuth?: MasterAuth | undefined;
+  /** The name of the Google Compute Engine [subnetwork](https://cloud.google.com/compute/docs/subnetworks) to which the cluster is connected. On output this shows the subnetwork ID instead of the name. */
+  subnetwork?: string | undefined;
+  /** Configuration for the legacy ABAC authorization mode. */
+  legacyAbac?: LegacyAbac | undefined;
+  /** Configuration for master components. */
+  master?: Master | undefined;
+  /** Which conditions caused the current cluster state. */
+  conditions?: StatusConditionList | undefined;
+  /** Configurations for the various addons available to run in the cluster. */
+  addonsConfig?: AddonsConfig | undefined;
+  /** Output only. Reserved for future use. */
+  satisfiesPzi?: boolean | undefined;
+  /** Configuration for Managed OpenTelemetry pipeline. */
+  managedOpentelemetryConfig?: ManagedOpenTelemetryConfig | undefined;
+  /** Deprecated: Use SecurityPostureConfig instead. Enable/Disable Protect API features for the cluster. */
+  protectConfig?: ProtectConfig | undefined;
+  /** The monitoring service the cluster should use to write metrics. Currently available options: * `monitoring.googleapis.com/kubernetes` - The Cloud Monitoring service with a Kubernetes-native resource model * `monitoring.googleapis.com` - The legacy Cloud Monitoring service (no longer available as of GKE 1.15). * `none` - No metrics will be exported from the cluster. If left as an empty string,`monitoring.googleapis.com/kubernetes` will be used for GKE 1.14+ or `monitoring.googleapis.com` for earlier versions. */
+  monitoringService?: string | undefined;
+  /** Configuration for the fine-grained cost allocation feature. */
+  costManagementConfig?: CostManagementConfig | undefined;
 }
 /** CreateClusterRequest creates a cluster. */
 export interface CreateClusterRequest {
-  /** The parent (project and location) where the cluster will be created. Specified in the format `projects/*\/locations/*`. */
-  parent?: string | undefined;
   /** Required. A [cluster resource](https://cloud.google.com/container-engine/reference/rest/v1beta1/projects.locations.clusters) */
   cluster?: Cluster | undefined;
-  /** Deprecated. The name of the Google Compute Engine [zone](https://cloud.google.com/compute/docs/zones#available) in which the cluster resides. This field has been deprecated and replaced by the parent field. */
-  zone?: string | undefined;
   /** Deprecated. The Google Developers Console [project ID or project number](https://cloud.google.com/resource-manager/docs/creating-managing-projects). This field has been deprecated and replaced by the parent field. */
   projectId?: string | undefined;
+  /** The parent (project and location) where the cluster will be created. Specified in the format `projects/*\/locations/*`. */
+  parent?: string | undefined;
+  /** Deprecated. The name of the Google Compute Engine [zone](https://cloud.google.com/compute/docs/zones#available) in which the cluster resides. This field has been deprecated and replaced by the parent field. */
+  zone?: string | undefined;
 }
 export interface CreateProjectsLocationsClustersRequest extends Omit<
   CreateClusterRequest,
@@ -3181,16 +3181,16 @@ export interface CreateProjectsLocationsClustersRequest extends Omit<
 }
 /** CreateNodePoolRequest creates a node pool for a cluster. */
 export interface CreateNodePoolRequest {
-  /** Deprecated. The name of the cluster. This field has been deprecated and replaced by the parent field. */
-  clusterId?: string | undefined;
+  /** Deprecated. The name of the Google Compute Engine [zone](https://cloud.google.com/compute/docs/zones#available) in which the cluster resides. This field has been deprecated and replaced by the parent field. */
+  zone?: string | undefined;
   /** Deprecated. The Google Developers Console [project ID or project number](https://cloud.google.com/resource-manager/docs/creating-managing-projects). This field has been deprecated and replaced by the parent field. */
   projectId?: string | undefined;
   /** The parent (project, location, cluster name) where the node pool will be created. Specified in the format `projects/*\/locations/*\/clusters/*`. */
   parent?: string | undefined;
-  /** Deprecated. The name of the Google Compute Engine [zone](https://cloud.google.com/compute/docs/zones#available) in which the cluster resides. This field has been deprecated and replaced by the parent field. */
-  zone?: string | undefined;
   /** Required. The node pool to create. */
   nodePool?: NodePool | undefined;
+  /** Deprecated. The name of the cluster. This field has been deprecated and replaced by the parent field. */
+  clusterId?: string | undefined;
 }
 export interface CreateProjectsLocationsClustersNodePoolsRequest extends Omit<
   CreateNodePoolRequest,
@@ -3203,7 +3203,7 @@ export interface CreateProjectsLocationsClustersNodePoolsRequest extends Omit<
 }
 export interface CreateProjectsZonesClustersRequest extends Omit<
   CreateClusterRequest,
-  "zone" | "projectId"
+  "projectId" | "zone"
 > {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
@@ -3214,7 +3214,7 @@ export interface CreateProjectsZonesClustersRequest extends Omit<
 }
 export interface CreateProjectsZonesClustersNodePoolsRequest extends Omit<
   CreateNodePoolRequest,
-  "clusterId" | "projectId" | "zone"
+  "zone" | "projectId" | "clusterId"
 > {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
@@ -3234,54 +3234,54 @@ export interface DeleteProjectsLocationsAcceleratorNetworkProfilesRequest {
 export interface DeleteProjectsLocationsClustersRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  /** Deprecated. The Google Developers Console [project ID or project number](https://cloud.google.com/resource-manager/docs/creating-managing-projects). This field has been deprecated and replaced by the name field. */
-  projectId?: string | undefined;
   /** The name (project, location, cluster) of the cluster to delete. Specified in the format `projects/*\/locations/*\/clusters/*`. */
   name: string;
-  /** Deprecated. The name of the Google Compute Engine [zone](https://cloud.google.com/compute/docs/zones#available) in which the cluster resides. This field has been deprecated and replaced by the name field. */
-  zone?: string | undefined;
+  /** Deprecated. The Google Developers Console [project ID or project number](https://cloud.google.com/resource-manager/docs/creating-managing-projects). This field has been deprecated and replaced by the name field. */
+  projectId?: string | undefined;
   /** Deprecated. The name of the cluster to delete. This field has been deprecated and replaced by the name field. */
   clusterId?: string | undefined;
+  /** Deprecated. The name of the Google Compute Engine [zone](https://cloud.google.com/compute/docs/zones#available) in which the cluster resides. This field has been deprecated and replaced by the name field. */
+  zone?: string | undefined;
 }
 export interface DeleteProjectsLocationsClustersNodePoolsRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  /** The name (project, location, cluster, node pool id) of the node pool to delete. Specified in the format `projects/*\/locations/*\/clusters/*\/nodePools/*`. */
-  name: string;
-  /** Deprecated. The name of the node pool to delete. This field has been deprecated and replaced by the name field. */
-  nodePoolId?: string | undefined;
-  /** Deprecated. The name of the cluster. This field has been deprecated and replaced by the name field. */
-  clusterId?: string | undefined;
-  /** Deprecated. The name of the Google Compute Engine [zone](https://cloud.google.com/compute/docs/zones#available) in which the cluster resides. This field has been deprecated and replaced by the name field. */
-  zone?: string | undefined;
   /** Deprecated. The Google Developers Console [project ID or project number](https://cloud.google.com/resource-manager/docs/creating-managing-projects). This field has been deprecated and replaced by the name field. */
   projectId?: string | undefined;
+  /** Deprecated. The name of the Google Compute Engine [zone](https://cloud.google.com/compute/docs/zones#available) in which the cluster resides. This field has been deprecated and replaced by the name field. */
+  zone?: string | undefined;
+  /** The name (project, location, cluster, node pool id) of the node pool to delete. Specified in the format `projects/*\/locations/*\/clusters/*\/nodePools/*`. */
+  name: string;
+  /** Deprecated. The name of the cluster. This field has been deprecated and replaced by the name field. */
+  clusterId?: string | undefined;
+  /** Deprecated. The name of the node pool to delete. This field has been deprecated and replaced by the name field. */
+  nodePoolId?: string | undefined;
 }
 export interface DeleteProjectsZonesClustersRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  /** Deprecated. The name of the Google Compute Engine [zone](https://cloud.google.com/compute/docs/zones#available) in which the cluster resides. This field has been deprecated and replaced by the name field. */
-  zone: string;
   /** The name (project, location, cluster) of the cluster to delete. Specified in the format `projects/*\/locations/*\/clusters/*`. */
   name?: string | undefined;
-  /** Deprecated. The Google Developers Console [project ID or project number](https://cloud.google.com/resource-manager/docs/creating-managing-projects). This field has been deprecated and replaced by the name field. */
-  projectId: string;
   /** Deprecated. The name of the cluster to delete. This field has been deprecated and replaced by the name field. */
   clusterId: string;
+  /** Deprecated. The Google Developers Console [project ID or project number](https://cloud.google.com/resource-manager/docs/creating-managing-projects). This field has been deprecated and replaced by the name field. */
+  projectId: string;
+  /** Deprecated. The name of the Google Compute Engine [zone](https://cloud.google.com/compute/docs/zones#available) in which the cluster resides. This field has been deprecated and replaced by the name field. */
+  zone: string;
 }
 export interface DeleteProjectsZonesClustersNodePoolsRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  /** Deprecated. The name of the cluster. This field has been deprecated and replaced by the name field. */
-  clusterId: string;
-  /** The name (project, location, cluster, node pool id) of the node pool to delete. Specified in the format `projects/*\/locations/*\/clusters/*\/nodePools/*`. */
-  name?: string | undefined;
-  /** Deprecated. The name of the Google Compute Engine [zone](https://cloud.google.com/compute/docs/zones#available) in which the cluster resides. This field has been deprecated and replaced by the name field. */
-  zone: string;
   /** Deprecated. The name of the node pool to delete. This field has been deprecated and replaced by the name field. */
   nodePoolId: string;
+  /** The name (project, location, cluster, node pool id) of the node pool to delete. Specified in the format `projects/*\/locations/*\/clusters/*\/nodePools/*`. */
+  name?: string | undefined;
   /** Deprecated. The Google Developers Console [project ID or project number](https://cloud.google.com/resource-manager/docs/creating-managing-projects). This field has been deprecated and replaced by the name field. */
   projectId: string;
+  /** Deprecated. The name of the cluster. This field has been deprecated and replaced by the name field. */
+  clusterId: string;
+  /** Deprecated. The name of the Google Compute Engine [zone](https://cloud.google.com/compute/docs/zones#available) in which the cluster resides. This field has been deprecated and replaced by the name field. */
+  zone: string;
 }
 export interface FetchClusterUpgradeInfoProjectsLocationsClustersRequest {
   /** Selector specifying which fields to include in a partial response. */
@@ -3291,38 +3291,6 @@ export interface FetchClusterUpgradeInfoProjectsLocationsClustersRequest {
   /** Required. The name (project, location, cluster) of the cluster to get. Specified in the format `projects/*\/locations/*\/clusters/*` or `projects/*\/zones/*\/clusters/*`. */
   name: string;
 }
-export type UpgradeDetailsStartTypeEnum = "START_TYPE_UNSPECIFIED" | "AUTOMATIC" | "MANUAL";
-export type UpgradeDetailsStateEnum = "UNKNOWN" | "FAILED" | "SUCCEEDED" | "CANCELED" | "RUNNING";
-/** UpgradeDetails contains detailed information of each individual upgrade operation. */
-export interface UpgradeDetails {
-  /** The version before the upgrade. */
-  initialVersion?: string | undefined;
-  /** The start type of the upgrade. */
-  startType?: UpgradeDetailsStartTypeEnum | undefined;
-  /** The emulated version after the upgrade. */
-  targetEmulatedVersion?: string | undefined;
-  /** Output only. The state of the upgrade. */
-  state?: UpgradeDetailsStateEnum | undefined;
-  /** The emulated version before the upgrade. */
-  initialEmulatedVersion?: string | undefined;
-  /** The start timestamp of the upgrade. */
-  startTime?: string | undefined;
-  /** The end timestamp of the upgrade. */
-  endTime?: string | undefined;
-  /** The version after the upgrade. */
-  targetVersion?: string | undefined;
-}
-export type UpgradeDetailsList = Array<UpgradeDetails>;
-export type ClusterUpgradeInfoPausedReasonItemEnum =
-  | "AUTO_UPGRADE_PAUSED_REASON_UNSPECIFIED"
-  | "MAINTENANCE_WINDOW"
-  | "MAINTENANCE_EXCLUSION_NO_UPGRADES"
-  | "MAINTENANCE_EXCLUSION_NO_MINOR_UPGRADES"
-  | "CLUSTER_DISRUPTION_BUDGET"
-  | "CLUSTER_DISRUPTION_BUDGET_MINOR_UPGRADE"
-  | "SYSTEM_CONFIG";
-export type ClusterUpgradeInfoPausedReasonItemEnumList =
-  Array<ClusterUpgradeInfoPausedReasonItemEnum>;
 export type ClusterUpgradeInfoAutoUpgradeStatusItemEnum =
   | "UNKNOWN"
   | "ACTIVE"
@@ -3337,54 +3305,78 @@ export type RollbackSafeUpgradeStatusModeEnum =
 export interface RollbackSafeUpgradeStatus {
   /** The GKE version that the cluster previously used before step-one upgrade. */
   previousVersion?: string | undefined;
-  /** The mode of the rollback-safe upgrade. */
-  mode?: RollbackSafeUpgradeStatusModeEnum | undefined;
   /** The rollback-safe mode expiration time. */
   controlPlaneUpgradeRollbackEndTime?: string | undefined;
+  /** The mode of the rollback-safe upgrade. */
+  mode?: RollbackSafeUpgradeStatusModeEnum | undefined;
 }
+export type UpgradeDetailsStartTypeEnum = "START_TYPE_UNSPECIFIED" | "AUTOMATIC" | "MANUAL";
+export type UpgradeDetailsStateEnum = "UNKNOWN" | "FAILED" | "SUCCEEDED" | "CANCELED" | "RUNNING";
+/** UpgradeDetails contains detailed information of each individual upgrade operation. */
+export interface UpgradeDetails {
+  /** The end timestamp of the upgrade. */
+  endTime?: string | undefined;
+  /** The emulated version after the upgrade. */
+  targetEmulatedVersion?: string | undefined;
+  /** The start timestamp of the upgrade. */
+  startTime?: string | undefined;
+  /** The version after the upgrade. */
+  targetVersion?: string | undefined;
+  /** The start type of the upgrade. */
+  startType?: UpgradeDetailsStartTypeEnum | undefined;
+  /** The emulated version before the upgrade. */
+  initialEmulatedVersion?: string | undefined;
+  /** The version before the upgrade. */
+  initialVersion?: string | undefined;
+  /** Output only. The state of the upgrade. */
+  state?: UpgradeDetailsStateEnum | undefined;
+}
+export type UpgradeDetailsList = Array<UpgradeDetails>;
+export type ClusterUpgradeInfoPausedReasonItemEnum =
+  | "AUTO_UPGRADE_PAUSED_REASON_UNSPECIFIED"
+  | "MAINTENANCE_WINDOW"
+  | "MAINTENANCE_EXCLUSION_NO_UPGRADES"
+  | "MAINTENANCE_EXCLUSION_NO_MINOR_UPGRADES"
+  | "CLUSTER_DISRUPTION_BUDGET"
+  | "CLUSTER_DISRUPTION_BUDGET_MINOR_UPGRADE"
+  | "SYSTEM_CONFIG";
+export type ClusterUpgradeInfoPausedReasonItemEnumList =
+  Array<ClusterUpgradeInfoPausedReasonItemEnum>;
 /** ClusterUpgradeInfo contains the upgrade information of a cluster. */
 export interface ClusterUpgradeInfo {
-  /** minor_target_version indicates the target version for minor upgrade. */
-  minorTargetVersion?: string | undefined;
+  /** The auto upgrade status. */
+  autoUpgradeStatus?: ClusterUpgradeInfoAutoUpgradeStatusItemEnumList | undefined;
+  /** The cluster's rollback-safe upgrade status. */
+  rollbackSafeUpgradeStatus?: RollbackSafeUpgradeStatus | undefined;
   /** patch_target_version indicates the target version for patch upgrade. */
   patchTargetVersion?: string | undefined;
   /** The list of past auto upgrades. */
   upgradeDetails?: UpgradeDetailsList | undefined;
   /** The auto upgrade paused reason. */
   pausedReason?: ClusterUpgradeInfoPausedReasonItemEnumList | undefined;
-  /** The auto upgrade status. */
-  autoUpgradeStatus?: ClusterUpgradeInfoAutoUpgradeStatusItemEnumList | undefined;
   /** The cluster's current minor version's end of standard support timestamp. */
   endOfStandardSupportTimestamp?: string | undefined;
   /** The cluster's current minor version's end of extended support timestamp. */
   endOfExtendedSupportTimestamp?: string | undefined;
-  /** The cluster's rollback-safe upgrade status. */
-  rollbackSafeUpgradeStatus?: RollbackSafeUpgradeStatus | undefined;
+  /** minor_target_version indicates the target version for minor upgrade. */
+  minorTargetVersion?: string | undefined;
 }
 export interface FetchClusterUpgradeInfoProjectsZonesClustersRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  /** API request version that initiates this operation. */
-  version?: string | undefined;
   /** Required. The name (project, location, cluster) of the cluster to get. Specified in the format `projects/*\/locations/*\/clusters/*` or `projects/*\/zones/*\/clusters/*`. */
   name: string;
+  /** API request version that initiates this operation. */
+  version?: string | undefined;
 }
 export interface FetchNodePoolUpgradeInfoProjectsLocationsClustersNodePoolsRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  /** API request version that initiates this operation. */
-  version?: string | undefined;
   /** Required. The name (project, location, cluster, node pool) of the node pool to get. Specified in the format `projects/*\/locations/*\/clusters/*\/nodePools/*` or `projects/*\/zones/*\/clusters/*\/nodePools/*`. */
   name: string;
+  /** API request version that initiates this operation. */
+  version?: string | undefined;
 }
-export type NodePoolUpgradeInfoPausedReasonItemEnum =
-  | "AUTO_UPGRADE_PAUSED_REASON_UNSPECIFIED"
-  | "MAINTENANCE_WINDOW"
-  | "MAINTENANCE_EXCLUSION_NO_UPGRADES"
-  | "MAINTENANCE_EXCLUSION_NO_MINOR_UPGRADES"
-  | "SYSTEM_CONFIG";
-export type NodePoolUpgradeInfoPausedReasonItemEnumList =
-  Array<NodePoolUpgradeInfoPausedReasonItemEnum>;
 export type NodePoolUpgradeInfoAutoUpgradeStatusItemEnum =
   | "UNKNOWN"
   | "ACTIVE"
@@ -3397,32 +3389,40 @@ export interface CustomImageInfo {
   /** Output only. The human-readable upgrade message for the custom image. */
   upgradeMessage?: string | undefined;
 }
+export type NodePoolUpgradeInfoPausedReasonItemEnum =
+  | "AUTO_UPGRADE_PAUSED_REASON_UNSPECIFIED"
+  | "MAINTENANCE_WINDOW"
+  | "MAINTENANCE_EXCLUSION_NO_UPGRADES"
+  | "MAINTENANCE_EXCLUSION_NO_MINOR_UPGRADES"
+  | "SYSTEM_CONFIG";
+export type NodePoolUpgradeInfoPausedReasonItemEnumList =
+  Array<NodePoolUpgradeInfoPausedReasonItemEnum>;
 /** NodePoolUpgradeInfo contains the upgrade information of a node pool. */
 export interface NodePoolUpgradeInfo {
-  /** The auto upgrade paused reason. */
-  pausedReason?: NodePoolUpgradeInfoPausedReasonItemEnumList | undefined;
   /** patch_target_version indicates the target version for patch upgrade. */
   patchTargetVersion?: string | undefined;
-  /** The auto upgrade status. */
-  autoUpgradeStatus?: NodePoolUpgradeInfoAutoUpgradeStatusItemEnumList | undefined;
-  /** The list of past auto upgrades. */
-  upgradeDetails?: UpgradeDetailsList | undefined;
-  /** minor_target_version indicates the target version for minor upgrade. */
-  minorTargetVersion?: string | undefined;
-  /** Output only. Upgrade info for the node pool specific to the usage of custom images. */
-  customImageInfo?: CustomImageInfo | undefined;
   /** The node pool's current minor version's end of standard support timestamp. */
   endOfStandardSupportTimestamp?: string | undefined;
   /** The node pool's current minor version's end of extended support timestamp. */
   endOfExtendedSupportTimestamp?: string | undefined;
+  /** The auto upgrade status. */
+  autoUpgradeStatus?: NodePoolUpgradeInfoAutoUpgradeStatusItemEnumList | undefined;
+  /** Output only. Upgrade info for the node pool specific to the usage of custom images. */
+  customImageInfo?: CustomImageInfo | undefined;
+  /** The list of past auto upgrades. */
+  upgradeDetails?: UpgradeDetailsList | undefined;
+  /** The auto upgrade paused reason. */
+  pausedReason?: NodePoolUpgradeInfoPausedReasonItemEnumList | undefined;
+  /** minor_target_version indicates the target version for minor upgrade. */
+  minorTargetVersion?: string | undefined;
 }
 export interface FetchNodePoolUpgradeInfoProjectsZonesClustersNodePoolsRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  /** API request version that initiates this operation. */
-  version?: string | undefined;
   /** Required. The name (project, location, cluster, node pool) of the node pool to get. Specified in the format `projects/*\/locations/*\/clusters/*\/nodePools/*` or `projects/*\/zones/*\/clusters/*\/nodePools/*`. */
   name: string;
+  /** API request version that initiates this operation. */
+  version?: string | undefined;
 }
 export interface GetJwksProjectsLocationsClustersRequest {
   /** Selector specifying which fields to include in a partial response. */
@@ -3430,43 +3430,43 @@ export interface GetJwksProjectsLocationsClustersRequest {
   /** The cluster (project, location, cluster name) to get keys for. Specified in the format `projects/*\/locations/*\/clusters/*`. */
   parent: string;
 }
-/** RFC-2616: cache control support */
-export interface HttpCacheControlResponseHeader {
-  /** 14.21 response cache expires, in RFC 1123 date format */
-  expires?: string | undefined;
-  /** 14.6 response cache age, in seconds since the response is generated */
-  age?: bigint | undefined;
-  /** 14.9 request and response directives */
-  directive?: string | undefined;
-}
 /** Jwk is a JSON Web Key as specified in RFC 7517 */
 export interface Jwk {
-  /** Used for ECDSA keys. */
-  x?: string | undefined;
-  /** Used for ECDSA keys. */
-  y?: string | undefined;
   /** Used for RSA keys. */
   n?: string | undefined;
   /** Algorithm. */
   alg?: string | undefined;
-  /** Key Type. */
-  kty?: string | undefined;
-  /** Permitted uses for the public keys. */
-  use?: string | undefined;
   /** Key ID. */
   kid?: string | undefined;
   /** Used for ECDSA keys. */
+  y?: string | undefined;
+  /** Key Type. */
+  kty?: string | undefined;
+  /** Used for ECDSA keys. */
   crv?: string | undefined;
+  /** Permitted uses for the public keys. */
+  use?: string | undefined;
+  /** Used for ECDSA keys. */
+  x?: string | undefined;
   /** Used for RSA keys. */
   e?: string | undefined;
 }
 export type JwkList = Array<Jwk>;
+/** RFC-2616: cache control support */
+export interface HttpCacheControlResponseHeader {
+  /** 14.21 response cache expires, in RFC 1123 date format */
+  expires?: string | undefined;
+  /** 14.9 request and response directives */
+  directive?: string | undefined;
+  /** 14.6 response cache age, in seconds since the response is generated */
+  age?: bigint | undefined;
+}
 /** GetJSONWebKeysResponse is a valid JSON Web Key Set as specified in rfc 7517 */
 export interface GetJSONWebKeysResponse {
-  /** For HTTP requests, this field is automatically extracted into the Cache-Control HTTP header. */
-  cacheHeader?: HttpCacheControlResponseHeader | undefined;
   /** The public component of the keys used by the cluster to sign token requests. */
   keys?: JwkList | undefined;
+  /** For HTTP requests, this field is automatically extracted into the Cache-Control HTTP header. */
+  cacheHeader?: HttpCacheControlResponseHeader | undefined;
 }
 export interface GetOpenid_configurationProjectsLocationsClustersWell_knownRequest {
   /** Selector specifying which fields to include in a partial response. */
@@ -3476,22 +3476,22 @@ export interface GetOpenid_configurationProjectsLocationsClustersWell_knownReque
 }
 /** GetOpenIDConfigResponse is an OIDC discovery document for the cluster. See the OpenID Connect Discovery 1.0 specification for details. */
 export interface GetOpenIDConfigResponse {
-  /** Supported response types. */
-  response_types_supported?: StringList | undefined;
-  /** OIDC Issuer. */
-  issuer?: string | undefined;
-  /** Supported claims. */
-  claims_supported?: StringList | undefined;
-  /** Supported grant types. */
-  grant_types?: StringList | undefined;
-  /** supported ID Token signing Algorithms. */
-  id_token_signing_alg_values_supported?: StringList | undefined;
-  /** For HTTP requests, this field is automatically extracted into the Cache-Control HTTP header. */
-  cacheHeader?: HttpCacheControlResponseHeader | undefined;
   /** Supported subject types. */
   subject_types_supported?: StringList | undefined;
+  /** supported ID Token signing Algorithms. */
+  id_token_signing_alg_values_supported?: StringList | undefined;
   /** JSON Web Key uri. */
   jwks_uri?: string | undefined;
+  /** For HTTP requests, this field is automatically extracted into the Cache-Control HTTP header. */
+  cacheHeader?: HttpCacheControlResponseHeader | undefined;
+  /** Supported claims. */
+  claims_supported?: StringList | undefined;
+  /** OIDC Issuer. */
+  issuer?: string | undefined;
+  /** Supported grant types. */
+  grant_types?: StringList | undefined;
+  /** Supported response types. */
+  response_types_supported?: StringList | undefined;
 }
 export interface GetProjectsLocationsAcceleratorNetworkProfilesRequest {
   /** Selector specifying which fields to include in a partial response. */
@@ -3502,12 +3502,12 @@ export interface GetProjectsLocationsAcceleratorNetworkProfilesRequest {
 export interface GetProjectsLocationsClustersRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  /** Deprecated. The name of the cluster to retrieve. This field has been deprecated and replaced by the name field. */
-  clusterId?: string | undefined;
-  /** Deprecated. The Google Developers Console [project ID or project number](https://cloud.google.com/resource-manager/docs/creating-managing-projects). This field has been deprecated and replaced by the name field. */
-  projectId?: string | undefined;
   /** The name (project, location, cluster) of the cluster to retrieve. Specified in the format `projects/*\/locations/*\/clusters/*`. */
   name: string;
+  /** Deprecated. The Google Developers Console [project ID or project number](https://cloud.google.com/resource-manager/docs/creating-managing-projects). This field has been deprecated and replaced by the name field. */
+  projectId?: string | undefined;
+  /** Deprecated. The name of the cluster to retrieve. This field has been deprecated and replaced by the name field. */
+  clusterId?: string | undefined;
   /** Deprecated. The name of the Google Compute Engine [zone](https://cloud.google.com/compute/docs/zones#available) in which the cluster resides. This field has been deprecated and replaced by the name field. */
   zone?: string | undefined;
 }
@@ -3516,72 +3516,72 @@ export interface GetProjectsLocationsClustersNodePoolsRequest {
   fields?: string | undefined;
   /** Deprecated. The name of the Google Compute Engine [zone](https://cloud.google.com/compute/docs/zones#available) in which the cluster resides. This field has been deprecated and replaced by the name field. */
   zone?: string | undefined;
-  /** Deprecated. The name of the cluster. This field has been deprecated and replaced by the name field. */
-  clusterId?: string | undefined;
-  /** Deprecated. The name of the node pool. This field has been deprecated and replaced by the name field. */
-  nodePoolId?: string | undefined;
   /** Deprecated. The Google Developers Console [project ID or project number](https://cloud.google.com/resource-manager/docs/creating-managing-projects). This field has been deprecated and replaced by the name field. */
   projectId?: string | undefined;
+  /** Deprecated. The name of the node pool. This field has been deprecated and replaced by the name field. */
+  nodePoolId?: string | undefined;
+  /** Deprecated. The name of the cluster. This field has been deprecated and replaced by the name field. */
+  clusterId?: string | undefined;
   /** The name (project, location, cluster, node pool id) of the node pool to get. Specified in the format `projects/*\/locations/*\/clusters/*\/nodePools/*`. */
   name: string;
 }
 export interface GetProjectsLocationsOperationsRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  /** Deprecated. The Google Developers Console [project ID or project number](https://cloud.google.com/resource-manager/docs/creating-managing-projects). This field has been deprecated and replaced by the name field. */
-  projectId?: string | undefined;
+  /** Deprecated. The server-assigned `name` of the operation. This field has been deprecated and replaced by the name field. */
+  operationId?: string | undefined;
   /** The name (project, location, operation id) of the operation to get. Specified in the format `projects/*\/locations/*\/operations/*`. */
   name: string;
   /** Deprecated. The name of the Google Compute Engine [zone](https://cloud.google.com/compute/docs/zones#available) in which the cluster resides. This field has been deprecated and replaced by the name field. */
   zone?: string | undefined;
-  /** Deprecated. The server-assigned `name` of the operation. This field has been deprecated and replaced by the name field. */
-  operationId?: string | undefined;
+  /** Deprecated. The Google Developers Console [project ID or project number](https://cloud.google.com/resource-manager/docs/creating-managing-projects). This field has been deprecated and replaced by the name field. */
+  projectId?: string | undefined;
 }
 export interface GetProjectsZonesClustersRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  /** Deprecated. The name of the cluster to retrieve. This field has been deprecated and replaced by the name field. */
-  clusterId: string;
-  /** Deprecated. The name of the Google Compute Engine [zone](https://cloud.google.com/compute/docs/zones#available) in which the cluster resides. This field has been deprecated and replaced by the name field. */
-  zone: string;
-  /** The name (project, location, cluster) of the cluster to retrieve. Specified in the format `projects/*\/locations/*\/clusters/*`. */
-  name?: string | undefined;
   /** Deprecated. The Google Developers Console [project ID or project number](https://cloud.google.com/resource-manager/docs/creating-managing-projects). This field has been deprecated and replaced by the name field. */
   projectId: string;
+  /** The name (project, location, cluster) of the cluster to retrieve. Specified in the format `projects/*\/locations/*\/clusters/*`. */
+  name?: string | undefined;
+  /** Deprecated. The name of the Google Compute Engine [zone](https://cloud.google.com/compute/docs/zones#available) in which the cluster resides. This field has been deprecated and replaced by the name field. */
+  zone: string;
+  /** Deprecated. The name of the cluster to retrieve. This field has been deprecated and replaced by the name field. */
+  clusterId: string;
 }
 export interface GetProjectsZonesClustersNodePoolsRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  /** Deprecated. The Google Developers Console [project ID or project number](https://cloud.google.com/resource-manager/docs/creating-managing-projects). This field has been deprecated and replaced by the name field. */
-  projectId: string;
-  /** The name (project, location, cluster, node pool id) of the node pool to get. Specified in the format `projects/*\/locations/*\/clusters/*\/nodePools/*`. */
-  name?: string | undefined;
-  /** Deprecated. The name of the Google Compute Engine [zone](https://cloud.google.com/compute/docs/zones#available) in which the cluster resides. This field has been deprecated and replaced by the name field. */
-  zone: string;
-  /** Deprecated. The name of the node pool. This field has been deprecated and replaced by the name field. */
-  nodePoolId: string;
   /** Deprecated. The name of the cluster. This field has been deprecated and replaced by the name field. */
   clusterId: string;
+  /** Deprecated. The name of the node pool. This field has been deprecated and replaced by the name field. */
+  nodePoolId: string;
+  /** Deprecated. The name of the Google Compute Engine [zone](https://cloud.google.com/compute/docs/zones#available) in which the cluster resides. This field has been deprecated and replaced by the name field. */
+  zone: string;
+  /** The name (project, location, cluster, node pool id) of the node pool to get. Specified in the format `projects/*\/locations/*\/clusters/*\/nodePools/*`. */
+  name?: string | undefined;
+  /** Deprecated. The Google Developers Console [project ID or project number](https://cloud.google.com/resource-manager/docs/creating-managing-projects). This field has been deprecated and replaced by the name field. */
+  projectId: string;
 }
 export interface GetProjectsZonesOperationsRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  /** Deprecated. The Google Developers Console [project ID or project number](https://cloud.google.com/resource-manager/docs/creating-managing-projects). This field has been deprecated and replaced by the name field. */
-  projectId: string;
   /** Deprecated. The server-assigned `name` of the operation. This field has been deprecated and replaced by the name field. */
   operationId: string;
   /** Deprecated. The name of the Google Compute Engine [zone](https://cloud.google.com/compute/docs/zones#available) in which the cluster resides. This field has been deprecated and replaced by the name field. */
   zone: string;
+  /** Deprecated. The Google Developers Console [project ID or project number](https://cloud.google.com/resource-manager/docs/creating-managing-projects). This field has been deprecated and replaced by the name field. */
+  projectId: string;
   /** The name (project, location, operation id) of the operation to get. Specified in the format `projects/*\/locations/*\/operations/*`. */
   name?: string | undefined;
 }
 export interface GetServerConfigProjectsLocationsRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  /** Deprecated. The Google Developers Console [project ID or project number](https://cloud.google.com/resource-manager/docs/creating-managing-projects). This field has been deprecated and replaced by the name field. */
-  projectId?: string | undefined;
   /** The name (project and location) of the server config to get, specified in the format `projects/*\/locations/*`. */
   name: string;
+  /** Deprecated. The Google Developers Console [project ID or project number](https://cloud.google.com/resource-manager/docs/creating-managing-projects). This field has been deprecated and replaced by the name field. */
+  projectId?: string | undefined;
   /** Deprecated. The name of the Google Compute Engine [zone](https://cloud.google.com/compute/docs/zones#available) to return operations for. This field has been deprecated and replaced by the name field. */
   zone?: string | undefined;
 }
@@ -3601,20 +3601,20 @@ export type ReleaseChannelConfigChannelEnum =
   | "EXTENDED";
 /** ReleaseChannelConfig exposes configuration for a release channel. */
 export interface ReleaseChannelConfig {
-  /** The default version for newly created clusters on the channel. */
-  defaultVersion?: string | undefined;
-  /** List of valid versions for the channel. */
-  validVersions?: StringList | undefined;
-  /** Output only. List of preview versions for the channel. */
-  previewVersions?: StringList | undefined;
-  /** Deprecated. This field has been deprecated and replaced with the valid_versions field. */
-  availableVersions?: AvailableVersionList | undefined;
-  /** The release channel this configuration applies to. */
-  channel?: ReleaseChannelConfigChannelEnum | undefined;
-  /** The auto upgrade target version for clusters on the channel. */
-  upgradeTargetVersion?: string | undefined;
   /** Output only. List of custom versions for the channel. */
   customVersions?: StringList | undefined;
+  /** Deprecated. This field has been deprecated and replaced with the valid_versions field. */
+  availableVersions?: AvailableVersionList | undefined;
+  /** Output only. List of preview versions for the channel. */
+  previewVersions?: StringList | undefined;
+  /** The auto upgrade target version for clusters on the channel. */
+  upgradeTargetVersion?: string | undefined;
+  /** List of valid versions for the channel. */
+  validVersions?: StringList | undefined;
+  /** The release channel this configuration applies to. */
+  channel?: ReleaseChannelConfigChannelEnum | undefined;
+  /** The default version for newly created clusters on the channel. */
+  defaultVersion?: string | undefined;
 }
 export type ReleaseChannelConfigList = Array<ReleaseChannelConfig>;
 /** Windows server version. */
@@ -3635,68 +3635,68 @@ export interface WindowsVersions {
 export type WindowsVersionsMap = { [key: string]: WindowsVersions | undefined };
 /** Kubernetes Engine service configuration. */
 export interface ServerConfig {
-  /** List of valid master versions, in descending order. */
-  validMasterVersions?: StringList | undefined;
   /** Version of Kubernetes the service deploys by default. */
   defaultClusterVersion?: string | undefined;
+  /** List of valid master versions, in descending order. */
+  validMasterVersions?: StringList | undefined;
+  /** Default image type. */
+  defaultImageType?: string | undefined;
+  /** List of release channel configurations. */
+  channels?: ReleaseChannelConfigList | undefined;
+  /** Maps of Kubernetes version and supported Windows server versions. */
+  windowsVersionMaps?: WindowsVersionsMap | undefined;
   /** List of valid image types. */
   validImageTypes?: StringList | undefined;
   /** List of valid node upgrade target versions, in descending order. */
   validNodeVersions?: StringList | undefined;
-  /** List of release channel configurations. */
-  channels?: ReleaseChannelConfigList | undefined;
-  /** Default image type. */
-  defaultImageType?: string | undefined;
-  /** Maps of Kubernetes version and supported Windows server versions. */
-  windowsVersionMaps?: WindowsVersionsMap | undefined;
 }
 export interface GetServerconfigProjectsZonesRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  /** Deprecated. The name of the Google Compute Engine [zone](https://cloud.google.com/compute/docs/zones#available) to return operations for. This field has been deprecated and replaced by the name field. */
-  zone: string;
   /** The name (project and location) of the server config to get, specified in the format `projects/*\/locations/*`. */
   name?: string | undefined;
   /** Deprecated. The Google Developers Console [project ID or project number](https://cloud.google.com/resource-manager/docs/creating-managing-projects). This field has been deprecated and replaced by the name field. */
   projectId: string;
+  /** Deprecated. The name of the Google Compute Engine [zone](https://cloud.google.com/compute/docs/zones#available) to return operations for. This field has been deprecated and replaced by the name field. */
+  zone: string;
 }
 /** SetLegacyAbacRequest enables or disables the ABAC authorization mechanism for a cluster. */
 export interface SetLegacyAbacRequest {
-  /** Required. Whether ABAC authorization will be enabled in the cluster. */
-  enabled?: boolean | undefined;
-  /** Deprecated. The name of the Google Compute Engine [zone](https://cloud.google.com/compute/docs/zones#available) in which the cluster resides. This field has been deprecated and replaced by the name field. */
-  zone?: string | undefined;
   /** Deprecated. The Google Developers Console [project ID or project number](https://cloud.google.com/resource-manager/docs/creating-managing-projects). This field has been deprecated and replaced by the name field. */
   projectId?: string | undefined;
-  /** Deprecated. The name of the cluster to update. This field has been deprecated and replaced by the name field. */
-  clusterId?: string | undefined;
   /** The name (project, location, cluster name) of the cluster to set legacy abac. Specified in the format `projects/*\/locations/*\/clusters/*`. */
   name?: string | undefined;
+  /** Deprecated. The name of the Google Compute Engine [zone](https://cloud.google.com/compute/docs/zones#available) in which the cluster resides. This field has been deprecated and replaced by the name field. */
+  zone?: string | undefined;
+  /** Required. Whether ABAC authorization will be enabled in the cluster. */
+  enabled?: boolean | undefined;
+  /** Deprecated. The name of the cluster to update. This field has been deprecated and replaced by the name field. */
+  clusterId?: string | undefined;
 }
 export interface LegacyAbacProjectsZonesClustersRequest extends Omit<
   SetLegacyAbacRequest,
-  "zone" | "projectId" | "clusterId"
+  "projectId" | "zone" | "clusterId"
 > {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
   /** Deprecated. The Google Developers Console [project ID or project number](https://cloud.google.com/resource-manager/docs/creating-managing-projects). This field has been deprecated and replaced by the name field. */
   projectId: string;
-  /** Deprecated. The name of the Google Compute Engine [zone](https://cloud.google.com/compute/docs/zones#available) in which the cluster resides. This field has been deprecated and replaced by the name field. */
-  zone: string;
   /** Deprecated. The name of the cluster to update. This field has been deprecated and replaced by the name field. */
   clusterId: string;
+  /** Deprecated. The name of the Google Compute Engine [zone](https://cloud.google.com/compute/docs/zones#available) in which the cluster resides. This field has been deprecated and replaced by the name field. */
+  zone: string;
 }
 export interface ListProjectsAggregatedUsableSubnetworksRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
+  /** The max number of results per page that should be returned. If the number of available results is larger than `page_size`, a `next_page_token` is returned which can be used to get the next page of results in subsequent requests. Acceptable values are 0 to 500, inclusive. (Default: 500) */
+  pageSize?: number | undefined;
   /** Required. The parent project where subnetworks are usable. Specified in the format `projects/*`. */
   parent: string;
   /** Filtering currently only supports equality on the networkProjectId and must be in the form: "networkProjectId=[PROJECTID]", where `networkProjectId` is the project which owns the listed subnetworks. This defaults to the parent project ID. */
   filter?: string | undefined;
   /** Specifies a page token to use. Set this to the nextPageToken returned by previous list requests to get the next page of results. */
   pageToken?: string | undefined;
-  /** The max number of results per page that should be returned. If the number of available results is larger than `page_size`, a `next_page_token` is returned which can be used to get the next page of results in subsequent requests. Acceptable values are 0 to 500, inclusive. (Default: 500) */
-  pageSize?: number | undefined;
 }
 export type UsableSubnetworkSecondaryRangeStatusEnum =
   | "UNKNOWN"
@@ -3706,26 +3706,26 @@ export type UsableSubnetworkSecondaryRangeStatusEnum =
   | "IN_USE_MANAGED_POD";
 /** Secondary IP range of a usable subnetwork. */
 export interface UsableSubnetworkSecondaryRange {
-  /** The range of IP addresses belonging to this subnetwork secondary range. */
-  ipCidrRange?: string | undefined;
   /** The name associated with this subnetwork secondary range, used when adding an alias IP range to a VM instance. */
   rangeName?: string | undefined;
+  /** The range of IP addresses belonging to this subnetwork secondary range. */
+  ipCidrRange?: string | undefined;
   /** This field is to determine the status of the secondary range programmably. */
   status?: UsableSubnetworkSecondaryRangeStatusEnum | undefined;
 }
 export type UsableSubnetworkSecondaryRangeList = Array<UsableSubnetworkSecondaryRange>;
 /** UsableSubnetwork resource returns the subnetwork name, its associated network and the primary CIDR range. */
 export interface UsableSubnetwork {
-  /** Subnetwork Name. Example: projects/my-project/regions/us-central1/subnetworks/my-subnet */
-  subnetwork?: string | undefined;
-  /** Network Name. Example: projects/my-project/global/networks/my-network */
-  network?: string | undefined;
   /** The range of internal addresses that are owned by this subnetwork. */
   ipCidrRange?: string | undefined;
-  /** Secondary IP ranges. */
-  secondaryIpRanges?: UsableSubnetworkSecondaryRangeList | undefined;
+  /** Subnetwork Name. Example: projects/my-project/regions/us-central1/subnetworks/my-subnet */
+  subnetwork?: string | undefined;
   /** A human readable status message representing the reasons for cases where the caller cannot use the secondary ranges under the subnet. For example if the secondary_ip_ranges is empty due to a permission issue, an insufficient permission message will be given by status_message. */
   statusMessage?: string | undefined;
+  /** Secondary IP ranges. */
+  secondaryIpRanges?: UsableSubnetworkSecondaryRangeList | undefined;
+  /** Network Name. Example: projects/my-project/global/networks/my-network */
+  network?: string | undefined;
 }
 export type UsableSubnetworkList = Array<UsableSubnetwork>;
 /** ListUsableSubnetworksResponse is the response of ListUsableSubnetworksRequest. */
@@ -3762,12 +3762,12 @@ export interface ListLocationsResponse {
 export interface ListProjectsLocationsAcceleratorNetworkProfilesRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  /** Optional. A page token, received from a previous `ListAcceleratorNetworkProfiles` call. */
-  pageToken?: string | undefined;
-  /** Optional. The maximum number of profiles to return. The service may return fewer than this value. If unspecified, at most 50 profiles will be returned. The maximum value is 1000; values above 1000 will be coerced to 1000. */
-  pageSize?: number | undefined;
   /** Required. The parent resource in which to list the profiles. Format: projects/{project}/locations/{location} */
   parent: string;
+  /** Optional. The maximum number of profiles to return. The service may return fewer than this value. If unspecified, at most 50 profiles will be returned. The maximum value is 1000; values above 1000 will be coerced to 1000. */
+  pageSize?: number | undefined;
+  /** Optional. A page token, received from a previous `ListAcceleratorNetworkProfiles` call. */
+  pageToken?: string | undefined;
 }
 export type AcceleratorNetworkProfileList = Array<AcceleratorNetworkProfile>;
 /** Response message for listing AcceleratorNetworkProfiles. */
@@ -3780,12 +3780,12 @@ export interface ListAcceleratorNetworkProfilesResponse {
 export interface ListProjectsLocationsClustersRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  /** The parent (project and location) where the clusters will be listed. Specified in the format `projects/*\/locations/*`. Location "-" matches all zones and all regions. */
-  parent: string;
   /** Deprecated. The Google Developers Console [project ID or project number](https://cloud.google.com/resource-manager/docs/creating-managing-projects). This field has been deprecated and replaced by the parent field. */
   projectId?: string | undefined;
   /** Deprecated. The name of the Google Compute Engine [zone](https://cloud.google.com/compute/docs/zones#available) in which the cluster resides, or "-" for all zones. This field has been deprecated and replaced by the parent field. */
   zone?: string | undefined;
+  /** The parent (project and location) where the clusters will be listed. Specified in the format `projects/*\/locations/*`. Location "-" matches all zones and all regions. */
+  parent: string;
 }
 export type ClusterList = Array<Cluster>;
 /** ListClustersResponse is the result of ListClustersRequest. */
@@ -3798,12 +3798,12 @@ export interface ListClustersResponse {
 export interface ListProjectsLocationsClustersNodePoolsRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  /** Deprecated. The name of the Google Compute Engine [zone](https://cloud.google.com/compute/docs/zones#available) in which the cluster resides. This field has been deprecated and replaced by the parent field. */
-  zone?: string | undefined;
   /** Deprecated. The name of the cluster. This field has been deprecated and replaced by the parent field. */
   clusterId?: string | undefined;
   /** Deprecated. The Google Developers Console [project ID or project number](https://cloud.google.com/resource-manager/docs/creating-managing-projects). This field has been deprecated and replaced by the parent field. */
   projectId?: string | undefined;
+  /** Deprecated. The name of the Google Compute Engine [zone](https://cloud.google.com/compute/docs/zones#available) in which the cluster resides. This field has been deprecated and replaced by the parent field. */
+  zone?: string | undefined;
   /** The parent (project, location, cluster name) where the node pools will be listed. Specified in the format `projects/*\/locations/*\/clusters/*`. */
   parent: string;
 }
@@ -3815,12 +3815,12 @@ export interface ListNodePoolsResponse {
 export interface ListProjectsLocationsOperationsRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
+  /** The parent (project and location) where the operations will be listed. Specified in the format `projects/*\/locations/*`. Location "-" matches all zones and all regions. */
+  parent: string;
   /** Deprecated. The name of the Google Compute Engine [zone](https://cloud.google.com/compute/docs/zones#available) to return operations for, or `-` for all zones. This field has been deprecated and replaced by the parent field. */
   zone?: string | undefined;
   /** Deprecated. The Google Developers Console [project ID or project number](https://cloud.google.com/resource-manager/docs/creating-managing-projects). This field has been deprecated and replaced by the parent field. */
   projectId?: string | undefined;
-  /** The parent (project and location) where the operations will be listed. Specified in the format `projects/*\/locations/*`. Location "-" matches all zones and all regions. */
-  parent: string;
 }
 export type OperationList = Array<Operation>;
 /** ListOperationsResponse is the result of ListOperationsRequest. */
@@ -3833,12 +3833,12 @@ export interface ListOperationsResponse {
 export interface ListProjectsZonesClustersRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  /** Deprecated. The Google Developers Console [project ID or project number](https://cloud.google.com/resource-manager/docs/creating-managing-projects). This field has been deprecated and replaced by the parent field. */
-  projectId: string;
-  /** Deprecated. The name of the Google Compute Engine [zone](https://cloud.google.com/compute/docs/zones#available) in which the cluster resides, or "-" for all zones. This field has been deprecated and replaced by the parent field. */
-  zone: string;
   /** The parent (project and location) where the clusters will be listed. Specified in the format `projects/*\/locations/*`. Location "-" matches all zones and all regions. */
   parent?: string | undefined;
+  /** Deprecated. The name of the Google Compute Engine [zone](https://cloud.google.com/compute/docs/zones#available) in which the cluster resides, or "-" for all zones. This field has been deprecated and replaced by the parent field. */
+  zone: string;
+  /** Deprecated. The Google Developers Console [project ID or project number](https://cloud.google.com/resource-manager/docs/creating-managing-projects). This field has been deprecated and replaced by the parent field. */
+  projectId: string;
 }
 export interface ListProjectsZonesClustersNodePoolsRequest {
   /** Selector specifying which fields to include in a partial response. */
@@ -3847,79 +3847,79 @@ export interface ListProjectsZonesClustersNodePoolsRequest {
   clusterId: string;
   /** The parent (project, location, cluster name) where the node pools will be listed. Specified in the format `projects/*\/locations/*\/clusters/*`. */
   parent?: string | undefined;
-  /** Deprecated. The Google Developers Console [project ID or project number](https://cloud.google.com/resource-manager/docs/creating-managing-projects). This field has been deprecated and replaced by the parent field. */
-  projectId: string;
   /** Deprecated. The name of the Google Compute Engine [zone](https://cloud.google.com/compute/docs/zones#available) in which the cluster resides. This field has been deprecated and replaced by the parent field. */
   zone: string;
+  /** Deprecated. The Google Developers Console [project ID or project number](https://cloud.google.com/resource-manager/docs/creating-managing-projects). This field has been deprecated and replaced by the parent field. */
+  projectId: string;
 }
 export interface ListProjectsZonesOperationsRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  /** Deprecated. The Google Developers Console [project ID or project number](https://cloud.google.com/resource-manager/docs/creating-managing-projects). This field has been deprecated and replaced by the parent field. */
-  projectId: string;
-  /** The parent (project and location) where the operations will be listed. Specified in the format `projects/*\/locations/*`. Location "-" matches all zones and all regions. */
-  parent?: string | undefined;
   /** Deprecated. The name of the Google Compute Engine [zone](https://cloud.google.com/compute/docs/zones#available) to return operations for, or `-` for all zones. This field has been deprecated and replaced by the parent field. */
   zone: string;
+  /** The parent (project and location) where the operations will be listed. Specified in the format `projects/*\/locations/*`. Location "-" matches all zones and all regions. */
+  parent?: string | undefined;
+  /** Deprecated. The Google Developers Console [project ID or project number](https://cloud.google.com/resource-manager/docs/creating-managing-projects). This field has been deprecated and replaced by the parent field. */
+  projectId: string;
 }
 /** SetLocationsRequest sets the locations of the cluster. */
 export interface SetLocationsRequest {
+  /** Deprecated. The name of the Google Compute Engine [zone](https://cloud.google.com/compute/docs/zones#available) in which the cluster resides. This field has been deprecated and replaced by the name field. */
+  zone?: string | undefined;
+  /** Required. The desired list of Google Compute Engine [zones](https://cloud.google.com/compute/docs/zones#available) in which the cluster's nodes should be located. Changing the locations a cluster is in will result in nodes being either created or removed from the cluster, depending on whether locations are being added or removed. This list must always include the cluster's primary zone. */
+  locations?: StringList | undefined;
+  /** Deprecated. The name of the cluster to upgrade. This field has been deprecated and replaced by the name field. */
+  clusterId?: string | undefined;
   /** Deprecated. The Google Developers Console [project ID or project number](https://cloud.google.com/resource-manager/docs/creating-managing-projects). This field has been deprecated and replaced by the name field. */
   projectId?: string | undefined;
   /** The name (project, location, cluster) of the cluster to set locations. Specified in the format `projects/*\/locations/*\/clusters/*`. */
   name?: string | undefined;
-  /** Required. The desired list of Google Compute Engine [zones](https://cloud.google.com/compute/docs/zones#available) in which the cluster's nodes should be located. Changing the locations a cluster is in will result in nodes being either created or removed from the cluster, depending on whether locations are being added or removed. This list must always include the cluster's primary zone. */
-  locations?: StringList | undefined;
-  /** Deprecated. The name of the Google Compute Engine [zone](https://cloud.google.com/compute/docs/zones#available) in which the cluster resides. This field has been deprecated and replaced by the name field. */
-  zone?: string | undefined;
-  /** Deprecated. The name of the cluster to upgrade. This field has been deprecated and replaced by the name field. */
-  clusterId?: string | undefined;
 }
 export interface LocationsProjectsZonesClustersRequest extends Omit<
   SetLocationsRequest,
-  "projectId" | "zone" | "clusterId"
+  "zone" | "clusterId" | "projectId"
 > {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  /** Deprecated. The name of the cluster to upgrade. This field has been deprecated and replaced by the name field. */
-  clusterId: string;
   /** Deprecated. The name of the Google Compute Engine [zone](https://cloud.google.com/compute/docs/zones#available) in which the cluster resides. This field has been deprecated and replaced by the name field. */
   zone: string;
+  /** Deprecated. The name of the cluster to upgrade. This field has been deprecated and replaced by the name field. */
+  clusterId: string;
   /** Deprecated. The Google Developers Console [project ID or project number](https://cloud.google.com/resource-manager/docs/creating-managing-projects). This field has been deprecated and replaced by the name field. */
   projectId: string;
 }
 /** SetLoggingServiceRequest sets the logging service of a cluster. */
 export interface SetLoggingServiceRequest {
-  /** Deprecated. The Google Developers Console [project ID or project number](https://cloud.google.com/resource-manager/docs/creating-managing-projects). This field has been deprecated and replaced by the name field. */
-  projectId?: string | undefined;
-  /** Deprecated. The name of the Google Compute Engine [zone](https://cloud.google.com/compute/docs/zones#available) in which the cluster resides. This field has been deprecated and replaced by the name field. */
-  zone?: string | undefined;
-  /** Required. The logging service the cluster should use to write logs. Currently available options: * `logging.googleapis.com/kubernetes` - The Cloud Logging service with a Kubernetes-native resource model * `logging.googleapis.com` - The legacy Cloud Logging service (no longer available as of GKE 1.15). * `none` - no logs will be exported from the cluster. If left as an empty string,`logging.googleapis.com/kubernetes` will be used for GKE 1.14+ or `logging.googleapis.com` for earlier versions. */
-  loggingService?: string | undefined;
-  /** The name (project, location, cluster) of the cluster to set logging. Specified in the format `projects/*\/locations/*\/clusters/*`. */
-  name?: string | undefined;
   /** Deprecated. The name of the cluster to upgrade. This field has been deprecated and replaced by the name field. */
   clusterId?: string | undefined;
+  /** The name (project, location, cluster) of the cluster to set logging. Specified in the format `projects/*\/locations/*\/clusters/*`. */
+  name?: string | undefined;
+  /** Deprecated. The name of the Google Compute Engine [zone](https://cloud.google.com/compute/docs/zones#available) in which the cluster resides. This field has been deprecated and replaced by the name field. */
+  zone?: string | undefined;
+  /** Deprecated. The Google Developers Console [project ID or project number](https://cloud.google.com/resource-manager/docs/creating-managing-projects). This field has been deprecated and replaced by the name field. */
+  projectId?: string | undefined;
+  /** Required. The logging service the cluster should use to write logs. Currently available options: * `logging.googleapis.com/kubernetes` - The Cloud Logging service with a Kubernetes-native resource model * `logging.googleapis.com` - The legacy Cloud Logging service (no longer available as of GKE 1.15). * `none` - no logs will be exported from the cluster. If left as an empty string,`logging.googleapis.com/kubernetes` will be used for GKE 1.14+ or `logging.googleapis.com` for earlier versions. */
+  loggingService?: string | undefined;
 }
 export interface LoggingProjectsZonesClustersRequest extends Omit<
   SetLoggingServiceRequest,
-  "projectId" | "zone" | "clusterId"
+  "clusterId" | "zone" | "projectId"
 > {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  /** Deprecated. The name of the cluster to upgrade. This field has been deprecated and replaced by the name field. */
-  clusterId: string;
-  /** Deprecated. The Google Developers Console [project ID or project number](https://cloud.google.com/resource-manager/docs/creating-managing-projects). This field has been deprecated and replaced by the name field. */
-  projectId: string;
   /** Deprecated. The name of the Google Compute Engine [zone](https://cloud.google.com/compute/docs/zones#available) in which the cluster resides. This field has been deprecated and replaced by the name field. */
   zone: string;
+  /** Deprecated. The Google Developers Console [project ID or project number](https://cloud.google.com/resource-manager/docs/creating-managing-projects). This field has been deprecated and replaced by the name field. */
+  projectId: string;
+  /** Deprecated. The name of the cluster to upgrade. This field has been deprecated and replaced by the name field. */
+  clusterId: string;
 }
 /** UpdateMasterRequest updates the master of the cluster. */
 export interface UpdateMasterRequest {
-  /** Deprecated. The name of the cluster to upgrade. This field has been deprecated and replaced by the name field. */
-  clusterId?: string | undefined;
   /** Required. The Kubernetes version to change the master to. Users may specify either explicit versions offered by Kubernetes Engine or version aliases, which have the following behavior: - "latest": picks the highest valid Kubernetes version - "1.X": picks the highest valid patch+gke.N patch in the 1.X version - "1.X.Y": picks the highest valid gke.N patch in the 1.X.Y version - "1.X.Y-gke.N": picks an explicit Kubernetes version - "-": picks the default Kubernetes version */
   masterVersion?: string | undefined;
+  /** Deprecated. The name of the cluster to upgrade. This field has been deprecated and replaced by the name field. */
+  clusterId?: string | undefined;
   /** The name (project, location, cluster) of the cluster to update. Specified in the format `projects/*\/locations/*\/clusters/*`. */
   name?: string | undefined;
   /** Deprecated. The name of the Google Compute Engine [zone](https://cloud.google.com/compute/docs/zones#available) in which the cluster resides. This field has been deprecated and replaced by the name field. */
@@ -3944,70 +3944,70 @@ export interface MasterProjectsZonesClustersRequest extends Omit<
 export interface SetMonitoringServiceRequest {
   /** Deprecated. The name of the Google Compute Engine [zone](https://cloud.google.com/compute/docs/zones#available) in which the cluster resides. This field has been deprecated and replaced by the name field. */
   zone?: string | undefined;
+  /** Deprecated. The name of the cluster to upgrade. This field has been deprecated and replaced by the name field. */
+  clusterId?: string | undefined;
   /** Deprecated. The Google Developers Console [project ID or project number](https://cloud.google.com/resource-manager/docs/creating-managing-projects). This field has been deprecated and replaced by the name field. */
   projectId?: string | undefined;
   /** Required. The monitoring service the cluster should use to write metrics. Currently available options: * `monitoring.googleapis.com/kubernetes` - The Cloud Monitoring service with a Kubernetes-native resource model * `monitoring.googleapis.com` - The legacy Cloud Monitoring service (no longer available as of GKE 1.15). * `none` - No metrics will be exported from the cluster. If left as an empty string,`monitoring.googleapis.com/kubernetes` will be used for GKE 1.14+ or `monitoring.googleapis.com` for earlier versions. */
   monitoringService?: string | undefined;
   /** The name (project, location, cluster) of the cluster to set monitoring. Specified in the format `projects/*\/locations/*\/clusters/*`. */
   name?: string | undefined;
-  /** Deprecated. The name of the cluster to upgrade. This field has been deprecated and replaced by the name field. */
-  clusterId?: string | undefined;
 }
 export interface MonitoringProjectsZonesClustersRequest extends Omit<
   SetMonitoringServiceRequest,
-  "zone" | "projectId" | "clusterId"
+  "zone" | "clusterId" | "projectId"
 > {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  /** Deprecated. The Google Developers Console [project ID or project number](https://cloud.google.com/resource-manager/docs/creating-managing-projects). This field has been deprecated and replaced by the name field. */
-  projectId: string;
-  /** Deprecated. The name of the Google Compute Engine [zone](https://cloud.google.com/compute/docs/zones#available) in which the cluster resides. This field has been deprecated and replaced by the name field. */
-  zone: string;
   /** Deprecated. The name of the cluster to upgrade. This field has been deprecated and replaced by the name field. */
   clusterId: string;
+  /** Deprecated. The name of the Google Compute Engine [zone](https://cloud.google.com/compute/docs/zones#available) in which the cluster resides. This field has been deprecated and replaced by the name field. */
+  zone: string;
+  /** Deprecated. The Google Developers Console [project ID or project number](https://cloud.google.com/resource-manager/docs/creating-managing-projects). This field has been deprecated and replaced by the name field. */
+  projectId: string;
 }
 /** SetLabelsRequest sets the Google Cloud Platform labels on a Google Container Engine cluster, which will in turn set them for Google Compute Engine resources used by that cluster */
 export interface SetLabelsRequest {
+  /** Deprecated. The Google Developers Console [project ID or project number](https://cloud.google.com/resource-manager/docs/creating-managing-projects). This field has been deprecated and replaced by the name field. */
+  projectId?: string | undefined;
+  /** Deprecated. The name of the Google Compute Engine [zone](https://cloud.google.com/compute/docs/zones#available) in which the cluster resides. This field has been deprecated and replaced by the name field. */
+  zone?: string | undefined;
+  /** Required. The labels to set for that cluster. */
+  resourceLabels?: StringMap | undefined;
   /** The name (project, location, cluster name) of the cluster to set labels. Specified in the format `projects/*\/locations/*\/clusters/*`. */
   name?: string | undefined;
   /** Required. The fingerprint of the previous set of labels for this resource, used to detect conflicts. The fingerprint is initially generated by Kubernetes Engine and changes after every request to modify or update labels. You must always provide an up-to-date fingerprint hash when updating or changing labels. Make a `get()` request to the resource to get the latest fingerprint. */
   labelFingerprint?: string | undefined;
   /** Deprecated. The name of the cluster. This field has been deprecated and replaced by the name field. */
   clusterId?: string | undefined;
-  /** Required. The labels to set for that cluster. */
-  resourceLabels?: StringMap | undefined;
-  /** Deprecated. The name of the Google Compute Engine [zone](https://cloud.google.com/compute/docs/zones#available) in which the cluster resides. This field has been deprecated and replaced by the name field. */
-  zone?: string | undefined;
-  /** Deprecated. The Google Developers Console [project ID or project number](https://cloud.google.com/resource-manager/docs/creating-managing-projects). This field has been deprecated and replaced by the name field. */
-  projectId?: string | undefined;
 }
 export interface ResourceLabelsProjectsZonesClustersRequest extends Omit<
   SetLabelsRequest,
-  "clusterId" | "zone" | "projectId"
+  "projectId" | "zone" | "clusterId"
 > {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  /** Deprecated. The name of the cluster. This field has been deprecated and replaced by the name field. */
-  clusterId: string;
-  /** Deprecated. The Google Developers Console [project ID or project number](https://cloud.google.com/resource-manager/docs/creating-managing-projects). This field has been deprecated and replaced by the name field. */
-  projectId: string;
   /** Deprecated. The name of the Google Compute Engine [zone](https://cloud.google.com/compute/docs/zones#available) in which the cluster resides. This field has been deprecated and replaced by the name field. */
   zone: string;
+  /** Deprecated. The Google Developers Console [project ID or project number](https://cloud.google.com/resource-manager/docs/creating-managing-projects). This field has been deprecated and replaced by the name field. */
+  projectId: string;
+  /** Deprecated. The name of the cluster. This field has been deprecated and replaced by the name field. */
+  clusterId: string;
 }
 /** RollbackNodePoolUpgradeRequest rollbacks the previously Aborted or Failed NodePool upgrade. This will be an no-op if the last upgrade successfully completed. */
 export interface RollbackNodePoolUpgradeRequest {
-  /** Deprecated. The name of the node pool to rollback. This field has been deprecated and replaced by the name field. */
-  nodePoolId?: string | undefined;
   /** Deprecated. The name of the cluster to rollback. This field has been deprecated and replaced by the name field. */
   clusterId?: string | undefined;
   /** The name (project, location, cluster, node pool id) of the node poll to rollback upgrade. Specified in the format `projects/*\/locations/*\/clusters/*\/nodePools/*`. */
   name?: string | undefined;
   /** Option for rollback to ignore the PodDisruptionBudget. Default value is false. */
   respectPdb?: boolean | undefined;
-  /** Deprecated. The Google Developers Console [project ID or project number](https://cloud.google.com/resource-manager/docs/creating-managing-projects). This field has been deprecated and replaced by the name field. */
-  projectId?: string | undefined;
   /** Deprecated. The name of the Google Compute Engine [zone](https://cloud.google.com/compute/docs/zones#available) in which the cluster resides. This field has been deprecated and replaced by the name field. */
   zone?: string | undefined;
+  /** Deprecated. The name of the node pool to rollback. This field has been deprecated and replaced by the name field. */
+  nodePoolId?: string | undefined;
+  /** Deprecated. The Google Developers Console [project ID or project number](https://cloud.google.com/resource-manager/docs/creating-managing-projects). This field has been deprecated and replaced by the name field. */
+  projectId?: string | undefined;
 }
 export interface RollbackProjectsLocationsClustersNodePoolsRequest extends Omit<
   RollbackNodePoolUpgradeRequest,
@@ -4020,18 +4020,18 @@ export interface RollbackProjectsLocationsClustersNodePoolsRequest extends Omit<
 }
 export interface RollbackProjectsZonesClustersNodePoolsRequest extends Omit<
   RollbackNodePoolUpgradeRequest,
-  "nodePoolId" | "clusterId" | "projectId" | "zone"
+  "clusterId" | "zone" | "nodePoolId" | "projectId"
 > {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
   /** Deprecated. The Google Developers Console [project ID or project number](https://cloud.google.com/resource-manager/docs/creating-managing-projects). This field has been deprecated and replaced by the name field. */
   projectId: string;
-  /** Deprecated. The name of the Google Compute Engine [zone](https://cloud.google.com/compute/docs/zones#available) in which the cluster resides. This field has been deprecated and replaced by the name field. */
-  zone: string;
   /** Deprecated. The name of the cluster to rollback. This field has been deprecated and replaced by the name field. */
   clusterId: string;
   /** Deprecated. The name of the node pool to rollback. This field has been deprecated and replaced by the name field. */
   nodePoolId: string;
+  /** Deprecated. The name of the Google Compute Engine [zone](https://cloud.google.com/compute/docs/zones#available) in which the cluster resides. This field has been deprecated and replaced by the name field. */
+  zone: string;
 }
 export interface SetAddonsProjectsLocationsClustersRequest extends Omit<
   SetAddonsConfigRequest,
@@ -4080,16 +4080,16 @@ export interface SetLoggingProjectsLocationsClustersRequest extends Omit<
 }
 /** SetMaintenancePolicyRequest sets the maintenance policy for a cluster. */
 export interface SetMaintenancePolicyRequest {
-  /** Required. The maintenance policy to be set for the cluster. An empty field clears the existing maintenance policy. */
-  maintenancePolicy?: MaintenancePolicy | undefined;
   /** Required. The name of the Google Compute Engine [zone](https://cloud.google.com/compute/docs/zones#available) in which the cluster resides. */
   zone?: string | undefined;
   /** Required. The Google Developers Console [project ID or project number](https://cloud.google.com/resource-manager/docs/creating-managing-projects). */
   projectId?: string | undefined;
-  /** The name (project, location, cluster name) of the cluster to set maintenance policy. Specified in the format `projects/*\/locations/*\/clusters/*`. */
-  name?: string | undefined;
   /** Required. The name of the cluster to update. */
   clusterId?: string | undefined;
+  /** Required. The maintenance policy to be set for the cluster. An empty field clears the existing maintenance policy. */
+  maintenancePolicy?: MaintenancePolicy | undefined;
+  /** The name (project, location, cluster name) of the cluster to set maintenance policy. Specified in the format `projects/*\/locations/*\/clusters/*`. */
+  name?: string | undefined;
 }
 export interface SetMaintenancePolicyProjectsLocationsClustersRequest extends Omit<
   SetMaintenancePolicyRequest,
@@ -4106,27 +4106,27 @@ export interface SetMaintenancePolicyProjectsZonesClustersRequest extends Omit<
 > {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  /** Required. The name of the Google Compute Engine [zone](https://cloud.google.com/compute/docs/zones#available) in which the cluster resides. */
-  zone: string;
   /** Required. The name of the cluster to update. */
   clusterId: string;
   /** Required. The Google Developers Console [project ID or project number](https://cloud.google.com/resource-manager/docs/creating-managing-projects). */
   projectId: string;
+  /** Required. The name of the Google Compute Engine [zone](https://cloud.google.com/compute/docs/zones#available) in which the cluster resides. */
+  zone: string;
 }
 /** SetNodePoolManagementRequest sets the node management properties of a node pool. */
 export interface SetNodePoolManagementRequest {
-  /** The name (project, location, cluster, node pool id) of the node pool to set management properties. Specified in the format `projects/*\/locations/*\/clusters/*\/nodePools/*`. */
-  name?: string | undefined;
-  /** Deprecated. The name of the node pool to update. This field has been deprecated and replaced by the name field. */
-  nodePoolId?: string | undefined;
-  /** Deprecated. The name of the cluster to update. This field has been deprecated and replaced by the name field. */
-  clusterId?: string | undefined;
   /** Required. NodeManagement configuration for the node pool. */
   management?: NodeManagement | undefined;
-  /** Deprecated. The name of the Google Compute Engine [zone](https://cloud.google.com/compute/docs/zones#available) in which the cluster resides. This field has been deprecated and replaced by the name field. */
-  zone?: string | undefined;
   /** Deprecated. The Google Developers Console [project ID or project number](https://cloud.google.com/resource-manager/docs/creating-managing-projects). This field has been deprecated and replaced by the name field. */
   projectId?: string | undefined;
+  /** Deprecated. The name of the node pool to update. This field has been deprecated and replaced by the name field. */
+  nodePoolId?: string | undefined;
+  /** Deprecated. The name of the Google Compute Engine [zone](https://cloud.google.com/compute/docs/zones#available) in which the cluster resides. This field has been deprecated and replaced by the name field. */
+  zone?: string | undefined;
+  /** The name (project, location, cluster, node pool id) of the node pool to set management properties. Specified in the format `projects/*\/locations/*\/clusters/*\/nodePools/*`. */
+  name?: string | undefined;
+  /** Deprecated. The name of the cluster to update. This field has been deprecated and replaced by the name field. */
+  clusterId?: string | undefined;
 }
 export interface SetManagementProjectsLocationsClustersNodePoolsRequest extends Omit<
   SetNodePoolManagementRequest,
@@ -4139,16 +4139,16 @@ export interface SetManagementProjectsLocationsClustersNodePoolsRequest extends 
 }
 export interface SetManagementProjectsZonesClustersNodePoolsRequest extends Omit<
   SetNodePoolManagementRequest,
-  "nodePoolId" | "clusterId" | "zone" | "projectId"
+  "projectId" | "nodePoolId" | "zone" | "clusterId"
 > {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  /** Deprecated. The Google Developers Console [project ID or project number](https://cloud.google.com/resource-manager/docs/creating-managing-projects). This field has been deprecated and replaced by the name field. */
-  projectId: string;
-  /** Deprecated. The name of the cluster to update. This field has been deprecated and replaced by the name field. */
-  clusterId: string;
   /** Deprecated. The name of the Google Compute Engine [zone](https://cloud.google.com/compute/docs/zones#available) in which the cluster resides. This field has been deprecated and replaced by the name field. */
   zone: string;
+  /** Deprecated. The name of the cluster to update. This field has been deprecated and replaced by the name field. */
+  clusterId: string;
+  /** Deprecated. The Google Developers Console [project ID or project number](https://cloud.google.com/resource-manager/docs/creating-managing-projects). This field has been deprecated and replaced by the name field. */
+  projectId: string;
   /** Deprecated. The name of the node pool to update. This field has been deprecated and replaced by the name field. */
   nodePoolId: string;
 }
@@ -4159,18 +4159,18 @@ export type SetMasterAuthRequestActionEnum =
   | "SET_USERNAME";
 /** SetMasterAuthRequest updates the admin password of a cluster. */
 export interface SetMasterAuthRequest {
-  /** Required. The exact form of action to be taken on the master auth. */
-  action?: SetMasterAuthRequestActionEnum | (string & {}) | undefined;
-  /** Deprecated. The Google Developers Console [project ID or project number](https://cloud.google.com/resource-manager/docs/creating-managing-projects). This field has been deprecated and replaced by the name field. */
-  projectId?: string | undefined;
-  /** Deprecated. The name of the Google Compute Engine [zone](https://cloud.google.com/compute/docs/zones#available) in which the cluster resides. This field has been deprecated and replaced by the name field. */
-  zone?: string | undefined;
   /** Required. A description of the update. */
   update?: MasterAuth | undefined;
-  /** The name (project, location, cluster) of the cluster to set auth. Specified in the format `projects/*\/locations/*\/clusters/*`. */
-  name?: string | undefined;
   /** Deprecated. The name of the cluster to upgrade. This field has been deprecated and replaced by the name field. */
   clusterId?: string | undefined;
+  /** Deprecated. The name of the Google Compute Engine [zone](https://cloud.google.com/compute/docs/zones#available) in which the cluster resides. This field has been deprecated and replaced by the name field. */
+  zone?: string | undefined;
+  /** The name (project, location, cluster) of the cluster to set auth. Specified in the format `projects/*\/locations/*\/clusters/*`. */
+  name?: string | undefined;
+  /** Deprecated. The Google Developers Console [project ID or project number](https://cloud.google.com/resource-manager/docs/creating-managing-projects). This field has been deprecated and replaced by the name field. */
+  projectId?: string | undefined;
+  /** Required. The exact form of action to be taken on the master auth. */
+  action?: SetMasterAuthRequestActionEnum | (string & {}) | undefined;
 }
 export interface SetMasterAuthProjectsLocationsClustersRequest extends Omit<
   SetMasterAuthRequest,
@@ -4183,7 +4183,7 @@ export interface SetMasterAuthProjectsLocationsClustersRequest extends Omit<
 }
 export interface SetMasterAuthProjectsZonesClustersRequest extends Omit<
   SetMasterAuthRequest,
-  "projectId" | "zone" | "clusterId"
+  "clusterId" | "zone" | "projectId"
 > {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
@@ -4205,16 +4205,16 @@ export interface SetMonitoringProjectsLocationsClustersRequest extends Omit<
 }
 /** SetNetworkPolicyRequest enables/disables network policy for a cluster. */
 export interface SetNetworkPolicyRequest {
-  /** Deprecated. The Google Developers Console [project ID or project number](https://cloud.google.com/resource-manager/docs/creating-managing-projects). This field has been deprecated and replaced by the name field. */
-  projectId?: string | undefined;
-  /** The name (project, location, cluster name) of the cluster to set networking policy. Specified in the format `projects/*\/locations/*\/clusters/*`. */
-  name?: string | undefined;
-  /** Deprecated. The name of the Google Compute Engine [zone](https://cloud.google.com/compute/docs/zones#available) in which the cluster resides. This field has been deprecated and replaced by the name field. */
-  zone?: string | undefined;
-  /** Required. Configuration options for the NetworkPolicy feature. */
-  networkPolicy?: NetworkPolicy | undefined;
   /** Deprecated. The name of the cluster. This field has been deprecated and replaced by the name field. */
   clusterId?: string | undefined;
+  /** The name (project, location, cluster name) of the cluster to set networking policy. Specified in the format `projects/*\/locations/*\/clusters/*`. */
+  name?: string | undefined;
+  /** Required. Configuration options for the NetworkPolicy feature. */
+  networkPolicy?: NetworkPolicy | undefined;
+  /** Deprecated. The name of the Google Compute Engine [zone](https://cloud.google.com/compute/docs/zones#available) in which the cluster resides. This field has been deprecated and replaced by the name field. */
+  zone?: string | undefined;
+  /** Deprecated. The Google Developers Console [project ID or project number](https://cloud.google.com/resource-manager/docs/creating-managing-projects). This field has been deprecated and replaced by the name field. */
+  projectId?: string | undefined;
 }
 export interface SetNetworkPolicyProjectsLocationsClustersRequest extends Omit<
   SetNetworkPolicyRequest,
@@ -4227,16 +4227,16 @@ export interface SetNetworkPolicyProjectsLocationsClustersRequest extends Omit<
 }
 export interface SetNetworkPolicyProjectsZonesClustersRequest extends Omit<
   SetNetworkPolicyRequest,
-  "projectId" | "zone" | "clusterId"
+  "clusterId" | "zone" | "projectId"
 > {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  /** Deprecated. The name of the Google Compute Engine [zone](https://cloud.google.com/compute/docs/zones#available) in which the cluster resides. This field has been deprecated and replaced by the name field. */
-  zone: string;
-  /** Deprecated. The name of the cluster. This field has been deprecated and replaced by the name field. */
-  clusterId: string;
   /** Deprecated. The Google Developers Console [project ID or project number](https://cloud.google.com/resource-manager/docs/creating-managing-projects). This field has been deprecated and replaced by the name field. */
   projectId: string;
+  /** Deprecated. The name of the cluster. This field has been deprecated and replaced by the name field. */
+  clusterId: string;
+  /** Deprecated. The name of the Google Compute Engine [zone](https://cloud.google.com/compute/docs/zones#available) in which the cluster resides. This field has been deprecated and replaced by the name field. */
+  zone: string;
 }
 export interface SetResourceLabelsProjectsLocationsClustersRequest extends Omit<
   SetLabelsRequest,
@@ -4249,18 +4249,18 @@ export interface SetResourceLabelsProjectsLocationsClustersRequest extends Omit<
 }
 /** SetNodePoolSizeRequest sets the size of a node pool. */
 export interface SetNodePoolSizeRequest {
-  /** The name (project, location, cluster, node pool id) of the node pool to set size. Specified in the format `projects/*\/locations/*\/clusters/*\/nodePools/*`. */
-  name?: string | undefined;
-  /** Deprecated. The name of the cluster to update. This field has been deprecated and replaced by the name field. */
-  clusterId?: string | undefined;
-  /** Required. The desired node count for the pool. */
-  nodeCount?: number | undefined;
-  /** Deprecated. The name of the node pool to update. This field has been deprecated and replaced by the name field. */
-  nodePoolId?: string | undefined;
-  /** Deprecated. The Google Developers Console [project ID or project number](https://cloud.google.com/resource-manager/docs/creating-managing-projects). This field has been deprecated and replaced by the name field. */
-  projectId?: string | undefined;
   /** Deprecated. The name of the Google Compute Engine [zone](https://cloud.google.com/compute/docs/zones#available) in which the cluster resides. This field has been deprecated and replaced by the name field. */
   zone?: string | undefined;
+  /** Required. The desired node count for the pool. */
+  nodeCount?: number | undefined;
+  /** Deprecated. The Google Developers Console [project ID or project number](https://cloud.google.com/resource-manager/docs/creating-managing-projects). This field has been deprecated and replaced by the name field. */
+  projectId?: string | undefined;
+  /** Deprecated. The name of the node pool to update. This field has been deprecated and replaced by the name field. */
+  nodePoolId?: string | undefined;
+  /** Deprecated. The name of the cluster to update. This field has been deprecated and replaced by the name field. */
+  clusterId?: string | undefined;
+  /** The name (project, location, cluster, node pool id) of the node pool to set size. Specified in the format `projects/*\/locations/*\/clusters/*\/nodePools/*`. */
+  name?: string | undefined;
 }
 export interface SetSizeProjectsLocationsClustersNodePoolsRequest extends Omit<
   SetNodePoolSizeRequest,
@@ -4273,29 +4273,29 @@ export interface SetSizeProjectsLocationsClustersNodePoolsRequest extends Omit<
 }
 export interface SetSizeProjectsZonesClustersNodePoolsRequest extends Omit<
   SetNodePoolSizeRequest,
-  "clusterId" | "nodePoolId" | "projectId" | "zone"
+  "zone" | "projectId" | "nodePoolId" | "clusterId"
 > {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  /** Deprecated. The Google Developers Console [project ID or project number](https://cloud.google.com/resource-manager/docs/creating-managing-projects). This field has been deprecated and replaced by the name field. */
-  projectId: string;
-  /** Deprecated. The name of the Google Compute Engine [zone](https://cloud.google.com/compute/docs/zones#available) in which the cluster resides. This field has been deprecated and replaced by the name field. */
-  zone: string;
-  /** Deprecated. The name of the node pool to update. This field has been deprecated and replaced by the name field. */
-  nodePoolId: string;
   /** Deprecated. The name of the cluster to update. This field has been deprecated and replaced by the name field. */
   clusterId: string;
+  /** Deprecated. The name of the node pool to update. This field has been deprecated and replaced by the name field. */
+  nodePoolId: string;
+  /** Deprecated. The name of the Google Compute Engine [zone](https://cloud.google.com/compute/docs/zones#available) in which the cluster resides. This field has been deprecated and replaced by the name field. */
+  zone: string;
+  /** Deprecated. The Google Developers Console [project ID or project number](https://cloud.google.com/resource-manager/docs/creating-managing-projects). This field has been deprecated and replaced by the name field. */
+  projectId: string;
 }
 /** StartIPRotationRequest creates a new IP for the cluster and then performs a node upgrade on each node pool to point to the new IP. */
 export interface StartIPRotationRequest {
   /** Deprecated. The Google Developers Console [project ID or project number](https://cloud.google.com/resource-manager/docs/creating-managing-projects). This field has been deprecated and replaced by the name field. */
   projectId?: string | undefined;
-  /** Whether to rotate credentials during IP rotation. */
-  rotateCredentials?: boolean | undefined;
   /** Deprecated. The name of the Google Compute Engine [zone](https://cloud.google.com/compute/docs/zones#available) in which the cluster resides. This field has been deprecated and replaced by the name field. */
   zone?: string | undefined;
   /** The name (project, location, cluster name) of the cluster to start IP rotation. Specified in the format `projects/*\/locations/*\/clusters/*`. */
   name?: string | undefined;
+  /** Whether to rotate credentials during IP rotation. */
+  rotateCredentials?: boolean | undefined;
   /** Deprecated. The name of the cluster. This field has been deprecated and replaced by the name field. */
   clusterId?: string | undefined;
 }
@@ -4314,12 +4314,12 @@ export interface StartIpRotationProjectsZonesClustersRequest extends Omit<
 > {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
+  /** Deprecated. The Google Developers Console [project ID or project number](https://cloud.google.com/resource-manager/docs/creating-managing-projects). This field has been deprecated and replaced by the name field. */
+  projectId: string;
   /** Deprecated. The name of the Google Compute Engine [zone](https://cloud.google.com/compute/docs/zones#available) in which the cluster resides. This field has been deprecated and replaced by the name field. */
   zone: string;
   /** Deprecated. The name of the cluster. This field has been deprecated and replaced by the name field. */
   clusterId: string;
-  /** Deprecated. The Google Developers Console [project ID or project number](https://cloud.google.com/resource-manager/docs/creating-managing-projects). This field has been deprecated and replaced by the name field. */
-  projectId: string;
 }
 export interface UpdateMasterProjectsLocationsClustersRequest extends Omit<
   UpdateMasterRequest,
@@ -4330,20 +4330,34 @@ export interface UpdateMasterProjectsLocationsClustersRequest extends Omit<
   /** The name (project, location, cluster) of the cluster to update. Specified in the format `projects/*\/locations/*\/clusters/*`. */
   name: string;
 }
+export type ClusterUpdateDesiredStackTypeEnum = "STACK_TYPE_UNSPECIFIED" | "IPV4" | "IPV4_IPV6";
+export type ClusterUpdateDesiredInTransitEncryptionConfigEnum =
+  | "IN_TRANSIT_ENCRYPTION_CONFIG_UNSPECIFIED"
+  | "IN_TRANSIT_ENCRYPTION_DISABLED"
+  | "IN_TRANSIT_ENCRYPTION_INTER_NODE_TRANSPARENT";
 /** IntraNodeVisibilityConfig contains the desired config of the intra-node visibility on this cluster. */
 export interface IntraNodeVisibilityConfig {
   /** Enables intra node visibility for this cluster. */
   enabled?: boolean | undefined;
 }
-export type ClusterUpdateDesiredPrivateIpv6GoogleAccessEnum =
-  | "PRIVATE_IPV6_GOOGLE_ACCESS_UNSPECIFIED"
-  | "PRIVATE_IPV6_GOOGLE_ACCESS_DISABLED"
-  | "PRIVATE_IPV6_GOOGLE_ACCESS_TO_GOOGLE"
-  | "PRIVATE_IPV6_GOOGLE_ACCESS_BIDIRECTIONAL";
+/** ILBSubsettingConfig contains the desired config of L4 Internal LoadBalancer subsetting on this cluster. */
+export interface ILBSubsettingConfig {
+  /** Enables l4 ILB subsetting for this cluster */
+  enabled?: boolean | undefined;
+}
 /** DesiredAdditionalIPRangesConfig is a wrapper used for cluster update operation and contains multiple AdditionalIPRangesConfigs. */
 export interface DesiredAdditionalIPRangesConfig {
   /** List of additional IP ranges configs where each AdditionalIPRangesConfig corresponds to one subnetwork's IP ranges */
   additionalIpRangesConfigs?: AdditionalIPRangesConfigList | undefined;
+}
+export type DesiredEnterpriseConfigDesiredTierEnum =
+  | "CLUSTER_TIER_UNSPECIFIED"
+  | "STANDARD"
+  | "ENTERPRISE";
+/** DesiredEnterpriseConfig is a wrapper used for updating enterprise_config. Deprecated: GKE Enterprise features are now available without an Enterprise tier. */
+export interface DesiredEnterpriseConfig {
+  /** desired_tier specifies the desired tier of the cluster. */
+  desiredTier?: DesiredEnterpriseConfigDesiredTierEnum | (string & {}) | undefined;
 }
 export type ClusterUpdateDesiredNetworkSuiteEnum =
   | "NETWORK_SUITE_UNSPECIFIED"
@@ -4356,244 +4370,230 @@ export type ClusterUpdateDesiredDatapathProviderEnum =
   | "ADVANCED_DATAPATH"
   | "MIGRATE_TO_ADVANCED_DATAPATH"
   | "MIGRATE_TO_LEGACY_DATAPATH";
-export type ClusterUpdateDesiredStackTypeEnum = "STACK_TYPE_UNSPECIFIED" | "IPV4" | "IPV4_IPV6";
-export type ClusterUpdateDesiredInTransitEncryptionConfigEnum =
-  | "IN_TRANSIT_ENCRYPTION_CONFIG_UNSPECIFIED"
-  | "IN_TRANSIT_ENCRYPTION_DISABLED"
-  | "IN_TRANSIT_ENCRYPTION_INTER_NODE_TRANSPARENT";
-export type DesiredEnterpriseConfigDesiredTierEnum =
-  | "CLUSTER_TIER_UNSPECIFIED"
-  | "STANDARD"
-  | "ENTERPRISE";
-/** DesiredEnterpriseConfig is a wrapper used for updating enterprise_config. Deprecated: GKE Enterprise features are now available without an Enterprise tier. */
-export interface DesiredEnterpriseConfig {
-  /** desired_tier specifies the desired tier of the cluster. */
-  desiredTier?: DesiredEnterpriseConfigDesiredTierEnum | (string & {}) | undefined;
-}
-/** ILBSubsettingConfig contains the desired config of L4 Internal LoadBalancer subsetting on this cluster. */
-export interface ILBSubsettingConfig {
-  /** Enables l4 ILB subsetting for this cluster */
-  enabled?: boolean | undefined;
-}
+export type ClusterUpdateDesiredPrivateIpv6GoogleAccessEnum =
+  | "PRIVATE_IPV6_GOOGLE_ACCESS_UNSPECIFIED"
+  | "PRIVATE_IPV6_GOOGLE_ACCESS_DISABLED"
+  | "PRIVATE_IPV6_GOOGLE_ACCESS_TO_GOOGLE"
+  | "PRIVATE_IPV6_GOOGLE_ACCESS_BIDIRECTIONAL";
 /** ClusterUpdate describes an update to the cluster. Exactly one update can be applied to a cluster with each request, so at most one field can be provided. */
 export interface ClusterUpdate {
-  /** The desired managed open telemetry configuration. */
-  desiredManagedOpentelemetryConfig?: ManagedOpenTelemetryConfig | undefined;
-  /** The monitoring service the cluster should use to write metrics. Currently available options: * `monitoring.googleapis.com/kubernetes` - The Cloud Monitoring service with a Kubernetes-native resource model * `monitoring.googleapis.com` - The legacy Cloud Monitoring service (no longer available as of GKE 1.15). * `none` - No metrics will be exported from the cluster. If left as an empty string,`monitoring.googleapis.com/kubernetes` will be used for GKE 1.14+ or `monitoring.googleapis.com` for earlier versions. */
-  desiredMonitoringService?: string | undefined;
-  /** The desired config of Intra-node visibility. */
-  desiredIntraNodeVisibilityConfig?: IntraNodeVisibilityConfig | undefined;
-  /** Configuration for Shielded Nodes. */
-  desiredShieldedNodes?: ShieldedNodes | undefined;
-  /** The desired Cloud TPU configuration. This field is deprecated due to the deprecation of 2VM TPU. The end of life date for 2VM TPU is 2025-04-25. */
-  desiredTpuConfig?: TpuConfig | undefined;
-  /** Configuration for issuance of mTLS keys and certificates to Kubernetes pods. */
-  desiredMeshCertificates?: MeshCertificates | undefined;
-  /** The desired network tier configuration for the cluster. */
-  desiredNetworkTierConfig?: NetworkTierConfig | undefined;
-  /** The desired Identity Service component configuration. */
-  desiredIdentityServiceConfig?: IdentityServiceConfig | undefined;
-  /** HostMaintenancePolicy contains the desired maintenance policy for the Google Compute Engine hosts. */
-  desiredHostMaintenancePolicy?: HostMaintenancePolicy | undefined;
-  /** Optional. The desired Granular NAT configuration for the cluster. */
-  desiredGranularNatConfig?: GranularNATConfig | undefined;
-  /** The project containing the desired image to use for this node. This is used to create clusters using a custom image. */
-  desiredImageProject?: string | undefined;
-  /** The desired private cluster configuration. Has no effect. Use desired_private_cluster_config instead. */
-  privateClusterConfig?: PrivateClusterConfig | undefined;
-  /** Enable/Disable Security Posture API features for the cluster. */
-  desiredSecurityPostureConfig?: SecurityPostureConfig | undefined;
-  /** The desired state of IPv6 connectivity to Google Services. */
-  desiredPrivateIpv6GoogleAccess?:
-    | ClusterUpdateDesiredPrivateIpv6GoogleAccessEnum
-    | (string & {})
-    | undefined;
-  /** The desired notification configuration. */
-  desiredNotificationConfig?: NotificationConfig | undefined;
-  /** The logging service the cluster should use to write logs. Currently available options: * `logging.googleapis.com/kubernetes` - The Cloud Logging service with a Kubernetes-native resource model * `logging.googleapis.com` - The legacy Cloud Logging service (no longer available as of GKE 1.15). * `none` - no logs will be exported from the cluster. If left as an empty string,`logging.googleapis.com/kubernetes` will be used for GKE 1.14+ or `logging.googleapis.com` for earlier versions. */
-  desiredLoggingService?: string | undefined;
-  /** The node pool to be upgraded. This field is mandatory if "desired_node_version", "desired_image_family", "desired_node_pool_autoscaling", or "desired_workload_metadata_config" is specified and there is more than one node pool on the cluster. */
-  desiredNodePoolId?: string | undefined;
-  /** The desired GCFS config for the cluster. */
-  desiredGcfsConfig?: GcfsConfig | undefined;
-  /** The desired config for additional subnetworks attached to the cluster. */
-  desiredAdditionalIpRangesConfig?: DesiredAdditionalIPRangesConfig | undefined;
-  /** The desired monitoring configuration. */
-  desiredMonitoringConfig?: MonitoringConfig | undefined;
-  /** Kubernetes open source beta apis enabled on the cluster. Only beta apis */
-  enableK8sBetaApis?: K8sBetaAPIConfig | undefined;
-  /** The desired configuration options for master authorized networks feature. Deprecated: Use desired_control_plane_endpoints_config.ip_endpoints_config.authorized_networks_config instead. */
-  desiredMasterAuthorizedNetworksConfig?: MasterAuthorizedNetworksConfig | undefined;
-  /** The desired status of whether to disable default sNAT for this cluster. */
-  desiredDefaultSnatStatus?: DefaultSnatStatus | undefined;
-  /** The desired Linux node config for all auto-provisioned node pools in autopilot clusters and node auto-provisioning enabled clusters. Currently only `cgroup_mode` can be set here. */
-  desiredNodePoolAutoConfigLinuxNodeConfig?: LinuxNodeConfig | undefined;
-  /** AuthenticatorGroupsConfig specifies the config for the cluster security groups settings. */
-  desiredAuthenticatorGroupsConfig?: AuthenticatorGroupsConfig | undefined;
-  /** Cluster-level autoscaling configuration. */
-  desiredClusterAutoscaling?: ClusterAutoscaling | undefined;
-  /** The desired user managed keys config for the cluster. */
-  desiredUserManagedKeysConfig?: UserManagedKeysConfig | undefined;
-  /** Optional. The desired network suite tier for the cluster. */
-  desiredNetworkSuite?: ClusterUpdateDesiredNetworkSuiteEnum | (string & {}) | undefined;
-  /** The desired telemetry integration for the cluster. */
-  desiredClusterTelemetry?: ClusterTelemetry | undefined;
-  /** The desired node pool logging configuration defaults for the cluster. */
-  desiredNodePoolLoggingConfig?: NodePoolLoggingConfig | undefined;
+  /** AutoIpamConfig contains all information related to Auto IPAM */
+  desiredAutoIpamConfig?: AutoIpamConfig | undefined;
+  /** ServiceExternalIPsConfig specifies the config for the use of Services with ExternalIPs field. */
+  desiredServiceExternalIpsConfig?: ServiceExternalIPsConfig | undefined;
   /** The desired managed machine learning diagnostics configuration. */
   desiredManagedMachineLearningDiagnosticsConfig?:
     | ManagedMachineLearningDiagnosticsConfig
     | undefined;
-  /** AutoIpamConfig contains all information related to Auto IPAM */
-  desiredAutoIpamConfig?: AutoIpamConfig | undefined;
-  /** The desired datapath provider for the cluster. */
-  desiredDatapathProvider?: ClusterUpdateDesiredDatapathProviderEnum | (string & {}) | undefined;
-  /** Configuration for direct-path (via ALTS) with workload identity. This feature is not officially supported for external customers in Kubernetes Engine when using Workload Identity. */
-  desiredWorkloadAltsConfig?: WorkloadALTSConfig | undefined;
-  /** Configuration for limiting anonymous access to all endpoints except the health checks. */
-  desiredAnonymousAuthenticationConfig?: AnonymousAuthenticationConfig | undefined;
-  /** Optional. The desired ambient networking configuration. */
-  desiredAmbientNetworkingConfig?: AmbientNetworkingConfig | undefined;
-  /** The Kubernetes version to change the nodes to (typically an upgrade). Users may specify either explicit versions offered by Kubernetes Engine or version aliases, which have the following behavior: - "latest": picks the highest valid Kubernetes version - "1.X": picks the highest valid patch+gke.N patch in the 1.X version - "1.X.Y": picks the highest valid gke.N patch in the 1.X.Y version - "1.X.Y-gke.N": picks an explicit Kubernetes version - "-": picks the Kubernetes master version */
-  desiredNodeVersion?: string | undefined;
-  /** The desired node kubelet config for all auto-provisioned node pools in autopilot clusters and node auto-provisioning enabled clusters. */
-  desiredNodePoolAutoConfigKubeletConfig?: NodeKubeletConfig | undefined;
-  /** Override the default setting of whether future created nodes have private IP addresses only, namely NetworkConfig.default_enable_private_nodes */
-  desiredDefaultEnablePrivateNodes?: boolean | undefined;
-  /** DNSConfig contains clusterDNS config for this cluster. */
-  desiredDnsConfig?: DNSConfig | undefined;
+  /** The desired list of Google Compute Engine [zones](https://cloud.google.com/compute/docs/zones#available) in which the cluster's nodes should be located. This list must always include the cluster's primary zone. Warning: changing cluster locations will update the locations of all node pools and will result in nodes being added and/or removed. */
+  desiredLocations?: StringList | undefined;
+  /** Deprecated: Use DesiredSecurityPostureConfig instead. Enable/Disable Protect API features for the cluster. */
+  desiredProtectConfig?: ProtectConfig | undefined;
+  /** The desired parent product config for the cluster. */
+  desiredParentProductConfig?: ParentProductConfig | undefined;
   /** Optional. The desired scheduled upgrades configuration for the cluster. */
   desiredScheduleUpgradeConfig?: ScheduleUpgradeConfig | undefined;
   /** The desired stack type of the cluster. If a stack type is provided and does not match the current stack type of the cluster, update will attempt to change the stack type to the new type. */
   desiredStackType?: ClusterUpdateDesiredStackTypeEnum | (string & {}) | undefined;
-  /** Beta APIs enabled for cluster. */
-  desiredK8sBetaApis?: K8sBetaAPIConfig | undefined;
-  /** The desired rollback safe upgrade configuration. */
-  desiredRollbackSafeUpgrade?: RollbackSafeUpgrade | undefined;
-  /** The desired list of Google Compute Engine [zones](https://cloud.google.com/compute/docs/zones#available) in which the cluster's nodes should be located. This list must always include the cluster's primary zone. Warning: changing cluster locations will update the locations of all node pools and will result in nodes being added and/or removed. */
-  desiredLocations?: StringList | undefined;
-  /** Configuration of etcd encryption. */
-  desiredDatabaseEncryption?: DatabaseEncryption | undefined;
-  /** Optional. The desired target node version for the cluster. */
-  desiredTargetNodeVersion?: string | undefined;
-  /** The additional pod ranges that are to be removed from the cluster. The pod ranges specified here must have been specified earlier in the 'additional_pod_ranges_config' argument. */
-  removedAdditionalPodRangesConfig?: AdditionalPodRangesConfig | undefined;
-  /** Enable/Disable private endpoint for the cluster's master. Deprecated: Use desired_control_plane_endpoints_config.ip_endpoints_config.enable_public_endpoint instead. Note that the value of enable_public_endpoint is reversed: if enable_private_endpoint is false, then enable_public_endpoint will be true. */
-  desiredEnablePrivateEndpoint?: boolean | undefined;
-  /** The desired containerd config for the cluster. */
-  desiredContainerdConfig?: ContainerdConfig | undefined;
-  /** ServiceExternalIPsConfig specifies the config for the use of Services with ExternalIPs field. */
-  desiredServiceExternalIpsConfig?: ServiceExternalIPsConfig | undefined;
   /** Specify the details of in-transit encryption. Now named inter-node transparent encryption. */
   desiredInTransitEncryptionConfig?:
     | ClusterUpdateDesiredInTransitEncryptionConfigEnum
     | (string & {})
     | undefined;
-  /** WorkloadPolicyConfig is the configuration related to GCW workload policy */
-  desiredAutopilotWorkloadPolicyConfig?: WorkloadPolicyConfig | undefined;
+  /** The desired notification configuration. */
+  desiredNotificationConfig?: NotificationConfig | undefined;
+  /** Enable/Disable Security Posture API features for the cluster. */
+  desiredSecurityPostureConfig?: SecurityPostureConfig | undefined;
+  /** The desired config of Intra-node visibility. */
+  desiredIntraNodeVisibilityConfig?: IntraNodeVisibilityConfig | undefined;
+  /** DNSConfig contains clusterDNS config for this cluster. */
+  desiredDnsConfig?: DNSConfig | undefined;
+  /** Optional. The desired Granular NAT configuration for the cluster. */
+  desiredGranularNatConfig?: GranularNATConfig | undefined;
   /** Enable/Disable Secret Manager Config. */
   desiredSecretManagerConfig?: SecretManagerConfig | undefined;
-  /** The desired privileged admission config for the cluster. */
-  desiredPrivilegedAdmissionConfig?: PrivilegedAdmissionConfig | undefined;
-  /** The desired parent product config for the cluster. */
-  desiredParentProductConfig?: ParentProductConfig | undefined;
-  /** Configurations for the various addons available to run in the cluster. */
-  desiredAddonsConfig?: AddonsConfig | undefined;
-  /** The desired image type for the node pool. NOTE: Set the "desired_node_pool" field as well. */
-  desiredImageType?: string | undefined;
-  /** The desired control plane egress control config for the cluster. */
-  desiredControlPlaneEgress?: ControlPlaneEgress | undefined;
-  /** The desired release channel configuration. */
-  desiredReleaseChannel?: ReleaseChannel | undefined;
-  /** Deprecated: Compliance Posture is no longer supported. For more details, see https://cloud.google.com/kubernetes-engine/docs/deprecations/posture-management-deprecation. Enable/Disable Compliance Posture features for the cluster. */
-  desiredCompliancePostureConfig?: CompliancePostureConfig | undefined;
-  /** Enable/Disable FQDN Network Policy for the cluster. */
-  desiredEnableFqdnNetworkPolicy?: boolean | undefined;
-  /** Enable/Disable Cilium Clusterwide Network Policy for the cluster. */
-  desiredEnableCiliumClusterwideNetworkPolicy?: boolean | undefined;
-  /** The desired enterprise configuration for the cluster. Deprecated: GKE Enterprise features are now available without an Enterprise tier. */
-  desiredEnterpriseConfig?: DesiredEnterpriseConfig | undefined;
-  /** Autoscaler configuration for the node pool specified in desired_node_pool_id. If there is only one pool in the cluster and desired_node_pool_id is not provided then the change applies to that single node pool. */
-  desiredNodePoolAutoscaling?: NodePoolAutoscaling | undefined;
-  /** Optional. The desired emulated version for the cluster. */
-  desiredEmulatedVersion?: string | undefined;
-  /** Optional. The desired NodeCreationConfig for the cluster. */
-  desiredNodeCreationConfig?: NodeCreationConfig | undefined;
-  /** Configuration for master components. */
-  desiredMaster?: Master | undefined;
-  /** Control plane endpoints configuration. */
-  desiredControlPlaneEndpointsConfig?: ControlPlaneEndpointsConfig | undefined;
-  /** The desired config for pod autoscaling. */
-  desiredPodAutoscaling?: PodAutoscaling | undefined;
-  /** Configuration for GKE auto upgrade. */
-  gkeAutoUpgradeConfig?: GkeAutoUpgradeConfig | undefined;
-  /** The desired configuration for the fine-grained cost allocation feature. */
-  desiredCostManagementConfig?: CostManagementConfig | undefined;
-  /** The desired logging configuration. */
-  desiredLoggingConfig?: LoggingConfig | undefined;
-  /** Deprecated: Use DesiredSecurityPostureConfig instead. Enable/Disable Protect API features for the cluster. */
-  desiredProtectConfig?: ProtectConfig | undefined;
-  /** Configuration for issuance of mTLS keys and certificates to Kubernetes pods. */
-  desiredWorkloadCertificates?: MeshCertificates | undefined;
-  /** The desired config of Gateway API on this cluster. */
-  desiredGatewayApiConfig?: GatewayAPIConfig | undefined;
-  /** Configuration for sync Secret Manager secrets as k8s secrets. */
-  desiredSecretSyncConfig?: SecretSyncConfig | undefined;
-  /** The desired network tags that apply to all auto-provisioned node pools in autopilot clusters and node auto-provisioning enabled clusters. */
-  desiredNodePoolAutoConfigNetworkTags?: NetworkTags | undefined;
-  /** The Custom keys configuration for the cluster. This field is deprecated. Use ClusterUpdate.desired_user_managed_keys_config instead. */
-  userManagedKeysConfig?: UserManagedKeysConfig | undefined;
-  /** The Kubernetes version to change the master to. The only valid value is the latest supported version. Users may specify either explicit versions offered by Kubernetes Engine or version aliases, which have the following behavior: - "latest": picks the highest valid Kubernetes version - "1.X": picks the highest valid patch+gke.N patch in the 1.X version - "1.X.Y": picks the highest valid gke.N patch in the 1.X.Y version - "1.X.Y-gke.N": picks an explicit Kubernetes version - "-": picks the default Kubernetes version */
-  desiredMasterVersion?: string | undefined;
-  /** The desired configuration options for the PodSecurityPolicy feature. */
-  desiredPodSecurityPolicyConfig?: PodSecurityPolicyConfig | undefined;
-  /** Enable/Disable L4 LB VPC firewall reconciliation for the cluster. */
-  desiredDisableL4LbFirewallReconciliation?: boolean | undefined;
-  /** Cluster-level Vertical Pod Autoscaling configuration. */
-  desiredVerticalPodAutoscaling?: VerticalPodAutoscaling | undefined;
-  /** The additional pod ranges to be added to the cluster. These pod ranges can be used by node pools to allocate pod IPs. */
-  additionalPodRangesConfig?: AdditionalPodRangesConfig | undefined;
-  /** The desired L4 Internal Load Balancer Subsetting configuration. */
-  desiredL4ilbSubsettingConfig?: ILBSubsettingConfig | undefined;
-  /** Enable/Disable Multi-Networking for the cluster */
-  desiredEnableMultiNetworking?: boolean | undefined;
-  /** The desired private cluster configuration. master_global_access_config is the only field that can be changed via this field. See also ClusterUpdate.desired_enable_private_endpoint for modifying other fields within PrivateClusterConfig. Deprecated: Use desired_control_plane_endpoints_config.ip_endpoints_config.global_access instead. */
-  desiredPrivateClusterConfig?: PrivateClusterConfig | undefined;
-  /** The desired network performance config. */
-  desiredNetworkPerformanceConfig?: ClusterNetworkPerformanceConfig | undefined;
-  /** The desired node kubelet config for the cluster. */
-  desiredNodeKubeletConfig?: NodeKubeletConfig | undefined;
-  /** RBACBindingConfig allows user to restrict ClusterRoleBindings an RoleBindings that can be created. */
-  desiredRbacBindingConfig?: RBACBindingConfig | undefined;
-  /** Configuration for Workload Identity. */
-  desiredWorkloadIdentityConfig?: WorkloadIdentityConfig | undefined;
   /** The desired name of the image to use for this node. This is used to create clusters using a custom image. */
   desiredImage?: string | undefined;
-  /** The desired resource manager tags that apply to all auto-provisioned node pools in autopilot clusters and node auto-provisioning enabled clusters. */
-  desiredNodePoolAutoConfigResourceManagerTags?: ResourceManagerTags | undefined;
-  /** The desired fleet configuration for the cluster. */
-  desiredFleet?: Fleet | undefined;
-  /** The desired configuration for exporting resource usage. */
-  desiredResourceUsageExportConfig?: ResourceUsageExportConfig | undefined;
+  /** The desired logging configuration. */
+  desiredLoggingConfig?: LoggingConfig | undefined;
+  /** The desired privileged admission config for the cluster. */
+  desiredPrivilegedAdmissionConfig?: PrivilegedAdmissionConfig | undefined;
+  /** The Kubernetes version to change the master to. The only valid value is the latest supported version. Users may specify either explicit versions offered by Kubernetes Engine or version aliases, which have the following behavior: - "latest": picks the highest valid Kubernetes version - "1.X": picks the highest valid patch+gke.N patch in the 1.X version - "1.X.Y": picks the highest valid gke.N patch in the 1.X.Y version - "1.X.Y-gke.N": picks an explicit Kubernetes version - "-": picks the default Kubernetes version */
+  desiredMasterVersion?: string | undefined;
+  /** Enable/Disable L4 LB VPC firewall reconciliation for the cluster. */
+  desiredDisableL4LbFirewallReconciliation?: boolean | undefined;
+  /** The desired status of whether to disable default sNAT for this cluster. */
+  desiredDefaultSnatStatus?: DefaultSnatStatus | undefined;
+  /** Control plane endpoints configuration. */
+  desiredControlPlaneEndpointsConfig?: ControlPlaneEndpointsConfig | undefined;
   /** The desired configuration options for the Binary Authorization feature. */
   desiredBinaryAuthorization?: BinaryAuthorization | undefined;
-  /** The desired node pool upgrade concurrency configuration. */
-  desiredNodePoolUpgradeConcurrencyConfig?: NodePoolUpgradeConcurrencyConfig | undefined;
+  /** Cluster-level autoscaling configuration. */
+  desiredClusterAutoscaling?: ClusterAutoscaling | undefined;
+  /** Configuration for master components. */
+  desiredMaster?: Master | undefined;
+  /** The desired L4 Internal Load Balancer Subsetting configuration. */
+  desiredL4ilbSubsettingConfig?: ILBSubsettingConfig | undefined;
+  /** Kubernetes open source beta apis enabled on the cluster. Only beta apis */
+  enableK8sBetaApis?: K8sBetaAPIConfig | undefined;
+  /** Configuration for Workload Identity. */
+  desiredWorkloadIdentityConfig?: WorkloadIdentityConfig | undefined;
+  /** The desired containerd config for the cluster. */
+  desiredContainerdConfig?: ContainerdConfig | undefined;
+  /** The desired configuration for the fine-grained cost allocation feature. */
+  desiredCostManagementConfig?: CostManagementConfig | undefined;
+  /** The desired node pool logging configuration defaults for the cluster. */
+  desiredNodePoolLoggingConfig?: NodePoolLoggingConfig | undefined;
+  /** Optional. The desired NodeCreationConfig for the cluster. */
+  desiredNodeCreationConfig?: NodeCreationConfig | undefined;
+  /** The desired Cloud TPU configuration. This field is deprecated due to the deprecation of 2VM TPU. The end of life date for 2VM TPU is 2025-04-25. */
+  desiredTpuConfig?: TpuConfig | undefined;
+  /** Enable/Disable Cilium Clusterwide Network Policy for the cluster. */
+  desiredEnableCiliumClusterwideNetworkPolicy?: boolean | undefined;
+  /** Optional. The desired ambient networking configuration. */
+  desiredAmbientNetworkingConfig?: AmbientNetworkingConfig | undefined;
+  /** The Kubernetes version to change the nodes to (typically an upgrade). Users may specify either explicit versions offered by Kubernetes Engine or version aliases, which have the following behavior: - "latest": picks the highest valid Kubernetes version - "1.X": picks the highest valid patch+gke.N patch in the 1.X version - "1.X.Y": picks the highest valid gke.N patch in the 1.X.Y version - "1.X.Y-gke.N": picks an explicit Kubernetes version - "-": picks the Kubernetes master version */
+  desiredNodeVersion?: string | undefined;
+  /** The desired Identity Service component configuration. */
+  desiredIdentityServiceConfig?: IdentityServiceConfig | undefined;
+  /** Enable/Disable private endpoint for the cluster's master. Deprecated: Use desired_control_plane_endpoints_config.ip_endpoints_config.enable_public_endpoint instead. Note that the value of enable_public_endpoint is reversed: if enable_private_endpoint is false, then enable_public_endpoint will be true. */
+  desiredEnablePrivateEndpoint?: boolean | undefined;
+  /** The desired control plane egress control config for the cluster. */
+  desiredControlPlaneEgress?: ControlPlaneEgress | undefined;
+  /** The desired image type for the node pool. NOTE: Set the "desired_node_pool" field as well. */
+  desiredImageType?: string | undefined;
+  /** HostMaintenancePolicy contains the desired maintenance policy for the Google Compute Engine hosts. */
+  desiredHostMaintenancePolicy?: HostMaintenancePolicy | undefined;
+  /** Enable/Disable FQDN Network Policy for the cluster. */
+  desiredEnableFqdnNetworkPolicy?: boolean | undefined;
+  /** The desired config for additional subnetworks attached to the cluster. */
+  desiredAdditionalIpRangesConfig?: DesiredAdditionalIPRangesConfig | undefined;
+  /** The logging service the cluster should use to write logs. Currently available options: * `logging.googleapis.com/kubernetes` - The Cloud Logging service with a Kubernetes-native resource model * `logging.googleapis.com` - The legacy Cloud Logging service (no longer available as of GKE 1.15). * `none` - no logs will be exported from the cluster. If left as an empty string,`logging.googleapis.com/kubernetes` will be used for GKE 1.14+ or `logging.googleapis.com` for earlier versions. */
+  desiredLoggingService?: string | undefined;
+  /** The project containing the desired image to use for this node. This is used to create clusters using a custom image. */
+  desiredImageProject?: string | undefined;
+  /** The desired node kubelet config for the cluster. */
+  desiredNodeKubeletConfig?: NodeKubeletConfig | undefined;
+  /** Configuration for issuance of mTLS keys and certificates to Kubernetes pods. */
+  desiredMeshCertificates?: WorkloadCertificates | undefined;
+  /** Configuration for direct-path (via ALTS) with workload identity. This feature is not officially supported for external customers in Kubernetes Engine when using Workload Identity. */
+  desiredWorkloadAltsConfig?: WorkloadALTSConfig | undefined;
+  /** The desired fleet configuration for the cluster. */
+  desiredFleet?: Fleet | undefined;
+  /** The desired config of Gateway API on this cluster. */
+  desiredGatewayApiConfig?: GatewayAPIConfig | undefined;
+  /** Deprecated: Compliance Posture is no longer supported. For more details, see https://cloud.google.com/kubernetes-engine/docs/deprecations/posture-management-deprecation. Enable/Disable Compliance Posture features for the cluster. */
+  desiredCompliancePostureConfig?: CompliancePostureConfig | undefined;
+  /** The desired configuration options for master authorized networks feature. Deprecated: Use desired_control_plane_endpoints_config.ip_endpoints_config.authorized_networks_config instead. */
+  desiredMasterAuthorizedNetworksConfig?: MasterAuthorizedNetworksConfig | undefined;
+  /** The desired enterprise configuration for the cluster. Deprecated: GKE Enterprise features are now available without an Enterprise tier. */
+  desiredEnterpriseConfig?: DesiredEnterpriseConfig | undefined;
+  /** Configuration for sync Secret Manager secrets as k8s secrets. */
+  desiredSecretSyncConfig?: SecretSyncConfig | undefined;
+  /** The desired managed open telemetry configuration. */
+  desiredManagedOpentelemetryConfig?: ManagedOpenTelemetryConfig | undefined;
+  /** The desired release channel configuration. */
+  desiredReleaseChannel?: ReleaseChannel | undefined;
+  /** Optional. The desired target node version for the cluster. */
+  desiredTargetNodeVersion?: string | undefined;
   /** The desired autopilot cluster policies that to be enforced in the cluster. */
   desiredAutopilotClusterPolicyConfig?: ClusterPolicyConfig | undefined;
+  /** The desired GCFS config for the cluster. */
+  desiredGcfsConfig?: GcfsConfig | undefined;
+  /** Configuration of etcd encryption. */
+  desiredDatabaseEncryption?: DatabaseEncryption | undefined;
+  /** Configuration for limiting anonymous access to all endpoints except the health checks. */
+  desiredAnonymousAuthenticationConfig?: AnonymousAuthenticationConfig | undefined;
+  /** Optional. The desired network suite tier for the cluster. */
+  desiredNetworkSuite?: ClusterUpdateDesiredNetworkSuiteEnum | (string & {}) | undefined;
+  /** The desired telemetry integration for the cluster. */
+  desiredClusterTelemetry?: ClusterTelemetry | undefined;
+  /** The desired private cluster configuration. master_global_access_config is the only field that can be changed via this field. See also ClusterUpdate.desired_enable_private_endpoint for modifying other fields within PrivateClusterConfig. Deprecated: Use desired_control_plane_endpoints_config.ip_endpoints_config.global_access instead. */
+  desiredPrivateClusterConfig?: PrivateClusterConfig | undefined;
+  /** The desired resource manager tags that apply to all auto-provisioned node pools in autopilot clusters and node auto-provisioning enabled clusters. */
+  desiredNodePoolAutoConfigResourceManagerTags?: ResourceManagerTags | undefined;
+  /** Enable/Disable Multi-Networking for the cluster */
+  desiredEnableMultiNetworking?: boolean | undefined;
+  /** The desired private cluster configuration. Has no effect. Use desired_private_cluster_config instead. */
+  privateClusterConfig?: PrivateClusterConfig | undefined;
+  /** The monitoring service the cluster should use to write metrics. Currently available options: * `monitoring.googleapis.com/kubernetes` - The Cloud Monitoring service with a Kubernetes-native resource model * `monitoring.googleapis.com` - The legacy Cloud Monitoring service (no longer available as of GKE 1.15). * `none` - No metrics will be exported from the cluster. If left as an empty string,`monitoring.googleapis.com/kubernetes` will be used for GKE 1.14+ or `monitoring.googleapis.com` for earlier versions. */
+  desiredMonitoringService?: string | undefined;
+  /** The desired config for pod autoscaling. */
+  desiredPodAutoscaling?: PodAutoscaling | undefined;
+  /** The node pool to be upgraded. This field is mandatory if "desired_node_version", "desired_image_family", "desired_node_pool_autoscaling", or "desired_workload_metadata_config" is specified and there is more than one node pool on the cluster. */
+  desiredNodePoolId?: string | undefined;
+  /** The desired network tags that apply to all auto-provisioned node pools in autopilot clusters and node auto-provisioning enabled clusters. */
+  desiredNodePoolAutoConfigNetworkTags?: NetworkTags | undefined;
+  /** The desired Linux node config for all auto-provisioned node pools in autopilot clusters and node auto-provisioning enabled clusters. Currently only `cgroup_mode` can be set here. */
+  desiredNodePoolAutoConfigLinuxNodeConfig?: LinuxNodeConfig | undefined;
+  /** The Custom keys configuration for the cluster. This field is deprecated. Use ClusterUpdate.desired_user_managed_keys_config instead. */
+  userManagedKeysConfig?: UserManagedKeysConfig | undefined;
+  /** The desired network performance config. */
+  desiredNetworkPerformanceConfig?: ClusterNetworkPerformanceConfig | undefined;
+  /** Beta APIs enabled for cluster. */
+  desiredK8sBetaApis?: K8sBetaAPIConfig | undefined;
+  /** Override the default setting of whether future created nodes have private IP addresses only, namely NetworkConfig.default_enable_private_nodes */
+  desiredDefaultEnablePrivateNodes?: boolean | undefined;
+  /** Configuration for issuance of mTLS keys and certificates to Kubernetes pods. */
+  desiredWorkloadCertificates?: WorkloadCertificates | undefined;
+  /** AuthenticatorGroupsConfig specifies the config for the cluster security groups settings. */
+  desiredAuthenticatorGroupsConfig?: AuthenticatorGroupsConfig | undefined;
+  /** Cluster-level Vertical Pod Autoscaling configuration. */
+  desiredVerticalPodAutoscaling?: VerticalPodAutoscaling | undefined;
+  /** Configurations for the various addons available to run in the cluster. */
+  desiredAddonsConfig?: AddonsConfig | undefined;
+  /** The desired network tier configuration for the cluster. */
+  desiredNetworkTierConfig?: NetworkTierConfig | undefined;
+  /** The additional pod ranges that are to be removed from the cluster. The pod ranges specified here must have been specified earlier in the 'additional_pod_ranges_config' argument. */
+  removedAdditionalPodRangesConfig?: AdditionalPodRangesConfig | undefined;
+  /** The desired configuration for exporting resource usage. */
+  desiredResourceUsageExportConfig?: ResourceUsageExportConfig | undefined;
+  /** Autoscaler configuration for the node pool specified in desired_node_pool_id. If there is only one pool in the cluster and desired_node_pool_id is not provided then the change applies to that single node pool. */
+  desiredNodePoolAutoscaling?: NodePoolAutoscaling | undefined;
   /** The current etag of the cluster. If an etag is provided and does not match the current etag of the cluster, update will be blocked and an ABORTED error will be returned. */
   etag?: string | undefined;
+  /** Configuration for GKE auto upgrade. */
+  gkeAutoUpgradeConfig?: GkeAutoUpgradeConfig | undefined;
+  /** The desired configuration options for the PodSecurityPolicy feature. */
+  desiredPodSecurityPolicyConfig?: PodSecurityPolicyConfig | undefined;
+  /** The desired node kubelet config for all auto-provisioned node pools in autopilot clusters and node auto-provisioning enabled clusters. */
+  desiredNodePoolAutoConfigKubeletConfig?: NodeKubeletConfig | undefined;
+  /** The desired rollback safe upgrade configuration. */
+  desiredRollbackSafeUpgrade?: RollbackSafeUpgrade | undefined;
+  /** The desired user managed keys config for the cluster. */
+  desiredUserManagedKeysConfig?: UserManagedKeysConfig | undefined;
+  /** The desired datapath provider for the cluster. */
+  desiredDatapathProvider?: ClusterUpdateDesiredDatapathProviderEnum | (string & {}) | undefined;
+  /** The desired node pool upgrade concurrency configuration. */
+  desiredNodePoolUpgradeConcurrencyConfig?: NodePoolUpgradeConcurrencyConfig | undefined;
+  /** RBACBindingConfig allows user to restrict ClusterRoleBindings an RoleBindings that can be created. */
+  desiredRbacBindingConfig?: RBACBindingConfig | undefined;
+  /** Optional. The desired emulated version for the cluster. */
+  desiredEmulatedVersion?: string | undefined;
+  /** Configuration for Shielded Nodes. */
+  desiredShieldedNodes?: ShieldedNodes | undefined;
+  /** The additional pod ranges to be added to the cluster. These pod ranges can be used by node pools to allocate pod IPs. */
+  additionalPodRangesConfig?: AdditionalPodRangesConfig | undefined;
+  /** The desired monitoring configuration. */
+  desiredMonitoringConfig?: MonitoringConfig | undefined;
+  /** The desired state of IPv6 connectivity to Google Services. */
+  desiredPrivateIpv6GoogleAccess?:
+    | ClusterUpdateDesiredPrivateIpv6GoogleAccessEnum
+    | (string & {})
+    | undefined;
+  /** WorkloadPolicyConfig is the configuration related to GCW workload policy */
+  desiredAutopilotWorkloadPolicyConfig?: WorkloadPolicyConfig | undefined;
 }
 /** UpdateClusterRequest updates the settings of a cluster. */
 export interface UpdateClusterRequest {
-  /** The name (project, location, cluster) of the cluster to update. Specified in the format `projects/*\/locations/*\/clusters/*`. */
-  name?: string | undefined;
-  /** Deprecated. The Google Developers Console [project ID or project number](https://cloud.google.com/resource-manager/docs/creating-managing-projects). This field has been deprecated and replaced by the name field. */
-  projectId?: string | undefined;
   /** Required. A description of the update. */
   update?: ClusterUpdate | undefined;
+  /** The name (project, location, cluster) of the cluster to update. Specified in the format `projects/*\/locations/*\/clusters/*`. */
+  name?: string | undefined;
   /** Deprecated. The name of the cluster to upgrade. This field has been deprecated and replaced by the name field. */
   clusterId?: string | undefined;
+  /** Deprecated. The Google Developers Console [project ID or project number](https://cloud.google.com/resource-manager/docs/creating-managing-projects). This field has been deprecated and replaced by the name field. */
+  projectId?: string | undefined;
   /** Deprecated. The name of the Google Compute Engine [zone](https://cloud.google.com/compute/docs/zones#available) in which the cluster resides. This field has been deprecated and replaced by the name field. */
   zone?: string | undefined;
 }
@@ -4603,109 +4603,109 @@ export interface UpdateProjectsLocationsClustersRequest extends Omit<UpdateClust
   /** The name (project, location, cluster) of the cluster to update. Specified in the format `projects/*\/locations/*\/clusters/*`. */
   name: string;
 }
+export type UpdateNodePoolRequestNodeConfigUpdateModeEnum =
+  | "NODE_CONFIG_UPDATE_MODE_UNSPECIFIED"
+  | "LIVE_UPDATE_WITHOUT_DRAIN";
 /** Collection of node-level [Kubernetes labels](https://kubernetes.io/docs/concepts/overview/working-with-objects/labels). */
 export interface NodeLabels {
   /** Map of node label keys and node label values. */
   labels?: StringMap | undefined;
 }
+/** Collection of [Resource Manager labels](https://cloud.google.com/resource-manager/docs/creating-managing-labels). */
+export type ResourceLabels = NodeLabels;
 /** Collection of Kubernetes [node taints](https://kubernetes.io/docs/concepts/configuration/taint-and-toleration). */
 export interface NodeTaints {
   /** List of node taints. */
   taints?: NodeTaintList | undefined;
 }
-export type UpdateNodePoolRequestNodeConfigUpdateModeEnum =
-  | "NODE_CONFIG_UPDATE_MODE_UNSPECIFIED"
-  | "LIVE_UPDATE_WITHOUT_DRAIN";
-/** Collection of [Resource Manager labels](https://cloud.google.com/resource-manager/docs/creating-managing-labels). */
-export type ResourceLabels = NodeLabels;
 /** SetNodePoolVersionRequest updates the version of a node pool. */
 export interface UpdateNodePoolRequest {
-  /** Enable or disable NCCL fast socket for the node pool. */
-  fastSocket?: FastSocket | undefined;
-  /** The name (project, location, cluster, node pool) of the node pool to update. Specified in the format `projects/*\/locations/*\/clusters/*\/nodePools/*`. */
-  name?: string | undefined;
-  /** Parameters that can be configured on Linux nodes. */
-  linuxNodeConfig?: LinuxNodeConfig | undefined;
-  /** The desired containerd config for nodes in the node pool. Initiates an upgrade operation that recreates the nodes with the new config. */
-  containerdConfig?: ContainerdConfig | undefined;
-  /** Deprecated. The name of the node pool to upgrade. This field has been deprecated and replaced by the name field. */
-  nodePoolId?: string | undefined;
-  /** The desired node labels to be applied to all nodes in the node pool. If this field is not present, the labels will not be changed. Otherwise, the existing node labels will be *replaced* with the provided labels. */
-  labels?: NodeLabels | undefined;
-  /** GCFS config. */
-  gcfsConfig?: GcfsConfig | undefined;
-  /** Optional. The nodes to upgrade. The field can only be used together with the node_version field. */
-  nodes?: StringList | undefined;
-  /** Required. The Kubernetes version to change the nodes to (typically an upgrade). Users may specify either explicit versions offered by Kubernetes Engine or version aliases, which have the following behavior: - "latest": picks the highest valid Kubernetes version - "1.X": picks the highest valid patch+gke.N patch in the 1.X version - "1.X.Y": picks the highest valid gke.N patch in the 1.X.Y version - "1.X.Y-gke.N": picks an explicit Kubernetes version - "-": picks the Kubernetes master version */
-  nodeVersion?: string | undefined;
-  /** The desired list of Google Compute Engine [zones](https://cloud.google.com/compute/docs/zones#available) in which the node pool's nodes should be located. Changing the locations for a node pool will result in nodes being either created or removed from the node pool, depending on whether locations are being added or removed. Warning: It is recommended to update node pool locations in a standalone API call. Do not combine a location update with changes to other fields (such as `tags`, `labels`, `taints`, etc.) in the same request. Otherwise, the API performs a structural modification where changes to other fields will only apply to newly created nodes and will not be applied to existing nodes in the node pool. To ensure all nodes are updated consistently, use a separate API call for location changes. */
-  locations?: StringList | undefined;
-  /** The desired boot disk config for nodes in the node pool. Initiates an upgrade operation that migrates the nodes in the node pool to the specified boot disk config. */
-  bootDisk?: BootDisk | undefined;
-  /** Specifies the configuration of queued provisioning. */
-  queuedProvisioning?: QueuedProvisioning | undefined;
-  /** Node kubelet configs. */
-  kubeletConfig?: NodeKubeletConfig | undefined;
-  /** A list of hardware accelerators to be attached to each node. See https://cloud.google.com/compute/docs/gpus for more information about support for GPUs. */
-  accelerators?: AcceleratorConfigList | undefined;
-  /** Consolidation delay defines duration after which the Cluster Autoscaler can scale down underutilized nodes. If not set, nodes are scaled down by default behavior, i.e. according to the chosen autoscaling profile. */
-  consolidationDelay?: string | undefined;
-  /** List of Storage Pools where boot disks are provisioned. Existing Storage Pools will be replaced with storage-pools. */
-  storagePools?: StringList | undefined;
-  /** Deprecated. The name of the Google Compute Engine [zone](https://cloud.google.com/compute/docs/zones#available) in which the cluster resides. This field has been deprecated and replaced by the name field. */
-  zone?: string | undefined;
-  /** Optional. The desired disk size for nodes in the node pool. Initiates an upgrade operation that migrates the nodes in the node pool to the specified disk size. */
-  diskSizeGb?: bigint | undefined;
-  /** The desired network tags to be applied to all nodes in the node pool. If this field is not present, the tags will not be changed. Otherwise, the existing network tags will be *replaced* with the provided tags. */
-  tags?: NetworkTags | undefined;
-  /** Desired resource manager tag keys and values to be attached to the nodes for managing Compute Engine firewalls using Network Firewall Policies. Existing tags will be replaced with new values. */
-  resourceManagerTags?: ResourceManagerTags | undefined;
-  /** Node network config. */
-  nodeNetworkConfig?: NodeNetworkConfig | undefined;
-  /** Optional. Specifies the maintenance policy for the node pool, including maintenance exclusion options. */
-  maintenancePolicy?: NodePoolMaintenancePolicy | undefined;
-  /** The project containing the desired image to use for this node pool. This is used to create clusters using a custom image. */
-  imageProject?: string | undefined;
   /** Logging configuration. */
   loggingConfig?: NodePoolLoggingConfig | undefined;
+  /** Node kubelet configs. */
+  kubeletConfig?: NodeKubeletConfig | undefined;
   /** The desired node drain configuration for nodes in the node pool. */
   nodeDrainConfig?: NodeDrainConfig | undefined;
-  /** Upgrade settings control disruption and speed of the upgrade. */
-  upgradeSettings?: UpgradeSettings | undefined;
-  /** The desired node taints to be applied to all nodes in the node pool. If this field is not present, the taints will not be changed. Otherwise, the existing node taints will be *replaced* with the provided taints. */
-  taints?: NodeTaints | undefined;
-  /** Optional. The desired disk type for nodes in the node pool. Initiates an upgrade operation that migrates the nodes in the node pool to the specified disk type. */
-  diskType?: string | undefined;
-  /** Confidential nodes config. All the nodes in the node pool will be Confidential VM once enabled. */
-  confidentialNodes?: ConfidentialNodes | undefined;
-  /** The taint configuration for the node pool. */
-  taintConfig?: TaintConfig | undefined;
-  /** Enable or disable gvnic on the node pool. */
-  gvnic?: VirtualNIC | undefined;
-  /** Deprecated. The Google Developers Console [project ID or project number](https://cloud.google.com/resource-manager/docs/creating-managing-projects). This field has been deprecated and replaced by the name field. */
-  projectId?: string | undefined;
-  /** Optional. Option to specify the rollout strategy to apply node pool configuration updates. If unspecified, standard rolling update strategy with VM recreation is used as the default behavior. */
-  nodeConfigUpdateMode?: UpdateNodePoolRequestNodeConfigUpdateModeEnum | (string & {}) | undefined;
+  /** List of Storage Pools where boot disks are provisioned. Existing Storage Pools will be replaced with storage-pools. */
+  storagePools?: StringList | undefined;
+  /** Optional. Specifies the maintenance policy for the node pool, including maintenance exclusion options. */
+  maintenancePolicy?: NodePoolMaintenancePolicy | undefined;
   /** Deprecated. The name of the cluster to upgrade. This field has been deprecated and replaced by the name field. */
   clusterId?: string | undefined;
+  /** Desired resource manager tag keys and values to be attached to the nodes for managing Compute Engine firewalls using Network Firewall Policies. Existing tags will be replaced with new values. */
+  resourceManagerTags?: ResourceManagerTags | undefined;
+  /** Deprecated. The Google Developers Console [project ID or project number](https://cloud.google.com/resource-manager/docs/creating-managing-projects). This field has been deprecated and replaced by the name field. */
+  projectId?: string | undefined;
+  /** Confidential nodes config. All the nodes in the node pool will be Confidential VM once enabled. */
+  confidentialNodes?: ConfidentialNodes | undefined;
+  /** The name (project, location, cluster, node pool) of the node pool to update. Specified in the format `projects/*\/locations/*\/clusters/*\/nodePools/*`. */
+  name?: string | undefined;
+  /** Upgrade settings control disruption and speed of the upgrade. */
+  upgradeSettings?: UpgradeSettings | undefined;
+  /** Parameters that can be configured on Windows nodes. */
+  windowsNodeConfig?: WindowsNodeConfig | undefined;
+  /** The desired containerd config for nodes in the node pool. Initiates an upgrade operation that recreates the nodes with the new config. */
+  containerdConfig?: ContainerdConfig | undefined;
   /** The desired name of the image name to use for this node. This is used to create clusters using a custom image. */
   image?: string | undefined;
+  /** Required. The Kubernetes version to change the nodes to (typically an upgrade). Users may specify either explicit versions offered by Kubernetes Engine or version aliases, which have the following behavior: - "latest": picks the highest valid Kubernetes version - "1.X": picks the highest valid patch+gke.N patch in the 1.X version - "1.X.Y": picks the highest valid gke.N patch in the 1.X.Y version - "1.X.Y-gke.N": picks an explicit Kubernetes version - "-": picks the Kubernetes master version */
+  nodeVersion?: string | undefined;
+  /** Node network config. */
+  nodeNetworkConfig?: NodeNetworkConfig | undefined;
+  /** Deprecated. The name of the node pool to upgrade. This field has been deprecated and replaced by the name field. */
+  nodePoolId?: string | undefined;
+  /** Optional. The desired disk size for nodes in the node pool. Initiates an upgrade operation that migrates the nodes in the node pool to the specified disk size. */
+  diskSizeGb?: bigint | undefined;
+  /** Optional. Option to specify the rollout strategy to apply node pool configuration updates. If unspecified, standard rolling update strategy with VM recreation is used as the default behavior. */
+  nodeConfigUpdateMode?: UpdateNodePoolRequestNodeConfigUpdateModeEnum | (string & {}) | undefined;
+  /** Enable or disable NCCL fast socket for the node pool. */
+  fastSocket?: FastSocket | undefined;
+  /** The desired network tags to be applied to all nodes in the node pool. If this field is not present, the tags will not be changed. Otherwise, the existing network tags will be *replaced* with the provided tags. */
+  tags?: NetworkTags | undefined;
+  /** Specifies the configuration of queued provisioning. */
+  queuedProvisioning?: QueuedProvisioning | undefined;
+  /** The desired list of Google Compute Engine [zones](https://cloud.google.com/compute/docs/zones#available) in which the node pool's nodes should be located. Changing the locations for a node pool will result in nodes being either created or removed from the node pool, depending on whether locations are being added or removed. Warning: It is recommended to update node pool locations in a standalone API call. Do not combine a location update with changes to other fields (such as `tags`, `labels`, `taints`, etc.) in the same request. Otherwise, the API performs a structural modification where changes to other fields will only apply to newly created nodes and will not be applied to existing nodes in the node pool. To ensure all nodes are updated consistently, use a separate API call for location changes. */
+  locations?: StringList | undefined;
+  /** The desired workload metadata config for the node pool. */
+  workloadMetadataConfig?: WorkloadMetadataConfig | undefined;
+  /** Deprecated. The name of the Google Compute Engine [zone](https://cloud.google.com/compute/docs/zones#available) in which the cluster resides. This field has been deprecated and replaced by the name field. */
+  zone?: string | undefined;
+  /** The desired boot disk config for nodes in the node pool. Initiates an upgrade operation that migrates the nodes in the node pool to the specified boot disk config. */
+  bootDisk?: BootDisk | undefined;
+  /** Optional. The desired disk type for nodes in the node pool. Initiates an upgrade operation that migrates the nodes in the node pool to the specified disk type. */
+  diskType?: string | undefined;
+  /** Consolidation delay defines duration after which the Cluster Autoscaler can scale down underutilized nodes. If not set, nodes are scaled down by default behavior, i.e. according to the chosen autoscaling profile. */
+  consolidationDelay?: string | undefined;
   /** The maximum duration for the nodes to exist. If unspecified, the nodes can exist indefinitely. */
   maxRunDuration?: string | undefined;
   /** Flex Start flag for enabling Flex Start VM. */
   flexStart?: boolean | undefined;
   /** Optional. The desired machine type for nodes in the node pool. Initiates an upgrade operation that migrates the nodes in the node pool to the specified machine type. */
   machineType?: string | undefined;
-  /** The current etag of the node pool. If an etag is provided and does not match the current etag of the node pool, update will be blocked and an ABORTED error will be returned. */
-  etag?: string | undefined;
-  /** Parameters that can be configured on Windows nodes. */
-  windowsNodeConfig?: WindowsNodeConfig | undefined;
-  /** The desired workload metadata config for the node pool. */
-  workloadMetadataConfig?: WorkloadMetadataConfig | undefined;
+  /** The taint configuration for the node pool. */
+  taintConfig?: TaintConfig | undefined;
+  /** GCFS config. */
+  gcfsConfig?: GcfsConfig | undefined;
+  /** A list of hardware accelerators to be attached to each node. See https://cloud.google.com/compute/docs/gpus for more information about support for GPUs. */
+  accelerators?: AcceleratorConfigList | undefined;
+  /** The desired node labels to be applied to all nodes in the node pool. If this field is not present, the labels will not be changed. Otherwise, the existing node labels will be *replaced* with the provided labels. */
+  labels?: NodeLabels | undefined;
+  /** Optional. The nodes to upgrade. The field can only be used together with the node_version field. */
+  nodes?: StringList | undefined;
   /** The resource labels for the node pool to use to annotate any related Google Compute Engine resources. */
   resourceLabels?: NodeLabels | undefined;
+  /** The desired node taints to be applied to all nodes in the node pool. If this field is not present, the taints will not be changed. Otherwise, the existing node taints will be *replaced* with the provided taints. */
+  taints?: NodeTaints | undefined;
+  /** Parameters that can be configured on Linux nodes. */
+  linuxNodeConfig?: LinuxNodeConfig | undefined;
   /** Required. The desired image type for the node pool. Please see https://cloud.google.com/kubernetes-engine/docs/concepts/node-images for available image types. */
   imageType?: string | undefined;
+  /** Enable or disable gvnic on the node pool. */
+  gvnic?: VirtualNIC | undefined;
+  /** The current etag of the node pool. If an etag is provided and does not match the current etag of the node pool, update will be blocked and an ABORTED error will be returned. */
+  etag?: string | undefined;
+  /** The project containing the desired image to use for this node pool. This is used to create clusters using a custom image. */
+  imageProject?: string | undefined;
 }
 export interface UpdateProjectsLocationsClustersNodePoolsRequest extends Omit<
   UpdateNodePoolRequest,
@@ -4718,29 +4718,29 @@ export interface UpdateProjectsLocationsClustersNodePoolsRequest extends Omit<
 }
 export interface UpdateProjectsZonesClustersRequest extends Omit<
   UpdateClusterRequest,
-  "projectId" | "clusterId" | "zone"
+  "clusterId" | "projectId" | "zone"
 > {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  /** Deprecated. The Google Developers Console [project ID or project number](https://cloud.google.com/resource-manager/docs/creating-managing-projects). This field has been deprecated and replaced by the name field. */
-  projectId: string;
-  /** Deprecated. The name of the cluster to upgrade. This field has been deprecated and replaced by the name field. */
-  clusterId: string;
   /** Deprecated. The name of the Google Compute Engine [zone](https://cloud.google.com/compute/docs/zones#available) in which the cluster resides. This field has been deprecated and replaced by the name field. */
   zone: string;
+  /** Deprecated. The name of the cluster to upgrade. This field has been deprecated and replaced by the name field. */
+  clusterId: string;
+  /** Deprecated. The Google Developers Console [project ID or project number](https://cloud.google.com/resource-manager/docs/creating-managing-projects). This field has been deprecated and replaced by the name field. */
+  projectId: string;
 }
 export interface UpdateProjectsZonesClustersNodePoolsRequest extends Omit<
   UpdateNodePoolRequest,
-  "nodePoolId" | "zone" | "projectId" | "clusterId"
+  "clusterId" | "projectId" | "nodePoolId" | "zone"
 > {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  /** Deprecated. The Google Developers Console [project ID or project number](https://cloud.google.com/resource-manager/docs/creating-managing-projects). This field has been deprecated and replaced by the name field. */
-  projectId: string;
-  /** Deprecated. The name of the cluster to upgrade. This field has been deprecated and replaced by the name field. */
-  clusterId: string;
   /** Deprecated. The name of the node pool to upgrade. This field has been deprecated and replaced by the name field. */
   nodePoolId: string;
+  /** Deprecated. The name of the cluster to upgrade. This field has been deprecated and replaced by the name field. */
+  clusterId: string;
+  /** Deprecated. The Google Developers Console [project ID or project number](https://cloud.google.com/resource-manager/docs/creating-managing-projects). This field has been deprecated and replaced by the name field. */
+  projectId: string;
   /** Deprecated. The name of the Google Compute Engine [zone](https://cloud.google.com/compute/docs/zones#available) in which the cluster resides. This field has been deprecated and replaced by the name field. */
   zone: string;
 }
@@ -6545,10 +6545,10 @@ function __c2(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          clusterId: S.optional(S.String),
-          zone: S.optional(S.String),
           name: S.optional(S.String),
+          clusterId: S.optional(S.String),
           projectId: S.optional(S.String),
+          zone: S.optional(S.String),
         }),
       ).annotate({ identifier: "CompleteIPRotationRequest" });
   }
@@ -6561,8 +6561,8 @@ function __c3(j: number): any {
           __S(64, __c2, 0),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
-            projectId: S.String.pipe(T.Label()),
             clusterId: S.String.pipe(T.Label()),
+            projectId: S.String.pipe(T.Label()),
             zone: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -6601,8 +6601,8 @@ function __c5(j: number): any {
           __S(227, __c7, 3),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
-            parent: S.String.pipe(T.Label()),
             acceleratorNetworkProfileId: S.optional(S.String.pipe(T.Query())),
+            parent: S.String.pipe(T.Label()),
           }),
         ).pipe(
           T.Http({
@@ -6625,44 +6625,44 @@ function __c7(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          type: S.optional(S.String),
-          stackType: S.optional(S.String),
-          networkProfile: S.optional(S.String),
-          mtu: S.optional(S.Number),
+          machineType: S.optional(S.String),
+          mrdmaNetworkProfile: S.optional(S.String),
+          autoCreateLocalMrdmaNetwork: S.optional(S.Boolean),
+          mrdmaNetwork: S.optional(S.String),
+          hostNicSameVpc: S.optional(S.Boolean),
+        }),
+      ).annotate({ identifier: "AcceleratorAutoConfig" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
           subnetwork: S.optional(S.String),
           internalRange: S.optional(S.String),
           network: S.optional(S.String),
+          type: S.optional(S.String),
+          mtu: S.optional(S.Number),
+          stackType: S.optional(S.String),
+          networkProfile: S.optional(S.String),
         }),
       ).annotate({ identifier: "NicConfig" });
-    case 1:
-      return S.Array(__S(224, __c7, 0));
     case 2:
-      return S.suspend(() =>
-        S.Struct({
-          mrdmaNetwork: S.optional(S.String),
-          mrdmaNetworkProfile: S.optional(S.String),
-          hostNicSameVpc: S.optional(S.Boolean),
-          machineType: S.optional(S.String),
-          autoCreateLocalMrdmaNetwork: S.optional(S.Boolean),
-        }),
-      ).annotate({ identifier: "AcceleratorAutoConfig" });
+      return S.Array(__S(225, __c7, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          createTime: S.optional(S.String),
+          lifecycleState: S.optional(S.String),
           description: S.optional(S.String),
+          autoConfig: S.optional(__S(224, __c7, 0)),
+          cluster: S.optional(S.String),
+          id: S.optional(S.String),
+          nicConfigs: S.optional(__S(226, __c7, 2)),
+          labels: S.optional(__S(192, __c6, 0)),
+          rdmaLocations: S.optional(__S(4128, __c129, 0)),
+          createTime: S.optional(S.String),
+          errorMessage: S.optional(S.String),
+          updateTime: S.optional(S.String),
           name: S.optional(S.String),
           maxNodeCount: S.optional(S.Number),
-          nicConfigs: S.optional(__S(225, __c7, 1)),
-          errorMessage: S.optional(S.String),
-          autoConfig: S.optional(__S(226, __c7, 2)),
-          lifecycleState: S.optional(S.String),
-          labels: S.optional(__S(192, __c6, 0)),
-          id: S.optional(S.String),
-          updateTime: S.optional(S.String),
           annotations: S.optional(__S(192, __c6, 0)),
-          rdmaLocations: S.optional(__S(4128, __c129, 0)),
-          cluster: S.optional(S.String),
         }),
       ).annotate({ identifier: "AcceleratorNetworkProfile" });
   }
@@ -6698,41 +6698,27 @@ function __c10(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          bluePoolDeletionStartTime: S.optional(S.String),
-          blueInstanceGroupUrls: S.optional(__S(4128, __c129, 0)),
-          greenInstanceGroupUrls: S.optional(__S(4128, __c129, 0)),
-          phase: S.optional(S.String),
-          greenPoolVersion: S.optional(S.String),
+          values: S.optional(__S(4128, __c129, 0)),
+          operator: S.optional(S.String),
+          key: S.optional(S.String),
         }),
-      ).annotate({ identifier: "BlueGreenInfo" });
+      ).annotate({ identifier: "NodeAffinity" });
     case 1:
-      return S.suspend(() =>
-        S.Struct({
-          blueGreenInfo: S.optional(__S(320, __c10, 0)),
-        }),
-      ).annotate({ identifier: "UpdateInfo" });
+      return S.Array(__S(320, __c10, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          type: S.optional(S.String),
-          policyName: S.optional(S.String),
-          tpuTopology: S.optional(S.String),
+          minNodeCpus: S.optional(S.Number),
+          nodeAffinities: S.optional(__S(321, __c10, 1)),
         }),
-      ).annotate({ identifier: "PlacementPolicy" });
+      ).annotate({ identifier: "SoleTenantConfig" });
     case 3:
-      return S.suspend(() =>
-        S.Struct({
-          minProvisionNodes: S.optional(S.Number),
-          enabled: S.optional(S.Boolean),
-        }),
-      ).annotate({ identifier: "BestEffortProvisioning" });
-    case 4:
       return S.suspend(() =>
         S.Struct({
           localSsdCount: S.optional(S.Number),
         }),
-      ).annotate({ identifier: "EphemeralStorageConfig" });
-    case 5:
+      ).annotate({ identifier: "LocalNvmeSsdBlockConfig" });
+    case 4:
       return S.suspend(() =>
         S.Struct({
           threadsPerCore: S.optional(S.BigInt.pipe(T.BigIntString())),
@@ -6740,39 +6726,45 @@ function __c10(j: number): any {
           enableNestedVirtualization: S.optional(S.Boolean),
         }),
       ).annotate({ identifier: "AdvancedMachineFeatures" });
+    case 5:
+      return S.suspend(() =>
+        S.Struct({
+          ephemeralCapacityGb: S.optional(S.BigInt.pipe(T.BigIntString())),
+          dataCacheCount: S.optional(S.Number),
+          localSsdCount: S.optional(S.Number),
+        }),
+      ).annotate({ identifier: "EphemeralStorageLocalSsdConfig" });
     case 6:
       return S.suspend(() =>
         S.Struct({
-          key: S.optional(S.String),
-          consumeReservationType: S.optional(S.String),
-          values: S.optional(__S(4128, __c129, 0)),
+          image: S.optional(S.String),
+          imageProject: S.optional(S.String),
         }),
-      ).annotate({ identifier: "ReservationAffinity" });
+      ).annotate({ identifier: "CustomImageConfig" });
     case 7:
       return S.suspend(() =>
         S.Struct({
-          dataCacheCount: S.optional(S.Number),
-          localSsdCount: S.optional(S.Number),
-          ephemeralCapacityGb: S.optional(S.BigInt.pipe(T.BigIntString())),
+          key: S.optional(S.String),
+          values: S.optional(__S(4128, __c129, 0)),
+          consumeReservationType: S.optional(S.String),
         }),
-      ).annotate({ identifier: "EphemeralStorageLocalSsdConfig" });
+      ).annotate({ identifier: "ReservationAffinity" });
     case 8:
       return S.suspend(() =>
         S.Struct({
-          operator: S.optional(S.String),
-          values: S.optional(__S(4128, __c129, 0)),
-          key: S.optional(S.String),
+          sandboxType: S.optional(S.String),
+          type: S.optional(S.String),
         }),
-      ).annotate({ identifier: "NodeAffinity" });
+      ).annotate({ identifier: "SandboxConfig" });
     case 9:
-      return S.Array(__S(328, __c10, 8));
-    case 10:
       return S.suspend(() =>
         S.Struct({
-          minNodeCpus: S.optional(S.Number),
-          nodeAffinities: S.optional(__S(329, __c10, 9)),
+          diskImage: S.optional(S.String),
+          mode: S.optional(S.String),
         }),
-      ).annotate({ identifier: "SoleTenantConfig" });
+      ).annotate({ identifier: "SecondaryBootDisk" });
+    case 10:
+      return S.Array(__S(329, __c10, 9));
     case 11:
       return S.suspend(() =>
         S.Struct({
@@ -6782,117 +6774,125 @@ function __c10(j: number): any {
     case 12:
       return S.suspend(() =>
         S.Struct({
-          image: S.optional(S.String),
-          imageProject: S.optional(S.String),
+          soleTenantConfig: S.optional(__S(322, __c10, 2)),
+          metadata: S.optional(__S(192, __c6, 0)),
+          bootDisk: S.optional(__S(481, __c15, 1)),
+          diskType: S.optional(S.String),
+          gcfsConfig: S.optional(__S(1888, __c59, 0)),
+          localSsdEncryptionMode: S.optional(S.String),
+          machineType: S.optional(S.String),
+          localSsdCount: S.optional(S.Number),
+          localNvmeSsdBlockConfig: S.optional(__S(323, __c10, 3)),
+          maxRunDuration: S.optional(S.String),
+          advancedMachineFeatures: S.optional(__S(324, __c10, 4)),
+          spot: S.optional(S.Boolean),
+          serviceAccount: S.optional(S.String),
+          enableConfidentialStorage: S.optional(S.Boolean),
+          nodeGroup: S.optional(S.String),
+          resourceLabels: S.optional(__S(192, __c6, 0)),
+          ephemeralStorageLocalSsdConfig: S.optional(__S(325, __c10, 5)),
+          fastSocket: S.optional(__S(1888, __c59, 0)),
+          loggingConfig: S.optional(__S(389, __c12, 5)),
+          secondaryBootDiskUpdateStrategy: S.optional(__S(3136, __c98, 0)),
+          containerdConfig: S.optional(__S(404, __c12, 20)),
+          tags: S.optional(__S(4128, __c129, 0)),
+          ephemeralStorageConfig: S.optional(__S(323, __c10, 3)),
+          hostMaintenancePolicy: S.optional(__S(450, __c14, 2)),
+          taints: S.optional(__S(483, __c15, 3)),
+          gvnic: S.optional(__S(1888, __c59, 0)),
+          labels: S.optional(__S(192, __c6, 0)),
+          windowsNodeConfig: S.optional(__S(484, __c15, 4)),
+          accelerators: S.optional(__S(488, __c15, 8)),
+          oauthScopes: S.optional(__S(4128, __c129, 0)),
+          nodeImageConfig: S.optional(__S(326, __c10, 6)),
+          flexStart: S.optional(S.Boolean),
+          taintConfig: S.optional(__S(489, __c15, 9)),
+          reservationAffinity: S.optional(__S(327, __c10, 7)),
+          shieldedInstanceConfig: S.optional(__S(448, __c14, 0)),
+          imageType: S.optional(S.String),
+          workloadMetadataConfig: S.optional(__S(490, __c15, 10)),
+          confidentialNodes: S.optional(__S(491, __c15, 11)),
+          linuxNodeConfig: S.optional(__S(421, __c13, 5)),
+          sandboxConfig: S.optional(__S(328, __c10, 8)),
+          secondaryBootDisks: S.optional(__S(330, __c10, 10)),
+          resourceManagerTags: S.optional(__S(422, __c13, 6)),
+          effectiveCgroupMode: S.optional(S.String),
+          preemptible: S.optional(S.Boolean),
+          diskSizeGb: S.optional(S.Number),
+          bootDiskKmsKey: S.optional(S.String),
+          gpuDirectConfig: S.optional(__S(331, __c10, 11)),
+          storagePools: S.optional(__S(4128, __c129, 0)),
+          kubeletConfig: S.optional(__S(430, __c13, 14)),
+          consolidationDelay: S.optional(S.String),
+          minCpuPlatform: S.optional(S.String),
         }),
-      ).annotate({ identifier: "CustomImageConfig" });
+      ).annotate({ identifier: "NodeConfig" });
     case 13:
       return S.suspend(() =>
         S.Struct({
-          type: S.optional(S.String),
-          sandboxType: S.optional(S.String),
+          phase: S.optional(S.String),
+          greenPoolVersion: S.optional(S.String),
+          bluePoolDeletionStartTime: S.optional(S.String),
+          greenInstanceGroupUrls: S.optional(__S(4128, __c129, 0)),
+          blueInstanceGroupUrls: S.optional(__S(4128, __c129, 0)),
         }),
-      ).annotate({ identifier: "SandboxConfig" });
+      ).annotate({ identifier: "BlueGreenInfo" });
     case 14:
       return S.suspend(() =>
         S.Struct({
-          mode: S.optional(S.String),
-          diskImage: S.optional(S.String),
+          blueGreenInfo: S.optional(__S(333, __c10, 13)),
         }),
-      ).annotate({ identifier: "SecondaryBootDisk" });
+      ).annotate({ identifier: "UpdateInfo" });
     case 15:
-      return S.Array(__S(334, __c10, 14));
+      return S.suspend(() =>
+        S.Struct({
+          tpuTopology: S.optional(S.String),
+          policyName: S.optional(S.String),
+          type: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "PlacementPolicy" });
     case 16:
       return S.suspend(() =>
         S.Struct({
-          windowsNodeConfig: S.optional(__S(491, __c15, 11)),
-          hostMaintenancePolicy: S.optional(__S(449, __c14, 1)),
-          ephemeralStorageConfig: S.optional(__S(324, __c10, 4)),
-          localSsdCount: S.optional(S.Number),
-          minCpuPlatform: S.optional(S.String),
-          storagePools: S.optional(__S(4128, __c129, 0)),
-          machineType: S.optional(S.String),
-          advancedMachineFeatures: S.optional(__S(325, __c10, 5)),
-          consolidationDelay: S.optional(S.String),
-          accelerators: S.optional(__S(495, __c15, 15)),
-          kubeletConfig: S.optional(__S(396, __c12, 12)),
-          bootDiskKmsKey: S.optional(S.String),
-          reservationAffinity: S.optional(__S(326, __c10, 6)),
-          diskType: S.optional(S.String),
-          resourceManagerTags: S.optional(__S(397, __c12, 13)),
-          ephemeralStorageLocalSsdConfig: S.optional(__S(327, __c10, 7)),
-          taintConfig: S.optional(__S(496, __c15, 16)),
-          confidentialNodes: S.optional(__S(497, __c15, 17)),
-          loggingConfig: S.optional(__S(399, __c12, 15)),
-          maxRunDuration: S.optional(S.String),
-          imageType: S.optional(S.String),
-          oauthScopes: S.optional(__S(4128, __c129, 0)),
-          flexStart: S.optional(S.Boolean),
-          linuxNodeConfig: S.optional(__S(417, __c13, 1)),
-          soleTenantConfig: S.optional(__S(330, __c10, 10)),
-          gcfsConfig: S.optional(__S(1888, __c59, 0)),
-          nodeGroup: S.optional(S.String),
-          fastSocket: S.optional(__S(1888, __c59, 0)),
-          tags: S.optional(__S(4128, __c129, 0)),
-          bootDisk: S.optional(__S(498, __c15, 18)),
-          localSsdEncryptionMode: S.optional(S.String),
-          shieldedInstanceConfig: S.optional(__S(450, __c14, 2)),
-          gvnic: S.optional(__S(1888, __c59, 0)),
-          gpuDirectConfig: S.optional(__S(331, __c10, 11)),
-          effectiveCgroupMode: S.optional(S.String),
-          labels: S.optional(__S(192, __c6, 0)),
-          nodeImageConfig: S.optional(__S(332, __c10, 12)),
-          diskSizeGb: S.optional(S.Number),
-          serviceAccount: S.optional(S.String),
-          localNvmeSsdBlockConfig: S.optional(__S(324, __c10, 4)),
-          metadata: S.optional(__S(192, __c6, 0)),
-          resourceLabels: S.optional(__S(192, __c6, 0)),
-          spot: S.optional(S.Boolean),
-          preemptible: S.optional(S.Boolean),
-          enableConfidentialStorage: S.optional(S.Boolean),
-          sandboxConfig: S.optional(__S(333, __c10, 13)),
-          secondaryBootDiskUpdateStrategy: S.optional(__S(3136, __c98, 0)),
-          containerdConfig: S.optional(__S(430, __c13, 14)),
-          workloadMetadataConfig: S.optional(__S(499, __c15, 19)),
-          secondaryBootDisks: S.optional(__S(335, __c10, 15)),
-          taints: S.optional(__S(501, __c15, 21)),
+          enabled: S.optional(S.Boolean),
+          minProvisionNodes: S.optional(S.Number),
         }),
-      ).annotate({ identifier: "NodeConfig" });
+      ).annotate({ identifier: "BestEffortProvisioning" });
     case 17:
       return S.suspend(() =>
         S.Struct({
-          tpmBootstrapCertExpireTime: S.optional(S.String),
           nonTpmBootstrapCertExpireTime: S.optional(S.String),
+          tpmBootstrapCertExpireTime: S.optional(S.String),
         }),
       ).annotate({ identifier: "KubeletCertInfo" });
     case 18:
       return S.suspend(() =>
         S.Struct({
-          statusMessage: S.optional(S.String),
-          name: S.optional(S.String),
-          maxPodsConstraint: S.optional(__S(480, __c15, 0)),
-          instanceGroupUrls: S.optional(__S(4128, __c129, 0)),
-          autopilotConfig: S.optional(__S(1888, __c59, 0)),
-          updateInfo: S.optional(__S(321, __c10, 1)),
-          initialNodeCount: S.optional(S.Number),
           status: S.optional(S.String),
+          config: S.optional(__S(332, __c10, 12)),
           management: S.optional(__S(353, __c11, 1)),
-          autoscaling: S.optional(__S(2528, __c79, 0)),
-          networkConfig: S.optional(__S(487, __c15, 7)),
-          version: S.optional(S.String),
-          upgradeSettings: S.optional(__S(388, __c12, 4)),
-          queuedProvisioning: S.optional(__S(1888, __c59, 0)),
-          locations: S.optional(__S(4128, __c129, 0)),
+          maxPodsConstraint: S.optional(__S(480, __c15, 0)),
+          networkConfig: S.optional(__S(498, __c15, 18)),
+          updateInfo: S.optional(__S(334, __c10, 14)),
+          placementPolicy: S.optional(__S(335, __c10, 15)),
           podIpv4CidrSize: S.optional(S.Number),
-          nodeDrainConfig: S.optional(__S(488, __c15, 8)),
-          maintenancePolicy: S.optional(__S(490, __c15, 10)),
-          placementPolicy: S.optional(__S(322, __c10, 2)),
-          bestEffortProvisioning: S.optional(__S(323, __c10, 3)),
+          instanceGroupUrls: S.optional(__S(4128, __c129, 0)),
+          name: S.optional(S.String),
+          autopilotConfig: S.optional(__S(1888, __c59, 0)),
+          maintenancePolicy: S.optional(__S(500, __c15, 20)),
+          version: S.optional(S.String),
+          nodeDrainConfig: S.optional(__S(501, __c15, 21)),
+          locations: S.optional(__S(4128, __c129, 0)),
+          queuedProvisioning: S.optional(__S(1888, __c59, 0)),
+          autoscaling: S.optional(__S(2528, __c79, 0)),
           etag: S.optional(S.String),
-          config: S.optional(__S(336, __c10, 16)),
-          kubeletCertInfo: S.optional(__S(337, __c10, 17)),
-          conditions: S.optional(__S(1953, __c61, 1)),
           selfLink: S.optional(S.String),
+          initialNodeCount: S.optional(S.Number),
+          conditions: S.optional(__S(1953, __c61, 1)),
+          upgradeSettings: S.optional(__S(387, __c12, 3)),
+          statusMessage: S.optional(S.String),
+          bestEffortProvisioning: S.optional(__S(336, __c10, 16)),
+          kubeletCertInfo: S.optional(__S(337, __c10, 17)),
         }),
       ).annotate({ identifier: "NodePool" });
   }
@@ -6921,9 +6921,11 @@ function __c12(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          networkTier: S.optional(S.String),
+          batchNodeCount: S.optional(S.Number),
+          batchSoakDuration: S.optional(S.String),
+          batchPercentage: S.optional(S.Number),
         }),
-      ).annotate({ identifier: "NetworkTierConfig" });
+      ).annotate({ identifier: "StandardRolloutPolicy" });
     case 1:
       return S.suspend(() =>
         S.Struct({
@@ -6933,295 +6935,32 @@ function __c12(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          batchPercentage: S.optional(S.Number),
-          batchSoakDuration: S.optional(S.String),
-          batchNodeCount: S.optional(S.Number),
+          standardRolloutPolicy: S.optional(__S(384, __c12, 0)),
+          nodePoolSoakDuration: S.optional(S.String),
+          autoscaledRolloutPolicy: S.optional(__S(385, __c12, 1)),
         }),
-      ).annotate({ identifier: "StandardRolloutPolicy" });
+      ).annotate({ identifier: "BlueGreenSettings" });
     case 3:
       return S.suspend(() =>
         S.Struct({
-          autoscaledRolloutPolicy: S.optional(__S(385, __c12, 1)),
-          standardRolloutPolicy: S.optional(__S(386, __c12, 2)),
-          nodePoolSoakDuration: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "BlueGreenSettings" });
-    case 4:
-      return S.suspend(() =>
-        S.Struct({
+          blueGreenSettings: S.optional(__S(386, __c12, 2)),
           maxUnavailable: S.optional(S.Number),
-          maxSurge: S.optional(S.Number),
           strategy: S.optional(S.String),
-          blueGreenSettings: S.optional(__S(387, __c12, 3)),
+          maxSurge: S.optional(S.Number),
         }),
       ).annotate({ identifier: "UpgradeSettings" });
-    case 5:
-      return S.suspend(() =>
-        S.Struct({
-          policy: S.optional(S.String),
-          scope: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "TopologyManager" });
-    case 6:
-      return S.suspend(() =>
-        S.Struct({
-          memoryReservedMib: S.optional(S.BigInt.pipe(T.BigIntString())),
-          effectiveCpuReservedMillicore: S.optional(S.BigInt.pipe(T.BigIntString())),
-          cpuReservedMillicore: S.optional(S.BigInt.pipe(T.BigIntString())),
-          effectiveMemoryReservedMib: S.optional(S.BigInt.pipe(T.BigIntString())),
-        }),
-      ).annotate({ identifier: "ReservedResourcesConfig" });
-    case 7:
-      return S.suspend(() =>
-        S.Struct({
-          policy: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "MemoryManager" });
-    case 8:
-      return S.suspend(() =>
-        S.Struct({
-          maxContainerRestartPeriod: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "CrashLoopBackOffConfig" });
-    case 9:
-      return S.suspend(() =>
-        S.Struct({
-          memoryAvailable: S.optional(S.String),
-          nodefsAvailable: S.optional(S.String),
-          imagefsInodesFree: S.optional(S.String),
-          imagefsAvailable: S.optional(S.String),
-          pidAvailable: S.optional(S.String),
-          nodefsInodesFree: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "EvictionSignals" });
-    case 10:
-      return S.suspend(() =>
-        S.Struct({
-          nodefsInodesFree: S.optional(S.String),
-          memoryAvailable: S.optional(S.String),
-          nodefsAvailable: S.optional(S.String),
-          pidAvailable: S.optional(S.String),
-          imagefsInodesFree: S.optional(S.String),
-          imagefsAvailable: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "EvictionMinimumReclaim" });
-    case 11:
-      return S.suspend(() =>
-        S.Struct({
-          imagefsAvailable: S.optional(S.String),
-          imagefsInodesFree: S.optional(S.String),
-          memoryAvailable: S.optional(S.String),
-          nodefsAvailable: S.optional(S.String),
-          pidAvailable: S.optional(S.String),
-          nodefsInodesFree: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "EvictionGracePeriod" });
-    case 12:
-      return S.suspend(() =>
-        S.Struct({
-          podPidsLimit: S.optional(S.BigInt.pipe(T.BigIntString())),
-          shutdownGracePeriodSeconds: S.optional(S.Number),
-          topologyManager: S.optional(__S(389, __c12, 5)),
-          reservedResourcesConfig: S.optional(__S(390, __c12, 6)),
-          maxParallelImagePulls: S.optional(S.Number),
-          imageMaximumGcAge: S.optional(S.String),
-          reservedSystemCpus: S.optional(S.String),
-          insecureKubeletReadonlyPortEnabled: S.optional(S.Boolean),
-          imageMinimumGcAge: S.optional(S.String),
-          containerLogMaxSize: S.optional(S.String),
-          memoryManager: S.optional(__S(391, __c12, 7)),
-          singleProcessOomKill: S.optional(S.Boolean),
-          crashLoopBackOff: S.optional(__S(392, __c12, 8)),
-          cpuCfsQuotaPeriod: S.optional(S.String),
-          evictionSoft: S.optional(__S(393, __c12, 9)),
-          cpuCfsQuota: S.optional(S.Boolean),
-          shutdownGracePeriodCriticalPodsSeconds: S.optional(S.Number),
-          imageGcHighThresholdPercent: S.optional(S.Number),
-          allowedUnsafeSysctls: S.optional(__S(4128, __c129, 0)),
-          containerLogMonitorInterval: S.optional(S.String),
-          evictionMaxPodGracePeriodSeconds: S.optional(S.Number),
-          imageGcLowThresholdPercent: S.optional(S.Number),
-          containerLogMaxWorkers: S.optional(S.Number),
-          containerLogMaxFiles: S.optional(S.Number),
-          cpuManagerPolicy: S.optional(S.String),
-          evictionMinimumReclaim: S.optional(__S(394, __c12, 10)),
-          evictionSoftGracePeriod: S.optional(__S(395, __c12, 11)),
-        }),
-      ).annotate({ identifier: "NodeKubeletConfig" });
-    case 13:
-      return S.suspend(() =>
-        S.Struct({
-          tags: S.optional(__S(192, __c6, 0)),
-        }),
-      ).annotate({ identifier: "ResourceManagerTags" });
-    case 14:
+    case 4:
       return S.suspend(() =>
         S.Struct({
           variant: S.optional(S.String),
         }),
       ).annotate({ identifier: "LoggingVariantConfig" });
-    case 15:
-      return S.suspend(() =>
-        S.Struct({
-          variantConfig: S.optional(__S(398, __c12, 14)),
-        }),
-      ).annotate({ identifier: "NodePoolLoggingConfig" });
-    case 16:
-      return S.suspend(() =>
-        S.Struct({
-          value: S.optional(__S(4128, __c129, 0)),
-          key: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "ResolvedConfEntry" });
-    case 17:
-      return S.Array(__S(400, __c12, 16));
-    case 18:
-      return S.suspend(() =>
-        S.Struct({
-          dmaEntryLimit: S.optional(S.Number),
-        }),
-      ).annotate({ identifier: "NodeVfioConfig" });
-    case 19:
-      return S.suspend(() =>
-        S.Struct({
-          host: S.optional(S.String),
-          ip: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "EtcHostsEntry" });
-    case 20:
-      return S.Array(__S(403, __c12, 19));
-    case 21:
-      return S.suspend(() =>
-        S.Struct({
-          hugepageSize1g: S.optional(S.Number),
-          hugepageSize2m: S.optional(S.Number),
-        }),
-      ).annotate({ identifier: "HugepagesConfig" });
-    case 22:
-      return S.suspend(() =>
-        S.Struct({
-          enabled: S.optional(S.Boolean),
-          minTtlMs: S.optional(S.Number),
-        }),
-      ).annotate({ identifier: "LRUGen" });
-    case 23:
-      return S.suspend(() =>
-        S.Struct({
-          initOnAlloc: S.optional(S.String),
-          specRstackOverflow: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "KernelCommandlineOverrides" });
-    case 24:
-      return S.suspend(() =>
-        S.Struct({
-          lruGen: S.optional(__S(406, __c12, 22)),
-          kernelCommandlineOverrides: S.optional(__S(407, __c12, 23)),
-        }),
-      ).annotate({ identifier: "KernelOverrides" });
-    case 25:
-      return S.suspend(() =>
-        S.Struct({
-          enablePtpKvmTimeSync: S.optional(S.Boolean),
-        }),
-      ).annotate({ identifier: "AccurateTimeConfig" });
-    case 26:
-      return S.suspend(() =>
-        S.Struct({
-          gcsUri: S.optional(S.String),
-          args: S.optional(__S(4128, __c129, 0)),
-          gcsGeneration: S.optional(S.BigInt.pipe(T.BigIntString())),
-          gcpSecretManagerSecretUri: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "InitScript" });
-    case 27:
-      return S.suspend(() =>
-        S.Struct({
-          initScript: S.optional(__S(410, __c12, 26)),
-        }),
-      ).annotate({ identifier: "CustomNodeInit" });
-    case 28:
-      return S.suspend(() =>
-        S.Struct({
-          nodeSystemIoScheduler: S.optional(S.String),
-          nodeAttachedDiskIoScheduler: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "DiskIoScheduler" });
-    case 29:
-      return S.suspend(() =>
-        S.Struct({
-          swapSizePercent: S.optional(S.Number),
-          swapSizeGib: S.optional(S.BigInt.pipe(T.BigIntString())),
-        }),
-      ).annotate({ identifier: "EphemeralLocalSsdProfile" });
-    case 30:
-      return S.suspend(() =>
-        S.Struct({
-          diskCount: S.optional(S.BigInt.pipe(T.BigIntString())),
-        }),
-      ).annotate({ identifier: "DedicatedLocalSsdProfile" });
-    case 31:
-      return S.suspend(() =>
-        S.Struct({
-          ephemeralLocalSsdProfile: S.optional(__S(413, __c12, 29)),
-          bootDiskProfile: S.optional(__S(413, __c12, 29)),
-          enabled: S.optional(S.Boolean),
-          encryptionConfig: S.optional(__S(1889, __c59, 1)),
-          dedicatedLocalSsdProfile: S.optional(__S(414, __c12, 30)),
-        }),
-      ).annotate({ identifier: "SwapConfig" });
-  }
-}
-function __c13(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          policy: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "NodeKernelModuleLoading" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          transparentHugepageEnabled: S.optional(S.String),
-          additionalEtcResolvConf: S.optional(__S(401, __c12, 17)),
-          nodeVfioConfig: S.optional(__S(402, __c12, 18)),
-          additionalEtcHosts: S.optional(__S(404, __c12, 20)),
-          hugepages: S.optional(__S(405, __c12, 21)),
-          cgroupMode: S.optional(S.String),
-          additionalEtcSystemdResolvedConf: S.optional(__S(401, __c12, 17)),
-          sysctls: S.optional(__S(192, __c6, 0)),
-          timeZone: S.optional(S.String),
-          kernelOverrides: S.optional(__S(408, __c12, 24)),
-          accurateTimeConfig: S.optional(__S(409, __c12, 25)),
-          customNodeInit: S.optional(__S(411, __c12, 27)),
-          diskIoScheduler: S.optional(__S(412, __c12, 28)),
-          swapConfig: S.optional(__S(415, __c12, 31)),
-          transparentHugepageDefrag: S.optional(S.String),
-          nodeKernelModuleLoading: S.optional(__S(416, __c13, 0)),
-        }),
-      ).annotate({ identifier: "LinuxNodeConfig" });
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
-          secretUri: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "GCPSecretManagerCertificateConfig" });
-    case 3:
-      return S.suspend(() =>
-        S.Struct({
-          gcpSecretManagerCertificateConfig: S.optional(__S(418, __c13, 2)),
-          fqdns: S.optional(__S(4128, __c129, 0)),
-        }),
-      ).annotate({ identifier: "CertificateAuthorityDomainConfig" });
-    case 4:
-      return S.Array(__S(419, __c13, 3));
     case 5:
       return S.suspend(() =>
         S.Struct({
-          certificateAuthorityDomainConfig: S.optional(__S(420, __c13, 4)),
-          enabled: S.optional(S.Boolean),
+          variantConfig: S.optional(__S(388, __c12, 4)),
         }),
-      ).annotate({ identifier: "PrivateRegistryAccessConfig" });
+      ).annotate({ identifier: "NodePoolLoggingConfig" });
     case 6:
       return S.suspend(() =>
         S.Struct({
@@ -7231,45 +6970,313 @@ function __c13(j: number): any {
     case 7:
       return S.suspend(() =>
         S.Struct({
-          cert: S.optional(__S(422, __c13, 6)),
-          key: S.optional(__S(422, __c13, 6)),
+          cert: S.optional(__S(390, __c12, 6)),
+          key: S.optional(__S(390, __c12, 6)),
         }),
       ).annotate({ identifier: "CertificateConfigPair" });
     case 8:
-      return S.Array(__S(423, __c13, 7));
+      return S.Array(__S(391, __c12, 7));
     case 9:
-      return S.Array(__S(422, __c13, 6));
+      return S.Array(__S(390, __c12, 6));
     case 10:
       return S.suspend(() =>
         S.Struct({
-          host: S.optional(S.String),
-          overridePath: S.optional(S.Boolean),
-          header: S.optional(__S(401, __c12, 17)),
-          client: S.optional(__S(424, __c13, 8)),
-          dialTimeout: S.optional(S.String),
-          ca: S.optional(__S(425, __c13, 9)),
-          capabilities: S.optional(__S(288, __c9, 0)),
+          key: S.optional(S.String),
+          value: S.optional(__S(4128, __c129, 0)),
         }),
-      ).annotate({ identifier: "HostConfig" });
+      ).annotate({ identifier: "RegistryHeader" });
     case 11:
-      return S.Array(__S(426, __c13, 10));
+      return S.Array(__S(394, __c12, 10));
     case 12:
       return S.suspend(() =>
         S.Struct({
-          server: S.optional(S.String),
-          hosts: S.optional(__S(427, __c13, 11)),
+          client: S.optional(__S(392, __c12, 8)),
+          ca: S.optional(__S(393, __c12, 9)),
+          host: S.optional(S.String),
+          capabilities: S.optional(__S(288, __c9, 0)),
+          dialTimeout: S.optional(S.String),
+          header: S.optional(__S(395, __c12, 11)),
+          overridePath: S.optional(S.Boolean),
         }),
-      ).annotate({ identifier: "RegistryHostConfig" });
+      ).annotate({ identifier: "HostConfig" });
     case 13:
-      return S.Array(__S(428, __c13, 12));
+      return S.Array(__S(396, __c12, 12));
     case 14:
       return S.suspend(() =>
         S.Struct({
-          privateRegistryAccessConfig: S.optional(__S(421, __c13, 5)),
-          registryHosts: S.optional(__S(429, __c13, 13)),
+          server: S.optional(S.String),
+          hosts: S.optional(__S(397, __c12, 13)),
+        }),
+      ).annotate({ identifier: "RegistryHostConfig" });
+    case 15:
+      return S.Array(__S(398, __c12, 14));
+    case 16:
+      return S.suspend(() =>
+        S.Struct({
+          secretUri: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "GCPSecretManagerCertificateConfig" });
+    case 17:
+      return S.suspend(() =>
+        S.Struct({
+          fqdns: S.optional(__S(4128, __c129, 0)),
+          gcpSecretManagerCertificateConfig: S.optional(__S(400, __c12, 16)),
+        }),
+      ).annotate({ identifier: "CertificateAuthorityDomainConfig" });
+    case 18:
+      return S.Array(__S(401, __c12, 17));
+    case 19:
+      return S.suspend(() =>
+        S.Struct({
+          certificateAuthorityDomainConfig: S.optional(__S(402, __c12, 18)),
+          enabled: S.optional(S.Boolean),
+        }),
+      ).annotate({ identifier: "PrivateRegistryAccessConfig" });
+    case 20:
+      return S.suspend(() =>
+        S.Struct({
+          registryHosts: S.optional(__S(399, __c12, 15)),
           writableCgroups: S.optional(__S(1888, __c59, 0)),
+          privateRegistryAccessConfig: S.optional(__S(403, __c12, 19)),
         }),
       ).annotate({ identifier: "ContainerdConfig" });
+    case 21:
+      return S.suspend(() =>
+        S.Struct({
+          nodeSystemIoScheduler: S.optional(S.String),
+          nodeAttachedDiskIoScheduler: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "DiskIoScheduler" });
+    case 22:
+      return S.suspend(() =>
+        S.Struct({
+          hugepageSize1g: S.optional(S.Number),
+          hugepageSize2m: S.optional(S.Number),
+        }),
+      ).annotate({ identifier: "HugepagesConfig" });
+    case 23:
+      return S.suspend(() =>
+        S.Struct({
+          enablePtpKvmTimeSync: S.optional(S.Boolean),
+        }),
+      ).annotate({ identifier: "AccurateTimeConfig" });
+    case 24:
+      return S.suspend(() =>
+        S.Struct({
+          policy: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "NodeKernelModuleLoading" });
+    case 25:
+      return S.suspend(() =>
+        S.Struct({
+          host: S.optional(S.String),
+          ip: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "EtcHostsEntry" });
+    case 26:
+      return S.Array(__S(409, __c12, 25));
+    case 27:
+      return S.suspend(() =>
+        S.Struct({
+          minTtlMs: S.optional(S.Number),
+          enabled: S.optional(S.Boolean),
+        }),
+      ).annotate({ identifier: "LRUGen" });
+    case 28:
+      return S.suspend(() =>
+        S.Struct({
+          initOnAlloc: S.optional(S.String),
+          specRstackOverflow: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "KernelCommandlineOverrides" });
+    case 29:
+      return S.suspend(() =>
+        S.Struct({
+          lruGen: S.optional(__S(411, __c12, 27)),
+          kernelCommandlineOverrides: S.optional(__S(412, __c12, 28)),
+        }),
+      ).annotate({ identifier: "KernelOverrides" });
+    case 30:
+      return S.suspend(() =>
+        S.Struct({
+          gcpSecretManagerSecretUri: S.optional(S.String),
+          gcsUri: S.optional(S.String),
+          gcsGeneration: S.optional(S.BigInt.pipe(T.BigIntString())),
+          args: S.optional(__S(4128, __c129, 0)),
+        }),
+      ).annotate({ identifier: "InitScript" });
+    case 31:
+      return S.suspend(() =>
+        S.Struct({
+          initScript: S.optional(__S(414, __c12, 30)),
+        }),
+      ).annotate({ identifier: "CustomNodeInit" });
+  }
+}
+function __c13(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          dmaEntryLimit: S.optional(S.Number),
+        }),
+      ).annotate({ identifier: "NodeVfioConfig" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          swapSizeGib: S.optional(S.BigInt.pipe(T.BigIntString())),
+          swapSizePercent: S.optional(S.Number),
+        }),
+      ).annotate({ identifier: "BootDiskProfile" });
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          diskCount: S.optional(S.BigInt.pipe(T.BigIntString())),
+        }),
+      ).annotate({ identifier: "DedicatedLocalSsdProfile" });
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          swapSizePercent: S.optional(S.Number),
+          swapSizeGib: S.optional(S.BigInt.pipe(T.BigIntString())),
+        }),
+      ).annotate({ identifier: "EphemeralLocalSsdProfile" });
+    case 4:
+      return S.suspend(() =>
+        S.Struct({
+          bootDiskProfile: S.optional(__S(417, __c13, 1)),
+          encryptionConfig: S.optional(__S(1889, __c59, 1)),
+          enabled: S.optional(S.Boolean),
+          dedicatedLocalSsdProfile: S.optional(__S(418, __c13, 2)),
+          ephemeralLocalSsdProfile: S.optional(__S(419, __c13, 3)),
+        }),
+      ).annotate({ identifier: "SwapConfig" });
+    case 5:
+      return S.suspend(() =>
+        S.Struct({
+          additionalEtcResolvConf: S.optional(__S(395, __c12, 11)),
+          diskIoScheduler: S.optional(__S(405, __c12, 21)),
+          hugepages: S.optional(__S(406, __c12, 22)),
+          cgroupMode: S.optional(S.String),
+          sysctls: S.optional(__S(192, __c6, 0)),
+          accurateTimeConfig: S.optional(__S(407, __c12, 23)),
+          timeZone: S.optional(S.String),
+          nodeKernelModuleLoading: S.optional(__S(408, __c12, 24)),
+          additionalEtcHosts: S.optional(__S(410, __c12, 26)),
+          kernelOverrides: S.optional(__S(413, __c12, 29)),
+          transparentHugepageDefrag: S.optional(S.String),
+          transparentHugepageEnabled: S.optional(S.String),
+          customNodeInit: S.optional(__S(415, __c12, 31)),
+          additionalEtcSystemdResolvedConf: S.optional(__S(395, __c12, 11)),
+          nodeVfioConfig: S.optional(__S(416, __c13, 0)),
+          swapConfig: S.optional(__S(420, __c13, 4)),
+        }),
+      ).annotate({ identifier: "LinuxNodeConfig" });
+    case 6:
+      return S.suspend(() =>
+        S.Struct({
+          tags: S.optional(__S(192, __c6, 0)),
+        }),
+      ).annotate({ identifier: "ResourceManagerTags" });
+    case 7:
+      return S.suspend(() =>
+        S.Struct({
+          nodefsAvailable: S.optional(S.String),
+          imagefsAvailable: S.optional(S.String),
+          imagefsInodesFree: S.optional(S.String),
+          nodefsInodesFree: S.optional(S.String),
+          pidAvailable: S.optional(S.String),
+          memoryAvailable: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "EvictionGracePeriod" });
+    case 8:
+      return S.suspend(() =>
+        S.Struct({
+          imagefsInodesFree: S.optional(S.String),
+          memoryAvailable: S.optional(S.String),
+          imagefsAvailable: S.optional(S.String),
+          pidAvailable: S.optional(S.String),
+          nodefsAvailable: S.optional(S.String),
+          nodefsInodesFree: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "EvictionMinimumReclaim" });
+    case 9:
+      return S.suspend(() =>
+        S.Struct({
+          maxContainerRestartPeriod: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "CrashLoopBackOffConfig" });
+    case 10:
+      return S.suspend(() =>
+        S.Struct({
+          nodefsAvailable: S.optional(S.String),
+          imagefsInodesFree: S.optional(S.String),
+          nodefsInodesFree: S.optional(S.String),
+          pidAvailable: S.optional(S.String),
+          imagefsAvailable: S.optional(S.String),
+          memoryAvailable: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "EvictionSignals" });
+    case 11:
+      return S.suspend(() =>
+        S.Struct({
+          policy: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "MemoryManager" });
+    case 12:
+      return S.suspend(() =>
+        S.Struct({
+          effectiveCpuReservedMillicore: S.optional(S.BigInt.pipe(T.BigIntString())),
+          memoryReservedMib: S.optional(S.BigInt.pipe(T.BigIntString())),
+          effectiveMemoryReservedMib: S.optional(S.BigInt.pipe(T.BigIntString())),
+          cpuReservedMillicore: S.optional(S.BigInt.pipe(T.BigIntString())),
+        }),
+      ).annotate({ identifier: "ReservedResourcesConfig" });
+    case 13:
+      return S.suspend(() =>
+        S.Struct({
+          policy: S.optional(S.String),
+          scope: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "TopologyManager" });
+    case 14:
+      return S.suspend(() =>
+        S.Struct({
+          evictionSoftGracePeriod: S.optional(__S(423, __c13, 7)),
+          podPidsLimit: S.optional(S.BigInt.pipe(T.BigIntString())),
+          maxParallelImagePulls: S.optional(S.Number),
+          containerLogMonitorInterval: S.optional(S.String),
+          cpuCfsQuota: S.optional(S.Boolean),
+          evictionMinimumReclaim: S.optional(__S(424, __c13, 8)),
+          containerLogMaxFiles: S.optional(S.Number),
+          shutdownGracePeriodCriticalPodsSeconds: S.optional(S.Number),
+          imageMinimumGcAge: S.optional(S.String),
+          crashLoopBackOff: S.optional(__S(425, __c13, 9)),
+          evictionSoft: S.optional(__S(426, __c13, 10)),
+          containerLogMaxSize: S.optional(S.String),
+          allowedUnsafeSysctls: S.optional(__S(4128, __c129, 0)),
+          memoryManager: S.optional(__S(427, __c13, 11)),
+          containerLogMaxWorkers: S.optional(S.Number),
+          cpuCfsQuotaPeriod: S.optional(S.String),
+          shutdownGracePeriodSeconds: S.optional(S.Number),
+          imageGcHighThresholdPercent: S.optional(S.Number),
+          reservedResourcesConfig: S.optional(__S(428, __c13, 12)),
+          cpuManagerPolicy: S.optional(S.String),
+          imageMaximumGcAge: S.optional(S.String),
+          reservedSystemCpus: S.optional(S.String),
+          topologyManager: S.optional(__S(429, __c13, 13)),
+          evictionMaxPodGracePeriodSeconds: S.optional(S.Number),
+          singleProcessOomKill: S.optional(S.Boolean),
+          insecureKubeletReadonlyPortEnabled: S.optional(S.Boolean),
+          imageGcLowThresholdPercent: S.optional(S.Number),
+        }),
+      ).annotate({ identifier: "NodeKubeletConfig" });
+    case 15:
+      return S.suspend(() =>
+        S.Struct({
+          networkTier: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "NetworkTierConfig" });
   }
 }
 function __c14(j: number): any {
@@ -7277,25 +7284,25 @@ function __c14(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          maintenanceAvailabilityWindow: S.optional(S.String),
-          nodeIdleTimeWindow: S.optional(S.String),
-          minNodesPerPool: S.optional(S.BigInt.pipe(T.BigIntString())),
+          enableSecureBoot: S.optional(S.Boolean),
+          enableIntegrityMonitoring: S.optional(S.Boolean),
         }),
-      ).annotate({ identifier: "OpportunisticMaintenanceStrategy" });
+      ).annotate({ identifier: "ShieldedInstanceConfig" });
     case 1:
       return S.suspend(() =>
         S.Struct({
-          opportunisticMaintenanceStrategy: S.optional(__S(448, __c14, 0)),
-          maintenanceInterval: S.optional(S.String),
+          nodeIdleTimeWindow: S.optional(S.String),
+          minNodesPerPool: S.optional(S.BigInt.pipe(T.BigIntString())),
+          maintenanceAvailabilityWindow: S.optional(S.String),
         }),
-      ).annotate({ identifier: "HostMaintenancePolicy" });
+      ).annotate({ identifier: "OpportunisticMaintenanceStrategy" });
     case 2:
       return S.suspend(() =>
         S.Struct({
-          enableIntegrityMonitoring: S.optional(S.Boolean),
-          enableSecureBoot: S.optional(S.Boolean),
+          maintenanceInterval: S.optional(S.String),
+          opportunisticMaintenanceStrategy: S.optional(__S(449, __c14, 1)),
         }),
-      ).annotate({ identifier: "ShieldedInstanceConfig" });
+      ).annotate({ identifier: "HostMaintenancePolicy" });
   }
 }
 function __c15(j: number): any {
@@ -7309,21 +7316,76 @@ function __c15(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          maxPodsPerNode: S.optional(__S(480, __c15, 0)),
-          secondaryPodRange: S.optional(S.String),
-          networkAttachment: S.optional(S.String),
-          subnetwork: S.optional(S.String),
+          sizeGb: S.optional(S.BigInt.pipe(T.BigIntString())),
+          provisionedIops: S.optional(S.BigInt.pipe(T.BigIntString())),
+          provisionedThroughput: S.optional(S.BigInt.pipe(T.BigIntString())),
+          diskType: S.optional(S.String),
         }),
-      ).annotate({ identifier: "AdditionalPodNetworkConfig" });
+      ).annotate({ identifier: "BootDisk" });
     case 2:
-      return S.Array(__S(481, __c15, 1));
-    case 3:
       return S.suspend(() =>
         S.Struct({
-          disable: S.optional(S.Boolean),
+          value: S.optional(S.String),
+          effect: S.optional(S.String),
+          key: S.optional(S.String),
         }),
-      ).annotate({ identifier: "PodCIDROverprovisionConfig" });
+      ).annotate({ identifier: "NodeTaint" });
+    case 3:
+      return S.Array(__S(482, __c15, 2));
     case 4:
+      return S.suspend(() =>
+        S.Struct({
+          osVersion: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "WindowsNodeConfig" });
+    case 5:
+      return S.suspend(() =>
+        S.Struct({
+          gpuSharingStrategy: S.optional(S.String),
+          maxSharedClientsPerGpu: S.optional(S.BigInt.pipe(T.BigIntString())),
+        }),
+      ).annotate({ identifier: "GPUSharingConfig" });
+    case 6:
+      return S.suspend(() =>
+        S.Struct({
+          gpuDriverVersion: S.optional(S.String),
+          specificVersion: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "GPUDriverInstallationConfig" });
+    case 7:
+      return S.suspend(() =>
+        S.Struct({
+          acceleratorType: S.optional(S.String),
+          acceleratorCount: S.optional(S.BigInt.pipe(T.BigIntString())),
+          gpuPartitionSize: S.optional(S.String),
+          gpuSharingConfig: S.optional(__S(485, __c15, 5)),
+          gpuDriverInstallationConfig: S.optional(__S(486, __c15, 6)),
+          maxTimeSharedClientsPerGpu: S.optional(S.BigInt.pipe(T.BigIntString())),
+        }),
+      ).annotate({ identifier: "AcceleratorConfig" });
+    case 8:
+      return S.Array(__S(487, __c15, 7));
+    case 9:
+      return S.suspend(() =>
+        S.Struct({
+          architectureTaintBehavior: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "TaintConfig" });
+    case 10:
+      return S.suspend(() =>
+        S.Struct({
+          mode: S.optional(S.String),
+          nodeMetadata: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "WorkloadMetadataConfig" });
+    case 11:
+      return S.suspend(() =>
+        S.Struct({
+          enabled: S.optional(S.Boolean),
+          confidentialInstanceType: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "ConfidentialNodes" });
+    case 12:
       return S.suspend(() =>
         S.Struct({
           subnetwork: S.optional(S.String),
@@ -7331,35 +7393,66 @@ function __c15(j: number): any {
           network: S.optional(S.String),
         }),
       ).annotate({ identifier: "AdditionalNodeNetworkConfig" });
-    case 5:
-      return S.Array(__S(484, __c15, 4));
-    case 6:
+    case 13:
+      return S.Array(__S(492, __c15, 12));
+    case 14:
+      return S.suspend(() =>
+        S.Struct({
+          disable: S.optional(S.Boolean),
+        }),
+      ).annotate({ identifier: "PodCIDROverprovisionConfig" });
+    case 15:
+      return S.suspend(() =>
+        S.Struct({
+          maxPodsPerNode: S.optional(__S(480, __c15, 0)),
+          secondaryPodRange: S.optional(S.String),
+          subnetwork: S.optional(S.String),
+          networkAttachment: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "AdditionalPodNetworkConfig" });
+    case 16:
+      return S.Array(__S(495, __c15, 15));
+    case 17:
       return S.suspend(() =>
         S.Struct({
           totalEgressBandwidthTier: S.optional(S.String),
           externalIpEgressBandwidthTier: S.optional(S.String),
         }),
       ).annotate({ identifier: "NetworkPerformanceConfig" });
-    case 7:
+    case 18:
       return S.suspend(() =>
         S.Struct({
-          additionalPodNetworkConfigs: S.optional(__S(482, __c15, 2)),
-          podCidrOverprovisionConfig: S.optional(__S(483, __c15, 3)),
-          enablePrivateNodes: S.optional(S.Boolean),
-          additionalNodeNetworkConfigs: S.optional(__S(485, __c15, 5)),
-          createPodRange: S.optional(S.Boolean),
-          acceleratorNetworkProfile: S.optional(S.String),
-          datapathProvider: S.optional(S.String),
-          subnetwork: S.optional(S.String),
-          podIpv4RangeUtilization: S.optional(S.Number),
+          additionalNodeNetworkConfigs: S.optional(__S(493, __c15, 13)),
           network: S.optional(S.String),
-          networkTierConfig: S.optional(__S(384, __c12, 0)),
+          podIpv4RangeUtilization: S.optional(S.Number),
+          subnetwork: S.optional(S.String),
+          podCidrOverprovisionConfig: S.optional(__S(494, __c15, 14)),
+          acceleratorNetworkProfile: S.optional(S.String),
+          networkTierConfig: S.optional(__S(431, __c13, 15)),
           podIpv4CidrBlock: S.optional(S.String),
+          datapathProvider: S.optional(S.String),
+          createPodRange: S.optional(S.Boolean),
           podRange: S.optional(S.String),
-          networkPerformanceConfig: S.optional(__S(486, __c15, 6)),
+          additionalPodNetworkConfigs: S.optional(__S(496, __c15, 16)),
+          enablePrivateNodes: S.optional(S.Boolean),
+          networkPerformanceConfig: S.optional(__S(497, __c15, 17)),
         }),
       ).annotate({ identifier: "NodeNetworkConfig" });
-    case 8:
+    case 19:
+      return S.suspend(() =>
+        S.Struct({
+          endTime: S.optional(S.String),
+          enabled: S.optional(S.Boolean),
+          startTime: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "ExclusionUntilEndOfSupport" });
+    case 20:
+      return S.suspend(() =>
+        S.Struct({
+          exclusionUntilEndOfSupport: S.optional(__S(499, __c15, 19)),
+        }),
+      ).annotate({ identifier: "NodePoolMaintenancePolicy" });
+    case 21:
       return S.suspend(() =>
         S.Struct({
           graceTerminationDuration: S.optional(S.String),
@@ -7367,92 +7460,6 @@ function __c15(j: number): any {
           pdbTimeoutDuration: S.optional(S.String),
         }),
       ).annotate({ identifier: "NodeDrainConfig" });
-    case 9:
-      return S.suspend(() =>
-        S.Struct({
-          enabled: S.optional(S.Boolean),
-          endTime: S.optional(S.String),
-          startTime: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "ExclusionUntilEndOfSupport" });
-    case 10:
-      return S.suspend(() =>
-        S.Struct({
-          exclusionUntilEndOfSupport: S.optional(__S(489, __c15, 9)),
-        }),
-      ).annotate({ identifier: "NodePoolMaintenancePolicy" });
-    case 11:
-      return S.suspend(() =>
-        S.Struct({
-          osVersion: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "WindowsNodeConfig" });
-    case 12:
-      return S.suspend(() =>
-        S.Struct({
-          gpuSharingStrategy: S.optional(S.String),
-          maxSharedClientsPerGpu: S.optional(S.BigInt.pipe(T.BigIntString())),
-        }),
-      ).annotate({ identifier: "GPUSharingConfig" });
-    case 13:
-      return S.suspend(() =>
-        S.Struct({
-          gpuDriverVersion: S.optional(S.String),
-          specificVersion: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "GPUDriverInstallationConfig" });
-    case 14:
-      return S.suspend(() =>
-        S.Struct({
-          gpuPartitionSize: S.optional(S.String),
-          gpuSharingConfig: S.optional(__S(492, __c15, 12)),
-          gpuDriverInstallationConfig: S.optional(__S(493, __c15, 13)),
-          acceleratorType: S.optional(S.String),
-          maxTimeSharedClientsPerGpu: S.optional(S.BigInt.pipe(T.BigIntString())),
-          acceleratorCount: S.optional(S.BigInt.pipe(T.BigIntString())),
-        }),
-      ).annotate({ identifier: "AcceleratorConfig" });
-    case 15:
-      return S.Array(__S(494, __c15, 14));
-    case 16:
-      return S.suspend(() =>
-        S.Struct({
-          architectureTaintBehavior: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "TaintConfig" });
-    case 17:
-      return S.suspend(() =>
-        S.Struct({
-          confidentialInstanceType: S.optional(S.String),
-          enabled: S.optional(S.Boolean),
-        }),
-      ).annotate({ identifier: "ConfidentialNodes" });
-    case 18:
-      return S.suspend(() =>
-        S.Struct({
-          diskType: S.optional(S.String),
-          provisionedIops: S.optional(S.BigInt.pipe(T.BigIntString())),
-          provisionedThroughput: S.optional(S.BigInt.pipe(T.BigIntString())),
-          sizeGb: S.optional(S.BigInt.pipe(T.BigIntString())),
-        }),
-      ).annotate({ identifier: "BootDisk" });
-    case 19:
-      return S.suspend(() =>
-        S.Struct({
-          mode: S.optional(S.String),
-          nodeMetadata: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "WorkloadMetadataConfig" });
-    case 20:
-      return S.suspend(() =>
-        S.Struct({
-          effect: S.optional(S.String),
-          value: S.optional(S.String),
-          key: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "NodeTaint" });
-    case 21:
-      return S.Array(__S(500, __c15, 20));
   }
 }
 function __c16(j: number): any {
@@ -7460,10 +7467,10 @@ function __c16(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          parent: S.optional(S.String),
           cluster: S.optional(__S(617, __c19, 9)),
-          zone: S.optional(S.String),
           projectId: S.optional(S.String),
+          parent: S.optional(S.String),
+          zone: S.optional(S.String),
         }),
       ).annotate({ identifier: "CreateClusterRequest" });
   }
@@ -7473,8 +7480,8 @@ function __c17(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          month: S.optional(S.Number),
           day: S.optional(S.Number),
+          month: S.optional(S.Number),
           year: S.optional(S.Number),
         }),
       ).annotate({ identifier: "Container_Date" });
@@ -7491,213 +7498,213 @@ function __c19(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          state: S.optional(S.String),
+          clusterTier: S.optional(S.String),
+          desiredTier: S.optional(S.String),
         }),
-      ).annotate({ identifier: "AutopilotConversionStatus" });
+      ).annotate({ identifier: "EnterpriseConfig" });
     case 1:
-      return S.suspend(() =>
-        S.Struct({
-          privilegedAdmissionConfig: S.optional(__S(768, __c24, 0)),
-          enabled: S.optional(S.Boolean),
-          workloadPolicyConfig: S.optional(__S(769, __c24, 1)),
-          conversionStatus: S.optional(__S(608, __c19, 0)),
-          clusterPolicyConfig: S.optional(__S(770, __c24, 2)),
-        }),
-      ).annotate({ identifier: "Autopilot" });
-    case 2:
       return S.suspend(() =>
         S.Struct({
           scalabilityMode: S.optional(S.String),
         }),
       ).annotate({ identifier: "DataplaneV2Config" });
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          defaultSnatStatus: S.optional(__S(1889, __c59, 1)),
+          enableL4ilbSubsetting: S.optional(S.Boolean),
+          subnetwork: S.optional(S.String),
+          disableL4LbFirewallReconciliation: S.optional(S.Boolean),
+          dnsConfig: S.optional(__S(793, __c24, 25)),
+          enableIntraNodeVisibility: S.optional(S.Boolean),
+          inTransitEncryptionConfig: S.optional(S.String),
+          enableFqdnNetworkPolicy: S.optional(S.Boolean),
+          networkPerformanceConfig: S.optional(__S(794, __c24, 26)),
+          enableCiliumClusterwideNetworkPolicy: S.optional(S.Boolean),
+          defaultEnablePrivateNodes: S.optional(S.Boolean),
+          ambientNetworkingConfig: S.optional(__S(1888, __c59, 0)),
+          dataplaneV2Config: S.optional(__S(609, __c19, 1)),
+          granularNatConfig: S.optional(__S(1888, __c59, 0)),
+          gatewayApiConfig: S.optional(__S(795, __c24, 27)),
+          networkSuite: S.optional(S.String),
+          privateIpv6GoogleAccess: S.optional(S.String),
+          enableMultiNetworking: S.optional(S.Boolean),
+          serviceExternalIpsConfig: S.optional(__S(1888, __c59, 0)),
+          datapathProvider: S.optional(S.String),
+          network: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "NetworkConfig" });
     case 3:
       return S.suspend(() =>
         S.Struct({
-          enableIntraNodeVisibility: S.optional(S.Boolean),
-          disableL4LbFirewallReconciliation: S.optional(S.Boolean),
-          dataplaneV2Config: S.optional(__S(610, __c19, 2)),
-          networkPerformanceConfig: S.optional(__S(773, __c24, 5)),
-          defaultEnablePrivateNodes: S.optional(S.Boolean),
-          granularNatConfig: S.optional(__S(1888, __c59, 0)),
-          enableCiliumClusterwideNetworkPolicy: S.optional(S.Boolean),
-          dnsConfig: S.optional(__S(774, __c24, 6)),
-          enableMultiNetworking: S.optional(S.Boolean),
-          ambientNetworkingConfig: S.optional(__S(1888, __c59, 0)),
-          enableL4ilbSubsetting: S.optional(S.Boolean),
-          networkSuite: S.optional(S.String),
-          network: S.optional(S.String),
-          gatewayApiConfig: S.optional(__S(775, __c24, 7)),
-          privateIpv6GoogleAccess: S.optional(S.String),
-          serviceExternalIpsConfig: S.optional(__S(1888, __c59, 0)),
-          defaultSnatStatus: S.optional(__S(1889, __c59, 1)),
-          subnetwork: S.optional(S.String),
-          enableFqdnNetworkPolicy: S.optional(S.Boolean),
-          datapathProvider: S.optional(S.String),
-          inTransitEncryptionConfig: S.optional(S.String),
+          resourceManagerTags: S.optional(__S(422, __c13, 6)),
+          networkTags: S.optional(__S(736, __c23, 0)),
+          nodeKubeletConfig: S.optional(__S(430, __c13, 14)),
+          linuxNodeConfig: S.optional(__S(421, __c13, 5)),
         }),
-      ).annotate({ identifier: "NetworkConfig" });
+      ).annotate({ identifier: "NodePoolAutoConfig" });
     case 4:
       return S.suspend(() =>
         S.Struct({
-          autoIpamConfig: S.optional(__S(1888, __c59, 0)),
-          additionalPodRangesConfig: S.optional(__S(795, __c24, 27)),
-          servicesIpv4Cidr: S.optional(S.String),
-          tpuIpv4CidrBlock: S.optional(S.String),
-          servicesIpv6CidrBlock: S.optional(S.String),
-          networkTierConfig: S.optional(__S(384, __c12, 0)),
-          additionalIpRangesConfigs: S.optional(__S(797, __c24, 29)),
-          servicesIpv4CidrBlock: S.optional(S.String),
-          subnetworkName: S.optional(S.String),
-          useIpAliases: S.optional(S.Boolean),
-          clusterSecondaryRangeName: S.optional(S.String),
           clusterIpv4Cidr: S.optional(S.String),
-          ipv6AccessType: S.optional(S.String),
-          nodeIpv4Cidr: S.optional(S.String),
-          nodeIpv4CidrBlock: S.optional(S.String),
-          clusterIpv4CidrBlock: S.optional(S.String),
-          stackType: S.optional(S.String),
-          subnetIpv6CidrBlock: S.optional(S.String),
-          allowRouteOverlap: S.optional(S.Boolean),
-          defaultPodIpv4RangeUtilization: S.optional(S.Number),
-          podCidrOverprovisionConfig: S.optional(__S(483, __c15, 3)),
+          additionalIpRangesConfigs: S.optional(__S(819, __c25, 19)),
           servicesSecondaryRangeName: S.optional(S.String),
-          useRoutes: S.optional(S.Boolean),
+          subnetIpv6CidrBlock: S.optional(S.String),
+          servicesIpv4Cidr: S.optional(S.String),
+          clusterIpv4CidrBlock: S.optional(S.String),
+          clusterSecondaryRangeName: S.optional(S.String),
+          ipv6AccessType: S.optional(S.String),
+          podCidrOverprovisionConfig: S.optional(__S(494, __c15, 14)),
+          nodeIpv4CidrBlock: S.optional(S.String),
+          servicesIpv6CidrBlock: S.optional(S.String),
           createSubnetwork: S.optional(S.Boolean),
+          allowRouteOverlap: S.optional(S.Boolean),
+          stackType: S.optional(S.String),
+          autoIpamConfig: S.optional(__S(1888, __c59, 0)),
+          defaultPodIpv4RangeUtilization: S.optional(S.Number),
+          servicesIpv4CidrBlock: S.optional(S.String),
+          useRoutes: S.optional(S.Boolean),
+          subnetworkName: S.optional(S.String),
+          nodeIpv4Cidr: S.optional(S.String),
+          additionalPodRangesConfig: S.optional(__S(822, __c25, 22)),
+          networkTierConfig: S.optional(__S(431, __c13, 15)),
+          useIpAliases: S.optional(S.Boolean),
+          tpuIpv4CidrBlock: S.optional(S.String),
         }),
       ).annotate({ identifier: "IPAllocationPolicy" });
     case 5:
       return S.suspend(() =>
         S.Struct({
-          nodeKubeletConfig: S.optional(__S(396, __c12, 12)),
-          resourceManagerTags: S.optional(__S(397, __c12, 13)),
-          linuxNodeConfig: S.optional(__S(417, __c13, 1)),
-          networkTags: S.optional(__S(736, __c23, 0)),
+          containerdConfig: S.optional(__S(404, __c12, 20)),
+          nodeKubeletConfig: S.optional(__S(430, __c13, 14)),
+          hostMaintenancePolicy: S.optional(__S(450, __c14, 2)),
+          loggingConfig: S.optional(__S(389, __c12, 5)),
+          gcfsConfig: S.optional(__S(1888, __c59, 0)),
         }),
-      ).annotate({ identifier: "NodePoolAutoConfig" });
+      ).annotate({ identifier: "NodeConfigDefaults" });
     case 6:
       return S.suspend(() =>
         S.Struct({
-          desiredTier: S.optional(S.String),
-          clusterTier: S.optional(S.String),
+          nodeConfigDefaults: S.optional(__S(613, __c19, 5)),
         }),
-      ).annotate({ identifier: "EnterpriseConfig" });
+      ).annotate({ identifier: "NodePoolDefaults" });
     case 7:
       return S.suspend(() =>
         S.Struct({
-          hostMaintenancePolicy: S.optional(__S(449, __c14, 1)),
-          containerdConfig: S.optional(__S(430, __c13, 14)),
-          gcfsConfig: S.optional(__S(1888, __c59, 0)),
-          loggingConfig: S.optional(__S(399, __c12, 15)),
-          nodeKubeletConfig: S.optional(__S(396, __c12, 12)),
+          state: S.optional(S.String),
         }),
-      ).annotate({ identifier: "NodeConfigDefaults" });
+      ).annotate({ identifier: "AutopilotConversionStatus" });
     case 8:
       return S.suspend(() =>
         S.Struct({
-          nodeConfigDefaults: S.optional(__S(615, __c19, 7)),
+          clusterPolicyConfig: S.optional(__S(823, __c25, 23)),
+          privilegedAdmissionConfig: S.optional(__S(824, __c25, 24)),
+          conversionStatus: S.optional(__S(615, __c19, 7)),
+          workloadPolicyConfig: S.optional(__S(825, __c25, 25)),
+          enabled: S.optional(S.Boolean),
         }),
-      ).annotate({ identifier: "NodePoolDefaults" });
+      ).annotate({ identifier: "Autopilot" });
     case 9:
       return S.suspend(() =>
         S.Struct({
-          verticalPodAutoscaling: S.optional(__S(1888, __c59, 0)),
-          id: S.optional(S.String),
-          autopilot: S.optional(__S(609, __c19, 1)),
-          masterIpv4CidrBlock: S.optional(S.String),
-          enableK8sBetaApis: S.optional(__S(771, __c24, 3)),
-          workloadAltsConfig: S.optional(__S(772, __c24, 4)),
-          nodePools: S.optional(__S(576, __c18, 0)),
-          instanceGroupUrls: S.optional(__S(4128, __c129, 0)),
-          currentEmulatedVersion: S.optional(S.String),
-          networkPolicy: S.optional(__S(704, __c22, 0)),
-          enableTpu: S.optional(S.Boolean),
-          nodeIpv4CidrSize: S.optional(S.Number),
-          targetNodeVersion: S.optional(S.String),
-          networkConfig: S.optional(__S(611, __c19, 3)),
-          monitoringConfig: S.optional(__S(780, __c24, 12)),
-          identityServiceConfig: S.optional(__S(1888, __c59, 0)),
-          releaseChannel: S.optional(__S(775, __c24, 7)),
-          expireTime: S.optional(S.String),
-          endpoint: S.optional(S.String),
-          master: S.optional(__S(782, __c24, 14)),
-          resourceLabels: S.optional(__S(192, __c6, 0)),
-          privateCluster: S.optional(S.Boolean),
-          initialClusterVersion: S.optional(S.String),
-          createTime: S.optional(S.String),
-          masterAuth: S.optional(__S(673, __c21, 1)),
-          binaryAuthorization: S.optional(__S(785, __c24, 17)),
-          satisfiesPzs: S.optional(S.Boolean),
-          autoscaling: S.optional(__S(792, __c24, 24)),
-          locations: S.optional(__S(4128, __c129, 0)),
-          ipAllocationPolicy: S.optional(__S(612, __c19, 4)),
-          shieldedNodes: S.optional(__S(1888, __c59, 0)),
-          protectConfig: S.optional(__S(799, __c24, 31)),
-          controlPlaneEndpointsConfig: S.optional(__S(805, __c25, 5)),
-          defaultMaxPodsConstraint: S.optional(__S(480, __c15, 0)),
-          scheduleUpgradeConfig: S.optional(__S(1888, __c59, 0)),
-          alphaClusterFeatureGates: S.optional(__S(4128, __c129, 0)),
-          monitoringService: S.optional(S.String),
-          nodePoolAutoConfig: S.optional(__S(613, __c19, 5)),
-          fleet: S.optional(__S(806, __c25, 6)),
-          tpuConfig: S.optional(__S(807, __c25, 7)),
-          tpuIpv4CidrBlock: S.optional(S.String),
-          name: S.optional(S.String),
-          privateClusterConfig: S.optional(__S(808, __c25, 8)),
-          rbacBindingConfig: S.optional(__S(809, __c25, 9)),
-          addonsConfig: S.optional(__S(1925, __c60, 5)),
-          managedMachineLearningDiagnosticsConfig: S.optional(__S(1888, __c59, 0)),
-          statusMessage: S.optional(S.String),
-          costManagementConfig: S.optional(__S(1888, __c59, 0)),
           status: S.optional(S.String),
-          clusterIpv4Cidr: S.optional(S.String),
-          masterAuthorizedNetworksConfig: S.optional(__S(803, __c25, 3)),
-          parentProductConfig: S.optional(__S(810, __c25, 10)),
-          controlPlaneEgress: S.optional(__S(811, __c25, 11)),
-          gkeAutoUpgradeConfig: S.optional(__S(812, __c25, 12)),
-          securityPostureConfig: S.optional(__S(813, __c25, 13)),
-          satisfiesPzi: S.optional(S.Boolean),
-          nodeCreationConfig: S.optional(__S(814, __c25, 14)),
-          databaseEncryption: S.optional(__S(817, __c25, 17)),
-          description: S.optional(S.String),
-          nodeConfig: S.optional(__S(336, __c10, 16)),
-          zone: S.optional(S.String),
-          labelFingerprint: S.optional(S.String),
-          meshCertificates: S.optional(__S(818, __c25, 18)),
-          managedOpentelemetryConfig: S.optional(__S(776, __c24, 8)),
-          maintenancePolicy: S.optional(__S(649, __c20, 9)),
-          notificationConfig: S.optional(__S(821, __c25, 21)),
-          currentNodeVersion: S.optional(S.String),
+          initialClusterVersion: S.optional(S.String),
+          workloadIdentityConfig: S.optional(__S(768, __c24, 0)),
+          locations: S.optional(__S(4128, __c129, 0)),
+          nodeCreationConfig: S.optional(__S(769, __c24, 1)),
+          enterpriseConfig: S.optional(__S(608, __c19, 0)),
+          enableK8sBetaApis: S.optional(__S(770, __c24, 2)),
+          networkPolicy: S.optional(__S(704, __c22, 0)),
+          controlPlaneEndpointsConfig: S.optional(__S(776, __c24, 8)),
+          createTime: S.optional(S.String),
+          loggingConfig: S.optional(__S(778, __c24, 10)),
+          nodeIpv4CidrSize: S.optional(S.Number),
+          endpoint: S.optional(S.String),
+          autoscaling: S.optional(__S(785, __c24, 17)),
+          scheduleUpgradeConfig: S.optional(__S(1888, __c59, 0)),
           network: S.optional(S.String),
-          conditions: S.optional(__S(1953, __c61, 1)),
-          etag: S.optional(S.String),
-          confidentialNodes: S.optional(__S(497, __c15, 17)),
-          nodePoolUpgradeConcurrencyConfig: S.optional(__S(822, __c25, 22)),
-          enterpriseConfig: S.optional(__S(614, __c19, 6)),
-          nodePoolDefaults: S.optional(__S(616, __c19, 8)),
-          secretSyncConfig: S.optional(__S(824, __c25, 24)),
-          workloadIdentityConfig: S.optional(__S(825, __c25, 25)),
-          loggingService: S.optional(S.String),
-          servicesIpv4Cidr: S.optional(S.String),
-          compliancePostureConfig: S.optional(__S(828, __c25, 28)),
+          zone: S.optional(S.String),
           currentMasterVersion: S.optional(S.String),
-          legacyAbac: S.optional(__S(1888, __c59, 0)),
-          selfLink: S.optional(S.String),
-          resourceUsageExportConfig: S.optional(__S(830, __c25, 30)),
-          userManagedKeysConfig: S.optional(__S(831, __c25, 31)),
-          loggingConfig: S.optional(__S(832, __c26, 0)),
-          anonymousAuthenticationConfig: S.optional(__S(811, __c25, 11)),
-          rollbackSafeUpgrade: S.optional(__S(833, __c26, 1)),
-          podSecurityPolicyConfig: S.optional(__S(1888, __c59, 0)),
-          podAutoscaling: S.optional(__S(834, __c26, 2)),
-          subnetwork: S.optional(S.String),
-          clusterTelemetry: S.optional(__S(835, __c26, 3)),
-          currentNodeCount: S.optional(S.Number),
-          authenticatorGroupsConfig: S.optional(__S(836, __c26, 4)),
-          secretManagerConfig: S.optional(__S(838, __c26, 6)),
-          workloadCertificates: S.optional(__S(818, __c25, 18)),
-          enableKubernetesAlpha: S.optional(S.Boolean),
+          podAutoscaling: S.optional(__S(786, __c24, 18)),
+          shieldedNodes: S.optional(__S(1888, __c59, 0)),
+          secretSyncConfig: S.optional(__S(788, __c24, 20)),
+          instanceGroupUrls: S.optional(__S(4128, __c129, 0)),
+          tpuIpv4CidrBlock: S.optional(S.String),
+          workloadCertificates: S.optional(__S(789, __c24, 21)),
+          defaultMaxPodsConstraint: S.optional(__S(480, __c15, 0)),
+          id: S.optional(S.String),
           location: S.optional(S.String),
+          nodeConfig: S.optional(__S(332, __c10, 12)),
+          secretManagerConfig: S.optional(__S(791, __c24, 23)),
+          resourceLabels: S.optional(__S(192, __c6, 0)),
+          rbacBindingConfig: S.optional(__S(792, __c24, 24)),
+          verticalPodAutoscaling: S.optional(__S(1888, __c59, 0)),
+          privateCluster: S.optional(S.Boolean),
+          networkConfig: S.optional(__S(610, __c19, 2)),
+          managedMachineLearningDiagnosticsConfig: S.optional(__S(1888, __c59, 0)),
+          labelFingerprint: S.optional(S.String),
+          masterIpv4CidrBlock: S.optional(S.String),
+          workloadAltsConfig: S.optional(__S(796, __c24, 28)),
+          notificationConfig: S.optional(__S(799, __c24, 31)),
+          maintenancePolicy: S.optional(__S(649, __c20, 9)),
+          databaseEncryption: S.optional(__S(802, __c25, 2)),
+          nodePools: S.optional(__S(576, __c18, 0)),
+          nodePoolAutoConfig: S.optional(__S(611, __c19, 3)),
+          nodePoolUpgradeConcurrencyConfig: S.optional(__S(803, __c25, 3)),
+          loggingService: S.optional(S.String),
+          authenticatorGroupsConfig: S.optional(__S(804, __c25, 4)),
+          clusterIpv4Cidr: S.optional(S.String),
+          masterAuthorizedNetworksConfig: S.optional(__S(774, __c24, 6)),
+          userManagedKeysConfig: S.optional(__S(805, __c25, 5)),
           initialNodeCount: S.optional(S.Number),
+          enableKubernetesAlpha: S.optional(S.Boolean),
+          statusMessage: S.optional(S.String),
+          satisfiesPzs: S.optional(S.Boolean),
+          expireTime: S.optional(S.String),
+          tpuConfig: S.optional(__S(806, __c25, 6)),
+          controlPlaneEgress: S.optional(__S(807, __c25, 7)),
+          parentProductConfig: S.optional(__S(808, __c25, 8)),
+          anonymousAuthenticationConfig: S.optional(__S(807, __c25, 7)),
+          description: S.optional(S.String),
+          clusterTelemetry: S.optional(__S(809, __c25, 9)),
+          name: S.optional(S.String),
+          servicesIpv4Cidr: S.optional(S.String),
+          privateClusterConfig: S.optional(__S(810, __c25, 10)),
+          securityPostureConfig: S.optional(__S(811, __c25, 11)),
+          etag: S.optional(S.String),
+          targetNodeVersion: S.optional(S.String),
+          releaseChannel: S.optional(__S(795, __c24, 27)),
+          confidentialNodes: S.optional(__S(491, __c15, 11)),
+          currentNodeVersion: S.optional(S.String),
+          gkeAutoUpgradeConfig: S.optional(__S(812, __c25, 12)),
+          podSecurityPolicyConfig: S.optional(__S(1888, __c59, 0)),
+          rollbackSafeUpgrade: S.optional(__S(813, __c25, 13)),
+          selfLink: S.optional(S.String),
+          compliancePostureConfig: S.optional(__S(816, __c25, 16)),
+          fleet: S.optional(__S(817, __c25, 17)),
+          ipAllocationPolicy: S.optional(__S(612, __c19, 4)),
+          nodePoolDefaults: S.optional(__S(614, __c19, 6)),
+          autopilot: S.optional(__S(616, __c19, 8)),
+          currentNodeCount: S.optional(S.Number),
+          identityServiceConfig: S.optional(__S(1888, __c59, 0)),
+          binaryAuthorization: S.optional(__S(828, __c25, 28)),
+          alphaClusterFeatureGates: S.optional(__S(4128, __c129, 0)),
+          meshCertificates: S.optional(__S(789, __c24, 21)),
+          monitoringConfig: S.optional(__S(832, __c26, 0)),
+          currentEmulatedVersion: S.optional(S.String),
+          resourceUsageExportConfig: S.optional(__S(834, __c26, 2)),
+          enableTpu: S.optional(S.Boolean),
+          masterAuth: S.optional(__S(673, __c21, 1)),
+          subnetwork: S.optional(S.String),
+          legacyAbac: S.optional(__S(1888, __c59, 0)),
+          master: S.optional(__S(836, __c26, 4)),
+          conditions: S.optional(__S(1953, __c61, 1)),
+          addonsConfig: S.optional(__S(1925, __c60, 5)),
+          satisfiesPzi: S.optional(S.Boolean),
+          managedOpentelemetryConfig: S.optional(__S(829, __c25, 29)),
+          protectConfig: S.optional(__S(838, __c26, 6)),
+          monitoringService: S.optional(S.String),
+          costManagementConfig: S.optional(__S(1888, __c59, 0)),
         }),
       ).annotate({ identifier: "Cluster" });
   }
@@ -7707,76 +7714,76 @@ function __c20(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          duration: S.optional(S.String),
+          startTime: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "DailyMaintenanceWindow" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
           scope: S.optional(S.String),
           endTimeBehavior: S.optional(S.String),
         }),
       ).annotate({ identifier: "MaintenanceExclusionOptions" });
-    case 1:
+    case 2:
       return S.suspend(() =>
         S.Struct({
-          endTime: S.optional(S.String),
+          maintenanceExclusionOptions: S.optional(__S(641, __c20, 1)),
           startTime: S.optional(S.String),
-          maintenanceExclusionOptions: S.optional(__S(640, __c20, 0)),
+          endTime: S.optional(S.String),
         }),
       ).annotate({ identifier: "TimeWindow" });
-    case 2:
-      return S.Record(S.String, __S(641, __c20, 1));
     case 3:
+      return S.suspend(() =>
+        S.Struct({
+          recurrence: S.optional(S.String),
+          window: S.optional(__S(642, __c20, 2)),
+        }),
+      ).annotate({ identifier: "RecurringTimeWindow" });
+    case 4:
+      return S.Record(S.String, __S(642, __c20, 2));
+    case 5:
       return S.suspend(() =>
         S.Struct({
           minutes: S.optional(S.Number),
           nanos: S.optional(S.Number),
-          seconds: S.optional(S.Number),
           hours: S.optional(S.Number),
+          seconds: S.optional(S.Number),
         }),
       ).annotate({ identifier: "TimeOfDay" });
-    case 4:
-      return S.suspend(() =>
-        S.Struct({
-          windowStartTime: S.optional(__S(643, __c20, 3)),
-          recurrence: S.optional(S.String),
-          delayUntil: S.optional(__S(544, __c17, 0)),
-          windowDuration: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "RecurringMaintenanceWindow" });
-    case 5:
-      return S.suspend(() =>
-        S.Struct({
-          startTime: S.optional(S.String),
-          duration: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "DailyMaintenanceWindow" });
     case 6:
       return S.suspend(() =>
         S.Struct({
+          windowStartTime: S.optional(__S(645, __c20, 5)),
+          windowDuration: S.optional(S.String),
+          delayUntil: S.optional(__S(544, __c17, 0)),
           recurrence: S.optional(S.String),
-          window: S.optional(__S(641, __c20, 1)),
         }),
-      ).annotate({ identifier: "RecurringTimeWindow" });
+      ).annotate({ identifier: "RecurringMaintenanceWindow" });
     case 7:
       return S.suspend(() =>
         S.Struct({
-          maintenanceExclusions: S.optional(__S(642, __c20, 2)),
-          recurringMaintenanceWindow: S.optional(__S(644, __c20, 4)),
-          dailyMaintenanceWindow: S.optional(__S(645, __c20, 5)),
-          recurringWindow: S.optional(__S(646, __c20, 6)),
+          dailyMaintenanceWindow: S.optional(__S(640, __c20, 0)),
+          recurringWindow: S.optional(__S(643, __c20, 3)),
+          maintenanceExclusions: S.optional(__S(644, __c20, 4)),
+          recurringMaintenanceWindow: S.optional(__S(646, __c20, 6)),
         }),
       ).annotate({ identifier: "MaintenanceWindow" });
     case 8:
       return S.suspend(() =>
         S.Struct({
           lastMinorVersionDisruptionTime: S.optional(S.String),
-          lastDisruptionTime: S.optional(S.String),
           patchVersionDisruptionInterval: S.optional(S.String),
           minorVersionDisruptionInterval: S.optional(S.String),
+          lastDisruptionTime: S.optional(S.String),
         }),
       ).annotate({ identifier: "DisruptionBudget" });
     case 9:
       return S.suspend(() =>
         S.Struct({
-          resourceVersion: S.optional(S.String),
           window: S.optional(__S(647, __c20, 7)),
           disruptionBudget: S.optional(__S(648, __c20, 8)),
+          resourceVersion: S.optional(S.String),
         }),
       ).annotate({ identifier: "MaintenancePolicy" });
   }
@@ -7792,12 +7799,12 @@ function __c21(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          password: S.optional(S.String.pipe(T.SensitiveValue({}))),
-          clientKey: S.optional(S.String.pipe(T.SensitiveValue({}))),
-          clusterCaCertificate: S.optional(S.String),
-          clientCertificate: S.optional(S.String),
-          clientCertificateConfig: S.optional(__S(672, __c21, 0)),
           username: S.optional(S.String),
+          clientKey: S.optional(S.String.pipe(T.SensitiveValue({}))),
+          clientCertificate: S.optional(S.String),
+          password: S.optional(S.String.pipe(T.SensitiveValue({}))),
+          clientCertificateConfig: S.optional(__S(672, __c21, 0)),
+          clusterCaCertificate: S.optional(S.String),
         }),
       ).annotate({ identifier: "MasterAuth" });
   }
@@ -7807,8 +7814,8 @@ function __c22(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          provider: S.optional(S.String),
           enabled: S.optional(S.Boolean),
+          provider: S.optional(S.String),
         }),
       ).annotate({ identifier: "NetworkPolicy" });
   }
@@ -7828,223 +7835,237 @@ function __c24(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          allowlistPaths: S.optional(__S(4128, __c129, 0)),
+          workloadPool: S.optional(S.String),
+          identityNamespace: S.optional(S.String),
+          identityProvider: S.optional(S.String),
         }),
-      ).annotate({ identifier: "PrivilegedAdmissionConfig" });
+      ).annotate({ identifier: "WorkloadIdentityConfig" });
     case 1:
       return S.suspend(() =>
         S.Struct({
-          autopilotCompatibilityAuditingEnabled: S.optional(S.Boolean),
-          allowNetAdmin: S.optional(S.Boolean),
+          nodeCreationMode: S.optional(S.String),
         }),
-      ).annotate({ identifier: "WorkloadPolicyConfig" });
+      ).annotate({ identifier: "NodeCreationConfig" });
     case 2:
-      return S.suspend(() =>
-        S.Struct({
-          noStandardNodePools: S.optional(S.Boolean),
-          noSystemImpersonation: S.optional(S.Boolean),
-          noSystemMutation: S.optional(S.Boolean),
-          noUnsafeWebhooks: S.optional(S.Boolean),
-        }),
-      ).annotate({ identifier: "ClusterPolicyConfig" });
-    case 3:
       return S.suspend(() =>
         S.Struct({
           enabledApis: S.optional(__S(4128, __c129, 0)),
         }),
       ).annotate({ identifier: "K8sBetaAPIConfig" });
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          enableK8sTokensViaDns: S.optional(S.Boolean),
+          endpoint: S.optional(S.String),
+          allowExternalTraffic: S.optional(S.Boolean),
+          enableK8sCertsViaDns: S.optional(S.Boolean),
+        }),
+      ).annotate({ identifier: "DNSEndpointConfig" });
     case 4:
       return S.suspend(() =>
         S.Struct({
-          enableAlts: S.optional(S.Boolean),
+          displayName: S.optional(S.String),
+          cidrBlock: S.optional(S.String),
         }),
-      ).annotate({ identifier: "WorkloadALTSConfig" });
+      ).annotate({ identifier: "CidrBlock" });
     case 5:
-      return S.suspend(() =>
-        S.Struct({
-          totalEgressBandwidthTier: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "ClusterNetworkPerformanceConfig" });
+      return S.Array(__S(772, __c24, 4));
     case 6:
       return S.suspend(() =>
         S.Struct({
-          clusterDnsScope: S.optional(S.String),
-          clusterDns: S.optional(S.String),
-          clusterDnsDomain: S.optional(S.String),
-          additiveVpcScopeDnsDomain: S.optional(S.String),
+          cidrBlocks: S.optional(__S(773, __c24, 5)),
+          privateEndpointEnforcementEnabled: S.optional(S.Boolean),
+          gcpPublicCidrsAccessEnabled: S.optional(S.Boolean),
+          enabled: S.optional(S.Boolean),
         }),
-      ).annotate({ identifier: "DNSConfig" });
+      ).annotate({ identifier: "MasterAuthorizedNetworksConfig" });
     case 7:
       return S.suspend(() =>
         S.Struct({
-          channel: S.optional(S.String),
+          privateEndpointSubnetwork: S.optional(S.String),
+          globalAccess: S.optional(S.Boolean),
+          enablePublicEndpoint: S.optional(S.Boolean),
+          authorizedNetworksConfig: S.optional(__S(774, __c24, 6)),
+          privateEndpoint: S.optional(S.String),
+          publicEndpoint: S.optional(S.String),
+          enabled: S.optional(S.Boolean),
         }),
-      ).annotate({ identifier: "GatewayAPIConfig" });
+      ).annotate({ identifier: "IPEndpointsConfig" });
     case 8:
       return S.suspend(() =>
         S.Struct({
-          scope: S.optional(S.String),
+          dnsEndpointConfig: S.optional(__S(771, __c24, 3)),
+          ipEndpointsConfig: S.optional(__S(775, __c24, 7)),
         }),
-      ).annotate({ identifier: "AutoMonitoringConfig" });
+      ).annotate({ identifier: "ControlPlaneEndpointsConfig" });
     case 9:
-      return S.suspend(() =>
-        S.Struct({
-          autoMonitoringConfig: S.optional(__S(776, __c24, 8)),
-          enabled: S.optional(S.Boolean),
-        }),
-      ).annotate({ identifier: "ManagedPrometheusConfig" });
-    case 10:
       return S.suspend(() =>
         S.Struct({
           enableComponents: S.optional(__S(288, __c9, 0)),
         }),
-      ).annotate({ identifier: "MonitoringComponentConfig" });
+      ).annotate({ identifier: "LoggingComponentConfig" });
+    case 10:
+      return S.suspend(() =>
+        S.Struct({
+          componentConfig: S.optional(__S(777, __c24, 9)),
+        }),
+      ).annotate({ identifier: "LoggingConfig" });
     case 11:
-      return S.suspend(() =>
-        S.Struct({
-          relayMode: S.optional(S.String),
-          enableMetrics: S.optional(S.Boolean),
-          enableRelay: S.optional(S.Boolean),
-        }),
-      ).annotate({ identifier: "AdvancedDatapathObservabilityConfig" });
-    case 12:
-      return S.suspend(() =>
-        S.Struct({
-          managedPrometheusConfig: S.optional(__S(777, __c24, 9)),
-          componentConfig: S.optional(__S(778, __c24, 10)),
-          advancedDatapathObservabilityConfig: S.optional(__S(779, __c24, 11)),
-        }),
-      ).annotate({ identifier: "MonitoringConfig" });
-    case 13:
-      return S.suspend(() =>
-        S.Struct({
-          emulatedVersionTime: S.optional(S.String),
-          downgradableVersion: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "CompatibilityStatus" });
-    case 14:
-      return S.suspend(() =>
-        S.Struct({
-          compatibilityStatus: S.optional(__S(781, __c24, 13)),
-        }),
-      ).annotate({ identifier: "Master" });
-    case 15:
-      return S.suspend(() =>
-        S.Struct({
-          name: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "PolicyBinding" });
-    case 16:
-      return S.Array(__S(783, __c24, 15));
-    case 17:
-      return S.suspend(() =>
-        S.Struct({
-          evaluationMode: S.optional(S.String),
-          enabled: S.optional(S.Boolean),
-          policyBindings: S.optional(__S(784, __c24, 16)),
-        }),
-      ).annotate({ identifier: "BinaryAuthorization" });
-    case 18:
-      return S.suspend(() =>
-        S.Struct({
-          maximum: S.optional(S.BigInt.pipe(T.BigIntString())),
-          resourceType: S.optional(S.String),
-          minimum: S.optional(S.BigInt.pipe(T.BigIntString())),
-        }),
-      ).annotate({ identifier: "ResourceLimit" });
-    case 19:
-      return S.Array(__S(786, __c24, 18));
-    case 20:
       return S.suspend(() =>
         S.Struct({
           computeClass: S.optional(S.String),
           enabled: S.optional(S.Boolean),
         }),
       ).annotate({ identifier: "DefaultComputeClassConfig" });
-    case 21:
+    case 12:
       return S.suspend(() =>
         S.Struct({
-          delay: S.optional(S.String),
-          enabled: S.optional(S.Boolean),
-        }),
-      ).annotate({ identifier: "ScaleToZeroConfig" });
-    case 22:
-      return S.suspend(() =>
-        S.Struct({
-          minCpuPlatform: S.optional(S.String),
-          diskType: S.optional(S.String),
-          diskSizeGb: S.optional(S.Number),
-          serviceAccount: S.optional(S.String),
-          oauthScopes: S.optional(__S(4128, __c129, 0)),
-          shieldedInstanceConfig: S.optional(__S(450, __c14, 2)),
-          imageType: S.optional(S.String),
           management: S.optional(__S(353, __c11, 1)),
+          diskSizeGb: S.optional(S.Number),
+          diskType: S.optional(S.String),
+          shieldedInstanceConfig: S.optional(__S(448, __c14, 0)),
+          upgradeSettings: S.optional(__S(387, __c12, 3)),
+          oauthScopes: S.optional(__S(4128, __c129, 0)),
+          serviceAccount: S.optional(S.String),
+          minCpuPlatform: S.optional(S.String),
           bootDiskKmsKey: S.optional(S.String),
+          imageType: S.optional(S.String),
           insecureKubeletReadonlyPortEnabled: S.optional(S.Boolean),
-          upgradeSettings: S.optional(__S(388, __c12, 4)),
         }),
       ).annotate({ identifier: "AutoprovisioningNodePoolDefaults" });
-    case 23:
+    case 13:
+      return S.suspend(() =>
+        S.Struct({
+          resourceType: S.optional(S.String),
+          maximum: S.optional(S.BigInt.pipe(T.BigIntString())),
+          minimum: S.optional(S.BigInt.pipe(T.BigIntString())),
+        }),
+      ).annotate({ identifier: "ResourceLimit" });
+    case 14:
+      return S.Array(__S(781, __c24, 13));
+    case 15:
+      return S.suspend(() =>
+        S.Struct({
+          enabled: S.optional(S.Boolean),
+          delay: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "ScaleToZeroConfig" });
+    case 16:
       return S.suspend(() =>
         S.Struct({
           serviceAccountPermissionCheck: S.optional(S.String),
           authorizedServiceAccounts: S.optional(__S(4128, __c129, 0)),
         }),
       ).annotate({ identifier: "AutoprovisioningRestrictionConfig" });
+    case 17:
+      return S.suspend(() =>
+        S.Struct({
+          defaultComputeClassConfig: S.optional(__S(779, __c24, 11)),
+          autoprovisioningNodePoolDefaults: S.optional(__S(780, __c24, 12)),
+          autoscalingProfile: S.optional(S.String),
+          resourceLimits: S.optional(__S(782, __c24, 14)),
+          autopilotGeneralProfile: S.optional(S.String),
+          enableNodeAutoprovisioning: S.optional(S.Boolean),
+          scaleToZeroConfig: S.optional(__S(783, __c24, 15)),
+          autoprovisioningLocations: S.optional(__S(4128, __c129, 0)),
+          autoprovisioningRestrictionConfig: S.optional(__S(784, __c24, 16)),
+          managedAutoscalingDisabled: S.optional(S.Boolean),
+        }),
+      ).annotate({ identifier: "ClusterAutoscaling" });
+    case 18:
+      return S.suspend(() =>
+        S.Struct({
+          hpaProfile: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "PodAutoscaling" });
+    case 19:
+      return S.suspend(() =>
+        S.Struct({
+          enabled: S.optional(S.Boolean),
+          rotationInterval: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "SyncRotationConfig" });
+    case 20:
+      return S.suspend(() =>
+        S.Struct({
+          enabled: S.optional(S.Boolean),
+          rotationConfig: S.optional(__S(787, __c24, 19)),
+        }),
+      ).annotate({ identifier: "SecretSyncConfig" });
+    case 21:
+      return S.suspend(() =>
+        S.Struct({
+          enableCertificates: S.optional(S.Boolean),
+        }),
+      ).annotate({ identifier: "WorkloadCertificates" });
+    case 22:
+      return S.suspend(() =>
+        S.Struct({
+          rotationInterval: S.optional(S.String),
+          enabled: S.optional(S.Boolean),
+        }),
+      ).annotate({ identifier: "RotationConfig" });
+    case 23:
+      return S.suspend(() =>
+        S.Struct({
+          rotationConfig: S.optional(__S(790, __c24, 22)),
+          enabled: S.optional(S.Boolean),
+        }),
+      ).annotate({ identifier: "SecretManagerConfig" });
     case 24:
       return S.suspend(() =>
         S.Struct({
-          autoscalingProfile: S.optional(S.String),
-          autoprovisioningLocations: S.optional(__S(4128, __c129, 0)),
-          resourceLimits: S.optional(__S(787, __c24, 19)),
-          defaultComputeClassConfig: S.optional(__S(788, __c24, 20)),
-          managedAutoscalingDisabled: S.optional(S.Boolean),
-          autopilotGeneralProfile: S.optional(S.String),
-          scaleToZeroConfig: S.optional(__S(789, __c24, 21)),
-          autoprovisioningNodePoolDefaults: S.optional(__S(790, __c24, 22)),
-          enableNodeAutoprovisioning: S.optional(S.Boolean),
-          autoprovisioningRestrictionConfig: S.optional(__S(791, __c24, 23)),
+          enableInsecureBindingSystemAuthenticated: S.optional(S.Boolean),
+          enableInsecureBindingSystemUnauthenticated: S.optional(S.Boolean),
         }),
-      ).annotate({ identifier: "ClusterAutoscaling" });
+      ).annotate({ identifier: "RBACBindingConfig" });
     case 25:
       return S.suspend(() =>
         S.Struct({
-          rangeName: S.optional(S.String),
-          utilization: S.optional(S.Number),
+          additiveVpcScopeDnsDomain: S.optional(S.String),
+          clusterDns: S.optional(S.String),
+          clusterDnsScope: S.optional(S.String),
+          clusterDnsDomain: S.optional(S.String),
         }),
-      ).annotate({ identifier: "RangeInfo" });
+      ).annotate({ identifier: "DNSConfig" });
     case 26:
-      return S.Array(__S(793, __c24, 25));
+      return S.suspend(() =>
+        S.Struct({
+          totalEgressBandwidthTier: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "ClusterNetworkPerformanceConfig" });
     case 27:
       return S.suspend(() =>
         S.Struct({
-          podRangeNames: S.optional(__S(4128, __c129, 0)),
-          podRangeInfo: S.optional(__S(794, __c24, 26)),
+          channel: S.optional(S.String),
         }),
-      ).annotate({ identifier: "AdditionalPodRangesConfig" });
+      ).annotate({ identifier: "GatewayAPIConfig" });
     case 28:
       return S.suspend(() =>
         S.Struct({
-          subnetwork: S.optional(S.String),
-          status: S.optional(S.String),
-          podIpv4RangeNames: S.optional(__S(4128, __c129, 0)),
+          enableAlts: S.optional(S.Boolean),
         }),
-      ).annotate({ identifier: "AdditionalIPRangesConfig" });
+      ).annotate({ identifier: "WorkloadALTSConfig" });
     case 29:
-      return S.Array(__S(796, __c24, 28));
+      return S.suspend(() =>
+        S.Struct({
+          eventType: S.optional(__S(288, __c9, 0)),
+        }),
+      ).annotate({ identifier: "Filter" });
     case 30:
       return S.suspend(() =>
         S.Struct({
-          auditMode: S.optional(S.String),
+          enabled: S.optional(S.Boolean),
+          filter: S.optional(__S(797, __c24, 29)),
+          topic: S.optional(S.String),
         }),
-      ).annotate({ identifier: "WorkloadConfig" });
+      ).annotate({ identifier: "PubSub" });
     case 31:
       return S.suspend(() =>
         S.Struct({
-          workloadConfig: S.optional(__S(798, __c24, 30)),
-          workloadVulnerabilityMode: S.optional(S.String),
+          pubsub: S.optional(__S(798, __c24, 30)),
         }),
-      ).annotate({ identifier: "ProtectConfig" });
+      ).annotate({ identifier: "NotificationConfig" });
   }
 }
 function __c25(j: number): any {
@@ -8052,263 +8073,29 @@ function __c25(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          allowExternalTraffic: S.optional(S.Boolean),
-          endpoint: S.optional(S.String),
-          enableK8sTokensViaDns: S.optional(S.Boolean),
-          enableK8sCertsViaDns: S.optional(S.Boolean),
-        }),
-      ).annotate({ identifier: "DNSEndpointConfig" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          displayName: S.optional(S.String),
-          cidrBlock: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "CidrBlock" });
-    case 2:
-      return S.Array(__S(801, __c25, 1));
-    case 3:
-      return S.suspend(() =>
-        S.Struct({
-          privateEndpointEnforcementEnabled: S.optional(S.Boolean),
-          enabled: S.optional(S.Boolean),
-          gcpPublicCidrsAccessEnabled: S.optional(S.Boolean),
-          cidrBlocks: S.optional(__S(802, __c25, 2)),
-        }),
-      ).annotate({ identifier: "MasterAuthorizedNetworksConfig" });
-    case 4:
-      return S.suspend(() =>
-        S.Struct({
-          privateEndpoint: S.optional(S.String),
-          publicEndpoint: S.optional(S.String),
-          privateEndpointSubnetwork: S.optional(S.String),
-          globalAccess: S.optional(S.Boolean),
-          enablePublicEndpoint: S.optional(S.Boolean),
-          enabled: S.optional(S.Boolean),
-          authorizedNetworksConfig: S.optional(__S(803, __c25, 3)),
-        }),
-      ).annotate({ identifier: "IPEndpointsConfig" });
-    case 5:
-      return S.suspend(() =>
-        S.Struct({
-          dnsEndpointConfig: S.optional(__S(800, __c25, 0)),
-          ipEndpointsConfig: S.optional(__S(804, __c25, 4)),
-        }),
-      ).annotate({ identifier: "ControlPlaneEndpointsConfig" });
-    case 6:
-      return S.suspend(() =>
-        S.Struct({
-          project: S.optional(S.String),
-          membership: S.optional(S.String),
-          membershipType: S.optional(S.String),
-          preRegistered: S.optional(S.Boolean),
-        }),
-      ).annotate({ identifier: "Fleet" });
-    case 7:
-      return S.suspend(() =>
-        S.Struct({
-          useServiceNetworking: S.optional(S.Boolean),
-          enabled: S.optional(S.Boolean),
-          ipv4CidrBlock: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "TpuConfig" });
-    case 8:
-      return S.suspend(() =>
-        S.Struct({
-          enablePrivateNodes: S.optional(S.Boolean),
-          publicEndpoint: S.optional(S.String),
-          masterIpv4CidrBlock: S.optional(S.String),
-          enablePrivateEndpoint: S.optional(S.Boolean),
-          masterGlobalAccessConfig: S.optional(__S(1888, __c59, 0)),
-          privateEndpoint: S.optional(S.String),
-          privateEndpointSubnetwork: S.optional(S.String),
-          peeringName: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "PrivateClusterConfig" });
-    case 9:
-      return S.suspend(() =>
-        S.Struct({
-          enableInsecureBindingSystemAuthenticated: S.optional(S.Boolean),
-          enableInsecureBindingSystemUnauthenticated: S.optional(S.Boolean),
-        }),
-      ).annotate({ identifier: "RBACBindingConfig" });
-    case 10:
-      return S.suspend(() =>
-        S.Struct({
-          productName: S.optional(S.String),
-          labels: S.optional(__S(192, __c6, 0)),
-        }),
-      ).annotate({ identifier: "ParentProductConfig" });
-    case 11:
-      return S.suspend(() =>
-        S.Struct({
-          mode: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "ControlPlaneEgress" });
-    case 12:
-      return S.suspend(() =>
-        S.Struct({
-          patchMode: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "GkeAutoUpgradeConfig" });
-    case 13:
-      return S.suspend(() =>
-        S.Struct({
-          mode: S.optional(S.String),
-          vulnerabilityMode: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "SecurityPostureConfig" });
-    case 14:
-      return S.suspend(() =>
-        S.Struct({
-          nodeCreationMode: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "NodeCreationConfig" });
-    case 15:
-      return S.suspend(() =>
-        S.Struct({
-          keyName: S.optional(S.String),
           timestamp: S.optional(S.String),
+          keyName: S.optional(S.String),
           errorMessage: S.optional(S.String),
         }),
       ).annotate({ identifier: "OperationError" });
-    case 16:
-      return S.Array(__S(815, __c25, 15));
-    case 17:
+    case 1:
+      return S.Array(__S(800, __c25, 0));
+    case 2:
       return S.suspend(() =>
         S.Struct({
-          decryptionKeys: S.optional(__S(4128, __c129, 0)),
-          state: S.optional(S.String),
           keyName: S.optional(S.String),
-          lastOperationErrors: S.optional(__S(816, __c25, 16)),
           currentState: S.optional(S.String),
+          state: S.optional(S.String),
+          lastOperationErrors: S.optional(__S(801, __c25, 1)),
+          decryptionKeys: S.optional(__S(4128, __c129, 0)),
         }),
       ).annotate({ identifier: "DatabaseEncryption" });
-    case 18:
-      return S.suspend(() =>
-        S.Struct({
-          enableCertificates: S.optional(S.Boolean),
-        }),
-      ).annotate({ identifier: "MeshCertificates" });
-    case 19:
-      return S.suspend(() =>
-        S.Struct({
-          eventType: S.optional(__S(288, __c9, 0)),
-        }),
-      ).annotate({ identifier: "Filter" });
-    case 20:
-      return S.suspend(() =>
-        S.Struct({
-          filter: S.optional(__S(819, __c25, 19)),
-          enabled: S.optional(S.Boolean),
-          topic: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "PubSub" });
-    case 21:
-      return S.suspend(() =>
-        S.Struct({
-          pubsub: S.optional(__S(820, __c25, 20)),
-        }),
-      ).annotate({ identifier: "NotificationConfig" });
-    case 22:
+    case 3:
       return S.suspend(() =>
         S.Struct({
           maxCount: S.optional(S.BigInt.pipe(T.BigIntString())),
         }),
       ).annotate({ identifier: "NodePoolUpgradeConcurrencyConfig" });
-    case 23:
-      return S.suspend(() =>
-        S.Struct({
-          rotationInterval: S.optional(S.String),
-          enabled: S.optional(S.Boolean),
-        }),
-      ).annotate({ identifier: "SyncRotationConfig" });
-    case 24:
-      return S.suspend(() =>
-        S.Struct({
-          rotationConfig: S.optional(__S(823, __c25, 23)),
-          enabled: S.optional(S.Boolean),
-        }),
-      ).annotate({ identifier: "SecretSyncConfig" });
-    case 25:
-      return S.suspend(() =>
-        S.Struct({
-          identityProvider: S.optional(S.String),
-          identityNamespace: S.optional(S.String),
-          workloadPool: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "WorkloadIdentityConfig" });
-    case 26:
-      return S.suspend(() =>
-        S.Struct({
-          standard: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "ComplianceStandard" });
-    case 27:
-      return S.Array(__S(826, __c25, 26));
-    case 28:
-      return S.suspend(() =>
-        S.Struct({
-          complianceStandards: S.optional(__S(827, __c25, 27)),
-          mode: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "CompliancePostureConfig" });
-    case 29:
-      return S.suspend(() =>
-        S.Struct({
-          datasetId: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "BigQueryDestination" });
-    case 30:
-      return S.suspend(() =>
-        S.Struct({
-          enableNetworkEgressMetering: S.optional(S.Boolean),
-          consumptionMeteringConfig: S.optional(__S(1888, __c59, 0)),
-          bigqueryDestination: S.optional(__S(829, __c25, 29)),
-        }),
-      ).annotate({ identifier: "ResourceUsageExportConfig" });
-    case 31:
-      return S.suspend(() =>
-        S.Struct({
-          serviceAccountSigningKeys: S.optional(__S(4128, __c129, 0)),
-          etcdPeerCa: S.optional(S.String),
-          gkeopsEtcdBackupEncryptionKey: S.optional(S.String),
-          aggregationCa: S.optional(S.String),
-          etcdApiCa: S.optional(S.String),
-          controlPlaneDiskEncryptionKey: S.optional(S.String),
-          controlPlaneDiskEncryptionKeyVersions: S.optional(__S(4128, __c129, 0)),
-          clusterCa: S.optional(S.String),
-          serviceAccountVerificationKeys: S.optional(__S(4128, __c129, 0)),
-        }),
-      ).annotate({ identifier: "UserManagedKeysConfig" });
-  }
-}
-function __c26(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          componentConfig: S.optional(__S(778, __c24, 10)),
-        }),
-      ).annotate({ identifier: "LoggingConfig" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          controlPlaneSoakDuration: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "RollbackSafeUpgrade" });
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
-          hpaProfile: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "PodAutoscaling" });
-    case 3:
-      return S.suspend(() =>
-        S.Struct({
-          type: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "ClusterTelemetry" });
     case 4:
       return S.suspend(() =>
         S.Struct({
@@ -8319,17 +8106,237 @@ function __c26(j: number): any {
     case 5:
       return S.suspend(() =>
         S.Struct({
-          enabled: S.optional(S.Boolean),
-          rotationInterval: S.optional(S.String),
+          etcdPeerCa: S.optional(S.String),
+          clusterCa: S.optional(S.String),
+          serviceAccountVerificationKeys: S.optional(__S(4128, __c129, 0)),
+          controlPlaneDiskEncryptionKey: S.optional(S.String),
+          etcdApiCa: S.optional(S.String),
+          aggregationCa: S.optional(S.String),
+          serviceAccountSigningKeys: S.optional(__S(4128, __c129, 0)),
+          controlPlaneDiskEncryptionKeyVersions: S.optional(__S(4128, __c129, 0)),
+          gkeopsEtcdBackupEncryptionKey: S.optional(S.String),
         }),
-      ).annotate({ identifier: "RotationConfig" });
+      ).annotate({ identifier: "UserManagedKeysConfig" });
     case 6:
       return S.suspend(() =>
         S.Struct({
+          useServiceNetworking: S.optional(S.Boolean),
           enabled: S.optional(S.Boolean),
-          rotationConfig: S.optional(__S(837, __c26, 5)),
+          ipv4CidrBlock: S.optional(S.String),
         }),
-      ).annotate({ identifier: "SecretManagerConfig" });
+      ).annotate({ identifier: "TpuConfig" });
+    case 7:
+      return S.suspend(() =>
+        S.Struct({
+          mode: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "ControlPlaneEgress" });
+    case 8:
+      return S.suspend(() =>
+        S.Struct({
+          labels: S.optional(__S(192, __c6, 0)),
+          productName: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "ParentProductConfig" });
+    case 9:
+      return S.suspend(() =>
+        S.Struct({
+          type: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "ClusterTelemetry" });
+    case 10:
+      return S.suspend(() =>
+        S.Struct({
+          enablePrivateEndpoint: S.optional(S.Boolean),
+          peeringName: S.optional(S.String),
+          publicEndpoint: S.optional(S.String),
+          privateEndpointSubnetwork: S.optional(S.String),
+          enablePrivateNodes: S.optional(S.Boolean),
+          privateEndpoint: S.optional(S.String),
+          masterIpv4CidrBlock: S.optional(S.String),
+          masterGlobalAccessConfig: S.optional(__S(1888, __c59, 0)),
+        }),
+      ).annotate({ identifier: "PrivateClusterConfig" });
+    case 11:
+      return S.suspend(() =>
+        S.Struct({
+          mode: S.optional(S.String),
+          vulnerabilityMode: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "SecurityPostureConfig" });
+    case 12:
+      return S.suspend(() =>
+        S.Struct({
+          patchMode: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "GkeAutoUpgradeConfig" });
+    case 13:
+      return S.suspend(() =>
+        S.Struct({
+          controlPlaneSoakDuration: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "RollbackSafeUpgrade" });
+    case 14:
+      return S.suspend(() =>
+        S.Struct({
+          standard: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "ComplianceStandard" });
+    case 15:
+      return S.Array(__S(814, __c25, 14));
+    case 16:
+      return S.suspend(() =>
+        S.Struct({
+          complianceStandards: S.optional(__S(815, __c25, 15)),
+          mode: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "CompliancePostureConfig" });
+    case 17:
+      return S.suspend(() =>
+        S.Struct({
+          membershipType: S.optional(S.String),
+          membership: S.optional(S.String),
+          preRegistered: S.optional(S.Boolean),
+          project: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "Fleet" });
+    case 18:
+      return S.suspend(() =>
+        S.Struct({
+          subnetwork: S.optional(S.String),
+          status: S.optional(S.String),
+          podIpv4RangeNames: S.optional(__S(4128, __c129, 0)),
+        }),
+      ).annotate({ identifier: "AdditionalIPRangesConfig" });
+    case 19:
+      return S.Array(__S(818, __c25, 18));
+    case 20:
+      return S.suspend(() =>
+        S.Struct({
+          utilization: S.optional(S.Number),
+          rangeName: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "RangeInfo" });
+    case 21:
+      return S.Array(__S(820, __c25, 20));
+    case 22:
+      return S.suspend(() =>
+        S.Struct({
+          podRangeInfo: S.optional(__S(821, __c25, 21)),
+          podRangeNames: S.optional(__S(4128, __c129, 0)),
+        }),
+      ).annotate({ identifier: "AdditionalPodRangesConfig" });
+    case 23:
+      return S.suspend(() =>
+        S.Struct({
+          noSystemImpersonation: S.optional(S.Boolean),
+          noStandardNodePools: S.optional(S.Boolean),
+          noSystemMutation: S.optional(S.Boolean),
+          noUnsafeWebhooks: S.optional(S.Boolean),
+        }),
+      ).annotate({ identifier: "ClusterPolicyConfig" });
+    case 24:
+      return S.suspend(() =>
+        S.Struct({
+          allowlistPaths: S.optional(__S(4128, __c129, 0)),
+        }),
+      ).annotate({ identifier: "PrivilegedAdmissionConfig" });
+    case 25:
+      return S.suspend(() =>
+        S.Struct({
+          allowNetAdmin: S.optional(S.Boolean),
+          autopilotCompatibilityAuditingEnabled: S.optional(S.Boolean),
+        }),
+      ).annotate({ identifier: "WorkloadPolicyConfig" });
+    case 26:
+      return S.suspend(() =>
+        S.Struct({
+          name: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "PolicyBinding" });
+    case 27:
+      return S.Array(__S(826, __c25, 26));
+    case 28:
+      return S.suspend(() =>
+        S.Struct({
+          enabled: S.optional(S.Boolean),
+          evaluationMode: S.optional(S.String),
+          policyBindings: S.optional(__S(827, __c25, 27)),
+        }),
+      ).annotate({ identifier: "BinaryAuthorization" });
+    case 29:
+      return S.suspend(() =>
+        S.Struct({
+          scope: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "AutoMonitoringConfig" });
+    case 30:
+      return S.suspend(() =>
+        S.Struct({
+          enabled: S.optional(S.Boolean),
+          autoMonitoringConfig: S.optional(__S(829, __c25, 29)),
+        }),
+      ).annotate({ identifier: "ManagedPrometheusConfig" });
+    case 31:
+      return S.suspend(() =>
+        S.Struct({
+          enableRelay: S.optional(S.Boolean),
+          enableMetrics: S.optional(S.Boolean),
+          relayMode: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "AdvancedDatapathObservabilityConfig" });
+  }
+}
+function __c26(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          componentConfig: S.optional(__S(777, __c24, 9)),
+          managedPrometheusConfig: S.optional(__S(830, __c25, 30)),
+          advancedDatapathObservabilityConfig: S.optional(__S(831, __c25, 31)),
+        }),
+      ).annotate({ identifier: "MonitoringConfig" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          datasetId: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "BigQueryDestination" });
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          enableNetworkEgressMetering: S.optional(S.Boolean),
+          consumptionMeteringConfig: S.optional(__S(1888, __c59, 0)),
+          bigqueryDestination: S.optional(__S(833, __c26, 1)),
+        }),
+      ).annotate({ identifier: "ResourceUsageExportConfig" });
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          downgradableVersion: S.optional(S.String),
+          emulatedVersionTime: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "CompatibilityStatus" });
+    case 4:
+      return S.suspend(() =>
+        S.Struct({
+          compatibilityStatus: S.optional(__S(835, __c26, 3)),
+        }),
+      ).annotate({ identifier: "Master" });
+    case 5:
+      return S.suspend(() =>
+        S.Struct({
+          auditMode: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "WorkloadConfig" });
+    case 6:
+      return S.suspend(() =>
+        S.Struct({
+          workloadConfig: S.optional(__S(837, __c26, 5)),
+          workloadVulnerabilityMode: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "ProtectConfig" });
   }
 }
 function __c27(j: number): any {
@@ -8357,11 +8364,11 @@ function __c28(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          clusterId: S.optional(S.String),
+          zone: S.optional(S.String),
           projectId: S.optional(S.String),
           parent: S.optional(S.String),
-          zone: S.optional(S.String),
           nodePool: S.optional(__S(338, __c10, 18)),
+          clusterId: S.optional(S.String),
         }),
       ).annotate({ identifier: "CreateNodePoolRequest" });
   }
@@ -8432,10 +8439,10 @@ function __c32(j: number): any {
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
-          projectId: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
-          zone: S.optional(S.String.pipe(T.Query())),
+          projectId: S.optional(S.String.pipe(T.Query())),
           clusterId: S.optional(S.String.pipe(T.Query())),
+          zone: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "DELETE",
@@ -8452,11 +8459,11 @@ function __c33(j: number): any {
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
-          name: S.String.pipe(T.Label()),
-          nodePoolId: S.optional(S.String.pipe(T.Query())),
-          clusterId: S.optional(S.String.pipe(T.Query())),
-          zone: S.optional(S.String.pipe(T.Query())),
           projectId: S.optional(S.String.pipe(T.Query())),
+          zone: S.optional(S.String.pipe(T.Query())),
+          name: S.String.pipe(T.Label()),
+          clusterId: S.optional(S.String.pipe(T.Query())),
+          nodePoolId: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "DELETE",
@@ -8473,10 +8480,10 @@ function __c34(j: number): any {
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
-          zone: S.String.pipe(T.Label()),
           name: S.optional(S.String.pipe(T.Query())),
-          projectId: S.String.pipe(T.Label()),
           clusterId: S.String.pipe(T.Label()),
+          projectId: S.String.pipe(T.Label()),
+          zone: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
             method: "DELETE",
@@ -8493,11 +8500,11 @@ function __c35(j: number): any {
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
-          clusterId: S.String.pipe(T.Label()),
-          name: S.optional(S.String.pipe(T.Query())),
-          zone: S.String.pipe(T.Label()),
           nodePoolId: S.String.pipe(T.Label()),
+          name: S.optional(S.String.pipe(T.Query())),
           projectId: S.String.pipe(T.Label()),
+          clusterId: S.String.pipe(T.Label()),
+          zone: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
             method: "DELETE",
@@ -8532,21 +8539,21 @@ function __c37(j: number): any {
       return S.suspend(() =>
         S.Struct({
           previousVersion: S.optional(S.String),
-          mode: S.optional(S.String),
           controlPlaneUpgradeRollbackEndTime: S.optional(S.String),
+          mode: S.optional(S.String),
         }),
       ).annotate({ identifier: "RollbackSafeUpgradeStatus" });
     case 1:
       return S.suspend(() =>
         S.Struct({
-          minorTargetVersion: S.optional(S.String),
+          autoUpgradeStatus: S.optional(__S(288, __c9, 0)),
+          rollbackSafeUpgradeStatus: S.optional(__S(1184, __c37, 0)),
           patchTargetVersion: S.optional(S.String),
           upgradeDetails: S.optional(__S(1217, __c38, 1)),
           pausedReason: S.optional(__S(288, __c9, 0)),
-          autoUpgradeStatus: S.optional(__S(288, __c9, 0)),
           endOfStandardSupportTimestamp: S.optional(S.String),
           endOfExtendedSupportTimestamp: S.optional(S.String),
-          rollbackSafeUpgradeStatus: S.optional(__S(1184, __c37, 0)),
+          minorTargetVersion: S.optional(S.String),
         }),
       ).annotate({ identifier: "ClusterUpgradeInfo" });
   }
@@ -8556,14 +8563,14 @@ function __c38(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          initialVersion: S.optional(S.String),
-          startType: S.optional(S.String),
-          targetEmulatedVersion: S.optional(S.String),
-          state: S.optional(S.String),
-          initialEmulatedVersion: S.optional(S.String),
-          startTime: S.optional(S.String),
           endTime: S.optional(S.String),
+          targetEmulatedVersion: S.optional(S.String),
+          startTime: S.optional(S.String),
           targetVersion: S.optional(S.String),
+          startType: S.optional(S.String),
+          initialEmulatedVersion: S.optional(S.String),
+          initialVersion: S.optional(S.String),
+          state: S.optional(S.String),
         }),
       ).annotate({ identifier: "UpgradeDetails" });
     case 1:
@@ -8576,8 +8583,8 @@ function __c39(j: number): any {
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
-          version: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
+          version: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -8594,8 +8601,8 @@ function __c40(j: number): any {
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
-          version: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
+          version: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -8619,14 +8626,14 @@ function __c41(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          pausedReason: S.optional(__S(288, __c9, 0)),
           patchTargetVersion: S.optional(S.String),
-          autoUpgradeStatus: S.optional(__S(288, __c9, 0)),
-          upgradeDetails: S.optional(__S(1217, __c38, 1)),
-          minorTargetVersion: S.optional(S.String),
-          customImageInfo: S.optional(__S(1312, __c41, 0)),
           endOfStandardSupportTimestamp: S.optional(S.String),
           endOfExtendedSupportTimestamp: S.optional(S.String),
+          autoUpgradeStatus: S.optional(__S(288, __c9, 0)),
+          customImageInfo: S.optional(__S(1312, __c41, 0)),
+          upgradeDetails: S.optional(__S(1217, __c38, 1)),
+          pausedReason: S.optional(__S(288, __c9, 0)),
+          minorTargetVersion: S.optional(S.String),
         }),
       ).annotate({ identifier: "NodePoolUpgradeInfo" });
   }
@@ -8637,8 +8644,8 @@ function __c42(j: number): any {
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
-          version: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
+          version: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -8667,14 +8674,14 @@ function __c43(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          x: S.optional(S.String),
-          y: S.optional(S.String),
           n: S.optional(S.String),
           alg: S.optional(S.String),
-          kty: S.optional(S.String),
-          use: S.optional(S.String),
           kid: S.optional(S.String),
+          y: S.optional(S.String),
+          kty: S.optional(S.String),
           crv: S.optional(S.String),
+          use: S.optional(S.String),
+          x: S.optional(S.String),
           e: S.optional(S.String),
         }),
       ).annotate({ identifier: "Jwk" });
@@ -8683,8 +8690,8 @@ function __c43(j: number): any {
     case 3:
       return S.suspend(() =>
         S.Struct({
-          cacheHeader: S.optional(__S(1408, __c44, 0)),
           keys: S.optional(__S(1378, __c43, 2)),
+          cacheHeader: S.optional(__S(1408, __c44, 0)),
         }),
       ).annotate({ identifier: "GetJSONWebKeysResponse" });
   }
@@ -8695,8 +8702,8 @@ function __c44(j: number): any {
       return S.suspend(() =>
         S.Struct({
           expires: S.optional(S.String),
-          age: S.optional(S.BigInt.pipe(T.BigIntString())),
           directive: S.optional(S.String),
+          age: S.optional(S.BigInt.pipe(T.BigIntString())),
         }),
       ).annotate({ identifier: "HttpCacheControlResponseHeader" });
   }
@@ -8721,14 +8728,14 @@ function __c45(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          response_types_supported: S.optional(__S(4128, __c129, 0)),
-          issuer: S.optional(S.String),
-          claims_supported: S.optional(__S(4128, __c129, 0)),
-          grant_types: S.optional(__S(4128, __c129, 0)),
-          id_token_signing_alg_values_supported: S.optional(__S(4128, __c129, 0)),
-          cacheHeader: S.optional(__S(1408, __c44, 0)),
           subject_types_supported: S.optional(__S(4128, __c129, 0)),
+          id_token_signing_alg_values_supported: S.optional(__S(4128, __c129, 0)),
           jwks_uri: S.optional(S.String),
+          cacheHeader: S.optional(__S(1408, __c44, 0)),
+          claims_supported: S.optional(__S(4128, __c129, 0)),
+          issuer: S.optional(S.String),
+          grant_types: S.optional(__S(4128, __c129, 0)),
+          response_types_supported: S.optional(__S(4128, __c129, 0)),
         }),
       ).annotate({ identifier: "GetOpenIDConfigResponse" });
   }
@@ -8756,9 +8763,9 @@ function __c47(j: number): any {
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
-          clusterId: S.optional(S.String.pipe(T.Query())),
-          projectId: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
+          projectId: S.optional(S.String.pipe(T.Query())),
+          clusterId: S.optional(S.String.pipe(T.Query())),
           zone: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
@@ -8777,9 +8784,9 @@ function __c48(j: number): any {
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
           zone: S.optional(S.String.pipe(T.Query())),
-          clusterId: S.optional(S.String.pipe(T.Query())),
-          nodePoolId: S.optional(S.String.pipe(T.Query())),
           projectId: S.optional(S.String.pipe(T.Query())),
+          nodePoolId: S.optional(S.String.pipe(T.Query())),
+          clusterId: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -8797,10 +8804,10 @@ function __c49(j: number): any {
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
-          projectId: S.optional(S.String.pipe(T.Query())),
+          operationId: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
           zone: S.optional(S.String.pipe(T.Query())),
-          operationId: S.optional(S.String.pipe(T.Query())),
+          projectId: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -8817,10 +8824,10 @@ function __c50(j: number): any {
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
-          clusterId: S.String.pipe(T.Label()),
-          zone: S.String.pipe(T.Label()),
-          name: S.optional(S.String.pipe(T.Query())),
           projectId: S.String.pipe(T.Label()),
+          name: S.optional(S.String.pipe(T.Query())),
+          zone: S.String.pipe(T.Label()),
+          clusterId: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
             method: "GET",
@@ -8837,11 +8844,11 @@ function __c51(j: number): any {
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
-          projectId: S.String.pipe(T.Label()),
-          name: S.optional(S.String.pipe(T.Query())),
-          zone: S.String.pipe(T.Label()),
-          nodePoolId: S.String.pipe(T.Label()),
           clusterId: S.String.pipe(T.Label()),
+          nodePoolId: S.String.pipe(T.Label()),
+          zone: S.String.pipe(T.Label()),
+          name: S.optional(S.String.pipe(T.Query())),
+          projectId: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
             method: "GET",
@@ -8858,9 +8865,9 @@ function __c52(j: number): any {
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
-          projectId: S.String.pipe(T.Label()),
           operationId: S.String.pipe(T.Label()),
           zone: S.String.pipe(T.Label()),
+          projectId: S.String.pipe(T.Label()),
           name: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
@@ -8878,8 +8885,8 @@ function __c53(j: number): any {
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
-          projectId: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
+          projectId: S.optional(S.String.pipe(T.Query())),
           zone: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
@@ -8905,13 +8912,13 @@ function __c54(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          defaultVersion: S.optional(S.String),
-          validVersions: S.optional(__S(4128, __c129, 0)),
-          previewVersions: S.optional(__S(4128, __c129, 0)),
-          availableVersions: S.optional(__S(1729, __c54, 1)),
-          channel: S.optional(S.String),
-          upgradeTargetVersion: S.optional(S.String),
           customVersions: S.optional(__S(4128, __c129, 0)),
+          availableVersions: S.optional(__S(1729, __c54, 1)),
+          previewVersions: S.optional(__S(4128, __c129, 0)),
+          upgradeTargetVersion: S.optional(S.String),
+          validVersions: S.optional(__S(4128, __c129, 0)),
+          channel: S.optional(S.String),
+          defaultVersion: S.optional(S.String),
         }),
       ).annotate({ identifier: "ReleaseChannelConfig" });
     case 3:
@@ -8937,13 +8944,13 @@ function __c54(j: number): any {
     case 8:
       return S.suspend(() =>
         S.Struct({
-          validMasterVersions: S.optional(__S(4128, __c129, 0)),
           defaultClusterVersion: S.optional(S.String),
+          validMasterVersions: S.optional(__S(4128, __c129, 0)),
+          defaultImageType: S.optional(S.String),
+          channels: S.optional(__S(1731, __c54, 3)),
+          windowsVersionMaps: S.optional(__S(1735, __c54, 7)),
           validImageTypes: S.optional(__S(4128, __c129, 0)),
           validNodeVersions: S.optional(__S(4128, __c129, 0)),
-          channels: S.optional(__S(1731, __c54, 3)),
-          defaultImageType: S.optional(S.String),
-          windowsVersionMaps: S.optional(__S(1735, __c54, 7)),
         }),
       ).annotate({ identifier: "ServerConfig" });
   }
@@ -8954,9 +8961,9 @@ function __c55(j: number): any {
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
-          zone: S.String.pipe(T.Label()),
           name: S.optional(S.String.pipe(T.Query())),
           projectId: S.String.pipe(T.Label()),
+          zone: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
             method: "GET",
@@ -8976,8 +8983,8 @@ function __c56(j: number): any {
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
             projectId: S.String.pipe(T.Label()),
-            zone: S.String.pipe(T.Label()),
             clusterId: S.String.pipe(T.Label()),
+            zone: S.String.pipe(T.Label()),
           }),
         ).pipe(
           T.Http({
@@ -8994,11 +9001,11 @@ function __c57(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          enabled: S.optional(S.Boolean),
-          zone: S.optional(S.String),
           projectId: S.optional(S.String),
-          clusterId: S.optional(S.String),
           name: S.optional(S.String),
+          zone: S.optional(S.String),
+          enabled: S.optional(S.Boolean),
+          clusterId: S.optional(S.String),
         }),
       ).annotate({ identifier: "SetLegacyAbacRequest" });
   }
@@ -9032,13 +9039,13 @@ function __c59(j: number): any {
         S.Struct({
           enabled: S.optional(S.Boolean),
         }),
-      ).annotate({ identifier: "GcsFuseCsiDriverConfig" });
+      ).annotate({ identifier: "DnsCacheConfig" });
     case 1:
       return S.suspend(() =>
         S.Struct({
           disabled: S.optional(S.Boolean),
         }),
-      ).annotate({ identifier: "HttpLoadBalancing" });
+      ).annotate({ identifier: "NetworkPolicyConfig" });
   }
 }
 function __c60(j: number): any {
@@ -9046,72 +9053,72 @@ function __c60(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          auth: S.optional(S.String),
-          disabled: S.optional(S.Boolean),
+          apiKeySecretUri: S.optional(S.String),
+          effectiveImageTag: S.optional(S.String),
+          imageTag: S.optional(S.String),
+          systemCriticalPriorityEnabled: S.optional(S.Boolean),
+          enabled: S.optional(S.Boolean),
+          proxySecretUri: S.optional(S.String),
+          registrySecretUri: S.optional(S.String),
         }),
-      ).annotate({ identifier: "IstioConfig" });
+      ).annotate({ identifier: "WizSensorConfig" });
     case 1:
       return S.suspend(() =>
         S.Struct({
-          enableLegacyLustrePort: S.optional(S.Boolean),
-          disableMultiNic: S.optional(S.Boolean),
           enabled: S.optional(S.Boolean),
+          disableMultiNic: S.optional(S.Boolean),
+          enableLegacyLustrePort: S.optional(S.Boolean),
         }),
       ).annotate({ identifier: "LustreCsiDriverConfig" });
     case 2:
       return S.suspend(() =>
         S.Struct({
-          apiKeySecretUri: S.optional(S.String),
-          systemCriticalPriorityEnabled: S.optional(S.Boolean),
-          proxySecretUri: S.optional(S.String),
-          enabled: S.optional(S.Boolean),
-          registrySecretUri: S.optional(S.String),
-          effectiveImageTag: S.optional(S.String),
-          imageTag: S.optional(S.String),
+          auth: S.optional(S.String),
+          disabled: S.optional(S.Boolean),
         }),
-      ).annotate({ identifier: "WizSensorConfig" });
+      ).annotate({ identifier: "IstioConfig" });
     case 3:
-      return S.suspend(() =>
-        S.Struct({
-          rayClusterLoggingConfig: S.optional(__S(1888, __c59, 0)),
-          rayClusterMonitoringConfig: S.optional(__S(1888, __c59, 0)),
-          enabled: S.optional(S.Boolean),
-        }),
-      ).annotate({ identifier: "RayOperatorConfig" });
-    case 4:
       return S.suspend(() =>
         S.Struct({
           disabled: S.optional(S.Boolean),
           loadBalancerType: S.optional(S.String),
         }),
       ).annotate({ identifier: "CloudRunConfig" });
+    case 4:
+      return S.suspend(() =>
+        S.Struct({
+          rayClusterLoggingConfig: S.optional(__S(1888, __c59, 0)),
+          enabled: S.optional(S.Boolean),
+          rayClusterMonitoringConfig: S.optional(__S(1888, __c59, 0)),
+        }),
+      ).annotate({ identifier: "RayOperatorConfig" });
     case 5:
       return S.suspend(() =>
         S.Struct({
-          gcsFuseCsiDriverConfig: S.optional(__S(1888, __c59, 0)),
-          statefulHaConfig: S.optional(__S(1888, __c59, 0)),
-          httpLoadBalancing: S.optional(__S(1889, __c59, 1)),
-          highScaleCheckpointingConfig: S.optional(__S(1888, __c59, 0)),
-          podSnapshotConfig: S.optional(__S(1888, __c59, 0)),
-          networkPolicyConfig: S.optional(__S(1889, __c59, 1)),
-          istioConfig: S.optional(__S(1920, __c60, 0)),
-          slurmOperatorConfig: S.optional(__S(1888, __c59, 0)),
-          horizontalPodAutoscaling: S.optional(__S(1889, __c59, 1)),
-          kubernetesDashboard: S.optional(__S(1889, __c59, 1)),
-          nodeReadinessConfig: S.optional(__S(1888, __c59, 0)),
-          gkeBackupAgentConfig: S.optional(__S(1888, __c59, 0)),
-          lustreCsiDriverConfig: S.optional(__S(1921, __c60, 1)),
+          wizSensorConfig: S.optional(__S(1920, __c60, 0)),
           dnsCacheConfig: S.optional(__S(1888, __c59, 0)),
-          agentSandboxConfig: S.optional(__S(1888, __c59, 0)),
           gcePersistentDiskCsiDriverConfig: S.optional(__S(1888, __c59, 0)),
-          wizSensorConfig: S.optional(__S(1922, __c60, 2)),
-          rayOperatorConfig: S.optional(__S(1923, __c60, 3)),
-          sliceControllerConfig: S.optional(__S(1888, __c59, 0)),
-          cloudRunConfig: S.optional(__S(1924, __c60, 4)),
-          kalmConfig: S.optional(__S(1888, __c59, 0)),
-          gcpFilestoreCsiDriverConfig: S.optional(__S(1888, __c59, 0)),
           parallelstoreCsiDriverConfig: S.optional(__S(1888, __c59, 0)),
+          gkeBackupAgentConfig: S.optional(__S(1888, __c59, 0)),
+          networkPolicyConfig: S.optional(__S(1889, __c59, 1)),
+          statefulHaConfig: S.optional(__S(1888, __c59, 0)),
+          highScaleCheckpointingConfig: S.optional(__S(1888, __c59, 0)),
+          gcsFuseCsiDriverConfig: S.optional(__S(1888, __c59, 0)),
+          podSnapshotConfig: S.optional(__S(1888, __c59, 0)),
+          lustreCsiDriverConfig: S.optional(__S(1921, __c60, 1)),
+          agentSandboxConfig: S.optional(__S(1888, __c59, 0)),
+          istioConfig: S.optional(__S(1922, __c60, 2)),
+          cloudRunConfig: S.optional(__S(1923, __c60, 3)),
           configConnectorConfig: S.optional(__S(1888, __c59, 0)),
+          nodeReadinessConfig: S.optional(__S(1888, __c59, 0)),
+          rayOperatorConfig: S.optional(__S(1924, __c60, 4)),
+          horizontalPodAutoscaling: S.optional(__S(1889, __c59, 1)),
+          httpLoadBalancing: S.optional(__S(1889, __c59, 1)),
+          kalmConfig: S.optional(__S(1888, __c59, 0)),
+          kubernetesDashboard: S.optional(__S(1889, __c59, 1)),
+          gcpFilestoreCsiDriverConfig: S.optional(__S(1888, __c59, 0)),
+          sliceControllerConfig: S.optional(__S(1888, __c59, 0)),
+          slurmOperatorConfig: S.optional(__S(1888, __c59, 0)),
         }),
       ).annotate({ identifier: "AddonsConfig" });
   }
@@ -9122,8 +9129,8 @@ function __c61(j: number): any {
       return S.suspend(() =>
         S.Struct({
           canonicalCode: S.optional(S.String),
-          message: S.optional(S.String),
           code: S.optional(S.String),
+          message: S.optional(S.String),
         }),
       ).annotate({ identifier: "StatusCondition" });
     case 1:
@@ -9145,45 +9152,45 @@ function __c62(j: number): any {
         }),
       ).annotate({ identifier: "Status" });
     case 3:
-      return S.Array(/*@__PURE__*/ S.suspend(() => __S(1990, __c62, 6)));
-    case 4:
       return S.suspend(() =>
         S.Struct({
           intValue: S.optional(S.BigInt.pipe(T.BigIntString())),
           name: S.optional(S.String),
-          stringValue: S.optional(S.String),
           doubleValue: S.optional(S.Number),
+          stringValue: S.optional(S.String),
         }),
       ).annotate({ identifier: "Metric" });
+    case 4:
+      return S.Array(__S(1987, __c62, 3));
     case 5:
-      return S.Array(__S(1988, __c62, 4));
+      return S.Array(/*@__PURE__*/ S.suspend(() => __S(1990, __c62, 6)));
     case 6:
       return S.suspend(() =>
         S.Struct({
-          stages: S.optional(__S(1987, __c62, 3)),
-          metrics: S.optional(__S(1989, __c62, 5)),
-          name: S.optional(S.String),
           status: S.optional(S.String),
+          metrics: S.optional(__S(1988, __c62, 4)),
+          stages: S.optional(__S(1989, __c62, 5)),
+          name: S.optional(S.String),
         }),
       ).annotate({ identifier: "OperationProgress" });
     case 7:
       return S.suspend(() =>
         S.Struct({
-          statusMessage: S.optional(S.String),
-          detail: S.optional(S.String),
-          zone: S.optional(S.String),
           nodepoolConditions: S.optional(__S(1953, __c61, 1)),
-          clusterConditions: S.optional(__S(1953, __c61, 1)),
-          status: S.optional(S.String),
-          operationType: S.optional(S.String),
+          error: S.optional(__S(1986, __c62, 2)),
+          progress: S.optional(__S(1990, __c62, 6)),
+          statusMessage: S.optional(S.String),
+          targetLink: S.optional(S.String),
           endTime: S.optional(S.String),
+          zone: S.optional(S.String),
+          status: S.optional(S.String),
+          clusterConditions: S.optional(__S(1953, __c61, 1)),
+          location: S.optional(S.String),
           startTime: S.optional(S.String),
           name: S.optional(S.String),
           selfLink: S.optional(S.String),
-          error: S.optional(__S(1986, __c62, 2)),
-          progress: S.optional(__S(1990, __c62, 6)),
-          targetLink: S.optional(S.String),
-          location: S.optional(S.String),
+          detail: S.optional(S.String),
+          operationType: S.optional(S.String),
         }),
       ).annotate({ identifier: "Operation" });
   }
@@ -9193,11 +9200,11 @@ function __c63(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          projectId: S.optional(S.String),
+          name: S.optional(S.String),
+          zone: S.optional(S.String),
           clusterId: S.optional(S.String),
           addonsConfig: S.optional(__S(1925, __c60, 5)),
-          name: S.optional(S.String),
-          projectId: S.optional(S.String),
-          zone: S.optional(S.String),
         }),
       ).annotate({ identifier: "SetAddonsConfigRequest" });
   }
@@ -9208,10 +9215,10 @@ function __c64(j: number): any {
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
+          pageSize: S.optional(S.Number.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
           filter: S.optional(S.String.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
-          pageSize: S.optional(S.Number.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -9223,8 +9230,8 @@ function __c64(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          ipCidrRange: S.optional(S.String),
           rangeName: S.optional(S.String),
+          ipCidrRange: S.optional(S.String),
           status: S.optional(S.String),
         }),
       ).annotate({ identifier: "UsableSubnetworkSecondaryRange" });
@@ -9233,11 +9240,11 @@ function __c64(j: number): any {
     case 3:
       return S.suspend(() =>
         S.Struct({
-          subnetwork: S.optional(S.String),
-          network: S.optional(S.String),
           ipCidrRange: S.optional(S.String),
-          secondaryIpRanges: S.optional(__S(2050, __c64, 2)),
+          subnetwork: S.optional(S.String),
           statusMessage: S.optional(S.String),
+          secondaryIpRanges: S.optional(__S(2050, __c64, 2)),
+          network: S.optional(S.String),
         }),
       ).annotate({ identifier: "UsableSubnetwork" });
     case 4:
@@ -9291,9 +9298,9 @@ function __c66(j: number): any {
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
-          pageToken: S.optional(S.String.pipe(T.Query())),
-          pageSize: S.optional(S.Number.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
+          pageSize: S.optional(S.Number.pipe(T.Query())),
+          pageToken: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -9319,9 +9326,9 @@ function __c67(j: number): any {
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
-          parent: S.String.pipe(T.Label()),
           projectId: S.optional(S.String.pipe(T.Query())),
           zone: S.optional(S.String.pipe(T.Query())),
+          parent: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
             method: "GET",
@@ -9351,9 +9358,9 @@ function __c69(j: number): any {
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
-          zone: S.optional(S.String.pipe(T.Query())),
           clusterId: S.optional(S.String.pipe(T.Query())),
           projectId: S.optional(S.String.pipe(T.Query())),
+          zone: S.optional(S.String.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -9381,9 +9388,9 @@ function __c71(j: number): any {
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
+          parent: S.String.pipe(T.Label()),
           zone: S.optional(S.String.pipe(T.Query())),
           projectId: S.optional(S.String.pipe(T.Query())),
-          parent: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
             method: "GET",
@@ -9413,9 +9420,9 @@ function __c73(j: number): any {
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
-          projectId: S.String.pipe(T.Label()),
-          zone: S.String.pipe(T.Label()),
           parent: S.optional(S.String.pipe(T.Query())),
+          zone: S.String.pipe(T.Label()),
+          projectId: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
             method: "GET",
@@ -9434,8 +9441,8 @@ function __c74(j: number): any {
           fields: S.optional(S.String.pipe(T.Query())),
           clusterId: S.String.pipe(T.Label()),
           parent: S.optional(S.String.pipe(T.Query())),
-          projectId: S.String.pipe(T.Label()),
           zone: S.String.pipe(T.Label()),
+          projectId: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
             method: "GET",
@@ -9452,9 +9459,9 @@ function __c75(j: number): any {
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
-          projectId: S.String.pipe(T.Label()),
-          parent: S.optional(S.String.pipe(T.Query())),
           zone: S.String.pipe(T.Label()),
+          parent: S.optional(S.String.pipe(T.Query())),
+          projectId: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
             method: "GET",
@@ -9473,8 +9480,8 @@ function __c76(j: number): any {
           __S(2464, __c77, 0),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
-            clusterId: S.String.pipe(T.Label()),
             zone: S.String.pipe(T.Label()),
+            clusterId: S.String.pipe(T.Label()),
             projectId: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -9492,11 +9499,11 @@ function __c77(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          zone: S.optional(S.String),
+          locations: S.optional(__S(4128, __c129, 0)),
+          clusterId: S.optional(S.String),
           projectId: S.optional(S.String),
           name: S.optional(S.String),
-          locations: S.optional(__S(4128, __c129, 0)),
-          zone: S.optional(S.String),
-          clusterId: S.optional(S.String),
         }),
       ).annotate({ identifier: "SetLocationsRequest" });
   }
@@ -9509,10 +9516,10 @@ function __c78(j: number): any {
           __S(2560, __c80, 0),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
-            nodePoolId: S.String.pipe(T.Label()),
-            projectId: S.String.pipe(T.Label()),
             zone: S.String.pipe(T.Label()),
             clusterId: S.String.pipe(T.Label()),
+            projectId: S.String.pipe(T.Label()),
+            nodePoolId: S.String.pipe(T.Label()),
           }),
         ).pipe(
           T.Http({
@@ -9529,13 +9536,13 @@ function __c79(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          enabled: S.optional(S.Boolean),
-          autoprovisioned: S.optional(S.Boolean),
-          minNodeCount: S.optional(S.Number),
           totalMinNodeCount: S.optional(S.Number),
-          totalMaxNodeCount: S.optional(S.Number),
-          locationPolicy: S.optional(S.String),
           maxNodeCount: S.optional(S.Number),
+          totalMaxNodeCount: S.optional(S.Number),
+          minNodeCount: S.optional(S.Number),
+          autoprovisioned: S.optional(S.Boolean),
+          enabled: S.optional(S.Boolean),
+          locationPolicy: S.optional(S.String),
         }),
       ).annotate({ identifier: "NodePoolAutoscaling" });
   }
@@ -9545,12 +9552,12 @@ function __c80(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          projectId: S.optional(S.String),
           zone: S.optional(S.String),
+          autoscaling: S.optional(__S(2528, __c79, 0)),
+          projectId: S.optional(S.String),
+          nodePoolId: S.optional(S.String),
           clusterId: S.optional(S.String),
           name: S.optional(S.String),
-          autoscaling: S.optional(__S(2528, __c79, 0)),
-          nodePoolId: S.optional(S.String),
         }),
       ).annotate({ identifier: "SetNodePoolAutoscalingRequest" });
   }
@@ -9563,9 +9570,9 @@ function __c81(j: number): any {
           __S(2624, __c82, 0),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
-            clusterId: S.String.pipe(T.Label()),
-            projectId: S.String.pipe(T.Label()),
             zone: S.String.pipe(T.Label()),
+            projectId: S.String.pipe(T.Label()),
+            clusterId: S.String.pipe(T.Label()),
           }),
         ).pipe(
           T.Http({
@@ -9582,11 +9589,11 @@ function __c82(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          projectId: S.optional(S.String),
-          zone: S.optional(S.String),
-          loggingService: S.optional(S.String),
-          name: S.optional(S.String),
           clusterId: S.optional(S.String),
+          name: S.optional(S.String),
+          zone: S.optional(S.String),
+          projectId: S.optional(S.String),
+          loggingService: S.optional(S.String),
         }),
       ).annotate({ identifier: "SetLoggingServiceRequest" });
   }
@@ -9618,8 +9625,8 @@ function __c84(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          clusterId: S.optional(S.String),
           masterVersion: S.optional(S.String),
+          clusterId: S.optional(S.String),
           name: S.optional(S.String),
           zone: S.optional(S.String),
           projectId: S.optional(S.String),
@@ -9635,9 +9642,9 @@ function __c85(j: number): any {
           __S(2752, __c86, 0),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
-            projectId: S.String.pipe(T.Label()),
-            zone: S.String.pipe(T.Label()),
             clusterId: S.String.pipe(T.Label()),
+            zone: S.String.pipe(T.Label()),
+            projectId: S.String.pipe(T.Label()),
           }),
         ).pipe(
           T.Http({
@@ -9655,10 +9662,10 @@ function __c86(j: number): any {
       return S.suspend(() =>
         S.Struct({
           zone: S.optional(S.String),
+          clusterId: S.optional(S.String),
           projectId: S.optional(S.String),
           monitoringService: S.optional(S.String),
           name: S.optional(S.String),
-          clusterId: S.optional(S.String),
         }),
       ).annotate({ identifier: "SetMonitoringServiceRequest" });
   }
@@ -9671,9 +9678,9 @@ function __c87(j: number): any {
           __S(2816, __c88, 0),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
-            clusterId: S.String.pipe(T.Label()),
-            projectId: S.String.pipe(T.Label()),
             zone: S.String.pipe(T.Label()),
+            projectId: S.String.pipe(T.Label()),
+            clusterId: S.String.pipe(T.Label()),
           }),
         ).pipe(
           T.Http({
@@ -9690,12 +9697,12 @@ function __c88(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          projectId: S.optional(S.String),
+          zone: S.optional(S.String),
+          resourceLabels: S.optional(__S(192, __c6, 0)),
           name: S.optional(S.String),
           labelFingerprint: S.optional(S.String),
           clusterId: S.optional(S.String),
-          resourceLabels: S.optional(__S(192, __c6, 0)),
-          zone: S.optional(S.String),
-          projectId: S.optional(S.String),
         }),
       ).annotate({ identifier: "SetLabelsRequest" });
   }
@@ -9725,12 +9732,12 @@ function __c90(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          nodePoolId: S.optional(S.String),
           clusterId: S.optional(S.String),
           name: S.optional(S.String),
           respectPdb: S.optional(S.Boolean),
-          projectId: S.optional(S.String),
           zone: S.optional(S.String),
+          nodePoolId: S.optional(S.String),
+          projectId: S.optional(S.String),
         }),
       ).annotate({ identifier: "RollbackNodePoolUpgradeRequest" });
   }
@@ -9744,9 +9751,9 @@ function __c91(j: number): any {
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
             projectId: S.String.pipe(T.Label()),
-            zone: S.String.pipe(T.Label()),
             clusterId: S.String.pipe(T.Label()),
             nodePoolId: S.String.pipe(T.Label()),
+            zone: S.String.pipe(T.Label()),
           }),
         ).pipe(
           T.Http({
@@ -9863,10 +9870,10 @@ function __c97(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          operationId: S.optional(S.String),
-          projectId: S.optional(S.String),
           zone: S.optional(S.String),
           name: S.optional(S.String),
+          operationId: S.optional(S.String),
+          projectId: S.optional(S.String),
         }),
       ).annotate({ identifier: "CancelOperationRequest" });
   }
@@ -9922,11 +9929,11 @@ function __c101(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          maintenancePolicy: S.optional(__S(649, __c20, 9)),
           zone: S.optional(S.String),
           projectId: S.optional(S.String),
-          name: S.optional(S.String),
           clusterId: S.optional(S.String),
+          maintenancePolicy: S.optional(__S(649, __c20, 9)),
+          name: S.optional(S.String),
         }),
       ).annotate({ identifier: "SetMaintenancePolicyRequest" });
   }
@@ -9939,9 +9946,9 @@ function __c102(j: number): any {
           __S(3232, __c101, 0),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
-            zone: S.String.pipe(T.Label()),
             clusterId: S.String.pipe(T.Label()),
             projectId: S.String.pipe(T.Label()),
+            zone: S.String.pipe(T.Label()),
           }),
         ).pipe(
           T.Http({
@@ -9978,12 +9985,12 @@ function __c104(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          name: S.optional(S.String),
-          nodePoolId: S.optional(S.String),
-          clusterId: S.optional(S.String),
           management: S.optional(__S(353, __c11, 1)),
-          zone: S.optional(S.String),
           projectId: S.optional(S.String),
+          nodePoolId: S.optional(S.String),
+          zone: S.optional(S.String),
+          name: S.optional(S.String),
+          clusterId: S.optional(S.String),
         }),
       ).annotate({ identifier: "SetNodePoolManagementRequest" });
   }
@@ -9996,9 +10003,9 @@ function __c105(j: number): any {
           __S(3328, __c104, 0),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
-            projectId: S.String.pipe(T.Label()),
-            clusterId: S.String.pipe(T.Label()),
             zone: S.String.pipe(T.Label()),
+            clusterId: S.String.pipe(T.Label()),
+            projectId: S.String.pipe(T.Label()),
             nodePoolId: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -10036,12 +10043,12 @@ function __c107(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          action: S.optional(S.String),
-          projectId: S.optional(S.String),
-          zone: S.optional(S.String),
           update: S.optional(__S(673, __c21, 1)),
-          name: S.optional(S.String),
           clusterId: S.optional(S.String),
+          zone: S.optional(S.String),
+          name: S.optional(S.String),
+          projectId: S.optional(S.String),
+          action: S.optional(S.String),
         }),
       ).annotate({ identifier: "SetMasterAuthRequest" });
   }
@@ -10113,11 +10120,11 @@ function __c111(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          projectId: S.optional(S.String),
-          name: S.optional(S.String),
-          zone: S.optional(S.String),
-          networkPolicy: S.optional(__S(704, __c22, 0)),
           clusterId: S.optional(S.String),
+          name: S.optional(S.String),
+          networkPolicy: S.optional(__S(704, __c22, 0)),
+          zone: S.optional(S.String),
+          projectId: S.optional(S.String),
         }),
       ).annotate({ identifier: "SetNetworkPolicyRequest" });
   }
@@ -10130,9 +10137,9 @@ function __c112(j: number): any {
           __S(3552, __c111, 0),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
-            zone: S.String.pipe(T.Label()),
-            clusterId: S.String.pipe(T.Label()),
             projectId: S.String.pipe(T.Label()),
+            clusterId: S.String.pipe(T.Label()),
+            zone: S.String.pipe(T.Label()),
           }),
         ).pipe(
           T.Http({
@@ -10152,9 +10159,9 @@ function __c113(j: number): any {
           __S(3104, __c97, 0),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
+            projectId: S.String.pipe(T.Label()),
             zone: S.String.pipe(T.Label()),
             operationId: S.String.pipe(T.Label()),
-            projectId: S.String.pipe(T.Label()),
           }),
         ).pipe(
           T.Http({
@@ -10211,12 +10218,12 @@ function __c116(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          name: S.optional(S.String),
-          clusterId: S.optional(S.String),
-          nodeCount: S.optional(S.Number),
-          nodePoolId: S.optional(S.String),
-          projectId: S.optional(S.String),
           zone: S.optional(S.String),
+          nodeCount: S.optional(S.Number),
+          projectId: S.optional(S.String),
+          nodePoolId: S.optional(S.String),
+          clusterId: S.optional(S.String),
+          name: S.optional(S.String),
         }),
       ).annotate({ identifier: "SetNodePoolSizeRequest" });
   }
@@ -10229,10 +10236,10 @@ function __c117(j: number): any {
           __S(3712, __c116, 0),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
-            projectId: S.String.pipe(T.Label()),
-            zone: S.String.pipe(T.Label()),
-            nodePoolId: S.String.pipe(T.Label()),
             clusterId: S.String.pipe(T.Label()),
+            nodePoolId: S.String.pipe(T.Label()),
+            zone: S.String.pipe(T.Label()),
+            projectId: S.String.pipe(T.Label()),
           }),
         ).pipe(
           T.Http({
@@ -10270,9 +10277,9 @@ function __c119(j: number): any {
       return S.suspend(() =>
         S.Struct({
           projectId: S.optional(S.String),
-          rotateCredentials: S.optional(S.Boolean),
           zone: S.optional(S.String),
           name: S.optional(S.String),
+          rotateCredentials: S.optional(S.Boolean),
           clusterId: S.optional(S.String),
         }),
       ).annotate({ identifier: "StartIPRotationRequest" });
@@ -10286,9 +10293,9 @@ function __c120(j: number): any {
           __S(3808, __c119, 0),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
+            projectId: S.String.pipe(T.Label()),
             zone: S.String.pipe(T.Label()),
             clusterId: S.String.pipe(T.Label()),
-            projectId: S.String.pipe(T.Label()),
           }),
         ).pipe(
           T.Http({
@@ -10345,7 +10352,7 @@ function __c123(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          additionalIpRangesConfigs: S.optional(__S(797, __c24, 29)),
+          additionalIpRangesConfigs: S.optional(__S(819, __c25, 19)),
         }),
       ).annotate({ identifier: "DesiredAdditionalIPRangesConfig" });
     case 1:
@@ -10357,114 +10364,114 @@ function __c123(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          desiredManagedOpentelemetryConfig: S.optional(__S(776, __c24, 8)),
-          desiredMonitoringService: S.optional(S.String),
-          desiredIntraNodeVisibilityConfig: S.optional(__S(1888, __c59, 0)),
-          desiredShieldedNodes: S.optional(__S(1888, __c59, 0)),
-          desiredTpuConfig: S.optional(__S(807, __c25, 7)),
-          desiredMeshCertificates: S.optional(__S(818, __c25, 18)),
-          desiredNetworkTierConfig: S.optional(__S(384, __c12, 0)),
-          desiredIdentityServiceConfig: S.optional(__S(1888, __c59, 0)),
-          desiredHostMaintenancePolicy: S.optional(__S(449, __c14, 1)),
-          desiredGranularNatConfig: S.optional(__S(1888, __c59, 0)),
-          desiredImageProject: S.optional(S.String),
-          privateClusterConfig: S.optional(__S(808, __c25, 8)),
-          desiredSecurityPostureConfig: S.optional(__S(813, __c25, 13)),
-          desiredPrivateIpv6GoogleAccess: S.optional(S.String),
-          desiredNotificationConfig: S.optional(__S(821, __c25, 21)),
-          desiredLoggingService: S.optional(S.String),
-          desiredNodePoolId: S.optional(S.String),
-          desiredGcfsConfig: S.optional(__S(1888, __c59, 0)),
-          desiredAdditionalIpRangesConfig: S.optional(__S(3936, __c123, 0)),
-          desiredMonitoringConfig: S.optional(__S(780, __c24, 12)),
-          enableK8sBetaApis: S.optional(__S(771, __c24, 3)),
-          desiredMasterAuthorizedNetworksConfig: S.optional(__S(803, __c25, 3)),
-          desiredDefaultSnatStatus: S.optional(__S(1889, __c59, 1)),
-          desiredNodePoolAutoConfigLinuxNodeConfig: S.optional(__S(417, __c13, 1)),
-          desiredAuthenticatorGroupsConfig: S.optional(__S(836, __c26, 4)),
-          desiredClusterAutoscaling: S.optional(__S(792, __c24, 24)),
-          desiredUserManagedKeysConfig: S.optional(__S(831, __c25, 31)),
-          desiredNetworkSuite: S.optional(S.String),
-          desiredClusterTelemetry: S.optional(__S(835, __c26, 3)),
-          desiredNodePoolLoggingConfig: S.optional(__S(399, __c12, 15)),
-          desiredManagedMachineLearningDiagnosticsConfig: S.optional(__S(1888, __c59, 0)),
           desiredAutoIpamConfig: S.optional(__S(1888, __c59, 0)),
-          desiredDatapathProvider: S.optional(S.String),
-          desiredWorkloadAltsConfig: S.optional(__S(772, __c24, 4)),
-          desiredAnonymousAuthenticationConfig: S.optional(__S(811, __c25, 11)),
-          desiredAmbientNetworkingConfig: S.optional(__S(1888, __c59, 0)),
-          desiredNodeVersion: S.optional(S.String),
-          desiredNodePoolAutoConfigKubeletConfig: S.optional(__S(396, __c12, 12)),
-          desiredDefaultEnablePrivateNodes: S.optional(S.Boolean),
-          desiredDnsConfig: S.optional(__S(774, __c24, 6)),
+          desiredServiceExternalIpsConfig: S.optional(__S(1888, __c59, 0)),
+          desiredManagedMachineLearningDiagnosticsConfig: S.optional(__S(1888, __c59, 0)),
+          desiredLocations: S.optional(__S(4128, __c129, 0)),
+          desiredProtectConfig: S.optional(__S(838, __c26, 6)),
+          desiredParentProductConfig: S.optional(__S(808, __c25, 8)),
           desiredScheduleUpgradeConfig: S.optional(__S(1888, __c59, 0)),
           desiredStackType: S.optional(S.String),
-          desiredK8sBetaApis: S.optional(__S(771, __c24, 3)),
-          desiredRollbackSafeUpgrade: S.optional(__S(833, __c26, 1)),
-          desiredLocations: S.optional(__S(4128, __c129, 0)),
-          desiredDatabaseEncryption: S.optional(__S(817, __c25, 17)),
-          desiredTargetNodeVersion: S.optional(S.String),
-          removedAdditionalPodRangesConfig: S.optional(__S(795, __c24, 27)),
-          desiredEnablePrivateEndpoint: S.optional(S.Boolean),
-          desiredContainerdConfig: S.optional(__S(430, __c13, 14)),
-          desiredServiceExternalIpsConfig: S.optional(__S(1888, __c59, 0)),
           desiredInTransitEncryptionConfig: S.optional(S.String),
-          desiredAutopilotWorkloadPolicyConfig: S.optional(__S(769, __c24, 1)),
-          desiredSecretManagerConfig: S.optional(__S(838, __c26, 6)),
-          desiredPrivilegedAdmissionConfig: S.optional(__S(768, __c24, 0)),
-          desiredParentProductConfig: S.optional(__S(810, __c25, 10)),
-          desiredAddonsConfig: S.optional(__S(1925, __c60, 5)),
-          desiredImageType: S.optional(S.String),
-          desiredControlPlaneEgress: S.optional(__S(811, __c25, 11)),
-          desiredReleaseChannel: S.optional(__S(775, __c24, 7)),
-          desiredCompliancePostureConfig: S.optional(__S(828, __c25, 28)),
-          desiredEnableFqdnNetworkPolicy: S.optional(S.Boolean),
-          desiredEnableCiliumClusterwideNetworkPolicy: S.optional(S.Boolean),
-          desiredEnterpriseConfig: S.optional(__S(3937, __c123, 1)),
-          desiredNodePoolAutoscaling: S.optional(__S(2528, __c79, 0)),
-          desiredEmulatedVersion: S.optional(S.String),
-          desiredNodeCreationConfig: S.optional(__S(814, __c25, 14)),
-          desiredMaster: S.optional(__S(782, __c24, 14)),
-          desiredControlPlaneEndpointsConfig: S.optional(__S(805, __c25, 5)),
-          desiredPodAutoscaling: S.optional(__S(834, __c26, 2)),
-          gkeAutoUpgradeConfig: S.optional(__S(812, __c25, 12)),
-          desiredCostManagementConfig: S.optional(__S(1888, __c59, 0)),
-          desiredLoggingConfig: S.optional(__S(832, __c26, 0)),
-          desiredProtectConfig: S.optional(__S(799, __c24, 31)),
-          desiredWorkloadCertificates: S.optional(__S(818, __c25, 18)),
-          desiredGatewayApiConfig: S.optional(__S(775, __c24, 7)),
-          desiredSecretSyncConfig: S.optional(__S(824, __c25, 24)),
-          desiredNodePoolAutoConfigNetworkTags: S.optional(__S(736, __c23, 0)),
-          userManagedKeysConfig: S.optional(__S(831, __c25, 31)),
-          desiredMasterVersion: S.optional(S.String),
-          desiredPodSecurityPolicyConfig: S.optional(__S(1888, __c59, 0)),
-          desiredDisableL4LbFirewallReconciliation: S.optional(S.Boolean),
-          desiredVerticalPodAutoscaling: S.optional(__S(1888, __c59, 0)),
-          additionalPodRangesConfig: S.optional(__S(795, __c24, 27)),
-          desiredL4ilbSubsettingConfig: S.optional(__S(1888, __c59, 0)),
-          desiredEnableMultiNetworking: S.optional(S.Boolean),
-          desiredPrivateClusterConfig: S.optional(__S(808, __c25, 8)),
-          desiredNetworkPerformanceConfig: S.optional(__S(773, __c24, 5)),
-          desiredNodeKubeletConfig: S.optional(__S(396, __c12, 12)),
-          desiredRbacBindingConfig: S.optional(__S(809, __c25, 9)),
-          desiredWorkloadIdentityConfig: S.optional(__S(825, __c25, 25)),
+          desiredNotificationConfig: S.optional(__S(799, __c24, 31)),
+          desiredSecurityPostureConfig: S.optional(__S(811, __c25, 11)),
+          desiredIntraNodeVisibilityConfig: S.optional(__S(1888, __c59, 0)),
+          desiredDnsConfig: S.optional(__S(793, __c24, 25)),
+          desiredGranularNatConfig: S.optional(__S(1888, __c59, 0)),
+          desiredSecretManagerConfig: S.optional(__S(791, __c24, 23)),
           desiredImage: S.optional(S.String),
-          desiredNodePoolAutoConfigResourceManagerTags: S.optional(__S(397, __c12, 13)),
-          desiredFleet: S.optional(__S(806, __c25, 6)),
-          desiredResourceUsageExportConfig: S.optional(__S(830, __c25, 30)),
-          desiredBinaryAuthorization: S.optional(__S(785, __c24, 17)),
-          desiredNodePoolUpgradeConcurrencyConfig: S.optional(__S(822, __c25, 22)),
-          desiredAutopilotClusterPolicyConfig: S.optional(__S(770, __c24, 2)),
+          desiredLoggingConfig: S.optional(__S(778, __c24, 10)),
+          desiredPrivilegedAdmissionConfig: S.optional(__S(824, __c25, 24)),
+          desiredMasterVersion: S.optional(S.String),
+          desiredDisableL4LbFirewallReconciliation: S.optional(S.Boolean),
+          desiredDefaultSnatStatus: S.optional(__S(1889, __c59, 1)),
+          desiredControlPlaneEndpointsConfig: S.optional(__S(776, __c24, 8)),
+          desiredBinaryAuthorization: S.optional(__S(828, __c25, 28)),
+          desiredClusterAutoscaling: S.optional(__S(785, __c24, 17)),
+          desiredMaster: S.optional(__S(836, __c26, 4)),
+          desiredL4ilbSubsettingConfig: S.optional(__S(1888, __c59, 0)),
+          enableK8sBetaApis: S.optional(__S(770, __c24, 2)),
+          desiredWorkloadIdentityConfig: S.optional(__S(768, __c24, 0)),
+          desiredContainerdConfig: S.optional(__S(404, __c12, 20)),
+          desiredCostManagementConfig: S.optional(__S(1888, __c59, 0)),
+          desiredNodePoolLoggingConfig: S.optional(__S(389, __c12, 5)),
+          desiredNodeCreationConfig: S.optional(__S(769, __c24, 1)),
+          desiredTpuConfig: S.optional(__S(806, __c25, 6)),
+          desiredEnableCiliumClusterwideNetworkPolicy: S.optional(S.Boolean),
+          desiredAmbientNetworkingConfig: S.optional(__S(1888, __c59, 0)),
+          desiredNodeVersion: S.optional(S.String),
+          desiredIdentityServiceConfig: S.optional(__S(1888, __c59, 0)),
+          desiredEnablePrivateEndpoint: S.optional(S.Boolean),
+          desiredControlPlaneEgress: S.optional(__S(807, __c25, 7)),
+          desiredImageType: S.optional(S.String),
+          desiredHostMaintenancePolicy: S.optional(__S(450, __c14, 2)),
+          desiredEnableFqdnNetworkPolicy: S.optional(S.Boolean),
+          desiredAdditionalIpRangesConfig: S.optional(__S(3936, __c123, 0)),
+          desiredLoggingService: S.optional(S.String),
+          desiredImageProject: S.optional(S.String),
+          desiredNodeKubeletConfig: S.optional(__S(430, __c13, 14)),
+          desiredMeshCertificates: S.optional(__S(789, __c24, 21)),
+          desiredWorkloadAltsConfig: S.optional(__S(796, __c24, 28)),
+          desiredFleet: S.optional(__S(817, __c25, 17)),
+          desiredGatewayApiConfig: S.optional(__S(795, __c24, 27)),
+          desiredCompliancePostureConfig: S.optional(__S(816, __c25, 16)),
+          desiredMasterAuthorizedNetworksConfig: S.optional(__S(774, __c24, 6)),
+          desiredEnterpriseConfig: S.optional(__S(3937, __c123, 1)),
+          desiredSecretSyncConfig: S.optional(__S(788, __c24, 20)),
+          desiredManagedOpentelemetryConfig: S.optional(__S(829, __c25, 29)),
+          desiredReleaseChannel: S.optional(__S(795, __c24, 27)),
+          desiredTargetNodeVersion: S.optional(S.String),
+          desiredAutopilotClusterPolicyConfig: S.optional(__S(823, __c25, 23)),
+          desiredGcfsConfig: S.optional(__S(1888, __c59, 0)),
+          desiredDatabaseEncryption: S.optional(__S(802, __c25, 2)),
+          desiredAnonymousAuthenticationConfig: S.optional(__S(807, __c25, 7)),
+          desiredNetworkSuite: S.optional(S.String),
+          desiredClusterTelemetry: S.optional(__S(809, __c25, 9)),
+          desiredPrivateClusterConfig: S.optional(__S(810, __c25, 10)),
+          desiredNodePoolAutoConfigResourceManagerTags: S.optional(__S(422, __c13, 6)),
+          desiredEnableMultiNetworking: S.optional(S.Boolean),
+          privateClusterConfig: S.optional(__S(810, __c25, 10)),
+          desiredMonitoringService: S.optional(S.String),
+          desiredPodAutoscaling: S.optional(__S(786, __c24, 18)),
+          desiredNodePoolId: S.optional(S.String),
+          desiredNodePoolAutoConfigNetworkTags: S.optional(__S(736, __c23, 0)),
+          desiredNodePoolAutoConfigLinuxNodeConfig: S.optional(__S(421, __c13, 5)),
+          userManagedKeysConfig: S.optional(__S(805, __c25, 5)),
+          desiredNetworkPerformanceConfig: S.optional(__S(794, __c24, 26)),
+          desiredK8sBetaApis: S.optional(__S(770, __c24, 2)),
+          desiredDefaultEnablePrivateNodes: S.optional(S.Boolean),
+          desiredWorkloadCertificates: S.optional(__S(789, __c24, 21)),
+          desiredAuthenticatorGroupsConfig: S.optional(__S(804, __c25, 4)),
+          desiredVerticalPodAutoscaling: S.optional(__S(1888, __c59, 0)),
+          desiredAddonsConfig: S.optional(__S(1925, __c60, 5)),
+          desiredNetworkTierConfig: S.optional(__S(431, __c13, 15)),
+          removedAdditionalPodRangesConfig: S.optional(__S(822, __c25, 22)),
+          desiredResourceUsageExportConfig: S.optional(__S(834, __c26, 2)),
+          desiredNodePoolAutoscaling: S.optional(__S(2528, __c79, 0)),
           etag: S.optional(S.String),
+          gkeAutoUpgradeConfig: S.optional(__S(812, __c25, 12)),
+          desiredPodSecurityPolicyConfig: S.optional(__S(1888, __c59, 0)),
+          desiredNodePoolAutoConfigKubeletConfig: S.optional(__S(430, __c13, 14)),
+          desiredRollbackSafeUpgrade: S.optional(__S(813, __c25, 13)),
+          desiredUserManagedKeysConfig: S.optional(__S(805, __c25, 5)),
+          desiredDatapathProvider: S.optional(S.String),
+          desiredNodePoolUpgradeConcurrencyConfig: S.optional(__S(803, __c25, 3)),
+          desiredRbacBindingConfig: S.optional(__S(792, __c24, 24)),
+          desiredEmulatedVersion: S.optional(S.String),
+          desiredShieldedNodes: S.optional(__S(1888, __c59, 0)),
+          additionalPodRangesConfig: S.optional(__S(822, __c25, 22)),
+          desiredMonitoringConfig: S.optional(__S(832, __c26, 0)),
+          desiredPrivateIpv6GoogleAccess: S.optional(S.String),
+          desiredAutopilotWorkloadPolicyConfig: S.optional(__S(825, __c25, 25)),
         }),
       ).annotate({ identifier: "ClusterUpdate" });
     case 3:
       return S.suspend(() =>
         S.Struct({
-          name: S.optional(S.String),
-          projectId: S.optional(S.String),
           update: S.optional(__S(3938, __c123, 2)),
+          name: S.optional(S.String),
           clusterId: S.optional(S.String),
+          projectId: S.optional(S.String),
           zone: S.optional(S.String),
         }),
       ).annotate({ identifier: "UpdateClusterRequest" });
@@ -10501,55 +10508,55 @@ function __c125(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          taints: S.optional(__S(501, __c15, 21)),
+          taints: S.optional(__S(483, __c15, 3)),
         }),
       ).annotate({ identifier: "NodeTaints" });
     case 2:
       return S.suspend(() =>
         S.Struct({
-          fastSocket: S.optional(__S(1888, __c59, 0)),
-          name: S.optional(S.String),
-          linuxNodeConfig: S.optional(__S(417, __c13, 1)),
-          containerdConfig: S.optional(__S(430, __c13, 14)),
-          nodePoolId: S.optional(S.String),
-          labels: S.optional(__S(4000, __c125, 0)),
-          gcfsConfig: S.optional(__S(1888, __c59, 0)),
-          nodes: S.optional(__S(4128, __c129, 0)),
-          nodeVersion: S.optional(S.String),
-          locations: S.optional(__S(4128, __c129, 0)),
-          bootDisk: S.optional(__S(498, __c15, 18)),
-          queuedProvisioning: S.optional(__S(1888, __c59, 0)),
-          kubeletConfig: S.optional(__S(396, __c12, 12)),
-          accelerators: S.optional(__S(495, __c15, 15)),
-          consolidationDelay: S.optional(S.String),
+          loggingConfig: S.optional(__S(389, __c12, 5)),
+          kubeletConfig: S.optional(__S(430, __c13, 14)),
+          nodeDrainConfig: S.optional(__S(501, __c15, 21)),
           storagePools: S.optional(__S(4128, __c129, 0)),
-          zone: S.optional(S.String),
-          diskSizeGb: S.optional(S.BigInt.pipe(T.BigIntString())),
-          tags: S.optional(__S(736, __c23, 0)),
-          resourceManagerTags: S.optional(__S(397, __c12, 13)),
-          nodeNetworkConfig: S.optional(__S(487, __c15, 7)),
-          maintenancePolicy: S.optional(__S(490, __c15, 10)),
-          imageProject: S.optional(S.String),
-          loggingConfig: S.optional(__S(399, __c12, 15)),
-          nodeDrainConfig: S.optional(__S(488, __c15, 8)),
-          upgradeSettings: S.optional(__S(388, __c12, 4)),
-          taints: S.optional(__S(4001, __c125, 1)),
-          diskType: S.optional(S.String),
-          confidentialNodes: S.optional(__S(497, __c15, 17)),
-          taintConfig: S.optional(__S(496, __c15, 16)),
-          gvnic: S.optional(__S(1888, __c59, 0)),
-          projectId: S.optional(S.String),
-          nodeConfigUpdateMode: S.optional(S.String),
+          maintenancePolicy: S.optional(__S(500, __c15, 20)),
           clusterId: S.optional(S.String),
+          resourceManagerTags: S.optional(__S(422, __c13, 6)),
+          projectId: S.optional(S.String),
+          confidentialNodes: S.optional(__S(491, __c15, 11)),
+          name: S.optional(S.String),
+          upgradeSettings: S.optional(__S(387, __c12, 3)),
+          windowsNodeConfig: S.optional(__S(484, __c15, 4)),
+          containerdConfig: S.optional(__S(404, __c12, 20)),
           image: S.optional(S.String),
+          nodeVersion: S.optional(S.String),
+          nodeNetworkConfig: S.optional(__S(498, __c15, 18)),
+          nodePoolId: S.optional(S.String),
+          diskSizeGb: S.optional(S.BigInt.pipe(T.BigIntString())),
+          nodeConfigUpdateMode: S.optional(S.String),
+          fastSocket: S.optional(__S(1888, __c59, 0)),
+          tags: S.optional(__S(736, __c23, 0)),
+          queuedProvisioning: S.optional(__S(1888, __c59, 0)),
+          locations: S.optional(__S(4128, __c129, 0)),
+          workloadMetadataConfig: S.optional(__S(490, __c15, 10)),
+          zone: S.optional(S.String),
+          bootDisk: S.optional(__S(481, __c15, 1)),
+          diskType: S.optional(S.String),
+          consolidationDelay: S.optional(S.String),
           maxRunDuration: S.optional(S.String),
           flexStart: S.optional(S.Boolean),
           machineType: S.optional(S.String),
-          etag: S.optional(S.String),
-          windowsNodeConfig: S.optional(__S(491, __c15, 11)),
-          workloadMetadataConfig: S.optional(__S(499, __c15, 19)),
+          taintConfig: S.optional(__S(489, __c15, 9)),
+          gcfsConfig: S.optional(__S(1888, __c59, 0)),
+          accelerators: S.optional(__S(488, __c15, 8)),
+          labels: S.optional(__S(4000, __c125, 0)),
+          nodes: S.optional(__S(4128, __c129, 0)),
           resourceLabels: S.optional(__S(4000, __c125, 0)),
+          taints: S.optional(__S(4001, __c125, 1)),
+          linuxNodeConfig: S.optional(__S(421, __c13, 5)),
           imageType: S.optional(S.String),
+          gvnic: S.optional(__S(1888, __c59, 0)),
+          etag: S.optional(S.String),
+          imageProject: S.optional(S.String),
         }),
       ).annotate({ identifier: "UpdateNodePoolRequest" });
   }
@@ -10562,9 +10569,9 @@ function __c126(j: number): any {
           __S(3939, __c123, 3),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
-            projectId: S.String.pipe(T.Label()),
-            clusterId: S.String.pipe(T.Label()),
             zone: S.String.pipe(T.Label()),
+            clusterId: S.String.pipe(T.Label()),
+            projectId: S.String.pipe(T.Label()),
           }),
         ).pipe(
           T.Http({
@@ -10584,9 +10591,9 @@ function __c127(j: number): any {
           __S(4002, __c125, 2),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
-            projectId: S.String.pipe(T.Label()),
-            clusterId: S.String.pipe(T.Label()),
             nodePoolId: S.String.pipe(T.Label()),
+            clusterId: S.String.pipe(T.Label()),
+            projectId: S.String.pipe(T.Label()),
             zone: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -10617,12 +10624,12 @@ function __c128(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          constraintType: S.optional(S.String),
           lastObservation: S.optional(S.String),
-          subjects: S.optional(__S(4128, __c129, 0)),
-          documentationUrl: S.optional(S.String),
-          incompatibilityType: S.optional(S.String),
           description: S.optional(S.String),
+          subjects: S.optional(__S(4128, __c129, 0)),
+          incompatibilityType: S.optional(S.String),
+          documentationUrl: S.optional(S.String),
+          constraintType: S.optional(S.String),
         }),
       ).annotate({ identifier: "AutopilotCompatibilityIssue" });
     case 2:

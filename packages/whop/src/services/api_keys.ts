@@ -258,7 +258,8 @@ export type CreateApiKeyRequestApiVersionDate =
   | "2026-12-22"
   | "2026-12-22-1"
   | "2026-12-23"
-  | "2026-12-25";
+  | "2026-12-25"
+  | "2026-12-30";
 /** IPv4/IPv6 CIDR ranges allowed to use this key, for example `["203.0.113.0/24"]`. Empty or `null` allows any IP. */
 export type CreateApiKeyRequestIpAllowlistList = Array<string>;
 /** Permission actions covered by this statement, for example `company:basic:read`. */
@@ -465,7 +466,8 @@ export type ApiKeyApiVersionDate =
   | "2026-12-22"
   | "2026-12-22-1"
   | "2026-12-23"
-  | "2026-12-25";
+  | "2026-12-25"
+  | "2026-12-30";
 export interface ApiKeyGrantAction {
   /** The permission action's identifier, for example `company:basic:read`. */
   action: string;
@@ -754,7 +756,8 @@ export type UpdateApiKeyRequestApiVersionDate =
   | "2026-12-22"
   | "2026-12-22-1"
   | "2026-12-23"
-  | "2026-12-25";
+  | "2026-12-25"
+  | "2026-12-30";
 /** IPv4/IPv6 CIDR ranges allowed to use this key, for example `["203.0.113.0/24"]`. Empty or `null` allows any IP. */
 export type UpdateApiKeyRequestIpAllowlistList = Array<string>;
 /** Permission actions covered by this statement, for example `company:basic:read`. */

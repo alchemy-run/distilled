@@ -4178,6 +4178,8 @@ export interface ApiV1SpendRequestResponse {
   createdAt: unknown;
   duration?: unknown | null | undefined;
   expirationDate?: unknown | null | undefined;
+  /** Whether a @limit@ request asks only to move the last day of the card's current temporary limit, keeping its amount. Only @memo@ and @expirationDate@ of such a request can be updated. Omitted on @card@ requests. */
+  extendsTemporaryLimit?: boolean | null | undefined;
   id: unknown;
   /** Card issued when a card request was approved. */
   issuedCardId?: string | null | undefined;
@@ -4519,6 +4521,47 @@ export type ListAccountTransactionsRequestStatus =
   | "blocked";
 /** Sort order. Can be 'asc' or 'desc'. Defaults to 'desc' */
 export type ListAccountTransactionsRequestOrder = "asc" | "desc";
+/** Name of mercuryCategory you want to filter on. Merchant Type in the UI. */
+export type ListAccountTransactionsRequestMercuryCategory =
+  | "Other"
+  | "Advertising"
+  | "Airlines"
+  | "AlcoholAndBars"
+  | "BooksAndNewspaper"
+  | "CarRental"
+  | "Charity"
+  | "Clothing"
+  | "Conferences"
+  | "Education"
+  | "Electronics"
+  | "Entertainment"
+  | "FacilitiesExpenses"
+  | "Fees"
+  | "FoodDelivery"
+  | "FuelAndGas"
+  | "Gambling"
+  | "GovernmentServices"
+  | "Grocery"
+  | "GroundTransportation"
+  | "Insurance"
+  | "InternetAndTelephone"
+  | "Legal"
+  | "Lodging"
+  | "Medical"
+  | "Memberships"
+  | "OfficeSupplies"
+  | "OtherTravel"
+  | "Parking"
+  | "Political"
+  | "ProfessionalServices"
+  | "Restaurants"
+  | "Retail"
+  | "RideshareAndTaxis"
+  | "Shipping"
+  | "Software"
+  | "Taxes"
+  | "Utilities"
+  | "VehicleExpenses";
 export interface ListAccountTransactionsRequest {
   accountId: string;
   limit?: number | undefined;
@@ -4529,7 +4572,7 @@ export interface ListAccountTransactionsRequest {
   offset?: number | undefined;
   order?: ListAccountTransactionsRequestOrder | (string & {}) | undefined;
   requestId?: string | undefined;
-  mercuryCategory?: string | undefined;
+  mercuryCategory?: ListAccountTransactionsRequestMercuryCategory | (string & {}) | undefined;
   categoryId?: string | undefined;
 }
 export type TransactionsResponseTransactionsList = Array<Transaction>;
@@ -5124,6 +5167,47 @@ export type ListTransactionsRequestReviewGroup =
   | "missingReceiptOrNote";
 export type ListTransactionsRequestAccountIdList = Array<string>;
 export type ListTransactionsRequestCardIdList = Array<string>;
+/** Name of mercuryCategory you want to filter on. Merchant Type in the UI. */
+export type ListTransactionsRequestMercuryCategory =
+  | "Other"
+  | "Advertising"
+  | "Airlines"
+  | "AlcoholAndBars"
+  | "BooksAndNewspaper"
+  | "CarRental"
+  | "Charity"
+  | "Clothing"
+  | "Conferences"
+  | "Education"
+  | "Electronics"
+  | "Entertainment"
+  | "FacilitiesExpenses"
+  | "Fees"
+  | "FoodDelivery"
+  | "FuelAndGas"
+  | "Gambling"
+  | "GovernmentServices"
+  | "Grocery"
+  | "GroundTransportation"
+  | "Insurance"
+  | "InternetAndTelephone"
+  | "Legal"
+  | "Lodging"
+  | "Medical"
+  | "Memberships"
+  | "OfficeSupplies"
+  | "OtherTravel"
+  | "Parking"
+  | "Political"
+  | "ProfessionalServices"
+  | "Restaurants"
+  | "Retail"
+  | "RideshareAndTaxis"
+  | "Shipping"
+  | "Software"
+  | "Taxes"
+  | "Utilities"
+  | "VehicleExpenses";
 /** Sort order. Can be 'asc' or 'desc'. Defaults to 'asc' */
 export type ListTransactionsRequestOrder = "asc" | "desc";
 export interface ListTransactionsRequest {
@@ -5137,7 +5221,7 @@ export interface ListTransactionsRequest {
   postedEnd?: string | undefined;
   accountId?: ListTransactionsRequestAccountIdList | undefined;
   cardId?: ListTransactionsRequestCardIdList | undefined;
-  mercuryCategory?: string | undefined;
+  mercuryCategory?: ListTransactionsRequestMercuryCategory | (string & {}) | undefined;
   categoryId?: string | undefined;
   uncategorized?: boolean | undefined;
   start_at?: string | undefined;
@@ -5626,7 +5710,7 @@ export interface UpdateSpendRequestRequest {
   spendRequestId: string;
   idempotencyKey?: string | undefined;
   amount?: unknown | null | undefined;
-  /** When true, clears a previously set expiration date on a temporary limit request. Cannot be combined with @expirationDate@. */
+  /** When true, clears a previously set expiration date on a temporary limit request. Cannot be combined with @expirationDate@, or used when @extendsTemporaryLimit@ is true. */
   clearExpirationDate?: boolean | null | undefined;
   duration?: unknown | null | undefined;
   expirationDate?: unknown | null | undefined;
@@ -6995,7 +7079,7 @@ export const getBooksLedgers: API.OperationMethod<
 }));
 
 export type GetBooksLineEntriesError = BadRequest | MercuryOpError;
-/** List line entries (general ledger activity) across ledgers Returns line-level general ledger (GL) activity for a date range. Each line entry is one debit or credit posted by a journal entry to one ledger, i.e. a general ledger account in the organization's chart of accounts. Each line entry includes its ledger ID and name, its journal entry ID and description, when it was posted, its amount and whether it is a debit or a credit, its own description, its opposing ledger IDs (the ledgers on the other side of the journal entry, e.g. the bank account that paid an expense), and its tags. startDate and endDate are required. Filter with ledgerIds to read activity in specific accounts (omit it to search every ledger), with opposingLedgerIds to find lines whose other side hit specific accounts, and with debitCredit, minAmount, and maxAmount. Results are paginated: pass a response's nextPageToken as pageToken to fetch the next page. To discover ledger IDs, use getBooksLedgers; to read one ledger, use getBooksLedger; to read whole journal entries with all of their lines, use getBooksJournalEntries. */
+/** List line entries (general ledger activity) across ledgers Returns line-level general ledger (GL) activity for a date range. Each line entry is one debit or credit posted by a journal entry to one ledger, i.e. a general ledger account in the organization's chart of accounts. Each line entry includes its ledger ID and name, its journal entry ID and description, when it was posted, its amount and whether it is a debit or a credit, its own description, its opposing ledger IDs (the ledgers on the other side of the journal entry, e.g. the bank account that paid an expense), and its tags. startDate and endDate are required. Filter with ledgerIds to read activity in specific accounts (omit it to search every ledger), with opposingLedgerIds to find lines whose other side hit specific accounts, and with debitCredit, minAmount, and maxAmount. Results are paginated: pass a response's nextPageToken as pageToken to fetch the next page. To discover ledger IDs, use getBooksLedgers; to read one ledger, use getBooksLedger; to read whole journal entries with all of their lines, use listBooksJournalEntries. */
 export const getBooksLineEntries: API.OperationMethod<
   GetBooksLineEntriesRequest,
   GetBooksAPILineEntriesResponse,
@@ -8672,7 +8756,7 @@ export type UpdateSpendRequestError =
   | Conflict
   | UnprocessableEntity
   | MercuryOpError;
-/** Update a spend request Update the mutable fields of a pending spend request. Only pending requests can be edited. Omitting `duration` keeps the stored duration. For card requests, resend `amount` to keep the requested spending limit; omitting `amount` or sending `null` clears the stored limit. For limit requests, `amount` is required and is the requested new total spending limit on `cardLimit`-funded cards or the requested additional budget allocation increase on `budgets`-funded cards. */
+/** Update a spend request Update the mutable fields of a pending spend request. Only pending requests can be edited. Omitting `duration` keeps the stored duration. For card requests, resend `amount` to keep the requested spending limit; omitting `amount` or sending `null` clears the stored limit. For limit requests, `amount` is required and is the requested new total spending limit on `cardLimit`-funded cards or the requested additional budget allocation increase on `budgets`-funded cards. When `extendsTemporaryLimit` is true, the request asks only for more time on the card's temporary limit: only `memo` and `expirationDate` can change, so resend the current `amount`. */
 export const updateSpendRequest: API.OperationMethod<
   UpdateSpendRequestRequest,
   ApiV1SpendRequestResponse,
@@ -9012,6 +9096,7 @@ function __c13(j: number): any {
           createdAt: S.Unknown,
           duration: S.optional(S.NullOr(S.Unknown)),
           expirationDate: S.optional(S.NullOr(S.Unknown)),
+          extendsTemporaryLimit: S.optional(S.NullOr(S.Boolean)),
           id: S.Unknown,
           issuedCardId: S.optional(S.NullOr(S.String)),
           limitPeriod: S.optional(S.NullOr(S.Unknown)),

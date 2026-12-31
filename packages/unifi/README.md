@@ -6,6 +6,7 @@ Effect-native UniFi SDK, generated from the OpenAPI specs Ubiquiti publishes at 
 | -------------- | --------------------------------------- | -------------------------------------- | ----------------- |
 | Network        | `@distilled.cloud/unifi` (package root) | on the console, local or via connector | `ApiKey`, and `Console` or a per-call `console` |
 | Protect        | `@distilled.cloud/unifi/protect`        | on the console, local or via connector | `ApiKey`, and `Console` or a per-call `console` |
+| Protect subscriptions | `@distilled.cloud/unifi/ProtectSubscriptions` | on the console, local or via connector | `ApiKey`, `Console` or `console`, and a `Socket.WebSocketConstructor` |
 | InnerSpace     | `@distilled.cloud/unifi/innerspace`     | on the console, local or via connector | `ApiKey`, and `Console` or a per-call `console` |
 | Site Manager   | `@distilled.cloud/unifi/site_manager`   | `api.ui.com` only                      | `ApiKey`          |
 | Mobility       | `@distilled.cloud/unifi/mobility`       | `api.ui.com` only                      | `ApiKey`          |
@@ -153,7 +154,27 @@ import * as Protect from "@distilled.cloud/unifi/protect";
 const { body, contentType } = yield* Protect.getCameraSnapshot({ id: cameraId });
 ```
 
-## Not covered
+## Protect subscriptions
 
-- **Protect's `/v1/subscribe/*`** are WebSocket subscriptions, not REST calls, so no
-  operation is generated for them.
+Protect pushes device changes, events and model updates over three WebSockets. Each socket
+is a layer, and its messages are a `Stream`:
+
+```ts
+import * as NodeSocket from "@effect/platform-node/NodeSocket";
+import * as ProtectSubscriptions from "@distilled.cloud/unifi/ProtectSubscriptions";
+
+// subscribeEvents: () => Stream<SubscribeEventsMessage, ProtectSubscriptionError, SubscribeEventsConnection>
+const program = ProtectSubscriptions.subscribeEvents().pipe(
+  Stream.runForEach((message) => Effect.log(message.type, message.item.type)), // "add", "ring"
+  Effect.provide(ProtectSubscriptions.connectEvents()),
+  Effect.provide([Unifi.CredentialsFromEnv, NodeSocket.layerWebSocketConstructor]),
+);
+```
+
+`connectDevices()` and `subscribeDevices()` stream device changes, and
+`connectUpdates({ modelKeys: ["camera", "event"] })` with `subscribeUpdates()` streams changes
+to the models you pick. The socket opens when the layer is built and closes with its scope.
+It sends the key as an `X-API-KEY` handshake header, so it needs a `WebSocketConstructor` that
+sends headers (Node's or Bun's; a browser's can't). The global `WebSocket` does not use your
+`HttpClient`'s TLS settings: trust a local console's self-signed certificate with
+`NODE_EXTRA_CA_CERTS`.

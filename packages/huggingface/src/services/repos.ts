@@ -775,6 +775,7 @@ export interface DeleteRepoTrustedPublisherRequest {
 }
 export interface DeleteRepoTrustedPublisherResponse {}
 export type DuplicateRepositoryRequestRepoType = "spaces";
+/** Repository visibility. `protected` (unlisted) and `protected-listed` (listed like public) are only supported for Spaces. */
 export type DuplicateRepositoryRequestVisibility =
   | "public"
   | "private"
@@ -840,6 +841,7 @@ export interface DuplicateRepositoryRequest {
   repo: string;
   repository: string;
   private?: boolean | undefined;
+  /** Repository visibility. `protected` (unlisted) and `protected-listed` (listed like public) are only supported for Spaces. */
   visibility?: DuplicateRepositoryRequestVisibility | (string & {}) | undefined;
   resourceGroupId?: string | null | undefined;
   hardware?: DuplicateRepositoryRequestHardware | (string & {}) | undefined;

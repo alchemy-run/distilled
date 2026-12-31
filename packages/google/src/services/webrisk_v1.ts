@@ -143,16 +143,16 @@ export type ComputeDiffThreatListsThreatTypeEnum =
 export interface ComputeDiffThreatListsRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  /** The current version token of the client for the requested list (the client version that was received from the last successful diff). If the client does not have a version token (this is the first time calling ComputeThreatListDiff), this may be left empty and a full database snapshot will be returned. */
-  versionToken?: string | undefined;
-  /** The maximum size in number of entries. The diff will not contain more entries than this value. This should be a power of 2 between 2**10 and 2**20. If zero, no diff size limit is set. */
-  "constraints.maxDiffEntries"?: number | undefined;
-  /** Sets the maximum number of entries that the client is willing to have in the local database. This should be a power of 2 between 2**10 and 2**20. If zero, no database size limit is set. */
-  "constraints.maxDatabaseEntries"?: number | undefined;
   /** The compression types supported by the client. */
   "constraints.supportedCompressions"?:
     | ComputeDiffThreatListsConstraints_supportedCompressionsEnumList
     | undefined;
+  /** Sets the maximum number of entries that the client is willing to have in the local database. This should be a power of 2 between 2**10 and 2**20. If zero, no database size limit is set. */
+  "constraints.maxDatabaseEntries"?: number | undefined;
+  /** The maximum size in number of entries. The diff will not contain more entries than this value. This should be a power of 2 between 2**10 and 2**20. If zero, no diff size limit is set. */
+  "constraints.maxDiffEntries"?: number | undefined;
+  /** The current version token of the client for the requested list (the client version that was received from the last successful diff). If the client does not have a version token (this is the first time calling ComputeThreatListDiff), this may be left empty and a full database snapshot will be returned. */
+  versionToken?: string | undefined;
   /** Required. The threat list to update. Only a single ThreatType should be specified per request. If you want to handle multiple ThreatTypes, you must make one request per ThreatType. */
   threatType?: ComputeDiffThreatListsThreatTypeEnum | (string & {}) | undefined;
 }
@@ -161,34 +161,34 @@ export interface GoogleCloudWebriskV1ComputeThreatListDiffResponseChecksum {
   /** The SHA256 hash of the client state; that is, of the sorted list of all hashes present in the database. */
   sha256?: string | undefined;
 }
-export type GoogleCloudWebriskV1ComputeThreatListDiffResponseResponseTypeEnum =
-  | "RESPONSE_TYPE_UNSPECIFIED"
-  | "DIFF"
-  | "RESET";
-/** The Rice-Golomb encoded data. Used for sending compressed 4-byte hashes or compressed removal indices. */
-export interface GoogleCloudWebriskV1RiceDeltaEncoding {
-  /** The offset of the first entry in the encoded data, or, if only a single integer was encoded, that single integer's value. If the field is empty or missing, assume zero. */
-  firstValue?: bigint | undefined;
-  /** The encoded deltas that are encoded using the Golomb-Rice coder. */
-  encodedData?: string | undefined;
-  /** The Golomb-Rice parameter, which is a number between 2 and 28. This field is missing (that is, zero) if `num_entries` is zero. */
-  riceParameter?: number | undefined;
-  /** The number of entries that are delta encoded in the encoded data. If only a single integer was encoded, this will be zero and the single value will be stored in `first_value`. */
-  entryCount?: number | undefined;
-}
 export type IntegerList = Array<number>;
 /** A set of raw indices to remove from a local list. */
 export interface GoogleCloudWebriskV1RawIndices {
   /** The indices to remove from a lexicographically-sorted local list. */
   indices?: IntegerList | undefined;
 }
+/** The Rice-Golomb encoded data. Used for sending compressed 4-byte hashes or compressed removal indices. */
+export interface GoogleCloudWebriskV1RiceDeltaEncoding {
+  /** The number of entries that are delta encoded in the encoded data. If only a single integer was encoded, this will be zero and the single value will be stored in `first_value`. */
+  entryCount?: number | undefined;
+  /** The Golomb-Rice parameter, which is a number between 2 and 28. This field is missing (that is, zero) if `num_entries` is zero. */
+  riceParameter?: number | undefined;
+  /** The encoded deltas that are encoded using the Golomb-Rice coder. */
+  encodedData?: string | undefined;
+  /** The offset of the first entry in the encoded data, or, if only a single integer was encoded, that single integer's value. If the field is empty or missing, assume zero. */
+  firstValue?: bigint | undefined;
+}
 /** Contains the set of entries to remove from a local database. */
 export interface GoogleCloudWebriskV1ThreatEntryRemovals {
-  /** The encoded local, lexicographically-sorted list indices, using a Golomb-Rice encoding. Used for sending compressed removal indices. The removal indices (uint32) are sorted in ascending order, then delta encoded and stored as encoded_data. */
-  riceIndices?: GoogleCloudWebriskV1RiceDeltaEncoding | undefined;
   /** The raw removal indices for a local list. */
   rawIndices?: GoogleCloudWebriskV1RawIndices | undefined;
+  /** The encoded local, lexicographically-sorted list indices, using a Golomb-Rice encoding. Used for sending compressed removal indices. The removal indices (uint32) are sorted in ascending order, then delta encoded and stored as encoded_data. */
+  riceIndices?: GoogleCloudWebriskV1RiceDeltaEncoding | undefined;
 }
+export type GoogleCloudWebriskV1ComputeThreatListDiffResponseResponseTypeEnum =
+  | "RESPONSE_TYPE_UNSPECIFIED"
+  | "DIFF"
+  | "RESET";
 /** The uncompressed threat entries in hash format. Hashes can be anywhere from 4 to 32 bytes in size. A large majority are 4 bytes, but some hashes are lengthened if they collide with the hash of a popular URI. Used for sending ThreatEntryAdditons to clients that do not support compression, or when sending non-4-byte hashes to clients that do support compression. */
 export interface GoogleCloudWebriskV1RawHashes {
   /** The number of bytes for each prefix encoded below. This field can be anywhere from 4 (shortest prefix) to 32 (full SHA256 hash). In practice this is almost always 4, except in exceptional circumstances. */
@@ -199,22 +199,22 @@ export interface GoogleCloudWebriskV1RawHashes {
 export type GoogleCloudWebriskV1RawHashesList = Array<GoogleCloudWebriskV1RawHashes>;
 /** Contains the set of entries to add to a local database. May contain a combination of compressed and raw data in a single response. */
 export interface GoogleCloudWebriskV1ThreatEntryAdditions {
-  /** The raw SHA256-formatted entries. Repeated to allow returning sets of hashes with different prefix sizes. */
-  rawHashes?: GoogleCloudWebriskV1RawHashesList | undefined;
   /** The encoded 4-byte prefixes of SHA256-formatted entries, using a Golomb-Rice encoding. The hashes are converted to uint32, sorted in ascending order, then delta encoded and stored as encoded_data. */
   riceHashes?: GoogleCloudWebriskV1RiceDeltaEncoding | undefined;
+  /** The raw SHA256-formatted entries. Repeated to allow returning sets of hashes with different prefix sizes. */
+  rawHashes?: GoogleCloudWebriskV1RawHashesList | undefined;
 }
 export interface GoogleCloudWebriskV1ComputeThreatListDiffResponse {
-  /** The soonest the client should wait before issuing any diff request. Querying sooner is unlikely to produce a meaningful diff. Waiting longer is acceptable considering the use case. If this field is not set clients may update as soon as they want. */
-  recommendedNextDiff?: string | undefined;
   /** The expected SHA256 hash of the client state; that is, of the sorted list of all hashes present in the database after applying the provided diff. If the client state doesn't match the expected state, the client must discard this diff and retry later. */
   checksum?: GoogleCloudWebriskV1ComputeThreatListDiffResponseChecksum | undefined;
-  /** The type of response. This may indicate that an action must be taken by the client when the response is received. */
-  responseType?: GoogleCloudWebriskV1ComputeThreatListDiffResponseResponseTypeEnum | undefined;
   /** A set of entries to remove from a local threat type's list. This field may be empty. */
   removals?: GoogleCloudWebriskV1ThreatEntryRemovals | undefined;
+  /** The type of response. This may indicate that an action must be taken by the client when the response is received. */
+  responseType?: GoogleCloudWebriskV1ComputeThreatListDiffResponseResponseTypeEnum | undefined;
   /** The new opaque client version token. This should be retained by the client and passed into the next call of ComputeThreatListDiff as 'version_token'. A separate version token should be stored and used for each threatList. */
   newVersionToken?: string | undefined;
+  /** The soonest the client should wait before issuing any diff request. Querying sooner is unlikely to produce a meaningful diff. Waiting longer is acceptable considering the use case. If this field is not set clients may update as soon as they want. */
+  recommendedNextDiff?: string | undefined;
   /** A set of entries to add to a local threat type's list. */
   additions?: GoogleCloudWebriskV1ThreatEntryAdditions | undefined;
 }
@@ -247,19 +247,19 @@ export type DocumentMapList = Array<DocumentMap>;
 export interface GoogleRpcStatus {
   /** The status code, which should be an enum value of google.rpc.Code. */
   code?: number | undefined;
-  /** A list of messages that carry the error details. There is a common set of message types for APIs to use. */
-  details?: DocumentMapList | undefined;
   /** A developer-facing error message, which should be in English. Any user-facing error message should be localized and sent in the google.rpc.Status.details field, or localized by the client. */
   message?: string | undefined;
+  /** A list of messages that carry the error details. There is a common set of message types for APIs to use. */
+  details?: DocumentMapList | undefined;
 }
 /** This resource represents a long-running operation that is the result of a network API call. */
 export interface GoogleLongrunningOperation {
+  /** Contains a `SubmitUriMetadata` object. */
+  metadata?: DocumentMap | undefined;
   /** If the value is `false`, it means the operation is still in progress. If `true`, the operation is completed, and either `error` or `response` is available. */
   done?: boolean | undefined;
   /** The error result of the operation in case of failure or cancellation. */
   error?: GoogleRpcStatus | undefined;
-  /** Contains a `SubmitUriMetadata` object. */
-  metadata?: DocumentMap | undefined;
   /** Matches the `/v1/{project-name}/operations/{operation-id}` pattern. */
   name?: string | undefined;
   /** The normal, successful response of the operation. If the original method returns no data on success, such as `Delete`, the response is `google.protobuf.Empty`. If the original method is standard `Get`/`Create`/`Update`, the response should be the resource. For other methods, the response should have the type `XxxResponse`, where `Xxx` is the original method name. For example, if the original method name is `TakeSnapshot()`, the inferred response type is `TakeSnapshotResponse`. */
@@ -283,12 +283,12 @@ export type GoogleLongrunningOperationList = Array<GoogleLongrunningOperation>;
 export type StringList = Array<string>;
 /** The response message for Operations.ListOperations. */
 export interface GoogleLongrunningListOperationsResponse {
-  /** The standard List next-page token. */
-  nextPageToken?: string | undefined;
   /** A list of operations that matches the specified filter in the request. */
   operations?: GoogleLongrunningOperationList | undefined;
   /** Unordered list. Unreachable resources. Populated when the request sets `ListOperationsRequest.return_partial_success` and reads across collections. For example, when attempting to list all resources across all supported locations. */
   unreachable?: StringList | undefined;
+  /** The standard List next-page token. */
+  nextPageToken?: string | undefined;
 }
 export type SearchHashesThreatTypesEnum =
   | "THREAT_TYPE_UNSPECIFIED"
@@ -319,18 +319,18 @@ export interface GoogleCloudWebriskV1SearchHashesResponseThreatHash {
   threatTypes?:
     | GoogleCloudWebriskV1SearchHashesResponseThreatHashThreatTypesItemEnumList
     | undefined;
-  /** The cache lifetime for the returned match. Clients must not cache this response past this timestamp to avoid false positives. */
-  expireTime?: string | undefined;
   /** A 32 byte SHA256 hash. This field is in binary format. For JSON requests, hashes are base64-encoded. */
   hash?: string | undefined;
+  /** The cache lifetime for the returned match. Clients must not cache this response past this timestamp to avoid false positives. */
+  expireTime?: string | undefined;
 }
 export type GoogleCloudWebriskV1SearchHashesResponseThreatHashList =
   Array<GoogleCloudWebriskV1SearchHashesResponseThreatHash>;
 export interface GoogleCloudWebriskV1SearchHashesResponse {
-  /** For requested entities that did not match the threat list, how long to cache the response until. */
-  negativeExpireTime?: string | undefined;
   /** The full hashes that matched the requested prefixes. The hash will be populated in the key. */
   threats?: GoogleCloudWebriskV1SearchHashesResponseThreatHashList | undefined;
+  /** For requested entities that did not match the threat list, how long to cache the response until. */
+  negativeExpireTime?: string | undefined;
 }
 export type SearchUrisThreatTypesEnum =
   | "THREAT_TYPE_UNSPECIFIED"
@@ -342,10 +342,10 @@ export type SearchUrisThreatTypesEnumList = Array<SearchUrisThreatTypesEnum | (s
 export interface SearchUrisRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  /** Required. The ThreatLists to search in. Multiple ThreatLists may be specified. */
-  threatTypes?: SearchUrisThreatTypesEnumList | undefined;
   /** Required. The URI to be checked for matches. */
   uri?: string | undefined;
+  /** Required. The ThreatLists to search in. Multiple ThreatLists may be specified. */
+  threatTypes?: SearchUrisThreatTypesEnumList | undefined;
 }
 export type GoogleCloudWebriskV1SearchUrisResponseThreatUriThreatTypesItemEnum =
   | "THREAT_TYPE_UNSPECIFIED"
@@ -357,10 +357,10 @@ export type GoogleCloudWebriskV1SearchUrisResponseThreatUriThreatTypesItemEnumLi
   Array<GoogleCloudWebriskV1SearchUrisResponseThreatUriThreatTypesItemEnum>;
 /** Contains threat information on a matching uri. */
 export interface GoogleCloudWebriskV1SearchUrisResponseThreatUri {
-  /** The cache lifetime for the returned match. Clients must not cache this response past this timestamp to avoid false positives. */
-  expireTime?: string | undefined;
   /** The ThreatList this threat belongs to. */
   threatTypes?: GoogleCloudWebriskV1SearchUrisResponseThreatUriThreatTypesItemEnumList | undefined;
+  /** The cache lifetime for the returned match. Clients must not cache this response past this timestamp to avoid false positives. */
+  expireTime?: string | undefined;
 }
 export interface GoogleCloudWebriskV1SearchUrisResponse {
   /** The threat list matches. This might be empty if the URI is on no list. */
@@ -549,8 +549,8 @@ function __c0(j: number): any {
       return S.suspend(() =>
         S.Struct({
           threatTypes: S.optional(__S(80, __c5, 0)),
-          expireTime: S.optional(S.String),
           hash: S.optional(S.String),
+          expireTime: S.optional(S.String),
         }),
       ).annotate({ identifier: "GoogleCloudWebriskV1SearchHashesResponseThreatHash" });
     case 2:
@@ -558,8 +558,8 @@ function __c0(j: number): any {
     case 3:
       return S.suspend(() =>
         S.Struct({
-          negativeExpireTime: S.optional(S.String),
           threats: S.optional(__S(2, __c0, 2)),
+          negativeExpireTime: S.optional(S.String),
         }),
       ).annotate({ identifier: "GoogleCloudWebriskV1SearchHashesResponse" });
   }
@@ -570,8 +570,8 @@ function __c1(j: number): any {
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
-          threatTypes: S.optional(__S(80, __c5, 0).pipe(T.Query())),
           uri: S.optional(S.String.pipe(T.Query())),
+          threatTypes: S.optional(__S(80, __c5, 0).pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -583,8 +583,8 @@ function __c1(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          expireTime: S.optional(S.String),
           threatTypes: S.optional(__S(80, __c5, 0)),
+          expireTime: S.optional(S.String),
         }),
       ).annotate({ identifier: "GoogleCloudWebriskV1SearchUrisResponseThreatUri" });
     case 2:
@@ -627,10 +627,10 @@ function __c4(j: number): any {
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
-          versionToken: S.optional(S.String.pipe(T.Query())),
-          "constraints.maxDiffEntries": S.optional(S.Number.pipe(T.Query())),
-          "constraints.maxDatabaseEntries": S.optional(S.Number.pipe(T.Query())),
           "constraints.supportedCompressions": S.optional(__S(80, __c5, 0).pipe(T.Query())),
+          "constraints.maxDatabaseEntries": S.optional(S.Number.pipe(T.Query())),
+          "constraints.maxDiffEntries": S.optional(S.Number.pipe(T.Query())),
+          versionToken: S.optional(S.String.pipe(T.Query())),
           threatType: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
@@ -647,27 +647,27 @@ function __c4(j: number): any {
         }),
       ).annotate({ identifier: "GoogleCloudWebriskV1ComputeThreatListDiffResponseChecksum" });
     case 2:
+      return S.Array(S.Number);
+    case 3:
       return S.suspend(() =>
         S.Struct({
-          firstValue: S.optional(S.BigInt.pipe(T.BigIntString())),
-          encodedData: S.optional(S.String),
-          riceParameter: S.optional(S.Number),
-          entryCount: S.optional(S.Number),
+          indices: S.optional(__S(66, __c4, 2)),
         }),
-      ).annotate({ identifier: "GoogleCloudWebriskV1RiceDeltaEncoding" });
-    case 3:
-      return S.Array(S.Number);
+      ).annotate({ identifier: "GoogleCloudWebriskV1RawIndices" });
     case 4:
       return S.suspend(() =>
         S.Struct({
-          indices: S.optional(__S(67, __c4, 3)),
+          entryCount: S.optional(S.Number),
+          riceParameter: S.optional(S.Number),
+          encodedData: S.optional(S.String),
+          firstValue: S.optional(S.BigInt.pipe(T.BigIntString())),
         }),
-      ).annotate({ identifier: "GoogleCloudWebriskV1RawIndices" });
+      ).annotate({ identifier: "GoogleCloudWebriskV1RiceDeltaEncoding" });
     case 5:
       return S.suspend(() =>
         S.Struct({
-          riceIndices: S.optional(__S(66, __c4, 2)),
-          rawIndices: S.optional(__S(68, __c4, 4)),
+          rawIndices: S.optional(__S(67, __c4, 3)),
+          riceIndices: S.optional(__S(68, __c4, 4)),
         }),
       ).annotate({ identifier: "GoogleCloudWebriskV1ThreatEntryRemovals" });
     case 6:
@@ -682,18 +682,18 @@ function __c4(j: number): any {
     case 8:
       return S.suspend(() =>
         S.Struct({
+          riceHashes: S.optional(__S(68, __c4, 4)),
           rawHashes: S.optional(__S(71, __c4, 7)),
-          riceHashes: S.optional(__S(66, __c4, 2)),
         }),
       ).annotate({ identifier: "GoogleCloudWebriskV1ThreatEntryAdditions" });
     case 9:
       return S.suspend(() =>
         S.Struct({
-          recommendedNextDiff: S.optional(S.String),
           checksum: S.optional(__S(65, __c4, 1)),
-          responseType: S.optional(S.String),
           removals: S.optional(__S(69, __c4, 5)),
+          responseType: S.optional(S.String),
           newVersionToken: S.optional(S.String),
+          recommendedNextDiff: S.optional(S.String),
           additions: S.optional(__S(72, __c4, 8)),
         }),
       ).annotate({ identifier: "GoogleCloudWebriskV1ComputeThreatListDiffResponse" });
@@ -771,16 +771,16 @@ function __c9(j: number): any {
       return S.suspend(() =>
         S.Struct({
           code: S.optional(S.Number),
-          details: S.optional(__S(145, __c9, 1)),
           message: S.optional(S.String),
+          details: S.optional(__S(145, __c9, 1)),
         }),
       ).annotate({ identifier: "GoogleRpcStatus" });
     case 3:
       return S.suspend(() =>
         S.Struct({
+          metadata: S.optional(__S(144, __c9, 0)),
           done: S.optional(S.Boolean),
           error: S.optional(__S(146, __c9, 2)),
-          metadata: S.optional(__S(144, __c9, 0)),
           name: S.optional(S.String),
           response: S.optional(__S(144, __c9, 0)),
         }),
@@ -813,9 +813,9 @@ function __c10(j: number): any {
     case 3:
       return S.suspend(() =>
         S.Struct({
-          nextPageToken: S.optional(S.String),
           operations: S.optional(__S(161, __c10, 1)),
           unreachable: S.optional(__S(162, __c10, 2)),
+          nextPageToken: S.optional(S.String),
         }),
       ).annotate({ identifier: "GoogleLongrunningListOperationsResponse" });
   }
