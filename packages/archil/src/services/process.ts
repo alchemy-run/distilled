@@ -3,6 +3,7 @@ import * as Duplex from "@distilled.cloud/core/duplex";
 import * as S from "@distilled.cloud/core/schema-lite";
 import * as __L from "@distilled.cloud/core/schema-lite";
 import type * as Effect from "effect/Effect";
+import type * as Result from "effect/Result";
 import type * as Stream from "effect/Stream";
 import { ProcessProtocol, type ProcessError, type ProcessConnection } from "../process-protocol.ts";
 // Schema table, filled on first reach (see __S at the end).
@@ -102,12 +103,15 @@ export const killProcess: (
   }));
 
 /** The attached process's output, then its exit. */
-export const processFrames: () => Stream.Stream<ProcessFrame, ProcessError, ProcessConnection> =
-  /*@__PURE__*/ Duplex.events(() => ({
-    protocol: ProcessProtocol,
-    type: "frame",
-    input: S.Unknown as any as S.Schema<ProcessFrame>,
-  }));
+export const processFrames: () => Stream.Stream<
+  Result.Result<ProcessFrame, ProcessError>,
+  ProcessError,
+  ProcessConnection
+> = /*@__PURE__*/ Duplex.events(() => ({
+  protocol: ProcessProtocol,
+  type: "frame",
+  input: S.Unknown as any as S.Schema<ProcessFrame>,
+}));
 
 export type ResizeProcessError = ProcessError;
 /** Resizes a process's pseudo-terminal. The first message on a new socket. */

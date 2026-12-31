@@ -28,6 +28,7 @@ const spec: SdkSpec = {
     protocol: "CodexProtocol",
     connection: "CodexConnection",
     commonErrorType: "CodexOpError",
+    eventErrorTypes: { invalid: "CodexParseError", connection: "CodexConnectionError" },
     from: "../protocol.ts",
     sourceNote:
       ".generated-specs (specs/spec-mirror-codex/specs/codex_app_server_protocol.schemas.json)",

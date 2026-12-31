@@ -2,6 +2,7 @@
 import * as Duplex from "@distilled.cloud/core/duplex";
 import * as S from "@distilled.cloud/core/schema-lite";
 import type * as Redacted from "effect/Redacted";
+import type * as Result from "effect/Result";
 import type * as Stream from "effect/Stream";
 import {
   SubscribeUpdatesProtocol,
@@ -2760,7 +2761,7 @@ const ModelUpdateEvent = /*@__PURE__*/ S.Unknown as any as S.Schema<ModelUpdateE
 export interface SubscribeUpdatesResponse {}
 /** Get update messages for selected models A WebSocket subscription for changes to models selected by model key. Messages describe models being created, updated or removed and may include multiple model IDs. Event messages describe creations and updates only; event removals are not sent. */
 export const subscribeUpdates: () => Stream.Stream<
-  ModelUpdateEvent,
+  Result.Result<ModelUpdateEvent, ProtectSubscriptionError>,
   ProtectSubscriptionError,
   SubscribeUpdatesConnection
 > = /*@__PURE__*/ Duplex.events(() => ({

@@ -241,6 +241,7 @@ const connect = Effect.fn(function* <E, R>(
   awaiting = "exit";
   let exited: ProcessExit | undefined;
   const output = Stream.provideService(processFrames(), ProcessConnection, connection).pipe(
+    Stream.mapEffect(Effect.fromResult),
     Stream.takeUntil((frame) => frame.type === "exit"),
     Stream.filterMap((frame) => {
       if (frame.type === "output") {
