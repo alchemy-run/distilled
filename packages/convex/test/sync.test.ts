@@ -53,6 +53,7 @@ describe("Convex sync session", () => {
   test("rejects missing, mixed or unreadable chunks", async () => {
     for (const frames of [
       [chunk(1, "")],
+      [JSON.stringify({ ...JSON.parse(chunk(0, "")), totalParts: 65_537 })],
       [chunk(0, "{"), chunk(1, "}", "b")],
       [chunk(0, "{"), chunk(1, "bad")],
     ]) {
@@ -91,6 +92,38 @@ const session = <A, E>(peer: Peer, program: Effect.Effect<A, E, Sync.SyncConnect
     Effect.provide(ResponseValidation.strict),
     Effect.provideService(Socket.WebSocketConstructor, () => peer),
   );
+
+test("strict validation reports malformed updates and keeps reading transitions", async () => {
+  const peer = new Peer();
+  const updates = [
+    { type: "QueryExploded", queryId: 0 },
+    { type: "QueryUpdated", queryId: 0, logLines: [], journal: null },
+    { type: "QueryFailed", queryId: 0, logLines: [], journal: null },
+    { type: "QueryUpdated", queryId: 0, value: null, logLines: [], journal: null },
+    { type: "QueryRemoved", queryId: 0 },
+  ];
+  peer.send = (frame) => {
+    if (JSON.parse(String(frame)).type !== "ModifyQuerySet") return;
+    for (const update of updates)
+      peer.receive({ ...transition, endVersion: initial, modifications: [update] });
+  };
+  const results = await Effect.runPromise(
+    session(
+      peer,
+      Effect.gen(function* () {
+        yield* Sync.modifyQuerySet({ modifications: [] });
+        return yield* Sync.transitions().pipe(Stream.take(updates.length), Stream.runCollect);
+      }),
+    ),
+  );
+  expect(results.map((result) => result._tag)).toEqual([
+    "Failure",
+    "Failure",
+    "Failure",
+    "Success",
+    "Success",
+  ]);
+});
 
 test("an unread transition stream fails only that reader, not pending or later calls", async () => {
   const peer = new Peer();
@@ -153,27 +186,33 @@ test("a ping restarts the idle timer and silence fails a pending call", async ()
 });
 
 test.each([
-  ["AuthError", "JWT expired"],
-  ["FatalError", "Deployment is disabled"],
-])("%s preserves the server message without attaching the request", async (type, message) => {
-  const peer = new Peer();
-  peer.send = (frame) => {
-    if (JSON.parse(String(frame)).type === "Authenticate") {
-      peer.receive({ type, error: message, baseVersion: 0, authUpdateAttempted: true });
-    }
-  };
-  const error = await Effect.runPromise(
-    session(
-      peer,
-      Effect.gen(function* () {
-        yield* Sync.authenticate({ tokenType: "User", value: Redacted.make("test-credential") });
-        yield* Stream.runDrain(Sync.transitions());
-      }).pipe(Effect.flip),
-    ),
-  );
-  expect(error).toMatchObject({ _tag: "SyncError", reason: type, message });
-  expect(JSON.stringify(error)).not.toContain("test-credential");
-});
+  ["AuthError", "Bad token", true],
+  ["AuthError", "JWT expired", false],
+  ["FatalError", "Deployment is disabled", undefined],
+])(
+  "%s preserves the server message without attaching the request",
+  async (type, message, authUpdateAttempted) => {
+    const peer = new Peer();
+    peer.send = (frame) => {
+      if (JSON.parse(String(frame)).type === "Authenticate") {
+        peer.receive({ type, error: message, baseVersion: 0, authUpdateAttempted });
+      }
+    };
+    const error = await Effect.runPromise(
+      session(
+        peer,
+        Effect.gen(function* () {
+          yield* Sync.authenticate({ tokenType: "User", value: Redacted.make("test-credential") });
+          yield* Stream.runDrain(Sync.transitions());
+        }).pipe(Effect.flip),
+      ),
+    );
+    expect(error).toMatchObject({ _tag: "SyncError", reason: type, message });
+    expect(error.baseVersion).toBe(type === "AuthError" ? 0 : undefined);
+    expect(error.authUpdateAttempted).toBe(authUpdateAttempted);
+    expect(JSON.stringify(error)).not.toContain("test-credential");
+  },
+);
 
 test("an open failure preserves the transport diagnostic", async () => {
   const error = await Effect.runPromise(

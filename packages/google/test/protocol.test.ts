@@ -25,6 +25,7 @@ import * as Region from "../src/region.ts";
 import * as Retry from "../src/retry.ts";
 import { getZoneOperations } from "../src/services/compute_v1.ts";
 import { allocateIdsProjects } from "../src/services/datastore_v1.ts";
+import { runQueryProjectsDatabasesDocuments } from "../src/services/firestore_v1.ts";
 import {
   getProjectsLocationsOperations,
   getProjectsLocationsServices,
@@ -571,5 +572,97 @@ describe("64-bit integers", () => {
       name: "o",
       generation,
     });
+  });
+});
+
+describe("server streaming", () => {
+  const parent = "projects/p/databases/(default)/documents";
+  const input = { parent, structuredQuery: { from: [{ collectionId: "users" }] } };
+  const doc = (n: number) => ({ document: { name: `${parent}/users/u${n}` }, readTime: "t" });
+
+  /** A 200 whose body is `chunks`, left open after them when `open` is set. */
+  const chunked = (chunks: ReadonlyArray<string>, open = false) => {
+    const calls: URL[] = [];
+    const layer = Layer.succeed(
+      HttpClient.HttpClient,
+      HttpClient.make((request, url) =>
+        Effect.sync(() => {
+          calls.push(url);
+          const body = new ReadableStream<Uint8Array>({
+            start(controller) {
+              for (const chunk of chunks) controller.enqueue(new TextEncoder().encode(chunk));
+              if (!open) controller.close();
+            },
+          });
+          return HttpClientResponse.fromWeb(request, new Response(body, { status: 200 }));
+        }),
+      ),
+    );
+    return { calls, layer };
+  };
+
+  test("a plain call returns the whole array, also in strict mode", async () => {
+    const { layer } = fakeGoogle(200, JSON.stringify([doc(1), doc(2)]));
+    const call = runQueryProjectsDatabasesDocuments(input);
+    expect(await run(call, layer)).toEqual([doc(1), doc(2)]);
+    expect(await run(Effect.provide(call, ResponseValidation.strict), layer)).toEqual([
+      doc(1),
+      doc(2),
+    ]);
+  });
+
+  test("a plain call of an empty body returns []", async () => {
+    const { layer } = fakeGoogle(200, "");
+    expect(await run(runQueryProjectsDatabasesDocuments(input), layer)).toEqual([]);
+  });
+
+  test(".stream() sends the plain call's request and emits each message", async () => {
+    const { calls, layer } = chunked([`[${JSON.stringify(doc(1))},`, `${JSON.stringify(doc(2))}]`]);
+    const items = await run(
+      Stream.runCollect(runQueryProjectsDatabasesDocuments.stream(input)),
+      layer,
+    );
+    expect(items).toEqual([doc(1), doc(2)]);
+    expect(calls[0]!.pathname).toBe(`/v1/${parent}:runQuery`);
+    expect(calls[0]!.searchParams.get("alt")).toBe("json");
+  });
+
+  test(".stream() emits a message before the array closes", async () => {
+    const { layer } = chunked([`[${JSON.stringify(doc(1))},{"document":`], true);
+    const items = await run(
+      Stream.runCollect(Stream.take(runQueryProjectsDatabasesDocuments.stream(input), 1)),
+      layer,
+    );
+    expect(items).toEqual([doc(1)]);
+  });
+
+  test(".stream() checks each message in strict mode", async () => {
+    const { layer } = chunked([`[{"document":{"name":42}}]`]);
+    const error = await runFlip(
+      Effect.provide(
+        Stream.runCollect(runQueryProjectsDatabasesDocuments.stream(input)),
+        ResponseValidation.strict,
+      ),
+      layer,
+    );
+    expect(error).toBeInstanceOf(GCPParseError);
+  });
+
+  test(".stream() fails a body cut off mid-array with GCPParseError", async () => {
+    const { layer } = chunked([`[${JSON.stringify(doc(1))},{"docu`]);
+    const error = await runFlip(
+      Stream.runCollect(runQueryProjectsDatabasesDocuments.stream(input)),
+      layer,
+    );
+    expect(error).toBeInstanceOf(GCPParseError);
+  });
+
+  test(".stream() fails a failed status with the operation's error", async () => {
+    const { layer } = fakeGoogle(404, envelope(404, "NOT_FOUND", "no database"));
+    const error = await runFlip(
+      Stream.runCollect(runQueryProjectsDatabasesDocuments.stream(input)),
+      layer,
+    );
+    expect(error._tag).toBe("NotFound");
   });
 });

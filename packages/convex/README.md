@@ -129,6 +129,7 @@ const watch = Effect.gen(function* () {
   });
 
   yield* Sync.transitions().pipe(
+    Stream.mapEffect(Effect.fromResult),
     Stream.flatMap((change) => Stream.fromIterable(change.modifications)),
     Stream.filter((result) => result.queryId === 0),
     Stream.take(2),
@@ -141,6 +142,11 @@ const watch = Effect.gen(function* () {
 
 await Effect.runPromise(watch);
 ```
+
+Each item is an Effect `Result`. With strict validation, a malformed update
+produces a failed result and the stream continues. The example stops on
+the first such failure because later updates may depend on the missed one.
+A query that throws produces a normal `QueryFailed` update.
 
 Use one reader for the session. Each transition groups query updates,
 failures and removals by query ID. Send `{ type: "Remove", queryId: 0 }`
@@ -156,11 +162,18 @@ Before adding a system query, call
 redacted deployment key. Only an admin can pass `impersonating`. For a
 user, pass `{ tokenType: "User", value: jwt }` with a redacted JWT.
 Sign out with `yield* Sync.authenticate({ tokenType: "None" })`.
-Authentication takes effect on the server asynchronously.
+Authentication takes effect on the server asynchronously. On an
+`AuthError`, Convex reports the identity version in `baseVersion` and
+sets `authUpdateAttempted` to `true` if a new login failed. A value of
+`false` means the error occurred outside a login attempt.
 
-You can run mutations and actions without reading transitions. If the
-transition buffer fills, only that stream fails with `reason: "Overflow"`.
-Open a new session to resume a subscription after missing updates.
+The session buffers up to 1,024 transitions even before the first read.
+Start reading early if you need live updates. If the queue overflows, the
+stream fails with `reason: "Overflow"`. Mutations and actions still work.
+
+To bound memory while reassembling a split transition, the SDK accepts
+up to 65,536 parts and 67,108,864 UTF-16 code units per transition.
+These limits apply only to split messages.
 
 The scope closes the socket. A disconnect or 60 seconds without a message
 (including pings) fails pending calls. Check `SyncError.reason` for

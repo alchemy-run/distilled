@@ -184,6 +184,15 @@ runGeneratorCli({
         ...messages,
         union: undefined,
         unionStyle: "untagged",
+        // An unknown tag must not match a union member just because its fields fit.
+        memberSchema: ({ target }) => {
+          const shape = model.shapes[target];
+          if (shape?.type !== "enum") return;
+          const keys = Object.keys(shape.members);
+          if (keys.length !== 1) return;
+          const value = shape.members[keys[0]!].traits?.["smithy.api#enumValue"];
+          if (typeof value === "string") return `S.Literal(${JSON.stringify(value)})`;
+        },
         postProcess: (code: string) => spec.postProcess!(messages.postProcess(code)),
       };
     }

@@ -17,6 +17,10 @@ export class SyncError
       "Closed",
       "Refused",
     ]),
+    /** Identity version reported by Convex on an authentication failure. */
+    baseVersion: /*@__PURE__*/ Schema.optional(Schema.Number),
+    /** True when Convex rejected a new Authenticate message. */
+    authUpdateAttempted: /*@__PURE__*/ Schema.optional(Schema.Boolean),
     closeCode: /*@__PURE__*/ Schema.optional(Schema.Number),
     message: Schema.String,
   }) {}
@@ -35,6 +39,11 @@ export const SyncProtocol: Duplex.Protocol<SyncConnection, SyncError> = {
   refused: ({ message }) => syncError("Refused", message),
   timedOut: (type) => syncError("Timeout", "No Convex reply to " + type),
 };
+
+// Bound memory during reassembly, including the array of tiny or empty parts.
+// These are SDK limits. String length counts UTF-16 code units.
+const maxChunkParts = 65_536;
+const maxChunkedLength = 64 * 1024 * 1024;
 
 // The query set and identity advance independently. The server may acknowledge
 // several changes in one transition, so track sent and received versions separately.
@@ -67,7 +76,25 @@ export const syncWire = (): Duplex.Wire<SyncError> => {
             return yield* Effect.fail(
               invalidMessage(`Expected a string in Convex ${body.type}.error`),
             );
-          return yield* Effect.fail(syncError(body.type, body.error));
+          if (body.type === "FatalError")
+            return yield* Effect.fail(syncError(body.type, body.error));
+          const { baseVersion, authUpdateAttempted } = body;
+          if (baseVersion !== undefined && !Number.isSafeInteger(baseVersion))
+            return yield* Effect.fail(
+              invalidMessage("Expected an integer in Convex AuthError.baseVersion"),
+            );
+          if (authUpdateAttempted !== undefined && typeof authUpdateAttempted !== "boolean")
+            return yield* Effect.fail(
+              invalidMessage("Expected a boolean in Convex AuthError.authUpdateAttempted"),
+            );
+          return yield* Effect.fail(
+            new SyncError({
+              reason: body.type,
+              message: body.error,
+              baseVersion,
+              authUpdateAttempted,
+            }),
+          );
         }
         if (body.type === "TransitionChunk") {
           const { transitionId, totalParts, partNumber, chunk } = body;
@@ -75,10 +102,13 @@ export const syncWire = (): Duplex.Wire<SyncError> => {
             typeof transitionId !== "string" ||
             typeof chunk !== "string" ||
             !Number.isSafeInteger(totalParts) ||
-            totalParts < 1 ||
-            totalParts > 65536
+            totalParts < 1
           )
             return yield* Effect.fail(invalidMessage("Invalid Convex transition chunk header"));
+          if (totalParts > maxChunkParts)
+            return yield* Effect.fail(
+              invalidMessage(`Convex transition exceeds ${maxChunkParts} chunks`),
+            );
           chunks ??= { id: transitionId, total: totalParts, parts: [], size: 0 };
           if (
             chunks.id !== transitionId ||
@@ -89,8 +119,10 @@ export const syncWire = (): Duplex.Wire<SyncError> => {
               invalidMessage("Missing or out-of-order Convex transition chunk"),
             );
           chunks.size += chunk.length;
-          if (chunks.size > 64 * 1024 * 1024)
-            return yield* Effect.fail(invalidMessage("Convex transition exceeds 64 Mi characters"));
+          if (chunks.size > maxChunkedLength)
+            return yield* Effect.fail(
+              invalidMessage(`Convex transition exceeds ${maxChunkedLength} UTF-16 code units`),
+            );
           chunks.parts.push(chunk);
           if (chunks.parts.length < totalParts) return [];
           const { parts } = chunks;

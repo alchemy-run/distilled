@@ -4,6 +4,7 @@ import * as S from "@distilled.cloud/core/schema-lite";
 import * as __L from "@distilled.cloud/core/schema-lite";
 import type * as Effect from "effect/Effect";
 import type * as Redacted from "effect/Redacted";
+import type * as Result from "effect/Result";
 import type * as Stream from "effect/Stream";
 import { SyncProtocol, type SyncError, type SyncConnection } from "../sync-protocol.ts";
 import * as T from "../traits.ts";
@@ -178,16 +179,19 @@ export const sendEvent: (
 }));
 
 /** Ordered query results, removals and version changes for this connection. Use one reader per session. */
-export const transitions: () => Stream.Stream<TransitionsRequest, SyncError, SyncConnection> =
-  /*@__PURE__*/ Duplex.events(() => ({
-    protocol: SyncProtocol,
-    type: "Transition",
-    input: __S(21, __c0, 21) as any as S.Schema<TransitionsRequest>,
-  }));
+export const transitions: () => Stream.Stream<
+  Result.Result<TransitionsRequest, SyncError>,
+  SyncError,
+  SyncConnection
+> = /*@__PURE__*/ Duplex.events(() => ({
+  protocol: SyncProtocol,
+  type: "Transition",
+  input: __S(22, __c0, 22) as any as S.Schema<TransitionsRequest>,
+}));
 
 /** Every message the peer sends unasked. */
 export const EVENTS: () => ReadonlyArray<Duplex.Event> = /*@__PURE__*/ Duplex.messages(() => [
-  { type: "Transition", input: __S(21, __c0, 21) as any as S.Schema<TransitionsRequest> },
+  { type: "Transition", input: __S(22, __c0, 22) as any as S.Schema<TransitionsRequest> },
 ]);
 
 // Schema builders: each runs one schema initializer, on that schema's first use.
@@ -219,7 +223,7 @@ function __c0(j: number): any {
     case 5:
       return S.suspend(() =>
         S.Struct({
-          tokenType: S.String,
+          tokenType: S.Literal("Admin"),
           value: S.String.pipe(T.SensitiveValue({})),
           impersonating: S.optional(__S(4, __c0, 4)),
         }),
@@ -227,14 +231,14 @@ function __c0(j: number): any {
     case 6:
       return S.suspend(() =>
         S.Struct({
-          tokenType: S.String,
+          tokenType: S.Literal("User"),
           value: S.String.pipe(T.SensitiveValue({})),
         }),
       ).annotate({ identifier: "UserAuthentication" });
     case 7:
       return S.suspend(() =>
         S.Struct({
-          tokenType: S.String,
+          tokenType: S.Literal("None"),
         }),
       ).annotate({ identifier: "NoAuthentication" });
     case 8:
@@ -242,7 +246,7 @@ function __c0(j: number): any {
     case 9:
       return S.suspend(() =>
         S.Struct({
-          type: S.String,
+          type: S.Literal("Add"),
           queryId: S.Number,
           udfPath: S.String,
           args: __S(0, __c0, 0),
@@ -253,7 +257,7 @@ function __c0(j: number): any {
     case 10:
       return S.suspend(() =>
         S.Struct({
-          type: S.String,
+          type: S.Literal("Remove"),
           queryId: S.Number,
         }),
       ).annotate({ identifier: "RemoveQuery" });
@@ -295,7 +299,7 @@ function __c0(j: number): any {
     case 17:
       return S.suspend(() =>
         S.Struct({
-          type: S.String,
+          type: S.Literal("QueryUpdated"),
           queryId: S.Number,
           value: S.Unknown,
           logLines: __S(2, __c0, 2),
@@ -305,7 +309,7 @@ function __c0(j: number): any {
     case 18:
       return S.suspend(() =>
         S.Struct({
-          type: S.String,
+          type: S.Literal("QueryFailed"),
           queryId: S.Number,
           errorMessage: S.String,
           errorData: S.optional(S.Unknown),
@@ -314,15 +318,22 @@ function __c0(j: number): any {
         }),
       ).annotate({ identifier: "QueryFailed" });
     case 19:
-      return S.Union([__S(17, __c0, 17), __S(18, __c0, 18), __S(10, __c0, 10)]);
+      return S.suspend(() =>
+        S.Struct({
+          type: S.Literal("QueryRemoved"),
+          queryId: S.Number,
+        }),
+      ).annotate({ identifier: "QueryRemoved" });
     case 20:
-      return S.Array(__S(19, __c0, 19));
+      return S.Union([__S(17, __c0, 17), __S(18, __c0, 18), __S(19, __c0, 19)]);
     case 21:
+      return S.Array(__S(20, __c0, 20));
+    case 22:
       return S.suspend(() =>
         S.Struct({
           startVersion: __S(16, __c0, 16),
           endVersion: __S(16, __c0, 16),
-          modifications: __S(20, __c0, 20),
+          modifications: __S(21, __c0, 21),
           clientClockSkew: S.optional(S.Number),
           serverTs: S.optional(S.Number),
         }),

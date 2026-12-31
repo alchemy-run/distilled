@@ -7,6 +7,8 @@ import type * as Duplex from "@distilled.cloud/core/duplex";
 import * as Context from "effect/Context";
 import { AcpRequestFailed, type AcpConnectionError, type AcpParseError } from "./errors.ts";
 
+export type { AcpConnectionError, AcpParseError };
+
 /** What every ACP operation fails with besides its own errors. */
 export type AcpOpError = AcpRequestFailed | AcpConnectionError | AcpParseError;
 
