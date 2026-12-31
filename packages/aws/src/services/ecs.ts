@@ -1333,7 +1333,7 @@ export interface DeleteTaskDefinitionsRequest {
   taskDefinitions: string[];
 }
 export interface RepositoryCredentials {
-  credentialsParameter: string;
+  credentialsParameter: redacted.Redacted<string>;
 }
 export type TransportProtocol = "tcp" | "udp" | (string & {});
 export type ApplicationProtocol = "http" | "http2" | "grpc" | (string & {});
@@ -8688,7 +8688,7 @@ function __c84(j: number): any {
 function __c85(j: number): any {
   switch (j) {
     case 0:
-      return S.suspend(() => S.Struct({ credentialsParameter: S.String })).annotate({
+      return S.suspend(() => S.Struct({ credentialsParameter: SensitiveString })).annotate({
         identifier: "RepositoryCredentials",
       });
     case 1:

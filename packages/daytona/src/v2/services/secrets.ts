@@ -217,6 +217,8 @@ export interface GetSecretRequest {
 }
 /** The hosts the secret's value may be sent to. `["*"]` means any host the platform has verified; an empty list means the secret is sent nowhere. */
 export type SecretAllowedDomainsList = Array<string>;
+/** What a secret holds. */
+export type SecretKind = "value" | "aws";
 /** Secret metadata. The value is write-only. */
 export interface Secret {
   /** The hosts the secret's value may be sent to. `["*"]` means any host the platform has verified; an empty list means the secret is sent nowhere. */
@@ -225,6 +227,8 @@ export interface Secret {
   created_at: string;
   /** The user-facing description, or null when absent. */
   description?: string | null | undefined;
+  /** What the secret holds: `value`, or `aws` for an AWS access key pair. */
+  kind: SecretKind;
   /** The secret name. */
   name: string;
   /** When the secret was last updated. */
@@ -267,6 +271,8 @@ export interface SecretSearchListItem {
   created_at: string;
   /** The user-facing description, or null when absent. */
   description?: string | null | undefined;
+  /** What the secret holds: `value`, or `aws` for an AWS access key pair. */
+  kind: SecretKind;
   /** The secret name. */
   name: string;
   /** When the secret was last updated. */
@@ -290,6 +296,15 @@ export interface SecretSearchPage {
 }
 /** Required per-secret egress scope: hostnames or `*.` wildcards, or `["*"]` for any verified host. Hostnames must be ASCII with at least two LDH labels (1..63 characters each, no leading/trailing hyphen; at most 253 characters total). IP literals and public-suffix wildcards are rejected. Entries are lowercased, one trailing dot is removed, and duplicates are removed in input order on create and update. Empty or omitted is rejected. Existing stored rows are not migrated. */
 export type SetSecretRequestAllowedDomainsList = Array<string>;
+/** An AWS access key pair, and the session token of temporary credentials. */
+export interface AwsSecretCredentials {
+  /** The access key id: 16 to 128 characters of `A`-`Z` and `0`-`9`. */
+  access_key_id: Redacted.Redacted<string>;
+  /** The secret access key: 1 to 128 printable ASCII characters, no whitespace. Write-only -- never echoed back. */
+  secret_access_key: Redacted.Redacted<string>;
+  /** The session token of temporary credentials: 1 to 8192 printable ASCII characters, no whitespace. Write-only -- never echoed back. */
+  session_token?: Redacted.Redacted<string> | undefined;
+}
 export interface SetSecretRequest {
   /** The secret name */
   name: string;
@@ -297,21 +312,25 @@ export interface SetSecretRequest {
   ifNoneMatch?: string | undefined;
   /** Required per-secret egress scope: hostnames or `*.` wildcards, or `["*"]` for any verified host. Hostnames must be ASCII with at least two LDH labels (1..63 characters each, no leading/trailing hyphen; at most 253 characters total). IP literals and public-suffix wildcards are rejected. Entries are lowercased, one trailing dot is removed, and duplicates are removed in input order on create and update. Empty or omitted is rejected. Existing stored rows are not migrated. */
   allowed_domains?: SetSecretRequestAllowedDomainsList | undefined;
+  /** An AWS access key pair, for an `aws` secret: requests the sandbox signs with the stand-in key in `AWS_ACCESS_KEY_ID` are signed again with it on their way to the secret's allowed domains. Exactly one of `value` and `aws` is required. Write-only -- never echoed back. Every call to IAM, Lake Formation, Deadline Cloud, DataZone and EKS Pod Identity, STS calls other than `GetCallerIdentity`, and some other calls whose answers carry AWS credentials are refused with 403; every other call within those domains is signed, and its answer reaches the sandbox, credentials included (an ECR registry token, for example). */
+  aws?: AwsSecretCredentials | undefined;
   /** An optional user-facing description. */
   description?: string | null | undefined;
-  /** The secret value (max 64 KiB). Write-only -- never echoed back. */
-  value: Redacted.Redacted<string>;
+  /** The secret value (max 64 KiB), for a `value` secret. Exactly one of `value` and `aws` is required. Write-only -- never echoed back. */
+  value?: Redacted.Redacted<string> | undefined;
 }
-/** The replacement egress scope, in the same form as on create. Without `value`, every entry must already be covered by the stored scope: a request can remove hosts the value reaches, never add them. To add hosts, send `value` too. Omit it to keep the stored scope. */
+/** The replacement egress scope, in the same form as on create. Without `value` or `aws`, every entry must already be covered by the stored scope: a request can remove hosts the secret reaches, never add them. To add hosts, send `value` or `aws` too. Omit it to keep the stored scope. */
 export type UpdateSecretRequestAllowedDomainsList = Array<string>;
 export interface UpdateSecretRequest {
   /** The secret name */
   name: string;
-  /** The replacement egress scope, in the same form as on create. Without `value`, every entry must already be covered by the stored scope: a request can remove hosts the value reaches, never add them. To add hosts, send `value` too. Omit it to keep the stored scope. */
+  /** The replacement egress scope, in the same form as on create. Without `value` or `aws`, every entry must already be covered by the stored scope: a request can remove hosts the secret reaches, never add them. To add hosts, send `value` or `aws` too. Omit it to keep the stored scope. */
   allowed_domains?: UpdateSecretRequestAllowedDomainsList | undefined;
+  /** The replacement credentials of an `aws` secret, in the same form as on create. They replace the stored credentials whole: a `session_token` left out is removed. Write-only -- never echoed back. Omit it to keep the stored credentials. */
+  aws?: AwsSecretCredentials | undefined;
   /** The replacement description; `null` clears it. Omit it to keep the stored description. */
   description?: string | null | undefined;
-  /** The replacement value (max 64 KiB). Write-only -- never echoed back. Omit it to keep the stored value. */
+  /** The replacement value (max 64 KiB) of a `value` secret. Write-only -- never echoed back. Omit it to keep the stored value. */
   value?: Redacted.Redacted<string> | undefined;
 }
 /** Stable machine-readable error codes, returned as `ErrorBody.code` when `source` is `DAYTONA_API`. */
@@ -358,6 +377,7 @@ export type ApiErrorCode =
   | "PLAN_CHANGE_PENDING"
   | "PLAN_MANAGED_BY_OPERATOR"
   | "PAYMENT_METHOD_REQUIRED"
+  | "UNPAID_INVOICES"
   | "BILLING_ACCOUNT_CONFLICT"
   | "UNKNOWN_PLAN"
   | "PLAN_REQUIRES_SALES"
@@ -392,6 +412,7 @@ export type ApiErrorCode =
   | "NO_ACTIVE_RESERVATION"
   | "NO_FREE_SLOT"
   | "RESERVATION_NOT_FOUND"
+  | "RESERVATION_UNAVAILABLE"
   | "NO_MAC_AVAILABLE"
   | "MAC_DISK_FULL"
   | "DISK_NOT_READY"
@@ -494,8 +515,8 @@ export const deleteSecret: API.OperationMethod<
   DeleteSecretError,
   DaytonaOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(12, __c3, 0) as any as S.Schema<DeleteSecretRequest>,
-  output: __S(13, __c3, 1) as any as S.Schema<DeleteSecretResponse>,
+  input: __S(16, __c4, 0) as any as S.Schema<DeleteSecretRequest>,
+  output: __S(17, __c4, 1) as any as S.Schema<DeleteSecretResponse>,
   errors: [RateLimited, Overloaded, LimitExceeded, DeleteLockTimeout],
   serviceErrors: DaytonaServiceErrors,
   protocol: DaytonaProtocol,
@@ -517,8 +538,8 @@ export const getSecret: API.OperationMethod<
   GetSecretError,
   DaytonaOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(16, __c4, 0) as any as S.Schema<GetSecretRequest>,
-  output: __S(20, __c5, 0) as any as S.Schema<Secret>,
+  input: __S(20, __c5, 0) as any as S.Schema<GetSecretRequest>,
+  output: __S(24, __c6, 0) as any as S.Schema<Secret>,
   errors: [RateLimited, Overloaded, LimitExceeded, DeleteLockTimeout],
   serviceErrors: DaytonaServiceErrors,
   protocol: DaytonaProtocol,
@@ -544,8 +565,8 @@ export const searchSecrets: API.PaginatedOperationMethod<
   SecretSearchListItem
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(28, __c7, 0) as any as S.Schema<SearchSecretsRequest>,
-    output: __S(31, __c7, 3) as any as S.Schema<SecretSearchPage>,
+    input: __S(32, __c8, 0) as any as S.Schema<SearchSecretsRequest>,
+    output: __S(35, __c8, 3) as any as S.Schema<SecretSearchPage>,
     errors: [
       RateLimited,
       Overloaded,
@@ -585,7 +606,7 @@ export const setSecret: API.OperationMethod<
   DaytonaOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(4, __c1, 0) as any as S.Schema<SetSecretRequest>,
-  output: __S(20, __c5, 0) as any as S.Schema<Secret>,
+  output: __S(24, __c6, 0) as any as S.Schema<Secret>,
   errors: [SecretAlreadyExists, RateLimited, Overloaded, LimitExceeded, DeleteLockTimeout],
   serviceErrors: DaytonaServiceErrors,
   protocol: DaytonaProtocol,
@@ -607,8 +628,8 @@ export const updateSecret: API.OperationMethod<
   UpdateSecretError,
   DaytonaOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(8, __c2, 0) as any as S.Schema<UpdateSecretRequest>,
-  output: __S(20, __c5, 0) as any as S.Schema<Secret>,
+  input: __S(12, __c3, 0) as any as S.Schema<UpdateSecretRequest>,
+  output: __S(24, __c6, 0) as any as S.Schema<Secret>,
   errors: [RateLimited, Overloaded, LimitExceeded, DeleteLockTimeout],
   serviceErrors: DaytonaServiceErrors,
   protocol: DaytonaProtocol,
@@ -647,9 +668,10 @@ function __c1(j: number): any {
         S.Struct({
           name: S.String.pipe(T.Label()),
           ifNoneMatch: S.optional(S.String.pipe(T.Header("If-None-Match"))),
-          allowed_domains: S.optional(__S(24, __c6, 0)),
+          allowed_domains: S.optional(__S(28, __c7, 0)),
+          aws: S.optional(__S(8, __c2, 0)),
           description: S.optional(S.NullOr(S.String)),
-          value: S.String.pipe(T.SensitiveValue({})),
+          value: S.optional(S.String.pipe(T.SensitiveValue({}))),
         }).pipe(T.Http({ method: "PUT", uri: "/secrets/{name}", code: 200 })),
       ).annotate({ identifier: "SetSecretRequest" });
   }
@@ -659,15 +681,28 @@ function __c2(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          access_key_id: S.String.pipe(T.SensitiveValue({})),
+          secret_access_key: S.String.pipe(T.SensitiveValue({})),
+          session_token: S.optional(S.String.pipe(T.SensitiveValue({}))),
+        }),
+      ).annotate({ identifier: "AwsSecretCredentials" });
+  }
+}
+function __c3(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
           name: S.String.pipe(T.Label()),
-          allowed_domains: S.optional(__S(24, __c6, 0)),
+          allowed_domains: S.optional(__S(28, __c7, 0)),
+          aws: S.optional(__S(8, __c2, 0)),
           description: S.optional(S.NullOr(S.String)),
           value: S.optional(S.String.pipe(T.SensitiveValue({}))),
         }).pipe(T.Http({ method: "PATCH", uri: "/secrets/{name}", code: 200 })),
       ).annotate({ identifier: "UpdateSecretRequest" });
   }
 }
-function __c3(j: number): any {
+function __c4(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -679,7 +714,7 @@ function __c3(j: number): any {
       return S.suspend(() => S.Struct({})).annotate({ identifier: "DeleteSecretResponse" });
   }
 }
-function __c4(j: number): any {
+function __c5(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -689,27 +724,28 @@ function __c4(j: number): any {
       ).annotate({ identifier: "GetSecretRequest" });
   }
 }
-function __c5(j: number): any {
+function __c6(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          allowed_domains: __S(24, __c6, 0),
+          allowed_domains: __S(28, __c7, 0),
           created_at: S.String,
           description: S.optional(S.NullOr(S.String)),
+          kind: S.String,
           name: S.String,
           updated_at: S.String,
         }),
       ).annotate({ identifier: "Secret" });
   }
 }
-function __c6(j: number): any {
+function __c7(j: number): any {
   switch (j) {
     case 0:
       return S.Array(S.String);
   }
 }
-function __c7(j: number): any {
+function __c8(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -731,21 +767,22 @@ function __c7(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          allowed_domains: __S(24, __c6, 0),
+          allowed_domains: __S(28, __c7, 0),
           created_at: S.String,
           description: S.optional(S.NullOr(S.String)),
+          kind: S.String,
           name: S.String,
           updated_at: S.String,
           cursor: S.String,
         }),
       ).annotate({ identifier: "SecretSearchListItem" });
     case 2:
-      return S.Array(__S(29, __c7, 1));
+      return S.Array(__S(33, __c8, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
           next_cursor: S.optional(S.NullOr(S.String)),
-          secrets: __S(30, __c7, 2),
+          secrets: __S(34, __c8, 2),
           total: S.Number,
           total_relation: S.String,
         }),

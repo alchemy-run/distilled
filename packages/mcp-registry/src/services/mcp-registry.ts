@@ -30,6 +30,113 @@ const TELEMETRY = {
   propagate: "w3c",
 } as const;
 
+export type ApproveSweepActionsRequestFindingIdsList = Array<number>;
+export interface ApproveSweepActionsRequest {
+  findingIds: ApproveSweepActionsRequestFindingIdsList | null;
+  reason?: string | undefined;
+  revision?: string | undefined;
+  runId: number;
+}
+export type VerifiedDecisionAffectedListingsItemList = Array<string>;
+export type VerifiedDecisionAffectedListingsList =
+  Array<VerifiedDecisionAffectedListingsItemList | null>;
+export type VerifiedDecisionHostedProtocolsList = Array<string>;
+export type VerifiedDecisionHostedStatusList = Array<number>;
+export interface VerifiedDecision {
+  actionId?: number | undefined;
+  affectedListings?: VerifiedDecisionAffectedListingsList | null | undefined;
+  deferred?: string | undefined;
+  hostedProtocols?: VerifiedDecisionHostedProtocolsList | null | undefined;
+  hostedStatus?: VerifiedDecisionHostedStatusList | null | undefined;
+  id: number;
+  listingUpdatedAt?: string | undefined;
+  reason: string;
+  recommendation: string;
+  removalRevision?: string | undefined;
+  revision: number;
+  rule?: string | undefined;
+  server: string;
+  version: string;
+}
+export type FindingOsvList = Array<string>;
+export interface Finding {
+  action?: string | undefined;
+  note?: string | undefined;
+  osv?: FindingOsvList | null | undefined;
+  package: string;
+  package_version: string;
+  reason: string;
+  registry_type: string;
+  server: string;
+  status?: string | undefined;
+  version: string;
+  website_revision?: string | undefined;
+}
+export interface SweepDecision {
+  evidence: Finding;
+  id: number;
+  observed: boolean;
+  reason: string;
+  recommendation: string;
+  requiresApproval?: boolean | undefined;
+  revision: number;
+  setupIssue?: number | undefined;
+}
+export interface ApprovalAction {
+  decision: VerifiedDecision;
+  finding: SweepDecision;
+}
+export type SweepApprovalActionsList = Array<ApprovalAction>;
+export interface SweepApproval {
+  actions: SweepApprovalActionsList | null;
+  observedAt: string;
+  policyRevision: number;
+  runId: number;
+  validUntil: string;
+}
+export interface ApprovalResult {
+  expiresAt?: string | undefined;
+  previewOnly: boolean;
+  revision?: string | undefined;
+  selection: SweepApproval;
+}
+export type ApproveSweepActionsV0RequestFindingIdsList = Array<number>;
+export interface ApproveSweepActionsV0Request {
+  findingIds: ApproveSweepActionsV0RequestFindingIdsList | null;
+  reason?: string | undefined;
+  revision?: string | undefined;
+  runId: number;
+}
+export interface BlockNamespaceRequest {
+  /** Publisher namespace, e.g. io.github.example */
+  namespace: string;
+  xModerationReason?: string | undefined;
+}
+export interface BlockNamespaceResponse {}
+export interface BlockNamespaceV0Request {
+  /** Publisher namespace, e.g. io.github.example */
+  namespace: string;
+  xModerationReason?: string | undefined;
+}
+export interface BlockNamespaceV0Response {}
+export interface DismissalPreview {
+  evidence: Finding;
+  id: number;
+  reason: string;
+  revision: number;
+}
+export interface DismissSweepFindingRequest {
+  id: number;
+  /** The exact returned preview to recheck and dismiss. */
+  apply?: DismissalPreview | undefined;
+  revision: number;
+}
+export interface DismissSweepFindingV0Request {
+  id: number;
+  /** The exact returned preview to recheck and dismiss. */
+  apply?: DismissalPreview | undefined;
+  revision: number;
+}
 /** Publisher-provided metadata for downstream registries */
 export type ServerMetaIoModelcontextprotocolRegistryPublisherProvidedMap = {
   [key: string]: unknown | undefined;
@@ -208,6 +315,7 @@ export interface EditServerRequest {
   serverName: string;
   /** URL-encoded version to edit */
   version: string;
+  xModerationReason?: string | undefined;
   /** JSON Schema URI for this server.json format */
   _schema: string;
   /** Extension metadata using reverse DNS namespacing for vendor-specific data */
@@ -296,6 +404,7 @@ export interface EditServerV0Request {
   serverName: string;
   /** URL-encoded version to edit */
   version: string;
+  xModerationReason?: string | undefined;
   /** JSON Schema URI for this server.json format */
   _schema: string;
   /** Extension metadata using reverse DNS namespacing for vendor-specific data */
@@ -320,7 +429,7 @@ export interface EditServerV0Request {
 export interface ExchangeDnsTokenRequest {
   /** Domain name */
   domain: string;
-  /** Hex-encoded signature of timestamp */
+  /** Domain proof (v2: and hex signature) or legacy hex timestamp signature */
   signed_timestamp: string;
   /** RFC3339 timestamp */
   timestamp: string;
@@ -332,7 +441,7 @@ export interface TokenResponse {
 export interface ExchangeDnsTokenV0Request {
   /** Domain name */
   domain: string;
-  /** Hex-encoded signature of timestamp */
+  /** Domain proof (v2: and hex signature) or legacy hex timestamp signature */
   signed_timestamp: string;
   /** RFC3339 timestamp */
   timestamp: string;
@@ -356,7 +465,7 @@ export interface ExchangeGithubTokenV0Request {
 export interface ExchangeHttpTokenRequest {
   /** Domain name */
   domain: string;
-  /** Hex-encoded signature of timestamp */
+  /** Domain proof (v2: and hex signature) or legacy hex timestamp signature */
   signed_timestamp: string;
   /** RFC3339 timestamp */
   timestamp: string;
@@ -364,7 +473,7 @@ export interface ExchangeHttpTokenRequest {
 export interface ExchangeHttpTokenV0Request {
   /** Domain name */
   domain: string;
-  /** Hex-encoded signature of timestamp */
+  /** Domain proof (v2: and hex signature) or legacy hex timestamp signature */
   signed_timestamp: string;
   /** RFC3339 timestamp */
   timestamp: string;
@@ -377,6 +486,53 @@ export interface ExchangeOidcTokenV0Request {
   /** OIDC ID token from any provider */
   oidc_token: Redacted.Redacted<string>;
 }
+export interface GetAutomationPolicyRequest {}
+export type AutomationPolicyRulesMap = { [key: string]: boolean | undefined };
+export interface AutomationPolicy {
+  changedAt: string;
+  revision: number;
+  rules: AutomationPolicyRulesMap;
+}
+export interface GetAutomationPolicyV0Request {}
+export interface GetEndpointIncidentsRequest {}
+export interface EndpointMatch {
+  exact: boolean;
+  held: boolean;
+  lastAction?: string | undefined;
+  packages: number;
+  recommendation: string;
+  remotes: number;
+  server: string;
+  source: string;
+  status: string;
+  updatedAt: string;
+  verifiedAt?: string | undefined;
+  version: string;
+  website: boolean;
+}
+export type EndpointWatchMatchesList = Array<EndpointMatch>;
+export interface EndpointWatch {
+  enforcing: boolean;
+  expiresAt: string;
+  fingerprint: string;
+  host: string;
+  id: number;
+  matches?: EndpointWatchMatchesList | null | undefined;
+  modeRevision: number;
+  reason: string;
+  reviewer: string;
+  total: number;
+}
+export type EndpointDashboardIncidentsValueList = Array<EndpointWatch>;
+export type EndpointDashboardIncidentsMap = {
+  [key: string]: EndpointDashboardIncidentsValueList | null | undefined;
+};
+export interface EndpointDashboard {
+  incidents: EndpointDashboardIncidentsMap;
+  omitted: number;
+  previewOnly: boolean;
+}
+export interface GetEndpointIncidentsV0Request {}
 export interface GetHealthRequest {}
 export interface HealthBody {
   /** GitHub OAuth App Client ID */
@@ -385,6 +541,35 @@ export interface HealthBody {
   status: string;
 }
 export interface GetHealthV0Request {}
+export interface GetModerationHistoryRequest {
+  /** Show previous decisions for this finding. */
+  findingId?: number | undefined;
+  before?: number | undefined;
+  limit?: number | undefined;
+}
+export interface ModerationEntry {
+  action: string;
+  actor: string;
+  at: string;
+  detail?: unknown | undefined;
+  findingId?: number | undefined;
+  id: number;
+  reason?: string | undefined;
+  target: string;
+  version?: string | undefined;
+}
+export type HistoryPageEntriesList = Array<ModerationEntry>;
+export interface HistoryPage {
+  entries: HistoryPageEntriesList;
+  /** Distinct versions placed on a hold since moderation history began, including versions subsequently restored. */
+  versionsTakenDown: number;
+}
+export interface GetModerationHistoryV0Request {
+  /** Show previous decisions for this finding. */
+  findingId?: number | undefined;
+  before?: number | undefined;
+  limit?: number | undefined;
+}
 export interface GetServerVersionRequest {
   /** URL-encoded server name */
   serverName: string;
@@ -396,6 +581,10 @@ export interface GetServerVersionRequest {
 export interface GetServerVersionsRequest {
   /** URL-encoded server name */
   serverName: string;
+  /** Pagination cursor from metadata.nextCursor */
+  cursor?: string | undefined;
+  /** Number of versions per page (default 100). Specify a limit when paging through deleted versions. */
+  limit?: number | undefined;
   /** Include deleted servers in results (default: false) */
   include_deleted?: boolean | undefined;
 }
@@ -416,6 +605,10 @@ export interface ServerListResponse {
 export interface GetServerVersionsV0Request {
   /** URL-encoded server name */
   serverName: string;
+  /** Pagination cursor from metadata.nextCursor */
+  cursor?: string | undefined;
+  /** Number of versions per page (default 100). Specify a limit when paging through deleted versions. */
+  limit?: number | undefined;
   /** Include deleted servers in results (default: false) */
   include_deleted?: boolean | undefined;
 }
@@ -427,6 +620,222 @@ export interface GetServerVersionV0Request {
   /** Include deleted servers in results (default: false) */
   include_deleted?: boolean | undefined;
 }
+export interface GetSweepPreviewRequest {}
+export type SweepPreviewCountsMap = { [key: string]: number | undefined };
+export interface Counts {
+  awaiting: number;
+  cacheHits: number;
+  confirmed: number;
+  deferred: number;
+  inconclusive: number;
+  integrityChecked: number;
+  integrityUnknown: number;
+  malware: number;
+  osvChecked: number;
+  review: number;
+  skipped: number;
+  total: number;
+  verified: number;
+}
+export type CoverageEcosystemsMap = { [key: string]: Counts | undefined };
+export interface BundleHealth {
+  controls: number;
+  missing: number;
+  repositories: number;
+  unknown: number;
+}
+export interface CLIArchive {
+  sha256: string;
+  size: number;
+}
+export type CLIProofArchivesMap = { [key: string]: CLIArchive | undefined };
+export interface CLIProof {
+  archives: CLIProofArchivesMap;
+  executable: string;
+  repository: string;
+  tag: string;
+}
+export interface SetupEvidence {
+  cli?: CLIProof | undefined;
+  historical?: boolean | undefined;
+  page: string;
+  readme?: string | undefined;
+  release?: string | undefined;
+  source: string;
+}
+export interface Observation {
+  actual?: string | undefined;
+  bundleEvidence?: string | undefined;
+  expected?: string | undefined;
+  identifier: string;
+  imageControl?: string | undefined;
+  imageControlDigest?: string | undefined;
+  onlyOption: boolean;
+  pin?: string | undefined;
+  reason: string;
+  recommendation: string;
+  registryType: string;
+  server: string;
+  setup?: SetupEvidence | undefined;
+  updatedAt: string;
+  version: string;
+  websiteCheck?: string | undefined;
+}
+export type CoverageIssuesList = Array<Observation>;
+export interface TagChange {
+  current: string;
+  image: string;
+  previous: string;
+}
+export type CoverageTagChangesList = Array<TagChange>;
+export type CoverageVerifiedOptionsMap = { [key: string]: boolean | undefined };
+export interface Coverage {
+  digestsOmitted?: boolean | undefined;
+  ecosystems: CoverageEcosystemsMap;
+  github?: BundleHealth | undefined;
+  imagesRechecked?: boolean | undefined;
+  issues?: CoverageIssuesList | null | undefined;
+  omitted: number;
+  tagChanges?: CoverageTagChangesList | null | undefined;
+  verifiedOptions?: CoverageVerifiedOptionsMap | undefined;
+}
+export interface CoverageUpdate {
+  action: string;
+  at: string;
+  historyId: number;
+  issue: number;
+  state: string;
+}
+export type SweepPreviewCoverageUpdatesList = Array<CoverageUpdate>;
+export type SweepPreviewDecisionsList = Array<SweepDecision>;
+export interface EndpointHold {
+  actionId?: number | undefined;
+  revision: number;
+  server: string;
+  updatedAt: string;
+  version: string;
+  watchId: number;
+}
+export type EndpointSummaryHoldsList = Array<EndpointHold>;
+export type EndpointSummaryNewExactMap = { [key: string]: number | undefined };
+export interface EndpointSummary {
+  candidates: number;
+  holds?: EndpointSummaryHoldsList | null | undefined;
+  newExact?: EndpointSummaryNewExactMap | undefined;
+  omitted: number;
+  rechecked: number;
+  scanned: number;
+}
+export interface HostedResult {
+  protocol?: string | undefined;
+  status: number;
+}
+export type SweepPreviewHostedMap = { [key: string]: HostedResult | undefined };
+export type SweepPreviewPausedList = Array<string>;
+export interface RepositoryCheck {
+  alternative?: string | undefined;
+  canonical?: string | undefined;
+  change?: string | undefined;
+  confirmed?: boolean | undefined;
+  corroborated?: boolean | undefined;
+  identifier: string;
+  identity?: string | undefined;
+  kind: string;
+  manifestStatus?: number | undefined;
+  option?: string | undefined;
+  owner?: string | undefined;
+  recommendation?: string | undefined;
+  repositoryStatus?: number | undefined;
+  server: string;
+  state: string;
+  updatedAt: string;
+  version: string;
+}
+export type RepositoryReportChecksList = Array<RepositoryCheck>;
+export interface RepositoryReport {
+  changes: number;
+  checks?: RepositoryReportChecksList | null | undefined;
+  complete: boolean;
+  imageInconclusive: number;
+  omitted: number;
+  sourceChecked: number;
+  sourceTotal: number;
+}
+export type SweepSafetyBlockedMap = { [key: string]: string | undefined };
+export type SweepSafetyCheckedList = Array<number>;
+export type SweepSafetyRecoveredList = Array<number>;
+export interface SweepSafety {
+  blocked?: SweepSafetyBlockedMap | undefined;
+  checked?: SweepSafetyCheckedList | null | undefined;
+  recovered?: SweepSafetyRecoveredList | null | undefined;
+}
+export type SweepVerificationAdditionalAffectedVersionsItemList = Array<string>;
+export type SweepVerificationAdditionalAffectedVersionsList =
+  Array<SweepVerificationAdditionalAffectedVersionsItemList | null>;
+export type SweepVerificationCountsMap = { [key: string]: number | undefined };
+export type CoverageCheckBundleIssuesList = Array<number>;
+export type CoverageCheckHostedProtocolsList = Array<string>;
+export type CoverageCheckImageIssuesList = Array<number>;
+export type CoverageCheckVerifiedPackagesList = Array<number>;
+export interface CoverageCheck {
+  actionId?: number | undefined;
+  bundleIssues?: CoverageCheckBundleIssuesList | null | undefined;
+  deferred?: string | undefined;
+  hostedProtocols?: CoverageCheckHostedProtocolsList | null | undefined;
+  imageIssues?: CoverageCheckImageIssuesList | null | undefined;
+  issue: number;
+  reason: string;
+  recommendation: string;
+  rule?: string | undefined;
+  verifiedPackages?: CoverageCheckVerifiedPackagesList | null | undefined;
+}
+export type SweepVerificationCoverageChecksList = Array<CoverageCheck>;
+export type SweepVerificationDecisionsList = Array<VerifiedDecision>;
+export type SweepVerificationNewOpenIdsList = Array<number>;
+export type SweepVerificationPausedList = Array<string>;
+export type SweepPolicyManualList = Array<string>;
+export interface SweepPolicy {
+  manual: SweepPolicyManualList;
+  maxEdits: number;
+  maxHolds: number;
+}
+export interface SweepVerification {
+  additionalAffectedVersions: SweepVerificationAdditionalAffectedVersionsList;
+  applied: number;
+  controls?: AutomationPolicy | undefined;
+  counts: SweepVerificationCountsMap;
+  coverageChecks?: SweepVerificationCoverageChecksList | null | undefined;
+  decisions: SweepVerificationDecisionsList;
+  needsAttention: boolean;
+  newOpenIds: SweepVerificationNewOpenIdsList;
+  observedAt: string;
+  paused: SweepVerificationPausedList;
+  policy: SweepPolicy;
+  previewOnly: boolean;
+  runId?: number | undefined;
+}
+export interface SweepPreview {
+  counts: SweepPreviewCountsMap;
+  coverage?: Coverage | undefined;
+  coverageComplete: boolean;
+  coverageUpdates?: SweepPreviewCoverageUpdatesList | null | undefined;
+  decisions: SweepPreviewDecisionsList;
+  endpoints?: EndpointSummary | undefined;
+  existenceUnknown: number;
+  hosted?: SweepPreviewHostedMap | undefined;
+  observedAt: string;
+  osvOnly?: boolean | undefined;
+  packages: number;
+  paused: SweepPreviewPausedList;
+  policyRevision?: number | undefined;
+  previousAt?: string | undefined;
+  reported: number;
+  repositories?: RepositoryReport | undefined;
+  safety?: SweepSafety | undefined;
+  verification?: SweepVerification | undefined;
+  versions: number;
+}
+export interface GetSweepPreviewV0Request {}
 export interface GetVersionRequest {}
 export interface VersionBody {
   /** Build timestamp */
@@ -437,6 +846,24 @@ export interface VersionBody {
   version: string;
 }
 export interface GetVersionV0Request {}
+export interface ListAutomationRunsRequest {
+  before?: number | undefined;
+  limit?: number | undefined;
+}
+export type ListAutomationRunsResponseBodyList = Array<SweepPreview>;
+export type ListAutomationRunsResponse = ListAutomationRunsResponseBodyList | null;
+export interface ListAutomationRunsV0Request {
+  before?: number | undefined;
+  limit?: number | undefined;
+}
+export type ListAutomationRunsV0ResponseBodyList = Array<SweepPreview>;
+export type ListAutomationRunsV0Response = ListAutomationRunsV0ResponseBodyList | null;
+export interface ListNamespaceBlocksRequest {}
+export type NamespaceBlockListBodyNamespacesList = Array<string>;
+export interface NamespaceBlockListBody {
+  namespaces: NamespaceBlockListBodyNamespacesList;
+}
+export interface ListNamespaceBlocksV0Request {}
 export interface ListServersRequest {
   /** Pagination cursor */
   cursor?: string | undefined;
@@ -465,12 +892,81 @@ export interface ListServersV0Request {
   /** Include deleted servers in results (default: false, but always true when updated_since is provided) */
   include_deleted?: boolean | undefined;
 }
+export interface ListSweepFindingsRequest {
+  after?: number | undefined;
+  limit?: number | undefined;
+  /** Include reviewed findings. */
+  all?: boolean | undefined;
+}
+export interface SweepFinding {
+  evidence: Finding;
+  firstSeen: string;
+  id: number;
+  lastSeen: string;
+  reviewed: boolean;
+  revision: number;
+}
+export type FindingsPageFindingsList = Array<SweepFinding>;
+export interface FindingsPage {
+  findings: FindingsPageFindingsList;
+  importedThrough?: string | undefined;
+}
+export interface ListSweepFindingsV0Request {
+  after?: number | undefined;
+  limit?: number | undefined;
+  /** Include reviewed findings. */
+  all?: boolean | undefined;
+}
+export type ObserveSweepFindingsRequestFindingsList = Array<Finding>;
+export interface ObserveSweepFindingsRequest {
+  /** Advance the import checkpoint once all findings from this report have been submitted. */
+  finalBatch?: boolean | undefined;
+  findings: ObserveSweepFindingsRequestFindingsList | null;
+  observedAt: string;
+}
+export interface ObserveSweepFindingsResponse {}
+export type ObserveSweepFindingsV0RequestFindingsList = Array<Finding>;
+export interface ObserveSweepFindingsV0Request {
+  /** Advance the import checkpoint once all findings from this report have been submitted. */
+  finalBatch?: boolean | undefined;
+  findings: ObserveSweepFindingsV0RequestFindingsList | null;
+  observedAt: string;
+}
+export interface ObserveSweepFindingsV0Response {}
 export interface PingRequest {}
 export interface PingBody {
   /** Ping response */
   pong: boolean;
 }
 export interface PingV0Request {}
+export interface PreviewEndpointWatchRequest {
+  days: number;
+  incident: number;
+  reason: string;
+  remoteIndex: number;
+  revision?: string | undefined;
+  server: string;
+  version: string;
+}
+export type EndpointPreviewMatchesList = Array<EndpointMatch>;
+export interface EndpointPreview {
+  fingerprint: string;
+  host: string;
+  matches: EndpointPreviewMatchesList | null;
+  previewOnly: boolean;
+  revision?: string | undefined;
+  total: number;
+  watchId?: number | undefined;
+}
+export interface PreviewEndpointWatchV0Request {
+  days: number;
+  incident: number;
+  reason: string;
+  remoteIndex: number;
+  revision?: string | undefined;
+  server: string;
+  version: string;
+}
 /** Optional set of sized icons that the client can display in a user interface. */
 export type PublishServerRequestIconsList = Array<Icon>;
 /** Array of package configurations */
@@ -500,6 +996,27 @@ export interface PublishServerRequest {
   version: string;
   /** Optional URL to the server's homepage, documentation, or project website. */
   websiteUrl?: string | undefined;
+}
+export interface ValidationIssue {
+  message: string;
+  path: string;
+  reference: string;
+  required?: boolean | undefined;
+  severity: string;
+  type: string;
+}
+export type ValidationResultIssuesList = Array<ValidationIssue>;
+export interface ValidationResult {
+  issues: ValidationResultIssuesList | null;
+  online?: boolean | undefined;
+  valid: boolean;
+}
+export interface PublicationResult {
+  /** Registry-managed metadata */
+  _meta: ResponseMeta;
+  /** Server configuration and metadata */
+  server: ServerJSON;
+  validation?: ValidationResult | undefined;
 }
 /** Optional set of sized icons that the client can display in a user interface. */
 export type PublishServerV0RequestIconsList = Array<Icon>;
@@ -531,11 +1048,137 @@ export interface PublishServerV0Request {
   /** Optional URL to the server's homepage, documentation, or project website. */
   websiteUrl?: string | undefined;
 }
+export type PackageReferenceRegistryType = "npm" | "pypi";
+export interface PackageReference {
+  identifier: string;
+  registryBaseUrl?: string | undefined;
+  registryType: PackageReferenceRegistryType | (string & {});
+  /** Exact package version, including an empty string for an unpinned reference. */
+  version: string;
+}
+export interface RemovePackageReferenceRequest {
+  package: PackageReference;
+  reason?: string | undefined;
+  /** Omit to preview. Supply the returned revision to apply. */
+  revision?: string | undefined;
+  server: string;
+  version: string;
+}
+export interface RemovalPreview {
+  remaining: ServerJSON;
+  revision: string;
+}
+export interface RemovePackageReferenceV0Request {
+  package: PackageReference;
+  reason?: string | undefined;
+  /** Omit to preview. Supply the returned revision to apply. */
+  revision?: string | undefined;
+  server: string;
+  version: string;
+}
+export type ReviewSweepFindingRequestOutcome = "actioned" | "dismissed";
+export interface ReviewSweepFindingRequest {
+  id: number;
+  outcome: ReviewSweepFindingRequestOutcome | (string & {});
+  reason: string;
+  revision: number;
+}
+export interface ReviewSweepFindingResponse {}
+export type ReviewSweepFindingV0RequestOutcome = "actioned" | "dismissed";
+export interface ReviewSweepFindingV0Request {
+  id: number;
+  outcome: ReviewSweepFindingV0RequestOutcome | (string & {});
+  reason: string;
+  revision: number;
+}
+export interface ReviewSweepFindingV0Response {}
+export interface RevokeEndpointWatchRequest {
+  reason: string;
+  watchId: number;
+}
+export interface RevokeEndpointWatchResponse {}
+export interface RevokeEndpointWatchV0Request {
+  reason: string;
+  watchId: number;
+}
+export interface RevokeEndpointWatchV0Response {}
+export type SetAutomationPolicyRequestRule =
+  | "pause"
+  | "malware"
+  | "broken"
+  | "remove"
+  | "dismiss"
+  | "publish"
+  | "image-hold"
+  | "image-remove";
+export interface SetAutomationPolicyRequest {
+  enabled: boolean;
+  reason: string;
+  revision: number;
+  rule: SetAutomationPolicyRequestRule | (string & {});
+}
+export type SetAutomationPolicyV0RequestRule =
+  | "pause"
+  | "malware"
+  | "broken"
+  | "remove"
+  | "dismiss"
+  | "publish"
+  | "image-hold"
+  | "image-remove";
+export interface SetAutomationPolicyV0Request {
+  enabled: boolean;
+  reason: string;
+  revision: number;
+  rule: SetAutomationPolicyV0RequestRule | (string & {});
+}
+export interface SetEndpointModeRequest {
+  enforce: boolean;
+  reason: string;
+  revision?: string | undefined;
+  watchId: number;
+}
+export interface EndpointModePreview {
+  applied: boolean;
+  enforce: boolean;
+  incident: string;
+  revision: string;
+  watch: EndpointWatch;
+}
+export interface SetEndpointModeV0Request {
+  enforce: boolean;
+  reason: string;
+  revision?: string | undefined;
+  watchId: number;
+}
+export interface UnblockNamespaceRequest {
+  /** Publisher namespace, e.g. io.github.example */
+  namespace: string;
+  xModerationReason?: string | undefined;
+}
+export interface UnblockNamespaceResponse {}
+export interface UnblockNamespaceV0Request {
+  /** Publisher namespace, e.g. io.github.example */
+  namespace: string;
+  xModerationReason?: string | undefined;
+}
+export interface UnblockNamespaceV0Response {}
+export interface UndoAutomationRequest {
+  actionId: number;
+  reason: string;
+}
+export interface UndoAutomationResponse {}
+export interface UndoAutomationV0Request {
+  actionId: number;
+  reason: string;
+}
+export interface UndoAutomationV0Response {}
 /** New server lifecycle status */
 export type UpdateServerAllVersionsStatusRequestStatus = "active" | "deprecated" | "deleted";
 export interface UpdateServerAllVersionsStatusRequest {
   /** URL-encoded server name */
   serverName: string;
+  xModerationReason?: string | undefined;
   /** New server lifecycle status */
   status: UpdateServerAllVersionsStatusRequestStatus | (string & {});
   /** Optional message explaining the status change (e.g., reason for deprecation) */
@@ -554,6 +1197,7 @@ export type UpdateServerAllVersionsStatusV0RequestStatus = "active" | "deprecate
 export interface UpdateServerAllVersionsStatusV0Request {
   /** URL-encoded server name */
   serverName: string;
+  xModerationReason?: string | undefined;
   /** New server lifecycle status */
   status: UpdateServerAllVersionsStatusV0RequestStatus | (string & {});
   /** Optional message explaining the status change (e.g., reason for deprecation) */
@@ -566,6 +1210,7 @@ export interface UpdateServerStatusRequest {
   serverName: string;
   /** URL-encoded version to update */
   version: string;
+  xModerationReason?: string | undefined;
   /** New server lifecycle status */
   status: UpdateServerStatusRequestStatus | (string & {});
   /** Optional message explaining the status change (e.g., reason for deprecation) */
@@ -578,6 +1223,7 @@ export interface UpdateServerStatusV0Request {
   serverName: string;
   /** URL-encoded version to update */
   version: string;
+  xModerationReason?: string | undefined;
   /** New server lifecycle status */
   status: UpdateServerStatusV0RequestStatus | (string & {});
   /** Optional message explaining the status change (e.g., reason for deprecation) */
@@ -590,6 +1236,8 @@ export type ValidateServerRequestPackagesList = Array<Package>;
 /** Array of remote configurations */
 export type ValidateServerRequestRemotesList = Array<Transport>;
 export interface ValidateServerRequest {
+  /** Run publisher checks without publishing. Requires publish permission. */
+  online?: boolean | undefined;
   /** JSON Schema URI for this server.json format */
   _schema: string;
   /** Extension metadata using reverse DNS namespacing for vendor-specific data */
@@ -613,18 +1261,6 @@ export interface ValidateServerRequest {
   /** Optional URL to the server's homepage, documentation, or project website. */
   websiteUrl?: string | undefined;
 }
-export interface ValidationIssue {
-  message: string;
-  path: string;
-  reference: string;
-  severity: string;
-  type: string;
-}
-export type ValidationResultIssuesList = Array<ValidationIssue>;
-export interface ValidationResult {
-  issues: ValidationResultIssuesList | null;
-  valid: boolean;
-}
 /** Optional set of sized icons that the client can display in a user interface. */
 export type ValidateServerV0RequestIconsList = Array<Icon>;
 /** Array of package configurations */
@@ -632,6 +1268,8 @@ export type ValidateServerV0RequestPackagesList = Array<Package>;
 /** Array of remote configurations */
 export type ValidateServerV0RequestRemotesList = Array<Transport>;
 export interface ValidateServerV0Request {
+  /** Run publisher checks without publishing. Requires publish permission. */
+  online?: boolean | undefined;
   /** JSON Schema URI for this server.json format */
   _schema: string;
   /** Extension metadata using reverse DNS namespacing for vendor-specific data */
@@ -655,6 +1293,114 @@ export interface ValidateServerV0Request {
   /** Optional URL to the server's homepage, documentation, or project website. */
   websiteUrl?: string | undefined;
 }
+export type ApproveSweepActionsError = McpRegistryOpError;
+/** Preview selected verified findings or apply the reviewed revision once */
+export const approveSweepActions: API.OperationMethod<
+  ApproveSweepActionsRequest,
+  ApprovalResult,
+  ApproveSweepActionsError,
+  McpRegistryOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(0, __c0, 0) as any as S.Schema<ApproveSweepActionsRequest>,
+  output: __S(35, __c1, 3) as any as S.Schema<ApprovalResult>,
+  errors: [],
+  serviceErrors: McpRegistryServiceErrors,
+  protocol: McpRegistryProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "ApproveSweepActions",
+}));
+
+export type ApproveSweepActionsV0Error = McpRegistryOpError;
+/** Preview selected verified findings or apply the reviewed revision once */
+export const approveSweepActionsV0: API.OperationMethod<
+  ApproveSweepActionsV0Request,
+  ApprovalResult,
+  ApproveSweepActionsV0Error,
+  McpRegistryOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(160, __c5, 0) as any as S.Schema<ApproveSweepActionsV0Request>,
+  output: __S(35, __c1, 3) as any as S.Schema<ApprovalResult>,
+  errors: [],
+  serviceErrors: McpRegistryServiceErrors,
+  protocol: McpRegistryProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "ApproveSweepActionsV0",
+}));
+
+export type BlockNamespaceError = McpRegistryOpError;
+/** Block a publisher namespace */
+export const blockNamespace: API.OperationMethod<
+  BlockNamespaceRequest,
+  BlockNamespaceResponse,
+  BlockNamespaceError,
+  McpRegistryOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(544, __c17, 0) as any as S.Schema<BlockNamespaceRequest>,
+  output: __S(576, __c18, 0) as any as S.Schema<BlockNamespaceResponse>,
+  errors: [],
+  serviceErrors: McpRegistryServiceErrors,
+  protocol: McpRegistryProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "BlockNamespace",
+}));
+
+export type BlockNamespaceV0Error = McpRegistryOpError;
+/** Block a publisher namespace */
+export const blockNamespaceV0: API.OperationMethod<
+  BlockNamespaceV0Request,
+  BlockNamespaceV0Response,
+  BlockNamespaceV0Error,
+  McpRegistryOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(1152, __c36, 0) as any as S.Schema<BlockNamespaceV0Request>,
+  output: __S(576, __c18, 0) as any as S.Schema<BlockNamespaceV0Response>,
+  errors: [],
+  serviceErrors: McpRegistryServiceErrors,
+  protocol: McpRegistryProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "BlockNamespaceV0",
+}));
+
+export type DismissSweepFindingError = McpRegistryOpError;
+/** Preview or apply a stale finding dismissal */
+export const dismissSweepFinding: API.OperationMethod<
+  DismissSweepFindingRequest,
+  DismissalPreview,
+  DismissSweepFindingError,
+  McpRegistryOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(1632, __c51, 0) as any as S.Schema<DismissSweepFindingRequest>,
+  output: __S(1664, __c52, 0) as any as S.Schema<DismissalPreview>,
+  errors: [],
+  serviceErrors: McpRegistryServiceErrors,
+  protocol: McpRegistryProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "DismissSweepFinding",
+}));
+
+export type DismissSweepFindingV0Error = McpRegistryOpError;
+/** Preview or apply a stale finding dismissal */
+export const dismissSweepFindingV0: API.OperationMethod<
+  DismissSweepFindingV0Request,
+  DismissalPreview,
+  DismissSweepFindingV0Error,
+  McpRegistryOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(2208, __c69, 0) as any as S.Schema<DismissSweepFindingV0Request>,
+  output: __S(1664, __c52, 0) as any as S.Schema<DismissalPreview>,
+  errors: [],
+  serviceErrors: McpRegistryServiceErrors,
+  protocol: McpRegistryProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "DismissSweepFindingV0",
+}));
+
 export type EditServerError = McpRegistryOpError;
 /** Edit MCP server Update the configuration of a specific version of an existing MCP server. Requires edit permission for the server. Use PATCH /servers/{serverName}/versions/{version}/status to update status metadata. */
 export const editServer: API.OperationMethod<
@@ -663,8 +1409,8 @@ export const editServer: API.OperationMethod<
   EditServerError,
   McpRegistryOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(0, __c0, 0) as any as S.Schema<EditServerRequest>,
-  output: __S(19, __c1, 3) as any as S.Schema<ServerResponse>,
+  input: __S(2624, __c82, 0) as any as S.Schema<EditServerRequest>,
+  output: __S(2752, __c86, 0) as any as S.Schema<ServerResponse>,
   errors: [],
   serviceErrors: McpRegistryServiceErrors,
   protocol: McpRegistryProtocol,
@@ -681,8 +1427,8 @@ export const editServerV0: API.OperationMethod<
   EditServerV0Error,
   McpRegistryOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(48, __c3, 0) as any as S.Schema<EditServerV0Request>,
-  output: __S(19, __c1, 3) as any as S.Schema<ServerResponse>,
+  input: __S(3136, __c98, 0) as any as S.Schema<EditServerV0Request>,
+  output: __S(2752, __c86, 0) as any as S.Schema<ServerResponse>,
   errors: [],
   serviceErrors: McpRegistryServiceErrors,
   protocol: McpRegistryProtocol,
@@ -699,8 +1445,8 @@ export const exchangeDnsToken: API.OperationMethod<
   ExchangeDnsTokenError,
   McpRegistryOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(288, __c18, 0) as any as S.Schema<ExchangeDnsTokenRequest>,
-  output: __S(304, __c19, 0) as any as S.Schema<TokenResponse>,
+  input: __S(3168, __c99, 0) as any as S.Schema<ExchangeDnsTokenRequest>,
+  output: __S(3200, __c100, 0) as any as S.Schema<TokenResponse>,
   errors: [],
   serviceErrors: McpRegistryServiceErrors,
   protocol: McpRegistryProtocol,
@@ -717,8 +1463,8 @@ export const exchangeDnsTokenV0: API.OperationMethod<
   ExchangeDnsTokenV0Error,
   McpRegistryOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(512, __c32, 0) as any as S.Schema<ExchangeDnsTokenV0Request>,
-  output: __S(304, __c19, 0) as any as S.Schema<TokenResponse>,
+  input: __S(3232, __c101, 0) as any as S.Schema<ExchangeDnsTokenV0Request>,
+  output: __S(3200, __c100, 0) as any as S.Schema<TokenResponse>,
   errors: [],
   serviceErrors: McpRegistryServiceErrors,
   protocol: McpRegistryProtocol,
@@ -735,8 +1481,8 @@ export const exchangeGithubOidcToken: API.OperationMethod<
   ExchangeGithubOidcTokenError,
   McpRegistryOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(576, __c36, 0) as any as S.Schema<ExchangeGithubOidcTokenRequest>,
-  output: __S(304, __c19, 0) as any as S.Schema<TokenResponse>,
+  input: __S(192, __c6, 0) as any as S.Schema<ExchangeGithubOidcTokenRequest>,
+  output: __S(3200, __c100, 0) as any as S.Schema<TokenResponse>,
   errors: [],
   serviceErrors: McpRegistryServiceErrors,
   protocol: McpRegistryProtocol,
@@ -753,8 +1499,8 @@ export const exchangeGithubOidcTokenV0: API.OperationMethod<
   ExchangeGithubOidcTokenV0Error,
   McpRegistryOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(592, __c37, 0) as any as S.Schema<ExchangeGithubOidcTokenV0Request>,
-  output: __S(304, __c19, 0) as any as S.Schema<TokenResponse>,
+  input: __S(224, __c7, 0) as any as S.Schema<ExchangeGithubOidcTokenV0Request>,
+  output: __S(3200, __c100, 0) as any as S.Schema<TokenResponse>,
   errors: [],
   serviceErrors: McpRegistryServiceErrors,
   protocol: McpRegistryProtocol,
@@ -771,8 +1517,8 @@ export const exchangeGithubToken: API.OperationMethod<
   ExchangeGithubTokenError,
   McpRegistryOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(608, __c38, 0) as any as S.Schema<ExchangeGithubTokenRequest>,
-  output: __S(304, __c19, 0) as any as S.Schema<TokenResponse>,
+  input: __S(256, __c8, 0) as any as S.Schema<ExchangeGithubTokenRequest>,
+  output: __S(3200, __c100, 0) as any as S.Schema<TokenResponse>,
   errors: [],
   serviceErrors: McpRegistryServiceErrors,
   protocol: McpRegistryProtocol,
@@ -789,8 +1535,8 @@ export const exchangeGithubTokenV0: API.OperationMethod<
   ExchangeGithubTokenV0Error,
   McpRegistryOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(624, __c39, 0) as any as S.Schema<ExchangeGithubTokenV0Request>,
-  output: __S(304, __c19, 0) as any as S.Schema<TokenResponse>,
+  input: __S(288, __c9, 0) as any as S.Schema<ExchangeGithubTokenV0Request>,
+  output: __S(3200, __c100, 0) as any as S.Schema<TokenResponse>,
   errors: [],
   serviceErrors: McpRegistryServiceErrors,
   protocol: McpRegistryProtocol,
@@ -807,8 +1553,8 @@ export const exchangeHttpToken: API.OperationMethod<
   ExchangeHttpTokenError,
   McpRegistryOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(640, __c40, 0) as any as S.Schema<ExchangeHttpTokenRequest>,
-  output: __S(304, __c19, 0) as any as S.Schema<TokenResponse>,
+  input: __S(320, __c10, 0) as any as S.Schema<ExchangeHttpTokenRequest>,
+  output: __S(3200, __c100, 0) as any as S.Schema<TokenResponse>,
   errors: [],
   serviceErrors: McpRegistryServiceErrors,
   protocol: McpRegistryProtocol,
@@ -825,8 +1571,8 @@ export const exchangeHttpTokenV0: API.OperationMethod<
   ExchangeHttpTokenV0Error,
   McpRegistryOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(656, __c41, 0) as any as S.Schema<ExchangeHttpTokenV0Request>,
-  output: __S(304, __c19, 0) as any as S.Schema<TokenResponse>,
+  input: __S(352, __c11, 0) as any as S.Schema<ExchangeHttpTokenV0Request>,
+  output: __S(3200, __c100, 0) as any as S.Schema<TokenResponse>,
   errors: [],
   serviceErrors: McpRegistryServiceErrors,
   protocol: McpRegistryProtocol,
@@ -843,8 +1589,8 @@ export const exchangeOidcToken: API.OperationMethod<
   ExchangeOidcTokenError,
   McpRegistryOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(64, __c4, 0) as any as S.Schema<ExchangeOidcTokenRequest>,
-  output: __S(304, __c19, 0) as any as S.Schema<TokenResponse>,
+  input: __S(384, __c12, 0) as any as S.Schema<ExchangeOidcTokenRequest>,
+  output: __S(3200, __c100, 0) as any as S.Schema<TokenResponse>,
   errors: [],
   serviceErrors: McpRegistryServiceErrors,
   protocol: McpRegistryProtocol,
@@ -861,14 +1607,86 @@ export const exchangeOidcTokenV0: API.OperationMethod<
   ExchangeOidcTokenV0Error,
   McpRegistryOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(80, __c5, 0) as any as S.Schema<ExchangeOidcTokenV0Request>,
-  output: __S(304, __c19, 0) as any as S.Schema<TokenResponse>,
+  input: __S(416, __c13, 0) as any as S.Schema<ExchangeOidcTokenV0Request>,
+  output: __S(3200, __c100, 0) as any as S.Schema<TokenResponse>,
   errors: [],
   serviceErrors: McpRegistryServiceErrors,
   protocol: McpRegistryProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ExchangeOidcTokenV0",
+}));
+
+export type GetAutomationPolicyError = McpRegistryOpError;
+/** Read runtime moderation switches */
+export const getAutomationPolicy: API.OperationMethod<
+  GetAutomationPolicyRequest,
+  AutomationPolicy,
+  GetAutomationPolicyError,
+  McpRegistryOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(448, __c14, 0) as any as S.Schema<GetAutomationPolicyRequest>,
+  output: __S(481, __c15, 1) as any as S.Schema<AutomationPolicy>,
+  errors: [],
+  serviceErrors: McpRegistryServiceErrors,
+  protocol: McpRegistryProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "GetAutomationPolicy",
+}));
+
+export type GetAutomationPolicyV0Error = McpRegistryOpError;
+/** Read runtime moderation switches */
+export const getAutomationPolicyV0: API.OperationMethod<
+  GetAutomationPolicyV0Request,
+  AutomationPolicy,
+  GetAutomationPolicyV0Error,
+  McpRegistryOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(512, __c16, 0) as any as S.Schema<GetAutomationPolicyV0Request>,
+  output: __S(481, __c15, 1) as any as S.Schema<AutomationPolicy>,
+  errors: [],
+  serviceErrors: McpRegistryServiceErrors,
+  protocol: McpRegistryProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "GetAutomationPolicyV0",
+}));
+
+export type GetEndpointIncidentsError = McpRegistryOpError;
+/** Read current preview matches grouped by incident */
+export const getEndpointIncidents: API.OperationMethod<
+  GetEndpointIncidentsRequest,
+  EndpointDashboard,
+  GetEndpointIncidentsError,
+  McpRegistryOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(608, __c19, 0) as any as S.Schema<GetEndpointIncidentsRequest>,
+  output: __S(642, __c20, 2) as any as S.Schema<EndpointDashboard>,
+  errors: [],
+  serviceErrors: McpRegistryServiceErrors,
+  protocol: McpRegistryProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "GetEndpointIncidents",
+}));
+
+export type GetEndpointIncidentsV0Error = McpRegistryOpError;
+/** Read current preview matches grouped by incident */
+export const getEndpointIncidentsV0: API.OperationMethod<
+  GetEndpointIncidentsV0Request,
+  EndpointDashboard,
+  GetEndpointIncidentsV0Error,
+  McpRegistryOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(736, __c23, 0) as any as S.Schema<GetEndpointIncidentsV0Request>,
+  output: __S(642, __c20, 2) as any as S.Schema<EndpointDashboard>,
+  errors: [],
+  serviceErrors: McpRegistryServiceErrors,
+  protocol: McpRegistryProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "GetEndpointIncidentsV0",
 }));
 
 export type GetHealthError = McpRegistryOpError;
@@ -879,8 +1697,8 @@ export const getHealth: API.OperationMethod<
   GetHealthError,
   McpRegistryOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(96, __c6, 0) as any as S.Schema<GetHealthRequest>,
-  output: __S(112, __c7, 0) as any as S.Schema<HealthBody>,
+  input: __S(768, __c24, 0) as any as S.Schema<GetHealthRequest>,
+  output: __S(800, __c25, 0) as any as S.Schema<HealthBody>,
   errors: [],
   serviceErrors: McpRegistryServiceErrors,
   protocol: McpRegistryProtocol,
@@ -897,14 +1715,50 @@ export const getHealthV0: API.OperationMethod<
   GetHealthV0Error,
   McpRegistryOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(128, __c8, 0) as any as S.Schema<GetHealthV0Request>,
-  output: __S(112, __c7, 0) as any as S.Schema<HealthBody>,
+  input: __S(832, __c26, 0) as any as S.Schema<GetHealthV0Request>,
+  output: __S(800, __c25, 0) as any as S.Schema<HealthBody>,
   errors: [],
   serviceErrors: McpRegistryServiceErrors,
   protocol: McpRegistryProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "GetHealthV0",
+}));
+
+export type GetModerationHistoryError = McpRegistryOpError;
+/** Read moderation history */
+export const getModerationHistory: API.OperationMethod<
+  GetModerationHistoryRequest,
+  HistoryPage,
+  GetModerationHistoryError,
+  McpRegistryOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(864, __c27, 0) as any as S.Schema<GetModerationHistoryRequest>,
+  output: __S(898, __c28, 2) as any as S.Schema<HistoryPage>,
+  errors: [],
+  serviceErrors: McpRegistryServiceErrors,
+  protocol: McpRegistryProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "GetModerationHistory",
+}));
+
+export type GetModerationHistoryV0Error = McpRegistryOpError;
+/** Read moderation history */
+export const getModerationHistoryV0: API.OperationMethod<
+  GetModerationHistoryV0Request,
+  HistoryPage,
+  GetModerationHistoryV0Error,
+  McpRegistryOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(928, __c29, 0) as any as S.Schema<GetModerationHistoryV0Request>,
+  output: __S(898, __c28, 2) as any as S.Schema<HistoryPage>,
+  errors: [],
+  serviceErrors: McpRegistryServiceErrors,
+  protocol: McpRegistryProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "GetModerationHistoryV0",
 }));
 
 export type GetServerVersionError = McpRegistryOpError;
@@ -915,8 +1769,8 @@ export const getServerVersion: API.OperationMethod<
   GetServerVersionError,
   McpRegistryOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(144, __c9, 0) as any as S.Schema<GetServerVersionRequest>,
-  output: __S(19, __c1, 3) as any as S.Schema<ServerResponse>,
+  input: __S(960, __c30, 0) as any as S.Schema<GetServerVersionRequest>,
+  output: __S(2752, __c86, 0) as any as S.Schema<ServerResponse>,
   errors: [],
   serviceErrors: McpRegistryServiceErrors,
   protocol: McpRegistryProtocol,
@@ -926,40 +1780,62 @@ export const getServerVersion: API.OperationMethod<
 }));
 
 export type GetServerVersionsError = McpRegistryOpError;
-/** Get all versions of an MCP server Get all available versions for a specific MCP server */
-export const getServerVersions: API.OperationMethod<
+/** List versions of an MCP server List versions newest first. Follow metadata.nextCursor with the same include_deleted setting to retrieve additional pages. */
+export const getServerVersions: API.PaginatedOperationMethod<
   GetServerVersionsRequest,
   ServerListResponse,
   GetServerVersionsError,
-  McpRegistryOpContext
-> = /*@__PURE__*/ API.make(() => ({
-  input: __S(160, __c10, 0) as any as S.Schema<GetServerVersionsRequest>,
-  output: __S(177, __c11, 1) as any as S.Schema<ServerListResponse>,
-  errors: [],
-  serviceErrors: McpRegistryServiceErrors,
-  protocol: McpRegistryProtocol,
-  retry: Retry.Retry,
-  telemetry: TELEMETRY,
-  span: "GetServerVersions",
-}));
+  McpRegistryOpContext,
+  ServerResponse
+> = /*@__PURE__*/ API.makePaginated(
+  () => ({
+    input: __S(992, __c31, 0) as any as S.Schema<GetServerVersionsRequest>,
+    output: __S(1025, __c32, 1) as any as S.Schema<ServerListResponse>,
+    errors: [],
+    serviceErrors: McpRegistryServiceErrors,
+    protocol: McpRegistryProtocol,
+    retry: Retry.Retry,
+    telemetry: TELEMETRY,
+    span: "GetServerVersions",
+    pagination: {
+      mode: "cursor",
+      inputToken: "cursor",
+      outputToken: "metadata.nextCursor",
+      items: "servers",
+      pageSize: "limit",
+    } as const,
+  }),
+  paginateCursor,
+) as any;
 
 export type GetServerVersionsV0Error = McpRegistryOpError;
-/** Get all versions of an MCP server Get all available versions for a specific MCP server */
-export const getServerVersionsV0: API.OperationMethod<
+/** List versions of an MCP server List versions newest first. Follow metadata.nextCursor with the same include_deleted setting to retrieve additional pages. */
+export const getServerVersionsV0: API.PaginatedOperationMethod<
   GetServerVersionsV0Request,
   ServerListResponse,
   GetServerVersionsV0Error,
-  McpRegistryOpContext
-> = /*@__PURE__*/ API.make(() => ({
-  input: __S(208, __c13, 0) as any as S.Schema<GetServerVersionsV0Request>,
-  output: __S(177, __c11, 1) as any as S.Schema<ServerListResponse>,
-  errors: [],
-  serviceErrors: McpRegistryServiceErrors,
-  protocol: McpRegistryProtocol,
-  retry: Retry.Retry,
-  telemetry: TELEMETRY,
-  span: "GetServerVersionsV0",
-}));
+  McpRegistryOpContext,
+  ServerResponse
+> = /*@__PURE__*/ API.makePaginated(
+  () => ({
+    input: __S(1088, __c34, 0) as any as S.Schema<GetServerVersionsV0Request>,
+    output: __S(1025, __c32, 1) as any as S.Schema<ServerListResponse>,
+    errors: [],
+    serviceErrors: McpRegistryServiceErrors,
+    protocol: McpRegistryProtocol,
+    retry: Retry.Retry,
+    telemetry: TELEMETRY,
+    span: "GetServerVersionsV0",
+    pagination: {
+      mode: "cursor",
+      inputToken: "cursor",
+      outputToken: "metadata.nextCursor",
+      items: "servers",
+      pageSize: "limit",
+    } as const,
+  }),
+  paginateCursor,
+) as any;
 
 export type GetServerVersionV0Error = McpRegistryOpError;
 /** Get specific MCP server version Get detailed information about a specific version of an MCP server. Use the special version 'latest' to get the latest version. */
@@ -969,14 +1845,50 @@ export const getServerVersionV0: API.OperationMethod<
   GetServerVersionV0Error,
   McpRegistryOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(224, __c14, 0) as any as S.Schema<GetServerVersionV0Request>,
-  output: __S(19, __c1, 3) as any as S.Schema<ServerResponse>,
+  input: __S(1120, __c35, 0) as any as S.Schema<GetServerVersionV0Request>,
+  output: __S(2752, __c86, 0) as any as S.Schema<ServerResponse>,
   errors: [],
   serviceErrors: McpRegistryServiceErrors,
   protocol: McpRegistryProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "GetServerVersionV0",
+}));
+
+export type GetSweepPreviewError = McpRegistryOpError;
+/** Read the latest automatic moderation preview */
+export const getSweepPreview: API.OperationMethod<
+  GetSweepPreviewRequest,
+  SweepPreview,
+  GetSweepPreviewError,
+  McpRegistryOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(1184, __c37, 0) as any as S.Schema<GetSweepPreviewRequest>,
+  output: __S(1247, __c38, 31) as any as S.Schema<SweepPreview>,
+  errors: [],
+  serviceErrors: McpRegistryServiceErrors,
+  protocol: McpRegistryProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "GetSweepPreview",
+}));
+
+export type GetSweepPreviewV0Error = McpRegistryOpError;
+/** Read the latest automatic moderation preview */
+export const getSweepPreviewV0: API.OperationMethod<
+  GetSweepPreviewV0Request,
+  SweepPreview,
+  GetSweepPreviewV0Error,
+  McpRegistryOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(1248, __c39, 0) as any as S.Schema<GetSweepPreviewV0Request>,
+  output: __S(1247, __c38, 31) as any as S.Schema<SweepPreview>,
+  errors: [],
+  serviceErrors: McpRegistryServiceErrors,
+  protocol: McpRegistryProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "GetSweepPreviewV0",
 }));
 
 export type GetVersionError = McpRegistryOpError;
@@ -987,8 +1899,8 @@ export const getVersion: API.OperationMethod<
   GetVersionError,
   McpRegistryOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(240, __c15, 0) as any as S.Schema<GetVersionRequest>,
-  output: __S(256, __c16, 0) as any as S.Schema<VersionBody>,
+  input: __S(1280, __c40, 0) as any as S.Schema<GetVersionRequest>,
+  output: __S(1312, __c41, 0) as any as S.Schema<VersionBody>,
   errors: [],
   serviceErrors: McpRegistryServiceErrors,
   protocol: McpRegistryProtocol,
@@ -1005,14 +1917,86 @@ export const getVersionV0: API.OperationMethod<
   GetVersionV0Error,
   McpRegistryOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(272, __c17, 0) as any as S.Schema<GetVersionV0Request>,
-  output: __S(256, __c16, 0) as any as S.Schema<VersionBody>,
+  input: __S(1344, __c42, 0) as any as S.Schema<GetVersionV0Request>,
+  output: __S(1312, __c41, 0) as any as S.Schema<VersionBody>,
   errors: [],
   serviceErrors: McpRegistryServiceErrors,
   protocol: McpRegistryProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "GetVersionV0",
+}));
+
+export type ListAutomationRunsError = McpRegistryOpError;
+/** Read signed decisions and applied action IDs */
+export const listAutomationRuns: API.OperationMethod<
+  ListAutomationRunsRequest,
+  ListAutomationRunsResponse,
+  ListAutomationRunsError,
+  McpRegistryOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(1376, __c43, 0) as any as S.Schema<ListAutomationRunsRequest>,
+  output: __S(1409, __c44, 1) as any as S.Schema<ListAutomationRunsResponse>,
+  errors: [],
+  serviceErrors: McpRegistryServiceErrors,
+  protocol: McpRegistryProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "ListAutomationRuns",
+}));
+
+export type ListAutomationRunsV0Error = McpRegistryOpError;
+/** Read signed decisions and applied action IDs */
+export const listAutomationRunsV0: API.OperationMethod<
+  ListAutomationRunsV0Request,
+  ListAutomationRunsV0Response,
+  ListAutomationRunsV0Error,
+  McpRegistryOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(1440, __c45, 0) as any as S.Schema<ListAutomationRunsV0Request>,
+  output: __S(1409, __c44, 1) as any as S.Schema<ListAutomationRunsV0Response>,
+  errors: [],
+  serviceErrors: McpRegistryServiceErrors,
+  protocol: McpRegistryProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "ListAutomationRunsV0",
+}));
+
+export type ListNamespaceBlocksError = McpRegistryOpError;
+/** List blocked publisher namespaces */
+export const listNamespaceBlocks: API.OperationMethod<
+  ListNamespaceBlocksRequest,
+  NamespaceBlockListBody,
+  ListNamespaceBlocksError,
+  McpRegistryOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(1472, __c46, 0) as any as S.Schema<ListNamespaceBlocksRequest>,
+  output: __S(1504, __c47, 0) as any as S.Schema<NamespaceBlockListBody>,
+  errors: [],
+  serviceErrors: McpRegistryServiceErrors,
+  protocol: McpRegistryProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "ListNamespaceBlocks",
+}));
+
+export type ListNamespaceBlocksV0Error = McpRegistryOpError;
+/** List blocked publisher namespaces */
+export const listNamespaceBlocksV0: API.OperationMethod<
+  ListNamespaceBlocksV0Request,
+  NamespaceBlockListBody,
+  ListNamespaceBlocksV0Error,
+  McpRegistryOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(1536, __c48, 0) as any as S.Schema<ListNamespaceBlocksV0Request>,
+  output: __S(1504, __c47, 0) as any as S.Schema<NamespaceBlockListBody>,
+  errors: [],
+  serviceErrors: McpRegistryServiceErrors,
+  protocol: McpRegistryProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "ListNamespaceBlocksV0",
 }));
 
 export type ListServersError = McpRegistryOpError;
@@ -1025,8 +2009,8 @@ export const listServers: API.PaginatedOperationMethod<
   ServerResponse
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(320, __c20, 0) as any as S.Schema<ListServersRequest>,
-    output: __S(177, __c11, 1) as any as S.Schema<ServerListResponse>,
+    input: __S(1568, __c49, 0) as any as S.Schema<ListServersRequest>,
+    output: __S(1025, __c32, 1) as any as S.Schema<ServerListResponse>,
     errors: [],
     serviceErrors: McpRegistryServiceErrors,
     protocol: McpRegistryProtocol,
@@ -1054,8 +2038,8 @@ export const listServersV0: API.PaginatedOperationMethod<
   ServerResponse
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(336, __c21, 0) as any as S.Schema<ListServersV0Request>,
-    output: __S(177, __c11, 1) as any as S.Schema<ServerListResponse>,
+    input: __S(1600, __c50, 0) as any as S.Schema<ListServersV0Request>,
+    output: __S(1025, __c32, 1) as any as S.Schema<ServerListResponse>,
     errors: [],
     serviceErrors: McpRegistryServiceErrors,
     protocol: McpRegistryProtocol,
@@ -1073,12 +2057,84 @@ export const listServersV0: API.PaginatedOperationMethod<
   paginateCursor,
 ) as any;
 
+export type ListSweepFindingsError = McpRegistryOpError;
+/** List open sweep findings */
+export const listSweepFindings: API.OperationMethod<
+  ListSweepFindingsRequest,
+  FindingsPage,
+  ListSweepFindingsError,
+  McpRegistryOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(1696, __c53, 0) as any as S.Schema<ListSweepFindingsRequest>,
+  output: __S(1730, __c54, 2) as any as S.Schema<FindingsPage>,
+  errors: [],
+  serviceErrors: McpRegistryServiceErrors,
+  protocol: McpRegistryProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "ListSweepFindings",
+}));
+
+export type ListSweepFindingsV0Error = McpRegistryOpError;
+/** List open sweep findings */
+export const listSweepFindingsV0: API.OperationMethod<
+  ListSweepFindingsV0Request,
+  FindingsPage,
+  ListSweepFindingsV0Error,
+  McpRegistryOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(1760, __c55, 0) as any as S.Schema<ListSweepFindingsV0Request>,
+  output: __S(1730, __c54, 2) as any as S.Schema<FindingsPage>,
+  errors: [],
+  serviceErrors: McpRegistryServiceErrors,
+  protocol: McpRegistryProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "ListSweepFindingsV0",
+}));
+
+export type ObserveSweepFindingsError = McpRegistryOpError;
+/** Record findings from a sweep */
+export const observeSweepFindings: API.OperationMethod<
+  ObserveSweepFindingsRequest,
+  ObserveSweepFindingsResponse,
+  ObserveSweepFindingsError,
+  McpRegistryOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(1792, __c56, 0) as any as S.Schema<ObserveSweepFindingsRequest>,
+  output: __S(576, __c18, 0) as any as S.Schema<ObserveSweepFindingsResponse>,
+  errors: [],
+  serviceErrors: McpRegistryServiceErrors,
+  protocol: McpRegistryProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "ObserveSweepFindings",
+}));
+
+export type ObserveSweepFindingsV0Error = McpRegistryOpError;
+/** Record findings from a sweep */
+export const observeSweepFindingsV0: API.OperationMethod<
+  ObserveSweepFindingsV0Request,
+  ObserveSweepFindingsV0Response,
+  ObserveSweepFindingsV0Error,
+  McpRegistryOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(1856, __c58, 0) as any as S.Schema<ObserveSweepFindingsV0Request>,
+  output: __S(576, __c18, 0) as any as S.Schema<ObserveSweepFindingsV0Response>,
+  errors: [],
+  serviceErrors: McpRegistryServiceErrors,
+  protocol: McpRegistryProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "ObserveSweepFindingsV0",
+}));
+
 export type PingError = McpRegistryOpError;
 /** Ping Simple ping endpoint */
 export const ping: API.OperationMethod<PingRequest, PingBody, PingError, McpRegistryOpContext> =
   /*@__PURE__*/ API.make(() => ({
-    input: __S(352, __c22, 0) as any as S.Schema<PingRequest>,
-    output: __S(368, __c23, 0) as any as S.Schema<PingBody>,
+    input: __S(1888, __c59, 0) as any as S.Schema<PingRequest>,
+    output: __S(1920, __c60, 0) as any as S.Schema<PingBody>,
     errors: [],
     serviceErrors: McpRegistryServiceErrors,
     protocol: McpRegistryProtocol,
@@ -1095,8 +2151,8 @@ export const pingV0: API.OperationMethod<
   PingV0Error,
   McpRegistryOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(384, __c24, 0) as any as S.Schema<PingV0Request>,
-  output: __S(368, __c23, 0) as any as S.Schema<PingBody>,
+  input: __S(1952, __c61, 0) as any as S.Schema<PingV0Request>,
+  output: __S(1920, __c60, 0) as any as S.Schema<PingBody>,
   errors: [],
   serviceErrors: McpRegistryServiceErrors,
   protocol: McpRegistryProtocol,
@@ -1105,16 +2161,52 @@ export const pingV0: API.OperationMethod<
   span: "PingV0",
 }));
 
+export type PreviewEndpointWatchError = McpRegistryOpError;
+/** Preview exact reuse or register a reviewed watch */
+export const previewEndpointWatch: API.OperationMethod<
+  PreviewEndpointWatchRequest,
+  EndpointPreview,
+  PreviewEndpointWatchError,
+  McpRegistryOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(1984, __c62, 0) as any as S.Schema<PreviewEndpointWatchRequest>,
+  output: __S(2016, __c63, 0) as any as S.Schema<EndpointPreview>,
+  errors: [],
+  serviceErrors: McpRegistryServiceErrors,
+  protocol: McpRegistryProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "PreviewEndpointWatch",
+}));
+
+export type PreviewEndpointWatchV0Error = McpRegistryOpError;
+/** Preview exact reuse or register a reviewed watch */
+export const previewEndpointWatchV0: API.OperationMethod<
+  PreviewEndpointWatchV0Request,
+  EndpointPreview,
+  PreviewEndpointWatchV0Error,
+  McpRegistryOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(2048, __c64, 0) as any as S.Schema<PreviewEndpointWatchV0Request>,
+  output: __S(2016, __c63, 0) as any as S.Schema<EndpointPreview>,
+  errors: [],
+  serviceErrors: McpRegistryServiceErrors,
+  protocol: McpRegistryProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "PreviewEndpointWatchV0",
+}));
+
 export type PublishServerError = McpRegistryOpError;
 /** Publish MCP server Publish a new MCP server to the registry or update an existing one */
 export const publishServer: API.OperationMethod<
   PublishServerRequest,
-  ServerResponse,
+  PublicationResult,
   PublishServerError,
   McpRegistryOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(400, __c25, 0) as any as S.Schema<PublishServerRequest>,
-  output: __S(19, __c1, 3) as any as S.Schema<ServerResponse>,
+  input: __S(2080, __c65, 0) as any as S.Schema<PublishServerRequest>,
+  output: __S(2112, __c66, 0) as any as S.Schema<PublicationResult>,
   errors: [],
   serviceErrors: McpRegistryServiceErrors,
   protocol: McpRegistryProtocol,
@@ -1127,18 +2219,270 @@ export type PublishServerV0Error = McpRegistryOpError;
 /** Publish MCP server Publish a new MCP server to the registry or update an existing one */
 export const publishServerV0: API.OperationMethod<
   PublishServerV0Request,
-  ServerResponse,
+  PublicationResult,
   PublishServerV0Error,
   McpRegistryOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(416, __c26, 0) as any as S.Schema<PublishServerV0Request>,
-  output: __S(19, __c1, 3) as any as S.Schema<ServerResponse>,
+  input: __S(2176, __c68, 0) as any as S.Schema<PublishServerV0Request>,
+  output: __S(2112, __c66, 0) as any as S.Schema<PublicationResult>,
   errors: [],
   serviceErrors: McpRegistryServiceErrors,
   protocol: McpRegistryProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "PublishServerV0",
+}));
+
+export type RemovePackageReferenceError = McpRegistryOpError;
+/** Preview or apply removal of one exact package reference */
+export const removePackageReference: API.OperationMethod<
+  RemovePackageReferenceRequest,
+  RemovalPreview,
+  RemovePackageReferenceError,
+  McpRegistryOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(2240, __c70, 0) as any as S.Schema<RemovePackageReferenceRequest>,
+  output: __S(2273, __c71, 1) as any as S.Schema<RemovalPreview>,
+  errors: [],
+  serviceErrors: McpRegistryServiceErrors,
+  protocol: McpRegistryProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "RemovePackageReference",
+}));
+
+export type RemovePackageReferenceV0Error = McpRegistryOpError;
+/** Preview or apply removal of one exact package reference */
+export const removePackageReferenceV0: API.OperationMethod<
+  RemovePackageReferenceV0Request,
+  RemovalPreview,
+  RemovePackageReferenceV0Error,
+  McpRegistryOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(2304, __c72, 0) as any as S.Schema<RemovePackageReferenceV0Request>,
+  output: __S(2273, __c71, 1) as any as S.Schema<RemovalPreview>,
+  errors: [],
+  serviceErrors: McpRegistryServiceErrors,
+  protocol: McpRegistryProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "RemovePackageReferenceV0",
+}));
+
+export type ReviewSweepFindingError = McpRegistryOpError;
+/** Record a decision on the reviewed evidence */
+export const reviewSweepFinding: API.OperationMethod<
+  ReviewSweepFindingRequest,
+  ReviewSweepFindingResponse,
+  ReviewSweepFindingError,
+  McpRegistryOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(2336, __c73, 0) as any as S.Schema<ReviewSweepFindingRequest>,
+  output: __S(576, __c18, 0) as any as S.Schema<ReviewSweepFindingResponse>,
+  errors: [],
+  serviceErrors: McpRegistryServiceErrors,
+  protocol: McpRegistryProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "ReviewSweepFinding",
+}));
+
+export type ReviewSweepFindingV0Error = McpRegistryOpError;
+/** Record a decision on the reviewed evidence */
+export const reviewSweepFindingV0: API.OperationMethod<
+  ReviewSweepFindingV0Request,
+  ReviewSweepFindingV0Response,
+  ReviewSweepFindingV0Error,
+  McpRegistryOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(2368, __c74, 0) as any as S.Schema<ReviewSweepFindingV0Request>,
+  output: __S(576, __c18, 0) as any as S.Schema<ReviewSweepFindingV0Response>,
+  errors: [],
+  serviceErrors: McpRegistryServiceErrors,
+  protocol: McpRegistryProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "ReviewSweepFindingV0",
+}));
+
+export type RevokeEndpointWatchError = McpRegistryOpError;
+/** Retire an endpoint watch */
+export const revokeEndpointWatch: API.OperationMethod<
+  RevokeEndpointWatchRequest,
+  RevokeEndpointWatchResponse,
+  RevokeEndpointWatchError,
+  McpRegistryOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(2400, __c75, 0) as any as S.Schema<RevokeEndpointWatchRequest>,
+  output: __S(576, __c18, 0) as any as S.Schema<RevokeEndpointWatchResponse>,
+  errors: [],
+  serviceErrors: McpRegistryServiceErrors,
+  protocol: McpRegistryProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "RevokeEndpointWatch",
+}));
+
+export type RevokeEndpointWatchV0Error = McpRegistryOpError;
+/** Retire an endpoint watch */
+export const revokeEndpointWatchV0: API.OperationMethod<
+  RevokeEndpointWatchV0Request,
+  RevokeEndpointWatchV0Response,
+  RevokeEndpointWatchV0Error,
+  McpRegistryOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(2432, __c76, 0) as any as S.Schema<RevokeEndpointWatchV0Request>,
+  output: __S(576, __c18, 0) as any as S.Schema<RevokeEndpointWatchV0Response>,
+  errors: [],
+  serviceErrors: McpRegistryServiceErrors,
+  protocol: McpRegistryProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "RevokeEndpointWatchV0",
+}));
+
+export type SetAutomationPolicyError = McpRegistryOpError;
+/** Change one moderation switch at the reviewed revision */
+export const setAutomationPolicy: API.OperationMethod<
+  SetAutomationPolicyRequest,
+  AutomationPolicy,
+  SetAutomationPolicyError,
+  McpRegistryOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(2464, __c77, 0) as any as S.Schema<SetAutomationPolicyRequest>,
+  output: __S(481, __c15, 1) as any as S.Schema<AutomationPolicy>,
+  errors: [],
+  serviceErrors: McpRegistryServiceErrors,
+  protocol: McpRegistryProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "SetAutomationPolicy",
+}));
+
+export type SetAutomationPolicyV0Error = McpRegistryOpError;
+/** Change one moderation switch at the reviewed revision */
+export const setAutomationPolicyV0: API.OperationMethod<
+  SetAutomationPolicyV0Request,
+  AutomationPolicy,
+  SetAutomationPolicyV0Error,
+  McpRegistryOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(2496, __c78, 0) as any as S.Schema<SetAutomationPolicyV0Request>,
+  output: __S(481, __c15, 1) as any as S.Schema<AutomationPolicy>,
+  errors: [],
+  serviceErrors: McpRegistryServiceErrors,
+  protocol: McpRegistryProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "SetAutomationPolicyV0",
+}));
+
+export type SetEndpointModeError = McpRegistryOpError;
+/** Review or apply exact endpoint enforcement for one watch */
+export const setEndpointMode: API.OperationMethod<
+  SetEndpointModeRequest,
+  EndpointModePreview,
+  SetEndpointModeError,
+  McpRegistryOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(2528, __c79, 0) as any as S.Schema<SetEndpointModeRequest>,
+  output: __S(2560, __c80, 0) as any as S.Schema<EndpointModePreview>,
+  errors: [],
+  serviceErrors: McpRegistryServiceErrors,
+  protocol: McpRegistryProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "SetEndpointMode",
+}));
+
+export type SetEndpointModeV0Error = McpRegistryOpError;
+/** Review or apply exact endpoint enforcement for one watch */
+export const setEndpointModeV0: API.OperationMethod<
+  SetEndpointModeV0Request,
+  EndpointModePreview,
+  SetEndpointModeV0Error,
+  McpRegistryOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(2592, __c81, 0) as any as S.Schema<SetEndpointModeV0Request>,
+  output: __S(2560, __c80, 0) as any as S.Schema<EndpointModePreview>,
+  errors: [],
+  serviceErrors: McpRegistryServiceErrors,
+  protocol: McpRegistryProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "SetEndpointModeV0",
+}));
+
+export type UnblockNamespaceError = McpRegistryOpError;
+/** Unblock a publisher namespace */
+export const unblockNamespace: API.OperationMethod<
+  UnblockNamespaceRequest,
+  UnblockNamespaceResponse,
+  UnblockNamespaceError,
+  McpRegistryOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(2784, __c87, 0) as any as S.Schema<UnblockNamespaceRequest>,
+  output: __S(576, __c18, 0) as any as S.Schema<UnblockNamespaceResponse>,
+  errors: [],
+  serviceErrors: McpRegistryServiceErrors,
+  protocol: McpRegistryProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "UnblockNamespace",
+}));
+
+export type UnblockNamespaceV0Error = McpRegistryOpError;
+/** Unblock a publisher namespace */
+export const unblockNamespaceV0: API.OperationMethod<
+  UnblockNamespaceV0Request,
+  UnblockNamespaceV0Response,
+  UnblockNamespaceV0Error,
+  McpRegistryOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(2816, __c88, 0) as any as S.Schema<UnblockNamespaceV0Request>,
+  output: __S(576, __c18, 0) as any as S.Schema<UnblockNamespaceV0Response>,
+  errors: [],
+  serviceErrors: McpRegistryServiceErrors,
+  protocol: McpRegistryProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "UnblockNamespaceV0",
+}));
+
+export type UndoAutomationError = McpRegistryOpError;
+/** Reverse one unchanged action and reopen the finding for manual review */
+export const undoAutomation: API.OperationMethod<
+  UndoAutomationRequest,
+  UndoAutomationResponse,
+  UndoAutomationError,
+  McpRegistryOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(2848, __c89, 0) as any as S.Schema<UndoAutomationRequest>,
+  output: __S(576, __c18, 0) as any as S.Schema<UndoAutomationResponse>,
+  errors: [],
+  serviceErrors: McpRegistryServiceErrors,
+  protocol: McpRegistryProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "UndoAutomation",
+}));
+
+export type UndoAutomationV0Error = McpRegistryOpError;
+/** Reverse one unchanged action and reopen the finding for manual review */
+export const undoAutomationV0: API.OperationMethod<
+  UndoAutomationV0Request,
+  UndoAutomationV0Response,
+  UndoAutomationV0Error,
+  McpRegistryOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(2880, __c90, 0) as any as S.Schema<UndoAutomationV0Request>,
+  output: __S(576, __c18, 0) as any as S.Schema<UndoAutomationV0Response>,
+  errors: [],
+  serviceErrors: McpRegistryServiceErrors,
+  protocol: McpRegistryProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "UndoAutomationV0",
 }));
 
 export type UpdateServerAllVersionsStatusError = McpRegistryOpError;
@@ -1149,8 +2493,8 @@ export const updateServerAllVersionsStatus: API.OperationMethod<
   UpdateServerAllVersionsStatusError,
   McpRegistryOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(432, __c27, 0) as any as S.Schema<UpdateServerAllVersionsStatusRequest>,
-  output: __S(448, __c28, 0) as any as S.Schema<UpdateAllVersionsStatusResponse>,
+  input: __S(2912, __c91, 0) as any as S.Schema<UpdateServerAllVersionsStatusRequest>,
+  output: __S(2944, __c92, 0) as any as S.Schema<UpdateAllVersionsStatusResponse>,
   errors: [],
   serviceErrors: McpRegistryServiceErrors,
   protocol: McpRegistryProtocol,
@@ -1167,8 +2511,8 @@ export const updateServerAllVersionsStatusV0: API.OperationMethod<
   UpdateServerAllVersionsStatusV0Error,
   McpRegistryOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(464, __c29, 0) as any as S.Schema<UpdateServerAllVersionsStatusV0Request>,
-  output: __S(448, __c28, 0) as any as S.Schema<UpdateAllVersionsStatusResponse>,
+  input: __S(2976, __c93, 0) as any as S.Schema<UpdateServerAllVersionsStatusV0Request>,
+  output: __S(2944, __c92, 0) as any as S.Schema<UpdateAllVersionsStatusResponse>,
   errors: [],
   serviceErrors: McpRegistryServiceErrors,
   protocol: McpRegistryProtocol,
@@ -1185,8 +2529,8 @@ export const updateServerStatus: API.OperationMethod<
   UpdateServerStatusError,
   McpRegistryOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(480, __c30, 0) as any as S.Schema<UpdateServerStatusRequest>,
-  output: __S(19, __c1, 3) as any as S.Schema<ServerResponse>,
+  input: __S(3008, __c94, 0) as any as S.Schema<UpdateServerStatusRequest>,
+  output: __S(2752, __c86, 0) as any as S.Schema<ServerResponse>,
   errors: [],
   serviceErrors: McpRegistryServiceErrors,
   protocol: McpRegistryProtocol,
@@ -1203,8 +2547,8 @@ export const updateServerStatusV0: API.OperationMethod<
   UpdateServerStatusV0Error,
   McpRegistryOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(496, __c31, 0) as any as S.Schema<UpdateServerStatusV0Request>,
-  output: __S(19, __c1, 3) as any as S.Schema<ServerResponse>,
+  input: __S(3040, __c95, 0) as any as S.Schema<UpdateServerStatusV0Request>,
+  output: __S(2752, __c86, 0) as any as S.Schema<ServerResponse>,
   errors: [],
   serviceErrors: McpRegistryServiceErrors,
   protocol: McpRegistryProtocol,
@@ -1221,8 +2565,8 @@ export const validateServer: API.OperationMethod<
   ValidateServerError,
   McpRegistryOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(528, __c33, 0) as any as S.Schema<ValidateServerRequest>,
-  output: __S(546, __c34, 2) as any as S.Schema<ValidationResult>,
+  input: __S(3072, __c96, 0) as any as S.Schema<ValidateServerRequest>,
+  output: __S(2146, __c67, 2) as any as S.Schema<ValidationResult>,
   errors: [],
   serviceErrors: McpRegistryServiceErrors,
   protocol: McpRegistryProtocol,
@@ -1239,8 +2583,8 @@ export const validateServerV0: API.OperationMethod<
   ValidateServerV0Error,
   McpRegistryOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(560, __c35, 0) as any as S.Schema<ValidateServerV0Request>,
-  output: __S(546, __c34, 2) as any as S.Schema<ValidationResult>,
+  input: __S(3104, __c97, 0) as any as S.Schema<ValidateServerV0Request>,
+  output: __S(2146, __c67, 2) as any as S.Schema<ValidationResult>,
   errors: [],
   serviceErrors: McpRegistryServiceErrors,
   protocol: McpRegistryProtocol,
@@ -1255,26 +2599,12 @@ function __c0(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          serverName: S.String.pipe(T.Label()),
-          version: S.String.pipe(T.Label()),
-          _schema: S.String.pipe(T.Body("$schema")),
-          _meta: S.optional(__S(33, __c2, 1)),
-          description: S.String,
-          icons: S.optional(S.NullOr(__S(36, __c2, 4))),
-          name: S.String,
-          packages: S.optional(S.NullOr(__S(45, __c2, 13))),
-          remotes: S.optional(S.NullOr(__S(46, __c2, 14))),
-          repository: S.optional(__S(47, __c2, 15)),
-          title: S.optional(S.String),
-          websiteUrl: S.optional(S.String),
-        }).pipe(
-          T.Http({
-            method: "PUT",
-            uri: "/v0.1/servers/{serverName}/versions/{version}",
-            code: 200,
-          }),
-        ),
-      ).annotate({ identifier: "EditServerRequest" });
+          findingIds: S.NullOr(__S(64, __c2, 0)),
+          reason: S.optional(S.String),
+          revision: S.optional(S.String),
+          runId: S.Number,
+        }).pipe(T.Http({ method: "POST", uri: "/v0.1/admin/automation-approval", code: 200 })),
+      ).annotate({ identifier: "ApproveSweepActionsRequest" });
   }
 }
 function __c1(j: number): any {
@@ -1282,161 +2612,71 @@ function __c1(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          isLatest: S.Boolean,
-          publishedAt: S.String,
-          status: S.String,
-          statusChangedAt: S.String,
-          statusMessage: S.optional(S.String),
-          updatedAt: S.optional(S.String),
+          decision: __S(66, __c2, 2),
+          finding: __S(67, __c2, 3),
         }),
-      ).annotate({ identifier: "RegistryExtensions" });
+      ).annotate({ identifier: "ApprovalAction" });
     case 1:
-      return S.suspend(() =>
-        S.Struct({
-          io_modelcontextprotocol_registry_official: S.optional(
-            __S(16, __c1, 0).pipe(T.Body("io.modelcontextprotocol.registry/official")),
-          ),
-        }),
-      ).annotate({ identifier: "ResponseMeta" });
+      return S.Array(__S(32, __c1, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          _schema: S.String.pipe(T.Body("$schema")),
-          _meta: S.optional(__S(33, __c2, 1)),
-          description: S.String,
-          icons: S.optional(S.NullOr(__S(36, __c2, 4))),
-          name: S.String,
-          packages: S.optional(S.NullOr(__S(45, __c2, 13))),
-          remotes: S.optional(S.NullOr(__S(46, __c2, 14))),
-          repository: S.optional(__S(47, __c2, 15)),
-          title: S.optional(S.String),
-          version: S.String,
-          websiteUrl: S.optional(S.String),
+          actions: S.NullOr(__S(33, __c1, 1)),
+          observedAt: S.String,
+          policyRevision: S.Number,
+          runId: S.Number,
+          validUntil: S.String,
         }),
-      ).annotate({ identifier: "ServerJSON" });
+      ).annotate({ identifier: "SweepApproval" });
     case 3:
       return S.suspend(() =>
         S.Struct({
-          _meta: __S(17, __c1, 1),
-          server: __S(18, __c1, 2),
+          expiresAt: S.optional(S.String),
+          previewOnly: S.Boolean,
+          revision: S.optional(S.String),
+          selection: __S(34, __c1, 2),
         }),
-      ).annotate({ identifier: "ServerResponse" });
+      ).annotate({ identifier: "ApprovalResult" });
   }
 }
 function __c2(j: number): any {
   switch (j) {
     case 0:
-      return S.Record(S.String, S.Unknown);
+      return S.Array(S.Number);
     case 1:
+      return S.Array(/*@__PURE__*/ S.NullOr(__S(128, __c4, 0)));
+    case 2:
       return S.suspend(() =>
         S.Struct({
-          io_modelcontextprotocol_registry_publisher_provided: S.optional(
-            __S(32, __c2, 0).pipe(T.Body("io.modelcontextprotocol.registry/publisher-provided")),
-          ),
+          actionId: S.optional(S.Number),
+          affectedListings: S.optional(S.NullOr(__S(65, __c2, 1))),
+          deferred: S.optional(S.String),
+          hostedProtocols: S.optional(S.NullOr(__S(128, __c4, 0))),
+          hostedStatus: S.optional(S.NullOr(__S(64, __c2, 0))),
+          id: S.Number,
+          listingUpdatedAt: S.optional(S.String),
+          reason: S.String,
+          recommendation: S.String,
+          removalRevision: S.optional(S.String),
+          revision: S.Number,
+          rule: S.optional(S.String),
+          server: S.String,
+          version: S.String,
         }),
-      ).annotate({ identifier: "ServerMeta" });
-    case 2:
-      return S.Array(S.String);
+      ).annotate({ identifier: "VerifiedDecision" });
     case 3:
       return S.suspend(() =>
         S.Struct({
-          mimeType: S.optional(S.String),
-          sizes: S.optional(S.NullOr(__S(34, __c2, 2))),
-          src: S.String,
-          theme: S.optional(S.String),
+          evidence: __S(96, __c3, 0),
+          id: S.Number,
+          observed: S.Boolean,
+          reason: S.String,
+          recommendation: S.String,
+          requiresApproval: S.optional(S.Boolean),
+          revision: S.Number,
+          setupIssue: S.optional(S.Number),
         }),
-      ).annotate({ identifier: "Icon" });
-    case 4:
-      return S.Array(__S(35, __c2, 3));
-    case 5:
-      return S.suspend(() =>
-        S.Struct({
-          choices: S.optional(S.NullOr(__S(34, __c2, 2))),
-          default: S.optional(S.String),
-          description: S.optional(S.String),
-          format: S.optional(S.String),
-          isRequired: S.optional(S.Boolean),
-          isSecret: S.optional(S.Boolean),
-          placeholder: S.optional(S.String),
-          value: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "Input" });
-    case 6:
-      return S.Record(S.String, __S(37, __c2, 5));
-    case 7:
-      return S.suspend(() =>
-        S.Struct({
-          choices: S.optional(S.NullOr(__S(34, __c2, 2))),
-          default: S.optional(S.String),
-          description: S.optional(S.String),
-          format: S.optional(S.String),
-          isRequired: S.optional(S.Boolean),
-          isSecret: S.optional(S.Boolean),
-          name: S.String,
-          placeholder: S.optional(S.String),
-          value: S.optional(S.String),
-          variables: S.optional(__S(38, __c2, 6)),
-        }),
-      ).annotate({ identifier: "KeyValueInput" });
-    case 8:
-      return S.Array(__S(39, __c2, 7));
-    case 9:
-      return S.suspend(() =>
-        S.Struct({
-          choices: S.optional(S.NullOr(__S(34, __c2, 2))),
-          default: S.optional(S.String),
-          description: S.optional(S.String),
-          format: S.optional(S.String),
-          isRepeated: S.optional(S.Boolean),
-          isRequired: S.optional(S.Boolean),
-          isSecret: S.optional(S.Boolean),
-          name: S.optional(S.String),
-          placeholder: S.optional(S.String),
-          type: S.String,
-          value: S.optional(S.String),
-          valueHint: S.optional(S.String),
-          variables: S.optional(__S(38, __c2, 6)),
-        }),
-      ).annotate({ identifier: "Argument" });
-    case 10:
-      return S.Array(__S(41, __c2, 9));
-    case 11:
-      return S.suspend(() =>
-        S.Struct({
-          headers: S.optional(S.NullOr(__S(40, __c2, 8))),
-          type: S.String,
-          url: S.optional(S.String),
-          variables: S.optional(__S(38, __c2, 6)),
-        }),
-      ).annotate({ identifier: "Transport" });
-    case 12:
-      return S.suspend(() =>
-        S.Struct({
-          environmentVariables: S.optional(S.NullOr(__S(40, __c2, 8))),
-          fileSha256: S.optional(S.String),
-          identifier: S.String,
-          packageArguments: S.optional(S.NullOr(__S(42, __c2, 10))),
-          registryBaseUrl: S.optional(S.String),
-          registryType: S.String,
-          runtimeArguments: S.optional(S.NullOr(__S(42, __c2, 10))),
-          runtimeHint: S.optional(S.String),
-          transport: __S(43, __c2, 11),
-          version: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "Package" });
-    case 13:
-      return S.Array(__S(44, __c2, 12));
-    case 14:
-      return S.Array(__S(43, __c2, 11));
-    case 15:
-      return S.suspend(() =>
-        S.Struct({
-          id: S.optional(S.String),
-          source: S.optional(S.String),
-          subfolder: S.optional(S.String),
-          url: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "Repository" });
+      ).annotate({ identifier: "SweepDecision" });
   }
 }
 function __c3(j: number): any {
@@ -1444,25 +2684,105 @@ function __c3(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          serverName: S.String.pipe(T.Label()),
-          version: S.String.pipe(T.Label()),
-          _schema: S.String.pipe(T.Body("$schema")),
-          _meta: S.optional(__S(33, __c2, 1)),
-          description: S.String,
-          icons: S.optional(S.NullOr(__S(36, __c2, 4))),
-          name: S.String,
-          packages: S.optional(S.NullOr(__S(45, __c2, 13))),
-          remotes: S.optional(S.NullOr(__S(46, __c2, 14))),
-          repository: S.optional(__S(47, __c2, 15)),
-          title: S.optional(S.String),
-          websiteUrl: S.optional(S.String),
-        }).pipe(
-          T.Http({ method: "PUT", uri: "/v0/servers/{serverName}/versions/{version}", code: 200 }),
-        ),
-      ).annotate({ identifier: "EditServerV0Request" });
+          action: S.optional(S.String),
+          note: S.optional(S.String),
+          osv: S.optional(S.NullOr(__S(128, __c4, 0))),
+          package: S.String,
+          package_version: S.String,
+          reason: S.String,
+          registry_type: S.String,
+          server: S.String,
+          status: S.optional(S.String),
+          version: S.String,
+          website_revision: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "Finding" });
   }
 }
 function __c4(j: number): any {
+  switch (j) {
+    case 0:
+      return S.Array(S.String);
+  }
+}
+function __c5(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          findingIds: S.NullOr(__S(64, __c2, 0)),
+          reason: S.optional(S.String),
+          revision: S.optional(S.String),
+          runId: S.Number,
+        }).pipe(T.Http({ method: "POST", uri: "/v0/admin/automation-approval", code: 200 })),
+      ).annotate({ identifier: "ApproveSweepActionsV0Request" });
+  }
+}
+function __c6(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          oidc_token: S.String.pipe(T.SensitiveValue({})),
+        }).pipe(T.Http({ method: "POST", uri: "/v0.1/auth/github-oidc", code: 200 })),
+      ).annotate({ identifier: "ExchangeGithubOidcTokenRequest" });
+  }
+}
+function __c7(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          oidc_token: S.String.pipe(T.SensitiveValue({})),
+        }).pipe(T.Http({ method: "POST", uri: "/v0/auth/github-oidc", code: 200 })),
+      ).annotate({ identifier: "ExchangeGithubOidcTokenV0Request" });
+  }
+}
+function __c8(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          github_token: S.String.pipe(T.SensitiveValue({})),
+        }).pipe(T.Http({ method: "POST", uri: "/v0.1/auth/github-at", code: 200 })),
+      ).annotate({ identifier: "ExchangeGithubTokenRequest" });
+  }
+}
+function __c9(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          github_token: S.String.pipe(T.SensitiveValue({})),
+        }).pipe(T.Http({ method: "POST", uri: "/v0/auth/github-at", code: 200 })),
+      ).annotate({ identifier: "ExchangeGithubTokenV0Request" });
+  }
+}
+function __c10(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          domain: S.String,
+          signed_timestamp: S.String,
+          timestamp: S.String,
+        }).pipe(T.Http({ method: "POST", uri: "/v0.1/auth/http", code: 200 })),
+      ).annotate({ identifier: "ExchangeHttpTokenRequest" });
+  }
+}
+function __c11(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          domain: S.String,
+          signed_timestamp: S.String,
+          timestamp: S.String,
+        }).pipe(T.Http({ method: "POST", uri: "/v0/auth/http", code: 200 })),
+      ).annotate({ identifier: "ExchangeHttpTokenV0Request" });
+  }
+}
+function __c12(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1472,7 +2792,7 @@ function __c4(j: number): any {
       ).annotate({ identifier: "ExchangeOidcTokenRequest" });
   }
 }
-function __c5(j: number): any {
+function __c13(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1482,7 +2802,137 @@ function __c5(j: number): any {
       ).annotate({ identifier: "ExchangeOidcTokenV0Request" });
   }
 }
-function __c6(j: number): any {
+function __c14(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({}).pipe(
+          T.Http({ method: "GET", uri: "/v0.1/admin/automation-policy", code: 200 }),
+        ),
+      ).annotate({ identifier: "GetAutomationPolicyRequest" });
+  }
+}
+function __c15(j: number): any {
+  switch (j) {
+    case 0:
+      return S.Record(S.String, S.Boolean);
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          changedAt: S.String,
+          revision: S.Number,
+          rules: __S(480, __c15, 0),
+        }),
+      ).annotate({ identifier: "AutomationPolicy" });
+  }
+}
+function __c16(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({}).pipe(T.Http({ method: "GET", uri: "/v0/admin/automation-policy", code: 200 })),
+      ).annotate({ identifier: "GetAutomationPolicyV0Request" });
+  }
+}
+function __c17(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          namespace: S.String.pipe(T.Label()),
+          xModerationReason: S.optional(S.String.pipe(T.Header("X-Moderation-Reason"))),
+        }).pipe(
+          T.Http({ method: "PUT", uri: "/v0.1/admin/namespace-blocks/{namespace}", code: 200 }),
+        ),
+      ).annotate({ identifier: "BlockNamespaceRequest" });
+  }
+}
+function __c18(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() => S.Struct({})).annotate({ identifier: "BlockNamespaceResponse" });
+  }
+}
+function __c19(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({}).pipe(
+          T.Http({ method: "GET", uri: "/v0.1/admin/endpoint-incidents", code: 200 }),
+        ),
+      ).annotate({ identifier: "GetEndpointIncidentsRequest" });
+  }
+}
+function __c20(j: number): any {
+  switch (j) {
+    case 0:
+      return S.Array(__S(704, __c22, 0));
+    case 1:
+      return S.Record(S.String, /*@__PURE__*/ S.NullOr(__S(640, __c20, 0)));
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          incidents: __S(641, __c20, 1),
+          omitted: S.Number,
+          previewOnly: S.Boolean,
+        }),
+      ).annotate({ identifier: "EndpointDashboard" });
+  }
+}
+function __c21(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          exact: S.Boolean,
+          held: S.Boolean,
+          lastAction: S.optional(S.String),
+          packages: S.Number,
+          recommendation: S.String,
+          remotes: S.Number,
+          server: S.String,
+          source: S.String,
+          status: S.String,
+          updatedAt: S.String,
+          verifiedAt: S.optional(S.String),
+          version: S.String,
+          website: S.Boolean,
+        }),
+      ).annotate({ identifier: "EndpointMatch" });
+    case 1:
+      return S.Array(__S(672, __c21, 0));
+  }
+}
+function __c22(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          enforcing: S.Boolean,
+          expiresAt: S.String,
+          fingerprint: S.String,
+          host: S.String,
+          id: S.Number,
+          matches: S.optional(S.NullOr(__S(673, __c21, 1))),
+          modeRevision: S.Number,
+          reason: S.String,
+          reviewer: S.String,
+          total: S.Number,
+        }),
+      ).annotate({ identifier: "EndpointWatch" });
+  }
+}
+function __c23(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({}).pipe(
+          T.Http({ method: "GET", uri: "/v0/admin/endpoint-incidents", code: 200 }),
+        ),
+      ).annotate({ identifier: "GetEndpointIncidentsV0Request" });
+  }
+}
+function __c24(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1490,7 +2940,7 @@ function __c6(j: number): any {
       ).annotate({ identifier: "GetHealthRequest" });
   }
 }
-function __c7(j: number): any {
+function __c25(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1501,7 +2951,7 @@ function __c7(j: number): any {
       ).annotate({ identifier: "HealthBody" });
   }
 }
-function __c8(j: number): any {
+function __c26(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1509,7 +2959,58 @@ function __c8(j: number): any {
       ).annotate({ identifier: "GetHealthV0Request" });
   }
 }
-function __c9(j: number): any {
+function __c27(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          findingId: S.optional(S.Number.pipe(T.Query())),
+          before: S.optional(S.Number.pipe(T.Query())),
+          limit: S.optional(S.Number.pipe(T.Query())),
+        }).pipe(T.Http({ method: "GET", uri: "/v0.1/admin/moderation-history", code: 200 })),
+      ).annotate({ identifier: "GetModerationHistoryRequest" });
+  }
+}
+function __c28(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          action: S.String,
+          actor: S.String,
+          at: S.String,
+          detail: S.optional(S.Unknown),
+          findingId: S.optional(S.Number),
+          id: S.Number,
+          reason: S.optional(S.String),
+          target: S.String,
+          version: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "ModerationEntry" });
+    case 1:
+      return S.Array(__S(896, __c28, 0));
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          entries: __S(897, __c28, 1),
+          versionsTakenDown: S.Number,
+        }),
+      ).annotate({ identifier: "HistoryPage" });
+  }
+}
+function __c29(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          findingId: S.optional(S.Number.pipe(T.Query())),
+          before: S.optional(S.Number.pipe(T.Query())),
+          limit: S.optional(S.Number.pipe(T.Query())),
+        }).pipe(T.Http({ method: "GET", uri: "/v0/admin/moderation-history", code: 200 })),
+      ).annotate({ identifier: "GetModerationHistoryV0Request" });
+  }
+}
+function __c30(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1527,18 +3028,20 @@ function __c9(j: number): any {
       ).annotate({ identifier: "GetServerVersionRequest" });
   }
 }
-function __c10(j: number): any {
+function __c31(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           serverName: S.String.pipe(T.Label()),
+          cursor: S.optional(S.String.pipe(T.Query())),
+          limit: S.optional(S.Number.pipe(T.Query())),
           include_deleted: S.optional(S.Boolean.pipe(T.Query())),
         }).pipe(T.Http({ method: "GET", uri: "/v0.1/servers/{serverName}/versions", code: 200 })),
       ).annotate({ identifier: "GetServerVersionsRequest" });
   }
 }
-function __c11(j: number): any {
+function __c32(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1550,30 +3053,32 @@ function __c11(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          metadata: __S(176, __c11, 0),
-          servers: S.NullOr(__S(192, __c12, 0)),
+          metadata: __S(1024, __c32, 0),
+          servers: S.NullOr(__S(1056, __c33, 0)),
         }),
       ).annotate({ identifier: "ServerListResponse" });
   }
 }
-function __c12(j: number): any {
+function __c33(j: number): any {
   switch (j) {
     case 0:
-      return S.Array(__S(19, __c1, 3));
+      return S.Array(__S(2752, __c86, 0));
   }
 }
-function __c13(j: number): any {
+function __c34(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           serverName: S.String.pipe(T.Label()),
+          cursor: S.optional(S.String.pipe(T.Query())),
+          limit: S.optional(S.Number.pipe(T.Query())),
           include_deleted: S.optional(S.Boolean.pipe(T.Query())),
         }).pipe(T.Http({ method: "GET", uri: "/v0/servers/{serverName}/versions", code: 200 })),
       ).annotate({ identifier: "GetServerVersionsV0Request" });
   }
 }
-function __c14(j: number): any {
+function __c35(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1587,7 +3092,308 @@ function __c14(j: number): any {
       ).annotate({ identifier: "GetServerVersionV0Request" });
   }
 }
-function __c15(j: number): any {
+function __c36(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          namespace: S.String.pipe(T.Label()),
+          xModerationReason: S.optional(S.String.pipe(T.Header("X-Moderation-Reason"))),
+        }).pipe(
+          T.Http({ method: "PUT", uri: "/v0/admin/namespace-blocks/{namespace}", code: 200 }),
+        ),
+      ).annotate({ identifier: "BlockNamespaceV0Request" });
+  }
+}
+function __c37(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({}).pipe(T.Http({ method: "GET", uri: "/v0.1/admin/sweep-preview", code: 200 })),
+      ).annotate({ identifier: "GetSweepPreviewRequest" });
+  }
+}
+function __c38(j: number): any {
+  switch (j) {
+    case 0:
+      return S.Record(S.String, S.Number);
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          awaiting: S.Number,
+          cacheHits: S.Number,
+          confirmed: S.Number,
+          deferred: S.Number,
+          inconclusive: S.Number,
+          integrityChecked: S.Number,
+          integrityUnknown: S.Number,
+          malware: S.Number,
+          osvChecked: S.Number,
+          review: S.Number,
+          skipped: S.Number,
+          total: S.Number,
+          verified: S.Number,
+        }),
+      ).annotate({ identifier: "Counts" });
+    case 2:
+      return S.Record(S.String, __S(1217, __c38, 1));
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          controls: S.Number,
+          missing: S.Number,
+          repositories: S.Number,
+          unknown: S.Number,
+        }),
+      ).annotate({ identifier: "BundleHealth" });
+    case 4:
+      return S.suspend(() =>
+        S.Struct({
+          sha256: S.String,
+          size: S.Number,
+        }),
+      ).annotate({ identifier: "CLIArchive" });
+    case 5:
+      return S.Record(S.String, __S(1220, __c38, 4));
+    case 6:
+      return S.suspend(() =>
+        S.Struct({
+          archives: __S(1221, __c38, 5),
+          executable: S.String,
+          repository: S.String,
+          tag: S.String,
+        }),
+      ).annotate({ identifier: "CLIProof" });
+    case 7:
+      return S.suspend(() =>
+        S.Struct({
+          cli: S.optional(__S(1222, __c38, 6)),
+          historical: S.optional(S.Boolean),
+          page: S.String,
+          readme: S.optional(S.String),
+          release: S.optional(S.String),
+          source: S.String,
+        }),
+      ).annotate({ identifier: "SetupEvidence" });
+    case 8:
+      return S.suspend(() =>
+        S.Struct({
+          actual: S.optional(S.String),
+          bundleEvidence: S.optional(S.String),
+          expected: S.optional(S.String),
+          identifier: S.String,
+          imageControl: S.optional(S.String),
+          imageControlDigest: S.optional(S.String),
+          onlyOption: S.Boolean,
+          pin: S.optional(S.String),
+          reason: S.String,
+          recommendation: S.String,
+          registryType: S.String,
+          server: S.String,
+          setup: S.optional(__S(1223, __c38, 7)),
+          updatedAt: S.String,
+          version: S.String,
+          websiteCheck: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "Observation" });
+    case 9:
+      return S.Array(__S(1224, __c38, 8));
+    case 10:
+      return S.suspend(() =>
+        S.Struct({
+          current: S.String,
+          image: S.String,
+          previous: S.String,
+        }),
+      ).annotate({ identifier: "TagChange" });
+    case 11:
+      return S.Array(__S(1226, __c38, 10));
+    case 12:
+      return S.suspend(() =>
+        S.Struct({
+          digestsOmitted: S.optional(S.Boolean),
+          ecosystems: __S(1218, __c38, 2),
+          github: S.optional(__S(1219, __c38, 3)),
+          imagesRechecked: S.optional(S.Boolean),
+          issues: S.optional(S.NullOr(__S(1225, __c38, 9))),
+          omitted: S.Number,
+          tagChanges: S.optional(S.NullOr(__S(1227, __c38, 11))),
+          verifiedOptions: S.optional(__S(480, __c15, 0)),
+        }),
+      ).annotate({ identifier: "Coverage" });
+    case 13:
+      return S.suspend(() =>
+        S.Struct({
+          action: S.String,
+          at: S.String,
+          historyId: S.Number,
+          issue: S.Number,
+          state: S.String,
+        }),
+      ).annotate({ identifier: "CoverageUpdate" });
+    case 14:
+      return S.Array(__S(1229, __c38, 13));
+    case 15:
+      return S.Array(__S(67, __c2, 3));
+    case 16:
+      return S.suspend(() =>
+        S.Struct({
+          actionId: S.optional(S.Number),
+          revision: S.Number,
+          server: S.String,
+          updatedAt: S.String,
+          version: S.String,
+          watchId: S.Number,
+        }),
+      ).annotate({ identifier: "EndpointHold" });
+    case 17:
+      return S.Array(__S(1232, __c38, 16));
+    case 18:
+      return S.suspend(() =>
+        S.Struct({
+          candidates: S.Number,
+          holds: S.optional(S.NullOr(__S(1233, __c38, 17))),
+          newExact: S.optional(__S(1216, __c38, 0)),
+          omitted: S.Number,
+          rechecked: S.Number,
+          scanned: S.Number,
+        }),
+      ).annotate({ identifier: "EndpointSummary" });
+    case 19:
+      return S.suspend(() =>
+        S.Struct({
+          protocol: S.optional(S.String),
+          status: S.Number,
+        }),
+      ).annotate({ identifier: "HostedResult" });
+    case 20:
+      return S.Record(S.String, __S(1235, __c38, 19));
+    case 21:
+      return S.suspend(() =>
+        S.Struct({
+          alternative: S.optional(S.String),
+          canonical: S.optional(S.String),
+          change: S.optional(S.String),
+          confirmed: S.optional(S.Boolean),
+          corroborated: S.optional(S.Boolean),
+          identifier: S.String,
+          identity: S.optional(S.String),
+          kind: S.String,
+          manifestStatus: S.optional(S.Number),
+          option: S.optional(S.String),
+          owner: S.optional(S.String),
+          recommendation: S.optional(S.String),
+          repositoryStatus: S.optional(S.Number),
+          server: S.String,
+          state: S.String,
+          updatedAt: S.String,
+          version: S.String,
+        }),
+      ).annotate({ identifier: "RepositoryCheck" });
+    case 22:
+      return S.Array(__S(1237, __c38, 21));
+    case 23:
+      return S.suspend(() =>
+        S.Struct({
+          changes: S.Number,
+          checks: S.optional(S.NullOr(__S(1238, __c38, 22))),
+          complete: S.Boolean,
+          imageInconclusive: S.Number,
+          omitted: S.Number,
+          sourceChecked: S.Number,
+          sourceTotal: S.Number,
+        }),
+      ).annotate({ identifier: "RepositoryReport" });
+    case 24:
+      return S.Record(S.String, S.String);
+    case 25:
+      return S.suspend(() =>
+        S.Struct({
+          blocked: S.optional(__S(1240, __c38, 24)),
+          checked: S.optional(S.NullOr(__S(64, __c2, 0))),
+          recovered: S.optional(S.NullOr(__S(64, __c2, 0))),
+        }),
+      ).annotate({ identifier: "SweepSafety" });
+    case 26:
+      return S.suspend(() =>
+        S.Struct({
+          actionId: S.optional(S.Number),
+          bundleIssues: S.optional(S.NullOr(__S(64, __c2, 0))),
+          deferred: S.optional(S.String),
+          hostedProtocols: S.optional(S.NullOr(__S(128, __c4, 0))),
+          imageIssues: S.optional(S.NullOr(__S(64, __c2, 0))),
+          issue: S.Number,
+          reason: S.String,
+          recommendation: S.String,
+          rule: S.optional(S.String),
+          verifiedPackages: S.optional(S.NullOr(__S(64, __c2, 0))),
+        }),
+      ).annotate({ identifier: "CoverageCheck" });
+    case 27:
+      return S.Array(__S(1242, __c38, 26));
+    case 28:
+      return S.Array(__S(66, __c2, 2));
+    case 29:
+      return S.suspend(() =>
+        S.Struct({
+          manual: __S(128, __c4, 0),
+          maxEdits: S.Number,
+          maxHolds: S.Number,
+        }),
+      ).annotate({ identifier: "SweepPolicy" });
+    case 30:
+      return S.suspend(() =>
+        S.Struct({
+          additionalAffectedVersions: __S(65, __c2, 1),
+          applied: S.Number,
+          controls: S.optional(__S(481, __c15, 1)),
+          counts: __S(1216, __c38, 0),
+          coverageChecks: S.optional(S.NullOr(__S(1243, __c38, 27))),
+          decisions: __S(1244, __c38, 28),
+          needsAttention: S.Boolean,
+          newOpenIds: __S(64, __c2, 0),
+          observedAt: S.String,
+          paused: __S(128, __c4, 0),
+          policy: __S(1245, __c38, 29),
+          previewOnly: S.Boolean,
+          runId: S.optional(S.Number),
+        }),
+      ).annotate({ identifier: "SweepVerification" });
+    case 31:
+      return S.suspend(() =>
+        S.Struct({
+          counts: __S(1216, __c38, 0),
+          coverage: S.optional(__S(1228, __c38, 12)),
+          coverageComplete: S.Boolean,
+          coverageUpdates: S.optional(S.NullOr(__S(1230, __c38, 14))),
+          decisions: __S(1231, __c38, 15),
+          endpoints: S.optional(__S(1234, __c38, 18)),
+          existenceUnknown: S.Number,
+          hosted: S.optional(__S(1236, __c38, 20)),
+          observedAt: S.String,
+          osvOnly: S.optional(S.Boolean),
+          packages: S.Number,
+          paused: __S(128, __c4, 0),
+          policyRevision: S.optional(S.Number),
+          previousAt: S.optional(S.String),
+          reported: S.Number,
+          repositories: S.optional(__S(1239, __c38, 23)),
+          safety: S.optional(__S(1241, __c38, 25)),
+          verification: S.optional(__S(1246, __c38, 30)),
+          versions: S.Number,
+        }),
+      ).annotate({ identifier: "SweepPreview" });
+  }
+}
+function __c39(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({}).pipe(T.Http({ method: "GET", uri: "/v0/admin/sweep-preview", code: 200 })),
+      ).annotate({ identifier: "GetSweepPreviewV0Request" });
+  }
+}
+function __c40(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1595,7 +3401,7 @@ function __c15(j: number): any {
       ).annotate({ identifier: "GetVersionRequest" });
   }
 }
-function __c16(j: number): any {
+function __c41(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1607,7 +3413,7 @@ function __c16(j: number): any {
       ).annotate({ identifier: "VersionBody" });
   }
 }
-function __c17(j: number): any {
+function __c42(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1615,30 +3421,67 @@ function __c17(j: number): any {
       ).annotate({ identifier: "GetVersionV0Request" });
   }
 }
-function __c18(j: number): any {
+function __c43(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          domain: S.String,
-          signed_timestamp: S.String,
-          timestamp: S.String,
-        }).pipe(T.Http({ method: "POST", uri: "/v0.1/auth/dns", code: 200 })),
-      ).annotate({ identifier: "ExchangeDnsTokenRequest" });
+          before: S.optional(S.Number.pipe(T.Query())),
+          limit: S.optional(S.Number.pipe(T.Query())),
+        }).pipe(T.Http({ method: "GET", uri: "/v0.1/admin/automation-runs", code: 200 })),
+      ).annotate({ identifier: "ListAutomationRunsRequest" });
   }
 }
-function __c19(j: number): any {
+function __c44(j: number): any {
+  switch (j) {
+    case 0:
+      return S.Array(__S(1247, __c38, 31));
+    case 1:
+      return S.suspend(() => S.NullOr(__S(1408, __c44, 0)).pipe(T.RawResponseRoot())).annotate({
+        identifier: "ListAutomationRunsResponse",
+      });
+  }
+}
+function __c45(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          expires_at: S.Number,
-          registry_token: S.String.pipe(T.SensitiveValue({})),
+          before: S.optional(S.Number.pipe(T.Query())),
+          limit: S.optional(S.Number.pipe(T.Query())),
+        }).pipe(T.Http({ method: "GET", uri: "/v0/admin/automation-runs", code: 200 })),
+      ).annotate({ identifier: "ListAutomationRunsV0Request" });
+  }
+}
+function __c46(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({}).pipe(
+          T.Http({ method: "GET", uri: "/v0.1/admin/namespace-blocks", code: 200 }),
+        ),
+      ).annotate({ identifier: "ListNamespaceBlocksRequest" });
+  }
+}
+function __c47(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          namespaces: __S(128, __c4, 0),
         }),
-      ).annotate({ identifier: "TokenResponse" });
+      ).annotate({ identifier: "NamespaceBlockListBody" });
   }
 }
-function __c20(j: number): any {
+function __c48(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({}).pipe(T.Http({ method: "GET", uri: "/v0/admin/namespace-blocks", code: 200 })),
+      ).annotate({ identifier: "ListNamespaceBlocksV0Request" });
+  }
+}
+function __c49(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1653,7 +3496,7 @@ function __c20(j: number): any {
       ).annotate({ identifier: "ListServersRequest" });
   }
 }
-function __c21(j: number): any {
+function __c50(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1668,7 +3511,112 @@ function __c21(j: number): any {
       ).annotate({ identifier: "ListServersV0Request" });
   }
 }
-function __c22(j: number): any {
+function __c51(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          id: S.Number.pipe(T.Label()),
+          apply: S.optional(__S(1664, __c52, 0)),
+          revision: S.Number,
+        }).pipe(
+          T.Http({ method: "POST", uri: "/v0.1/admin/sweep-findings/{id}/dismissal", code: 200 }),
+        ),
+      ).annotate({ identifier: "DismissSweepFindingRequest" });
+  }
+}
+function __c52(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          evidence: __S(96, __c3, 0),
+          id: S.Number,
+          reason: S.String,
+          revision: S.Number,
+        }),
+      ).annotate({ identifier: "DismissalPreview" });
+  }
+}
+function __c53(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          after: S.optional(S.Number.pipe(T.Query())),
+          limit: S.optional(S.Number.pipe(T.Query())),
+          all: S.optional(S.Boolean.pipe(T.Query())),
+        }).pipe(T.Http({ method: "GET", uri: "/v0.1/admin/sweep-findings", code: 200 })),
+      ).annotate({ identifier: "ListSweepFindingsRequest" });
+  }
+}
+function __c54(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          evidence: __S(96, __c3, 0),
+          firstSeen: S.String,
+          id: S.Number,
+          lastSeen: S.String,
+          reviewed: S.Boolean,
+          revision: S.Number,
+        }),
+      ).annotate({ identifier: "SweepFinding" });
+    case 1:
+      return S.Array(__S(1728, __c54, 0));
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          findings: __S(1729, __c54, 1),
+          importedThrough: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "FindingsPage" });
+  }
+}
+function __c55(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          after: S.optional(S.Number.pipe(T.Query())),
+          limit: S.optional(S.Number.pipe(T.Query())),
+          all: S.optional(S.Boolean.pipe(T.Query())),
+        }).pipe(T.Http({ method: "GET", uri: "/v0/admin/sweep-findings", code: 200 })),
+      ).annotate({ identifier: "ListSweepFindingsV0Request" });
+  }
+}
+function __c56(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          finalBatch: S.optional(S.Boolean),
+          findings: S.NullOr(__S(1824, __c57, 0)),
+          observedAt: S.String,
+        }).pipe(T.Http({ method: "POST", uri: "/v0.1/admin/sweep-findings", code: 200 })),
+      ).annotate({ identifier: "ObserveSweepFindingsRequest" });
+  }
+}
+function __c57(j: number): any {
+  switch (j) {
+    case 0:
+      return S.Array(__S(96, __c3, 0));
+  }
+}
+function __c58(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          finalBatch: S.optional(S.Boolean),
+          findings: S.NullOr(__S(1824, __c57, 0)),
+          observedAt: S.String,
+        }).pipe(T.Http({ method: "POST", uri: "/v0/admin/sweep-findings", code: 200 })),
+      ).annotate({ identifier: "ObserveSweepFindingsV0Request" });
+  }
+}
+function __c59(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1676,7 +3624,7 @@ function __c22(j: number): any {
       ).annotate({ identifier: "PingRequest" });
   }
 }
-function __c23(j: number): any {
+function __c60(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1686,7 +3634,7 @@ function __c23(j: number): any {
       ).annotate({ identifier: "PingBody" });
   }
 }
-function __c24(j: number): any {
+function __c61(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1694,19 +3642,67 @@ function __c24(j: number): any {
       ).annotate({ identifier: "PingV0Request" });
   }
 }
-function __c25(j: number): any {
+function __c62(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          days: S.Number,
+          incident: S.Number,
+          reason: S.String,
+          remoteIndex: S.Number,
+          revision: S.optional(S.String),
+          server: S.String,
+          version: S.String,
+        }).pipe(T.Http({ method: "POST", uri: "/v0.1/admin/endpoint-preview", code: 200 })),
+      ).annotate({ identifier: "PreviewEndpointWatchRequest" });
+  }
+}
+function __c63(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          fingerprint: S.String,
+          host: S.String,
+          matches: S.NullOr(__S(673, __c21, 1)),
+          previewOnly: S.Boolean,
+          revision: S.optional(S.String),
+          total: S.Number,
+          watchId: S.optional(S.Number),
+        }),
+      ).annotate({ identifier: "EndpointPreview" });
+  }
+}
+function __c64(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          days: S.Number,
+          incident: S.Number,
+          reason: S.String,
+          remoteIndex: S.Number,
+          revision: S.optional(S.String),
+          server: S.String,
+          version: S.String,
+        }).pipe(T.Http({ method: "POST", uri: "/v0/admin/endpoint-preview", code: 200 })),
+      ).annotate({ identifier: "PreviewEndpointWatchV0Request" });
+  }
+}
+function __c65(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           _schema: S.String.pipe(T.Body("$schema")),
-          _meta: S.optional(__S(33, __c2, 1)),
+          _meta: S.optional(__S(2689, __c84, 1)),
           description: S.String,
-          icons: S.optional(S.NullOr(__S(36, __c2, 4))),
+          icons: S.optional(S.NullOr(__S(2691, __c84, 3))),
           name: S.String,
-          packages: S.optional(S.NullOr(__S(45, __c2, 13))),
-          remotes: S.optional(S.NullOr(__S(46, __c2, 14))),
-          repository: S.optional(__S(47, __c2, 15)),
+          packages: S.optional(S.NullOr(__S(2700, __c84, 12))),
+          remotes: S.optional(S.NullOr(__S(2701, __c84, 13))),
+          repository: S.optional(__S(2702, __c84, 14)),
           title: S.optional(S.String),
           version: S.String,
           websiteUrl: S.optional(S.String),
@@ -1714,19 +3710,56 @@ function __c25(j: number): any {
       ).annotate({ identifier: "PublishServerRequest" });
   }
 }
-function __c26(j: number): any {
+function __c66(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          _meta: __S(2721, __c85, 1),
+          server: __S(2656, __c83, 0),
+          validation: S.optional(__S(2146, __c67, 2)),
+        }),
+      ).annotate({ identifier: "PublicationResult" });
+  }
+}
+function __c67(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          message: S.String,
+          path: S.String,
+          reference: S.String,
+          required: S.optional(S.Boolean),
+          severity: S.String,
+          type: S.String,
+        }),
+      ).annotate({ identifier: "ValidationIssue" });
+    case 1:
+      return S.Array(__S(2144, __c67, 0));
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          issues: S.NullOr(__S(2145, __c67, 1)),
+          online: S.optional(S.Boolean),
+          valid: S.Boolean,
+        }),
+      ).annotate({ identifier: "ValidationResult" });
+  }
+}
+function __c68(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           _schema: S.String.pipe(T.Body("$schema")),
-          _meta: S.optional(__S(33, __c2, 1)),
+          _meta: S.optional(__S(2689, __c84, 1)),
           description: S.String,
-          icons: S.optional(S.NullOr(__S(36, __c2, 4))),
+          icons: S.optional(S.NullOr(__S(2691, __c84, 3))),
           name: S.String,
-          packages: S.optional(S.NullOr(__S(45, __c2, 13))),
-          remotes: S.optional(S.NullOr(__S(46, __c2, 14))),
-          repository: S.optional(__S(47, __c2, 15)),
+          packages: S.optional(S.NullOr(__S(2700, __c84, 12))),
+          remotes: S.optional(S.NullOr(__S(2701, __c84, 13))),
+          repository: S.optional(__S(2702, __c84, 14)),
           title: S.optional(S.String),
           version: S.String,
           websiteUrl: S.optional(S.String),
@@ -1734,48 +3767,473 @@ function __c26(j: number): any {
       ).annotate({ identifier: "PublishServerV0Request" });
   }
 }
-function __c27(j: number): any {
+function __c69(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          serverName: S.String.pipe(T.Label()),
-          status: S.String,
-          statusMessage: S.optional(S.String),
-        }).pipe(T.Http({ method: "PATCH", uri: "/v0.1/servers/{serverName}/status", code: 200 })),
-      ).annotate({ identifier: "UpdateServerAllVersionsStatusRequest" });
+          id: S.Number.pipe(T.Label()),
+          apply: S.optional(__S(1664, __c52, 0)),
+          revision: S.Number,
+        }).pipe(
+          T.Http({ method: "POST", uri: "/v0/admin/sweep-findings/{id}/dismissal", code: 200 }),
+        ),
+      ).annotate({ identifier: "DismissSweepFindingV0Request" });
   }
 }
-function __c28(j: number): any {
+function __c70(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          servers: S.NullOr(__S(192, __c12, 0)),
-          updatedCount: S.Number,
+          package: __S(2272, __c71, 0),
+          reason: S.optional(S.String),
+          revision: S.optional(S.String),
+          server: S.String,
+          version: S.String,
+        }).pipe(T.Http({ method: "POST", uri: "/v0.1/admin/package-removal", code: 200 })),
+      ).annotate({ identifier: "RemovePackageReferenceRequest" });
+  }
+}
+function __c71(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          identifier: S.String,
+          registryBaseUrl: S.optional(S.String),
+          registryType: S.String,
+          version: S.String,
         }),
-      ).annotate({ identifier: "UpdateAllVersionsStatusResponse" });
+      ).annotate({ identifier: "PackageReference" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          remaining: __S(2656, __c83, 0),
+          revision: S.String,
+        }),
+      ).annotate({ identifier: "RemovalPreview" });
   }
 }
-function __c29(j: number): any {
+function __c72(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          serverName: S.String.pipe(T.Label()),
-          status: S.String,
-          statusMessage: S.optional(S.String),
-        }).pipe(T.Http({ method: "PATCH", uri: "/v0/servers/{serverName}/status", code: 200 })),
-      ).annotate({ identifier: "UpdateServerAllVersionsStatusV0Request" });
+          package: __S(2272, __c71, 0),
+          reason: S.optional(S.String),
+          revision: S.optional(S.String),
+          server: S.String,
+          version: S.String,
+        }).pipe(T.Http({ method: "POST", uri: "/v0/admin/package-removal", code: 200 })),
+      ).annotate({ identifier: "RemovePackageReferenceV0Request" });
   }
 }
-function __c30(j: number): any {
+function __c73(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          id: S.Number.pipe(T.Label()),
+          outcome: S.String,
+          reason: S.String,
+          revision: S.Number,
+        }).pipe(
+          T.Http({ method: "POST", uri: "/v0.1/admin/sweep-findings/{id}/review", code: 200 }),
+        ),
+      ).annotate({ identifier: "ReviewSweepFindingRequest" });
+  }
+}
+function __c74(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          id: S.Number.pipe(T.Label()),
+          outcome: S.String,
+          reason: S.String,
+          revision: S.Number,
+        }).pipe(T.Http({ method: "POST", uri: "/v0/admin/sweep-findings/{id}/review", code: 200 })),
+      ).annotate({ identifier: "ReviewSweepFindingV0Request" });
+  }
+}
+function __c75(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          reason: S.String,
+          watchId: S.Number,
+        }).pipe(T.Http({ method: "POST", uri: "/v0.1/admin/endpoint-revoke", code: 200 })),
+      ).annotate({ identifier: "RevokeEndpointWatchRequest" });
+  }
+}
+function __c76(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          reason: S.String,
+          watchId: S.Number,
+        }).pipe(T.Http({ method: "POST", uri: "/v0/admin/endpoint-revoke", code: 200 })),
+      ).annotate({ identifier: "RevokeEndpointWatchV0Request" });
+  }
+}
+function __c77(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          enabled: S.Boolean,
+          reason: S.String,
+          revision: S.Number,
+          rule: S.String,
+        }).pipe(T.Http({ method: "POST", uri: "/v0.1/admin/automation-policy", code: 200 })),
+      ).annotate({ identifier: "SetAutomationPolicyRequest" });
+  }
+}
+function __c78(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          enabled: S.Boolean,
+          reason: S.String,
+          revision: S.Number,
+          rule: S.String,
+        }).pipe(T.Http({ method: "POST", uri: "/v0/admin/automation-policy", code: 200 })),
+      ).annotate({ identifier: "SetAutomationPolicyV0Request" });
+  }
+}
+function __c79(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          enforce: S.Boolean,
+          reason: S.String,
+          revision: S.optional(S.String),
+          watchId: S.Number,
+        }).pipe(T.Http({ method: "POST", uri: "/v0.1/admin/endpoint-mode", code: 200 })),
+      ).annotate({ identifier: "SetEndpointModeRequest" });
+  }
+}
+function __c80(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          applied: S.Boolean,
+          enforce: S.Boolean,
+          incident: S.String,
+          revision: S.String,
+          watch: __S(704, __c22, 0),
+        }),
+      ).annotate({ identifier: "EndpointModePreview" });
+  }
+}
+function __c81(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          enforce: S.Boolean,
+          reason: S.String,
+          revision: S.optional(S.String),
+          watchId: S.Number,
+        }).pipe(T.Http({ method: "POST", uri: "/v0/admin/endpoint-mode", code: 200 })),
+      ).annotate({ identifier: "SetEndpointModeV0Request" });
+  }
+}
+function __c82(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           serverName: S.String.pipe(T.Label()),
           version: S.String.pipe(T.Label()),
+          xModerationReason: S.optional(S.String.pipe(T.Header("X-Moderation-Reason"))),
+          _schema: S.String.pipe(T.Body("$schema")),
+          _meta: S.optional(__S(2689, __c84, 1)),
+          description: S.String,
+          icons: S.optional(S.NullOr(__S(2691, __c84, 3))),
+          name: S.String,
+          packages: S.optional(S.NullOr(__S(2700, __c84, 12))),
+          remotes: S.optional(S.NullOr(__S(2701, __c84, 13))),
+          repository: S.optional(__S(2702, __c84, 14)),
+          title: S.optional(S.String),
+          websiteUrl: S.optional(S.String),
+        }).pipe(
+          T.Http({
+            method: "PUT",
+            uri: "/v0.1/servers/{serverName}/versions/{version}",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "EditServerRequest" });
+  }
+}
+function __c83(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          _schema: S.String.pipe(T.Body("$schema")),
+          _meta: S.optional(__S(2689, __c84, 1)),
+          description: S.String,
+          icons: S.optional(S.NullOr(__S(2691, __c84, 3))),
+          name: S.String,
+          packages: S.optional(S.NullOr(__S(2700, __c84, 12))),
+          remotes: S.optional(S.NullOr(__S(2701, __c84, 13))),
+          repository: S.optional(__S(2702, __c84, 14)),
+          title: S.optional(S.String),
+          version: S.String,
+          websiteUrl: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "ServerJSON" });
+  }
+}
+function __c84(j: number): any {
+  switch (j) {
+    case 0:
+      return S.Record(S.String, S.Unknown);
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          io_modelcontextprotocol_registry_publisher_provided: S.optional(
+            __S(2688, __c84, 0).pipe(T.Body("io.modelcontextprotocol.registry/publisher-provided")),
+          ),
+        }),
+      ).annotate({ identifier: "ServerMeta" });
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          mimeType: S.optional(S.String),
+          sizes: S.optional(S.NullOr(__S(128, __c4, 0))),
+          src: S.String,
+          theme: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "Icon" });
+    case 3:
+      return S.Array(__S(2690, __c84, 2));
+    case 4:
+      return S.suspend(() =>
+        S.Struct({
+          choices: S.optional(S.NullOr(__S(128, __c4, 0))),
+          default: S.optional(S.String),
+          description: S.optional(S.String),
+          format: S.optional(S.String),
+          isRequired: S.optional(S.Boolean),
+          isSecret: S.optional(S.Boolean),
+          placeholder: S.optional(S.String),
+          value: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "Input" });
+    case 5:
+      return S.Record(S.String, __S(2692, __c84, 4));
+    case 6:
+      return S.suspend(() =>
+        S.Struct({
+          choices: S.optional(S.NullOr(__S(128, __c4, 0))),
+          default: S.optional(S.String),
+          description: S.optional(S.String),
+          format: S.optional(S.String),
+          isRequired: S.optional(S.Boolean),
+          isSecret: S.optional(S.Boolean),
+          name: S.String,
+          placeholder: S.optional(S.String),
+          value: S.optional(S.String),
+          variables: S.optional(__S(2693, __c84, 5)),
+        }),
+      ).annotate({ identifier: "KeyValueInput" });
+    case 7:
+      return S.Array(__S(2694, __c84, 6));
+    case 8:
+      return S.suspend(() =>
+        S.Struct({
+          choices: S.optional(S.NullOr(__S(128, __c4, 0))),
+          default: S.optional(S.String),
+          description: S.optional(S.String),
+          format: S.optional(S.String),
+          isRepeated: S.optional(S.Boolean),
+          isRequired: S.optional(S.Boolean),
+          isSecret: S.optional(S.Boolean),
+          name: S.optional(S.String),
+          placeholder: S.optional(S.String),
+          type: S.String,
+          value: S.optional(S.String),
+          valueHint: S.optional(S.String),
+          variables: S.optional(__S(2693, __c84, 5)),
+        }),
+      ).annotate({ identifier: "Argument" });
+    case 9:
+      return S.Array(__S(2696, __c84, 8));
+    case 10:
+      return S.suspend(() =>
+        S.Struct({
+          headers: S.optional(S.NullOr(__S(2695, __c84, 7))),
+          type: S.String,
+          url: S.optional(S.String),
+          variables: S.optional(__S(2693, __c84, 5)),
+        }),
+      ).annotate({ identifier: "Transport" });
+    case 11:
+      return S.suspend(() =>
+        S.Struct({
+          environmentVariables: S.optional(S.NullOr(__S(2695, __c84, 7))),
+          fileSha256: S.optional(S.String),
+          identifier: S.String,
+          packageArguments: S.optional(S.NullOr(__S(2697, __c84, 9))),
+          registryBaseUrl: S.optional(S.String),
+          registryType: S.String,
+          runtimeArguments: S.optional(S.NullOr(__S(2697, __c84, 9))),
+          runtimeHint: S.optional(S.String),
+          transport: __S(2698, __c84, 10),
+          version: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "Package" });
+    case 12:
+      return S.Array(__S(2699, __c84, 11));
+    case 13:
+      return S.Array(__S(2698, __c84, 10));
+    case 14:
+      return S.suspend(() =>
+        S.Struct({
+          id: S.optional(S.String),
+          source: S.optional(S.String),
+          subfolder: S.optional(S.String),
+          url: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "Repository" });
+  }
+}
+function __c85(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          isLatest: S.Boolean,
+          publishedAt: S.String,
+          status: S.String,
+          statusChangedAt: S.String,
+          statusMessage: S.optional(S.String),
+          updatedAt: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "RegistryExtensions" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          io_modelcontextprotocol_registry_official: S.optional(
+            __S(2720, __c85, 0).pipe(T.Body("io.modelcontextprotocol.registry/official")),
+          ),
+        }),
+      ).annotate({ identifier: "ResponseMeta" });
+  }
+}
+function __c86(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          _meta: __S(2721, __c85, 1),
+          server: __S(2656, __c83, 0),
+        }),
+      ).annotate({ identifier: "ServerResponse" });
+  }
+}
+function __c87(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          namespace: S.String.pipe(T.Label()),
+          xModerationReason: S.optional(S.String.pipe(T.Header("X-Moderation-Reason"))),
+        }).pipe(
+          T.Http({ method: "DELETE", uri: "/v0.1/admin/namespace-blocks/{namespace}", code: 200 }),
+        ),
+      ).annotate({ identifier: "UnblockNamespaceRequest" });
+  }
+}
+function __c88(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          namespace: S.String.pipe(T.Label()),
+          xModerationReason: S.optional(S.String.pipe(T.Header("X-Moderation-Reason"))),
+        }).pipe(
+          T.Http({ method: "DELETE", uri: "/v0/admin/namespace-blocks/{namespace}", code: 200 }),
+        ),
+      ).annotate({ identifier: "UnblockNamespaceV0Request" });
+  }
+}
+function __c89(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          actionId: S.Number,
+          reason: S.String,
+        }).pipe(T.Http({ method: "POST", uri: "/v0.1/admin/automation-undo", code: 200 })),
+      ).annotate({ identifier: "UndoAutomationRequest" });
+  }
+}
+function __c90(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          actionId: S.Number,
+          reason: S.String,
+        }).pipe(T.Http({ method: "POST", uri: "/v0/admin/automation-undo", code: 200 })),
+      ).annotate({ identifier: "UndoAutomationV0Request" });
+  }
+}
+function __c91(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          serverName: S.String.pipe(T.Label()),
+          xModerationReason: S.optional(S.String.pipe(T.Header("X-Moderation-Reason"))),
+          status: S.String,
+          statusMessage: S.optional(S.String),
+        }).pipe(T.Http({ method: "PATCH", uri: "/v0.1/servers/{serverName}/status", code: 200 })),
+      ).annotate({ identifier: "UpdateServerAllVersionsStatusRequest" });
+  }
+}
+function __c92(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          servers: S.NullOr(__S(1056, __c33, 0)),
+          updatedCount: S.Number,
+        }),
+      ).annotate({ identifier: "UpdateAllVersionsStatusResponse" });
+  }
+}
+function __c93(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          serverName: S.String.pipe(T.Label()),
+          xModerationReason: S.optional(S.String.pipe(T.Header("X-Moderation-Reason"))),
+          status: S.String,
+          statusMessage: S.optional(S.String),
+        }).pipe(T.Http({ method: "PATCH", uri: "/v0/servers/{serverName}/status", code: 200 })),
+      ).annotate({ identifier: "UpdateServerAllVersionsStatusV0Request" });
+  }
+}
+function __c94(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          serverName: S.String.pipe(T.Label()),
+          version: S.String.pipe(T.Label()),
+          xModerationReason: S.optional(S.String.pipe(T.Header("X-Moderation-Reason"))),
           status: S.String,
           statusMessage: S.optional(S.String),
         }).pipe(
@@ -1788,13 +4246,14 @@ function __c30(j: number): any {
       ).annotate({ identifier: "UpdateServerStatusRequest" });
   }
 }
-function __c31(j: number): any {
+function __c95(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           serverName: S.String.pipe(T.Label()),
           version: S.String.pipe(T.Label()),
+          xModerationReason: S.optional(S.String.pipe(T.Header("X-Moderation-Reason"))),
           status: S.String,
           statusMessage: S.optional(S.String),
         }).pipe(
@@ -1807,7 +4266,96 @@ function __c31(j: number): any {
       ).annotate({ identifier: "UpdateServerStatusV0Request" });
   }
 }
-function __c32(j: number): any {
+function __c96(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          online: S.optional(S.Boolean.pipe(T.Query())),
+          _schema: S.String.pipe(T.Body("$schema")),
+          _meta: S.optional(__S(2689, __c84, 1)),
+          description: S.String,
+          icons: S.optional(S.NullOr(__S(2691, __c84, 3))),
+          name: S.String,
+          packages: S.optional(S.NullOr(__S(2700, __c84, 12))),
+          remotes: S.optional(S.NullOr(__S(2701, __c84, 13))),
+          repository: S.optional(__S(2702, __c84, 14)),
+          title: S.optional(S.String),
+          version: S.String,
+          websiteUrl: S.optional(S.String),
+        }).pipe(T.Http({ method: "POST", uri: "/v0.1/validate", code: 200 })),
+      ).annotate({ identifier: "ValidateServerRequest" });
+  }
+}
+function __c97(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          online: S.optional(S.Boolean.pipe(T.Query())),
+          _schema: S.String.pipe(T.Body("$schema")),
+          _meta: S.optional(__S(2689, __c84, 1)),
+          description: S.String,
+          icons: S.optional(S.NullOr(__S(2691, __c84, 3))),
+          name: S.String,
+          packages: S.optional(S.NullOr(__S(2700, __c84, 12))),
+          remotes: S.optional(S.NullOr(__S(2701, __c84, 13))),
+          repository: S.optional(__S(2702, __c84, 14)),
+          title: S.optional(S.String),
+          version: S.String,
+          websiteUrl: S.optional(S.String),
+        }).pipe(T.Http({ method: "POST", uri: "/v0/validate", code: 200 })),
+      ).annotate({ identifier: "ValidateServerV0Request" });
+  }
+}
+function __c98(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          serverName: S.String.pipe(T.Label()),
+          version: S.String.pipe(T.Label()),
+          xModerationReason: S.optional(S.String.pipe(T.Header("X-Moderation-Reason"))),
+          _schema: S.String.pipe(T.Body("$schema")),
+          _meta: S.optional(__S(2689, __c84, 1)),
+          description: S.String,
+          icons: S.optional(S.NullOr(__S(2691, __c84, 3))),
+          name: S.String,
+          packages: S.optional(S.NullOr(__S(2700, __c84, 12))),
+          remotes: S.optional(S.NullOr(__S(2701, __c84, 13))),
+          repository: S.optional(__S(2702, __c84, 14)),
+          title: S.optional(S.String),
+          websiteUrl: S.optional(S.String),
+        }).pipe(
+          T.Http({ method: "PUT", uri: "/v0/servers/{serverName}/versions/{version}", code: 200 }),
+        ),
+      ).annotate({ identifier: "EditServerV0Request" });
+  }
+}
+function __c99(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          domain: S.String,
+          signed_timestamp: S.String,
+          timestamp: S.String,
+        }).pipe(T.Http({ method: "POST", uri: "/v0.1/auth/dns", code: 200 })),
+      ).annotate({ identifier: "ExchangeDnsTokenRequest" });
+  }
+}
+function __c100(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          expires_at: S.Number,
+          registry_token: S.String.pipe(T.SensitiveValue({})),
+        }),
+      ).annotate({ identifier: "TokenResponse" });
+  }
+}
+function __c101(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1817,133 +4365,6 @@ function __c32(j: number): any {
           timestamp: S.String,
         }).pipe(T.Http({ method: "POST", uri: "/v0/auth/dns", code: 200 })),
       ).annotate({ identifier: "ExchangeDnsTokenV0Request" });
-  }
-}
-function __c33(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          _schema: S.String.pipe(T.Body("$schema")),
-          _meta: S.optional(__S(33, __c2, 1)),
-          description: S.String,
-          icons: S.optional(S.NullOr(__S(36, __c2, 4))),
-          name: S.String,
-          packages: S.optional(S.NullOr(__S(45, __c2, 13))),
-          remotes: S.optional(S.NullOr(__S(46, __c2, 14))),
-          repository: S.optional(__S(47, __c2, 15)),
-          title: S.optional(S.String),
-          version: S.String,
-          websiteUrl: S.optional(S.String),
-        }).pipe(T.Http({ method: "POST", uri: "/v0.1/validate", code: 200 })),
-      ).annotate({ identifier: "ValidateServerRequest" });
-  }
-}
-function __c34(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          message: S.String,
-          path: S.String,
-          reference: S.String,
-          severity: S.String,
-          type: S.String,
-        }),
-      ).annotate({ identifier: "ValidationIssue" });
-    case 1:
-      return S.Array(__S(544, __c34, 0));
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
-          issues: S.NullOr(__S(545, __c34, 1)),
-          valid: S.Boolean,
-        }),
-      ).annotate({ identifier: "ValidationResult" });
-  }
-}
-function __c35(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          _schema: S.String.pipe(T.Body("$schema")),
-          _meta: S.optional(__S(33, __c2, 1)),
-          description: S.String,
-          icons: S.optional(S.NullOr(__S(36, __c2, 4))),
-          name: S.String,
-          packages: S.optional(S.NullOr(__S(45, __c2, 13))),
-          remotes: S.optional(S.NullOr(__S(46, __c2, 14))),
-          repository: S.optional(__S(47, __c2, 15)),
-          title: S.optional(S.String),
-          version: S.String,
-          websiteUrl: S.optional(S.String),
-        }).pipe(T.Http({ method: "POST", uri: "/v0/validate", code: 200 })),
-      ).annotate({ identifier: "ValidateServerV0Request" });
-  }
-}
-function __c36(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          oidc_token: S.String.pipe(T.SensitiveValue({})),
-        }).pipe(T.Http({ method: "POST", uri: "/v0.1/auth/github-oidc", code: 200 })),
-      ).annotate({ identifier: "ExchangeGithubOidcTokenRequest" });
-  }
-}
-function __c37(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          oidc_token: S.String.pipe(T.SensitiveValue({})),
-        }).pipe(T.Http({ method: "POST", uri: "/v0/auth/github-oidc", code: 200 })),
-      ).annotate({ identifier: "ExchangeGithubOidcTokenV0Request" });
-  }
-}
-function __c38(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          github_token: S.String.pipe(T.SensitiveValue({})),
-        }).pipe(T.Http({ method: "POST", uri: "/v0.1/auth/github-at", code: 200 })),
-      ).annotate({ identifier: "ExchangeGithubTokenRequest" });
-  }
-}
-function __c39(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          github_token: S.String.pipe(T.SensitiveValue({})),
-        }).pipe(T.Http({ method: "POST", uri: "/v0/auth/github-at", code: 200 })),
-      ).annotate({ identifier: "ExchangeGithubTokenV0Request" });
-  }
-}
-function __c40(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          domain: S.String,
-          signed_timestamp: S.String,
-          timestamp: S.String,
-        }).pipe(T.Http({ method: "POST", uri: "/v0.1/auth/http", code: 200 })),
-      ).annotate({ identifier: "ExchangeHttpTokenRequest" });
-  }
-}
-function __c41(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          domain: S.String,
-          signed_timestamp: S.String,
-          timestamp: S.String,
-        }).pipe(T.Http({ method: "POST", uri: "/v0/auth/http", code: 200 })),
-      ).annotate({ identifier: "ExchangeHttpTokenV0Request" });
   }
 }
 // Schema table: entry i is schema j of builder f, made on first reach.

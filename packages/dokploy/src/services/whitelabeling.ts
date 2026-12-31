@@ -88,6 +88,7 @@ export interface GetWhitelabelingPublicRequest {}
 export type GetWhitelabelingPublicResponse = unknown;
 export interface ResetWhitelabelingRequest {}
 export type ResetWhitelabelingResponse = unknown;
+export type UpdateWhitelabelingRequestWhitelabelingConfigLoginLogosList = Array<string>;
 export interface UpdateWhitelabelingRequestWhitelabelingConfig {
   appName: string | null;
   appDescription: string | null;
@@ -107,6 +108,10 @@ export interface UpdateWhitelabelingRequestWhitelabelingConfig {
   loginLogoLightUrl: string | null;
   faviconLightUrl: string | null;
   dualModeBranding: boolean;
+  loginHeading?: string | null | undefined;
+  loginDescription?: string | null | undefined;
+  loginTagline?: string | null | undefined;
+  loginLogos?: UpdateWhitelabelingRequestWhitelabelingConfigLoginLogosList | undefined;
 }
 export interface UpdateWhitelabelingRequest {
   whitelabelingConfig: UpdateWhitelabelingRequestWhitelabelingConfig;
@@ -208,7 +213,7 @@ export const updateWhitelabeling: API.OperationMethod<
   UpdateWhitelabelingError,
   DokployOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(21, __c5, 1) as any as S.Schema<UpdateWhitelabelingRequest>,
+  input: __S(22, __c5, 2) as any as S.Schema<UpdateWhitelabelingRequest>,
   output: __S(8, __c2, 0) as any as S.Schema<UpdateWhitelabelingResponse>,
   errors: [BadRequest, Forbidden],
   serviceErrors: DokployServiceErrors,
@@ -274,6 +279,8 @@ function __c4(j: number): any {
 function __c5(j: number): any {
   switch (j) {
     case 0:
+      return S.Array(S.String);
+    case 1:
       return S.suspend(() =>
         S.Struct({
           appName: S.NullOr(S.String),
@@ -294,12 +301,16 @@ function __c5(j: number): any {
           loginLogoLightUrl: S.NullOr(S.String),
           faviconLightUrl: S.NullOr(S.String),
           dualModeBranding: S.Boolean,
+          loginHeading: S.optional(S.NullOr(S.String)),
+          loginDescription: S.optional(S.NullOr(S.String)),
+          loginTagline: S.optional(S.NullOr(S.String)),
+          loginLogos: S.optional(__S(20, __c5, 0)),
         }),
       ).annotate({ identifier: "UpdateWhitelabelingRequestWhitelabelingConfig" });
-    case 1:
+    case 2:
       return S.suspend(() =>
         S.Struct({
-          whitelabelingConfig: __S(20, __c5, 0),
+          whitelabelingConfig: __S(21, __c5, 1),
         }).pipe(T.Http({ method: "POST", uri: "/whitelabeling.update", code: 200 })),
       ).annotate({ identifier: "UpdateWhitelabelingRequest" });
   }

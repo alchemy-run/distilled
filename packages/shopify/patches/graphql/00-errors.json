@@ -1,0 +1,77 @@
+{
+  "description": "Shopify Admin GraphQL error contracts (2026-10). Codes verified against a live 2026-10 dev store on 2026-12-27 and 2026-12-28 (ACCESS_DENIED, MAX_COST_EXCEEDED, undefinedField, missingRequiredArguments, argumentLiteralsIncompatible, argumentNotAccepted, INVALID_VARIABLE) and Shopify's official Admin GraphQL error/rate-limit docs (THROTTLED, SHOP_INACTIVE, INTERNAL_SERVER_ERROR). Code-less bare 'Throttled' messages are normalized to extensions.code = 'THROTTLED' in graphql-transport.ts so explicit codes like MAX_COST_EXCEEDED are never overridden by a message matcher. HTTP 401 invalid-token responses carry a string errors body and surface as GraphQLTransportError.",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/errors/ShopifyThrottled",
+      "value": {
+        "description": "Calculated query cost rate limit exceeded. Inspect extensions.cost.throttleStatus and retryAfter before retrying.",
+        "category": "throttling",
+        "retryable": true,
+        "matchers": [{ "code": "THROTTLED" }]
+      }
+    },
+    {
+      "op": "add",
+      "path": "/errors/ShopifyAccessDenied",
+      "value": {
+        "description": "Authenticated request lacks required Admin API access scopes or permissions for the requested field (HTTP 401 invalid-token responses surface as GraphQLTransportError).",
+        "category": "auth",
+        "matchers": [{ "code": "ACCESS_DENIED" }]
+      }
+    },
+    {
+      "op": "add",
+      "path": "/errors/ShopifyValidationError",
+      "value": {
+        "description": "The GraphQL document or variables failed Shopify schema validation.",
+        "category": "badRequest",
+        "matchers": [
+          { "code": "undefinedField" },
+          { "code": "missingRequiredArguments" },
+          { "code": "argumentLiteralsIncompatible" },
+          { "code": "argumentNotAccepted" },
+          { "code": "INVALID_VARIABLE" }
+        ]
+      }
+    },
+    {
+      "op": "add",
+      "path": "/errors/ShopifyMaxCostExceeded",
+      "value": {
+        "description": "Query cost exceeds Shopify's maximum allowed single-query cost limit.",
+        "category": "badRequest",
+        "matchers": [{ "code": "MAX_COST_EXCEEDED" }]
+      }
+    },
+    {
+      "op": "add",
+      "path": "/errors/ShopifyShopInactive",
+      "value": {
+        "description": "The target shop is inactive, paused, or frozen.",
+        "matchers": [{ "code": "SHOP_INACTIVE" }]
+      }
+    },
+    {
+      "op": "add",
+      "path": "/errors/ShopifyInternalError",
+      "value": {
+        "description": "Shopify encountered an unexpected internal error.",
+        "category": "server",
+        "matchers": [{ "code": "INTERNAL_SERVER_ERROR" }]
+      }
+    },
+    {
+      "op": "replace",
+      "path": "/globalErrors",
+      "value": [
+        "ShopifyThrottled",
+        "ShopifyAccessDenied",
+        "ShopifyValidationError",
+        "ShopifyMaxCostExceeded",
+        "ShopifyShopInactive",
+        "ShopifyInternalError"
+      ]
+    }
+  ]
+}

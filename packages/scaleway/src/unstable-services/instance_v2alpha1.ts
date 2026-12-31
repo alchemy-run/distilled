@@ -247,6 +247,7 @@ export interface ServerMaintenanceInfo {
   /** (RFC 3339 format) */
   planned_start_at?: string | null | undefined;
 }
+export type ServerCDROMOption = "unknown_cdrom_option" | "default" | "enabled" | "disabled";
 export interface Server {
   /** Unique ID of the server. */
   id?: string | undefined;
@@ -294,6 +295,8 @@ export interface Server {
   runtime_info?: ServerRuntimeInfo | undefined;
   /** Maintenance information of this server, only available when there is a planned maintenance on this server. */
   maintenance_info?: ServerMaintenanceInfo | undefined;
+  /** The option to determine the presence of a CD-ROM device on the server, exposing cloud-init or user data. */
+  cdrom_option?: ServerCDROMOption | undefined;
 }
 export type AttachServerIPRequestZone =
   | "fr-par-1"
@@ -637,6 +640,8 @@ export interface CreateServerRequest {
   windows_rdp_ssh_key_id?: string | null | undefined;
   /** Public network interface configuration. */
   public_network_interface?: CreateServerRequestPublicNetworkInterface | undefined;
+  /** The option to determine the presence of a CD-ROM device on the server, exposing cloud-init or user data. If omitted, the `default` value is used. */
+  cdrom_option?: ServerCDROMOption | (string & {}) | undefined;
 }
 export type CreateServerFromTemplateRequestZone =
   | "fr-par-1"
@@ -736,6 +741,8 @@ export interface CreateTemplateRequest {
   public_ip_v6_count?: number | undefined;
   /** IAM ID of the SSH key used to encrypt the Windows `Administrator` password for RDP use. */
   windows_rdp_ssh_key_id?: string | null | undefined;
+  /** The option to determine the presence of a CD-ROM device on the server, exposing cloud-init or user data. If omitted, the `default` value is used. */
+  cdrom_option?: ServerCDROMOption | (string & {}) | undefined;
 }
 /** Tags associated with the template. */
 export type TemplateTagsList = Array<string>;
@@ -782,6 +789,8 @@ export interface Template {
   updated_at?: string | null | undefined;
   /** IAM ID of the SSH key used to encrypt the Windows `Administrator` password for RDP use. */
   windows_rdp_ssh_key_id?: string | null | undefined;
+  /** The option to determine the presence of a CD-ROM device on the server, exposing cloud-init or user data. If omitted, the `default` value is used. */
+  cdrom_option?: ServerCDROMOption | undefined;
   /** Zone in which the template is located. */
   zone?: string | undefined;
 }
@@ -2500,6 +2509,8 @@ export interface UpdateServerRequest {
   protected?: boolean | null | undefined;
   /** New public network interface configuration. */
   public_network_interface?: UpdateServerRequestPublicNetworkInterface | undefined;
+  /** The option to determine the presence of a CD-ROM device on the server, exposing cloud-init or user data. */
+  cdrom_option?: ServerCDROMOption | (string & {}) | undefined;
 }
 export type UpdateTemplateRequestZone =
   | "fr-par-1"
@@ -2563,6 +2574,8 @@ export interface UpdateTemplateRequest {
   public_ip_v6_count?: number | null | undefined;
   /** New IAM ID of the SSH key used to encrypt the Windows `Administrator` password for RDP use. */
   windows_rdp_ssh_key_id?: string | null | undefined;
+  /** The option to determine the presence of a CD-ROM device on the server, exposing cloud-init or user data. */
+  cdrom_option?: ServerCDROMOption | (string & {}) | undefined;
 }
 export type AddSecurityGroupRulesError = ScalewayOpError;
 /** Add rules to a security group Add one or more rules to a security group. */
@@ -4076,6 +4089,7 @@ function __c5(j: number): any {
           zone: S.optional(S.String),
           runtime_info: S.optional(__S(90, __c5, 10)),
           maintenance_info: S.optional(__S(91, __c5, 11)),
+          cdrom_option: S.optional(S.String),
         }),
       ).annotate({ identifier: "Server" });
   }
@@ -4118,6 +4132,7 @@ function __c7(j: number): any {
           public_ip_v4_count: S.optional(S.Number),
           public_ip_v6_count: S.optional(S.Number),
           windows_rdp_ssh_key_id: S.optional(S.NullOr(S.String)),
+          cdrom_option: S.optional(S.String),
         }).pipe(
           T.Http({
             method: "POST",
@@ -4174,6 +4189,7 @@ function __c8(j: number): any {
           created_at: S.optional(S.NullOr(S.String)),
           updated_at: S.optional(S.NullOr(S.String)),
           windows_rdp_ssh_key_id: S.optional(S.NullOr(S.String)),
+          cdrom_option: S.optional(S.String),
           zone: S.optional(S.String),
         }),
       ).annotate({ identifier: "Template" });
@@ -5642,6 +5658,7 @@ function __c73(j: number): any {
           windows_rdp_ssh_key_id: S.optional(S.NullOr(S.String)),
           protected: S.optional(S.NullOr(S.Boolean)),
           public_network_interface: S.optional(__S(1168, __c73, 0)),
+          cdrom_option: S.optional(S.String),
         }).pipe(
           T.Http({
             method: "PATCH",
@@ -5684,6 +5701,7 @@ function __c74(j: number): any {
           public_ip_v4_count: S.optional(S.NullOr(S.Number)),
           public_ip_v6_count: S.optional(S.NullOr(S.Number)),
           windows_rdp_ssh_key_id: S.optional(S.NullOr(S.String)),
+          cdrom_option: S.optional(S.String),
         }).pipe(
           T.Http({
             method: "PATCH",
@@ -5825,6 +5843,7 @@ function __c78(j: number): any {
           volumes: S.optional(__S(1250, __c78, 2)),
           windows_rdp_ssh_key_id: S.optional(S.NullOr(S.String)),
           public_network_interface: S.optional(__S(1254, __c78, 6)),
+          cdrom_option: S.optional(S.String),
         }).pipe(
           T.Http({
             method: "POST",

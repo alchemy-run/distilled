@@ -315,6 +315,7 @@ export interface CreatePersonRequestDataPersonInfoAddressesItem {
   town?: string | undefined;
   zip?: string | undefined;
   isNational?: boolean | undefined;
+  isProtected?: boolean | undefined;
   source?: string | undefined;
 }
 export type CreatePersonRequestDataPersonInfoAddressesList =
@@ -362,6 +363,7 @@ export interface CreatePersonResponseDataPersonInfoAddressesItem {
   town?: string | undefined;
   zip?: string | undefined;
   isNational?: boolean | undefined;
+  isProtected?: boolean | undefined;
   source?: string | undefined;
 }
 export type CreatePersonResponseDataPersonInfoAddressesList =
@@ -1045,6 +1047,7 @@ export interface CreateProjectResponseDataCompanyInfoAddressesItem {
   town?: string | undefined;
   zip?: string | undefined;
   isNational?: boolean | undefined;
+  isProtected?: boolean | undefined;
   source?: string | undefined;
 }
 export type CreateProjectResponseDataCompanyInfoAddressesList =
@@ -1191,6 +1194,7 @@ export interface CreateProjectResponseDataCompanyRolesRolesItemAddressesItem {
   town?: string | undefined;
   zip?: string | undefined;
   isNational?: boolean | undefined;
+  isProtected?: boolean | undefined;
   source?: string | undefined;
 }
 export type CreateProjectResponseDataCompanyRolesRolesItemAddressesList =
@@ -1272,6 +1276,7 @@ export interface CreateProjectResponseDataCompanyBeneficialsBeneficialsItemAddre
   town?: string | undefined;
   zip?: string | undefined;
   isNational?: boolean | undefined;
+  isProtected?: boolean | undefined;
   source?: string | undefined;
 }
 export type CreateProjectResponseDataCompanyBeneficialsBeneficialsItemAddressesList =
@@ -1437,6 +1442,7 @@ export interface CreateProjectResponseBlocksItemCase0AddressesItem {
   town?: string | undefined;
   zip?: string | undefined;
   isNational?: boolean | undefined;
+  isProtected?: boolean | undefined;
   source?: string | undefined;
 }
 export type CreateProjectResponseBlocksItemCase0AddressesList =
@@ -1531,6 +1537,7 @@ export interface CreateProjectResponseBlocksItemCase2RolesItemAddressesItem {
   town?: string | undefined;
   zip?: string | undefined;
   isNational?: boolean | undefined;
+  isProtected?: boolean | undefined;
   source?: string | undefined;
 }
 export type CreateProjectResponseBlocksItemCase2RolesItemAddressesList =
@@ -1612,6 +1619,7 @@ export interface CreateProjectResponseBlocksItemCase3BeneficialsItemAddressesIte
   town?: string | undefined;
   zip?: string | undefined;
   isNational?: boolean | undefined;
+  isProtected?: boolean | undefined;
   source?: string | undefined;
 }
 export type CreateProjectResponseBlocksItemCase3BeneficialsItemAddressesList =
@@ -1698,6 +1706,7 @@ export interface CreateProjectResponseBlocksItemCase4ShareholdersItemAddressesIt
   town?: string | undefined;
   zip?: string | undefined;
   isNational?: boolean | undefined;
+  isProtected?: boolean | undefined;
   source?: string | undefined;
 }
 export type CreateProjectResponseBlocksItemCase4ShareholdersItemAddressesList =
@@ -1823,6 +1832,8 @@ export interface CreateProjectResponseScreeningStatus {
 }
 export type CreateProjectResponseWarningsList = Array<unknown | null>;
 export type CreateProjectResponseAclList = Array<string>;
+/** How the project was created */
+export type CreateProjectResponseSource = "manual" | "public_onboarding" | "imported";
 export interface CreateProjectResponseImportDetails {
   rawDataFilePath?: string | undefined;
   importedAt: number;
@@ -1857,7 +1868,11 @@ export interface CreateProjectResponse {
   confidential: boolean;
   createdAt: number;
   updatedAt: number;
+  /** The user id that created the project. Missing on projects created before this field was introduced. */
+  createdBy?: string | undefined;
   department?: string | undefined;
+  /** How the project was created */
+  source: CreateProjectResponseSource;
   importDetails?: CreateProjectResponseImportDetails | undefined;
 }
 export interface CreateProjectAssessmentRequest {
@@ -5655,13 +5670,14 @@ export interface EnableWorkflowResponse {
 }
 /** The type of data to export */
 export type ExportRequestType = "project";
+/** Sort direction, desc by default. When filtering on expires without sortBy, the projects expiring soonest come first */
 export type ExportRequestFiltersSort = "asc" | "desc";
 export type ExportRequestFiltersRiskList = Array<string>;
 export type ExportRequestFiltersTypeItem = "company" | "person";
 export type ExportRequestFiltersTypeList = Array<ExportRequestFiltersTypeItem | (string & {})>;
 export type ExportRequestFiltersTagsList = Array<string>;
-/** The field to sort by. which could be updatedAt or expires */
-export type ExportRequestFiltersSortBy = "updatedAt" | "expires";
+/** The field to sort by: updatedAt (last edited, the default), createdAt (date created) or expires (assessment expiry, projects without one last). When set together with search, results are ordered by this field instead of by relevance */
+export type ExportRequestFiltersSortBy = "updatedAt" | "createdAt" | "expires";
 /** Filter projects by the approver's individual decision of latest assessment. Omit to return all projects where the user is an approver regardless of their decision. */
 export type ExportRequestFiltersApproverDecision =
   | "open"
@@ -5674,6 +5690,8 @@ export type ExportRequestFiltersApprovalStatus = "open" | "approved" | "denied" 
 export type ExportRequestFiltersDepartmentCase1List = Array<string>;
 /** Filter on projects assigned to one or more departments */
 export type ExportRequestFiltersDepartment = string | ExportRequestFiltersDepartmentCase1List;
+/** Filter on how the projects were created */
+export type ExportRequestFiltersSource = "manual" | "public_onboarding" | "imported";
 export interface ExportRequestFilters {
   /** How many projects to skip. Used for retrieving more entries than the limit and for pagination. */
   skip?: number | null | undefined;
@@ -5689,6 +5707,7 @@ export interface ExportRequestFilters {
   updatedFrom?: string | undefined;
   /** Filters results to only include projects with an updatedAt timestamp less than or equal to the provided value */
   updatedTo?: string | undefined;
+  /** Sort direction, desc by default. When filtering on expires without sortBy, the projects expiring soonest come first */
   sort?: ExportRequestFiltersSort | (string & {}) | undefined;
   /** Filter on the user that is assigned to the project */
   assignee?: string | undefined;
@@ -5708,7 +5727,7 @@ export interface ExportRequestFilters {
   tags?: ExportRequestFiltersTagsList | undefined;
   /** Filter on projects whose assessment expires at or before the specified ISO-8601 date or timestamp */
   expires?: string | undefined;
-  /** The field to sort by. which could be updatedAt or expires */
+  /** The field to sort by: updatedAt (last edited, the default), createdAt (date created) or expires (assessment expiry, projects without one last). When set together with search, results are ordered by this field instead of by relevance */
   sortBy?: ExportRequestFiltersSortBy | (string & {}) | undefined;
   /** Filter on projects that have an approval assigned to this user UID. Defaults to the current user if not specified. */
   approver?: string | undefined;
@@ -5718,6 +5737,8 @@ export interface ExportRequestFilters {
   approvalStatus?: ExportRequestFiltersApprovalStatus | (string & {}) | undefined;
   /** Filter on projects assigned to one or more departments */
   department?: ExportRequestFiltersDepartment | undefined;
+  /** Filter on how the projects were created */
+  source?: ExportRequestFiltersSource | (string & {}) | undefined;
 }
 export type ExportRequestFieldsItem =
   | "project_id"
@@ -6057,6 +6078,7 @@ export interface GetPersonResponseDataPersonInfoAddressesItem {
   town?: string | undefined;
   zip?: string | undefined;
   isNational?: boolean | undefined;
+  isProtected?: boolean | undefined;
   source?: string | undefined;
 }
 export type GetPersonResponseDataPersonInfoAddressesList =
@@ -6451,6 +6473,7 @@ export interface GetProjectResponseDataCompanyInfoAddressesItem {
   town?: string | undefined;
   zip?: string | undefined;
   isNational?: boolean | undefined;
+  isProtected?: boolean | undefined;
   source?: string | undefined;
 }
 export type GetProjectResponseDataCompanyInfoAddressesList =
@@ -6545,6 +6568,7 @@ export interface GetProjectResponseDataCompanyRolesRolesItemAddressesItem {
   town?: string | undefined;
   zip?: string | undefined;
   isNational?: boolean | undefined;
+  isProtected?: boolean | undefined;
   source?: string | undefined;
 }
 export type GetProjectResponseDataCompanyRolesRolesItemAddressesList =
@@ -6626,6 +6650,7 @@ export interface GetProjectResponseDataCompanyBeneficialsBeneficialsItemAddresse
   town?: string | undefined;
   zip?: string | undefined;
   isNational?: boolean | undefined;
+  isProtected?: boolean | undefined;
   source?: string | undefined;
 }
 export type GetProjectResponseDataCompanyBeneficialsBeneficialsItemAddressesList =
@@ -6764,6 +6789,7 @@ export interface GetProjectResponseBlocksItemCase0AddressesItem {
   town?: string | undefined;
   zip?: string | undefined;
   isNational?: boolean | undefined;
+  isProtected?: boolean | undefined;
   source?: string | undefined;
 }
 export type GetProjectResponseBlocksItemCase0AddressesList =
@@ -6858,6 +6884,7 @@ export interface GetProjectResponseBlocksItemCase2RolesItemAddressesItem {
   town?: string | undefined;
   zip?: string | undefined;
   isNational?: boolean | undefined;
+  isProtected?: boolean | undefined;
   source?: string | undefined;
 }
 export type GetProjectResponseBlocksItemCase2RolesItemAddressesList =
@@ -6936,6 +6963,7 @@ export interface GetProjectResponseBlocksItemCase3BeneficialsItemAddressesItem {
   town?: string | undefined;
   zip?: string | undefined;
   isNational?: boolean | undefined;
+  isProtected?: boolean | undefined;
   source?: string | undefined;
 }
 export type GetProjectResponseBlocksItemCase3BeneficialsItemAddressesList =
@@ -7022,6 +7050,7 @@ export interface GetProjectResponseBlocksItemCase4ShareholdersItemAddressesItem 
   town?: string | undefined;
   zip?: string | undefined;
   isNational?: boolean | undefined;
+  isProtected?: boolean | undefined;
   source?: string | undefined;
 }
 export type GetProjectResponseBlocksItemCase4ShareholdersItemAddressesList =
@@ -7122,6 +7151,8 @@ export type GetProjectResponseAssessment = CreateProjectResponseAssessment;
 export type GetProjectResponseScreeningStatus = CreateProjectResponseScreeningStatus;
 export type GetProjectResponseWarningsList = Array<unknown | null>;
 export type GetProjectResponseAclList = Array<string>;
+/** How the project was created */
+export type GetProjectResponseSource = "manual" | "public_onboarding" | "imported";
 export type GetProjectResponseImportDetails = CreateProjectResponseImportDetails;
 export interface GetProjectResponse {
   id: string;
@@ -7152,7 +7183,11 @@ export interface GetProjectResponse {
   confidential: boolean;
   createdAt: number;
   updatedAt: number;
+  /** The user id that created the project. Missing on projects created before this field was introduced. */
+  createdBy?: string | undefined;
   department?: string | undefined;
+  /** How the project was created */
+  source: GetProjectResponseSource;
   importDetails?: CreateProjectResponseImportDetails | undefined;
 }
 export interface GetProjectAssessmentRequest {
@@ -8672,6 +8707,7 @@ export interface GetWorkflowProjectcountRequest {
 export interface GetWorkflowProjectcountResponse {
   projectCount: number;
 }
+/** Sort direction, desc by default. When filtering on expires without sortBy, the projects expiring soonest come first */
 export type ListAggregateProjectsRequestSort = "asc" | "desc";
 export type ListAggregateProjectsRequestRiskList = Array<string>;
 export type ListAggregateProjectsRequestTypeItem = "company" | "person";
@@ -8679,8 +8715,8 @@ export type ListAggregateProjectsRequestTypeList = Array<
   ListAggregateProjectsRequestTypeItem | (string & {})
 >;
 export type ListAggregateProjectsRequestTagsList = Array<string>;
-/** The field to sort by. which could be updatedAt or expires */
-export type ListAggregateProjectsRequestSortBy = "updatedAt" | "expires";
+/** The field to sort by: updatedAt (last edited, the default), createdAt (date created) or expires (assessment expiry, projects without one last). When set together with search, results are ordered by this field instead of by relevance */
+export type ListAggregateProjectsRequestSortBy = "updatedAt" | "createdAt" | "expires";
 /** Filter projects by the approver's individual decision of latest assessment. Omit to return all projects where the user is an approver regardless of their decision. */
 export type ListAggregateProjectsRequestApproverDecision =
   | "open"
@@ -8700,6 +8736,8 @@ export type ListAggregateProjectsRequestDepartmentCase1List = Array<string>;
 export type ListAggregateProjectsRequestDepartment =
   | string
   | ListAggregateProjectsRequestDepartmentCase1List;
+/** Filter on how the projects were created */
+export type ListAggregateProjectsRequestSource = "manual" | "public_onboarding" | "imported";
 export interface ListAggregateProjectsRequest {
   skip?: number | undefined;
   limit?: number | undefined;
@@ -8725,6 +8763,7 @@ export interface ListAggregateProjectsRequest {
   approverDecision?: ListAggregateProjectsRequestApproverDecision | (string & {}) | undefined;
   approvalStatus?: ListAggregateProjectsRequestApprovalStatus | (string & {}) | undefined;
   department?: ListAggregateProjectsRequestDepartment | undefined;
+  source?: ListAggregateProjectsRequestSource | (string & {}) | undefined;
 }
 export interface ListAggregateProjectsResponseTagsItem {
   tag: string;
@@ -8777,6 +8816,16 @@ export interface ListAggregateProjectsResponseDepartmentItem {
 }
 export type ListAggregateProjectsResponseDepartmentList =
   Array<ListAggregateProjectsResponseDepartmentItem>;
+export type ListAggregateProjectsResponseSourceItemSource =
+  | "manual"
+  | "public_onboarding"
+  | "imported";
+export interface ListAggregateProjectsResponseSourceItem {
+  source: ListAggregateProjectsResponseSourceItemSource;
+  count: number;
+}
+export type ListAggregateProjectsResponseSourceList =
+  Array<ListAggregateProjectsResponseSourceItem>;
 export interface ListAggregateProjectsResponse {
   tags: ListAggregateProjectsResponseTagsList;
   workflows: ListAggregateProjectsResponseWorkflowsList;
@@ -8786,6 +8835,7 @@ export interface ListAggregateProjectsResponse {
   assignee: ListAggregateProjectsResponseAssigneeList;
   confidential: ListAggregateProjectsResponseConfidentialList;
   department: ListAggregateProjectsResponseDepartmentList;
+  source: ListAggregateProjectsResponseSourceList;
 }
 export interface ListDatapointsRequest {}
 export type ListDatapointsResponseDatapointsItemType = "string" | "number" | "boolean" | "any";
@@ -9733,6 +9783,7 @@ export interface ListPersonMergeCandidatesResponseCandidatesItemDataPersonInfoAd
   town?: string | undefined;
   zip?: string | undefined;
   isNational?: boolean | undefined;
+  isProtected?: boolean | undefined;
   source?: string | undefined;
 }
 export type ListPersonMergeCandidatesResponseCandidatesItemDataPersonInfoAddressesList =
@@ -9883,7 +9934,8 @@ export type ListPersonsRequestHitTypeItem =
   | "new_hits"
   | "no_hits"
   | "sip"
-  | "rca";
+  | "rca"
+  | "adverseMedia";
 export type ListPersonsRequestHitTypeList = Array<ListPersonsRequestHitTypeItem | (string & {})>;
 export interface ListPersonsRequest {
   skip?: number | undefined;
@@ -9914,6 +9966,7 @@ export interface ListPersonsResponsePersonsItemDataPersonInfoAddressesItem {
   town?: string | undefined;
   zip?: string | undefined;
   isNational?: boolean | undefined;
+  isProtected?: boolean | undefined;
   source?: string | undefined;
 }
 export type ListPersonsResponsePersonsItemDataPersonInfoAddressesList =
@@ -11374,6 +11427,7 @@ export interface ListProjectPersonsResponseBodyItemDataPersonInfoAddressesItem {
   town?: string | undefined;
   zip?: string | undefined;
   isNational?: boolean | undefined;
+  isProtected?: boolean | undefined;
   source?: string | undefined;
 }
 export type ListProjectPersonsResponseBodyItemDataPersonInfoAddressesList =
@@ -11768,6 +11822,7 @@ export interface ListProjectProcessResponseProjectDataCompanyInfoAddressesItem {
   town?: string | undefined;
   zip?: string | undefined;
   isNational?: boolean | undefined;
+  isProtected?: boolean | undefined;
   source?: string | undefined;
 }
 export type ListProjectProcessResponseProjectDataCompanyInfoAddressesList =
@@ -11865,6 +11920,7 @@ export interface ListProjectProcessResponseProjectDataCompanyRolesRolesItemAddre
   town?: string | undefined;
   zip?: string | undefined;
   isNational?: boolean | undefined;
+  isProtected?: boolean | undefined;
   source?: string | undefined;
 }
 export type ListProjectProcessResponseProjectDataCompanyRolesRolesItemAddressesList =
@@ -11950,6 +12006,7 @@ export interface ListProjectProcessResponseProjectDataCompanyBeneficialsBenefici
   town?: string | undefined;
   zip?: string | undefined;
   isNational?: boolean | undefined;
+  isProtected?: boolean | undefined;
   source?: string | undefined;
 }
 export type ListProjectProcessResponseProjectDataCompanyBeneficialsBeneficialsItemAddressesList =
@@ -12096,6 +12153,7 @@ export interface ListProjectProcessResponseProjectBlocksItemCase0AddressesItem {
   town?: string | undefined;
   zip?: string | undefined;
   isNational?: boolean | undefined;
+  isProtected?: boolean | undefined;
   source?: string | undefined;
 }
 export type ListProjectProcessResponseProjectBlocksItemCase0AddressesList =
@@ -12193,6 +12251,7 @@ export interface ListProjectProcessResponseProjectBlocksItemCase2RolesItemAddres
   town?: string | undefined;
   zip?: string | undefined;
   isNational?: boolean | undefined;
+  isProtected?: boolean | undefined;
   source?: string | undefined;
 }
 export type ListProjectProcessResponseProjectBlocksItemCase2RolesItemAddressesList =
@@ -12278,6 +12337,7 @@ export interface ListProjectProcessResponseProjectBlocksItemCase3BeneficialsItem
   town?: string | undefined;
   zip?: string | undefined;
   isNational?: boolean | undefined;
+  isProtected?: boolean | undefined;
   source?: string | undefined;
 }
 export type ListProjectProcessResponseProjectBlocksItemCase3BeneficialsItemAddressesList =
@@ -12370,6 +12430,7 @@ export interface ListProjectProcessResponseProjectBlocksItemCase4ShareholdersIte
   town?: string | undefined;
   zip?: string | undefined;
   isNational?: boolean | undefined;
+  isProtected?: boolean | undefined;
   source?: string | undefined;
 }
 export type ListProjectProcessResponseProjectBlocksItemCase4ShareholdersItemAddressesList =
@@ -12478,6 +12539,8 @@ export type ListProjectProcessResponseProjectAssessment = CreateProjectResponseA
 export type ListProjectProcessResponseProjectScreeningStatus = CreateProjectResponseScreeningStatus;
 export type ListProjectProcessResponseProjectWarningsList = Array<unknown | null>;
 export type ListProjectProcessResponseProjectAclList = Array<string>;
+/** How the project was created */
+export type ListProjectProcessResponseProjectSource = "manual" | "public_onboarding" | "imported";
 export type ListProjectProcessResponseProjectImportDetails = CreateProjectResponseImportDetails;
 export interface ListProjectProcessResponseProject {
   id: string;
@@ -12508,7 +12571,11 @@ export interface ListProjectProcessResponseProject {
   confidential: boolean;
   createdAt: number;
   updatedAt: number;
+  /** The user id that created the project. Missing on projects created before this field was introduced. */
+  createdBy?: string | undefined;
   department?: string | undefined;
+  /** How the project was created */
+  source: ListProjectProcessResponseProjectSource;
   importDetails?: CreateProjectResponseImportDetails | undefined;
 }
 export type ListProjectProcessResponsePersonsItemDataPersonInfoProvidersList = Array<string>;
@@ -12532,6 +12599,7 @@ export interface ListProjectProcessResponsePersonsItemDataPersonInfoAddressesIte
   town?: string | undefined;
   zip?: string | undefined;
   isNational?: boolean | undefined;
+  isProtected?: boolean | undefined;
   source?: string | undefined;
 }
 export type ListProjectProcessResponsePersonsItemDataPersonInfoAddressesList =
@@ -12931,13 +12999,14 @@ export interface ListProjectProcessResponse {
   forms: ListProjectProcessResponseFormsList;
   renderData: ListProjectProcessResponseRenderData;
 }
+/** Sort direction, desc by default. When filtering on expires without sortBy, the projects expiring soonest come first */
 export type ListProjectsRequestSort = "asc" | "desc";
 export type ListProjectsRequestRiskList = Array<string>;
 export type ListProjectsRequestTypeItem = "company" | "person";
 export type ListProjectsRequestTypeList = Array<ListProjectsRequestTypeItem | (string & {})>;
 export type ListProjectsRequestTagsList = Array<string>;
-/** The field to sort by. which could be updatedAt or expires */
-export type ListProjectsRequestSortBy = "updatedAt" | "expires";
+/** The field to sort by: updatedAt (last edited, the default), createdAt (date created) or expires (assessment expiry, projects without one last). When set together with search, results are ordered by this field instead of by relevance */
+export type ListProjectsRequestSortBy = "updatedAt" | "createdAt" | "expires";
 /** Filter projects by the approver's individual decision of latest assessment. Omit to return all projects where the user is an approver regardless of their decision. */
 export type ListProjectsRequestApproverDecision =
   | "open"
@@ -12950,6 +13019,8 @@ export type ListProjectsRequestApprovalStatus = "open" | "approved" | "denied" |
 export type ListProjectsRequestDepartmentCase1List = Array<string>;
 /** Filter on projects assigned to one or more departments */
 export type ListProjectsRequestDepartment = string | ListProjectsRequestDepartmentCase1List;
+/** Filter on how the projects were created */
+export type ListProjectsRequestSource = "manual" | "public_onboarding" | "imported";
 export interface ListProjectsRequest {
   skip?: number | undefined;
   limit?: number | undefined;
@@ -12975,6 +13046,7 @@ export interface ListProjectsRequest {
   approverDecision?: ListProjectsRequestApproverDecision | (string & {}) | undefined;
   approvalStatus?: ListProjectsRequestApprovalStatus | (string & {}) | undefined;
   department?: ListProjectsRequestDepartment | undefined;
+  source?: ListProjectsRequestSource | (string & {}) | undefined;
 }
 export type ListProjectsResponseProjectsItemType = "person" | "company";
 export type ListProjectsResponseProjectsItemCountry =
@@ -13245,6 +13317,7 @@ export interface ListProjectsResponseProjectsItemDataCompanyInfoAddressesItem {
   town?: string | undefined;
   zip?: string | undefined;
   isNational?: boolean | undefined;
+  isProtected?: boolean | undefined;
   source?: string | undefined;
 }
 export type ListProjectsResponseProjectsItemDataCompanyInfoAddressesList =
@@ -13342,6 +13415,7 @@ export interface ListProjectsResponseProjectsItemDataCompanyRolesRolesItemAddres
   town?: string | undefined;
   zip?: string | undefined;
   isNational?: boolean | undefined;
+  isProtected?: boolean | undefined;
   source?: string | undefined;
 }
 export type ListProjectsResponseProjectsItemDataCompanyRolesRolesItemAddressesList =
@@ -13427,6 +13501,7 @@ export interface ListProjectsResponseProjectsItemDataCompanyBeneficialsBeneficia
   town?: string | undefined;
   zip?: string | undefined;
   isNational?: boolean | undefined;
+  isProtected?: boolean | undefined;
   source?: string | undefined;
 }
 export type ListProjectsResponseProjectsItemDataCompanyBeneficialsBeneficialsItemAddressesList =
@@ -13573,6 +13648,7 @@ export interface ListProjectsResponseProjectsItemBlocksItemCase0AddressesItem {
   town?: string | undefined;
   zip?: string | undefined;
   isNational?: boolean | undefined;
+  isProtected?: boolean | undefined;
   source?: string | undefined;
 }
 export type ListProjectsResponseProjectsItemBlocksItemCase0AddressesList =
@@ -13670,6 +13746,7 @@ export interface ListProjectsResponseProjectsItemBlocksItemCase2RolesItemAddress
   town?: string | undefined;
   zip?: string | undefined;
   isNational?: boolean | undefined;
+  isProtected?: boolean | undefined;
   source?: string | undefined;
 }
 export type ListProjectsResponseProjectsItemBlocksItemCase2RolesItemAddressesList =
@@ -13755,6 +13832,7 @@ export interface ListProjectsResponseProjectsItemBlocksItemCase3BeneficialsItemA
   town?: string | undefined;
   zip?: string | undefined;
   isNational?: boolean | undefined;
+  isProtected?: boolean | undefined;
   source?: string | undefined;
 }
 export type ListProjectsResponseProjectsItemBlocksItemCase3BeneficialsItemAddressesList =
@@ -13847,6 +13925,7 @@ export interface ListProjectsResponseProjectsItemBlocksItemCase4ShareholdersItem
   town?: string | undefined;
   zip?: string | undefined;
   isNational?: boolean | undefined;
+  isProtected?: boolean | undefined;
   source?: string | undefined;
 }
 export type ListProjectsResponseProjectsItemBlocksItemCase4ShareholdersItemAddressesList =
@@ -13955,6 +14034,8 @@ export type ListProjectsResponseProjectsItemAssessment = CreateProjectResponseAs
 export type ListProjectsResponseProjectsItemScreeningStatus = CreateProjectResponseScreeningStatus;
 export type ListProjectsResponseProjectsItemWarningsList = Array<unknown | null>;
 export type ListProjectsResponseProjectsItemAclList = Array<string>;
+/** How the project was created */
+export type ListProjectsResponseProjectsItemSource = "manual" | "public_onboarding" | "imported";
 export type ListProjectsResponseProjectsItemImportDetails = CreateProjectResponseImportDetails;
 export interface ListProjectsResponseProjectsItem {
   id: string;
@@ -13985,7 +14066,11 @@ export interface ListProjectsResponseProjectsItem {
   confidential: boolean;
   createdAt: number;
   updatedAt: number;
+  /** The user id that created the project. Missing on projects created before this field was introduced. */
+  createdBy?: string | undefined;
   department?: string | undefined;
+  /** How the project was created */
+  source: ListProjectsResponseProjectsItemSource;
   importDetails?: CreateProjectResponseImportDetails | undefined;
 }
 export type ListProjectsResponseProjectsList = Array<ListProjectsResponseProjectsItem>;
@@ -14090,7 +14175,11 @@ export interface ListSettingsResponseSettingsFormTemplatesItem {
 }
 export type ListSettingsResponseSettingsFormTemplatesList =
   Array<ListSettingsResponseSettingsFormTemplatesItem>;
-export type ListSettingsResponseSettingsRiskConfigsItemThresholdsList = Array<unknown | null>;
+export interface ListSettingsResponseSettingsRiskConfigsItemThresholdsItem {
+  assessmentExpiresAfterMs?: number | undefined;
+}
+export type ListSettingsResponseSettingsRiskConfigsItemThresholdsList =
+  Array<ListSettingsResponseSettingsRiskConfigsItemThresholdsItem>;
 export interface ListSettingsResponseSettingsRiskConfigsItem {
   key: string;
   name: string;
@@ -14614,10 +14703,21 @@ export interface ListSettingsResponseBackofficeScreening {
   plianceEnvironment: ListSettingsResponseBackofficeScreeningPlianceEnvironment;
   adverseMedia: ListSettingsResponseBackofficeScreeningAdverseMedia;
 }
+export type ListSettingsResponseBackofficePeopleRegisterNorwayScopeCase0 =
+  | "folkeregister:deling/finans"
+  | "folkeregister:deling/privat"
+  | "folkeregister:deling/privatutenfolkeregisteridentifikator";
+export type ListSettingsResponseBackofficePeopleRegisterNorwayScopeCase1 = "";
+export type ListSettingsResponseBackofficePeopleRegisterNorwayScope =
+  | ListSettingsResponseBackofficePeopleRegisterNorwayScopeCase0
+  | ListSettingsResponseBackofficePeopleRegisterNorwayScopeCase1;
+export type ListSettingsResponseBackofficePeopleRegisterNorwayConsumerOrg = "" | (string & {});
 export interface ListSettingsResponseBackofficePeopleRegisterNorway {
   enabled: boolean;
   autoSearch: boolean;
   mock: boolean;
+  scope?: ListSettingsResponseBackofficePeopleRegisterNorwayScope | undefined;
+  consumerOrg?: ListSettingsResponseBackofficePeopleRegisterNorwayConsumerOrg | undefined;
 }
 export interface ListSettingsResponseBackofficeKar {
   enabled: boolean;
@@ -14916,6 +15016,7 @@ export interface ListStatisticsPendingApprovalsResponseItemsItemProjectDataCompa
   town?: string | undefined;
   zip?: string | undefined;
   isNational?: boolean | undefined;
+  isProtected?: boolean | undefined;
   source?: string | undefined;
 }
 export type ListStatisticsPendingApprovalsResponseItemsItemProjectDataCompanyInfoAddressesList =
@@ -15027,6 +15128,7 @@ export interface ListStatisticsPendingApprovalsResponseItemsItemProjectDataCompa
   town?: string | undefined;
   zip?: string | undefined;
   isNational?: boolean | undefined;
+  isProtected?: boolean | undefined;
   source?: string | undefined;
 }
 export type ListStatisticsPendingApprovalsResponseItemsItemProjectDataCompanyRolesRolesItemAddressesList =
@@ -15123,6 +15225,7 @@ export interface ListStatisticsPendingApprovalsResponseItemsItemProjectDataCompa
   town?: string | undefined;
   zip?: string | undefined;
   isNational?: boolean | undefined;
+  isProtected?: boolean | undefined;
   source?: string | undefined;
 }
 export type ListStatisticsPendingApprovalsResponseItemsItemProjectDataCompanyBeneficialsBeneficialsItemAddressesList =
@@ -15303,6 +15406,7 @@ export interface ListStatisticsPendingApprovalsResponseItemsItemProjectBlocksIte
   town?: string | undefined;
   zip?: string | undefined;
   isNational?: boolean | undefined;
+  isProtected?: boolean | undefined;
   source?: string | undefined;
 }
 export type ListStatisticsPendingApprovalsResponseItemsItemProjectBlocksItemCase0AddressesList =
@@ -15412,6 +15516,7 @@ export interface ListStatisticsPendingApprovalsResponseItemsItemProjectBlocksIte
   town?: string | undefined;
   zip?: string | undefined;
   isNational?: boolean | undefined;
+  isProtected?: boolean | undefined;
   source?: string | undefined;
 }
 export type ListStatisticsPendingApprovalsResponseItemsItemProjectBlocksItemCase2RolesItemAddressesList =
@@ -15507,6 +15612,7 @@ export interface ListStatisticsPendingApprovalsResponseItemsItemProjectBlocksIte
   town?: string | undefined;
   zip?: string | undefined;
   isNational?: boolean | undefined;
+  isProtected?: boolean | undefined;
   source?: string | undefined;
 }
 export type ListStatisticsPendingApprovalsResponseItemsItemProjectBlocksItemCase3BeneficialsItemAddressesList =
@@ -15607,6 +15713,7 @@ export interface ListStatisticsPendingApprovalsResponseItemsItemProjectBlocksIte
   town?: string | undefined;
   zip?: string | undefined;
   isNational?: boolean | undefined;
+  isProtected?: boolean | undefined;
   source?: string | undefined;
 }
 export type ListStatisticsPendingApprovalsResponseItemsItemProjectBlocksItemCase4ShareholdersItemAddressesList =
@@ -15734,6 +15841,11 @@ export type ListStatisticsPendingApprovalsResponseItemsItemProjectWarningsList =
   unknown | null
 >;
 export type ListStatisticsPendingApprovalsResponseItemsItemProjectAclList = Array<string>;
+/** How the project was created */
+export type ListStatisticsPendingApprovalsResponseItemsItemProjectSource =
+  | "manual"
+  | "public_onboarding"
+  | "imported";
 export type ListStatisticsPendingApprovalsResponseItemsItemProjectImportDetails =
   CreateProjectResponseImportDetails;
 export interface ListStatisticsPendingApprovalsResponseItemsItemProject {
@@ -15765,7 +15877,11 @@ export interface ListStatisticsPendingApprovalsResponseItemsItemProject {
   confidential: boolean;
   createdAt: number;
   updatedAt: number;
+  /** The user id that created the project. Missing on projects created before this field was introduced. */
+  createdBy?: string | undefined;
   department?: string | undefined;
+  /** How the project was created */
+  source: ListStatisticsPendingApprovalsResponseItemsItemProjectSource;
   importDetails?: CreateProjectResponseImportDetails | undefined;
 }
 export type ListStatisticsPendingApprovalsResponseItemsItemApprovalStatus =
@@ -17456,6 +17572,7 @@ export interface PutPersonDataRequestPersonInfoAddressesItem {
   town?: string | undefined;
   zip?: string | undefined;
   isNational?: boolean | undefined;
+  isProtected?: boolean | undefined;
   source?: string | undefined;
 }
 export type PutPersonDataRequestPersonInfoAddressesList =
@@ -17508,6 +17625,7 @@ export interface PutPersonDataSelectActiveSourceRequestPersonInfoAddressesItem {
   town?: string | undefined;
   zip?: string | undefined;
   isNational?: boolean | undefined;
+  isProtected?: boolean | undefined;
   source?: string | undefined;
 }
 export type PutPersonDataSelectActiveSourceRequestPersonInfoAddressesList =
@@ -18409,6 +18527,7 @@ export interface PutProjectDataRequestCompanyInfoAddressesItem {
   town?: string | undefined;
   zip?: string | undefined;
   isNational?: boolean | undefined;
+  isProtected?: boolean | undefined;
   source?: string | undefined;
 }
 export type PutProjectDataRequestCompanyInfoAddressesList =
@@ -18489,6 +18608,7 @@ export interface PutProjectDataRequestCompanyRolesRolesItemAddressesItem {
   town?: string | undefined;
   zip?: string | undefined;
   isNational?: boolean | undefined;
+  isProtected?: boolean | undefined;
   source?: string | undefined;
 }
 export type PutProjectDataRequestCompanyRolesRolesItemAddressesList =
@@ -18566,6 +18686,7 @@ export interface PutProjectDataRequestCompanyBeneficialsBeneficialsItemAddresses
   town?: string | undefined;
   zip?: string | undefined;
   isNational?: boolean | undefined;
+  isProtected?: boolean | undefined;
   source?: string | undefined;
 }
 export type PutProjectDataRequestCompanyBeneficialsBeneficialsItemAddressesList =
@@ -18653,6 +18774,7 @@ export interface PutProjectDataRequestCompanyShareholdersShareholdersItemAddress
   town?: string | undefined;
   zip?: string | undefined;
   isNational?: boolean | undefined;
+  isProtected?: boolean | undefined;
   source?: string | undefined;
 }
 export type PutProjectDataRequestCompanyShareholdersShareholdersItemAddressesList =
@@ -19017,6 +19139,7 @@ export interface PutProjectDataResponseDataCompanyInfoAddressesItem {
   town?: string | undefined;
   zip?: string | undefined;
   isNational?: boolean | undefined;
+  isProtected?: boolean | undefined;
   source?: string | undefined;
 }
 export type PutProjectDataResponseDataCompanyInfoAddressesList =
@@ -19111,6 +19234,7 @@ export interface PutProjectDataResponseDataCompanyRolesRolesItemAddressesItem {
   town?: string | undefined;
   zip?: string | undefined;
   isNational?: boolean | undefined;
+  isProtected?: boolean | undefined;
   source?: string | undefined;
 }
 export type PutProjectDataResponseDataCompanyRolesRolesItemAddressesList =
@@ -19192,6 +19316,7 @@ export interface PutProjectDataResponseDataCompanyBeneficialsBeneficialsItemAddr
   town?: string | undefined;
   zip?: string | undefined;
   isNational?: boolean | undefined;
+  isProtected?: boolean | undefined;
   source?: string | undefined;
 }
 export type PutProjectDataResponseDataCompanyBeneficialsBeneficialsItemAddressesList =
@@ -19330,6 +19455,7 @@ export interface PutProjectDataResponseBlocksItemCase0AddressesItem {
   town?: string | undefined;
   zip?: string | undefined;
   isNational?: boolean | undefined;
+  isProtected?: boolean | undefined;
   source?: string | undefined;
 }
 export type PutProjectDataResponseBlocksItemCase0AddressesList =
@@ -19424,6 +19550,7 @@ export interface PutProjectDataResponseBlocksItemCase2RolesItemAddressesItem {
   town?: string | undefined;
   zip?: string | undefined;
   isNational?: boolean | undefined;
+  isProtected?: boolean | undefined;
   source?: string | undefined;
 }
 export type PutProjectDataResponseBlocksItemCase2RolesItemAddressesList =
@@ -19505,6 +19632,7 @@ export interface PutProjectDataResponseBlocksItemCase3BeneficialsItemAddressesIt
   town?: string | undefined;
   zip?: string | undefined;
   isNational?: boolean | undefined;
+  isProtected?: boolean | undefined;
   source?: string | undefined;
 }
 export type PutProjectDataResponseBlocksItemCase3BeneficialsItemAddressesList =
@@ -19591,6 +19719,7 @@ export interface PutProjectDataResponseBlocksItemCase4ShareholdersItemAddressesI
   town?: string | undefined;
   zip?: string | undefined;
   isNational?: boolean | undefined;
+  isProtected?: boolean | undefined;
   source?: string | undefined;
 }
 export type PutProjectDataResponseBlocksItemCase4ShareholdersItemAddressesList =
@@ -19693,6 +19822,8 @@ export type PutProjectDataResponseAssessment = CreateProjectResponseAssessment;
 export type PutProjectDataResponseScreeningStatus = CreateProjectResponseScreeningStatus;
 export type PutProjectDataResponseWarningsList = Array<unknown | null>;
 export type PutProjectDataResponseAclList = Array<string>;
+/** How the project was created */
+export type PutProjectDataResponseSource = "manual" | "public_onboarding" | "imported";
 export type PutProjectDataResponseImportDetails = CreateProjectResponseImportDetails;
 export interface PutProjectDataResponse {
   id: string;
@@ -19723,7 +19854,11 @@ export interface PutProjectDataResponse {
   confidential: boolean;
   createdAt: number;
   updatedAt: number;
+  /** The user id that created the project. Missing on projects created before this field was introduced. */
+  createdBy?: string | undefined;
   department?: string | undefined;
+  /** How the project was created */
+  source: PutProjectDataResponseSource;
   importDetails?: CreateProjectResponseImportDetails | undefined;
 }
 export type PutProjectDataSelectActiveSourceRequestCompanyInfoRegistrationDate =
@@ -19749,6 +19884,7 @@ export interface PutProjectDataSelectActiveSourceRequestCompanyInfoAddressesItem
   town?: string | undefined;
   zip?: string | undefined;
   isNational?: boolean | undefined;
+  isProtected?: boolean | undefined;
   source?: string | undefined;
 }
 export type PutProjectDataSelectActiveSourceRequestCompanyInfoAddressesList =
@@ -19835,6 +19971,7 @@ export interface PutProjectDataSelectActiveSourceRequestCompanyRolesRolesItemAdd
   town?: string | undefined;
   zip?: string | undefined;
   isNational?: boolean | undefined;
+  isProtected?: boolean | undefined;
   source?: string | undefined;
 }
 export type PutProjectDataSelectActiveSourceRequestCompanyRolesRolesItemAddressesList =
@@ -19920,6 +20057,7 @@ export interface PutProjectDataSelectActiveSourceRequestCompanyBeneficialsBenefi
   town?: string | undefined;
   zip?: string | undefined;
   isNational?: boolean | undefined;
+  isProtected?: boolean | undefined;
   source?: string | undefined;
 }
 export type PutProjectDataSelectActiveSourceRequestCompanyBeneficialsBeneficialsItemAddressesList =
@@ -20014,6 +20152,7 @@ export interface PutProjectDataSelectActiveSourceRequestCompanyShareholdersShare
   town?: string | undefined;
   zip?: string | undefined;
   isNational?: boolean | undefined;
+  isProtected?: boolean | undefined;
   source?: string | undefined;
 }
 export type PutProjectDataSelectActiveSourceRequestCompanyShareholdersShareholdersItemAddressesList =
@@ -20362,6 +20501,7 @@ export interface PutProjectDataSelectActiveSourceResponseDataCompanyInfoAddresse
   town?: string | undefined;
   zip?: string | undefined;
   isNational?: boolean | undefined;
+  isProtected?: boolean | undefined;
   source?: string | undefined;
 }
 export type PutProjectDataSelectActiveSourceResponseDataCompanyInfoAddressesList =
@@ -20461,6 +20601,7 @@ export interface PutProjectDataSelectActiveSourceResponseDataCompanyRolesRolesIt
   town?: string | undefined;
   zip?: string | undefined;
   isNational?: boolean | undefined;
+  isProtected?: boolean | undefined;
   source?: string | undefined;
 }
 export type PutProjectDataSelectActiveSourceResponseDataCompanyRolesRolesItemAddressesList =
@@ -20549,6 +20690,7 @@ export interface PutProjectDataSelectActiveSourceResponseDataCompanyBeneficialsB
   town?: string | undefined;
   zip?: string | undefined;
   isNational?: boolean | undefined;
+  isProtected?: boolean | undefined;
   source?: string | undefined;
 }
 export type PutProjectDataSelectActiveSourceResponseDataCompanyBeneficialsBeneficialsItemAddressesList =
@@ -20706,6 +20848,7 @@ export interface PutProjectDataSelectActiveSourceResponseBlocksItemCase0Addresse
   town?: string | undefined;
   zip?: string | undefined;
   isNational?: boolean | undefined;
+  isProtected?: boolean | undefined;
   source?: string | undefined;
 }
 export type PutProjectDataSelectActiveSourceResponseBlocksItemCase0AddressesList =
@@ -20805,6 +20948,7 @@ export interface PutProjectDataSelectActiveSourceResponseBlocksItemCase2RolesIte
   town?: string | undefined;
   zip?: string | undefined;
   isNational?: boolean | undefined;
+  isProtected?: boolean | undefined;
   source?: string | undefined;
 }
 export type PutProjectDataSelectActiveSourceResponseBlocksItemCase2RolesItemAddressesList =
@@ -20892,6 +21036,7 @@ export interface PutProjectDataSelectActiveSourceResponseBlocksItemCase3Benefici
   town?: string | undefined;
   zip?: string | undefined;
   isNational?: boolean | undefined;
+  isProtected?: boolean | undefined;
   source?: string | undefined;
 }
 export type PutProjectDataSelectActiveSourceResponseBlocksItemCase3BeneficialsItemAddressesList =
@@ -20986,6 +21131,7 @@ export interface PutProjectDataSelectActiveSourceResponseBlocksItemCase4Sharehol
   town?: string | undefined;
   zip?: string | undefined;
   isNational?: boolean | undefined;
+  isProtected?: boolean | undefined;
   source?: string | undefined;
 }
 export type PutProjectDataSelectActiveSourceResponseBlocksItemCase4ShareholdersItemAddressesList =
@@ -21102,6 +21248,11 @@ export type PutProjectDataSelectActiveSourceResponseScreeningStatus =
   CreateProjectResponseScreeningStatus;
 export type PutProjectDataSelectActiveSourceResponseWarningsList = Array<unknown | null>;
 export type PutProjectDataSelectActiveSourceResponseAclList = Array<string>;
+/** How the project was created */
+export type PutProjectDataSelectActiveSourceResponseSource =
+  | "manual"
+  | "public_onboarding"
+  | "imported";
 export type PutProjectDataSelectActiveSourceResponseImportDetails =
   CreateProjectResponseImportDetails;
 export interface PutProjectDataSelectActiveSourceResponse {
@@ -21133,7 +21284,11 @@ export interface PutProjectDataSelectActiveSourceResponse {
   confidential: boolean;
   createdAt: number;
   updatedAt: number;
+  /** The user id that created the project. Missing on projects created before this field was introduced. */
+  createdBy?: string | undefined;
   department?: string | undefined;
+  /** How the project was created */
+  source: PutProjectDataSelectActiveSourceResponseSource;
   importDetails?: CreateProjectResponseImportDetails | undefined;
 }
 export interface PutProjectDependencyRequest {
@@ -21381,7 +21536,10 @@ export interface PutSettingsRequestFormTemplatesItem {
   department?: string | undefined;
 }
 export type PutSettingsRequestFormTemplatesList = Array<PutSettingsRequestFormTemplatesItem>;
-export type PutSettingsRequestRiskConfigsItemThresholdsList = Array<unknown | null>;
+export type PutSettingsRequestRiskConfigsItemThresholdsItem =
+  ListSettingsResponseSettingsRiskConfigsItemThresholdsItem;
+export type PutSettingsRequestRiskConfigsItemThresholdsList =
+  Array<ListSettingsResponseSettingsRiskConfigsItemThresholdsItem>;
 export interface PutSettingsRequestRiskConfigsItem {
   key?: string | undefined;
   name?: string | undefined;
@@ -21455,7 +21613,10 @@ export interface PutSettingsResponseFormTemplatesItem {
   department?: string | undefined;
 }
 export type PutSettingsResponseFormTemplatesList = Array<PutSettingsResponseFormTemplatesItem>;
-export type PutSettingsResponseRiskConfigsItemThresholdsList = Array<unknown | null>;
+export type PutSettingsResponseRiskConfigsItemThresholdsItem =
+  ListSettingsResponseSettingsRiskConfigsItemThresholdsItem;
+export type PutSettingsResponseRiskConfigsItemThresholdsList =
+  Array<ListSettingsResponseSettingsRiskConfigsItemThresholdsItem>;
 export interface PutSettingsResponseRiskConfigsItem {
   key: string;
   name: string;
@@ -24126,6 +24287,7 @@ export interface UpdatePersonDataRequestPersonInfoAddressesItem {
   town?: string | undefined;
   zip?: string | undefined;
   isNational?: boolean | undefined;
+  isProtected?: boolean | undefined;
   source?: string | undefined;
 }
 export type UpdatePersonDataRequestPersonInfoAddressesList =
@@ -24158,7 +24320,8 @@ export interface UpdateProjectRequest {
   id: string;
   name?: string | undefined;
   assignee?: string | undefined;
-  manager?: string | undefined;
+  /** The user responsible for the project. Pass null to remove the current manager. */
+  manager?: string | null | undefined;
   workflow?: string | undefined;
   workflowVersion?: number | undefined;
   /** The department to move the project to. Pass null to remove the project from its current department. */
@@ -24193,6 +24356,7 @@ export interface UpdateProjectDataRequestCompanyInfoAddressesItem {
   town?: string | undefined;
   zip?: string | undefined;
   isNational?: boolean | undefined;
+  isProtected?: boolean | undefined;
   source?: string | undefined;
 }
 export type UpdateProjectDataRequestCompanyInfoAddressesList =
@@ -24273,6 +24437,7 @@ export interface UpdateProjectDataRequestCompanyRolesRolesItemAddressesItem {
   town?: string | undefined;
   zip?: string | undefined;
   isNational?: boolean | undefined;
+  isProtected?: boolean | undefined;
   source?: string | undefined;
 }
 export type UpdateProjectDataRequestCompanyRolesRolesItemAddressesList =
@@ -24350,6 +24515,7 @@ export interface UpdateProjectDataRequestCompanyBeneficialsBeneficialsItemAddres
   town?: string | undefined;
   zip?: string | undefined;
   isNational?: boolean | undefined;
+  isProtected?: boolean | undefined;
   source?: string | undefined;
 }
 export type UpdateProjectDataRequestCompanyBeneficialsBeneficialsItemAddressesList =
@@ -24437,6 +24603,7 @@ export interface UpdateProjectDataRequestCompanyShareholdersShareholdersItemAddr
   town?: string | undefined;
   zip?: string | undefined;
   isNational?: boolean | undefined;
+  isProtected?: boolean | undefined;
   source?: string | undefined;
 }
 export type UpdateProjectDataRequestCompanyShareholdersShareholdersItemAddressesList =
@@ -24781,6 +24948,7 @@ export interface UpdateProjectDataResponseDataCompanyInfoAddressesItem {
   town?: string | undefined;
   zip?: string | undefined;
   isNational?: boolean | undefined;
+  isProtected?: boolean | undefined;
   source?: string | undefined;
 }
 export type UpdateProjectDataResponseDataCompanyInfoAddressesList =
@@ -24878,6 +25046,7 @@ export interface UpdateProjectDataResponseDataCompanyRolesRolesItemAddressesItem
   town?: string | undefined;
   zip?: string | undefined;
   isNational?: boolean | undefined;
+  isProtected?: boolean | undefined;
   source?: string | undefined;
 }
 export type UpdateProjectDataResponseDataCompanyRolesRolesItemAddressesList =
@@ -24961,6 +25130,7 @@ export interface UpdateProjectDataResponseDataCompanyBeneficialsBeneficialsItemA
   town?: string | undefined;
   zip?: string | undefined;
   isNational?: boolean | undefined;
+  isProtected?: boolean | undefined;
   source?: string | undefined;
 }
 export type UpdateProjectDataResponseDataCompanyBeneficialsBeneficialsItemAddressesList =
@@ -25103,6 +25273,7 @@ export interface UpdateProjectDataResponseBlocksItemCase0AddressesItem {
   town?: string | undefined;
   zip?: string | undefined;
   isNational?: boolean | undefined;
+  isProtected?: boolean | undefined;
   source?: string | undefined;
 }
 export type UpdateProjectDataResponseBlocksItemCase0AddressesList =
@@ -25200,6 +25371,7 @@ export interface UpdateProjectDataResponseBlocksItemCase2RolesItemAddressesItem 
   town?: string | undefined;
   zip?: string | undefined;
   isNational?: boolean | undefined;
+  isProtected?: boolean | undefined;
   source?: string | undefined;
 }
 export type UpdateProjectDataResponseBlocksItemCase2RolesItemAddressesList =
@@ -25281,6 +25453,7 @@ export interface UpdateProjectDataResponseBlocksItemCase3BeneficialsItemAddresse
   town?: string | undefined;
   zip?: string | undefined;
   isNational?: boolean | undefined;
+  isProtected?: boolean | undefined;
   source?: string | undefined;
 }
 export type UpdateProjectDataResponseBlocksItemCase3BeneficialsItemAddressesList =
@@ -25369,6 +25542,7 @@ export interface UpdateProjectDataResponseBlocksItemCase4ShareholdersItemAddress
   town?: string | undefined;
   zip?: string | undefined;
   isNational?: boolean | undefined;
+  isProtected?: boolean | undefined;
   source?: string | undefined;
 }
 export type UpdateProjectDataResponseBlocksItemCase4ShareholdersItemAddressesList =
@@ -25471,6 +25645,8 @@ export type UpdateProjectDataResponseAssessment = CreateProjectResponseAssessmen
 export type UpdateProjectDataResponseScreeningStatus = CreateProjectResponseScreeningStatus;
 export type UpdateProjectDataResponseWarningsList = Array<unknown | null>;
 export type UpdateProjectDataResponseAclList = Array<string>;
+/** How the project was created */
+export type UpdateProjectDataResponseSource = "manual" | "public_onboarding" | "imported";
 export type UpdateProjectDataResponseImportDetails = CreateProjectResponseImportDetails;
 export interface UpdateProjectDataResponse {
   id: string;
@@ -25501,7 +25677,11 @@ export interface UpdateProjectDataResponse {
   confidential: boolean;
   createdAt: number;
   updatedAt: number;
+  /** The user id that created the project. Missing on projects created before this field was introduced. */
+  createdBy?: string | undefined;
   department?: string | undefined;
+  /** How the project was created */
+  source: UpdateProjectDataResponseSource;
   importDetails?: CreateProjectResponseImportDetails | undefined;
 }
 export interface VerifyWebhookRequest {
@@ -26856,7 +27036,7 @@ export const listAggregateProjects: API.OperationMethod<
   VerifiedOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(5600, __c175, 0) as any as S.Schema<ListAggregateProjectsRequest>,
-  output: __S(5615, __c175, 15) as any as S.Schema<ListAggregateProjectsResponse>,
+  output: __S(5617, __c175, 17) as any as S.Schema<ListAggregateProjectsResponse>,
   errors: [],
   serviceErrors: VerifiedServiceErrors,
   protocol: AmlProtocol,
@@ -28137,7 +28317,7 @@ export const putSettings: API.OperationMethod<
   VerifiedOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(2347, __c73, 11) as any as S.Schema<PutSettingsRequest>,
-  output: __S(496, __c15, 16) as any as S.Schema<PutSettingsResponse>,
+  output: __S(498, __c15, 18) as any as S.Schema<PutSettingsResponse>,
   errors: [BadRequest],
   serviceErrors: VerifiedServiceErrors,
   protocol: AmlProtocol,
@@ -28588,7 +28768,9 @@ function __c10(j: number): any {
           confidential: S.Boolean,
           createdAt: S.Number,
           updatedAt: S.Number,
+          createdBy: S.optional(S.String),
           department: S.optional(S.String),
+          source: S.String,
           importDetails: S.optional(__S(3228, __c100, 28)),
         }),
       ).annotate({ identifier: "ListProjectProcessResponseProject" });
@@ -28775,6 +28957,7 @@ function __c11(j: number): any {
           approverDecision: S.optional(S.String.pipe(T.Query())),
           approvalStatus: S.optional(S.String.pipe(T.Query())),
           department: S.optional(S.Unknown.pipe(T.Query())),
+          source: S.optional(S.String.pipe(T.Query())),
         }).pipe(T.Http({ method: "GET", uri: "/projects", code: 200 })),
       ).annotate({ identifier: "ListProjectsRequest" });
     case 1:
@@ -28810,7 +28993,9 @@ function __c11(j: number): any {
           confidential: S.Boolean,
           createdAt: S.Number,
           updatedAt: S.Number,
+          createdBy: S.optional(S.String),
           department: S.optional(S.String),
+          source: S.String,
           importDetails: S.optional(__S(3228, __c100, 28)),
         }),
       ).annotate({ identifier: "ListProjectsResponseProjectsItem" });
@@ -28977,6 +29162,8 @@ function __c13(j: number): any {
           enabled: S.Boolean,
           autoSearch: S.Boolean,
           mock: S.Boolean,
+          scope: S.optional(S.Unknown),
+          consumerOrg: S.optional(S.String),
         }),
       ).annotate({ identifier: "ListSettingsResponseBackofficePeopleRegisterNorway" });
     case 12:
@@ -29002,7 +29189,7 @@ function __c13(j: number): any {
     case 14:
       return S.suspend(() =>
         S.Struct({
-          settings: __S(496, __c15, 16),
+          settings: __S(498, __c15, 18),
           backoffice: __S(429, __c13, 13),
           policies: __S(5312, __c166, 0),
         }),
@@ -29077,16 +29264,24 @@ function __c15(j: number): any {
     case 9:
       return S.suspend(() =>
         S.Struct({
+          assessmentExpiresAfterMs: S.optional(S.Number),
+        }),
+      ).annotate({ identifier: "ListSettingsResponseSettingsRiskConfigsItemThresholdsItem" });
+    case 10:
+      return S.Array(__S(489, __c15, 9));
+    case 11:
+      return S.suspend(() =>
+        S.Struct({
           key: S.String,
           name: S.String,
           minScore: S.Number,
           maxScore: S.Number,
-          thresholds: __S(640, __c20, 0),
+          thresholds: __S(490, __c15, 10),
         }),
       ).annotate({ identifier: "ListSettingsResponseSettingsRiskConfigsItem" });
-    case 10:
-      return S.Array(__S(489, __c15, 9));
-    case 11:
+    case 12:
+      return S.Array(__S(491, __c15, 11));
+    case 13:
       return S.suspend(() =>
         S.Struct({
           key: S.String,
@@ -29095,15 +29290,15 @@ function __c15(j: number): any {
           approvers: __S(5312, __c166, 0),
         }),
       ).annotate({ identifier: "ListSettingsResponseSettingsApprovalConfigsItem" });
-    case 12:
-      return S.Array(__S(491, __c15, 11));
-    case 13:
+    case 14:
+      return S.Array(__S(493, __c15, 13));
+    case 15:
       return S.suspend(() =>
         S.Struct({
           enabled: S.Boolean,
         }),
       ).annotate({ identifier: "ListSettingsResponseSettingsPersonMerging" });
-    case 14:
+    case 16:
       return S.suspend(() =>
         S.Struct({
           key: S.String,
@@ -29114,19 +29309,19 @@ function __c15(j: number): any {
           createdBy: S.String,
         }),
       ).annotate({ identifier: "ListSettingsResponseSettingsTagsItem" });
-    case 15:
-      return S.Array(__S(494, __c15, 14));
-    case 16:
+    case 17:
+      return S.Array(__S(496, __c15, 16));
+    case 18:
       return S.suspend(() =>
         S.Struct({
           roleConfigs: __S(481, __c15, 1),
           workflows: __S(485, __c15, 5),
           defaultWorkflows: __S(486, __c15, 6),
           formTemplates: __S(488, __c15, 8),
-          riskConfigs: __S(490, __c15, 10),
-          approvalConfigs: __S(492, __c15, 12),
-          personMerging: __S(493, __c15, 13),
-          tags: __S(495, __c15, 15),
+          riskConfigs: __S(492, __c15, 12),
+          approvalConfigs: __S(494, __c15, 14),
+          personMerging: __S(495, __c15, 15),
+          tags: __S(497, __c15, 17),
         }),
       ).annotate({ identifier: "ListSettingsResponseSettings" });
   }
@@ -29173,7 +29368,9 @@ function __c16(j: number): any {
           confidential: S.Boolean,
           createdAt: S.Number,
           updatedAt: S.Number,
+          createdBy: S.optional(S.String),
           department: S.optional(S.String),
+          source: S.String,
           importDetails: S.optional(__S(3228, __c100, 28)),
         }),
       ).annotate({ identifier: "ListStatisticsPendingApprovalsResponseItemsItemProject" });
@@ -30102,6 +30299,7 @@ function __c48(j: number): any {
           town: S.optional(S.String),
           zip: S.optional(S.String),
           isNational: S.optional(S.Boolean),
+          isProtected: S.optional(S.Boolean),
           source: S.optional(S.String),
         }),
       ).annotate({ identifier: "CreatePersonRequestDataPersonInfoAddressesItem" });
@@ -30585,7 +30783,9 @@ function __c63(j: number): any {
           confidential: S.Boolean,
           createdAt: S.Number,
           updatedAt: S.Number,
+          createdBy: S.optional(S.String),
           department: S.optional(S.String),
+          source: S.String,
           importDetails: S.optional(__S(3228, __c100, 28)),
         }),
       ).annotate({ identifier: "PutProjectDataResponse" });
@@ -30751,7 +30951,9 @@ function __c65(j: number): any {
           confidential: S.Boolean,
           createdAt: S.Number,
           updatedAt: S.Number,
+          createdBy: S.optional(S.String),
           department: S.optional(S.String),
+          source: S.String,
           importDetails: S.optional(__S(3228, __c100, 28)),
         }),
       ).annotate({ identifier: "PutProjectDataSelectActiveSourceResponse" });
@@ -30907,7 +31109,7 @@ function __c73(j: number): any {
           name: S.optional(S.String),
           minScore: S.optional(S.Number),
           maxScore: S.optional(S.Number),
-          thresholds: S.optional(__S(640, __c20, 0)),
+          thresholds: S.optional(__S(490, __c15, 10)),
         }),
       ).annotate({ identifier: "PutSettingsRequestRiskConfigsItem" });
     case 7:
@@ -30939,7 +31141,7 @@ function __c73(j: number): any {
           riskConfigs: S.optional(__S(2343, __c73, 7)),
           approvalConfigs: S.optional(__S(2345, __c73, 9)),
           personMerging: S.optional(__S(2346, __c73, 10)),
-          tags: S.optional(__S(495, __c15, 15)),
+          tags: S.optional(__S(497, __c15, 17)),
         }).pipe(T.Http({ method: "PUT", uri: "/settings", code: 200 })),
       ).annotate({ identifier: "PutSettingsRequest" });
   }
@@ -31824,7 +32026,7 @@ function __c88(j: number): any {
           id: S.String.pipe(T.Label()),
           name: S.optional(S.String),
           assignee: S.optional(S.String),
-          manager: S.optional(S.String),
+          manager: S.optional(S.NullOr(S.String)),
           workflow: S.optional(S.String),
           workflowVersion: S.optional(S.Number),
           department: S.optional(S.NullOr(S.String)),
@@ -31882,7 +32084,9 @@ function __c89(j: number): any {
           confidential: S.Boolean,
           createdAt: S.Number,
           updatedAt: S.Number,
+          createdBy: S.optional(S.String),
           department: S.optional(S.String),
+          source: S.String,
           importDetails: S.optional(__S(3228, __c100, 28)),
         }),
       ).annotate({ identifier: "UpdateProjectDataResponse" });
@@ -32090,7 +32294,9 @@ function __c99(j: number): any {
           confidential: S.Boolean,
           createdAt: S.Number,
           updatedAt: S.Number,
+          createdBy: S.optional(S.String),
           department: S.optional(S.String),
+          source: S.String,
           importDetails: S.optional(__S(3228, __c100, 28)),
         }),
       ).annotate({ identifier: "CreateProjectResponse" });
@@ -34169,6 +34375,7 @@ function __c148(j: number): any {
           approverDecision: S.optional(S.String),
           approvalStatus: S.optional(S.String),
           department: S.optional(S.Unknown),
+          source: S.optional(S.String),
         }),
       ).annotate({ identifier: "ExportRequestFilters" });
     case 1:
@@ -34448,7 +34655,9 @@ function __c164(j: number): any {
           confidential: S.Boolean,
           createdAt: S.Number,
           updatedAt: S.Number,
+          createdBy: S.optional(S.String),
           department: S.optional(S.String),
+          source: S.String,
           importDetails: S.optional(__S(3228, __c100, 28)),
         }),
       ).annotate({ identifier: "GetProjectResponse" });
@@ -35026,6 +35235,7 @@ function __c175(j: number): any {
           approverDecision: S.optional(S.String.pipe(T.Query())),
           approvalStatus: S.optional(S.String.pipe(T.Query())),
           department: S.optional(S.Unknown.pipe(T.Query())),
+          source: S.optional(S.String.pipe(T.Query())),
         }).pipe(T.Http({ method: "GET", uri: "/aggregates/projects", code: 200 })),
       ).annotate({ identifier: "ListAggregateProjectsRequest" });
     case 1:
@@ -35094,6 +35304,15 @@ function __c175(j: number): any {
     case 15:
       return S.suspend(() =>
         S.Struct({
+          source: S.String,
+          count: S.Number,
+        }),
+      ).annotate({ identifier: "ListAggregateProjectsResponseSourceItem" });
+    case 16:
+      return S.Array(__S(5615, __c175, 15));
+    case 17:
+      return S.suspend(() =>
+        S.Struct({
           tags: __S(5602, __c175, 2),
           workflows: __S(5604, __c175, 4),
           risk: __S(5633, __c176, 1),
@@ -35102,6 +35321,7 @@ function __c175(j: number): any {
           assignee: __S(5610, __c175, 10),
           confidential: __S(5612, __c175, 12),
           department: __S(5614, __c175, 14),
+          source: __S(5616, __c175, 16),
         }),
       ).annotate({ identifier: "ListAggregateProjectsResponse" });
   }

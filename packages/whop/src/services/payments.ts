@@ -680,7 +680,7 @@ export type CreateDirectPaymentRequestMetadataMap = { [key: string]: string | un
 /** The card's raw fields. Sent to the vault host and tokenized before it reaches Whop; Whop's servers never receive the number. */
 export interface CreateDirectPaymentRequestPaymentMethodCardDetails {
   /** The card security code. */
-  cvc?: string | undefined;
+  cvc?: Redacted.Redacted<string> | undefined;
   /** The expiry month. */
   exp_month: number;
   /** The four-digit expiry year. */
@@ -2057,7 +2057,7 @@ export interface CreatePaymentRequest {
   auto_capture_after_minutes?: number | null | undefined;
   /** The buyer's billing address, returned on the payment as `billing_address` and used to calculate tax when Whop calculates it for the account. Only with a `paypal` `payment_method`. Only the keys you supply are kept. */
   billing_address?: CreatePaymentRequestBillingAddress | null | undefined;
-  /** Whether to capture a card payment immediately. Defaults to true. Pass false to place an authorization hold that must be captured in full within five days via the capture endpoint, or automatically after `auto_capture_after_minutes`. With a `card_present` `payment_method`, false holds the sale so its line items can change after the tap with `PATCH /payments/{id}`. Capture it for its total, or Whop captures it after `auto_capture_after_minutes` (10 by default). */
+  /** Whether to capture a card, Apple Pay or Google Pay payment immediately. Defaults to true. Pass false to place an authorization hold that must be captured in full within five days via the capture endpoint, or automatically after `auto_capture_after_minutes`. With a `card_present` `payment_method`, false holds the sale so its line items can change after the tap with `PATCH /payments/{id}`. Capture it for its total, or Whop captures it after `auto_capture_after_minutes` (10 by default). */
   capture?: boolean | null | undefined;
   /** A confirmation token describing a payment method the buyer just supplied. Provide this instead of `member_id` and `payment_method_id`; the buyer is resolved from the token's billing email, or from `email`. The buyer may still have a step to complete -- poll the payment's status for what to do next. */
   confirmation_token?: Redacted.Redacted<string> | null | undefined;
@@ -3869,7 +3869,7 @@ function __c17(j: number): any {
     case 4:
       return S.suspend(() =>
         S.Struct({
-          cvc: S.optional(S.String),
+          cvc: S.optional(S.String.pipe(T.SensitiveValue({}))),
           exp_month: S.Number,
           exp_year: S.Number,
           number: S.String,

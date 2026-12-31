@@ -60,6 +60,7 @@
           "target": "com.doppler.api#RollCliAuthResponse"
         },
         "traits": {
+          "smithy.api#auth": [],
           "smithy.api#http": {
             "method": "POST",
             "uri": "/v3/auth/cli/roll",

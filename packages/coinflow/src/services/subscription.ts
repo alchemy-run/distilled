@@ -26,6 +26,21 @@ const TELEMETRY = {
   propagate: "w3c",
 } as const;
 
+export class Conflict
+  extends /*@__PURE__*/ T.applyErrorMatchers(
+    /*@__PURE__*/ S.TaggedError<Conflict>()("Conflict", {
+      message: S.String,
+      body: S.Unknown,
+      headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
+    }).pipe(C.withConflictError),
+    [{ status: 409 }],
+  )
+{
+  declare readonly message: string;
+  declare readonly body: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
+
 export class PreconditionRequired
   extends /*@__PURE__*/ T.applyErrorMatchers(
     /*@__PURE__*/ S.TaggedError<PreconditionRequired>()("PreconditionRequired", {
@@ -619,6 +634,8 @@ export interface CreateSubscriptionCardRequest {
   planCode: string;
   authentication3DS?: Authentication3DS | undefined;
   threeDsChallengePreference?: ThreeDsChallengePreference | (string & {}) | undefined;
+  /** Require 3DS for this payment, whatever the merchant's 3DS amount threshold or the customer's 3DS exemption. When true the payment is never charged without 3DS: if 3DS can't run (no `authentication3DS` device info, or a flow that can't run 3DS) the request is rejected. Leaving it out or passing false keeps the merchant's normal 3DS behavior; it never skips 3DS. Not supported for Apple Pay, Paze, tokenized Google Pay or merchant-initiated payments, which reject `true`. */
+  require3DS?: boolean | undefined;
   accountFundingTransaction?: AccountFundingTransaction | undefined;
   /** Credit card information. <b>Always</b> pass address unless explicitly told that you may not */
   card: SubscriptionCardSetupCard;
@@ -650,6 +667,8 @@ export interface CreateSubscriptionTokenRequest {
   planCode: string;
   authentication3DS?: Authentication3DS | undefined;
   threeDsChallengePreference?: ThreeDsChallengePreference | (string & {}) | undefined;
+  /** Require 3DS for this payment, whatever the merchant's 3DS amount threshold or the customer's 3DS exemption. When true the payment is never charged without 3DS: if 3DS can't run (no `authentication3DS` device info, or a flow that can't run 3DS) the request is rejected. Leaving it out or passing false keeps the merchant's normal 3DS behavior; it never skips 3DS. Not supported for Apple Pay, Paze, tokenized Google Pay or merchant-initiated payments, which reject `true`. */
+  require3DS?: boolean | undefined;
   accountFundingTransaction?: AccountFundingTransaction | undefined;
   /** Token for the card to be used for the subscription */
   token: Redacted.Redacted<string>;
@@ -916,7 +935,7 @@ export const cancelCustomerSubscription: API.OperationMethod<
   span: "CancelCustomerSubscription",
 }));
 
-export type CreateSubscriptionAchError = PreconditionRequired | CoinflowOpError;
+export type CreateSubscriptionAchError = Conflict | PreconditionRequired | CoinflowOpError;
 /** Purchase Subscription by ACH Purchase a subscription using ACH */
 export const createSubscriptionAch: API.OperationMethod<
   CreateSubscriptionAchRequest,
@@ -926,7 +945,7 @@ export const createSubscriptionAch: API.OperationMethod<
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(4, __c1, 0) as any as S.Schema<CreateSubscriptionAchRequest>,
   output: __S(11, __c2, 3) as any as S.Schema<CreateSubscriptionAchResponse>,
-  errors: [PreconditionRequired],
+  errors: [Conflict, PreconditionRequired],
   serviceErrors: CoinflowServiceErrors,
   protocol: CoinflowProtocol,
   retry: Retry.Retry,
@@ -934,7 +953,7 @@ export const createSubscriptionAch: API.OperationMethod<
   span: "CreateSubscriptionAch",
 }));
 
-export type CreateSubscriptionCardError = CoinflowOpError;
+export type CreateSubscriptionCardError = Conflict | CoinflowOpError;
 /** Purchase Subscription with New Card Purchase a subscription with a new credit card */
 export const createSubscriptionCard: API.OperationMethod<
   CreateSubscriptionCardRequest,
@@ -944,7 +963,7 @@ export const createSubscriptionCard: API.OperationMethod<
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(12, __c3, 0) as any as S.Schema<CreateSubscriptionCardRequest>,
   output: __S(11, __c2, 3) as any as S.Schema<CreateSubscriptionCardResponse>,
-  errors: [],
+  errors: [Conflict],
   serviceErrors: CoinflowServiceErrors,
   protocol: CoinflowProtocol,
   retry: Retry.Retry,
@@ -952,7 +971,7 @@ export const createSubscriptionCard: API.OperationMethod<
   span: "CreateSubscriptionCard",
 }));
 
-export type CreateSubscriptionTokenError = UnprocessableEntity | CoinflowOpError;
+export type CreateSubscriptionTokenError = Conflict | UnprocessableEntity | CoinflowOpError;
 /** Purchase Subscription with Existing Card Purchase a subscription with an existing credit card */
 export const createSubscriptionToken: API.OperationMethod<
   CreateSubscriptionTokenRequest,
@@ -962,7 +981,7 @@ export const createSubscriptionToken: API.OperationMethod<
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(21, __c5, 1) as any as S.Schema<CreateSubscriptionTokenRequest>,
   output: __S(11, __c2, 3) as any as S.Schema<CreateSubscriptionTokenResponse>,
-  errors: [UnprocessableEntity],
+  errors: [Conflict, UnprocessableEntity],
   serviceErrors: CoinflowServiceErrors,
   protocol: CoinflowProtocol,
   retry: Retry.Retry,
@@ -1112,6 +1131,7 @@ function __c3(j: number): any {
           planCode: S.String,
           authentication3DS: S.optional(S.Unknown),
           threeDsChallengePreference: S.optional(S.String),
+          require3DS: S.optional(S.Boolean),
           accountFundingTransaction: S.optional(__S(17, __c4, 1)),
           card: S.Unknown,
           authSessionKey: S.String.pipe(
@@ -1175,6 +1195,7 @@ function __c5(j: number): any {
           planCode: S.String,
           authentication3DS: S.optional(S.Unknown),
           threeDsChallengePreference: S.optional(S.String),
+          require3DS: S.optional(S.Boolean),
           accountFundingTransaction: S.optional(__S(17, __c4, 1)),
           token: S.String.pipe(T.SensitiveValue({})),
           address: S.optional(__S(20, __c5, 0)),

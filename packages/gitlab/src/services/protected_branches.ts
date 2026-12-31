@@ -455,7 +455,7 @@ export const getProjectProtectedBranches: API.PaginatedOperationMethod<
 ) as any;
 
 export type UpdateGroupProtectedBranchError = GitLabOpError;
-/** Update a protected branch Updates a protected branch for a specified group. Each element of `allowed_to_push`, `allowed_to_merge`, and `allowed_to_unprotect` takes the form `{access_level: integer}` or `{member_role_id: integer}`. Each access level must be a valid access level. On GitLab.com, the custom role referenced by `member_role_id` must belong to the same top-level group as the protected branch. On GitLab Self-Managed and GitLab Dedicated, the custom role must be an instance-wide custom role or belong to the same top-level group. To update an access level, include its `id` in the hash. To delete an access level, include its `id` and set `_destroy` to `true`. */
+/** Update a protected branch Updates a protected branch for a specified group. Each element of `allowed_to_push`, `allowed_to_merge`, and `allowed_to_unprotect` takes the form `{access_level: integer}` or `{member_role_id: integer}`. Each access level must be a valid access level. On GitLab.com, the custom role referenced by `member_role_id` must belong to the same top-level group as the protected branch. On GitLab Self-Managed and GitLab Dedicated, the custom role must be instance-wide or belong to the same top-level group. You cannot use a custom admin role. To update an access level, include its `id` in the hash. To delete an access level, include its `id` and set `_destroy` to `true`. */
 export const updateGroupProtectedBranch: API.OperationMethod<
   UpdateGroupProtectedBranchRequest,
   APIEntitiesGroupProtectedBranch,

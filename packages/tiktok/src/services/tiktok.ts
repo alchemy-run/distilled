@@ -83,6 +83,48 @@ export type CancelUserDataResponseError = AddUserDataResponseError;
 export interface CancelUserDataResponse {
   error?: AddUserDataResponseError | undefined;
 }
+export interface CheckCollabEligibilityRequest {}
+/** Contains the result on success. */
+export interface CheckCollabEligibilityResponseData {
+  /** Whether the creator has access to start collabs. Creators qualify through the allowlist or by having at least 50,000 followers. */
+  collab_access?: boolean | undefined;
+  /** Number of collab posts the creator started in the current UTC calendar month. Accepting an invitation does not increase this count. */
+  collabs_this_month?: number | undefined;
+  /** Whether the creator is unable to start another collab this month. Always true when collab_access is false . */
+  collab_limit_reached?: boolean | undefined;
+}
+/** Result code, developer-facing message, and request identifier. */
+export interface CheckCollabEligibilityResponseError {
+  /** Result code. A successful request returns ok . */
+  code?: string | undefined;
+  /** Developer-facing explanation. Empty on success. */
+  message?: string | undefined;
+  /** Request identifier. Include it when contacting support. */
+  log_id?: string | undefined;
+}
+export interface CheckCollabEligibilityResponse {
+  /** Contains the result on success. */
+  data?: CheckCollabEligibilityResponseData | undefined;
+  /** Result code, developer-facing message, and request identifier. */
+  error?: CheckCollabEligibilityResponseError | undefined;
+}
+export interface CheckInviteeUsernameRequest {
+  /** TikTok username without the @ prefix. Matching ignores case and trims leading and trailing whitespace. Use the username rather than the display name. */
+  creator_username: string;
+}
+/** Contains the result on success. */
+export interface CheckInviteeUsernameResponseData {
+  /** Whether the account can be invited. Returns false if the account does not exist, is banned or deactivated, is the caller, or either account has blocked the other. */
+  valid_username?: boolean | undefined;
+}
+/** Result code, developer-facing message, and request identifier. */
+export type CheckInviteeUsernameResponseError = CheckCollabEligibilityResponseError;
+export interface CheckInviteeUsernameResponse {
+  /** Contains the result on success. */
+  data?: CheckInviteeUsernameResponseData | undefined;
+  /** Result code, developer-facing message, and request identifier. */
+  error?: CheckCollabEligibilityResponseError | undefined;
+}
 export interface CheckUserDataRequest {
   /** The requested fields: request_id apply_time collect_time status data_format category_selection_list */
   fields: string;
@@ -213,6 +255,42 @@ export interface FetchPublishStatusResponse {
   data?: FetchPublishStatusResponseData | undefined;
   /** The error object. error.code is ok on success. */
   error?: CancelPublishResponseError | undefined;
+}
+export interface GetCollabInvitationStatusRequest {
+  /** Positive ID of a video owned by the authorized creator, as a decimal string. Post IDs exceed JavaScript's safe integers. The ID is the last path segment of the post's public URL. */
+  item_id: string;
+}
+export interface GetCollabInvitationStatusResponseDataInviteesItem {
+  /** Current username of the invitee. Empty if the username is unavailable. */
+  invitee_username?: string | undefined;
+  /** Current status: pending (awaiting a decision), accepted (joined), declined (declined the invitation), exited (joined and later left), or deleted (removed from the collab). */
+  collab_invitation_status?: string | undefined;
+}
+/** Invitees in invitation order. */
+export type GetCollabInvitationStatusResponseDataInviteesList =
+  Array<GetCollabInvitationStatusResponseDataInviteesItem>;
+/** Contains the result on success. */
+export interface GetCollabInvitationStatusResponseData {
+  /** Whether the video has a collab. For a video without a collab, the invitee list is empty and all counts are zero. */
+  has_collab?: boolean | undefined;
+  /** Invitees in invitation order. */
+  invitees?: GetCollabInvitationStatusResponseDataInviteesList | undefined;
+  /** Total number of invitees across all five statuses. */
+  num_invitees?: number | undefined;
+  /** Number of invitees who have not responded. */
+  num_pending_invitees?: number | undefined;
+  /** Number of invitees whose current status is accepted . */
+  num_accepted_invitees?: number | undefined;
+  /** Number of invitees whose current status is declined . */
+  num_declined_invitees?: number | undefined;
+}
+/** Result code, developer-facing message, and request identifier. */
+export type GetCollabInvitationStatusResponseError = CheckCollabEligibilityResponseError;
+export interface GetCollabInvitationStatusResponse {
+  /** Contains the result on success. */
+  data?: GetCollabInvitationStatusResponseData | undefined;
+  /** Result code, developer-facing message, and request identifier. */
+  error?: CheckCollabEligibilityResponseError | undefined;
 }
 export interface GetCommercialAdDetailRequest {
   /** The requested fields: ad.id ad.first_shown_date ad.last_shown_date ad.status ad.status_statement ad.videos ad.image_urls ad.reach ad.title ad.external_url ad.download_url ad.call_to_action ad.advertising_objective advertiser.country_code advertiser.business_id advertiser.business_name advertiser.paid_for_by advertiser.follower_count advertiser.avatar_url advertiser.profile_url ad_group.targeting_info ad.rejection_info ad.subject */
@@ -708,6 +786,13 @@ export interface InitVideoPublishRequestPostInfoMusicSoundInfo {
   /** The ID of the song clip to add. Pass a song_clip_id returned by Get Popular Tracks . */
   music_sound_id: string;
 }
+/** Provide 1 to 5 distinct TikTok usernames without the @ prefix. Exclude the username of the creator publishing the video. */
+export type InitVideoPublishRequestPostInfoCollabInviteeUsernameList = Array<string>;
+/** Invites other creators to collaborate on the video. Set privacy_level to PUBLIC_TO_EVERYONE when you include this object. */
+export interface InitVideoPublishRequestPostInfoCollab {
+  /** Provide 1 to 5 distinct TikTok usernames without the @ prefix. Exclude the username of the creator publishing the video. */
+  invitee_username: InitVideoPublishRequestPostInfoCollabInviteeUsernameList;
+}
 /** The post's caption, privacy level, and interaction settings. */
 export interface InitVideoPublishRequestPostInfo {
   /** The privacy level of the post. Must be one of the privacy_level_options returned by Query Creator Info. One of: * PUBLIC_TO_EVERYONE : Visible to everyone. * MUTUAL_FOLLOW_FRIENDS : Visible to accounts that follow each other. * FOLLOWER_OF_CREATOR : Visible to the creator's followers. * SELF_ONLY : Visible only to the creator. */
@@ -730,6 +815,8 @@ export interface InitVideoPublishRequestPostInfo {
   is_aigc?: boolean | undefined;
   /** The track to add to the video, from the Commercial Music Library. */
   music_sound_info?: InitVideoPublishRequestPostInfoMusicSoundInfo | undefined;
+  /** Invites other creators to collaborate on the video. Set privacy_level to PUBLIC_TO_EVERYONE when you include this object. */
+  collab?: InitVideoPublishRequestPostInfoCollab | undefined;
 }
 /** How TikTok gets the video file. */
 export interface InitVideoPublishRequestSourceInfo {
@@ -764,6 +851,89 @@ export interface InitVideoPublishResponse {
   data?: InitVideoPublishResponseData | undefined;
   /** The error object. error.code is ok on success. */
   error?: CancelPublishResponseError | undefined;
+}
+export interface LeaveCollaborationRequest {
+  /** Positive post ID of a collab the authorized creator joined, as a decimal string. Post IDs exceed JavaScript's safe integers. The ID is the last path segment of the post's collab_video_link. */
+  item_id: string;
+}
+/** Contains the result on success. */
+export interface LeaveCollaborationResponseData {
+  /** Returns true when the invitee has left, including a successful repeat request. */
+  left_collab?: boolean | undefined;
+}
+/** Result code, developer-facing message, and request identifier. */
+export type LeaveCollaborationResponseError = CheckCollabEligibilityResponseError;
+export interface LeaveCollaborationResponse {
+  /** Contains the result on success. */
+  data?: LeaveCollaborationResponseData | undefined;
+  /** Result code, developer-facing message, and request identifier. */
+  error?: CheckCollabEligibilityResponseError | undefined;
+}
+export interface ListCollabPostsRequest {}
+export interface ListCollabPostsResponseDataPostsItemActiveCollaboratorsItem {
+  /** TikTok username of the active collaborator. */
+  active_collaborator_username?: string | undefined;
+  /** Display name of the active collaborator. */
+  active_collaborator_nickname?: string | undefined;
+}
+/** The initiator first, then accepted invitees whose accounts are still eligible. Banned and deactivated accounts are excluded. */
+export type ListCollabPostsResponseDataPostsItemActiveCollaboratorsList =
+  Array<ListCollabPostsResponseDataPostsItemActiveCollaboratorsItem>;
+export interface ListCollabPostsResponseDataPostsItem {
+  /** Whether the authorized creator joined as an invitee. A value of false identifies a post they initiated. */
+  is_accepted_invitee?: boolean | undefined;
+  /** The initiator first, then accepted invitees whose accounts are still eligible. Banned and deactivated accounts are excluded. */
+  active_collaborators?: ListCollabPostsResponseDataPostsItemActiveCollaboratorsList | undefined;
+  /** Public TikTok URL for the video. Its last path segment is the post ID. */
+  collab_video_link?: string | undefined;
+  /** TikTok embed URL for the video. */
+  collab_video_embed_link?: string | undefined;
+  /** Video publication time as Unix seconds encoded as a decimal string. */
+  item_created_at?: string | undefined;
+}
+/** Collab posts, newest first. Empty when there are no matching posts. */
+export type ListCollabPostsResponseDataPostsList = Array<ListCollabPostsResponseDataPostsItem>;
+/** Contains the result on success. */
+export interface ListCollabPostsResponseData {
+  /** Collab posts, newest first. Empty when there are no matching posts. */
+  posts?: ListCollabPostsResponseDataPostsList | undefined;
+}
+/** Result code, developer-facing message, and request identifier. */
+export type ListCollabPostsResponseError = CheckCollabEligibilityResponseError;
+export interface ListCollabPostsResponse {
+  /** Contains the result on success. */
+  data?: ListCollabPostsResponseData | undefined;
+  /** Result code, developer-facing message, and request identifier. */
+  error?: CheckCollabEligibilityResponseError | undefined;
+}
+export interface ListPendingCollabInvitationsRequest {}
+export interface ListPendingCollabInvitationsResponseDataInvitationsItem {
+  /** TikTok username of the creator who sent the invitation. */
+  initiator_username?: string | undefined;
+  /** Display name of that creator. */
+  initiator_nickname?: string | undefined;
+  /** Public TikTok URL for the video. Its last path segment is the post ID. */
+  collab_video_link?: string | undefined;
+  /** TikTok embed URL for the video. */
+  collab_video_embed_link?: string | undefined;
+  /** Invitation creation time as Unix seconds encoded as a decimal string. The invitation is created when the video is published. */
+  collab_invitation_created_at?: string | undefined;
+}
+/** Pending invitations, newest first. Empty when there are no matching invitations. */
+export type ListPendingCollabInvitationsResponseDataInvitationsList =
+  Array<ListPendingCollabInvitationsResponseDataInvitationsItem>;
+/** Contains the result on success. */
+export interface ListPendingCollabInvitationsResponseData {
+  /** Pending invitations, newest first. Empty when there are no matching invitations. */
+  invitations?: ListPendingCollabInvitationsResponseDataInvitationsList | undefined;
+}
+/** Result code, developer-facing message, and request identifier. */
+export type ListPendingCollabInvitationsResponseError = CheckCollabEligibilityResponseError;
+export interface ListPendingCollabInvitationsResponse {
+  /** Contains the result on success. */
+  data?: ListPendingCollabInvitationsResponseData | undefined;
+  /** Result code, developer-facing message, and request identifier. */
+  error?: CheckCollabEligibilityResponseError | undefined;
 }
 export interface ListResearchUserFollowersRequest {
   /** The username as the unique identifier */
@@ -1880,6 +2050,25 @@ export interface QueryVideosResponse {
   data?: QueryVideosResponseData | undefined;
   error?: CreateResearchValidationTaskResponseError | undefined;
 }
+export interface RespondToCollabInvitationRequest {
+  /** Positive post ID from the selected invitation, as a decimal string. Post IDs exceed JavaScript's safe integers. The ID is the last path segment of the invitation's collab_video_link. */
+  item_id: string;
+  /** Decision selected by the invited creator. Send 0 to accept or 1 to decline. */
+  invitation_decision: number;
+}
+/** Contains the result on success. */
+export interface RespondToCollabInvitationResponseData {
+  /** Invitation status after the request: accepted or declined . */
+  invitation_status?: string | undefined;
+}
+/** Result code, developer-facing message, and request identifier. */
+export type RespondToCollabInvitationResponseError = CheckCollabEligibilityResponseError;
+export interface RespondToCollabInvitationResponse {
+  /** Contains the result on success. */
+  data?: RespondToCollabInvitationResponseData | undefined;
+  /** Result code, developer-facing message, and request identifier. */
+  error?: CheckCollabEligibilityResponseError | undefined;
+}
 export interface RevokeOAuthTokenRequest {
   /** The client key from your app's Credentials section. */
   client_key: string;
@@ -1943,6 +2132,42 @@ export const cancelUserData: API.OperationMethod<
   span: "CancelUserData",
 }));
 
+export type CheckCollabEligibilityError = TiktokOpError;
+/** Check Collab Eligibility */
+export const checkCollabEligibility: API.OperationMethod<
+  CheckCollabEligibilityRequest,
+  CheckCollabEligibilityResponse,
+  CheckCollabEligibilityError,
+  TiktokOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(560, __c35, 0) as any as S.Schema<CheckCollabEligibilityRequest>,
+  output: __S(562, __c35, 2) as any as S.Schema<CheckCollabEligibilityResponse>,
+  errors: [],
+  serviceErrors: TiktokServiceErrors,
+  protocol: TiktokProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "CheckCollabEligibility",
+}));
+
+export type CheckInviteeUsernameError = TiktokOpError;
+/** Check an Invitee's Username */
+export const checkInviteeUsername: API.OperationMethod<
+  CheckInviteeUsernameRequest,
+  CheckInviteeUsernameResponse,
+  CheckInviteeUsernameError,
+  TiktokOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(736, __c46, 0) as any as S.Schema<CheckInviteeUsernameRequest>,
+  output: __S(738, __c46, 2) as any as S.Schema<CheckInviteeUsernameResponse>,
+  errors: [],
+  serviceErrors: TiktokServiceErrors,
+  protocol: TiktokProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "CheckInviteeUsername",
+}));
+
 export type CheckUserDataError = TiktokOpError;
 /** Check Status of Data Request */
 export const checkUserData: API.OperationMethod<
@@ -1951,8 +2176,8 @@ export const checkUserData: API.OperationMethod<
   CheckUserDataError,
   TiktokOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(512, __c32, 0) as any as S.Schema<CheckUserDataRequest>,
-  output: __S(514, __c32, 2) as any as S.Schema<CheckUserDataResponse>,
+  input: __S(800, __c50, 0) as any as S.Schema<CheckUserDataRequest>,
+  output: __S(802, __c50, 2) as any as S.Schema<CheckUserDataResponse>,
   errors: [],
   serviceErrors: TiktokServiceErrors,
   protocol: TiktokProtocol,
@@ -1969,8 +2194,8 @@ export const createOAuthToken: API.OperationMethod<
   CreateOAuthTokenError,
   TiktokPublicOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(624, __c39, 0) as any as S.Schema<CreateOAuthTokenRequest>,
-  output: __S(625, __c39, 1) as any as S.Schema<CreateOAuthTokenResponse>,
+  input: __S(816, __c51, 0) as any as S.Schema<CreateOAuthTokenRequest>,
+  output: __S(817, __c51, 1) as any as S.Schema<CreateOAuthTokenResponse>,
   errors: [],
   serviceErrors: TiktokServiceErrors,
   protocol: TiktokPublicProtocol,
@@ -1987,8 +2212,8 @@ export const createResearchValidationTask: API.OperationMethod<
   CreateResearchValidationTaskError,
   TiktokOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(640, __c40, 0) as any as S.Schema<CreateResearchValidationTaskRequest>,
-  output: __S(642, __c40, 2) as any as S.Schema<CreateResearchValidationTaskResponse>,
+  input: __S(832, __c52, 0) as any as S.Schema<CreateResearchValidationTaskRequest>,
+  output: __S(834, __c52, 2) as any as S.Schema<CreateResearchValidationTaskResponse>,
   errors: [],
   serviceErrors: TiktokServiceErrors,
   protocol: TiktokProtocol,
@@ -2005,8 +2230,8 @@ export const downloadResearchValidationTask: API.OperationMethod<
   DownloadResearchValidationTaskError,
   TiktokOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(656, __c41, 0) as any as S.Schema<DownloadResearchValidationTaskRequest>,
-  output: __S(672, __c42, 0) as any as S.Schema<DownloadResearchValidationTaskResponse>,
+  input: __S(848, __c53, 0) as any as S.Schema<DownloadResearchValidationTaskRequest>,
+  output: __S(864, __c54, 0) as any as S.Schema<DownloadResearchValidationTaskResponse>,
   errors: [],
   serviceErrors: TiktokServiceErrors,
   protocol: TiktokProtocol,
@@ -2023,8 +2248,8 @@ export const downloadUserData: API.OperationMethod<
   DownloadUserDataError,
   TiktokOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(688, __c43, 0) as any as S.Schema<DownloadUserDataRequest>,
-  output: __S(672, __c42, 0) as any as S.Schema<DownloadUserDataResponse>,
+  input: __S(880, __c55, 0) as any as S.Schema<DownloadUserDataRequest>,
+  output: __S(864, __c54, 0) as any as S.Schema<DownloadUserDataResponse>,
   errors: [],
   serviceErrors: TiktokServiceErrors,
   protocol: TiktokProtocol,
@@ -2041,14 +2266,32 @@ export const fetchPublishStatus: API.OperationMethod<
   FetchPublishStatusError,
   TiktokOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(704, __c44, 0) as any as S.Schema<FetchPublishStatusRequest>,
-  output: __S(706, __c44, 2) as any as S.Schema<FetchPublishStatusResponse>,
+  input: __S(80, __c5, 0) as any as S.Schema<FetchPublishStatusRequest>,
+  output: __S(82, __c5, 2) as any as S.Schema<FetchPublishStatusResponse>,
   errors: [],
   serviceErrors: TiktokServiceErrors,
   protocol: TiktokProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "FetchPublishStatus",
+}));
+
+export type GetCollabInvitationStatusError = TiktokOpError;
+/** Get Collab Invitation Status */
+export const getCollabInvitationStatus: API.OperationMethod<
+  GetCollabInvitationStatusRequest,
+  GetCollabInvitationStatusResponse,
+  GetCollabInvitationStatusError,
+  TiktokOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(112, __c7, 0) as any as S.Schema<GetCollabInvitationStatusRequest>,
+  output: __S(116, __c7, 4) as any as S.Schema<GetCollabInvitationStatusResponse>,
+  errors: [],
+  serviceErrors: TiktokServiceErrors,
+  protocol: TiktokProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "GetCollabInvitationStatus",
 }));
 
 export type GetCommercialAdDetailError = TiktokOpError;
@@ -2059,8 +2302,8 @@ export const getCommercialAdDetail: API.OperationMethod<
   GetCommercialAdDetailError,
   TiktokOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(736, __c46, 0) as any as S.Schema<GetCommercialAdDetailRequest>,
-  output: __S(751, __c46, 15) as any as S.Schema<GetCommercialAdDetailResponse>,
+  input: __S(128, __c8, 0) as any as S.Schema<GetCommercialAdDetailRequest>,
+  output: __S(143, __c8, 15) as any as S.Schema<GetCommercialAdDetailResponse>,
   errors: [],
   serviceErrors: TiktokServiceErrors,
   protocol: TiktokProtocol,
@@ -2077,8 +2320,8 @@ export const getCommercialAdReport: API.OperationMethod<
   GetCommercialAdReportError,
   TiktokOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(81, __c5, 1) as any as S.Schema<GetCommercialAdReportRequest>,
-  output: __S(86, __c5, 6) as any as S.Schema<GetCommercialAdReportResponse>,
+  input: __S(177, __c11, 1) as any as S.Schema<GetCommercialAdReportRequest>,
+  output: __S(182, __c11, 6) as any as S.Schema<GetCommercialAdReportResponse>,
   errors: [],
   serviceErrors: TiktokServiceErrors,
   protocol: TiktokProtocol,
@@ -2095,8 +2338,8 @@ export const getResearchValidationTaskStatus: API.OperationMethod<
   GetResearchValidationTaskStatusError,
   TiktokOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(112, __c7, 0) as any as S.Schema<GetResearchValidationTaskStatusRequest>,
-  output: __S(114, __c7, 2) as any as S.Schema<GetResearchValidationTaskStatusResponse>,
+  input: __S(208, __c13, 0) as any as S.Schema<GetResearchValidationTaskStatusRequest>,
+  output: __S(210, __c13, 2) as any as S.Schema<GetResearchValidationTaskStatusResponse>,
   errors: [],
   serviceErrors: TiktokServiceErrors,
   protocol: TiktokProtocol,
@@ -2113,8 +2356,8 @@ export const getTrendingMusicList: API.OperationMethod<
   GetTrendingMusicListError,
   TiktokOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(128, __c8, 0) as any as S.Schema<GetTrendingMusicListRequest>,
-  output: __S(135, __c8, 7) as any as S.Schema<GetTrendingMusicListResponse>,
+  input: __S(224, __c14, 0) as any as S.Schema<GetTrendingMusicListRequest>,
+  output: __S(231, __c14, 7) as any as S.Schema<GetTrendingMusicListResponse>,
   errors: [],
   serviceErrors: TiktokServiceErrors,
   protocol: TiktokProtocol,
@@ -2131,8 +2374,8 @@ export const getUserInfo: API.OperationMethod<
   GetUserInfoError,
   TiktokOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(144, __c9, 0) as any as S.Schema<GetUserInfoRequest>,
-  output: __S(147, __c9, 3) as any as S.Schema<GetUserInfoResponse>,
+  input: __S(240, __c15, 0) as any as S.Schema<GetUserInfoRequest>,
+  output: __S(243, __c15, 3) as any as S.Schema<GetUserInfoResponse>,
   errors: [],
   serviceErrors: TiktokServiceErrors,
   protocol: TiktokProtocol,
@@ -2149,8 +2392,8 @@ export const initContentPublish: API.OperationMethod<
   InitContentPublishError,
   TiktokOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(162, __c10, 2) as any as S.Schema<InitContentPublishRequest>,
-  output: __S(164, __c10, 4) as any as S.Schema<InitContentPublishResponse>,
+  input: __S(258, __c16, 2) as any as S.Schema<InitContentPublishRequest>,
+  output: __S(260, __c16, 4) as any as S.Schema<InitContentPublishResponse>,
   errors: [],
   serviceErrors: TiktokServiceErrors,
   protocol: TiktokProtocol,
@@ -2167,8 +2410,8 @@ export const initInboxVideoPublish: API.OperationMethod<
   InitInboxVideoPublishError,
   TiktokOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(177, __c11, 1) as any as S.Schema<InitInboxVideoPublishRequest>,
-  output: __S(193, __c12, 1) as any as S.Schema<InitInboxVideoPublishResponse>,
+  input: __S(273, __c17, 1) as any as S.Schema<InitInboxVideoPublishRequest>,
+  output: __S(289, __c18, 1) as any as S.Schema<InitInboxVideoPublishResponse>,
   errors: [],
   serviceErrors: TiktokServiceErrors,
   protocol: TiktokProtocol,
@@ -2185,14 +2428,68 @@ export const initVideoPublish: API.OperationMethod<
   InitVideoPublishError,
   TiktokOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(211, __c13, 3) as any as S.Schema<InitVideoPublishRequest>,
-  output: __S(193, __c12, 1) as any as S.Schema<InitVideoPublishResponse>,
+  input: __S(308, __c19, 4) as any as S.Schema<InitVideoPublishRequest>,
+  output: __S(289, __c18, 1) as any as S.Schema<InitVideoPublishResponse>,
   errors: [],
   serviceErrors: TiktokServiceErrors,
   protocol: TiktokProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "InitVideoPublish",
+}));
+
+export type LeaveCollaborationError = TiktokOpError;
+/** Leave a Collaboration */
+export const leaveCollaboration: API.OperationMethod<
+  LeaveCollaborationRequest,
+  LeaveCollaborationResponse,
+  LeaveCollaborationError,
+  TiktokOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(336, __c21, 0) as any as S.Schema<LeaveCollaborationRequest>,
+  output: __S(338, __c21, 2) as any as S.Schema<LeaveCollaborationResponse>,
+  errors: [],
+  serviceErrors: TiktokServiceErrors,
+  protocol: TiktokProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "LeaveCollaboration",
+}));
+
+export type ListCollabPostsError = TiktokOpError;
+/** List Collab Posts */
+export const listCollabPosts: API.OperationMethod<
+  ListCollabPostsRequest,
+  ListCollabPostsResponse,
+  ListCollabPostsError,
+  TiktokOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(352, __c22, 0) as any as S.Schema<ListCollabPostsRequest>,
+  output: __S(358, __c22, 6) as any as S.Schema<ListCollabPostsResponse>,
+  errors: [],
+  serviceErrors: TiktokServiceErrors,
+  protocol: TiktokProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "ListCollabPosts",
+}));
+
+export type ListPendingCollabInvitationsError = TiktokOpError;
+/** List Pending Collab Invitations */
+export const listPendingCollabInvitations: API.OperationMethod<
+  ListPendingCollabInvitationsRequest,
+  ListPendingCollabInvitationsResponse,
+  ListPendingCollabInvitationsError,
+  TiktokOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(368, __c23, 0) as any as S.Schema<ListPendingCollabInvitationsRequest>,
+  output: __S(372, __c23, 4) as any as S.Schema<ListPendingCollabInvitationsResponse>,
+  errors: [],
+  serviceErrors: TiktokServiceErrors,
+  protocol: TiktokProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "ListPendingCollabInvitations",
 }));
 
 export type ListResearchUserFollowersError = TiktokOpError;
@@ -2205,8 +2502,8 @@ export const listResearchUserFollowers: API.PaginatedOperationMethod<
   ListResearchUserFollowersResponseDataUserFollowersItem
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(224, __c14, 0) as any as S.Schema<ListResearchUserFollowersRequest>,
-    output: __S(226, __c14, 2) as any as S.Schema<ListResearchUserFollowersResponse>,
+    input: __S(384, __c24, 0) as any as S.Schema<ListResearchUserFollowersRequest>,
+    output: __S(386, __c24, 2) as any as S.Schema<ListResearchUserFollowersResponse>,
     errors: [],
     serviceErrors: TiktokServiceErrors,
     protocol: TiktokProtocol,
@@ -2235,8 +2532,8 @@ export const listResearchUserFollowing: API.PaginatedOperationMethod<
   ListResearchUserFollowingResponseDataUserFollowingItem
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(256, __c16, 0) as any as S.Schema<ListResearchUserFollowingRequest>,
-    output: __S(258, __c16, 2) as any as S.Schema<ListResearchUserFollowingResponse>,
+    input: __S(416, __c26, 0) as any as S.Schema<ListResearchUserFollowingRequest>,
+    output: __S(418, __c26, 2) as any as S.Schema<ListResearchUserFollowingResponse>,
     errors: [],
     serviceErrors: TiktokServiceErrors,
     protocol: TiktokProtocol,
@@ -2265,8 +2562,8 @@ export const listResearchUserLikedVideos: API.PaginatedOperationMethod<
   ListResearchUserLikedVideosResponseDataUserLikedVideosItem
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(272, __c17, 0) as any as S.Schema<ListResearchUserLikedVideosRequest>,
-    output: __S(274, __c17, 2) as any as S.Schema<ListResearchUserLikedVideosResponse>,
+    input: __S(432, __c27, 0) as any as S.Schema<ListResearchUserLikedVideosRequest>,
+    output: __S(434, __c27, 2) as any as S.Schema<ListResearchUserLikedVideosResponse>,
     errors: [],
     serviceErrors: TiktokServiceErrors,
     protocol: TiktokProtocol,
@@ -2293,8 +2590,8 @@ export const listResearchUserPinnedVideos: API.OperationMethod<
   ListResearchUserPinnedVideosError,
   TiktokOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(336, __c21, 0) as any as S.Schema<ListResearchUserPinnedVideosRequest>,
-  output: __S(338, __c21, 2) as any as S.Schema<ListResearchUserPinnedVideosResponse>,
+  input: __S(480, __c30, 0) as any as S.Schema<ListResearchUserPinnedVideosRequest>,
+  output: __S(482, __c30, 2) as any as S.Schema<ListResearchUserPinnedVideosResponse>,
   errors: [],
   serviceErrors: TiktokServiceErrors,
   protocol: TiktokProtocol,
@@ -2313,8 +2610,8 @@ export const listResearchUserRepostedVideos: API.PaginatedOperationMethod<
   ListResearchUserRepostedVideosResponseDataUserRepostedVideosItem
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(352, __c22, 0) as any as S.Schema<ListResearchUserRepostedVideosRequest>,
-    output: __S(354, __c22, 2) as any as S.Schema<ListResearchUserRepostedVideosResponse>,
+    input: __S(496, __c31, 0) as any as S.Schema<ListResearchUserRepostedVideosRequest>,
+    output: __S(498, __c31, 2) as any as S.Schema<ListResearchUserRepostedVideosResponse>,
     errors: [],
     serviceErrors: TiktokServiceErrors,
     protocol: TiktokProtocol,
@@ -2341,8 +2638,8 @@ export const listResearchVideoComments: API.OperationMethod<
   ListResearchVideoCommentsError,
   TiktokOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(368, __c23, 0) as any as S.Schema<ListResearchVideoCommentsRequest>,
-  output: __S(371, __c23, 3) as any as S.Schema<ListResearchVideoCommentsResponse>,
+  input: __S(512, __c32, 0) as any as S.Schema<ListResearchVideoCommentsRequest>,
+  output: __S(515, __c32, 3) as any as S.Schema<ListResearchVideoCommentsResponse>,
   errors: [],
   serviceErrors: TiktokServiceErrors,
   protocol: TiktokProtocol,
@@ -2361,8 +2658,8 @@ export const listVideos: API.PaginatedOperationMethod<
   ListVideosResponseDataVideosItem
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(384, __c24, 0) as any as S.Schema<ListVideosRequest>,
-    output: __S(386, __c24, 2) as any as S.Schema<ListVideosResponse>,
+    input: __S(528, __c33, 0) as any as S.Schema<ListVideosRequest>,
+    output: __S(530, __c33, 2) as any as S.Schema<ListVideosResponse>,
     errors: [],
     serviceErrors: TiktokServiceErrors,
     protocol: TiktokProtocol,
@@ -2389,8 +2686,8 @@ export const queryCommercialAds: API.OperationMethod<
   QueryCommercialAdsError,
   TiktokOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(417, __c26, 1) as any as S.Schema<QueryCommercialAdsRequest>,
-  output: __S(424, __c26, 8) as any as S.Schema<QueryCommercialAdsResponse>,
+  input: __S(577, __c36, 1) as any as S.Schema<QueryCommercialAdsRequest>,
+  output: __S(584, __c36, 8) as any as S.Schema<QueryCommercialAdsResponse>,
   errors: [],
   serviceErrors: TiktokServiceErrors,
   protocol: TiktokProtocol,
@@ -2407,8 +2704,8 @@ export const queryCommercialAdvertisers: API.OperationMethod<
   QueryCommercialAdvertisersError,
   TiktokOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(432, __c27, 0) as any as S.Schema<QueryCommercialAdvertisersRequest>,
-  output: __S(436, __c27, 4) as any as S.Schema<QueryCommercialAdvertisersResponse>,
+  input: __S(592, __c37, 0) as any as S.Schema<QueryCommercialAdvertisersRequest>,
+  output: __S(596, __c37, 4) as any as S.Schema<QueryCommercialAdvertisersResponse>,
   errors: [],
   serviceErrors: TiktokServiceErrors,
   protocol: TiktokProtocol,
@@ -2425,8 +2722,8 @@ export const queryCommercialContent: API.OperationMethod<
   QueryCommercialContentError,
   TiktokOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(449, __c28, 1) as any as S.Schema<QueryCommercialContentRequest>,
-  output: __S(455, __c28, 7) as any as S.Schema<QueryCommercialContentResponse>,
+  input: __S(609, __c38, 1) as any as S.Schema<QueryCommercialContentRequest>,
+  output: __S(615, __c38, 7) as any as S.Schema<QueryCommercialContentResponse>,
   errors: [],
   serviceErrors: TiktokServiceErrors,
   protocol: TiktokProtocol,
@@ -2443,8 +2740,8 @@ export const queryCreatorInfo: API.OperationMethod<
   QueryCreatorInfoError,
   TiktokOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(464, __c29, 0) as any as S.Schema<QueryCreatorInfoRequest>,
-  output: __S(466, __c29, 2) as any as S.Schema<QueryCreatorInfoResponse>,
+  input: __S(624, __c39, 0) as any as S.Schema<QueryCreatorInfoRequest>,
+  output: __S(626, __c39, 2) as any as S.Schema<QueryCreatorInfoResponse>,
   errors: [],
   serviceErrors: TiktokServiceErrors,
   protocol: TiktokProtocol,
@@ -2463,8 +2760,8 @@ export const queryResearchPlaylistInfo: API.PaginatedOperationMethod<
   number
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(480, __c30, 0) as any as S.Schema<QueryResearchPlaylistInfoRequest>,
-    output: __S(482, __c30, 2) as any as S.Schema<QueryResearchPlaylistInfoResponse>,
+    input: __S(640, __c40, 0) as any as S.Schema<QueryResearchPlaylistInfoRequest>,
+    output: __S(642, __c40, 2) as any as S.Schema<QueryResearchPlaylistInfoResponse>,
     errors: [],
     serviceErrors: TiktokServiceErrors,
     protocol: TiktokProtocol,
@@ -2491,8 +2788,8 @@ export const queryResearchShopInfo: API.OperationMethod<
   QueryResearchShopInfoError,
   TiktokOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(496, __c31, 0) as any as S.Schema<QueryResearchShopInfoRequest>,
-  output: __S(498, __c31, 2) as any as S.Schema<QueryResearchShopInfoResponse>,
+  input: __S(656, __c41, 0) as any as S.Schema<QueryResearchShopInfoRequest>,
+  output: __S(658, __c41, 2) as any as S.Schema<QueryResearchShopInfoResponse>,
   errors: [],
   serviceErrors: TiktokServiceErrors,
   protocol: TiktokProtocol,
@@ -2509,8 +2806,8 @@ export const queryResearchShopProducts: API.OperationMethod<
   QueryResearchShopProductsError,
   TiktokOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(528, __c33, 0) as any as S.Schema<QueryResearchShopProductsRequest>,
-  output: __S(530, __c33, 2) as any as S.Schema<QueryResearchShopProductsResponse>,
+  input: __S(672, __c42, 0) as any as S.Schema<QueryResearchShopProductsRequest>,
+  output: __S(674, __c42, 2) as any as S.Schema<QueryResearchShopProductsResponse>,
   errors: [],
   serviceErrors: TiktokServiceErrors,
   protocol: TiktokProtocol,
@@ -2527,8 +2824,8 @@ export const queryResearchShopReviews: API.OperationMethod<
   QueryResearchShopReviewsError,
   TiktokOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(544, __c34, 0) as any as S.Schema<QueryResearchShopReviewsRequest>,
-  output: __S(546, __c34, 2) as any as S.Schema<QueryResearchShopReviewsResponse>,
+  input: __S(688, __c43, 0) as any as S.Schema<QueryResearchShopReviewsRequest>,
+  output: __S(690, __c43, 2) as any as S.Schema<QueryResearchShopReviewsResponse>,
   errors: [],
   serviceErrors: TiktokServiceErrors,
   protocol: TiktokProtocol,
@@ -2545,8 +2842,8 @@ export const queryResearchUserInfo: API.OperationMethod<
   QueryResearchUserInfoError,
   TiktokOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(560, __c35, 0) as any as S.Schema<QueryResearchUserInfoRequest>,
-  output: __S(562, __c35, 2) as any as S.Schema<QueryResearchUserInfoResponse>,
+  input: __S(704, __c44, 0) as any as S.Schema<QueryResearchUserInfoRequest>,
+  output: __S(706, __c44, 2) as any as S.Schema<QueryResearchUserInfoResponse>,
   errors: [],
   serviceErrors: TiktokServiceErrors,
   protocol: TiktokProtocol,
@@ -2565,8 +2862,8 @@ export const queryResearchVideos: API.PaginatedOperationMethod<
   QueryResearchVideosResponseDataVideosItem
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(579, __c36, 3) as any as S.Schema<QueryResearchVideosRequest>,
-    output: __S(583, __c36, 7) as any as S.Schema<QueryResearchVideosResponse>,
+    input: __S(723, __c45, 3) as any as S.Schema<QueryResearchVideosRequest>,
+    output: __S(727, __c45, 7) as any as S.Schema<QueryResearchVideosResponse>,
     errors: [],
     serviceErrors: TiktokServiceErrors,
     protocol: TiktokProtocol,
@@ -2593,14 +2890,32 @@ export const queryVideos: API.OperationMethod<
   QueryVideosError,
   TiktokOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(593, __c37, 1) as any as S.Schema<QueryVideosRequest>,
-  output: __S(595, __c37, 3) as any as S.Schema<QueryVideosResponse>,
+  input: __S(753, __c47, 1) as any as S.Schema<QueryVideosRequest>,
+  output: __S(755, __c47, 3) as any as S.Schema<QueryVideosResponse>,
   errors: [],
   serviceErrors: TiktokServiceErrors,
   protocol: TiktokProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "QueryVideos",
+}));
+
+export type RespondToCollabInvitationError = TiktokOpError;
+/** Respond to a Collab Invitation */
+export const respondToCollabInvitation: API.OperationMethod<
+  RespondToCollabInvitationRequest,
+  RespondToCollabInvitationResponse,
+  RespondToCollabInvitationError,
+  TiktokOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(768, __c48, 0) as any as S.Schema<RespondToCollabInvitationRequest>,
+  output: __S(770, __c48, 2) as any as S.Schema<RespondToCollabInvitationResponse>,
+  errors: [],
+  serviceErrors: TiktokServiceErrors,
+  protocol: TiktokProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "RespondToCollabInvitation",
 }));
 
 export type RevokeOAuthTokenError = TiktokOpError;
@@ -2611,8 +2926,8 @@ export const revokeOAuthToken: API.OperationMethod<
   RevokeOAuthTokenError,
   TiktokPublicOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(608, __c38, 0) as any as S.Schema<RevokeOAuthTokenRequest>,
-  output: __S(609, __c38, 1) as any as S.Schema<RevokeOAuthTokenResponse>,
+  input: __S(784, __c49, 0) as any as S.Schema<RevokeOAuthTokenRequest>,
+  output: __S(785, __c49, 1) as any as S.Schema<RevokeOAuthTokenResponse>,
   errors: [],
   serviceErrors: TiktokServiceErrors,
   protocol: TiktokPublicProtocol,
@@ -2690,16 +3005,246 @@ function __c5(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          ad_published_date_range: __S(96, __c6, 0),
+          publish_id: S.String,
+        }).pipe(T.Http({ method: "POST", uri: "/v2/post/publish/status/fetch/", code: 200 })),
+      ).annotate({ identifier: "FetchPublishStatusRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          status: S.optional(S.String),
+          fail_reason: S.optional(S.String),
+          publicaly_available_post_id: S.optional(__S(96, __c6, 0)),
+          uploaded_bytes: S.optional(S.Number),
+          downloaded_bytes: S.optional(S.Number),
+        }),
+      ).annotate({ identifier: "FetchPublishStatusResponseData" });
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          data: S.optional(__S(81, __c5, 1)),
+          error: S.optional(__S(16, __c1, 0)),
+        }),
+      ).annotate({ identifier: "FetchPublishStatusResponse" });
+  }
+}
+function __c6(j: number): any {
+  switch (j) {
+    case 0:
+      return S.Array(S.Number);
+  }
+}
+function __c7(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          item_id: S.String,
+        }).pipe(T.Http({ method: "POST", uri: "/v2/collab/invitation/status/get/", code: 200 })),
+      ).annotate({ identifier: "GetCollabInvitationStatusRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          invitee_username: S.optional(S.String),
+          collab_invitation_status: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "GetCollabInvitationStatusResponseDataInviteesItem" });
+    case 2:
+      return S.Array(__S(113, __c7, 1));
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          has_collab: S.optional(S.Boolean),
+          invitees: S.optional(__S(114, __c7, 2)),
+          num_invitees: S.optional(S.Number),
+          num_pending_invitees: S.optional(S.Number),
+          num_accepted_invitees: S.optional(S.Number),
+          num_declined_invitees: S.optional(S.Number),
+        }),
+      ).annotate({ identifier: "GetCollabInvitationStatusResponseData" });
+    case 4:
+      return S.suspend(() =>
+        S.Struct({
+          data: S.optional(__S(115, __c7, 3)),
+          error: S.optional(__S(16, __c1, 0)),
+        }),
+      ).annotate({ identifier: "GetCollabInvitationStatusResponse" });
+  }
+}
+function __c8(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          fields: S.String.pipe(T.Query()),
+          ad_id: S.Number,
+        }).pipe(T.Http({ method: "POST", uri: "/v2/research/adlib/ad/detail/", code: 200 })),
+      ).annotate({ identifier: "GetCommercialAdDetailRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          profile_url: S.optional(S.String),
+          avatar_url: S.optional(S.String),
+          follower_count: S.optional(S.Number),
+        }),
+      ).annotate({ identifier: "GetCommercialAdDetailResponseDataAdvertiserTiktokAccount" });
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          business_id: S.optional(S.Number),
+          business_name: S.optional(S.String),
           country_code: S.optional(S.String),
-          advertiser_business_ids: S.optional(__S(720, __c45, 0)),
+          paid_by: S.optional(S.String),
+          tiktok_account: S.optional(__S(129, __c8, 1)),
+        }),
+      ).annotate({ identifier: "GetCommercialAdDetailResponseDataAdvertiser" });
+    case 3:
+      return S.Record(S.String, S.Boolean);
+    case 4:
+      return S.suspend(() =>
+        S.Struct({
+          number_of_users_targeted: S.optional(S.String),
+          country: S.optional(__S(32, __c2, 0)),
+          age: S.optional(__S(131, __c8, 3)),
+          gender: S.optional(__S(131, __c8, 3)),
+          audience_targeting: S.optional(S.String),
+          video_interactions: S.optional(S.String),
+          creator_interactions: S.optional(S.String),
+          interest: S.optional(S.String),
+          provinces: S.optional(__S(32, __c2, 0)),
+          cities: S.optional(__S(32, __c2, 0)),
+          languages: S.optional(__S(32, __c2, 0)),
+          device_models: S.optional(__S(32, __c2, 0)),
+          operating_systems: S.optional(__S(32, __c2, 0)),
+          high_spending_power: S.optional(S.String),
+          audience_targeting_exclude: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "GetCommercialAdDetailResponseDataAdGroupTargetingInfo" });
+    case 5:
+      return S.suspend(() =>
+        S.Struct({
+          targeting_info: S.optional(__S(132, __c8, 4)),
+        }),
+      ).annotate({ identifier: "GetCommercialAdDetailResponseDataAdGroup" });
+    case 6:
+      return S.Record(S.String, S.String);
+    case 7:
+      return S.suspend(() =>
+        S.Struct({
+          age: S.optional(S.String),
+          gender: S.optional(S.String),
+          unique_users_seen: S.optional(S.String),
+        }),
+      ).annotate({
+        identifier:
+          "GetCommercialAdDetailResponseDataAdReachUniqueUsersSeenBreakdownsItemBreakdownsItem",
+      });
+    case 8:
+      return S.Array(__S(135, __c8, 7));
+    case 9:
+      return S.suspend(() =>
+        S.Struct({
+          region: S.optional(S.String),
+          unique_users_seen: S.optional(S.String),
+          breakdowns: S.optional(__S(136, __c8, 8)),
+        }),
+      ).annotate({
+        identifier: "GetCommercialAdDetailResponseDataAdReachUniqueUsersSeenBreakdownsItem",
+      });
+    case 10:
+      return S.Array(__S(137, __c8, 9));
+    case 11:
+      return S.suspend(() =>
+        S.Struct({
+          unique_users_seen: S.optional(S.String),
+          unique_users_seen_by_country: S.optional(__S(134, __c8, 6)),
+          unique_users_seen_breakdowns: S.optional(__S(138, __c8, 10)),
+        }),
+      ).annotate({ identifier: "GetCommercialAdDetailResponseDataAdReach" });
+    case 12:
+      return S.suspend(() =>
+        S.Struct({
+          reasons: S.optional(__S(32, __c2, 0)),
+          affected_countries: S.optional(__S(32, __c2, 0)),
+          reporting_source: S.optional(S.String),
+          automated_notice: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "GetCommercialAdDetailResponseDataAdRejectionInfo" });
+    case 13:
+      return S.suspend(() =>
+        S.Struct({
+          id: S.optional(S.Number),
+          first_shown_date: S.optional(S.String),
+          last_shown_date: S.optional(S.String),
+          status: S.optional(S.String),
+          ad_videos: S.optional(__S(161, __c10, 1)),
+          image_urls: S.optional(__S(32, __c2, 0)),
+          reach: S.optional(__S(139, __c8, 11)),
+          rejection_info: S.optional(__S(140, __c8, 12)),
+          title: S.optional(S.String),
+          external_url: S.optional(S.String),
+          download_url: S.optional(S.String),
+          call_to_action: S.optional(S.String),
+          advertising_objective: S.optional(S.String),
+          subject: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "GetCommercialAdDetailResponseDataAd" });
+    case 14:
+      return S.suspend(() =>
+        S.Struct({
+          advertiser: S.optional(__S(130, __c8, 2)),
+          ad_group: S.optional(__S(133, __c8, 5)),
+          ad: S.optional(__S(141, __c8, 13)),
+        }),
+      ).annotate({ identifier: "GetCommercialAdDetailResponseData" });
+    case 15:
+      return S.suspend(() =>
+        S.Struct({
+          data: S.optional(__S(142, __c8, 14)),
+          error: S.optional(__S(144, __c9, 0)),
+        }),
+      ).annotate({ identifier: "GetCommercialAdDetailResponse" });
+  }
+}
+function __c9(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          code: S.optional(S.String),
+          message: S.optional(S.String),
+          log_id: S.optional(S.String),
+          http_status_code: S.optional(S.Number),
+        }),
+      ).annotate({ identifier: "GetCommercialAdDetailResponseError" });
+  }
+}
+function __c10(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          url: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "GetCommercialAdDetailResponseDataAdAdVideosItem" });
+    case 1:
+      return S.Array(__S(160, __c10, 0));
+  }
+}
+function __c11(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          ad_published_date_range: __S(192, __c12, 0),
+          country_code: S.optional(S.String),
+          advertiser_business_ids: S.optional(__S(96, __c6, 0)),
         }),
       ).annotate({ identifier: "GetCommercialAdReportRequestFilters" });
     case 1:
       return S.suspend(() =>
         S.Struct({
           fields: S.String.pipe(T.Query()),
-          filters: __S(80, __c5, 0),
+          filters: __S(176, __c11, 0),
         }).pipe(T.Http({ method: "POST", uri: "/v2/research/adlib/ad/report/", code: 200 })),
       ).annotate({ identifier: "GetCommercialAdReportRequest" });
     case 2:
@@ -2712,25 +3257,25 @@ function __c5(j: number): any {
         identifier: "GetCommercialAdReportResponseDataCountTimeSeriesByCountryValueItem",
       });
     case 3:
-      return S.Array(__S(82, __c5, 2));
+      return S.Array(__S(178, __c11, 2));
     case 4:
-      return S.Record(S.String, __S(83, __c5, 3));
+      return S.Record(S.String, __S(179, __c11, 3));
     case 5:
       return S.suspend(() =>
         S.Struct({
-          count_time_series_by_country: S.optional(__S(84, __c5, 4)),
+          count_time_series_by_country: S.optional(__S(180, __c11, 4)),
         }),
       ).annotate({ identifier: "GetCommercialAdReportResponseData" });
     case 6:
       return S.suspend(() =>
         S.Struct({
-          data: S.optional(__S(85, __c5, 5)),
-          error: S.optional(__S(752, __c47, 0)),
+          data: S.optional(__S(181, __c11, 5)),
+          error: S.optional(__S(144, __c9, 0)),
         }),
       ).annotate({ identifier: "GetCommercialAdReportResponse" });
   }
 }
-function __c6(j: number): any {
+function __c12(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2741,7 +3286,7 @@ function __c6(j: number): any {
       ).annotate({ identifier: "GetCommercialAdReportRequestFiltersAdPublishedDateRange" });
   }
 }
-function __c7(j: number): any {
+function __c13(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2760,13 +3305,13 @@ function __c7(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          data: S.optional(__S(113, __c7, 1)),
+          data: S.optional(__S(209, __c13, 1)),
           error: S.optional(__S(16, __c1, 0)),
         }),
       ).annotate({ identifier: "GetResearchValidationTaskStatusResponse" });
   }
 }
-function __c8(j: number): any {
+function __c14(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2784,7 +3329,7 @@ function __c8(j: number): any {
         }),
       ).annotate({ identifier: "GetTrendingMusicListResponseDataListItemTrendingHistoryItem" });
     case 2:
-      return S.Array(__S(129, __c8, 1));
+      return S.Array(__S(225, __c14, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
@@ -2804,29 +3349,29 @@ function __c8(j: number): any {
           preview_url: S.optional(S.String),
           genres: S.optional(__S(32, __c2, 0)),
           rank_position: S.optional(S.String),
-          trending_history: S.optional(__S(130, __c8, 2)),
-          full_duration_song_clip: S.optional(__S(131, __c8, 3)),
-          trending_song_clip: S.optional(__S(131, __c8, 3)),
+          trending_history: S.optional(__S(226, __c14, 2)),
+          full_duration_song_clip: S.optional(__S(227, __c14, 3)),
+          trending_song_clip: S.optional(__S(227, __c14, 3)),
         }),
       ).annotate({ identifier: "GetTrendingMusicListResponseDataListItem" });
     case 5:
-      return S.Array(__S(132, __c8, 4));
+      return S.Array(__S(228, __c14, 4));
     case 6:
       return S.suspend(() =>
         S.Struct({
-          list: S.optional(__S(133, __c8, 5)),
+          list: S.optional(__S(229, __c14, 5)),
         }),
       ).annotate({ identifier: "GetTrendingMusicListResponseData" });
     case 7:
       return S.suspend(() =>
         S.Struct({
-          data: S.optional(__S(134, __c8, 6)),
+          data: S.optional(__S(230, __c14, 6)),
           error: S.optional(__S(16, __c1, 0)),
         }),
       ).annotate({ identifier: "GetTrendingMusicListResponse" });
   }
 }
-function __c9(j: number): any {
+function __c15(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2856,19 +3401,19 @@ function __c9(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          user: S.optional(__S(145, __c9, 1)),
+          user: S.optional(__S(241, __c15, 1)),
         }),
       ).annotate({ identifier: "GetUserInfoResponseData" });
     case 3:
       return S.suspend(() =>
         S.Struct({
-          data: S.optional(__S(146, __c9, 2)),
+          data: S.optional(__S(242, __c15, 2)),
           error: S.optional(__S(16, __c1, 0)),
         }),
       ).annotate({ identifier: "GetUserInfoResponse" });
   }
 }
-function __c10(j: number): any {
+function __c16(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2895,8 +3440,8 @@ function __c10(j: number): any {
         S.Struct({
           media_type: S.String,
           post_mode: S.String,
-          post_info: __S(160, __c10, 0),
-          source_info: __S(161, __c10, 1),
+          post_info: __S(256, __c16, 0),
+          source_info: __S(257, __c16, 1),
           is_aigc: S.optional(S.Boolean),
         }).pipe(T.Http({ method: "POST", uri: "/v2/post/publish/content/init/", code: 200 })),
       ).annotate({ identifier: "InitContentPublishRequest" });
@@ -2909,13 +3454,13 @@ function __c10(j: number): any {
     case 4:
       return S.suspend(() =>
         S.Struct({
-          data: S.optional(__S(163, __c10, 3)),
+          data: S.optional(__S(259, __c16, 3)),
           error: S.optional(__S(16, __c1, 0)),
         }),
       ).annotate({ identifier: "InitContentPublishResponse" });
   }
 }
-function __c11(j: number): any {
+function __c17(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2930,12 +3475,12 @@ function __c11(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          source_info: __S(176, __c11, 0),
+          source_info: __S(272, __c17, 0),
         }).pipe(T.Http({ method: "POST", uri: "/v2/post/publish/inbox/video/init/", code: 200 })),
       ).annotate({ identifier: "InitInboxVideoPublishRequest" });
   }
 }
-function __c12(j: number): any {
+function __c18(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2947,13 +3492,13 @@ function __c12(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          data: S.optional(__S(192, __c12, 0)),
+          data: S.optional(__S(288, __c18, 0)),
           error: S.optional(__S(16, __c1, 0)),
         }),
       ).annotate({ identifier: "InitInboxVideoPublishResponse" });
   }
 }
-function __c13(j: number): any {
+function __c19(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2962,6 +3507,12 @@ function __c13(j: number): any {
         }),
       ).annotate({ identifier: "InitVideoPublishRequestPostInfoMusicSoundInfo" });
     case 1:
+      return S.suspend(() =>
+        S.Struct({
+          invitee_username: __S(32, __c2, 0),
+        }),
+      ).annotate({ identifier: "InitVideoPublishRequestPostInfoCollab" });
+    case 2:
       return S.suspend(() =>
         S.Struct({
           privacy_level: S.String,
@@ -2973,10 +3524,11 @@ function __c13(j: number): any {
           brand_content_toggle: S.Boolean,
           brand_organic_toggle: S.Boolean,
           is_aigc: S.optional(S.Boolean),
-          music_sound_info: S.optional(__S(208, __c13, 0)),
+          music_sound_info: S.optional(__S(304, __c19, 0)),
+          collab: S.optional(__S(305, __c19, 1)),
         }),
       ).annotate({ identifier: "InitVideoPublishRequestPostInfo" });
-    case 2:
+    case 3:
       return S.suspend(() =>
         S.Struct({
           source: S.String,
@@ -2986,145 +3538,13 @@ function __c13(j: number): any {
           total_chunk_count: S.optional(S.Number),
         }),
       ).annotate({ identifier: "InitVideoPublishRequestSourceInfo" });
-    case 3:
+    case 4:
       return S.suspend(() =>
         S.Struct({
-          post_info: __S(209, __c13, 1),
-          source_info: __S(210, __c13, 2),
+          post_info: __S(306, __c19, 2),
+          source_info: __S(307, __c19, 3),
         }).pipe(T.Http({ method: "POST", uri: "/v2/post/publish/video/init/", code: 200 })),
       ).annotate({ identifier: "InitVideoPublishRequest" });
-  }
-}
-function __c14(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          username: S.String,
-          max_count: S.optional(S.Number),
-          cursor: S.optional(S.Number),
-        }).pipe(T.Http({ method: "POST", uri: "/v2/research/user/followers/", code: 200 })),
-      ).annotate({ identifier: "ListResearchUserFollowersRequest" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          user_followers: S.optional(__S(241, __c15, 1)),
-          cursor: S.optional(S.Number),
-          has_more: S.optional(S.Boolean),
-        }),
-      ).annotate({ identifier: "ListResearchUserFollowersResponseData" });
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
-          data: __S(225, __c14, 1),
-          error: S.optional(__S(16, __c1, 0)),
-        }),
-      ).annotate({ identifier: "ListResearchUserFollowersResponse" });
-  }
-}
-function __c15(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          display_name: S.optional(S.String),
-          username: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "ListResearchUserFollowersResponseDataUserFollowersItem" });
-    case 1:
-      return S.Array(__S(240, __c15, 0));
-  }
-}
-function __c16(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          username: S.String,
-          max_count: S.optional(S.Number),
-          cursor: S.optional(S.Number),
-        }).pipe(T.Http({ method: "POST", uri: "/v2/research/user/following/", code: 200 })),
-      ).annotate({ identifier: "ListResearchUserFollowingRequest" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          user_following: S.optional(__S(241, __c15, 1)),
-          cursor: S.optional(S.Number),
-          has_more: S.optional(S.Boolean),
-        }),
-      ).annotate({ identifier: "ListResearchUserFollowingResponseData" });
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
-          data: __S(257, __c16, 1),
-          error: S.optional(__S(16, __c1, 0)),
-        }),
-      ).annotate({ identifier: "ListResearchUserFollowingResponse" });
-  }
-}
-function __c17(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          fields: S.String.pipe(T.Query()),
-          username: S.String,
-          max_count: S.optional(S.Number),
-          cursor: S.optional(S.Number),
-        }).pipe(T.Http({ method: "POST", uri: "/v2/research/user/liked_videos/", code: 200 })),
-      ).annotate({ identifier: "ListResearchUserLikedVideosRequest" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          user_liked_videos: S.optional(__S(289, __c18, 1)),
-          cursor: S.optional(S.Number),
-          has_more: S.optional(S.Boolean),
-        }),
-      ).annotate({ identifier: "ListResearchUserLikedVideosResponseData" });
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
-          data: __S(273, __c17, 1),
-          error: S.optional(__S(16, __c1, 0)),
-        }),
-      ).annotate({ identifier: "ListResearchUserLikedVideosResponse" });
-  }
-}
-function __c18(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          id: S.optional(S.Number),
-          create_time: S.optional(S.Number),
-          username: S.optional(S.String),
-          region_code: S.optional(S.String),
-          video_description: S.optional(S.String),
-          music_id: S.optional(S.Number),
-          like_count: S.optional(S.Number),
-          comment_count: S.optional(S.Number),
-          share_count: S.optional(S.Number),
-          view_count: S.optional(S.Number),
-          hashtag_names: S.optional(__S(32, __c2, 0)),
-          hashtag_info_list: S.optional(__S(304, __c19, 0)),
-          sticker_info_list: S.optional(__S(304, __c19, 0)),
-          effect_info_list: S.optional(__S(304, __c19, 0)),
-          video_mention_list: S.optional(__S(32, __c2, 0)),
-          video_label: S.optional(__S(304, __c19, 0)),
-          video_duration: S.optional(S.Number),
-          is_stem_verified: S.optional(S.Boolean),
-          favorites_count: S.optional(S.Number),
-          video_tag: S.optional(__S(304, __c19, 0)),
-        }),
-      ).annotate({ identifier: "ListResearchUserLikedVideosResponseDataUserLikedVideosItem" });
-    case 1:
-      return S.Array(__S(288, __c18, 0));
-  }
-}
-function __c19(j: number): any {
-  switch (j) {
-    case 0:
-      return S.Record(S.String, S.Unknown);
   }
 }
 function __c20(j: number): any {
@@ -3142,6 +3562,242 @@ function __c21(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          item_id: S.String,
+        }).pipe(
+          T.Http({ method: "POST", uri: "/v2/post/publish/collab/post_list/leave/", code: 200 }),
+        ),
+      ).annotate({ identifier: "LeaveCollaborationRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          left_collab: S.optional(S.Boolean),
+        }),
+      ).annotate({ identifier: "LeaveCollaborationResponseData" });
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          data: S.optional(__S(337, __c21, 1)),
+          error: S.optional(__S(16, __c1, 0)),
+        }),
+      ).annotate({ identifier: "LeaveCollaborationResponse" });
+  }
+}
+function __c22(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({}).pipe(
+          T.Http({ method: "GET", uri: "/v2/post/publish/collab/post_list/", code: 200 }),
+        ),
+      ).annotate({ identifier: "ListCollabPostsRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          active_collaborator_username: S.optional(S.String),
+          active_collaborator_nickname: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "ListCollabPostsResponseDataPostsItemActiveCollaboratorsItem" });
+    case 2:
+      return S.Array(__S(353, __c22, 1));
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          is_accepted_invitee: S.optional(S.Boolean),
+          active_collaborators: S.optional(__S(354, __c22, 2)),
+          collab_video_link: S.optional(S.String),
+          collab_video_embed_link: S.optional(S.String),
+          item_created_at: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "ListCollabPostsResponseDataPostsItem" });
+    case 4:
+      return S.Array(__S(355, __c22, 3));
+    case 5:
+      return S.suspend(() =>
+        S.Struct({
+          posts: S.optional(__S(356, __c22, 4)),
+        }),
+      ).annotate({ identifier: "ListCollabPostsResponseData" });
+    case 6:
+      return S.suspend(() =>
+        S.Struct({
+          data: S.optional(__S(357, __c22, 5)),
+          error: S.optional(__S(16, __c1, 0)),
+        }),
+      ).annotate({ identifier: "ListCollabPostsResponse" });
+  }
+}
+function __c23(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({}).pipe(
+          T.Http({ method: "GET", uri: "/v2/post/publish/collab/invitation/", code: 200 }),
+        ),
+      ).annotate({ identifier: "ListPendingCollabInvitationsRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          initiator_username: S.optional(S.String),
+          initiator_nickname: S.optional(S.String),
+          collab_video_link: S.optional(S.String),
+          collab_video_embed_link: S.optional(S.String),
+          collab_invitation_created_at: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "ListPendingCollabInvitationsResponseDataInvitationsItem" });
+    case 2:
+      return S.Array(__S(369, __c23, 1));
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          invitations: S.optional(__S(370, __c23, 2)),
+        }),
+      ).annotate({ identifier: "ListPendingCollabInvitationsResponseData" });
+    case 4:
+      return S.suspend(() =>
+        S.Struct({
+          data: S.optional(__S(371, __c23, 3)),
+          error: S.optional(__S(16, __c1, 0)),
+        }),
+      ).annotate({ identifier: "ListPendingCollabInvitationsResponse" });
+  }
+}
+function __c24(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          username: S.String,
+          max_count: S.optional(S.Number),
+          cursor: S.optional(S.Number),
+        }).pipe(T.Http({ method: "POST", uri: "/v2/research/user/followers/", code: 200 })),
+      ).annotate({ identifier: "ListResearchUserFollowersRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          user_followers: S.optional(__S(401, __c25, 1)),
+          cursor: S.optional(S.Number),
+          has_more: S.optional(S.Boolean),
+        }),
+      ).annotate({ identifier: "ListResearchUserFollowersResponseData" });
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          data: __S(385, __c24, 1),
+          error: S.optional(__S(16, __c1, 0)),
+        }),
+      ).annotate({ identifier: "ListResearchUserFollowersResponse" });
+  }
+}
+function __c25(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          display_name: S.optional(S.String),
+          username: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "ListResearchUserFollowersResponseDataUserFollowersItem" });
+    case 1:
+      return S.Array(__S(400, __c25, 0));
+  }
+}
+function __c26(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          username: S.String,
+          max_count: S.optional(S.Number),
+          cursor: S.optional(S.Number),
+        }).pipe(T.Http({ method: "POST", uri: "/v2/research/user/following/", code: 200 })),
+      ).annotate({ identifier: "ListResearchUserFollowingRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          user_following: S.optional(__S(401, __c25, 1)),
+          cursor: S.optional(S.Number),
+          has_more: S.optional(S.Boolean),
+        }),
+      ).annotate({ identifier: "ListResearchUserFollowingResponseData" });
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          data: __S(417, __c26, 1),
+          error: S.optional(__S(16, __c1, 0)),
+        }),
+      ).annotate({ identifier: "ListResearchUserFollowingResponse" });
+  }
+}
+function __c27(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          fields: S.String.pipe(T.Query()),
+          username: S.String,
+          max_count: S.optional(S.Number),
+          cursor: S.optional(S.Number),
+        }).pipe(T.Http({ method: "POST", uri: "/v2/research/user/liked_videos/", code: 200 })),
+      ).annotate({ identifier: "ListResearchUserLikedVideosRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          user_liked_videos: S.optional(__S(449, __c28, 1)),
+          cursor: S.optional(S.Number),
+          has_more: S.optional(S.Boolean),
+        }),
+      ).annotate({ identifier: "ListResearchUserLikedVideosResponseData" });
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          data: __S(433, __c27, 1),
+          error: S.optional(__S(16, __c1, 0)),
+        }),
+      ).annotate({ identifier: "ListResearchUserLikedVideosResponse" });
+  }
+}
+function __c28(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          id: S.optional(S.Number),
+          create_time: S.optional(S.Number),
+          username: S.optional(S.String),
+          region_code: S.optional(S.String),
+          video_description: S.optional(S.String),
+          music_id: S.optional(S.Number),
+          like_count: S.optional(S.Number),
+          comment_count: S.optional(S.Number),
+          share_count: S.optional(S.Number),
+          view_count: S.optional(S.Number),
+          hashtag_names: S.optional(__S(32, __c2, 0)),
+          hashtag_info_list: S.optional(__S(464, __c29, 0)),
+          sticker_info_list: S.optional(__S(464, __c29, 0)),
+          effect_info_list: S.optional(__S(464, __c29, 0)),
+          video_mention_list: S.optional(__S(32, __c2, 0)),
+          video_label: S.optional(__S(464, __c29, 0)),
+          video_duration: S.optional(S.Number),
+          is_stem_verified: S.optional(S.Boolean),
+          favorites_count: S.optional(S.Number),
+          video_tag: S.optional(__S(464, __c29, 0)),
+        }),
+      ).annotate({ identifier: "ListResearchUserLikedVideosResponseDataUserLikedVideosItem" });
+    case 1:
+      return S.Array(__S(448, __c28, 0));
+  }
+}
+function __c29(j: number): any {
+  switch (j) {
+    case 0:
+      return S.Record(S.String, S.Unknown);
+  }
+}
+function __c30(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
           fields: S.String.pipe(T.Query()),
           username: S.String,
         }).pipe(T.Http({ method: "POST", uri: "/v2/research/user/pinned_videos/", code: 200 })),
@@ -3149,19 +3805,19 @@ function __c21(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          pinned_videos_list: S.optional(__S(289, __c18, 1)),
+          pinned_videos_list: S.optional(__S(449, __c28, 1)),
         }),
       ).annotate({ identifier: "ListResearchUserPinnedVideosResponseData" });
     case 2:
       return S.suspend(() =>
         S.Struct({
-          data: S.optional(__S(337, __c21, 1)),
+          data: S.optional(__S(481, __c30, 1)),
           error: S.optional(__S(16, __c1, 0)),
         }),
       ).annotate({ identifier: "ListResearchUserPinnedVideosResponse" });
   }
 }
-function __c22(j: number): any {
+function __c31(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3175,7 +3831,7 @@ function __c22(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          user_reposted_videos: S.optional(__S(289, __c18, 1)),
+          user_reposted_videos: S.optional(__S(449, __c28, 1)),
           cursor: S.optional(S.Number),
           has_more: S.optional(S.Boolean),
         }),
@@ -3183,13 +3839,13 @@ function __c22(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          data: __S(353, __c22, 1),
+          data: __S(497, __c31, 1),
           error: S.optional(__S(16, __c1, 0)),
         }),
       ).annotate({ identifier: "ListResearchUserRepostedVideosResponse" });
   }
 }
-function __c23(j: number): any {
+function __c32(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3217,7 +3873,7 @@ function __c23(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          comments: S.optional(__S(369, __c23, 1)),
+          comments: S.optional(__S(513, __c32, 1)),
           cursor: S.optional(S.Number),
           has_more: S.optional(S.Boolean),
         }),
@@ -3225,13 +3881,13 @@ function __c23(j: number): any {
     case 3:
       return S.suspend(() =>
         S.Struct({
-          data: S.optional(__S(370, __c23, 2)),
+          data: S.optional(__S(514, __c32, 2)),
           error: S.optional(__S(16, __c1, 0)),
         }),
       ).annotate({ identifier: "ListResearchVideoCommentsResponse" });
   }
 }
-function __c24(j: number): any {
+function __c33(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3244,7 +3900,7 @@ function __c24(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          videos: S.optional(__S(401, __c25, 1)),
+          videos: S.optional(__S(545, __c34, 1)),
           cursor: S.optional(S.Number),
           has_more: S.optional(S.Boolean),
         }),
@@ -3252,13 +3908,13 @@ function __c24(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          data: __S(385, __c24, 1),
+          data: __S(529, __c33, 1),
           error: S.optional(__S(16, __c1, 0)),
         }),
       ).annotate({ identifier: "ListVideosResponse" });
   }
 }
-function __c25(j: number): any {
+function __c34(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3282,15 +3938,44 @@ function __c25(j: number): any {
         }),
       ).annotate({ identifier: "ListVideosResponseDataVideosItem" });
     case 1:
-      return S.Array(__S(400, __c25, 0));
+      return S.Array(__S(544, __c34, 0));
   }
 }
-function __c26(j: number): any {
+function __c35(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({}).pipe(
+          T.Http({
+            method: "GET",
+            uri: "/v2/post/publish/collab/initiation_eligibility/",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "CheckCollabEligibilityRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          collab_access: S.optional(S.Boolean),
+          collabs_this_month: S.optional(S.Number),
+          collab_limit_reached: S.optional(S.Boolean),
+        }),
+      ).annotate({ identifier: "CheckCollabEligibilityResponseData" });
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          data: S.optional(__S(561, __c35, 1)),
+          error: S.optional(__S(16, __c1, 0)),
+        }),
+      ).annotate({ identifier: "CheckCollabEligibilityResponse" });
+  }
+}
+function __c36(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          ad_published_date_range: __S(96, __c6, 0),
+          ad_published_date_range: __S(192, __c12, 0),
           country_code_list: S.optional(__S(32, __c2, 0)),
           ad_type: S.optional(S.String),
           ad_status: S.optional(S.String),
@@ -3303,7 +3988,7 @@ function __c26(j: number): any {
       return S.suspend(() =>
         S.Struct({
           fields: S.String.pipe(T.Query()),
-          filters: __S(416, __c26, 0),
+          filters: __S(576, __c36, 0),
           search_term: S.optional(S.String),
           search_type: S.optional(S.String),
           max_count: S.optional(S.Number),
@@ -3323,9 +4008,9 @@ function __c26(j: number): any {
           first_shown_date: S.optional(S.String),
           last_shown_date: S.optional(S.String),
           status: S.optional(S.String),
-          videos: S.optional(__S(769, __c48, 1)),
+          videos: S.optional(__S(161, __c10, 1)),
           image_urls: S.optional(__S(32, __c2, 0)),
-          reach: S.optional(__S(418, __c26, 2)),
+          reach: S.optional(__S(578, __c36, 2)),
         }),
       ).annotate({ identifier: "QueryCommercialAdsResponseDataAdsItemAd" });
     case 4:
@@ -3339,16 +4024,16 @@ function __c26(j: number): any {
     case 5:
       return S.suspend(() =>
         S.Struct({
-          ad: S.optional(__S(419, __c26, 3)),
-          advertiser: S.optional(__S(420, __c26, 4)),
+          ad: S.optional(__S(579, __c36, 3)),
+          advertiser: S.optional(__S(580, __c36, 4)),
         }),
       ).annotate({ identifier: "QueryCommercialAdsResponseDataAdsItem" });
     case 6:
-      return S.Array(__S(421, __c26, 5));
+      return S.Array(__S(581, __c36, 5));
     case 7:
       return S.suspend(() =>
         S.Struct({
-          ads: S.optional(__S(422, __c26, 6)),
+          ads: S.optional(__S(582, __c36, 6)),
           has_more: S.optional(S.Boolean),
           search_id: S.optional(S.String),
         }),
@@ -3356,13 +4041,13 @@ function __c26(j: number): any {
     case 8:
       return S.suspend(() =>
         S.Struct({
-          data: S.optional(__S(423, __c26, 7)),
-          error: S.optional(__S(752, __c47, 0)),
+          data: S.optional(__S(583, __c36, 7)),
+          error: S.optional(__S(144, __c9, 0)),
         }),
       ).annotate({ identifier: "QueryCommercialAdsResponse" });
   }
 }
-function __c27(j: number): any {
+function __c37(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3381,28 +4066,28 @@ function __c27(j: number): any {
         }),
       ).annotate({ identifier: "QueryCommercialAdvertisersResponseDataAdvertisersItem" });
     case 2:
-      return S.Array(__S(433, __c27, 1));
+      return S.Array(__S(593, __c37, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          advertisers: S.optional(__S(434, __c27, 2)),
+          advertisers: S.optional(__S(594, __c37, 2)),
         }),
       ).annotate({ identifier: "QueryCommercialAdvertisersResponseData" });
     case 4:
       return S.suspend(() =>
         S.Struct({
-          data: S.optional(__S(435, __c27, 3)),
-          error: S.optional(__S(752, __c47, 0)),
+          data: S.optional(__S(595, __c37, 3)),
+          error: S.optional(__S(144, __c9, 0)),
         }),
       ).annotate({ identifier: "QueryCommercialAdvertisersResponse" });
   }
 }
-function __c28(j: number): any {
+function __c38(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          content_published_date_range: __S(96, __c6, 0),
+          content_published_date_range: __S(192, __c12, 0),
           creator_country_code: S.optional(S.String),
           creator_usernames: S.optional(__S(32, __c2, 0)),
         }),
@@ -3411,7 +4096,7 @@ function __c28(j: number): any {
       return S.suspend(() =>
         S.Struct({
           fields: S.String.pipe(T.Query()),
-          filters: __S(448, __c28, 0),
+          filters: __S(608, __c38, 0),
           max_count: S.optional(S.Number),
           search_id: S.optional(S.String),
         }).pipe(
@@ -3445,16 +4130,16 @@ function __c28(j: number): any {
           create_timestamp: S.optional(S.Number),
           label: S.optional(S.String),
           brand_names: S.optional(__S(32, __c2, 0)),
-          creator: S.optional(__S(450, __c28, 2)),
-          video: S.optional(__S(451, __c28, 3)),
+          creator: S.optional(__S(610, __c38, 2)),
+          video: S.optional(__S(611, __c38, 3)),
         }),
       ).annotate({ identifier: "QueryCommercialContentResponseDataCommercialContentsItem" });
     case 5:
-      return S.Array(__S(452, __c28, 4));
+      return S.Array(__S(612, __c38, 4));
     case 6:
       return S.suspend(() =>
         S.Struct({
-          commercial_contents: S.optional(__S(453, __c28, 5)),
+          commercial_contents: S.optional(__S(613, __c38, 5)),
           has_more: S.optional(S.Boolean),
           search_id: S.optional(S.String),
         }),
@@ -3462,13 +4147,13 @@ function __c28(j: number): any {
     case 7:
       return S.suspend(() =>
         S.Struct({
-          data: S.optional(__S(454, __c28, 6)),
-          error: S.optional(__S(752, __c47, 0)),
+          data: S.optional(__S(614, __c38, 6)),
+          error: S.optional(__S(144, __c9, 0)),
         }),
       ).annotate({ identifier: "QueryCommercialContentResponse" });
   }
 }
-function __c29(j: number): any {
+function __c39(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3492,13 +4177,13 @@ function __c29(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          data: S.optional(__S(465, __c29, 1)),
+          data: S.optional(__S(625, __c39, 1)),
           error: S.optional(__S(16, __c1, 0)),
         }),
       ).annotate({ identifier: "QueryCreatorInfoResponse" });
   }
 }
-function __c30(j: number): any {
+function __c40(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3516,7 +4201,7 @@ function __c30(j: number): any {
           playlist_item_total: S.optional(S.Number),
           playlist_last_updated: S.optional(S.Number),
           playlist_name: S.optional(S.String),
-          playlist_video_ids: S.optional(__S(720, __c45, 0)),
+          playlist_video_ids: S.optional(__S(96, __c6, 0)),
           has_more: S.optional(S.Boolean),
           cursor: S.optional(S.Number),
         }),
@@ -3524,13 +4209,13 @@ function __c30(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          data: __S(481, __c30, 1),
+          data: __S(641, __c40, 1),
           error: S.optional(__S(16, __c1, 0)),
         }),
       ).annotate({ identifier: "QueryResearchPlaylistInfoResponse" });
   }
 }
-function __c31(j: number): any {
+function __c41(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3553,42 +4238,13 @@ function __c31(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          data: S.optional(__S(497, __c31, 1)),
+          data: S.optional(__S(657, __c41, 1)),
           error: S.optional(__S(16, __c1, 0)),
         }),
       ).annotate({ identifier: "QueryResearchShopInfoResponse" });
   }
 }
-function __c32(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          fields: S.String.pipe(T.Query()),
-          request_id: S.Number,
-        }).pipe(T.Http({ method: "POST", uri: "/v2/user/data/check/", code: 200 })),
-      ).annotate({ identifier: "CheckUserDataRequest" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          request_id: S.optional(S.Number),
-          apply_time: S.optional(S.Number),
-          collect_time: S.optional(S.Number),
-          status: S.optional(S.String),
-          data_format: S.optional(S.String),
-          category_selection_list: S.optional(__S(32, __c2, 0)),
-        }),
-      ).annotate({ identifier: "CheckUserDataResponseData" });
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
-          data: S.optional(__S(513, __c32, 1)),
-          error: S.optional(__S(16, __c1, 0)),
-        }),
-      ).annotate({ identifier: "CheckUserDataResponse" });
-  }
-}
-function __c33(j: number): any {
+function __c42(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3620,13 +4276,13 @@ function __c33(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          data: S.optional(__S(529, __c33, 1)),
+          data: S.optional(__S(673, __c42, 1)),
           error: S.optional(__S(16, __c1, 0)),
         }),
       ).annotate({ identifier: "QueryResearchShopProductsResponse" });
   }
 }
-function __c34(j: number): any {
+function __c43(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3650,13 +4306,13 @@ function __c34(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          data: S.optional(__S(545, __c34, 1)),
+          data: S.optional(__S(689, __c43, 1)),
           error: S.optional(__S(16, __c1, 0)),
         }),
       ).annotate({ identifier: "QueryResearchShopReviewsResponse" });
   }
 }
-function __c35(j: number): any {
+function __c44(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3682,13 +4338,13 @@ function __c35(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          data: S.optional(__S(561, __c35, 1)),
+          data: S.optional(__S(705, __c44, 1)),
           error: S.optional(__S(16, __c1, 0)),
         }),
       ).annotate({ identifier: "QueryResearchUserInfoResponse" });
   }
 }
-function __c36(j: number): any {
+function __c45(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3699,20 +4355,20 @@ function __c36(j: number): any {
         }),
       ).annotate({ identifier: "QueryResearchVideosRequestQueryAndItem" });
     case 1:
-      return S.Array(__S(576, __c36, 0));
+      return S.Array(__S(720, __c45, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          and: S.optional(__S(577, __c36, 1)),
-          or: S.optional(__S(577, __c36, 1)),
-          not: S.optional(__S(577, __c36, 1)),
+          and: S.optional(__S(721, __c45, 1)),
+          or: S.optional(__S(721, __c45, 1)),
+          not: S.optional(__S(721, __c45, 1)),
         }),
       ).annotate({ identifier: "QueryResearchVideosRequestQuery" });
     case 3:
       return S.suspend(() =>
         S.Struct({
           fields: S.String.pipe(T.Query()),
-          query: __S(578, __c36, 2),
+          query: __S(722, __c45, 2),
           start_date: S.String,
           end_date: S.String,
           max_count: S.optional(S.Number),
@@ -3736,25 +4392,25 @@ function __c36(j: number): any {
           view_count: S.optional(S.Number),
           effect_ids: S.optional(__S(32, __c2, 0)),
           hashtag_names: S.optional(__S(32, __c2, 0)),
-          hashtag_info_list: S.optional(__S(304, __c19, 0)),
-          sticker_info_list: S.optional(__S(304, __c19, 0)),
-          effect_info_list: S.optional(__S(304, __c19, 0)),
+          hashtag_info_list: S.optional(__S(464, __c29, 0)),
+          sticker_info_list: S.optional(__S(464, __c29, 0)),
+          effect_info_list: S.optional(__S(464, __c29, 0)),
           video_mention_list: S.optional(__S(32, __c2, 0)),
-          video_label: S.optional(__S(304, __c19, 0)),
+          video_label: S.optional(__S(464, __c29, 0)),
           playlist_id: S.optional(S.Number),
           voice_to_text: S.optional(S.String),
           is_stem_verified: S.optional(S.Boolean),
           video_duration: S.optional(S.Number),
           favorites_count: S.optional(S.Number),
-          video_tag: S.optional(__S(304, __c19, 0)),
+          video_tag: S.optional(__S(464, __c29, 0)),
         }),
       ).annotate({ identifier: "QueryResearchVideosResponseDataVideosItem" });
     case 5:
-      return S.Array(__S(580, __c36, 4));
+      return S.Array(__S(724, __c45, 4));
     case 6:
       return S.suspend(() =>
         S.Struct({
-          videos: S.optional(__S(581, __c36, 5)),
+          videos: S.optional(__S(725, __c45, 5)),
           cursor: S.optional(S.Number),
           has_more: S.optional(S.Boolean),
           search_id: S.optional(S.String),
@@ -3763,13 +4419,36 @@ function __c36(j: number): any {
     case 7:
       return S.suspend(() =>
         S.Struct({
-          data: __S(582, __c36, 6),
+          data: __S(726, __c45, 6),
           error: S.optional(__S(16, __c1, 0)),
         }),
       ).annotate({ identifier: "QueryResearchVideosResponse" });
   }
 }
-function __c37(j: number): any {
+function __c46(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          creator_username: S.String.pipe(T.Query()),
+        }).pipe(T.Http({ method: "GET", uri: "/v2/post/publish/check_username/", code: 200 })),
+      ).annotate({ identifier: "CheckInviteeUsernameRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          valid_username: S.optional(S.Boolean),
+        }),
+      ).annotate({ identifier: "CheckInviteeUsernameResponseData" });
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          data: S.optional(__S(737, __c46, 1)),
+          error: S.optional(__S(16, __c1, 0)),
+        }),
+      ).annotate({ identifier: "CheckInviteeUsernameResponse" });
+  }
+}
+function __c47(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3781,25 +4460,51 @@ function __c37(j: number): any {
       return S.suspend(() =>
         S.Struct({
           fields: S.String.pipe(T.Query()),
-          filters: __S(592, __c37, 0),
+          filters: __S(752, __c47, 0),
         }).pipe(T.Http({ method: "POST", uri: "/v2/video/query/", code: 200 })),
       ).annotate({ identifier: "QueryVideosRequest" });
     case 2:
       return S.suspend(() =>
         S.Struct({
-          videos: S.optional(__S(401, __c25, 1)),
+          videos: S.optional(__S(545, __c34, 1)),
         }),
       ).annotate({ identifier: "QueryVideosResponseData" });
     case 3:
       return S.suspend(() =>
         S.Struct({
-          data: S.optional(__S(594, __c37, 2)),
+          data: S.optional(__S(754, __c47, 2)),
           error: S.optional(__S(16, __c1, 0)),
         }),
       ).annotate({ identifier: "QueryVideosResponse" });
   }
 }
-function __c38(j: number): any {
+function __c48(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          item_id: S.String,
+          invitation_decision: S.Number,
+        }).pipe(
+          T.Http({ method: "POST", uri: "/v2/post/publish/collab/invitation/respond/", code: 200 }),
+        ),
+      ).annotate({ identifier: "RespondToCollabInvitationRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          invitation_status: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "RespondToCollabInvitationResponseData" });
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          data: S.optional(__S(769, __c48, 1)),
+          error: S.optional(__S(16, __c1, 0)),
+        }),
+      ).annotate({ identifier: "RespondToCollabInvitationResponse" });
+  }
+}
+function __c49(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3822,7 +4527,36 @@ function __c38(j: number): any {
       });
   }
 }
-function __c39(j: number): any {
+function __c50(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          fields: S.String.pipe(T.Query()),
+          request_id: S.Number,
+        }).pipe(T.Http({ method: "POST", uri: "/v2/user/data/check/", code: 200 })),
+      ).annotate({ identifier: "CheckUserDataRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          request_id: S.optional(S.Number),
+          apply_time: S.optional(S.Number),
+          collect_time: S.optional(S.Number),
+          status: S.optional(S.String),
+          data_format: S.optional(S.String),
+          category_selection_list: S.optional(__S(32, __c2, 0)),
+        }),
+      ).annotate({ identifier: "CheckUserDataResponseData" });
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          data: S.optional(__S(801, __c50, 1)),
+          error: S.optional(__S(16, __c1, 0)),
+        }),
+      ).annotate({ identifier: "CheckUserDataResponse" });
+  }
+}
+function __c51(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3857,7 +4591,7 @@ function __c39(j: number): any {
       ).annotate({ identifier: "CreateOAuthTokenResponse" });
   }
 }
-function __c40(j: number): any {
+function __c52(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3886,13 +4620,13 @@ function __c40(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          data: S.optional(__S(641, __c40, 1)),
+          data: S.optional(__S(833, __c52, 1)),
           error: S.optional(__S(16, __c1, 0)),
         }),
       ).annotate({ identifier: "CreateResearchValidationTaskResponse" });
   }
 }
-function __c41(j: number): any {
+function __c53(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3904,7 +4638,7 @@ function __c41(j: number): any {
       ).annotate({ identifier: "DownloadResearchValidationTaskRequest" });
   }
 }
-function __c42(j: number): any {
+function __c54(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3915,7 +4649,7 @@ function __c42(j: number): any {
       ).annotate({ identifier: "DownloadResearchValidationTaskResponse" });
   }
 }
-function __c43(j: number): any {
+function __c55(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3923,199 +4657,6 @@ function __c43(j: number): any {
           request_id: S.Number,
         }).pipe(T.Http({ method: "POST", uri: "/v2/user/data/download/", code: 200 })),
       ).annotate({ identifier: "DownloadUserDataRequest" });
-  }
-}
-function __c44(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          publish_id: S.String,
-        }).pipe(T.Http({ method: "POST", uri: "/v2/post/publish/status/fetch/", code: 200 })),
-      ).annotate({ identifier: "FetchPublishStatusRequest" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          status: S.optional(S.String),
-          fail_reason: S.optional(S.String),
-          publicaly_available_post_id: S.optional(__S(720, __c45, 0)),
-          uploaded_bytes: S.optional(S.Number),
-          downloaded_bytes: S.optional(S.Number),
-        }),
-      ).annotate({ identifier: "FetchPublishStatusResponseData" });
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
-          data: S.optional(__S(705, __c44, 1)),
-          error: S.optional(__S(16, __c1, 0)),
-        }),
-      ).annotate({ identifier: "FetchPublishStatusResponse" });
-  }
-}
-function __c45(j: number): any {
-  switch (j) {
-    case 0:
-      return S.Array(S.Number);
-  }
-}
-function __c46(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          fields: S.String.pipe(T.Query()),
-          ad_id: S.Number,
-        }).pipe(T.Http({ method: "POST", uri: "/v2/research/adlib/ad/detail/", code: 200 })),
-      ).annotate({ identifier: "GetCommercialAdDetailRequest" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          profile_url: S.optional(S.String),
-          avatar_url: S.optional(S.String),
-          follower_count: S.optional(S.Number),
-        }),
-      ).annotate({ identifier: "GetCommercialAdDetailResponseDataAdvertiserTiktokAccount" });
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
-          business_id: S.optional(S.Number),
-          business_name: S.optional(S.String),
-          country_code: S.optional(S.String),
-          paid_by: S.optional(S.String),
-          tiktok_account: S.optional(__S(737, __c46, 1)),
-        }),
-      ).annotate({ identifier: "GetCommercialAdDetailResponseDataAdvertiser" });
-    case 3:
-      return S.Record(S.String, S.Boolean);
-    case 4:
-      return S.suspend(() =>
-        S.Struct({
-          number_of_users_targeted: S.optional(S.String),
-          country: S.optional(__S(32, __c2, 0)),
-          age: S.optional(__S(739, __c46, 3)),
-          gender: S.optional(__S(739, __c46, 3)),
-          audience_targeting: S.optional(S.String),
-          video_interactions: S.optional(S.String),
-          creator_interactions: S.optional(S.String),
-          interest: S.optional(S.String),
-          provinces: S.optional(__S(32, __c2, 0)),
-          cities: S.optional(__S(32, __c2, 0)),
-          languages: S.optional(__S(32, __c2, 0)),
-          device_models: S.optional(__S(32, __c2, 0)),
-          operating_systems: S.optional(__S(32, __c2, 0)),
-          high_spending_power: S.optional(S.String),
-          audience_targeting_exclude: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "GetCommercialAdDetailResponseDataAdGroupTargetingInfo" });
-    case 5:
-      return S.suspend(() =>
-        S.Struct({
-          targeting_info: S.optional(__S(740, __c46, 4)),
-        }),
-      ).annotate({ identifier: "GetCommercialAdDetailResponseDataAdGroup" });
-    case 6:
-      return S.Record(S.String, S.String);
-    case 7:
-      return S.suspend(() =>
-        S.Struct({
-          age: S.optional(S.String),
-          gender: S.optional(S.String),
-          unique_users_seen: S.optional(S.String),
-        }),
-      ).annotate({
-        identifier:
-          "GetCommercialAdDetailResponseDataAdReachUniqueUsersSeenBreakdownsItemBreakdownsItem",
-      });
-    case 8:
-      return S.Array(__S(743, __c46, 7));
-    case 9:
-      return S.suspend(() =>
-        S.Struct({
-          region: S.optional(S.String),
-          unique_users_seen: S.optional(S.String),
-          breakdowns: S.optional(__S(744, __c46, 8)),
-        }),
-      ).annotate({
-        identifier: "GetCommercialAdDetailResponseDataAdReachUniqueUsersSeenBreakdownsItem",
-      });
-    case 10:
-      return S.Array(__S(745, __c46, 9));
-    case 11:
-      return S.suspend(() =>
-        S.Struct({
-          unique_users_seen: S.optional(S.String),
-          unique_users_seen_by_country: S.optional(__S(742, __c46, 6)),
-          unique_users_seen_breakdowns: S.optional(__S(746, __c46, 10)),
-        }),
-      ).annotate({ identifier: "GetCommercialAdDetailResponseDataAdReach" });
-    case 12:
-      return S.suspend(() =>
-        S.Struct({
-          reasons: S.optional(__S(32, __c2, 0)),
-          affected_countries: S.optional(__S(32, __c2, 0)),
-          reporting_source: S.optional(S.String),
-          automated_notice: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "GetCommercialAdDetailResponseDataAdRejectionInfo" });
-    case 13:
-      return S.suspend(() =>
-        S.Struct({
-          id: S.optional(S.Number),
-          first_shown_date: S.optional(S.String),
-          last_shown_date: S.optional(S.String),
-          status: S.optional(S.String),
-          ad_videos: S.optional(__S(769, __c48, 1)),
-          image_urls: S.optional(__S(32, __c2, 0)),
-          reach: S.optional(__S(747, __c46, 11)),
-          rejection_info: S.optional(__S(748, __c46, 12)),
-          title: S.optional(S.String),
-          external_url: S.optional(S.String),
-          download_url: S.optional(S.String),
-          call_to_action: S.optional(S.String),
-          advertising_objective: S.optional(S.String),
-          subject: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "GetCommercialAdDetailResponseDataAd" });
-    case 14:
-      return S.suspend(() =>
-        S.Struct({
-          advertiser: S.optional(__S(738, __c46, 2)),
-          ad_group: S.optional(__S(741, __c46, 5)),
-          ad: S.optional(__S(749, __c46, 13)),
-        }),
-      ).annotate({ identifier: "GetCommercialAdDetailResponseData" });
-    case 15:
-      return S.suspend(() =>
-        S.Struct({
-          data: S.optional(__S(750, __c46, 14)),
-          error: S.optional(__S(752, __c47, 0)),
-        }),
-      ).annotate({ identifier: "GetCommercialAdDetailResponse" });
-  }
-}
-function __c47(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          code: S.optional(S.String),
-          message: S.optional(S.String),
-          log_id: S.optional(S.String),
-          http_status_code: S.optional(S.Number),
-        }),
-      ).annotate({ identifier: "GetCommercialAdDetailResponseError" });
-  }
-}
-function __c48(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          url: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "GetCommercialAdDetailResponseDataAdAdVideosItem" });
-    case 1:
-      return S.Array(__S(768, __c48, 0));
   }
 }
 // Schema table: entry i is schema j of builder f, made on first reach.

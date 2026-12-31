@@ -38,6 +38,8 @@ export interface SearchProRequest {
   Freshness?: string | undefined;
   Deeplinks?: boolean | undefined;
   NeedContent?: boolean | undefined;
+  VersionID?: string | undefined;
+  SourceScope?: string | undefined;
   /** Region the call goes to (`X-TC-Region`), e.g. `ap-guangzhou`. Overrides the `Region` layer and the credentials' region. Leave it unset for a product that is not regional. */
   region?: string | undefined;
 }
@@ -81,6 +83,8 @@ function __c0(j: number): any {
           Freshness: S.optional(S.String),
           Deeplinks: S.optional(S.Boolean),
           NeedContent: S.optional(S.Boolean),
+          VersionID: S.optional(S.String),
+          SourceScope: S.optional(S.String),
           region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
         }).pipe(T.Action({ service: "wsa", version: "2025-05-08", action: "SearchPro" })),
       ).annotate({ identifier: "SearchProRequest" });

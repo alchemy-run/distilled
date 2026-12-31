@@ -14,7 +14,7 @@ const isConsumer = (value: unknown): value is Consumer =>
   value !== null &&
   typeof (value as Consumer).name === "string" &&
   typeof (value as Consumer).url === "string" &&
-  URL.canParse((value as Consumer).url);
+  URL.parse((value as Consumer).url)?.protocol === "https:";
 
 export const readUsedBy = async (
   file: string,
@@ -24,7 +24,7 @@ export const readUsedBy = async (
   for (const [dir, list] of Object.entries(data)) {
     if (dir.startsWith("_")) continue;
     if (!Array.isArray(list) || !list.every(isConsumer)) {
-      throw new Error(`${file}: "${dir}" must be a list of { name, url } with an absolute url`);
+      throw new Error(`${file}: "${dir}" must be a list of { name, url } with an https: url`);
     }
     usedBy[dir] = list;
   }

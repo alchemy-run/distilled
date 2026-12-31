@@ -29,15 +29,15 @@ export interface CreateBlobRequest {
   /** Blobs have no owning object; a bucket lifecycle rule expires them. */
   contentMd5?: string | undefined;
   contentSha256Base64?: string | undefined;
-  contentLength?: string | undefined;
+  contentLength?: bigint | undefined;
   /** Only for FunctionBlobCreate, which stores the blob under the caller's workspace and this function. */
   functionId?: string | undefined;
   partSha256sBase64?: StringList | undefined;
-  partLength?: string | undefined;
+  partLength?: bigint | undefined;
 }
 export interface MultiPartUpload {
   /** split upload based on this part length - all except the last part must have this length */
-  partLength: string;
+  partLength: bigint;
   uploadUrls: StringList;
   completionUrl: string;
 }
@@ -108,16 +108,16 @@ function __c0(j: number): any {
         S.Struct({
           contentMd5: S.optional(S.String),
           contentSha256Base64: S.optional(S.String),
-          contentLength: S.optional(S.String),
+          contentLength: S.optional(S.BigInt.pipe(T.BigIntString())),
           functionId: S.optional(S.String),
           partSha256sBase64: S.optional(__S(0, __c0, 0)),
-          partLength: S.optional(S.String),
+          partLength: S.optional(S.BigInt.pipe(T.BigIntString())),
         }).pipe(T.Http({ method: "POST", uri: "/modal.client.ModalClient/BlobCreate", code: 200 })),
       ).annotate({ identifier: "CreateBlobRequest" });
     case 2:
       return S.suspend(() =>
         S.Struct({
-          partLength: S.String,
+          partLength: S.BigInt.pipe(T.BigIntString()),
           uploadUrls: __S(0, __c0, 0),
           completionUrl: S.String,
         }),

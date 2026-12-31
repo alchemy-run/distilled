@@ -544,6 +544,7 @@ export interface ActorProfileViewBasic {
   displayName?: string | undefined;
   pronouns?: string | undefined;
   avatar?: string | undefined;
+  banner?: string | undefined;
   associated?: ActorProfileAssociated | undefined;
   viewer?: ActorViewerState | undefined;
   labels?: ActorProfileViewBasicLabelsList | undefined;
@@ -588,6 +589,7 @@ export interface ActorProfileView {
   pronouns?: string | undefined;
   description?: string | undefined;
   avatar?: string | undefined;
+  banner?: string | undefined;
   associated?: ActorProfileAssociated | undefined;
   indexedAt?: string | undefined;
   createdAt?: string | undefined;
@@ -784,7 +786,7 @@ export const removeData: API.OperationMethod<
 }));
 
 export type SendNotificationError = BlueskyOpError;
-/** System endpoint to send notifications related to contact imports. Requires role authentication. */
+/** [DEPRECATION NOTICE: This has been deprecated, use internal.bsky.contact.sendNotification instead] System endpoint to send notifications related to contact imports. Requires internal service authentication. */
 export const sendNotification: API.OperationMethod<
   SendNotificationRequest,
   SendNotificationResponse,
@@ -1074,6 +1076,7 @@ function __c3(j: number): any {
           displayName: S.optional(S.String),
           pronouns: S.optional(S.String),
           avatar: S.optional(S.String),
+          banner: S.optional(S.String),
           associated: S.optional(__S(99, __c3, 3)),
           viewer: S.optional(S.suspend(() => __S(121, __c3, 25))),
           labels: S.optional(__S(102, __c3, 6)),
@@ -1124,6 +1127,7 @@ function __c3(j: number): any {
           pronouns: S.optional(S.String),
           description: S.optional(S.String),
           avatar: S.optional(S.String),
+          banner: S.optional(S.String),
           associated: S.optional(__S(99, __c3, 3)),
           indexedAt: S.optional(S.String),
           createdAt: S.optional(S.String),

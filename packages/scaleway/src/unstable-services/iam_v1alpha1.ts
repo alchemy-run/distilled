@@ -294,6 +294,7 @@ export interface ScimToken {
   created_at?: string | null | undefined;
   /** (RFC 3339 format) */
   expires_at?: string | null | undefined;
+  srn?: string | undefined;
 }
 export interface CreateScimTokenResponse {
   /** The SCIM token metadata. */
@@ -508,6 +509,8 @@ export interface EnableOrganizationScimRequest {
   organization_id: string;
 }
 export interface Scim {
+  /** SRN of the SCIM configuration. */
+  srn?: string | undefined;
   /** ID of the SCIM configuration. */
   id?: string | undefined;
   /** Date and time of SCIM configuration creation. (RFC 3339 format) */
@@ -1344,7 +1347,7 @@ export interface ValidateUserMFAOTPRequest {
   one_time_password?: Redacted.Redacted<string> | undefined;
 }
 /** List of recovery codes usable for this OTP method. */
-export type ValidateUserMFAOTPResponseRecoveryCodesList = Array<string>;
+export type ValidateUserMFAOTPResponseRecoveryCodesList = Array<Redacted.Redacted<string>>;
 export interface ValidateUserMFAOTPResponse {
   /** List of recovery codes usable for this OTP method. */
   recovery_codes?: ValidateUserMFAOTPResponseRecoveryCodesList | undefined;
@@ -2858,7 +2861,7 @@ export const validateUserMFAOTP: API.OperationMethod<
   ScalewayOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(744, __c93, 0) as any as S.Schema<ValidateUserMFAOTPRequest>,
-  output: __S(745, __c93, 1) as any as S.Schema<ValidateUserMFAOTPResponse>,
+  output: __S(746, __c93, 2) as any as S.Schema<ValidateUserMFAOTPResponse>,
   errors: [],
   serviceErrors: ScalewayServiceErrors,
   protocol: ScalewayProtocol,
@@ -3365,6 +3368,7 @@ function __c27(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          srn: S.optional(S.String),
           id: S.optional(S.String),
           created_at: S.optional(S.NullOr(S.String)),
         }),
@@ -4845,9 +4849,11 @@ function __c93(j: number): any {
         ),
       ).annotate({ identifier: "ValidateUserMFAOTPRequest" });
     case 1:
+      return S.Array(/*@__PURE__*/ S.String.pipe(/*@__PURE__*/ T.SensitiveValue({})));
+    case 2:
       return S.suspend(() =>
         S.Struct({
-          recovery_codes: S.optional(__S(8, __c1, 0)),
+          recovery_codes: S.optional(__S(745, __c93, 1)),
         }),
       ).annotate({ identifier: "ValidateUserMFAOTPResponse" });
   }
@@ -4910,6 +4916,7 @@ function __c96(j: number): any {
           scim_id: S.optional(S.String),
           created_at: S.optional(S.NullOr(S.String)),
           expires_at: S.optional(S.NullOr(S.String)),
+          srn: S.optional(S.String),
         }),
       ).annotate({ identifier: "ScimToken" });
   }

@@ -466,6 +466,24 @@ export interface CreateBatchQuickSignUrlResponse {
   FlowApproverUrlInfo?: FlowApproverUrlInfo | undefined;
   RequestId?: string | undefined;
 }
+export interface StaffInfo {
+  Name?: string | undefined;
+  Mobile?: string | undefined;
+  IdCardNumber?: string | undefined;
+}
+export interface CreateBatchSignPinsUrlRequest {
+  Operator: UserInfo;
+  UserInfo: StaffInfo;
+  OrganizationIds: StringList;
+  /** Region the call goes to (`X-TC-Region`), e.g. `ap-guangzhou`. Overrides the `Region` layer and the credentials' region. Leave it unset for a product that is not regional. */
+  region?: string | undefined;
+}
+export interface CreateBatchSignPinsUrlResponse {
+  OperateLongUrl?: string | undefined;
+  OperateShortUrl?: string | undefined;
+  ExpireTime?: number | undefined;
+  RequestId?: string | undefined;
+}
 export interface CreateBatchSignUrlRequest {
   Operator: UserInfo;
   Name?: string | undefined;
@@ -3005,7 +3023,11 @@ export interface DescribeOrganizationGroupOrganizationsRequest {
   /** Region the call goes to (`X-TC-Region`), e.g. `ap-guangzhou`. Overrides the `Region` layer and the credentials' region. Leave it unset for a product that is not regional. */
   region?: string | undefined;
 }
-export type Admin = ReviewerInfo;
+export interface Admin {
+  Name?: string | undefined;
+  Mobile?: string | undefined;
+  UserId?: string | undefined;
+}
 export interface GroupOrganization {
   Name?: string | undefined;
   Alias?: string | undefined;
@@ -3014,7 +3036,7 @@ export interface GroupOrganization {
   Status?: number | undefined;
   IsMainOrganization?: boolean | undefined;
   IdCardNumber?: string | undefined;
-  AdminInfo?: ReviewerInfo | undefined;
+  AdminInfo?: Admin | undefined;
   License?: string | undefined;
   LicenseExpireTime?: number | undefined;
   JoinTime?: number | undefined;
@@ -3311,6 +3333,39 @@ export interface ModifyExtendedServiceRequest {
 }
 export interface ModifyExtendedServiceResponse {
   OperateUrl?: string | undefined;
+  RequestId?: string | undefined;
+}
+export interface ApproverPinCode {
+  RecipientId: string;
+  PinCode: string;
+}
+export type ApproverPinCodeList = Array<ApproverPinCode>;
+export interface FlowApproverPinCodeInfo {
+  FlowId: string;
+  ApproverPinCodes: ApproverPinCodeList;
+}
+export type FlowApproverPinCodeInfoList = Array<FlowApproverPinCodeInfo>;
+export interface ModifyFlowApproverPinCodesRequest {
+  Operator: UserInfo;
+  FlowPinCodes: FlowApproverPinCodeInfoList;
+  Agent?: Agent | undefined;
+  /** Region the call goes to (`X-TC-Region`), e.g. `ap-guangzhou`. Overrides the `Region` layer and the credentials' region. Leave it unset for a product that is not regional. */
+  region?: string | undefined;
+}
+export interface ApproverPinUpdateResult {
+  RecipientId?: string | undefined;
+  Success?: boolean | undefined;
+  FailReason?: string | undefined;
+}
+export type ApproverPinUpdateResultList = Array<ApproverPinUpdateResult>;
+export interface FlowPinUpdateResult {
+  FlowId?: string | undefined;
+  ResultStatus?: number | undefined;
+  ApproverResults?: ApproverPinUpdateResultList | undefined;
+}
+export type FlowPinUpdateResultList = Array<FlowPinUpdateResult>;
+export interface ModifyFlowApproverPinCodesResponse {
+  FlowResults?: FlowPinUpdateResultList | undefined;
   RequestId?: string | undefined;
 }
 export interface ModifyFlowDeadlineRequest {
@@ -3652,8 +3707,8 @@ export const cancelFlow: API.OperationMethod<
   CancelFlowError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1392, __c87, 0) as any as S.Schema<CancelFlowRequest>,
-  output: __S(1408, __c88, 0) as any as S.Schema<CancelFlowResponse>,
+  input: __S(1424, __c89, 0) as any as S.Schema<CancelFlowRequest>,
+  output: __S(1440, __c90, 0) as any as S.Schema<CancelFlowResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -3669,8 +3724,8 @@ export const cancelMultiFlowSignQRCode: API.OperationMethod<
   CancelMultiFlowSignQRCodeError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1680, __c105, 0) as any as S.Schema<CancelMultiFlowSignQRCodeRequest>,
-  output: __S(1408, __c88, 0) as any as S.Schema<CancelMultiFlowSignQRCodeResponse>,
+  input: __S(1712, __c107, 0) as any as S.Schema<CancelMultiFlowSignQRCodeRequest>,
+  output: __S(1440, __c90, 0) as any as S.Schema<CancelMultiFlowSignQRCodeResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -3686,8 +3741,8 @@ export const cancelOrganizationFlows: API.OperationMethod<
   CancelOrganizationFlowsError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1984, __c124, 0) as any as S.Schema<CancelOrganizationFlowsRequest>,
-  output: __S(2000, __c125, 0) as any as S.Schema<CancelOrganizationFlowsResponse>,
+  input: __S(2016, __c126, 0) as any as S.Schema<CancelOrganizationFlowsRequest>,
+  output: __S(2032, __c127, 0) as any as S.Schema<CancelOrganizationFlowsResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -3703,8 +3758,8 @@ export const cancelUserAutoSignEnableUrl: API.OperationMethod<
   CancelUserAutoSignEnableUrlError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2240, __c140, 0) as any as S.Schema<CancelUserAutoSignEnableUrlRequest>,
-  output: __S(1408, __c88, 0) as any as S.Schema<CancelUserAutoSignEnableUrlResponse>,
+  input: __S(2272, __c142, 0) as any as S.Schema<CancelUserAutoSignEnableUrlRequest>,
+  output: __S(1440, __c90, 0) as any as S.Schema<CancelUserAutoSignEnableUrlResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -3720,8 +3775,8 @@ export const createArchiveFlowTask: API.OperationMethod<
   CreateArchiveFlowTaskError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2452, __c153, 4) as any as S.Schema<CreateArchiveFlowTaskRequest>,
-  output: __S(2000, __c125, 0) as any as S.Schema<CreateArchiveFlowTaskResponse>,
+  input: __S(2484, __c155, 4) as any as S.Schema<CreateArchiveFlowTaskRequest>,
+  output: __S(2032, __c127, 0) as any as S.Schema<CreateArchiveFlowTaskResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -3737,8 +3792,8 @@ export const createBatchAdminChangeInvitations: API.OperationMethod<
   CreateBatchAdminChangeInvitationsError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2674, __c167, 2) as any as S.Schema<CreateBatchAdminChangeInvitationsRequest>,
-  output: __S(2675, __c167, 3) as any as S.Schema<CreateBatchAdminChangeInvitationsResponse>,
+  input: __S(2706, __c169, 2) as any as S.Schema<CreateBatchAdminChangeInvitationsRequest>,
+  output: __S(2707, __c169, 3) as any as S.Schema<CreateBatchAdminChangeInvitationsResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -3754,8 +3809,8 @@ export const createBatchAdminChangeInvitationsUrl: API.OperationMethod<
   CreateBatchAdminChangeInvitationsUrlError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2928, __c183, 0) as any as S.Schema<CreateBatchAdminChangeInvitationsUrlRequest>,
-  output: __S(2944, __c184, 0) as any as S.Schema<CreateBatchAdminChangeInvitationsUrlResponse>,
+  input: __S(2960, __c185, 0) as any as S.Schema<CreateBatchAdminChangeInvitationsUrlRequest>,
+  output: __S(2976, __c186, 0) as any as S.Schema<CreateBatchAdminChangeInvitationsUrlResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -3771,8 +3826,8 @@ export const createBatchCancelFlowUrl: API.OperationMethod<
   CreateBatchCancelFlowUrlError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3120, __c195, 0) as any as S.Schema<CreateBatchCancelFlowUrlRequest>,
-  output: __S(3121, __c195, 1) as any as S.Schema<CreateBatchCancelFlowUrlResponse>,
+  input: __S(3152, __c197, 0) as any as S.Schema<CreateBatchCancelFlowUrlRequest>,
+  output: __S(3153, __c197, 1) as any as S.Schema<CreateBatchCancelFlowUrlResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -3789,7 +3844,7 @@ export const createBatchContractReviewTask: API.OperationMethod<
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(80, __c5, 0) as any as S.Schema<CreateBatchContractReviewTaskRequest>,
-  output: __S(96, __c6, 0) as any as S.Schema<CreateBatchContractReviewTaskResponse>,
+  output: __S(112, __c7, 0) as any as S.Schema<CreateBatchContractReviewTaskResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -3805,8 +3860,8 @@ export const createBatchInformationExtractionTask: API.OperationMethod<
   CreateBatchInformationExtractionTaskError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(320, __c20, 0) as any as S.Schema<CreateBatchInformationExtractionTaskRequest>,
-  output: __S(96, __c6, 0) as any as S.Schema<CreateBatchInformationExtractionTaskResponse>,
+  input: __S(336, __c21, 0) as any as S.Schema<CreateBatchInformationExtractionTaskRequest>,
+  output: __S(112, __c7, 0) as any as S.Schema<CreateBatchInformationExtractionTaskResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -3822,8 +3877,8 @@ export const createBatchInitOrganizationUrl: API.OperationMethod<
   CreateBatchInitOrganizationUrlError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(512, __c32, 0) as any as S.Schema<CreateBatchInitOrganizationUrlRequest>,
-  output: __S(513, __c32, 1) as any as S.Schema<CreateBatchInitOrganizationUrlResponse>,
+  input: __S(528, __c33, 0) as any as S.Schema<CreateBatchInitOrganizationUrlRequest>,
+  output: __S(529, __c33, 1) as any as S.Schema<CreateBatchInitOrganizationUrlResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -3839,8 +3894,8 @@ export const createBatchOrganizationAuthorizationUrl: API.OperationMethod<
   CreateBatchOrganizationAuthorizationUrlError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(688, __c43, 0) as any as S.Schema<CreateBatchOrganizationAuthorizationUrlRequest>,
-  output: __S(689, __c43, 1) as any as S.Schema<CreateBatchOrganizationAuthorizationUrlResponse>,
+  input: __S(704, __c44, 0) as any as S.Schema<CreateBatchOrganizationAuthorizationUrlRequest>,
+  output: __S(705, __c44, 1) as any as S.Schema<CreateBatchOrganizationAuthorizationUrlResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -3856,8 +3911,8 @@ export const createBatchOrganizationRegistrationTasks: API.OperationMethod<
   CreateBatchOrganizationRegistrationTasksError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(866, __c54, 2) as any as S.Schema<CreateBatchOrganizationRegistrationTasksRequest>,
-  output: __S(867, __c54, 3) as any as S.Schema<CreateBatchOrganizationRegistrationTasksResponse>,
+  input: __S(882, __c55, 2) as any as S.Schema<CreateBatchOrganizationRegistrationTasksRequest>,
+  output: __S(883, __c55, 3) as any as S.Schema<CreateBatchOrganizationRegistrationTasksResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -3873,14 +3928,31 @@ export const createBatchQuickSignUrl: API.OperationMethod<
   CreateBatchQuickSignUrlError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1057, __c66, 1) as any as S.Schema<CreateBatchQuickSignUrlRequest>,
-  output: __S(1058, __c66, 2) as any as S.Schema<CreateBatchQuickSignUrlResponse>,
+  input: __S(1073, __c67, 1) as any as S.Schema<CreateBatchQuickSignUrlRequest>,
+  output: __S(1074, __c67, 2) as any as S.Schema<CreateBatchQuickSignUrlResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "CreateBatchQuickSignUrl",
+}));
+
+export type CreateBatchSignPinsUrlError = TencentCloudOpError;
+export const createBatchSignPinsUrl: API.OperationMethod<
+  CreateBatchSignPinsUrlRequest,
+  CreateBatchSignPinsUrlResponse,
+  CreateBatchSignPinsUrlError,
+  TencentCloudOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(1345, __c84, 1) as any as S.Schema<CreateBatchSignPinsUrlRequest>,
+  output: __S(1346, __c84, 2) as any as S.Schema<CreateBatchSignPinsUrlResponse>,
+  errors: [],
+  serviceErrors: TencentCloudServiceErrors,
+  protocol: TencentCloudProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "CreateBatchSignPinsUrl",
 }));
 
 export type CreateBatchSignUrlError = TencentCloudOpError;
@@ -3890,8 +3962,8 @@ export const createBatchSignUrl: API.OperationMethod<
   CreateBatchSignUrlError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1296, __c81, 0) as any as S.Schema<CreateBatchSignUrlRequest>,
-  output: __S(1297, __c81, 1) as any as S.Schema<CreateBatchSignUrlResponse>,
+  input: __S(1360, __c85, 0) as any as S.Schema<CreateBatchSignUrlRequest>,
+  output: __S(1361, __c85, 1) as any as S.Schema<CreateBatchSignUrlResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -3907,8 +3979,8 @@ export const createContractComparisonTask: API.OperationMethod<
   CreateContractComparisonTaskError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1312, __c82, 0) as any as S.Schema<CreateContractComparisonTaskRequest>,
-  output: __S(1313, __c82, 1) as any as S.Schema<CreateContractComparisonTaskResponse>,
+  input: __S(1376, __c86, 0) as any as S.Schema<CreateContractComparisonTaskRequest>,
+  output: __S(1377, __c86, 1) as any as S.Schema<CreateContractComparisonTaskResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -3924,8 +3996,8 @@ export const createContractDiffTaskWebUrl: API.OperationMethod<
   CreateContractDiffTaskWebUrlError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1344, __c84, 0) as any as S.Schema<CreateContractDiffTaskWebUrlRequest>,
-  output: __S(1345, __c84, 1) as any as S.Schema<CreateContractDiffTaskWebUrlResponse>,
+  input: __S(1408, __c88, 0) as any as S.Schema<CreateContractDiffTaskWebUrlRequest>,
+  output: __S(1409, __c88, 1) as any as S.Schema<CreateContractDiffTaskWebUrlResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -3941,8 +4013,8 @@ export const createContractReviewChecklistWebUrl: API.OperationMethod<
   CreateContractReviewChecklistWebUrlError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1360, __c85, 0) as any as S.Schema<CreateContractReviewChecklistWebUrlRequest>,
-  output: __S(1376, __c86, 0) as any as S.Schema<CreateContractReviewChecklistWebUrlResponse>,
+  input: __S(1456, __c91, 0) as any as S.Schema<CreateContractReviewChecklistWebUrlRequest>,
+  output: __S(1472, __c92, 0) as any as S.Schema<CreateContractReviewChecklistWebUrlResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -3958,8 +4030,8 @@ export const createContractReviewWebUrl: API.OperationMethod<
   CreateContractReviewWebUrlError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1425, __c89, 1) as any as S.Schema<CreateContractReviewWebUrlRequest>,
-  output: __S(1426, __c89, 2) as any as S.Schema<CreateContractReviewWebUrlResponse>,
+  input: __S(1489, __c93, 1) as any as S.Schema<CreateContractReviewWebUrlRequest>,
+  output: __S(1490, __c93, 2) as any as S.Schema<CreateContractReviewWebUrlResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -3975,8 +4047,8 @@ export const createConvertTaskApi: API.OperationMethod<
   CreateConvertTaskApiError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1440, __c90, 0) as any as S.Schema<CreateConvertTaskApiRequest>,
-  output: __S(2000, __c125, 0) as any as S.Schema<CreateConvertTaskApiResponse>,
+  input: __S(1504, __c94, 0) as any as S.Schema<CreateConvertTaskApiRequest>,
+  output: __S(2032, __c127, 0) as any as S.Schema<CreateConvertTaskApiResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -3992,8 +4064,8 @@ export const createDigitalDataSign: API.OperationMethod<
   CreateDigitalDataSignError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1456, __c91, 0) as any as S.Schema<CreateDigitalDataSignRequest>,
-  output: __S(1457, __c91, 1) as any as S.Schema<CreateDigitalDataSignResponse>,
+  input: __S(1520, __c95, 0) as any as S.Schema<CreateDigitalDataSignRequest>,
+  output: __S(1521, __c95, 1) as any as S.Schema<CreateDigitalDataSignResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -4009,8 +4081,8 @@ export const createDocument: API.OperationMethod<
   CreateDocumentError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1490, __c93, 2) as any as S.Schema<CreateDocumentRequest>,
-  output: __S(1491, __c93, 3) as any as S.Schema<CreateDocumentResponse>,
+  input: __S(1554, __c97, 2) as any as S.Schema<CreateDocumentRequest>,
+  output: __S(1555, __c97, 3) as any as S.Schema<CreateDocumentResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -4026,8 +4098,8 @@ export const createDraftContractByPromptsTask: API.OperationMethod<
   CreateDraftContractByPromptsTaskError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1520, __c95, 0) as any as S.Schema<CreateDraftContractByPromptsTaskRequest>,
-  output: __S(1521, __c95, 1) as any as S.Schema<CreateDraftContractByPromptsTaskResponse>,
+  input: __S(1584, __c99, 0) as any as S.Schema<CreateDraftContractByPromptsTaskRequest>,
+  output: __S(1585, __c99, 1) as any as S.Schema<CreateDraftContractByPromptsTaskResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -4043,8 +4115,8 @@ export const createDynamicFlowApprover: API.OperationMethod<
   CreateDynamicFlowApproverError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1536, __c96, 0) as any as S.Schema<CreateDynamicFlowApproverRequest>,
-  output: __S(1539, __c96, 3) as any as S.Schema<CreateDynamicFlowApproverResponse>,
+  input: __S(1600, __c100, 0) as any as S.Schema<CreateDynamicFlowApproverRequest>,
+  output: __S(1603, __c100, 3) as any as S.Schema<CreateDynamicFlowApproverResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -4060,8 +4132,8 @@ export const createEmbedWebUrl: API.OperationMethod<
   CreateEmbedWebUrlError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1585, __c99, 1) as any as S.Schema<CreateEmbedWebUrlRequest>,
-  output: __S(1376, __c86, 0) as any as S.Schema<CreateEmbedWebUrlResponse>,
+  input: __S(1650, __c103, 2) as any as S.Schema<CreateEmbedWebUrlRequest>,
+  output: __S(1472, __c92, 0) as any as S.Schema<CreateEmbedWebUrlResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -4077,8 +4149,8 @@ export const createEmployeeChangeUrl: API.OperationMethod<
   CreateEmployeeChangeUrlError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1616, __c101, 0) as any as S.Schema<CreateEmployeeChangeUrlRequest>,
-  output: __S(1617, __c101, 1) as any as S.Schema<CreateEmployeeChangeUrlResponse>,
+  input: __S(1664, __c104, 0) as any as S.Schema<CreateEmployeeChangeUrlRequest>,
+  output: __S(1665, __c104, 1) as any as S.Schema<CreateEmployeeChangeUrlResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -4094,8 +4166,8 @@ export const createEmployeeQualificationSealQrCode: API.OperationMethod<
   CreateEmployeeQualificationSealQrCodeError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1632, __c102, 0) as any as S.Schema<CreateEmployeeQualificationSealQrCodeRequest>,
-  output: __S(1648, __c103, 0) as any as S.Schema<CreateEmployeeQualificationSealQrCodeResponse>,
+  input: __S(1680, __c105, 0) as any as S.Schema<CreateEmployeeQualificationSealQrCodeRequest>,
+  output: __S(1696, __c106, 0) as any as S.Schema<CreateEmployeeQualificationSealQrCodeResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -4111,8 +4183,8 @@ export const createExtendedServiceAuthInfos: API.OperationMethod<
   CreateExtendedServiceAuthInfosError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1664, __c104, 0) as any as S.Schema<CreateExtendedServiceAuthInfosRequest>,
-  output: __S(1408, __c88, 0) as any as S.Schema<CreateExtendedServiceAuthInfosResponse>,
+  input: __S(1728, __c108, 0) as any as S.Schema<CreateExtendedServiceAuthInfosRequest>,
+  output: __S(1440, __c90, 0) as any as S.Schema<CreateExtendedServiceAuthInfosResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -4128,8 +4200,8 @@ export const createFileConvertTask: API.OperationMethod<
   CreateFileConvertTaskError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1696, __c106, 0) as any as S.Schema<CreateFileConvertTaskRequest>,
-  output: __S(2000, __c125, 0) as any as S.Schema<CreateFileConvertTaskResponse>,
+  input: __S(1744, __c109, 0) as any as S.Schema<CreateFileConvertTaskRequest>,
+  output: __S(2032, __c127, 0) as any as S.Schema<CreateFileConvertTaskResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -4145,8 +4217,8 @@ export const createFileCounterSign: API.OperationMethod<
   CreateFileCounterSignError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1712, __c107, 0) as any as S.Schema<CreateFileCounterSignRequest>,
-  output: __S(1713, __c107, 1) as any as S.Schema<CreateFileCounterSignResponse>,
+  input: __S(1760, __c110, 0) as any as S.Schema<CreateFileCounterSignRequest>,
+  output: __S(1761, __c110, 1) as any as S.Schema<CreateFileCounterSignResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -4162,8 +4234,8 @@ export const createFlow: API.OperationMethod<
   CreateFlowError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1728, __c108, 0) as any as S.Schema<CreateFlowRequest>,
-  output: __S(1792, __c112, 0) as any as S.Schema<CreateFlowResponse>,
+  input: __S(1776, __c111, 0) as any as S.Schema<CreateFlowRequest>,
+  output: __S(1840, __c115, 0) as any as S.Schema<CreateFlowResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -4179,8 +4251,8 @@ export const createFlowApprovers: API.OperationMethod<
   CreateFlowApproversError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1810, __c113, 2) as any as S.Schema<CreateFlowApproversRequest>,
-  output: __S(1813, __c113, 5) as any as S.Schema<CreateFlowApproversResponse>,
+  input: __S(1858, __c116, 2) as any as S.Schema<CreateFlowApproversRequest>,
+  output: __S(1861, __c116, 5) as any as S.Schema<CreateFlowApproversResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -4196,8 +4268,8 @@ export const createFlowBlockchainEvidenceUrl: API.OperationMethod<
   CreateFlowBlockchainEvidenceUrlError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1824, __c114, 0) as any as S.Schema<CreateFlowBlockchainEvidenceUrlRequest>,
-  output: __S(1825, __c114, 1) as any as S.Schema<CreateFlowBlockchainEvidenceUrlResponse>,
+  input: __S(1872, __c117, 0) as any as S.Schema<CreateFlowBlockchainEvidenceUrlRequest>,
+  output: __S(1873, __c117, 1) as any as S.Schema<CreateFlowBlockchainEvidenceUrlResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -4213,8 +4285,8 @@ export const createFlowByFiles: API.OperationMethod<
   CreateFlowByFilesError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1840, __c115, 0) as any as S.Schema<CreateFlowByFilesRequest>,
-  output: __S(1841, __c115, 1) as any as S.Schema<CreateFlowByFilesResponse>,
+  input: __S(1888, __c118, 0) as any as S.Schema<CreateFlowByFilesRequest>,
+  output: __S(1889, __c118, 1) as any as S.Schema<CreateFlowByFilesResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -4230,8 +4302,8 @@ export const createFlowEvidenceReport: API.OperationMethod<
   CreateFlowEvidenceReportError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1856, __c116, 0) as any as S.Schema<CreateFlowEvidenceReportRequest>,
-  output: __S(1857, __c116, 1) as any as S.Schema<CreateFlowEvidenceReportResponse>,
+  input: __S(1904, __c119, 0) as any as S.Schema<CreateFlowEvidenceReportRequest>,
+  output: __S(1905, __c119, 1) as any as S.Schema<CreateFlowEvidenceReportResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -4247,8 +4319,8 @@ export const createFlowForwards: API.OperationMethod<
   CreateFlowForwardsError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1874, __c117, 2) as any as S.Schema<CreateFlowForwardsRequest>,
-  output: __S(1877, __c117, 5) as any as S.Schema<CreateFlowForwardsResponse>,
+  input: __S(1922, __c120, 2) as any as S.Schema<CreateFlowForwardsRequest>,
+  output: __S(1925, __c120, 5) as any as S.Schema<CreateFlowForwardsResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -4264,8 +4336,8 @@ export const createFlowGroupByFiles: API.OperationMethod<
   CreateFlowGroupByFilesError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1888, __c118, 0) as any as S.Schema<CreateFlowGroupByFilesRequest>,
-  output: __S(1906, __c119, 2) as any as S.Schema<CreateFlowGroupByFilesResponse>,
+  input: __S(1936, __c121, 0) as any as S.Schema<CreateFlowGroupByFilesRequest>,
+  output: __S(1954, __c122, 2) as any as S.Schema<CreateFlowGroupByFilesResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -4281,8 +4353,8 @@ export const createFlowGroupByTemplates: API.OperationMethod<
   CreateFlowGroupByTemplatesError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1968, __c123, 0) as any as S.Schema<CreateFlowGroupByTemplatesRequest>,
-  output: __S(1906, __c119, 2) as any as S.Schema<CreateFlowGroupByTemplatesResponse>,
+  input: __S(2048, __c128, 0) as any as S.Schema<CreateFlowGroupByTemplatesRequest>,
+  output: __S(1954, __c122, 2) as any as S.Schema<CreateFlowGroupByTemplatesResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -4298,8 +4370,8 @@ export const createFlowGroupReminds: API.OperationMethod<
   CreateFlowGroupRemindsError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2016, __c126, 0) as any as S.Schema<CreateFlowGroupRemindsRequest>,
-  output: __S(2021, __c126, 5) as any as S.Schema<CreateFlowGroupRemindsResponse>,
+  input: __S(2064, __c129, 0) as any as S.Schema<CreateFlowGroupRemindsRequest>,
+  output: __S(2069, __c129, 5) as any as S.Schema<CreateFlowGroupRemindsResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -4315,8 +4387,8 @@ export const createFlowGroupSignReview: API.OperationMethod<
   CreateFlowGroupSignReviewError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2033, __c127, 1) as any as S.Schema<CreateFlowGroupSignReviewRequest>,
-  output: __S(1408, __c88, 0) as any as S.Schema<CreateFlowGroupSignReviewResponse>,
+  input: __S(2081, __c130, 1) as any as S.Schema<CreateFlowGroupSignReviewRequest>,
+  output: __S(1440, __c90, 0) as any as S.Schema<CreateFlowGroupSignReviewResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -4332,8 +4404,8 @@ export const createFlowReminds: API.OperationMethod<
   CreateFlowRemindsError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2050, __c128, 2) as any as S.Schema<CreateFlowRemindsRequest>,
-  output: __S(2053, __c128, 5) as any as S.Schema<CreateFlowRemindsResponse>,
+  input: __S(2098, __c131, 2) as any as S.Schema<CreateFlowRemindsRequest>,
+  output: __S(2101, __c131, 5) as any as S.Schema<CreateFlowRemindsResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -4349,8 +4421,8 @@ export const createFlowSignReview: API.OperationMethod<
   CreateFlowSignReviewError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2064, __c129, 0) as any as S.Schema<CreateFlowSignReviewRequest>,
-  output: __S(1408, __c88, 0) as any as S.Schema<CreateFlowSignReviewResponse>,
+  input: __S(2112, __c132, 0) as any as S.Schema<CreateFlowSignReviewRequest>,
+  output: __S(1440, __c90, 0) as any as S.Schema<CreateFlowSignReviewResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -4366,8 +4438,8 @@ export const createFlowSignUrl: API.OperationMethod<
   CreateFlowSignUrlError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2080, __c130, 0) as any as S.Schema<CreateFlowSignUrlRequest>,
-  output: __S(2082, __c130, 2) as any as S.Schema<CreateFlowSignUrlResponse>,
+  input: __S(2128, __c133, 0) as any as S.Schema<CreateFlowSignUrlRequest>,
+  output: __S(2130, __c133, 2) as any as S.Schema<CreateFlowSignUrlResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -4383,8 +4455,8 @@ export const createInformationExtractionWebUrl: API.OperationMethod<
   CreateInformationExtractionWebUrlError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2097, __c131, 1) as any as S.Schema<CreateInformationExtractionWebUrlRequest>,
-  output: __S(2112, __c132, 0) as any as S.Schema<CreateInformationExtractionWebUrlResponse>,
+  input: __S(2145, __c134, 1) as any as S.Schema<CreateInformationExtractionWebUrlRequest>,
+  output: __S(2160, __c135, 0) as any as S.Schema<CreateInformationExtractionWebUrlResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -4400,8 +4472,8 @@ export const createIntegrationDepartment: API.OperationMethod<
   CreateIntegrationDepartmentError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2128, __c133, 0) as any as S.Schema<CreateIntegrationDepartmentRequest>,
-  output: __S(2129, __c133, 1) as any as S.Schema<CreateIntegrationDepartmentResponse>,
+  input: __S(2176, __c136, 0) as any as S.Schema<CreateIntegrationDepartmentRequest>,
+  output: __S(2177, __c136, 1) as any as S.Schema<CreateIntegrationDepartmentResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -4417,8 +4489,8 @@ export const createIntegrationEmployees: API.OperationMethod<
   CreateIntegrationEmployeesError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2144, __c134, 0) as any as S.Schema<CreateIntegrationEmployeesRequest>,
-  output: __S(2150, __c134, 6) as any as S.Schema<CreateIntegrationEmployeesResponse>,
+  input: __S(2192, __c137, 0) as any as S.Schema<CreateIntegrationEmployeesRequest>,
+  output: __S(2198, __c137, 6) as any as S.Schema<CreateIntegrationEmployeesResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -4434,8 +4506,8 @@ export const createIntegrationRole: API.OperationMethod<
   CreateIntegrationRoleError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2176, __c136, 0) as any as S.Schema<CreateIntegrationRoleRequest>,
-  output: __S(2208, __c138, 0) as any as S.Schema<CreateIntegrationRoleResponse>,
+  input: __S(2224, __c139, 0) as any as S.Schema<CreateIntegrationRoleRequest>,
+  output: __S(2256, __c141, 0) as any as S.Schema<CreateIntegrationRoleResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -4452,13 +4524,13 @@ export const createIntegrationSubOrganizationActiveRecord: API.OperationMethod<
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    2224,
-    __c139,
+    2304,
+    __c144,
     0,
   ) as any as S.Schema<CreateIntegrationSubOrganizationActiveRecordRequest>,
   output: __S(
-    2225,
-    __c139,
+    2305,
+    __c144,
     1,
   ) as any as S.Schema<CreateIntegrationSubOrganizationActiveRecordResponse>,
   errors: [],
@@ -4476,8 +4548,8 @@ export const createIntegrationUserRoles: API.OperationMethod<
   CreateIntegrationUserRolesError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2272, __c142, 0) as any as S.Schema<CreateIntegrationUserRolesRequest>,
-  output: __S(2275, __c142, 3) as any as S.Schema<CreateIntegrationUserRolesResponse>,
+  input: __S(2320, __c145, 0) as any as S.Schema<CreateIntegrationUserRolesRequest>,
+  output: __S(2323, __c145, 3) as any as S.Schema<CreateIntegrationUserRolesResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -4493,8 +4565,8 @@ export const createLegalSealQrCode: API.OperationMethod<
   CreateLegalSealQrCodeError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2288, __c143, 0) as any as S.Schema<CreateLegalSealQrCodeRequest>,
-  output: __S(1648, __c103, 0) as any as S.Schema<CreateLegalSealQrCodeResponse>,
+  input: __S(2336, __c146, 0) as any as S.Schema<CreateLegalSealQrCodeRequest>,
+  output: __S(1696, __c106, 0) as any as S.Schema<CreateLegalSealQrCodeResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -4511,13 +4583,13 @@ export const createLMInformationExtractionTaskFieldFeedback: API.OperationMethod
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    2304,
-    __c144,
+    2352,
+    __c147,
     0,
   ) as any as S.Schema<CreateLMInformationExtractionTaskFieldFeedbackRequest>,
   output: __S(
-    1408,
-    __c88,
+    1440,
+    __c90,
     0,
   ) as any as S.Schema<CreateLMInformationExtractionTaskFieldFeedbackResponse>,
   errors: [],
@@ -4535,8 +4607,8 @@ export const createMiniAppPrepareFlow: API.OperationMethod<
   CreateMiniAppPrepareFlowError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2340, __c146, 4) as any as S.Schema<CreateMiniAppPrepareFlowRequest>,
-  output: __S(2341, __c146, 5) as any as S.Schema<CreateMiniAppPrepareFlowResponse>,
+  input: __S(2388, __c149, 4) as any as S.Schema<CreateMiniAppPrepareFlowRequest>,
+  output: __S(2389, __c149, 5) as any as S.Schema<CreateMiniAppPrepareFlowResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -4552,8 +4624,8 @@ export const createModifyAdminAuthorizationUrl: API.OperationMethod<
   CreateModifyAdminAuthorizationUrlError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2352, __c147, 0) as any as S.Schema<CreateModifyAdminAuthorizationUrlRequest>,
-  output: __S(2112, __c132, 0) as any as S.Schema<CreateModifyAdminAuthorizationUrlResponse>,
+  input: __S(2400, __c150, 0) as any as S.Schema<CreateModifyAdminAuthorizationUrlRequest>,
+  output: __S(2160, __c135, 0) as any as S.Schema<CreateModifyAdminAuthorizationUrlResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -4569,8 +4641,8 @@ export const createMultiFlowSignQRCode: API.OperationMethod<
   CreateMultiFlowSignQRCodeError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2372, __c148, 4) as any as S.Schema<CreateMultiFlowSignQRCodeRequest>,
-  output: __S(2375, __c148, 7) as any as S.Schema<CreateMultiFlowSignQRCodeResponse>,
+  input: __S(2420, __c151, 4) as any as S.Schema<CreateMultiFlowSignQRCodeRequest>,
+  output: __S(2423, __c151, 7) as any as S.Schema<CreateMultiFlowSignQRCodeResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -4586,8 +4658,8 @@ export const createOrganizationAuthFile: API.OperationMethod<
   CreateOrganizationAuthFileError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2385, __c149, 1) as any as S.Schema<CreateOrganizationAuthFileRequest>,
-  output: __S(2386, __c149, 2) as any as S.Schema<CreateOrganizationAuthFileResponse>,
+  input: __S(2433, __c152, 1) as any as S.Schema<CreateOrganizationAuthFileRequest>,
+  output: __S(2434, __c152, 2) as any as S.Schema<CreateOrganizationAuthFileResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -4603,8 +4675,8 @@ export const createOrganizationAuthUrl: API.OperationMethod<
   CreateOrganizationAuthUrlError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2402, __c150, 2) as any as S.Schema<CreateOrganizationAuthUrlRequest>,
-  output: __S(2403, __c150, 3) as any as S.Schema<CreateOrganizationAuthUrlResponse>,
+  input: __S(2450, __c153, 2) as any as S.Schema<CreateOrganizationAuthUrlRequest>,
+  output: __S(2451, __c153, 3) as any as S.Schema<CreateOrganizationAuthUrlResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -4620,8 +4692,8 @@ export const createOrganizationBatchSignUrl: API.OperationMethod<
   CreateOrganizationBatchSignUrlError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2417, __c151, 1) as any as S.Schema<CreateOrganizationBatchSignUrlRequest>,
-  output: __S(2418, __c151, 2) as any as S.Schema<CreateOrganizationBatchSignUrlResponse>,
+  input: __S(2465, __c154, 1) as any as S.Schema<CreateOrganizationBatchSignUrlRequest>,
+  output: __S(2466, __c154, 2) as any as S.Schema<CreateOrganizationBatchSignUrlResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -4637,8 +4709,8 @@ export const createOrganizationGroupInvitationLink: API.OperationMethod<
   CreateOrganizationGroupInvitationLinkError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2432, __c152, 0) as any as S.Schema<CreateOrganizationGroupInvitationLinkRequest>,
-  output: __S(2433, __c152, 1) as any as S.Schema<CreateOrganizationGroupInvitationLinkResponse>,
+  input: __S(2512, __c157, 0) as any as S.Schema<CreateOrganizationGroupInvitationLinkRequest>,
+  output: __S(2513, __c157, 1) as any as S.Schema<CreateOrganizationGroupInvitationLinkResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -4654,8 +4726,8 @@ export const createOrganizationInfoChangeUrl: API.OperationMethod<
   CreateOrganizationInfoChangeUrlError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2480, __c155, 0) as any as S.Schema<CreateOrganizationInfoChangeUrlRequest>,
-  output: __S(2481, __c155, 1) as any as S.Schema<CreateOrganizationInfoChangeUrlResponse>,
+  input: __S(2528, __c158, 0) as any as S.Schema<CreateOrganizationInfoChangeUrlRequest>,
+  output: __S(2529, __c158, 1) as any as S.Schema<CreateOrganizationInfoChangeUrlResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -4671,8 +4743,8 @@ export const createPartnerAuthorizationLink: API.OperationMethod<
   CreatePartnerAuthorizationLinkError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2497, __c156, 1) as any as S.Schema<CreatePartnerAuthorizationLinkRequest>,
-  output: __S(2498, __c156, 2) as any as S.Schema<CreatePartnerAuthorizationLinkResponse>,
+  input: __S(2545, __c159, 1) as any as S.Schema<CreatePartnerAuthorizationLinkRequest>,
+  output: __S(2546, __c159, 2) as any as S.Schema<CreatePartnerAuthorizationLinkResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -4688,8 +4760,8 @@ export const createPartnerAutoSignAuthUrl: API.OperationMethod<
   CreatePartnerAutoSignAuthUrlError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2528, __c158, 0) as any as S.Schema<CreatePartnerAutoSignAuthUrlRequest>,
-  output: __S(2544, __c159, 0) as any as S.Schema<CreatePartnerAutoSignAuthUrlResponse>,
+  input: __S(2576, __c161, 0) as any as S.Schema<CreatePartnerAutoSignAuthUrlRequest>,
+  output: __S(2592, __c162, 0) as any as S.Schema<CreatePartnerAutoSignAuthUrlResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -4705,8 +4777,8 @@ export const createPersonAuthCertificateImage: API.OperationMethod<
   CreatePersonAuthCertificateImageError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2560, __c160, 0) as any as S.Schema<CreatePersonAuthCertificateImageRequest>,
-  output: __S(2561, __c160, 1) as any as S.Schema<CreatePersonAuthCertificateImageResponse>,
+  input: __S(2608, __c163, 0) as any as S.Schema<CreatePersonAuthCertificateImageRequest>,
+  output: __S(2609, __c163, 1) as any as S.Schema<CreatePersonAuthCertificateImageResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -4722,8 +4794,8 @@ export const createPreparedPersonalEsign: API.OperationMethod<
   CreatePreparedPersonalEsignError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2576, __c161, 0) as any as S.Schema<CreatePreparedPersonalEsignRequest>,
-  output: __S(2577, __c161, 1) as any as S.Schema<CreatePreparedPersonalEsignResponse>,
+  input: __S(2624, __c164, 0) as any as S.Schema<CreatePreparedPersonalEsignRequest>,
+  output: __S(2625, __c164, 1) as any as S.Schema<CreatePreparedPersonalEsignResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -4739,8 +4811,8 @@ export const createPrepareFlow: API.OperationMethod<
   CreatePrepareFlowError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2595, __c162, 3) as any as S.Schema<CreatePrepareFlowRequest>,
-  output: __S(2596, __c162, 4) as any as S.Schema<CreatePrepareFlowResponse>,
+  input: __S(2643, __c165, 3) as any as S.Schema<CreatePrepareFlowRequest>,
+  output: __S(2644, __c165, 4) as any as S.Schema<CreatePrepareFlowResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -4756,8 +4828,8 @@ export const createPrepareFlowGroup: API.OperationMethod<
   CreatePrepareFlowGroupError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2608, __c163, 0) as any as S.Schema<CreatePrepareFlowGroupRequest>,
-  output: __S(2609, __c163, 1) as any as S.Schema<CreatePrepareFlowGroupResponse>,
+  input: __S(2656, __c166, 0) as any as S.Schema<CreatePrepareFlowGroupRequest>,
+  output: __S(2657, __c166, 1) as any as S.Schema<CreatePrepareFlowGroupResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -4773,8 +4845,8 @@ export const createReleaseFlow: API.OperationMethod<
   CreateReleaseFlowError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2627, __c164, 3) as any as S.Schema<CreateReleaseFlowRequest>,
-  output: __S(1792, __c112, 0) as any as S.Schema<CreateReleaseFlowResponse>,
+  input: __S(2675, __c167, 3) as any as S.Schema<CreateReleaseFlowRequest>,
+  output: __S(1840, __c115, 0) as any as S.Schema<CreateReleaseFlowResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -4790,8 +4862,8 @@ export const createRequestWithEncryption: API.OperationMethod<
   CreateRequestWithEncryptionError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2640, __c165, 0) as any as S.Schema<CreateRequestWithEncryptionRequest>,
-  output: __S(2641, __c165, 1) as any as S.Schema<CreateRequestWithEncryptionResponse>,
+  input: __S(2688, __c168, 0) as any as S.Schema<CreateRequestWithEncryptionRequest>,
+  output: __S(2689, __c168, 1) as any as S.Schema<CreateRequestWithEncryptionResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -4807,8 +4879,8 @@ export const createRiskIdentificationTaskFeedback: API.OperationMethod<
   CreateRiskIdentificationTaskFeedbackError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2656, __c166, 0) as any as S.Schema<CreateRiskIdentificationTaskFeedbackRequest>,
-  output: __S(1408, __c88, 0) as any as S.Schema<CreateRiskIdentificationTaskFeedbackResponse>,
+  input: __S(2720, __c170, 0) as any as S.Schema<CreateRiskIdentificationTaskFeedbackRequest>,
+  output: __S(1440, __c90, 0) as any as S.Schema<CreateRiskIdentificationTaskFeedbackResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -4824,8 +4896,8 @@ export const createSchemeUrl: API.OperationMethod<
   CreateSchemeUrlError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2690, __c168, 2) as any as S.Schema<CreateSchemeUrlRequest>,
-  output: __S(2691, __c168, 3) as any as S.Schema<CreateSchemeUrlResponse>,
+  input: __S(2738, __c171, 2) as any as S.Schema<CreateSchemeUrlRequest>,
+  output: __S(2739, __c171, 3) as any as S.Schema<CreateSchemeUrlResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -4841,8 +4913,8 @@ export const createSeal: API.OperationMethod<
   CreateSealError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2704, __c169, 0) as any as S.Schema<CreateSealRequest>,
-  output: __S(2705, __c169, 1) as any as S.Schema<CreateSealResponse>,
+  input: __S(2752, __c172, 0) as any as S.Schema<CreateSealRequest>,
+  output: __S(2753, __c172, 1) as any as S.Schema<CreateSealResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -4858,8 +4930,8 @@ export const createSealPolicy: API.OperationMethod<
   CreateSealPolicyError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2737, __c171, 1) as any as S.Schema<CreateSealPolicyRequest>,
-  output: __S(2738, __c171, 2) as any as S.Schema<CreateSealPolicyResponse>,
+  input: __S(2785, __c174, 1) as any as S.Schema<CreateSealPolicyRequest>,
+  output: __S(2786, __c174, 2) as any as S.Schema<CreateSealPolicyResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -4875,8 +4947,8 @@ export const createSingleSignOnEmployees: API.OperationMethod<
   CreateSingleSignOnEmployeesError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2768, __c173, 0) as any as S.Schema<CreateSingleSignOnEmployeesRequest>,
-  output: __S(2769, __c173, 1) as any as S.Schema<CreateSingleSignOnEmployeesResponse>,
+  input: __S(2816, __c176, 0) as any as S.Schema<CreateSingleSignOnEmployeesRequest>,
+  output: __S(2817, __c176, 1) as any as S.Schema<CreateSingleSignOnEmployeesResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -4892,8 +4964,8 @@ export const createUserAutoSignEnableUrl: API.OperationMethod<
   CreateUserAutoSignEnableUrlError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2817, __c176, 1) as any as S.Schema<CreateUserAutoSignEnableUrlRequest>,
-  output: __S(2818, __c176, 2) as any as S.Schema<CreateUserAutoSignEnableUrlResponse>,
+  input: __S(2865, __c179, 1) as any as S.Schema<CreateUserAutoSignEnableUrlRequest>,
+  output: __S(2866, __c179, 2) as any as S.Schema<CreateUserAutoSignEnableUrlResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -4909,8 +4981,8 @@ export const createUserAutoSignSealUrl: API.OperationMethod<
   CreateUserAutoSignSealUrlError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2832, __c177, 0) as any as S.Schema<CreateUserAutoSignSealUrlRequest>,
-  output: __S(2833, __c177, 1) as any as S.Schema<CreateUserAutoSignSealUrlResponse>,
+  input: __S(2880, __c180, 0) as any as S.Schema<CreateUserAutoSignSealUrlRequest>,
+  output: __S(2881, __c180, 1) as any as S.Schema<CreateUserAutoSignSealUrlResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -4926,8 +4998,8 @@ export const createUserMobileChangeUrl: API.OperationMethod<
   CreateUserMobileChangeUrlError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2848, __c178, 0) as any as S.Schema<CreateUserMobileChangeUrlRequest>,
-  output: __S(2944, __c184, 0) as any as S.Schema<CreateUserMobileChangeUrlResponse>,
+  input: __S(2896, __c181, 0) as any as S.Schema<CreateUserMobileChangeUrlRequest>,
+  output: __S(2976, __c186, 0) as any as S.Schema<CreateUserMobileChangeUrlResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -4943,8 +5015,8 @@ export const createUserNameChangeUrl: API.OperationMethod<
   CreateUserNameChangeUrlError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2864, __c179, 0) as any as S.Schema<CreateUserNameChangeUrlRequest>,
-  output: __S(2880, __c180, 0) as any as S.Schema<CreateUserNameChangeUrlResponse>,
+  input: __S(2912, __c182, 0) as any as S.Schema<CreateUserNameChangeUrlRequest>,
+  output: __S(2928, __c183, 0) as any as S.Schema<CreateUserNameChangeUrlResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -4960,8 +5032,8 @@ export const createUserVerifyUrl: API.OperationMethod<
   CreateUserVerifyUrlError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2896, __c181, 0) as any as S.Schema<CreateUserVerifyUrlRequest>,
-  output: __S(2880, __c180, 0) as any as S.Schema<CreateUserVerifyUrlResponse>,
+  input: __S(2944, __c184, 0) as any as S.Schema<CreateUserVerifyUrlRequest>,
+  output: __S(2928, __c183, 0) as any as S.Schema<CreateUserVerifyUrlResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -4977,8 +5049,8 @@ export const createWebThemeConfig: API.OperationMethod<
   CreateWebThemeConfigError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2913, __c182, 1) as any as S.Schema<CreateWebThemeConfigRequest>,
-  output: __S(1408, __c88, 0) as any as S.Schema<CreateWebThemeConfigResponse>,
+  input: __S(2993, __c187, 1) as any as S.Schema<CreateWebThemeConfigRequest>,
+  output: __S(1440, __c90, 0) as any as S.Schema<CreateWebThemeConfigResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -4994,8 +5066,8 @@ export const deleteExtendedServiceAuthInfos: API.OperationMethod<
   DeleteExtendedServiceAuthInfosError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2960, __c185, 0) as any as S.Schema<DeleteExtendedServiceAuthInfosRequest>,
-  output: __S(1408, __c88, 0) as any as S.Schema<DeleteExtendedServiceAuthInfosResponse>,
+  input: __S(3008, __c188, 0) as any as S.Schema<DeleteExtendedServiceAuthInfosRequest>,
+  output: __S(1440, __c90, 0) as any as S.Schema<DeleteExtendedServiceAuthInfosResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -5011,8 +5083,8 @@ export const deleteIntegrationDepartment: API.OperationMethod<
   DeleteIntegrationDepartmentError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2976, __c186, 0) as any as S.Schema<DeleteIntegrationDepartmentRequest>,
-  output: __S(1408, __c88, 0) as any as S.Schema<DeleteIntegrationDepartmentResponse>,
+  input: __S(3024, __c189, 0) as any as S.Schema<DeleteIntegrationDepartmentRequest>,
+  output: __S(1440, __c90, 0) as any as S.Schema<DeleteIntegrationDepartmentResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -5028,8 +5100,8 @@ export const deleteIntegrationEmployees: API.OperationMethod<
   DeleteIntegrationEmployeesError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2992, __c187, 0) as any as S.Schema<DeleteIntegrationEmployeesRequest>,
-  output: __S(2998, __c187, 6) as any as S.Schema<DeleteIntegrationEmployeesResponse>,
+  input: __S(3040, __c190, 0) as any as S.Schema<DeleteIntegrationEmployeesRequest>,
+  output: __S(3046, __c190, 6) as any as S.Schema<DeleteIntegrationEmployeesResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -5045,8 +5117,8 @@ export const deleteIntegrationRoleUsers: API.OperationMethod<
   DeleteIntegrationRoleUsersError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3008, __c188, 0) as any as S.Schema<DeleteIntegrationRoleUsersRequest>,
-  output: __S(2208, __c138, 0) as any as S.Schema<DeleteIntegrationRoleUsersResponse>,
+  input: __S(3056, __c191, 0) as any as S.Schema<DeleteIntegrationRoleUsersRequest>,
+  output: __S(2256, __c141, 0) as any as S.Schema<DeleteIntegrationRoleUsersResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -5062,8 +5134,8 @@ export const deleteOrganizationAuthorizations: API.OperationMethod<
   DeleteOrganizationAuthorizationsError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3024, __c189, 0) as any as S.Schema<DeleteOrganizationAuthorizationsRequest>,
-  output: __S(3027, __c189, 3) as any as S.Schema<DeleteOrganizationAuthorizationsResponse>,
+  input: __S(3072, __c192, 0) as any as S.Schema<DeleteOrganizationAuthorizationsRequest>,
+  output: __S(3075, __c192, 3) as any as S.Schema<DeleteOrganizationAuthorizationsResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -5079,8 +5151,8 @@ export const deleteSealPolicies: API.OperationMethod<
   DeleteSealPoliciesError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3040, __c190, 0) as any as S.Schema<DeleteSealPoliciesRequest>,
-  output: __S(1408, __c88, 0) as any as S.Schema<DeleteSealPoliciesResponse>,
+  input: __S(3088, __c193, 0) as any as S.Schema<DeleteSealPoliciesRequest>,
+  output: __S(1440, __c90, 0) as any as S.Schema<DeleteSealPoliciesResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -5096,8 +5168,8 @@ export const deleteSingleSignOnEmployees: API.OperationMethod<
   DeleteSingleSignOnEmployeesError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3056, __c191, 0) as any as S.Schema<DeleteSingleSignOnEmployeesRequest>,
-  output: __S(1408, __c88, 0) as any as S.Schema<DeleteSingleSignOnEmployeesResponse>,
+  input: __S(3104, __c194, 0) as any as S.Schema<DeleteSingleSignOnEmployeesRequest>,
+  output: __S(1440, __c90, 0) as any as S.Schema<DeleteSingleSignOnEmployeesResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -5113,8 +5185,8 @@ export const describeArchiveFlowTask: API.OperationMethod<
   DescribeArchiveFlowTaskError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3072, __c192, 0) as any as S.Schema<DescribeArchiveFlowTaskRequest>,
-  output: __S(3075, __c192, 3) as any as S.Schema<DescribeArchiveFlowTaskResponse>,
+  input: __S(3120, __c195, 0) as any as S.Schema<DescribeArchiveFlowTaskRequest>,
+  output: __S(3123, __c195, 3) as any as S.Schema<DescribeArchiveFlowTaskResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -5130,10 +5202,10 @@ export const describeBatchOrganizationRegistrationTasks: API.OperationMethod<
   DescribeBatchOrganizationRegistrationTasksError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3088, __c193, 0) as any as S.Schema<DescribeBatchOrganizationRegistrationTasksRequest>,
+  input: __S(3136, __c196, 0) as any as S.Schema<DescribeBatchOrganizationRegistrationTasksRequest>,
   output: __S(
-    3091,
-    __c193,
+    3139,
+    __c196,
     3,
   ) as any as S.Schema<DescribeBatchOrganizationRegistrationTasksResponse>,
   errors: [],
@@ -5151,10 +5223,10 @@ export const describeBatchOrganizationRegistrationUrls: API.OperationMethod<
   DescribeBatchOrganizationRegistrationUrlsError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3104, __c194, 0) as any as S.Schema<DescribeBatchOrganizationRegistrationUrlsRequest>,
+  input: __S(3168, __c198, 0) as any as S.Schema<DescribeBatchOrganizationRegistrationUrlsRequest>,
   output: __S(
-    3107,
-    __c194,
+    3171,
+    __c198,
     3,
   ) as any as S.Schema<DescribeBatchOrganizationRegistrationUrlsResponse>,
   errors: [],
@@ -5172,8 +5244,8 @@ export const describeBillUsage: API.OperationMethod<
   DescribeBillUsageError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3136, __c196, 0) as any as S.Schema<DescribeBillUsageRequest>,
-  output: __S(3143, __c196, 7) as any as S.Schema<DescribeBillUsageResponse>,
+  input: __S(3184, __c199, 0) as any as S.Schema<DescribeBillUsageRequest>,
+  output: __S(3191, __c199, 7) as any as S.Schema<DescribeBillUsageResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -5189,8 +5261,8 @@ export const describeBillUsageDetail: API.OperationMethod<
   DescribeBillUsageDetailError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3152, __c197, 0) as any as S.Schema<DescribeBillUsageDetailRequest>,
-  output: __S(3155, __c197, 3) as any as S.Schema<DescribeBillUsageDetailResponse>,
+  input: __S(3200, __c200, 0) as any as S.Schema<DescribeBillUsageDetailRequest>,
+  output: __S(3203, __c200, 3) as any as S.Schema<DescribeBillUsageDetailResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -5206,8 +5278,8 @@ export const describeCancelFlowsTask: API.OperationMethod<
   DescribeCancelFlowsTaskError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3168, __c198, 0) as any as S.Schema<DescribeCancelFlowsTaskRequest>,
-  output: __S(3171, __c198, 3) as any as S.Schema<DescribeCancelFlowsTaskResponse>,
+  input: __S(3216, __c201, 0) as any as S.Schema<DescribeCancelFlowsTaskRequest>,
+  output: __S(3219, __c201, 3) as any as S.Schema<DescribeCancelFlowsTaskResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -5223,8 +5295,8 @@ export const describeContractComparisonTask: API.OperationMethod<
   DescribeContractComparisonTaskError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3184, __c199, 0) as any as S.Schema<DescribeContractComparisonTaskRequest>,
-  output: __S(3187, __c199, 3) as any as S.Schema<DescribeContractComparisonTaskResponse>,
+  input: __S(3232, __c202, 0) as any as S.Schema<DescribeContractComparisonTaskRequest>,
+  output: __S(3235, __c202, 3) as any as S.Schema<DescribeContractComparisonTaskResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -5240,8 +5312,8 @@ export const describeContractDiffTaskWebUrl: API.OperationMethod<
   DescribeContractDiffTaskWebUrlError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3233, __c202, 1) as any as S.Schema<DescribeContractDiffTaskWebUrlRequest>,
-  output: __S(1376, __c86, 0) as any as S.Schema<DescribeContractDiffTaskWebUrlResponse>,
+  input: __S(3281, __c205, 1) as any as S.Schema<DescribeContractDiffTaskWebUrlRequest>,
+  output: __S(1472, __c92, 0) as any as S.Schema<DescribeContractDiffTaskWebUrlResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -5257,8 +5329,8 @@ export const describeContractReviewChecklist: API.OperationMethod<
   DescribeContractReviewChecklistError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3248, __c203, 0) as any as S.Schema<DescribeContractReviewChecklistRequest>,
-  output: __S(3249, __c203, 1) as any as S.Schema<DescribeContractReviewChecklistResponse>,
+  input: __S(3296, __c206, 0) as any as S.Schema<DescribeContractReviewChecklistRequest>,
+  output: __S(3297, __c206, 1) as any as S.Schema<DescribeContractReviewChecklistResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -5274,8 +5346,8 @@ export const describeContractReviewChecklistsWebUrl: API.OperationMethod<
   DescribeContractReviewChecklistsWebUrlError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3281, __c205, 1) as any as S.Schema<DescribeContractReviewChecklistsWebUrlRequest>,
-  output: __S(1376, __c86, 0) as any as S.Schema<DescribeContractReviewChecklistsWebUrlResponse>,
+  input: __S(3329, __c208, 1) as any as S.Schema<DescribeContractReviewChecklistsWebUrlRequest>,
+  output: __S(1472, __c92, 0) as any as S.Schema<DescribeContractReviewChecklistsWebUrlResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -5291,8 +5363,8 @@ export const describeContractReviewChecklistWebUrl: API.OperationMethod<
   DescribeContractReviewChecklistWebUrlError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3296, __c206, 0) as any as S.Schema<DescribeContractReviewChecklistWebUrlRequest>,
-  output: __S(3297, __c206, 1) as any as S.Schema<DescribeContractReviewChecklistWebUrlResponse>,
+  input: __S(3344, __c209, 0) as any as S.Schema<DescribeContractReviewChecklistWebUrlRequest>,
+  output: __S(3345, __c209, 1) as any as S.Schema<DescribeContractReviewChecklistWebUrlResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -5308,10 +5380,10 @@ export const describeContractReviewMarkedRiskExportTask: API.OperationMethod<
   DescribeContractReviewMarkedRiskExportTaskError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3312, __c207, 0) as any as S.Schema<DescribeContractReviewMarkedRiskExportTaskRequest>,
+  input: __S(3360, __c210, 0) as any as S.Schema<DescribeContractReviewMarkedRiskExportTaskRequest>,
   output: __S(
-    3313,
-    __c207,
+    3361,
+    __c210,
     1,
   ) as any as S.Schema<DescribeContractReviewMarkedRiskExportTaskResponse>,
   errors: [],
@@ -5329,8 +5401,8 @@ export const describeContractReviewTask: API.OperationMethod<
   DescribeContractReviewTaskError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3328, __c208, 0) as any as S.Schema<DescribeContractReviewTaskRequest>,
-  output: __S(3340, __c208, 12) as any as S.Schema<DescribeContractReviewTaskResponse>,
+  input: __S(128, __c8, 0) as any as S.Schema<DescribeContractReviewTaskRequest>,
+  output: __S(140, __c8, 12) as any as S.Schema<DescribeContractReviewTaskResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -5346,8 +5418,8 @@ export const describeContractReviewTaskListWebUrl: API.OperationMethod<
   DescribeContractReviewTaskListWebUrlError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(128, __c8, 0) as any as S.Schema<DescribeContractReviewTaskListWebUrlRequest>,
-  output: __S(1376, __c86, 0) as any as S.Schema<DescribeContractReviewTaskListWebUrlResponse>,
+  input: __S(160, __c10, 0) as any as S.Schema<DescribeContractReviewTaskListWebUrlRequest>,
+  output: __S(1472, __c92, 0) as any as S.Schema<DescribeContractReviewTaskListWebUrlResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -5363,8 +5435,8 @@ export const describeContractReviewWebUrl: API.OperationMethod<
   DescribeContractReviewWebUrlError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(144, __c9, 0) as any as S.Schema<DescribeContractReviewWebUrlRequest>,
-  output: __S(145, __c9, 1) as any as S.Schema<DescribeContractReviewWebUrlResponse>,
+  input: __S(176, __c11, 0) as any as S.Schema<DescribeContractReviewWebUrlRequest>,
+  output: __S(177, __c11, 1) as any as S.Schema<DescribeContractReviewWebUrlResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -5380,8 +5452,8 @@ export const describeDraftContractByPromptsTask: API.OperationMethod<
   DescribeDraftContractByPromptsTaskError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(160, __c10, 0) as any as S.Schema<DescribeDraftContractByPromptsTaskRequest>,
-  output: __S(161, __c10, 1) as any as S.Schema<DescribeDraftContractByPromptsTaskResponse>,
+  input: __S(192, __c12, 0) as any as S.Schema<DescribeDraftContractByPromptsTaskRequest>,
+  output: __S(193, __c12, 1) as any as S.Schema<DescribeDraftContractByPromptsTaskResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -5397,8 +5469,8 @@ export const describeEnterpriseContractReviewChecklists: API.OperationMethod<
   DescribeEnterpriseContractReviewChecklistsError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(176, __c11, 0) as any as S.Schema<DescribeEnterpriseContractReviewChecklistsRequest>,
-  output: __S(179, __c11, 3) as any as S.Schema<DescribeEnterpriseContractReviewChecklistsResponse>,
+  input: __S(208, __c13, 0) as any as S.Schema<DescribeEnterpriseContractReviewChecklistsRequest>,
+  output: __S(211, __c13, 3) as any as S.Schema<DescribeEnterpriseContractReviewChecklistsResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -5414,8 +5486,8 @@ export const describeExtendedServiceAuthDetail: API.OperationMethod<
   DescribeExtendedServiceAuthDetailError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(192, __c12, 0) as any as S.Schema<DescribeExtendedServiceAuthDetailRequest>,
-  output: __S(196, __c12, 4) as any as S.Schema<DescribeExtendedServiceAuthDetailResponse>,
+  input: __S(224, __c14, 0) as any as S.Schema<DescribeExtendedServiceAuthDetailRequest>,
+  output: __S(228, __c14, 4) as any as S.Schema<DescribeExtendedServiceAuthDetailResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -5431,8 +5503,8 @@ export const describeExtendedServiceAuthInfos: API.OperationMethod<
   DescribeExtendedServiceAuthInfosError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(224, __c14, 0) as any as S.Schema<DescribeExtendedServiceAuthInfosRequest>,
-  output: __S(227, __c14, 3) as any as S.Schema<DescribeExtendedServiceAuthInfosResponse>,
+  input: __S(256, __c16, 0) as any as S.Schema<DescribeExtendedServiceAuthInfosRequest>,
+  output: __S(259, __c16, 3) as any as S.Schema<DescribeExtendedServiceAuthInfosResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -5448,8 +5520,8 @@ export const describeFileConvertTask: API.OperationMethod<
   DescribeFileConvertTaskError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(240, __c15, 0) as any as S.Schema<DescribeFileConvertTaskRequest>,
-  output: __S(256, __c16, 0) as any as S.Schema<DescribeFileConvertTaskResponse>,
+  input: __S(272, __c17, 0) as any as S.Schema<DescribeFileConvertTaskRequest>,
+  output: __S(288, __c18, 0) as any as S.Schema<DescribeFileConvertTaskResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -5465,8 +5537,8 @@ export const describeFileCounterSignResult: API.OperationMethod<
   DescribeFileCounterSignResultError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(272, __c17, 0) as any as S.Schema<DescribeFileCounterSignResultRequest>,
-  output: __S(273, __c17, 1) as any as S.Schema<DescribeFileCounterSignResultResponse>,
+  input: __S(304, __c19, 0) as any as S.Schema<DescribeFileCounterSignResultRequest>,
+  output: __S(305, __c19, 1) as any as S.Schema<DescribeFileCounterSignResultResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -5482,8 +5554,8 @@ export const describeFileUrls: API.OperationMethod<
   DescribeFileUrlsError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(288, __c18, 0) as any as S.Schema<DescribeFileUrlsRequest>,
-  output: __S(291, __c18, 3) as any as S.Schema<DescribeFileUrlsResponse>,
+  input: __S(320, __c20, 0) as any as S.Schema<DescribeFileUrlsRequest>,
+  output: __S(323, __c20, 3) as any as S.Schema<DescribeFileUrlsResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -5499,8 +5571,8 @@ export const describeFlowBriefs: API.OperationMethod<
   DescribeFlowBriefsError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(304, __c19, 0) as any as S.Schema<DescribeFlowBriefsRequest>,
-  output: __S(307, __c19, 3) as any as S.Schema<DescribeFlowBriefsResponse>,
+  input: __S(368, __c23, 0) as any as S.Schema<DescribeFlowBriefsRequest>,
+  output: __S(371, __c23, 3) as any as S.Schema<DescribeFlowBriefsResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -5516,8 +5588,8 @@ export const describeFlowComponents: API.OperationMethod<
   DescribeFlowComponentsError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(352, __c22, 0) as any as S.Schema<DescribeFlowComponentsRequest>,
-  output: __S(357, __c22, 5) as any as S.Schema<DescribeFlowComponentsResponse>,
+  input: __S(384, __c24, 0) as any as S.Schema<DescribeFlowComponentsRequest>,
+  output: __S(389, __c24, 5) as any as S.Schema<DescribeFlowComponentsResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -5533,8 +5605,8 @@ export const describeFlowEvidenceReport: API.OperationMethod<
   DescribeFlowEvidenceReportError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(368, __c23, 0) as any as S.Schema<DescribeFlowEvidenceReportRequest>,
-  output: __S(369, __c23, 1) as any as S.Schema<DescribeFlowEvidenceReportResponse>,
+  input: __S(400, __c25, 0) as any as S.Schema<DescribeFlowEvidenceReportRequest>,
+  output: __S(401, __c25, 1) as any as S.Schema<DescribeFlowEvidenceReportResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -5550,8 +5622,8 @@ export const describeFlowInfo: API.OperationMethod<
   DescribeFlowInfoError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(384, __c24, 0) as any as S.Schema<DescribeFlowInfoRequest>,
-  output: __S(391, __c24, 7) as any as S.Schema<DescribeFlowInfoResponse>,
+  input: __S(416, __c26, 0) as any as S.Schema<DescribeFlowInfoRequest>,
+  output: __S(423, __c26, 7) as any as S.Schema<DescribeFlowInfoResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -5567,8 +5639,8 @@ export const describeFlowTemplates: API.OperationMethod<
   DescribeFlowTemplatesError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(400, __c25, 0) as any as S.Schema<DescribeFlowTemplatesRequest>,
-  output: __S(409, __c25, 9) as any as S.Schema<DescribeFlowTemplatesResponse>,
+  input: __S(432, __c27, 0) as any as S.Schema<DescribeFlowTemplatesRequest>,
+  output: __S(441, __c27, 9) as any as S.Schema<DescribeFlowTemplatesResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -5584,8 +5656,8 @@ export const describeInformationExtractionTask: API.OperationMethod<
   DescribeInformationExtractionTaskError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(416, __c26, 0) as any as S.Schema<DescribeInformationExtractionTaskRequest>,
-  output: __S(421, __c26, 5) as any as S.Schema<DescribeInformationExtractionTaskResponse>,
+  input: __S(448, __c28, 0) as any as S.Schema<DescribeInformationExtractionTaskRequest>,
+  output: __S(453, __c28, 5) as any as S.Schema<DescribeInformationExtractionTaskResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -5601,8 +5673,8 @@ export const describeInformationExtractionWebUrl: API.OperationMethod<
   DescribeInformationExtractionWebUrlError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(432, __c27, 0) as any as S.Schema<DescribeInformationExtractionWebUrlRequest>,
-  output: __S(2112, __c132, 0) as any as S.Schema<DescribeInformationExtractionWebUrlResponse>,
+  input: __S(464, __c29, 0) as any as S.Schema<DescribeInformationExtractionWebUrlRequest>,
+  output: __S(2160, __c135, 0) as any as S.Schema<DescribeInformationExtractionWebUrlResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -5618,8 +5690,8 @@ export const describeIntegrationDepartments: API.OperationMethod<
   DescribeIntegrationDepartmentsError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(448, __c28, 0) as any as S.Schema<DescribeIntegrationDepartmentsRequest>,
-  output: __S(451, __c28, 3) as any as S.Schema<DescribeIntegrationDepartmentsResponse>,
+  input: __S(480, __c30, 0) as any as S.Schema<DescribeIntegrationDepartmentsRequest>,
+  output: __S(483, __c30, 3) as any as S.Schema<DescribeIntegrationDepartmentsResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -5635,8 +5707,8 @@ export const describeIntegrationEmployees: API.OperationMethod<
   DescribeIntegrationEmployeesError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(464, __c29, 0) as any as S.Schema<DescribeIntegrationEmployeesRequest>,
-  output: __S(465, __c29, 1) as any as S.Schema<DescribeIntegrationEmployeesResponse>,
+  input: __S(496, __c31, 0) as any as S.Schema<DescribeIntegrationEmployeesRequest>,
+  output: __S(497, __c31, 1) as any as S.Schema<DescribeIntegrationEmployeesResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -5652,8 +5724,8 @@ export const describeIntegrationRoles: API.OperationMethod<
   DescribeIntegrationRolesError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(480, __c30, 0) as any as S.Schema<DescribeIntegrationRolesRequest>,
-  output: __S(483, __c30, 3) as any as S.Schema<DescribeIntegrationRolesResponse>,
+  input: __S(512, __c32, 0) as any as S.Schema<DescribeIntegrationRolesRequest>,
+  output: __S(515, __c32, 3) as any as S.Schema<DescribeIntegrationRolesResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -5670,13 +5742,13 @@ export const describeLMInformationExtractionTaskFieldFeedback: API.OperationMeth
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    496,
-    __c31,
+    544,
+    __c34,
     0,
   ) as any as S.Schema<DescribeLMInformationExtractionTaskFieldFeedbackRequest>,
   output: __S(
-    501,
-    __c31,
+    549,
+    __c34,
     5,
   ) as any as S.Schema<DescribeLMInformationExtractionTaskFieldFeedbackResponse>,
   errors: [],
@@ -5694,8 +5766,8 @@ export const describeOrganizationAuthStatus: API.OperationMethod<
   DescribeOrganizationAuthStatusError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(528, __c33, 0) as any as S.Schema<DescribeOrganizationAuthStatusRequest>,
-  output: __S(531, __c33, 3) as any as S.Schema<DescribeOrganizationAuthStatusResponse>,
+  input: __S(560, __c35, 0) as any as S.Schema<DescribeOrganizationAuthStatusRequest>,
+  output: __S(563, __c35, 3) as any as S.Schema<DescribeOrganizationAuthStatusResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -5711,8 +5783,8 @@ export const describeOrganizationGroupOrganizations: API.OperationMethod<
   DescribeOrganizationGroupOrganizationsError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(544, __c34, 0) as any as S.Schema<DescribeOrganizationGroupOrganizationsRequest>,
-  output: __S(547, __c34, 3) as any as S.Schema<DescribeOrganizationGroupOrganizationsResponse>,
+  input: __S(576, __c36, 0) as any as S.Schema<DescribeOrganizationGroupOrganizationsRequest>,
+  output: __S(580, __c36, 4) as any as S.Schema<DescribeOrganizationGroupOrganizationsResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -5728,8 +5800,8 @@ export const describeOrganizationSeals: API.OperationMethod<
   DescribeOrganizationSealsError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(560, __c35, 0) as any as S.Schema<DescribeOrganizationSealsRequest>,
-  output: __S(564, __c35, 4) as any as S.Schema<DescribeOrganizationSealsResponse>,
+  input: __S(592, __c37, 0) as any as S.Schema<DescribeOrganizationSealsRequest>,
+  output: __S(596, __c37, 4) as any as S.Schema<DescribeOrganizationSealsResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -5745,8 +5817,8 @@ export const describeOrganizationVerifyStatus: API.OperationMethod<
   DescribeOrganizationVerifyStatusError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(576, __c36, 0) as any as S.Schema<DescribeOrganizationVerifyStatusRequest>,
-  output: __S(577, __c36, 1) as any as S.Schema<DescribeOrganizationVerifyStatusResponse>,
+  input: __S(608, __c38, 0) as any as S.Schema<DescribeOrganizationVerifyStatusRequest>,
+  output: __S(609, __c38, 1) as any as S.Schema<DescribeOrganizationVerifyStatusResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -5762,8 +5834,8 @@ export const describePersonCertificate: API.OperationMethod<
   DescribePersonCertificateError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(592, __c37, 0) as any as S.Schema<DescribePersonCertificateRequest>,
-  output: __S(593, __c37, 1) as any as S.Schema<DescribePersonCertificateResponse>,
+  input: __S(624, __c39, 0) as any as S.Schema<DescribePersonCertificateRequest>,
+  output: __S(625, __c39, 1) as any as S.Schema<DescribePersonCertificateResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -5779,8 +5851,8 @@ export const describeRiskIdentificationTaskFeedback: API.OperationMethod<
   DescribeRiskIdentificationTaskFeedbackError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(608, __c38, 0) as any as S.Schema<DescribeRiskIdentificationTaskFeedbackRequest>,
-  output: __S(611, __c38, 3) as any as S.Schema<DescribeRiskIdentificationTaskFeedbackResponse>,
+  input: __S(640, __c40, 0) as any as S.Schema<DescribeRiskIdentificationTaskFeedbackRequest>,
+  output: __S(643, __c40, 3) as any as S.Schema<DescribeRiskIdentificationTaskFeedbackResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -5796,8 +5868,8 @@ export const describeSignFaceVideo: API.OperationMethod<
   DescribeSignFaceVideoError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(624, __c39, 0) as any as S.Schema<DescribeSignFaceVideoRequest>,
-  output: __S(630, __c39, 6) as any as S.Schema<DescribeSignFaceVideoResponse>,
+  input: __S(656, __c41, 0) as any as S.Schema<DescribeSignFaceVideoRequest>,
+  output: __S(662, __c41, 6) as any as S.Schema<DescribeSignFaceVideoResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -5813,8 +5885,8 @@ export const describeSingleSignOnEmployees: API.OperationMethod<
   DescribeSingleSignOnEmployeesError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(640, __c40, 0) as any as S.Schema<DescribeSingleSignOnEmployeesRequest>,
-  output: __S(641, __c40, 1) as any as S.Schema<DescribeSingleSignOnEmployeesResponse>,
+  input: __S(672, __c42, 0) as any as S.Schema<DescribeSingleSignOnEmployeesRequest>,
+  output: __S(673, __c42, 1) as any as S.Schema<DescribeSingleSignOnEmployeesResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -5830,8 +5902,8 @@ export const describeThirdPartyAuthCode: API.OperationMethod<
   DescribeThirdPartyAuthCodeError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(656, __c41, 0) as any as S.Schema<DescribeThirdPartyAuthCodeRequest>,
-  output: __S(657, __c41, 1) as any as S.Schema<DescribeThirdPartyAuthCodeResponse>,
+  input: __S(688, __c43, 0) as any as S.Schema<DescribeThirdPartyAuthCodeRequest>,
+  output: __S(689, __c43, 1) as any as S.Schema<DescribeThirdPartyAuthCodeResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -5847,8 +5919,8 @@ export const describeUserAutoSignStatus: API.OperationMethod<
   DescribeUserAutoSignStatusError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(672, __c42, 0) as any as S.Schema<DescribeUserAutoSignStatusRequest>,
-  output: __S(673, __c42, 1) as any as S.Schema<DescribeUserAutoSignStatusResponse>,
+  input: __S(720, __c45, 0) as any as S.Schema<DescribeUserAutoSignStatusRequest>,
+  output: __S(721, __c45, 1) as any as S.Schema<DescribeUserAutoSignStatusResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -5864,8 +5936,8 @@ export const describeUserFlowType: API.OperationMethod<
   DescribeUserFlowTypeError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(704, __c44, 0) as any as S.Schema<DescribeUserFlowTypeRequest>,
-  output: __S(707, __c44, 3) as any as S.Schema<DescribeUserFlowTypeResponse>,
+  input: __S(736, __c46, 0) as any as S.Schema<DescribeUserFlowTypeRequest>,
+  output: __S(739, __c46, 3) as any as S.Schema<DescribeUserFlowTypeResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -5881,8 +5953,8 @@ export const describeUserVerifyStatus: API.OperationMethod<
   DescribeUserVerifyStatusError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(720, __c45, 0) as any as S.Schema<DescribeUserVerifyStatusRequest>,
-  output: __S(721, __c45, 1) as any as S.Schema<DescribeUserVerifyStatusResponse>,
+  input: __S(752, __c47, 0) as any as S.Schema<DescribeUserVerifyStatusRequest>,
+  output: __S(753, __c47, 1) as any as S.Schema<DescribeUserVerifyStatusResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -5898,8 +5970,8 @@ export const disableUserAutoSign: API.OperationMethod<
   DisableUserAutoSignError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(736, __c46, 0) as any as S.Schema<DisableUserAutoSignRequest>,
-  output: __S(1408, __c88, 0) as any as S.Schema<DisableUserAutoSignResponse>,
+  input: __S(768, __c48, 0) as any as S.Schema<DisableUserAutoSignRequest>,
+  output: __S(1440, __c90, 0) as any as S.Schema<DisableUserAutoSignResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -5915,8 +5987,8 @@ export const exportContractComparisonTask: API.OperationMethod<
   ExportContractComparisonTaskError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(752, __c47, 0) as any as S.Schema<ExportContractComparisonTaskRequest>,
-  output: __S(753, __c47, 1) as any as S.Schema<ExportContractComparisonTaskResponse>,
+  input: __S(784, __c49, 0) as any as S.Schema<ExportContractComparisonTaskRequest>,
+  output: __S(785, __c49, 1) as any as S.Schema<ExportContractComparisonTaskResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -5932,8 +6004,8 @@ export const exportContractReviewMarkedRisk: API.OperationMethod<
   ExportContractReviewMarkedRiskError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(768, __c48, 0) as any as S.Schema<ExportContractReviewMarkedRiskRequest>,
-  output: __S(2000, __c125, 0) as any as S.Schema<ExportContractReviewMarkedRiskResponse>,
+  input: __S(800, __c50, 0) as any as S.Schema<ExportContractReviewMarkedRiskRequest>,
+  output: __S(2032, __c127, 0) as any as S.Schema<ExportContractReviewMarkedRiskResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -5949,8 +6021,8 @@ export const exportContractReviewResult: API.OperationMethod<
   ExportContractReviewResultError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(784, __c49, 0) as any as S.Schema<ExportContractReviewResultRequest>,
-  output: __S(2112, __c132, 0) as any as S.Schema<ExportContractReviewResultResponse>,
+  input: __S(816, __c51, 0) as any as S.Schema<ExportContractReviewResultRequest>,
+  output: __S(2160, __c135, 0) as any as S.Schema<ExportContractReviewResultResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -5966,8 +6038,8 @@ export const getTaskResultApi: API.OperationMethod<
   GetTaskResultApiError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(800, __c50, 0) as any as S.Schema<GetTaskResultApiRequest>,
-  output: __S(256, __c16, 0) as any as S.Schema<GetTaskResultApiResponse>,
+  input: __S(832, __c52, 0) as any as S.Schema<GetTaskResultApiRequest>,
+  output: __S(288, __c18, 0) as any as S.Schema<GetTaskResultApiResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -5983,8 +6055,8 @@ export const importContractReviewChecklist: API.OperationMethod<
   ImportContractReviewChecklistError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(816, __c51, 0) as any as S.Schema<ImportContractReviewChecklistRequest>,
-  output: __S(817, __c51, 1) as any as S.Schema<ImportContractReviewChecklistResponse>,
+  input: __S(848, __c53, 0) as any as S.Schema<ImportContractReviewChecklistRequest>,
+  output: __S(849, __c53, 1) as any as S.Schema<ImportContractReviewChecklistResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -6000,8 +6072,8 @@ export const modifyApplicationCallbackInfo: API.OperationMethod<
   ModifyApplicationCallbackInfoError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(832, __c52, 0) as any as S.Schema<ModifyApplicationCallbackInfoRequest>,
-  output: __S(1408, __c88, 0) as any as S.Schema<ModifyApplicationCallbackInfoResponse>,
+  input: __S(864, __c54, 0) as any as S.Schema<ModifyApplicationCallbackInfoRequest>,
+  output: __S(1440, __c90, 0) as any as S.Schema<ModifyApplicationCallbackInfoResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -6017,14 +6089,31 @@ export const modifyExtendedService: API.OperationMethod<
   ModifyExtendedServiceError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(848, __c53, 0) as any as S.Schema<ModifyExtendedServiceRequest>,
-  output: __S(849, __c53, 1) as any as S.Schema<ModifyExtendedServiceResponse>,
+  input: __S(912, __c57, 0) as any as S.Schema<ModifyExtendedServiceRequest>,
+  output: __S(913, __c57, 1) as any as S.Schema<ModifyExtendedServiceResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ModifyExtendedService",
+}));
+
+export type ModifyFlowApproverPinCodesError = TencentCloudOpError;
+export const modifyFlowApproverPinCodes: API.OperationMethod<
+  ModifyFlowApproverPinCodesRequest,
+  ModifyFlowApproverPinCodesResponse,
+  ModifyFlowApproverPinCodesError,
+  TencentCloudOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(932, __c58, 4) as any as S.Schema<ModifyFlowApproverPinCodesRequest>,
+  output: __S(937, __c58, 9) as any as S.Schema<ModifyFlowApproverPinCodesResponse>,
+  errors: [],
+  serviceErrors: TencentCloudServiceErrors,
+  protocol: TencentCloudProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "ModifyFlowApproverPinCodes",
 }));
 
 export type ModifyFlowDeadlineError = TencentCloudOpError;
@@ -6034,8 +6123,8 @@ export const modifyFlowDeadline: API.OperationMethod<
   ModifyFlowDeadlineError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(896, __c56, 0) as any as S.Schema<ModifyFlowDeadlineRequest>,
-  output: __S(1408, __c88, 0) as any as S.Schema<ModifyFlowDeadlineResponse>,
+  input: __S(944, __c59, 0) as any as S.Schema<ModifyFlowDeadlineRequest>,
+  output: __S(1440, __c90, 0) as any as S.Schema<ModifyFlowDeadlineResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -6051,8 +6140,8 @@ export const modifyIntegrationDepartment: API.OperationMethod<
   ModifyIntegrationDepartmentError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(912, __c57, 0) as any as S.Schema<ModifyIntegrationDepartmentRequest>,
-  output: __S(1408, __c88, 0) as any as S.Schema<ModifyIntegrationDepartmentResponse>,
+  input: __S(960, __c60, 0) as any as S.Schema<ModifyIntegrationDepartmentRequest>,
+  output: __S(1440, __c90, 0) as any as S.Schema<ModifyIntegrationDepartmentResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -6068,8 +6157,8 @@ export const modifyIntegrationRole: API.OperationMethod<
   ModifyIntegrationRoleError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(928, __c58, 0) as any as S.Schema<ModifyIntegrationRoleRequest>,
-  output: __S(2208, __c138, 0) as any as S.Schema<ModifyIntegrationRoleResponse>,
+  input: __S(976, __c61, 0) as any as S.Schema<ModifyIntegrationRoleRequest>,
+  output: __S(2256, __c141, 0) as any as S.Schema<ModifyIntegrationRoleResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -6085,8 +6174,8 @@ export const modifyOrganizationBusinessInfo: API.OperationMethod<
   ModifyOrganizationBusinessInfoError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(944, __c59, 0) as any as S.Schema<ModifyOrganizationBusinessInfoRequest>,
-  output: __S(945, __c59, 1) as any as S.Schema<ModifyOrganizationBusinessInfoResponse>,
+  input: __S(992, __c62, 0) as any as S.Schema<ModifyOrganizationBusinessInfoRequest>,
+  output: __S(993, __c62, 1) as any as S.Schema<ModifyOrganizationBusinessInfoResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -6102,8 +6191,8 @@ export const modifyPartnerAuthorization: API.OperationMethod<
   ModifyPartnerAuthorizationError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(960, __c60, 0) as any as S.Schema<ModifyPartnerAuthorizationRequest>,
-  output: __S(1408, __c88, 0) as any as S.Schema<ModifyPartnerAuthorizationResponse>,
+  input: __S(1008, __c63, 0) as any as S.Schema<ModifyPartnerAuthorizationRequest>,
+  output: __S(1440, __c90, 0) as any as S.Schema<ModifyPartnerAuthorizationResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -6119,8 +6208,8 @@ export const modifyPartnerAutoSignAuthUrl: API.OperationMethod<
   ModifyPartnerAutoSignAuthUrlError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(976, __c61, 0) as any as S.Schema<ModifyPartnerAutoSignAuthUrlRequest>,
-  output: __S(2544, __c159, 0) as any as S.Schema<ModifyPartnerAutoSignAuthUrlResponse>,
+  input: __S(1024, __c64, 0) as any as S.Schema<ModifyPartnerAutoSignAuthUrlRequest>,
+  output: __S(2592, __c162, 0) as any as S.Schema<ModifyPartnerAutoSignAuthUrlResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -6136,8 +6225,8 @@ export const modifySingleSignOnEmployees: API.OperationMethod<
   ModifySingleSignOnEmployeesError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(992, __c62, 0) as any as S.Schema<ModifySingleSignOnEmployeesRequest>,
-  output: __S(1408, __c88, 0) as any as S.Schema<ModifySingleSignOnEmployeesResponse>,
+  input: __S(1040, __c65, 0) as any as S.Schema<ModifySingleSignOnEmployeesRequest>,
+  output: __S(1440, __c90, 0) as any as S.Schema<ModifySingleSignOnEmployeesResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -6153,8 +6242,8 @@ export const operateFlowRemarks: API.OperationMethod<
   OperateFlowRemarksError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1009, __c63, 1) as any as S.Schema<OperateFlowRemarksRequest>,
-  output: __S(1408, __c88, 0) as any as S.Schema<OperateFlowRemarksResponse>,
+  input: __S(1057, __c66, 1) as any as S.Schema<OperateFlowRemarksRequest>,
+  output: __S(1440, __c90, 0) as any as S.Schema<OperateFlowRemarksResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -6170,8 +6259,8 @@ export const operateSeals: API.OperationMethod<
   OperateSealsError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1024, __c64, 0) as any as S.Schema<OperateSealsRequest>,
-  output: __S(1025, __c64, 1) as any as S.Schema<OperateSealsResponse>,
+  input: __S(1200, __c75, 0) as any as S.Schema<OperateSealsRequest>,
+  output: __S(1201, __c75, 1) as any as S.Schema<OperateSealsResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -6187,8 +6276,8 @@ export const operateTemplate: API.OperationMethod<
   OperateTemplateError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1040, __c65, 0) as any as S.Schema<OperateTemplateRequest>,
-  output: __S(1041, __c65, 1) as any as S.Schema<OperateTemplateResponse>,
+  input: __S(1216, __c76, 0) as any as S.Schema<OperateTemplateRequest>,
+  output: __S(1217, __c76, 1) as any as S.Schema<OperateTemplateResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -6204,8 +6293,8 @@ export const startFlow: API.OperationMethod<
   StartFlowError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1184, __c74, 0) as any as S.Schema<StartFlowRequest>,
-  output: __S(1185, __c74, 1) as any as S.Schema<StartFlowResponse>,
+  input: __S(1232, __c77, 0) as any as S.Schema<StartFlowRequest>,
+  output: __S(1233, __c77, 1) as any as S.Schema<StartFlowResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -6221,7 +6310,7 @@ export const unbindEmployeeUserIdWithClientOpenId: API.OperationMethod<
   UnbindEmployeeUserIdWithClientOpenIdError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1200, __c75, 0) as any as S.Schema<UnbindEmployeeUserIdWithClientOpenIdRequest>,
+  input: __S(1248, __c78, 0) as any as S.Schema<UnbindEmployeeUserIdWithClientOpenIdRequest>,
   output: __S(64, __c4, 0) as any as S.Schema<UnbindEmployeeUserIdWithClientOpenIdResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
@@ -6238,8 +6327,8 @@ export const updateIntegrationEmployees: API.OperationMethod<
   UpdateIntegrationEmployeesError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1216, __c76, 0) as any as S.Schema<UpdateIntegrationEmployeesRequest>,
-  output: __S(1221, __c76, 5) as any as S.Schema<UpdateIntegrationEmployeesResponse>,
+  input: __S(1264, __c79, 0) as any as S.Schema<UpdateIntegrationEmployeesRequest>,
+  output: __S(1269, __c79, 5) as any as S.Schema<UpdateIntegrationEmployeesResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -6255,8 +6344,8 @@ export const uploadFiles: API.OperationMethod<
   UploadFilesError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1235, __c77, 3) as any as S.Schema<UploadFilesRequest>,
-  output: __S(1236, __c77, 4) as any as S.Schema<UploadFilesResponse>,
+  input: __S(1283, __c80, 3) as any as S.Schema<UploadFilesRequest>,
+  output: __S(1284, __c80, 4) as any as S.Schema<UploadFilesResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -6272,8 +6361,8 @@ export const verifyDigitalDataSign: API.OperationMethod<
   VerifyDigitalDataSignError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1248, __c78, 0) as any as S.Schema<VerifyDigitalDataSignRequest>,
-  output: __S(1249, __c78, 1) as any as S.Schema<VerifyDigitalDataSignResponse>,
+  input: __S(1296, __c81, 0) as any as S.Schema<VerifyDigitalDataSignRequest>,
+  output: __S(1297, __c81, 1) as any as S.Schema<VerifyDigitalDataSignResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -6289,8 +6378,8 @@ export const verifyDigitFile: API.OperationMethod<
   VerifyDigitFileError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1264, __c79, 0) as any as S.Schema<VerifyDigitFileRequest>,
-  output: __S(1267, __c79, 3) as any as S.Schema<VerifyDigitFileResponse>,
+  input: __S(1312, __c82, 0) as any as S.Schema<VerifyDigitFileRequest>,
+  output: __S(1315, __c82, 3) as any as S.Schema<VerifyDigitFileResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -6306,8 +6395,8 @@ export const verifyPdf: API.OperationMethod<
   VerifyPdfError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1280, __c80, 0) as any as S.Schema<VerifyPdfRequest>,
-  output: __S(1283, __c80, 3) as any as S.Schema<VerifyPdfResponse>,
+  input: __S(1328, __c83, 0) as any as S.Schema<VerifyPdfRequest>,
+  output: __S(1331, __c83, 3) as any as S.Schema<VerifyPdfResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -6405,12 +6494,12 @@ function __c5(j: number): any {
       return S.suspend(() =>
         S.Struct({
           Operator: __S(16, __c1, 0),
-          ResourceIds: __S(2464, __c154, 0),
+          ResourceIds: __S(2496, __c156, 0),
           PolicyType: S.optional(S.Number),
-          Role: S.optional(__S(112, __c7, 0)),
-          Roles: S.optional(__S(113, __c7, 1)),
+          Role: S.optional(__S(96, __c6, 0)),
+          Roles: S.optional(__S(97, __c6, 1)),
           ChecklistId: S.optional(S.String),
-          ChecklistIds: S.optional(__S(2464, __c154, 0)),
+          ChecklistIds: S.optional(__S(2496, __c156, 0)),
           Agent: S.optional(__S(32, __c2, 0)),
           Comment: S.optional(S.String),
           UserData: S.optional(S.String),
@@ -6431,10 +6520,12 @@ function __c6(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          TaskIds: S.optional(__S(2464, __c154, 0)),
-          RequestId: S.optional(S.String),
+          Name: S.String,
+          Description: S.optional(S.String),
         }),
-      ).annotate({ identifier: "CreateBatchContractReviewTaskResponse" });
+      ).annotate({ identifier: "RiskIdentificationRoleInfo" });
+    case 1:
+      return S.Array(__S(96, __c6, 0));
   }
 }
 function __c7(j: number): any {
@@ -6442,5721 +6533,13 @@ function __c7(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          Name: S.String,
-          Description: S.optional(S.String),
+          TaskIds: S.optional(__S(2496, __c156, 0)),
+          RequestId: S.optional(S.String),
         }),
-      ).annotate({ identifier: "RiskIdentificationRoleInfo" });
-    case 1:
-      return S.Array(__S(112, __c7, 0));
+      ).annotate({ identifier: "CreateBatchContractReviewTaskResponse" });
   }
 }
 function __c8(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          Operator: __S(16, __c1, 0),
-          region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
-        }).pipe(
-          T.Action({
-            service: "ess",
-            version: "2020-11-11",
-            action: "DescribeContractReviewTaskListWebUrl",
-          }),
-        ),
-      ).annotate({ identifier: "DescribeContractReviewTaskListWebUrlRequest" });
-  }
-}
-function __c9(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          Operator: __S(16, __c1, 0),
-          TaskId: S.String,
-          region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
-        }).pipe(
-          T.Action({
-            service: "ess",
-            version: "2020-11-11",
-            action: "DescribeContractReviewWebUrl",
-          }),
-        ),
-      ).annotate({ identifier: "DescribeContractReviewWebUrlRequest" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          WebUrl: S.optional(S.String),
-          Status: S.optional(S.Number),
-          RequestId: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "DescribeContractReviewWebUrlResponse" });
-  }
-}
-function __c10(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          Operator: __S(16, __c1, 0),
-          TaskId: S.String,
-          region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
-        }).pipe(
-          T.Action({
-            service: "ess",
-            version: "2020-11-11",
-            action: "DescribeDraftContractByPromptsTask",
-          }),
-        ),
-      ).annotate({ identifier: "DescribeDraftContractByPromptsTaskRequest" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          Status: S.optional(S.Number),
-          Message: S.optional(S.String),
-          ContractName: S.optional(S.String),
-          ResourceId: S.optional(S.String),
-          ContractUrl: S.optional(S.String),
-          RequestId: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "DescribeDraftContractByPromptsTaskResponse" });
-  }
-}
-function __c11(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          Operator: __S(16, __c1, 0),
-          Agent: S.optional(__S(32, __c2, 0)),
-          Filters: S.optional(__S(3200, __c200, 0)),
-          Limit: S.optional(S.Number),
-          Offset: S.optional(S.Number),
-          region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
-        }).pipe(
-          T.Action({
-            service: "ess",
-            version: "2020-11-11",
-            action: "DescribeEnterpriseContractReviewChecklists",
-          }),
-        ),
-      ).annotate({ identifier: "DescribeEnterpriseContractReviewChecklistsRequest" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          Id: S.optional(S.String),
-          Name: S.optional(S.String),
-          Count: S.optional(S.Number),
-          Enabled: S.optional(S.Boolean),
-          Updater: S.optional(S.String),
-          ModifiedOn: S.optional(S.Number),
-          Official: S.optional(S.Boolean),
-          ConfigStatus: S.optional(S.Number),
-        }),
-      ).annotate({ identifier: "Checklist" });
-    case 2:
-      return S.Array(__S(177, __c11, 1));
-    case 3:
-      return S.suspend(() =>
-        S.Struct({
-          Total: S.optional(S.Number),
-          Checklists: S.optional(__S(178, __c11, 2)),
-          RequestId: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "DescribeEnterpriseContractReviewChecklistsResponse" });
-  }
-}
-function __c12(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          Operator: __S(16, __c1, 0),
-          ExtendServiceType: S.optional(S.String),
-          Agent: S.optional(__S(32, __c2, 0)),
-          Limit: S.optional(S.Number),
-          Offset: S.optional(S.Number),
-          PartnerOrganizationName: S.optional(S.String),
-          region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
-        }).pipe(
-          T.Action({
-            service: "ess",
-            version: "2020-11-11",
-            action: "DescribeExtendedServiceAuthDetail",
-          }),
-        ),
-      ).annotate({ identifier: "DescribeExtendedServiceAuthDetailRequest" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          OrganizationId: S.optional(S.String),
-          OrganizationName: S.optional(S.String),
-          AuthorizedOrganizationId: S.optional(S.String),
-          AuthorizedOrganizationName: S.optional(S.String),
-          TemplateId: S.optional(S.String),
-          TemplateName: S.optional(S.String),
-          AuthorizeTime: S.optional(S.Number),
-          SealIds: S.optional(__S(2464, __c154, 0)),
-          SealTypes: S.optional(__S(2464, __c154, 0)),
-        }),
-      ).annotate({ identifier: "HasAuthOrganization" });
-    case 2:
-      return S.Array(__S(193, __c12, 1));
-    case 3:
-      return S.suspend(() =>
-        S.Struct({
-          Type: S.optional(S.String),
-          Name: S.optional(S.String),
-          HasAuthUserList: S.optional(__S(209, __c13, 1)),
-          HasAuthOrganizationList: S.optional(__S(194, __c12, 2)),
-          AuthUserTotal: S.optional(S.Number),
-          AuthOrganizationTotal: S.optional(S.Number),
-        }),
-      ).annotate({ identifier: "AuthInfoDetail" });
-    case 4:
-      return S.suspend(() =>
-        S.Struct({
-          AuthInfoDetail: S.optional(__S(195, __c12, 3)),
-          RequestId: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "DescribeExtendedServiceAuthDetailResponse" });
-  }
-}
-function __c13(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          UserId: S.optional(S.String),
-          BelongTo: S.optional(S.String),
-          MainOrganizationId: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "HasAuthUser" });
-    case 1:
-      return S.Array(__S(208, __c13, 0));
-  }
-}
-function __c14(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          Operator: __S(16, __c1, 0),
-          ExtendServiceType: S.optional(S.String),
-          Agent: S.optional(__S(32, __c2, 0)),
-          region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
-        }).pipe(
-          T.Action({
-            service: "ess",
-            version: "2020-11-11",
-            action: "DescribeExtendedServiceAuthInfos",
-          }),
-        ),
-      ).annotate({ identifier: "DescribeExtendedServiceAuthInfosRequest" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          Type: S.optional(S.String),
-          Name: S.optional(S.String),
-          Status: S.optional(S.String),
-          OperatorUserId: S.optional(S.String),
-          OperateOn: S.optional(S.Number),
-          HasAuthUserList: S.optional(__S(209, __c13, 1)),
-        }),
-      ).annotate({ identifier: "ExtendAuthInfo" });
-    case 2:
-      return S.Array(__S(225, __c14, 1));
-    case 3:
-      return S.suspend(() =>
-        S.Struct({
-          AuthInfoList: S.optional(__S(226, __c14, 2)),
-          RequestId: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "DescribeExtendedServiceAuthInfosResponse" });
-  }
-}
-function __c15(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          TaskId: S.String,
-          Operator: __S(16, __c1, 0),
-          Agent: S.optional(__S(32, __c2, 0)),
-          region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
-        }).pipe(
-          T.Action({ service: "ess", version: "2020-11-11", action: "DescribeFileConvertTask" }),
-        ),
-      ).annotate({ identifier: "DescribeFileConvertTaskRequest" });
-  }
-}
-function __c16(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          TaskId: S.optional(S.String),
-          TaskStatus: S.optional(S.Number),
-          TaskMessage: S.optional(S.String),
-          ResourceId: S.optional(S.String),
-          RequestId: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "DescribeFileConvertTaskResponse" });
-  }
-}
-function __c17(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          Operator: S.optional(__S(16, __c1, 0)),
-          Agent: S.optional(__S(32, __c2, 0)),
-          TaskId: S.optional(S.String),
-          region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
-        }).pipe(
-          T.Action({
-            service: "ess",
-            version: "2020-11-11",
-            action: "DescribeFileCounterSignResult",
-          }),
-        ),
-      ).annotate({ identifier: "DescribeFileCounterSignResultRequest" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          Status: S.optional(S.String),
-          ResultFileId: S.optional(S.String),
-          ErrorDetail: S.optional(S.String),
-          RequestId: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "DescribeFileCounterSignResultResponse" });
-  }
-}
-function __c18(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          Operator: __S(16, __c1, 0),
-          BusinessType: S.String,
-          BusinessIds: __S(2464, __c154, 0),
-          FileName: S.optional(S.String),
-          FileType: S.optional(S.String),
-          Offset: S.optional(S.Number),
-          Limit: S.optional(S.Number),
-          UrlTtl: S.optional(S.Number),
-          Agent: S.optional(__S(32, __c2, 0)),
-          region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
-        }).pipe(T.Action({ service: "ess", version: "2020-11-11", action: "DescribeFileUrls" })),
-      ).annotate({ identifier: "DescribeFileUrlsRequest" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          Url: S.optional(S.String),
-          Option: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "FileUrl" });
-    case 2:
-      return S.Array(__S(289, __c18, 1));
-    case 3:
-      return S.suspend(() =>
-        S.Struct({
-          FileUrls: S.optional(__S(290, __c18, 2)),
-          TotalCount: S.optional(S.Number),
-          RequestId: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "DescribeFileUrlsResponse" });
-  }
-}
-function __c19(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          Operator: __S(16, __c1, 0),
-          FlowIds: __S(2464, __c154, 0),
-          Agent: S.optional(__S(32, __c2, 0)),
-          region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
-        }).pipe(T.Action({ service: "ess", version: "2020-11-11", action: "DescribeFlowBriefs" })),
-      ).annotate({ identifier: "DescribeFlowBriefsRequest" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          FlowId: S.optional(S.String),
-          FlowName: S.optional(S.String),
-          FlowDescription: S.optional(S.String),
-          FlowType: S.optional(S.String),
-          FlowStatus: S.optional(S.Number),
-          CreatedOn: S.optional(S.Number),
-          FlowMessage: S.optional(S.String),
-          Creator: S.optional(S.String),
-          Deadline: S.optional(S.Number),
-          UserFlowType: S.optional(__S(1920, __c120, 0)),
-          TemplateId: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "FlowBrief" });
-    case 2:
-      return S.Array(__S(305, __c19, 1));
-    case 3:
-      return S.suspend(() =>
-        S.Struct({
-          FlowBriefs: S.optional(__S(306, __c19, 2)),
-          RequestId: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "DescribeFlowBriefsResponse" });
-  }
-}
-function __c20(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          Operator: __S(16, __c1, 0),
-          ResourceIds: __S(2464, __c154, 0),
-          Agent: S.optional(__S(32, __c2, 0)),
-          FieldTemplateId: S.optional(S.String),
-          Fields: S.optional(__S(337, __c21, 1)),
-          region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
-        }).pipe(
-          T.Action({
-            service: "ess",
-            version: "2020-11-11",
-            action: "CreateBatchInformationExtractionTask",
-          }),
-        ),
-      ).annotate({ identifier: "CreateBatchInformationExtractionTaskRequest" });
-  }
-}
-function __c21(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          Name: S.String,
-          Type: S.String,
-          Description: S.optional(S.String),
-          Values: S.optional(__S(2464, __c154, 0)),
-          ChoiceList: S.optional(__S(2464, __c154, 0)),
-        }),
-      ).annotate({ identifier: "ExtractionField" });
-    case 1:
-      return S.Array(__S(336, __c21, 0));
-  }
-}
-function __c22(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          Operator: __S(16, __c1, 0),
-          FlowId: S.String,
-          Agent: S.optional(__S(32, __c2, 0)),
-          region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
-        }).pipe(
-          T.Action({ service: "ess", version: "2020-11-11", action: "DescribeFlowComponents" }),
-        ),
-      ).annotate({ identifier: "DescribeFlowComponentsRequest" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          ComponentId: S.optional(S.String),
-          ComponentName: S.optional(S.String),
-          ComponentFillStatus: S.optional(S.String),
-          ComponentValue: S.optional(S.String),
-          ComponentRecipientId: S.optional(S.String),
-          ImageUrl: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "FilledComponent" });
-    case 2:
-      return S.Array(__S(353, __c22, 1));
-    case 3:
-      return S.suspend(() =>
-        S.Struct({
-          RecipientId: S.optional(S.String),
-          RecipientFillStatus: S.optional(S.String),
-          IsPromoter: S.optional(S.Boolean),
-          Components: S.optional(__S(354, __c22, 2)),
-          SignComponents: S.optional(__S(354, __c22, 2)),
-        }),
-      ).annotate({ identifier: "RecipientComponentInfo" });
-    case 4:
-      return S.Array(__S(355, __c22, 3));
-    case 5:
-      return S.suspend(() =>
-        S.Struct({
-          RecipientComponentInfos: S.optional(__S(356, __c22, 4)),
-          RequestId: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "DescribeFlowComponentsResponse" });
-  }
-}
-function __c23(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          Operator: __S(16, __c1, 0),
-          ReportId: S.String,
-          Agent: S.optional(__S(32, __c2, 0)),
-          ReportType: S.optional(S.Number),
-          region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
-        }).pipe(
-          T.Action({ service: "ess", version: "2020-11-11", action: "DescribeFlowEvidenceReport" }),
-        ),
-      ).annotate({ identifier: "DescribeFlowEvidenceReportRequest" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          ReportUrl: S.optional(S.String),
-          Status: S.optional(S.String),
-          RequestId: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "DescribeFlowEvidenceReportResponse" });
-  }
-}
-function __c24(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          Operator: S.optional(__S(16, __c1, 0)),
-          FlowIds: S.optional(__S(2464, __c154, 0)),
-          Agent: S.optional(__S(32, __c2, 0)),
-          FlowGroupId: S.optional(S.String),
-          region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
-        }).pipe(T.Action({ service: "ess", version: "2020-11-11", action: "DescribeFlowInfo" })),
-      ).annotate({ identifier: "DescribeFlowInfoRequest" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          Name: S.optional(S.String),
-          Mobile: S.optional(S.String),
-          ForwardType: S.optional(S.String),
-          ForwardMessage: S.optional(S.String),
-          ForwardTime: S.optional(S.Number),
-        }),
-      ).annotate({ identifier: "ForwardRecord" });
-    case 2:
-      return S.Array(__S(385, __c24, 1));
-    case 3:
-      return S.suspend(() =>
-        S.Struct({
-          ApproveMessage: S.optional(S.String),
-          ApproveName: S.optional(S.String),
-          ApproveStatus: S.optional(S.Number),
-          CustomUserId: S.optional(S.String),
-          Mobile: S.optional(S.String),
-          SignOrder: S.optional(S.Number),
-          ApproveTime: S.optional(S.Number),
-          ApproveType: S.optional(S.String),
-          ApproverSource: S.optional(S.String),
-          CustomApproverTag: S.optional(S.String),
-          OrganizationId: S.optional(S.String),
-          OrganizationName: S.optional(S.String),
-          SignId: S.optional(S.String),
-          ApproverRoleName: S.optional(S.String),
-          RecipientId: S.optional(S.String),
-          ForwardRecords: S.optional(__S(386, __c24, 2)),
-        }),
-      ).annotate({ identifier: "FlowApproverDetail" });
-    case 4:
-      return S.Array(__S(387, __c24, 3));
-    case 5:
-      return S.suspend(() =>
-        S.Struct({
-          FlowId: S.optional(S.String),
-          FlowName: S.optional(S.String),
-          FlowType: S.optional(S.String),
-          FlowStatus: S.optional(S.Number),
-          FlowMessage: S.optional(S.String),
-          FlowDescription: S.optional(S.String),
-          CreatedOn: S.optional(S.Number),
-          FlowApproverInfos: S.optional(__S(388, __c24, 4)),
-          CcInfos: S.optional(__S(388, __c24, 4)),
-          Creator: S.optional(S.String),
-          UserFlowType: S.optional(__S(1920, __c120, 0)),
-          TemplateId: S.optional(S.String),
-          FlowRemarks: S.optional(__S(2464, __c154, 0)),
-        }),
-      ).annotate({ identifier: "FlowDetailInfo" });
-    case 6:
-      return S.Array(__S(389, __c24, 5));
-    case 7:
-      return S.suspend(() =>
-        S.Struct({
-          FlowDetailInfos: S.optional(__S(390, __c24, 6)),
-          FlowGroupId: S.optional(S.String),
-          FlowGroupName: S.optional(S.String),
-          FlowGroupRemarks: S.optional(__S(2464, __c154, 0)),
-          RequestId: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "DescribeFlowInfoResponse" });
-  }
-}
-function __c25(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          Operator: __S(16, __c1, 0),
-          Agent: S.optional(__S(32, __c2, 0)),
-          ContentType: S.optional(S.Number),
-          Filters: S.optional(__S(3216, __c201, 0)),
-          Offset: S.optional(S.Number),
-          Limit: S.optional(S.Number),
-          ApplicationId: S.optional(S.String),
-          WithPreviewUrl: S.optional(S.Boolean),
-          ShowPreviewComponents: S.optional(S.Boolean),
-          region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
-        }).pipe(
-          T.Action({ service: "ess", version: "2020-11-11", action: "DescribeFlowTemplates" }),
-        ),
-      ).annotate({ identifier: "DescribeFlowTemplatesRequest" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          RecipientId: S.optional(S.String),
-          RecipientType: S.optional(S.String),
-          Description: S.optional(S.String),
-          RoleName: S.optional(S.String),
-          RequireValidation: S.optional(S.Boolean),
-          RequireSign: S.optional(S.Boolean),
-          RoutingOrder: S.optional(S.Number),
-          RequireDelivery: S.optional(S.Boolean),
-          Email: S.optional(S.String),
-          Mobile: S.optional(S.String),
-          UserId: S.optional(S.String),
-          DeliveryMethod: S.optional(S.String),
-          RecipientExtra: S.optional(S.String),
-          ApproverVerifyTypes: S.optional(__S(880, __c55, 0)),
-          ApproverSignTypes: S.optional(__S(880, __c55, 0)),
-          NoTransfer: S.optional(S.Boolean),
-        }),
-      ).annotate({ identifier: "Recipient" });
-    case 2:
-      return S.Array(__S(401, __c25, 1));
-    case 3:
-      return S.suspend(() =>
-        S.Struct({
-          FileId: S.optional(S.String),
-          FileName: S.optional(S.String),
-          FileSize: S.optional(S.Number),
-          CreatedOn: S.optional(S.Number),
-        }),
-      ).annotate({ identifier: "FileInfo" });
-    case 4:
-      return S.Array(__S(403, __c25, 3));
-    case 5:
-      return S.suspend(() =>
-        S.Struct({
-          SealId: S.optional(S.String),
-          SealType: S.optional(S.String),
-          SealName: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "SealInfo" });
-    case 6:
-      return S.Array(__S(405, __c25, 5));
-    case 7:
-      return S.suspend(() =>
-        S.Struct({
-          TemplateId: S.optional(S.String),
-          TemplateName: S.optional(S.String),
-          Recipients: S.optional(__S(402, __c25, 2)),
-          Components: S.optional(__S(1121, __c70, 1)),
-          SignComponents: S.optional(__S(1121, __c70, 1)),
-          Description: S.optional(S.String),
-          DocumentResourceIds: S.optional(__S(2464, __c154, 0)),
-          FileInfos: S.optional(__S(404, __c25, 4)),
-          AttachmentResourceIds: S.optional(__S(2464, __c154, 0)),
-          SignOrder: S.optional(__S(880, __c55, 0)),
-          Status: S.optional(S.Number),
-          Creator: S.optional(S.String),
-          CreatedOn: S.optional(S.Number),
-          Promoter: S.optional(__S(401, __c25, 1)),
-          TemplateType: S.optional(S.Number),
-          Available: S.optional(S.Number),
-          OrganizationId: S.optional(S.String),
-          CreatorId: S.optional(S.String),
-          PreviewUrl: S.optional(S.String),
-          UserFlowType: S.optional(__S(1920, __c120, 0)),
-          TemplateVersion: S.optional(S.String),
-          Published: S.optional(S.Boolean),
-          ShareTemplateId: S.optional(S.String),
-          TemplateSeals: S.optional(__S(406, __c25, 6)),
-        }),
-      ).annotate({ identifier: "TemplateInfo" });
-    case 8:
-      return S.Array(__S(407, __c25, 7));
-    case 9:
-      return S.suspend(() =>
-        S.Struct({
-          Templates: S.optional(__S(408, __c25, 8)),
-          TotalCount: S.optional(S.Number),
-          RequestId: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "DescribeFlowTemplatesResponse" });
-  }
-}
-function __c26(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          Operator: __S(16, __c1, 0),
-          Agent: S.optional(__S(32, __c2, 0)),
-          TaskId: S.optional(S.String),
-          region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
-        }).pipe(
-          T.Action({
-            service: "ess",
-            version: "2020-11-11",
-            action: "DescribeInformationExtractionTask",
-          }),
-        ),
-      ).annotate({ identifier: "DescribeInformationExtractionTaskRequest" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          Id: S.optional(S.String),
-          Name: S.optional(S.String),
-          Type: S.optional(S.String),
-          Values: S.optional(__S(2464, __c154, 0)),
-          RequiresSemanticExtraction: S.optional(S.Boolean),
-          Positions: S.optional(__S(3345, __c209, 1)),
-        }),
-      ).annotate({ identifier: "ExtractionFieldResult" });
-    case 2:
-      return S.Array(__S(417, __c26, 1));
-    case 3:
-      return S.suspend(() =>
-        S.Struct({
-          ResourceId: S.optional(S.String),
-          ResourceName: S.optional(S.String),
-          ExtractionFieldResults: S.optional(__S(418, __c26, 2)),
-        }),
-      ).annotate({ identifier: "ExtractionTaskResult" });
-    case 4:
-      return S.Array(__S(419, __c26, 3));
-    case 5:
-      return S.suspend(() =>
-        S.Struct({
-          Fields: S.optional(__S(337, __c21, 1)),
-          Status: S.optional(S.Number),
-          Url: S.optional(S.String),
-          Results: S.optional(__S(420, __c26, 4)),
-          RequestId: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "DescribeInformationExtractionTaskResponse" });
-  }
-}
-function __c27(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          Operator: __S(16, __c1, 0),
-          TaskId: S.optional(S.String),
-          region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
-        }).pipe(
-          T.Action({
-            service: "ess",
-            version: "2020-11-11",
-            action: "DescribeInformationExtractionWebUrl",
-          }),
-        ),
-      ).annotate({ identifier: "DescribeInformationExtractionWebUrlRequest" });
-  }
-}
-function __c28(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          Operator: __S(16, __c1, 0),
-          QueryType: S.Number,
-          Agent: S.optional(__S(32, __c2, 0)),
-          DeptId: S.optional(S.String),
-          DeptOpenId: S.optional(S.String),
-          region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
-        }).pipe(
-          T.Action({
-            service: "ess",
-            version: "2020-11-11",
-            action: "DescribeIntegrationDepartments",
-          }),
-        ),
-      ).annotate({ identifier: "DescribeIntegrationDepartmentsRequest" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          DeptId: S.optional(S.String),
-          DeptName: S.optional(S.String),
-          ParentDeptId: S.optional(S.String),
-          DeptOpenId: S.optional(S.String),
-          OrderNo: S.optional(S.Number),
-        }),
-      ).annotate({ identifier: "IntegrationDepartment" });
-    case 2:
-      return S.Array(__S(449, __c28, 1));
-    case 3:
-      return S.suspend(() =>
-        S.Struct({
-          Departments: S.optional(__S(450, __c28, 2)),
-          RequestId: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "DescribeIntegrationDepartmentsResponse" });
-  }
-}
-function __c29(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          Operator: __S(16, __c1, 0),
-          Limit: S.optional(S.Number),
-          Agent: S.optional(__S(32, __c2, 0)),
-          Filters: S.optional(__S(3216, __c201, 0)),
-          Offset: S.optional(S.Number),
-          region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
-        }).pipe(
-          T.Action({
-            service: "ess",
-            version: "2020-11-11",
-            action: "DescribeIntegrationEmployees",
-          }),
-        ),
-      ).annotate({ identifier: "DescribeIntegrationEmployeesRequest" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          Employees: S.optional(__S(2164, __c135, 4)),
-          Offset: S.optional(S.Number),
-          Limit: S.optional(S.Number),
-          TotalCount: S.optional(S.Number),
-          RequestId: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "DescribeIntegrationEmployeesResponse" });
-  }
-}
-function __c30(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          Operator: __S(16, __c1, 0),
-          Limit: S.Number,
-          Agent: S.optional(__S(32, __c2, 0)),
-          Filters: S.optional(__S(3216, __c201, 0)),
-          Offset: S.optional(S.Number),
-          region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
-        }).pipe(
-          T.Action({ service: "ess", version: "2020-11-11", action: "DescribeIntegrationRoles" }),
-        ),
-      ).annotate({ identifier: "DescribeIntegrationRolesRequest" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          RoleId: S.optional(S.String),
-          RoleName: S.optional(S.String),
-          RoleStatus: S.optional(S.Number),
-          IsGroupRole: S.optional(S.Boolean),
-          SubOrgIdList: S.optional(__S(2464, __c154, 0)),
-          PermissionGroups: S.optional(__S(2195, __c137, 3)),
-        }),
-      ).annotate({ identifier: "IntegrateRole" });
-    case 2:
-      return S.Array(__S(481, __c30, 1));
-    case 3:
-      return S.suspend(() =>
-        S.Struct({
-          Offset: S.optional(S.Number),
-          Limit: S.optional(S.Number),
-          TotalCount: S.optional(S.Number),
-          IntegrateRoles: S.optional(__S(482, __c30, 2)),
-          RequestId: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "DescribeIntegrationRolesResponse" });
-  }
-}
-function __c31(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          Operator: __S(16, __c1, 0),
-          TaskId: S.optional(S.String),
-          region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
-        }).pipe(
-          T.Action({
-            service: "ess",
-            version: "2020-11-11",
-            action: "DescribeLMInformationExtractionTaskFieldFeedback",
-          }),
-        ),
-      ).annotate({ identifier: "DescribeLMInformationExtractionTaskFieldFeedbackRequest" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          Id: S.optional(S.String),
-          Info: S.optional(__S(2321, __c145, 1)),
-        }),
-      ).annotate({ identifier: "FeedbackList" });
-    case 2:
-      return S.Array(__S(497, __c31, 1));
-    case 3:
-      return S.suspend(() =>
-        S.Struct({
-          SubTaskId: S.optional(S.String),
-          FeedbackList: S.optional(__S(498, __c31, 2)),
-        }),
-      ).annotate({ identifier: "SubTaskFeedback" });
-    case 4:
-      return S.Array(__S(499, __c31, 3));
-    case 5:
-      return S.suspend(() =>
-        S.Struct({
-          SubTaskFeedbackList: S.optional(__S(500, __c31, 4)),
-          TaskId: S.optional(S.String),
-          RequestId: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "DescribeLMInformationExtractionTaskFieldFeedbackResponse" });
-  }
-}
-function __c32(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          Operator: __S(16, __c1, 0),
-          OperateTypes: __S(2464, __c154, 0),
-          OrganizationIds: __S(2464, __c154, 0),
-          Agent: S.optional(__S(32, __c2, 0)),
-          AuthorizedOrganizationId: S.optional(S.String),
-          ChangeAdminAuthAutoSign: S.optional(S.Boolean),
-          region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
-        }).pipe(
-          T.Action({
-            service: "ess",
-            version: "2020-11-11",
-            action: "CreateBatchInitOrganizationUrl",
-          }),
-        ),
-      ).annotate({ identifier: "CreateBatchInitOrganizationUrlRequest" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          MiniAppPath: S.optional(S.String),
-          OperateLongUrl: S.optional(S.String),
-          OperateShortUrl: S.optional(S.String),
-          QRCodeUrl: S.optional(S.String),
-          RequestId: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "CreateBatchInitOrganizationUrlResponse" });
-  }
-}
-function __c33(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          Operator: __S(16, __c1, 0),
-          OrganizationName: S.optional(S.String),
-          UniformSocialCreditCode: S.optional(S.String),
-          LegalName: S.optional(S.String),
-          AuthorizationInfoId: S.optional(S.String),
-          region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
-        }).pipe(
-          T.Action({
-            service: "ess",
-            version: "2020-11-11",
-            action: "DescribeOrganizationAuthStatus",
-          }),
-        ),
-      ).annotate({ identifier: "DescribeOrganizationAuthStatusRequest" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          OperatorName: S.optional(S.String),
-          OperatorMobile: S.optional(S.String),
-          AuthType: S.optional(S.Number),
-          AuditStatus: S.optional(S.Number),
-          Reason: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "AuthRecord" });
-    case 2:
-      return S.Array(__S(529, __c33, 1));
-    case 3:
-      return S.suspend(() =>
-        S.Struct({
-          IsVerified: S.optional(S.Boolean),
-          AuthStatus: S.optional(S.Number),
-          AuthRecords: S.optional(__S(530, __c33, 2)),
-          OrganizationId: S.optional(S.String),
-          RequestId: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "DescribeOrganizationAuthStatusResponse" });
-  }
-}
-function __c34(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          Operator: __S(16, __c1, 0),
-          Limit: S.Number,
-          Offset: S.Number,
-          Status: S.optional(S.Number),
-          Export: S.optional(S.Boolean),
-          Id: S.optional(S.String),
-          region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
-        }).pipe(
-          T.Action({
-            service: "ess",
-            version: "2020-11-11",
-            action: "DescribeOrganizationGroupOrganizations",
-          }),
-        ),
-      ).annotate({ identifier: "DescribeOrganizationGroupOrganizationsRequest" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          Name: S.optional(S.String),
-          Alias: S.optional(S.String),
-          OrganizationId: S.optional(S.String),
-          UpdateTime: S.optional(S.Number),
-          Status: S.optional(S.Number),
-          IsMainOrganization: S.optional(S.Boolean),
-          IdCardNumber: S.optional(S.String),
-          AdminInfo: S.optional(__S(1600, __c100, 0)),
-          License: S.optional(S.String),
-          LicenseExpireTime: S.optional(S.Number),
-          JoinTime: S.optional(S.Number),
-          FlowEngineEnable: S.optional(S.Boolean),
-        }),
-      ).annotate({ identifier: "GroupOrganization" });
-    case 2:
-      return S.Array(__S(545, __c34, 1));
-    case 3:
-      return S.suspend(() =>
-        S.Struct({
-          Total: S.optional(S.Number),
-          JoinedTotal: S.optional(S.Number),
-          ExportUrl: S.optional(S.String),
-          List: S.optional(__S(546, __c34, 2)),
-          ActivatedTotal: S.optional(S.Number),
-          RequestId: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "DescribeOrganizationGroupOrganizationsResponse" });
-  }
-}
-function __c35(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          Operator: __S(16, __c1, 0),
-          Limit: S.optional(S.Number),
-          Offset: S.optional(S.Number),
-          InfoType: S.optional(S.Number),
-          SealId: S.optional(S.String),
-          SealTypes: S.optional(__S(2464, __c154, 0)),
-          Agent: S.optional(__S(32, __c2, 0)),
-          SealStatuses: S.optional(__S(2464, __c154, 0)),
-          region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
-        }).pipe(
-          T.Action({ service: "ess", version: "2020-11-11", action: "DescribeOrganizationSeals" }),
-        ),
-      ).annotate({ identifier: "DescribeOrganizationSealsRequest" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          GenerateType: S.optional(S.String),
-          GenerateTypeDesc: S.optional(S.String),
-          GenerateTypeLogo: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "ExtendScene" });
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
-          SealId: S.optional(S.String),
-          SealName: S.optional(S.String),
-          CreateOn: S.optional(S.Number),
-          Creator: S.optional(S.String),
-          SealPolicyId: S.optional(S.String),
-          SealStatus: S.optional(S.String),
-          FailReason: S.optional(S.String),
-          Url: S.optional(S.String),
-          SealType: S.optional(S.String),
-          IsAllTime: S.optional(S.Boolean),
-          AuthorizedUsers: S.optional(__S(2752, __c172, 0)),
-          ExtendScene: S.optional(__S(561, __c35, 1)),
-          RealWidth: S.optional(S.Number),
-          RealHeight: S.optional(S.Number),
-          SubSealType: S.optional(S.String),
-          SubSealName: S.optional(S.String),
-          SealDescription: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "OccupiedSeal" });
-    case 3:
-      return S.Array(__S(562, __c35, 2));
-    case 4:
-      return S.suspend(() =>
-        S.Struct({
-          TotalCount: S.optional(S.Number),
-          Seals: S.optional(__S(563, __c35, 3)),
-          RequestId: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "DescribeOrganizationSealsResponse" });
-  }
-}
-function __c36(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          Operator: S.optional(__S(16, __c1, 0)),
-          Agent: S.optional(__S(32, __c2, 0)),
-          region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
-        }).pipe(
-          T.Action({
-            service: "ess",
-            version: "2020-11-11",
-            action: "DescribeOrganizationVerifyStatus",
-          }),
-        ),
-      ).annotate({ identifier: "DescribeOrganizationVerifyStatusRequest" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          VerifyStatus: S.optional(S.Number),
-          RequestId: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "DescribeOrganizationVerifyStatusResponse" });
-  }
-}
-function __c37(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          Operator: __S(16, __c1, 0),
-          UserInfo: __S(2256, __c141, 0),
-          Agent: S.optional(__S(32, __c2, 0)),
-          SceneKey: S.optional(S.String),
-          region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
-        }).pipe(
-          T.Action({ service: "ess", version: "2020-11-11", action: "DescribePersonCertificate" }),
-        ),
-      ).annotate({ identifier: "DescribePersonCertificateRequest" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          Cert: S.optional(S.String),
-          RequestId: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "DescribePersonCertificateResponse" });
-  }
-}
-function __c38(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          Operator: __S(16, __c1, 0),
-          TaskId: S.optional(S.String),
-          region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
-        }).pipe(
-          T.Action({
-            service: "ess",
-            version: "2020-11-11",
-            action: "DescribeRiskIdentificationTaskFeedback",
-          }),
-        ),
-      ).annotate({ identifier: "DescribeRiskIdentificationTaskFeedbackRequest" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          RiskId: S.optional(S.String),
-          FeedbackResult: S.optional(S.Number),
-          Reason: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "RiskIdentificationFeedbackInfo" });
-    case 2:
-      return S.Array(__S(609, __c38, 1));
-    case 3:
-      return S.suspend(() =>
-        S.Struct({
-          FeedbackList: S.optional(__S(610, __c38, 2)),
-          RequestId: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "DescribeRiskIdentificationTaskFeedbackResponse" });
-  }
-}
-function __c39(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          Operator: __S(16, __c1, 0),
-          FlowId: S.String,
-          SignId: S.String,
-          Agent: S.optional(__S(32, __c2, 0)),
-          region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
-        }).pipe(
-          T.Action({ service: "ess", version: "2020-11-11", action: "DescribeSignFaceVideo" }),
-        ),
-      ).annotate({ identifier: "DescribeSignFaceVideoRequest" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          LiveNessVideo: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "DetectInfoVideoData" });
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
-          Video: S.optional(S.String),
-          ResultCode: S.optional(__S(2464, __c154, 0)),
-          AsrResult: S.optional(__S(2464, __c154, 0)),
-        }),
-      ).annotate({ identifier: "IntentionQuestionResult" });
-    case 3:
-      return S.suspend(() =>
-        S.Struct({
-          Video: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "IntentionActionResultDetail" });
-    case 4:
-      return S.Array(__S(627, __c39, 3));
-    case 5:
-      return S.suspend(() =>
-        S.Struct({
-          Details: S.optional(__S(628, __c39, 4)),
-        }),
-      ).annotate({ identifier: "IntentionActionResult" });
-    case 6:
-      return S.suspend(() =>
-        S.Struct({
-          VideoData: S.optional(__S(625, __c39, 1)),
-          IntentionQuestionResult: S.optional(__S(626, __c39, 2)),
-          IntentionActionResult: S.optional(S.NullOr(__S(629, __c39, 5))),
-          RequestId: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "DescribeSignFaceVideoResponse" });
-  }
-}
-function __c40(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          Operator: __S(16, __c1, 0),
-          SsoApplicationId: S.String,
-          OpenIds: S.optional(__S(2464, __c154, 0)),
-          Agent: S.optional(__S(32, __c2, 0)),
-          Limit: S.optional(S.Number),
-          Offset: S.optional(S.Number),
-          region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
-        }).pipe(
-          T.Action({
-            service: "ess",
-            version: "2020-11-11",
-            action: "DescribeSingleSignOnEmployees",
-          }),
-        ),
-      ).annotate({ identifier: "DescribeSingleSignOnEmployeesRequest" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          Employees: S.optional(__S(2784, __c174, 0)),
-          RequestId: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "DescribeSingleSignOnEmployeesResponse" });
-  }
-}
-function __c41(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          AuthCode: S.String,
-          Operator: S.optional(__S(16, __c1, 0)),
-          Agent: S.optional(__S(32, __c2, 0)),
-          region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
-        }).pipe(
-          T.Action({ service: "ess", version: "2020-11-11", action: "DescribeThirdPartyAuthCode" }),
-        ),
-      ).annotate({ identifier: "DescribeThirdPartyAuthCodeRequest" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          VerifyStatus: S.optional(S.String),
-          RequestId: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "DescribeThirdPartyAuthCodeResponse" });
-  }
-}
-function __c42(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          Operator: __S(16, __c1, 0),
-          SceneKey: S.String,
-          UserInfo: __S(2256, __c141, 0),
-          Agent: S.optional(__S(32, __c2, 0)),
-          region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
-        }).pipe(
-          T.Action({ service: "ess", version: "2020-11-11", action: "DescribeUserAutoSignStatus" }),
-        ),
-      ).annotate({ identifier: "DescribeUserAutoSignStatusRequest" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          IsOpen: S.optional(S.Boolean),
-          LicenseFrom: S.optional(S.Number),
-          LicenseTo: S.optional(S.Number),
-          LicenseType: S.optional(S.Number),
-          SealId: S.optional(S.String),
-          RequestId: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "DescribeUserAutoSignStatusResponse" });
-  }
-}
-function __c43(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          Operator: __S(16, __c1, 0),
-          AdminName: S.String,
-          AdminMobile: S.String,
-          Agent: S.optional(__S(32, __c2, 0)),
-          SubTaskIds: S.optional(__S(2464, __c154, 0)),
-          AdminIdCardType: S.optional(S.String),
-          AdminIdCardNumber: S.optional(S.String),
-          Endpoint: S.optional(S.String),
-          region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
-        }).pipe(
-          T.Action({
-            service: "ess",
-            version: "2020-11-11",
-            action: "CreateBatchOrganizationAuthorizationUrl",
-          }),
-        ),
-      ).annotate({ identifier: "CreateBatchOrganizationAuthorizationUrlRequest" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          AuthUrl: S.optional(S.String),
-          ErrorMessages: S.optional(__S(2464, __c154, 0)),
-          ExpireTime: S.optional(S.Number),
-          RequestId: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "CreateBatchOrganizationAuthorizationUrlResponse" });
-  }
-}
-function __c44(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          Operator: __S(16, __c1, 0),
-          Agent: S.optional(__S(32, __c2, 0)),
-          Filters: S.optional(__S(3216, __c201, 0)),
-          QueryBindTemplate: S.optional(S.Boolean),
-          region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
-        }).pipe(
-          T.Action({ service: "ess", version: "2020-11-11", action: "DescribeUserFlowType" }),
-        ),
-      ).annotate({ identifier: "DescribeUserFlowTypeRequest" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          UserFlowTypeId: S.optional(S.String),
-          Name: S.optional(S.String),
-          Description: S.optional(S.String),
-          TemplateNum: S.optional(S.Number),
-          Status: S.optional(S.Number),
-        }),
-      ).annotate({ identifier: "TemplateUserFlowType" });
-    case 2:
-      return S.Array(__S(705, __c44, 1));
-    case 3:
-      return S.suspend(() =>
-        S.Struct({
-          AllUserFlowTypes: S.optional(__S(706, __c44, 2)),
-          RequestId: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "DescribeUserFlowTypeResponse" });
-  }
-}
-function __c45(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          Operator: __S(16, __c1, 0),
-          Name: S.String,
-          IdCardNumber: S.String,
-          IdCardType: S.String,
-          region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
-        }).pipe(
-          T.Action({ service: "ess", version: "2020-11-11", action: "DescribeUserVerifyStatus" }),
-        ),
-      ).annotate({ identifier: "DescribeUserVerifyStatusRequest" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          VerifyStatus: S.optional(S.Boolean),
-          RequestId: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "DescribeUserVerifyStatusResponse" });
-  }
-}
-function __c46(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          Operator: __S(16, __c1, 0),
-          SceneKey: S.String,
-          UserInfo: __S(2256, __c141, 0),
-          Agent: S.optional(__S(32, __c2, 0)),
-          region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
-        }).pipe(T.Action({ service: "ess", version: "2020-11-11", action: "DisableUserAutoSign" })),
-      ).annotate({ identifier: "DisableUserAutoSignRequest" });
-  }
-}
-function __c47(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          Operator: __S(16, __c1, 0),
-          TaskId: S.String,
-          ExportType: S.optional(S.Number),
-          Ignore: S.optional(S.Boolean),
-          region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
-        }).pipe(
-          T.Action({
-            service: "ess",
-            version: "2020-11-11",
-            action: "ExportContractComparisonTask",
-          }),
-        ),
-      ).annotate({ identifier: "ExportContractComparisonTaskRequest" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          ResourceUrl: S.optional(S.String),
-          ExpireTime: S.optional(S.Number),
-          RequestId: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "ExportContractComparisonTaskResponse" });
-  }
-}
-function __c48(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          Operator: __S(16, __c1, 0),
-          FromDate: S.String,
-          ToDate: S.String,
-          Agent: S.optional(__S(32, __c2, 0)),
-          region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
-        }).pipe(
-          T.Action({
-            service: "ess",
-            version: "2020-11-11",
-            action: "ExportContractReviewMarkedRisk",
-          }),
-        ),
-      ).annotate({ identifier: "ExportContractReviewMarkedRiskRequest" });
-  }
-}
-function __c49(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          Operator: __S(16, __c1, 0),
-          TaskId: S.String,
-          FileType: S.Number,
-          Agent: S.optional(__S(32, __c2, 0)),
-          region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
-        }).pipe(
-          T.Action({ service: "ess", version: "2020-11-11", action: "ExportContractReviewResult" }),
-        ),
-      ).annotate({ identifier: "ExportContractReviewResultRequest" });
-  }
-}
-function __c50(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          TaskId: S.String,
-          Operator: S.optional(__S(16, __c1, 0)),
-          Agent: S.optional(__S(32, __c2, 0)),
-          region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
-        }).pipe(T.Action({ service: "ess", version: "2020-11-11", action: "GetTaskResultApi" })),
-      ).annotate({ identifier: "GetTaskResultApiRequest" });
-  }
-}
-function __c51(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          Operator: __S(16, __c1, 0),
-          Name: S.String,
-          Categories: __S(3267, __c204, 3),
-          Agent: S.optional(__S(32, __c2, 0)),
-          ChecklistID: S.optional(S.String),
-          Enabled: S.optional(S.Boolean),
-          region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
-        }).pipe(
-          T.Action({
-            service: "ess",
-            version: "2020-11-11",
-            action: "ImportContractReviewChecklist",
-          }),
-        ),
-      ).annotate({ identifier: "ImportContractReviewChecklistRequest" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          ChecklistId: S.optional(S.String),
-          RequestId: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "ImportContractReviewChecklistResponse" });
-  }
-}
-function __c52(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          Operator: __S(16, __c1, 0),
-          OperateType: S.Number,
-          CallbackInfo: __S(2512, __c157, 0),
-          Agent: S.optional(__S(32, __c2, 0)),
-          region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
-        }).pipe(
-          T.Action({
-            service: "ess",
-            version: "2020-11-11",
-            action: "ModifyApplicationCallbackInfo",
-          }),
-        ),
-      ).annotate({ identifier: "ModifyApplicationCallbackInfoRequest" });
-  }
-}
-function __c53(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          Operator: __S(16, __c1, 0),
-          ServiceType: S.String,
-          Operate: S.String,
-          Agent: S.optional(__S(32, __c2, 0)),
-          Endpoint: S.optional(S.String),
-          region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
-        }).pipe(
-          T.Action({ service: "ess", version: "2020-11-11", action: "ModifyExtendedService" }),
-        ),
-      ).annotate({ identifier: "ModifyExtendedServiceRequest" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          OperateUrl: S.optional(S.String),
-          RequestId: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "ModifyExtendedServiceResponse" });
-  }
-}
-function __c54(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          OrganizationName: S.String,
-          UniformSocialCreditCode: S.String,
-          LegalName: S.String,
-          Address: S.optional(S.String),
-          AdminName: S.optional(S.String),
-          AdminMobile: S.optional(S.String),
-          AuthorizationTypes: S.optional(__S(880, __c55, 0)),
-          AdminIdCardNumber: S.optional(S.String),
-          AdminIdCardType: S.optional(S.String),
-          BusinessLicense: S.optional(S.String),
-          PowerOfAttorneys: S.optional(__S(2464, __c154, 0)),
-        }),
-      ).annotate({ identifier: "RegistrationOrganizationInfo" });
-    case 1:
-      return S.Array(__S(864, __c54, 0));
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
-          Operator: __S(16, __c1, 0),
-          RegistrationOrganizations: __S(865, __c54, 1),
-          Agent: S.optional(__S(32, __c2, 0)),
-          Endpoint: S.optional(S.String),
-          BatchAuthMethod: S.optional(S.Number),
-          region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
-        }).pipe(
-          T.Action({
-            service: "ess",
-            version: "2020-11-11",
-            action: "CreateBatchOrganizationRegistrationTasks",
-          }),
-        ),
-      ).annotate({ identifier: "CreateBatchOrganizationRegistrationTasksRequest" });
-    case 3:
-      return S.suspend(() =>
-        S.Struct({
-          TaskId: S.optional(S.String),
-          ErrorMessages: S.optional(__S(2464, __c154, 0)),
-          RequestId: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "CreateBatchOrganizationRegistrationTasksResponse" });
-  }
-}
-function __c55(j: number): any {
-  switch (j) {
-    case 0:
-      return S.Array(S.Number);
-  }
-}
-function __c56(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          Operator: __S(16, __c1, 0),
-          FlowId: S.String,
-          Deadline: S.Number,
-          Agent: S.optional(__S(32, __c2, 0)),
-          RecipientId: S.optional(S.String),
-          region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
-        }).pipe(T.Action({ service: "ess", version: "2020-11-11", action: "ModifyFlowDeadline" })),
-      ).annotate({ identifier: "ModifyFlowDeadlineRequest" });
-  }
-}
-function __c57(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          Operator: __S(16, __c1, 0),
-          DeptId: S.String,
-          Agent: S.optional(__S(32, __c2, 0)),
-          ParentDeptId: S.optional(S.String),
-          DeptName: S.optional(S.String),
-          DeptOpenId: S.optional(S.String),
-          OrderNo: S.optional(S.Number),
-          region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
-        }).pipe(
-          T.Action({
-            service: "ess",
-            version: "2020-11-11",
-            action: "ModifyIntegrationDepartment",
-          }),
-        ),
-      ).annotate({ identifier: "ModifyIntegrationDepartmentRequest" });
-  }
-}
-function __c58(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          RoleId: S.String,
-          Name: S.String,
-          Operator: __S(16, __c1, 0),
-          Description: S.optional(S.String),
-          PermissionGroups: S.optional(__S(2195, __c137, 3)),
-          SubOrganizationIds: S.optional(__S(2464, __c154, 0)),
-          Agent: S.optional(__S(32, __c2, 0)),
-          region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
-        }).pipe(
-          T.Action({ service: "ess", version: "2020-11-11", action: "ModifyIntegrationRole" }),
-        ),
-      ).annotate({ identifier: "ModifyIntegrationRoleRequest" });
-  }
-}
-function __c59(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          Operator: __S(16, __c1, 0),
-          Agent: S.optional(__S(32, __c2, 0)),
-          BizLicenseResourceId: S.optional(S.String),
-          OrganizationName: S.optional(S.String),
-          Address: S.optional(S.String),
-          LegalName: S.optional(S.String),
-          NewLegalMobile: S.optional(S.String),
-          OrganizationType: S.optional(S.String),
-          SubOrganizationId: S.optional(S.String),
-          SubAdminUserId: S.optional(S.String),
-          region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
-        }).pipe(
-          T.Action({
-            service: "ess",
-            version: "2020-11-11",
-            action: "ModifyOrganizationBusinessInfo",
-          }),
-        ),
-      ).annotate({ identifier: "ModifyOrganizationBusinessInfoRequest" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          ErrorCode: S.optional(S.Number),
-          ErrorMessage: S.optional(S.String),
-          UnfinishedCount: S.optional(S.Number),
-          FlowIds: S.optional(__S(2464, __c154, 0)),
-          ChannelFlowIds: S.optional(__S(2464, __c154, 0)),
-          RequestId: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "ModifyOrganizationBusinessInfoResponse" });
-  }
-}
-function __c60(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          Operator: __S(16, __c1, 0),
-          BusinessId: S.String,
-          PartnerApplicationId: S.String,
-          ApplicationInfo: __S(2512, __c157, 0),
-          region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
-        }).pipe(
-          T.Action({ service: "ess", version: "2020-11-11", action: "ModifyPartnerAuthorization" }),
-        ),
-      ).annotate({ identifier: "ModifyPartnerAuthorizationRequest" });
-  }
-}
-function __c61(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          Agent: S.optional(__S(32, __c2, 0)),
-          Operator: S.optional(__S(16, __c1, 0)),
-          AuthorizedOrganizationId: S.optional(S.String),
-          AuthorizedOrganizationName: S.optional(S.String),
-          AuthToMe: S.optional(S.Boolean),
-          SealTypes: S.optional(__S(2464, __c154, 0)),
-          LimitAuthType: S.optional(S.Number),
-          region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
-        }).pipe(
-          T.Action({
-            service: "ess",
-            version: "2020-11-11",
-            action: "ModifyPartnerAutoSignAuthUrl",
-          }),
-        ),
-      ).annotate({ identifier: "ModifyPartnerAutoSignAuthUrlRequest" });
-  }
-}
-function __c62(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          Operator: __S(16, __c1, 0),
-          SsoApplicationId: S.String,
-          Employee: __S(2800, __c175, 0),
-          Agent: S.optional(__S(32, __c2, 0)),
-          region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
-        }).pipe(
-          T.Action({
-            service: "ess",
-            version: "2020-11-11",
-            action: "ModifySingleSignOnEmployees",
-          }),
-        ),
-      ).annotate({ identifier: "ModifySingleSignOnEmployeesRequest" });
-  }
-}
-function __c63(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          RemarkId: S.optional(S.Number),
-          RemarkValue: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "FlowRemarkItem" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          Operator: __S(16, __c1, 0),
-          OperateType: S.String,
-          FlowId: S.optional(S.String),
-          Agent: S.optional(__S(32, __c2, 0)),
-          FlowGroupId: S.optional(S.String),
-          FlowItem: S.optional(__S(1008, __c63, 0)),
-          FlowItems: S.optional(__S(2464, __c154, 0)),
-          region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
-        }).pipe(T.Action({ service: "ess", version: "2020-11-11", action: "OperateFlowRemarks" })),
-      ).annotate({ identifier: "OperateFlowRemarksRequest" });
-  }
-}
-function __c64(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          Operator: S.optional(__S(16, __c1, 0)),
-          Agent: S.optional(__S(32, __c2, 0)),
-          Act: S.optional(S.Number),
-          SealIds: S.optional(__S(2464, __c154, 0)),
-          Options: S.optional(__S(2721, __c170, 1)),
-          region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
-        }).pipe(T.Action({ service: "ess", version: "2020-11-11", action: "OperateSeals" })),
-      ).annotate({ identifier: "OperateSealsRequest" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          SealOperatorVerifyPath: S.optional(S.String),
-          SealOperatorVerifyQrcodeUrl: S.optional(S.String),
-          RequestId: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "OperateSealsResponse" });
-  }
-}
-function __c65(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          Operator: __S(16, __c1, 0),
-          TemplateId: S.String,
-          OperateType: S.String,
-          Agent: S.optional(__S(32, __c2, 0)),
-          TemplateName: S.optional(S.String),
-          region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
-        }).pipe(T.Action({ service: "ess", version: "2020-11-11", action: "OperateTemplate" })),
-      ).annotate({ identifier: "OperateTemplateRequest" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          TemplateId: S.optional(S.String),
-          TemplateName: S.optional(S.String),
-          RequestId: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "OperateTemplateResponse" });
-  }
-}
-function __c66(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          Name: S.optional(S.String),
-          Mobile: S.optional(S.String),
-          IdCardNumber: S.optional(S.String),
-          IdCardType: S.optional(S.String),
-          OrganizationName: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "PresetApproverInfo" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          FlowApproverInfo: __S(1152, __c72, 0),
-          Agent: S.optional(__S(32, __c2, 0)),
-          Operator: S.optional(__S(16, __c1, 0)),
-          FlowIds: S.optional(__S(2464, __c154, 0)),
-          FlowGroupId: S.optional(S.String),
-          JumpUrl: S.optional(S.String),
-          SignatureTypes: S.optional(__S(880, __c55, 0)),
-          ApproverSignTypes: S.optional(__S(880, __c55, 0)),
-          SignTypeSelector: S.optional(S.Number),
-          FlowBatchUrlInfo: S.optional(__S(1072, __c67, 0)),
-          Intention: S.optional(__S(1141, __c71, 5)),
-          VideoVerifyTimesLimit: S.optional(S.Number),
-          CacheApproverInfo: S.optional(S.Boolean),
-          CanBatchReject: S.optional(S.Boolean),
-          PresetApproverInfo: S.optional(__S(1056, __c66, 0)),
-          CanSkipReadFlow: S.optional(S.Boolean),
-          ExpiredOn: S.optional(S.Number),
-          JumpToDetail: S.optional(S.Boolean),
-          region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
-        }).pipe(
-          T.Action({ service: "ess", version: "2020-11-11", action: "CreateBatchQuickSignUrl" }),
-        ),
-      ).annotate({ identifier: "CreateBatchQuickSignUrlRequest" });
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
-          FlowApproverUrlInfo: S.optional(__S(1168, __c73, 0)),
-          RequestId: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "CreateBatchQuickSignUrlResponse" });
-  }
-}
-function __c67(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          FlowBatchApproverInfos: S.optional(__S(1089, __c68, 1)),
-        }),
-      ).annotate({ identifier: "FlowBatchUrlInfo" });
-  }
-}
-function __c68(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          FlowId: S.optional(S.String),
-          RecipientId: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "FlowBatchApproverInfo" });
-    case 1:
-      return S.Array(__S(1088, __c68, 0));
-  }
-}
-function __c69(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          LegalNameSame: S.optional(S.Boolean),
-          OrganizationIdCardTypeSame: S.optional(S.Boolean),
-          UnifiedSocialCreditCodeSame: S.optional(S.Boolean),
-        }),
-      ).annotate({ identifier: "RegisterInfoOption" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          LegalName: S.String,
-          UnifiedSocialCreditCode: S.optional(S.String),
-          OrganizationAddress: S.optional(S.String),
-          AuthorizationTypes: S.optional(__S(880, __c55, 0)),
-          AuthorizationMethods: S.optional(__S(880, __c55, 0)),
-          OrganizationIdCardType: S.optional(S.String),
-          RegisterInfoOption: S.optional(__S(1104, __c69, 0)),
-          AdminVerifyTypes: S.optional(__S(880, __c55, 0)),
-        }),
-      ).annotate({ identifier: "RegisterInfo" });
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
-          NoRefuse: S.optional(S.Boolean),
-          NoTransfer: S.optional(S.Boolean),
-          CanEditApprover: S.optional(S.Boolean),
-          FillType: S.optional(S.Number),
-          FlowReadLimit: S.optional(S.String),
-          ForbidAddSignDate: S.optional(S.Boolean),
-          ApproverMobileMode: S.optional(S.String),
-          ForbidModifySealInfos: S.optional(S.Boolean),
-          AddSignComponentUseSealSize: S.optional(S.Number),
-        }),
-      ).annotate({ identifier: "ApproverOption" });
-  }
-}
-function __c70(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          ComponentType: S.String,
-          ComponentHeight: S.Number,
-          ComponentWidth: S.Number,
-          ComponentPage: S.Number,
-          ComponentPosX: S.Number,
-          ComponentPosY: S.Number,
-          FileIndex: S.Number,
-          GenerateMode: S.optional(S.String),
-          ComponentId: S.optional(S.String),
-          ComponentName: S.optional(S.String),
-          ComponentRequired: S.optional(S.Boolean),
-          ComponentRecipientId: S.optional(S.String),
-          ComponentExtra: S.optional(S.String),
-          IsFormType: S.optional(S.Boolean),
-          ComponentValue: S.optional(S.String),
-          OffsetX: S.optional(S.Number),
-          OffsetY: S.optional(S.Number),
-          KeywordOrder: S.optional(S.String),
-          KeywordPage: S.optional(S.Number),
-          RelativeLocation: S.optional(S.String),
-          KeywordIndexes: S.optional(__S(880, __c55, 0)),
-          LockComponentValue: S.optional(S.Boolean),
-          ForbidMoveAndDelete: S.optional(S.Boolean),
-          ComponentDateFontSize: S.optional(S.Number),
-          ChannelComponentId: S.optional(S.String),
-          ChannelComponentSource: S.optional(S.Number),
-        }),
-      ).annotate({ identifier: "Component" });
-    case 1:
-      return S.Array(__S(1120, __c70, 0));
-  }
-}
-function __c71(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          Question: S.optional(S.String),
-          Answers: S.optional(__S(2464, __c154, 0)),
-        }),
-      ).annotate({ identifier: "IntentionQuestion" });
-    case 1:
-      return S.Array(__S(1136, __c71, 0));
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
-          Text: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "IntentionAction" });
-    case 3:
-      return S.Array(__S(1138, __c71, 2));
-    case 4:
-      return S.suspend(() =>
-        S.Struct({
-          Speed: S.optional(S.Number),
-        }),
-      ).annotate({ identifier: "RuleIdConfig" });
-    case 5:
-      return S.suspend(() =>
-        S.Struct({
-          IntentionType: S.optional(S.Number),
-          IntentionQuestions: S.optional(__S(1137, __c71, 1)),
-          IntentionActions: S.optional(__S(1139, __c71, 3)),
-          RuleIdConfig: S.optional(__S(1140, __c71, 4)),
-          VideoVerifyTimesLimit: S.optional(S.Number),
-        }),
-      ).annotate({ identifier: "Intention" });
-  }
-}
-function __c72(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          ApproverType: S.Number,
-          OrganizationName: S.optional(S.String),
-          ApproverName: S.optional(S.String),
-          ApproverMobile: S.optional(S.String),
-          ApproverIdCardType: S.optional(S.String),
-          ApproverIdCardNumber: S.optional(S.String),
-          RecipientId: S.optional(S.String),
-          VerifyChannel: S.optional(__S(2464, __c154, 0)),
-          NotifyType: S.optional(S.String),
-          IsFullText: S.optional(S.Boolean),
-          PreReadTime: S.optional(S.Number),
-          UserId: S.optional(S.String),
-          Required: S.optional(S.Boolean),
-          ApproverSource: S.optional(S.String),
-          CustomApproverTag: S.optional(S.String),
-          RegisterInfo: S.optional(__S(1105, __c69, 1)),
-          ApproverOption: S.optional(__S(1106, __c69, 2)),
-          SignId: S.optional(S.String),
-          ApproverNeedSignReview: S.optional(S.Boolean),
-          SignComponents: S.optional(__S(1121, __c70, 1)),
-          Components: S.optional(__S(1121, __c70, 1)),
-          ComponentLimitType: S.optional(__S(2464, __c154, 0)),
-          ApproverVerifyTypes: S.optional(__S(880, __c55, 0)),
-          ApproverSignTypes: S.optional(__S(880, __c55, 0)),
-          SignTypeSelector: S.optional(S.Number),
-          Deadline: S.optional(S.Number),
-          Intention: S.optional(__S(1141, __c71, 5)),
-          SignEndpoints: S.optional(__S(2464, __c154, 0)),
-          NotSaveContact: S.optional(S.Boolean),
-          ApproverEmail: S.optional(S.String),
-          PinCode: S.optional(S.String),
-          SignInstructionContent: S.optional(S.String),
-          CertificateLevel: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "FlowCreateApprover" });
-  }
-}
-function __c73(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          SignUrl: S.optional(S.String),
-          ApproverType: S.optional(S.Number),
-          ApproverName: S.optional(S.String),
-          ApproverMobile: S.optional(S.String),
-          LongUrl: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "FlowApproverUrlInfo" });
-  }
-}
-function __c74(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          Operator: __S(16, __c1, 0),
-          FlowId: S.String,
-          Agent: S.optional(__S(32, __c2, 0)),
-          CcNotifyType: S.optional(S.Number),
-          region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
-        }).pipe(T.Action({ service: "ess", version: "2020-11-11", action: "StartFlow" })),
-      ).annotate({ identifier: "StartFlowRequest" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          Status: S.optional(S.String),
-          WorkflowInstanceId: S.optional(S.String),
-          RequestId: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "StartFlowResponse" });
-  }
-}
-function __c75(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          Operator: __S(16, __c1, 0),
-          UserId: S.String,
-          OpenId: S.String,
-          Agent: S.optional(__S(32, __c2, 0)),
-          region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
-        }).pipe(
-          T.Action({
-            service: "ess",
-            version: "2020-11-11",
-            action: "UnbindEmployeeUserIdWithClientOpenId",
-          }),
-        ),
-      ).annotate({ identifier: "UnbindEmployeeUserIdWithClientOpenIdRequest" });
-  }
-}
-function __c76(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          Operator: __S(16, __c1, 0),
-          Employees: __S(2164, __c135, 4),
-          Agent: S.optional(__S(32, __c2, 0)),
-          InvitationNotifyType: S.optional(S.String),
-          JumpUrl: S.optional(S.String),
-          Endpoint: S.optional(S.String),
-          region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
-        }).pipe(
-          T.Action({ service: "ess", version: "2020-11-11", action: "UpdateIntegrationEmployees" }),
-        ),
-      ).annotate({ identifier: "UpdateIntegrationEmployeesRequest" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          DisplayName: S.optional(S.String),
-          Mobile: S.optional(S.String),
-          UserId: S.optional(S.String),
-          Url: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "SuccessUpdateStaffData" });
-    case 2:
-      return S.Array(__S(1217, __c76, 1));
-    case 3:
-      return S.suspend(() =>
-        S.Struct({
-          DisplayName: S.optional(S.String),
-          Mobile: S.optional(S.String),
-          Reason: S.optional(S.String),
-          UserId: S.optional(S.String),
-          OpenId: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "FailedUpdateStaffData" });
-    case 4:
-      return S.Array(__S(1219, __c76, 3));
-    case 5:
-      return S.suspend(() =>
-        S.Struct({
-          SuccessEmployeeData: S.optional(__S(1218, __c76, 2)),
-          FailedEmployeeData: S.optional(__S(1220, __c76, 4)),
-          RequestId: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "UpdateIntegrationEmployeesResponse" });
-  }
-}
-function __c77(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          OperatorId: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "Caller" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          FileBody: S.String,
-          FileName: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "UploadFile" });
-    case 2:
-      return S.Array(__S(1233, __c77, 1));
-    case 3:
-      return S.suspend(() =>
-        S.Struct({
-          BusinessType: S.String,
-          Caller: S.optional(__S(1232, __c77, 0)),
-          FileInfos: S.optional(__S(1234, __c77, 2)),
-          FileType: S.optional(S.String),
-          CoverRect: S.optional(S.Boolean),
-          CustomIds: S.optional(__S(2464, __c154, 0)),
-          Agent: S.optional(__S(32, __c2, 0)),
-          Deadline: S.optional(S.Number),
-          region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
-        }).pipe(T.Action({ service: "ess", version: "2020-11-11", action: "UploadFiles" })),
-      ).annotate({ identifier: "UploadFilesRequest" });
-    case 4:
-      return S.suspend(() =>
-        S.Struct({
-          FileIds: S.optional(__S(2464, __c154, 0)),
-          TotalCount: S.optional(S.Number),
-          Deadline: S.optional(S.Number),
-          RequestId: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "UploadFilesResponse" });
-  }
-}
-function __c78(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          Agent: S.optional(__S(32, __c2, 0)),
-          Operator: S.optional(__S(16, __c1, 0)),
-          PlainText: S.optional(S.String.pipe(T.SensitiveValue({}))),
-          SignValue: S.optional(S.String),
-          region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
-        }).pipe(
-          T.Action({ service: "ess", version: "2020-11-11", action: "VerifyDigitalDataSign" }),
-        ),
-      ).annotate({ identifier: "VerifyDigitalDataSignRequest" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          VerifyResult: S.optional(S.Number),
-          Certificate: S.optional(__S(1472, __c92, 0)),
-          RequestId: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "VerifyDigitalDataSignResponse" });
-  }
-}
-function __c79(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          Operator: S.optional(__S(16, __c1, 0)),
-          Agent: S.optional(__S(32, __c2, 0)),
-          FileId: S.optional(S.String),
-          region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
-        }).pipe(T.Action({ service: "ess", version: "2020-11-11", action: "VerifyDigitFile" })),
-      ).annotate({ identifier: "VerifyDigitFileRequest" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          CertNotBefore: S.optional(S.Number),
-          CertNotAfter: S.optional(S.Number),
-          CertSn: S.optional(S.String),
-          SignAlgorithm: S.optional(S.String),
-          SignTime: S.optional(S.Number),
-          SignType: S.optional(S.Number),
-          SignerName: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "VerifyDigitFileResult" });
-    case 2:
-      return S.Array(__S(1265, __c79, 1));
-    case 3:
-      return S.suspend(() =>
-        S.Struct({
-          PdfResourceMd5: S.optional(S.String),
-          VerifyResult: S.optional(S.Number),
-          VerifySerialNo: S.optional(S.String),
-          VerifyDigitFileResults: S.optional(__S(1266, __c79, 2)),
-          RequestId: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "VerifyDigitFileResponse" });
-  }
-}
-function __c80(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          FlowId: S.String,
-          Operator: S.optional(__S(16, __c1, 0)),
-          Agent: S.optional(__S(32, __c2, 0)),
-          region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
-        }).pipe(T.Action({ service: "ess", version: "2020-11-11", action: "VerifyPdf" })),
-      ).annotate({ identifier: "VerifyPdfRequest" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          VerifyResult: S.optional(S.Number),
-          SignPlatform: S.optional(S.String),
-          SignerName: S.optional(S.String),
-          SignTime: S.optional(S.Number),
-          SignAlgorithm: S.optional(S.String),
-          CertSn: S.optional(S.String),
-          CertNotBefore: S.optional(S.Number),
-          CertNotAfter: S.optional(S.Number),
-          ComponentPosX: S.optional(S.Number),
-          ComponentPosY: S.optional(S.Number),
-          ComponentWidth: S.optional(S.Number),
-          ComponentHeight: S.optional(S.Number),
-          ComponentPage: S.optional(S.Number),
-          CertProvider: S.optional(S.String),
-          IsTimestampTrust: S.optional(S.Boolean),
-        }),
-      ).annotate({ identifier: "PdfVerifyResult" });
-    case 2:
-      return S.Array(__S(1281, __c80, 1));
-    case 3:
-      return S.suspend(() =>
-        S.Struct({
-          VerifyResult: S.optional(S.Number),
-          PdfVerifyResults: S.optional(__S(1282, __c80, 2)),
-          VerifySerialNo: S.optional(S.String),
-          PdfResourceMd5: S.optional(S.String),
-          RequestId: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "VerifyPdfResponse" });
-  }
-}
-function __c81(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          Operator: __S(16, __c1, 0),
-          Name: S.optional(S.String),
-          Mobile: S.optional(S.String),
-          Agent: S.optional(__S(32, __c2, 0)),
-          IdCardType: S.optional(S.String),
-          SignatureTypes: S.optional(__S(880, __c55, 0)),
-          IdCardNumber: S.optional(S.String),
-          NotifyType: S.optional(S.String),
-          FlowIds: S.optional(__S(2464, __c154, 0)),
-          OrganizationName: S.optional(S.String),
-          JumpToDetail: S.optional(S.Boolean),
-          FlowBatchUrlInfo: S.optional(__S(1072, __c67, 0)),
-          AutoJumpBack: S.optional(S.Boolean),
-          UrlUseEnv: S.optional(S.String),
-          CanBatchReject: S.optional(S.Boolean),
-          CanSkipReadFlow: S.optional(S.Boolean),
-          region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
-        }).pipe(T.Action({ service: "ess", version: "2020-11-11", action: "CreateBatchSignUrl" })),
-      ).annotate({ identifier: "CreateBatchSignUrlRequest" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          SignUrl: S.optional(S.String),
-          ExpiredTime: S.optional(S.Number),
-          MiniAppPath: S.optional(S.String),
-          RequestId: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "CreateBatchSignUrlResponse" });
-  }
-}
-function __c82(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          Operator: __S(16, __c1, 0),
-          OriginFileResourceId: S.String,
-          DiffFileResourceId: S.String,
-          Comment: S.optional(S.String),
-          UserData: S.optional(S.String),
-          Tags: S.optional(__S(1329, __c83, 1)),
-          RevisionOperation: S.optional(S.Number),
-          region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
-        }).pipe(
-          T.Action({
-            service: "ess",
-            version: "2020-11-11",
-            action: "CreateContractComparisonTask",
-          }),
-        ),
-      ).annotate({ identifier: "CreateContractComparisonTaskRequest" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          UserData: S.optional(S.String),
-          TaskId: S.optional(S.String),
-          RequestId: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "CreateContractComparisonTaskResponse" });
-  }
-}
-function __c83(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          TagKey: S.optional(S.String),
-          TagValue: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "Tag" });
-    case 1:
-      return S.Array(__S(1328, __c83, 0));
-  }
-}
-function __c84(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          Operator: __S(16, __c1, 0),
-          SkipFileUpload: S.Boolean,
-          OriginalFileResourceId: S.optional(S.String),
-          DiffFileResourceId: S.optional(S.String),
-          UserData: S.optional(S.String),
-          Tags: S.optional(__S(1329, __c83, 1)),
-          region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
-        }).pipe(
-          T.Action({
-            service: "ess",
-            version: "2020-11-11",
-            action: "CreateContractDiffTaskWebUrl",
-          }),
-        ),
-      ).annotate({ identifier: "CreateContractDiffTaskWebUrlRequest" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          TaskId: S.optional(S.String),
-          WebUrl: S.optional(S.String),
-          UserData: S.optional(S.String),
-          RequestId: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "CreateContractDiffTaskWebUrlResponse" });
-  }
-}
-function __c85(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          Operator: __S(16, __c1, 0),
-          region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
-        }).pipe(
-          T.Action({
-            service: "ess",
-            version: "2020-11-11",
-            action: "CreateContractReviewChecklistWebUrl",
-          }),
-        ),
-      ).annotate({ identifier: "CreateContractReviewChecklistWebUrlRequest" });
-  }
-}
-function __c86(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          WebUrl: S.optional(S.String),
-          RequestId: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "CreateContractReviewChecklistWebUrlResponse" });
-  }
-}
-function __c87(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          Operator: __S(16, __c1, 0),
-          FlowId: S.String,
-          CancelMessage: S.String,
-          Agent: S.optional(__S(32, __c2, 0)),
-          region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
-        }).pipe(T.Action({ service: "ess", version: "2020-11-11", action: "CancelFlow" })),
-      ).annotate({ identifier: "CancelFlowRequest" });
-  }
-}
-function __c88(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          RequestId: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "CancelFlowResponse" });
-  }
-}
-function __c89(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          DisableTemporaryStore: S.optional(S.Boolean),
-          DisableExport: S.optional(S.Boolean),
-          DisableReviewAgain: S.optional(S.Boolean),
-          DisableWxQrcode: S.optional(S.Boolean),
-          DisableIgnoreRisk: S.optional(S.Boolean),
-          DisableRevisedRisk: S.optional(S.Boolean),
-        }),
-      ).annotate({ identifier: "ContractReviewWebUrlOption" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          Operator: __S(16, __c1, 0),
-          ResourceId: S.optional(S.String),
-          UserData: S.optional(S.String),
-          Option: S.optional(__S(1424, __c89, 0)),
-          region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
-        }).pipe(
-          T.Action({ service: "ess", version: "2020-11-11", action: "CreateContractReviewWebUrl" }),
-        ),
-      ).annotate({ identifier: "CreateContractReviewWebUrlRequest" });
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
-          TaskId: S.optional(S.String),
-          WebUrl: S.optional(S.String),
-          RequestId: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "CreateContractReviewWebUrlResponse" });
-  }
-}
-function __c90(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          ResourceType: S.String,
-          ResourceName: S.String,
-          ResourceId: S.String,
-          Operator: S.optional(__S(16, __c1, 0)),
-          Agent: S.optional(__S(32, __c2, 0)),
-          region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
-        }).pipe(
-          T.Action({ service: "ess", version: "2020-11-11", action: "CreateConvertTaskApi" }),
-        ),
-      ).annotate({ identifier: "CreateConvertTaskApiRequest" });
-  }
-}
-function __c91(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          Operator: __S(16, __c1, 0),
-          Agent: S.optional(__S(32, __c2, 0)),
-          PlainText: S.optional(S.String.pipe(T.SensitiveValue({}))),
-          region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
-        }).pipe(
-          T.Action({ service: "ess", version: "2020-11-11", action: "CreateDigitalDataSign" }),
-        ),
-      ).annotate({ identifier: "CreateDigitalDataSignRequest" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          SignValue: S.optional(S.String),
-          SignTimestamp: S.optional(S.String),
-          Certificate: S.optional(__S(1472, __c92, 0)),
-          SignAlgorithm: S.optional(S.String),
-          RequestId: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "CreateDigitalDataSignResponse" });
-  }
-}
-function __c92(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          SerialNumber: S.optional(S.String),
-          CommonName: S.optional(S.String),
-          NotBefore: S.optional(S.Number),
-          NotAfter: S.optional(S.Number),
-          IssuerCommonName: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "SignCertificate" });
-  }
-}
-function __c93(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          ComponentValue: S.String,
-          ComponentId: S.optional(S.String),
-          ComponentName: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "FormField" });
-    case 1:
-      return S.Array(__S(1488, __c93, 0));
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
-          Operator: __S(16, __c1, 0),
-          TemplateId: S.String,
-          FlowId: S.optional(S.String),
-          FileNames: S.optional(__S(2464, __c154, 0)),
-          FormFields: S.optional(__S(1489, __c93, 1)),
-          NeedPreview: S.optional(S.Boolean),
-          PreviewType: S.optional(S.Number),
-          Agent: S.optional(__S(32, __c2, 0)),
-          ClientToken: S.optional(S.String),
-          region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
-        }).pipe(T.Action({ service: "ess", version: "2020-11-11", action: "CreateDocument" })),
-      ).annotate({ identifier: "CreateDocumentRequest" });
-    case 3:
-      return S.suspend(() =>
-        S.Struct({
-          DocumentId: S.optional(S.String),
-          PreviewFileUrl: S.optional(S.String),
-          Approvers: S.optional(__S(1505, __c94, 1)),
-          RequestId: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "CreateDocumentResponse" });
-  }
-}
-function __c94(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          SignId: S.optional(S.String),
-          RecipientId: S.optional(S.String),
-          ApproverRoleName: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "ApproverItem" });
-    case 1:
-      return S.Array(__S(1504, __c94, 0));
-  }
-}
-function __c95(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          Operator: __S(16, __c1, 0),
-          Requirement: S.String,
-          ReferenceTemplateId: S.optional(S.String),
-          RequirementFileIds: S.optional(__S(2464, __c154, 0)),
-          ContractLanguage: S.optional(S.String),
-          ReviewTaskId: S.optional(S.String),
-          region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
-        }).pipe(
-          T.Action({
-            service: "ess",
-            version: "2020-11-11",
-            action: "CreateDraftContractByPromptsTask",
-          }),
-        ),
-      ).annotate({ identifier: "CreateDraftContractByPromptsTaskRequest" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          TaskId: S.optional(S.NullOr(S.String)),
-          RequestId: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "CreateDraftContractByPromptsTaskResponse" });
-  }
-}
-function __c96(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          Operator: __S(16, __c1, 0),
-          FlowId: S.String,
-          Approvers: __S(1569, __c98, 1),
-          Agent: S.optional(__S(32, __c2, 0)),
-          AutoSignScene: S.optional(S.String),
-          region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
-        }).pipe(
-          T.Action({ service: "ess", version: "2020-11-11", action: "CreateDynamicFlowApprover" }),
-        ),
-      ).annotate({ identifier: "CreateDynamicFlowApproverRequest" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          RecipientId: S.optional(S.String),
-          SignId: S.optional(S.String),
-          ApproverStatus: S.optional(S.Number),
-        }),
-      ).annotate({ identifier: "DynamicFlowApproverResult" });
-    case 2:
-      return S.Array(__S(1537, __c96, 1));
-    case 3:
-      return S.suspend(() =>
-        S.Struct({
-          FlowId: S.optional(S.String),
-          DynamicFlowApproverList: S.optional(__S(1538, __c96, 2)),
-          RequestId: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "CreateDynamicFlowApproverResponse" });
-  }
-}
-function __c97(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          ComponentType: S.String,
-          ComponentValue: S.optional(__S(2464, __c154, 0)),
-        }),
-      ).annotate({ identifier: "ComponentLimit" });
-    case 1:
-      return S.Array(__S(1552, __c97, 0));
-  }
-}
-function __c98(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          ApproverType: S.Number,
-          ApproverName: S.optional(S.String),
-          ApproverMobile: S.optional(S.String),
-          OrganizationName: S.optional(S.String),
-          SignComponents: S.optional(__S(1121, __c70, 1)),
-          ApproverIdCardType: S.optional(S.String),
-          ApproverIdCardNumber: S.optional(S.String),
-          NotifyType: S.optional(S.String),
-          ApproverRole: S.optional(S.Number),
-          ApproverRoleName: S.optional(S.String),
-          VerifyChannel: S.optional(__S(2464, __c154, 0)),
-          PreReadTime: S.optional(S.Number),
-          UserId: S.optional(S.String),
-          ApproverSource: S.optional(S.String),
-          CustomApproverTag: S.optional(S.String),
-          ApproverOption: S.optional(__S(1106, __c69, 2)),
-          ApproverVerifyTypes: S.optional(__S(880, __c55, 0)),
-          ApproverSignTypes: S.optional(__S(880, __c55, 0)),
-          ApproverNeedSignReview: S.optional(S.Boolean),
-          AddSignComponentsLimits: S.optional(__S(1553, __c97, 1)),
-          SignInstructionContent: S.optional(S.String),
-          Deadline: S.optional(S.Number),
-          Components: S.optional(__S(1121, __c70, 1)),
-          SignEndpoints: S.optional(__S(2464, __c154, 0)),
-          RegisterInfo: S.optional(__S(1105, __c69, 1)),
-          NotSaveContact: S.optional(S.Boolean),
-          ApproverEmail: S.optional(S.String),
-          PinCode: S.optional(S.String),
-          CertificateLevel: S.optional(S.String),
-          Intention: S.optional(__S(1141, __c71, 5)),
-        }),
-      ).annotate({ identifier: "ApproverInfo" });
-    case 1:
-      return S.Array(__S(1568, __c98, 0));
-  }
-}
-function __c99(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          ShowFlowDetailComponent: S.optional(S.Boolean),
-          ShowTemplateComponent: S.optional(S.Boolean),
-          SkipUploadFile: S.optional(S.Boolean),
-          SkipDownloadFile: S.optional(S.Boolean),
-          ForbidEditWatermark: S.optional(S.Boolean),
-          SealDescription: S.optional(S.String),
-          ForbidEditSealDescription: S.optional(S.Boolean),
-        }),
-      ).annotate({ identifier: "EmbedUrlOption" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          Operator: __S(16, __c1, 0),
-          EmbedType: S.String,
-          BusinessId: S.optional(S.String),
-          Agent: S.optional(__S(32, __c2, 0)),
-          Reviewer: S.optional(__S(1600, __c100, 0)),
-          Option: S.optional(__S(1584, __c99, 0)),
-          UserData: S.optional(S.String),
-          ApplicationId: S.optional(S.String),
-          region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
-        }).pipe(T.Action({ service: "ess", version: "2020-11-11", action: "CreateEmbedWebUrl" })),
-      ).annotate({ identifier: "CreateEmbedWebUrlRequest" });
-  }
-}
-function __c100(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          Name: S.optional(S.String),
-          Mobile: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "ReviewerInfo" });
-  }
-}
-function __c101(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          Agent: S.optional(__S(32, __c2, 0)),
-          Operator: S.optional(__S(16, __c1, 0)),
-          UserId: S.optional(S.String),
-          NewMobile: S.optional(S.String),
-          region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
-        }).pipe(
-          T.Action({ service: "ess", version: "2020-11-11", action: "CreateEmployeeChangeUrl" }),
-        ),
-      ).annotate({ identifier: "CreateEmployeeChangeUrlRequest" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          MiniAppPath: S.optional(S.String),
-          ExpireTime: S.optional(S.Number),
-          RequestId: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "CreateEmployeeChangeUrlResponse" });
-  }
-}
-function __c102(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          Operator: __S(16, __c1, 0),
-          Agent: S.optional(__S(32, __c2, 0)),
-          HintText: S.optional(S.String),
-          UserData: S.optional(S.String),
-          region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
-        }).pipe(
-          T.Action({
-            service: "ess",
-            version: "2020-11-11",
-            action: "CreateEmployeeQualificationSealQrCode",
-          }),
-        ),
-      ).annotate({ identifier: "CreateEmployeeQualificationSealQrCodeRequest" });
-  }
-}
-function __c103(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          QrcodeBase64: S.optional(S.String),
-          RequestId: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "CreateEmployeeQualificationSealQrCodeResponse" });
-  }
-}
-function __c104(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          Operator: __S(16, __c1, 0),
-          UserIds: __S(2464, __c154, 0),
-          ExtendServiceType: S.optional(S.String),
-          Agent: S.optional(__S(32, __c2, 0)),
-          region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
-        }).pipe(
-          T.Action({
-            service: "ess",
-            version: "2020-11-11",
-            action: "CreateExtendedServiceAuthInfos",
-          }),
-        ),
-      ).annotate({ identifier: "CreateExtendedServiceAuthInfosRequest" });
-  }
-}
-function __c105(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          Operator: __S(16, __c1, 0),
-          QrCodeId: S.String,
-          Agent: S.optional(__S(32, __c2, 0)),
-          region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
-        }).pipe(
-          T.Action({ service: "ess", version: "2020-11-11", action: "CancelMultiFlowSignQRCode" }),
-        ),
-      ).annotate({ identifier: "CancelMultiFlowSignQRCodeRequest" });
-  }
-}
-function __c106(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          ResourceType: S.String,
-          ResourceName: S.String,
-          ResourceId: S.String,
-          Operator: __S(16, __c1, 0),
-          Agent: S.optional(__S(32, __c2, 0)),
-          region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
-        }).pipe(
-          T.Action({ service: "ess", version: "2020-11-11", action: "CreateFileConvertTask" }),
-        ),
-      ).annotate({ identifier: "CreateFileConvertTaskRequest" });
-  }
-}
-function __c107(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          FileId: S.String,
-          Operator: S.optional(__S(16, __c1, 0)),
-          Agent: S.optional(__S(32, __c2, 0)),
-          SyncMode: S.optional(S.Boolean),
-          region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
-        }).pipe(
-          T.Action({ service: "ess", version: "2020-11-11", action: "CreateFileCounterSign" }),
-        ),
-      ).annotate({ identifier: "CreateFileCounterSignRequest" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          Status: S.optional(S.String),
-          ResultFileId: S.optional(S.String),
-          TaskId: S.optional(S.String),
-          RequestId: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "CreateFileCounterSignResponse" });
-  }
-}
-function __c108(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          Operator: __S(16, __c1, 0),
-          FlowName: S.String,
-          Approvers: __S(1776, __c111, 0),
-          FlowDescription: S.optional(S.String),
-          FlowType: S.optional(S.String),
-          ClientToken: S.optional(S.String),
-          DeadLine: S.optional(S.Number),
-          RemindedOn: S.optional(S.Number),
-          UserData: S.optional(S.String),
-          Unordered: S.optional(S.Boolean),
-          CustomShowMap: S.optional(S.String),
-          NeedSignReview: S.optional(S.Boolean),
-          Agent: S.optional(__S(32, __c2, 0)),
-          CcInfos: S.optional(__S(1761, __c110, 1)),
-          AutoSignScene: S.optional(S.String),
-          FlowDisplayType: S.optional(S.Number),
-          Workflow: S.optional(S.Boolean),
-          FlowOperateLimit: S.optional(__S(1744, __c109, 0)),
-          region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
-        }).pipe(T.Action({ service: "ess", version: "2020-11-11", action: "CreateFlow" })),
-      ).annotate({ identifier: "CreateFlowRequest" });
-  }
-}
-function __c109(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          NoRelease: S.optional(S.Boolean),
-        }),
-      ).annotate({ identifier: "FlowOperateLimit" });
-  }
-}
-function __c110(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          Mobile: S.optional(S.String),
-          Name: S.optional(S.String),
-          CcType: S.optional(S.Number),
-          CcPermission: S.optional(S.Number),
-          NotifyType: S.optional(S.String),
-          OrganizationName: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "CcInfo" });
-    case 1:
-      return S.Array(__S(1760, __c110, 0));
-  }
-}
-function __c111(j: number): any {
-  switch (j) {
-    case 0:
-      return S.Array(__S(1152, __c72, 0));
-  }
-}
-function __c112(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          FlowId: S.optional(S.String),
-          RequestId: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "CreateFlowResponse" });
-  }
-}
-function __c113(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          RecipientId: S.String,
-          ApproverSource: S.optional(S.String),
-          CustomUserId: S.optional(S.String),
-          ApproverName: S.optional(S.String),
-          ApproverMobile: S.optional(S.String),
-          OrganizationName: S.optional(S.String),
-          ApproverIdCardType: S.optional(S.String),
-          ApproverIdCardNumber: S.optional(S.String),
-          FlowId: S.optional(S.String),
-          NotifyType: S.optional(S.String),
-          PinCode: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "FillApproverInfo" });
-    case 1:
-      return S.Array(__S(1808, __c113, 0));
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
-          Operator: __S(16, __c1, 0),
-          Approvers: __S(1809, __c113, 1),
-          FlowId: S.optional(S.String),
-          FillApproverType: S.optional(S.Number),
-          Initiator: S.optional(S.String),
-          Agent: S.optional(__S(32, __c2, 0)),
-          FlowGroupId: S.optional(S.String),
-          region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
-        }).pipe(T.Action({ service: "ess", version: "2020-11-11", action: "CreateFlowApprovers" })),
-      ).annotate({ identifier: "CreateFlowApproversRequest" });
-    case 3:
-      return S.suspend(() =>
-        S.Struct({
-          RecipientId: S.optional(S.String),
-          ErrMessage: S.optional(S.String),
-          FlowId: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "FillError" });
-    case 4:
-      return S.Array(__S(1811, __c113, 3));
-    case 5:
-      return S.suspend(() =>
-        S.Struct({
-          FillError: S.optional(__S(1812, __c113, 4)),
-          RequestId: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "CreateFlowApproversResponse" });
-  }
-}
-function __c114(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          Operator: __S(16, __c1, 0),
-          FlowId: S.String,
-          Agent: S.optional(__S(32, __c2, 0)),
-          ExpiredOn: S.optional(S.Number),
-          region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
-        }).pipe(
-          T.Action({
-            service: "ess",
-            version: "2020-11-11",
-            action: "CreateFlowBlockchainEvidenceUrl",
-          }),
-        ),
-      ).annotate({ identifier: "CreateFlowBlockchainEvidenceUrlRequest" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          QrCode: S.optional(S.String),
-          Url: S.optional(S.String),
-          ExpiredOn: S.optional(S.Number),
-          RequestId: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "CreateFlowBlockchainEvidenceUrlResponse" });
-  }
-}
-function __c115(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          Operator: __S(16, __c1, 0),
-          FlowName: S.String,
-          FileIds: __S(2464, __c154, 0),
-          Approvers: S.optional(__S(1569, __c98, 1)),
-          FlowDescription: S.optional(S.String),
-          FlowType: S.optional(S.String),
-          Components: S.optional(__S(1121, __c70, 1)),
-          CcInfos: S.optional(__S(1761, __c110, 1)),
-          CcNotifyType: S.optional(S.Number),
-          NeedPreview: S.optional(S.Boolean),
-          PreviewType: S.optional(S.Number),
-          Deadline: S.optional(S.Number),
-          Unordered: S.optional(S.Boolean),
-          UserData: S.optional(S.String),
-          RemindedOn: S.optional(S.Number),
-          ApproverVerifyType: S.optional(S.String),
-          SignBeanTag: S.optional(S.Number),
-          CustomShowMap: S.optional(S.String),
-          Agent: S.optional(__S(32, __c2, 0)),
-          AutoSignScene: S.optional(S.String),
-          NeedSignReview: S.optional(S.Boolean),
-          FlowDisplayType: S.optional(S.Number),
-          OpenDynamicSignFlow: S.optional(S.Boolean),
-          Workflow: S.optional(S.Boolean),
-          FlowOperateLimit: S.optional(__S(1744, __c109, 0)),
-          region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
-        }).pipe(T.Action({ service: "ess", version: "2020-11-11", action: "CreateFlowByFiles" })),
-      ).annotate({ identifier: "CreateFlowByFilesRequest" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          FlowId: S.optional(S.String),
-          PreviewUrl: S.optional(S.String),
-          Approvers: S.optional(__S(1505, __c94, 1)),
-          WorkflowInstanceId: S.optional(S.String),
-          RequestId: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "CreateFlowByFilesResponse" });
-  }
-}
-function __c116(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          Operator: __S(16, __c1, 0),
-          FlowId: S.String,
-          Agent: S.optional(__S(32, __c2, 0)),
-          ReportType: S.optional(S.Number),
-          HybridEvidenceFlowFile: S.optional(S.Boolean),
-          region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
-        }).pipe(
-          T.Action({ service: "ess", version: "2020-11-11", action: "CreateFlowEvidenceReport" }),
-        ),
-      ).annotate({ identifier: "CreateFlowEvidenceReportRequest" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          ReportId: S.optional(S.String),
-          Status: S.optional(S.String),
-          RequestId: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "CreateFlowEvidenceReportResponse" });
-  }
-}
-function __c117(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          FlowId: S.String,
-          RecipientId: S.String,
-        }),
-      ).annotate({ identifier: "FlowForwardInfo" });
-    case 1:
-      return S.Array(__S(1872, __c117, 0));
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
-          Operator: __S(16, __c1, 0),
-          TargetUserId: S.String,
-          FlowForwardInfos: __S(1873, __c117, 1),
-          Agent: S.optional(__S(32, __c2, 0)),
-          region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
-        }).pipe(T.Action({ service: "ess", version: "2020-11-11", action: "CreateFlowForwards" })),
-      ).annotate({ identifier: "CreateFlowForwardsRequest" });
-    case 3:
-      return S.suspend(() =>
-        S.Struct({
-          FlowId: S.optional(S.String),
-          ErrorDetail: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "FlowForwardResult" });
-    case 4:
-      return S.Array(__S(1875, __c117, 3));
-    case 5:
-      return S.suspend(() =>
-        S.Struct({
-          FailedFlows: S.optional(__S(1876, __c117, 4)),
-          SuccessFlows: S.optional(__S(2464, __c154, 0)),
-          RequestId: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "CreateFlowForwardsResponse" });
-  }
-}
-function __c118(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          Operator: __S(16, __c1, 0),
-          FlowGroupName: S.String,
-          FlowGroupInfos: __S(1953, __c122, 1),
-          Agent: S.optional(__S(32, __c2, 0)),
-          FlowGroupOptions: S.optional(__S(1954, __c122, 2)),
-          UserFlowType: S.optional(__S(1920, __c120, 0)),
-          region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
-        }).pipe(
-          T.Action({ service: "ess", version: "2020-11-11", action: "CreateFlowGroupByFiles" }),
-        ),
-      ).annotate({ identifier: "CreateFlowGroupByFilesRequest" });
-  }
-}
-function __c119(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          FlowId: S.optional(S.String),
-          Approvers: S.optional(__S(1505, __c94, 1)),
-        }),
-      ).annotate({ identifier: "FlowGroupApprovers" });
-    case 1:
-      return S.Array(__S(1904, __c119, 0));
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
-          FlowGroupId: S.optional(S.String),
-          FlowIds: S.optional(__S(2464, __c154, 0)),
-          Approvers: S.optional(__S(1905, __c119, 1)),
-          WorkflowInstanceId: S.optional(S.String),
-          RequestId: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "CreateFlowGroupByFilesResponse" });
-  }
-}
-function __c120(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          UserFlowTypeId: S.optional(S.String),
-          Name: S.optional(S.String),
-          Description: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "UserFlowType" });
-  }
-}
-function __c121(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          HideDate: S.optional(S.Boolean),
-          AddSignComponentUseSealSize: S.optional(S.Number),
-        }),
-      ).annotate({ identifier: "SignComponentConfig" });
-  }
-}
-function __c122(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          FlowName: S.String,
-          Approvers: __S(1569, __c98, 1),
-          FileIds: S.optional(__S(2464, __c154, 0)),
-          TemplateId: S.optional(S.String),
-          FlowType: S.optional(S.String),
-          FlowDescription: S.optional(S.String),
-          Deadline: S.optional(S.Number),
-          UserData: S.optional(S.String),
-          Unordered: S.optional(S.Boolean),
-          Components: S.optional(__S(1121, __c70, 1)),
-          NeedSignReview: S.optional(S.Boolean),
-          AutoSignScene: S.optional(S.String),
-          FlowDisplayType: S.optional(S.Number),
-          CcInfos: S.optional(__S(1761, __c110, 1)),
-        }),
-      ).annotate({ identifier: "FlowGroupInfo" });
-    case 1:
-      return S.Array(__S(1952, __c122, 0));
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
-          ApproverVerifyType: S.optional(S.String),
-          SelfOrganizationApproverNotifyType: S.optional(S.String),
-          OtherApproverNotifyType: S.optional(S.String),
-          FlowGroupNeedWorkflow: S.optional(S.Boolean),
-          NoEditFlowName: S.optional(S.Boolean),
-          NoEditFlowType: S.optional(S.Boolean),
-          NoEditDeadline: S.optional(S.Boolean),
-          SignComponentConfig: S.optional(__S(1936, __c121, 0)),
-          ForbidEditWatermark: S.optional(S.Boolean),
-          HideSignCodeAfterStart: S.optional(S.Boolean),
-          SignAfterStart: S.optional(S.Boolean),
-          PreviewAfterStart: S.optional(S.Boolean),
-          SignComponentLimits: S.optional(__S(1553, __c97, 1)),
-          HideOperationSteps: S.optional(__S(880, __c55, 0)),
-        }),
-      ).annotate({ identifier: "FlowGroupOptions" });
-  }
-}
-function __c123(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          Operator: __S(16, __c1, 0),
-          FlowGroupName: S.String,
-          FlowGroupInfos: __S(1953, __c122, 1),
-          Agent: S.optional(__S(32, __c2, 0)),
-          FlowGroupOptions: S.optional(__S(1954, __c122, 2)),
-          UserFlowType: S.optional(__S(1920, __c120, 0)),
-          region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
-        }).pipe(
-          T.Action({ service: "ess", version: "2020-11-11", action: "CreateFlowGroupByTemplates" }),
-        ),
-      ).annotate({ identifier: "CreateFlowGroupByTemplatesRequest" });
-  }
-}
-function __c124(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          Operator: __S(16, __c1, 0),
-          Agent: S.optional(__S(32, __c2, 0)),
-          CancelMessage: S.optional(S.String),
-          CancelMessageFormat: S.optional(S.Number),
-          region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
-        }).pipe(
-          T.Action({ service: "ess", version: "2020-11-11", action: "CancelOrganizationFlows" }),
-        ),
-      ).annotate({ identifier: "CancelOrganizationFlowsRequest" });
-  }
-}
-function __c125(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          TaskId: S.optional(S.String),
-          RequestId: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "CancelOrganizationFlowsResponse" });
-  }
-}
-function __c126(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          Operator: __S(16, __c1, 0),
-          FlowGroupId: S.String,
-          Agent: S.optional(__S(32, __c2, 0)),
-          region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
-        }).pipe(
-          T.Action({ service: "ess", version: "2020-11-11", action: "CreateFlowGroupReminds" }),
-        ),
-      ).annotate({ identifier: "CreateFlowGroupRemindsRequest" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          ApproverOrder: S.optional(S.Number),
-          SignId: S.optional(S.String),
-          Status: S.optional(S.Number),
-          Reason: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "RemindFlowGroupDetail" });
-    case 2:
-      return S.Array(__S(2017, __c126, 1));
-    case 3:
-      return S.suspend(() =>
-        S.Struct({
-          FlowIds: S.optional(__S(2464, __c154, 0)),
-          FlowNames: S.optional(__S(2464, __c154, 0)),
-          ApproverName: S.optional(S.String),
-          Mobile: S.optional(S.String),
-          RemindMessageList: S.optional(S.NullOr(__S(2018, __c126, 2))),
-        }),
-      ).annotate({ identifier: "RemindFlowGroupRecord" });
-    case 4:
-      return S.Array(__S(2019, __c126, 3));
-    case 5:
-      return S.suspend(() =>
-        S.Struct({
-          RemindFlowGroupRecords: S.optional(__S(2020, __c126, 4)),
-          RequestId: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "CreateFlowGroupRemindsResponse" });
-  }
-}
-function __c127(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          ApproverType: S.String,
-          ApproverName: S.String,
-          ApproverMobile: S.optional(S.String),
-          ApproverIdCardType: S.optional(S.String),
-          ApproverIdCardNumber: S.optional(S.String),
-          OrganizationName: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "NeedReviewApproverInfo" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          Operator: __S(16, __c1, 0),
-          FlowGroupId: S.String,
-          ReviewType: S.String,
-          ApproverInfo: __S(2032, __c127, 0),
-          Agent: S.optional(__S(32, __c2, 0)),
-          ReviewMessage: S.optional(S.String),
-          region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
-        }).pipe(
-          T.Action({ service: "ess", version: "2020-11-11", action: "CreateFlowGroupSignReview" }),
-        ),
-      ).annotate({ identifier: "CreateFlowGroupSignReviewRequest" });
-  }
-}
-function __c128(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          SignId: S.optional(S.String),
-          ApproverEmail: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "RemindEmailInfo" });
-    case 1:
-      return S.Array(__S(2048, __c128, 0));
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
-          Operator: __S(16, __c1, 0),
-          FlowIds: __S(2464, __c154, 0),
-          Agent: S.optional(__S(32, __c2, 0)),
-          RemindTypes: S.optional(__S(2464, __c154, 0)),
-          RemindEmailInfos: S.optional(__S(2049, __c128, 1)),
-          region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
-        }).pipe(T.Action({ service: "ess", version: "2020-11-11", action: "CreateFlowReminds" })),
-      ).annotate({ identifier: "CreateFlowRemindsRequest" });
-    case 3:
-      return S.suspend(() =>
-        S.Struct({
-          CanRemind: S.optional(S.Boolean),
-          FlowId: S.optional(S.String),
-          RemindMessage: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "RemindFlowRecords" });
-    case 4:
-      return S.Array(__S(2051, __c128, 3));
-    case 5:
-      return S.suspend(() =>
-        S.Struct({
-          RemindFlowRecords: S.optional(__S(2052, __c128, 4)),
-          RequestId: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "CreateFlowRemindsResponse" });
-  }
-}
-function __c129(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          Operator: __S(16, __c1, 0),
-          FlowId: S.String,
-          ReviewType: S.String,
-          Agent: S.optional(__S(32, __c2, 0)),
-          RecipientId: S.optional(S.String),
-          OperateType: S.optional(S.String),
-          ReviewMessage: S.optional(S.String),
-          region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
-        }).pipe(
-          T.Action({ service: "ess", version: "2020-11-11", action: "CreateFlowSignReview" }),
-        ),
-      ).annotate({ identifier: "CreateFlowSignReviewRequest" });
-  }
-}
-function __c130(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          FlowId: S.String,
-          Operator: S.optional(__S(16, __c1, 0)),
-          Agent: S.optional(__S(32, __c2, 0)),
-          FlowApproverInfos: S.optional(__S(1776, __c111, 0)),
-          VideoVerifyTimesLimit: S.optional(S.Number),
-          JumpUrl: S.optional(S.String),
-          UrlType: S.optional(S.Number),
-          ExpiredOn: S.optional(S.Number),
-          region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
-        }).pipe(T.Action({ service: "ess", version: "2020-11-11", action: "CreateFlowSignUrl" })),
-      ).annotate({ identifier: "CreateFlowSignUrlRequest" });
-    case 1:
-      return S.Array(__S(1168, __c73, 0));
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
-          FlowApproverUrlInfos: S.optional(__S(2081, __c130, 1)),
-          RequestId: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "CreateFlowSignUrlResponse" });
-  }
-}
-function __c131(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          DisableLinkPreview: S.optional(S.Boolean),
-          DisableTaskEditing: S.optional(S.Boolean),
-          DisableTaskResultEditing: S.optional(S.Boolean),
-        }),
-      ).annotate({ identifier: "WebUrlOption" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          Operator: __S(16, __c1, 0),
-          ResourceIds: S.optional(__S(2464, __c154, 0)),
-          UserData: S.optional(S.String),
-          Option: S.optional(__S(2096, __c131, 0)),
-          region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
-        }).pipe(
-          T.Action({
-            service: "ess",
-            version: "2020-11-11",
-            action: "CreateInformationExtractionWebUrl",
-          }),
-        ),
-      ).annotate({ identifier: "CreateInformationExtractionWebUrlRequest" });
-  }
-}
-function __c132(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          Url: S.optional(S.String),
-          RequestId: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "CreateInformationExtractionWebUrlResponse" });
-  }
-}
-function __c133(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          Operator: __S(16, __c1, 0),
-          DeptName: S.String,
-          Agent: S.optional(__S(32, __c2, 0)),
-          ParentDeptId: S.optional(S.String),
-          ParentDeptOpenId: S.optional(S.String),
-          DeptOpenId: S.optional(S.String),
-          OrderNo: S.optional(S.Number),
-          region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
-        }).pipe(
-          T.Action({
-            service: "ess",
-            version: "2020-11-11",
-            action: "CreateIntegrationDepartment",
-          }),
-        ),
-      ).annotate({ identifier: "CreateIntegrationDepartmentRequest" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          DeptId: S.optional(S.String),
-          RequestId: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "CreateIntegrationDepartmentResponse" });
-  }
-}
-function __c134(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          Operator: __S(16, __c1, 0),
-          Employees: __S(2164, __c135, 4),
-          Agent: S.optional(__S(32, __c2, 0)),
-          InvitationNotifyType: S.optional(S.String),
-          JumpUrl: S.optional(S.String),
-          Endpoint: S.optional(S.String),
-          region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
-        }).pipe(
-          T.Action({ service: "ess", version: "2020-11-11", action: "CreateIntegrationEmployees" }),
-        ),
-      ).annotate({ identifier: "CreateIntegrationEmployeesRequest" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          DisplayName: S.optional(S.String),
-          Mobile: S.optional(S.String),
-          UserId: S.optional(S.String),
-          Note: S.optional(S.String),
-          WeworkOpenId: S.optional(S.String),
-          Url: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "SuccessCreateStaffData" });
-    case 2:
-      return S.Array(__S(2145, __c134, 1));
-    case 3:
-      return S.suspend(() =>
-        S.Struct({
-          DisplayName: S.optional(S.String),
-          Mobile: S.optional(S.String),
-          WeworkOpenId: S.optional(S.String),
-          Reason: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "FailedCreateStaffData" });
-    case 4:
-      return S.Array(__S(2147, __c134, 3));
-    case 5:
-      return S.suspend(() =>
-        S.Struct({
-          SuccessEmployeeData: S.optional(__S(2146, __c134, 2)),
-          FailedEmployeeData: S.optional(__S(2148, __c134, 4)),
-        }),
-      ).annotate({ identifier: "CreateStaffResult" });
-    case 6:
-      return S.suspend(() =>
-        S.Struct({
-          CreateEmployeeResult: S.optional(__S(2149, __c134, 5)),
-          RequestId: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "CreateIntegrationEmployeesResponse" });
-  }
-}
-function __c135(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          RoleId: S.optional(S.String),
-          RoleName: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "StaffRole" });
-    case 1:
-      return S.Array(__S(2160, __c135, 0));
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
-          DepartmentId: S.optional(S.String),
-          DepartmentName: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "Department" });
-    case 3:
-      return S.suspend(() =>
-        S.Struct({
-          UserId: S.optional(S.String),
-          DisplayName: S.optional(S.String),
-          Mobile: S.optional(S.String),
-          Email: S.optional(S.String),
-          OpenId: S.optional(S.String),
-          Roles: S.optional(__S(2161, __c135, 1)),
-          Department: S.optional(__S(2162, __c135, 2)),
-          Verified: S.optional(S.Boolean),
-          CreatedOn: S.optional(S.Number),
-          VerifiedOn: S.optional(S.Number),
-          QuiteJob: S.optional(S.Number),
-          ReceiveUserId: S.optional(S.String),
-          ReceiveOpenId: S.optional(S.String),
-          WeworkOpenId: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "Staff" });
-    case 4:
-      return S.Array(__S(2163, __c135, 3));
-  }
-}
-function __c136(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          Name: S.String,
-          Operator: __S(16, __c1, 0),
-          Description: S.optional(S.String),
-          IsGroupRole: S.optional(S.Number),
-          PermissionGroups: S.optional(__S(2195, __c137, 3)),
-          SubOrganizationIds: S.optional(__S(2464, __c154, 0)),
-          Agent: S.optional(__S(32, __c2, 0)),
-          region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
-        }).pipe(
-          T.Action({ service: "ess", version: "2020-11-11", action: "CreateIntegrationRole" }),
-        ),
-      ).annotate({ identifier: "CreateIntegrationRoleRequest" });
-  }
-}
-function __c137(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          Name: S.optional(S.String),
-          Key: S.optional(S.String),
-          Type: S.optional(S.Number),
-          Hide: S.optional(S.Number),
-          DataLabel: S.optional(S.Number),
-          DataType: S.optional(S.Number),
-          DataRange: S.optional(S.Number),
-          DataTo: S.optional(S.String),
-          ParentKey: S.optional(S.String),
-          IsChecked: S.optional(S.Boolean),
-          Children: S.optional(S.suspend(() => __S(2193, __c137, 1))),
-        }),
-      ).annotate({ identifier: "Permission" });
-    case 1:
-      return S.Array(__S(2192, __c137, 0));
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
-          GroupName: S.optional(S.String),
-          GroupKey: S.optional(S.String),
-          Hide: S.optional(S.Number),
-          Permissions: S.optional(__S(2193, __c137, 1)),
-        }),
-      ).annotate({ identifier: "PermissionGroup" });
-    case 3:
-      return S.Array(__S(2194, __c137, 2));
-  }
-}
-function __c138(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          RoleId: S.optional(S.String),
-          RequestId: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "CreateIntegrationRoleResponse" });
-  }
-}
-function __c139(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          Operator: __S(16, __c1, 0),
-          SubOrganizationIds: __S(2464, __c154, 0),
-          region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
-        }).pipe(
-          T.Action({
-            service: "ess",
-            version: "2020-11-11",
-            action: "CreateIntegrationSubOrganizationActiveRecord",
-          }),
-        ),
-      ).annotate({ identifier: "CreateIntegrationSubOrganizationActiveRecordRequest" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          FailedSubOrganizationIds: S.optional(__S(2464, __c154, 0)),
-          RequestId: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "CreateIntegrationSubOrganizationActiveRecordResponse" });
-  }
-}
-function __c140(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          Operator: __S(16, __c1, 0),
-          SceneKey: S.String,
-          UserInfo: __S(2256, __c141, 0),
-          Agent: S.optional(__S(32, __c2, 0)),
-          region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
-        }).pipe(
-          T.Action({
-            service: "ess",
-            version: "2020-11-11",
-            action: "CancelUserAutoSignEnableUrl",
-          }),
-        ),
-      ).annotate({ identifier: "CancelUserAutoSignEnableUrlRequest" });
-  }
-}
-function __c141(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          Name: S.String,
-          IdCardType: S.String,
-          IdCardNumber: S.String,
-        }),
-      ).annotate({ identifier: "UserThreeFactor" });
-  }
-}
-function __c142(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          Operator: __S(16, __c1, 0),
-          UserIds: __S(2464, __c154, 0),
-          RoleIds: __S(2464, __c154, 0),
-          Agent: S.optional(__S(32, __c2, 0)),
-          region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
-        }).pipe(
-          T.Action({ service: "ess", version: "2020-11-11", action: "CreateIntegrationUserRoles" }),
-        ),
-      ).annotate({ identifier: "CreateIntegrationUserRolesRequest" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          UserId: S.optional(S.String),
-          RoleIds: S.optional(__S(2464, __c154, 0)),
-        }),
-      ).annotate({ identifier: "FailedCreateRoleData" });
-    case 2:
-      return S.Array(__S(2273, __c142, 1));
-    case 3:
-      return S.suspend(() =>
-        S.Struct({
-          FailedCreateRoleData: S.optional(__S(2274, __c142, 2)),
-          RequestId: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "CreateIntegrationUserRolesResponse" });
-  }
-}
-function __c143(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          Operator: S.optional(__S(16, __c1, 0)),
-          Agent: S.optional(__S(32, __c2, 0)),
-          region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
-        }).pipe(
-          T.Action({ service: "ess", version: "2020-11-11", action: "CreateLegalSealQrCode" }),
-        ),
-      ).annotate({ identifier: "CreateLegalSealQrCodeRequest" });
-  }
-}
-function __c144(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          Operator: __S(16, __c1, 0),
-          Id: S.optional(S.String),
-          Feedback: S.optional(__S(2321, __c145, 1)),
-          region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
-        }).pipe(
-          T.Action({
-            service: "ess",
-            version: "2020-11-11",
-            action: "CreateLMInformationExtractionTaskFieldFeedback",
-          }),
-        ),
-      ).annotate({ identifier: "CreateLMInformationExtractionTaskFieldFeedbackRequest" });
-  }
-}
-function __c145(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          ReasonType: S.optional(S.Number),
-          ReasonContent: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "FeedbackInfoReason" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          Result: S.optional(S.Number),
-          Reason: S.optional(__S(2320, __c145, 0)),
-        }),
-      ).annotate({ identifier: "FeedbackInfo" });
-  }
-}
-function __c146(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          ApproverType: S.Number,
-          OrganizationName: S.optional(S.String),
-          ApproverName: S.optional(S.String),
-          ApproverMobile: S.optional(S.String),
-          ApproverIdCardType: S.optional(S.String),
-          ApproverIdCardNumber: S.optional(S.String),
-          RecipientId: S.optional(S.String),
-          PinCode: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "MiniAppCreateApproverInfo" });
-    case 1:
-      return S.Array(__S(2336, __c146, 0));
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
-          RemindedOn: S.optional(S.Number),
-          NeedCreateReview: S.optional(S.Boolean),
-          FlowDisplayType: S.optional(S.Number),
-          ForbidEditFlow: S.optional(S.Boolean),
-        }),
-      ).annotate({ identifier: "MiniAppCreateFlowOption" });
-    case 3:
-      return S.suspend(() =>
-        S.Struct({
-          HideSignCodeAfterStart: S.optional(S.Boolean),
-        }),
-      ).annotate({ identifier: "MiniAppCreateFlowPageOption" });
-    case 4:
-      return S.suspend(() =>
-        S.Struct({
-          Operator: __S(16, __c1, 0),
-          ResourceType: S.Number,
-          ResourceId: S.String,
-          FlowName: S.String,
-          Agent: S.optional(__S(32, __c2, 0)),
-          Approvers: S.optional(__S(2337, __c146, 1)),
-          CcInfos: S.optional(__S(1761, __c110, 1)),
-          Unordered: S.optional(S.Boolean),
-          DeadlineAfterStartDays: S.optional(S.Number),
-          UserFlowTypeId: S.optional(S.String),
-          FlowOption: S.optional(__S(2338, __c146, 2)),
-          PageOption: S.optional(__S(2339, __c146, 3)),
-          UserData: S.optional(S.String),
-          Hides: S.optional(__S(880, __c55, 0)),
-          region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
-        }).pipe(
-          T.Action({ service: "ess", version: "2020-11-11", action: "CreateMiniAppPrepareFlow" }),
-        ),
-      ).annotate({ identifier: "CreateMiniAppPrepareFlowRequest" });
-    case 5:
-      return S.suspend(() =>
-        S.Struct({
-          LongUrl: S.optional(S.String),
-          ShortUrl: S.optional(S.String),
-          MiniAppPath: S.optional(S.String),
-          FlowId: S.optional(S.String),
-          QrcodeUrl: S.optional(S.String),
-          WeixinQrcodeUrl: S.optional(S.String),
-          ExpiredOn: S.optional(S.Number),
-          RequestId: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "CreateMiniAppPrepareFlowResponse" });
-  }
-}
-function __c147(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          Operator: __S(16, __c1, 0),
-          Agent: S.optional(__S(32, __c2, 0)),
-          AuthorizationId: S.optional(S.String),
-          Endpoint: S.optional(S.String),
-          region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
-        }).pipe(
-          T.Action({
-            service: "ess",
-            version: "2020-11-11",
-            action: "CreateModifyAdminAuthorizationUrl",
-          }),
-        ),
-      ).annotate({ identifier: "CreateModifyAdminAuthorizationUrlRequest" });
-  }
-}
-function __c148(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          Name: S.optional(S.String),
-          Mobile: S.optional(S.String),
-          IdCardType: S.optional(S.String),
-          IdCardNumber: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "ApproverRestriction" });
-    case 1:
-      return S.Array(__S(2368, __c148, 0));
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
-          RecipientId: S.String,
-          Values: __S(2464, __c154, 0),
-        }),
-      ).annotate({ identifier: "ApproverComponentLimitType" });
-    case 3:
-      return S.Array(__S(2370, __c148, 2));
-    case 4:
-      return S.suspend(() =>
-        S.Struct({
-          Operator: __S(16, __c1, 0),
-          TemplateId: S.String,
-          FlowName: S.String,
-          MaxFlowNum: S.optional(S.Number),
-          FlowEffectiveDay: S.optional(S.Number),
-          FlowDisplayType: S.optional(S.Number),
-          Restrictions: S.optional(__S(2369, __c148, 1)),
-          UserData: S.optional(S.String),
-          Agent: S.optional(__S(32, __c2, 0)),
-          ApproverComponentLimitTypes: S.optional(__S(2371, __c148, 3)),
-          ForbidPersonalMultipleSign: S.optional(S.Boolean),
-          FlowNameAppendScannerInfo: S.optional(S.Boolean),
-          QrCodeName: S.optional(S.String),
-          QrCodeExpiredOn: S.optional(S.Number),
-          region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
-        }).pipe(
-          T.Action({ service: "ess", version: "2020-11-11", action: "CreateMultiFlowSignQRCode" }),
-        ),
-      ).annotate({ identifier: "CreateMultiFlowSignQRCodeRequest" });
-    case 5:
-      return S.suspend(() =>
-        S.Struct({
-          QrCodeId: S.optional(S.String),
-          QrCodeUrl: S.optional(S.String),
-          ExpiredTime: S.optional(S.Number),
-          WeixinQrCodeUrl: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "SignQrCode" });
-    case 6:
-      return S.suspend(() =>
-        S.Struct({
-          AppSignUrl: S.optional(S.String),
-          EffectiveTime: S.optional(S.String),
-          HttpSignUrl: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "SignUrl" });
-    case 7:
-      return S.suspend(() =>
-        S.Struct({
-          QrCode: S.optional(__S(2373, __c148, 5)),
-          SignUrls: S.optional(__S(2374, __c148, 6)),
-          RequestId: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "CreateMultiFlowSignQRCodeResponse" });
-  }
-}
-function __c149(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          OrganizationName: S.String,
-          UniformSocialCreditCode: S.String,
-          LegalName: S.String,
-          LegalIdCardType: S.optional(S.String),
-          LegalIdCardNumber: S.optional(S.String),
-          AdminName: S.optional(S.String),
-          AdminMobile: S.optional(S.String),
-          AdminIdCardType: S.optional(S.String),
-          AdminIdCardNumber: S.optional(S.String),
-          OldAdminName: S.optional(S.String),
-          OldAdminMobile: S.optional(S.String),
-          OldAdminIdCardType: S.optional(S.String),
-          OldAdminIdCardNumber: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "OrganizationCommonInfo" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          OrganizationCommonInfo: __S(2384, __c149, 0),
-          Agent: S.optional(__S(32, __c2, 0)),
-          Operator: S.optional(__S(16, __c1, 0)),
-          Type: S.optional(S.Number),
-          region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
-        }).pipe(
-          T.Action({ service: "ess", version: "2020-11-11", action: "CreateOrganizationAuthFile" }),
-        ),
-      ).annotate({ identifier: "CreateOrganizationAuthFileRequest" });
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
-          FileUrl: S.optional(S.String),
-          RequestId: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "CreateOrganizationAuthFileResponse" });
-  }
-}
-function __c150(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          JumpEventType: S.optional(S.Number),
-          JumpUrl: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "JumpEvent" });
-    case 1:
-      return S.Array(__S(2400, __c150, 0));
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
-          Operator: __S(16, __c1, 0),
-          AuthorizationTypes: S.optional(__S(880, __c55, 0)),
-          OrganizationName: S.optional(S.String),
-          UniformSocialCreditCode: S.optional(S.String),
-          LegalName: S.optional(S.String),
-          AutoJumpUrl: S.optional(S.String),
-          OrganizationAddress: S.optional(S.String),
-          AdminName: S.optional(S.String),
-          AdminMobile: S.optional(S.String),
-          AdminIdCardNumber: S.optional(S.String),
-          AdminIdCardType: S.optional(S.String),
-          UniformSocialCreditCodeSame: S.optional(S.Boolean),
-          LegalNameSame: S.optional(S.Boolean),
-          AdminNameSame: S.optional(S.Boolean),
-          AdminIdCardNumberSame: S.optional(S.Boolean),
-          AdminMobileSame: S.optional(S.Boolean),
-          OrganizationNameSame: S.optional(S.Boolean),
-          BusinessLicense: S.optional(S.String),
-          Endpoint: S.optional(S.String),
-          Initialization: S.optional(__S(880, __c55, 0)),
-          PowerOfAttorneys: S.optional(__S(2464, __c154, 0)),
-          UserData: S.optional(S.String),
-          BankAccountNumber: S.optional(S.String),
-          BankAccountNumberSame: S.optional(S.Boolean),
-          JumpEvents: S.optional(__S(2401, __c150, 1)),
-          OrganizationIdCardType: S.optional(S.String),
-          OrganizationIdCardTypeSame: S.optional(S.Boolean),
-          AuthorizationMethod: S.optional(__S(880, __c55, 0)),
-          HideBizLicense: S.optional(S.Boolean),
-          AddressSame: S.optional(S.Boolean),
-          BizLicenseSame: S.optional(S.Boolean),
-          AdminVerifyTypes: S.optional(__S(880, __c55, 0)),
-          region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
-        }).pipe(
-          T.Action({ service: "ess", version: "2020-11-11", action: "CreateOrganizationAuthUrl" }),
-        ),
-      ).annotate({ identifier: "CreateOrganizationAuthUrlRequest" });
-    case 3:
-      return S.suspend(() =>
-        S.Struct({
-          AuthUrl: S.optional(S.String),
-          ExpiredTime: S.optional(S.Number),
-          RequestId: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "CreateOrganizationAuthUrlResponse" });
-  }
-}
-function __c151(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          DynamicReceiveType: S.optional(S.Number),
-          OrganizationName: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "DynamicSignOption" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          Operator: __S(16, __c1, 0),
-          FlowIds: S.optional(__S(2464, __c154, 0)),
-          Agent: S.optional(__S(32, __c2, 0)),
-          UserId: S.optional(S.String),
-          Name: S.optional(S.String),
-          Mobile: S.optional(S.String),
-          RecipientIds: S.optional(__S(2464, __c154, 0)),
-          FlowGroupId: S.optional(S.String),
-          CanBatchReject: S.optional(S.Boolean),
-          DynamicSignOption: S.optional(__S(2416, __c151, 0)),
-          region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
-        }).pipe(
-          T.Action({
-            service: "ess",
-            version: "2020-11-11",
-            action: "CreateOrganizationBatchSignUrl",
-          }),
-        ),
-      ).annotate({ identifier: "CreateOrganizationBatchSignUrlRequest" });
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
-          SignUrl: S.optional(S.String),
-          ExpiredTime: S.optional(S.Number),
-          RequestId: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "CreateOrganizationBatchSignUrlResponse" });
-  }
-}
-function __c152(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          Operator: __S(16, __c1, 0),
-          ExpireTime: S.Number,
-          region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
-        }).pipe(
-          T.Action({
-            service: "ess",
-            version: "2020-11-11",
-            action: "CreateOrganizationGroupInvitationLink",
-          }),
-        ),
-      ).annotate({ identifier: "CreateOrganizationGroupInvitationLinkRequest" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          Link: S.optional(S.String),
-          ExpireTime: S.optional(S.Number),
-          JumpUrl: S.optional(S.String),
-          MiniAppPath: S.optional(S.String),
-          RequestId: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "CreateOrganizationGroupInvitationLinkResponse" });
-  }
-}
-function __c153(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          ApproverName: S.optional(S.String),
-          ApproverType: S.optional(S.Number),
-          OrganizationName: S.optional(S.String),
-          ApproverMobile: S.optional(S.String),
-          ApproverEmail: S.optional(S.String),
-          ApproverIdCardType: S.optional(S.String),
-          ApproverIdCardNumber: S.optional(S.String),
-          ApproveTime: S.optional(S.Number),
-        }),
-      ).annotate({ identifier: "ArchiveFlowApproverInfo" });
-    case 1:
-      return S.Array(__S(2448, __c153, 0));
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
-          ResourceIds: __S(2464, __c154, 0),
-          FlowName: S.optional(S.String),
-          FlowType: S.optional(S.String),
-          BusinessId: S.optional(S.String),
-          CreatorName: S.optional(S.String),
-          ApproverInfo: S.optional(__S(2449, __c153, 1)),
-          CcInfo: S.optional(__S(2449, __c153, 1)),
-          UserData: S.optional(S.String),
-          FlowDescription: S.optional(S.String),
-          ApproveTime: S.optional(S.Number),
-          CustomCreatedOn: S.optional(S.Number),
-        }),
-      ).annotate({ identifier: "CreateArchiveFlow" });
-    case 3:
-      return S.Array(__S(2450, __c153, 2));
-    case 4:
-      return S.suspend(() =>
-        S.Struct({
-          Operator: __S(16, __c1, 0),
-          ArchiveFlows: __S(2451, __c153, 3),
-          region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
-        }).pipe(
-          T.Action({ service: "ess", version: "2020-11-11", action: "CreateArchiveFlowTask" }),
-        ),
-      ).annotate({ identifier: "CreateArchiveFlowTaskRequest" });
-  }
-}
-function __c154(j: number): any {
-  switch (j) {
-    case 0:
-      return S.Array(S.String);
-  }
-}
-function __c155(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          Operator: __S(16, __c1, 0),
-          ChangeType: S.Number,
-          Agent: S.optional(__S(32, __c2, 0)),
-          UnifiedSocialCreditCode: S.optional(S.String),
-          region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
-        }).pipe(
-          T.Action({
-            service: "ess",
-            version: "2020-11-11",
-            action: "CreateOrganizationInfoChangeUrl",
-          }),
-        ),
-      ).annotate({ identifier: "CreateOrganizationInfoChangeUrlRequest" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          Url: S.optional(S.String),
-          ExpiredTime: S.optional(S.Number),
-          RequestId: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "CreateOrganizationInfoChangeUrlResponse" });
-  }
-}
-function __c156(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          OrganizationOpenId: S.String,
-          OperatorOpenId: S.String,
-        }),
-      ).annotate({ identifier: "ProxyOrganizationInfo" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          Operator: __S(16, __c1, 0),
-          BusinessId: S.String,
-          PartnerOrganizationId: S.String,
-          ApplicationInfo: __S(2512, __c157, 0),
-          ProxyOrganizationInfo: __S(2496, __c156, 0),
-          PartnerApplicationId: S.optional(S.String),
-          region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
-        }).pipe(
-          T.Action({
-            service: "ess",
-            version: "2020-11-11",
-            action: "CreatePartnerAuthorizationLink",
-          }),
-        ),
-      ).annotate({ identifier: "CreatePartnerAuthorizationLinkRequest" });
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
-          Link: S.optional(S.String),
-          ExpireTime: S.optional(S.Number),
-          RequestId: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "CreatePartnerAuthorizationLinkResponse" });
-  }
-}
-function __c157(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          CallbackUrl: S.String,
-          CallbackKey: S.optional(S.String),
-          CallbackToken: S.optional(S.String.pipe(T.SensitiveValue({}))),
-        }),
-      ).annotate({ identifier: "CallbackInfo" });
-  }
-}
-function __c158(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          Agent: S.optional(__S(32, __c2, 0)),
-          Operator: S.optional(__S(16, __c1, 0)),
-          AuthorizedOrganizationId: S.optional(S.String),
-          AuthorizedOrganizationName: S.optional(S.String),
-          SealTypes: S.optional(__S(2464, __c154, 0)),
-          AuthToMe: S.optional(S.Boolean),
-          LimitAuthType: S.optional(S.Number),
-          region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
-        }).pipe(
-          T.Action({
-            service: "ess",
-            version: "2020-11-11",
-            action: "CreatePartnerAutoSignAuthUrl",
-          }),
-        ),
-      ).annotate({ identifier: "CreatePartnerAutoSignAuthUrlRequest" });
-  }
-}
-function __c159(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          Url: S.optional(S.String),
-          MiniAppPath: S.optional(S.String),
-          ExpireTime: S.optional(S.Number),
-          RequestId: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "CreatePartnerAutoSignAuthUrlResponse" });
-  }
-}
-function __c160(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          Operator: __S(16, __c1, 0),
-          UserName: S.String,
-          IdCardType: S.String,
-          IdCardNumber: S.String,
-          Agent: S.optional(__S(32, __c2, 0)),
-          SceneKey: S.optional(S.String),
-          region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
-        }).pipe(
-          T.Action({
-            service: "ess",
-            version: "2020-11-11",
-            action: "CreatePersonAuthCertificateImage",
-          }),
-        ),
-      ).annotate({ identifier: "CreatePersonAuthCertificateImageRequest" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          AuthCertUrl: S.optional(S.String),
-          ImageCertId: S.optional(S.String),
-          SerialNumber: S.optional(S.String),
-          ValidFrom: S.optional(S.Number),
-          ValidTo: S.optional(S.Number),
-          RequestId: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "CreatePersonAuthCertificateImageResponse" });
-  }
-}
-function __c161(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          UserName: S.String,
-          IdCardNumber: S.String,
-          SealName: S.String,
-          Agent: S.optional(__S(32, __c2, 0)),
-          Operator: S.optional(__S(16, __c1, 0)),
-          IdCardType: S.optional(S.String),
-          Mobile: S.optional(S.String),
-          FileId: S.optional(S.String),
-          SealColor: S.optional(S.String),
-          ProcessSeal: S.optional(S.Boolean),
-          SceneKey: S.optional(S.String),
-          region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
-        }).pipe(
-          T.Action({
-            service: "ess",
-            version: "2020-11-11",
-            action: "CreatePreparedPersonalEsign",
-          }),
-        ),
-      ).annotate({ identifier: "CreatePreparedPersonalEsignRequest" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          SealId: S.optional(S.String),
-          RequestId: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "CreatePreparedPersonalEsignResponse" });
-  }
-}
-function __c162(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          Type: S.Number,
-          Title: S.String,
-          Description: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "CreateResultPageConfig" });
-    case 1:
-      return S.Array(__S(2592, __c162, 0));
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
-          CanEditFlow: S.optional(S.Boolean),
-          CanEditFormField: S.optional(S.Boolean),
-          HideShowFlowName: S.optional(S.Boolean),
-          HideShowFlowType: S.optional(S.Boolean),
-          HideShowDeadline: S.optional(S.Boolean),
-          CanSkipAddApprover: S.optional(S.Boolean),
-          SkipUploadFile: S.optional(S.Boolean),
-          ForbidEditFillComponent: S.optional(S.Boolean),
-          CustomCreateFlowDescription: S.optional(S.String),
-          ForbidAddApprover: S.optional(S.Boolean),
-          ForbidEditApprover: S.optional(S.Boolean),
-          ForbidEditFlowProperties: S.optional(S.Boolean),
-          HideComponentTypes: S.optional(__S(2464, __c154, 0)),
-          ShowComponentTypes: S.optional(__S(2464, __c154, 0)),
-          ResultPageConfig: S.optional(__S(2593, __c162, 1)),
-          SignComponentConfig: S.optional(__S(1936, __c121, 0)),
-          ForbidEditWatermark: S.optional(S.Boolean),
-          HideOperationSteps: S.optional(__S(880, __c55, 0)),
-          SelfName: S.optional(S.String),
-          HideSignCodeAfterStart: S.optional(S.Boolean),
-          PreviewAfterStart: S.optional(S.Boolean),
-          SignAfterStart: S.optional(S.Boolean),
-          NeedFlowDraft: S.optional(S.Boolean),
-          CcInfoVisibility: S.optional(S.Number),
-          SignComponentLimits: S.optional(__S(1553, __c97, 1)),
-        }),
-      ).annotate({ identifier: "CreateFlowOption" });
-    case 3:
-      return S.suspend(() =>
-        S.Struct({
-          Operator: __S(16, __c1, 0),
-          FlowName: S.String,
-          ResourceId: S.optional(S.String),
-          ResourceType: S.optional(S.Number),
-          Unordered: S.optional(S.Boolean),
-          Deadline: S.optional(S.Number),
-          UserFlowTypeId: S.optional(S.String),
-          FlowType: S.optional(S.String),
-          Approvers: S.optional(__S(1776, __c111, 0)),
-          IntelligentStatus: S.optional(S.String),
-          Components: S.optional(__S(1120, __c70, 0)),
-          FlowOption: S.optional(__S(2594, __c162, 2)),
-          NeedSignReview: S.optional(S.Boolean),
-          NeedCreateReview: S.optional(S.Boolean),
-          UserData: S.optional(S.String),
-          CcInfos: S.optional(__S(1761, __c110, 1)),
-          FlowId: S.optional(S.String),
-          Agent: S.optional(__S(32, __c2, 0)),
-          InitiatorComponents: S.optional(__S(1121, __c70, 1)),
-          FlowDisplayType: S.optional(S.Number),
-          Workflow: S.optional(S.Boolean),
-          region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
-        }).pipe(T.Action({ service: "ess", version: "2020-11-11", action: "CreatePrepareFlow" })),
-      ).annotate({ identifier: "CreatePrepareFlowRequest" });
-    case 4:
-      return S.suspend(() =>
-        S.Struct({
-          Url: S.optional(S.String),
-          FlowId: S.optional(S.String),
-          DraftId: S.optional(S.String),
-          RequestId: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "CreatePrepareFlowResponse" });
-  }
-}
-function __c163(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          Operator: __S(16, __c1, 0),
-          FlowGroupName: S.String,
-          FlowGroupInfos: __S(1953, __c122, 1),
-          ResourceType: S.Number,
-          Agent: S.optional(__S(32, __c2, 0)),
-          FlowGroupOptions: S.optional(__S(1954, __c122, 2)),
-          FlowGroupType: S.optional(S.String),
-          FlowGroupDeadline: S.optional(S.Number),
-          region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
-        }).pipe(
-          T.Action({ service: "ess", version: "2020-11-11", action: "CreatePrepareFlowGroup" }),
-        ),
-      ).annotate({ identifier: "CreatePrepareFlowGroupRequest" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          FlowGroupId: S.optional(S.String),
-          PrepareUrl: S.optional(S.String),
-          RequestId: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "CreatePrepareFlowGroupResponse" });
-  }
-}
-function __c164(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          Reason: S.String,
-          RemainInForceItem: S.optional(S.String),
-          OriginalExpenseSettlement: S.optional(S.String),
-          OriginalOtherSettlement: S.optional(S.String),
-          OtherDeals: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "RelieveInfo" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          Name: S.String,
-          Mobile: S.String,
-          ApproverType: S.optional(S.String),
-          ApproverSignComponentType: S.optional(S.String),
-          ApproverSignRole: S.optional(S.String),
-          ApproverSignSealId: S.optional(S.String),
-          RelievedApproverRecipientId: S.optional(S.String),
-          PinCode: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "ReleasedApprover" });
-    case 2:
-      return S.Array(__S(2625, __c164, 1));
-    case 3:
-      return S.suspend(() =>
-        S.Struct({
-          Operator: __S(16, __c1, 0),
-          NeedRelievedFlowId: S.String,
-          ReliveInfo: __S(2624, __c164, 0),
-          Agent: S.optional(__S(32, __c2, 0)),
-          ReleasedApprovers: S.optional(__S(2626, __c164, 2)),
-          Deadline: S.optional(S.Number),
-          UserData: S.optional(S.String),
-          FlowName: S.optional(S.String),
-          region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
-        }).pipe(T.Action({ service: "ess", version: "2020-11-11", action: "CreateReleaseFlow" })),
-      ).annotate({ identifier: "CreateReleaseFlowRequest" });
-  }
-}
-function __c165(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          RequestAction: S.String,
-          IV: S.String,
-          EncryptedData: S.String,
-          EncryptionSignature: S.optional(S.String),
-          region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
-        }).pipe(
-          T.Action({
-            service: "ess",
-            version: "2020-11-11",
-            action: "CreateRequestWithEncryption",
-          }),
-        ),
-      ).annotate({ identifier: "CreateRequestWithEncryptionRequest" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          IV: S.optional(S.String),
-          EncryptedData: S.optional(S.String),
-          EncryptionSignature: S.optional(S.String),
-          RequestId: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "CreateRequestWithEncryptionResponse" });
-  }
-}
-function __c166(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          Operator: __S(16, __c1, 0),
-          RiskId: S.optional(S.String),
-          FeedbackResult: S.optional(S.Number),
-          Reason: S.optional(S.String),
-          region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
-        }).pipe(
-          T.Action({
-            service: "ess",
-            version: "2020-11-11",
-            action: "CreateRiskIdentificationTaskFeedback",
-          }),
-        ),
-      ).annotate({ identifier: "CreateRiskIdentificationTaskFeedbackRequest" });
-  }
-}
-function __c167(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          ChangeAdminOrganizationId: S.String,
-          NewAdminName: S.String,
-          AuthFiles: __S(2464, __c154, 0),
-          NewAdminMobile: S.optional(S.String),
-          NewAdminIdCardType: S.optional(S.String),
-          NewAdminIdCardNumber: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "AdminChangeInvitationInfo" });
-    case 1:
-      return S.Array(__S(2672, __c167, 0));
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
-          Operator: __S(16, __c1, 0),
-          AdminChangeInvitationInfos: __S(2673, __c167, 1),
-          Agent: S.optional(__S(32, __c2, 0)),
-          region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
-        }).pipe(
-          T.Action({
-            service: "ess",
-            version: "2020-11-11",
-            action: "CreateBatchAdminChangeInvitations",
-          }),
-        ),
-      ).annotate({ identifier: "CreateBatchAdminChangeInvitationsRequest" });
-    case 3:
-      return S.suspend(() =>
-        S.Struct({
-          ErrorMessages: S.optional(__S(2464, __c154, 0)),
-          RequestId: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "CreateBatchAdminChangeInvitationsResponse" });
-  }
-}
-function __c168(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          FlowGroupApproverInfos: S.optional(__S(1089, __c68, 1)),
-        }),
-      ).annotate({ identifier: "FlowGroupUrlInfo" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          VideoVerifyTimesLimit: S.optional(S.Number),
-          Intention: S.optional(__S(1141, __c71, 5)),
-          ApproverSignTypes: S.optional(__S(880, __c55, 0)),
-        }),
-      ).annotate({ identifier: "SchemeUrlSignConfig" });
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
-          Operator: __S(16, __c1, 0),
-          OrganizationName: S.optional(S.String),
-          Name: S.optional(S.String),
-          Mobile: S.optional(S.String),
-          IdCardType: S.optional(S.String),
-          IdCardNumber: S.optional(S.String),
-          EndPoint: S.optional(S.String),
-          FlowId: S.optional(S.String),
-          FlowGroupId: S.optional(S.String),
-          PathType: S.optional(S.Number),
-          AutoJumpBack: S.optional(S.Boolean),
-          Agent: S.optional(__S(32, __c2, 0)),
-          Hides: S.optional(__S(880, __c55, 0)),
-          RecipientId: S.optional(S.String),
-          FlowGroupUrlInfo: S.optional(__S(2688, __c168, 0)),
-          UrlUseEnv: S.optional(S.String),
-          PickUpAfterJoined: S.optional(S.Boolean),
-          CanSkipReadFlow: S.optional(S.Boolean),
-          SignConfig: S.optional(__S(2689, __c168, 1)),
-          region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
-        }).pipe(T.Action({ service: "ess", version: "2020-11-11", action: "CreateSchemeUrl" })),
-      ).annotate({ identifier: "CreateSchemeUrlRequest" });
-    case 3:
-      return S.suspend(() =>
-        S.Struct({
-          SchemeUrl: S.optional(S.String),
-          SchemeQrcodeUrl: S.optional(S.String),
-          RequestId: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "CreateSchemeUrlResponse" });
-  }
-}
-function __c169(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          Operator: __S(16, __c1, 0),
-          SealName: S.String,
-          Agent: S.optional(__S(32, __c2, 0)),
-          GenerateSource: S.optional(S.String),
-          SealType: S.optional(S.String),
-          SubSealType: S.optional(S.String),
-          FileName: S.optional(S.String),
-          Image: S.optional(S.String),
-          Width: S.optional(S.Number),
-          Height: S.optional(S.Number),
-          Color: S.optional(S.String),
-          SealHorizontalText: S.optional(S.String),
-          SealChordText: S.optional(S.String),
-          SealCentralType: S.optional(S.String),
-          FileToken: S.optional(S.String.pipe(T.SensitiveValue({}))),
-          SealStyle: S.optional(S.String),
-          SealSize: S.optional(S.String),
-          TaxIdentifyCode: S.optional(S.String),
-          SealDescription: S.optional(S.String),
-          Options: S.optional(__S(2721, __c170, 1)),
-          region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
-        }).pipe(T.Action({ service: "ess", version: "2020-11-11", action: "CreateSeal" })),
-      ).annotate({ identifier: "CreateSealRequest" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          SealId: S.optional(S.String),
-          ImageUrl: S.optional(S.String),
-          SealOperatorVerifyPath: S.optional(S.String),
-          SealOperatorVerifyQrcodeUrl: S.optional(S.String),
-          PreviewFileUrl: S.optional(S.String),
-          PreviewPdfUrl: S.optional(S.String),
-          RequestId: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "CreateSealResponse" });
-  }
-}
-function __c170(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          Key: S.String,
-          Value: S.String,
-        }),
-      ).annotate({ identifier: "Option" });
-    case 1:
-      return S.Array(__S(2720, __c170, 0));
-  }
-}
-function __c171(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          FlowIds: S.optional(__S(2464, __c154, 0)),
-          FlowGroupIds: S.optional(__S(2464, __c154, 0)),
-        }),
-      ).annotate({ identifier: "SealPolicyAuthorizationFlows" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          Operator: __S(16, __c1, 0),
-          Users: __S(2752, __c172, 0),
-          SealId: S.String,
-          Expired: S.Number,
-          UserIds: S.optional(__S(2464, __c154, 0)),
-          Policy: S.optional(S.String),
-          Agent: S.optional(__S(32, __c2, 0)),
-          Options: S.optional(__S(2721, __c170, 1)),
-          AuthorizationFlows: S.optional(__S(2736, __c171, 0)),
-          region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
-        }).pipe(T.Action({ service: "ess", version: "2020-11-11", action: "CreateSealPolicy" })),
-      ).annotate({ identifier: "CreateSealPolicyRequest" });
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
-          UserIds: S.optional(__S(2464, __c154, 0)),
-          SealOperatorVerifyPath: S.optional(S.String),
-          SealOperatorVerifyQrcodeUrl: S.optional(S.String),
-          RequestId: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "CreateSealPolicyResponse" });
-  }
-}
-function __c172(j: number): any {
-  switch (j) {
-    case 0:
-      return S.Array(__S(16, __c1, 0));
-  }
-}
-function __c173(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          Operator: __S(16, __c1, 0),
-          Employees: __S(2784, __c174, 0),
-          SsoApplicationId: S.String,
-          Agent: S.optional(__S(32, __c2, 0)),
-          region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
-        }).pipe(
-          T.Action({
-            service: "ess",
-            version: "2020-11-11",
-            action: "CreateSingleSignOnEmployees",
-          }),
-        ),
-      ).annotate({ identifier: "CreateSingleSignOnEmployeesRequest" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          ErrorMessages: S.optional(__S(2464, __c154, 0)),
-          Status: S.optional(S.Number),
-          RequestId: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "CreateSingleSignOnEmployeesResponse" });
-  }
-}
-function __c174(j: number): any {
-  switch (j) {
-    case 0:
-      return S.Array(__S(2800, __c175, 0));
-  }
-}
-function __c175(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          OpenId: S.String,
-          Name: S.String,
-          Mobile: S.String,
-          UserId: S.optional(S.String),
-          Email: S.optional(S.String),
-          RoleIds: S.optional(__S(2464, __c154, 0)),
-          IsVerified: S.optional(S.Boolean),
-          CreatedOn: S.optional(S.Number),
-        }),
-      ).annotate({ identifier: "SingleSignOnEmployees" });
-  }
-}
-function __c176(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          UserInfo: __S(2256, __c141, 0),
-          CertInfoCallback: S.optional(S.Boolean),
-          UserDefineSeal: S.optional(S.Boolean),
-          SealImgCallback: S.optional(S.Boolean),
-          VerifyChannels: S.optional(__S(2464, __c154, 0)),
-          LicenseType: S.optional(S.Number),
-          JumpUrl: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "AutoSignConfig" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          Operator: __S(16, __c1, 0),
-          SceneKey: S.String,
-          AutoSignConfig: __S(2816, __c176, 0),
-          UrlType: S.optional(S.String),
-          NotifyType: S.optional(S.String),
-          NotifyAddress: S.optional(S.String),
-          ExpiredTime: S.optional(S.Number),
-          Agent: S.optional(__S(32, __c2, 0)),
-          UserData: S.optional(S.String),
-          EndPoint: S.optional(S.String),
-          region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
-        }).pipe(
-          T.Action({
-            service: "ess",
-            version: "2020-11-11",
-            action: "CreateUserAutoSignEnableUrl",
-          }),
-        ),
-      ).annotate({ identifier: "CreateUserAutoSignEnableUrlRequest" });
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
-          Url: S.optional(S.String),
-          AppId: S.optional(S.String),
-          AppOriginalId: S.optional(S.String),
-          Path: S.optional(S.String),
-          QrCode: S.optional(S.String),
-          UrlType: S.optional(S.String),
-          RequestId: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "CreateUserAutoSignEnableUrlResponse" });
-  }
-}
-function __c177(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          Operator: __S(16, __c1, 0),
-          SceneKey: S.String,
-          UserInfo: __S(2256, __c141, 0),
-          Agent: S.optional(__S(32, __c2, 0)),
-          ExpiredTime: S.optional(S.Number),
-          EndPoint: S.optional(S.String),
-          region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
-        }).pipe(
-          T.Action({ service: "ess", version: "2020-11-11", action: "CreateUserAutoSignSealUrl" }),
-        ),
-      ).annotate({ identifier: "CreateUserAutoSignSealUrlRequest" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          AppId: S.optional(S.String),
-          AppOriginalId: S.optional(S.String),
-          Url: S.optional(S.String),
-          Path: S.optional(S.String),
-          QrCode: S.optional(S.String),
-          RequestId: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "CreateUserAutoSignSealUrlResponse" });
-  }
-}
-function __c178(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          Operator: __S(16, __c1, 0),
-          Agent: S.optional(__S(32, __c2, 0)),
-          UserId: S.optional(S.String),
-          UserAccountType: S.optional(S.Number),
-          Name: S.optional(S.String),
-          IdCardType: S.optional(S.String),
-          IdCardNumber: S.optional(S.String),
-          Endpoint: S.optional(S.String),
-          UserData: S.optional(S.String),
-          region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
-        }).pipe(
-          T.Action({ service: "ess", version: "2020-11-11", action: "CreateUserMobileChangeUrl" }),
-        ),
-      ).annotate({ identifier: "CreateUserMobileChangeUrlRequest" });
-  }
-}
-function __c179(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          Operator: __S(16, __c1, 0),
-          Endpoint: S.optional(S.String),
-          UserData: S.optional(S.String),
-          region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
-        }).pipe(
-          T.Action({ service: "ess", version: "2020-11-11", action: "CreateUserNameChangeUrl" }),
-        ),
-      ).annotate({ identifier: "CreateUserNameChangeUrlRequest" });
-  }
-}
-function __c180(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          UserVerifyUrl: S.optional(S.String),
-          ExpireTime: S.optional(S.Number),
-          MiniAppId: S.optional(S.String),
-          RequestId: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "CreateUserNameChangeUrlResponse" });
-  }
-}
-function __c181(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          Operator: __S(16, __c1, 0),
-          Name: S.optional(S.String),
-          IdCardNumber: S.optional(S.String),
-          IdCardType: S.optional(S.String),
-          Mobile: S.optional(S.String),
-          JumpUrl: S.optional(S.String),
-          Endpoint: S.optional(S.String),
-          AutoJumpBack: S.optional(S.Boolean),
-          UserData: S.optional(S.String),
-          UserVerifyTypes: S.optional(__S(880, __c55, 0)),
-          region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
-        }).pipe(T.Action({ service: "ess", version: "2020-11-11", action: "CreateUserVerifyUrl" })),
-      ).annotate({ identifier: "CreateUserVerifyUrlRequest" });
-  }
-}
-function __c182(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          DisplaySignBrandLogo: S.optional(S.Boolean),
-          WebEmbedThemeColor: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "WebThemeConfig" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          Operator: __S(16, __c1, 0),
-          ThemeType: S.String,
-          WebThemeConfig: __S(2912, __c182, 0),
-          Agent: S.optional(__S(32, __c2, 0)),
-          region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
-        }).pipe(
-          T.Action({ service: "ess", version: "2020-11-11", action: "CreateWebThemeConfig" }),
-        ),
-      ).annotate({ identifier: "CreateWebThemeConfigRequest" });
-  }
-}
-function __c183(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          Operator: __S(16, __c1, 0),
-          NewAdminName: S.String,
-          NewAdminMobile: S.optional(S.String),
-          NewAdminIdCardType: S.optional(S.String),
-          NewAdminIdCardNumber: S.optional(S.String),
-          NotifyType: S.optional(S.String),
-          Endpoint: S.optional(S.String),
-          region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
-        }).pipe(
-          T.Action({
-            service: "ess",
-            version: "2020-11-11",
-            action: "CreateBatchAdminChangeInvitationsUrl",
-          }),
-        ),
-      ).annotate({ identifier: "CreateBatchAdminChangeInvitationsUrlRequest" });
-  }
-}
-function __c184(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          Url: S.optional(S.String),
-          ExpireTime: S.optional(S.Number),
-          RequestId: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "CreateBatchAdminChangeInvitationsUrlResponse" });
-  }
-}
-function __c185(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          Operator: __S(16, __c1, 0),
-          UserIds: __S(2464, __c154, 0),
-          ExtendServiceType: S.optional(S.String),
-          Agent: S.optional(__S(32, __c2, 0)),
-          region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
-        }).pipe(
-          T.Action({
-            service: "ess",
-            version: "2020-11-11",
-            action: "DeleteExtendedServiceAuthInfos",
-          }),
-        ),
-      ).annotate({ identifier: "DeleteExtendedServiceAuthInfosRequest" });
-  }
-}
-function __c186(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          Operator: __S(16, __c1, 0),
-          DeptId: S.String,
-          Agent: S.optional(__S(32, __c2, 0)),
-          ReceiveDeptId: S.optional(S.String),
-          region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
-        }).pipe(
-          T.Action({
-            service: "ess",
-            version: "2020-11-11",
-            action: "DeleteIntegrationDepartment",
-          }),
-        ),
-      ).annotate({ identifier: "DeleteIntegrationDepartmentRequest" });
-  }
-}
-function __c187(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          Operator: __S(16, __c1, 0),
-          Employees: __S(2164, __c135, 4),
-          Agent: S.optional(__S(32, __c2, 0)),
-          region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
-        }).pipe(
-          T.Action({ service: "ess", version: "2020-11-11", action: "DeleteIntegrationEmployees" }),
-        ),
-      ).annotate({ identifier: "DeleteIntegrationEmployeesRequest" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          DisplayName: S.optional(S.String),
-          Mobile: S.optional(S.String),
-          UserId: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "SuccessDeleteStaffData" });
-    case 2:
-      return S.Array(__S(2993, __c187, 1));
-    case 3:
-      return S.suspend(() =>
-        S.Struct({
-          UserId: S.optional(S.String),
-          OpenId: S.optional(S.String),
-          Reason: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "FailedDeleteStaffData" });
-    case 4:
-      return S.Array(__S(2995, __c187, 3));
-    case 5:
-      return S.suspend(() =>
-        S.Struct({
-          SuccessEmployeeData: S.optional(__S(2994, __c187, 2)),
-          FailedEmployeeData: S.optional(__S(2996, __c187, 4)),
-        }),
-      ).annotate({ identifier: "DeleteStaffsResult" });
-    case 6:
-      return S.suspend(() =>
-        S.Struct({
-          DeleteEmployeeResult: S.optional(__S(2997, __c187, 5)),
-          RequestId: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "DeleteIntegrationEmployeesResponse" });
-  }
-}
-function __c188(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          Operator: __S(16, __c1, 0),
-          RoleId: S.String,
-          Users: __S(2752, __c172, 0),
-          Agent: S.optional(__S(32, __c2, 0)),
-          region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
-        }).pipe(
-          T.Action({ service: "ess", version: "2020-11-11", action: "DeleteIntegrationRoleUsers" }),
-        ),
-      ).annotate({ identifier: "DeleteIntegrationRoleUsersRequest" });
-  }
-}
-function __c189(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          Operator: __S(16, __c1, 0),
-          AuthorizationIds: S.optional(__S(2464, __c154, 0)),
-          AdminName: S.optional(S.String),
-          AdminMobile: S.optional(S.String),
-          Agent: S.optional(__S(32, __c2, 0)),
-          region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
-        }).pipe(
-          T.Action({
-            service: "ess",
-            version: "2020-11-11",
-            action: "DeleteOrganizationAuthorizations",
-          }),
-        ),
-      ).annotate({ identifier: "DeleteOrganizationAuthorizationsRequest" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          AuthorizationId: S.optional(S.String),
-          OrganizationName: S.optional(S.String),
-          Errormessage: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "DeleteOrganizationAuthorizationInfo" });
-    case 2:
-      return S.Array(__S(3025, __c189, 1));
-    case 3:
-      return S.suspend(() =>
-        S.Struct({
-          DeleteOrganizationAuthorizationInfos: S.optional(__S(3026, __c189, 2)),
-          Status: S.optional(S.Number),
-          RequestId: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "DeleteOrganizationAuthorizationsResponse" });
-  }
-}
-function __c190(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          Operator: __S(16, __c1, 0),
-          PolicyIds: S.optional(__S(2464, __c154, 0)),
-          SealId: S.optional(S.String),
-          UserIds: S.optional(__S(2464, __c154, 0)),
-          Agent: S.optional(__S(32, __c2, 0)),
-          region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
-        }).pipe(T.Action({ service: "ess", version: "2020-11-11", action: "DeleteSealPolicies" })),
-      ).annotate({ identifier: "DeleteSealPoliciesRequest" });
-  }
-}
-function __c191(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          Operator: __S(16, __c1, 0),
-          SsoApplicationId: S.String,
-          OpenId: S.String,
-          Agent: S.optional(__S(32, __c2, 0)),
-          region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
-        }).pipe(
-          T.Action({
-            service: "ess",
-            version: "2020-11-11",
-            action: "DeleteSingleSignOnEmployees",
-          }),
-        ),
-      ).annotate({ identifier: "DeleteSingleSignOnEmployeesRequest" });
-  }
-}
-function __c192(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          Operator: __S(16, __c1, 0),
-          TaskId: S.String,
-          region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
-        }).pipe(
-          T.Action({ service: "ess", version: "2020-11-11", action: "DescribeArchiveFlowTask" }),
-        ),
-      ).annotate({ identifier: "DescribeArchiveFlowTaskRequest" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          FlowId: S.optional(S.String),
-          ArchiveFlowStatus: S.optional(S.Number),
-          BusinessId: S.optional(S.String),
-          ResourceIdList: S.optional(__S(2464, __c154, 0)),
-          ErrorMessage: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "ArchiveFlowResult" });
-    case 2:
-      return S.Array(__S(3073, __c192, 1));
-    case 3:
-      return S.suspend(() =>
-        S.Struct({
-          Status: S.optional(S.Number),
-          ArchiveFlowResults: S.optional(__S(3074, __c192, 2)),
-          RequestId: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "DescribeArchiveFlowTaskResponse" });
-  }
-}
-function __c193(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          Operator: __S(16, __c1, 0),
-          Agent: S.optional(__S(32, __c2, 0)),
-          TaskIds: S.optional(__S(2464, __c154, 0)),
-          region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
-        }).pipe(
-          T.Action({
-            service: "ess",
-            version: "2020-11-11",
-            action: "DescribeBatchOrganizationRegistrationTasks",
-          }),
-        ),
-      ).annotate({ identifier: "DescribeBatchOrganizationRegistrationTasksRequest" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          TaskId: S.optional(S.String),
-          Status: S.optional(S.String),
-          ErrorMessage: S.optional(S.String),
-          AuthorizationInfoId: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "BatchOrganizationRegistrationTasksDetails" });
-    case 2:
-      return S.Array(__S(3089, __c193, 1));
-    case 3:
-      return S.suspend(() =>
-        S.Struct({
-          Details: S.optional(__S(3090, __c193, 2)),
-          RequestId: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "DescribeBatchOrganizationRegistrationTasksResponse" });
-  }
-}
-function __c194(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          Operator: __S(16, __c1, 0),
-          TaskId: S.String,
-          Agent: S.optional(__S(32, __c2, 0)),
-          region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
-        }).pipe(
-          T.Action({
-            service: "ess",
-            version: "2020-11-11",
-            action: "DescribeBatchOrganizationRegistrationUrls",
-          }),
-        ),
-      ).annotate({ identifier: "DescribeBatchOrganizationRegistrationUrlsRequest" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          AuthUrl: S.optional(S.String),
-          ErrorMessage: S.optional(S.String),
-          SubTaskId: S.optional(S.String),
-          OrganizationName: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "OrganizationAuthUrl" });
-    case 2:
-      return S.Array(__S(3105, __c194, 1));
-    case 3:
-      return S.suspend(() =>
-        S.Struct({
-          OrganizationAuthUrls: S.optional(__S(3106, __c194, 2)),
-          RequestId: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "DescribeBatchOrganizationRegistrationUrlsResponse" });
-  }
-}
-function __c195(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          Operator: __S(16, __c1, 0),
-          FlowIds: __S(2464, __c154, 0),
-          Agent: S.optional(__S(32, __c2, 0)),
-          region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
-        }).pipe(
-          T.Action({ service: "ess", version: "2020-11-11", action: "CreateBatchCancelFlowUrl" }),
-        ),
-      ).annotate({ identifier: "CreateBatchCancelFlowUrlRequest" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          BatchCancelFlowUrl: S.optional(S.String),
-          FailMessages: S.optional(__S(2464, __c154, 0)),
-          UrlExpireOn: S.optional(S.String),
-          TaskId: S.optional(S.String),
-          RequestId: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "CreateBatchCancelFlowUrlResponse" });
-  }
-}
-function __c196(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          StartTime: S.String,
-          EndTime: S.String,
-          QuotaType: S.optional(S.String),
-          DisplaySubEnterprise: S.optional(S.Boolean),
-          Operator: S.optional(__S(16, __c1, 0)),
-          region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
-        }).pipe(T.Action({ service: "ess", version: "2020-11-11", action: "DescribeBillUsage" })),
-      ).annotate({ identifier: "DescribeBillUsageRequest" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          Total: S.optional(S.Number),
-          Used: S.optional(S.Number),
-          Available: S.optional(S.Number),
-          QuotaType: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "OrgBillSummary" });
-    case 2:
-      return S.Array(__S(3137, __c196, 1));
-    case 3:
-      return S.suspend(() =>
-        S.Struct({
-          Used: S.optional(S.Number),
-          QuotaType: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "SubOrgBillUsage" });
-    case 4:
-      return S.Array(__S(3139, __c196, 3));
-    case 5:
-      return S.suspend(() =>
-        S.Struct({
-          OrganizationName: S.optional(S.String),
-          Usage: S.optional(__S(3140, __c196, 4)),
-        }),
-      ).annotate({ identifier: "SubOrgBillSummary" });
-    case 6:
-      return S.Array(__S(3141, __c196, 5));
-    case 7:
-      return S.suspend(() =>
-        S.Struct({
-          Summary: S.optional(__S(3138, __c196, 2)),
-          SubOrgSummary: S.optional(__S(3142, __c196, 6)),
-          RequestId: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "DescribeBillUsageResponse" });
-  }
-}
-function __c197(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          StartTime: S.String,
-          EndTime: S.String,
-          Offset: S.optional(S.Number),
-          Limit: S.optional(S.Number),
-          QuotaType: S.optional(S.String),
-          Agent: S.optional(__S(32, __c2, 0)),
-          region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
-        }).pipe(
-          T.Action({ service: "ess", version: "2020-11-11", action: "DescribeBillUsageDetail" }),
-        ),
-      ).annotate({ identifier: "DescribeBillUsageDetailRequest" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          FlowId: S.optional(S.String),
-          OperatorName: S.optional(S.String),
-          CreateOrganizationName: S.optional(S.String),
-          FlowName: S.optional(S.String),
-          Status: S.optional(S.Number),
-          QuotaType: S.optional(S.String),
-          UseCount: S.optional(S.Number),
-          CostTime: S.optional(S.Number),
-          QuotaName: S.optional(S.String),
-          CostType: S.optional(S.Number),
-          Remark: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "BillUsageDetail" });
-    case 2:
-      return S.Array(__S(3153, __c197, 1));
-    case 3:
-      return S.suspend(() =>
-        S.Struct({
-          Total: S.optional(S.Number),
-          Details: S.optional(__S(3154, __c197, 2)),
-          RequestId: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "DescribeBillUsageDetailResponse" });
-  }
-}
-function __c198(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          Operator: __S(16, __c1, 0),
-          TaskId: S.String,
-          Agent: S.optional(__S(32, __c2, 0)),
-          CancelType: S.optional(S.Number),
-          region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
-        }).pipe(
-          T.Action({ service: "ess", version: "2020-11-11", action: "DescribeCancelFlowsTask" }),
-        ),
-      ).annotate({ identifier: "DescribeCancelFlowsTaskRequest" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          FlowId: S.optional(S.String),
-          Reason: S.optional(S.String),
-          FlowName: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "CancelFailureFlow" });
-    case 2:
-      return S.Array(__S(3169, __c198, 1));
-    case 3:
-      return S.suspend(() =>
-        S.Struct({
-          TaskId: S.optional(S.String),
-          TaskStatus: S.optional(S.String),
-          SuccessFlowIds: S.optional(__S(2464, __c154, 0)),
-          FailureFlows: S.optional(__S(3170, __c198, 2)),
-          RequestId: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "DescribeCancelFlowsTaskResponse" });
-  }
-}
-function __c199(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          Operator: __S(16, __c1, 0),
-          TaskId: S.String,
-          ShowDetail: S.optional(S.Boolean),
-          Filters: S.optional(__S(3216, __c201, 0)),
-          region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
-        }).pipe(
-          T.Action({
-            service: "ess",
-            version: "2020-11-11",
-            action: "DescribeContractComparisonTask",
-          }),
-        ),
-      ).annotate({ identifier: "DescribeContractComparisonTaskRequest" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          ComparisonPointId: S.optional(S.String),
-          ComparisonType: S.optional(S.String),
-          ContentType: S.optional(S.String),
-          OriginText: S.optional(S.String),
-          DiffText: S.optional(S.String),
-          FormatType: S.optional(S.Number),
-          PageNumber: S.optional(S.Number),
-        }),
-      ).annotate({ identifier: "ComparisonDetail" });
-    case 2:
-      return S.Array(__S(3185, __c199, 1));
-    case 3:
-      return S.suspend(() =>
-        S.Struct({
-          TaskId: S.optional(S.String),
-          Status: S.optional(S.Number),
-          Message: S.optional(S.String),
-          OriginalFileResourceId: S.optional(S.String),
-          DiffFileResourceId: S.optional(S.String),
-          Comment: S.optional(S.String),
-          TotalDiffCount: S.optional(S.Number),
-          AddDiffCount: S.optional(S.Number),
-          ChangeDiffCount: S.optional(S.Number),
-          DeleteDiffCount: S.optional(S.Number),
-          Operator: S.optional(S.String),
-          CreateTime: S.optional(S.Number),
-          ComparisonDetail: S.optional(__S(3186, __c199, 2)),
-          RequestId: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "DescribeContractComparisonTaskResponse" });
-  }
-}
-function __c200(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          Key: S.String,
-          Values: __S(2464, __c154, 0),
-        }),
-      ).annotate({ identifier: "Filter" });
-  }
-}
-function __c201(j: number): any {
-  switch (j) {
-    case 0:
-      return S.Array(__S(3200, __c200, 0));
-  }
-}
-function __c202(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          Values: __S(880, __c55, 0),
-        }),
-      ).annotate({ identifier: "FormatConfigs" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          Operator: __S(16, __c1, 0),
-          TaskId: S.String,
-          FormatConfigs: S.optional(__S(3232, __c202, 0)),
-          region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
-        }).pipe(
-          T.Action({
-            service: "ess",
-            version: "2020-11-11",
-            action: "DescribeContractDiffTaskWebUrl",
-          }),
-        ),
-      ).annotate({ identifier: "DescribeContractDiffTaskWebUrlRequest" });
-  }
-}
-function __c203(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          Operator: __S(16, __c1, 0),
-          ChecklistId: S.String,
-          Agent: S.optional(__S(32, __c2, 0)),
-          region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
-        }).pipe(
-          T.Action({
-            service: "ess",
-            version: "2020-11-11",
-            action: "DescribeContractReviewChecklist",
-          }),
-        ),
-      ).annotate({ identifier: "DescribeContractReviewChecklistRequest" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          ChecklistId: S.optional(S.String),
-          Name: S.optional(S.String),
-          Enabled: S.optional(S.Boolean),
-          Categories: S.optional(__S(3267, __c204, 3)),
-          RequestId: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "DescribeContractReviewChecklistResponse" });
-  }
-}
-function __c204(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          Summary: S.String,
-          Explanation: S.String,
-          RiskLevel: S.String,
-          Id: S.optional(S.String),
-          IsIndispensable: S.optional(S.Boolean),
-          IsConsistentWithReferenceItem: S.optional(S.Boolean),
-          ReferenceItem: S.optional(S.String),
-          Suggestion: S.optional(S.String),
-          AiSuggestion: S.optional(S.String),
-          RiskPresentation: S.optional(__S(2464, __c154, 0)),
-        }),
-      ).annotate({ identifier: "ChecklistPoint" });
-    case 1:
-      return S.Array(__S(3264, __c204, 0));
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
-          Name: S.String,
-          Points: S.optional(__S(3265, __c204, 1)),
-        }),
-      ).annotate({ identifier: "ChecklistCategory" });
-    case 3:
-      return S.Array(__S(3266, __c204, 2));
-  }
-}
-function __c205(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          DisableCreateChecklist: S.optional(S.Boolean),
-        }),
-      ).annotate({ identifier: "ContractReviewChecklistWebUrlOption" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          Operator: __S(16, __c1, 0),
-          Option: S.optional(__S(3280, __c205, 0)),
-          region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
-        }).pipe(
-          T.Action({
-            service: "ess",
-            version: "2020-11-11",
-            action: "DescribeContractReviewChecklistsWebUrl",
-          }),
-        ),
-      ).annotate({ identifier: "DescribeContractReviewChecklistsWebUrlRequest" });
-  }
-}
-function __c206(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          Operator: __S(16, __c1, 0),
-          Id: S.String,
-          region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
-        }).pipe(
-          T.Action({
-            service: "ess",
-            version: "2020-11-11",
-            action: "DescribeContractReviewChecklistWebUrl",
-          }),
-        ),
-      ).annotate({ identifier: "DescribeContractReviewChecklistWebUrlRequest" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          WebUrl: S.optional(S.String),
-          Id: S.optional(S.String),
-          RequestId: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "DescribeContractReviewChecklistWebUrlResponse" });
-  }
-}
-function __c207(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          Operator: __S(16, __c1, 0),
-          TaskId: S.String,
-          Agent: S.optional(__S(32, __c2, 0)),
-          region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
-        }).pipe(
-          T.Action({
-            service: "ess",
-            version: "2020-11-11",
-            action: "DescribeContractReviewMarkedRiskExportTask",
-          }),
-        ),
-      ).annotate({ identifier: "DescribeContractReviewMarkedRiskExportTaskRequest" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          Url: S.optional(S.String),
-          Status: S.optional(S.Number),
-          RequestId: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "DescribeContractReviewMarkedRiskExportTaskResponse" });
-  }
-}
-function __c208(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -12177,14 +6560,14 @@ function __c208(j: number): any {
           RiskDescription: S.optional(S.String),
           RiskLevel: S.optional(S.String),
           RiskAdvice: S.optional(S.String),
-          RiskPresentation: S.optional(__S(2464, __c154, 0)),
+          RiskPresentation: S.optional(__S(2496, __c156, 0)),
           Content: S.optional(S.String),
-          Positions: S.optional(__S(3345, __c209, 1)),
+          Positions: S.optional(__S(145, __c9, 1)),
           IsMark: S.optional(S.Boolean),
           IsIgnore: S.optional(S.Boolean),
           RiskBasis: S.optional(S.String),
           RiskLevelId: S.optional(S.Number),
-          RiskLabels: S.optional(__S(2464, __c154, 0)),
+          RiskLabels: S.optional(__S(2496, __c156, 0)),
           RiskOrigin: S.optional(S.Number),
           Creator: S.optional(S.String),
           CreatorId: S.optional(S.String),
@@ -12193,16 +6576,16 @@ function __c208(j: number): any {
         }),
       ).annotate({ identifier: "OutputRisk" });
     case 2:
-      return S.Array(__S(3329, __c208, 1));
+      return S.Array(__S(129, __c8, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
           Content: S.optional(S.String),
-          Position: S.optional(S.NullOr(__S(3344, __c209, 0))),
+          Position: S.optional(S.NullOr(__S(144, __c9, 0))),
         }),
       ).annotate({ identifier: "ReferenceExcerpt" });
     case 4:
-      return S.Array(__S(3331, __c208, 3));
+      return S.Array(__S(131, __c8, 3));
     case 5:
       return S.suspend(() =>
         S.Struct({
@@ -12211,11 +6594,11 @@ function __c208(j: number): any {
           RiskDescription: S.optional(S.String),
           CategoryName: S.optional(S.String),
           RiskBasis: S.optional(S.String),
-          Excerpts: S.optional(S.NullOr(__S(3332, __c208, 4))),
+          Excerpts: S.optional(S.NullOr(__S(132, __c8, 4))),
         }),
       ).annotate({ identifier: "OutputReference" });
     case 6:
-      return S.Array(__S(3333, __c208, 5));
+      return S.Array(__S(133, __c8, 5));
     case 7:
       return S.suspend(() =>
         S.Struct({
@@ -12253,46 +6636,46 @@ function __c208(j: number): any {
         S.Struct({
           Key: S.optional(S.String),
           Value: S.optional(S.String),
-          Identity: S.optional(S.NullOr(__S(3335, __c208, 7))),
+          Identity: S.optional(S.NullOr(__S(135, __c8, 7))),
         }),
       ).annotate({ identifier: "ContractSummaryInfo" });
     case 9:
-      return S.Array(__S(3336, __c208, 8));
+      return S.Array(__S(136, __c8, 8));
     case 10:
       return S.suspend(() =>
         S.Struct({
           Name: S.optional(S.String),
-          Infos: S.optional(__S(3337, __c208, 9)),
+          Infos: S.optional(__S(137, __c8, 9)),
         }),
       ).annotate({ identifier: "ContractSummary" });
     case 11:
-      return S.Array(__S(3338, __c208, 10));
+      return S.Array(__S(138, __c8, 10));
     case 12:
       return S.suspend(() =>
         S.Struct({
           ChecklistId: S.optional(S.String),
-          ChecklistIds: S.optional(__S(2464, __c154, 0)),
+          ChecklistIds: S.optional(__S(2496, __c156, 0)),
           CreatedOn: S.optional(S.Number),
           FinishedOn: S.optional(S.Number),
           PolicyType: S.optional(S.Number),
           ResourceId: S.optional(S.String),
-          Risks: S.optional(__S(3330, __c208, 2)),
-          Role: S.optional(S.NullOr(__S(112, __c7, 0))),
-          Roles: S.optional(__S(113, __c7, 1)),
+          Risks: S.optional(__S(130, __c8, 2)),
+          Role: S.optional(S.NullOr(__S(96, __c6, 0))),
+          Roles: S.optional(__S(97, __c6, 1)),
           Status: S.optional(S.Number),
           TaskId: S.optional(S.String),
           Comment: S.optional(S.String),
           UserData: S.optional(S.String),
           HighRiskCount: S.optional(S.Number),
           TotalRiskCount: S.optional(S.Number),
-          ApprovedLists: S.optional(S.NullOr(__S(3334, __c208, 6))),
-          Summaries: S.optional(__S(3339, __c208, 11)),
+          ApprovedLists: S.optional(S.NullOr(__S(134, __c8, 6))),
+          Summaries: S.optional(__S(139, __c8, 11)),
           RequestId: S.optional(S.String),
         }),
       ).annotate({ identifier: "DescribeContractReviewTaskResponse" });
   }
 }
-function __c209(j: number): any {
+function __c9(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -12309,7 +6692,5809 @@ function __c209(j: number): any {
         }),
       ).annotate({ identifier: "PositionInfo" });
     case 1:
-      return S.Array(__S(3344, __c209, 0));
+      return S.Array(__S(144, __c9, 0));
+  }
+}
+function __c10(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          Operator: __S(16, __c1, 0),
+          region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
+        }).pipe(
+          T.Action({
+            service: "ess",
+            version: "2020-11-11",
+            action: "DescribeContractReviewTaskListWebUrl",
+          }),
+        ),
+      ).annotate({ identifier: "DescribeContractReviewTaskListWebUrlRequest" });
+  }
+}
+function __c11(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          Operator: __S(16, __c1, 0),
+          TaskId: S.String,
+          region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
+        }).pipe(
+          T.Action({
+            service: "ess",
+            version: "2020-11-11",
+            action: "DescribeContractReviewWebUrl",
+          }),
+        ),
+      ).annotate({ identifier: "DescribeContractReviewWebUrlRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          WebUrl: S.optional(S.String),
+          Status: S.optional(S.Number),
+          RequestId: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "DescribeContractReviewWebUrlResponse" });
+  }
+}
+function __c12(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          Operator: __S(16, __c1, 0),
+          TaskId: S.String,
+          region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
+        }).pipe(
+          T.Action({
+            service: "ess",
+            version: "2020-11-11",
+            action: "DescribeDraftContractByPromptsTask",
+          }),
+        ),
+      ).annotate({ identifier: "DescribeDraftContractByPromptsTaskRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          Status: S.optional(S.Number),
+          Message: S.optional(S.String),
+          ContractName: S.optional(S.String),
+          ResourceId: S.optional(S.String),
+          ContractUrl: S.optional(S.String),
+          RequestId: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "DescribeDraftContractByPromptsTaskResponse" });
+  }
+}
+function __c13(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          Operator: __S(16, __c1, 0),
+          Agent: S.optional(__S(32, __c2, 0)),
+          Filters: S.optional(__S(3248, __c203, 0)),
+          Limit: S.optional(S.Number),
+          Offset: S.optional(S.Number),
+          region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
+        }).pipe(
+          T.Action({
+            service: "ess",
+            version: "2020-11-11",
+            action: "DescribeEnterpriseContractReviewChecklists",
+          }),
+        ),
+      ).annotate({ identifier: "DescribeEnterpriseContractReviewChecklistsRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          Id: S.optional(S.String),
+          Name: S.optional(S.String),
+          Count: S.optional(S.Number),
+          Enabled: S.optional(S.Boolean),
+          Updater: S.optional(S.String),
+          ModifiedOn: S.optional(S.Number),
+          Official: S.optional(S.Boolean),
+          ConfigStatus: S.optional(S.Number),
+        }),
+      ).annotate({ identifier: "Checklist" });
+    case 2:
+      return S.Array(__S(209, __c13, 1));
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          Total: S.optional(S.Number),
+          Checklists: S.optional(__S(210, __c13, 2)),
+          RequestId: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "DescribeEnterpriseContractReviewChecklistsResponse" });
+  }
+}
+function __c14(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          Operator: __S(16, __c1, 0),
+          ExtendServiceType: S.optional(S.String),
+          Agent: S.optional(__S(32, __c2, 0)),
+          Limit: S.optional(S.Number),
+          Offset: S.optional(S.Number),
+          PartnerOrganizationName: S.optional(S.String),
+          region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
+        }).pipe(
+          T.Action({
+            service: "ess",
+            version: "2020-11-11",
+            action: "DescribeExtendedServiceAuthDetail",
+          }),
+        ),
+      ).annotate({ identifier: "DescribeExtendedServiceAuthDetailRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          OrganizationId: S.optional(S.String),
+          OrganizationName: S.optional(S.String),
+          AuthorizedOrganizationId: S.optional(S.String),
+          AuthorizedOrganizationName: S.optional(S.String),
+          TemplateId: S.optional(S.String),
+          TemplateName: S.optional(S.String),
+          AuthorizeTime: S.optional(S.Number),
+          SealIds: S.optional(__S(2496, __c156, 0)),
+          SealTypes: S.optional(__S(2496, __c156, 0)),
+        }),
+      ).annotate({ identifier: "HasAuthOrganization" });
+    case 2:
+      return S.Array(__S(225, __c14, 1));
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          Type: S.optional(S.String),
+          Name: S.optional(S.String),
+          HasAuthUserList: S.optional(__S(241, __c15, 1)),
+          HasAuthOrganizationList: S.optional(__S(226, __c14, 2)),
+          AuthUserTotal: S.optional(S.Number),
+          AuthOrganizationTotal: S.optional(S.Number),
+        }),
+      ).annotate({ identifier: "AuthInfoDetail" });
+    case 4:
+      return S.suspend(() =>
+        S.Struct({
+          AuthInfoDetail: S.optional(__S(227, __c14, 3)),
+          RequestId: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "DescribeExtendedServiceAuthDetailResponse" });
+  }
+}
+function __c15(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          UserId: S.optional(S.String),
+          BelongTo: S.optional(S.String),
+          MainOrganizationId: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "HasAuthUser" });
+    case 1:
+      return S.Array(__S(240, __c15, 0));
+  }
+}
+function __c16(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          Operator: __S(16, __c1, 0),
+          ExtendServiceType: S.optional(S.String),
+          Agent: S.optional(__S(32, __c2, 0)),
+          region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
+        }).pipe(
+          T.Action({
+            service: "ess",
+            version: "2020-11-11",
+            action: "DescribeExtendedServiceAuthInfos",
+          }),
+        ),
+      ).annotate({ identifier: "DescribeExtendedServiceAuthInfosRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          Type: S.optional(S.String),
+          Name: S.optional(S.String),
+          Status: S.optional(S.String),
+          OperatorUserId: S.optional(S.String),
+          OperateOn: S.optional(S.Number),
+          HasAuthUserList: S.optional(__S(241, __c15, 1)),
+        }),
+      ).annotate({ identifier: "ExtendAuthInfo" });
+    case 2:
+      return S.Array(__S(257, __c16, 1));
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          AuthInfoList: S.optional(__S(258, __c16, 2)),
+          RequestId: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "DescribeExtendedServiceAuthInfosResponse" });
+  }
+}
+function __c17(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          TaskId: S.String,
+          Operator: __S(16, __c1, 0),
+          Agent: S.optional(__S(32, __c2, 0)),
+          region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
+        }).pipe(
+          T.Action({ service: "ess", version: "2020-11-11", action: "DescribeFileConvertTask" }),
+        ),
+      ).annotate({ identifier: "DescribeFileConvertTaskRequest" });
+  }
+}
+function __c18(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          TaskId: S.optional(S.String),
+          TaskStatus: S.optional(S.Number),
+          TaskMessage: S.optional(S.String),
+          ResourceId: S.optional(S.String),
+          RequestId: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "DescribeFileConvertTaskResponse" });
+  }
+}
+function __c19(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          Operator: S.optional(__S(16, __c1, 0)),
+          Agent: S.optional(__S(32, __c2, 0)),
+          TaskId: S.optional(S.String),
+          region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
+        }).pipe(
+          T.Action({
+            service: "ess",
+            version: "2020-11-11",
+            action: "DescribeFileCounterSignResult",
+          }),
+        ),
+      ).annotate({ identifier: "DescribeFileCounterSignResultRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          Status: S.optional(S.String),
+          ResultFileId: S.optional(S.String),
+          ErrorDetail: S.optional(S.String),
+          RequestId: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "DescribeFileCounterSignResultResponse" });
+  }
+}
+function __c20(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          Operator: __S(16, __c1, 0),
+          BusinessType: S.String,
+          BusinessIds: __S(2496, __c156, 0),
+          FileName: S.optional(S.String),
+          FileType: S.optional(S.String),
+          Offset: S.optional(S.Number),
+          Limit: S.optional(S.Number),
+          UrlTtl: S.optional(S.Number),
+          Agent: S.optional(__S(32, __c2, 0)),
+          region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
+        }).pipe(T.Action({ service: "ess", version: "2020-11-11", action: "DescribeFileUrls" })),
+      ).annotate({ identifier: "DescribeFileUrlsRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          Url: S.optional(S.String),
+          Option: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "FileUrl" });
+    case 2:
+      return S.Array(__S(321, __c20, 1));
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          FileUrls: S.optional(__S(322, __c20, 2)),
+          TotalCount: S.optional(S.Number),
+          RequestId: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "DescribeFileUrlsResponse" });
+  }
+}
+function __c21(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          Operator: __S(16, __c1, 0),
+          ResourceIds: __S(2496, __c156, 0),
+          Agent: S.optional(__S(32, __c2, 0)),
+          FieldTemplateId: S.optional(S.String),
+          Fields: S.optional(__S(353, __c22, 1)),
+          region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
+        }).pipe(
+          T.Action({
+            service: "ess",
+            version: "2020-11-11",
+            action: "CreateBatchInformationExtractionTask",
+          }),
+        ),
+      ).annotate({ identifier: "CreateBatchInformationExtractionTaskRequest" });
+  }
+}
+function __c22(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          Name: S.String,
+          Type: S.String,
+          Description: S.optional(S.String),
+          Values: S.optional(__S(2496, __c156, 0)),
+          ChoiceList: S.optional(__S(2496, __c156, 0)),
+        }),
+      ).annotate({ identifier: "ExtractionField" });
+    case 1:
+      return S.Array(__S(352, __c22, 0));
+  }
+}
+function __c23(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          Operator: __S(16, __c1, 0),
+          FlowIds: __S(2496, __c156, 0),
+          Agent: S.optional(__S(32, __c2, 0)),
+          region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
+        }).pipe(T.Action({ service: "ess", version: "2020-11-11", action: "DescribeFlowBriefs" })),
+      ).annotate({ identifier: "DescribeFlowBriefsRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          FlowId: S.optional(S.String),
+          FlowName: S.optional(S.String),
+          FlowDescription: S.optional(S.String),
+          FlowType: S.optional(S.String),
+          FlowStatus: S.optional(S.Number),
+          CreatedOn: S.optional(S.Number),
+          FlowMessage: S.optional(S.String),
+          Creator: S.optional(S.String),
+          Deadline: S.optional(S.Number),
+          UserFlowType: S.optional(__S(1968, __c123, 0)),
+          TemplateId: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "FlowBrief" });
+    case 2:
+      return S.Array(__S(369, __c23, 1));
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          FlowBriefs: S.optional(__S(370, __c23, 2)),
+          RequestId: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "DescribeFlowBriefsResponse" });
+  }
+}
+function __c24(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          Operator: __S(16, __c1, 0),
+          FlowId: S.String,
+          Agent: S.optional(__S(32, __c2, 0)),
+          region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
+        }).pipe(
+          T.Action({ service: "ess", version: "2020-11-11", action: "DescribeFlowComponents" }),
+        ),
+      ).annotate({ identifier: "DescribeFlowComponentsRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          ComponentId: S.optional(S.String),
+          ComponentName: S.optional(S.String),
+          ComponentFillStatus: S.optional(S.String),
+          ComponentValue: S.optional(S.String),
+          ComponentRecipientId: S.optional(S.String),
+          ImageUrl: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "FilledComponent" });
+    case 2:
+      return S.Array(__S(385, __c24, 1));
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          RecipientId: S.optional(S.String),
+          RecipientFillStatus: S.optional(S.String),
+          IsPromoter: S.optional(S.Boolean),
+          Components: S.optional(__S(386, __c24, 2)),
+          SignComponents: S.optional(__S(386, __c24, 2)),
+        }),
+      ).annotate({ identifier: "RecipientComponentInfo" });
+    case 4:
+      return S.Array(__S(387, __c24, 3));
+    case 5:
+      return S.suspend(() =>
+        S.Struct({
+          RecipientComponentInfos: S.optional(__S(388, __c24, 4)),
+          RequestId: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "DescribeFlowComponentsResponse" });
+  }
+}
+function __c25(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          Operator: __S(16, __c1, 0),
+          ReportId: S.String,
+          Agent: S.optional(__S(32, __c2, 0)),
+          ReportType: S.optional(S.Number),
+          region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
+        }).pipe(
+          T.Action({ service: "ess", version: "2020-11-11", action: "DescribeFlowEvidenceReport" }),
+        ),
+      ).annotate({ identifier: "DescribeFlowEvidenceReportRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          ReportUrl: S.optional(S.String),
+          Status: S.optional(S.String),
+          RequestId: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "DescribeFlowEvidenceReportResponse" });
+  }
+}
+function __c26(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          Operator: S.optional(__S(16, __c1, 0)),
+          FlowIds: S.optional(__S(2496, __c156, 0)),
+          Agent: S.optional(__S(32, __c2, 0)),
+          FlowGroupId: S.optional(S.String),
+          region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
+        }).pipe(T.Action({ service: "ess", version: "2020-11-11", action: "DescribeFlowInfo" })),
+      ).annotate({ identifier: "DescribeFlowInfoRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          Name: S.optional(S.String),
+          Mobile: S.optional(S.String),
+          ForwardType: S.optional(S.String),
+          ForwardMessage: S.optional(S.String),
+          ForwardTime: S.optional(S.Number),
+        }),
+      ).annotate({ identifier: "ForwardRecord" });
+    case 2:
+      return S.Array(__S(417, __c26, 1));
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          ApproveMessage: S.optional(S.String),
+          ApproveName: S.optional(S.String),
+          ApproveStatus: S.optional(S.Number),
+          CustomUserId: S.optional(S.String),
+          Mobile: S.optional(S.String),
+          SignOrder: S.optional(S.Number),
+          ApproveTime: S.optional(S.Number),
+          ApproveType: S.optional(S.String),
+          ApproverSource: S.optional(S.String),
+          CustomApproverTag: S.optional(S.String),
+          OrganizationId: S.optional(S.String),
+          OrganizationName: S.optional(S.String),
+          SignId: S.optional(S.String),
+          ApproverRoleName: S.optional(S.String),
+          RecipientId: S.optional(S.String),
+          ForwardRecords: S.optional(__S(418, __c26, 2)),
+        }),
+      ).annotate({ identifier: "FlowApproverDetail" });
+    case 4:
+      return S.Array(__S(419, __c26, 3));
+    case 5:
+      return S.suspend(() =>
+        S.Struct({
+          FlowId: S.optional(S.String),
+          FlowName: S.optional(S.String),
+          FlowType: S.optional(S.String),
+          FlowStatus: S.optional(S.Number),
+          FlowMessage: S.optional(S.String),
+          FlowDescription: S.optional(S.String),
+          CreatedOn: S.optional(S.Number),
+          FlowApproverInfos: S.optional(__S(420, __c26, 4)),
+          CcInfos: S.optional(__S(420, __c26, 4)),
+          Creator: S.optional(S.String),
+          UserFlowType: S.optional(__S(1968, __c123, 0)),
+          TemplateId: S.optional(S.String),
+          FlowRemarks: S.optional(__S(2496, __c156, 0)),
+        }),
+      ).annotate({ identifier: "FlowDetailInfo" });
+    case 6:
+      return S.Array(__S(421, __c26, 5));
+    case 7:
+      return S.suspend(() =>
+        S.Struct({
+          FlowDetailInfos: S.optional(__S(422, __c26, 6)),
+          FlowGroupId: S.optional(S.String),
+          FlowGroupName: S.optional(S.String),
+          FlowGroupRemarks: S.optional(__S(2496, __c156, 0)),
+          RequestId: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "DescribeFlowInfoResponse" });
+  }
+}
+function __c27(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          Operator: __S(16, __c1, 0),
+          Agent: S.optional(__S(32, __c2, 0)),
+          ContentType: S.optional(S.Number),
+          Filters: S.optional(__S(3264, __c204, 0)),
+          Offset: S.optional(S.Number),
+          Limit: S.optional(S.Number),
+          ApplicationId: S.optional(S.String),
+          WithPreviewUrl: S.optional(S.Boolean),
+          ShowPreviewComponents: S.optional(S.Boolean),
+          region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
+        }).pipe(
+          T.Action({ service: "ess", version: "2020-11-11", action: "DescribeFlowTemplates" }),
+        ),
+      ).annotate({ identifier: "DescribeFlowTemplatesRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          RecipientId: S.optional(S.String),
+          RecipientType: S.optional(S.String),
+          Description: S.optional(S.String),
+          RoleName: S.optional(S.String),
+          RequireValidation: S.optional(S.Boolean),
+          RequireSign: S.optional(S.Boolean),
+          RoutingOrder: S.optional(S.Number),
+          RequireDelivery: S.optional(S.Boolean),
+          Email: S.optional(S.String),
+          Mobile: S.optional(S.String),
+          UserId: S.optional(S.String),
+          DeliveryMethod: S.optional(S.String),
+          RecipientExtra: S.optional(S.String),
+          ApproverVerifyTypes: S.optional(__S(896, __c56, 0)),
+          ApproverSignTypes: S.optional(__S(896, __c56, 0)),
+          NoTransfer: S.optional(S.Boolean),
+        }),
+      ).annotate({ identifier: "Recipient" });
+    case 2:
+      return S.Array(__S(433, __c27, 1));
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          FileId: S.optional(S.String),
+          FileName: S.optional(S.String),
+          FileSize: S.optional(S.Number),
+          CreatedOn: S.optional(S.Number),
+        }),
+      ).annotate({ identifier: "FileInfo" });
+    case 4:
+      return S.Array(__S(435, __c27, 3));
+    case 5:
+      return S.suspend(() =>
+        S.Struct({
+          SealId: S.optional(S.String),
+          SealType: S.optional(S.String),
+          SealName: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "SealInfo" });
+    case 6:
+      return S.Array(__S(437, __c27, 5));
+    case 7:
+      return S.suspend(() =>
+        S.Struct({
+          TemplateId: S.optional(S.String),
+          TemplateName: S.optional(S.String),
+          Recipients: S.optional(__S(434, __c27, 2)),
+          Components: S.optional(__S(1137, __c71, 1)),
+          SignComponents: S.optional(__S(1137, __c71, 1)),
+          Description: S.optional(S.String),
+          DocumentResourceIds: S.optional(__S(2496, __c156, 0)),
+          FileInfos: S.optional(__S(436, __c27, 4)),
+          AttachmentResourceIds: S.optional(__S(2496, __c156, 0)),
+          SignOrder: S.optional(__S(896, __c56, 0)),
+          Status: S.optional(S.Number),
+          Creator: S.optional(S.String),
+          CreatedOn: S.optional(S.Number),
+          Promoter: S.optional(__S(433, __c27, 1)),
+          TemplateType: S.optional(S.Number),
+          Available: S.optional(S.Number),
+          OrganizationId: S.optional(S.String),
+          CreatorId: S.optional(S.String),
+          PreviewUrl: S.optional(S.String),
+          UserFlowType: S.optional(__S(1968, __c123, 0)),
+          TemplateVersion: S.optional(S.String),
+          Published: S.optional(S.Boolean),
+          ShareTemplateId: S.optional(S.String),
+          TemplateSeals: S.optional(__S(438, __c27, 6)),
+        }),
+      ).annotate({ identifier: "TemplateInfo" });
+    case 8:
+      return S.Array(__S(439, __c27, 7));
+    case 9:
+      return S.suspend(() =>
+        S.Struct({
+          Templates: S.optional(__S(440, __c27, 8)),
+          TotalCount: S.optional(S.Number),
+          RequestId: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "DescribeFlowTemplatesResponse" });
+  }
+}
+function __c28(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          Operator: __S(16, __c1, 0),
+          Agent: S.optional(__S(32, __c2, 0)),
+          TaskId: S.optional(S.String),
+          region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
+        }).pipe(
+          T.Action({
+            service: "ess",
+            version: "2020-11-11",
+            action: "DescribeInformationExtractionTask",
+          }),
+        ),
+      ).annotate({ identifier: "DescribeInformationExtractionTaskRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          Id: S.optional(S.String),
+          Name: S.optional(S.String),
+          Type: S.optional(S.String),
+          Values: S.optional(__S(2496, __c156, 0)),
+          RequiresSemanticExtraction: S.optional(S.Boolean),
+          Positions: S.optional(__S(145, __c9, 1)),
+        }),
+      ).annotate({ identifier: "ExtractionFieldResult" });
+    case 2:
+      return S.Array(__S(449, __c28, 1));
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          ResourceId: S.optional(S.String),
+          ResourceName: S.optional(S.String),
+          ExtractionFieldResults: S.optional(__S(450, __c28, 2)),
+        }),
+      ).annotate({ identifier: "ExtractionTaskResult" });
+    case 4:
+      return S.Array(__S(451, __c28, 3));
+    case 5:
+      return S.suspend(() =>
+        S.Struct({
+          Fields: S.optional(__S(353, __c22, 1)),
+          Status: S.optional(S.Number),
+          Url: S.optional(S.String),
+          Results: S.optional(__S(452, __c28, 4)),
+          RequestId: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "DescribeInformationExtractionTaskResponse" });
+  }
+}
+function __c29(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          Operator: __S(16, __c1, 0),
+          TaskId: S.optional(S.String),
+          region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
+        }).pipe(
+          T.Action({
+            service: "ess",
+            version: "2020-11-11",
+            action: "DescribeInformationExtractionWebUrl",
+          }),
+        ),
+      ).annotate({ identifier: "DescribeInformationExtractionWebUrlRequest" });
+  }
+}
+function __c30(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          Operator: __S(16, __c1, 0),
+          QueryType: S.Number,
+          Agent: S.optional(__S(32, __c2, 0)),
+          DeptId: S.optional(S.String),
+          DeptOpenId: S.optional(S.String),
+          region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
+        }).pipe(
+          T.Action({
+            service: "ess",
+            version: "2020-11-11",
+            action: "DescribeIntegrationDepartments",
+          }),
+        ),
+      ).annotate({ identifier: "DescribeIntegrationDepartmentsRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          DeptId: S.optional(S.String),
+          DeptName: S.optional(S.String),
+          ParentDeptId: S.optional(S.String),
+          DeptOpenId: S.optional(S.String),
+          OrderNo: S.optional(S.Number),
+        }),
+      ).annotate({ identifier: "IntegrationDepartment" });
+    case 2:
+      return S.Array(__S(481, __c30, 1));
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          Departments: S.optional(__S(482, __c30, 2)),
+          RequestId: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "DescribeIntegrationDepartmentsResponse" });
+  }
+}
+function __c31(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          Operator: __S(16, __c1, 0),
+          Limit: S.optional(S.Number),
+          Agent: S.optional(__S(32, __c2, 0)),
+          Filters: S.optional(__S(3264, __c204, 0)),
+          Offset: S.optional(S.Number),
+          region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
+        }).pipe(
+          T.Action({
+            service: "ess",
+            version: "2020-11-11",
+            action: "DescribeIntegrationEmployees",
+          }),
+        ),
+      ).annotate({ identifier: "DescribeIntegrationEmployeesRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          Employees: S.optional(__S(2212, __c138, 4)),
+          Offset: S.optional(S.Number),
+          Limit: S.optional(S.Number),
+          TotalCount: S.optional(S.Number),
+          RequestId: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "DescribeIntegrationEmployeesResponse" });
+  }
+}
+function __c32(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          Operator: __S(16, __c1, 0),
+          Limit: S.Number,
+          Agent: S.optional(__S(32, __c2, 0)),
+          Filters: S.optional(__S(3264, __c204, 0)),
+          Offset: S.optional(S.Number),
+          region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
+        }).pipe(
+          T.Action({ service: "ess", version: "2020-11-11", action: "DescribeIntegrationRoles" }),
+        ),
+      ).annotate({ identifier: "DescribeIntegrationRolesRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          RoleId: S.optional(S.String),
+          RoleName: S.optional(S.String),
+          RoleStatus: S.optional(S.Number),
+          IsGroupRole: S.optional(S.Boolean),
+          SubOrgIdList: S.optional(__S(2496, __c156, 0)),
+          PermissionGroups: S.optional(__S(2243, __c140, 3)),
+        }),
+      ).annotate({ identifier: "IntegrateRole" });
+    case 2:
+      return S.Array(__S(513, __c32, 1));
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          Offset: S.optional(S.Number),
+          Limit: S.optional(S.Number),
+          TotalCount: S.optional(S.Number),
+          IntegrateRoles: S.optional(__S(514, __c32, 2)),
+          RequestId: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "DescribeIntegrationRolesResponse" });
+  }
+}
+function __c33(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          Operator: __S(16, __c1, 0),
+          OperateTypes: __S(2496, __c156, 0),
+          OrganizationIds: __S(2496, __c156, 0),
+          Agent: S.optional(__S(32, __c2, 0)),
+          AuthorizedOrganizationId: S.optional(S.String),
+          ChangeAdminAuthAutoSign: S.optional(S.Boolean),
+          region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
+        }).pipe(
+          T.Action({
+            service: "ess",
+            version: "2020-11-11",
+            action: "CreateBatchInitOrganizationUrl",
+          }),
+        ),
+      ).annotate({ identifier: "CreateBatchInitOrganizationUrlRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          MiniAppPath: S.optional(S.String),
+          OperateLongUrl: S.optional(S.String),
+          OperateShortUrl: S.optional(S.String),
+          QRCodeUrl: S.optional(S.String),
+          RequestId: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "CreateBatchInitOrganizationUrlResponse" });
+  }
+}
+function __c34(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          Operator: __S(16, __c1, 0),
+          TaskId: S.optional(S.String),
+          region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
+        }).pipe(
+          T.Action({
+            service: "ess",
+            version: "2020-11-11",
+            action: "DescribeLMInformationExtractionTaskFieldFeedback",
+          }),
+        ),
+      ).annotate({ identifier: "DescribeLMInformationExtractionTaskFieldFeedbackRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          Id: S.optional(S.String),
+          Info: S.optional(__S(2369, __c148, 1)),
+        }),
+      ).annotate({ identifier: "FeedbackList" });
+    case 2:
+      return S.Array(__S(545, __c34, 1));
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          SubTaskId: S.optional(S.String),
+          FeedbackList: S.optional(__S(546, __c34, 2)),
+        }),
+      ).annotate({ identifier: "SubTaskFeedback" });
+    case 4:
+      return S.Array(__S(547, __c34, 3));
+    case 5:
+      return S.suspend(() =>
+        S.Struct({
+          SubTaskFeedbackList: S.optional(__S(548, __c34, 4)),
+          TaskId: S.optional(S.String),
+          RequestId: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "DescribeLMInformationExtractionTaskFieldFeedbackResponse" });
+  }
+}
+function __c35(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          Operator: __S(16, __c1, 0),
+          OrganizationName: S.optional(S.String),
+          UniformSocialCreditCode: S.optional(S.String),
+          LegalName: S.optional(S.String),
+          AuthorizationInfoId: S.optional(S.String),
+          region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
+        }).pipe(
+          T.Action({
+            service: "ess",
+            version: "2020-11-11",
+            action: "DescribeOrganizationAuthStatus",
+          }),
+        ),
+      ).annotate({ identifier: "DescribeOrganizationAuthStatusRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          OperatorName: S.optional(S.String),
+          OperatorMobile: S.optional(S.String),
+          AuthType: S.optional(S.Number),
+          AuditStatus: S.optional(S.Number),
+          Reason: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "AuthRecord" });
+    case 2:
+      return S.Array(__S(561, __c35, 1));
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          IsVerified: S.optional(S.Boolean),
+          AuthStatus: S.optional(S.Number),
+          AuthRecords: S.optional(__S(562, __c35, 2)),
+          OrganizationId: S.optional(S.String),
+          RequestId: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "DescribeOrganizationAuthStatusResponse" });
+  }
+}
+function __c36(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          Operator: __S(16, __c1, 0),
+          Limit: S.Number,
+          Offset: S.Number,
+          Status: S.optional(S.Number),
+          Export: S.optional(S.Boolean),
+          Id: S.optional(S.String),
+          region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
+        }).pipe(
+          T.Action({
+            service: "ess",
+            version: "2020-11-11",
+            action: "DescribeOrganizationGroupOrganizations",
+          }),
+        ),
+      ).annotate({ identifier: "DescribeOrganizationGroupOrganizationsRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          Name: S.optional(S.String),
+          Mobile: S.optional(S.String),
+          UserId: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "Admin" });
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          Name: S.optional(S.String),
+          Alias: S.optional(S.String),
+          OrganizationId: S.optional(S.String),
+          UpdateTime: S.optional(S.Number),
+          Status: S.optional(S.Number),
+          IsMainOrganization: S.optional(S.Boolean),
+          IdCardNumber: S.optional(S.String),
+          AdminInfo: S.optional(__S(577, __c36, 1)),
+          License: S.optional(S.String),
+          LicenseExpireTime: S.optional(S.Number),
+          JoinTime: S.optional(S.Number),
+          FlowEngineEnable: S.optional(S.Boolean),
+        }),
+      ).annotate({ identifier: "GroupOrganization" });
+    case 3:
+      return S.Array(__S(578, __c36, 2));
+    case 4:
+      return S.suspend(() =>
+        S.Struct({
+          Total: S.optional(S.Number),
+          JoinedTotal: S.optional(S.Number),
+          ExportUrl: S.optional(S.String),
+          List: S.optional(__S(579, __c36, 3)),
+          ActivatedTotal: S.optional(S.Number),
+          RequestId: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "DescribeOrganizationGroupOrganizationsResponse" });
+  }
+}
+function __c37(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          Operator: __S(16, __c1, 0),
+          Limit: S.optional(S.Number),
+          Offset: S.optional(S.Number),
+          InfoType: S.optional(S.Number),
+          SealId: S.optional(S.String),
+          SealTypes: S.optional(__S(2496, __c156, 0)),
+          Agent: S.optional(__S(32, __c2, 0)),
+          SealStatuses: S.optional(__S(2496, __c156, 0)),
+          region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
+        }).pipe(
+          T.Action({ service: "ess", version: "2020-11-11", action: "DescribeOrganizationSeals" }),
+        ),
+      ).annotate({ identifier: "DescribeOrganizationSealsRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          GenerateType: S.optional(S.String),
+          GenerateTypeDesc: S.optional(S.String),
+          GenerateTypeLogo: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "ExtendScene" });
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          SealId: S.optional(S.String),
+          SealName: S.optional(S.String),
+          CreateOn: S.optional(S.Number),
+          Creator: S.optional(S.String),
+          SealPolicyId: S.optional(S.String),
+          SealStatus: S.optional(S.String),
+          FailReason: S.optional(S.String),
+          Url: S.optional(S.String),
+          SealType: S.optional(S.String),
+          IsAllTime: S.optional(S.Boolean),
+          AuthorizedUsers: S.optional(__S(2800, __c175, 0)),
+          ExtendScene: S.optional(__S(593, __c37, 1)),
+          RealWidth: S.optional(S.Number),
+          RealHeight: S.optional(S.Number),
+          SubSealType: S.optional(S.String),
+          SubSealName: S.optional(S.String),
+          SealDescription: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "OccupiedSeal" });
+    case 3:
+      return S.Array(__S(594, __c37, 2));
+    case 4:
+      return S.suspend(() =>
+        S.Struct({
+          TotalCount: S.optional(S.Number),
+          Seals: S.optional(__S(595, __c37, 3)),
+          RequestId: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "DescribeOrganizationSealsResponse" });
+  }
+}
+function __c38(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          Operator: S.optional(__S(16, __c1, 0)),
+          Agent: S.optional(__S(32, __c2, 0)),
+          region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
+        }).pipe(
+          T.Action({
+            service: "ess",
+            version: "2020-11-11",
+            action: "DescribeOrganizationVerifyStatus",
+          }),
+        ),
+      ).annotate({ identifier: "DescribeOrganizationVerifyStatusRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          VerifyStatus: S.optional(S.Number),
+          RequestId: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "DescribeOrganizationVerifyStatusResponse" });
+  }
+}
+function __c39(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          Operator: __S(16, __c1, 0),
+          UserInfo: __S(2288, __c143, 0),
+          Agent: S.optional(__S(32, __c2, 0)),
+          SceneKey: S.optional(S.String),
+          region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
+        }).pipe(
+          T.Action({ service: "ess", version: "2020-11-11", action: "DescribePersonCertificate" }),
+        ),
+      ).annotate({ identifier: "DescribePersonCertificateRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          Cert: S.optional(S.String),
+          RequestId: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "DescribePersonCertificateResponse" });
+  }
+}
+function __c40(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          Operator: __S(16, __c1, 0),
+          TaskId: S.optional(S.String),
+          region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
+        }).pipe(
+          T.Action({
+            service: "ess",
+            version: "2020-11-11",
+            action: "DescribeRiskIdentificationTaskFeedback",
+          }),
+        ),
+      ).annotate({ identifier: "DescribeRiskIdentificationTaskFeedbackRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          RiskId: S.optional(S.String),
+          FeedbackResult: S.optional(S.Number),
+          Reason: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "RiskIdentificationFeedbackInfo" });
+    case 2:
+      return S.Array(__S(641, __c40, 1));
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          FeedbackList: S.optional(__S(642, __c40, 2)),
+          RequestId: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "DescribeRiskIdentificationTaskFeedbackResponse" });
+  }
+}
+function __c41(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          Operator: __S(16, __c1, 0),
+          FlowId: S.String,
+          SignId: S.String,
+          Agent: S.optional(__S(32, __c2, 0)),
+          region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
+        }).pipe(
+          T.Action({ service: "ess", version: "2020-11-11", action: "DescribeSignFaceVideo" }),
+        ),
+      ).annotate({ identifier: "DescribeSignFaceVideoRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          LiveNessVideo: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "DetectInfoVideoData" });
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          Video: S.optional(S.String),
+          ResultCode: S.optional(__S(2496, __c156, 0)),
+          AsrResult: S.optional(__S(2496, __c156, 0)),
+        }),
+      ).annotate({ identifier: "IntentionQuestionResult" });
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          Video: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "IntentionActionResultDetail" });
+    case 4:
+      return S.Array(__S(659, __c41, 3));
+    case 5:
+      return S.suspend(() =>
+        S.Struct({
+          Details: S.optional(__S(660, __c41, 4)),
+        }),
+      ).annotate({ identifier: "IntentionActionResult" });
+    case 6:
+      return S.suspend(() =>
+        S.Struct({
+          VideoData: S.optional(__S(657, __c41, 1)),
+          IntentionQuestionResult: S.optional(__S(658, __c41, 2)),
+          IntentionActionResult: S.optional(S.NullOr(__S(661, __c41, 5))),
+          RequestId: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "DescribeSignFaceVideoResponse" });
+  }
+}
+function __c42(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          Operator: __S(16, __c1, 0),
+          SsoApplicationId: S.String,
+          OpenIds: S.optional(__S(2496, __c156, 0)),
+          Agent: S.optional(__S(32, __c2, 0)),
+          Limit: S.optional(S.Number),
+          Offset: S.optional(S.Number),
+          region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
+        }).pipe(
+          T.Action({
+            service: "ess",
+            version: "2020-11-11",
+            action: "DescribeSingleSignOnEmployees",
+          }),
+        ),
+      ).annotate({ identifier: "DescribeSingleSignOnEmployeesRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          Employees: S.optional(__S(2832, __c177, 0)),
+          RequestId: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "DescribeSingleSignOnEmployeesResponse" });
+  }
+}
+function __c43(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          AuthCode: S.String,
+          Operator: S.optional(__S(16, __c1, 0)),
+          Agent: S.optional(__S(32, __c2, 0)),
+          region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
+        }).pipe(
+          T.Action({ service: "ess", version: "2020-11-11", action: "DescribeThirdPartyAuthCode" }),
+        ),
+      ).annotate({ identifier: "DescribeThirdPartyAuthCodeRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          VerifyStatus: S.optional(S.String),
+          RequestId: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "DescribeThirdPartyAuthCodeResponse" });
+  }
+}
+function __c44(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          Operator: __S(16, __c1, 0),
+          AdminName: S.String,
+          AdminMobile: S.String,
+          Agent: S.optional(__S(32, __c2, 0)),
+          SubTaskIds: S.optional(__S(2496, __c156, 0)),
+          AdminIdCardType: S.optional(S.String),
+          AdminIdCardNumber: S.optional(S.String),
+          Endpoint: S.optional(S.String),
+          region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
+        }).pipe(
+          T.Action({
+            service: "ess",
+            version: "2020-11-11",
+            action: "CreateBatchOrganizationAuthorizationUrl",
+          }),
+        ),
+      ).annotate({ identifier: "CreateBatchOrganizationAuthorizationUrlRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          AuthUrl: S.optional(S.String),
+          ErrorMessages: S.optional(__S(2496, __c156, 0)),
+          ExpireTime: S.optional(S.Number),
+          RequestId: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "CreateBatchOrganizationAuthorizationUrlResponse" });
+  }
+}
+function __c45(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          Operator: __S(16, __c1, 0),
+          SceneKey: S.String,
+          UserInfo: __S(2288, __c143, 0),
+          Agent: S.optional(__S(32, __c2, 0)),
+          region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
+        }).pipe(
+          T.Action({ service: "ess", version: "2020-11-11", action: "DescribeUserAutoSignStatus" }),
+        ),
+      ).annotate({ identifier: "DescribeUserAutoSignStatusRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          IsOpen: S.optional(S.Boolean),
+          LicenseFrom: S.optional(S.Number),
+          LicenseTo: S.optional(S.Number),
+          LicenseType: S.optional(S.Number),
+          SealId: S.optional(S.String),
+          RequestId: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "DescribeUserAutoSignStatusResponse" });
+  }
+}
+function __c46(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          Operator: __S(16, __c1, 0),
+          Agent: S.optional(__S(32, __c2, 0)),
+          Filters: S.optional(__S(3264, __c204, 0)),
+          QueryBindTemplate: S.optional(S.Boolean),
+          region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
+        }).pipe(
+          T.Action({ service: "ess", version: "2020-11-11", action: "DescribeUserFlowType" }),
+        ),
+      ).annotate({ identifier: "DescribeUserFlowTypeRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          UserFlowTypeId: S.optional(S.String),
+          Name: S.optional(S.String),
+          Description: S.optional(S.String),
+          TemplateNum: S.optional(S.Number),
+          Status: S.optional(S.Number),
+        }),
+      ).annotate({ identifier: "TemplateUserFlowType" });
+    case 2:
+      return S.Array(__S(737, __c46, 1));
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          AllUserFlowTypes: S.optional(__S(738, __c46, 2)),
+          RequestId: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "DescribeUserFlowTypeResponse" });
+  }
+}
+function __c47(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          Operator: __S(16, __c1, 0),
+          Name: S.String,
+          IdCardNumber: S.String,
+          IdCardType: S.String,
+          region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
+        }).pipe(
+          T.Action({ service: "ess", version: "2020-11-11", action: "DescribeUserVerifyStatus" }),
+        ),
+      ).annotate({ identifier: "DescribeUserVerifyStatusRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          VerifyStatus: S.optional(S.Boolean),
+          RequestId: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "DescribeUserVerifyStatusResponse" });
+  }
+}
+function __c48(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          Operator: __S(16, __c1, 0),
+          SceneKey: S.String,
+          UserInfo: __S(2288, __c143, 0),
+          Agent: S.optional(__S(32, __c2, 0)),
+          region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
+        }).pipe(T.Action({ service: "ess", version: "2020-11-11", action: "DisableUserAutoSign" })),
+      ).annotate({ identifier: "DisableUserAutoSignRequest" });
+  }
+}
+function __c49(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          Operator: __S(16, __c1, 0),
+          TaskId: S.String,
+          ExportType: S.optional(S.Number),
+          Ignore: S.optional(S.Boolean),
+          region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
+        }).pipe(
+          T.Action({
+            service: "ess",
+            version: "2020-11-11",
+            action: "ExportContractComparisonTask",
+          }),
+        ),
+      ).annotate({ identifier: "ExportContractComparisonTaskRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          ResourceUrl: S.optional(S.String),
+          ExpireTime: S.optional(S.Number),
+          RequestId: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "ExportContractComparisonTaskResponse" });
+  }
+}
+function __c50(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          Operator: __S(16, __c1, 0),
+          FromDate: S.String,
+          ToDate: S.String,
+          Agent: S.optional(__S(32, __c2, 0)),
+          region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
+        }).pipe(
+          T.Action({
+            service: "ess",
+            version: "2020-11-11",
+            action: "ExportContractReviewMarkedRisk",
+          }),
+        ),
+      ).annotate({ identifier: "ExportContractReviewMarkedRiskRequest" });
+  }
+}
+function __c51(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          Operator: __S(16, __c1, 0),
+          TaskId: S.String,
+          FileType: S.Number,
+          Agent: S.optional(__S(32, __c2, 0)),
+          region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
+        }).pipe(
+          T.Action({ service: "ess", version: "2020-11-11", action: "ExportContractReviewResult" }),
+        ),
+      ).annotate({ identifier: "ExportContractReviewResultRequest" });
+  }
+}
+function __c52(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          TaskId: S.String,
+          Operator: S.optional(__S(16, __c1, 0)),
+          Agent: S.optional(__S(32, __c2, 0)),
+          region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
+        }).pipe(T.Action({ service: "ess", version: "2020-11-11", action: "GetTaskResultApi" })),
+      ).annotate({ identifier: "GetTaskResultApiRequest" });
+  }
+}
+function __c53(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          Operator: __S(16, __c1, 0),
+          Name: S.String,
+          Categories: __S(3315, __c207, 3),
+          Agent: S.optional(__S(32, __c2, 0)),
+          ChecklistID: S.optional(S.String),
+          Enabled: S.optional(S.Boolean),
+          region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
+        }).pipe(
+          T.Action({
+            service: "ess",
+            version: "2020-11-11",
+            action: "ImportContractReviewChecklist",
+          }),
+        ),
+      ).annotate({ identifier: "ImportContractReviewChecklistRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          ChecklistId: S.optional(S.String),
+          RequestId: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "ImportContractReviewChecklistResponse" });
+  }
+}
+function __c54(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          Operator: __S(16, __c1, 0),
+          OperateType: S.Number,
+          CallbackInfo: __S(2560, __c160, 0),
+          Agent: S.optional(__S(32, __c2, 0)),
+          region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
+        }).pipe(
+          T.Action({
+            service: "ess",
+            version: "2020-11-11",
+            action: "ModifyApplicationCallbackInfo",
+          }),
+        ),
+      ).annotate({ identifier: "ModifyApplicationCallbackInfoRequest" });
+  }
+}
+function __c55(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          OrganizationName: S.String,
+          UniformSocialCreditCode: S.String,
+          LegalName: S.String,
+          Address: S.optional(S.String),
+          AdminName: S.optional(S.String),
+          AdminMobile: S.optional(S.String),
+          AuthorizationTypes: S.optional(__S(896, __c56, 0)),
+          AdminIdCardNumber: S.optional(S.String),
+          AdminIdCardType: S.optional(S.String),
+          BusinessLicense: S.optional(S.String),
+          PowerOfAttorneys: S.optional(__S(2496, __c156, 0)),
+        }),
+      ).annotate({ identifier: "RegistrationOrganizationInfo" });
+    case 1:
+      return S.Array(__S(880, __c55, 0));
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          Operator: __S(16, __c1, 0),
+          RegistrationOrganizations: __S(881, __c55, 1),
+          Agent: S.optional(__S(32, __c2, 0)),
+          Endpoint: S.optional(S.String),
+          BatchAuthMethod: S.optional(S.Number),
+          region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
+        }).pipe(
+          T.Action({
+            service: "ess",
+            version: "2020-11-11",
+            action: "CreateBatchOrganizationRegistrationTasks",
+          }),
+        ),
+      ).annotate({ identifier: "CreateBatchOrganizationRegistrationTasksRequest" });
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          TaskId: S.optional(S.String),
+          ErrorMessages: S.optional(__S(2496, __c156, 0)),
+          RequestId: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "CreateBatchOrganizationRegistrationTasksResponse" });
+  }
+}
+function __c56(j: number): any {
+  switch (j) {
+    case 0:
+      return S.Array(S.Number);
+  }
+}
+function __c57(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          Operator: __S(16, __c1, 0),
+          ServiceType: S.String,
+          Operate: S.String,
+          Agent: S.optional(__S(32, __c2, 0)),
+          Endpoint: S.optional(S.String),
+          region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
+        }).pipe(
+          T.Action({ service: "ess", version: "2020-11-11", action: "ModifyExtendedService" }),
+        ),
+      ).annotate({ identifier: "ModifyExtendedServiceRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          OperateUrl: S.optional(S.String),
+          RequestId: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "ModifyExtendedServiceResponse" });
+  }
+}
+function __c58(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          RecipientId: S.String,
+          PinCode: S.String,
+        }),
+      ).annotate({ identifier: "ApproverPinCode" });
+    case 1:
+      return S.Array(__S(928, __c58, 0));
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          FlowId: S.String,
+          ApproverPinCodes: __S(929, __c58, 1),
+        }),
+      ).annotate({ identifier: "FlowApproverPinCodeInfo" });
+    case 3:
+      return S.Array(__S(930, __c58, 2));
+    case 4:
+      return S.suspend(() =>
+        S.Struct({
+          Operator: __S(16, __c1, 0),
+          FlowPinCodes: __S(931, __c58, 3),
+          Agent: S.optional(__S(32, __c2, 0)),
+          region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
+        }).pipe(
+          T.Action({ service: "ess", version: "2020-11-11", action: "ModifyFlowApproverPinCodes" }),
+        ),
+      ).annotate({ identifier: "ModifyFlowApproverPinCodesRequest" });
+    case 5:
+      return S.suspend(() =>
+        S.Struct({
+          RecipientId: S.optional(S.String),
+          Success: S.optional(S.Boolean),
+          FailReason: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "ApproverPinUpdateResult" });
+    case 6:
+      return S.Array(__S(933, __c58, 5));
+    case 7:
+      return S.suspend(() =>
+        S.Struct({
+          FlowId: S.optional(S.String),
+          ResultStatus: S.optional(S.Number),
+          ApproverResults: S.optional(__S(934, __c58, 6)),
+        }),
+      ).annotate({ identifier: "FlowPinUpdateResult" });
+    case 8:
+      return S.Array(__S(935, __c58, 7));
+    case 9:
+      return S.suspend(() =>
+        S.Struct({
+          FlowResults: S.optional(__S(936, __c58, 8)),
+          RequestId: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "ModifyFlowApproverPinCodesResponse" });
+  }
+}
+function __c59(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          Operator: __S(16, __c1, 0),
+          FlowId: S.String,
+          Deadline: S.Number,
+          Agent: S.optional(__S(32, __c2, 0)),
+          RecipientId: S.optional(S.String),
+          region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
+        }).pipe(T.Action({ service: "ess", version: "2020-11-11", action: "ModifyFlowDeadline" })),
+      ).annotate({ identifier: "ModifyFlowDeadlineRequest" });
+  }
+}
+function __c60(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          Operator: __S(16, __c1, 0),
+          DeptId: S.String,
+          Agent: S.optional(__S(32, __c2, 0)),
+          ParentDeptId: S.optional(S.String),
+          DeptName: S.optional(S.String),
+          DeptOpenId: S.optional(S.String),
+          OrderNo: S.optional(S.Number),
+          region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
+        }).pipe(
+          T.Action({
+            service: "ess",
+            version: "2020-11-11",
+            action: "ModifyIntegrationDepartment",
+          }),
+        ),
+      ).annotate({ identifier: "ModifyIntegrationDepartmentRequest" });
+  }
+}
+function __c61(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          RoleId: S.String,
+          Name: S.String,
+          Operator: __S(16, __c1, 0),
+          Description: S.optional(S.String),
+          PermissionGroups: S.optional(__S(2243, __c140, 3)),
+          SubOrganizationIds: S.optional(__S(2496, __c156, 0)),
+          Agent: S.optional(__S(32, __c2, 0)),
+          region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
+        }).pipe(
+          T.Action({ service: "ess", version: "2020-11-11", action: "ModifyIntegrationRole" }),
+        ),
+      ).annotate({ identifier: "ModifyIntegrationRoleRequest" });
+  }
+}
+function __c62(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          Operator: __S(16, __c1, 0),
+          Agent: S.optional(__S(32, __c2, 0)),
+          BizLicenseResourceId: S.optional(S.String),
+          OrganizationName: S.optional(S.String),
+          Address: S.optional(S.String),
+          LegalName: S.optional(S.String),
+          NewLegalMobile: S.optional(S.String),
+          OrganizationType: S.optional(S.String),
+          SubOrganizationId: S.optional(S.String),
+          SubAdminUserId: S.optional(S.String),
+          region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
+        }).pipe(
+          T.Action({
+            service: "ess",
+            version: "2020-11-11",
+            action: "ModifyOrganizationBusinessInfo",
+          }),
+        ),
+      ).annotate({ identifier: "ModifyOrganizationBusinessInfoRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          ErrorCode: S.optional(S.Number),
+          ErrorMessage: S.optional(S.String),
+          UnfinishedCount: S.optional(S.Number),
+          FlowIds: S.optional(__S(2496, __c156, 0)),
+          ChannelFlowIds: S.optional(__S(2496, __c156, 0)),
+          RequestId: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "ModifyOrganizationBusinessInfoResponse" });
+  }
+}
+function __c63(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          Operator: __S(16, __c1, 0),
+          BusinessId: S.String,
+          PartnerApplicationId: S.String,
+          ApplicationInfo: __S(2560, __c160, 0),
+          region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
+        }).pipe(
+          T.Action({ service: "ess", version: "2020-11-11", action: "ModifyPartnerAuthorization" }),
+        ),
+      ).annotate({ identifier: "ModifyPartnerAuthorizationRequest" });
+  }
+}
+function __c64(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          Agent: S.optional(__S(32, __c2, 0)),
+          Operator: S.optional(__S(16, __c1, 0)),
+          AuthorizedOrganizationId: S.optional(S.String),
+          AuthorizedOrganizationName: S.optional(S.String),
+          AuthToMe: S.optional(S.Boolean),
+          SealTypes: S.optional(__S(2496, __c156, 0)),
+          LimitAuthType: S.optional(S.Number),
+          region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
+        }).pipe(
+          T.Action({
+            service: "ess",
+            version: "2020-11-11",
+            action: "ModifyPartnerAutoSignAuthUrl",
+          }),
+        ),
+      ).annotate({ identifier: "ModifyPartnerAutoSignAuthUrlRequest" });
+  }
+}
+function __c65(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          Operator: __S(16, __c1, 0),
+          SsoApplicationId: S.String,
+          Employee: __S(2848, __c178, 0),
+          Agent: S.optional(__S(32, __c2, 0)),
+          region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
+        }).pipe(
+          T.Action({
+            service: "ess",
+            version: "2020-11-11",
+            action: "ModifySingleSignOnEmployees",
+          }),
+        ),
+      ).annotate({ identifier: "ModifySingleSignOnEmployeesRequest" });
+  }
+}
+function __c66(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          RemarkId: S.optional(S.Number),
+          RemarkValue: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "FlowRemarkItem" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          Operator: __S(16, __c1, 0),
+          OperateType: S.String,
+          FlowId: S.optional(S.String),
+          Agent: S.optional(__S(32, __c2, 0)),
+          FlowGroupId: S.optional(S.String),
+          FlowItem: S.optional(__S(1056, __c66, 0)),
+          FlowItems: S.optional(__S(2496, __c156, 0)),
+          region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
+        }).pipe(T.Action({ service: "ess", version: "2020-11-11", action: "OperateFlowRemarks" })),
+      ).annotate({ identifier: "OperateFlowRemarksRequest" });
+  }
+}
+function __c67(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          Name: S.optional(S.String),
+          Mobile: S.optional(S.String),
+          IdCardNumber: S.optional(S.String),
+          IdCardType: S.optional(S.String),
+          OrganizationName: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "PresetApproverInfo" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          FlowApproverInfo: __S(1168, __c73, 0),
+          Agent: S.optional(__S(32, __c2, 0)),
+          Operator: S.optional(__S(16, __c1, 0)),
+          FlowIds: S.optional(__S(2496, __c156, 0)),
+          FlowGroupId: S.optional(S.String),
+          JumpUrl: S.optional(S.String),
+          SignatureTypes: S.optional(__S(896, __c56, 0)),
+          ApproverSignTypes: S.optional(__S(896, __c56, 0)),
+          SignTypeSelector: S.optional(S.Number),
+          FlowBatchUrlInfo: S.optional(__S(1088, __c68, 0)),
+          Intention: S.optional(__S(1157, __c72, 5)),
+          VideoVerifyTimesLimit: S.optional(S.Number),
+          CacheApproverInfo: S.optional(S.Boolean),
+          CanBatchReject: S.optional(S.Boolean),
+          PresetApproverInfo: S.optional(__S(1072, __c67, 0)),
+          CanSkipReadFlow: S.optional(S.Boolean),
+          ExpiredOn: S.optional(S.Number),
+          JumpToDetail: S.optional(S.Boolean),
+          region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
+        }).pipe(
+          T.Action({ service: "ess", version: "2020-11-11", action: "CreateBatchQuickSignUrl" }),
+        ),
+      ).annotate({ identifier: "CreateBatchQuickSignUrlRequest" });
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          FlowApproverUrlInfo: S.optional(__S(1184, __c74, 0)),
+          RequestId: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "CreateBatchQuickSignUrlResponse" });
+  }
+}
+function __c68(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          FlowBatchApproverInfos: S.optional(__S(1105, __c69, 1)),
+        }),
+      ).annotate({ identifier: "FlowBatchUrlInfo" });
+  }
+}
+function __c69(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          FlowId: S.optional(S.String),
+          RecipientId: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "FlowBatchApproverInfo" });
+    case 1:
+      return S.Array(__S(1104, __c69, 0));
+  }
+}
+function __c70(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          LegalNameSame: S.optional(S.Boolean),
+          OrganizationIdCardTypeSame: S.optional(S.Boolean),
+          UnifiedSocialCreditCodeSame: S.optional(S.Boolean),
+        }),
+      ).annotate({ identifier: "RegisterInfoOption" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          LegalName: S.String,
+          UnifiedSocialCreditCode: S.optional(S.String),
+          OrganizationAddress: S.optional(S.String),
+          AuthorizationTypes: S.optional(__S(896, __c56, 0)),
+          AuthorizationMethods: S.optional(__S(896, __c56, 0)),
+          OrganizationIdCardType: S.optional(S.String),
+          RegisterInfoOption: S.optional(__S(1120, __c70, 0)),
+          AdminVerifyTypes: S.optional(__S(896, __c56, 0)),
+        }),
+      ).annotate({ identifier: "RegisterInfo" });
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          NoRefuse: S.optional(S.Boolean),
+          NoTransfer: S.optional(S.Boolean),
+          CanEditApprover: S.optional(S.Boolean),
+          FillType: S.optional(S.Number),
+          FlowReadLimit: S.optional(S.String),
+          ForbidAddSignDate: S.optional(S.Boolean),
+          ApproverMobileMode: S.optional(S.String),
+          ForbidModifySealInfos: S.optional(S.Boolean),
+          AddSignComponentUseSealSize: S.optional(S.Number),
+        }),
+      ).annotate({ identifier: "ApproverOption" });
+  }
+}
+function __c71(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          ComponentType: S.String,
+          ComponentHeight: S.Number,
+          ComponentWidth: S.Number,
+          ComponentPage: S.Number,
+          ComponentPosX: S.Number,
+          ComponentPosY: S.Number,
+          FileIndex: S.Number,
+          GenerateMode: S.optional(S.String),
+          ComponentId: S.optional(S.String),
+          ComponentName: S.optional(S.String),
+          ComponentRequired: S.optional(S.Boolean),
+          ComponentRecipientId: S.optional(S.String),
+          ComponentExtra: S.optional(S.String),
+          IsFormType: S.optional(S.Boolean),
+          ComponentValue: S.optional(S.String),
+          OffsetX: S.optional(S.Number),
+          OffsetY: S.optional(S.Number),
+          KeywordOrder: S.optional(S.String),
+          KeywordPage: S.optional(S.Number),
+          RelativeLocation: S.optional(S.String),
+          KeywordIndexes: S.optional(__S(896, __c56, 0)),
+          LockComponentValue: S.optional(S.Boolean),
+          ForbidMoveAndDelete: S.optional(S.Boolean),
+          ComponentDateFontSize: S.optional(S.Number),
+          ChannelComponentId: S.optional(S.String),
+          ChannelComponentSource: S.optional(S.Number),
+        }),
+      ).annotate({ identifier: "Component" });
+    case 1:
+      return S.Array(__S(1136, __c71, 0));
+  }
+}
+function __c72(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          Question: S.optional(S.String),
+          Answers: S.optional(__S(2496, __c156, 0)),
+        }),
+      ).annotate({ identifier: "IntentionQuestion" });
+    case 1:
+      return S.Array(__S(1152, __c72, 0));
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          Text: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "IntentionAction" });
+    case 3:
+      return S.Array(__S(1154, __c72, 2));
+    case 4:
+      return S.suspend(() =>
+        S.Struct({
+          Speed: S.optional(S.Number),
+        }),
+      ).annotate({ identifier: "RuleIdConfig" });
+    case 5:
+      return S.suspend(() =>
+        S.Struct({
+          IntentionType: S.optional(S.Number),
+          IntentionQuestions: S.optional(__S(1153, __c72, 1)),
+          IntentionActions: S.optional(__S(1155, __c72, 3)),
+          RuleIdConfig: S.optional(__S(1156, __c72, 4)),
+          VideoVerifyTimesLimit: S.optional(S.Number),
+        }),
+      ).annotate({ identifier: "Intention" });
+  }
+}
+function __c73(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          ApproverType: S.Number,
+          OrganizationName: S.optional(S.String),
+          ApproverName: S.optional(S.String),
+          ApproverMobile: S.optional(S.String),
+          ApproverIdCardType: S.optional(S.String),
+          ApproverIdCardNumber: S.optional(S.String),
+          RecipientId: S.optional(S.String),
+          VerifyChannel: S.optional(__S(2496, __c156, 0)),
+          NotifyType: S.optional(S.String),
+          IsFullText: S.optional(S.Boolean),
+          PreReadTime: S.optional(S.Number),
+          UserId: S.optional(S.String),
+          Required: S.optional(S.Boolean),
+          ApproverSource: S.optional(S.String),
+          CustomApproverTag: S.optional(S.String),
+          RegisterInfo: S.optional(__S(1121, __c70, 1)),
+          ApproverOption: S.optional(__S(1122, __c70, 2)),
+          SignId: S.optional(S.String),
+          ApproverNeedSignReview: S.optional(S.Boolean),
+          SignComponents: S.optional(__S(1137, __c71, 1)),
+          Components: S.optional(__S(1137, __c71, 1)),
+          ComponentLimitType: S.optional(__S(2496, __c156, 0)),
+          ApproverVerifyTypes: S.optional(__S(896, __c56, 0)),
+          ApproverSignTypes: S.optional(__S(896, __c56, 0)),
+          SignTypeSelector: S.optional(S.Number),
+          Deadline: S.optional(S.Number),
+          Intention: S.optional(__S(1157, __c72, 5)),
+          SignEndpoints: S.optional(__S(2496, __c156, 0)),
+          NotSaveContact: S.optional(S.Boolean),
+          ApproverEmail: S.optional(S.String),
+          PinCode: S.optional(S.String),
+          SignInstructionContent: S.optional(S.String),
+          CertificateLevel: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "FlowCreateApprover" });
+  }
+}
+function __c74(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          SignUrl: S.optional(S.String),
+          ApproverType: S.optional(S.Number),
+          ApproverName: S.optional(S.String),
+          ApproverMobile: S.optional(S.String),
+          LongUrl: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "FlowApproverUrlInfo" });
+  }
+}
+function __c75(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          Operator: S.optional(__S(16, __c1, 0)),
+          Agent: S.optional(__S(32, __c2, 0)),
+          Act: S.optional(S.Number),
+          SealIds: S.optional(__S(2496, __c156, 0)),
+          Options: S.optional(__S(2769, __c173, 1)),
+          region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
+        }).pipe(T.Action({ service: "ess", version: "2020-11-11", action: "OperateSeals" })),
+      ).annotate({ identifier: "OperateSealsRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          SealOperatorVerifyPath: S.optional(S.String),
+          SealOperatorVerifyQrcodeUrl: S.optional(S.String),
+          RequestId: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "OperateSealsResponse" });
+  }
+}
+function __c76(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          Operator: __S(16, __c1, 0),
+          TemplateId: S.String,
+          OperateType: S.String,
+          Agent: S.optional(__S(32, __c2, 0)),
+          TemplateName: S.optional(S.String),
+          region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
+        }).pipe(T.Action({ service: "ess", version: "2020-11-11", action: "OperateTemplate" })),
+      ).annotate({ identifier: "OperateTemplateRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          TemplateId: S.optional(S.String),
+          TemplateName: S.optional(S.String),
+          RequestId: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "OperateTemplateResponse" });
+  }
+}
+function __c77(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          Operator: __S(16, __c1, 0),
+          FlowId: S.String,
+          Agent: S.optional(__S(32, __c2, 0)),
+          CcNotifyType: S.optional(S.Number),
+          region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
+        }).pipe(T.Action({ service: "ess", version: "2020-11-11", action: "StartFlow" })),
+      ).annotate({ identifier: "StartFlowRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          Status: S.optional(S.String),
+          WorkflowInstanceId: S.optional(S.String),
+          RequestId: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "StartFlowResponse" });
+  }
+}
+function __c78(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          Operator: __S(16, __c1, 0),
+          UserId: S.String,
+          OpenId: S.String,
+          Agent: S.optional(__S(32, __c2, 0)),
+          region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
+        }).pipe(
+          T.Action({
+            service: "ess",
+            version: "2020-11-11",
+            action: "UnbindEmployeeUserIdWithClientOpenId",
+          }),
+        ),
+      ).annotate({ identifier: "UnbindEmployeeUserIdWithClientOpenIdRequest" });
+  }
+}
+function __c79(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          Operator: __S(16, __c1, 0),
+          Employees: __S(2212, __c138, 4),
+          Agent: S.optional(__S(32, __c2, 0)),
+          InvitationNotifyType: S.optional(S.String),
+          JumpUrl: S.optional(S.String),
+          Endpoint: S.optional(S.String),
+          region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
+        }).pipe(
+          T.Action({ service: "ess", version: "2020-11-11", action: "UpdateIntegrationEmployees" }),
+        ),
+      ).annotate({ identifier: "UpdateIntegrationEmployeesRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          DisplayName: S.optional(S.String),
+          Mobile: S.optional(S.String),
+          UserId: S.optional(S.String),
+          Url: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "SuccessUpdateStaffData" });
+    case 2:
+      return S.Array(__S(1265, __c79, 1));
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          DisplayName: S.optional(S.String),
+          Mobile: S.optional(S.String),
+          Reason: S.optional(S.String),
+          UserId: S.optional(S.String),
+          OpenId: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "FailedUpdateStaffData" });
+    case 4:
+      return S.Array(__S(1267, __c79, 3));
+    case 5:
+      return S.suspend(() =>
+        S.Struct({
+          SuccessEmployeeData: S.optional(__S(1266, __c79, 2)),
+          FailedEmployeeData: S.optional(__S(1268, __c79, 4)),
+          RequestId: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "UpdateIntegrationEmployeesResponse" });
+  }
+}
+function __c80(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          OperatorId: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "Caller" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          FileBody: S.String,
+          FileName: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "UploadFile" });
+    case 2:
+      return S.Array(__S(1281, __c80, 1));
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          BusinessType: S.String,
+          Caller: S.optional(__S(1280, __c80, 0)),
+          FileInfos: S.optional(__S(1282, __c80, 2)),
+          FileType: S.optional(S.String),
+          CoverRect: S.optional(S.Boolean),
+          CustomIds: S.optional(__S(2496, __c156, 0)),
+          Agent: S.optional(__S(32, __c2, 0)),
+          Deadline: S.optional(S.Number),
+          region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
+        }).pipe(T.Action({ service: "ess", version: "2020-11-11", action: "UploadFiles" })),
+      ).annotate({ identifier: "UploadFilesRequest" });
+    case 4:
+      return S.suspend(() =>
+        S.Struct({
+          FileIds: S.optional(__S(2496, __c156, 0)),
+          TotalCount: S.optional(S.Number),
+          Deadline: S.optional(S.Number),
+          RequestId: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "UploadFilesResponse" });
+  }
+}
+function __c81(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          Agent: S.optional(__S(32, __c2, 0)),
+          Operator: S.optional(__S(16, __c1, 0)),
+          PlainText: S.optional(S.String.pipe(T.SensitiveValue({}))),
+          SignValue: S.optional(S.String),
+          region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
+        }).pipe(
+          T.Action({ service: "ess", version: "2020-11-11", action: "VerifyDigitalDataSign" }),
+        ),
+      ).annotate({ identifier: "VerifyDigitalDataSignRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          VerifyResult: S.optional(S.Number),
+          Certificate: S.optional(__S(1536, __c96, 0)),
+          RequestId: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "VerifyDigitalDataSignResponse" });
+  }
+}
+function __c82(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          Operator: S.optional(__S(16, __c1, 0)),
+          Agent: S.optional(__S(32, __c2, 0)),
+          FileId: S.optional(S.String),
+          region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
+        }).pipe(T.Action({ service: "ess", version: "2020-11-11", action: "VerifyDigitFile" })),
+      ).annotate({ identifier: "VerifyDigitFileRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          CertNotBefore: S.optional(S.Number),
+          CertNotAfter: S.optional(S.Number),
+          CertSn: S.optional(S.String),
+          SignAlgorithm: S.optional(S.String),
+          SignTime: S.optional(S.Number),
+          SignType: S.optional(S.Number),
+          SignerName: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "VerifyDigitFileResult" });
+    case 2:
+      return S.Array(__S(1313, __c82, 1));
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          PdfResourceMd5: S.optional(S.String),
+          VerifyResult: S.optional(S.Number),
+          VerifySerialNo: S.optional(S.String),
+          VerifyDigitFileResults: S.optional(__S(1314, __c82, 2)),
+          RequestId: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "VerifyDigitFileResponse" });
+  }
+}
+function __c83(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          FlowId: S.String,
+          Operator: S.optional(__S(16, __c1, 0)),
+          Agent: S.optional(__S(32, __c2, 0)),
+          region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
+        }).pipe(T.Action({ service: "ess", version: "2020-11-11", action: "VerifyPdf" })),
+      ).annotate({ identifier: "VerifyPdfRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          VerifyResult: S.optional(S.Number),
+          SignPlatform: S.optional(S.String),
+          SignerName: S.optional(S.String),
+          SignTime: S.optional(S.Number),
+          SignAlgorithm: S.optional(S.String),
+          CertSn: S.optional(S.String),
+          CertNotBefore: S.optional(S.Number),
+          CertNotAfter: S.optional(S.Number),
+          ComponentPosX: S.optional(S.Number),
+          ComponentPosY: S.optional(S.Number),
+          ComponentWidth: S.optional(S.Number),
+          ComponentHeight: S.optional(S.Number),
+          ComponentPage: S.optional(S.Number),
+          CertProvider: S.optional(S.String),
+          IsTimestampTrust: S.optional(S.Boolean),
+        }),
+      ).annotate({ identifier: "PdfVerifyResult" });
+    case 2:
+      return S.Array(__S(1329, __c83, 1));
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          VerifyResult: S.optional(S.Number),
+          PdfVerifyResults: S.optional(__S(1330, __c83, 2)),
+          VerifySerialNo: S.optional(S.String),
+          PdfResourceMd5: S.optional(S.String),
+          RequestId: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "VerifyPdfResponse" });
+  }
+}
+function __c84(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          Name: S.optional(S.String),
+          Mobile: S.optional(S.String),
+          IdCardNumber: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "StaffInfo" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          Operator: __S(16, __c1, 0),
+          UserInfo: __S(1344, __c84, 0),
+          OrganizationIds: __S(2496, __c156, 0),
+          region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
+        }).pipe(
+          T.Action({ service: "ess", version: "2020-11-11", action: "CreateBatchSignPinsUrl" }),
+        ),
+      ).annotate({ identifier: "CreateBatchSignPinsUrlRequest" });
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          OperateLongUrl: S.optional(S.String),
+          OperateShortUrl: S.optional(S.String),
+          ExpireTime: S.optional(S.Number),
+          RequestId: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "CreateBatchSignPinsUrlResponse" });
+  }
+}
+function __c85(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          Operator: __S(16, __c1, 0),
+          Name: S.optional(S.String),
+          Mobile: S.optional(S.String),
+          Agent: S.optional(__S(32, __c2, 0)),
+          IdCardType: S.optional(S.String),
+          SignatureTypes: S.optional(__S(896, __c56, 0)),
+          IdCardNumber: S.optional(S.String),
+          NotifyType: S.optional(S.String),
+          FlowIds: S.optional(__S(2496, __c156, 0)),
+          OrganizationName: S.optional(S.String),
+          JumpToDetail: S.optional(S.Boolean),
+          FlowBatchUrlInfo: S.optional(__S(1088, __c68, 0)),
+          AutoJumpBack: S.optional(S.Boolean),
+          UrlUseEnv: S.optional(S.String),
+          CanBatchReject: S.optional(S.Boolean),
+          CanSkipReadFlow: S.optional(S.Boolean),
+          region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
+        }).pipe(T.Action({ service: "ess", version: "2020-11-11", action: "CreateBatchSignUrl" })),
+      ).annotate({ identifier: "CreateBatchSignUrlRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          SignUrl: S.optional(S.String),
+          ExpiredTime: S.optional(S.Number),
+          MiniAppPath: S.optional(S.String),
+          RequestId: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "CreateBatchSignUrlResponse" });
+  }
+}
+function __c86(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          Operator: __S(16, __c1, 0),
+          OriginFileResourceId: S.String,
+          DiffFileResourceId: S.String,
+          Comment: S.optional(S.String),
+          UserData: S.optional(S.String),
+          Tags: S.optional(__S(1393, __c87, 1)),
+          RevisionOperation: S.optional(S.Number),
+          region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
+        }).pipe(
+          T.Action({
+            service: "ess",
+            version: "2020-11-11",
+            action: "CreateContractComparisonTask",
+          }),
+        ),
+      ).annotate({ identifier: "CreateContractComparisonTaskRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          UserData: S.optional(S.String),
+          TaskId: S.optional(S.String),
+          RequestId: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "CreateContractComparisonTaskResponse" });
+  }
+}
+function __c87(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          TagKey: S.optional(S.String),
+          TagValue: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "Tag" });
+    case 1:
+      return S.Array(__S(1392, __c87, 0));
+  }
+}
+function __c88(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          Operator: __S(16, __c1, 0),
+          SkipFileUpload: S.Boolean,
+          OriginalFileResourceId: S.optional(S.String),
+          DiffFileResourceId: S.optional(S.String),
+          UserData: S.optional(S.String),
+          Tags: S.optional(__S(1393, __c87, 1)),
+          region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
+        }).pipe(
+          T.Action({
+            service: "ess",
+            version: "2020-11-11",
+            action: "CreateContractDiffTaskWebUrl",
+          }),
+        ),
+      ).annotate({ identifier: "CreateContractDiffTaskWebUrlRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          TaskId: S.optional(S.String),
+          WebUrl: S.optional(S.String),
+          UserData: S.optional(S.String),
+          RequestId: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "CreateContractDiffTaskWebUrlResponse" });
+  }
+}
+function __c89(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          Operator: __S(16, __c1, 0),
+          FlowId: S.String,
+          CancelMessage: S.String,
+          Agent: S.optional(__S(32, __c2, 0)),
+          region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
+        }).pipe(T.Action({ service: "ess", version: "2020-11-11", action: "CancelFlow" })),
+      ).annotate({ identifier: "CancelFlowRequest" });
+  }
+}
+function __c90(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          RequestId: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "CancelFlowResponse" });
+  }
+}
+function __c91(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          Operator: __S(16, __c1, 0),
+          region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
+        }).pipe(
+          T.Action({
+            service: "ess",
+            version: "2020-11-11",
+            action: "CreateContractReviewChecklistWebUrl",
+          }),
+        ),
+      ).annotate({ identifier: "CreateContractReviewChecklistWebUrlRequest" });
+  }
+}
+function __c92(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          WebUrl: S.optional(S.String),
+          RequestId: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "CreateContractReviewChecklistWebUrlResponse" });
+  }
+}
+function __c93(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          DisableTemporaryStore: S.optional(S.Boolean),
+          DisableExport: S.optional(S.Boolean),
+          DisableReviewAgain: S.optional(S.Boolean),
+          DisableWxQrcode: S.optional(S.Boolean),
+          DisableIgnoreRisk: S.optional(S.Boolean),
+          DisableRevisedRisk: S.optional(S.Boolean),
+        }),
+      ).annotate({ identifier: "ContractReviewWebUrlOption" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          Operator: __S(16, __c1, 0),
+          ResourceId: S.optional(S.String),
+          UserData: S.optional(S.String),
+          Option: S.optional(__S(1488, __c93, 0)),
+          region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
+        }).pipe(
+          T.Action({ service: "ess", version: "2020-11-11", action: "CreateContractReviewWebUrl" }),
+        ),
+      ).annotate({ identifier: "CreateContractReviewWebUrlRequest" });
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          TaskId: S.optional(S.String),
+          WebUrl: S.optional(S.String),
+          RequestId: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "CreateContractReviewWebUrlResponse" });
+  }
+}
+function __c94(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          ResourceType: S.String,
+          ResourceName: S.String,
+          ResourceId: S.String,
+          Operator: S.optional(__S(16, __c1, 0)),
+          Agent: S.optional(__S(32, __c2, 0)),
+          region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
+        }).pipe(
+          T.Action({ service: "ess", version: "2020-11-11", action: "CreateConvertTaskApi" }),
+        ),
+      ).annotate({ identifier: "CreateConvertTaskApiRequest" });
+  }
+}
+function __c95(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          Operator: __S(16, __c1, 0),
+          Agent: S.optional(__S(32, __c2, 0)),
+          PlainText: S.optional(S.String.pipe(T.SensitiveValue({}))),
+          region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
+        }).pipe(
+          T.Action({ service: "ess", version: "2020-11-11", action: "CreateDigitalDataSign" }),
+        ),
+      ).annotate({ identifier: "CreateDigitalDataSignRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          SignValue: S.optional(S.String),
+          SignTimestamp: S.optional(S.String),
+          Certificate: S.optional(__S(1536, __c96, 0)),
+          SignAlgorithm: S.optional(S.String),
+          RequestId: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "CreateDigitalDataSignResponse" });
+  }
+}
+function __c96(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          SerialNumber: S.optional(S.String),
+          CommonName: S.optional(S.String),
+          NotBefore: S.optional(S.Number),
+          NotAfter: S.optional(S.Number),
+          IssuerCommonName: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "SignCertificate" });
+  }
+}
+function __c97(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          ComponentValue: S.String,
+          ComponentId: S.optional(S.String),
+          ComponentName: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "FormField" });
+    case 1:
+      return S.Array(__S(1552, __c97, 0));
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          Operator: __S(16, __c1, 0),
+          TemplateId: S.String,
+          FlowId: S.optional(S.String),
+          FileNames: S.optional(__S(2496, __c156, 0)),
+          FormFields: S.optional(__S(1553, __c97, 1)),
+          NeedPreview: S.optional(S.Boolean),
+          PreviewType: S.optional(S.Number),
+          Agent: S.optional(__S(32, __c2, 0)),
+          ClientToken: S.optional(S.String),
+          region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
+        }).pipe(T.Action({ service: "ess", version: "2020-11-11", action: "CreateDocument" })),
+      ).annotate({ identifier: "CreateDocumentRequest" });
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          DocumentId: S.optional(S.String),
+          PreviewFileUrl: S.optional(S.String),
+          Approvers: S.optional(__S(1569, __c98, 1)),
+          RequestId: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "CreateDocumentResponse" });
+  }
+}
+function __c98(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          SignId: S.optional(S.String),
+          RecipientId: S.optional(S.String),
+          ApproverRoleName: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "ApproverItem" });
+    case 1:
+      return S.Array(__S(1568, __c98, 0));
+  }
+}
+function __c99(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          Operator: __S(16, __c1, 0),
+          Requirement: S.String,
+          ReferenceTemplateId: S.optional(S.String),
+          RequirementFileIds: S.optional(__S(2496, __c156, 0)),
+          ContractLanguage: S.optional(S.String),
+          ReviewTaskId: S.optional(S.String),
+          region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
+        }).pipe(
+          T.Action({
+            service: "ess",
+            version: "2020-11-11",
+            action: "CreateDraftContractByPromptsTask",
+          }),
+        ),
+      ).annotate({ identifier: "CreateDraftContractByPromptsTaskRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          TaskId: S.optional(S.NullOr(S.String)),
+          RequestId: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "CreateDraftContractByPromptsTaskResponse" });
+  }
+}
+function __c100(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          Operator: __S(16, __c1, 0),
+          FlowId: S.String,
+          Approvers: __S(1633, __c102, 1),
+          Agent: S.optional(__S(32, __c2, 0)),
+          AutoSignScene: S.optional(S.String),
+          region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
+        }).pipe(
+          T.Action({ service: "ess", version: "2020-11-11", action: "CreateDynamicFlowApprover" }),
+        ),
+      ).annotate({ identifier: "CreateDynamicFlowApproverRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          RecipientId: S.optional(S.String),
+          SignId: S.optional(S.String),
+          ApproverStatus: S.optional(S.Number),
+        }),
+      ).annotate({ identifier: "DynamicFlowApproverResult" });
+    case 2:
+      return S.Array(__S(1601, __c100, 1));
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          FlowId: S.optional(S.String),
+          DynamicFlowApproverList: S.optional(__S(1602, __c100, 2)),
+          RequestId: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "CreateDynamicFlowApproverResponse" });
+  }
+}
+function __c101(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          ComponentType: S.String,
+          ComponentValue: S.optional(__S(2496, __c156, 0)),
+        }),
+      ).annotate({ identifier: "ComponentLimit" });
+    case 1:
+      return S.Array(__S(1616, __c101, 0));
+  }
+}
+function __c102(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          ApproverType: S.Number,
+          ApproverName: S.optional(S.String),
+          ApproverMobile: S.optional(S.String),
+          OrganizationName: S.optional(S.String),
+          SignComponents: S.optional(__S(1137, __c71, 1)),
+          ApproverIdCardType: S.optional(S.String),
+          ApproverIdCardNumber: S.optional(S.String),
+          NotifyType: S.optional(S.String),
+          ApproverRole: S.optional(S.Number),
+          ApproverRoleName: S.optional(S.String),
+          VerifyChannel: S.optional(__S(2496, __c156, 0)),
+          PreReadTime: S.optional(S.Number),
+          UserId: S.optional(S.String),
+          ApproverSource: S.optional(S.String),
+          CustomApproverTag: S.optional(S.String),
+          ApproverOption: S.optional(__S(1122, __c70, 2)),
+          ApproverVerifyTypes: S.optional(__S(896, __c56, 0)),
+          ApproverSignTypes: S.optional(__S(896, __c56, 0)),
+          ApproverNeedSignReview: S.optional(S.Boolean),
+          AddSignComponentsLimits: S.optional(__S(1617, __c101, 1)),
+          SignInstructionContent: S.optional(S.String),
+          Deadline: S.optional(S.Number),
+          Components: S.optional(__S(1137, __c71, 1)),
+          SignEndpoints: S.optional(__S(2496, __c156, 0)),
+          RegisterInfo: S.optional(__S(1121, __c70, 1)),
+          NotSaveContact: S.optional(S.Boolean),
+          ApproverEmail: S.optional(S.String),
+          PinCode: S.optional(S.String),
+          CertificateLevel: S.optional(S.String),
+          Intention: S.optional(__S(1157, __c72, 5)),
+        }),
+      ).annotate({ identifier: "ApproverInfo" });
+    case 1:
+      return S.Array(__S(1632, __c102, 0));
+  }
+}
+function __c103(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          Name: S.optional(S.String),
+          Mobile: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "ReviewerInfo" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          ShowFlowDetailComponent: S.optional(S.Boolean),
+          ShowTemplateComponent: S.optional(S.Boolean),
+          SkipUploadFile: S.optional(S.Boolean),
+          SkipDownloadFile: S.optional(S.Boolean),
+          ForbidEditWatermark: S.optional(S.Boolean),
+          SealDescription: S.optional(S.String),
+          ForbidEditSealDescription: S.optional(S.Boolean),
+        }),
+      ).annotate({ identifier: "EmbedUrlOption" });
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          Operator: __S(16, __c1, 0),
+          EmbedType: S.String,
+          BusinessId: S.optional(S.String),
+          Agent: S.optional(__S(32, __c2, 0)),
+          Reviewer: S.optional(__S(1648, __c103, 0)),
+          Option: S.optional(__S(1649, __c103, 1)),
+          UserData: S.optional(S.String),
+          ApplicationId: S.optional(S.String),
+          region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
+        }).pipe(T.Action({ service: "ess", version: "2020-11-11", action: "CreateEmbedWebUrl" })),
+      ).annotate({ identifier: "CreateEmbedWebUrlRequest" });
+  }
+}
+function __c104(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          Agent: S.optional(__S(32, __c2, 0)),
+          Operator: S.optional(__S(16, __c1, 0)),
+          UserId: S.optional(S.String),
+          NewMobile: S.optional(S.String),
+          region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
+        }).pipe(
+          T.Action({ service: "ess", version: "2020-11-11", action: "CreateEmployeeChangeUrl" }),
+        ),
+      ).annotate({ identifier: "CreateEmployeeChangeUrlRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          MiniAppPath: S.optional(S.String),
+          ExpireTime: S.optional(S.Number),
+          RequestId: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "CreateEmployeeChangeUrlResponse" });
+  }
+}
+function __c105(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          Operator: __S(16, __c1, 0),
+          Agent: S.optional(__S(32, __c2, 0)),
+          HintText: S.optional(S.String),
+          UserData: S.optional(S.String),
+          region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
+        }).pipe(
+          T.Action({
+            service: "ess",
+            version: "2020-11-11",
+            action: "CreateEmployeeQualificationSealQrCode",
+          }),
+        ),
+      ).annotate({ identifier: "CreateEmployeeQualificationSealQrCodeRequest" });
+  }
+}
+function __c106(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          QrcodeBase64: S.optional(S.String),
+          RequestId: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "CreateEmployeeQualificationSealQrCodeResponse" });
+  }
+}
+function __c107(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          Operator: __S(16, __c1, 0),
+          QrCodeId: S.String,
+          Agent: S.optional(__S(32, __c2, 0)),
+          region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
+        }).pipe(
+          T.Action({ service: "ess", version: "2020-11-11", action: "CancelMultiFlowSignQRCode" }),
+        ),
+      ).annotate({ identifier: "CancelMultiFlowSignQRCodeRequest" });
+  }
+}
+function __c108(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          Operator: __S(16, __c1, 0),
+          UserIds: __S(2496, __c156, 0),
+          ExtendServiceType: S.optional(S.String),
+          Agent: S.optional(__S(32, __c2, 0)),
+          region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
+        }).pipe(
+          T.Action({
+            service: "ess",
+            version: "2020-11-11",
+            action: "CreateExtendedServiceAuthInfos",
+          }),
+        ),
+      ).annotate({ identifier: "CreateExtendedServiceAuthInfosRequest" });
+  }
+}
+function __c109(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          ResourceType: S.String,
+          ResourceName: S.String,
+          ResourceId: S.String,
+          Operator: __S(16, __c1, 0),
+          Agent: S.optional(__S(32, __c2, 0)),
+          region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
+        }).pipe(
+          T.Action({ service: "ess", version: "2020-11-11", action: "CreateFileConvertTask" }),
+        ),
+      ).annotate({ identifier: "CreateFileConvertTaskRequest" });
+  }
+}
+function __c110(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          FileId: S.String,
+          Operator: S.optional(__S(16, __c1, 0)),
+          Agent: S.optional(__S(32, __c2, 0)),
+          SyncMode: S.optional(S.Boolean),
+          region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
+        }).pipe(
+          T.Action({ service: "ess", version: "2020-11-11", action: "CreateFileCounterSign" }),
+        ),
+      ).annotate({ identifier: "CreateFileCounterSignRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          Status: S.optional(S.String),
+          ResultFileId: S.optional(S.String),
+          TaskId: S.optional(S.String),
+          RequestId: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "CreateFileCounterSignResponse" });
+  }
+}
+function __c111(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          Operator: __S(16, __c1, 0),
+          FlowName: S.String,
+          Approvers: __S(1824, __c114, 0),
+          FlowDescription: S.optional(S.String),
+          FlowType: S.optional(S.String),
+          ClientToken: S.optional(S.String),
+          DeadLine: S.optional(S.Number),
+          RemindedOn: S.optional(S.Number),
+          UserData: S.optional(S.String),
+          Unordered: S.optional(S.Boolean),
+          CustomShowMap: S.optional(S.String),
+          NeedSignReview: S.optional(S.Boolean),
+          Agent: S.optional(__S(32, __c2, 0)),
+          CcInfos: S.optional(__S(1809, __c113, 1)),
+          AutoSignScene: S.optional(S.String),
+          FlowDisplayType: S.optional(S.Number),
+          Workflow: S.optional(S.Boolean),
+          FlowOperateLimit: S.optional(__S(1792, __c112, 0)),
+          region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
+        }).pipe(T.Action({ service: "ess", version: "2020-11-11", action: "CreateFlow" })),
+      ).annotate({ identifier: "CreateFlowRequest" });
+  }
+}
+function __c112(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          NoRelease: S.optional(S.Boolean),
+        }),
+      ).annotate({ identifier: "FlowOperateLimit" });
+  }
+}
+function __c113(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          Mobile: S.optional(S.String),
+          Name: S.optional(S.String),
+          CcType: S.optional(S.Number),
+          CcPermission: S.optional(S.Number),
+          NotifyType: S.optional(S.String),
+          OrganizationName: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "CcInfo" });
+    case 1:
+      return S.Array(__S(1808, __c113, 0));
+  }
+}
+function __c114(j: number): any {
+  switch (j) {
+    case 0:
+      return S.Array(__S(1168, __c73, 0));
+  }
+}
+function __c115(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          FlowId: S.optional(S.String),
+          RequestId: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "CreateFlowResponse" });
+  }
+}
+function __c116(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          RecipientId: S.String,
+          ApproverSource: S.optional(S.String),
+          CustomUserId: S.optional(S.String),
+          ApproverName: S.optional(S.String),
+          ApproverMobile: S.optional(S.String),
+          OrganizationName: S.optional(S.String),
+          ApproverIdCardType: S.optional(S.String),
+          ApproverIdCardNumber: S.optional(S.String),
+          FlowId: S.optional(S.String),
+          NotifyType: S.optional(S.String),
+          PinCode: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "FillApproverInfo" });
+    case 1:
+      return S.Array(__S(1856, __c116, 0));
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          Operator: __S(16, __c1, 0),
+          Approvers: __S(1857, __c116, 1),
+          FlowId: S.optional(S.String),
+          FillApproverType: S.optional(S.Number),
+          Initiator: S.optional(S.String),
+          Agent: S.optional(__S(32, __c2, 0)),
+          FlowGroupId: S.optional(S.String),
+          region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
+        }).pipe(T.Action({ service: "ess", version: "2020-11-11", action: "CreateFlowApprovers" })),
+      ).annotate({ identifier: "CreateFlowApproversRequest" });
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          RecipientId: S.optional(S.String),
+          ErrMessage: S.optional(S.String),
+          FlowId: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "FillError" });
+    case 4:
+      return S.Array(__S(1859, __c116, 3));
+    case 5:
+      return S.suspend(() =>
+        S.Struct({
+          FillError: S.optional(__S(1860, __c116, 4)),
+          RequestId: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "CreateFlowApproversResponse" });
+  }
+}
+function __c117(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          Operator: __S(16, __c1, 0),
+          FlowId: S.String,
+          Agent: S.optional(__S(32, __c2, 0)),
+          ExpiredOn: S.optional(S.Number),
+          region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
+        }).pipe(
+          T.Action({
+            service: "ess",
+            version: "2020-11-11",
+            action: "CreateFlowBlockchainEvidenceUrl",
+          }),
+        ),
+      ).annotate({ identifier: "CreateFlowBlockchainEvidenceUrlRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          QrCode: S.optional(S.String),
+          Url: S.optional(S.String),
+          ExpiredOn: S.optional(S.Number),
+          RequestId: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "CreateFlowBlockchainEvidenceUrlResponse" });
+  }
+}
+function __c118(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          Operator: __S(16, __c1, 0),
+          FlowName: S.String,
+          FileIds: __S(2496, __c156, 0),
+          Approvers: S.optional(__S(1633, __c102, 1)),
+          FlowDescription: S.optional(S.String),
+          FlowType: S.optional(S.String),
+          Components: S.optional(__S(1137, __c71, 1)),
+          CcInfos: S.optional(__S(1809, __c113, 1)),
+          CcNotifyType: S.optional(S.Number),
+          NeedPreview: S.optional(S.Boolean),
+          PreviewType: S.optional(S.Number),
+          Deadline: S.optional(S.Number),
+          Unordered: S.optional(S.Boolean),
+          UserData: S.optional(S.String),
+          RemindedOn: S.optional(S.Number),
+          ApproverVerifyType: S.optional(S.String),
+          SignBeanTag: S.optional(S.Number),
+          CustomShowMap: S.optional(S.String),
+          Agent: S.optional(__S(32, __c2, 0)),
+          AutoSignScene: S.optional(S.String),
+          NeedSignReview: S.optional(S.Boolean),
+          FlowDisplayType: S.optional(S.Number),
+          OpenDynamicSignFlow: S.optional(S.Boolean),
+          Workflow: S.optional(S.Boolean),
+          FlowOperateLimit: S.optional(__S(1792, __c112, 0)),
+          region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
+        }).pipe(T.Action({ service: "ess", version: "2020-11-11", action: "CreateFlowByFiles" })),
+      ).annotate({ identifier: "CreateFlowByFilesRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          FlowId: S.optional(S.String),
+          PreviewUrl: S.optional(S.String),
+          Approvers: S.optional(__S(1569, __c98, 1)),
+          WorkflowInstanceId: S.optional(S.String),
+          RequestId: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "CreateFlowByFilesResponse" });
+  }
+}
+function __c119(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          Operator: __S(16, __c1, 0),
+          FlowId: S.String,
+          Agent: S.optional(__S(32, __c2, 0)),
+          ReportType: S.optional(S.Number),
+          HybridEvidenceFlowFile: S.optional(S.Boolean),
+          region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
+        }).pipe(
+          T.Action({ service: "ess", version: "2020-11-11", action: "CreateFlowEvidenceReport" }),
+        ),
+      ).annotate({ identifier: "CreateFlowEvidenceReportRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          ReportId: S.optional(S.String),
+          Status: S.optional(S.String),
+          RequestId: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "CreateFlowEvidenceReportResponse" });
+  }
+}
+function __c120(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          FlowId: S.String,
+          RecipientId: S.String,
+        }),
+      ).annotate({ identifier: "FlowForwardInfo" });
+    case 1:
+      return S.Array(__S(1920, __c120, 0));
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          Operator: __S(16, __c1, 0),
+          TargetUserId: S.String,
+          FlowForwardInfos: __S(1921, __c120, 1),
+          Agent: S.optional(__S(32, __c2, 0)),
+          region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
+        }).pipe(T.Action({ service: "ess", version: "2020-11-11", action: "CreateFlowForwards" })),
+      ).annotate({ identifier: "CreateFlowForwardsRequest" });
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          FlowId: S.optional(S.String),
+          ErrorDetail: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "FlowForwardResult" });
+    case 4:
+      return S.Array(__S(1923, __c120, 3));
+    case 5:
+      return S.suspend(() =>
+        S.Struct({
+          FailedFlows: S.optional(__S(1924, __c120, 4)),
+          SuccessFlows: S.optional(__S(2496, __c156, 0)),
+          RequestId: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "CreateFlowForwardsResponse" });
+  }
+}
+function __c121(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          Operator: __S(16, __c1, 0),
+          FlowGroupName: S.String,
+          FlowGroupInfos: __S(2001, __c125, 1),
+          Agent: S.optional(__S(32, __c2, 0)),
+          FlowGroupOptions: S.optional(__S(2002, __c125, 2)),
+          UserFlowType: S.optional(__S(1968, __c123, 0)),
+          region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
+        }).pipe(
+          T.Action({ service: "ess", version: "2020-11-11", action: "CreateFlowGroupByFiles" }),
+        ),
+      ).annotate({ identifier: "CreateFlowGroupByFilesRequest" });
+  }
+}
+function __c122(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          FlowId: S.optional(S.String),
+          Approvers: S.optional(__S(1569, __c98, 1)),
+        }),
+      ).annotate({ identifier: "FlowGroupApprovers" });
+    case 1:
+      return S.Array(__S(1952, __c122, 0));
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          FlowGroupId: S.optional(S.String),
+          FlowIds: S.optional(__S(2496, __c156, 0)),
+          Approvers: S.optional(__S(1953, __c122, 1)),
+          WorkflowInstanceId: S.optional(S.String),
+          RequestId: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "CreateFlowGroupByFilesResponse" });
+  }
+}
+function __c123(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          UserFlowTypeId: S.optional(S.String),
+          Name: S.optional(S.String),
+          Description: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "UserFlowType" });
+  }
+}
+function __c124(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          HideDate: S.optional(S.Boolean),
+          AddSignComponentUseSealSize: S.optional(S.Number),
+        }),
+      ).annotate({ identifier: "SignComponentConfig" });
+  }
+}
+function __c125(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          FlowName: S.String,
+          Approvers: __S(1633, __c102, 1),
+          FileIds: S.optional(__S(2496, __c156, 0)),
+          TemplateId: S.optional(S.String),
+          FlowType: S.optional(S.String),
+          FlowDescription: S.optional(S.String),
+          Deadline: S.optional(S.Number),
+          UserData: S.optional(S.String),
+          Unordered: S.optional(S.Boolean),
+          Components: S.optional(__S(1137, __c71, 1)),
+          NeedSignReview: S.optional(S.Boolean),
+          AutoSignScene: S.optional(S.String),
+          FlowDisplayType: S.optional(S.Number),
+          CcInfos: S.optional(__S(1809, __c113, 1)),
+        }),
+      ).annotate({ identifier: "FlowGroupInfo" });
+    case 1:
+      return S.Array(__S(2000, __c125, 0));
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          ApproverVerifyType: S.optional(S.String),
+          SelfOrganizationApproverNotifyType: S.optional(S.String),
+          OtherApproverNotifyType: S.optional(S.String),
+          FlowGroupNeedWorkflow: S.optional(S.Boolean),
+          NoEditFlowName: S.optional(S.Boolean),
+          NoEditFlowType: S.optional(S.Boolean),
+          NoEditDeadline: S.optional(S.Boolean),
+          SignComponentConfig: S.optional(__S(1984, __c124, 0)),
+          ForbidEditWatermark: S.optional(S.Boolean),
+          HideSignCodeAfterStart: S.optional(S.Boolean),
+          SignAfterStart: S.optional(S.Boolean),
+          PreviewAfterStart: S.optional(S.Boolean),
+          SignComponentLimits: S.optional(__S(1617, __c101, 1)),
+          HideOperationSteps: S.optional(__S(896, __c56, 0)),
+        }),
+      ).annotate({ identifier: "FlowGroupOptions" });
+  }
+}
+function __c126(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          Operator: __S(16, __c1, 0),
+          Agent: S.optional(__S(32, __c2, 0)),
+          CancelMessage: S.optional(S.String),
+          CancelMessageFormat: S.optional(S.Number),
+          region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
+        }).pipe(
+          T.Action({ service: "ess", version: "2020-11-11", action: "CancelOrganizationFlows" }),
+        ),
+      ).annotate({ identifier: "CancelOrganizationFlowsRequest" });
+  }
+}
+function __c127(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          TaskId: S.optional(S.String),
+          RequestId: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "CancelOrganizationFlowsResponse" });
+  }
+}
+function __c128(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          Operator: __S(16, __c1, 0),
+          FlowGroupName: S.String,
+          FlowGroupInfos: __S(2001, __c125, 1),
+          Agent: S.optional(__S(32, __c2, 0)),
+          FlowGroupOptions: S.optional(__S(2002, __c125, 2)),
+          UserFlowType: S.optional(__S(1968, __c123, 0)),
+          region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
+        }).pipe(
+          T.Action({ service: "ess", version: "2020-11-11", action: "CreateFlowGroupByTemplates" }),
+        ),
+      ).annotate({ identifier: "CreateFlowGroupByTemplatesRequest" });
+  }
+}
+function __c129(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          Operator: __S(16, __c1, 0),
+          FlowGroupId: S.String,
+          Agent: S.optional(__S(32, __c2, 0)),
+          region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
+        }).pipe(
+          T.Action({ service: "ess", version: "2020-11-11", action: "CreateFlowGroupReminds" }),
+        ),
+      ).annotate({ identifier: "CreateFlowGroupRemindsRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          ApproverOrder: S.optional(S.Number),
+          SignId: S.optional(S.String),
+          Status: S.optional(S.Number),
+          Reason: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "RemindFlowGroupDetail" });
+    case 2:
+      return S.Array(__S(2065, __c129, 1));
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          FlowIds: S.optional(__S(2496, __c156, 0)),
+          FlowNames: S.optional(__S(2496, __c156, 0)),
+          ApproverName: S.optional(S.String),
+          Mobile: S.optional(S.String),
+          RemindMessageList: S.optional(S.NullOr(__S(2066, __c129, 2))),
+        }),
+      ).annotate({ identifier: "RemindFlowGroupRecord" });
+    case 4:
+      return S.Array(__S(2067, __c129, 3));
+    case 5:
+      return S.suspend(() =>
+        S.Struct({
+          RemindFlowGroupRecords: S.optional(__S(2068, __c129, 4)),
+          RequestId: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "CreateFlowGroupRemindsResponse" });
+  }
+}
+function __c130(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          ApproverType: S.String,
+          ApproverName: S.String,
+          ApproverMobile: S.optional(S.String),
+          ApproverIdCardType: S.optional(S.String),
+          ApproverIdCardNumber: S.optional(S.String),
+          OrganizationName: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "NeedReviewApproverInfo" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          Operator: __S(16, __c1, 0),
+          FlowGroupId: S.String,
+          ReviewType: S.String,
+          ApproverInfo: __S(2080, __c130, 0),
+          Agent: S.optional(__S(32, __c2, 0)),
+          ReviewMessage: S.optional(S.String),
+          region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
+        }).pipe(
+          T.Action({ service: "ess", version: "2020-11-11", action: "CreateFlowGroupSignReview" }),
+        ),
+      ).annotate({ identifier: "CreateFlowGroupSignReviewRequest" });
+  }
+}
+function __c131(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          SignId: S.optional(S.String),
+          ApproverEmail: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "RemindEmailInfo" });
+    case 1:
+      return S.Array(__S(2096, __c131, 0));
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          Operator: __S(16, __c1, 0),
+          FlowIds: __S(2496, __c156, 0),
+          Agent: S.optional(__S(32, __c2, 0)),
+          RemindTypes: S.optional(__S(2496, __c156, 0)),
+          RemindEmailInfos: S.optional(__S(2097, __c131, 1)),
+          region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
+        }).pipe(T.Action({ service: "ess", version: "2020-11-11", action: "CreateFlowReminds" })),
+      ).annotate({ identifier: "CreateFlowRemindsRequest" });
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          CanRemind: S.optional(S.Boolean),
+          FlowId: S.optional(S.String),
+          RemindMessage: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "RemindFlowRecords" });
+    case 4:
+      return S.Array(__S(2099, __c131, 3));
+    case 5:
+      return S.suspend(() =>
+        S.Struct({
+          RemindFlowRecords: S.optional(__S(2100, __c131, 4)),
+          RequestId: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "CreateFlowRemindsResponse" });
+  }
+}
+function __c132(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          Operator: __S(16, __c1, 0),
+          FlowId: S.String,
+          ReviewType: S.String,
+          Agent: S.optional(__S(32, __c2, 0)),
+          RecipientId: S.optional(S.String),
+          OperateType: S.optional(S.String),
+          ReviewMessage: S.optional(S.String),
+          region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
+        }).pipe(
+          T.Action({ service: "ess", version: "2020-11-11", action: "CreateFlowSignReview" }),
+        ),
+      ).annotate({ identifier: "CreateFlowSignReviewRequest" });
+  }
+}
+function __c133(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          FlowId: S.String,
+          Operator: S.optional(__S(16, __c1, 0)),
+          Agent: S.optional(__S(32, __c2, 0)),
+          FlowApproverInfos: S.optional(__S(1824, __c114, 0)),
+          VideoVerifyTimesLimit: S.optional(S.Number),
+          JumpUrl: S.optional(S.String),
+          UrlType: S.optional(S.Number),
+          ExpiredOn: S.optional(S.Number),
+          region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
+        }).pipe(T.Action({ service: "ess", version: "2020-11-11", action: "CreateFlowSignUrl" })),
+      ).annotate({ identifier: "CreateFlowSignUrlRequest" });
+    case 1:
+      return S.Array(__S(1184, __c74, 0));
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          FlowApproverUrlInfos: S.optional(__S(2129, __c133, 1)),
+          RequestId: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "CreateFlowSignUrlResponse" });
+  }
+}
+function __c134(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          DisableLinkPreview: S.optional(S.Boolean),
+          DisableTaskEditing: S.optional(S.Boolean),
+          DisableTaskResultEditing: S.optional(S.Boolean),
+        }),
+      ).annotate({ identifier: "WebUrlOption" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          Operator: __S(16, __c1, 0),
+          ResourceIds: S.optional(__S(2496, __c156, 0)),
+          UserData: S.optional(S.String),
+          Option: S.optional(__S(2144, __c134, 0)),
+          region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
+        }).pipe(
+          T.Action({
+            service: "ess",
+            version: "2020-11-11",
+            action: "CreateInformationExtractionWebUrl",
+          }),
+        ),
+      ).annotate({ identifier: "CreateInformationExtractionWebUrlRequest" });
+  }
+}
+function __c135(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          Url: S.optional(S.String),
+          RequestId: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "CreateInformationExtractionWebUrlResponse" });
+  }
+}
+function __c136(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          Operator: __S(16, __c1, 0),
+          DeptName: S.String,
+          Agent: S.optional(__S(32, __c2, 0)),
+          ParentDeptId: S.optional(S.String),
+          ParentDeptOpenId: S.optional(S.String),
+          DeptOpenId: S.optional(S.String),
+          OrderNo: S.optional(S.Number),
+          region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
+        }).pipe(
+          T.Action({
+            service: "ess",
+            version: "2020-11-11",
+            action: "CreateIntegrationDepartment",
+          }),
+        ),
+      ).annotate({ identifier: "CreateIntegrationDepartmentRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          DeptId: S.optional(S.String),
+          RequestId: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "CreateIntegrationDepartmentResponse" });
+  }
+}
+function __c137(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          Operator: __S(16, __c1, 0),
+          Employees: __S(2212, __c138, 4),
+          Agent: S.optional(__S(32, __c2, 0)),
+          InvitationNotifyType: S.optional(S.String),
+          JumpUrl: S.optional(S.String),
+          Endpoint: S.optional(S.String),
+          region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
+        }).pipe(
+          T.Action({ service: "ess", version: "2020-11-11", action: "CreateIntegrationEmployees" }),
+        ),
+      ).annotate({ identifier: "CreateIntegrationEmployeesRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          DisplayName: S.optional(S.String),
+          Mobile: S.optional(S.String),
+          UserId: S.optional(S.String),
+          Note: S.optional(S.String),
+          WeworkOpenId: S.optional(S.String),
+          Url: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "SuccessCreateStaffData" });
+    case 2:
+      return S.Array(__S(2193, __c137, 1));
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          DisplayName: S.optional(S.String),
+          Mobile: S.optional(S.String),
+          WeworkOpenId: S.optional(S.String),
+          Reason: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "FailedCreateStaffData" });
+    case 4:
+      return S.Array(__S(2195, __c137, 3));
+    case 5:
+      return S.suspend(() =>
+        S.Struct({
+          SuccessEmployeeData: S.optional(__S(2194, __c137, 2)),
+          FailedEmployeeData: S.optional(__S(2196, __c137, 4)),
+        }),
+      ).annotate({ identifier: "CreateStaffResult" });
+    case 6:
+      return S.suspend(() =>
+        S.Struct({
+          CreateEmployeeResult: S.optional(__S(2197, __c137, 5)),
+          RequestId: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "CreateIntegrationEmployeesResponse" });
+  }
+}
+function __c138(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          RoleId: S.optional(S.String),
+          RoleName: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "StaffRole" });
+    case 1:
+      return S.Array(__S(2208, __c138, 0));
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          DepartmentId: S.optional(S.String),
+          DepartmentName: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "Department" });
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          UserId: S.optional(S.String),
+          DisplayName: S.optional(S.String),
+          Mobile: S.optional(S.String),
+          Email: S.optional(S.String),
+          OpenId: S.optional(S.String),
+          Roles: S.optional(__S(2209, __c138, 1)),
+          Department: S.optional(__S(2210, __c138, 2)),
+          Verified: S.optional(S.Boolean),
+          CreatedOn: S.optional(S.Number),
+          VerifiedOn: S.optional(S.Number),
+          QuiteJob: S.optional(S.Number),
+          ReceiveUserId: S.optional(S.String),
+          ReceiveOpenId: S.optional(S.String),
+          WeworkOpenId: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "Staff" });
+    case 4:
+      return S.Array(__S(2211, __c138, 3));
+  }
+}
+function __c139(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          Name: S.String,
+          Operator: __S(16, __c1, 0),
+          Description: S.optional(S.String),
+          IsGroupRole: S.optional(S.Number),
+          PermissionGroups: S.optional(__S(2243, __c140, 3)),
+          SubOrganizationIds: S.optional(__S(2496, __c156, 0)),
+          Agent: S.optional(__S(32, __c2, 0)),
+          region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
+        }).pipe(
+          T.Action({ service: "ess", version: "2020-11-11", action: "CreateIntegrationRole" }),
+        ),
+      ).annotate({ identifier: "CreateIntegrationRoleRequest" });
+  }
+}
+function __c140(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          Name: S.optional(S.String),
+          Key: S.optional(S.String),
+          Type: S.optional(S.Number),
+          Hide: S.optional(S.Number),
+          DataLabel: S.optional(S.Number),
+          DataType: S.optional(S.Number),
+          DataRange: S.optional(S.Number),
+          DataTo: S.optional(S.String),
+          ParentKey: S.optional(S.String),
+          IsChecked: S.optional(S.Boolean),
+          Children: S.optional(S.suspend(() => __S(2241, __c140, 1))),
+        }),
+      ).annotate({ identifier: "Permission" });
+    case 1:
+      return S.Array(__S(2240, __c140, 0));
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          GroupName: S.optional(S.String),
+          GroupKey: S.optional(S.String),
+          Hide: S.optional(S.Number),
+          Permissions: S.optional(__S(2241, __c140, 1)),
+        }),
+      ).annotate({ identifier: "PermissionGroup" });
+    case 3:
+      return S.Array(__S(2242, __c140, 2));
+  }
+}
+function __c141(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          RoleId: S.optional(S.String),
+          RequestId: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "CreateIntegrationRoleResponse" });
+  }
+}
+function __c142(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          Operator: __S(16, __c1, 0),
+          SceneKey: S.String,
+          UserInfo: __S(2288, __c143, 0),
+          Agent: S.optional(__S(32, __c2, 0)),
+          region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
+        }).pipe(
+          T.Action({
+            service: "ess",
+            version: "2020-11-11",
+            action: "CancelUserAutoSignEnableUrl",
+          }),
+        ),
+      ).annotate({ identifier: "CancelUserAutoSignEnableUrlRequest" });
+  }
+}
+function __c143(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          Name: S.String,
+          IdCardType: S.String,
+          IdCardNumber: S.String,
+        }),
+      ).annotate({ identifier: "UserThreeFactor" });
+  }
+}
+function __c144(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          Operator: __S(16, __c1, 0),
+          SubOrganizationIds: __S(2496, __c156, 0),
+          region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
+        }).pipe(
+          T.Action({
+            service: "ess",
+            version: "2020-11-11",
+            action: "CreateIntegrationSubOrganizationActiveRecord",
+          }),
+        ),
+      ).annotate({ identifier: "CreateIntegrationSubOrganizationActiveRecordRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          FailedSubOrganizationIds: S.optional(__S(2496, __c156, 0)),
+          RequestId: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "CreateIntegrationSubOrganizationActiveRecordResponse" });
+  }
+}
+function __c145(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          Operator: __S(16, __c1, 0),
+          UserIds: __S(2496, __c156, 0),
+          RoleIds: __S(2496, __c156, 0),
+          Agent: S.optional(__S(32, __c2, 0)),
+          region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
+        }).pipe(
+          T.Action({ service: "ess", version: "2020-11-11", action: "CreateIntegrationUserRoles" }),
+        ),
+      ).annotate({ identifier: "CreateIntegrationUserRolesRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          UserId: S.optional(S.String),
+          RoleIds: S.optional(__S(2496, __c156, 0)),
+        }),
+      ).annotate({ identifier: "FailedCreateRoleData" });
+    case 2:
+      return S.Array(__S(2321, __c145, 1));
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          FailedCreateRoleData: S.optional(__S(2322, __c145, 2)),
+          RequestId: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "CreateIntegrationUserRolesResponse" });
+  }
+}
+function __c146(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          Operator: S.optional(__S(16, __c1, 0)),
+          Agent: S.optional(__S(32, __c2, 0)),
+          region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
+        }).pipe(
+          T.Action({ service: "ess", version: "2020-11-11", action: "CreateLegalSealQrCode" }),
+        ),
+      ).annotate({ identifier: "CreateLegalSealQrCodeRequest" });
+  }
+}
+function __c147(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          Operator: __S(16, __c1, 0),
+          Id: S.optional(S.String),
+          Feedback: S.optional(__S(2369, __c148, 1)),
+          region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
+        }).pipe(
+          T.Action({
+            service: "ess",
+            version: "2020-11-11",
+            action: "CreateLMInformationExtractionTaskFieldFeedback",
+          }),
+        ),
+      ).annotate({ identifier: "CreateLMInformationExtractionTaskFieldFeedbackRequest" });
+  }
+}
+function __c148(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          ReasonType: S.optional(S.Number),
+          ReasonContent: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "FeedbackInfoReason" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          Result: S.optional(S.Number),
+          Reason: S.optional(__S(2368, __c148, 0)),
+        }),
+      ).annotate({ identifier: "FeedbackInfo" });
+  }
+}
+function __c149(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          ApproverType: S.Number,
+          OrganizationName: S.optional(S.String),
+          ApproverName: S.optional(S.String),
+          ApproverMobile: S.optional(S.String),
+          ApproverIdCardType: S.optional(S.String),
+          ApproverIdCardNumber: S.optional(S.String),
+          RecipientId: S.optional(S.String),
+          PinCode: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "MiniAppCreateApproverInfo" });
+    case 1:
+      return S.Array(__S(2384, __c149, 0));
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          RemindedOn: S.optional(S.Number),
+          NeedCreateReview: S.optional(S.Boolean),
+          FlowDisplayType: S.optional(S.Number),
+          ForbidEditFlow: S.optional(S.Boolean),
+        }),
+      ).annotate({ identifier: "MiniAppCreateFlowOption" });
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          HideSignCodeAfterStart: S.optional(S.Boolean),
+        }),
+      ).annotate({ identifier: "MiniAppCreateFlowPageOption" });
+    case 4:
+      return S.suspend(() =>
+        S.Struct({
+          Operator: __S(16, __c1, 0),
+          ResourceType: S.Number,
+          ResourceId: S.String,
+          FlowName: S.String,
+          Agent: S.optional(__S(32, __c2, 0)),
+          Approvers: S.optional(__S(2385, __c149, 1)),
+          CcInfos: S.optional(__S(1809, __c113, 1)),
+          Unordered: S.optional(S.Boolean),
+          DeadlineAfterStartDays: S.optional(S.Number),
+          UserFlowTypeId: S.optional(S.String),
+          FlowOption: S.optional(__S(2386, __c149, 2)),
+          PageOption: S.optional(__S(2387, __c149, 3)),
+          UserData: S.optional(S.String),
+          Hides: S.optional(__S(896, __c56, 0)),
+          region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
+        }).pipe(
+          T.Action({ service: "ess", version: "2020-11-11", action: "CreateMiniAppPrepareFlow" }),
+        ),
+      ).annotate({ identifier: "CreateMiniAppPrepareFlowRequest" });
+    case 5:
+      return S.suspend(() =>
+        S.Struct({
+          LongUrl: S.optional(S.String),
+          ShortUrl: S.optional(S.String),
+          MiniAppPath: S.optional(S.String),
+          FlowId: S.optional(S.String),
+          QrcodeUrl: S.optional(S.String),
+          WeixinQrcodeUrl: S.optional(S.String),
+          ExpiredOn: S.optional(S.Number),
+          RequestId: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "CreateMiniAppPrepareFlowResponse" });
+  }
+}
+function __c150(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          Operator: __S(16, __c1, 0),
+          Agent: S.optional(__S(32, __c2, 0)),
+          AuthorizationId: S.optional(S.String),
+          Endpoint: S.optional(S.String),
+          region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
+        }).pipe(
+          T.Action({
+            service: "ess",
+            version: "2020-11-11",
+            action: "CreateModifyAdminAuthorizationUrl",
+          }),
+        ),
+      ).annotate({ identifier: "CreateModifyAdminAuthorizationUrlRequest" });
+  }
+}
+function __c151(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          Name: S.optional(S.String),
+          Mobile: S.optional(S.String),
+          IdCardType: S.optional(S.String),
+          IdCardNumber: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "ApproverRestriction" });
+    case 1:
+      return S.Array(__S(2416, __c151, 0));
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          RecipientId: S.String,
+          Values: __S(2496, __c156, 0),
+        }),
+      ).annotate({ identifier: "ApproverComponentLimitType" });
+    case 3:
+      return S.Array(__S(2418, __c151, 2));
+    case 4:
+      return S.suspend(() =>
+        S.Struct({
+          Operator: __S(16, __c1, 0),
+          TemplateId: S.String,
+          FlowName: S.String,
+          MaxFlowNum: S.optional(S.Number),
+          FlowEffectiveDay: S.optional(S.Number),
+          FlowDisplayType: S.optional(S.Number),
+          Restrictions: S.optional(__S(2417, __c151, 1)),
+          UserData: S.optional(S.String),
+          Agent: S.optional(__S(32, __c2, 0)),
+          ApproverComponentLimitTypes: S.optional(__S(2419, __c151, 3)),
+          ForbidPersonalMultipleSign: S.optional(S.Boolean),
+          FlowNameAppendScannerInfo: S.optional(S.Boolean),
+          QrCodeName: S.optional(S.String),
+          QrCodeExpiredOn: S.optional(S.Number),
+          region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
+        }).pipe(
+          T.Action({ service: "ess", version: "2020-11-11", action: "CreateMultiFlowSignQRCode" }),
+        ),
+      ).annotate({ identifier: "CreateMultiFlowSignQRCodeRequest" });
+    case 5:
+      return S.suspend(() =>
+        S.Struct({
+          QrCodeId: S.optional(S.String),
+          QrCodeUrl: S.optional(S.String),
+          ExpiredTime: S.optional(S.Number),
+          WeixinQrCodeUrl: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "SignQrCode" });
+    case 6:
+      return S.suspend(() =>
+        S.Struct({
+          AppSignUrl: S.optional(S.String),
+          EffectiveTime: S.optional(S.String),
+          HttpSignUrl: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "SignUrl" });
+    case 7:
+      return S.suspend(() =>
+        S.Struct({
+          QrCode: S.optional(__S(2421, __c151, 5)),
+          SignUrls: S.optional(__S(2422, __c151, 6)),
+          RequestId: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "CreateMultiFlowSignQRCodeResponse" });
+  }
+}
+function __c152(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          OrganizationName: S.String,
+          UniformSocialCreditCode: S.String,
+          LegalName: S.String,
+          LegalIdCardType: S.optional(S.String),
+          LegalIdCardNumber: S.optional(S.String),
+          AdminName: S.optional(S.String),
+          AdminMobile: S.optional(S.String),
+          AdminIdCardType: S.optional(S.String),
+          AdminIdCardNumber: S.optional(S.String),
+          OldAdminName: S.optional(S.String),
+          OldAdminMobile: S.optional(S.String),
+          OldAdminIdCardType: S.optional(S.String),
+          OldAdminIdCardNumber: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "OrganizationCommonInfo" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          OrganizationCommonInfo: __S(2432, __c152, 0),
+          Agent: S.optional(__S(32, __c2, 0)),
+          Operator: S.optional(__S(16, __c1, 0)),
+          Type: S.optional(S.Number),
+          region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
+        }).pipe(
+          T.Action({ service: "ess", version: "2020-11-11", action: "CreateOrganizationAuthFile" }),
+        ),
+      ).annotate({ identifier: "CreateOrganizationAuthFileRequest" });
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          FileUrl: S.optional(S.String),
+          RequestId: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "CreateOrganizationAuthFileResponse" });
+  }
+}
+function __c153(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          JumpEventType: S.optional(S.Number),
+          JumpUrl: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "JumpEvent" });
+    case 1:
+      return S.Array(__S(2448, __c153, 0));
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          Operator: __S(16, __c1, 0),
+          AuthorizationTypes: S.optional(__S(896, __c56, 0)),
+          OrganizationName: S.optional(S.String),
+          UniformSocialCreditCode: S.optional(S.String),
+          LegalName: S.optional(S.String),
+          AutoJumpUrl: S.optional(S.String),
+          OrganizationAddress: S.optional(S.String),
+          AdminName: S.optional(S.String),
+          AdminMobile: S.optional(S.String),
+          AdminIdCardNumber: S.optional(S.String),
+          AdminIdCardType: S.optional(S.String),
+          UniformSocialCreditCodeSame: S.optional(S.Boolean),
+          LegalNameSame: S.optional(S.Boolean),
+          AdminNameSame: S.optional(S.Boolean),
+          AdminIdCardNumberSame: S.optional(S.Boolean),
+          AdminMobileSame: S.optional(S.Boolean),
+          OrganizationNameSame: S.optional(S.Boolean),
+          BusinessLicense: S.optional(S.String),
+          Endpoint: S.optional(S.String),
+          Initialization: S.optional(__S(896, __c56, 0)),
+          PowerOfAttorneys: S.optional(__S(2496, __c156, 0)),
+          UserData: S.optional(S.String),
+          BankAccountNumber: S.optional(S.String),
+          BankAccountNumberSame: S.optional(S.Boolean),
+          JumpEvents: S.optional(__S(2449, __c153, 1)),
+          OrganizationIdCardType: S.optional(S.String),
+          OrganizationIdCardTypeSame: S.optional(S.Boolean),
+          AuthorizationMethod: S.optional(__S(896, __c56, 0)),
+          HideBizLicense: S.optional(S.Boolean),
+          AddressSame: S.optional(S.Boolean),
+          BizLicenseSame: S.optional(S.Boolean),
+          AdminVerifyTypes: S.optional(__S(896, __c56, 0)),
+          region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
+        }).pipe(
+          T.Action({ service: "ess", version: "2020-11-11", action: "CreateOrganizationAuthUrl" }),
+        ),
+      ).annotate({ identifier: "CreateOrganizationAuthUrlRequest" });
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          AuthUrl: S.optional(S.String),
+          ExpiredTime: S.optional(S.Number),
+          RequestId: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "CreateOrganizationAuthUrlResponse" });
+  }
+}
+function __c154(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          DynamicReceiveType: S.optional(S.Number),
+          OrganizationName: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "DynamicSignOption" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          Operator: __S(16, __c1, 0),
+          FlowIds: S.optional(__S(2496, __c156, 0)),
+          Agent: S.optional(__S(32, __c2, 0)),
+          UserId: S.optional(S.String),
+          Name: S.optional(S.String),
+          Mobile: S.optional(S.String),
+          RecipientIds: S.optional(__S(2496, __c156, 0)),
+          FlowGroupId: S.optional(S.String),
+          CanBatchReject: S.optional(S.Boolean),
+          DynamicSignOption: S.optional(__S(2464, __c154, 0)),
+          region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
+        }).pipe(
+          T.Action({
+            service: "ess",
+            version: "2020-11-11",
+            action: "CreateOrganizationBatchSignUrl",
+          }),
+        ),
+      ).annotate({ identifier: "CreateOrganizationBatchSignUrlRequest" });
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          SignUrl: S.optional(S.String),
+          ExpiredTime: S.optional(S.Number),
+          RequestId: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "CreateOrganizationBatchSignUrlResponse" });
+  }
+}
+function __c155(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          ApproverName: S.optional(S.String),
+          ApproverType: S.optional(S.Number),
+          OrganizationName: S.optional(S.String),
+          ApproverMobile: S.optional(S.String),
+          ApproverEmail: S.optional(S.String),
+          ApproverIdCardType: S.optional(S.String),
+          ApproverIdCardNumber: S.optional(S.String),
+          ApproveTime: S.optional(S.Number),
+        }),
+      ).annotate({ identifier: "ArchiveFlowApproverInfo" });
+    case 1:
+      return S.Array(__S(2480, __c155, 0));
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          ResourceIds: __S(2496, __c156, 0),
+          FlowName: S.optional(S.String),
+          FlowType: S.optional(S.String),
+          BusinessId: S.optional(S.String),
+          CreatorName: S.optional(S.String),
+          ApproverInfo: S.optional(__S(2481, __c155, 1)),
+          CcInfo: S.optional(__S(2481, __c155, 1)),
+          UserData: S.optional(S.String),
+          FlowDescription: S.optional(S.String),
+          ApproveTime: S.optional(S.Number),
+          CustomCreatedOn: S.optional(S.Number),
+        }),
+      ).annotate({ identifier: "CreateArchiveFlow" });
+    case 3:
+      return S.Array(__S(2482, __c155, 2));
+    case 4:
+      return S.suspend(() =>
+        S.Struct({
+          Operator: __S(16, __c1, 0),
+          ArchiveFlows: __S(2483, __c155, 3),
+          region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
+        }).pipe(
+          T.Action({ service: "ess", version: "2020-11-11", action: "CreateArchiveFlowTask" }),
+        ),
+      ).annotate({ identifier: "CreateArchiveFlowTaskRequest" });
+  }
+}
+function __c156(j: number): any {
+  switch (j) {
+    case 0:
+      return S.Array(S.String);
+  }
+}
+function __c157(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          Operator: __S(16, __c1, 0),
+          ExpireTime: S.Number,
+          region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
+        }).pipe(
+          T.Action({
+            service: "ess",
+            version: "2020-11-11",
+            action: "CreateOrganizationGroupInvitationLink",
+          }),
+        ),
+      ).annotate({ identifier: "CreateOrganizationGroupInvitationLinkRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          Link: S.optional(S.String),
+          ExpireTime: S.optional(S.Number),
+          JumpUrl: S.optional(S.String),
+          MiniAppPath: S.optional(S.String),
+          RequestId: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "CreateOrganizationGroupInvitationLinkResponse" });
+  }
+}
+function __c158(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          Operator: __S(16, __c1, 0),
+          ChangeType: S.Number,
+          Agent: S.optional(__S(32, __c2, 0)),
+          UnifiedSocialCreditCode: S.optional(S.String),
+          region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
+        }).pipe(
+          T.Action({
+            service: "ess",
+            version: "2020-11-11",
+            action: "CreateOrganizationInfoChangeUrl",
+          }),
+        ),
+      ).annotate({ identifier: "CreateOrganizationInfoChangeUrlRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          Url: S.optional(S.String),
+          ExpiredTime: S.optional(S.Number),
+          RequestId: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "CreateOrganizationInfoChangeUrlResponse" });
+  }
+}
+function __c159(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          OrganizationOpenId: S.String,
+          OperatorOpenId: S.String,
+        }),
+      ).annotate({ identifier: "ProxyOrganizationInfo" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          Operator: __S(16, __c1, 0),
+          BusinessId: S.String,
+          PartnerOrganizationId: S.String,
+          ApplicationInfo: __S(2560, __c160, 0),
+          ProxyOrganizationInfo: __S(2544, __c159, 0),
+          PartnerApplicationId: S.optional(S.String),
+          region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
+        }).pipe(
+          T.Action({
+            service: "ess",
+            version: "2020-11-11",
+            action: "CreatePartnerAuthorizationLink",
+          }),
+        ),
+      ).annotate({ identifier: "CreatePartnerAuthorizationLinkRequest" });
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          Link: S.optional(S.String),
+          ExpireTime: S.optional(S.Number),
+          RequestId: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "CreatePartnerAuthorizationLinkResponse" });
+  }
+}
+function __c160(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          CallbackUrl: S.String,
+          CallbackKey: S.optional(S.String),
+          CallbackToken: S.optional(S.String.pipe(T.SensitiveValue({}))),
+        }),
+      ).annotate({ identifier: "CallbackInfo" });
+  }
+}
+function __c161(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          Agent: S.optional(__S(32, __c2, 0)),
+          Operator: S.optional(__S(16, __c1, 0)),
+          AuthorizedOrganizationId: S.optional(S.String),
+          AuthorizedOrganizationName: S.optional(S.String),
+          SealTypes: S.optional(__S(2496, __c156, 0)),
+          AuthToMe: S.optional(S.Boolean),
+          LimitAuthType: S.optional(S.Number),
+          region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
+        }).pipe(
+          T.Action({
+            service: "ess",
+            version: "2020-11-11",
+            action: "CreatePartnerAutoSignAuthUrl",
+          }),
+        ),
+      ).annotate({ identifier: "CreatePartnerAutoSignAuthUrlRequest" });
+  }
+}
+function __c162(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          Url: S.optional(S.String),
+          MiniAppPath: S.optional(S.String),
+          ExpireTime: S.optional(S.Number),
+          RequestId: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "CreatePartnerAutoSignAuthUrlResponse" });
+  }
+}
+function __c163(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          Operator: __S(16, __c1, 0),
+          UserName: S.String,
+          IdCardType: S.String,
+          IdCardNumber: S.String,
+          Agent: S.optional(__S(32, __c2, 0)),
+          SceneKey: S.optional(S.String),
+          region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
+        }).pipe(
+          T.Action({
+            service: "ess",
+            version: "2020-11-11",
+            action: "CreatePersonAuthCertificateImage",
+          }),
+        ),
+      ).annotate({ identifier: "CreatePersonAuthCertificateImageRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          AuthCertUrl: S.optional(S.String),
+          ImageCertId: S.optional(S.String),
+          SerialNumber: S.optional(S.String),
+          ValidFrom: S.optional(S.Number),
+          ValidTo: S.optional(S.Number),
+          RequestId: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "CreatePersonAuthCertificateImageResponse" });
+  }
+}
+function __c164(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          UserName: S.String,
+          IdCardNumber: S.String,
+          SealName: S.String,
+          Agent: S.optional(__S(32, __c2, 0)),
+          Operator: S.optional(__S(16, __c1, 0)),
+          IdCardType: S.optional(S.String),
+          Mobile: S.optional(S.String),
+          FileId: S.optional(S.String),
+          SealColor: S.optional(S.String),
+          ProcessSeal: S.optional(S.Boolean),
+          SceneKey: S.optional(S.String),
+          region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
+        }).pipe(
+          T.Action({
+            service: "ess",
+            version: "2020-11-11",
+            action: "CreatePreparedPersonalEsign",
+          }),
+        ),
+      ).annotate({ identifier: "CreatePreparedPersonalEsignRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          SealId: S.optional(S.String),
+          RequestId: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "CreatePreparedPersonalEsignResponse" });
+  }
+}
+function __c165(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          Type: S.Number,
+          Title: S.String,
+          Description: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "CreateResultPageConfig" });
+    case 1:
+      return S.Array(__S(2640, __c165, 0));
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          CanEditFlow: S.optional(S.Boolean),
+          CanEditFormField: S.optional(S.Boolean),
+          HideShowFlowName: S.optional(S.Boolean),
+          HideShowFlowType: S.optional(S.Boolean),
+          HideShowDeadline: S.optional(S.Boolean),
+          CanSkipAddApprover: S.optional(S.Boolean),
+          SkipUploadFile: S.optional(S.Boolean),
+          ForbidEditFillComponent: S.optional(S.Boolean),
+          CustomCreateFlowDescription: S.optional(S.String),
+          ForbidAddApprover: S.optional(S.Boolean),
+          ForbidEditApprover: S.optional(S.Boolean),
+          ForbidEditFlowProperties: S.optional(S.Boolean),
+          HideComponentTypes: S.optional(__S(2496, __c156, 0)),
+          ShowComponentTypes: S.optional(__S(2496, __c156, 0)),
+          ResultPageConfig: S.optional(__S(2641, __c165, 1)),
+          SignComponentConfig: S.optional(__S(1984, __c124, 0)),
+          ForbidEditWatermark: S.optional(S.Boolean),
+          HideOperationSteps: S.optional(__S(896, __c56, 0)),
+          SelfName: S.optional(S.String),
+          HideSignCodeAfterStart: S.optional(S.Boolean),
+          PreviewAfterStart: S.optional(S.Boolean),
+          SignAfterStart: S.optional(S.Boolean),
+          NeedFlowDraft: S.optional(S.Boolean),
+          CcInfoVisibility: S.optional(S.Number),
+          SignComponentLimits: S.optional(__S(1617, __c101, 1)),
+        }),
+      ).annotate({ identifier: "CreateFlowOption" });
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          Operator: __S(16, __c1, 0),
+          FlowName: S.String,
+          ResourceId: S.optional(S.String),
+          ResourceType: S.optional(S.Number),
+          Unordered: S.optional(S.Boolean),
+          Deadline: S.optional(S.Number),
+          UserFlowTypeId: S.optional(S.String),
+          FlowType: S.optional(S.String),
+          Approvers: S.optional(__S(1824, __c114, 0)),
+          IntelligentStatus: S.optional(S.String),
+          Components: S.optional(__S(1136, __c71, 0)),
+          FlowOption: S.optional(__S(2642, __c165, 2)),
+          NeedSignReview: S.optional(S.Boolean),
+          NeedCreateReview: S.optional(S.Boolean),
+          UserData: S.optional(S.String),
+          CcInfos: S.optional(__S(1809, __c113, 1)),
+          FlowId: S.optional(S.String),
+          Agent: S.optional(__S(32, __c2, 0)),
+          InitiatorComponents: S.optional(__S(1137, __c71, 1)),
+          FlowDisplayType: S.optional(S.Number),
+          Workflow: S.optional(S.Boolean),
+          region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
+        }).pipe(T.Action({ service: "ess", version: "2020-11-11", action: "CreatePrepareFlow" })),
+      ).annotate({ identifier: "CreatePrepareFlowRequest" });
+    case 4:
+      return S.suspend(() =>
+        S.Struct({
+          Url: S.optional(S.String),
+          FlowId: S.optional(S.String),
+          DraftId: S.optional(S.String),
+          RequestId: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "CreatePrepareFlowResponse" });
+  }
+}
+function __c166(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          Operator: __S(16, __c1, 0),
+          FlowGroupName: S.String,
+          FlowGroupInfos: __S(2001, __c125, 1),
+          ResourceType: S.Number,
+          Agent: S.optional(__S(32, __c2, 0)),
+          FlowGroupOptions: S.optional(__S(2002, __c125, 2)),
+          FlowGroupType: S.optional(S.String),
+          FlowGroupDeadline: S.optional(S.Number),
+          region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
+        }).pipe(
+          T.Action({ service: "ess", version: "2020-11-11", action: "CreatePrepareFlowGroup" }),
+        ),
+      ).annotate({ identifier: "CreatePrepareFlowGroupRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          FlowGroupId: S.optional(S.String),
+          PrepareUrl: S.optional(S.String),
+          RequestId: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "CreatePrepareFlowGroupResponse" });
+  }
+}
+function __c167(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          Reason: S.String,
+          RemainInForceItem: S.optional(S.String),
+          OriginalExpenseSettlement: S.optional(S.String),
+          OriginalOtherSettlement: S.optional(S.String),
+          OtherDeals: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "RelieveInfo" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          Name: S.String,
+          Mobile: S.String,
+          ApproverType: S.optional(S.String),
+          ApproverSignComponentType: S.optional(S.String),
+          ApproverSignRole: S.optional(S.String),
+          ApproverSignSealId: S.optional(S.String),
+          RelievedApproverRecipientId: S.optional(S.String),
+          PinCode: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "ReleasedApprover" });
+    case 2:
+      return S.Array(__S(2673, __c167, 1));
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          Operator: __S(16, __c1, 0),
+          NeedRelievedFlowId: S.String,
+          ReliveInfo: __S(2672, __c167, 0),
+          Agent: S.optional(__S(32, __c2, 0)),
+          ReleasedApprovers: S.optional(__S(2674, __c167, 2)),
+          Deadline: S.optional(S.Number),
+          UserData: S.optional(S.String),
+          FlowName: S.optional(S.String),
+          region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
+        }).pipe(T.Action({ service: "ess", version: "2020-11-11", action: "CreateReleaseFlow" })),
+      ).annotate({ identifier: "CreateReleaseFlowRequest" });
+  }
+}
+function __c168(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          RequestAction: S.String,
+          IV: S.String,
+          EncryptedData: S.String,
+          EncryptionSignature: S.optional(S.String),
+          region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
+        }).pipe(
+          T.Action({
+            service: "ess",
+            version: "2020-11-11",
+            action: "CreateRequestWithEncryption",
+          }),
+        ),
+      ).annotate({ identifier: "CreateRequestWithEncryptionRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          IV: S.optional(S.String),
+          EncryptedData: S.optional(S.String),
+          EncryptionSignature: S.optional(S.String),
+          RequestId: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "CreateRequestWithEncryptionResponse" });
+  }
+}
+function __c169(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          ChangeAdminOrganizationId: S.String,
+          NewAdminName: S.String,
+          AuthFiles: __S(2496, __c156, 0),
+          NewAdminMobile: S.optional(S.String),
+          NewAdminIdCardType: S.optional(S.String),
+          NewAdminIdCardNumber: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "AdminChangeInvitationInfo" });
+    case 1:
+      return S.Array(__S(2704, __c169, 0));
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          Operator: __S(16, __c1, 0),
+          AdminChangeInvitationInfos: __S(2705, __c169, 1),
+          Agent: S.optional(__S(32, __c2, 0)),
+          region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
+        }).pipe(
+          T.Action({
+            service: "ess",
+            version: "2020-11-11",
+            action: "CreateBatchAdminChangeInvitations",
+          }),
+        ),
+      ).annotate({ identifier: "CreateBatchAdminChangeInvitationsRequest" });
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          ErrorMessages: S.optional(__S(2496, __c156, 0)),
+          RequestId: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "CreateBatchAdminChangeInvitationsResponse" });
+  }
+}
+function __c170(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          Operator: __S(16, __c1, 0),
+          RiskId: S.optional(S.String),
+          FeedbackResult: S.optional(S.Number),
+          Reason: S.optional(S.String),
+          region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
+        }).pipe(
+          T.Action({
+            service: "ess",
+            version: "2020-11-11",
+            action: "CreateRiskIdentificationTaskFeedback",
+          }),
+        ),
+      ).annotate({ identifier: "CreateRiskIdentificationTaskFeedbackRequest" });
+  }
+}
+function __c171(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          FlowGroupApproverInfos: S.optional(__S(1105, __c69, 1)),
+        }),
+      ).annotate({ identifier: "FlowGroupUrlInfo" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          VideoVerifyTimesLimit: S.optional(S.Number),
+          Intention: S.optional(__S(1157, __c72, 5)),
+          ApproverSignTypes: S.optional(__S(896, __c56, 0)),
+        }),
+      ).annotate({ identifier: "SchemeUrlSignConfig" });
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          Operator: __S(16, __c1, 0),
+          OrganizationName: S.optional(S.String),
+          Name: S.optional(S.String),
+          Mobile: S.optional(S.String),
+          IdCardType: S.optional(S.String),
+          IdCardNumber: S.optional(S.String),
+          EndPoint: S.optional(S.String),
+          FlowId: S.optional(S.String),
+          FlowGroupId: S.optional(S.String),
+          PathType: S.optional(S.Number),
+          AutoJumpBack: S.optional(S.Boolean),
+          Agent: S.optional(__S(32, __c2, 0)),
+          Hides: S.optional(__S(896, __c56, 0)),
+          RecipientId: S.optional(S.String),
+          FlowGroupUrlInfo: S.optional(__S(2736, __c171, 0)),
+          UrlUseEnv: S.optional(S.String),
+          PickUpAfterJoined: S.optional(S.Boolean),
+          CanSkipReadFlow: S.optional(S.Boolean),
+          SignConfig: S.optional(__S(2737, __c171, 1)),
+          region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
+        }).pipe(T.Action({ service: "ess", version: "2020-11-11", action: "CreateSchemeUrl" })),
+      ).annotate({ identifier: "CreateSchemeUrlRequest" });
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          SchemeUrl: S.optional(S.String),
+          SchemeQrcodeUrl: S.optional(S.String),
+          RequestId: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "CreateSchemeUrlResponse" });
+  }
+}
+function __c172(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          Operator: __S(16, __c1, 0),
+          SealName: S.String,
+          Agent: S.optional(__S(32, __c2, 0)),
+          GenerateSource: S.optional(S.String),
+          SealType: S.optional(S.String),
+          SubSealType: S.optional(S.String),
+          FileName: S.optional(S.String),
+          Image: S.optional(S.String),
+          Width: S.optional(S.Number),
+          Height: S.optional(S.Number),
+          Color: S.optional(S.String),
+          SealHorizontalText: S.optional(S.String),
+          SealChordText: S.optional(S.String),
+          SealCentralType: S.optional(S.String),
+          FileToken: S.optional(S.String.pipe(T.SensitiveValue({}))),
+          SealStyle: S.optional(S.String),
+          SealSize: S.optional(S.String),
+          TaxIdentifyCode: S.optional(S.String),
+          SealDescription: S.optional(S.String),
+          Options: S.optional(__S(2769, __c173, 1)),
+          region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
+        }).pipe(T.Action({ service: "ess", version: "2020-11-11", action: "CreateSeal" })),
+      ).annotate({ identifier: "CreateSealRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          SealId: S.optional(S.String),
+          ImageUrl: S.optional(S.String),
+          SealOperatorVerifyPath: S.optional(S.String),
+          SealOperatorVerifyQrcodeUrl: S.optional(S.String),
+          PreviewFileUrl: S.optional(S.String),
+          PreviewPdfUrl: S.optional(S.String),
+          RequestId: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "CreateSealResponse" });
+  }
+}
+function __c173(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          Key: S.String,
+          Value: S.String,
+        }),
+      ).annotate({ identifier: "Option" });
+    case 1:
+      return S.Array(__S(2768, __c173, 0));
+  }
+}
+function __c174(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          FlowIds: S.optional(__S(2496, __c156, 0)),
+          FlowGroupIds: S.optional(__S(2496, __c156, 0)),
+        }),
+      ).annotate({ identifier: "SealPolicyAuthorizationFlows" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          Operator: __S(16, __c1, 0),
+          Users: __S(2800, __c175, 0),
+          SealId: S.String,
+          Expired: S.Number,
+          UserIds: S.optional(__S(2496, __c156, 0)),
+          Policy: S.optional(S.String),
+          Agent: S.optional(__S(32, __c2, 0)),
+          Options: S.optional(__S(2769, __c173, 1)),
+          AuthorizationFlows: S.optional(__S(2784, __c174, 0)),
+          region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
+        }).pipe(T.Action({ service: "ess", version: "2020-11-11", action: "CreateSealPolicy" })),
+      ).annotate({ identifier: "CreateSealPolicyRequest" });
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          UserIds: S.optional(__S(2496, __c156, 0)),
+          SealOperatorVerifyPath: S.optional(S.String),
+          SealOperatorVerifyQrcodeUrl: S.optional(S.String),
+          RequestId: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "CreateSealPolicyResponse" });
+  }
+}
+function __c175(j: number): any {
+  switch (j) {
+    case 0:
+      return S.Array(__S(16, __c1, 0));
+  }
+}
+function __c176(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          Operator: __S(16, __c1, 0),
+          Employees: __S(2832, __c177, 0),
+          SsoApplicationId: S.String,
+          Agent: S.optional(__S(32, __c2, 0)),
+          region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
+        }).pipe(
+          T.Action({
+            service: "ess",
+            version: "2020-11-11",
+            action: "CreateSingleSignOnEmployees",
+          }),
+        ),
+      ).annotate({ identifier: "CreateSingleSignOnEmployeesRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          ErrorMessages: S.optional(__S(2496, __c156, 0)),
+          Status: S.optional(S.Number),
+          RequestId: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "CreateSingleSignOnEmployeesResponse" });
+  }
+}
+function __c177(j: number): any {
+  switch (j) {
+    case 0:
+      return S.Array(__S(2848, __c178, 0));
+  }
+}
+function __c178(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          OpenId: S.String,
+          Name: S.String,
+          Mobile: S.String,
+          UserId: S.optional(S.String),
+          Email: S.optional(S.String),
+          RoleIds: S.optional(__S(2496, __c156, 0)),
+          IsVerified: S.optional(S.Boolean),
+          CreatedOn: S.optional(S.Number),
+        }),
+      ).annotate({ identifier: "SingleSignOnEmployees" });
+  }
+}
+function __c179(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          UserInfo: __S(2288, __c143, 0),
+          CertInfoCallback: S.optional(S.Boolean),
+          UserDefineSeal: S.optional(S.Boolean),
+          SealImgCallback: S.optional(S.Boolean),
+          VerifyChannels: S.optional(__S(2496, __c156, 0)),
+          LicenseType: S.optional(S.Number),
+          JumpUrl: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "AutoSignConfig" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          Operator: __S(16, __c1, 0),
+          SceneKey: S.String,
+          AutoSignConfig: __S(2864, __c179, 0),
+          UrlType: S.optional(S.String),
+          NotifyType: S.optional(S.String),
+          NotifyAddress: S.optional(S.String),
+          ExpiredTime: S.optional(S.Number),
+          Agent: S.optional(__S(32, __c2, 0)),
+          UserData: S.optional(S.String),
+          EndPoint: S.optional(S.String),
+          region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
+        }).pipe(
+          T.Action({
+            service: "ess",
+            version: "2020-11-11",
+            action: "CreateUserAutoSignEnableUrl",
+          }),
+        ),
+      ).annotate({ identifier: "CreateUserAutoSignEnableUrlRequest" });
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          Url: S.optional(S.String),
+          AppId: S.optional(S.String),
+          AppOriginalId: S.optional(S.String),
+          Path: S.optional(S.String),
+          QrCode: S.optional(S.String),
+          UrlType: S.optional(S.String),
+          RequestId: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "CreateUserAutoSignEnableUrlResponse" });
+  }
+}
+function __c180(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          Operator: __S(16, __c1, 0),
+          SceneKey: S.String,
+          UserInfo: __S(2288, __c143, 0),
+          Agent: S.optional(__S(32, __c2, 0)),
+          ExpiredTime: S.optional(S.Number),
+          EndPoint: S.optional(S.String),
+          region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
+        }).pipe(
+          T.Action({ service: "ess", version: "2020-11-11", action: "CreateUserAutoSignSealUrl" }),
+        ),
+      ).annotate({ identifier: "CreateUserAutoSignSealUrlRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          AppId: S.optional(S.String),
+          AppOriginalId: S.optional(S.String),
+          Url: S.optional(S.String),
+          Path: S.optional(S.String),
+          QrCode: S.optional(S.String),
+          RequestId: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "CreateUserAutoSignSealUrlResponse" });
+  }
+}
+function __c181(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          Operator: __S(16, __c1, 0),
+          Agent: S.optional(__S(32, __c2, 0)),
+          UserId: S.optional(S.String),
+          UserAccountType: S.optional(S.Number),
+          Name: S.optional(S.String),
+          IdCardType: S.optional(S.String),
+          IdCardNumber: S.optional(S.String),
+          Endpoint: S.optional(S.String),
+          UserData: S.optional(S.String),
+          region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
+        }).pipe(
+          T.Action({ service: "ess", version: "2020-11-11", action: "CreateUserMobileChangeUrl" }),
+        ),
+      ).annotate({ identifier: "CreateUserMobileChangeUrlRequest" });
+  }
+}
+function __c182(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          Operator: __S(16, __c1, 0),
+          Endpoint: S.optional(S.String),
+          UserData: S.optional(S.String),
+          region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
+        }).pipe(
+          T.Action({ service: "ess", version: "2020-11-11", action: "CreateUserNameChangeUrl" }),
+        ),
+      ).annotate({ identifier: "CreateUserNameChangeUrlRequest" });
+  }
+}
+function __c183(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          UserVerifyUrl: S.optional(S.String),
+          ExpireTime: S.optional(S.Number),
+          MiniAppId: S.optional(S.String),
+          RequestId: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "CreateUserNameChangeUrlResponse" });
+  }
+}
+function __c184(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          Operator: __S(16, __c1, 0),
+          Name: S.optional(S.String),
+          IdCardNumber: S.optional(S.String),
+          IdCardType: S.optional(S.String),
+          Mobile: S.optional(S.String),
+          JumpUrl: S.optional(S.String),
+          Endpoint: S.optional(S.String),
+          AutoJumpBack: S.optional(S.Boolean),
+          UserData: S.optional(S.String),
+          UserVerifyTypes: S.optional(__S(896, __c56, 0)),
+          region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
+        }).pipe(T.Action({ service: "ess", version: "2020-11-11", action: "CreateUserVerifyUrl" })),
+      ).annotate({ identifier: "CreateUserVerifyUrlRequest" });
+  }
+}
+function __c185(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          Operator: __S(16, __c1, 0),
+          NewAdminName: S.String,
+          NewAdminMobile: S.optional(S.String),
+          NewAdminIdCardType: S.optional(S.String),
+          NewAdminIdCardNumber: S.optional(S.String),
+          NotifyType: S.optional(S.String),
+          Endpoint: S.optional(S.String),
+          region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
+        }).pipe(
+          T.Action({
+            service: "ess",
+            version: "2020-11-11",
+            action: "CreateBatchAdminChangeInvitationsUrl",
+          }),
+        ),
+      ).annotate({ identifier: "CreateBatchAdminChangeInvitationsUrlRequest" });
+  }
+}
+function __c186(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          Url: S.optional(S.String),
+          ExpireTime: S.optional(S.Number),
+          RequestId: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "CreateBatchAdminChangeInvitationsUrlResponse" });
+  }
+}
+function __c187(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          DisplaySignBrandLogo: S.optional(S.Boolean),
+          WebEmbedThemeColor: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "WebThemeConfig" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          Operator: __S(16, __c1, 0),
+          ThemeType: S.String,
+          WebThemeConfig: __S(2992, __c187, 0),
+          Agent: S.optional(__S(32, __c2, 0)),
+          region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
+        }).pipe(
+          T.Action({ service: "ess", version: "2020-11-11", action: "CreateWebThemeConfig" }),
+        ),
+      ).annotate({ identifier: "CreateWebThemeConfigRequest" });
+  }
+}
+function __c188(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          Operator: __S(16, __c1, 0),
+          UserIds: __S(2496, __c156, 0),
+          ExtendServiceType: S.optional(S.String),
+          Agent: S.optional(__S(32, __c2, 0)),
+          region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
+        }).pipe(
+          T.Action({
+            service: "ess",
+            version: "2020-11-11",
+            action: "DeleteExtendedServiceAuthInfos",
+          }),
+        ),
+      ).annotate({ identifier: "DeleteExtendedServiceAuthInfosRequest" });
+  }
+}
+function __c189(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          Operator: __S(16, __c1, 0),
+          DeptId: S.String,
+          Agent: S.optional(__S(32, __c2, 0)),
+          ReceiveDeptId: S.optional(S.String),
+          region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
+        }).pipe(
+          T.Action({
+            service: "ess",
+            version: "2020-11-11",
+            action: "DeleteIntegrationDepartment",
+          }),
+        ),
+      ).annotate({ identifier: "DeleteIntegrationDepartmentRequest" });
+  }
+}
+function __c190(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          Operator: __S(16, __c1, 0),
+          Employees: __S(2212, __c138, 4),
+          Agent: S.optional(__S(32, __c2, 0)),
+          region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
+        }).pipe(
+          T.Action({ service: "ess", version: "2020-11-11", action: "DeleteIntegrationEmployees" }),
+        ),
+      ).annotate({ identifier: "DeleteIntegrationEmployeesRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          DisplayName: S.optional(S.String),
+          Mobile: S.optional(S.String),
+          UserId: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "SuccessDeleteStaffData" });
+    case 2:
+      return S.Array(__S(3041, __c190, 1));
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          UserId: S.optional(S.String),
+          OpenId: S.optional(S.String),
+          Reason: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "FailedDeleteStaffData" });
+    case 4:
+      return S.Array(__S(3043, __c190, 3));
+    case 5:
+      return S.suspend(() =>
+        S.Struct({
+          SuccessEmployeeData: S.optional(__S(3042, __c190, 2)),
+          FailedEmployeeData: S.optional(__S(3044, __c190, 4)),
+        }),
+      ).annotate({ identifier: "DeleteStaffsResult" });
+    case 6:
+      return S.suspend(() =>
+        S.Struct({
+          DeleteEmployeeResult: S.optional(__S(3045, __c190, 5)),
+          RequestId: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "DeleteIntegrationEmployeesResponse" });
+  }
+}
+function __c191(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          Operator: __S(16, __c1, 0),
+          RoleId: S.String,
+          Users: __S(2800, __c175, 0),
+          Agent: S.optional(__S(32, __c2, 0)),
+          region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
+        }).pipe(
+          T.Action({ service: "ess", version: "2020-11-11", action: "DeleteIntegrationRoleUsers" }),
+        ),
+      ).annotate({ identifier: "DeleteIntegrationRoleUsersRequest" });
+  }
+}
+function __c192(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          Operator: __S(16, __c1, 0),
+          AuthorizationIds: S.optional(__S(2496, __c156, 0)),
+          AdminName: S.optional(S.String),
+          AdminMobile: S.optional(S.String),
+          Agent: S.optional(__S(32, __c2, 0)),
+          region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
+        }).pipe(
+          T.Action({
+            service: "ess",
+            version: "2020-11-11",
+            action: "DeleteOrganizationAuthorizations",
+          }),
+        ),
+      ).annotate({ identifier: "DeleteOrganizationAuthorizationsRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          AuthorizationId: S.optional(S.String),
+          OrganizationName: S.optional(S.String),
+          Errormessage: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "DeleteOrganizationAuthorizationInfo" });
+    case 2:
+      return S.Array(__S(3073, __c192, 1));
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          DeleteOrganizationAuthorizationInfos: S.optional(__S(3074, __c192, 2)),
+          Status: S.optional(S.Number),
+          RequestId: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "DeleteOrganizationAuthorizationsResponse" });
+  }
+}
+function __c193(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          Operator: __S(16, __c1, 0),
+          PolicyIds: S.optional(__S(2496, __c156, 0)),
+          SealId: S.optional(S.String),
+          UserIds: S.optional(__S(2496, __c156, 0)),
+          Agent: S.optional(__S(32, __c2, 0)),
+          region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
+        }).pipe(T.Action({ service: "ess", version: "2020-11-11", action: "DeleteSealPolicies" })),
+      ).annotate({ identifier: "DeleteSealPoliciesRequest" });
+  }
+}
+function __c194(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          Operator: __S(16, __c1, 0),
+          SsoApplicationId: S.String,
+          OpenId: S.String,
+          Agent: S.optional(__S(32, __c2, 0)),
+          region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
+        }).pipe(
+          T.Action({
+            service: "ess",
+            version: "2020-11-11",
+            action: "DeleteSingleSignOnEmployees",
+          }),
+        ),
+      ).annotate({ identifier: "DeleteSingleSignOnEmployeesRequest" });
+  }
+}
+function __c195(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          Operator: __S(16, __c1, 0),
+          TaskId: S.String,
+          region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
+        }).pipe(
+          T.Action({ service: "ess", version: "2020-11-11", action: "DescribeArchiveFlowTask" }),
+        ),
+      ).annotate({ identifier: "DescribeArchiveFlowTaskRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          FlowId: S.optional(S.String),
+          ArchiveFlowStatus: S.optional(S.Number),
+          BusinessId: S.optional(S.String),
+          ResourceIdList: S.optional(__S(2496, __c156, 0)),
+          ErrorMessage: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "ArchiveFlowResult" });
+    case 2:
+      return S.Array(__S(3121, __c195, 1));
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          Status: S.optional(S.Number),
+          ArchiveFlowResults: S.optional(__S(3122, __c195, 2)),
+          RequestId: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "DescribeArchiveFlowTaskResponse" });
+  }
+}
+function __c196(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          Operator: __S(16, __c1, 0),
+          Agent: S.optional(__S(32, __c2, 0)),
+          TaskIds: S.optional(__S(2496, __c156, 0)),
+          region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
+        }).pipe(
+          T.Action({
+            service: "ess",
+            version: "2020-11-11",
+            action: "DescribeBatchOrganizationRegistrationTasks",
+          }),
+        ),
+      ).annotate({ identifier: "DescribeBatchOrganizationRegistrationTasksRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          TaskId: S.optional(S.String),
+          Status: S.optional(S.String),
+          ErrorMessage: S.optional(S.String),
+          AuthorizationInfoId: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "BatchOrganizationRegistrationTasksDetails" });
+    case 2:
+      return S.Array(__S(3137, __c196, 1));
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          Details: S.optional(__S(3138, __c196, 2)),
+          RequestId: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "DescribeBatchOrganizationRegistrationTasksResponse" });
+  }
+}
+function __c197(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          Operator: __S(16, __c1, 0),
+          FlowIds: __S(2496, __c156, 0),
+          Agent: S.optional(__S(32, __c2, 0)),
+          region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
+        }).pipe(
+          T.Action({ service: "ess", version: "2020-11-11", action: "CreateBatchCancelFlowUrl" }),
+        ),
+      ).annotate({ identifier: "CreateBatchCancelFlowUrlRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          BatchCancelFlowUrl: S.optional(S.String),
+          FailMessages: S.optional(__S(2496, __c156, 0)),
+          UrlExpireOn: S.optional(S.String),
+          TaskId: S.optional(S.String),
+          RequestId: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "CreateBatchCancelFlowUrlResponse" });
+  }
+}
+function __c198(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          Operator: __S(16, __c1, 0),
+          TaskId: S.String,
+          Agent: S.optional(__S(32, __c2, 0)),
+          region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
+        }).pipe(
+          T.Action({
+            service: "ess",
+            version: "2020-11-11",
+            action: "DescribeBatchOrganizationRegistrationUrls",
+          }),
+        ),
+      ).annotate({ identifier: "DescribeBatchOrganizationRegistrationUrlsRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          AuthUrl: S.optional(S.String),
+          ErrorMessage: S.optional(S.String),
+          SubTaskId: S.optional(S.String),
+          OrganizationName: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "OrganizationAuthUrl" });
+    case 2:
+      return S.Array(__S(3169, __c198, 1));
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          OrganizationAuthUrls: S.optional(__S(3170, __c198, 2)),
+          RequestId: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "DescribeBatchOrganizationRegistrationUrlsResponse" });
+  }
+}
+function __c199(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          StartTime: S.String,
+          EndTime: S.String,
+          QuotaType: S.optional(S.String),
+          DisplaySubEnterprise: S.optional(S.Boolean),
+          Operator: S.optional(__S(16, __c1, 0)),
+          region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
+        }).pipe(T.Action({ service: "ess", version: "2020-11-11", action: "DescribeBillUsage" })),
+      ).annotate({ identifier: "DescribeBillUsageRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          Total: S.optional(S.Number),
+          Used: S.optional(S.Number),
+          Available: S.optional(S.Number),
+          QuotaType: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "OrgBillSummary" });
+    case 2:
+      return S.Array(__S(3185, __c199, 1));
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          Used: S.optional(S.Number),
+          QuotaType: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "SubOrgBillUsage" });
+    case 4:
+      return S.Array(__S(3187, __c199, 3));
+    case 5:
+      return S.suspend(() =>
+        S.Struct({
+          OrganizationName: S.optional(S.String),
+          Usage: S.optional(__S(3188, __c199, 4)),
+        }),
+      ).annotate({ identifier: "SubOrgBillSummary" });
+    case 6:
+      return S.Array(__S(3189, __c199, 5));
+    case 7:
+      return S.suspend(() =>
+        S.Struct({
+          Summary: S.optional(__S(3186, __c199, 2)),
+          SubOrgSummary: S.optional(__S(3190, __c199, 6)),
+          RequestId: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "DescribeBillUsageResponse" });
+  }
+}
+function __c200(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          StartTime: S.String,
+          EndTime: S.String,
+          Offset: S.optional(S.Number),
+          Limit: S.optional(S.Number),
+          QuotaType: S.optional(S.String),
+          Agent: S.optional(__S(32, __c2, 0)),
+          region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
+        }).pipe(
+          T.Action({ service: "ess", version: "2020-11-11", action: "DescribeBillUsageDetail" }),
+        ),
+      ).annotate({ identifier: "DescribeBillUsageDetailRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          FlowId: S.optional(S.String),
+          OperatorName: S.optional(S.String),
+          CreateOrganizationName: S.optional(S.String),
+          FlowName: S.optional(S.String),
+          Status: S.optional(S.Number),
+          QuotaType: S.optional(S.String),
+          UseCount: S.optional(S.Number),
+          CostTime: S.optional(S.Number),
+          QuotaName: S.optional(S.String),
+          CostType: S.optional(S.Number),
+          Remark: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "BillUsageDetail" });
+    case 2:
+      return S.Array(__S(3201, __c200, 1));
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          Total: S.optional(S.Number),
+          Details: S.optional(__S(3202, __c200, 2)),
+          RequestId: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "DescribeBillUsageDetailResponse" });
+  }
+}
+function __c201(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          Operator: __S(16, __c1, 0),
+          TaskId: S.String,
+          Agent: S.optional(__S(32, __c2, 0)),
+          CancelType: S.optional(S.Number),
+          region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
+        }).pipe(
+          T.Action({ service: "ess", version: "2020-11-11", action: "DescribeCancelFlowsTask" }),
+        ),
+      ).annotate({ identifier: "DescribeCancelFlowsTaskRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          FlowId: S.optional(S.String),
+          Reason: S.optional(S.String),
+          FlowName: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "CancelFailureFlow" });
+    case 2:
+      return S.Array(__S(3217, __c201, 1));
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          TaskId: S.optional(S.String),
+          TaskStatus: S.optional(S.String),
+          SuccessFlowIds: S.optional(__S(2496, __c156, 0)),
+          FailureFlows: S.optional(__S(3218, __c201, 2)),
+          RequestId: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "DescribeCancelFlowsTaskResponse" });
+  }
+}
+function __c202(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          Operator: __S(16, __c1, 0),
+          TaskId: S.String,
+          ShowDetail: S.optional(S.Boolean),
+          Filters: S.optional(__S(3264, __c204, 0)),
+          region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
+        }).pipe(
+          T.Action({
+            service: "ess",
+            version: "2020-11-11",
+            action: "DescribeContractComparisonTask",
+          }),
+        ),
+      ).annotate({ identifier: "DescribeContractComparisonTaskRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          ComparisonPointId: S.optional(S.String),
+          ComparisonType: S.optional(S.String),
+          ContentType: S.optional(S.String),
+          OriginText: S.optional(S.String),
+          DiffText: S.optional(S.String),
+          FormatType: S.optional(S.Number),
+          PageNumber: S.optional(S.Number),
+        }),
+      ).annotate({ identifier: "ComparisonDetail" });
+    case 2:
+      return S.Array(__S(3233, __c202, 1));
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          TaskId: S.optional(S.String),
+          Status: S.optional(S.Number),
+          Message: S.optional(S.String),
+          OriginalFileResourceId: S.optional(S.String),
+          DiffFileResourceId: S.optional(S.String),
+          Comment: S.optional(S.String),
+          TotalDiffCount: S.optional(S.Number),
+          AddDiffCount: S.optional(S.Number),
+          ChangeDiffCount: S.optional(S.Number),
+          DeleteDiffCount: S.optional(S.Number),
+          Operator: S.optional(S.String),
+          CreateTime: S.optional(S.Number),
+          ComparisonDetail: S.optional(__S(3234, __c202, 2)),
+          RequestId: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "DescribeContractComparisonTaskResponse" });
+  }
+}
+function __c203(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          Key: S.String,
+          Values: __S(2496, __c156, 0),
+        }),
+      ).annotate({ identifier: "Filter" });
+  }
+}
+function __c204(j: number): any {
+  switch (j) {
+    case 0:
+      return S.Array(__S(3248, __c203, 0));
+  }
+}
+function __c205(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          Values: __S(896, __c56, 0),
+        }),
+      ).annotate({ identifier: "FormatConfigs" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          Operator: __S(16, __c1, 0),
+          TaskId: S.String,
+          FormatConfigs: S.optional(__S(3280, __c205, 0)),
+          region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
+        }).pipe(
+          T.Action({
+            service: "ess",
+            version: "2020-11-11",
+            action: "DescribeContractDiffTaskWebUrl",
+          }),
+        ),
+      ).annotate({ identifier: "DescribeContractDiffTaskWebUrlRequest" });
+  }
+}
+function __c206(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          Operator: __S(16, __c1, 0),
+          ChecklistId: S.String,
+          Agent: S.optional(__S(32, __c2, 0)),
+          region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
+        }).pipe(
+          T.Action({
+            service: "ess",
+            version: "2020-11-11",
+            action: "DescribeContractReviewChecklist",
+          }),
+        ),
+      ).annotate({ identifier: "DescribeContractReviewChecklistRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          ChecklistId: S.optional(S.String),
+          Name: S.optional(S.String),
+          Enabled: S.optional(S.Boolean),
+          Categories: S.optional(__S(3315, __c207, 3)),
+          RequestId: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "DescribeContractReviewChecklistResponse" });
+  }
+}
+function __c207(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          Summary: S.String,
+          Explanation: S.String,
+          RiskLevel: S.String,
+          Id: S.optional(S.String),
+          IsIndispensable: S.optional(S.Boolean),
+          IsConsistentWithReferenceItem: S.optional(S.Boolean),
+          ReferenceItem: S.optional(S.String),
+          Suggestion: S.optional(S.String),
+          AiSuggestion: S.optional(S.String),
+          RiskPresentation: S.optional(__S(2496, __c156, 0)),
+        }),
+      ).annotate({ identifier: "ChecklistPoint" });
+    case 1:
+      return S.Array(__S(3312, __c207, 0));
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          Name: S.String,
+          Points: S.optional(__S(3313, __c207, 1)),
+        }),
+      ).annotate({ identifier: "ChecklistCategory" });
+    case 3:
+      return S.Array(__S(3314, __c207, 2));
+  }
+}
+function __c208(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          DisableCreateChecklist: S.optional(S.Boolean),
+        }),
+      ).annotate({ identifier: "ContractReviewChecklistWebUrlOption" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          Operator: __S(16, __c1, 0),
+          Option: S.optional(__S(3328, __c208, 0)),
+          region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
+        }).pipe(
+          T.Action({
+            service: "ess",
+            version: "2020-11-11",
+            action: "DescribeContractReviewChecklistsWebUrl",
+          }),
+        ),
+      ).annotate({ identifier: "DescribeContractReviewChecklistsWebUrlRequest" });
+  }
+}
+function __c209(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          Operator: __S(16, __c1, 0),
+          Id: S.String,
+          region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
+        }).pipe(
+          T.Action({
+            service: "ess",
+            version: "2020-11-11",
+            action: "DescribeContractReviewChecklistWebUrl",
+          }),
+        ),
+      ).annotate({ identifier: "DescribeContractReviewChecklistWebUrlRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          WebUrl: S.optional(S.String),
+          Id: S.optional(S.String),
+          RequestId: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "DescribeContractReviewChecklistWebUrlResponse" });
+  }
+}
+function __c210(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          Operator: __S(16, __c1, 0),
+          TaskId: S.String,
+          Agent: S.optional(__S(32, __c2, 0)),
+          region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
+        }).pipe(
+          T.Action({
+            service: "ess",
+            version: "2020-11-11",
+            action: "DescribeContractReviewMarkedRiskExportTask",
+          }),
+        ),
+      ).annotate({ identifier: "DescribeContractReviewMarkedRiskExportTaskRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          Url: S.optional(S.String),
+          Status: S.optional(S.Number),
+          RequestId: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "DescribeContractReviewMarkedRiskExportTaskResponse" });
   }
 }
 // Schema table: entry i is schema j of builder f, made on first reach.

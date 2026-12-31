@@ -83,7 +83,7 @@ export type ProductLimitScopeEnum = "SCOPE_UNSPECIFIED" | "ADS_NON_EEA" | "ADS_E
 /** The limit for products. */
 export interface ProductLimit {
   /** Required. The maximum number of products that are allowed in the account in the given scope. */
-  limit?: string | undefined;
+  limit?: bigint | undefined;
   /** Required. The scope of the product limit. */
   scope?: ProductLimitScopeEnum | undefined;
 }
@@ -99,12 +99,12 @@ export interface ListAccountsLimitsRequest {
   fields?: string | undefined;
   /** Optional. The maximum number of limits to return. The service may return fewer than this value. If unspecified, at most 100 limits will be returned. The maximum value is 100; values above 100 will be coerced to 100. */
   pageSize?: number | undefined;
-  /** Required. A filter on the limit `type` is required, for example, `type = "products"`. */
-  filter?: string | undefined;
-  /** Required. The parent account. Format: `accounts/{account}` */
-  parent: string;
   /** Optional. A page token, received from a previous `ListAccountLimits` call. Provide this to retrieve the subsequent page. When paginating, all other parameters provided to `ListAccountLimits` must match the call that provided the page token. */
   pageToken?: string | undefined;
+  /** Required. The parent account. Format: `accounts/{account}` */
+  parent: string;
+  /** Required. A filter on the limit `type` is required, for example, `type = "products"`. */
+  filter?: string | undefined;
 }
 export type AccountLimitList = Array<AccountLimit>;
 /** Response message for the `ListAccountLimits` method. */
@@ -126,36 +126,36 @@ export interface ListAccountsQuotasRequest {
 }
 /** The method details per method in the Merchant API. */
 export interface MethodDetails {
-  /** Output only. The sub-API that the method belongs to. */
-  subapi?: string | undefined;
+  /** Output only. The API version that the method belongs to. */
+  version?: string | undefined;
   /** Output only. The path for the method such as `products/v1/productInputs.insert` */
   path?: string | undefined;
   /** Output only. The name of the method for example `products.list`. */
   method?: string | undefined;
-  /** Output only. The API version that the method belongs to. */
-  version?: string | undefined;
+  /** Output only. The sub-API that the method belongs to. */
+  subapi?: string | undefined;
 }
 export type MethodDetailsList = Array<MethodDetails>;
 /** The group information for methods in the Merchant API. The quota is shared between all methods in the group. Even if none of the methods within the group have usage the information for the group is returned. For more information, see [Quotas and limits overview](https://developers.google.com/merchant/api/guides/quotas-limits/overview) and [Quotas](https://developers.google.com/merchant/api/guides/quotas-limits/quotas). */
 export interface QuotaGroup {
   /** Identifier. The resource name of the quota group. Format: accounts/{account}/quotas/{group} Note: There is no guarantee on the format of {group} */
   name?: string | undefined;
+  /** Output only. The current quota usage, meaning the number of calls already made on a given day to the methods in the group. The daily quota limits reset at 12:00 PM midday UTC. */
+  quotaUsage?: bigint | undefined;
+  /** Output only. The maximum number of calls allowed per minute for the group. */
+  quotaMinuteLimit?: bigint | undefined;
   /** Output only. List of all methods group quota applies to. */
   methodDetails?: MethodDetailsList | undefined;
-  /** Output only. The current quota usage, meaning the number of calls already made on a given day to the methods in the group. The daily quota limits reset at 12:00 PM midday UTC. */
-  quotaUsage?: string | undefined;
   /** Output only. The maximum number of calls allowed per day for the group. */
-  quotaLimit?: string | undefined;
-  /** Output only. The maximum number of calls allowed per minute for the group. */
-  quotaMinuteLimit?: string | undefined;
+  quotaLimit?: bigint | undefined;
 }
 export type QuotaGroupList = Array<QuotaGroup>;
 /** Response message for the ListMethodGroups method. */
 export interface ListQuotaGroupsResponse {
-  /** The methods, current quota usage and limits per each group. The quota is shared between all methods in the group. The groups are sorted in descending order based on quota_usage. */
-  quotaGroups?: QuotaGroupList | undefined;
   /** A token, which can be sent as `page_token` to retrieve the next page. If this field is omitted, there are no subsequent pages. */
   nextPageToken?: string | undefined;
+  /** The methods, current quota usage and limits per each group. The quota is shared between all methods in the group. The groups are sorted in descending order based on quota_usage. */
+  quotaGroups?: QuotaGroupList | undefined;
 }
 export type GetAccountsLimitsError = NotFound | Forbidden | GcpOpError;
 /** Retrieves an account limit. */
@@ -238,7 +238,7 @@ function __c1(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          limit: S.optional(S.String),
+          limit: S.optional(S.BigInt.pipe(T.BigIntString())),
           scope: S.optional(S.String),
         }),
       ).annotate({ identifier: "ProductLimit" });
@@ -258,9 +258,9 @@ function __c2(j: number): any {
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
-          filter: S.optional(S.String.pipe(T.Query())),
-          parent: S.String.pipe(T.Label()),
           pageToken: S.optional(S.String.pipe(T.Query())),
+          parent: S.String.pipe(T.Label()),
+          filter: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -300,10 +300,10 @@ function __c3(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          subapi: S.optional(S.String),
+          version: S.optional(S.String),
           path: S.optional(S.String),
           method: S.optional(S.String),
-          version: S.optional(S.String),
+          subapi: S.optional(S.String),
         }),
       ).annotate({ identifier: "MethodDetails" });
     case 2:
@@ -312,10 +312,10 @@ function __c3(j: number): any {
       return S.suspend(() =>
         S.Struct({
           name: S.optional(S.String),
+          quotaUsage: S.optional(S.BigInt.pipe(T.BigIntString())),
+          quotaMinuteLimit: S.optional(S.BigInt.pipe(T.BigIntString())),
           methodDetails: S.optional(__S(26, __c3, 2)),
-          quotaUsage: S.optional(S.String),
-          quotaLimit: S.optional(S.String),
-          quotaMinuteLimit: S.optional(S.String),
+          quotaLimit: S.optional(S.BigInt.pipe(T.BigIntString())),
         }),
       ).annotate({ identifier: "QuotaGroup" });
     case 4:
@@ -323,8 +323,8 @@ function __c3(j: number): any {
     case 5:
       return S.suspend(() =>
         S.Struct({
-          quotaGroups: S.optional(__S(28, __c3, 4)),
           nextPageToken: S.optional(S.String),
+          quotaGroups: S.optional(__S(28, __c3, 4)),
         }),
       ).annotate({ identifier: "ListQuotaGroupsResponse" });
   }

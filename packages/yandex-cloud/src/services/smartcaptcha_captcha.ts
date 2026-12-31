@@ -133,7 +133,7 @@ export interface SecurityRule {
   /** Name of the rule. The name is unique within the captcha. 1-50 characters long. */
   name?: string | undefined;
   /** Priority of the rule. Lower value means higher priority. */
-  priority?: string | undefined;
+  priority?: bigint | undefined;
   /** Optional description of the rule. 0-512 characters long. */
   description?: string | undefined;
   /** The condition for matching the rule. */
@@ -673,7 +673,7 @@ function __c2(j: number): any {
       return S.suspend(() =>
         S.Struct({
           name: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
-          priority: S.optional(S.String).pipe(S.withDecodingDefaultKey("0")),
+          priority: S.optional(S.BigInt.pipe(T.BigIntString())).pipe(S.withDecodingDefaultKey("0")),
           description: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
           condition: S.optional(__S(76, __c2, 12)),
           overrideVariantUuid: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),

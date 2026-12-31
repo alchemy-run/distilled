@@ -1264,6 +1264,7 @@ export interface LoginSetting {
   InactiveUserLock?: number | undefined;
   EnableSingleLogin?: number | undefined;
   EnableDeviceFingerprintVerify?: number | undefined;
+  Timeout?: number | undefined;
 }
 export interface LDAPSetting {
   Enable?: boolean | undefined;
@@ -6261,6 +6262,7 @@ function __c82(j: number): any {
           InactiveUserLock: S.optional(S.Number),
           EnableSingleLogin: S.optional(S.Number),
           EnableDeviceFingerprintVerify: S.optional(S.Number),
+          Timeout: S.optional(S.Number),
         }),
       ).annotate({ identifier: "LoginSetting" });
     case 4:

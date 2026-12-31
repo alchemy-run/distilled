@@ -1,0 +1,38 @@
+{
+  "description": "On Grafana 13.4.0 (OSS, 2026-12-18), `POST /api/admin/users` with a login or email another user holds (creating `bob` twice, or `other` with email `bob`) answers 412 `{\"message\":\"User with email '' or username 'bob' already exists\"}`, a status the spec does not list. `UserAlreadyExists` matches 412 with `already exists` in the message.",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/shapes/com.grafana.api#UserAlreadyExists",
+      "value": {
+        "type": "structure",
+        "members": {
+          "message": {
+            "target": "smithy.api#String"
+          }
+        },
+        "traits": {
+          "smithy.api#error": "client",
+          "smithy.api#httpError": 412,
+          "distilled.errors#categories": ["AlreadyExistsError"],
+          "smithy.api#documentation": "Another user already has this login or email.",
+          "com.distilled.openapi#errorMatchers": [
+            {
+              "status": 412,
+              "message": {
+                "includes": "already exists"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.grafana.api#AdminCreateUser/errors/-",
+      "value": {
+        "target": "com.grafana.api#UserAlreadyExists"
+      }
+    }
+  ]
+}

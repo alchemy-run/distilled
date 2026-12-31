@@ -496,8 +496,15 @@ export interface CreateAigcAudioCloneResponse {
 }
 export type AigcAudioReferenceVideoInfo = CloneViralInputFileInfo;
 export type AigcAudioReferenceVideoInfoList = Array<CloneViralInputFileInfo>;
-export type AigcAudioReferenceAudioInfo = CloneViralInputFileInfo;
-export type AigcAudioReferenceAudioInfoList = Array<CloneViralInputFileInfo>;
+export type AigcAudioReferenceImageInfo = CloneViralInputFileInfo;
+export type AigcAudioReferenceImageInfoList = Array<CloneViralInputFileInfo>;
+export interface AigcAudioReferenceAudioInfo {
+  Type?: string | undefined;
+  FileId?: string | undefined;
+  Url?: string | undefined;
+  ReferenceType?: string | undefined;
+}
+export type AigcAudioReferenceAudioInfoList = Array<AigcAudioReferenceAudioInfo>;
 export interface AigcAudioOutputConfig {
   StorageMode?: string | undefined;
   MediaName?: string | undefined;
@@ -513,6 +520,7 @@ export interface CreateAigcAudioTaskRequest {
   SceneType?: string | undefined;
   Prompt?: string | undefined;
   VideoInfos?: AigcAudioReferenceVideoInfoList | undefined;
+  ImageInfos?: AigcAudioReferenceImageInfoList | undefined;
   AudioInfos?: AigcAudioReferenceAudioInfoList | undefined;
   OutputConfig?: AigcAudioOutputConfig | undefined;
   AdditionalParameters?: string | undefined;
@@ -571,6 +579,7 @@ export interface AigcHunyuan3DOutputConfig {
 }
 export interface CreateAigcHunyuan3DTaskRequest {
   SubAppId?: number | undefined;
+  ModelVersion?: string | undefined;
   ImageInfos?: AigcHunyuan3DReferenceImageInfoList | undefined;
   MultiViewImageInfos?: AigcHunyuan3DMultiViewImageInfoList | undefined;
   Prompt?: string | undefined;
@@ -582,6 +591,14 @@ export interface CreateAigcHunyuan3DTaskRequest {
   ResultFormat?: string | undefined;
   Seed?: number | undefined;
   Style?: string | undefined;
+  FaceStrictMode?: string | undefined;
+  SeamLess?: string | undefined;
+  TexRes?: string | undefined;
+  TexFmt?: string | undefined;
+  BakeLighting?: string | undefined;
+  AoStrength?: number | undefined;
+  AddRma?: string | undefined;
+  Footnote?: string | undefined;
   OutputConfig?: AigcHunyuan3DOutputConfig | undefined;
   SessionId?: string | undefined;
   SessionContext?: string | undefined;
@@ -2722,6 +2739,7 @@ export interface DescribeCDNStatDetailsRequest {
   Districts?: StringList | undefined;
   Isps?: StringList | undefined;
   DataInterval?: number | undefined;
+  SubAppIds?: LongList | undefined;
   /** Region the call goes to (`X-TC-Region`), e.g. `ap-guangzhou`. Overrides the `Region` layer and the credentials' region. Leave it unset for a product that is not regional. */
   region?: string | undefined;
 }
@@ -2742,6 +2760,7 @@ export interface DescribeCDNUsageDataRequest {
   SubAppId?: number | undefined;
   DataInterval?: number | undefined;
   DomainNames?: StringList | undefined;
+  SubAppIds?: LongList | undefined;
   /** Region the call goes to (`X-TC-Region`), e.g. `ap-guangzhou`. Overrides the `Region` layer and the credentials' region. Leave it unset for a product that is not regional. */
   region?: string | undefined;
 }
@@ -5509,6 +5528,7 @@ export interface AigcAudioTaskInput {
   Prompt?: string | undefined;
   NegativePrompt?: string | undefined;
   AudioInfos?: AigcAudioReferenceAudioInfoList | undefined;
+  ImageInfos?: AigcAudioReferenceImageInfoList | undefined;
   VideoInfos?: AigcAudioReferenceVideoInfoList | undefined;
   EnhancePrompt?: boolean | undefined;
   OutputConfig?: AigcAudioOutputConfig | undefined;
@@ -5587,6 +5607,7 @@ export interface DescribeAigcFaceInfoAsyncTask {
   SessionContext?: string | undefined;
 }
 export interface AigcHunyuan3DTaskInput {
+  ModelVersion?: string | undefined;
   ImageInfos?: AigcHunyuan3DReferenceImageInfoList | undefined;
   MultiViewImageInfos?: AigcHunyuan3DMultiViewImageInfoList | undefined;
   Prompt?: string | undefined;
@@ -5599,6 +5620,14 @@ export interface AigcHunyuan3DTaskInput {
   Seed?: number | undefined;
   Style?: string | undefined;
   OutputConfig?: AigcHunyuan3DOutputConfig | undefined;
+  FaceStrictMode?: string | undefined;
+  SeamLess?: string | undefined;
+  TexRes?: string | undefined;
+  TexFmt?: string | undefined;
+  BakeLighting?: string | undefined;
+  AoStrength?: number | undefined;
+  AddRma?: string | undefined;
+  Footnote?: string | undefined;
 }
 export interface AigcHunyuan3DTaskOutputFileInfo {
   StorageMode?: string | undefined;
@@ -12486,6 +12515,7 @@ function __c12(j: number): any {
           Districts: S.optional(__S(96, __c3, 0)),
           Isps: S.optional(__S(96, __c3, 0)),
           DataInterval: S.optional(S.Number),
+          SubAppIds: S.optional(__S(8192, __c256, 0)),
           region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
         }).pipe(
           T.Action({ service: "vod", version: "2018-07-17", action: "DescribeCDNStatDetails" }),
@@ -12529,6 +12559,7 @@ function __c15(j: number): any {
           SubAppId: S.optional(S.Number),
           DataInterval: S.optional(S.Number),
           DomainNames: S.optional(__S(96, __c3, 0)),
+          SubAppIds: S.optional(__S(8192, __c256, 0)),
           region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
         }).pipe(
           T.Action({ service: "vod", version: "2018-07-17", action: "DescribeCDNUsageData" }),
@@ -13365,8 +13396,9 @@ function __c46(j: number): any {
           SceneType: S.optional(S.String),
           Prompt: S.optional(S.String),
           VideoInfos: S.optional(__S(5088, __c159, 0)),
-          AudioInfos: S.optional(__S(5088, __c159, 0)),
-          OutputConfig: S.optional(__S(1504, __c47, 0)),
+          ImageInfos: S.optional(__S(5088, __c159, 0)),
+          AudioInfos: S.optional(__S(1505, __c47, 1)),
+          OutputConfig: S.optional(__S(1506, __c47, 2)),
           AdditionalParameters: S.optional(S.String),
           region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
         }).pipe(T.Action({ service: "vod", version: "2018-07-17", action: "CreateAigcAudioTask" })),
@@ -13376,6 +13408,17 @@ function __c46(j: number): any {
 function __c47(j: number): any {
   switch (j) {
     case 0:
+      return S.suspend(() =>
+        S.Struct({
+          Type: S.optional(S.String),
+          FileId: S.optional(S.String),
+          Url: S.optional(S.String),
+          ReferenceType: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "AigcAudioReferenceAudioInfo" });
+    case 1:
+      return S.Array(__S(1504, __c47, 0));
+    case 2:
       return S.suspend(() =>
         S.Struct({
           StorageMode: S.optional(S.String),
@@ -14921,10 +14964,11 @@ function __c80(j: number): any {
           SceneType: S.optional(S.String),
           Prompt: S.optional(S.String),
           NegativePrompt: S.optional(S.String),
-          AudioInfos: S.optional(__S(5088, __c159, 0)),
+          AudioInfos: S.optional(__S(1505, __c47, 1)),
+          ImageInfos: S.optional(__S(5088, __c159, 0)),
           VideoInfos: S.optional(__S(5088, __c159, 0)),
           EnhancePrompt: S.optional(S.Boolean),
-          OutputConfig: S.optional(__S(1504, __c47, 0)),
+          OutputConfig: S.optional(__S(1506, __c47, 2)),
           AdditionalParameters: S.optional(S.String),
         }),
       ).annotate({ identifier: "AigcAudioTaskInput" });
@@ -17259,6 +17303,7 @@ function __c93(j: number): any {
     case 12:
       return S.suspend(() =>
         S.Struct({
+          ModelVersion: S.optional(S.String),
           ImageInfos: S.optional(__S(5088, __c159, 0)),
           MultiViewImageInfos: S.optional(__S(3489, __c109, 1)),
           Prompt: S.optional(S.String),
@@ -17271,6 +17316,14 @@ function __c93(j: number): any {
           Seed: S.optional(S.Number),
           Style: S.optional(S.String),
           OutputConfig: S.optional(__S(3490, __c109, 2)),
+          FaceStrictMode: S.optional(S.String),
+          SeamLess: S.optional(S.String),
+          TexRes: S.optional(S.String),
+          TexFmt: S.optional(S.String),
+          BakeLighting: S.optional(S.String),
+          AoStrength: S.optional(S.Number),
+          AddRma: S.optional(S.String),
+          Footnote: S.optional(S.String),
         }),
       ).annotate({ identifier: "AigcHunyuan3DTaskInput" });
     case 13:
@@ -17804,6 +17857,7 @@ function __c108(j: number): any {
       return S.suspend(() =>
         S.Struct({
           SubAppId: S.optional(S.Number),
+          ModelVersion: S.optional(S.String),
           ImageInfos: S.optional(__S(5088, __c159, 0)),
           MultiViewImageInfos: S.optional(__S(3489, __c109, 1)),
           Prompt: S.optional(S.String),
@@ -17815,6 +17869,14 @@ function __c108(j: number): any {
           ResultFormat: S.optional(S.String),
           Seed: S.optional(S.Number),
           Style: S.optional(S.String),
+          FaceStrictMode: S.optional(S.String),
+          SeamLess: S.optional(S.String),
+          TexRes: S.optional(S.String),
+          TexFmt: S.optional(S.String),
+          BakeLighting: S.optional(S.String),
+          AoStrength: S.optional(S.Number),
+          AddRma: S.optional(S.String),
+          Footnote: S.optional(S.String),
           OutputConfig: S.optional(__S(3490, __c109, 2)),
           SessionId: S.optional(S.String),
           SessionContext: S.optional(S.String),

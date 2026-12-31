@@ -1,4 +1,4 @@
-import { describe, expect, test } from "vitest";
+import { describe, expect, test, vi } from "vitest";
 import {
   decodeMessageOrThrow,
   encodeMessageOrThrow,
@@ -209,5 +209,24 @@ describe("protobuf wire codec", () => {
     const partial = new FrameReader();
     expect(partial.pushOrThrow(body.subarray(0, 9))).toHaveLength(1);
     expect(partial.rest).toBe(2);
+  });
+
+  test("copies the bytes of a frame once, however many chunks it arrives in", () => {
+    const payload = Uint8Array.from({ length: 64 * 1024 }, (_, i) => i % 251);
+    const body = frame(payload);
+    const set = vi.spyOn(Uint8Array.prototype, "set");
+    try {
+      const reader = new FrameReader();
+      const frames: Uint8Array[] = [];
+      for (let at = 0; at < body.length; at += 64) {
+        frames.push(...reader.pushOrThrow(body.subarray(at, at + 64)));
+      }
+      const copied = set.mock.calls.reduce((n, [bytes]) => n + bytes.length, 0);
+      expect(copied).toBeLessThan(body.length * 2);
+      expect(frames).toEqual([payload]);
+      expect(reader.rest).toBe(0);
+    } finally {
+      set.mockRestore();
+    }
   });
 });

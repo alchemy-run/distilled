@@ -55,12 +55,14 @@ export const repositoryName = (specRepo: SpecRepo) => `spec-mirror-${mirrorId(sp
 
 export const SPEC_REPOS: readonly SpecRepo[] = [
   { package: "acme" },
+  { package: "acp" },
   { package: "adyen" },
   // Agent37 publishes no machine-readable description; the mirror saves the
   // Markdown twins of the agent37.com/docs/agents-api pages.
   { package: "agent37" },
   { package: "anthropic" },
   { package: "apache-superset" },
+  { package: "app-store-connect" },
   { package: "archil" },
   { package: "argocd" },
   { package: "attio" },
@@ -86,6 +88,7 @@ export const SPEC_REPOS: readonly SpecRepo[] = [
   { package: "clickhouse-cloud" },
   { package: "cloudflare" },
   { package: "clowder" },
+  { package: "codex" },
   { package: "coinbase" },
   { package: "coinflow" },
   { package: "confluence" },
@@ -114,7 +117,8 @@ export const SPEC_REPOS: readonly SpecRepo[] = [
   { package: "gitlab" },
   { package: "google", mirror: "gcp" },
   { package: "grafana" },
-  { package: "grafana-cloud" },
+  // grafana.com, the account API, is a separate description.
+  { package: "grafana", mirror: "grafana-cloud", source: "grafana-cloud" },
   { package: "growthbook" },
   { package: "gusto" },
   { package: "hashnode" },
@@ -128,6 +132,7 @@ export const SPEC_REPOS: readonly SpecRepo[] = [
   { package: "intercom" },
   { package: "jira" },
   { package: "kalshi" },
+  { package: "keenable" },
   { package: "kubernetes" },
   { package: "launchdarkly" },
   { package: "limrun" },
@@ -149,6 +154,8 @@ export const SPEC_REPOS: readonly SpecRepo[] = [
   { package: "meta", mirror: "whatsapp", source: "whatsapp" },
   { package: "metabase" },
   { package: "microsoft", mirror: "microsoft-graph" },
+  // OpenAPI-generated v13 REST client from BingAds/BingAds-Python-SDK.
+  { package: "microsoft-ads" },
   { package: "mongodb-atlas" },
   { package: "modal" },
   { package: "modrinth" },
@@ -166,7 +173,9 @@ export const SPEC_REPOS: readonly SpecRepo[] = [
   { package: "npm" },
   { package: "okta" },
   { package: "onepassword" },
+  { package: "openai" },
   { package: "opencode" },
+  { package: "openrouter" },
   { package: "opensearch" },
   { package: "ovh" },
   { package: "paypal" },
@@ -194,11 +203,13 @@ export const SPEC_REPOS: readonly SpecRepo[] = [
   { package: "revenuecat" },
   { package: "rivet" },
   // RunReveal serves its OpenAPI document only to signed-in callers; the
-  // mirror saves what its official CLI's `runreveal openapi` writes.
+  // mirror reads the copy embedded in its official CLI.
   { package: "runreveal" },
   { package: "s2" },
   { package: "scaleway" },
   { package: "sentry" },
+  { package: "seqera" },
+  { package: "shopify" },
   { package: "shotstack" },
   // Slack publishes no OpenAPI document; the mirror snapshots the JSON twins
   // of the docs.slack.dev reference pages.

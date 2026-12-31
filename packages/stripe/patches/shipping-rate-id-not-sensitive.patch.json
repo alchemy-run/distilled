@@ -1,0 +1,13 @@
+{
+  "description": "The `{shipping_rate_token}` path label of GET and POST /v1/shipping_rates/{shipping_rate_token} is the shipping rate's id (`shr_...`), which the spec describes as \"Unique identifier for the object\" on the shipping rate itself (https://docs.stripe.com/api/shipping_rates/retrieve: \"Returns the shipping rate object with the given ID\"). It is not a credential. The shared name rule marks a path label whose name ends in `token` sensitive; this removes the mark.",
+  "patches": [
+    {
+      "op": "remove",
+      "path": "/shapes/com.stripe.api#GetShippingRatesShippingRateTokenRequest/members/shipping_rate_token/traits/smithy.api#sensitive"
+    },
+    {
+      "op": "remove",
+      "path": "/shapes/com.stripe.api#PostShippingRatesShippingRateTokenRequest/members/shipping_rate_token/traits/smithy.api#sensitive"
+    }
+  ]
+}

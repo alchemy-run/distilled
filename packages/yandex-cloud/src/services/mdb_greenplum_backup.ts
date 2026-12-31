@@ -89,21 +89,21 @@ export interface GetBackupResponse {
   /** Time when the backup operation was started. */
   startedAt?: string | undefined;
   /** Size of the backup in bytes. */
-  size: string;
+  size: bigint;
   /** How this backup was created (manual/automatic/etc...). */
   type: BackupBackupCreationType;
   /** Method of backup creation. */
   method: BackupBackupMethod;
   /** Size of the journal associated with backup, in bytes. */
-  journalSize: string;
+  journalSize: bigint;
   /** Size of data added by this backup to storage shared between backups, in bytes. This value may change when backups are deleted and shared data is attributed to another backup. */
-  sharedSize: string;
+  sharedSize: bigint;
 }
 export interface ListBackupsRequest {
   /** ID of the folder to list backups in. */
   folderId?: string | undefined;
   /** The maximum number of results per page to return. If the number of available results is larger than [page_size], the service returns a [ListBackupsResponse.next_page_token] that can be used to get the next page of results in subsequent list requests. Acceptable values are 0 to 1000, inclusive. Default value: 100. */
-  pageSize?: string | undefined;
+  pageSize?: bigint | undefined;
   /** The page token. To get the next page of results, set [page_token] to the [ListBackupsResponse.next_page_token] returned by the previous list request. */
   pageToken?: string | undefined;
 }
@@ -119,15 +119,15 @@ export interface Backup {
   /** Time when the backup operation was started. */
   startedAt?: string | undefined;
   /** Size of the backup in bytes. */
-  size: string;
+  size: bigint;
   /** How this backup was created (manual/automatic/etc...). */
   type: BackupBackupCreationType;
   /** Method of backup creation. */
   method: BackupBackupMethod;
   /** Size of the journal associated with backup, in bytes. */
-  journalSize: string;
+  journalSize: bigint;
   /** Size of data added by this backup to storage shared between backups, in bytes. This value may change when backups are deleted and shared data is attributed to another backup. */
-  sharedSize: string;
+  sharedSize: bigint;
 }
 export type BackupList = Array<Backup>;
 export interface ListBackupsResponse {
@@ -269,11 +269,11 @@ function __c2(j: number): any {
           createdAt: S.optional(S.String),
           sourceClusterId: S.String.pipe(S.withDecodingDefaultKey("")),
           startedAt: S.optional(S.String),
-          size: S.String.pipe(S.withDecodingDefaultKey("0")),
+          size: S.BigInt.pipe(T.BigIntString()).pipe(S.withDecodingDefaultKey("0")),
           type: S.String.pipe(S.withDecodingDefaultKey("BACKUP_CREATION_TYPE_UNSPECIFIED")),
           method: S.String.pipe(S.withDecodingDefaultKey("BACKUP_METHOD_UNSPECIFIED")),
-          journalSize: S.String.pipe(S.withDecodingDefaultKey("0")),
-          sharedSize: S.String.pipe(S.withDecodingDefaultKey("0")),
+          journalSize: S.BigInt.pipe(T.BigIntString()).pipe(S.withDecodingDefaultKey("0")),
+          sharedSize: S.BigInt.pipe(T.BigIntString()).pipe(S.withDecodingDefaultKey("0")),
         }),
       ).annotate({ identifier: "GetBackupResponse" });
   }
@@ -284,7 +284,7 @@ function __c3(j: number): any {
       return S.suspend(() =>
         S.Struct({
           folderId: S.optional(S.String.pipe(T.Query())),
-          pageSize: S.optional(S.String.pipe(T.Query())),
+          pageSize: S.optional(S.BigInt.pipe(T.BigIntString()).pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({

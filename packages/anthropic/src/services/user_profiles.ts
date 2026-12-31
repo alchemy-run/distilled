@@ -67,6 +67,8 @@ export interface CreateUserProfileRequest {
   /** Free-form key-value data to attach to this user profile. Maximum 16 keys, with keys up to 64 characters and values up to 512 characters. Values must be non-empty strings. */
   metadata?: CreateUserProfileRequestMetadataMap | undefined;
 }
+/** Object type. Always `user_profile`. */
+export type UserProfileType = "user_profile";
 /** Details about the entity this profile represents, as the platform states them. Anthropic does not verify them. Every field is present, `null` until the platform supplies a value. */
 export interface UserProfileExternalUserDetails {
   /** The platform's own reference for the entity. `null` until the platform supplies one. */
@@ -86,6 +88,7 @@ export interface UserProfileExternalUserDetails {
 }
 /** Anthropic's enforcement status of this profile: `unrestricted`, `pending`, `restricted` or `banned`. More values may be added; read a value you do not recognize as `restricted`. */
 export type UserProfileEnforcementStatus = "unrestricted" | "pending" | "restricted" | "banned";
+export type UserProfileEnforcementActionRestrictionType = "restriction";
 /** Why Anthropic placed this enforcement action: `unsupported_region`, `fraud_or_abuse`, `high_harm`, `usage_policy_violation`, `account_compromise` or `unspecified`. More values may be added; read a value you do not recognize as `unspecified`. */
 export type UserProfileEnforcementActionReason =
   | "unsupported_region"
@@ -98,7 +101,7 @@ export type UserProfileEnforcementActionReason =
 export type UserProfileEnforcementActionNextStep = "verify";
 /** Anthropic has limited how it serves the end user until the action is resolved. The end user may still be served in part. */
 export interface UserProfileEnforcementActionRestriction {
-  type: string;
+  type: UserProfileEnforcementActionRestrictionType;
   /** The action's ID (`enac_...`), stable while the action is open. */
   id: string;
   /** Why Anthropic placed the limit: `unsupported_region`, `fraud_or_abuse`, `high_harm`, `usage_policy_violation`, `account_compromise` or `unspecified`. */
@@ -110,9 +113,10 @@ export interface UserProfileEnforcementActionRestriction {
   /** When the action ends on its own, in RFC 3339 format; it stops showing once this time has passed. `null` when it has no end date, and always `null` when `reason` is `account_compromise`. */
   expires_at: string | null;
 }
+export type UserProfileEnforcementActionBanType = "ban";
 /** Anthropic has stopped serving the end user where the ban applies and does not plan to serve them there again. */
 export interface UserProfileEnforcementActionBan {
-  type: string;
+  type: UserProfileEnforcementActionBanType;
   /** The action's ID (`enac_...`), stable while the action is open. */
   id: string;
   /** Why Anthropic placed the limit: `unsupported_region`, `fraud_or_abuse`, `high_harm`, `usage_policy_violation`, `account_compromise` or `unspecified`. */
@@ -187,7 +191,7 @@ export interface UserProfile {
   /** Unique identifier for this user profile, prefixed `uprof_`. */
   id: string;
   /** Object type. Always `user_profile`. */
-  type: string;
+  type: UserProfileType;
   /** Real-world name of the entity this profile represents (company or individual). For a company the platform resells Claude access to (`access_type` `passthrough`) this is that company's name. `null` until the platform supplies one. */
   name: string | null;
   /** How the platform uses the API for this entity: `application` (default) or `passthrough`. Absent under the legacy `user-profiles-2026-03-24` beta header. */
@@ -207,9 +211,10 @@ export interface UserProfile {
   /** When this user profile was last modified, in RFC 3339 format. It normally also updates shortly after Anthropic gives the profile an approval or withdraws one. Other changes to the statuses that Anthropic reports do not always update it, so read the status itself rather than watching this timestamp. */
   updated_at: string;
 }
+export type UserProfileEnrollEndUserActionType = "enroll_end_user";
 /** The end-user that the profile represents enrolls in a program. */
 export interface UserProfileEnrollEndUserAction {
-  type: string;
+  type: UserProfileEnrollEndUserActionType | (string & {});
 }
 export interface CreateUserProfileActionUrlRequest {
   /** The ID of the user profile the action is for (`uprof_...`). */
@@ -221,10 +226,12 @@ export interface CreateUserProfileActionUrlRequest {
   /** The action that the person who opens the URL takes. */
   action: UserProfileEnrollEndUserAction;
 }
+/** Object type. Always `user_profile_action_url`. */
+export type UserProfileActionUrlType = "user_profile_action_url";
 /** A URL to give to the person who takes the requested action. */
 export interface UserProfileActionUrl {
   /** Object type. Always `user_profile_action_url`. */
-  type: string;
+  type: UserProfileActionUrlType;
   /** The URL to give to the person who takes the action. Anyone who holds it can open it until `expires_at`. */
   url: string;
   /** When the URL stops working, in RFC 3339 format. */
@@ -238,13 +245,15 @@ export interface DeleteUserProfileRequest {
   /** Optional header to select the Workspace for this request. The value is a Workspace ID (for example, `wrkspc_011CZkZaBF1tNoB5wlCeusgy`). Only needed for credentials that can act on more than one Workspace. A credential that belongs to a specific Workspace may omit it; if sent, it must match that Workspace. */
   anthropicWorkspaceId?: string | undefined;
 }
+/** Object type. Always `user_profile_deleted`. */
+export type DeletedUserProfileType = "user_profile_deleted";
 export interface DeletedUserProfile {
   /** Identifier of the deleted user profile, prefixed `uprof_`. */
   user_profile_id: string;
   /** Identifier of the deleted user profile, prefixed `uprof_`. */
   id: string;
   /** Object type. Always `user_profile_deleted`. */
-  type: string;
+  type: DeletedUserProfileType;
 }
 export interface GetUserProfileRequest {
   /** The ID of the user profile to get (`uprof_...`). */

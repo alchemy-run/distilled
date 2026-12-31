@@ -1,0 +1,12 @@
+{
+  "description": "An upload operation's `url` accepts the file part without a token, and Apple says not to share it, so it is a secret the document does not mark: https://developer.apple.com/documentation/appstoreconnectapi/uploading-assets-to-app-store-connect",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/shapes/com.apple.appstoreconnect.appScreenshots#UploadOperation/members/url/traits",
+      "value": {
+        "smithy.api#sensitive": {}
+      }
+    }
+  ]
+}

@@ -25,6 +25,7 @@ const NO_OP_ERROR: Record<string, string> = {
   linear: "GraphQL Query SDK; errors are typed per root by core/graphql",
   s3: "hand-written protocols; CommonErrors (src/errors.ts) reads ParseError from AwsProtocol's type",
   railway: "GraphQL Query SDK; errors are typed per root by core/graphql",
+  shopify: "GraphQL Query SDK; errors are typed per root by core/graphql",
 };
 
 const read = (pkg: string, file: string): string | undefined => {

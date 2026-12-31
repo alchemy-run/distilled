@@ -34,6 +34,8 @@ const TELEMETRY = {
 export interface AddEndUserEvmAccountRequest {
   /** The ID of the end user to add the account to. */
   userId: string;
+  /** An optional string request header for making requests safely retryable. When included, duplicate requests with the same key will return identical responses. Refer to our [Idempotency docs](https://docs.cdp.coinbase.com/api-reference/v2/idempotency) for more information on using idempotency keys. */
+  xIdempotencyKey?: string | undefined;
 }
 /** Information about an EVM account associated with an end user. */
 export interface EndUserEvmAccount {
@@ -52,6 +54,8 @@ export interface AddEndUserEvmAccountResponse {
 export interface AddEndUserEvmSmartAccountRequest {
   /** The ID of the end user to add the smart account to. */
   userId: string;
+  /** An optional string request header for making requests safely retryable. When included, duplicate requests with the same key will return identical responses. Refer to our [Idempotency docs](https://docs.cdp.coinbase.com/api-reference/v2/idempotency) for more information on using idempotency keys. */
+  xIdempotencyKey?: string | undefined;
   /** If true, enables spend permissions for the EVM smart account. */
   enableSpendPermissions?: boolean | undefined;
 }
@@ -72,6 +76,8 @@ export interface AddEndUserEvmSmartAccountResponse {
 export interface AddEndUserSolanaAccountRequest {
   /** The ID of the end user to add the account to. */
   userId: string;
+  /** An optional string request header for making requests safely retryable. When included, duplicate requests with the same key will return identical responses. Refer to our [Idempotency docs](https://docs.cdp.coinbase.com/api-reference/v2/idempotency) for more information on using idempotency keys. */
+  xIdempotencyKey?: string | undefined;
 }
 /** Information about a Solana account associated with an end user. */
 export interface EndUserSolanaAccount {
@@ -193,6 +199,8 @@ export interface OperationCustomerDisplay {
 export interface AuthorizeCoinbasePaymentSessionRequest {
   /** The unique identifier of the payment session to authorize via Coinbase. */
   paymentSessionId: string;
+  /** An optional string request header for making requests safely retryable. When included, duplicate requests with the same key will return identical responses. Refer to our [Idempotency docs](https://docs.cdp.coinbase.com/api-reference/v2/idempotency) for more information on using idempotency keys. */
+  xIdempotencyKey?: string | undefined;
   metadata?: Metadata | undefined;
   /** Optional customer-facing display data for this authorization, shown to the payer. Falls back to the session's `orderCode` when `referenceCode` is omitted. */
   customerDisplay?: OperationCustomerDisplay | undefined;
@@ -284,6 +292,8 @@ export interface Authorization {
 export interface AuthorizeMandatePaymentSessionRequest {
   /** The unique identifier of the payment session to authorize. */
   paymentSessionId: string;
+  /** An optional string request header for making requests safely retryable. When included, duplicate requests with the same key will return identical responses. Refer to our [Idempotency docs](https://docs.cdp.coinbase.com/api-reference/v2/idempotency) for more information on using idempotency keys. */
+  xIdempotencyKey?: string | undefined;
   /** The ID of the mandate to authorize against. Must be in `approval_succeeded` status. */
   mandateId: string;
   metadata?: Metadata | undefined;
@@ -304,6 +314,8 @@ export type AuthorizeWalletPaymentSessionRequestSignedPayloadsList = Array<Oncha
 export interface AuthorizeWalletPaymentSessionRequest {
   /** The unique identifier of the payment session to authorize. */
   paymentSessionId: string;
+  /** An optional string request header for making requests safely retryable. When included, duplicate requests with the same key will return identical responses. Refer to our [Idempotency docs](https://docs.cdp.coinbase.com/api-reference/v2/idempotency) for more information on using idempotency keys. */
+  xIdempotencyKey?: string | undefined;
   /** The identifier of the chosen authorization option. Must match an `optionId` from the wallet authorization options response. */
   optionId: string;
   /** The processed payloads from the payer, corresponding to the payloads in the selected authorization option. */
@@ -317,10 +329,14 @@ export interface AuthorizeWalletPaymentSessionRequest {
 export interface AuthorizeX402PaymentSessionRequest {
   /** The unique identifier of the payment session to authorize with x402. */
   paymentSessionId: string;
+  /** An optional string request header for making requests safely retryable. When included, duplicate requests with the same key will return identical responses. Refer to our [Idempotency docs](https://docs.cdp.coinbase.com/api-reference/v2/idempotency) for more information on using idempotency keys. */
+  xIdempotencyKey?: string | undefined;
 }
 export interface CancelPaymentSessionRequest {
   /** The unique identifier of the payment session to cancel. */
   paymentSessionId: string;
+  /** An optional string request header for making requests safely retryable. When included, duplicate requests with the same key will return identical responses. Refer to our [Idempotency docs](https://docs.cdp.coinbase.com/api-reference/v2/idempotency) for more information on using idempotency keys. */
+  xIdempotencyKey?: string | undefined;
   /** The reason for cancelling the payment session. */
   cancellationReason?: string | undefined;
 }
@@ -551,6 +567,8 @@ export interface PaymentSession {
 export interface CapturePaymentSessionRequest {
   /** The unique identifier of the payment session. */
   paymentSessionId: string;
+  /** An optional string request header for making requests safely retryable. When included, duplicate requests with the same key will return identical responses. Refer to our [Idempotency docs](https://docs.cdp.coinbase.com/api-reference/v2/idempotency) for more information on using idempotency keys. */
+  xIdempotencyKey?: string | undefined;
   /** A decimal representation of the amount to capture, denominated in the session's `asset`. If omitted, the full remaining capturable amount is captured. */
   amount?: string | undefined;
   /** When `true`, this capture is treated as the final one for the authorization. Any remaining capturable balance is released back to the payer immediately after the capture settles. When `false`, the remaining capturable balance stays held and is available for subsequent partial captures (subject to `captureExpiresAt`). Has no effect if `amount` equals the full capturable balance, since no remaining balance exists to release. */
@@ -606,6 +624,8 @@ export interface CreateDelegationForEndUserAccountRequest {
   address: string;
   /** The ID of the CDP Project. Required for end users authenticated using custom auth (i.e. a non-CDP JWT provider). */
   projectID?: string | undefined;
+  /** An optional string request header for making requests safely retryable. When included, duplicate requests with the same key will return identical responses. Refer to our [Idempotency docs](https://docs.cdp.coinbase.com/api-reference/v2/idempotency) for more information on using idempotency keys. */
+  xIdempotencyKey?: string | undefined;
   /** The date until which the delegation is valid. */
   expiresAt: string;
   /** The ID of the Temporary Wallet Secret that was used to sign the X-Wallet-Auth Header. */
@@ -678,6 +698,8 @@ export interface DisbursementCompliance {
   recipient?: Person | undefined;
 }
 export interface CreateDisbursementRequest {
+  /** An optional string request header for making requests safely retryable. When included, duplicate requests with the same key will return identical responses. Refer to our [Idempotency docs](https://docs.cdp.coinbase.com/api-reference/v2/idempotency) for more information on using idempotency keys. */
+  xIdempotencyKey?: string | undefined;
   /** The source from which to fund the disbursement. */
   source: TransfersAccount;
   /** The target receiving the disbursement. */
@@ -826,6 +848,8 @@ export interface CreateEndUserRequestSolanaAccount {
   createSmartAccount?: boolean | undefined;
 }
 export interface CreateEndUserRequest {
+  /** An optional string request header for making requests safely retryable. When included, duplicate requests with the same key will return identical responses. Refer to our [Idempotency docs](https://docs.cdp.coinbase.com/api-reference/v2/idempotency) for more information on using idempotency keys. */
+  xIdempotencyKey?: string | undefined;
   /** A stable, unique identifier for the end user. The `userId` must be unique across all end users in the developer's CDP Project. It must be between 1 and 100 characters long and can only contain alphanumeric characters and hyphens. If `userId` is not provided in the request, the server will generate a random UUID. */
   userId?: string | undefined;
   authenticationMethods: AuthenticationMethods;
@@ -884,6 +908,8 @@ export interface EndUser {
   createdAt: string;
 }
 export interface CreateEvmAccountRequest {
+  /** An optional string request header for making requests safely retryable. When included, duplicate requests with the same key will return identical responses. Refer to our [Idempotency docs](https://docs.cdp.coinbase.com/api-reference/v2/idempotency) for more information on using idempotency keys. */
+  xIdempotencyKey?: string | undefined;
   /** An optional name for the account. Account names can consist of alphanumeric characters and hyphens, and be between 2 and 36 characters long. Account names must be unique across all EVM accounts in the developer's CDP Project. */
   name?: string | undefined;
   /** The ID of the account-level policy to apply to the account. */
@@ -915,6 +941,8 @@ export type EvmEip7702DelegationNetwork =
 export interface CreateEvmEip7702DelegationRequest {
   /** The 0x-prefixed address of the EVM account to delegate. */
   address: string;
+  /** An optional string request header for making requests safely retryable. When included, duplicate requests with the same key will return identical responses. Refer to our [Idempotency docs](https://docs.cdp.coinbase.com/api-reference/v2/idempotency) for more information on using idempotency keys. */
+  xIdempotencyKey?: string | undefined;
   network: EvmEip7702DelegationNetwork | (string & {});
   /** Whether to configure spend permissions for the upgraded, delegated account. When enabled, the account can grant permissions for third parties to spend on its behalf. */
   enableSpendPermissions?: boolean | undefined;
@@ -928,6 +956,8 @@ export interface CreateEvmEip7702DelegationWithEndUserAccountRequest {
   userId: string;
   /** The ID of the CDP Project. Required for end users authenticated using custom auth (i.e. a non-CDP JWT provider). */
   projectID?: string | undefined;
+  /** An optional string request header for making requests safely retryable. When included, duplicate requests with the same key will return identical responses. Refer to our [Idempotency docs](https://docs.cdp.coinbase.com/api-reference/v2/idempotency) for more information on using idempotency keys. */
+  xIdempotencyKey?: string | undefined;
   /** The 0x-prefixed address of the EVM account to delegate. */
   address: string;
   network: EvmEip7702DelegationNetwork | (string & {});
@@ -943,6 +973,8 @@ export interface CreateEvmEip7702DelegationWithEndUserAccountResponse {
 /** Today, only a single owner can be set for a Smart Account, but this is an array to allow setting multiple owners in the future. */
 export type CreateEvmSmartAccountRequestOwnersList = Array<string>;
 export interface CreateEvmSmartAccountRequest {
+  /** An optional string request header for making requests safely retryable. When included, duplicate requests with the same key will return identical responses. Refer to our [Idempotency docs](https://docs.cdp.coinbase.com/api-reference/v2/idempotency) for more information on using idempotency keys. */
+  xIdempotencyKey?: string | undefined;
   /** Today, only a single owner can be set for a Smart Account, but this is an array to allow setting multiple owners in the future. */
   owners: CreateEvmSmartAccountRequestOwnersList;
   /** An optional name for the account. Account names can consist of alphanumeric characters and hyphens, and be between 2 and 36 characters long. Account names must be unique across all EVM accounts in the developer's CDP Project. */
@@ -972,6 +1004,8 @@ export interface Compliance {
   requesterIpAddress?: string | undefined;
 }
 export interface CreateFoundationAccountRequest {
+  /** An optional string request header for making requests safely retryable. When included, duplicate requests with the same key will return identical responses. Refer to our [Idempotency docs](https://docs.cdp.coinbase.com/api-reference/v2/idempotency) for more information on using idempotency keys. */
+  xIdempotencyKey?: string | undefined;
   /** The Owner of the Account to create. * If omitted, the account will be owned by the Entity making the request. * If the account is for a customer, the value will be a Customer ID, e.g. `customer_af2937b0-9846-4fe7-bfe9-ccc22d935114`. * Further, the corresponding Customer must have all of the following capabilities enabled: - `custodyCrypto` - `custodyFiat` - `custodyStablecoin`. */
   owner?: string | undefined;
   name?: string | undefined;
@@ -1241,6 +1275,8 @@ export interface PaymentSessionCompliance {
   buyer?: Person | undefined;
 }
 export interface CreatePaymentSessionRequest {
+  /** An optional string request header for making requests safely retryable. When included, duplicate requests with the same key will return identical responses. Refer to our [Idempotency docs](https://docs.cdp.coinbase.com/api-reference/v2/idempotency) for more information on using idempotency keys. */
+  xIdempotencyKey?: string | undefined;
   /** A decimal representation of the payment amount, denominated in `asset`. */
   amount: string;
   /** The symbol of the asset for the payment amount. */
@@ -2188,6 +2224,8 @@ export type PolicyRules = Array<Rule>;
 export interface CreatePolicyRequest {
   /** Selects whether this request uses the entity ID or the project ID from the caller's credential as the policy group for lookups, writes, and simulation. Defaults to `project`. Use `entity` for the policies of an entity's custodial accounts. This is independent of a policy's `scope`, which says whether a policy applies to a single account or to the whole project. */
   groupType?: PolicyGroupType | (string & {}) | undefined;
+  /** An optional string request header for making requests safely retryable. When included, duplicate requests with the same key will return identical responses. Refer to our [Idempotency docs](https://docs.cdp.coinbase.com/api-reference/v2/idempotency) for more information on using idempotency keys. */
+  xIdempotencyKey?: string | undefined;
   /** The scope of the policy. */
   scope: CreatePolicyRequestScope | (string & {});
   /** An optional human-readable description for the policy. Policy descriptions can consist of alphanumeric characters, spaces, commas, and periods, and be 50 characters or less. */
@@ -2218,6 +2256,8 @@ export interface Policy {
   updatedAt: string;
 }
 export interface CreateSolanaAccountRequest {
+  /** An optional string request header for making requests safely retryable. When included, duplicate requests with the same key will return identical responses. Refer to our [Idempotency docs](https://docs.cdp.coinbase.com/api-reference/v2/idempotency) for more information on using idempotency keys. */
+  xIdempotencyKey?: string | undefined;
   /** An optional name for the account. Account names can consist of alphanumeric characters and hyphens, and be between 2 and 36 characters long. Account names must be unique across all Solana accounts in the developer's CDP Project. */
   name?: string | undefined;
   /** The ID of the account-level policy to apply to the account. */
@@ -2250,6 +2290,8 @@ export type SpendPermissionNetwork =
 export interface CreateSpendPermissionRequest {
   /** The address of the Smart Account to create the spend permission for. */
   address: string;
+  /** An optional string request header for making requests safely retryable. When included, duplicate requests with the same key will return identical responses. Refer to our [Idempotency docs](https://docs.cdp.coinbase.com/api-reference/v2/idempotency) for more information on using idempotency keys. */
+  xIdempotencyKey?: string | undefined;
   network: SpendPermissionNetwork | (string & {});
   /** Entity that can spend account's tokens. Can be either a Smart Account or an EOA. */
   spender: string;
@@ -2398,6 +2440,8 @@ export interface WebhookSubscriptionResponse {
 export interface DeleteAccountPolicyRequest {
   /** The ID of the account whose policy to remove. */
   accountId: string;
+  /** An optional string request header for making requests safely retryable. When included, duplicate requests with the same key will return identical responses. Refer to our [Idempotency docs](https://docs.cdp.coinbase.com/api-reference/v2/idempotency) for more information on using idempotency keys. */
+  xIdempotencyKey?: string | undefined;
 }
 export interface DeleteAccountPolicyResponse {}
 export interface DeletePolicyRequest {
@@ -2405,6 +2449,8 @@ export interface DeletePolicyRequest {
   policyId: string;
   /** Selects whether this request uses the entity ID or the project ID from the caller's credential as the policy group for lookups, writes, and simulation. Defaults to `project`. Use `entity` for the policies of an entity's custodial accounts. This is independent of a policy's `scope`, which says whether a policy applies to a single account or to the whole project. */
   groupType?: PolicyGroupType | (string & {}) | undefined;
+  /** An optional string request header for making requests safely retryable. When included, duplicate requests with the same key will return identical responses. Refer to our [Idempotency docs](https://docs.cdp.coinbase.com/api-reference/v2/idempotency) for more information on using idempotency keys. */
+  xIdempotencyKey?: string | undefined;
 }
 export interface DeletePolicyResponse {}
 export interface DeleteWebhookSubscriptionRequest {
@@ -2455,6 +2501,8 @@ export interface SmartAccountVaultDepositResponse {
 export interface ExportEvmAccountRequest {
   /** The 0x-prefixed address of the EVM account. The address does not need to be checksummed. */
   address: string;
+  /** An optional string request header for making requests safely retryable. When included, duplicate requests with the same key will return identical responses. Refer to our [Idempotency docs](https://docs.cdp.coinbase.com/api-reference/v2/idempotency) for more information on using idempotency keys. */
+  xIdempotencyKey?: string | undefined;
   /** The base64-encoded, public part of the RSA key in DER format used to encrypt the account private key. */
   exportEncryptionKey: Redacted.Redacted<string>;
 }
@@ -2465,6 +2513,8 @@ export interface ExportEvmAccountResponse {
 export interface ExportEvmAccountByNameRequest {
   /** The name of the EVM account. */
   name: string;
+  /** An optional string request header for making requests safely retryable. When included, duplicate requests with the same key will return identical responses. Refer to our [Idempotency docs](https://docs.cdp.coinbase.com/api-reference/v2/idempotency) for more information on using idempotency keys. */
+  xIdempotencyKey?: string | undefined;
   /** The base64-encoded, public part of the RSA key in DER format used to encrypt the account private key. */
   exportEncryptionKey: Redacted.Redacted<string>;
 }
@@ -2475,6 +2525,8 @@ export interface ExportEvmAccountByNameResponse {
 export interface ExportSolanaAccountRequest {
   /** The base58 encoded address of the Solana account. */
   address: string;
+  /** An optional string request header for making requests safely retryable. When included, duplicate requests with the same key will return identical responses. Refer to our [Idempotency docs](https://docs.cdp.coinbase.com/api-reference/v2/idempotency) for more information on using idempotency keys. */
+  xIdempotencyKey?: string | undefined;
   /** The base64-encoded, public part of the RSA key in DER format used to encrypt the account private key. */
   exportEncryptionKey: Redacted.Redacted<string>;
 }
@@ -2485,6 +2537,8 @@ export interface ExportSolanaAccountResponse {
 export interface ExportSolanaAccountByNameRequest {
   /** The name of the Solana account. */
   name: string;
+  /** An optional string request header for making requests safely retryable. When included, duplicate requests with the same key will return identical responses. Refer to our [Idempotency docs](https://docs.cdp.coinbase.com/api-reference/v2/idempotency) for more information on using idempotency keys. */
+  xIdempotencyKey?: string | undefined;
   /** The base64-encoded, public part of the RSA key in DER format used to encrypt the account private key. */
   exportEncryptionKey: Redacted.Redacted<string>;
 }
@@ -3108,6 +3162,8 @@ export interface WebhookMatchResponse {
 /** The type of key being imported. Determines what type of account will be associated for the end user. */
 export type ImportEndUserRequestKeyType = "evm" | "solana";
 export interface ImportEndUserRequest {
+  /** An optional string request header for making requests safely retryable. When included, duplicate requests with the same key will return identical responses. Refer to our [Idempotency docs](https://docs.cdp.coinbase.com/api-reference/v2/idempotency) for more information on using idempotency keys. */
+  xIdempotencyKey?: string | undefined;
   /** A stable, unique identifier for the end user. The `userId` must be unique across all end users in the developer's CDP Project. It must be between 1 and 100 characters long and can only contain alphanumeric characters and hyphens. */
   userId: string;
   authenticationMethods: AuthenticationMethods;
@@ -3117,6 +3173,8 @@ export interface ImportEndUserRequest {
   keyType: ImportEndUserRequestKeyType | (string & {});
 }
 export interface ImportEvmAccountRequest {
+  /** An optional string request header for making requests safely retryable. When included, duplicate requests with the same key will return identical responses. Refer to our [Idempotency docs](https://docs.cdp.coinbase.com/api-reference/v2/idempotency) for more information on using idempotency keys. */
+  xIdempotencyKey?: string | undefined;
   /** The base64-encoded, encrypted private key of the EVM account. The private key must be encrypted using the CDP SDK's encryption scheme. */
   encryptedPrivateKey: Redacted.Redacted<string>;
   /** An optional name for the account. Account names can consist of alphanumeric characters and hyphens, and be between 2 and 36 characters long. Account names must be unique across all EVM accounts in the developer's CDP Project. */
@@ -3125,6 +3183,8 @@ export interface ImportEvmAccountRequest {
   accountPolicy?: string | undefined;
 }
 export interface ImportSolanaAccountRequest {
+  /** An optional string request header for making requests safely retryable. When included, duplicate requests with the same key will return identical responses. Refer to our [Idempotency docs](https://docs.cdp.coinbase.com/api-reference/v2/idempotency) for more information on using idempotency keys. */
+  xIdempotencyKey?: string | undefined;
   /** The base64-encoded, encrypted 32-byte private key of the Solana account. The private key must be encrypted using the CDP SDK's encryption scheme. */
   encryptedPrivateKey: Redacted.Redacted<string>;
   /** An optional name for the account. Account names can consist of alphanumeric characters and hyphens, and be between 2 and 36 characters long. Account names must be unique across all EVM accounts in the developer's CDP Project. */
@@ -3133,6 +3193,8 @@ export interface ImportSolanaAccountRequest {
 /** The OTP delivery channel. */
 export type InitiateOnrampVerificationRequestChannel = "sms" | "email";
 export interface InitiateOnrampVerificationRequest {
+  /** An optional string request header for making requests safely retryable. When included, duplicate requests with the same key will return identical responses. Refer to our [Idempotency docs](https://docs.cdp.coinbase.com/api-reference/v2/idempotency) for more information on using idempotency keys. */
+  xIdempotencyKey?: string | undefined;
   /** The OTP delivery channel. */
   channel: InitiateOnrampVerificationRequestChannel | (string & {});
   /** The phone number or email address to send the OTP to. */
@@ -3757,6 +3819,8 @@ export interface PausePolicyRequest {
   policyId: string;
   /** Selects whether this request uses the entity ID or the project ID from the caller's credential as the policy group for lookups, writes, and simulation. Defaults to `project`. Use `entity` for the policies of an entity's custodial accounts. This is independent of a policy's `scope`, which says whether a policy applies to a single account or to the whole project. */
   groupType?: PolicyGroupType | (string & {}) | undefined;
+  /** An optional string request header for making requests safely retryable. When included, duplicate requests with the same key will return identical responses. Refer to our [Idempotency docs](https://docs.cdp.coinbase.com/api-reference/v2/idempotency) for more information on using idempotency keys. */
+  xIdempotencyKey?: string | undefined;
   /** Optional future time at which the policy resumes automatically, at most 30 days from the request. If omitted, the policy stays paused until resumed. */
   resumeAt?: string | undefined;
 }
@@ -3765,6 +3829,8 @@ export type PrepareAndSendUserOperationRequestCallsList = Array<EvmCall>;
 export interface PrepareAndSendUserOperationRequest {
   /** The address of the EVM Smart Account to execute the user operation from. */
   address: string;
+  /** An optional string request header for making requests safely retryable. When included, duplicate requests with the same key will return identical responses. Refer to our [Idempotency docs](https://docs.cdp.coinbase.com/api-reference/v2/idempotency) for more information on using idempotency keys. */
+  xIdempotencyKey?: string | undefined;
   network: EvmUserOperationNetwork | (string & {});
   /** The list of calls to make from the Smart Account. */
   calls: PrepareAndSendUserOperationRequestCallsList;
@@ -3789,6 +3855,8 @@ export interface PrepareUserOperationRequest {
 export interface RefundPaymentSessionRequest {
   /** The unique identifier of the payment session. */
   paymentSessionId: string;
+  /** An optional string request header for making requests safely retryable. When included, duplicate requests with the same key will return identical responses. Refer to our [Idempotency docs](https://docs.cdp.coinbase.com/api-reference/v2/idempotency) for more information on using idempotency keys. */
+  xIdempotencyKey?: string | undefined;
   /** The source from which to fund the refund. Can be a CDP account, an onchain address, or a Coinbase retail account. */
   source: RefundSource;
   /** A decimal representation of the amount to refund, denominated in the session's `asset`. If omitted, the full remaining refundable amount is refunded. */
@@ -3894,12 +3962,16 @@ export interface ResumePolicyRequest {
   policyId: string;
   /** Selects whether this request uses the entity ID or the project ID from the caller's credential as the policy group for lookups, writes, and simulation. Defaults to `project`. Use `entity` for the policies of an entity's custodial accounts. This is independent of a policy's `scope`, which says whether a policy applies to a single account or to the whole project. */
   groupType?: PolicyGroupType | (string & {}) | undefined;
+  /** An optional string request header for making requests safely retryable. When included, duplicate requests with the same key will return identical responses. Refer to our [Idempotency docs](https://docs.cdp.coinbase.com/api-reference/v2/idempotency) for more information on using idempotency keys. */
+  xIdempotencyKey?: string | undefined;
 }
 export interface RevokeDelegationForEndUserRequest {
   /** The ID of the end user. */
   userId: string;
   /** The ID of the CDP Project. Required for end users authenticated using custom auth (i.e. a non-CDP JWT provider). */
   projectID?: string | undefined;
+  /** An optional string request header for making requests safely retryable. When included, duplicate requests with the same key will return identical responses. Refer to our [Idempotency docs](https://docs.cdp.coinbase.com/api-reference/v2/idempotency) for more information on using idempotency keys. */
+  xIdempotencyKey?: string | undefined;
   /** When revoking with a wallet authentication scheme, the ID of the Temporary Wallet Secret that was used to sign the X-Wallet-Auth Header. */
   walletSecretId?: string | undefined;
 }
@@ -3911,6 +3983,8 @@ export interface RevokeDelegationForEndUserAccountRequest {
   address: string;
   /** The ID of the CDP Project. Required for end users authenticated using custom auth (i.e. a non-CDP JWT provider). */
   projectID?: string | undefined;
+  /** An optional string request header for making requests safely retryable. When included, duplicate requests with the same key will return identical responses. Refer to our [Idempotency docs](https://docs.cdp.coinbase.com/api-reference/v2/idempotency) for more information on using idempotency keys. */
+  xIdempotencyKey?: string | undefined;
   /** When revoking with a wallet authentication scheme, the ID of the Temporary Wallet Secret that was used to sign the X-Wallet-Auth Header. */
   walletSecretId?: string | undefined;
 }
@@ -3918,6 +3992,8 @@ export interface RevokeDelegationForEndUserAccountResponse {}
 export interface RevokeSpendPermissionRequest {
   /** The address of the Smart account this spend permission is valid for. */
   address: string;
+  /** An optional string request header for making requests safely retryable. When included, duplicate requests with the same key will return identical responses. Refer to our [Idempotency docs](https://docs.cdp.coinbase.com/api-reference/v2/idempotency) for more information on using idempotency keys. */
+  xIdempotencyKey?: string | undefined;
   network: SpendPermissionNetwork | (string & {});
   /** The hash of the spend permission to revoke. */
   permissionHash: string;
@@ -4016,6 +4092,8 @@ export interface SendEvmAssetWithEndUserAccountRequest {
   asset: string;
   /** The ID of the CDP Project. Required for end users authenticated using custom auth (i.e. a non-CDP JWT provider). */
   projectID?: string | undefined;
+  /** An optional string request header for making requests safely retryable. When included, duplicate requests with the same key will return identical responses. Refer to our [Idempotency docs](https://docs.cdp.coinbase.com/api-reference/v2/idempotency) for more information on using idempotency keys. */
+  xIdempotencyKey?: string | undefined;
   /** The 0x-prefixed address of the recipient. */
   to: string;
   /** The amount of USDC to send as a decimal string (e.g., "1.5" or "25.50"). */
@@ -4052,6 +4130,8 @@ export type SendEvmTransactionRequestNetwork =
 export interface SendEvmTransactionRequest {
   /** The 0x-prefixed address of the Ethereum account. */
   address: string;
+  /** An optional string request header for making requests safely retryable. When included, duplicate requests with the same key will return identical responses. Refer to our [Idempotency docs](https://docs.cdp.coinbase.com/api-reference/v2/idempotency) for more information on using idempotency keys. */
+  xIdempotencyKey?: string | undefined;
   /** The network to send the transaction to. */
   network: SendEvmTransactionRequestNetwork | (string & {});
   /** The RLP-encoded transaction to sign and send, as a 0x-prefixed hex string. */
@@ -4079,6 +4159,8 @@ export interface SendEvmTransactionWithEndUserAccountRequest {
   userId: string;
   /** The ID of the CDP Project. Required for end users authenticated using custom auth (i.e. a non-CDP JWT provider). */
   projectID?: string | undefined;
+  /** An optional string request header for making requests safely retryable. When included, duplicate requests with the same key will return identical responses. Refer to our [Idempotency docs](https://docs.cdp.coinbase.com/api-reference/v2/idempotency) for more information on using idempotency keys. */
+  xIdempotencyKey?: string | undefined;
   /** The 0x-prefixed address of the EVM account belonging to the end user. */
   address: string;
   /** The network to send the transaction to. */
@@ -4103,6 +4185,8 @@ export interface SendSolanaAssetWithEndUserAccountRequest {
   asset: string;
   /** The ID of the CDP Project. Required for end users authenticated using custom auth (i.e. a non-CDP JWT provider). */
   projectID?: string | undefined;
+  /** An optional string request header for making requests safely retryable. When included, duplicate requests with the same key will return identical responses. Refer to our [Idempotency docs](https://docs.cdp.coinbase.com/api-reference/v2/idempotency) for more information on using idempotency keys. */
+  xIdempotencyKey?: string | undefined;
   /** The base58 encoded address of the recipient. */
   to: string;
   /** The amount of USDC to send as a decimal string (e.g., "1.5" or "25.50"). */
@@ -4123,6 +4207,8 @@ export interface SendSolanaAssetWithEndUserAccountResponse {
 /** The Solana network to send the transaction to. */
 export type SendSolanaTransactionRequestNetwork = "solana" | "solana-devnet";
 export interface SendSolanaTransactionRequest {
+  /** An optional string request header for making requests safely retryable. When included, duplicate requests with the same key will return identical responses. Refer to our [Idempotency docs](https://docs.cdp.coinbase.com/api-reference/v2/idempotency) for more information on using idempotency keys. */
+  xIdempotencyKey?: string | undefined;
   /** The Solana network to send the transaction to. */
   network: SendSolanaTransactionRequestNetwork | (string & {});
   /** The base64 encoded transaction to sign and send. This transaction can contain multiple instructions for native Solana batching. */
@@ -4141,6 +4227,8 @@ export interface SendSolanaTransactionWithEndUserAccountRequest {
   userId: string;
   /** The ID of the CDP Project. Required for end users authenticated using custom auth (i.e. a non-CDP JWT provider). */
   projectID?: string | undefined;
+  /** An optional string request header for making requests safely retryable. When included, duplicate requests with the same key will return identical responses. Refer to our [Idempotency docs](https://docs.cdp.coinbase.com/api-reference/v2/idempotency) for more information on using idempotency keys. */
+  xIdempotencyKey?: string | undefined;
   /** The base58 encoded address of the Solana account belonging to the end user. */
   address: string;
   /** The Solana network to send the transaction to. */
@@ -4173,6 +4261,8 @@ export interface SendUserOperationWithEndUserAccountRequest {
   address: string;
   /** The ID of the CDP Project. Required for end users authenticated using custom auth (i.e. a non-CDP JWT provider). */
   projectID?: string | undefined;
+  /** An optional string request header for making requests safely retryable. When included, duplicate requests with the same key will return identical responses. Refer to our [Idempotency docs](https://docs.cdp.coinbase.com/api-reference/v2/idempotency) for more information on using idempotency keys. */
+  xIdempotencyKey?: string | undefined;
   network: EvmUserOperationNetwork | (string & {});
   /** The list of calls to make from the Smart Account. */
   calls: SendUserOperationWithEndUserAccountRequestCallsList;
@@ -4189,6 +4279,8 @@ export interface SendUserOperationWithEndUserAccountRequest {
 export interface SignEvmHashRequest {
   /** The 0x-prefixed address of the EVM account. */
   address: string;
+  /** An optional string request header for making requests safely retryable. When included, duplicate requests with the same key will return identical responses. Refer to our [Idempotency docs](https://docs.cdp.coinbase.com/api-reference/v2/idempotency) for more information on using idempotency keys. */
+  xIdempotencyKey?: string | undefined;
   /** The arbitrary 32 byte hash to sign. */
   hash: string;
 }
@@ -4199,6 +4291,8 @@ export interface SignEvmHashResponse {
 export interface SignEvmMessageRequest {
   /** The 0x-prefixed address of the EVM account. */
   address: string;
+  /** An optional string request header for making requests safely retryable. When included, duplicate requests with the same key will return identical responses. Refer to our [Idempotency docs](https://docs.cdp.coinbase.com/api-reference/v2/idempotency) for more information on using idempotency keys. */
+  xIdempotencyKey?: string | undefined;
   /** The message to sign. */
   message: string;
 }
@@ -4211,6 +4305,8 @@ export interface SignEvmMessageWithEndUserAccountRequest {
   userId: string;
   /** The ID of the CDP Project. Required for end users authenticated using custom auth (i.e. a non-CDP JWT provider). */
   projectID?: string | undefined;
+  /** An optional string request header for making requests safely retryable. When included, duplicate requests with the same key will return identical responses. Refer to our [Idempotency docs](https://docs.cdp.coinbase.com/api-reference/v2/idempotency) for more information on using idempotency keys. */
+  xIdempotencyKey?: string | undefined;
   /** The 0x-prefixed address of the EVM account belonging to the end user. */
   address: string;
   /** The message to sign. */
@@ -4225,6 +4321,8 @@ export interface SignEvmMessageWithEndUserAccountResponse {
 export interface SignEvmTransactionRequest {
   /** The 0x-prefixed address of the EVM account. */
   address: string;
+  /** An optional string request header for making requests safely retryable. When included, duplicate requests with the same key will return identical responses. Refer to our [Idempotency docs](https://docs.cdp.coinbase.com/api-reference/v2/idempotency) for more information on using idempotency keys. */
+  xIdempotencyKey?: string | undefined;
   /** The RLP-encoded transaction to sign, as a 0x-prefixed hex string. */
   transaction: string;
 }
@@ -4237,6 +4335,8 @@ export interface SignEvmTransactionWithEndUserAccountRequest {
   userId: string;
   /** The ID of the CDP Project. Required for end users authenticated using custom auth (i.e. a non-CDP JWT provider). */
   projectID?: string | undefined;
+  /** An optional string request header for making requests safely retryable. When included, duplicate requests with the same key will return identical responses. Refer to our [Idempotency docs](https://docs.cdp.coinbase.com/api-reference/v2/idempotency) for more information on using idempotency keys. */
+  xIdempotencyKey?: string | undefined;
   /** The 0x-prefixed address of the EVM account belonging to the end user. */
   address: string;
   /** The RLP-encoded transaction to sign, as a 0x-prefixed hex string. */
@@ -4251,6 +4351,8 @@ export interface SignEvmTransactionWithEndUserAccountResponse {
 export interface SignEvmTypedDataRequest {
   /** The 0x-prefixed address of the EVM account. */
   address: string;
+  /** An optional string request header for making requests safely retryable. When included, duplicate requests with the same key will return identical responses. Refer to our [Idempotency docs](https://docs.cdp.coinbase.com/api-reference/v2/idempotency) for more information on using idempotency keys. */
+  xIdempotencyKey?: string | undefined;
   domain: EIP712Domain;
   types: unknown;
   /** The primary type of the message. This is the name of the struct in the `types` object that is the root of the message. */
@@ -4267,6 +4369,8 @@ export interface SignEvmTypedDataWithEndUserAccountRequest {
   userId: string;
   /** The ID of the CDP Project. Required for end users authenticated using custom auth (i.e. a non-CDP JWT provider). */
   projectID?: string | undefined;
+  /** An optional string request header for making requests safely retryable. When included, duplicate requests with the same key will return identical responses. Refer to our [Idempotency docs](https://docs.cdp.coinbase.com/api-reference/v2/idempotency) for more information on using idempotency keys. */
+  xIdempotencyKey?: string | undefined;
   /** The 0x-prefixed address of the EVM account belonging to the end user. */
   address: string;
   typedData: EIP712Message;
@@ -4282,6 +4386,8 @@ export type SignSolanaMessageRequestEncoding = "utf8" | "base64";
 export interface SignSolanaMessageRequest {
   /** The base58 encoded address of the Solana account. */
   address: string;
+  /** An optional string request header for making requests safely retryable. When included, duplicate requests with the same key will return identical responses. Refer to our [Idempotency docs](https://docs.cdp.coinbase.com/api-reference/v2/idempotency) for more information on using idempotency keys. */
+  xIdempotencyKey?: string | undefined;
   /** The arbitrary message to sign. */
   message: string;
   /** The encoding of the message. Use `utf8` to sign the literal UTF-8 bytes of the message, or `base64` to decode an RFC 4648 standard Base64 string before signing. Base64 input must use the standard `+` and `/` alphabet with `=` padding where required. If omitted, the message is interpreted as UTF-8. */
@@ -4296,6 +4402,8 @@ export interface SignSolanaMessageWithEndUserAccountRequest {
   userId: string;
   /** The ID of the CDP Project. Required for end users authenticated using custom auth (i.e. a non-CDP JWT provider). */
   projectID?: string | undefined;
+  /** An optional string request header for making requests safely retryable. When included, duplicate requests with the same key will return identical responses. Refer to our [Idempotency docs](https://docs.cdp.coinbase.com/api-reference/v2/idempotency) for more information on using idempotency keys. */
+  xIdempotencyKey?: string | undefined;
   /** The base58 encoded address of the Solana account belonging to the end user. */
   address: string;
   /** The base64 encoded arbitrary message to sign. */
@@ -4312,6 +4420,8 @@ export type SignSolanaTransactionRequestNetwork = "solana" | "solana-devnet";
 export interface SignSolanaTransactionRequest {
   /** The base58 encoded address of the Solana account. */
   address: string;
+  /** An optional string request header for making requests safely retryable. When included, duplicate requests with the same key will return identical responses. Refer to our [Idempotency docs](https://docs.cdp.coinbase.com/api-reference/v2/idempotency) for more information on using idempotency keys. */
+  xIdempotencyKey?: string | undefined;
   /** The Solana network the transaction targets. Required when using versioned transactions that reference address lookup tables, since resolving those tables requires querying a specific network. Optional otherwise. */
   network?: SignSolanaTransactionRequestNetwork | (string & {}) | undefined;
   /** The base64 encoded transaction to sign. */
@@ -4328,6 +4438,8 @@ export interface SignSolanaTransactionWithEndUserAccountRequest {
   userId: string;
   /** The ID of the CDP Project. Required for end users authenticated using custom auth (i.e. a non-CDP JWT provider). */
   projectID?: string | undefined;
+  /** An optional string request header for making requests safely retryable. When included, duplicate requests with the same key will return identical responses. Refer to our [Idempotency docs](https://docs.cdp.coinbase.com/api-reference/v2/idempotency) for more information on using idempotency keys. */
+  xIdempotencyKey?: string | undefined;
   /** The base58 encoded address of the Solana account belonging to the end user. */
   address: string;
   /** The Solana network the transaction targets. Required when using versioned transactions that reference address lookup tables, since resolving those tables requires querying a specific network. Optional otherwise. */
@@ -4441,6 +4553,8 @@ export interface SignSolanaX402PaymentWithEndUserAccountRequest {
   userId: string;
   /** The ID of the CDP Project. Required for end users authenticated using custom auth (i.e. a non-CDP JWT provider). */
   projectID?: string | undefined;
+  /** An optional string request header for making requests safely retryable. When included, duplicate requests with the same key will return identical responses. Refer to our [Idempotency docs](https://docs.cdp.coinbase.com/api-reference/v2/idempotency) for more information on using idempotency keys. */
+  xIdempotencyKey?: string | undefined;
   /** The complete x402 payment required response body from the resource server. Top-level fields (x402Version, resource, error, extensions) are preserved in the signed payment payload; acceptsIndex selects which entry from accepts is signed as paymentPayload.accepted. */
   paymentRequired: X402PaymentRequired;
   /** Zero-based index into paymentRequired.accepts selecting which payment option to sign. Must be less than the length of accepts. The entry at this index must be a Solana network payment option for this endpoint. */
@@ -5499,6 +5613,8 @@ export interface PolicySimulationResult {
 export interface SubmitOnrampVerificationRequest {
   /** The verification ID returned by the Initiate Onramp Verification endpoint. */
   verificationId: string;
+  /** An optional string request header for making requests safely retryable. When included, duplicate requests with the same key will return identical responses. Refer to our [Idempotency docs](https://docs.cdp.coinbase.com/api-reference/v2/idempotency) for more information on using idempotency keys. */
+  xIdempotencyKey?: string | undefined;
   /** The 6-digit OTP code the user received. */
   otpCode: string;
 }
@@ -5512,6 +5628,8 @@ export interface OnrampVerificationConfirmation {
 export interface UpdateAccountPolicyRequest {
   /** The ID of the account whose policy to update. */
   accountId: string;
+  /** An optional string request header for making requests safely retryable. When included, duplicate requests with the same key will return identical responses. Refer to our [Idempotency docs](https://docs.cdp.coinbase.com/api-reference/v2/idempotency) for more information on using idempotency keys. */
+  xIdempotencyKey?: string | undefined;
   accountPolicyId: string;
 }
 /** The policy applied to an account. */
@@ -5522,6 +5640,8 @@ export interface AccountPolicy {
 export interface UpdateEvmAccountRequest {
   /** The 0x-prefixed address of the EVM account. The address does not need to be checksummed. */
   address: string;
+  /** An optional string request header for making requests safely retryable. When included, duplicate requests with the same key will return identical responses. Refer to our [Idempotency docs](https://docs.cdp.coinbase.com/api-reference/v2/idempotency) for more information on using idempotency keys. */
+  xIdempotencyKey?: string | undefined;
   /** An optional name for the account. Account names can consist of alphanumeric characters and hyphens, and be between 2 and 36 characters long. Account names must be unique across all EVM accounts in the developer's CDP Project. */
   name?: string | undefined;
   /** The ID of the account-level policy to apply to the account, or an empty string to unset attached policy. */
@@ -5538,6 +5658,8 @@ export interface UpdatePolicyRequest {
   policyId: string;
   /** Selects whether this request uses the entity ID or the project ID from the caller's credential as the policy group for lookups, writes, and simulation. Defaults to `project`. Use `entity` for the policies of an entity's custodial accounts. This is independent of a policy's `scope`, which says whether a policy applies to a single account or to the whole project. */
   groupType?: PolicyGroupType | (string & {}) | undefined;
+  /** An optional string request header for making requests safely retryable. When included, duplicate requests with the same key will return identical responses. Refer to our [Idempotency docs](https://docs.cdp.coinbase.com/api-reference/v2/idempotency) for more information on using idempotency keys. */
+  xIdempotencyKey?: string | undefined;
   /** An optional human-readable description for the policy. Policy descriptions can consist of alphanumeric characters, spaces, commas, and periods, and be 50 characters or less. */
   description?: string | undefined;
   rules: PolicyRules;
@@ -5545,6 +5667,8 @@ export interface UpdatePolicyRequest {
 export interface UpdateSolanaAccountRequest {
   /** The base58 encoded address of the Solana account. */
   address: string;
+  /** An optional string request header for making requests safely retryable. When included, duplicate requests with the same key will return identical responses. Refer to our [Idempotency docs](https://docs.cdp.coinbase.com/api-reference/v2/idempotency) for more information on using idempotency keys. */
+  xIdempotencyKey?: string | undefined;
   /** An optional name for the account. Account names can consist of alphanumeric characters and hyphens, and be between 2 and 36 characters long. Account names must be unique across all Solana accounts in the developer's CDP Project. */
   name?: string | undefined;
   /** The ID of the account-level policy to apply to the account, or an empty string to unset attached policy. */
@@ -5571,6 +5695,8 @@ export interface ValidateEndUserAccessTokenRequest {
 export interface VoidPaymentSessionRequest {
   /** The unique identifier of the payment session. */
   paymentSessionId: string;
+  /** An optional string request header for making requests safely retryable. When included, duplicate requests with the same key will return identical responses. Refer to our [Idempotency docs](https://docs.cdp.coinbase.com/api-reference/v2/idempotency) for more information on using idempotency keys. */
+  xIdempotencyKey?: string | undefined;
   metadata?: Metadata | undefined;
   /** An optional merchant-provided internal identifier for this void, from the merchant's own system--not visible to the payer. */
   externalReferenceId?: string | undefined;
@@ -8227,6 +8353,9 @@ function __c0(j: number): any {
       return S.suspend(() =>
         S.Struct({
           userId: S.String.pipe(T.Label()),
+          xIdempotencyKey: S.optional(
+            S.String.pipe(T.Header("X-Idempotency-Key"), T.IdempotencyToken()),
+          ),
         }).pipe(T.Http({ method: "POST", uri: "/v2/end-users/{userId}/evm", code: 200 })),
       ).annotate({ identifier: "AddEndUserEvmAccountRequest" });
     case 1:
@@ -8256,6 +8385,9 @@ function __c2(j: number): any {
       return S.suspend(() =>
         S.Struct({
           userId: S.String.pipe(T.Label()),
+          xIdempotencyKey: S.optional(
+            S.String.pipe(T.Header("X-Idempotency-Key"), T.IdempotencyToken()),
+          ),
           enableSpendPermissions: S.optional(S.Boolean),
         }).pipe(
           T.Http({ method: "POST", uri: "/v2/end-users/{userId}/evm-smart-account", code: 200 }),
@@ -8316,6 +8448,9 @@ function __c6(j: number): any {
       return S.suspend(() =>
         S.Struct({
           address: S.String.pipe(T.Label()),
+          xIdempotencyKey: S.optional(
+            S.String.pipe(T.Header("X-Idempotency-Key"), T.IdempotencyToken()),
+          ),
           network: S.String,
           calls: __S(1441, __c90, 1),
           paymasterUrl: S.optional(S.String),
@@ -8357,6 +8492,9 @@ function __c8(j: number): any {
       return S.suspend(() =>
         S.Struct({
           paymentSessionId: S.String.pipe(T.Label()),
+          xIdempotencyKey: S.optional(
+            S.String.pipe(T.Header("X-Idempotency-Key"), T.IdempotencyToken()),
+          ),
           source: S.Unknown,
           amount: S.optional(S.String),
           reason: S.optional(S.String),
@@ -8478,6 +8616,9 @@ function __c14(j: number): any {
         S.Struct({
           policyId: S.String.pipe(T.Label()),
           groupType: S.optional(S.String.pipe(T.Query())),
+          xIdempotencyKey: S.optional(
+            S.String.pipe(T.Header("X-Idempotency-Key"), T.IdempotencyToken()),
+          ),
         }).pipe(
           T.Http({
             method: "POST",
@@ -8495,6 +8636,9 @@ function __c15(j: number): any {
         S.Struct({
           userId: S.String.pipe(T.Label()),
           projectID: S.optional(S.String.pipe(T.Query())),
+          xIdempotencyKey: S.optional(
+            S.String.pipe(T.Header("X-Idempotency-Key"), T.IdempotencyToken()),
+          ),
           walletSecretId: S.optional(S.String),
         }).pipe(
           T.Http({
@@ -8514,6 +8658,9 @@ function __c16(j: number): any {
           userId: S.String.pipe(T.Label()),
           address: S.String.pipe(T.Label()),
           projectID: S.optional(S.String.pipe(T.Query())),
+          xIdempotencyKey: S.optional(
+            S.String.pipe(T.Header("X-Idempotency-Key"), T.IdempotencyToken()),
+          ),
           walletSecretId: S.optional(S.String),
         }).pipe(
           T.Http({
@@ -8556,6 +8703,9 @@ function __c18(j: number): any {
       return S.suspend(() =>
         S.Struct({
           address: S.String.pipe(T.Label()),
+          xIdempotencyKey: S.optional(
+            S.String.pipe(T.Header("X-Idempotency-Key"), T.IdempotencyToken()),
+          ),
           network: S.String,
           permissionHash: S.String,
           paymasterUrl: S.optional(S.String),
@@ -8629,6 +8779,9 @@ function __c20(j: number): any {
           address: S.String.pipe(T.Label()),
           asset: S.String.pipe(T.Label()),
           projectID: S.optional(S.String.pipe(T.Query())),
+          xIdempotencyKey: S.optional(
+            S.String.pipe(T.Header("X-Idempotency-Key"), T.IdempotencyToken()),
+          ),
           to: S.String,
           amount: S.String,
           network: S.String,
@@ -8659,6 +8812,9 @@ function __c21(j: number): any {
       return S.suspend(() =>
         S.Struct({
           address: S.String.pipe(T.Label()),
+          xIdempotencyKey: S.optional(
+            S.String.pipe(T.Header("X-Idempotency-Key"), T.IdempotencyToken()),
+          ),
           network: S.String,
           transaction: S.String,
         }).pipe(
@@ -8674,6 +8830,9 @@ function __c22(j: number): any {
         S.Struct({
           userId: S.String.pipe(T.Label()),
           projectID: S.optional(S.String.pipe(T.Query())),
+          xIdempotencyKey: S.optional(
+            S.String.pipe(T.Header("X-Idempotency-Key"), T.IdempotencyToken()),
+          ),
           address: S.String,
           network: S.String,
           walletSecretId: S.optional(S.String),
@@ -8697,6 +8856,9 @@ function __c23(j: number): any {
           address: S.String.pipe(T.Label()),
           asset: S.String.pipe(T.Label()),
           projectID: S.optional(S.String.pipe(T.Query())),
+          xIdempotencyKey: S.optional(
+            S.String.pipe(T.Header("X-Idempotency-Key"), T.IdempotencyToken()),
+          ),
           to: S.String,
           amount: S.String,
           network: S.String,
@@ -8718,6 +8880,9 @@ function __c24(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          xIdempotencyKey: S.optional(
+            S.String.pipe(T.Header("X-Idempotency-Key"), T.IdempotencyToken()),
+          ),
           network: S.String,
           transaction: S.String,
           useCdpSponsor: S.optional(S.Boolean),
@@ -8732,6 +8897,9 @@ function __c25(j: number): any {
         S.Struct({
           userId: S.String.pipe(T.Label()),
           projectID: S.optional(S.String.pipe(T.Query())),
+          xIdempotencyKey: S.optional(
+            S.String.pipe(T.Header("X-Idempotency-Key"), T.IdempotencyToken()),
+          ),
           address: S.String,
           network: S.String,
           walletSecretId: S.optional(S.String),
@@ -8773,6 +8941,9 @@ function __c27(j: number): any {
           userId: S.String.pipe(T.Label()),
           address: S.String.pipe(T.Label()),
           projectID: S.optional(S.String.pipe(T.Query())),
+          xIdempotencyKey: S.optional(
+            S.String.pipe(T.Header("X-Idempotency-Key"), T.IdempotencyToken()),
+          ),
           network: S.String,
           calls: __S(1441, __c90, 1),
           useCdpPaymaster: S.Boolean,
@@ -8798,6 +8969,9 @@ function __c28(j: number): any {
           userId: S.String.pipe(T.Label()),
           address: S.String.pipe(T.Label()),
           projectID: S.optional(S.String.pipe(T.Query())),
+          xIdempotencyKey: S.optional(
+            S.String.pipe(T.Header("X-Idempotency-Key"), T.IdempotencyToken()),
+          ),
           expiresAt: S.String,
           walletSecretId: S.String,
         }).pipe(
@@ -8826,6 +9000,9 @@ function __c30(j: number): any {
       return S.suspend(() =>
         S.Struct({
           address: S.String.pipe(T.Label()),
+          xIdempotencyKey: S.optional(
+            S.String.pipe(T.Header("X-Idempotency-Key"), T.IdempotencyToken()),
+          ),
           hash: S.String,
         }).pipe(T.Http({ method: "POST", uri: "/v2/evm/accounts/{address}/sign", code: 200 })),
       ).annotate({ identifier: "SignEvmHashRequest" });
@@ -8847,6 +9024,9 @@ function __c32(j: number): any {
       return S.suspend(() =>
         S.Struct({
           address: S.String.pipe(T.Label()),
+          xIdempotencyKey: S.optional(
+            S.String.pipe(T.Header("X-Idempotency-Key"), T.IdempotencyToken()),
+          ),
           message: S.String,
         }).pipe(
           T.Http({ method: "POST", uri: "/v2/evm/accounts/{address}/sign/message", code: 200 }),
@@ -8861,6 +9041,9 @@ function __c33(j: number): any {
         S.Struct({
           userId: S.String.pipe(T.Label()),
           projectID: S.optional(S.String.pipe(T.Query())),
+          xIdempotencyKey: S.optional(
+            S.String.pipe(T.Header("X-Idempotency-Key"), T.IdempotencyToken()),
+          ),
           address: S.String,
           message: S.String,
           walletSecretId: S.optional(S.String),
@@ -8880,6 +9063,9 @@ function __c34(j: number): any {
       return S.suspend(() =>
         S.Struct({
           address: S.String.pipe(T.Label()),
+          xIdempotencyKey: S.optional(
+            S.String.pipe(T.Header("X-Idempotency-Key"), T.IdempotencyToken()),
+          ),
           transaction: S.String,
         }).pipe(
           T.Http({ method: "POST", uri: "/v2/evm/accounts/{address}/sign/transaction", code: 200 }),
@@ -8904,6 +9090,9 @@ function __c36(j: number): any {
         S.Struct({
           userId: S.String.pipe(T.Label()),
           projectID: S.optional(S.String.pipe(T.Query())),
+          xIdempotencyKey: S.optional(
+            S.String.pipe(T.Header("X-Idempotency-Key"), T.IdempotencyToken()),
+          ),
           address: S.String,
           transaction: S.String,
           walletSecretId: S.optional(S.String),
@@ -8923,6 +9112,9 @@ function __c37(j: number): any {
       return S.suspend(() =>
         S.Struct({
           address: S.String.pipe(T.Label()),
+          xIdempotencyKey: S.optional(
+            S.String.pipe(T.Header("X-Idempotency-Key"), T.IdempotencyToken()),
+          ),
           domain: __S(608, __c38, 0),
           types: S.Unknown,
           primaryType: S.String,
@@ -8963,6 +9155,9 @@ function __c39(j: number): any {
         S.Struct({
           userId: S.String.pipe(T.Label()),
           projectID: S.optional(S.String.pipe(T.Query())),
+          xIdempotencyKey: S.optional(
+            S.String.pipe(T.Header("X-Idempotency-Key"), T.IdempotencyToken()),
+          ),
           address: S.String,
           typedData: __S(624, __c39, 0),
           walletSecretId: S.optional(S.String),
@@ -8982,6 +9177,9 @@ function __c40(j: number): any {
       return S.suspend(() =>
         S.Struct({
           address: S.String.pipe(T.Label()),
+          xIdempotencyKey: S.optional(
+            S.String.pipe(T.Header("X-Idempotency-Key"), T.IdempotencyToken()),
+          ),
           message: S.String,
           encoding: S.optional(S.String),
         }).pipe(
@@ -8997,6 +9195,9 @@ function __c41(j: number): any {
         S.Struct({
           userId: S.String.pipe(T.Label()),
           projectID: S.optional(S.String.pipe(T.Query())),
+          xIdempotencyKey: S.optional(
+            S.String.pipe(T.Header("X-Idempotency-Key"), T.IdempotencyToken()),
+          ),
           address: S.String,
           message: S.String,
           walletSecretId: S.optional(S.String),
@@ -9016,6 +9217,9 @@ function __c42(j: number): any {
       return S.suspend(() =>
         S.Struct({
           address: S.String.pipe(T.Label()),
+          xIdempotencyKey: S.optional(
+            S.String.pipe(T.Header("X-Idempotency-Key"), T.IdempotencyToken()),
+          ),
           network: S.optional(S.String),
           transaction: S.String,
         }).pipe(
@@ -9040,6 +9244,9 @@ function __c43(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
+          xIdempotencyKey: S.optional(
+            S.String.pipe(T.Header("X-Idempotency-Key"), T.IdempotencyToken()),
+          ),
           source: __S(720, __c45, 0),
           target: S.Unknown,
           amount: S.String,
@@ -9119,6 +9326,9 @@ function __c46(j: number): any {
         S.Struct({
           userId: S.String.pipe(T.Label()),
           projectID: S.optional(S.String.pipe(T.Query())),
+          xIdempotencyKey: S.optional(
+            S.String.pipe(T.Header("X-Idempotency-Key"), T.IdempotencyToken()),
+          ),
           address: S.String,
           network: S.optional(S.String),
           transaction: S.String,
@@ -9160,6 +9370,9 @@ function __c47(j: number): any {
         S.Struct({
           userId: S.String.pipe(T.Label()),
           projectID: S.optional(S.String.pipe(T.Query())),
+          xIdempotencyKey: S.optional(
+            S.String.pipe(T.Header("X-Idempotency-Key"), T.IdempotencyToken()),
+          ),
           paymentRequired: __S(754, __c47, 2),
           acceptsIndex: S.Number,
           address: S.String,
@@ -9249,6 +9462,9 @@ function __c49(j: number): any {
       return S.suspend(() =>
         S.Struct({
           verificationId: S.String.pipe(T.Label()),
+          xIdempotencyKey: S.optional(
+            S.String.pipe(T.Header("X-Idempotency-Key"), T.IdempotencyToken()),
+          ),
           otpCode: S.String,
         }).pipe(
           T.Http({
@@ -9273,6 +9489,9 @@ function __c50(j: number): any {
       return S.suspend(() =>
         S.Struct({
           accountId: S.String.pipe(T.Label()),
+          xIdempotencyKey: S.optional(
+            S.String.pipe(T.Header("X-Idempotency-Key"), T.IdempotencyToken()),
+          ),
           accountPolicyId: S.String,
         }).pipe(T.Http({ method: "PUT", uri: "/v2/accounts/{accountId}/policy", code: 200 })),
       ).annotate({ identifier: "UpdateAccountPolicyRequest" });
@@ -9291,6 +9510,9 @@ function __c51(j: number): any {
       return S.suspend(() =>
         S.Struct({
           address: S.String.pipe(T.Label()),
+          xIdempotencyKey: S.optional(
+            S.String.pipe(T.Header("X-Idempotency-Key"), T.IdempotencyToken()),
+          ),
           name: S.optional(S.String),
           accountPolicy: S.optional(S.String),
         }).pipe(T.Http({ method: "PUT", uri: "/v2/evm/accounts/{address}", code: 200 })),
@@ -9315,6 +9537,9 @@ function __c53(j: number): any {
         S.Struct({
           policyId: S.String.pipe(T.Label()),
           groupType: S.optional(S.String.pipe(T.Query())),
+          xIdempotencyKey: S.optional(
+            S.String.pipe(T.Header("X-Idempotency-Key"), T.IdempotencyToken()),
+          ),
           description: S.optional(S.String),
           rules: __S(1328, __c83, 0),
         }).pipe(T.Http({ method: "PUT", uri: "/v2/policy-engine/policies/{policyId}", code: 200 })),
@@ -9327,6 +9552,9 @@ function __c54(j: number): any {
       return S.suspend(() =>
         S.Struct({
           address: S.String.pipe(T.Label()),
+          xIdempotencyKey: S.optional(
+            S.String.pipe(T.Header("X-Idempotency-Key"), T.IdempotencyToken()),
+          ),
           name: S.optional(S.String),
           accountPolicy: S.optional(S.String),
         }).pipe(T.Http({ method: "PUT", uri: "/v2/solana/accounts/{address}", code: 200 })),
@@ -9373,6 +9601,9 @@ function __c56(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
+          xIdempotencyKey: S.optional(
+            S.String.pipe(T.Header("X-Idempotency-Key"), T.IdempotencyToken()),
+          ),
           userId: S.optional(S.String),
           authenticationMethods: __S(912, __c57, 0),
           evmAccount: S.optional(__S(896, __c56, 0)),
@@ -9436,6 +9667,9 @@ function __c59(j: number): any {
       return S.suspend(() =>
         S.Struct({
           paymentSessionId: S.String.pipe(T.Label()),
+          xIdempotencyKey: S.optional(
+            S.String.pipe(T.Header("X-Idempotency-Key"), T.IdempotencyToken()),
+          ),
           metadata: S.optional(__S(1728, __c108, 0)),
           externalReferenceId: S.optional(S.String),
           customerDisplay: S.optional(__S(1760, __c110, 0)),
@@ -9505,6 +9739,9 @@ function __c62(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          xIdempotencyKey: S.optional(
+            S.String.pipe(T.Header("X-Idempotency-Key"), T.IdempotencyToken()),
+          ),
           name: S.optional(S.String),
           accountPolicy: S.optional(S.String),
         }).pipe(T.Http({ method: "POST", uri: "/v2/evm/accounts", code: 200 })),
@@ -9531,6 +9768,9 @@ function __c64(j: number): any {
       return S.suspend(() =>
         S.Struct({
           address: S.String.pipe(T.Label()),
+          xIdempotencyKey: S.optional(
+            S.String.pipe(T.Header("X-Idempotency-Key"), T.IdempotencyToken()),
+          ),
           network: S.String,
           enableSpendPermissions: S.optional(S.Boolean),
         }).pipe(
@@ -9560,6 +9800,9 @@ function __c66(j: number): any {
         S.Struct({
           userId: S.String.pipe(T.Label()),
           projectID: S.optional(S.String.pipe(T.Query())),
+          xIdempotencyKey: S.optional(
+            S.String.pipe(T.Header("X-Idempotency-Key"), T.IdempotencyToken()),
+          ),
           address: S.String,
           network: S.String,
           enableSpendPermissions: S.optional(S.Boolean),
@@ -9579,6 +9822,9 @@ function __c67(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          xIdempotencyKey: S.optional(
+            S.String.pipe(T.Header("X-Idempotency-Key"), T.IdempotencyToken()),
+          ),
           owners: __S(48, __c3, 0),
           name: S.optional(S.String),
         }).pipe(T.Http({ method: "POST", uri: "/v2/evm/smart-accounts", code: 200 })),
@@ -9611,6 +9857,9 @@ function __c69(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
+          xIdempotencyKey: S.optional(
+            S.String.pipe(T.Header("X-Idempotency-Key"), T.IdempotencyToken()),
+          ),
           owner: S.optional(S.String),
           name: S.optional(S.String),
           compliance: S.optional(__S(1104, __c69, 0)),
@@ -9639,6 +9888,9 @@ function __c71(j: number): any {
       return S.suspend(() =>
         S.Struct({
           userId: S.String.pipe(T.Label()),
+          xIdempotencyKey: S.optional(
+            S.String.pipe(T.Header("X-Idempotency-Key"), T.IdempotencyToken()),
+          ),
         }).pipe(T.Http({ method: "POST", uri: "/v2/end-users/{userId}/solana", code: 200 })),
       ).annotate({ identifier: "AddEndUserSolanaAccountRequest" });
     case 1:
@@ -9871,6 +10123,9 @@ function __c81(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
+          xIdempotencyKey: S.optional(
+            S.String.pipe(T.Header("X-Idempotency-Key"), T.IdempotencyToken()),
+          ),
           amount: S.String,
           asset: S.String,
           target: S.Unknown,
@@ -9891,6 +10146,9 @@ function __c82(j: number): any {
       return S.suspend(() =>
         S.Struct({
           groupType: S.optional(S.String.pipe(T.Query())),
+          xIdempotencyKey: S.optional(
+            S.String.pipe(T.Header("X-Idempotency-Key"), T.IdempotencyToken()),
+          ),
           scope: S.String,
           description: S.optional(S.String),
           rules: __S(1328, __c83, 0),
@@ -9923,6 +10181,9 @@ function __c84(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          xIdempotencyKey: S.optional(
+            S.String.pipe(T.Header("X-Idempotency-Key"), T.IdempotencyToken()),
+          ),
           name: S.optional(S.String),
           accountPolicy: S.optional(S.String),
         }).pipe(T.Http({ method: "POST", uri: "/v2/solana/accounts", code: 200 })),
@@ -9935,6 +10196,9 @@ function __c85(j: number): any {
       return S.suspend(() =>
         S.Struct({
           address: S.String.pipe(T.Label()),
+          xIdempotencyKey: S.optional(
+            S.String.pipe(T.Header("X-Idempotency-Key"), T.IdempotencyToken()),
+          ),
           network: S.String,
           spender: S.String,
           token: S.String,
@@ -10096,6 +10360,9 @@ function __c92(j: number): any {
       return S.suspend(() =>
         S.Struct({
           accountId: S.String.pipe(T.Label()),
+          xIdempotencyKey: S.optional(
+            S.String.pipe(T.Header("X-Idempotency-Key"), T.IdempotencyToken()),
+          ),
         }).pipe(T.Http({ method: "DELETE", uri: "/v2/accounts/{accountId}/policy", code: 200 })),
       ).annotate({ identifier: "DeleteAccountPolicyRequest" });
   }
@@ -10113,6 +10380,9 @@ function __c94(j: number): any {
         S.Struct({
           policyId: S.String.pipe(T.Label()),
           groupType: S.optional(S.String.pipe(T.Query())),
+          xIdempotencyKey: S.optional(
+            S.String.pipe(T.Header("X-Idempotency-Key"), T.IdempotencyToken()),
+          ),
         }).pipe(
           T.Http({ method: "DELETE", uri: "/v2/policy-engine/policies/{policyId}", code: 200 }),
         ),
@@ -10209,6 +10479,9 @@ function __c100(j: number): any {
       return S.suspend(() =>
         S.Struct({
           address: S.String.pipe(T.Label()),
+          xIdempotencyKey: S.optional(
+            S.String.pipe(T.Header("X-Idempotency-Key"), T.IdempotencyToken()),
+          ),
           exportEncryptionKey: S.String.pipe(T.SensitiveValue({})),
         }).pipe(T.Http({ method: "POST", uri: "/v2/evm/accounts/{address}/export", code: 200 })),
       ).annotate({ identifier: "ExportEvmAccountRequest" });
@@ -10230,6 +10503,9 @@ function __c102(j: number): any {
       return S.suspend(() =>
         S.Struct({
           name: S.String.pipe(T.Label()),
+          xIdempotencyKey: S.optional(
+            S.String.pipe(T.Header("X-Idempotency-Key"), T.IdempotencyToken()),
+          ),
           exportEncryptionKey: S.String.pipe(T.SensitiveValue({})),
         }).pipe(
           T.Http({ method: "POST", uri: "/v2/evm/accounts/export/by-name/{name}", code: 200 }),
@@ -10243,6 +10519,9 @@ function __c103(j: number): any {
       return S.suspend(() =>
         S.Struct({
           address: S.String.pipe(T.Label()),
+          xIdempotencyKey: S.optional(
+            S.String.pipe(T.Header("X-Idempotency-Key"), T.IdempotencyToken()),
+          ),
           exportEncryptionKey: S.String.pipe(T.SensitiveValue({})),
         }).pipe(T.Http({ method: "POST", uri: "/v2/solana/accounts/{address}/export", code: 200 })),
       ).annotate({ identifier: "ExportSolanaAccountRequest" });
@@ -10254,6 +10533,9 @@ function __c104(j: number): any {
       return S.suspend(() =>
         S.Struct({
           name: S.String.pipe(T.Label()),
+          xIdempotencyKey: S.optional(
+            S.String.pipe(T.Header("X-Idempotency-Key"), T.IdempotencyToken()),
+          ),
           exportEncryptionKey: S.String.pipe(T.SensitiveValue({})),
         }).pipe(
           T.Http({ method: "POST", uri: "/v2/solana/accounts/export/by-name/{name}", code: 200 }),
@@ -10284,6 +10566,9 @@ function __c106(j: number): any {
       return S.suspend(() =>
         S.Struct({
           paymentSessionId: S.String.pipe(T.Label()),
+          xIdempotencyKey: S.optional(
+            S.String.pipe(T.Header("X-Idempotency-Key"), T.IdempotencyToken()),
+          ),
           metadata: S.optional(__S(1728, __c108, 0)),
           customerDisplay: S.optional(__S(1760, __c110, 0)),
           externalReferenceId: S.optional(S.String),
@@ -10616,6 +10901,9 @@ function __c124(j: number): any {
       return S.suspend(() =>
         S.Struct({
           paymentSessionId: S.String.pipe(T.Label()),
+          xIdempotencyKey: S.optional(
+            S.String.pipe(T.Header("X-Idempotency-Key"), T.IdempotencyToken()),
+          ),
           mandateId: S.String,
           metadata: S.optional(__S(1728, __c108, 0)),
           customerDisplay: S.optional(__S(1760, __c110, 0)),
@@ -10821,6 +11109,9 @@ function __c135(j: number): any {
       return S.suspend(() =>
         S.Struct({
           paymentSessionId: S.String.pipe(T.Label()),
+          xIdempotencyKey: S.optional(
+            S.String.pipe(T.Header("X-Idempotency-Key"), T.IdempotencyToken()),
+          ),
           optionId: S.String,
           signedPayloads: __S(2161, __c135, 1),
           metadata: S.optional(__S(1728, __c108, 0)),
@@ -11130,6 +11421,9 @@ function __c149(j: number): any {
       return S.suspend(() =>
         S.Struct({
           paymentSessionId: S.String.pipe(T.Label()),
+          xIdempotencyKey: S.optional(
+            S.String.pipe(T.Header("X-Idempotency-Key"), T.IdempotencyToken()),
+          ),
         }).pipe(
           T.Http({
             method: "POST",
@@ -11145,6 +11439,9 @@ function __c150(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          xIdempotencyKey: S.optional(
+            S.String.pipe(T.Header("X-Idempotency-Key"), T.IdempotencyToken()),
+          ),
           userId: S.String,
           authenticationMethods: __S(912, __c57, 0),
           encryptedPrivateKey: S.String.pipe(T.SensitiveValue({})),
@@ -11158,6 +11455,9 @@ function __c151(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          xIdempotencyKey: S.optional(
+            S.String.pipe(T.Header("X-Idempotency-Key"), T.IdempotencyToken()),
+          ),
           encryptedPrivateKey: S.String.pipe(T.SensitiveValue({})),
           name: S.optional(S.String),
           accountPolicy: S.optional(S.String),
@@ -11170,6 +11470,9 @@ function __c152(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          xIdempotencyKey: S.optional(
+            S.String.pipe(T.Header("X-Idempotency-Key"), T.IdempotencyToken()),
+          ),
           encryptedPrivateKey: S.String.pipe(T.SensitiveValue({})),
           name: S.optional(S.String),
         }).pipe(T.Http({ method: "POST", uri: "/v2/solana/accounts/import", code: 200 })),
@@ -11181,6 +11484,9 @@ function __c153(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          xIdempotencyKey: S.optional(
+            S.String.pipe(T.Header("X-Idempotency-Key"), T.IdempotencyToken()),
+          ),
           channel: S.String,
           destination: S.String,
         }).pipe(T.Http({ method: "POST", uri: "/v2/onramp/verifications", code: 200 })),
@@ -11424,6 +11730,9 @@ function __c164(j: number): any {
       return S.suspend(() =>
         S.Struct({
           paymentSessionId: S.String.pipe(T.Label()),
+          xIdempotencyKey: S.optional(
+            S.String.pipe(T.Header("X-Idempotency-Key"), T.IdempotencyToken()),
+          ),
           cancellationReason: S.optional(S.String),
         }).pipe(
           T.Http({
@@ -11841,6 +12150,9 @@ function __c183(j: number): any {
       return S.suspend(() =>
         S.Struct({
           paymentSessionId: S.String.pipe(T.Label()),
+          xIdempotencyKey: S.optional(
+            S.String.pipe(T.Header("X-Idempotency-Key"), T.IdempotencyToken()),
+          ),
           amount: S.optional(S.String),
           finalCapture: S.Boolean,
           metadata: S.optional(__S(1728, __c108, 0)),
@@ -12116,6 +12428,9 @@ function __c193(j: number): any {
         S.Struct({
           policyId: S.String.pipe(T.Label()),
           groupType: S.optional(S.String.pipe(T.Query())),
+          xIdempotencyKey: S.optional(
+            S.String.pipe(T.Header("X-Idempotency-Key"), T.IdempotencyToken()),
+          ),
           resumeAt: S.optional(S.String),
         }).pipe(
           T.Http({ method: "POST", uri: "/v2/policy-engine/policies/{policyId}/pause", code: 200 }),

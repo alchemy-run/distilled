@@ -374,6 +374,53 @@ export interface GetMemberRequest {
   /** Member ID (`mber_` tag). */
   id: string;
 }
+export interface ListMailingAddressesRequest {
+  /** The member whose addresses to list, prefixed `mber_`. Required with an API key, an access token or an OAuth token. */
+  member_id?: string | undefined;
+  /** Number of results to return from the start of the range. */
+  first?: number | undefined;
+  /** Return results after this cursor. Use `page_info.end_cursor` from the previous response to fetch the next page. */
+  after?: string | undefined;
+  /** Number of results to return from the end of the range. */
+  last?: number | undefined;
+  /** Return results before this cursor. Use `page_info.start_cursor` from the previous response to fetch the previous page. */
+  before?: string | undefined;
+}
+export interface MailingAddress {
+  /** The city. `null` when none was entered. */
+  city: string | null;
+  /** The ISO 3166-1 alpha-2 country code, such as `US`. `null` when none was entered. */
+  country: string | null;
+  /** When the address was first saved, as an ISO 8601 timestamp. */
+  created_at: string;
+  /** Mailing address ID, prefixed `ma_`. */
+  id: string;
+  /** The first street address line. `null` when none was entered. */
+  line1: string | null;
+  /** The second street address line, such as an apartment or suite. `null` when none was entered. */
+  line2: string | null;
+  /** The name entered with the address. `null` when none was entered. */
+  name: string | null;
+  /** The phone number last saved with this address. `null` when none was saved, or for a member's address without `member:phone:read` on the account. */
+  phone: string | null;
+  /** The postal or ZIP code. `null` when none was entered. */
+  postal_code: string | null;
+  /** The state, province or region, such as `CA`. `null` when none was entered. */
+  state: string | null;
+  /** When the address was last changed, as an ISO 8601 timestamp. */
+  updated_at: string;
+}
+export type ListMailingAddressesResponseDataList = Array<MailingAddress>;
+export interface ListMailingAddressesResponsePageInfo {
+  end_cursor: string | null;
+  has_next_page: boolean;
+  has_previous_page: boolean;
+  start_cursor: string | null;
+}
+export interface ListMailingAddressesResponse {
+  data: ListMailingAddressesResponseDataList;
+  page_info: ListMailingAddressesResponsePageInfo;
+}
 export interface ListMemberLogsRequest {
   /** Member ID (`mber_` tag). */
   id: string;
@@ -397,15 +444,10 @@ export interface ListMemberLogsResponseDataItem {
   created_at: string;
 }
 export type ListMemberLogsResponseDataList = Array<ListMemberLogsResponseDataItem>;
-export interface ListMemberLogsResponsePageInfo {
-  end_cursor: string | null;
-  has_next_page: boolean;
-  has_previous_page: boolean;
-  start_cursor: string | null;
-}
+export type ListMemberLogsResponsePageInfo = ListMailingAddressesResponsePageInfo;
 export interface ListMemberLogsResponse {
   data: ListMemberLogsResponseDataList;
-  page_info: ListMemberLogsResponsePageInfo;
+  page_info: ListMailingAddressesResponsePageInfo;
 }
 export interface ListMemberNotesRequest {
   /** The member the notes are about, prefixed `mber_`. */
@@ -611,8 +653,8 @@ export const banMember: API.OperationMethod<
   BanMemberError,
   WhopOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(56, __c7, 0) as any as S.Schema<BanMemberRequest>,
-  output: __S(78, __c9, 6) as any as S.Schema<Member>,
+  input: __S(64, __c8, 0) as any as S.Schema<BanMemberRequest>,
+  output: __S(86, __c10, 6) as any as S.Schema<Member>,
   errors: [BadRequest, Forbidden, NotFound, Conflict],
   serviceErrors: WhopServiceErrors,
   protocol: WhopProtocol,
@@ -629,8 +671,8 @@ export const createMember: API.OperationMethod<
   CreateMemberError,
   WhopOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(80, __c10, 0) as any as S.Schema<CreateMemberRequest>,
-  output: __S(78, __c9, 6) as any as S.Schema<Member>,
+  input: __S(88, __c11, 0) as any as S.Schema<CreateMemberRequest>,
+  output: __S(86, __c10, 6) as any as S.Schema<Member>,
   errors: [BadRequest, Forbidden, Conflict],
   serviceErrors: WhopServiceErrors,
   protocol: WhopProtocol,
@@ -647,8 +689,8 @@ export const createMemberNote: API.OperationMethod<
   CreateMemberNoteError,
   WhopOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(88, __c11, 0) as any as S.Schema<CreateMemberNoteRequest>,
-  output: __S(97, __c12, 1) as any as S.Schema<MemberNote>,
+  input: __S(96, __c12, 0) as any as S.Schema<CreateMemberNoteRequest>,
+  output: __S(105, __c13, 1) as any as S.Schema<MemberNote>,
   errors: [BadRequest, Forbidden, NotFound, Conflict],
   serviceErrors: WhopServiceErrors,
   protocol: WhopProtocol,
@@ -665,8 +707,8 @@ export const deleteMemberNote: API.OperationMethod<
   DeleteMemberNoteError,
   WhopOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(104, __c13, 0) as any as S.Schema<DeleteMemberNoteRequest>,
-  output: __S(105, __c13, 1) as any as S.Schema<DeleteMemberNoteResponse>,
+  input: __S(112, __c14, 0) as any as S.Schema<DeleteMemberNoteRequest>,
+  output: __S(113, __c14, 1) as any as S.Schema<DeleteMemberNoteResponse>,
   errors: [Forbidden, NotFound],
   serviceErrors: WhopServiceErrors,
   protocol: WhopProtocol,
@@ -683,8 +725,8 @@ export const getMember: API.OperationMethod<
   GetMemberError,
   WhopOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(112, __c14, 0) as any as S.Schema<GetMemberRequest>,
-  output: __S(78, __c9, 6) as any as S.Schema<Member>,
+  input: __S(120, __c15, 0) as any as S.Schema<GetMemberRequest>,
+  output: __S(86, __c10, 6) as any as S.Schema<Member>,
   errors: [Forbidden, NotFound],
   serviceErrors: WhopServiceErrors,
   protocol: WhopProtocol,
@@ -692,6 +734,36 @@ export const getMember: API.OperationMethod<
   telemetry: TELEMETRY,
   span: "GetMember",
 }));
+
+export type ListMailingAddressesError = BadRequest | Forbidden | NotFound | WhopOpError;
+/** List mailing addresses Lists the mailing addresses an account has for a member. These are the addresses added for the member and the addresses on the member's paid payments to the account. Only the latest 500 payments are checked. Added and shipping addresses come first, then billing addresses. Each group lists the most recently used first. Addresses that failed validation or have no street are left out. */
+export const listMailingAddresses: API.PaginatedOperationMethod<
+  ListMailingAddressesRequest,
+  ListMailingAddressesResponse,
+  ListMailingAddressesError,
+  WhopOpContext,
+  MailingAddress
+> = /*@__PURE__*/ API.makePaginated(
+  () => ({
+    input: __S(128, __c16, 0) as any as S.Schema<ListMailingAddressesRequest>,
+    output: __S(131, __c16, 3) as any as S.Schema<ListMailingAddressesResponse>,
+    errors: [BadRequest, Forbidden, NotFound],
+    serviceErrors: WhopServiceErrors,
+    protocol: WhopProtocol,
+    retry: Retry.Retry,
+    telemetry: TELEMETRY,
+    span: "ListMailingAddresses",
+    pagination: {
+      mode: "relay",
+      inputToken: "after",
+      outputToken: "page_info.end_cursor",
+      hasNextPage: "page_info.has_next_page",
+      items: "data",
+      pageSize: "first",
+    } as const,
+  }),
+  paginateRelay,
+) as any;
 
 export type ListMemberLogsError = Forbidden | NotFound | WhopOpError;
 /** List Member Logs Lists activity for a member and all of their memberships that are not `drafted`, most recent first. */
@@ -703,8 +775,8 @@ export const listMemberLogs: API.PaginatedOperationMethod<
   ListMemberLogsResponseDataItem
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(120, __c15, 0) as any as S.Schema<ListMemberLogsRequest>,
-    output: __S(125, __c15, 5) as any as S.Schema<ListMemberLogsResponse>,
+    input: __S(8, __c1, 0) as any as S.Schema<ListMemberLogsRequest>,
+    output: __S(12, __c1, 4) as any as S.Schema<ListMemberLogsResponse>,
     errors: [Forbidden, NotFound],
     serviceErrors: WhopServiceErrors,
     protocol: WhopProtocol,
@@ -733,8 +805,8 @@ export const listMemberNotes: API.PaginatedOperationMethod<
   MemberNote
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(8, __c1, 0) as any as S.Schema<ListMemberNotesRequest>,
-    output: __S(10, __c1, 2) as any as S.Schema<ListMemberNotesResponse>,
+    input: __S(16, __c2, 0) as any as S.Schema<ListMemberNotesRequest>,
+    output: __S(18, __c2, 2) as any as S.Schema<ListMemberNotesResponse>,
     errors: [Forbidden, NotFound],
     serviceErrors: WhopServiceErrors,
     protocol: WhopProtocol,
@@ -763,8 +835,8 @@ export const listMembers: API.PaginatedOperationMethod<
   Member
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(25, __c3, 1) as any as S.Schema<ListMembersRequest>,
-    output: __S(27, __c3, 3) as any as S.Schema<ListMembersResponse>,
+    input: __S(33, __c4, 1) as any as S.Schema<ListMembersRequest>,
+    output: __S(35, __c4, 3) as any as S.Schema<ListMembersResponse>,
     errors: [BadRequest, Forbidden],
     serviceErrors: WhopServiceErrors,
     protocol: WhopProtocol,
@@ -791,8 +863,8 @@ export const unbanMember: API.OperationMethod<
   UnbanMemberError,
   WhopOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(32, __c4, 0) as any as S.Schema<UnbanMemberRequest>,
-  output: __S(78, __c9, 6) as any as S.Schema<Member>,
+  input: __S(40, __c5, 0) as any as S.Schema<UnbanMemberRequest>,
+  output: __S(86, __c10, 6) as any as S.Schema<Member>,
   errors: [BadRequest, Forbidden, NotFound, Conflict],
   serviceErrors: WhopServiceErrors,
   protocol: WhopProtocol,
@@ -809,8 +881,8 @@ export const unsubscribeMember: API.OperationMethod<
   UnsubscribeMemberError,
   WhopPublicOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(40, __c5, 0) as any as S.Schema<UnsubscribeMemberRequest>,
-  output: __S(41, __c5, 1) as any as S.Schema<UnsubscribeMemberResponse>,
+  input: __S(48, __c6, 0) as any as S.Schema<UnsubscribeMemberRequest>,
+  output: __S(49, __c6, 1) as any as S.Schema<UnsubscribeMemberResponse>,
   errors: [NotFound, Conflict],
   serviceErrors: WhopServiceErrors,
   protocol: WhopPublicProtocol,
@@ -827,8 +899,8 @@ export const updateMember: API.OperationMethod<
   UpdateMemberError,
   WhopOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(51, __c6, 3) as any as S.Schema<UpdateMemberRequest>,
-  output: __S(78, __c9, 6) as any as S.Schema<Member>,
+  input: __S(59, __c7, 3) as any as S.Schema<UpdateMemberRequest>,
+  output: __S(86, __c10, 6) as any as S.Schema<Member>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: WhopServiceErrors,
   protocol: WhopProtocol,
@@ -861,6 +933,45 @@ function __c1(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          id: S.String.pipe(T.Label()),
+          first: S.optional(S.Number.pipe(T.Query())),
+          after: S.optional(S.String.pipe(T.Query())),
+          last: S.optional(S.Number.pipe(T.Query())),
+          before: S.optional(S.String.pipe(T.Query())),
+        }).pipe(T.Http({ method: "GET", uri: "/members/{id}/logs", code: 200 })),
+      ).annotate({ identifier: "ListMemberLogsRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          id: S.String,
+          name: S.optional(S.NullOr(S.String)),
+          username: S.optional(S.NullOr(S.String)),
+        }),
+      ).annotate({ identifier: "ListMemberLogsResponseDataItemActor" });
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          action: S.NullOr(S.String),
+          actor: S.NullOr(__S(9, __c1, 1)),
+          created_at: S.String,
+        }),
+      ).annotate({ identifier: "ListMemberLogsResponseDataItem" });
+    case 3:
+      return S.Array(__S(10, __c1, 2));
+    case 4:
+      return S.suspend(() =>
+        S.Struct({
+          data: __S(11, __c1, 3),
+          page_info: __S(136, __c17, 0),
+        }),
+      ).annotate({ identifier: "ListMemberLogsResponse" });
+  }
+}
+function __c2(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
           member_id: S.String.pipe(T.Label()),
           first: S.optional(S.Number.pipe(T.Query())),
           after: S.optional(S.String.pipe(T.Query())),
@@ -870,17 +981,17 @@ function __c1(j: number): any {
         }).pipe(T.Http({ method: "GET", uri: "/members/{member_id}/notes", code: 200 })),
       ).annotate({ identifier: "ListMemberNotesRequest" });
     case 1:
-      return S.Array(__S(97, __c12, 1));
+      return S.Array(__S(105, __c13, 1));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          data: __S(9, __c1, 1),
-          page_info: __S(16, __c2, 0),
+          data: __S(17, __c2, 1),
+          page_info: __S(24, __c3, 0),
         }),
       ).annotate({ identifier: "ListMemberNotesResponse" });
   }
 }
-function __c2(j: number): any {
+function __c3(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -895,7 +1006,7 @@ function __c2(j: number): any {
       ).annotate({ identifier: "ListMemberNotesResponsePageInfo" });
   }
 }
-function __c3(j: number): any {
+function __c4(j: number): any {
   switch (j) {
     case 0:
       return S.Array(S.String);
@@ -905,22 +1016,22 @@ function __c3(j: number): any {
           account_id: S.optional(S.String.pipe(T.Query())),
           access_level: S.optional(S.String.pipe(T.Query())),
           status: S.optional(S.String.pipe(T.Query())),
-          user_ids: S.optional(__S(72, __c9, 0).pipe(T.Query())),
-          countries: S.optional(__S(72, __c9, 0).pipe(T.Query())),
-          states: S.optional(__S(72, __c9, 0).pipe(T.Query())),
-          cities: S.optional(__S(72, __c9, 0).pipe(T.Query())),
+          user_ids: S.optional(__S(80, __c10, 0).pipe(T.Query())),
+          countries: S.optional(__S(80, __c10, 0).pipe(T.Query())),
+          states: S.optional(__S(80, __c10, 0).pipe(T.Query())),
+          cities: S.optional(__S(80, __c10, 0).pipe(T.Query())),
           time_zone: S.optional(S.String.pipe(T.Query())),
           locale: S.optional(S.String.pipe(T.Query())),
           usd_total_spent: S.optional(S.Number.pipe(T.Query())),
           usd_total_spent_min: S.optional(S.Number.pipe(T.Query())),
           usd_total_spent_max: S.optional(S.Number.pipe(T.Query())),
-          most_recent_actions: S.optional(__S(24, __c3, 0).pipe(T.Query())),
+          most_recent_actions: S.optional(__S(32, __c4, 0).pipe(T.Query())),
           membership_status: S.optional(S.String.pipe(T.Query())),
-          product_ids: S.optional(__S(72, __c9, 0).pipe(T.Query())),
-          variant_ids: S.optional(__S(72, __c9, 0).pipe(T.Query())),
-          promo_code_ids: S.optional(__S(72, __c9, 0).pipe(T.Query())),
+          product_ids: S.optional(__S(80, __c10, 0).pipe(T.Query())),
+          variant_ids: S.optional(__S(80, __c10, 0).pipe(T.Query())),
+          promo_code_ids: S.optional(__S(80, __c10, 0).pipe(T.Query())),
           affiliate_id: S.optional(S.String.pipe(T.Query())),
-          buyer_account_ids: S.optional(__S(72, __c9, 0).pipe(T.Query())),
+          buyer_account_ids: S.optional(__S(80, __c10, 0).pipe(T.Query())),
           metadata: S.optional(S.String.pipe(T.Query())),
           support_status: S.optional(S.String.pipe(T.Query())),
           banned: S.optional(S.Boolean.pipe(T.Query())),
@@ -937,17 +1048,17 @@ function __c3(j: number): any {
         }).pipe(T.Http({ method: "GET", uri: "/members", code: 200 })),
       ).annotate({ identifier: "ListMembersRequest" });
     case 2:
-      return S.Array(__S(78, __c9, 6));
+      return S.Array(__S(86, __c10, 6));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          data: __S(26, __c3, 2),
-          page_info: __S(16, __c2, 0),
+          data: __S(34, __c4, 2),
+          page_info: __S(24, __c3, 0),
         }),
       ).annotate({ identifier: "ListMembersResponse" });
   }
 }
-function __c4(j: number): any {
+function __c5(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -961,7 +1072,7 @@ function __c4(j: number): any {
       ).annotate({ identifier: "UnbanMemberRequest" });
   }
 }
-function __c5(j: number): any {
+function __c6(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -977,7 +1088,7 @@ function __c5(j: number): any {
       return S.suspend(() => S.Struct({})).annotate({ identifier: "UnsubscribeMemberResponse" });
   }
 }
-function __c6(j: number): any {
+function __c7(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -988,22 +1099,22 @@ function __c6(j: number): any {
         }),
       ).annotate({ identifier: "UpdateMemberRequestExternalResourcesItem" });
     case 1:
-      return S.Array(__S(48, __c6, 0));
+      return S.Array(__S(56, __c7, 0));
     case 2:
       return S.Record(S.String, /*@__PURE__*/ S.NullOr(S.Unknown));
     case 3:
       return S.suspend(() =>
         S.Struct({
           id: S.String.pipe(T.Label()),
-          external_resources: S.optional(__S(49, __c6, 1)),
-          metadata: S.optional(S.NullOr(__S(50, __c6, 2))),
+          external_resources: S.optional(__S(57, __c7, 1)),
+          metadata: S.optional(S.NullOr(__S(58, __c7, 2))),
           name: S.optional(S.NullOr(S.String)),
           unsubscribe_status: S.optional(S.NullOr(S.String)),
         }).pipe(T.Http({ method: "PATCH", uri: "/members/{id}", code: 200 })),
       ).annotate({ identifier: "UpdateMemberRequest" });
   }
 }
-function __c7(j: number): any {
+function __c8(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1020,7 +1131,7 @@ function __c7(j: number): any {
       ).annotate({ identifier: "BanMemberRequest" });
   }
 }
-function __c8(j: number): any {
+function __c9(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1029,7 +1140,7 @@ function __c8(j: number): any {
         }),
       ).annotate({ identifier: "UserBadge" });
     case 1:
-      return S.Array(__S(64, __c8, 0));
+      return S.Array(__S(72, __c9, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
@@ -1038,7 +1149,7 @@ function __c8(j: number): any {
       ).annotate({ identifier: "UserProfilePicture" });
   }
 }
-function __c9(j: number): any {
+function __c10(j: number): any {
   switch (j) {
     case 0:
       return S.Array(S.String);
@@ -1062,7 +1173,7 @@ function __c9(j: number): any {
         }),
       ).annotate({ identifier: "MemberExternalResource" });
     case 3:
-      return S.Array(__S(74, __c9, 2));
+      return S.Array(__S(82, __c10, 2));
     case 4:
       return S.suspend(() =>
         S.Struct({
@@ -1075,13 +1186,13 @@ function __c9(j: number): any {
     case 5:
       return S.suspend(() =>
         S.Struct({
-          badges: __S(65, __c8, 1),
+          badges: __S(73, __c9, 1),
           city: S.NullOr(S.String),
           country: S.NullOr(S.String),
           id: S.String,
           locale: S.optional(S.NullOr(S.String)),
           name: S.NullOr(S.String),
-          profile_picture: __S(66, __c8, 2),
+          profile_picture: __S(74, __c9, 2),
           state: S.NullOr(S.String),
           time_zone: S.optional(S.NullOr(S.String)),
           username: S.String,
@@ -1094,13 +1205,13 @@ function __c9(j: number): any {
           account_id: S.String,
           ban_reason: S.NullOr(S.String),
           banned_at: S.NullOr(S.String),
-          banned_product_ids: __S(72, __c9, 0),
+          banned_product_ids: __S(80, __c10, 0),
           buyer_account_id: S.NullOr(S.String),
           created_at: S.String,
           display_name: S.String,
-          earnings_usd: S.NullOr(__S(73, __c9, 1)),
+          earnings_usd: S.NullOr(__S(81, __c10, 1)),
           email: S.NullOr(S.String),
-          external_resources: S.NullOr(__S(75, __c9, 3)),
+          external_resources: S.NullOr(__S(83, __c10, 3)),
           id: S.String,
           joined_at: S.String,
           last_accessed_at: S.NullOr(S.String),
@@ -1114,13 +1225,13 @@ function __c9(j: number): any {
           status: S.String,
           token_balance: S.Number,
           unsubscribe_status: S.NullOr(S.String),
-          usd_total_spent: __S(76, __c9, 4),
-          user: S.NullOr(__S(77, __c9, 5)),
+          usd_total_spent: __S(84, __c10, 4),
+          user: S.NullOr(__S(85, __c10, 5)),
         }),
       ).annotate({ identifier: "Member" });
   }
 }
-function __c10(j: number): any {
+function __c11(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1135,7 +1246,7 @@ function __c10(j: number): any {
       ).annotate({ identifier: "CreateMemberRequest" });
   }
 }
-function __c11(j: number): any {
+function __c12(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1149,22 +1260,22 @@ function __c11(j: number): any {
       ).annotate({ identifier: "CreateMemberNoteRequest" });
   }
 }
-function __c12(j: number): any {
+function __c13(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          badges: __S(65, __c8, 1),
+          badges: __S(73, __c9, 1),
           id: S.String,
           name: S.NullOr(S.String),
-          profile_picture: __S(66, __c8, 2),
+          profile_picture: __S(74, __c9, 2),
           username: S.String,
         }),
       ).annotate({ identifier: "UserSummary" });
     case 1:
       return S.suspend(() =>
         S.Struct({
-          author: S.NullOr(__S(96, __c12, 0)),
+          author: S.NullOr(__S(104, __c13, 0)),
           content: S.String,
           created_at: S.String,
           id: S.String,
@@ -1174,7 +1285,7 @@ function __c12(j: number): any {
       ).annotate({ identifier: "MemberNote" });
   }
 }
-function __c13(j: number): any {
+function __c14(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1192,7 +1303,7 @@ function __c13(j: number): any {
       ).annotate({ identifier: "DeleteMemberNoteResponse" });
   }
 }
-function __c14(j: number): any {
+function __c15(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1202,37 +1313,48 @@ function __c14(j: number): any {
       ).annotate({ identifier: "GetMemberRequest" });
   }
 }
-function __c15(j: number): any {
+function __c16(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          id: S.String.pipe(T.Label()),
+          member_id: S.optional(S.String.pipe(T.Query())),
           first: S.optional(S.Number.pipe(T.Query())),
           after: S.optional(S.String.pipe(T.Query())),
           last: S.optional(S.Number.pipe(T.Query())),
           before: S.optional(S.String.pipe(T.Query())),
-        }).pipe(T.Http({ method: "GET", uri: "/members/{id}/logs", code: 200 })),
-      ).annotate({ identifier: "ListMemberLogsRequest" });
+        }).pipe(T.Http({ method: "GET", uri: "/mailing_addresses", code: 200 })),
+      ).annotate({ identifier: "ListMailingAddressesRequest" });
     case 1:
       return S.suspend(() =>
         S.Struct({
+          city: S.NullOr(S.String),
+          country: S.NullOr(S.String),
+          created_at: S.String,
           id: S.String,
-          name: S.optional(S.NullOr(S.String)),
-          username: S.optional(S.NullOr(S.String)),
+          line1: S.NullOr(S.String),
+          line2: S.NullOr(S.String),
+          name: S.NullOr(S.String),
+          phone: S.NullOr(S.String),
+          postal_code: S.NullOr(S.String),
+          state: S.NullOr(S.String),
+          updated_at: S.String,
         }),
-      ).annotate({ identifier: "ListMemberLogsResponseDataItemActor" });
+      ).annotate({ identifier: "MailingAddress" });
     case 2:
+      return S.Array(__S(129, __c16, 1));
+    case 3:
       return S.suspend(() =>
         S.Struct({
-          action: S.NullOr(S.String),
-          actor: S.NullOr(__S(121, __c15, 1)),
-          created_at: S.String,
+          data: __S(130, __c16, 2),
+          page_info: __S(136, __c17, 0),
         }),
-      ).annotate({ identifier: "ListMemberLogsResponseDataItem" });
-    case 3:
-      return S.Array(__S(122, __c15, 2));
-    case 4:
+      ).annotate({ identifier: "ListMailingAddressesResponse" });
+  }
+}
+function __c17(j: number): any {
+  switch (j) {
+    case 0:
       return S.suspend(() =>
         S.Struct({
           end_cursor: S.NullOr(S.String),
@@ -1240,14 +1362,7 @@ function __c15(j: number): any {
           has_previous_page: S.Boolean,
           start_cursor: S.NullOr(S.String),
         }),
-      ).annotate({ identifier: "ListMemberLogsResponsePageInfo" });
-    case 5:
-      return S.suspend(() =>
-        S.Struct({
-          data: __S(123, __c15, 3),
-          page_info: __S(124, __c15, 4),
-        }),
-      ).annotate({ identifier: "ListMemberLogsResponse" });
+      ).annotate({ identifier: "ListMailingAddressesResponsePageInfo" });
   }
 }
 // Schema table: entry i is schema j of builder f, made on first reach.

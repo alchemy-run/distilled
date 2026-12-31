@@ -283,7 +283,7 @@ export interface ApiKey {
   /** Datadog user handle that created the API key. */
   created_by?: string | undefined;
   /** API key. */
-  key?: string | undefined;
+  key?: Redacted.Redacted<string> | undefined;
   /** Name of your API key. */
   name?: string | undefined;
 }
@@ -8381,7 +8381,7 @@ export interface DeletePrivateLocationRequest {
 export interface DeletePrivateLocationResponse {}
 export interface DeletePublicDashboardRequest {
   /** The token of the shared dashboard. */
-  token: string;
+  token: Redacted.Redacted<string>;
 }
 /** Response containing token of deleted shared dashboard. */
 export interface DeleteSharedDashboardResponse {
@@ -8408,7 +8408,7 @@ export type SharedDashboardInvitesDataInput =
   | SharedDashboardInvitesDataListInput;
 export interface DeletePublicDashboardInvitationRequest {
   /** The token of the shared dashboard. */
-  token: string;
+  token: Redacted.Redacted<string>;
   data: SharedDashboardInvitesDataInput;
 }
 export interface DeletePublicDashboardInvitationResponse {}
@@ -9683,11 +9683,11 @@ export interface GetPrivateLocationRequest {
 }
 export interface GetPublicDashboardRequest {
   /** The token of the shared dashboard. Generated when a dashboard is shared. */
-  token: string;
+  token: Redacted.Redacted<string>;
 }
 export interface GetPublicDashboardInvitationsRequest {
   /** Token of the shared dashboard for which to fetch invitations. */
-  token: string;
+  token: Redacted.Redacted<string>;
   /** The number of records to return in a single request. */
   page_size?: number | undefined;
   /** The page to access (base 0). */
@@ -10143,7 +10143,7 @@ export interface GetUsageSummaryRequest {
   start_month: string;
   /** Datetime in ISO-8601 format, UTC, precise to month: `[YYYY-MM]` for usage ending this month. */
   end_month?: string | undefined;
-  /** Include usage summaries for each sub-org. */
+  /** Include per-organization usage summaries. Includes the calling organization and its descendants. */
   include_org_details?: boolean | undefined;
   /** Boolean to specify whether to include accounts connected to the current account as partner customers in the Datadog partner network program. Defaults to `false`. */
   include_connected_accounts?: boolean | undefined;
@@ -11282,7 +11282,7 @@ export interface SearchTestsRequest {
 }
 export interface SendPublicDashboardInvitationRequest {
   /** The token of the shared dashboard. */
-  token: string;
+  token: Redacted.Redacted<string>;
   data: SharedDashboardInvitesDataInput;
 }
 export interface SubmitDistributionPointsRequest {}
@@ -11809,7 +11809,7 @@ export type UpdatePublicDashboardRequestSelectableTemplateVarsList =
 export type UpdatePublicDashboardRequestShareListList = Array<string>;
 export interface UpdatePublicDashboardRequest {
   /** The token of the shared dashboard. */
-  token: string;
+  token: Redacted.Redacted<string>;
   /** The `SharedDashboard` `embeddable_domains`. */
   embeddable_domains?: UpdatePublicDashboardRequestEmbeddableDomainsList | undefined;
   /** The time when an OPEN shared dashboard becomes publicly unavailable. */
@@ -12735,7 +12735,7 @@ export const deletePublicDashboard: API.OperationMethod<
   protocol: DatadogProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
-  span: "DeletePublicDashboard",
+  span: { op: "DeletePublicDashboard", input: { token: [] } },
 }));
 
 export type DeletePublicDashboardInvitationError = Forbidden | NotFound | DatadogOpError;
@@ -12753,7 +12753,7 @@ export const deletePublicDashboardInvitation: API.OperationMethod<
   protocol: DatadogProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
-  span: "DeletePublicDashboardInvitation",
+  span: { op: "DeletePublicDashboardInvitation", input: { token: [] } },
 }));
 
 export type DeleteSLOError = Forbidden | NotFound | Conflict | DatadogOpError;
@@ -13437,7 +13437,7 @@ export const getPublicDashboard: API.OperationMethod<
   protocol: DatadogProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
-  span: "GetPublicDashboard",
+  span: { op: "GetPublicDashboard", input: { token: [] } },
 }));
 
 export type GetPublicDashboardInvitationsError = Forbidden | NotFound | DatadogOpError;
@@ -13455,7 +13455,7 @@ export const getPublicDashboardInvitations: API.OperationMethod<
   protocol: DatadogProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
-  span: "GetPublicDashboardInvitations",
+  span: { op: "GetPublicDashboardInvitations", input: { token: [] } },
 }));
 
 export type GetSlackIntegrationChannelError = BadRequest | Forbidden | NotFound | DatadogOpError;
@@ -13657,7 +13657,7 @@ export const getUsageLogsByIndex: API.OperationMethod<
 }));
 
 export type GetUsageSummaryError = BadRequest | Forbidden | DatadogOpError;
-/** Get usage across your account Get all usage across your account. For SDK users only: all fields on `UsageSummaryResponse`, `UsageSummaryDate`, and `UsageSummaryDateOrg` are accessible through each object's `additionalProperties` map. Existing typed-field getters are unchanged. New billing dimensions will not have typed-field getters. Use [Get available fields for usage summary](https://docs.datadoghq.com/api/latest/usage-metering/get-available-fields-for-usage-summary/) to enumerate every available key at each response level. This endpoint is only accessible for [parent-level organizations](https://docs.datadoghq.com/account_management/multi_organization/). */
+/** Get usage across your account Get all usage across your account. For SDK users only: all fields on `UsageSummaryResponse`, `UsageSummaryDate`, and `UsageSummaryDateOrg` are accessible through each object's `additionalProperties` map. Existing typed-field getters are unchanged. New billing dimensions will not have typed-field getters. Use [Get available fields for usage summary](https://docs.datadoghq.com/api/latest/usage-metering/get-available-fields-for-usage-summary/) to enumerate every available key at each response level. Requires the `usage_read` permission. Returns usage for the calling organization and its descendants, including when the calling organization is a child organization. Calling from a child organization does not grant access to its parent or siblings. */
 export const getUsageSummary: API.OperationMethod<
   GetUsageSummaryRequest,
   GetUsageSummaryResponse,
@@ -14269,7 +14269,7 @@ export const sendPublicDashboardInvitation: API.OperationMethod<
   protocol: DatadogProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
-  span: "SendPublicDashboardInvitation",
+  span: { op: "SendPublicDashboardInvitation", input: { token: [] } },
 }));
 
 export type SubmitDistributionPointsError = BadRequest | Forbidden | DatadogOpError;
@@ -14728,7 +14728,7 @@ export const updatePublicDashboard: API.OperationMethod<
   protocol: DatadogProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
-  span: "UpdatePublicDashboard",
+  span: { op: "UpdatePublicDashboard", input: { token: [] } },
 }));
 
 export type UpdateSlackIntegrationChannelError = BadRequest | Forbidden | NotFound | DatadogOpError;
@@ -16266,7 +16266,7 @@ function __c46(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          token: S.String.pipe(T.Label()),
+          token: S.String.pipe(T.Label(), T.SensitiveValue({})),
           data: S.Unknown,
         }).pipe(
           T.Http({ method: "POST", uri: "/api/v1/dashboard/public/{token}/invitation", code: 200 }),
@@ -16890,7 +16890,7 @@ function __c79(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          token: S.String.pipe(T.Label()),
+          token: S.String.pipe(T.Label(), T.SensitiveValue({})),
           embeddable_domains: S.optional(__S(0, __c0, 0)),
           expiration: S.optional(S.NullOr(S.String)),
           global_time: S.optional(S.NullOr(__S(3392, __c106, 0))),
@@ -18708,7 +18708,7 @@ function __c151(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          token: S.String.pipe(T.Label()),
+          token: S.String.pipe(T.Label(), T.SensitiveValue({})),
         }).pipe(T.Http({ method: "DELETE", uri: "/api/v1/dashboard/public/{token}", code: 200 })),
       ).annotate({ identifier: "DeletePublicDashboardRequest" });
     case 1:
@@ -18724,7 +18724,7 @@ function __c152(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          token: S.String.pipe(T.Label()),
+          token: S.String.pipe(T.Label(), T.SensitiveValue({})),
           data: S.Unknown,
         }).pipe(
           T.Http({
@@ -19799,7 +19799,7 @@ function __c207(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          token: S.String.pipe(T.Label()),
+          token: S.String.pipe(T.Label(), T.SensitiveValue({})),
         }).pipe(T.Http({ method: "GET", uri: "/api/v1/dashboard/public/{token}", code: 200 })),
       ).annotate({ identifier: "GetPublicDashboardRequest" });
   }
@@ -19809,7 +19809,7 @@ function __c208(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          token: S.String.pipe(T.Label()),
+          token: S.String.pipe(T.Label(), T.SensitiveValue({})),
           page_size: S.optional(S.Number.pipe(T.Query())),
           page_number: S.optional(S.Number.pipe(T.Query())),
         }).pipe(
@@ -20181,7 +20181,7 @@ function __c219(j: number): any {
         S.Struct({
           created: S.optional(S.String),
           created_by: S.optional(S.String),
-          key: S.optional(S.String),
+          key: S.optional(S.String.pipe(T.SensitiveValue({}))),
           name: S.optional(S.String),
         }),
       ).annotate({ identifier: "ApiKey" });

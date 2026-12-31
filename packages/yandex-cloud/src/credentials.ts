@@ -243,7 +243,7 @@ const makeServiceAccountKey = (
   key: ServiceAccountKey,
 ): Effect.Effect<Effect.Effect<Config, TokenRequestFailed>, ConfigError, HttpClient.HttpClient> =>
   Effect.flatMap(importKey(key), (cryptoKey) =>
-    exchanging(Effect.map(signJwt(key, cryptoKey), (jwt) => ({ jwt }))),
+    exchanging(Effect.map(signJwt(key, cryptoKey), (jwt) => ({ jwt: Redacted.make(jwt) }))),
   );
 
 /**

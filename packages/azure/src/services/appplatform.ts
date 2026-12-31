@@ -2515,9 +2515,9 @@ export interface EnableServiceTestEndpointRequest {
 /** Test keys payload */
 export interface TestKeys {
   /** Primary key */
-  primaryKey?: string | undefined;
+  primaryKey?: Redacted.Redacted<string> | undefined;
   /** Secondary key */
-  secondaryKey?: string | undefined;
+  secondaryKey?: Redacted.Redacted<string> | undefined;
   /** Primary test endpoint */
   primaryTestEndpoint?: string | undefined;
   /** Secondary test endpoint */
@@ -13235,8 +13235,8 @@ function __c165(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          primaryKey: S.optional(S.String),
-          secondaryKey: S.optional(S.String),
+          primaryKey: S.optional(S.String.pipe(T.SensitiveValue({}))),
+          secondaryKey: S.optional(S.String.pipe(T.SensitiveValue({}))),
           primaryTestEndpoint: S.optional(S.String),
           secondaryTestEndpoint: S.optional(S.String),
           enabled: S.optional(S.Boolean),

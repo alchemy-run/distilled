@@ -116,9 +116,98 @@ export class NotFound
   declare readonly headers?: { readonly [key: string]: string };
 }
 
-export type StringMap = { [key: string]: string | undefined };
-export interface GoogleCloudDialogflowV2AssistQueryParameters {
-  documentsMetadataFilters?: StringMap | undefined;
+export type GoogleCloudDialogflowV2SuggestionInputActionEnum =
+  | "ACTION_UNSPECIFIED"
+  | "CANCEL"
+  | "REVISE"
+  | "CONFIRM";
+export type DocumentMap = { [key: string]: unknown | undefined };
+export interface GoogleCloudDialogflowV2SuggestionInput {
+  sendTime?: string | undefined;
+  action?: GoogleCloudDialogflowV2SuggestionInputActionEnum | (string & {}) | undefined;
+  answerRecord?: string | undefined;
+  parameters?: DocumentMap | undefined;
+}
+export interface GoogleCloudDialogflowV2TextInput {
+  text?: string | undefined;
+  languageCode?: string | undefined;
+}
+export type StringList = Array<string>;
+export interface GoogleCloudDialogflowV2SpeechContext {
+  phrases?: StringList | undefined;
+  boost?: number | undefined;
+}
+export type GoogleCloudDialogflowV2SpeechContextList = Array<GoogleCloudDialogflowV2SpeechContext>;
+export type GoogleCloudDialogflowV2InputAudioConfigModelVariantEnum =
+  | "SPEECH_MODEL_VARIANT_UNSPECIFIED"
+  | "USE_BEST_AVAILABLE"
+  | "USE_STANDARD"
+  | "USE_ENHANCED";
+export type GoogleCloudDialogflowV2InputAudioConfigAudioEncodingEnum =
+  | "AUDIO_ENCODING_UNSPECIFIED"
+  | "AUDIO_ENCODING_LINEAR_16"
+  | "AUDIO_ENCODING_FLAC"
+  | "AUDIO_ENCODING_MULAW"
+  | "AUDIO_ENCODING_AMR"
+  | "AUDIO_ENCODING_AMR_WB"
+  | "AUDIO_ENCODING_OGG_OPUS"
+  | "AUDIO_ENCODING_SPEEX_WITH_HEADER_BYTE"
+  | "AUDIO_ENCODING_ALAW";
+export type GoogleCloudDialogflowV2SpeechToTextConfigGeminiAsrConfigStartOfSpeechSensitivityEnum =
+  | "START_SENSITIVITY_UNSPECIFIED"
+  | "START_SENSITIVITY_HIGH"
+  | "START_SENSITIVITY_LOW";
+export type GoogleCloudDialogflowV2SpeechToTextConfigGeminiAsrConfigEndOfSpeechSensitivityEnum =
+  | "END_SENSITIVITY_UNSPECIFIED"
+  | "END_SENSITIVITY_HIGH"
+  | "END_SENSITIVITY_LOW";
+export interface GoogleCloudDialogflowV2SpeechToTextConfigGeminiAsrConfig {
+  startOfSpeechSensitivity?:
+    | GoogleCloudDialogflowV2SpeechToTextConfigGeminiAsrConfigStartOfSpeechSensitivityEnum
+    | (string & {})
+    | undefined;
+  silenceDurationMs?: number | undefined;
+  endOfSpeechSensitivity?:
+    | GoogleCloudDialogflowV2SpeechToTextConfigGeminiAsrConfigEndOfSpeechSensitivityEnum
+    | (string & {})
+    | undefined;
+  prefixPaddingMs?: number | undefined;
+}
+export interface GoogleCloudDialogflowV2InputAudioConfig {
+  speechContexts?: GoogleCloudDialogflowV2SpeechContextList | undefined;
+  modelVariant?:
+    | GoogleCloudDialogflowV2InputAudioConfigModelVariantEnum
+    | (string & {})
+    | undefined;
+  enableVoiceActivityEvents?: boolean | undefined;
+  enableAutomaticPunctuation?: boolean | undefined;
+  phraseSets?: StringList | undefined;
+  phraseHints?: StringList | undefined;
+  useGeminiAsr?: boolean | undefined;
+  enableWordInfo?: boolean | undefined;
+  audioEncoding?:
+    | GoogleCloudDialogflowV2InputAudioConfigAudioEncodingEnum
+    | (string & {})
+    | undefined;
+  disableNoSpeechRecognizedEvent?: boolean | undefined;
+  singleUtterance?: boolean | undefined;
+  profanityFilter?: boolean | undefined;
+  languageCode?: string | undefined;
+  optOutConformerModelMigration?: boolean | undefined;
+  sampleRateHertz?: number | undefined;
+  geminiAsrConfig?: GoogleCloudDialogflowV2SpeechToTextConfigGeminiAsrConfig | undefined;
+  disableInterimInputTranscripts?: boolean | undefined;
+  model?: string | undefined;
+  alternativeLanguageCodes?: StringList | undefined;
+}
+export interface GoogleCloudDialogflowV2AudioInput {
+  config?: GoogleCloudDialogflowV2InputAudioConfig | undefined;
+  audio?: string | undefined;
+}
+export interface GoogleCloudDialogflowV2EventInput {
+  languageCode?: string | undefined;
+  parameters?: DocumentMap | undefined;
+  name?: string | undefined;
 }
 export type GoogleCloudDialogflowV2OutputAudioConfigAudioEncodingEnum =
   | "OUTPUT_AUDIO_ENCODING_UNSPECIFIED"
@@ -134,13 +223,12 @@ export type GoogleCloudDialogflowV2VoiceSelectionParamsSsmlGenderEnum =
   | "SSML_VOICE_GENDER_FEMALE"
   | "SSML_VOICE_GENDER_NEUTRAL";
 export interface GoogleCloudDialogflowV2VoiceSelectionParams {
-  name?: string | undefined;
   ssmlGender?:
     | GoogleCloudDialogflowV2VoiceSelectionParamsSsmlGenderEnum
     | (string & {})
     | undefined;
+  name?: string | undefined;
 }
-export type StringList = Array<string>;
 export type GoogleCloudDialogflowV2CustomPronunciationParamsPhoneticEncodingEnum =
   | "PHONETIC_ENCODING_UNSPECIFIED"
   | "PHONETIC_ENCODING_IPA"
@@ -156,12 +244,12 @@ export interface GoogleCloudDialogflowV2CustomPronunciationParams {
 export type GoogleCloudDialogflowV2CustomPronunciationParamsList =
   Array<GoogleCloudDialogflowV2CustomPronunciationParams>;
 export interface GoogleCloudDialogflowV2SynthesizeSpeechConfig {
-  voice?: GoogleCloudDialogflowV2VoiceSelectionParams | undefined;
   speakingRate?: number | undefined;
+  pitch?: number | undefined;
+  voice?: GoogleCloudDialogflowV2VoiceSelectionParams | undefined;
+  pronunciations?: GoogleCloudDialogflowV2CustomPronunciationParamsList | undefined;
   volumeGainDb?: number | undefined;
   effectsProfileId?: StringList | undefined;
-  pitch?: number | undefined;
-  pronunciations?: GoogleCloudDialogflowV2CustomPronunciationParamsList | undefined;
 }
 export interface GoogleCloudDialogflowV2OutputAudioConfig {
   audioEncoding?:
@@ -171,387 +259,249 @@ export interface GoogleCloudDialogflowV2OutputAudioConfig {
   synthesizeSpeechConfig?: GoogleCloudDialogflowV2SynthesizeSpeechConfig | undefined;
   sampleRateHertz?: number | undefined;
 }
-export type DocumentMap = { [key: string]: unknown | undefined };
-export interface GoogleCloudDialogflowV2EventInput {
-  name?: string | undefined;
-  parameters?: DocumentMap | undefined;
-  languageCode?: string | undefined;
+export type StringMap = { [key: string]: string | undefined };
+export interface GoogleCloudDialogflowV2AssistQueryParameters {
+  documentsMetadataFilters?: StringMap | undefined;
 }
-export type GoogleCloudDialogflowV2SessionEntityTypeEntityOverrideModeEnum =
-  | "ENTITY_OVERRIDE_MODE_UNSPECIFIED"
-  | "ENTITY_OVERRIDE_MODE_OVERRIDE"
-  | "ENTITY_OVERRIDE_MODE_SUPPLEMENT";
+export interface GoogleTypeLatLng {
+  longitude?: number | undefined;
+  latitude?: number | undefined;
+}
+export interface GoogleCloudDialogflowV2SentimentAnalysisRequestConfig {
+  analyzeQueryTextSentiment?: boolean | undefined;
+}
 export interface GoogleCloudDialogflowV2EntityTypeEntity {
   value?: string | undefined;
   synonyms?: StringList | undefined;
 }
 export type GoogleCloudDialogflowV2EntityTypeEntityList =
   Array<GoogleCloudDialogflowV2EntityTypeEntity>;
+export type GoogleCloudDialogflowV2SessionEntityTypeEntityOverrideModeEnum =
+  | "ENTITY_OVERRIDE_MODE_UNSPECIFIED"
+  | "ENTITY_OVERRIDE_MODE_OVERRIDE"
+  | "ENTITY_OVERRIDE_MODE_SUPPLEMENT";
 export interface GoogleCloudDialogflowV2SessionEntityType {
+  entities?: GoogleCloudDialogflowV2EntityTypeEntityList | undefined;
+  name?: string | undefined;
   entityOverrideMode?:
     | GoogleCloudDialogflowV2SessionEntityTypeEntityOverrideModeEnum
     | (string & {})
     | undefined;
-  entities?: GoogleCloudDialogflowV2EntityTypeEntityList | undefined;
-  name?: string | undefined;
 }
 export type GoogleCloudDialogflowV2SessionEntityTypeList =
   Array<GoogleCloudDialogflowV2SessionEntityType>;
-export interface GoogleCloudDialogflowV2SentimentAnalysisRequestConfig {
-  analyzeQueryTextSentiment?: boolean | undefined;
-}
 export interface GoogleCloudDialogflowV2Context {
   lifespanCount?: number | undefined;
   parameters?: DocumentMap | undefined;
   name?: string | undefined;
 }
 export type GoogleCloudDialogflowV2ContextList = Array<GoogleCloudDialogflowV2Context>;
-export interface GoogleTypeLatLng {
-  longitude?: number | undefined;
-  latitude?: number | undefined;
-}
 export interface GoogleCloudDialogflowV2QueryParameters {
-  resetContexts?: boolean | undefined;
   webhookHeaders?: StringMap | undefined;
-  sessionEntityTypes?: GoogleCloudDialogflowV2SessionEntityTypeList | undefined;
-  platform?: string | undefined;
-  timeZone?: string | undefined;
+  geoLocation?: GoogleTypeLatLng | undefined;
   sentimentAnalysisRequestConfig?:
     | GoogleCloudDialogflowV2SentimentAnalysisRequestConfig
     | undefined;
-  contexts?: GoogleCloudDialogflowV2ContextList | undefined;
-  geoLocation?: GoogleTypeLatLng | undefined;
+  timeZone?: string | undefined;
   payload?: DocumentMap | undefined;
-}
-export type GoogleCloudDialogflowV2SuggestionInputActionEnum =
-  | "ACTION_UNSPECIFIED"
-  | "CANCEL"
-  | "REVISE"
-  | "CONFIRM";
-export interface GoogleCloudDialogflowV2SuggestionInput {
-  sendTime?: string | undefined;
-  parameters?: DocumentMap | undefined;
-  answerRecord?: string | undefined;
-  action?: GoogleCloudDialogflowV2SuggestionInputActionEnum | (string & {}) | undefined;
-}
-export type GoogleCloudDialogflowV2SpeechToTextConfigGeminiAsrConfigEndOfSpeechSensitivityEnum =
-  | "END_SENSITIVITY_UNSPECIFIED"
-  | "END_SENSITIVITY_HIGH"
-  | "END_SENSITIVITY_LOW";
-export type GoogleCloudDialogflowV2SpeechToTextConfigGeminiAsrConfigStartOfSpeechSensitivityEnum =
-  | "START_SENSITIVITY_UNSPECIFIED"
-  | "START_SENSITIVITY_HIGH"
-  | "START_SENSITIVITY_LOW";
-export interface GoogleCloudDialogflowV2SpeechToTextConfigGeminiAsrConfig {
-  endOfSpeechSensitivity?:
-    | GoogleCloudDialogflowV2SpeechToTextConfigGeminiAsrConfigEndOfSpeechSensitivityEnum
-    | (string & {})
-    | undefined;
-  silenceDurationMs?: number | undefined;
-  prefixPaddingMs?: number | undefined;
-  startOfSpeechSensitivity?:
-    | GoogleCloudDialogflowV2SpeechToTextConfigGeminiAsrConfigStartOfSpeechSensitivityEnum
-    | (string & {})
-    | undefined;
-}
-export type GoogleCloudDialogflowV2InputAudioConfigModelVariantEnum =
-  | "SPEECH_MODEL_VARIANT_UNSPECIFIED"
-  | "USE_BEST_AVAILABLE"
-  | "USE_STANDARD"
-  | "USE_ENHANCED";
-export interface GoogleCloudDialogflowV2SpeechContext {
-  boost?: number | undefined;
-  phrases?: StringList | undefined;
-}
-export type GoogleCloudDialogflowV2SpeechContextList = Array<GoogleCloudDialogflowV2SpeechContext>;
-export type GoogleCloudDialogflowV2InputAudioConfigAudioEncodingEnum =
-  | "AUDIO_ENCODING_UNSPECIFIED"
-  | "AUDIO_ENCODING_LINEAR_16"
-  | "AUDIO_ENCODING_FLAC"
-  | "AUDIO_ENCODING_MULAW"
-  | "AUDIO_ENCODING_AMR"
-  | "AUDIO_ENCODING_AMR_WB"
-  | "AUDIO_ENCODING_OGG_OPUS"
-  | "AUDIO_ENCODING_SPEEX_WITH_HEADER_BYTE"
-  | "AUDIO_ENCODING_ALAW";
-export interface GoogleCloudDialogflowV2InputAudioConfig {
-  geminiAsrConfig?: GoogleCloudDialogflowV2SpeechToTextConfigGeminiAsrConfig | undefined;
-  enableAutomaticPunctuation?: boolean | undefined;
-  profanityFilter?: boolean | undefined;
-  useGeminiAsr?: boolean | undefined;
-  disableNoSpeechRecognizedEvent?: boolean | undefined;
-  model?: string | undefined;
-  sampleRateHertz?: number | undefined;
-  phraseHints?: StringList | undefined;
-  modelVariant?:
-    | GoogleCloudDialogflowV2InputAudioConfigModelVariantEnum
-    | (string & {})
-    | undefined;
-  optOutConformerModelMigration?: boolean | undefined;
-  speechContexts?: GoogleCloudDialogflowV2SpeechContextList | undefined;
-  languageCode?: string | undefined;
-  disableInterimInputTranscripts?: boolean | undefined;
-  audioEncoding?:
-    | GoogleCloudDialogflowV2InputAudioConfigAudioEncodingEnum
-    | (string & {})
-    | undefined;
-  enableWordInfo?: boolean | undefined;
-  enableVoiceActivityEvents?: boolean | undefined;
-  alternativeLanguageCodes?: StringList | undefined;
-  singleUtterance?: boolean | undefined;
-  phraseSets?: StringList | undefined;
-}
-export interface GoogleCloudDialogflowV2AudioInput {
-  audio?: string | undefined;
-  config?: GoogleCloudDialogflowV2InputAudioConfig | undefined;
-}
-export interface GoogleCloudDialogflowV2TextInput {
-  languageCode?: string | undefined;
-  text?: string | undefined;
+  platform?: string | undefined;
+  resetContexts?: boolean | undefined;
+  sessionEntityTypes?: GoogleCloudDialogflowV2SessionEntityTypeList | undefined;
+  contexts?: GoogleCloudDialogflowV2ContextList | undefined;
 }
 export interface GoogleCloudDialogflowV2AnalyzeContentRequest {
-  assistQueryParams?: GoogleCloudDialogflowV2AssistQueryParameters | undefined;
-  replyAudioConfig?: GoogleCloudDialogflowV2OutputAudioConfig | undefined;
+  requestId?: string | undefined;
+  suggestionInput?: GoogleCloudDialogflowV2SuggestionInput | undefined;
+  textInput?: GoogleCloudDialogflowV2TextInput | undefined;
+  audioInput?: GoogleCloudDialogflowV2AudioInput | undefined;
   eventInput?: GoogleCloudDialogflowV2EventInput | undefined;
   cxParameters?: DocumentMap | undefined;
+  replyAudioConfig?: GoogleCloudDialogflowV2OutputAudioConfig | undefined;
+  assistQueryParams?: GoogleCloudDialogflowV2AssistQueryParameters | undefined;
   queryParams?: GoogleCloudDialogflowV2QueryParameters | undefined;
-  suggestionInput?: GoogleCloudDialogflowV2SuggestionInput | undefined;
-  audioInput?: GoogleCloudDialogflowV2AudioInput | undefined;
-  requestId?: string | undefined;
-  textInput?: GoogleCloudDialogflowV2TextInput | undefined;
 }
 export interface AnalyzeContentProjectsConversationsParticipantsRequest extends GoogleCloudDialogflowV2AnalyzeContentRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
   participant: string;
 }
-export interface GoogleCloudDialogflowV2OutputAudio {
-  config?: GoogleCloudDialogflowV2OutputAudioConfig | undefined;
-  audio?: string | undefined;
-}
 export interface GoogleCloudDialogflowV2DtmfParameters {
   acceptsDtmfInput?: boolean | undefined;
-}
-export type DocumentMapList = Array<DocumentMap>;
-export interface GoogleRpcStatus {
-  code?: number | undefined;
-  details?: DocumentMapList | undefined;
-  message?: string | undefined;
-}
-export interface GoogleCloudDialogflowV2ArticleAnswer {
-  uri?: string | undefined;
-  metadata?: StringMap | undefined;
-  title?: string | undefined;
-  answerRecord?: string | undefined;
-  confidence?: number | undefined;
-  snippets?: StringList | undefined;
-}
-export type GoogleCloudDialogflowV2ArticleAnswerList = Array<GoogleCloudDialogflowV2ArticleAnswer>;
-export interface GoogleCloudDialogflowV2SuggestArticlesResponse {
-  latestMessage?: string | undefined;
-  articleAnswers?: GoogleCloudDialogflowV2ArticleAnswerList | undefined;
-  contextSize?: number | undefined;
-}
-export interface GoogleCloudDialogflowV2FaqAnswer {
-  source?: string | undefined;
-  answer?: string | undefined;
-  answerRecord?: string | undefined;
-  question?: string | undefined;
-  confidence?: number | undefined;
-  metadata?: StringMap | undefined;
-}
-export type GoogleCloudDialogflowV2FaqAnswerList = Array<GoogleCloudDialogflowV2FaqAnswer>;
-export interface GoogleCloudDialogflowV2SuggestFaqAnswersResponse {
-  contextSize?: number | undefined;
-  latestMessage?: string | undefined;
-  faqAnswers?: GoogleCloudDialogflowV2FaqAnswerList | undefined;
-}
-export interface GoogleCloudDialogflowV2SmartReplyAnswer {
-  reply?: string | undefined;
-  answerRecord?: string | undefined;
-  confidence?: number | undefined;
-}
-export type GoogleCloudDialogflowV2SmartReplyAnswerList =
-  Array<GoogleCloudDialogflowV2SmartReplyAnswer>;
-export interface GoogleCloudDialogflowV2SuggestSmartRepliesResponse {
-  smartReplyAnswers?: GoogleCloudDialogflowV2SmartReplyAnswerList | undefined;
-  contextSize?: number | undefined;
-  latestMessage?: string | undefined;
-}
-export type GoogleCloudDialogflowV2MessageEntryRoleEnum =
-  | "ROLE_UNSPECIFIED"
-  | "HUMAN_AGENT"
-  | "AUTOMATED_AGENT"
-  | "END_USER";
-export interface GoogleCloudDialogflowV2MessageEntry {
-  createTime?: string | undefined;
-  role?: GoogleCloudDialogflowV2MessageEntryRoleEnum | (string & {}) | undefined;
-  text?: string | undefined;
-  languageCode?: string | undefined;
-}
-export interface GoogleCloudDialogflowV2TranslationSuggestion {
-  originalMessage?: GoogleCloudDialogflowV2MessageEntry | undefined;
-  translatedMessage?: GoogleCloudDialogflowV2MessageEntry | undefined;
-}
-export type IntegerList = Array<number>;
-export interface GoogleCloudDialogflowV2AgentCoachingSuggestionSources {
-  instructionIndexes?: IntegerList | undefined;
-}
-export interface GoogleCloudDialogflowV2AgentCoachingSuggestionDuplicateCheckResultDuplicateSuggestion {
-  suggestionIndex?: number | undefined;
-  sources?: GoogleCloudDialogflowV2AgentCoachingSuggestionSources | undefined;
-  similarityScore?: number | undefined;
-  answerRecord?: string | undefined;
-}
-export type GoogleCloudDialogflowV2AgentCoachingSuggestionDuplicateCheckResultDuplicateSuggestionList =
-  Array<GoogleCloudDialogflowV2AgentCoachingSuggestionDuplicateCheckResultDuplicateSuggestion>;
-export interface GoogleCloudDialogflowV2AgentCoachingSuggestionDuplicateCheckResult {
-  duplicateSuggestions?:
-    | GoogleCloudDialogflowV2AgentCoachingSuggestionDuplicateCheckResultDuplicateSuggestionList
-    | undefined;
-}
-export interface GoogleCloudDialogflowV2AgentCoachingSuggestionAgentActionSuggestion {
-  duplicateCheckResult?:
-    | GoogleCloudDialogflowV2AgentCoachingSuggestionDuplicateCheckResult
-    | undefined;
-  agentAction?: string | undefined;
-  sources?: GoogleCloudDialogflowV2AgentCoachingSuggestionSources | undefined;
-}
-export type GoogleCloudDialogflowV2AgentCoachingSuggestionAgentActionSuggestionList =
-  Array<GoogleCloudDialogflowV2AgentCoachingSuggestionAgentActionSuggestion>;
-export type GoogleCloudDialogflowV2AgentCoachingInstructionTriggeringEventEnum =
-  | "TRIGGER_EVENT_UNSPECIFIED"
-  | "END_OF_UTTERANCE"
-  | "MANUAL_CALL"
-  | "CUSTOMER_MESSAGE"
-  | "AGENT_MESSAGE"
-  | "TOOL_CALL_COMPLETION";
-export interface GoogleCloudDialogflowV2AgentCoachingInstructionDuplicateCheckResultDuplicateSuggestion {
-  similarityScore?: number | undefined;
-  answerRecord?: string | undefined;
-  suggestionIndex?: number | undefined;
-}
-export type GoogleCloudDialogflowV2AgentCoachingInstructionDuplicateCheckResultDuplicateSuggestionList =
-  Array<GoogleCloudDialogflowV2AgentCoachingInstructionDuplicateCheckResultDuplicateSuggestion>;
-export interface GoogleCloudDialogflowV2AgentCoachingInstructionDuplicateCheckResult {
-  duplicateSuggestions?:
-    | GoogleCloudDialogflowV2AgentCoachingInstructionDuplicateCheckResultDuplicateSuggestionList
-    | undefined;
-}
-export interface GoogleCloudDialogflowV2AgentCoachingInstruction {
-  displayName?: string | undefined;
-  condition?: string | undefined;
-  systemAction?: string | undefined;
-  triggeringEvent?:
-    | GoogleCloudDialogflowV2AgentCoachingInstructionTriggeringEventEnum
-    | (string & {})
-    | undefined;
-  duplicateCheckResult?:
-    | GoogleCloudDialogflowV2AgentCoachingInstructionDuplicateCheckResult
-    | undefined;
-  agentAction?: string | undefined;
-  displayDetails?: string | undefined;
-}
-export type GoogleCloudDialogflowV2AgentCoachingInstructionList =
-  Array<GoogleCloudDialogflowV2AgentCoachingInstruction>;
-export interface GoogleCloudDialogflowV2AgentCoachingSuggestionSampleResponse {
-  sources?: GoogleCloudDialogflowV2AgentCoachingSuggestionSources | undefined;
-  responseText?: string | undefined;
-  duplicateCheckResult?:
-    | GoogleCloudDialogflowV2AgentCoachingSuggestionDuplicateCheckResult
-    | undefined;
-}
-export type GoogleCloudDialogflowV2AgentCoachingSuggestionSampleResponseList =
-  Array<GoogleCloudDialogflowV2AgentCoachingSuggestionSampleResponse>;
-export interface GoogleCloudDialogflowV2AgentCoachingSuggestion {
-  agentActionSuggestions?:
-    | GoogleCloudDialogflowV2AgentCoachingSuggestionAgentActionSuggestionList
-    | undefined;
-  applicableInstructions?: GoogleCloudDialogflowV2AgentCoachingInstructionList | undefined;
-  sampleResponses?: GoogleCloudDialogflowV2AgentCoachingSuggestionSampleResponseList | undefined;
-}
-export interface GoogleCloudDialogflowV2ToolCallResultError {
-  message?: string | undefined;
-  retryable?: boolean | undefined;
-}
-export interface GoogleCloudDialogflowV2ToolCallResult {
-  action?: string | undefined;
-  tool?: string | undefined;
-  rawContent?: string | undefined;
-  error?: GoogleCloudDialogflowV2ToolCallResultError | undefined;
-  cesTool?: string | undefined;
-  cesToolset?: string | undefined;
-  answerRecord?: string | undefined;
-  createTime?: string | undefined;
-  content?: string | undefined;
-  cesApp?: string | undefined;
 }
 export type GoogleCloudDialogflowV2ToolCallStateEnum =
   | "STATE_UNSPECIFIED"
   | "TRIGGERED"
   | "NEEDS_CONFIRMATION";
 export interface GoogleCloudDialogflowV2ToolCall {
+  action?: string | undefined;
   toolDisplayName?: string | undefined;
-  cesToolset?: string | undefined;
-  tool?: string | undefined;
-  toolDisplayDetails?: string | undefined;
-  cesTool?: string | undefined;
-  createTime?: string | undefined;
   inputParameters?: DocumentMap | undefined;
+  cesToolset?: string | undefined;
+  createTime?: string | undefined;
+  tool?: string | undefined;
+  cesTool?: string | undefined;
+  toolDisplayDetails?: string | undefined;
   cesApp?: string | undefined;
   state?: GoogleCloudDialogflowV2ToolCallStateEnum | (string & {}) | undefined;
+  answerRecord?: string | undefined;
+}
+export interface GoogleCloudDialogflowV2ToolCallResultError {
+  message?: string | undefined;
+  retryable?: boolean | undefined;
+}
+export interface GoogleCloudDialogflowV2ToolCallResult {
+  content?: string | undefined;
+  error?: GoogleCloudDialogflowV2ToolCallResultError | undefined;
+  cesToolset?: string | undefined;
+  cesApp?: string | undefined;
+  cesTool?: string | undefined;
   action?: string | undefined;
+  rawContent?: string | undefined;
+  createTime?: string | undefined;
+  tool?: string | undefined;
   answerRecord?: string | undefined;
 }
 export interface GoogleCloudDialogflowV2GeneratorSuggestionToolCallInfo {
-  toolCallResult?: GoogleCloudDialogflowV2ToolCallResult | undefined;
   toolCall?: GoogleCloudDialogflowV2ToolCall | undefined;
+  toolCallResult?: GoogleCloudDialogflowV2ToolCallResult | undefined;
 }
-export type GoogleCloudDialogflowV2GeneratorSuggestionToolCallInfoList =
-  Array<GoogleCloudDialogflowV2GeneratorSuggestionToolCallInfo>;
-export interface GoogleCloudDialogflowV2FreeFormSuggestion {
-  response?: string | undefined;
+export interface GoogleCloudDialogflowV2ToolCallSuggestion {
+  toolCallInfo?: GoogleCloudDialogflowV2GeneratorSuggestionToolCallInfo | undefined;
+  textUpdate?: string | undefined;
 }
-export interface GoogleCloudDialogflowV2SummarySuggestionSummarySection {
-  summary?: string | undefined;
-  section?: string | undefined;
+export type GoogleCloudDialogflowV2ToolCallSuggestionList =
+  Array<GoogleCloudDialogflowV2ToolCallSuggestion>;
+export interface GoogleCloudDialogflowV2GuidanceInstructionAction {
+  description?: string | undefined;
 }
-export type GoogleCloudDialogflowV2SummarySuggestionSummarySectionList =
-  Array<GoogleCloudDialogflowV2SummarySuggestionSummarySection>;
-export interface GoogleCloudDialogflowV2SummarySuggestion {
-  summarySections?: GoogleCloudDialogflowV2SummarySuggestionSummarySectionList | undefined;
-}
-export interface GoogleCloudDialogflowV2GeneratorSuggestion {
-  translationSuggestion?: GoogleCloudDialogflowV2TranslationSuggestion | undefined;
-  agentCoachingSuggestion?: GoogleCloudDialogflowV2AgentCoachingSuggestion | undefined;
-  toolCallInfo?: GoogleCloudDialogflowV2GeneratorSuggestionToolCallInfoList | undefined;
-  freeFormSuggestion?: GoogleCloudDialogflowV2FreeFormSuggestion | undefined;
-  summarySuggestion?: GoogleCloudDialogflowV2SummarySuggestion | undefined;
-}
-export interface GoogleCloudDialogflowV2GenerateSuggestionsResponseGeneratorSuggestionAnswer {
-  sourceGenerator?: string | undefined;
-  answerRecord?: string | undefined;
-  generatorSuggestion?: GoogleCloudDialogflowV2GeneratorSuggestion | undefined;
-}
-export type GoogleCloudDialogflowV2GenerateSuggestionsResponseGeneratorSuggestionAnswerList =
-  Array<GoogleCloudDialogflowV2GenerateSuggestionsResponseGeneratorSuggestionAnswer>;
-export interface GoogleCloudDialogflowV2GenerateSuggestionsResponse {
-  generatorSuggestionAnswers?:
-    | GoogleCloudDialogflowV2GenerateSuggestionsResponseGeneratorSuggestionAnswerList
+export type GoogleCloudDialogflowV2GuidanceInstructionActionList =
+  Array<GoogleCloudDialogflowV2GuidanceInstructionAction>;
+export type GoogleCloudDialogflowV2GuidanceInstructionTriggerEventEnum =
+  | "TRIGGER_EVENT_UNSPECIFIED"
+  | "END_OF_UTTERANCE"
+  | "CUSTOMER_MESSAGE"
+  | "AGENT_MESSAGE";
+export interface GoogleCloudDialogflowV2GuidanceInstruction {
+  displayDetails?: string | undefined;
+  actions?: GoogleCloudDialogflowV2GuidanceInstructionActionList | undefined;
+  triggerEvent?:
+    | GoogleCloudDialogflowV2GuidanceInstructionTriggerEventEnum
+    | (string & {})
     | undefined;
+  displayName?: string | undefined;
+  condition?: string | undefined;
+  disableSuggestedReply?: boolean | undefined;
+}
+export interface GoogleCloudDialogflowV2CompanionSuggestionGuidanceKnowledgeSource {
+  knowledgeSnippet?: string | undefined;
+  knowledgeArticleTitle?: string | undefined;
+  knowledgeArticleUrl?: string | undefined;
+}
+export type GoogleCloudDialogflowV2CompanionSuggestionGuidanceKnowledgeSourceList =
+  Array<GoogleCloudDialogflowV2CompanionSuggestionGuidanceKnowledgeSource>;
+export interface GoogleCloudDialogflowV2GroundingChunkWeb {
+  title?: string | undefined;
+  uri?: string | undefined;
+  domain?: string | undefined;
+}
+export interface GoogleCloudDialogflowV2GroundingChunkRetrievedContext {
+  title?: string | undefined;
+  text?: string | undefined;
+  uri?: string | undefined;
+}
+export interface GoogleCloudDialogflowV2GroundingChunk {
+  web?: GoogleCloudDialogflowV2GroundingChunkWeb | undefined;
+  retrievedContext?: GoogleCloudDialogflowV2GroundingChunkRetrievedContext | undefined;
+}
+export type GoogleCloudDialogflowV2GroundingChunkList =
+  Array<GoogleCloudDialogflowV2GroundingChunk>;
+export interface GoogleCloudDialogflowV2SearchEntryPoint {
+  renderedContent?: string | undefined;
+}
+export interface GoogleCloudDialogflowV2Segment {
+  endIndex?: number | undefined;
+  text?: string | undefined;
+  startIndex?: number | undefined;
+}
+export type IntegerList = Array<number>;
+export interface GoogleCloudDialogflowV2GroundingSupport {
+  segment?: GoogleCloudDialogflowV2Segment | undefined;
+  groundingChunkIndices?: IntegerList | undefined;
+}
+export type GoogleCloudDialogflowV2GroundingSupportList =
+  Array<GoogleCloudDialogflowV2GroundingSupport>;
+export interface GoogleCloudDialogflowV2GroundingMetadata {
+  groundingChunks?: GoogleCloudDialogflowV2GroundingChunkList | undefined;
+  searchEntryPoint?: GoogleCloudDialogflowV2SearchEntryPoint | undefined;
+  webSearchQueries?: StringList | undefined;
+  groundingSupports?: GoogleCloudDialogflowV2GroundingSupportList | undefined;
+}
+export interface GoogleCloudDialogflowV2CompanionSuggestionGuidance {
+  explanation?: string | undefined;
+  toolCalls?: GoogleCloudDialogflowV2ToolCallSuggestionList | undefined;
+  instructionSource?: GoogleCloudDialogflowV2GuidanceInstruction | undefined;
+  triggeringToolCallAnswerRecords?: StringList | undefined;
+  suggestedAction?: string | undefined;
+  knowledgeSources?:
+    | GoogleCloudDialogflowV2CompanionSuggestionGuidanceKnowledgeSourceList
+    | undefined;
+  groundingMetadata?: GoogleCloudDialogflowV2GroundingMetadata | undefined;
+  suggestedReply?: string | undefined;
+}
+export type GoogleCloudDialogflowV2CompanionSuggestionGuidanceList =
+  Array<GoogleCloudDialogflowV2CompanionSuggestionGuidance>;
+export interface GoogleCloudDialogflowV2CompanionSuggestion {
+  guidances?: GoogleCloudDialogflowV2CompanionSuggestionGuidanceList | undefined;
+}
+export interface GoogleCloudDialogflowV2GenerateCompanionSuggestionsResponse {
+  companionSuggestion?: GoogleCloudDialogflowV2CompanionSuggestion | undefined;
+  answerRecord?: string | undefined;
+  suggestionIndex?: number | undefined;
   latestMessage?: string | undefined;
 }
-export type GoogleCloudDialogflowV2KnowledgeAssistDebugInfoDatastoreResponseReasonEnum =
-  | "DATASTORE_RESPONSE_REASON_UNSPECIFIED"
-  | "NONE"
-  | "SEARCH_OUT_OF_QUOTA"
-  | "SEARCH_EMPTY_RESULTS"
-  | "ANSWER_GENERATION_GEN_AI_DISABLED"
-  | "ANSWER_GENERATION_OUT_OF_QUOTA"
-  | "ANSWER_GENERATION_ERROR"
-  | "ANSWER_GENERATION_NOT_ENOUGH_INFO"
-  | "ANSWER_GENERATION_RAI_FAILED"
-  | "ANSWER_GENERATION_NOT_GROUNDED";
+export type DocumentMapList = Array<DocumentMap>;
+export interface GoogleRpcStatus {
+  message?: string | undefined;
+  code?: number | undefined;
+  details?: DocumentMapList | undefined;
+}
+export interface GoogleCloudDialogflowV2KnowledgeAssistAnswerSuggestedQuerySearchContext {
+  key?: string | undefined;
+  value?: string | undefined;
+}
+export type GoogleCloudDialogflowV2KnowledgeAssistAnswerSuggestedQuerySearchContextList =
+  Array<GoogleCloudDialogflowV2KnowledgeAssistAnswerSuggestedQuerySearchContext>;
+export interface GoogleCloudDialogflowV2KnowledgeAssistAnswerSuggestedQuery {
+  queryText?: string | undefined;
+  searchContexts?:
+    | GoogleCloudDialogflowV2KnowledgeAssistAnswerSuggestedQuerySearchContextList
+    | undefined;
+}
+export interface GoogleCloudDialogflowV2KnowledgeAssistAnswerAdditionalSuggestedQueryResult {
+  suggestedQuery?: GoogleCloudDialogflowV2KnowledgeAssistAnswerSuggestedQuery | undefined;
+  answerRecord?: string | undefined;
+}
+export type GoogleCloudDialogflowV2KnowledgeAssistAnswerAdditionalSuggestedQueryResultList =
+  Array<GoogleCloudDialogflowV2KnowledgeAssistAnswerAdditionalSuggestedQueryResult>;
+export interface GoogleCloudDialogflowV2KnowledgeAssistDebugInfoKnowledgeAssistBehavior {
+  conversationTranscriptHasMixedLanguages?: boolean | undefined;
+  invalidItemsQuerySuggestionSkipped?: boolean | undefined;
+  appendedSearchContextCount?: number | undefined;
+  disableSyncDelivery?: boolean | undefined;
+  queryContainedSearchContext?: boolean | undefined;
+  previousQueriesIncluded?: boolean | undefined;
+  primaryQueryRedactedAndReplaced?: boolean | undefined;
+  returnQueryOnly?: boolean | undefined;
+  endUserMetadataIncluded?: boolean | undefined;
+  thirdPartyConnectorAllowed?: boolean | undefined;
+  answerGenerationRewriterOn?: boolean | undefined;
+  multipleQueriesGenerated?: boolean | undefined;
+  useTranslatedMessage?: boolean | undefined;
+  usePubsubDelivery?: boolean | undefined;
+  useCustomSafetyFilterLevel?: boolean | undefined;
+  queryGenerationEndUserLanguageMismatch?: boolean | undefined;
+  queryGenerationAgentLanguageMismatch?: boolean | undefined;
+}
 export interface GoogleCloudDialogflowV2ServiceLatencyInternalServiceLatency {
   completeTime?: string | undefined;
   latencyMs?: number | undefined;
@@ -563,43 +513,6 @@ export type GoogleCloudDialogflowV2ServiceLatencyInternalServiceLatencyList =
 export interface GoogleCloudDialogflowV2ServiceLatency {
   internalServiceLatencies?:
     | GoogleCloudDialogflowV2ServiceLatencyInternalServiceLatencyList
-    | undefined;
-}
-export interface GoogleCloudDialogflowV2KnowledgeAssistDebugInfoQueryGenerationDebugInfo {
-  thinkingBudgetTokens?: number | undefined;
-  thinkingLevel?: string | undefined;
-  promptTokenCount?: number | undefined;
-  similarityToLastQuery?: number | undefined;
-  totalTokenCount?: number | undefined;
-  similarityToLastQueryThreshold?: number | undefined;
-  candidatesTokenCount?: number | undefined;
-}
-export type GoogleCloudDialogflowV2KnowledgeAssistDebugInfoQueryCategorizationFailureReasonEnum =
-  | "QUERY_CATEGORIZATION_FAILURE_REASON_UNSPECIFIED"
-  | "QUERY_CATEGORIZATION_INVALID_CONFIG"
-  | "QUERY_CATEGORIZATION_RESULT_NOT_FOUND"
-  | "QUERY_CATEGORIZATION_FAILED";
-export type GoogleCloudDialogflowV2IngestedContextReferenceDebugInfoIngestedParameterDebugInfoIngestionStatusEnum =
-  | "INGESTION_STATUS_UNSPECIFIED"
-  | "INGESTION_STATUS_SUCCEEDED"
-  | "INGESTION_STATUS_CONTEXT_NOT_AVAILABLE"
-  | "INGESTION_STATUS_PARSE_FAILED"
-  | "INGESTION_STATUS_INVALID_ENTRY"
-  | "INGESTION_STATUS_INVALID_FORMAT"
-  | "INGESTION_STATUS_LANGUAGE_MISMATCH";
-export interface GoogleCloudDialogflowV2IngestedContextReferenceDebugInfoIngestedParameterDebugInfo {
-  ingestionStatus?:
-    | GoogleCloudDialogflowV2IngestedContextReferenceDebugInfoIngestedParameterDebugInfoIngestionStatusEnum
-    | undefined;
-  parameter?: string | undefined;
-}
-export type GoogleCloudDialogflowV2IngestedContextReferenceDebugInfoIngestedParameterDebugInfoList =
-  Array<GoogleCloudDialogflowV2IngestedContextReferenceDebugInfoIngestedParameterDebugInfo>;
-export interface GoogleCloudDialogflowV2IngestedContextReferenceDebugInfo {
-  contextReferenceRetrieved?: boolean | undefined;
-  projectNotAllowlisted?: boolean | undefined;
-  ingestedParametersDebugInfo?:
-    | GoogleCloudDialogflowV2IngestedContextReferenceDebugInfoIngestedParameterDebugInfoList
     | undefined;
 }
 export type GoogleCloudDialogflowV2KnowledgeAssistDebugInfoQueryGenerationFailureReasonEnum =
@@ -614,67 +527,84 @@ export type GoogleCloudDialogflowV2KnowledgeAssistDebugInfoQueryGenerationFailur
   | "QUERY_GENERATION_EMPTY_CONVERSATION"
   | "QUERY_GENERATION_EMPTY_LAST_MESSAGE"
   | "QUERY_GENERATION_TRIGGERING_EVENT_CONDITION_NOT_MET";
-export interface GoogleCloudDialogflowV2KnowledgeAssistDebugInfoKnowledgeAssistBehavior {
-  answerGenerationRewriterOn?: boolean | undefined;
-  usePubsubDelivery?: boolean | undefined;
-  queryContainedSearchContext?: boolean | undefined;
-  appendedSearchContextCount?: number | undefined;
-  primaryQueryRedactedAndReplaced?: boolean | undefined;
-  previousQueriesIncluded?: boolean | undefined;
-  returnQueryOnly?: boolean | undefined;
-  endUserMetadataIncluded?: boolean | undefined;
-  queryGenerationAgentLanguageMismatch?: boolean | undefined;
-  useTranslatedMessage?: boolean | undefined;
-  useCustomSafetyFilterLevel?: boolean | undefined;
-  multipleQueriesGenerated?: boolean | undefined;
-  queryGenerationEndUserLanguageMismatch?: boolean | undefined;
-  thirdPartyConnectorAllowed?: boolean | undefined;
-  invalidItemsQuerySuggestionSkipped?: boolean | undefined;
-  conversationTranscriptHasMixedLanguages?: boolean | undefined;
-  disableSyncDelivery?: boolean | undefined;
+export interface GoogleCloudDialogflowV2KnowledgeAssistDebugInfoQueryGenerationDebugInfo {
+  promptTokenCount?: number | undefined;
+  similarityToLastQuery?: number | undefined;
+  totalTokenCount?: number | undefined;
+  thinkingBudgetTokens?: number | undefined;
+  thinkingLevel?: string | undefined;
+  candidatesTokenCount?: number | undefined;
+  similarityToLastQueryThreshold?: number | undefined;
 }
+export type GoogleCloudDialogflowV2IngestedContextReferenceDebugInfoIngestedParameterDebugInfoIngestionStatusEnum =
+  | "INGESTION_STATUS_UNSPECIFIED"
+  | "INGESTION_STATUS_SUCCEEDED"
+  | "INGESTION_STATUS_CONTEXT_NOT_AVAILABLE"
+  | "INGESTION_STATUS_PARSE_FAILED"
+  | "INGESTION_STATUS_INVALID_ENTRY"
+  | "INGESTION_STATUS_INVALID_FORMAT"
+  | "INGESTION_STATUS_LANGUAGE_MISMATCH";
+export interface GoogleCloudDialogflowV2IngestedContextReferenceDebugInfoIngestedParameterDebugInfo {
+  parameter?: string | undefined;
+  ingestionStatus?:
+    | GoogleCloudDialogflowV2IngestedContextReferenceDebugInfoIngestedParameterDebugInfoIngestionStatusEnum
+    | undefined;
+}
+export type GoogleCloudDialogflowV2IngestedContextReferenceDebugInfoIngestedParameterDebugInfoList =
+  Array<GoogleCloudDialogflowV2IngestedContextReferenceDebugInfoIngestedParameterDebugInfo>;
+export interface GoogleCloudDialogflowV2IngestedContextReferenceDebugInfo {
+  ingestedParametersDebugInfo?:
+    | GoogleCloudDialogflowV2IngestedContextReferenceDebugInfoIngestedParameterDebugInfoList
+    | undefined;
+  contextReferenceRetrieved?: boolean | undefined;
+  projectNotAllowlisted?: boolean | undefined;
+}
+export type GoogleCloudDialogflowV2KnowledgeAssistDebugInfoDatastoreResponseReasonEnum =
+  | "DATASTORE_RESPONSE_REASON_UNSPECIFIED"
+  | "NONE"
+  | "SEARCH_OUT_OF_QUOTA"
+  | "SEARCH_EMPTY_RESULTS"
+  | "ANSWER_GENERATION_GEN_AI_DISABLED"
+  | "ANSWER_GENERATION_OUT_OF_QUOTA"
+  | "ANSWER_GENERATION_ERROR"
+  | "ANSWER_GENERATION_NOT_ENOUGH_INFO"
+  | "ANSWER_GENERATION_RAI_FAILED"
+  | "ANSWER_GENERATION_NOT_GROUNDED";
+export type GoogleCloudDialogflowV2KnowledgeAssistDebugInfoQueryCategorizationFailureReasonEnum =
+  | "QUERY_CATEGORIZATION_FAILURE_REASON_UNSPECIFIED"
+  | "QUERY_CATEGORIZATION_INVALID_CONFIG"
+  | "QUERY_CATEGORIZATION_RESULT_NOT_FOUND"
+  | "QUERY_CATEGORIZATION_FAILED";
 export interface GoogleCloudDialogflowV2KnowledgeAssistDebugInfo {
-  datastoreResponseReason?:
-    | GoogleCloudDialogflowV2KnowledgeAssistDebugInfoDatastoreResponseReasonEnum
-    | undefined;
-  serviceLatency?: GoogleCloudDialogflowV2ServiceLatency | undefined;
-  queryGenerationDebugInfo?:
-    | GoogleCloudDialogflowV2KnowledgeAssistDebugInfoQueryGenerationDebugInfo
-    | undefined;
-  queryCategorizationFailureReason?:
-    | GoogleCloudDialogflowV2KnowledgeAssistDebugInfoQueryCategorizationFailureReasonEnum
-    | undefined;
-  cesDebugInfo?: DocumentMap | undefined;
-  ingestedContextReferenceDebugInfo?:
-    | GoogleCloudDialogflowV2IngestedContextReferenceDebugInfo
-    | undefined;
-  queryGenerationFailureReason?:
-    | GoogleCloudDialogflowV2KnowledgeAssistDebugInfoQueryGenerationFailureReasonEnum
-    | undefined;
   knowledgeAssistBehavior?:
     | GoogleCloudDialogflowV2KnowledgeAssistDebugInfoKnowledgeAssistBehavior
     | undefined;
-}
-export interface GoogleCloudDialogflowV2KnowledgeAssistAnswerSuggestedQuerySearchContext {
-  key?: string | undefined;
-  value?: string | undefined;
-}
-export type GoogleCloudDialogflowV2KnowledgeAssistAnswerSuggestedQuerySearchContextList =
-  Array<GoogleCloudDialogflowV2KnowledgeAssistAnswerSuggestedQuerySearchContext>;
-export interface GoogleCloudDialogflowV2KnowledgeAssistAnswerSuggestedQuery {
-  queryText?: string | undefined;
-  searchContexts?:
-    | GoogleCloudDialogflowV2KnowledgeAssistAnswerSuggestedQuerySearchContextList
+  serviceLatency?: GoogleCloudDialogflowV2ServiceLatency | undefined;
+  queryGenerationFailureReason?:
+    | GoogleCloudDialogflowV2KnowledgeAssistDebugInfoQueryGenerationFailureReasonEnum
+    | undefined;
+  cesDebugInfo?: DocumentMap | undefined;
+  queryGenerationDebugInfo?:
+    | GoogleCloudDialogflowV2KnowledgeAssistDebugInfoQueryGenerationDebugInfo
+    | undefined;
+  ingestedContextReferenceDebugInfo?:
+    | GoogleCloudDialogflowV2IngestedContextReferenceDebugInfo
+    | undefined;
+  datastoreResponseReason?:
+    | GoogleCloudDialogflowV2KnowledgeAssistDebugInfoDatastoreResponseReasonEnum
+    | undefined;
+  queryCategorizationFailureReason?:
+    | GoogleCloudDialogflowV2KnowledgeAssistDebugInfoQueryCategorizationFailureReasonEnum
     | undefined;
 }
 export interface GoogleCloudDialogflowV2KnowledgeAssistAnswerKnowledgeAnswerFaqSource {
   question?: string | undefined;
 }
 export interface GoogleCloudDialogflowV2KnowledgeAssistAnswerKnowledgeAnswerGenerativeSourceSnippet {
-  title?: string | undefined;
-  text?: string | undefined;
   metadata?: DocumentMap | undefined;
+  text?: string | undefined;
   uri?: string | undefined;
+  title?: string | undefined;
 }
 export type GoogleCloudDialogflowV2KnowledgeAssistAnswerKnowledgeAnswerGenerativeSourceSnippetList =
   Array<GoogleCloudDialogflowV2KnowledgeAssistAnswerKnowledgeAnswerGenerativeSourceSnippet>;
@@ -684,325 +614,320 @@ export interface GoogleCloudDialogflowV2KnowledgeAssistAnswerKnowledgeAnswerGene
     | undefined;
 }
 export interface GoogleCloudDialogflowV2KnowledgeAssistAnswerKnowledgeAnswerEventSource {
+  event?: string | undefined;
   snippets?:
     | GoogleCloudDialogflowV2KnowledgeAssistAnswerKnowledgeAnswerGenerativeSource
     | undefined;
-  event?: string | undefined;
 }
 export interface GoogleCloudDialogflowV2KnowledgeAssistAnswerKnowledgeAnswer {
   faqSource?: GoogleCloudDialogflowV2KnowledgeAssistAnswerKnowledgeAnswerFaqSource | undefined;
-  eventSource?: GoogleCloudDialogflowV2KnowledgeAssistAnswerKnowledgeAnswerEventSource | undefined;
   generativeSource?:
     | GoogleCloudDialogflowV2KnowledgeAssistAnswerKnowledgeAnswerGenerativeSource
     | undefined;
-  answerText?: string | undefined;
+  eventSource?: GoogleCloudDialogflowV2KnowledgeAssistAnswerKnowledgeAnswerEventSource | undefined;
   playbookSource?:
     | GoogleCloudDialogflowV2KnowledgeAssistAnswerKnowledgeAnswerGenerativeSource
     | undefined;
+  answerText?: string | undefined;
 }
 export interface GoogleCloudDialogflowV2KnowledgeAssistAnswer {
   knowledgeAssistDebugInfo?: GoogleCloudDialogflowV2KnowledgeAssistDebugInfo | undefined;
-  answerRecord?: string | undefined;
   suggestedQuery?: GoogleCloudDialogflowV2KnowledgeAssistAnswerSuggestedQuery | undefined;
+  answerRecord?: string | undefined;
   suggestedQueryAnswer?: GoogleCloudDialogflowV2KnowledgeAssistAnswerKnowledgeAnswer | undefined;
 }
-export interface GoogleCloudDialogflowV2KnowledgeAssistAnswerAdditionalSuggestedQueryResult {
-  suggestedQuery?: GoogleCloudDialogflowV2KnowledgeAssistAnswerSuggestedQuery | undefined;
-  answerRecord?: string | undefined;
-}
-export type GoogleCloudDialogflowV2KnowledgeAssistAnswerAdditionalSuggestedQueryResultList =
-  Array<GoogleCloudDialogflowV2KnowledgeAssistAnswerAdditionalSuggestedQueryResult>;
 export interface GoogleCloudDialogflowV2SuggestKnowledgeAssistResponse {
   latestMessage?: string | undefined;
-  contextSize?: number | undefined;
-  knowledgeAssistAnswer?: GoogleCloudDialogflowV2KnowledgeAssistAnswer | undefined;
   additionalSuggestedQueryResults?:
     | GoogleCloudDialogflowV2KnowledgeAssistAnswerAdditionalSuggestedQueryResultList
     | undefined;
+  knowledgeAssistAnswer?: GoogleCloudDialogflowV2KnowledgeAssistAnswer | undefined;
+  contextSize?: number | undefined;
 }
-export interface GoogleCloudDialogflowV2CompanionSuggestionGuidanceKnowledgeSource {
-  knowledgeSnippet?: string | undefined;
-  knowledgeArticleUrl?: string | undefined;
-  knowledgeArticleTitle?: string | undefined;
-}
-export type GoogleCloudDialogflowV2CompanionSuggestionGuidanceKnowledgeSourceList =
-  Array<GoogleCloudDialogflowV2CompanionSuggestionGuidanceKnowledgeSource>;
-export interface GoogleCloudDialogflowV2ToolCallSuggestion {
-  textUpdate?: string | undefined;
-  toolCallInfo?: GoogleCloudDialogflowV2GeneratorSuggestionToolCallInfo | undefined;
-}
-export type GoogleCloudDialogflowV2ToolCallSuggestionList =
-  Array<GoogleCloudDialogflowV2ToolCallSuggestion>;
-export type GoogleCloudDialogflowV2GuidanceInstructionTriggerEventEnum =
-  | "TRIGGER_EVENT_UNSPECIFIED"
-  | "END_OF_UTTERANCE"
-  | "CUSTOMER_MESSAGE"
-  | "AGENT_MESSAGE";
-export interface GoogleCloudDialogflowV2GuidanceInstructionAction {
-  description?: string | undefined;
-}
-export type GoogleCloudDialogflowV2GuidanceInstructionActionList =
-  Array<GoogleCloudDialogflowV2GuidanceInstructionAction>;
-export interface GoogleCloudDialogflowV2GuidanceInstruction {
-  displayDetails?: string | undefined;
-  triggerEvent?:
-    | GoogleCloudDialogflowV2GuidanceInstructionTriggerEventEnum
-    | (string & {})
-    | undefined;
-  actions?: GoogleCloudDialogflowV2GuidanceInstructionActionList | undefined;
-  disableSuggestedReply?: boolean | undefined;
-  displayName?: string | undefined;
-  condition?: string | undefined;
-}
-export interface GoogleCloudDialogflowV2GroundingChunkRetrievedContext {
-  uri?: string | undefined;
-  text?: string | undefined;
-  title?: string | undefined;
-}
-export interface GoogleCloudDialogflowV2GroundingChunkWeb {
-  uri?: string | undefined;
-  domain?: string | undefined;
-  title?: string | undefined;
-}
-export interface GoogleCloudDialogflowV2GroundingChunk {
-  retrievedContext?: GoogleCloudDialogflowV2GroundingChunkRetrievedContext | undefined;
-  web?: GoogleCloudDialogflowV2GroundingChunkWeb | undefined;
-}
-export type GoogleCloudDialogflowV2GroundingChunkList =
-  Array<GoogleCloudDialogflowV2GroundingChunk>;
-export interface GoogleCloudDialogflowV2Segment {
-  endIndex?: number | undefined;
-  startIndex?: number | undefined;
-  text?: string | undefined;
-}
-export interface GoogleCloudDialogflowV2GroundingSupport {
-  groundingChunkIndices?: IntegerList | undefined;
-  segment?: GoogleCloudDialogflowV2Segment | undefined;
-}
-export type GoogleCloudDialogflowV2GroundingSupportList =
-  Array<GoogleCloudDialogflowV2GroundingSupport>;
-export interface GoogleCloudDialogflowV2SearchEntryPoint {
-  renderedContent?: string | undefined;
-}
-export interface GoogleCloudDialogflowV2GroundingMetadata {
-  webSearchQueries?: StringList | undefined;
-  groundingChunks?: GoogleCloudDialogflowV2GroundingChunkList | undefined;
-  groundingSupports?: GoogleCloudDialogflowV2GroundingSupportList | undefined;
-  searchEntryPoint?: GoogleCloudDialogflowV2SearchEntryPoint | undefined;
-}
-export interface GoogleCloudDialogflowV2CompanionSuggestionGuidance {
-  knowledgeSources?:
-    | GoogleCloudDialogflowV2CompanionSuggestionGuidanceKnowledgeSourceList
-    | undefined;
-  explanation?: string | undefined;
-  toolCalls?: GoogleCloudDialogflowV2ToolCallSuggestionList | undefined;
-  suggestedReply?: string | undefined;
-  instructionSource?: GoogleCloudDialogflowV2GuidanceInstruction | undefined;
-  suggestedAction?: string | undefined;
-  groundingMetadata?: GoogleCloudDialogflowV2GroundingMetadata | undefined;
-  triggeringToolCallAnswerRecords?: StringList | undefined;
-}
-export type GoogleCloudDialogflowV2CompanionSuggestionGuidanceList =
-  Array<GoogleCloudDialogflowV2CompanionSuggestionGuidance>;
-export interface GoogleCloudDialogflowV2CompanionSuggestion {
-  guidances?: GoogleCloudDialogflowV2CompanionSuggestionGuidanceList | undefined;
-}
-export interface GoogleCloudDialogflowV2GenerateCompanionSuggestionsResponse {
-  latestMessage?: string | undefined;
-  companionSuggestion?: GoogleCloudDialogflowV2CompanionSuggestion | undefined;
-  suggestionIndex?: number | undefined;
+export interface GoogleCloudDialogflowV2FaqAnswer {
+  answer?: string | undefined;
+  question?: string | undefined;
+  source?: string | undefined;
   answerRecord?: string | undefined;
+  confidence?: number | undefined;
+  metadata?: StringMap | undefined;
 }
-export interface GoogleCloudDialogflowV2SuggestionResult {
-  error?: GoogleRpcStatus | undefined;
-  suggestArticlesResponse?: GoogleCloudDialogflowV2SuggestArticlesResponse | undefined;
-  suggestFaqAnswersResponse?: GoogleCloudDialogflowV2SuggestFaqAnswersResponse | undefined;
-  suggestSmartRepliesResponse?: GoogleCloudDialogflowV2SuggestSmartRepliesResponse | undefined;
-  generateSuggestionsResponse?: GoogleCloudDialogflowV2GenerateSuggestionsResponse | undefined;
-  suggestKnowledgeAssistResponse?:
-    | GoogleCloudDialogflowV2SuggestKnowledgeAssistResponse
-    | undefined;
-  generateCompanionSuggestionsResponse?:
-    | GoogleCloudDialogflowV2GenerateCompanionSuggestionsResponse
-    | undefined;
+export type GoogleCloudDialogflowV2FaqAnswerList = Array<GoogleCloudDialogflowV2FaqAnswer>;
+export interface GoogleCloudDialogflowV2SuggestFaqAnswersResponse {
+  faqAnswers?: GoogleCloudDialogflowV2FaqAnswerList | undefined;
+  contextSize?: number | undefined;
+  latestMessage?: string | undefined;
 }
-export type GoogleCloudDialogflowV2SuggestionResultList =
-  Array<GoogleCloudDialogflowV2SuggestionResult>;
-export type GoogleCloudDialogflowV2MessageParticipantRoleEnum =
+export interface GoogleCloudDialogflowV2SmartReplyAnswer {
+  reply?: string | undefined;
+  answerRecord?: string | undefined;
+  confidence?: number | undefined;
+}
+export type GoogleCloudDialogflowV2SmartReplyAnswerList =
+  Array<GoogleCloudDialogflowV2SmartReplyAnswer>;
+export interface GoogleCloudDialogflowV2SuggestSmartRepliesResponse {
+  smartReplyAnswers?: GoogleCloudDialogflowV2SmartReplyAnswerList | undefined;
+  latestMessage?: string | undefined;
+  contextSize?: number | undefined;
+}
+export type GoogleCloudDialogflowV2GeneratorSuggestionToolCallInfoList =
+  Array<GoogleCloudDialogflowV2GeneratorSuggestionToolCallInfo>;
+export type GoogleCloudDialogflowV2MessageEntryRoleEnum =
   | "ROLE_UNSPECIFIED"
   | "HUMAN_AGENT"
   | "AUTOMATED_AGENT"
   | "END_USER";
-export interface GoogleCloudDialogflowV2ResponseMessageMixedAudioSegment {
-  uri?: string | undefined;
-  audio?: string | undefined;
-  allowPlaybackInterruption?: boolean | undefined;
-}
-export type GoogleCloudDialogflowV2ResponseMessageMixedAudioSegmentList =
-  Array<GoogleCloudDialogflowV2ResponseMessageMixedAudioSegment>;
-export interface GoogleCloudDialogflowV2ResponseMessageMixedAudio {
-  segments?: GoogleCloudDialogflowV2ResponseMessageMixedAudioSegmentList | undefined;
-}
-export interface GoogleCloudDialogflowV2ResponseMessageEndInteraction {}
-export interface GoogleCloudDialogflowV2ResponseMessageLiveAgentHandoff {
-  metadata?: DocumentMap | undefined;
-}
-export interface GoogleCloudDialogflowV2ResponseMessageText {
-  text?: StringList | undefined;
-}
-export interface GoogleCloudDialogflowV2ResponseMessageTelephonyTransferCall {
-  sipUri?: string | undefined;
-  phoneNumber?: string | undefined;
-}
-export interface GoogleCloudDialogflowV2ResponseMessage {
-  mixedAudio?: GoogleCloudDialogflowV2ResponseMessageMixedAudio | undefined;
-  payload?: DocumentMap | undefined;
-  endInteraction?: GoogleCloudDialogflowV2ResponseMessageEndInteraction | undefined;
-  liveAgentHandoff?: GoogleCloudDialogflowV2ResponseMessageLiveAgentHandoff | undefined;
-  text?: GoogleCloudDialogflowV2ResponseMessageText | undefined;
-  telephonyTransferCall?: GoogleCloudDialogflowV2ResponseMessageTelephonyTransferCall | undefined;
-}
-export type GoogleCloudDialogflowV2ResponseMessageList =
-  Array<GoogleCloudDialogflowV2ResponseMessage>;
-export interface GoogleCloudDialogflowV2AnnotatedMessagePart {
-  text?: string | undefined;
-  formattedValue?: unknown | undefined;
-  entityType?: string | undefined;
-}
-export type GoogleCloudDialogflowV2AnnotatedMessagePartList =
-  Array<GoogleCloudDialogflowV2AnnotatedMessagePart>;
-export interface GoogleCloudDialogflowV2MessageAnnotation {
-  parts?: GoogleCloudDialogflowV2AnnotatedMessagePartList | undefined;
-  containEntities?: boolean | undefined;
-}
-export interface GoogleCloudDialogflowV2Sentiment {
-  magnitude?: number | undefined;
-  score?: number | undefined;
-}
-export interface GoogleCloudDialogflowV2SentimentAnalysisResult {
-  status?: GoogleRpcStatus | undefined;
-  queryTextSentiment?: GoogleCloudDialogflowV2Sentiment | undefined;
-}
-export interface GoogleCloudDialogflowV2Message {
-  name?: string | undefined;
-  content?: string | undefined;
-  participantRole?: GoogleCloudDialogflowV2MessageParticipantRoleEnum | (string & {}) | undefined;
+export interface GoogleCloudDialogflowV2MessageEntry {
   createTime?: string | undefined;
-  sendTime?: string | undefined;
-  responseMessages?: GoogleCloudDialogflowV2ResponseMessageList | undefined;
-  participant?: string | undefined;
-  messageAnnotation?: GoogleCloudDialogflowV2MessageAnnotation | undefined;
+  role?: GoogleCloudDialogflowV2MessageEntryRoleEnum | (string & {}) | undefined;
   languageCode?: string | undefined;
-  sentimentAnalysis?: GoogleCloudDialogflowV2SentimentAnalysisResult | undefined;
+  text?: string | undefined;
 }
-export type GoogleCloudDialogflowV2AutomatedAgentReplyAutomatedAgentReplyTypeEnum =
-  | "AUTOMATED_AGENT_REPLY_TYPE_UNSPECIFIED"
-  | "PARTIAL"
-  | "FINAL";
-export interface GoogleCloudDialogflowV2IntentMessageSelectItemInfo {
-  synonyms?: StringList | undefined;
-  key?: string | undefined;
+export interface GoogleCloudDialogflowV2TranslationSuggestion {
+  translatedMessage?: GoogleCloudDialogflowV2MessageEntry | undefined;
+  originalMessage?: GoogleCloudDialogflowV2MessageEntry | undefined;
 }
+export interface GoogleCloudDialogflowV2SummarySuggestionSummarySection {
+  summary?: string | undefined;
+  section?: string | undefined;
+}
+export type GoogleCloudDialogflowV2SummarySuggestionSummarySectionList =
+  Array<GoogleCloudDialogflowV2SummarySuggestionSummarySection>;
+export interface GoogleCloudDialogflowV2SummarySuggestion {
+  summarySections?: GoogleCloudDialogflowV2SummarySuggestionSummarySectionList | undefined;
+}
+export interface GoogleCloudDialogflowV2AgentCoachingSuggestionSources {
+  instructionIndexes?: IntegerList | undefined;
+}
+export interface GoogleCloudDialogflowV2AgentCoachingSuggestionDuplicateCheckResultDuplicateSuggestion {
+  similarityScore?: number | undefined;
+  sources?: GoogleCloudDialogflowV2AgentCoachingSuggestionSources | undefined;
+  answerRecord?: string | undefined;
+  suggestionIndex?: number | undefined;
+}
+export type GoogleCloudDialogflowV2AgentCoachingSuggestionDuplicateCheckResultDuplicateSuggestionList =
+  Array<GoogleCloudDialogflowV2AgentCoachingSuggestionDuplicateCheckResultDuplicateSuggestion>;
+export interface GoogleCloudDialogflowV2AgentCoachingSuggestionDuplicateCheckResult {
+  duplicateSuggestions?:
+    | GoogleCloudDialogflowV2AgentCoachingSuggestionDuplicateCheckResultDuplicateSuggestionList
+    | undefined;
+}
+export interface GoogleCloudDialogflowV2AgentCoachingSuggestionAgentActionSuggestion {
+  sources?: GoogleCloudDialogflowV2AgentCoachingSuggestionSources | undefined;
+  duplicateCheckResult?:
+    | GoogleCloudDialogflowV2AgentCoachingSuggestionDuplicateCheckResult
+    | undefined;
+  agentAction?: string | undefined;
+}
+export type GoogleCloudDialogflowV2AgentCoachingSuggestionAgentActionSuggestionList =
+  Array<GoogleCloudDialogflowV2AgentCoachingSuggestionAgentActionSuggestion>;
+export interface GoogleCloudDialogflowV2AgentCoachingInstructionDuplicateCheckResultDuplicateSuggestion {
+  similarityScore?: number | undefined;
+  answerRecord?: string | undefined;
+  suggestionIndex?: number | undefined;
+}
+export type GoogleCloudDialogflowV2AgentCoachingInstructionDuplicateCheckResultDuplicateSuggestionList =
+  Array<GoogleCloudDialogflowV2AgentCoachingInstructionDuplicateCheckResultDuplicateSuggestion>;
+export interface GoogleCloudDialogflowV2AgentCoachingInstructionDuplicateCheckResult {
+  duplicateSuggestions?:
+    | GoogleCloudDialogflowV2AgentCoachingInstructionDuplicateCheckResultDuplicateSuggestionList
+    | undefined;
+}
+export type GoogleCloudDialogflowV2AgentCoachingInstructionTriggeringEventEnum =
+  | "TRIGGER_EVENT_UNSPECIFIED"
+  | "END_OF_UTTERANCE"
+  | "MANUAL_CALL"
+  | "CUSTOMER_MESSAGE"
+  | "AGENT_MESSAGE"
+  | "TOOL_CALL_COMPLETION";
+export interface GoogleCloudDialogflowV2AgentCoachingInstruction {
+  systemAction?: string | undefined;
+  condition?: string | undefined;
+  duplicateCheckResult?:
+    | GoogleCloudDialogflowV2AgentCoachingInstructionDuplicateCheckResult
+    | undefined;
+  displayName?: string | undefined;
+  triggeringEvent?:
+    | GoogleCloudDialogflowV2AgentCoachingInstructionTriggeringEventEnum
+    | (string & {})
+    | undefined;
+  agentAction?: string | undefined;
+  displayDetails?: string | undefined;
+}
+export type GoogleCloudDialogflowV2AgentCoachingInstructionList =
+  Array<GoogleCloudDialogflowV2AgentCoachingInstruction>;
+export interface GoogleCloudDialogflowV2AgentCoachingSuggestionSampleResponse {
+  responseText?: string | undefined;
+  duplicateCheckResult?:
+    | GoogleCloudDialogflowV2AgentCoachingSuggestionDuplicateCheckResult
+    | undefined;
+  sources?: GoogleCloudDialogflowV2AgentCoachingSuggestionSources | undefined;
+}
+export type GoogleCloudDialogflowV2AgentCoachingSuggestionSampleResponseList =
+  Array<GoogleCloudDialogflowV2AgentCoachingSuggestionSampleResponse>;
+export interface GoogleCloudDialogflowV2AgentCoachingSuggestion {
+  agentActionSuggestions?:
+    | GoogleCloudDialogflowV2AgentCoachingSuggestionAgentActionSuggestionList
+    | undefined;
+  applicableInstructions?: GoogleCloudDialogflowV2AgentCoachingInstructionList | undefined;
+  sampleResponses?: GoogleCloudDialogflowV2AgentCoachingSuggestionSampleResponseList | undefined;
+}
+export interface GoogleCloudDialogflowV2FreeFormSuggestion {
+  response?: string | undefined;
+}
+export interface GoogleCloudDialogflowV2GeneratorSuggestion {
+  toolCallInfo?: GoogleCloudDialogflowV2GeneratorSuggestionToolCallInfoList | undefined;
+  translationSuggestion?: GoogleCloudDialogflowV2TranslationSuggestion | undefined;
+  summarySuggestion?: GoogleCloudDialogflowV2SummarySuggestion | undefined;
+  agentCoachingSuggestion?: GoogleCloudDialogflowV2AgentCoachingSuggestion | undefined;
+  freeFormSuggestion?: GoogleCloudDialogflowV2FreeFormSuggestion | undefined;
+}
+export interface GoogleCloudDialogflowV2GenerateSuggestionsResponseGeneratorSuggestionAnswer {
+  generatorSuggestion?: GoogleCloudDialogflowV2GeneratorSuggestion | undefined;
+  sourceGenerator?: string | undefined;
+  answerRecord?: string | undefined;
+}
+export type GoogleCloudDialogflowV2GenerateSuggestionsResponseGeneratorSuggestionAnswerList =
+  Array<GoogleCloudDialogflowV2GenerateSuggestionsResponseGeneratorSuggestionAnswer>;
+export interface GoogleCloudDialogflowV2GenerateSuggestionsResponse {
+  generatorSuggestionAnswers?:
+    | GoogleCloudDialogflowV2GenerateSuggestionsResponseGeneratorSuggestionAnswerList
+    | undefined;
+  latestMessage?: string | undefined;
+}
+export interface GoogleCloudDialogflowV2ArticleAnswer {
+  title?: string | undefined;
+  answerRecord?: string | undefined;
+  snippets?: StringList | undefined;
+  metadata?: StringMap | undefined;
+  uri?: string | undefined;
+  confidence?: number | undefined;
+}
+export type GoogleCloudDialogflowV2ArticleAnswerList = Array<GoogleCloudDialogflowV2ArticleAnswer>;
+export interface GoogleCloudDialogflowV2SuggestArticlesResponse {
+  latestMessage?: string | undefined;
+  articleAnswers?: GoogleCloudDialogflowV2ArticleAnswerList | undefined;
+  contextSize?: number | undefined;
+}
+export interface GoogleCloudDialogflowV2SuggestionResult {
+  generateCompanionSuggestionsResponse?:
+    | GoogleCloudDialogflowV2GenerateCompanionSuggestionsResponse
+    | undefined;
+  error?: GoogleRpcStatus | undefined;
+  suggestKnowledgeAssistResponse?:
+    | GoogleCloudDialogflowV2SuggestKnowledgeAssistResponse
+    | undefined;
+  suggestFaqAnswersResponse?: GoogleCloudDialogflowV2SuggestFaqAnswersResponse | undefined;
+  suggestSmartRepliesResponse?: GoogleCloudDialogflowV2SuggestSmartRepliesResponse | undefined;
+  generateSuggestionsResponse?: GoogleCloudDialogflowV2GenerateSuggestionsResponse | undefined;
+  suggestArticlesResponse?: GoogleCloudDialogflowV2SuggestArticlesResponse | undefined;
+}
+export type GoogleCloudDialogflowV2SuggestionResultList =
+  Array<GoogleCloudDialogflowV2SuggestionResult>;
+export interface GoogleCloudDialogflowV2IntentFollowupIntentInfo {
+  followupIntentName?: string | undefined;
+  parentFollowupIntentName?: string | undefined;
+}
+export type GoogleCloudDialogflowV2IntentFollowupIntentInfoList =
+  Array<GoogleCloudDialogflowV2IntentFollowupIntentInfo>;
 export interface GoogleCloudDialogflowV2IntentMessageImage {
   accessibilityText?: string | undefined;
   imageUri?: string | undefined;
 }
-export interface GoogleCloudDialogflowV2IntentMessageCarouselSelectItem {
+export interface GoogleCloudDialogflowV2IntentMessageSelectItemInfo {
+  key?: string | undefined;
+  synonyms?: StringList | undefined;
+}
+export interface GoogleCloudDialogflowV2IntentMessageListSelectItem {
+  image?: GoogleCloudDialogflowV2IntentMessageImage | undefined;
+  title?: string | undefined;
   description?: string | undefined;
   info?: GoogleCloudDialogflowV2IntentMessageSelectItemInfo | undefined;
-  image?: GoogleCloudDialogflowV2IntentMessageImage | undefined;
+}
+export type GoogleCloudDialogflowV2IntentMessageListSelectItemList =
+  Array<GoogleCloudDialogflowV2IntentMessageListSelectItem>;
+export interface GoogleCloudDialogflowV2IntentMessageListSelect {
   title?: string | undefined;
+  subtitle?: string | undefined;
+  items?: GoogleCloudDialogflowV2IntentMessageListSelectItemList | undefined;
 }
-export type GoogleCloudDialogflowV2IntentMessageCarouselSelectItemList =
-  Array<GoogleCloudDialogflowV2IntentMessageCarouselSelectItem>;
-export interface GoogleCloudDialogflowV2IntentMessageCarouselSelect {
-  items?: GoogleCloudDialogflowV2IntentMessageCarouselSelectItemList | undefined;
-}
-export interface GoogleCloudDialogflowV2IntentMessageLinkOutSuggestion {
+export interface GoogleCloudDialogflowV2IntentMessageBasicCardButtonOpenUriAction {
   uri?: string | undefined;
-  destinationName?: string | undefined;
 }
-export type GoogleCloudDialogflowV2IntentMessageBrowseCarouselCardBrowseCarouselCardItemOpenUrlActionUrlTypeHintEnum =
-  | "URL_TYPE_HINT_UNSPECIFIED"
-  | "AMP_ACTION"
-  | "AMP_CONTENT";
-export interface GoogleCloudDialogflowV2IntentMessageBrowseCarouselCardBrowseCarouselCardItemOpenUrlAction {
-  urlTypeHint?:
-    | GoogleCloudDialogflowV2IntentMessageBrowseCarouselCardBrowseCarouselCardItemOpenUrlActionUrlTypeHintEnum
-    | (string & {})
-    | undefined;
-  url?: string | undefined;
-}
-export interface GoogleCloudDialogflowV2IntentMessageBrowseCarouselCardBrowseCarouselCardItem {
-  image?: GoogleCloudDialogflowV2IntentMessageImage | undefined;
+export interface GoogleCloudDialogflowV2IntentMessageBasicCardButton {
+  openUriAction?: GoogleCloudDialogflowV2IntentMessageBasicCardButtonOpenUriAction | undefined;
   title?: string | undefined;
-  openUriAction?:
-    | GoogleCloudDialogflowV2IntentMessageBrowseCarouselCardBrowseCarouselCardItemOpenUrlAction
-    | undefined;
-  footer?: string | undefined;
-  description?: string | undefined;
 }
-export type GoogleCloudDialogflowV2IntentMessageBrowseCarouselCardBrowseCarouselCardItemList =
-  Array<GoogleCloudDialogflowV2IntentMessageBrowseCarouselCardBrowseCarouselCardItem>;
+export type GoogleCloudDialogflowV2IntentMessageBasicCardButtonList =
+  Array<GoogleCloudDialogflowV2IntentMessageBasicCardButton>;
+export interface GoogleCloudDialogflowV2IntentMessageBasicCard {
+  title?: string | undefined;
+  subtitle?: string | undefined;
+  formattedText?: string | undefined;
+  image?: GoogleCloudDialogflowV2IntentMessageImage | undefined;
+  buttons?: GoogleCloudDialogflowV2IntentMessageBasicCardButtonList | undefined;
+}
+export interface GoogleCloudDialogflowV2IntentMessageText {
+  text?: StringList | undefined;
+}
+export interface GoogleCloudDialogflowV2IntentMessageSuggestion {
+  title?: string | undefined;
+}
+export type GoogleCloudDialogflowV2IntentMessageSuggestionList =
+  Array<GoogleCloudDialogflowV2IntentMessageSuggestion>;
+export interface GoogleCloudDialogflowV2IntentMessageSuggestions {
+  suggestions?: GoogleCloudDialogflowV2IntentMessageSuggestionList | undefined;
+}
 export type GoogleCloudDialogflowV2IntentMessageBrowseCarouselCardImageDisplayOptionsEnum =
   | "IMAGE_DISPLAY_OPTIONS_UNSPECIFIED"
   | "GRAY"
   | "WHITE"
   | "CROPPED"
   | "BLURRED_BACKGROUND";
-export interface GoogleCloudDialogflowV2IntentMessageBrowseCarouselCard {
-  items?:
-    | GoogleCloudDialogflowV2IntentMessageBrowseCarouselCardBrowseCarouselCardItemList
+export type GoogleCloudDialogflowV2IntentMessageBrowseCarouselCardBrowseCarouselCardItemOpenUrlActionUrlTypeHintEnum =
+  | "URL_TYPE_HINT_UNSPECIFIED"
+  | "AMP_ACTION"
+  | "AMP_CONTENT";
+export interface GoogleCloudDialogflowV2IntentMessageBrowseCarouselCardBrowseCarouselCardItemOpenUrlAction {
+  url?: string | undefined;
+  urlTypeHint?:
+    | GoogleCloudDialogflowV2IntentMessageBrowseCarouselCardBrowseCarouselCardItemOpenUrlActionUrlTypeHintEnum
+    | (string & {})
     | undefined;
+}
+export interface GoogleCloudDialogflowV2IntentMessageBrowseCarouselCardBrowseCarouselCardItem {
+  openUriAction?:
+    | GoogleCloudDialogflowV2IntentMessageBrowseCarouselCardBrowseCarouselCardItemOpenUrlAction
+    | undefined;
+  title?: string | undefined;
+  description?: string | undefined;
+  footer?: string | undefined;
+  image?: GoogleCloudDialogflowV2IntentMessageImage | undefined;
+}
+export type GoogleCloudDialogflowV2IntentMessageBrowseCarouselCardBrowseCarouselCardItemList =
+  Array<GoogleCloudDialogflowV2IntentMessageBrowseCarouselCardBrowseCarouselCardItem>;
+export interface GoogleCloudDialogflowV2IntentMessageBrowseCarouselCard {
   imageDisplayOptions?:
     | GoogleCloudDialogflowV2IntentMessageBrowseCarouselCardImageDisplayOptionsEnum
     | (string & {})
     | undefined;
+  items?:
+    | GoogleCloudDialogflowV2IntentMessageBrowseCarouselCardBrowseCarouselCardItemList
+    | undefined;
 }
-export interface GoogleCloudDialogflowV2IntentMessageSimpleResponse {
-  ssml?: string | undefined;
-  displayText?: string | undefined;
-  textToSpeech?: string | undefined;
-}
-export type GoogleCloudDialogflowV2IntentMessageSimpleResponseList =
-  Array<GoogleCloudDialogflowV2IntentMessageSimpleResponse>;
-export interface GoogleCloudDialogflowV2IntentMessageSimpleResponses {
-  simpleResponses?: GoogleCloudDialogflowV2IntentMessageSimpleResponseList | undefined;
-}
-export interface GoogleCloudDialogflowV2IntentMessageCardButton {
-  postback?: string | undefined;
-  text?: string | undefined;
-}
-export type GoogleCloudDialogflowV2IntentMessageCardButtonList =
-  Array<GoogleCloudDialogflowV2IntentMessageCardButton>;
-export interface GoogleCloudDialogflowV2IntentMessageCard {
+export interface GoogleCloudDialogflowV2IntentMessageQuickReplies {
   title?: string | undefined;
-  subtitle?: string | undefined;
-  buttons?: GoogleCloudDialogflowV2IntentMessageCardButtonList | undefined;
-  imageUri?: string | undefined;
-}
-export interface GoogleCloudDialogflowV2IntentMessageListSelectItem {
-  title?: string | undefined;
-  info?: GoogleCloudDialogflowV2IntentMessageSelectItemInfo | undefined;
-  description?: string | undefined;
-  image?: GoogleCloudDialogflowV2IntentMessageImage | undefined;
-}
-export type GoogleCloudDialogflowV2IntentMessageListSelectItemList =
-  Array<GoogleCloudDialogflowV2IntentMessageListSelectItem>;
-export interface GoogleCloudDialogflowV2IntentMessageListSelect {
-  subtitle?: string | undefined;
-  items?: GoogleCloudDialogflowV2IntentMessageListSelectItemList | undefined;
-  title?: string | undefined;
+  quickReplies?: StringList | undefined;
 }
 export type GoogleCloudDialogflowV2IntentMessageMediaContentMediaTypeEnum =
   | "RESPONSE_MEDIA_TYPE_UNSPECIFIED"
   | "AUDIO";
 export interface GoogleCloudDialogflowV2IntentMessageMediaContentResponseMediaObject {
-  name?: string | undefined;
-  contentUrl?: string | undefined;
-  description?: string | undefined;
   icon?: GoogleCloudDialogflowV2IntentMessageImage | undefined;
+  description?: string | undefined;
   largeImage?: GoogleCloudDialogflowV2IntentMessageImage | undefined;
+  contentUrl?: string | undefined;
+  name?: string | undefined;
 }
 export type GoogleCloudDialogflowV2IntentMessageMediaContentResponseMediaObjectList =
   Array<GoogleCloudDialogflowV2IntentMessageMediaContentResponseMediaObject>;
@@ -1014,6 +939,21 @@ export interface GoogleCloudDialogflowV2IntentMessageMediaContent {
   mediaObjects?:
     | GoogleCloudDialogflowV2IntentMessageMediaContentResponseMediaObjectList
     | undefined;
+}
+export interface GoogleCloudDialogflowV2IntentMessageLinkOutSuggestion {
+  uri?: string | undefined;
+  destinationName?: string | undefined;
+}
+export interface GoogleCloudDialogflowV2IntentMessageCarouselSelectItem {
+  info?: GoogleCloudDialogflowV2IntentMessageSelectItemInfo | undefined;
+  title?: string | undefined;
+  description?: string | undefined;
+  image?: GoogleCloudDialogflowV2IntentMessageImage | undefined;
+}
+export type GoogleCloudDialogflowV2IntentMessageCarouselSelectItemList =
+  Array<GoogleCloudDialogflowV2IntentMessageCarouselSelectItem>;
+export interface GoogleCloudDialogflowV2IntentMessageCarouselSelect {
+  items?: GoogleCloudDialogflowV2IntentMessageCarouselSelectItemList | undefined;
 }
 export interface GoogleCloudDialogflowV2IntentMessageTableCardCell {
   text?: string | undefined;
@@ -1032,42 +972,31 @@ export type GoogleCloudDialogflowV2IntentMessageColumnPropertiesHorizontalAlignm
   | "CENTER"
   | "TRAILING";
 export interface GoogleCloudDialogflowV2IntentMessageColumnProperties {
+  header?: string | undefined;
   horizontalAlignment?:
     | GoogleCloudDialogflowV2IntentMessageColumnPropertiesHorizontalAlignmentEnum
     | (string & {})
     | undefined;
-  header?: string | undefined;
 }
 export type GoogleCloudDialogflowV2IntentMessageColumnPropertiesList =
   Array<GoogleCloudDialogflowV2IntentMessageColumnProperties>;
-export interface GoogleCloudDialogflowV2IntentMessageBasicCardButtonOpenUriAction {
-  uri?: string | undefined;
-}
-export interface GoogleCloudDialogflowV2IntentMessageBasicCardButton {
-  openUriAction?: GoogleCloudDialogflowV2IntentMessageBasicCardButtonOpenUriAction | undefined;
-  title?: string | undefined;
-}
-export type GoogleCloudDialogflowV2IntentMessageBasicCardButtonList =
-  Array<GoogleCloudDialogflowV2IntentMessageBasicCardButton>;
 export interface GoogleCloudDialogflowV2IntentMessageTableCard {
+  subtitle?: string | undefined;
+  buttons?: GoogleCloudDialogflowV2IntentMessageBasicCardButtonList | undefined;
   image?: GoogleCloudDialogflowV2IntentMessageImage | undefined;
   rows?: GoogleCloudDialogflowV2IntentMessageTableCardRowList | undefined;
-  title?: string | undefined;
   columnProperties?: GoogleCloudDialogflowV2IntentMessageColumnPropertiesList | undefined;
-  buttons?: GoogleCloudDialogflowV2IntentMessageBasicCardButtonList | undefined;
-  subtitle?: string | undefined;
-}
-export interface GoogleCloudDialogflowV2IntentMessageSuggestion {
   title?: string | undefined;
 }
-export type GoogleCloudDialogflowV2IntentMessageSuggestionList =
-  Array<GoogleCloudDialogflowV2IntentMessageSuggestion>;
-export interface GoogleCloudDialogflowV2IntentMessageSuggestions {
-  suggestions?: GoogleCloudDialogflowV2IntentMessageSuggestionList | undefined;
+export interface GoogleCloudDialogflowV2IntentMessageSimpleResponse {
+  displayText?: string | undefined;
+  ssml?: string | undefined;
+  textToSpeech?: string | undefined;
 }
-export interface GoogleCloudDialogflowV2IntentMessageQuickReplies {
-  quickReplies?: StringList | undefined;
-  title?: string | undefined;
+export type GoogleCloudDialogflowV2IntentMessageSimpleResponseList =
+  Array<GoogleCloudDialogflowV2IntentMessageSimpleResponse>;
+export interface GoogleCloudDialogflowV2IntentMessageSimpleResponses {
+  simpleResponses?: GoogleCloudDialogflowV2IntentMessageSimpleResponseList | undefined;
 }
 export type GoogleCloudDialogflowV2IntentMessagePlatformEnum =
   | "PLATFORM_UNSPECIFIED"
@@ -1080,30 +1009,34 @@ export type GoogleCloudDialogflowV2IntentMessagePlatformEnum =
   | "VIBER"
   | "ACTIONS_ON_GOOGLE"
   | "GOOGLE_HANGOUTS";
-export type GoogleCloudDialogflowV2IntentMessageText = GoogleCloudDialogflowV2ResponseMessageText;
-export interface GoogleCloudDialogflowV2IntentMessageBasicCard {
-  image?: GoogleCloudDialogflowV2IntentMessageImage | undefined;
+export interface GoogleCloudDialogflowV2IntentMessageCardButton {
+  text?: string | undefined;
+  postback?: string | undefined;
+}
+export type GoogleCloudDialogflowV2IntentMessageCardButtonList =
+  Array<GoogleCloudDialogflowV2IntentMessageCardButton>;
+export interface GoogleCloudDialogflowV2IntentMessageCard {
   subtitle?: string | undefined;
   title?: string | undefined;
-  buttons?: GoogleCloudDialogflowV2IntentMessageBasicCardButtonList | undefined;
-  formattedText?: string | undefined;
+  imageUri?: string | undefined;
+  buttons?: GoogleCloudDialogflowV2IntentMessageCardButtonList | undefined;
 }
 export interface GoogleCloudDialogflowV2IntentMessage {
-  carouselSelect?: GoogleCloudDialogflowV2IntentMessageCarouselSelect | undefined;
-  linkOutSuggestion?: GoogleCloudDialogflowV2IntentMessageLinkOutSuggestion | undefined;
-  image?: GoogleCloudDialogflowV2IntentMessageImage | undefined;
-  payload?: DocumentMap | undefined;
-  browseCarouselCard?: GoogleCloudDialogflowV2IntentMessageBrowseCarouselCard | undefined;
-  simpleResponses?: GoogleCloudDialogflowV2IntentMessageSimpleResponses | undefined;
-  card?: GoogleCloudDialogflowV2IntentMessageCard | undefined;
   listSelect?: GoogleCloudDialogflowV2IntentMessageListSelect | undefined;
-  mediaContent?: GoogleCloudDialogflowV2IntentMessageMediaContent | undefined;
-  tableCard?: GoogleCloudDialogflowV2IntentMessageTableCard | undefined;
-  suggestions?: GoogleCloudDialogflowV2IntentMessageSuggestions | undefined;
-  quickReplies?: GoogleCloudDialogflowV2IntentMessageQuickReplies | undefined;
-  platform?: GoogleCloudDialogflowV2IntentMessagePlatformEnum | (string & {}) | undefined;
-  text?: GoogleCloudDialogflowV2ResponseMessageText | undefined;
   basicCard?: GoogleCloudDialogflowV2IntentMessageBasicCard | undefined;
+  text?: GoogleCloudDialogflowV2IntentMessageText | undefined;
+  image?: GoogleCloudDialogflowV2IntentMessageImage | undefined;
+  suggestions?: GoogleCloudDialogflowV2IntentMessageSuggestions | undefined;
+  browseCarouselCard?: GoogleCloudDialogflowV2IntentMessageBrowseCarouselCard | undefined;
+  quickReplies?: GoogleCloudDialogflowV2IntentMessageQuickReplies | undefined;
+  mediaContent?: GoogleCloudDialogflowV2IntentMessageMediaContent | undefined;
+  linkOutSuggestion?: GoogleCloudDialogflowV2IntentMessageLinkOutSuggestion | undefined;
+  carouselSelect?: GoogleCloudDialogflowV2IntentMessageCarouselSelect | undefined;
+  payload?: DocumentMap | undefined;
+  tableCard?: GoogleCloudDialogflowV2IntentMessageTableCard | undefined;
+  simpleResponses?: GoogleCloudDialogflowV2IntentMessageSimpleResponses | undefined;
+  platform?: GoogleCloudDialogflowV2IntentMessagePlatformEnum | (string & {}) | undefined;
+  card?: GoogleCloudDialogflowV2IntentMessageCard | undefined;
 }
 export type GoogleCloudDialogflowV2IntentMessageList = Array<GoogleCloudDialogflowV2IntentMessage>;
 export type GoogleCloudDialogflowV2IntentTrainingPhraseTypeEnum =
@@ -1111,39 +1044,21 @@ export type GoogleCloudDialogflowV2IntentTrainingPhraseTypeEnum =
   | "EXAMPLE"
   | "TEMPLATE";
 export interface GoogleCloudDialogflowV2IntentTrainingPhrasePart {
-  userDefined?: boolean | undefined;
-  alias?: string | undefined;
-  text?: string | undefined;
   entityType?: string | undefined;
+  alias?: string | undefined;
+  userDefined?: boolean | undefined;
+  text?: string | undefined;
 }
 export type GoogleCloudDialogflowV2IntentTrainingPhrasePartList =
   Array<GoogleCloudDialogflowV2IntentTrainingPhrasePart>;
 export interface GoogleCloudDialogflowV2IntentTrainingPhrase {
+  type?: GoogleCloudDialogflowV2IntentTrainingPhraseTypeEnum | (string & {}) | undefined;
   timesAddedCount?: number | undefined;
   name?: string | undefined;
-  type?: GoogleCloudDialogflowV2IntentTrainingPhraseTypeEnum | (string & {}) | undefined;
   parts?: GoogleCloudDialogflowV2IntentTrainingPhrasePartList | undefined;
 }
 export type GoogleCloudDialogflowV2IntentTrainingPhraseList =
   Array<GoogleCloudDialogflowV2IntentTrainingPhrase>;
-export interface GoogleCloudDialogflowV2IntentParameter {
-  value?: string | undefined;
-  isList?: boolean | undefined;
-  prompts?: StringList | undefined;
-  displayName?: string | undefined;
-  defaultValue?: string | undefined;
-  name?: string | undefined;
-  mandatory?: boolean | undefined;
-  entityTypeDisplayName?: string | undefined;
-}
-export type GoogleCloudDialogflowV2IntentParameterList =
-  Array<GoogleCloudDialogflowV2IntentParameter>;
-export interface GoogleCloudDialogflowV2IntentFollowupIntentInfo {
-  parentFollowupIntentName?: string | undefined;
-  followupIntentName?: string | undefined;
-}
-export type GoogleCloudDialogflowV2IntentFollowupIntentInfoList =
-  Array<GoogleCloudDialogflowV2IntentFollowupIntentInfo>;
 export type GoogleCloudDialogflowV2IntentWebhookStateEnum =
   | "WEBHOOK_STATE_UNSPECIFIED"
   | "WEBHOOK_STATE_ENABLED"
@@ -1162,77 +1077,162 @@ export type GoogleCloudDialogflowV2IntentDefaultResponsePlatformsItemEnum =
 export type GoogleCloudDialogflowV2IntentDefaultResponsePlatformsItemEnumList = Array<
   GoogleCloudDialogflowV2IntentDefaultResponsePlatformsItemEnum | (string & {})
 >;
+export interface GoogleCloudDialogflowV2IntentParameter {
+  mandatory?: boolean | undefined;
+  entityTypeDisplayName?: string | undefined;
+  name?: string | undefined;
+  prompts?: StringList | undefined;
+  value?: string | undefined;
+  displayName?: string | undefined;
+  defaultValue?: string | undefined;
+  isList?: boolean | undefined;
+}
+export type GoogleCloudDialogflowV2IntentParameterList =
+  Array<GoogleCloudDialogflowV2IntentParameter>;
 export interface GoogleCloudDialogflowV2Intent {
   action?: string | undefined;
+  followupIntentInfo?: GoogleCloudDialogflowV2IntentFollowupIntentInfoList | undefined;
   messages?: GoogleCloudDialogflowV2IntentMessageList | undefined;
   trainingPhrases?: GoogleCloudDialogflowV2IntentTrainingPhraseList | undefined;
-  mlDisabled?: boolean | undefined;
-  displayName?: string | undefined;
-  parameters?: GoogleCloudDialogflowV2IntentParameterList | undefined;
-  name?: string | undefined;
-  endInteraction?: boolean | undefined;
-  events?: StringList | undefined;
-  inputContextNames?: StringList | undefined;
-  liveAgentHandoff?: boolean | undefined;
-  followupIntentInfo?: GoogleCloudDialogflowV2IntentFollowupIntentInfoList | undefined;
-  outputContexts?: GoogleCloudDialogflowV2ContextList | undefined;
   rootFollowupIntentName?: string | undefined;
-  parentFollowupIntentName?: string | undefined;
+  endInteraction?: boolean | undefined;
+  liveAgentHandoff?: boolean | undefined;
+  inputContextNames?: StringList | undefined;
   webhookState?: GoogleCloudDialogflowV2IntentWebhookStateEnum | (string & {}) | undefined;
-  priority?: number | undefined;
-  resetContexts?: boolean | undefined;
-  isFallback?: boolean | undefined;
+  events?: StringList | undefined;
   defaultResponsePlatforms?:
     | GoogleCloudDialogflowV2IntentDefaultResponsePlatformsItemEnumList
     | undefined;
+  displayName?: string | undefined;
+  parameters?: GoogleCloudDialogflowV2IntentParameterList | undefined;
+  isFallback?: boolean | undefined;
+  parentFollowupIntentName?: string | undefined;
+  priority?: number | undefined;
+  outputContexts?: GoogleCloudDialogflowV2ContextList | undefined;
+  name?: string | undefined;
+  mlDisabled?: boolean | undefined;
+  resetContexts?: boolean | undefined;
+}
+export interface GoogleCloudDialogflowV2Sentiment {
+  magnitude?: number | undefined;
+  score?: number | undefined;
+}
+export interface GoogleCloudDialogflowV2SentimentAnalysisResult {
+  queryTextSentiment?: GoogleCloudDialogflowV2Sentiment | undefined;
+  status?: GoogleRpcStatus | undefined;
 }
 export interface GoogleCloudDialogflowV2QueryResult {
-  cancelsSlotFilling?: boolean | undefined;
-  allRequiredParamsPresent?: boolean | undefined;
   intent?: GoogleCloudDialogflowV2Intent | undefined;
-  webhookSource?: string | undefined;
-  action?: string | undefined;
-  webhookPayload?: DocumentMap | undefined;
-  fulfillmentMessages?: GoogleCloudDialogflowV2IntentMessageList | undefined;
-  languageCode?: string | undefined;
   sentimentAnalysisResult?: GoogleCloudDialogflowV2SentimentAnalysisResult | undefined;
-  intentDetectionConfidence?: number | undefined;
-  speechRecognitionConfidence?: number | undefined;
-  outputContexts?: GoogleCloudDialogflowV2ContextList | undefined;
-  queryText?: string | undefined;
-  diagnosticInfo?: DocumentMap | undefined;
+  webhookSource?: string | undefined;
   fulfillmentText?: string | undefined;
   parameters?: DocumentMap | undefined;
+  speechRecognitionConfidence?: number | undefined;
+  action?: string | undefined;
+  outputContexts?: GoogleCloudDialogflowV2ContextList | undefined;
+  queryText?: string | undefined;
+  languageCode?: string | undefined;
+  diagnosticInfo?: DocumentMap | undefined;
+  intentDetectionConfidence?: number | undefined;
+  allRequiredParamsPresent?: boolean | undefined;
+  fulfillmentMessages?: GoogleCloudDialogflowV2IntentMessageList | undefined;
+  cancelsSlotFilling?: boolean | undefined;
+  webhookPayload?: DocumentMap | undefined;
 }
 export interface GoogleCloudDialogflowV2DetectIntentResponse {
-  responseId?: string | undefined;
   outputAudio?: string | undefined;
+  webhookStatus?: GoogleRpcStatus | undefined;
   queryResult?: GoogleCloudDialogflowV2QueryResult | undefined;
   outputAudioConfig?: GoogleCloudDialogflowV2OutputAudioConfig | undefined;
-  webhookStatus?: GoogleRpcStatus | undefined;
+  responseId?: string | undefined;
 }
+export type GoogleCloudDialogflowV2AutomatedAgentReplyAutomatedAgentReplyTypeEnum =
+  | "AUTOMATED_AGENT_REPLY_TYPE_UNSPECIFIED"
+  | "PARTIAL"
+  | "FINAL";
+export type GoogleCloudDialogflowV2ResponseMessageText = GoogleCloudDialogflowV2IntentMessageText;
+export interface GoogleCloudDialogflowV2ResponseMessageMixedAudioSegment {
+  allowPlaybackInterruption?: boolean | undefined;
+  uri?: string | undefined;
+  audio?: string | undefined;
+}
+export type GoogleCloudDialogflowV2ResponseMessageMixedAudioSegmentList =
+  Array<GoogleCloudDialogflowV2ResponseMessageMixedAudioSegment>;
+export interface GoogleCloudDialogflowV2ResponseMessageMixedAudio {
+  segments?: GoogleCloudDialogflowV2ResponseMessageMixedAudioSegmentList | undefined;
+}
+export interface GoogleCloudDialogflowV2ResponseMessageTelephonyTransferCall {
+  phoneNumber?: string | undefined;
+  sipUri?: string | undefined;
+}
+export interface GoogleCloudDialogflowV2ResponseMessageLiveAgentHandoff {
+  metadata?: DocumentMap | undefined;
+}
+export interface GoogleCloudDialogflowV2ResponseMessageEndInteraction {}
+export interface GoogleCloudDialogflowV2ResponseMessage {
+  text?: GoogleCloudDialogflowV2IntentMessageText | undefined;
+  payload?: DocumentMap | undefined;
+  mixedAudio?: GoogleCloudDialogflowV2ResponseMessageMixedAudio | undefined;
+  telephonyTransferCall?: GoogleCloudDialogflowV2ResponseMessageTelephonyTransferCall | undefined;
+  liveAgentHandoff?: GoogleCloudDialogflowV2ResponseMessageLiveAgentHandoff | undefined;
+  endInteraction?: GoogleCloudDialogflowV2ResponseMessageEndInteraction | undefined;
+}
+export type GoogleCloudDialogflowV2ResponseMessageList =
+  Array<GoogleCloudDialogflowV2ResponseMessage>;
 export interface GoogleCloudDialogflowV2AutomatedAgentReply {
+  cxCurrentPage?: string | undefined;
+  detectIntentResponse?: GoogleCloudDialogflowV2DetectIntentResponse | undefined;
+  parameters?: DocumentMap | undefined;
+  matchConfidence?: number | undefined;
+  allowCancellation?: boolean | undefined;
   automatedAgentReplyType?:
     | GoogleCloudDialogflowV2AutomatedAgentReplyAutomatedAgentReplyTypeEnum
     | undefined;
   callCompanionAuthCode?: string | undefined;
-  cxCurrentPage?: string | undefined;
   event?: string | undefined;
-  parameters?: DocumentMap | undefined;
   responseMessages?: GoogleCloudDialogflowV2ResponseMessageList | undefined;
   intent?: string | undefined;
-  allowCancellation?: boolean | undefined;
-  matchConfidence?: number | undefined;
-  detectIntentResponse?: GoogleCloudDialogflowV2DetectIntentResponse | undefined;
+}
+export type GoogleCloudDialogflowV2MessageParticipantRoleEnum =
+  | "ROLE_UNSPECIFIED"
+  | "HUMAN_AGENT"
+  | "AUTOMATED_AGENT"
+  | "END_USER";
+export interface GoogleCloudDialogflowV2AnnotatedMessagePart {
+  text?: string | undefined;
+  entityType?: string | undefined;
+  formattedValue?: unknown | undefined;
+}
+export type GoogleCloudDialogflowV2AnnotatedMessagePartList =
+  Array<GoogleCloudDialogflowV2AnnotatedMessagePart>;
+export interface GoogleCloudDialogflowV2MessageAnnotation {
+  parts?: GoogleCloudDialogflowV2AnnotatedMessagePartList | undefined;
+  containEntities?: boolean | undefined;
+}
+export interface GoogleCloudDialogflowV2Message {
+  name?: string | undefined;
+  participantRole?: GoogleCloudDialogflowV2MessageParticipantRoleEnum | (string & {}) | undefined;
+  createTime?: string | undefined;
+  responseMessages?: GoogleCloudDialogflowV2ResponseMessageList | undefined;
+  sentimentAnalysis?: GoogleCloudDialogflowV2SentimentAnalysisResult | undefined;
+  sendTime?: string | undefined;
+  languageCode?: string | undefined;
+  messageAnnotation?: GoogleCloudDialogflowV2MessageAnnotation | undefined;
+  participant?: string | undefined;
+  content?: string | undefined;
+}
+export interface GoogleCloudDialogflowV2OutputAudio {
+  config?: GoogleCloudDialogflowV2OutputAudioConfig | undefined;
+  audio?: string | undefined;
 }
 export interface GoogleCloudDialogflowV2AnalyzeContentResponse {
-  replyAudio?: GoogleCloudDialogflowV2OutputAudio | undefined;
   dtmfParameters?: GoogleCloudDialogflowV2DtmfParameters | undefined;
-  humanAgentSuggestionResults?: GoogleCloudDialogflowV2SuggestionResultList | undefined;
-  replyText?: string | undefined;
   endUserSuggestionResults?: GoogleCloudDialogflowV2SuggestionResultList | undefined;
-  message?: GoogleCloudDialogflowV2Message | undefined;
+  replyText?: string | undefined;
   automatedAgentReply?: GoogleCloudDialogflowV2AutomatedAgentReply | undefined;
+  message?: GoogleCloudDialogflowV2Message | undefined;
+  replyAudio?: GoogleCloudDialogflowV2OutputAudio | undefined;
+  humanAgentSuggestionResults?: GoogleCloudDialogflowV2SuggestionResultList | undefined;
 }
 export interface AnalyzeContentProjectsLocationsConversationsParticipantsRequest extends GoogleCloudDialogflowV2AnalyzeContentRequest {
   /** Selector specifying which fields to include in a partial response. */
@@ -1240,8 +1240,8 @@ export interface AnalyzeContentProjectsLocationsConversationsParticipantsRequest
   participant: string;
 }
 export interface GoogleCloudDialogflowV2BatchCreateEntitiesRequest {
-  languageCode?: string | undefined;
   entities?: GoogleCloudDialogflowV2EntityTypeEntityList | undefined;
+  languageCode?: string | undefined;
 }
 export interface BatchCreateProjectsAgentEntityTypesEntitiesRequest extends GoogleCloudDialogflowV2BatchCreateEntitiesRequest {
   /** Selector specifying which fields to include in a partial response. */
@@ -1249,11 +1249,11 @@ export interface BatchCreateProjectsAgentEntityTypesEntitiesRequest extends Goog
   parent: string;
 }
 export interface GoogleLongrunningOperation {
-  response?: DocumentMap | undefined;
-  name?: string | undefined;
-  done?: boolean | undefined;
   error?: GoogleRpcStatus | undefined;
+  done?: boolean | undefined;
   metadata?: DocumentMap | undefined;
+  name?: string | undefined;
+  response?: DocumentMap | undefined;
 }
 export interface BatchCreateProjectsLocationsAgentEntityTypesEntitiesRequest extends GoogleCloudDialogflowV2BatchCreateEntitiesRequest {
   /** Selector specifying which fields to include in a partial response. */
@@ -1311,24 +1311,24 @@ export type GoogleCloudDialogflowV2EntityTypeAutoExpansionModeEnum =
   | "AUTO_EXPANSION_MODE_DEFAULT";
 export interface GoogleCloudDialogflowV2EntityType {
   kind?: GoogleCloudDialogflowV2EntityTypeKindEnum | (string & {}) | undefined;
-  enableFuzzyExtraction?: boolean | undefined;
   displayName?: string | undefined;
+  entities?: GoogleCloudDialogflowV2EntityTypeEntityList | undefined;
+  enableFuzzyExtraction?: boolean | undefined;
   autoExpansionMode?:
     | GoogleCloudDialogflowV2EntityTypeAutoExpansionModeEnum
     | (string & {})
     | undefined;
   name?: string | undefined;
-  entities?: GoogleCloudDialogflowV2EntityTypeEntityList | undefined;
 }
 export type GoogleCloudDialogflowV2EntityTypeList = Array<GoogleCloudDialogflowV2EntityType>;
 export interface GoogleCloudDialogflowV2EntityTypeBatch {
   entityTypes?: GoogleCloudDialogflowV2EntityTypeList | undefined;
 }
 export interface GoogleCloudDialogflowV2BatchUpdateEntityTypesRequest {
-  languageCode?: string | undefined;
-  entityTypeBatchUri?: string | undefined;
-  updateMask?: string | undefined;
   entityTypeBatchInline?: GoogleCloudDialogflowV2EntityTypeBatch | undefined;
+  languageCode?: string | undefined;
+  updateMask?: string | undefined;
+  entityTypeBatchUri?: string | undefined;
 }
 export interface BatchUpdateProjectsAgentEntityTypesRequest extends GoogleCloudDialogflowV2BatchUpdateEntityTypesRequest {
   /** Selector specifying which fields to include in a partial response. */
@@ -1337,27 +1337,27 @@ export interface BatchUpdateProjectsAgentEntityTypesRequest extends GoogleCloudD
 }
 export interface GoogleCloudDialogflowV2BatchUpdateEntitiesRequest {
   languageCode?: string | undefined;
-  updateMask?: string | undefined;
   entities?: GoogleCloudDialogflowV2EntityTypeEntityList | undefined;
+  updateMask?: string | undefined;
 }
 export interface BatchUpdateProjectsAgentEntityTypesEntitiesRequest extends GoogleCloudDialogflowV2BatchUpdateEntitiesRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
   parent: string;
 }
-export type GoogleCloudDialogflowV2IntentBatch = GoogleCloudDialogflowV2BatchDeleteIntentsRequest;
 export type GoogleCloudDialogflowV2BatchUpdateIntentsRequestIntentViewEnum =
   | "INTENT_VIEW_UNSPECIFIED"
   | "INTENT_VIEW_FULL";
+export type GoogleCloudDialogflowV2IntentBatch = GoogleCloudDialogflowV2BatchDeleteIntentsRequest;
 export interface GoogleCloudDialogflowV2BatchUpdateIntentsRequest {
-  intentBatchInline?: GoogleCloudDialogflowV2BatchDeleteIntentsRequest | undefined;
-  languageCode?: string | undefined;
-  intentBatchUri?: string | undefined;
   updateMask?: string | undefined;
+  intentBatchUri?: string | undefined;
   intentView?:
     | GoogleCloudDialogflowV2BatchUpdateIntentsRequestIntentViewEnum
     | (string & {})
     | undefined;
+  languageCode?: string | undefined;
+  intentBatchInline?: GoogleCloudDialogflowV2BatchDeleteIntentsRequest | undefined;
 }
 export interface BatchUpdateProjectsAgentIntentsRequest extends GoogleCloudDialogflowV2BatchUpdateIntentsRequest {
   /** Selector specifying which fields to include in a partial response. */
@@ -1390,6 +1390,11 @@ export interface CancelProjectsOperationsRequest {
   fields?: string | undefined;
   name: string;
 }
+export type GoogleCloudDialogflowV2ClearSuggestionFeatureConfigRequestParticipantRoleEnum =
+  | "ROLE_UNSPECIFIED"
+  | "HUMAN_AGENT"
+  | "AUTOMATED_AGENT"
+  | "END_USER";
 export type GoogleCloudDialogflowV2ClearSuggestionFeatureConfigRequestSuggestionFeatureTypeEnum =
   | "TYPE_UNSPECIFIED"
   | "ARTICLE_SUGGESTION"
@@ -1398,18 +1403,13 @@ export type GoogleCloudDialogflowV2ClearSuggestionFeatureConfigRequestSuggestion
   | "CONVERSATION_SUMMARIZATION"
   | "KNOWLEDGE_SEARCH"
   | "KNOWLEDGE_ASSIST";
-export type GoogleCloudDialogflowV2ClearSuggestionFeatureConfigRequestParticipantRoleEnum =
-  | "ROLE_UNSPECIFIED"
-  | "HUMAN_AGENT"
-  | "AUTOMATED_AGENT"
-  | "END_USER";
 export interface GoogleCloudDialogflowV2ClearSuggestionFeatureConfigRequest {
-  suggestionFeatureType?:
-    | GoogleCloudDialogflowV2ClearSuggestionFeatureConfigRequestSuggestionFeatureTypeEnum
-    | (string & {})
-    | undefined;
   participantRole?:
     | GoogleCloudDialogflowV2ClearSuggestionFeatureConfigRequestParticipantRoleEnum
+    | (string & {})
+    | undefined;
+  suggestionFeatureType?:
+    | GoogleCloudDialogflowV2ClearSuggestionFeatureConfigRequestSuggestionFeatureTypeEnum
     | (string & {})
     | undefined;
 }
@@ -1431,6 +1431,18 @@ export interface CompleteProjectsConversationsRequest {
   name: string;
   /** Request body */
   body?: GoogleCloudDialogflowV2ResponseMessageEndInteraction | undefined;
+}
+export interface GoogleCloudDialogflowV2LoggingConfig {
+  enableStackdriverLogging?: boolean | undefined;
+}
+export interface GoogleCloudDialogflowV2SipConfig {
+  maxAudioRecordingDuration?: string | undefined;
+  copyInboundCallLegHeaders?: StringList | undefined;
+  allowVirtualAgentInteraction?: boolean | undefined;
+  keepConversationRunning?: boolean | undefined;
+  ignoreReinviteMediaDirection?: boolean | undefined;
+  inactiveStart?: boolean | undefined;
+  createConversationOnTheFly?: boolean | undefined;
 }
 export type GoogleCloudDialogflowV2NotificationConfigMessageFormatEnum =
   | "MESSAGE_FORMAT_UNSPECIFIED"
@@ -1459,56 +1471,44 @@ export type GoogleCloudDialogflowV2SpeechToTextConfigSpeechModelVariantEnum =
   | "USE_STANDARD"
   | "USE_ENHANCED";
 export interface GoogleCloudDialogflowV2SpeechToTextConfig {
-  sampleRateHertz?: number | undefined;
   disableInterimInputTranscripts?: boolean | undefined;
-  profanityFilter?: boolean | undefined;
-  useGeminiAsr?: boolean | undefined;
-  alternativeLanguageCodes?: StringList | undefined;
-  phraseSets?: StringList | undefined;
-  model?: string | undefined;
-  geminiAsrConfig?: GoogleCloudDialogflowV2SpeechToTextConfigGeminiAsrConfig | undefined;
+  enableWordInfo?: boolean | undefined;
   audioEncoding?:
     | GoogleCloudDialogflowV2SpeechToTextConfigAudioEncodingEnum
     | (string & {})
     | undefined;
+  useTimeoutBasedEndpointing?: boolean | undefined;
+  alternativeLanguageCodes?: StringList | undefined;
+  phraseSets?: StringList | undefined;
+  model?: string | undefined;
   languageCode?: string | undefined;
+  sampleRateHertz?: number | undefined;
+  geminiAsrConfig?: GoogleCloudDialogflowV2SpeechToTextConfigGeminiAsrConfig | undefined;
+  profanityFilter?: boolean | undefined;
+  useGeminiAsr?: boolean | undefined;
   speechModelVariant?:
     | GoogleCloudDialogflowV2SpeechToTextConfigSpeechModelVariantEnum
     | (string & {})
     | undefined;
-  enableWordInfo?: boolean | undefined;
-  useTimeoutBasedEndpointing?: boolean | undefined;
+}
+export interface GoogleCloudDialogflowV2AutomatedAgentConfig {
+  sessionTtl?: string | undefined;
+  agent?: string | undefined;
 }
 export interface GoogleCloudDialogflowV2HumanAgentHandoffConfigLivePersonConfig {
   accountNumber?: string | undefined;
 }
 export interface GoogleCloudDialogflowV2HumanAgentHandoffConfigSalesforceLiveAgentConfig {
-  buttonId?: string | undefined;
   endpointDomain?: string | undefined;
-  deploymentId?: string | undefined;
+  buttonId?: string | undefined;
   organizationId?: string | undefined;
+  deploymentId?: string | undefined;
 }
 export interface GoogleCloudDialogflowV2HumanAgentHandoffConfig {
   livePersonConfig?: GoogleCloudDialogflowV2HumanAgentHandoffConfigLivePersonConfig | undefined;
   salesforceLiveAgentConfig?:
     | GoogleCloudDialogflowV2HumanAgentHandoffConfigSalesforceLiveAgentConfig
     | undefined;
-}
-export interface GoogleCloudDialogflowV2SipConfig {
-  maxAudioRecordingDuration?: string | undefined;
-  copyInboundCallLegHeaders?: StringList | undefined;
-  ignoreReinviteMediaDirection?: boolean | undefined;
-  inactiveStart?: boolean | undefined;
-  keepConversationRunning?: boolean | undefined;
-  allowVirtualAgentInteraction?: boolean | undefined;
-  createConversationOnTheFly?: boolean | undefined;
-}
-export interface GoogleCloudDialogflowV2LoggingConfig {
-  enableStackdriverLogging?: boolean | undefined;
-}
-export interface GoogleCloudDialogflowV2HumanAgentAssistantConfigSuggestionTriggerSettings {
-  noSmalltalk?: boolean | undefined;
-  onlyEndUser?: boolean | undefined;
 }
 export type GoogleCloudDialogflowV2SuggestionFeatureTypeEnum =
   | "TYPE_UNSPECIFIED"
@@ -1521,22 +1521,47 @@ export type GoogleCloudDialogflowV2SuggestionFeatureTypeEnum =
 export interface GoogleCloudDialogflowV2SuggestionFeature {
   type?: GoogleCloudDialogflowV2SuggestionFeatureTypeEnum | (string & {}) | undefined;
 }
-export interface GoogleCloudDialogflowV2HumanAgentAssistantConfigSuggestionQueryConfigDialogflowQuerySourceHumanAgentSideConfig {
-  agent?: string | undefined;
-}
-export interface GoogleCloudDialogflowV2HumanAgentAssistantConfigSuggestionQueryConfigDialogflowQuerySource {
-  humanAgentSideConfig?:
-    | GoogleCloudDialogflowV2HumanAgentAssistantConfigSuggestionQueryConfigDialogflowQuerySourceHumanAgentSideConfig
+export type GoogleCloudDialogflowV2RaiSettingsRaiCategoryConfigCategoryEnum =
+  | "RAI_CATEGORY_UNSPECIFIED"
+  | "DANGEROUS_CONTENT"
+  | "SEXUALLY_EXPLICIT"
+  | "HARASSMENT"
+  | "HATE_SPEECH";
+export type GoogleCloudDialogflowV2RaiSettingsRaiCategoryConfigSensitivityLevelEnum =
+  | "SENSITIVITY_LEVEL_UNSPECIFIED"
+  | "BLOCK_MOST"
+  | "BLOCK_SOME"
+  | "BLOCK_FEW"
+  | "BLOCK_NONE";
+export interface GoogleCloudDialogflowV2RaiSettingsRaiCategoryConfig {
+  category?:
+    | GoogleCloudDialogflowV2RaiSettingsRaiCategoryConfigCategoryEnum
+    | (string & {})
     | undefined;
-  agent?: string | undefined;
+  sensitivityLevel?:
+    | GoogleCloudDialogflowV2RaiSettingsRaiCategoryConfigSensitivityLevelEnum
+    | (string & {})
+    | undefined;
 }
+export type GoogleCloudDialogflowV2RaiSettingsRaiCategoryConfigList =
+  Array<GoogleCloudDialogflowV2RaiSettingsRaiCategoryConfig>;
+export interface GoogleCloudDialogflowV2RaiSettings {
+  raiCategoryConfigs?: GoogleCloudDialogflowV2RaiSettingsRaiCategoryConfigList | undefined;
+}
+export interface GoogleCloudDialogflowV2HumanAgentAssistantConfigConversationModelConfig {
+  baselineModelVersion?: string | undefined;
+  model?: string | undefined;
+}
+export type GoogleCloudDialogflowV2HumanAgentAssistantConfigSuggestionFeatureConfigSuggestionTriggerEventEnum =
+  | "TRIGGER_EVENT_UNSPECIFIED"
+  | "END_OF_UTTERANCE"
+  | "MANUAL_CALL"
+  | "CUSTOMER_MESSAGE"
+  | "AGENT_MESSAGE";
 export interface GoogleCloudDialogflowV2HumanAgentAssistantConfigSuggestionQueryConfigContextFilterSettings {
   dropHandoffMessages?: boolean | undefined;
   dropVirtualAgentMessages?: boolean | undefined;
   dropIvrMessages?: boolean | undefined;
-}
-export interface GoogleCloudDialogflowV2HumanAgentAssistantConfigSuggestionQueryConfigDocumentQuerySource {
-  documents?: StringList | undefined;
 }
 export type GoogleCloudDialogflowV2HumanAgentAssistantConfigSuggestionQueryConfigSectionsSectionTypesItemEnum =
   | "SECTION_TYPE_UNSPECIFIED"
@@ -1559,104 +1584,83 @@ export interface GoogleCloudDialogflowV2HumanAgentAssistantConfigSuggestionQuery
 export interface GoogleCloudDialogflowV2HumanAgentAssistantConfigSuggestionQueryConfigKnowledgeBaseQuerySource {
   knowledgeBases?: StringList | undefined;
 }
-export interface GoogleCloudDialogflowV2HumanAgentAssistantConfigSuggestionQueryConfig {
-  dialogflowQuerySource?:
-    | GoogleCloudDialogflowV2HumanAgentAssistantConfigSuggestionQueryConfigDialogflowQuerySource
+export interface GoogleCloudDialogflowV2HumanAgentAssistantConfigSuggestionQueryConfigDocumentQuerySource {
+  documents?: StringList | undefined;
+}
+export interface GoogleCloudDialogflowV2HumanAgentAssistantConfigSuggestionQueryConfigDialogflowQuerySourceHumanAgentSideConfig {
+  agent?: string | undefined;
+}
+export interface GoogleCloudDialogflowV2HumanAgentAssistantConfigSuggestionQueryConfigDialogflowQuerySource {
+  agent?: string | undefined;
+  humanAgentSideConfig?:
+    | GoogleCloudDialogflowV2HumanAgentAssistantConfigSuggestionQueryConfigDialogflowQuerySourceHumanAgentSideConfig
     | undefined;
+}
+export interface GoogleCloudDialogflowV2HumanAgentAssistantConfigSuggestionQueryConfig {
   contextFilterSettings?:
     | GoogleCloudDialogflowV2HumanAgentAssistantConfigSuggestionQueryConfigContextFilterSettings
     | undefined;
+  sections?:
+    | GoogleCloudDialogflowV2HumanAgentAssistantConfigSuggestionQueryConfigSections
+    | undefined;
+  knowledgeBaseQuerySource?:
+    | GoogleCloudDialogflowV2HumanAgentAssistantConfigSuggestionQueryConfigKnowledgeBaseQuerySource
+    | undefined;
+  confidenceThreshold?: number | undefined;
+  maxResults?: number | undefined;
   documentQuerySource?:
     | GoogleCloudDialogflowV2HumanAgentAssistantConfigSuggestionQueryConfigDocumentQuerySource
     | undefined;
   contextSize?: number | undefined;
-  confidenceThreshold?: number | undefined;
-  sections?:
-    | GoogleCloudDialogflowV2HumanAgentAssistantConfigSuggestionQueryConfigSections
+  dialogflowQuerySource?:
+    | GoogleCloudDialogflowV2HumanAgentAssistantConfigSuggestionQueryConfigDialogflowQuerySource
     | undefined;
-  maxResults?: number | undefined;
-  knowledgeBaseQuerySource?:
-    | GoogleCloudDialogflowV2HumanAgentAssistantConfigSuggestionQueryConfigKnowledgeBaseQuerySource
-    | undefined;
-}
-export interface GoogleCloudDialogflowV2HumanAgentAssistantConfigConversationModelConfig {
-  baselineModelVersion?: string | undefined;
-  model?: string | undefined;
-}
-export type GoogleCloudDialogflowV2HumanAgentAssistantConfigSuggestionFeatureConfigSuggestionTriggerEventEnum =
-  | "TRIGGER_EVENT_UNSPECIFIED"
-  | "END_OF_UTTERANCE"
-  | "MANUAL_CALL"
-  | "CUSTOMER_MESSAGE"
-  | "AGENT_MESSAGE";
-export type GoogleCloudDialogflowV2RaiSettingsRaiCategoryConfigSensitivityLevelEnum =
-  | "SENSITIVITY_LEVEL_UNSPECIFIED"
-  | "BLOCK_MOST"
-  | "BLOCK_SOME"
-  | "BLOCK_FEW"
-  | "BLOCK_NONE";
-export type GoogleCloudDialogflowV2RaiSettingsRaiCategoryConfigCategoryEnum =
-  | "RAI_CATEGORY_UNSPECIFIED"
-  | "DANGEROUS_CONTENT"
-  | "SEXUALLY_EXPLICIT"
-  | "HARASSMENT"
-  | "HATE_SPEECH";
-export interface GoogleCloudDialogflowV2RaiSettingsRaiCategoryConfig {
-  sensitivityLevel?:
-    | GoogleCloudDialogflowV2RaiSettingsRaiCategoryConfigSensitivityLevelEnum
-    | (string & {})
-    | undefined;
-  category?:
-    | GoogleCloudDialogflowV2RaiSettingsRaiCategoryConfigCategoryEnum
-    | (string & {})
-    | undefined;
-}
-export type GoogleCloudDialogflowV2RaiSettingsRaiCategoryConfigList =
-  Array<GoogleCloudDialogflowV2RaiSettingsRaiCategoryConfig>;
-export interface GoogleCloudDialogflowV2RaiSettings {
-  raiCategoryConfigs?: GoogleCloudDialogflowV2RaiSettingsRaiCategoryConfigList | undefined;
 }
 export interface GoogleCloudDialogflowV2HumanAgentAssistantConfigConversationProcessConfig {
   recentSentencesCount?: number | undefined;
 }
+export interface GoogleCloudDialogflowV2HumanAgentAssistantConfigSuggestionTriggerSettings {
+  noSmalltalk?: boolean | undefined;
+  onlyEndUser?: boolean | undefined;
+}
 export interface GoogleCloudDialogflowV2HumanAgentAssistantConfigSuggestionFeatureConfig {
-  suggestionTriggerSettings?:
-    | GoogleCloudDialogflowV2HumanAgentAssistantConfigSuggestionTriggerSettings
-    | undefined;
+  enableQuerySuggestionWhenNoAnswer?: boolean | undefined;
   suggestionFeature?: GoogleCloudDialogflowV2SuggestionFeature | undefined;
-  queryConfig?: GoogleCloudDialogflowV2HumanAgentAssistantConfigSuggestionQueryConfig | undefined;
-  enableEventBasedSuggestion?: boolean | undefined;
-  disableQuerySearchContext?: boolean | undefined;
+  raiSettings?: GoogleCloudDialogflowV2RaiSettings | undefined;
   conversationModelConfig?:
     | GoogleCloudDialogflowV2HumanAgentAssistantConfigConversationModelConfig
     | undefined;
+  enableQuerySuggestionOnly?: boolean | undefined;
+  enableConversationAugmentedQuery?: boolean | undefined;
   suggestionTriggerEvent?:
     | GoogleCloudDialogflowV2HumanAgentAssistantConfigSuggestionFeatureConfigSuggestionTriggerEventEnum
     | (string & {})
     | undefined;
-  enableQuerySuggestionOnly?: boolean | undefined;
-  enableConversationAugmentedQuery?: boolean | undefined;
-  raiSettings?: GoogleCloudDialogflowV2RaiSettings | undefined;
-  enableQuerySuggestionWhenNoAnswer?: boolean | undefined;
   enableResponseDebugInfo?: boolean | undefined;
+  enableEventBasedSuggestion?: boolean | undefined;
+  queryConfig?: GoogleCloudDialogflowV2HumanAgentAssistantConfigSuggestionQueryConfig | undefined;
   conversationProcessConfig?:
     | GoogleCloudDialogflowV2HumanAgentAssistantConfigConversationProcessConfig
     | undefined;
+  suggestionTriggerSettings?:
+    | GoogleCloudDialogflowV2HumanAgentAssistantConfigSuggestionTriggerSettings
+    | undefined;
+  disableQuerySearchContext?: boolean | undefined;
   disableAgentQueryLogging?: boolean | undefined;
 }
 export type GoogleCloudDialogflowV2HumanAgentAssistantConfigSuggestionFeatureConfigList =
   Array<GoogleCloudDialogflowV2HumanAgentAssistantConfigSuggestionFeatureConfig>;
 export interface GoogleCloudDialogflowV2HumanAgentAssistantConfigSuggestionConfig {
-  disableHighLatencyFeaturesSyncDelivery?: boolean | undefined;
-  enableAsyncToolCall?: boolean | undefined;
-  skipEmptyEventBasedSuggestion?: boolean | undefined;
-  useUnredactedConversationData?: boolean | undefined;
-  generators?: StringList | undefined;
-  companionAgent?: string | undefined;
-  groupSuggestionResponses?: boolean | undefined;
   featureConfigs?:
     | GoogleCloudDialogflowV2HumanAgentAssistantConfigSuggestionFeatureConfigList
     | undefined;
+  useUnredactedConversationData?: boolean | undefined;
+  enableAsyncToolCall?: boolean | undefined;
+  disableHighLatencyFeaturesSyncDelivery?: boolean | undefined;
+  groupSuggestionResponses?: boolean | undefined;
+  companionAgent?: string | undefined;
+  generators?: StringList | undefined;
+  skipEmptyEventBasedSuggestion?: boolean | undefined;
 }
 export type GoogleCloudDialogflowV2HumanAgentAssistantConfigMessageAnalysisConfigSentimentAnalysisConfigVersionEnum =
   | "VERSION_UNSPECIFIED"
@@ -1669,81 +1673,48 @@ export interface GoogleCloudDialogflowV2HumanAgentAssistantConfigMessageAnalysis
     | undefined;
 }
 export interface GoogleCloudDialogflowV2HumanAgentAssistantConfigMessageAnalysisConfig {
-  enableSentimentAnalysis?: boolean | undefined;
-  enableSentimentAnalysisV3?: boolean | undefined;
+  enableEntityExtraction?: boolean | undefined;
   sentimentAnalysisConfig?:
     | GoogleCloudDialogflowV2HumanAgentAssistantConfigMessageAnalysisConfigSentimentAnalysisConfig
     | undefined;
-  enableEntityExtraction?: boolean | undefined;
+  enableSentimentAnalysisV3?: boolean | undefined;
+  enableSentimentAnalysis?: boolean | undefined;
 }
 export interface GoogleCloudDialogflowV2HumanAgentAssistantConfig {
   humanAgentSuggestionConfig?:
     | GoogleCloudDialogflowV2HumanAgentAssistantConfigSuggestionConfig
     | undefined;
+  messageAnalysisConfig?:
+    | GoogleCloudDialogflowV2HumanAgentAssistantConfigMessageAnalysisConfig
+    | undefined;
   endUserSuggestionConfig?:
     | GoogleCloudDialogflowV2HumanAgentAssistantConfigSuggestionConfig
     | undefined;
   notificationConfig?: GoogleCloudDialogflowV2NotificationConfig | undefined;
-  messageAnalysisConfig?:
-    | GoogleCloudDialogflowV2HumanAgentAssistantConfigMessageAnalysisConfig
-    | undefined;
-}
-export interface GoogleCloudDialogflowV2AutomatedAgentConfig {
-  agent?: string | undefined;
-  sessionTtl?: string | undefined;
 }
 export interface GoogleCloudDialogflowV2ConversationProfile {
-  name?: string | undefined;
-  newMessageEventNotificationConfig?: GoogleCloudDialogflowV2NotificationConfig | undefined;
-  sttConfig?: GoogleCloudDialogflowV2SpeechToTextConfig | undefined;
-  humanAgentHandoffConfig?: GoogleCloudDialogflowV2HumanAgentHandoffConfig | undefined;
-  securitySettings?: string | undefined;
-  displayName?: string | undefined;
-  sipConfig?: GoogleCloudDialogflowV2SipConfig | undefined;
   loggingConfig?: GoogleCloudDialogflowV2LoggingConfig | undefined;
-  humanAgentAssistantConfig?: GoogleCloudDialogflowV2HumanAgentAssistantConfig | undefined;
-  ttsConfig?: GoogleCloudDialogflowV2SynthesizeSpeechConfig | undefined;
-  notificationConfig?: GoogleCloudDialogflowV2NotificationConfig | undefined;
+  createTime?: string | undefined;
+  sipConfig?: GoogleCloudDialogflowV2SipConfig | undefined;
+  newRecognitionResultNotificationConfig?: GoogleCloudDialogflowV2NotificationConfig | undefined;
+  sttConfig?: GoogleCloudDialogflowV2SpeechToTextConfig | undefined;
   automatedAgentConfig?: GoogleCloudDialogflowV2AutomatedAgentConfig | undefined;
   timeZone?: string | undefined;
-  languageCode?: string | undefined;
-  createTime?: string | undefined;
+  displayName?: string | undefined;
+  name?: string | undefined;
+  humanAgentHandoffConfig?: GoogleCloudDialogflowV2HumanAgentHandoffConfig | undefined;
+  notificationConfig?: GoogleCloudDialogflowV2NotificationConfig | undefined;
+  newMessageEventNotificationConfig?: GoogleCloudDialogflowV2NotificationConfig | undefined;
   updateTime?: string | undefined;
-  newRecognitionResultNotificationConfig?: GoogleCloudDialogflowV2NotificationConfig | undefined;
-}
-export type GoogleCloudDialogflowV2ConversationContextReferenceContextContentContentFormatEnum =
-  | "CONTENT_FORMAT_UNSPECIFIED"
-  | "JSON"
-  | "PLAIN_TEXT";
-export interface GoogleCloudDialogflowV2ConversationContextReferenceContextContent {
-  content?: string | undefined;
-  answerRecord?: string | undefined;
-  contentFormat?:
-    | GoogleCloudDialogflowV2ConversationContextReferenceContextContentContentFormatEnum
-    | (string & {})
-    | undefined;
-  ingestionTime?: string | undefined;
-}
-export type GoogleCloudDialogflowV2ConversationContextReferenceContextContentList =
-  Array<GoogleCloudDialogflowV2ConversationContextReferenceContextContent>;
-export type GoogleCloudDialogflowV2ConversationContextReferenceUpdateModeEnum =
-  | "UPDATE_MODE_UNSPECIFIED"
-  | "APPEND"
-  | "OVERWRITE";
-export interface GoogleCloudDialogflowV2ConversationContextReference {
-  contextContents?:
-    | GoogleCloudDialogflowV2ConversationContextReferenceContextContentList
-    | undefined;
-  updateMode?:
-    | GoogleCloudDialogflowV2ConversationContextReferenceUpdateModeEnum
-    | (string & {})
-    | undefined;
-  createTime?: string | undefined;
+  ttsConfig?: GoogleCloudDialogflowV2SynthesizeSpeechConfig | undefined;
+  securitySettings?: string | undefined;
+  humanAgentAssistantConfig?: GoogleCloudDialogflowV2HumanAgentAssistantConfig | undefined;
   languageCode?: string | undefined;
 }
-export type GoogleCloudDialogflowV2ConversationContextReferenceMap = {
-  [key: string]: GoogleCloudDialogflowV2ConversationContextReference | undefined;
-};
+export type GoogleCloudDialogflowV2ConversationLifecycleStateEnum =
+  | "LIFECYCLE_STATE_UNSPECIFIED"
+  | "IN_PROGRESS"
+  | "COMPLETED";
 export type GoogleCloudDialogflowV2ConversationGeneratorContextGeneratorTypeEnum =
   | "GENERATOR_TYPE_UNSPECIFIED"
   | "FREE_FORM"
@@ -1762,55 +1733,84 @@ export type GoogleCloudDialogflowV2ConversationGeneratorContextMap = {
   [key: string]: GoogleCloudDialogflowV2ConversationGeneratorContext | undefined;
 };
 export interface GoogleCloudDialogflowV2ConversationPhoneNumber {
-  countryCode?: number | undefined;
   phoneNumber?: string | undefined;
+  countryCode?: number | undefined;
 }
+export type GoogleCloudDialogflowV2ConversationContextReferenceUpdateModeEnum =
+  | "UPDATE_MODE_UNSPECIFIED"
+  | "APPEND"
+  | "OVERWRITE";
+export type GoogleCloudDialogflowV2ConversationContextReferenceContextContentContentFormatEnum =
+  | "CONTENT_FORMAT_UNSPECIFIED"
+  | "JSON"
+  | "PLAIN_TEXT";
+export interface GoogleCloudDialogflowV2ConversationContextReferenceContextContent {
+  answerRecord?: string | undefined;
+  contentFormat?:
+    | GoogleCloudDialogflowV2ConversationContextReferenceContextContentContentFormatEnum
+    | (string & {})
+    | undefined;
+  ingestionTime?: string | undefined;
+  content?: string | undefined;
+}
+export type GoogleCloudDialogflowV2ConversationContextReferenceContextContentList =
+  Array<GoogleCloudDialogflowV2ConversationContextReferenceContextContent>;
+export interface GoogleCloudDialogflowV2ConversationContextReference {
+  updateMode?:
+    | GoogleCloudDialogflowV2ConversationContextReferenceUpdateModeEnum
+    | (string & {})
+    | undefined;
+  createTime?: string | undefined;
+  contextContents?:
+    | GoogleCloudDialogflowV2ConversationContextReferenceContextContentList
+    | undefined;
+  languageCode?: string | undefined;
+}
+export type GoogleCloudDialogflowV2ConversationContextReferenceMap = {
+  [key: string]: GoogleCloudDialogflowV2ConversationContextReference | undefined;
+};
+export interface GoogleCloudDialogflowV2ConversationTelephonyConnectionInfoSipHeader {
+  value?: string | undefined;
+  name?: string | undefined;
+}
+export type GoogleCloudDialogflowV2ConversationTelephonyConnectionInfoSipHeaderList =
+  Array<GoogleCloudDialogflowV2ConversationTelephonyConnectionInfoSipHeader>;
 export interface GoogleCloudDialogflowV2ConversationTelephonyConnectionInfoMimeContent {
   mimeType?: string | undefined;
   content?: string | undefined;
 }
 export type GoogleCloudDialogflowV2ConversationTelephonyConnectionInfoMimeContentList =
   Array<GoogleCloudDialogflowV2ConversationTelephonyConnectionInfoMimeContent>;
-export interface GoogleCloudDialogflowV2ConversationTelephonyConnectionInfoSipHeader {
-  name?: string | undefined;
-  value?: string | undefined;
-}
-export type GoogleCloudDialogflowV2ConversationTelephonyConnectionInfoSipHeaderList =
-  Array<GoogleCloudDialogflowV2ConversationTelephonyConnectionInfoSipHeader>;
 export interface GoogleCloudDialogflowV2ConversationTelephonyConnectionInfo {
-  sdp?: string | undefined;
-  dialedNumber?: string | undefined;
+  sipHeaders?: GoogleCloudDialogflowV2ConversationTelephonyConnectionInfoSipHeaderList | undefined;
   extraMimeContents?:
     | GoogleCloudDialogflowV2ConversationTelephonyConnectionInfoMimeContentList
     | undefined;
-  sipHeaders?: GoogleCloudDialogflowV2ConversationTelephonyConnectionInfoSipHeaderList | undefined;
+  sdp?: string | undefined;
+  dialedNumber?: string | undefined;
 }
 export type GoogleCloudDialogflowV2ConversationConversationStageEnum =
   | "CONVERSATION_STAGE_UNSPECIFIED"
   | "VIRTUAL_AGENT_STAGE"
   | "HUMAN_ASSIST_STAGE";
-export type GoogleCloudDialogflowV2ConversationLifecycleStateEnum =
-  | "LIFECYCLE_STATE_UNSPECIFIED"
-  | "IN_PROGRESS"
-  | "COMPLETED";
 export interface GoogleCloudDialogflowV2Conversation {
-  name?: string | undefined;
   initialConversationProfile?: GoogleCloudDialogflowV2ConversationProfile | undefined;
-  ingestedContextReferences?: GoogleCloudDialogflowV2ConversationContextReferenceMap | undefined;
-  initialGeneratorContexts?: GoogleCloudDialogflowV2ConversationGeneratorContextMap | undefined;
-  startTime?: string | undefined;
-  phoneNumber?: GoogleCloudDialogflowV2ConversationPhoneNumber | undefined;
-  endTime?: string | undefined;
-  telephonyConnectionInfo?: GoogleCloudDialogflowV2ConversationTelephonyConnectionInfo | undefined;
-  conversationStage?:
-    | GoogleCloudDialogflowV2ConversationConversationStageEnum
-    | (string & {})
-    | undefined;
-  conversationProfile?: string | undefined;
   lifecycleState?:
     | GoogleCloudDialogflowV2ConversationLifecycleStateEnum
     | (string & {})
     | undefined;
+  name?: string | undefined;
+  initialGeneratorContexts?: GoogleCloudDialogflowV2ConversationGeneratorContextMap | undefined;
+  phoneNumber?: GoogleCloudDialogflowV2ConversationPhoneNumber | undefined;
+  ingestedContextReferences?: GoogleCloudDialogflowV2ConversationContextReferenceMap | undefined;
+  telephonyConnectionInfo?: GoogleCloudDialogflowV2ConversationTelephonyConnectionInfo | undefined;
+  endTime?: string | undefined;
+  conversationProfile?: string | undefined;
+  conversationStage?:
+    | GoogleCloudDialogflowV2ConversationConversationStageEnum
+    | (string & {})
+    | undefined;
+  startTime?: string | undefined;
 }
 export interface CompleteProjectsLocationsConversationsRequest {
   /** Selector specifying which fields to include in a partial response. */
@@ -1822,15 +1822,20 @@ export interface CompleteProjectsLocationsConversationsRequest {
 export interface CreateProjectsAgentEntityTypesRequest extends GoogleCloudDialogflowV2EntityType {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  languageCode?: string | undefined;
   parent: string;
+  languageCode?: string | undefined;
 }
+export type GoogleCloudDialogflowV2EnvironmentStateEnum =
+  | "STATE_UNSPECIFIED"
+  | "STOPPED"
+  | "LOADING"
+  | "RUNNING";
 export interface GoogleCloudDialogflowV2FulfillmentGenericWebService {
-  uri?: string | undefined;
-  requestHeaders?: StringMap | undefined;
-  username?: string | undefined;
   isCloudFunction?: boolean | undefined;
+  requestHeaders?: StringMap | undefined;
   password?: Redacted.Redacted<string> | undefined;
+  username?: string | undefined;
+  uri?: string | undefined;
 }
 export type GoogleCloudDialogflowV2FulfillmentFeatureTypeEnum = "TYPE_UNSPECIFIED" | "SMALLTALK";
 export interface GoogleCloudDialogflowV2FulfillmentFeature {
@@ -1840,10 +1845,10 @@ export type GoogleCloudDialogflowV2FulfillmentFeatureList =
   Array<GoogleCloudDialogflowV2FulfillmentFeature>;
 export interface GoogleCloudDialogflowV2Fulfillment {
   genericWebService?: GoogleCloudDialogflowV2FulfillmentGenericWebService | undefined;
-  features?: GoogleCloudDialogflowV2FulfillmentFeatureList | undefined;
-  name?: string | undefined;
   enabled?: boolean | undefined;
+  features?: GoogleCloudDialogflowV2FulfillmentFeatureList | undefined;
   displayName?: string | undefined;
+  name?: string | undefined;
 }
 export type GoogleCloudDialogflowV2SynthesizeSpeechConfigMap = {
   [key: string]: GoogleCloudDialogflowV2SynthesizeSpeechConfig | undefined;
@@ -1865,19 +1870,14 @@ export interface GoogleCloudDialogflowV2TextToSpeechSettings {
     | (string & {})
     | undefined;
 }
-export type GoogleCloudDialogflowV2EnvironmentStateEnum =
-  | "STATE_UNSPECIFIED"
-  | "STOPPED"
-  | "LOADING"
-  | "RUNNING";
 export interface GoogleCloudDialogflowV2Environment {
+  state?: GoogleCloudDialogflowV2EnvironmentStateEnum | (string & {}) | undefined;
+  description?: string | undefined;
   fulfillment?: GoogleCloudDialogflowV2Fulfillment | undefined;
-  name?: string | undefined;
+  updateTime?: string | undefined;
   agentVersion?: string | undefined;
   textToSpeechSettings?: GoogleCloudDialogflowV2TextToSpeechSettings | undefined;
-  state?: GoogleCloudDialogflowV2EnvironmentStateEnum | (string & {}) | undefined;
-  updateTime?: string | undefined;
-  description?: string | undefined;
+  name?: string | undefined;
 }
 export interface CreateProjectsAgentEnvironmentsRequest extends GoogleCloudDialogflowV2Environment {
   /** Selector specifying which fields to include in a partial response. */
@@ -1901,19 +1901,30 @@ export type CreateProjectsAgentIntentsIntentViewEnum =
 export interface CreateProjectsAgentIntentsRequest extends GoogleCloudDialogflowV2Intent {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  parent: string;
   languageCode?: string | undefined;
+  parent: string;
   intentView?: CreateProjectsAgentIntentsIntentViewEnum | (string & {}) | undefined;
 }
 export interface GoogleCloudDialogflowV2KnowledgeBase {
-  languageCode?: string | undefined;
   name?: string | undefined;
+  languageCode?: string | undefined;
   displayName?: string | undefined;
 }
 export interface CreateProjectsAgentKnowledgeBasesRequest extends GoogleCloudDialogflowV2KnowledgeBase {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
   parent: string;
+}
+export type GoogleCloudDialogflowV2DocumentStateEnum =
+  | "STATE_UNSPECIFIED"
+  | "CREATING"
+  | "ACTIVE"
+  | "UPDATING"
+  | "RELOADING"
+  | "DELETING";
+export interface GoogleCloudDialogflowV2DocumentReloadStatus {
+  status?: GoogleRpcStatus | undefined;
+  time?: string | undefined;
 }
 export type GoogleCloudDialogflowV2DocumentKnowledgeTypesItemEnum =
   | "KNOWLEDGE_TYPE_UNSPECIFIED"
@@ -1924,28 +1935,17 @@ export type GoogleCloudDialogflowV2DocumentKnowledgeTypesItemEnum =
 export type GoogleCloudDialogflowV2DocumentKnowledgeTypesItemEnumList = Array<
   GoogleCloudDialogflowV2DocumentKnowledgeTypesItemEnum | (string & {})
 >;
-export interface GoogleCloudDialogflowV2DocumentReloadStatus {
-  status?: GoogleRpcStatus | undefined;
-  time?: string | undefined;
-}
-export type GoogleCloudDialogflowV2DocumentStateEnum =
-  | "STATE_UNSPECIFIED"
-  | "CREATING"
-  | "ACTIVE"
-  | "UPDATING"
-  | "RELOADING"
-  | "DELETING";
 export interface GoogleCloudDialogflowV2Document {
-  contentUri?: string | undefined;
-  enableAutoReload?: boolean | undefined;
-  knowledgeTypes?: GoogleCloudDialogflowV2DocumentKnowledgeTypesItemEnumList | undefined;
-  mimeType?: string | undefined;
   rawContent?: string | undefined;
-  latestReloadStatus?: GoogleCloudDialogflowV2DocumentReloadStatus | undefined;
-  name?: string | undefined;
   displayName?: string | undefined;
   state?: GoogleCloudDialogflowV2DocumentStateEnum | (string & {}) | undefined;
+  name?: string | undefined;
+  latestReloadStatus?: GoogleCloudDialogflowV2DocumentReloadStatus | undefined;
+  mimeType?: string | undefined;
+  enableAutoReload?: boolean | undefined;
   metadata?: StringMap | undefined;
+  contentUri?: string | undefined;
+  knowledgeTypes?: GoogleCloudDialogflowV2DocumentKnowledgeTypesItemEnumList | undefined;
 }
 export interface CreateProjectsAgentKnowledgeBasesDocumentsRequest extends GoogleCloudDialogflowV2Document {
   /** Selector specifying which fields to include in a partial response. */
@@ -1968,16 +1968,30 @@ export type GoogleCloudDialogflowV2VersionStatusEnum =
   | "READY"
   | "FAILED";
 export interface GoogleCloudDialogflowV2Version {
-  createTime?: string | undefined;
-  versionNumber?: number | undefined;
-  name?: string | undefined;
-  description?: string | undefined;
   status?: GoogleCloudDialogflowV2VersionStatusEnum | (string & {}) | undefined;
+  createTime?: string | undefined;
+  description?: string | undefined;
+  name?: string | undefined;
+  versionNumber?: number | undefined;
 }
 export interface CreateProjectsAgentVersionsRequest extends GoogleCloudDialogflowV2Version {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
   parent: string;
+}
+export interface GoogleCloudDialogflowV2InputDataset {
+  dataset?: string | undefined;
+}
+export type GoogleCloudDialogflowV2InputDatasetList = Array<GoogleCloudDialogflowV2InputDataset>;
+export type GoogleCloudDialogflowV2ArticleSuggestionModelMetadataTrainingModelTypeEnum =
+  | "MODEL_TYPE_UNSPECIFIED"
+  | "SMART_REPLY_DUAL_ENCODER_MODEL"
+  | "SMART_REPLY_BERT_MODEL";
+export interface GoogleCloudDialogflowV2ArticleSuggestionModelMetadata {
+  trainingModelType?:
+    | GoogleCloudDialogflowV2ArticleSuggestionModelMetadataTrainingModelTypeEnum
+    | (string & {})
+    | undefined;
 }
 export type GoogleCloudDialogflowV2SmartReplyModelMetadataTrainingModelTypeEnum =
   | "MODEL_TYPE_UNSPECIFIED"
@@ -1986,16 +2000,6 @@ export type GoogleCloudDialogflowV2SmartReplyModelMetadataTrainingModelTypeEnum 
 export interface GoogleCloudDialogflowV2SmartReplyModelMetadata {
   trainingModelType?:
     | GoogleCloudDialogflowV2SmartReplyModelMetadataTrainingModelTypeEnum
-    | (string & {})
-    | undefined;
-}
-export type GoogleCloudDialogflowV2ArticleSuggestionModelMetadataTrainingModelTypeEnum =
-  | "MODEL_TYPE_UNSPECIFIED"
-  | "SMART_REPLY_DUAL_ENCODER_MODEL"
-  | "SMART_REPLY_BERT_MODEL";
-export interface GoogleCloudDialogflowV2ArticleSuggestionModelMetadata {
-  trainingModelType?:
-    | GoogleCloudDialogflowV2ArticleSuggestionModelMetadataTrainingModelTypeEnum
     | (string & {})
     | undefined;
 }
@@ -2009,23 +2013,19 @@ export type GoogleCloudDialogflowV2ConversationModelStateEnum =
   | "DELETING"
   | "FAILED"
   | "PENDING";
-export interface GoogleCloudDialogflowV2InputDataset {
-  dataset?: string | undefined;
-}
-export type GoogleCloudDialogflowV2InputDatasetList = Array<GoogleCloudDialogflowV2InputDataset>;
 export interface GoogleCloudDialogflowV2ConversationModel {
-  satisfiesPzi?: boolean | undefined;
-  smartReplyModelMetadata?: GoogleCloudDialogflowV2SmartReplyModelMetadata | undefined;
+  datasets?: GoogleCloudDialogflowV2InputDatasetList | undefined;
   articleSuggestionModelMetadata?:
     | GoogleCloudDialogflowV2ArticleSuggestionModelMetadata
     | undefined;
   createTime?: string | undefined;
-  state?: GoogleCloudDialogflowV2ConversationModelStateEnum | (string & {}) | undefined;
-  datasets?: GoogleCloudDialogflowV2InputDatasetList | undefined;
-  languageCode?: string | undefined;
-  satisfiesPzs?: boolean | undefined;
   name?: string | undefined;
+  languageCode?: string | undefined;
+  smartReplyModelMetadata?: GoogleCloudDialogflowV2SmartReplyModelMetadata | undefined;
+  state?: GoogleCloudDialogflowV2ConversationModelStateEnum | (string & {}) | undefined;
   displayName?: string | undefined;
+  satisfiesPzs?: boolean | undefined;
+  satisfiesPzi?: boolean | undefined;
 }
 export interface CreateProjectsConversationModelsRequest extends GoogleCloudDialogflowV2ConversationModel {
   /** Selector specifying which fields to include in a partial response. */
@@ -2043,6 +2043,11 @@ export interface CreateProjectsConversationsRequest extends GoogleCloudDialogflo
   parent: string;
   conversationId?: string | undefined;
 }
+export type GoogleCloudDialogflowV2ParticipantRoleEnum =
+  | "ROLE_UNSPECIFIED"
+  | "HUMAN_AGENT"
+  | "AUTOMATED_AGENT"
+  | "END_USER";
 export type GoogleCloudDialogflowV2ParticipantAgentDesktopSourceEnum =
   | "AGENT_DESKTOP_SOURCE_UNSPECIFIED"
   | "LIVE_PERSON"
@@ -2050,49 +2055,75 @@ export type GoogleCloudDialogflowV2ParticipantAgentDesktopSourceEnum =
   | "TWILIO"
   | "SALESFORCE"
   | "OTHER";
-export type GoogleCloudDialogflowV2ParticipantRoleEnum =
-  | "ROLE_UNSPECIFIED"
-  | "HUMAN_AGENT"
-  | "AUTOMATED_AGENT"
-  | "END_USER";
 export interface GoogleCloudDialogflowV2Participant {
-  sipRecordingMediaLabel?: string | undefined;
+  role?: GoogleCloudDialogflowV2ParticipantRoleEnum | (string & {}) | undefined;
   name?: string | undefined;
+  sipRecordingMediaLabel?: string | undefined;
   documentsMetadataFilters?: StringMap | undefined;
-  obfuscatedExternalUserId?: string | undefined;
   agentDesktopSource?:
     | GoogleCloudDialogflowV2ParticipantAgentDesktopSourceEnum
     | (string & {})
     | undefined;
-  role?: GoogleCloudDialogflowV2ParticipantRoleEnum | (string & {}) | undefined;
+  obfuscatedExternalUserId?: string | undefined;
 }
 export interface CreateProjectsConversationsParticipantsRequest extends GoogleCloudDialogflowV2Participant {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
   parent: string;
 }
-export type GoogleCloudDialogflowV2CesToolSpecConfirmationRequirementEnum =
-  | "CONFIRMATION_REQUIREMENT_UNSPECIFIED"
-  | "REQUIRED"
-  | "NOT_REQUIRED";
+export interface GoogleCloudDialogflowV2InferenceParameter {
+  temperature?: number | undefined;
+  topP?: number | undefined;
+  topK?: number | undefined;
+  maxOutputTokens?: number | undefined;
+}
 export interface GoogleCloudDialogflowV2ParameterOverride {
+  parameterName?: string | undefined;
   contextReferenceKey?: string | undefined;
   fieldPath?: string | undefined;
-  parameterName?: string | undefined;
 }
 export type GoogleCloudDialogflowV2ParameterOverrideList =
   Array<GoogleCloudDialogflowV2ParameterOverride>;
-export interface GoogleCloudDialogflowV2CesToolSpec {
-  confirmationRequirement?:
-    | GoogleCloudDialogflowV2CesToolSpecConfirmationRequirementEnum
-    | (string & {})
-    | undefined;
-  reactiveEnabled?: boolean | undefined;
-  cesTool?: string | undefined;
+export type GoogleCloudDialogflowV2ToolsetToolConfirmationRequirementEnum =
+  | "CONFIRMATION_REQUIREMENT_UNSPECIFIED"
+  | "REQUIRED"
+  | "NOT_REQUIRED";
+export interface GoogleCloudDialogflowV2ToolsetTool {
   parameterOverrides?: GoogleCloudDialogflowV2ParameterOverrideList | undefined;
   proactiveEnabled?: boolean | undefined;
+  reactiveEnabled?: boolean | undefined;
+  operationId?: string | undefined;
+  toolset?: string | undefined;
+  confirmationRequirement?:
+    | GoogleCloudDialogflowV2ToolsetToolConfirmationRequirementEnum
+    | (string & {})
+    | undefined;
 }
-export type GoogleCloudDialogflowV2CesToolSpecList = Array<GoogleCloudDialogflowV2CesToolSpec>;
+export type GoogleCloudDialogflowV2ToolsetToolList = Array<GoogleCloudDialogflowV2ToolsetTool>;
+export type GoogleCloudDialogflowV2FreeFormContext =
+  GoogleCloudDialogflowV2IntentMessageTableCardCell;
+export type GoogleCloudDialogflowV2CesAppSpecConfirmationRequirementEnum =
+  | "CONFIRMATION_REQUIREMENT_UNSPECIFIED"
+  | "REQUIRED"
+  | "NOT_REQUIRED";
+export interface GoogleCloudDialogflowV2CesAppSpec {
+  confirmationRequirement?:
+    | GoogleCloudDialogflowV2CesAppSpecConfirmationRequirementEnum
+    | (string & {})
+    | undefined;
+  cesApp?: string | undefined;
+  proactiveEnabled?: boolean | undefined;
+  reactiveEnabled?: boolean | undefined;
+}
+export type GoogleCloudDialogflowV2CesAppSpecList = Array<GoogleCloudDialogflowV2CesAppSpec>;
+export interface GoogleCloudDialogflowV2SuggestionDedupingConfig {
+  enableDeduping?: boolean | undefined;
+  similarityThreshold?: number | undefined;
+}
+export type GoogleCloudDialogflowV2MessageEntryList = Array<GoogleCloudDialogflowV2MessageEntry>;
+export interface GoogleCloudDialogflowV2ConversationContext {
+  messageEntries?: GoogleCloudDialogflowV2MessageEntryList | undefined;
+}
 export type GoogleCloudDialogflowV2SummarizationSectionTypeEnum =
   | "TYPE_UNSPECIFIED"
   | "SITUATION"
@@ -2105,32 +2136,55 @@ export type GoogleCloudDialogflowV2SummarizationSectionTypeEnum =
   | "SITUATION_CONCISE"
   | "ACTION_CONCISE";
 export interface GoogleCloudDialogflowV2SummarizationSection {
-  definition?: string | undefined;
   type?: GoogleCloudDialogflowV2SummarizationSectionTypeEnum | (string & {}) | undefined;
   key?: string | undefined;
+  definition?: string | undefined;
 }
 export type GoogleCloudDialogflowV2SummarizationSectionList_ =
   Array<GoogleCloudDialogflowV2SummarizationSection>;
 export interface GoogleCloudDialogflowV2SummarizationSectionList {
   summarizationSections?: GoogleCloudDialogflowV2SummarizationSectionList_ | undefined;
 }
-export type GoogleCloudDialogflowV2MessageEntryList = Array<GoogleCloudDialogflowV2MessageEntry>;
-export interface GoogleCloudDialogflowV2ConversationContext {
-  messageEntries?: GoogleCloudDialogflowV2MessageEntryList | undefined;
-}
 export interface GoogleCloudDialogflowV2FewShotExample {
   extraInfo?: StringMap | undefined;
+  conversationContext?: GoogleCloudDialogflowV2ConversationContext | undefined;
   summarizationSectionList?: GoogleCloudDialogflowV2SummarizationSectionList | undefined;
   output?: GoogleCloudDialogflowV2GeneratorSuggestion | undefined;
-  conversationContext?: GoogleCloudDialogflowV2ConversationContext | undefined;
 }
 export type GoogleCloudDialogflowV2FewShotExampleList =
   Array<GoogleCloudDialogflowV2FewShotExample>;
 export interface GoogleCloudDialogflowV2SummarizationContext {
   fewShotExamples?: GoogleCloudDialogflowV2FewShotExampleList | undefined;
-  summarizationSections?: GoogleCloudDialogflowV2SummarizationSectionList_ | undefined;
   version?: string | undefined;
+  summarizationSections?: GoogleCloudDialogflowV2SummarizationSectionList_ | undefined;
   outputLanguageCode?: string | undefined;
+}
+export type GoogleCloudDialogflowV2CesToolSpecConfirmationRequirementEnum =
+  | "CONFIRMATION_REQUIREMENT_UNSPECIFIED"
+  | "REQUIRED"
+  | "NOT_REQUIRED";
+export interface GoogleCloudDialogflowV2CesToolSpec {
+  reactiveEnabled?: boolean | undefined;
+  confirmationRequirement?:
+    | GoogleCloudDialogflowV2CesToolSpecConfirmationRequirementEnum
+    | (string & {})
+    | undefined;
+  proactiveEnabled?: boolean | undefined;
+  cesTool?: string | undefined;
+  parameterOverrides?: GoogleCloudDialogflowV2ParameterOverrideList | undefined;
+}
+export type GoogleCloudDialogflowV2CesToolSpecList = Array<GoogleCloudDialogflowV2CesToolSpec>;
+export type GoogleCloudDialogflowV2GeneratorTriggerEventEnum =
+  | "TRIGGER_EVENT_UNSPECIFIED"
+  | "END_OF_UTTERANCE"
+  | "MANUAL_CALL"
+  | "CUSTOMER_MESSAGE"
+  | "AGENT_MESSAGE";
+export interface GoogleCloudDialogflowV2AgentCoachingContext {
+  outputLanguageCode?: string | undefined;
+  instructions?: GoogleCloudDialogflowV2AgentCoachingInstructionList | undefined;
+  overarchingGuidance?: string | undefined;
+  version?: string | undefined;
 }
 export interface GoogleCloudDialogflowV2TranslationCustomizationGlossaryTerm {
   customerLanguageGlossary?: string | undefined;
@@ -2142,88 +2196,34 @@ export interface GoogleCloudDialogflowV2TranslationCustomization {
   glossaryTerms?: GoogleCloudDialogflowV2TranslationCustomizationGlossaryTermList | undefined;
 }
 export interface GoogleCloudDialogflowV2TranslationContext {
-  customerLanguageCode?: string | undefined;
   version?: string | undefined;
-  agentLanguageCode?: string | undefined;
   translationCustomization?: GoogleCloudDialogflowV2TranslationCustomization | undefined;
+  customerLanguageCode?: string | undefined;
+  agentLanguageCode?: string | undefined;
 }
-export interface GoogleCloudDialogflowV2AgentCoachingContext {
-  overarchingGuidance?: string | undefined;
-  outputLanguageCode?: string | undefined;
-  instructions?: GoogleCloudDialogflowV2AgentCoachingInstructionList | undefined;
-  version?: string | undefined;
-}
-export type GoogleCloudDialogflowV2FreeFormContext =
-  GoogleCloudDialogflowV2IntentMessageTableCardCell;
-export interface GoogleCloudDialogflowV2InferenceParameter {
-  topP?: number | undefined;
-  temperature?: number | undefined;
-  topK?: number | undefined;
-  maxOutputTokens?: number | undefined;
-}
-export interface GoogleCloudDialogflowV2SuggestionDedupingConfig {
-  similarityThreshold?: number | undefined;
-  enableDeduping?: boolean | undefined;
-}
-export type GoogleCloudDialogflowV2CesAppSpecConfirmationRequirementEnum =
-  | "CONFIRMATION_REQUIREMENT_UNSPECIFIED"
-  | "REQUIRED"
-  | "NOT_REQUIRED";
-export interface GoogleCloudDialogflowV2CesAppSpec {
-  cesApp?: string | undefined;
-  confirmationRequirement?:
-    | GoogleCloudDialogflowV2CesAppSpecConfirmationRequirementEnum
-    | (string & {})
-    | undefined;
-  proactiveEnabled?: boolean | undefined;
-  reactiveEnabled?: boolean | undefined;
-}
-export type GoogleCloudDialogflowV2CesAppSpecList = Array<GoogleCloudDialogflowV2CesAppSpec>;
-export type GoogleCloudDialogflowV2GeneratorTriggerEventEnum =
-  | "TRIGGER_EVENT_UNSPECIFIED"
-  | "END_OF_UTTERANCE"
-  | "MANUAL_CALL"
-  | "CUSTOMER_MESSAGE"
-  | "AGENT_MESSAGE";
-export type GoogleCloudDialogflowV2ToolsetToolConfirmationRequirementEnum =
-  | "CONFIRMATION_REQUIREMENT_UNSPECIFIED"
-  | "REQUIRED"
-  | "NOT_REQUIRED";
-export interface GoogleCloudDialogflowV2ToolsetTool {
-  confirmationRequirement?:
-    | GoogleCloudDialogflowV2ToolsetToolConfirmationRequirementEnum
-    | (string & {})
-    | undefined;
-  proactiveEnabled?: boolean | undefined;
-  reactiveEnabled?: boolean | undefined;
-  parameterOverrides?: GoogleCloudDialogflowV2ParameterOverrideList | undefined;
-  operationId?: string | undefined;
-  toolset?: string | undefined;
-}
-export type GoogleCloudDialogflowV2ToolsetToolList = Array<GoogleCloudDialogflowV2ToolsetTool>;
 export interface GoogleCloudDialogflowV2Generator {
-  cesToolSpecs?: GoogleCloudDialogflowV2CesToolSpecList | undefined;
-  tools?: StringList | undefined;
-  name?: string | undefined;
-  summarizationContext?: GoogleCloudDialogflowV2SummarizationContext | undefined;
-  translationContext?: GoogleCloudDialogflowV2TranslationContext | undefined;
-  agentCoachingContext?: GoogleCloudDialogflowV2AgentCoachingContext | undefined;
-  publishedModel?: string | undefined;
-  freeFormContext?: GoogleCloudDialogflowV2IntentMessageTableCardCell | undefined;
   inferenceParameter?: GoogleCloudDialogflowV2InferenceParameter | undefined;
-  suggestionDedupingConfig?: GoogleCloudDialogflowV2SuggestionDedupingConfig | undefined;
-  cesAppSpecs?: GoogleCloudDialogflowV2CesAppSpecList | undefined;
-  createTime?: string | undefined;
-  updateTime?: string | undefined;
-  triggerEvent?: GoogleCloudDialogflowV2GeneratorTriggerEventEnum | (string & {}) | undefined;
-  description?: string | undefined;
   toolsetTools?: GoogleCloudDialogflowV2ToolsetToolList | undefined;
+  freeFormContext?: GoogleCloudDialogflowV2IntentMessageTableCardCell | undefined;
+  cesAppSpecs?: GoogleCloudDialogflowV2CesAppSpecList | undefined;
+  suggestionDedupingConfig?: GoogleCloudDialogflowV2SuggestionDedupingConfig | undefined;
+  tools?: StringList | undefined;
+  summarizationContext?: GoogleCloudDialogflowV2SummarizationContext | undefined;
+  description?: string | undefined;
+  cesToolSpecs?: GoogleCloudDialogflowV2CesToolSpecList | undefined;
+  createTime?: string | undefined;
+  triggerEvent?: GoogleCloudDialogflowV2GeneratorTriggerEventEnum | (string & {}) | undefined;
+  agentCoachingContext?: GoogleCloudDialogflowV2AgentCoachingContext | undefined;
+  translationContext?: GoogleCloudDialogflowV2TranslationContext | undefined;
+  publishedModel?: string | undefined;
+  updateTime?: string | undefined;
+  name?: string | undefined;
 }
 export interface CreateProjectsGeneratorsRequest extends GoogleCloudDialogflowV2Generator {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  generatorId?: string | undefined;
   parent: string;
+  generatorId?: string | undefined;
 }
 export interface CreateProjectsKnowledgeBasesRequest extends GoogleCloudDialogflowV2KnowledgeBase {
   /** Selector specifying which fields to include in a partial response. */
@@ -2238,8 +2238,8 @@ export interface CreateProjectsKnowledgeBasesDocumentsRequest extends GoogleClou
 export interface CreateProjectsLocationsAgentEntityTypesRequest extends GoogleCloudDialogflowV2EntityType {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  parent: string;
   languageCode?: string | undefined;
+  parent: string;
 }
 export interface CreateProjectsLocationsAgentEnvironmentsRequest extends GoogleCloudDialogflowV2Environment {
   /** Selector specifying which fields to include in a partial response. */
@@ -2282,43 +2282,43 @@ export interface CreateProjectsLocationsAgentVersionsRequest extends GoogleCloud
   fields?: string | undefined;
   parent: string;
 }
-export type GoogleCloudDialogflowV2GuidanceInstructionList =
-  Array<GoogleCloudDialogflowV2GuidanceInstruction>;
 export type GoogleCloudDialogflowV2CompanionAgentKnowledgeSource =
   GoogleCloudDialogflowV2ResponseMessageEndInteraction;
+export type GoogleCloudDialogflowV2GuidanceInstructionList =
+  Array<GoogleCloudDialogflowV2GuidanceInstruction>;
 export interface GoogleCloudDialogflowV2CompanionAgentGuidanceSkillConfig {
-  guidanceInstructions?: GoogleCloudDialogflowV2GuidanceInstructionList | undefined;
   knowledgeSource?: GoogleCloudDialogflowV2ResponseMessageEndInteraction | undefined;
+  guidanceInstructions?: GoogleCloudDialogflowV2GuidanceInstructionList | undefined;
   overarchingGuidance?: string | undefined;
-}
-export interface GoogleCloudDialogflowV2CompanionAgentTranslationSkillConfig {
-  customerLanguageCode?: string | undefined;
-  agentLanguageCode?: string | undefined;
 }
 export type GoogleCloudDialogflowV2CompanionAgentSkillConfigSkillTriggeringEventEnum =
   | "SKILL_TRIGGER_EVENT_UNSPECIFIED"
   | "END_OF_UTTERANCE"
   | "CUSTOMER_MESSAGE"
   | "AGENT_MESSAGE";
+export interface GoogleCloudDialogflowV2CompanionAgentTranslationSkillConfig {
+  customerLanguageCode?: string | undefined;
+  agentLanguageCode?: string | undefined;
+}
 export interface GoogleCloudDialogflowV2CompanionAgentSkillConfig {
   guidanceSkillConfig?: GoogleCloudDialogflowV2CompanionAgentGuidanceSkillConfig | undefined;
-  translationSkillConfig?: GoogleCloudDialogflowV2CompanionAgentTranslationSkillConfig | undefined;
   skillTriggeringEvent?:
     | GoogleCloudDialogflowV2CompanionAgentSkillConfigSkillTriggeringEventEnum
     | (string & {})
     | undefined;
+  translationSkillConfig?: GoogleCloudDialogflowV2CompanionAgentTranslationSkillConfig | undefined;
 }
 export type GoogleCloudDialogflowV2CompanionAgentSkillConfigList =
   Array<GoogleCloudDialogflowV2CompanionAgentSkillConfig>;
 export interface GoogleCloudDialogflowV2CompanionAgent {
-  name?: string | undefined;
-  cesToolSpecs?: GoogleCloudDialogflowV2CesToolSpecList | undefined;
   displayName?: string | undefined;
-  createTime?: string | undefined;
-  updateTime?: string | undefined;
-  skillConfigs?: GoogleCloudDialogflowV2CompanionAgentSkillConfigList | undefined;
-  description?: string | undefined;
+  name?: string | undefined;
   toolsetTools?: GoogleCloudDialogflowV2ToolsetToolList | undefined;
+  createTime?: string | undefined;
+  cesToolSpecs?: GoogleCloudDialogflowV2CesToolSpecList | undefined;
+  skillConfigs?: GoogleCloudDialogflowV2CompanionAgentSkillConfigList | undefined;
+  updateTime?: string | undefined;
+  description?: string | undefined;
 }
 export interface CreateProjectsLocationsCompanionAgentsRequest extends GoogleCloudDialogflowV2CompanionAgent {
   /** Selector specifying which fields to include in a partial response. */
@@ -2326,25 +2326,25 @@ export interface CreateProjectsLocationsCompanionAgentsRequest extends GoogleClo
   parent: string;
   companionAgentId?: string | undefined;
 }
-export interface GoogleCloudDialogflowV2ConversationInfo {
-  languageCode?: string | undefined;
-}
 export interface GoogleCloudDialogflowV2GcsSources {
   uris?: StringList | undefined;
 }
 export interface GoogleCloudDialogflowV2InputConfig {
   gcsSource?: GoogleCloudDialogflowV2GcsSources | undefined;
 }
+export interface GoogleCloudDialogflowV2ConversationInfo {
+  languageCode?: string | undefined;
+}
 export interface GoogleCloudDialogflowV2ConversationDataset {
-  conversationCount?: string | undefined;
-  satisfiesPzs?: boolean | undefined;
-  conversationInfo?: GoogleCloudDialogflowV2ConversationInfo | undefined;
-  inputConfig?: GoogleCloudDialogflowV2InputConfig | undefined;
-  displayName?: string | undefined;
-  createTime?: string | undefined;
-  name?: string | undefined;
   description?: string | undefined;
+  conversationCount?: bigint | undefined;
+  displayName?: string | undefined;
+  name?: string | undefined;
+  inputConfig?: GoogleCloudDialogflowV2InputConfig | undefined;
+  createTime?: string | undefined;
   satisfiesPzi?: boolean | undefined;
+  conversationInfo?: GoogleCloudDialogflowV2ConversationInfo | undefined;
+  satisfiesPzs?: boolean | undefined;
 }
 export interface CreateProjectsLocationsConversationDatasetsRequest extends GoogleCloudDialogflowV2ConversationDataset {
   /** Selector specifying which fields to include in a partial response. */
@@ -2364,27 +2364,29 @@ export type GoogleCloudDialogflowV2SmartReplyMetricsTopNMetricsList =
   Array<GoogleCloudDialogflowV2SmartReplyMetricsTopNMetrics>;
 export interface GoogleCloudDialogflowV2SmartReplyMetrics {
   topNMetrics?: GoogleCloudDialogflowV2SmartReplyMetricsTopNMetricsList | undefined;
+  conversationCount?: bigint | undefined;
   allowlistCoverage?: number | undefined;
-  conversationCount?: string | undefined;
 }
 export interface GoogleCloudDialogflowV2EvaluationConfigSmartComposeConfig {
   allowlistDocument?: string | undefined;
   maxResultCount?: number | undefined;
 }
-export type GoogleCloudDialogflowV2EvaluationConfigSmartReplyConfig =
-  GoogleCloudDialogflowV2EvaluationConfigSmartComposeConfig;
+export interface GoogleCloudDialogflowV2EvaluationConfigSmartReplyConfig {
+  maxResultCount?: number | undefined;
+  allowlistDocument?: string | undefined;
+}
 export interface GoogleCloudDialogflowV2EvaluationConfig {
-  smartComposeConfig?: GoogleCloudDialogflowV2EvaluationConfigSmartComposeConfig | undefined;
   datasets?: GoogleCloudDialogflowV2InputDatasetList | undefined;
-  smartReplyConfig?: GoogleCloudDialogflowV2EvaluationConfigSmartComposeConfig | undefined;
+  smartComposeConfig?: GoogleCloudDialogflowV2EvaluationConfigSmartComposeConfig | undefined;
+  smartReplyConfig?: GoogleCloudDialogflowV2EvaluationConfigSmartReplyConfig | undefined;
 }
 export interface GoogleCloudDialogflowV2ConversationModelEvaluation {
-  rawHumanEvalTemplateCsv?: string | undefined;
-  displayName?: string | undefined;
   smartReplyMetrics?: GoogleCloudDialogflowV2SmartReplyMetrics | undefined;
   createTime?: string | undefined;
-  name?: string | undefined;
   evaluationConfig?: GoogleCloudDialogflowV2EvaluationConfig | undefined;
+  displayName?: string | undefined;
+  rawHumanEvalTemplateCsv?: string | undefined;
+  name?: string | undefined;
 }
 export interface GoogleCloudDialogflowV2CreateConversationModelEvaluationRequest {
   conversationModelEvaluation?: GoogleCloudDialogflowV2ConversationModelEvaluation | undefined;
@@ -2402,8 +2404,8 @@ export interface CreateProjectsLocationsConversationProfilesRequest extends Goog
 export interface CreateProjectsLocationsConversationsRequest extends GoogleCloudDialogflowV2Conversation {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  conversationId?: string | undefined;
   parent: string;
+  conversationId?: string | undefined;
 }
 export interface CreateProjectsLocationsConversationsParticipantsRequest extends GoogleCloudDialogflowV2Participant {
   /** Selector specifying which fields to include in a partial response. */
@@ -2413,19 +2415,12 @@ export interface CreateProjectsLocationsConversationsParticipantsRequest extends
 export interface CreateProjectsLocationsGeneratorsRequest extends GoogleCloudDialogflowV2Generator {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  parent: string;
   generatorId?: string | undefined;
+  parent: string;
 }
-export interface GoogleCloudDialogflowV2GeneratorEvaluationConfigSummarizationConfig {
-  enableAccuracyEvaluation?: boolean | undefined;
-  enableCompletenessEvaluation?: boolean | undefined;
-  accuracyEvaluationVersion?: string | undefined;
-  completenessEvaluationVersion?: string | undefined;
-  evaluatorVersion?: string | undefined;
-}
-export interface GoogleCloudDialogflowV2GeneratorEvaluationConfigAgentAssistInputDataConfig {
-  startTime?: string | undefined;
-  endTime?: string | undefined;
+export interface GoogleCloudDialogflowV2EvaluationStatus {
+  done?: boolean | undefined;
+  pipelineStatus?: GoogleRpcStatus | undefined;
 }
 export type GoogleCloudDialogflowV2GeneratorEvaluationConfigDatasetInputDataConfig =
   GoogleCloudDialogflowV2InputDataset;
@@ -2438,72 +2433,51 @@ export type GoogleCloudDialogflowV2GeneratorEvaluationConfigInputDataConfigInput
   | "INPUT_DATA_SOURCE_TYPE_UNSPECIFIED"
   | "AGENT_ASSIST_CONVERSATIONS"
   | "INSIGHTS_CONVERSATIONS";
+export interface GoogleCloudDialogflowV2GeneratorEvaluationConfigAgentAssistInputDataConfig {
+  endTime?: string | undefined;
+  startTime?: string | undefined;
+}
 export interface GoogleCloudDialogflowV2GeneratorEvaluationConfigInputDataConfig {
-  sampleSize?: number | undefined;
-  agentAssistInputDataConfig?:
-    | GoogleCloudDialogflowV2GeneratorEvaluationConfigAgentAssistInputDataConfig
-    | undefined;
   datasetInputDataConfig?: GoogleCloudDialogflowV2InputDataset | undefined;
+  sampleSize?: number | undefined;
   summaryGenerationOption?:
     | GoogleCloudDialogflowV2GeneratorEvaluationConfigInputDataConfigSummaryGenerationOptionEnum
     | (string & {})
     | undefined;
+  endTime?: string | undefined;
+  startTime?: string | undefined;
   inputDataSourceType?:
     | GoogleCloudDialogflowV2GeneratorEvaluationConfigInputDataConfigInputDataSourceTypeEnum
     | (string & {})
     | undefined;
-  endTime?: string | undefined;
   isSummaryGenerationAllowed?: boolean | undefined;
-  startTime?: string | undefined;
+  agentAssistInputDataConfig?:
+    | GoogleCloudDialogflowV2GeneratorEvaluationConfigAgentAssistInputDataConfig
+    | undefined;
+}
+export interface GoogleCloudDialogflowV2GeneratorEvaluationConfigSummarizationConfig {
+  evaluatorVersion?: string | undefined;
+  enableAccuracyEvaluation?: boolean | undefined;
+  completenessEvaluationVersion?: string | undefined;
+  accuracyEvaluationVersion?: string | undefined;
+  enableCompletenessEvaluation?: boolean | undefined;
 }
 export interface GoogleCloudDialogflowV2GeneratorEvaluationConfig {
+  inputDataConfig?: GoogleCloudDialogflowV2GeneratorEvaluationConfigInputDataConfig | undefined;
+  outputGcsBucketPath?: string | undefined;
   summarizationConfig?:
     | GoogleCloudDialogflowV2GeneratorEvaluationConfigSummarizationConfig
     | undefined;
-  outputGcsBucketPath?: string | undefined;
-  inputDataConfig?: GoogleCloudDialogflowV2GeneratorEvaluationConfigInputDataConfig | undefined;
-}
-export interface GoogleCloudDialogflowV2EvaluationStatus {
-  pipelineStatus?: GoogleRpcStatus | undefined;
-  done?: boolean | undefined;
-}
-export interface GoogleCloudDialogflowV2SummarizationEvaluationMetricsSectionToken {
-  tokenCount?: string | undefined;
-  section?: string | undefined;
-}
-export type GoogleCloudDialogflowV2SummarizationEvaluationMetricsSectionTokenList =
-  Array<GoogleCloudDialogflowV2SummarizationEvaluationMetricsSectionToken>;
-export interface GoogleCloudDialogflowV2SummarizationEvaluationMetricsCompletenessRubric {
-  isAddressed?: boolean | undefined;
-  question?: string | undefined;
-}
-export interface GoogleCloudDialogflowV2SummarizationEvaluationMetricsAdherenceRubric {
-  question?: string | undefined;
-  isAddressed?: boolean | undefined;
-  reasoning?: string | undefined;
 }
 export interface GoogleCloudDialogflowV2SummarizationEvaluationMetricsAccuracyDecomposition {
   accuracyReasoning?: string | undefined;
+  point?: string | undefined;
   isAccurate?: boolean | undefined;
-  point?: string | undefined;
 }
-export interface GoogleCloudDialogflowV2SummarizationEvaluationMetricsEvaluationResult {
-  completenessRubric?:
-    | GoogleCloudDialogflowV2SummarizationEvaluationMetricsCompletenessRubric
-    | undefined;
-  adherenceRubric?:
-    | GoogleCloudDialogflowV2SummarizationEvaluationMetricsAdherenceRubric
-    | undefined;
-  accuracyDecomposition?:
-    | GoogleCloudDialogflowV2SummarizationEvaluationMetricsAccuracyDecomposition
-    | undefined;
-}
-export type GoogleCloudDialogflowV2SummarizationEvaluationMetricsEvaluationResultList =
-  Array<GoogleCloudDialogflowV2SummarizationEvaluationMetricsEvaluationResult>;
 export interface GoogleCloudDialogflowV2SummarizationEvaluationMetricsAdherenceDecomposition {
-  adherenceReasoning?: string | undefined;
-  point?: string | undefined;
   isAdherent?: boolean | undefined;
+  point?: string | undefined;
+  adherenceReasoning?: string | undefined;
 }
 export interface GoogleCloudDialogflowV2SummarizationEvaluationMetricsDecomposition {
   accuracyDecomposition?:
@@ -2515,37 +2489,70 @@ export interface GoogleCloudDialogflowV2SummarizationEvaluationMetricsDecomposit
 }
 export type GoogleCloudDialogflowV2SummarizationEvaluationMetricsDecompositionList =
   Array<GoogleCloudDialogflowV2SummarizationEvaluationMetricsDecomposition>;
+export interface GoogleCloudDialogflowV2SummarizationEvaluationMetricsAdherenceRubric {
+  isAddressed?: boolean | undefined;
+  reasoning?: string | undefined;
+  question?: string | undefined;
+}
+export interface GoogleCloudDialogflowV2SummarizationEvaluationMetricsCompletenessRubric {
+  isAddressed?: boolean | undefined;
+  question?: string | undefined;
+}
+export interface GoogleCloudDialogflowV2SummarizationEvaluationMetricsEvaluationResult {
+  adherenceRubric?:
+    | GoogleCloudDialogflowV2SummarizationEvaluationMetricsAdherenceRubric
+    | undefined;
+  completenessRubric?:
+    | GoogleCloudDialogflowV2SummarizationEvaluationMetricsCompletenessRubric
+    | undefined;
+  accuracyDecomposition?:
+    | GoogleCloudDialogflowV2SummarizationEvaluationMetricsAccuracyDecomposition
+    | undefined;
+}
+export type GoogleCloudDialogflowV2SummarizationEvaluationMetricsEvaluationResultList =
+  Array<GoogleCloudDialogflowV2SummarizationEvaluationMetricsEvaluationResult>;
 export interface GoogleCloudDialogflowV2SummarizationEvaluationMetricsSummarizationEvaluationResult {
   sectionSummary?: string | undefined;
-  evaluationResults?:
-    | GoogleCloudDialogflowV2SummarizationEvaluationMetricsEvaluationResultList
-    | undefined;
   decompositions?:
     | GoogleCloudDialogflowV2SummarizationEvaluationMetricsDecompositionList
     | undefined;
   score?: number | undefined;
-  section?: string | undefined;
-  sessionId?: string | undefined;
-  metric?: string | undefined;
-}
-export type GoogleCloudDialogflowV2SummarizationEvaluationMetricsSummarizationEvaluationResultList =
-  Array<GoogleCloudDialogflowV2SummarizationEvaluationMetricsSummarizationEvaluationResult>;
-export interface GoogleCloudDialogflowV2SummarizationEvaluationMetricsConversationDetailMetricDetailSectionDetail {
-  score?: number | undefined;
-  sectionSummary?: string | undefined;
   evaluationResults?:
     | GoogleCloudDialogflowV2SummarizationEvaluationMetricsEvaluationResultList
     | undefined;
+  sessionId?: string | undefined;
+  metric?: string | undefined;
+  section?: string | undefined;
+}
+export type GoogleCloudDialogflowV2SummarizationEvaluationMetricsSummarizationEvaluationResultList =
+  Array<GoogleCloudDialogflowV2SummarizationEvaluationMetricsSummarizationEvaluationResult>;
+export interface GoogleCloudDialogflowV2SummarizationEvaluationMetricsOverallScoresByMetric {
+  metric?: string | undefined;
+}
+export type GoogleCloudDialogflowV2SummarizationEvaluationMetricsOverallScoresByMetricList =
+  Array<GoogleCloudDialogflowV2SummarizationEvaluationMetricsOverallScoresByMetric>;
+export interface GoogleCloudDialogflowV2SummarizationEvaluationMetricsSectionToken {
+  section?: string | undefined;
+  tokenCount?: bigint | undefined;
+}
+export type GoogleCloudDialogflowV2SummarizationEvaluationMetricsSectionTokenList =
+  Array<GoogleCloudDialogflowV2SummarizationEvaluationMetricsSectionToken>;
+export interface GoogleCloudDialogflowV2SummarizationEvaluationMetricsConversationDetailMetricDetailSectionDetail {
+  evaluationResults?:
+    | GoogleCloudDialogflowV2SummarizationEvaluationMetricsEvaluationResultList
+    | undefined;
+  sectionSummary?: string | undefined;
+  score?: number | undefined;
   section?: string | undefined;
 }
 export type GoogleCloudDialogflowV2SummarizationEvaluationMetricsConversationDetailMetricDetailSectionDetailList =
   Array<GoogleCloudDialogflowV2SummarizationEvaluationMetricsConversationDetailMetricDetailSectionDetail>;
 export interface GoogleCloudDialogflowV2SummarizationEvaluationMetricsConversationDetailMetricDetail {
-  score?: number | undefined;
-  metric?: string | undefined;
   sectionDetails?:
     | GoogleCloudDialogflowV2SummarizationEvaluationMetricsConversationDetailMetricDetailSectionDetailList
     | undefined;
+  metric?: string | undefined;
+  score?: number | undefined;
 }
 export type GoogleCloudDialogflowV2SummarizationEvaluationMetricsConversationDetailMetricDetailList =
   Array<GoogleCloudDialogflowV2SummarizationEvaluationMetricsConversationDetailMetricDetail>;
@@ -2559,37 +2566,32 @@ export interface GoogleCloudDialogflowV2SummarizationEvaluationMetricsConversati
 }
 export type GoogleCloudDialogflowV2SummarizationEvaluationMetricsConversationDetailList =
   Array<GoogleCloudDialogflowV2SummarizationEvaluationMetricsConversationDetail>;
-export interface GoogleCloudDialogflowV2SummarizationEvaluationMetricsOverallScoresByMetric {
-  metric?: string | undefined;
-}
-export type GoogleCloudDialogflowV2SummarizationEvaluationMetricsOverallScoresByMetricList =
-  Array<GoogleCloudDialogflowV2SummarizationEvaluationMetricsOverallScoresByMetric>;
 export interface GoogleCloudDialogflowV2SummarizationEvaluationMetrics {
-  summarizationEvaluationMergedResultsUri?: string | undefined;
-  overallSectionTokens?:
-    | GoogleCloudDialogflowV2SummarizationEvaluationMetricsSectionTokenList
-    | undefined;
   summarizationEvaluationResults?:
     | GoogleCloudDialogflowV2SummarizationEvaluationMetricsSummarizationEvaluationResultList
-    | undefined;
-  conversationDetails?:
-    | GoogleCloudDialogflowV2SummarizationEvaluationMetricsConversationDetailList
     | undefined;
   overallMetrics?:
     | GoogleCloudDialogflowV2SummarizationEvaluationMetricsOverallScoresByMetricList
     | undefined;
+  overallSectionTokens?:
+    | GoogleCloudDialogflowV2SummarizationEvaluationMetricsSectionTokenList
+    | undefined;
+  summarizationEvaluationMergedResultsUri?: string | undefined;
+  conversationDetails?:
+    | GoogleCloudDialogflowV2SummarizationEvaluationMetricsConversationDetailList
+    | undefined;
 }
 export interface GoogleCloudDialogflowV2GeneratorEvaluation {
-  satisfiesPzi?: boolean | undefined;
-  name?: string | undefined;
-  generatorEvaluationConfig?: GoogleCloudDialogflowV2GeneratorEvaluationConfig | undefined;
-  initialGenerator?: GoogleCloudDialogflowV2Generator | undefined;
   evaluationStatus?: GoogleCloudDialogflowV2EvaluationStatus | undefined;
-  summarizationMetrics?: GoogleCloudDialogflowV2SummarizationEvaluationMetrics | undefined;
-  displayName?: string | undefined;
   completeTime?: string | undefined;
-  createTime?: string | undefined;
+  name?: string | undefined;
   satisfiesPzs?: boolean | undefined;
+  initialGenerator?: GoogleCloudDialogflowV2Generator | undefined;
+  satisfiesPzi?: boolean | undefined;
+  generatorEvaluationConfig?: GoogleCloudDialogflowV2GeneratorEvaluationConfig | undefined;
+  displayName?: string | undefined;
+  createTime?: string | undefined;
+  summarizationMetrics?: GoogleCloudDialogflowV2SummarizationEvaluationMetrics | undefined;
 }
 export interface CreateProjectsLocationsGeneratorsEvaluationsRequest extends GoogleCloudDialogflowV2GeneratorEvaluation {
   /** Selector specifying which fields to include in a partial response. */
@@ -2606,39 +2608,6 @@ export interface CreateProjectsLocationsKnowledgeBasesDocumentsRequest extends G
   fields?: string | undefined;
   parent: string;
 }
-export type GoogleCloudDialogflowV2SipTrunkGoogleRootCertFileEnum =
-  | "CERT_FILE_UNSPECIFIED"
-  | "EXTERNAL_PRIVATE_CA";
-export type GoogleCloudDialogflowV2ConnectionStateEnum =
-  | "STATE_UNSPECIFIED"
-  | "CONNECTED"
-  | "DISCONNECTED"
-  | "AUTHENTICATION_FAILED"
-  | "KEEPALIVE";
-export type GoogleCloudDialogflowV2ConnectionErrorDetailsCertificateStateEnum =
-  | "CERTIFICATE_STATE_UNSPECIFIED"
-  | "CERTIFICATE_VALID"
-  | "CERTIFICATE_INVALID"
-  | "CERTIFICATE_EXPIRED"
-  | "CERTIFICATE_HOSTNAME_NOT_FOUND"
-  | "CERTIFICATE_UNAUTHENTICATED"
-  | "CERTIFICATE_TRUST_STORE_NOT_FOUND"
-  | "CERTIFICATE_HOSTNAME_INVALID_FORMAT"
-  | "CERTIFICATE_QUOTA_EXCEEDED";
-export interface GoogleCloudDialogflowV2ConnectionErrorDetails {
-  errorMessage?: string | undefined;
-  certificateState?:
-    | GoogleCloudDialogflowV2ConnectionErrorDetailsCertificateStateEnum
-    | (string & {})
-    | undefined;
-}
-export interface GoogleCloudDialogflowV2Connection {
-  state?: GoogleCloudDialogflowV2ConnectionStateEnum | (string & {}) | undefined;
-  updateTime?: string | undefined;
-  connectionId?: string | undefined;
-  errorDetails?: GoogleCloudDialogflowV2ConnectionErrorDetails | undefined;
-}
-export type GoogleCloudDialogflowV2ConnectionList = Array<GoogleCloudDialogflowV2Connection>;
 export type GoogleCloudDialogflowV2SipHostnameHostnameErrorDetailsCertificateStateEnum =
   | "HOSTNAME_CERTIFICATE_STATE_UNSPECIFIED"
   | "VALID"
@@ -2656,60 +2625,83 @@ export interface GoogleCloudDialogflowV2SipHostnameHostnameErrorDetails {
     | (string & {})
     | undefined;
 }
-export type GoogleCloudDialogflowV2ProbeDetailsProbeStatusEnum =
-  | "PROBE_STATUS_UNSPECIFIED"
-  | "PROBE_STATUS_SUCCESS"
-  | "PROBE_STATUS_FAILED";
-export interface GoogleCloudDialogflowV2ProbeDetails {
-  initTime?: string | undefined;
-  probeStatus?: GoogleCloudDialogflowV2ProbeDetailsProbeStatusEnum | (string & {}) | undefined;
-  optionsLatency?: string | undefined;
-}
 export type GoogleCloudDialogflowV2SipHostnameConnectionStateEnum =
   | "CONNECTION_STATE_UNSPECIFIED"
   | "CONNECTED"
   | "DISCONNECTED"
   | "AUTHENTICATION_FAILED"
   | "KEEPALIVE";
+export type GoogleCloudDialogflowV2ProbeDetailsProbeStatusEnum =
+  | "PROBE_STATUS_UNSPECIFIED"
+  | "PROBE_STATUS_SUCCESS"
+  | "PROBE_STATUS_FAILED";
+export interface GoogleCloudDialogflowV2ProbeDetails {
+  probeStatus?: GoogleCloudDialogflowV2ProbeDetailsProbeStatusEnum | (string & {}) | undefined;
+  initTime?: string | undefined;
+  optionsLatency?: string | undefined;
+}
 export interface GoogleCloudDialogflowV2SipHostname {
-  peerSocketAddress?: string | undefined;
   errorDetails?: GoogleCloudDialogflowV2SipHostnameHostnameErrorDetails | undefined;
-  probeDetails?: GoogleCloudDialogflowV2ProbeDetails | undefined;
   connectionState?:
     | GoogleCloudDialogflowV2SipHostnameConnectionStateEnum
     | (string & {})
     | undefined;
-  enabledSipPing?: boolean | undefined;
+  peerSocketAddress?: string | undefined;
   peerHostname?: string | undefined;
   pingInterval?: string | undefined;
+  enabledSipPing?: boolean | undefined;
+  probeDetails?: GoogleCloudDialogflowV2ProbeDetails | undefined;
 }
 export type GoogleCloudDialogflowV2SipHostnameList = Array<GoogleCloudDialogflowV2SipHostname>;
+export type GoogleCloudDialogflowV2ConnectionErrorDetailsCertificateStateEnum =
+  | "CERTIFICATE_STATE_UNSPECIFIED"
+  | "CERTIFICATE_VALID"
+  | "CERTIFICATE_INVALID"
+  | "CERTIFICATE_EXPIRED"
+  | "CERTIFICATE_HOSTNAME_NOT_FOUND"
+  | "CERTIFICATE_UNAUTHENTICATED"
+  | "CERTIFICATE_TRUST_STORE_NOT_FOUND"
+  | "CERTIFICATE_HOSTNAME_INVALID_FORMAT"
+  | "CERTIFICATE_QUOTA_EXCEEDED";
+export interface GoogleCloudDialogflowV2ConnectionErrorDetails {
+  errorMessage?: string | undefined;
+  certificateState?:
+    | GoogleCloudDialogflowV2ConnectionErrorDetailsCertificateStateEnum
+    | (string & {})
+    | undefined;
+}
+export type GoogleCloudDialogflowV2ConnectionStateEnum =
+  | "STATE_UNSPECIFIED"
+  | "CONNECTED"
+  | "DISCONNECTED"
+  | "AUTHENTICATION_FAILED"
+  | "KEEPALIVE";
+export interface GoogleCloudDialogflowV2Connection {
+  updateTime?: string | undefined;
+  errorDetails?: GoogleCloudDialogflowV2ConnectionErrorDetails | undefined;
+  connectionId?: string | undefined;
+  state?: GoogleCloudDialogflowV2ConnectionStateEnum | (string & {}) | undefined;
+}
+export type GoogleCloudDialogflowV2ConnectionList = Array<GoogleCloudDialogflowV2Connection>;
+export type GoogleCloudDialogflowV2SipTrunkGoogleRootCertFileEnum =
+  | "CERT_FILE_UNSPECIFIED"
+  | "EXTERNAL_PRIVATE_CA";
 export interface GoogleCloudDialogflowV2SipTrunk {
+  expectedHostname?: StringList | undefined;
+  peerHostnames?: GoogleCloudDialogflowV2SipHostnameList | undefined;
+  name?: string | undefined;
+  connections?: GoogleCloudDialogflowV2ConnectionList | undefined;
+  displayName?: string | undefined;
   googleRootCertFile?:
     | GoogleCloudDialogflowV2SipTrunkGoogleRootCertFileEnum
     | (string & {})
     | undefined;
-  connections?: GoogleCloudDialogflowV2ConnectionList | undefined;
-  displayName?: string | undefined;
-  name?: string | undefined;
-  peerHostnames?: GoogleCloudDialogflowV2SipHostnameList | undefined;
-  expectedHostname?: StringList | undefined;
 }
 export interface CreateProjectsLocationsSipTrunksRequest extends GoogleCloudDialogflowV2SipTrunk {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
   parent: string;
 }
-export type GoogleCloudDialogflowV2ToolActionConfirmationRequirementValueEnum =
-  | "CONFIRMATION_REQUIREMENT_UNSPECIFIED"
-  | "REQUIRED"
-  | "NOT_REQUIRED";
-export type GoogleCloudDialogflowV2ToolActionConfirmationRequirementValueEnumMap = {
-  [key: string]:
-    | GoogleCloudDialogflowV2ToolActionConfirmationRequirementValueEnum
-    | (string & {})
-    | undefined;
-};
 export type GoogleCloudDialogflowV2ToolFunctionToolMethodTypeEnum =
   | "METHOD_TYPE_UNSPECIFIED"
   | "GET"
@@ -2722,19 +2714,56 @@ export interface GoogleCloudDialogflowV2ToolFunctionTool {
   inputSchema?: DocumentMap | undefined;
   outputSchema?: DocumentMap | undefined;
 }
-export type GoogleCloudDialogflowV2ToolAuthenticationOAuthConfigOauthGrantTypeEnum =
-  | "OAUTH_GRANT_TYPE_UNSPECIFIED"
-  | "CLIENT_CREDENTIAL";
-export interface GoogleCloudDialogflowV2ToolAuthenticationOAuthConfig {
-  clientSecret?: Redacted.Redacted<string> | undefined;
-  oauthGrantType?:
-    | GoogleCloudDialogflowV2ToolAuthenticationOAuthConfigOauthGrantTypeEnum
+export type GoogleCloudDialogflowV2ToolActionConfirmationRequirementValueEnum =
+  | "CONFIRMATION_REQUIREMENT_UNSPECIFIED"
+  | "REQUIRED"
+  | "NOT_REQUIRED";
+export type GoogleCloudDialogflowV2ToolActionConfirmationRequirementValueEnumMap = {
+  [key: string]:
+    | GoogleCloudDialogflowV2ToolActionConfirmationRequirementValueEnum
     | (string & {})
     | undefined;
-  secretVersionForClientSecret?: string | undefined;
-  scopes?: StringList | undefined;
-  tokenEndpoint?: string | undefined;
-  clientId?: string | undefined;
+};
+export interface GoogleCloudDialogflowV2ToolExtensionTool {
+  name?: string | undefined;
+}
+export type GoogleCloudDialogflowV2ToolConnectorToolActionEntityOperationOperationEnum =
+  | "OPERATION_TYPE_UNSPECIFIED"
+  | "LIST"
+  | "GET"
+  | "CREATE"
+  | "UPDATE"
+  | "DELETE";
+export interface GoogleCloudDialogflowV2ToolConnectorToolActionEntityOperation {
+  entityId?: string | undefined;
+  operation?:
+    | GoogleCloudDialogflowV2ToolConnectorToolActionEntityOperationOperationEnum
+    | (string & {})
+    | undefined;
+}
+export interface GoogleCloudDialogflowV2ToolConnectorToolAction {
+  inputFields?: StringList | undefined;
+  connectionActionId?: string | undefined;
+  entityOperation?: GoogleCloudDialogflowV2ToolConnectorToolActionEntityOperation | undefined;
+  outputFields?: StringList | undefined;
+}
+export type GoogleCloudDialogflowV2ToolConnectorToolActionList =
+  Array<GoogleCloudDialogflowV2ToolConnectorToolAction>;
+export interface GoogleCloudDialogflowV2ToolConnectorTool {
+  actions?: GoogleCloudDialogflowV2ToolConnectorToolActionList | undefined;
+  name?: string | undefined;
+}
+export interface GoogleCloudDialogflowV2ToolTLSConfigCACert {
+  cert?: string | undefined;
+  displayName?: string | undefined;
+}
+export type GoogleCloudDialogflowV2ToolTLSConfigCACertList =
+  Array<GoogleCloudDialogflowV2ToolTLSConfigCACert>;
+export interface GoogleCloudDialogflowV2ToolTLSConfig {
+  caCerts?: GoogleCloudDialogflowV2ToolTLSConfigCACertList | undefined;
+}
+export interface GoogleCloudDialogflowV2ToolServiceDirectoryConfig {
+  service?: string | undefined;
 }
 export type GoogleCloudDialogflowV2ToolAuthenticationServiceAgentAuthConfigServiceAgentAuthEnum =
   | "SERVICE_AGENT_AUTH_UNSPECIFIED"
@@ -2743,6 +2772,24 @@ export type GoogleCloudDialogflowV2ToolAuthenticationServiceAgentAuthConfigServi
 export interface GoogleCloudDialogflowV2ToolAuthenticationServiceAgentAuthConfig {
   serviceAgentAuth?:
     | GoogleCloudDialogflowV2ToolAuthenticationServiceAgentAuthConfigServiceAgentAuthEnum
+    | (string & {})
+    | undefined;
+}
+export interface GoogleCloudDialogflowV2ToolAuthenticationBearerTokenConfig {
+  token?: Redacted.Redacted<string> | undefined;
+  secretVersionForToken?: string | undefined;
+}
+export type GoogleCloudDialogflowV2ToolAuthenticationOAuthConfigOauthGrantTypeEnum =
+  | "OAUTH_GRANT_TYPE_UNSPECIFIED"
+  | "CLIENT_CREDENTIAL";
+export interface GoogleCloudDialogflowV2ToolAuthenticationOAuthConfig {
+  scopes?: StringList | undefined;
+  tokenEndpoint?: string | undefined;
+  clientId?: string | undefined;
+  secretVersionForClientSecret?: string | undefined;
+  clientSecret?: Redacted.Redacted<string> | undefined;
+  oauthGrantType?:
+    | GoogleCloudDialogflowV2ToolAuthenticationOAuthConfigOauthGrantTypeEnum
     | (string & {})
     | undefined;
 }
@@ -2759,87 +2806,42 @@ export interface GoogleCloudDialogflowV2ToolAuthenticationApiKeyConfig {
     | (string & {})
     | undefined;
 }
-export interface GoogleCloudDialogflowV2ToolAuthenticationBearerTokenConfig {
-  token?: Redacted.Redacted<string> | undefined;
-  secretVersionForToken?: string | undefined;
-}
 export interface GoogleCloudDialogflowV2ToolAuthentication {
-  oauthConfig?: GoogleCloudDialogflowV2ToolAuthenticationOAuthConfig | undefined;
   serviceAgentAuthConfig?:
     | GoogleCloudDialogflowV2ToolAuthenticationServiceAgentAuthConfig
     | undefined;
-  apiKeyConfig?: GoogleCloudDialogflowV2ToolAuthenticationApiKeyConfig | undefined;
   bearerTokenConfig?: GoogleCloudDialogflowV2ToolAuthenticationBearerTokenConfig | undefined;
-}
-export interface GoogleCloudDialogflowV2ToolServiceDirectoryConfig {
-  service?: string | undefined;
-}
-export interface GoogleCloudDialogflowV2ToolTLSConfigCACert {
-  cert?: string | undefined;
-  displayName?: string | undefined;
-}
-export type GoogleCloudDialogflowV2ToolTLSConfigCACertList =
-  Array<GoogleCloudDialogflowV2ToolTLSConfigCACert>;
-export interface GoogleCloudDialogflowV2ToolTLSConfig {
-  caCerts?: GoogleCloudDialogflowV2ToolTLSConfigCACertList | undefined;
+  oauthConfig?: GoogleCloudDialogflowV2ToolAuthenticationOAuthConfig | undefined;
+  apiKeyConfig?: GoogleCloudDialogflowV2ToolAuthenticationApiKeyConfig | undefined;
 }
 export interface GoogleCloudDialogflowV2ToolOpenApiTool {
-  authentication?: GoogleCloudDialogflowV2ToolAuthentication | undefined;
-  serviceDirectoryConfig?: GoogleCloudDialogflowV2ToolServiceDirectoryConfig | undefined;
   tlsConfig?: GoogleCloudDialogflowV2ToolTLSConfig | undefined;
+  serviceDirectoryConfig?: GoogleCloudDialogflowV2ToolServiceDirectoryConfig | undefined;
+  authentication?: GoogleCloudDialogflowV2ToolAuthentication | undefined;
   textSchema?: string | undefined;
 }
-export interface GoogleCloudDialogflowV2ToolExtensionTool {
-  name?: string | undefined;
-}
-export type GoogleCloudDialogflowV2ToolConnectorToolActionEntityOperationOperationEnum =
-  | "OPERATION_TYPE_UNSPECIFIED"
-  | "LIST"
-  | "GET"
-  | "CREATE"
-  | "UPDATE"
-  | "DELETE";
-export interface GoogleCloudDialogflowV2ToolConnectorToolActionEntityOperation {
-  operation?:
-    | GoogleCloudDialogflowV2ToolConnectorToolActionEntityOperationOperationEnum
-    | (string & {})
-    | undefined;
-  entityId?: string | undefined;
-}
-export interface GoogleCloudDialogflowV2ToolConnectorToolAction {
-  entityOperation?: GoogleCloudDialogflowV2ToolConnectorToolActionEntityOperation | undefined;
-  outputFields?: StringList | undefined;
-  inputFields?: StringList | undefined;
-  connectionActionId?: string | undefined;
-}
-export type GoogleCloudDialogflowV2ToolConnectorToolActionList =
-  Array<GoogleCloudDialogflowV2ToolConnectorToolAction>;
-export interface GoogleCloudDialogflowV2ToolConnectorTool {
-  actions?: GoogleCloudDialogflowV2ToolConnectorToolActionList | undefined;
-  name?: string | undefined;
-}
 export interface GoogleCloudDialogflowV2Tool {
+  functionSpec?: GoogleCloudDialogflowV2ToolFunctionTool | undefined;
+  createTime?: string | undefined;
+  displayName?: string | undefined;
+  toolKey?: string | undefined;
   actionConfirmationRequirement?:
     | GoogleCloudDialogflowV2ToolActionConfirmationRequirementValueEnumMap
     | undefined;
-  satisfiesPzs?: boolean | undefined;
-  toolKey?: string | undefined;
-  satisfiesPzi?: boolean | undefined;
-  functionSpec?: GoogleCloudDialogflowV2ToolFunctionTool | undefined;
-  openApiSpec?: GoogleCloudDialogflowV2ToolOpenApiTool | undefined;
   name?: string | undefined;
-  displayName?: string | undefined;
-  createTime?: string | undefined;
+  satisfiesPzi?: boolean | undefined;
   updateTime?: string | undefined;
-  description?: string | undefined;
+  satisfiesPzs?: boolean | undefined;
   extensionSpec?: GoogleCloudDialogflowV2ToolExtensionTool | undefined;
   connectorSpec?: GoogleCloudDialogflowV2ToolConnectorTool | undefined;
+  description?: string | undefined;
+  openApiSpec?: GoogleCloudDialogflowV2ToolOpenApiTool | undefined;
 }
 export interface CreateProjectsLocationsToolsRequest extends GoogleCloudDialogflowV2Tool {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  parent: string;
   toolId?: string | undefined;
+  parent: string;
 }
 export interface DeleteAgentProjectsRequest {
   /** Selector specifying which fields to include in a partial response. */
@@ -3051,16 +3053,16 @@ export interface DeployProjectsLocationsConversationModelsRequest {
   body?: GoogleCloudDialogflowV2ResponseMessageEndInteraction | undefined;
 }
 export interface GoogleCloudDialogflowV2QueryInput {
+  text?: GoogleCloudDialogflowV2TextInput | undefined;
   audioConfig?: GoogleCloudDialogflowV2InputAudioConfig | undefined;
   event?: GoogleCloudDialogflowV2EventInput | undefined;
-  text?: GoogleCloudDialogflowV2TextInput | undefined;
 }
 export interface GoogleCloudDialogflowV2DetectIntentRequest {
-  outputAudioConfig?: GoogleCloudDialogflowV2OutputAudioConfig | undefined;
-  inputAudio?: string | undefined;
-  queryInput?: GoogleCloudDialogflowV2QueryInput | undefined;
   queryParams?: GoogleCloudDialogflowV2QueryParameters | undefined;
   outputAudioConfigMask?: string | undefined;
+  inputAudio?: string | undefined;
+  queryInput?: GoogleCloudDialogflowV2QueryInput | undefined;
+  outputAudioConfig?: GoogleCloudDialogflowV2OutputAudioConfig | undefined;
 }
 export interface DetectIntentProjectsAgentEnvironmentsUsersSessionsRequest extends GoogleCloudDialogflowV2DetectIntentRequest {
   /** Selector specifying which fields to include in a partial response. */
@@ -3094,8 +3096,8 @@ export type GoogleCloudDialogflowV2GcsDestination =
   GoogleCloudDialogflowV2IntentMessageBasicCardButtonOpenUriAction;
 export interface GoogleCloudDialogflowV2ExportDocumentRequest {
   smartMessagingPartialUpdate?: boolean | undefined;
-  exportFullContent?: boolean | undefined;
   gcsDestination?: GoogleCloudDialogflowV2IntentMessageBasicCardButtonOpenUriAction | undefined;
+  exportFullContent?: boolean | undefined;
 }
 export interface ExportProjectsKnowledgeBasesDocumentsRequest extends GoogleCloudDialogflowV2ExportDocumentRequest {
   /** Selector specifying which fields to include in a partial response. */
@@ -3148,14 +3150,14 @@ export type GoogleCloudDialogflowV2GenerateStatelessSuggestionRequestTriggerEven
     GoogleCloudDialogflowV2GenerateStatelessSuggestionRequestTriggerEventsItemEnum | (string & {})
   >;
 export interface GoogleCloudDialogflowV2GenerateStatelessSuggestionRequest {
+  conversationContext?: GoogleCloudDialogflowV2ConversationContext | undefined;
+  contextReferences?: GoogleCloudDialogflowV2ConversationContextReferenceMap | undefined;
+  generator?: GoogleCloudDialogflowV2Generator | undefined;
   securitySettings?: string | undefined;
   generatorName?: string | undefined;
-  contextReferences?: GoogleCloudDialogflowV2ConversationContextReferenceMap | undefined;
-  conversationContext?: GoogleCloudDialogflowV2ConversationContext | undefined;
   triggerEvents?:
     | GoogleCloudDialogflowV2GenerateStatelessSuggestionRequestTriggerEventsItemEnumList
     | undefined;
-  generator?: GoogleCloudDialogflowV2Generator | undefined;
 }
 export interface GenerateProjectsLocationsStatelessSuggestionRequest extends GoogleCloudDialogflowV2GenerateStatelessSuggestionRequest {
   /** Selector specifying which fields to include in a partial response. */
@@ -3184,12 +3186,12 @@ export interface GenerateStatelessSummaryProjectsLocationsSuggestionsRequest ext
 }
 export interface GoogleCloudDialogflowV2GenerateStatelessSummaryResponseSummary {
   text?: string | undefined;
-  baselineModelVersion?: string | undefined;
   textSections?: StringMap | undefined;
+  baselineModelVersion?: string | undefined;
 }
 export interface GoogleCloudDialogflowV2GenerateStatelessSummaryResponse {
-  summary?: GoogleCloudDialogflowV2GenerateStatelessSummaryResponseSummary | undefined;
   contextSize?: number | undefined;
+  summary?: GoogleCloudDialogflowV2GenerateStatelessSummaryResponseSummary | undefined;
   latestMessage?: string | undefined;
 }
 export interface GenerateStatelessSummaryProjectsSuggestionsRequest extends GoogleCloudDialogflowV2GenerateStatelessSummaryRequest {
@@ -3202,6 +3204,11 @@ export interface GetAgentProjectsRequest {
   fields?: string | undefined;
   parent: string;
 }
+export type GoogleCloudDialogflowV2AgentApiVersionEnum =
+  | "API_VERSION_UNSPECIFIED"
+  | "API_VERSION_V1"
+  | "API_VERSION_V2"
+  | "API_VERSION_V2_BETA_1";
 export type GoogleCloudDialogflowV2AgentTierEnum =
   | "TIER_UNSPECIFIED"
   | "TIER_STANDARD"
@@ -3211,24 +3218,19 @@ export type GoogleCloudDialogflowV2AgentMatchModeEnum =
   | "MATCH_MODE_UNSPECIFIED"
   | "MATCH_MODE_HYBRID"
   | "MATCH_MODE_ML_ONLY";
-export type GoogleCloudDialogflowV2AgentApiVersionEnum =
-  | "API_VERSION_UNSPECIFIED"
-  | "API_VERSION_V1"
-  | "API_VERSION_V2"
-  | "API_VERSION_V2_BETA_1";
 export interface GoogleCloudDialogflowV2Agent {
-  parent?: string | undefined;
   displayName?: string | undefined;
   timeZone?: string | undefined;
-  defaultLanguageCode?: string | undefined;
-  description?: string | undefined;
-  enableLogging?: boolean | undefined;
-  tier?: GoogleCloudDialogflowV2AgentTierEnum | (string & {}) | undefined;
   avatarUri?: string | undefined;
-  supportedLanguageCodes?: StringList | undefined;
-  classificationThreshold?: number | undefined;
-  matchMode?: GoogleCloudDialogflowV2AgentMatchModeEnum | (string & {}) | undefined;
   apiVersion?: GoogleCloudDialogflowV2AgentApiVersionEnum | (string & {}) | undefined;
+  supportedLanguageCodes?: StringList | undefined;
+  parent?: string | undefined;
+  tier?: GoogleCloudDialogflowV2AgentTierEnum | (string & {}) | undefined;
+  classificationThreshold?: number | undefined;
+  enableLogging?: boolean | undefined;
+  defaultLanguageCode?: string | undefined;
+  matchMode?: GoogleCloudDialogflowV2AgentMatchModeEnum | (string & {}) | undefined;
+  description?: string | undefined;
 }
 export interface GetAgentProjectsLocationsRequest {
   /** Selector specifying which fields to include in a partial response. */
@@ -3257,9 +3259,9 @@ export interface GetFulfillmentProjectsLocationsAgentRequest {
 export interface GetHistoryProjectsAgentEnvironmentsRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  pageToken?: string | undefined;
-  pageSize?: number | undefined;
   parent: string;
+  pageSize?: number | undefined;
+  pageToken?: string | undefined;
 }
 export interface GoogleCloudDialogflowV2EnvironmentHistoryEntry {
   agentVersion?: string | undefined;
@@ -3269,16 +3271,16 @@ export interface GoogleCloudDialogflowV2EnvironmentHistoryEntry {
 export type GoogleCloudDialogflowV2EnvironmentHistoryEntryList =
   Array<GoogleCloudDialogflowV2EnvironmentHistoryEntry>;
 export interface GoogleCloudDialogflowV2EnvironmentHistory {
-  entries?: GoogleCloudDialogflowV2EnvironmentHistoryEntryList | undefined;
   parent?: string | undefined;
+  entries?: GoogleCloudDialogflowV2EnvironmentHistoryEntryList | undefined;
   nextPageToken?: string | undefined;
 }
 export interface GetHistoryProjectsLocationsAgentEnvironmentsRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  pageToken?: string | undefined;
-  pageSize?: number | undefined;
   parent: string;
+  pageSize?: number | undefined;
+  pageToken?: string | undefined;
 }
 export interface GetProjectsAgentEntityTypesRequest {
   /** Selector specifying which fields to include in a partial response. */
@@ -3306,8 +3308,8 @@ export interface GetProjectsAgentIntentsRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
   name: string;
-  languageCode?: string | undefined;
   intentView?: GetProjectsAgentIntentsIntentViewEnum | (string & {}) | undefined;
+  languageCode?: string | undefined;
 }
 export interface GetProjectsAgentKnowledgeBasesRequest {
   /** Selector specifying which fields to include in a partial response. */
@@ -3380,17 +3382,17 @@ export interface GetProjectsLocationsRequest {
   name: string;
 }
 export interface GoogleCloudLocationLocation {
-  name?: string | undefined;
-  labels?: StringMap | undefined;
   metadata?: DocumentMap | undefined;
-  locationId?: string | undefined;
   displayName?: string | undefined;
+  labels?: StringMap | undefined;
+  name?: string | undefined;
+  locationId?: string | undefined;
 }
 export interface GetProjectsLocationsAgentEntityTypesRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  name: string;
   languageCode?: string | undefined;
+  name: string;
 }
 export interface GetProjectsLocationsAgentEnvironmentsRequest {
   /** Selector specifying which fields to include in a partial response. */
@@ -3413,9 +3415,9 @@ export type GetProjectsLocationsAgentIntentsIntentViewEnum =
 export interface GetProjectsLocationsAgentIntentsRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  intentView?: GetProjectsLocationsAgentIntentsIntentViewEnum | (string & {}) | undefined;
-  name: string;
   languageCode?: string | undefined;
+  name: string;
+  intentView?: GetProjectsLocationsAgentIntentsIntentViewEnum | (string & {}) | undefined;
 }
 export interface GetProjectsLocationsAgentSessionsContextsRequest {
   /** Selector specifying which fields to include in a partial response. */
@@ -3568,15 +3570,15 @@ export type GoogleCloudDialogflowV2ImportDocumentTemplateKnowledgeTypesItemEnumL
 >;
 export interface GoogleCloudDialogflowV2ImportDocumentTemplate {
   mimeType?: string | undefined;
-  metadata?: StringMap | undefined;
   knowledgeTypes?:
     | GoogleCloudDialogflowV2ImportDocumentTemplateKnowledgeTypesItemEnumList
     | undefined;
+  metadata?: StringMap | undefined;
 }
 export interface GoogleCloudDialogflowV2ImportDocumentsRequest {
-  documentTemplate?: GoogleCloudDialogflowV2ImportDocumentTemplate | undefined;
-  importGcsCustomMetadata?: boolean | undefined;
   gcsSource?: GoogleCloudDialogflowV2GcsSources | undefined;
+  importGcsCustomMetadata?: boolean | undefined;
+  documentTemplate?: GoogleCloudDialogflowV2ImportDocumentTemplate | undefined;
 }
 export interface ImportProjectsKnowledgeBasesDocumentsRequest extends GoogleCloudDialogflowV2ImportDocumentsRequest {
   /** Selector specifying which fields to include in a partial response. */
@@ -3615,10 +3617,10 @@ export interface InitializeProjectsLocationsEncryptionSpecRequest extends Google
 export interface ListProjectsAgentEntityTypesRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  parent: string;
   pageSize?: number | undefined;
   languageCode?: string | undefined;
   pageToken?: string | undefined;
+  parent: string;
 }
 export interface GoogleCloudDialogflowV2ListEntityTypesResponse {
   entityTypes?: GoogleCloudDialogflowV2EntityTypeList | undefined;
@@ -3628,13 +3630,13 @@ export interface ListProjectsAgentEnvironmentsRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
   parent: string;
-  pageSize?: number | undefined;
   pageToken?: string | undefined;
+  pageSize?: number | undefined;
 }
 export type GoogleCloudDialogflowV2EnvironmentList = Array<GoogleCloudDialogflowV2Environment>;
 export interface GoogleCloudDialogflowV2ListEnvironmentsResponse {
-  nextPageToken?: string | undefined;
   environments?: GoogleCloudDialogflowV2EnvironmentList | undefined;
+  nextPageToken?: string | undefined;
 }
 export type ListProjectsAgentEnvironmentsIntentsIntentViewEnum =
   | "INTENT_VIEW_UNSPECIFIED"
@@ -3642,11 +3644,11 @@ export type ListProjectsAgentEnvironmentsIntentsIntentViewEnum =
 export interface ListProjectsAgentEnvironmentsIntentsRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  languageCode?: string | undefined;
-  intentView?: ListProjectsAgentEnvironmentsIntentsIntentViewEnum | (string & {}) | undefined;
-  pageSize?: number | undefined;
-  parent: string;
   pageToken?: string | undefined;
+  intentView?: ListProjectsAgentEnvironmentsIntentsIntentViewEnum | (string & {}) | undefined;
+  parent: string;
+  languageCode?: string | undefined;
+  pageSize?: number | undefined;
 }
 export interface GoogleCloudDialogflowV2ListIntentsResponse {
   intents?: GoogleCloudDialogflowV2IntentList | undefined;
@@ -3660,29 +3662,29 @@ export interface ListProjectsAgentEnvironmentsUsersSessionsContextsRequest {
   pageToken?: string | undefined;
 }
 export interface GoogleCloudDialogflowV2ListContextsResponse {
-  nextPageToken?: string | undefined;
   contexts?: GoogleCloudDialogflowV2ContextList | undefined;
+  nextPageToken?: string | undefined;
 }
 export interface ListProjectsAgentEnvironmentsUsersSessionsEntityTypesRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  pageSize?: number | undefined;
-  pageToken?: string | undefined;
   parent: string;
+  pageToken?: string | undefined;
+  pageSize?: number | undefined;
 }
 export interface GoogleCloudDialogflowV2ListSessionEntityTypesResponse {
-  sessionEntityTypes?: GoogleCloudDialogflowV2SessionEntityTypeList | undefined;
   nextPageToken?: string | undefined;
+  sessionEntityTypes?: GoogleCloudDialogflowV2SessionEntityTypeList | undefined;
 }
 export type ListProjectsAgentIntentsIntentViewEnum = "INTENT_VIEW_UNSPECIFIED" | "INTENT_VIEW_FULL";
 export interface ListProjectsAgentIntentsRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  pageToken?: string | undefined;
+  intentView?: ListProjectsAgentIntentsIntentViewEnum | (string & {}) | undefined;
   languageCode?: string | undefined;
   pageSize?: number | undefined;
   parent: string;
-  intentView?: ListProjectsAgentIntentsIntentViewEnum | (string & {}) | undefined;
+  pageToken?: string | undefined;
 }
 export interface ListProjectsAgentKnowledgeBasesRequest {
   /** Selector specifying which fields to include in a partial response. */
@@ -3701,122 +3703,99 @@ export interface ListProjectsAgentKnowledgeBasesDocumentsRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
   parent: string;
-  pageToken?: string | undefined;
-  filter?: string | undefined;
   pageSize?: number | undefined;
+  filter?: string | undefined;
+  pageToken?: string | undefined;
 }
 export type GoogleCloudDialogflowV2DocumentList = Array<GoogleCloudDialogflowV2Document>;
 export interface GoogleCloudDialogflowV2ListDocumentsResponse {
-  nextPageToken?: string | undefined;
   documents?: GoogleCloudDialogflowV2DocumentList | undefined;
+  nextPageToken?: string | undefined;
 }
 export interface ListProjectsAgentSessionsContextsRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
   pageSize?: number | undefined;
-  pageToken?: string | undefined;
   parent: string;
+  pageToken?: string | undefined;
 }
 export interface ListProjectsAgentSessionsEntityTypesRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  pageToken?: string | undefined;
-  pageSize?: number | undefined;
   parent: string;
+  pageSize?: number | undefined;
+  pageToken?: string | undefined;
 }
 export interface ListProjectsAgentVersionsRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  pageToken?: string | undefined;
   pageSize?: number | undefined;
+  pageToken?: string | undefined;
   parent: string;
 }
 export type GoogleCloudDialogflowV2VersionList = Array<GoogleCloudDialogflowV2Version>;
 export interface GoogleCloudDialogflowV2ListVersionsResponse {
-  nextPageToken?: string | undefined;
   versions?: GoogleCloudDialogflowV2VersionList | undefined;
+  nextPageToken?: string | undefined;
 }
 export interface ListProjectsAnswerRecordsRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  parent: string;
   pageSize?: number | undefined;
-  pageToken?: string | undefined;
+  parent: string;
   filter?: string | undefined;
+  pageToken?: string | undefined;
 }
-export interface GoogleCloudDialogflowV2IntentSuggestion {
-  intentV2?: string | undefined;
-  displayName?: string | undefined;
-  description?: string | undefined;
+export interface GoogleCloudDialogflowV2AgentAssistantFeedbackSummarizationFeedback {
+  startTime?: string | undefined;
+  submitTime?: string | undefined;
+  textSections?: StringMap | undefined;
+  summaryText?: string | undefined;
 }
-export interface GoogleCloudDialogflowV2DialogflowAssistAnswer {
-  intentSuggestion?: GoogleCloudDialogflowV2IntentSuggestion | undefined;
-  answerRecord?: string | undefined;
-  queryResult?: GoogleCloudDialogflowV2QueryResult | undefined;
-}
-export interface GoogleCloudDialogflowV2StreamingReactiveCompanionSuggestionsResponseReactiveModeResponse {
-  groundingMetadata?: GoogleCloudDialogflowV2GroundingMetadata | undefined;
-  response?: string | undefined;
-  toolCalls?: GoogleCloudDialogflowV2ToolCallSuggestionList | undefined;
-}
-export interface GoogleCloudDialogflowV2AgentAssistantRecord {
-  dialogflowAssistAnswer?: GoogleCloudDialogflowV2DialogflowAssistAnswer | undefined;
-  faqAnswer?: GoogleCloudDialogflowV2FaqAnswer | undefined;
-  generatorSuggestion?: GoogleCloudDialogflowV2GeneratorSuggestion | undefined;
-  companionSuggestion?: GoogleCloudDialogflowV2CompanionSuggestion | undefined;
-  reactiveCompanionSuggestion?:
-    | GoogleCloudDialogflowV2StreamingReactiveCompanionSuggestionsResponseReactiveModeResponse
-    | undefined;
-  articleSuggestionAnswer?: GoogleCloudDialogflowV2ArticleAnswer | undefined;
-}
-export type GoogleCloudDialogflowV2AgentAssistantFeedbackAnswerRelevanceEnum =
-  | "ANSWER_RELEVANCE_UNSPECIFIED"
-  | "IRRELEVANT"
-  | "RELEVANT";
 export type GoogleCloudDialogflowV2AgentAssistantFeedbackDocumentCorrectnessEnum =
   | "DOCUMENT_CORRECTNESS_UNSPECIFIED"
   | "INCORRECT"
   | "CORRECT";
-export type GoogleCloudDialogflowV2AgentAssistantFeedbackDocumentEfficiencyEnum =
-  | "DOCUMENT_EFFICIENCY_UNSPECIFIED"
-  | "INEFFICIENT"
-  | "EFFICIENT";
-export interface GoogleCloudDialogflowV2AgentAssistantFeedbackSummarizationFeedback {
-  submitTime?: string | undefined;
-  textSections?: StringMap | undefined;
-  summaryText?: string | undefined;
-  startTime?: string | undefined;
+export type GoogleCloudDialogflowV2AgentAssistantFeedbackAnswerRelevanceEnum =
+  | "ANSWER_RELEVANCE_UNSPECIFIED"
+  | "IRRELEVANT"
+  | "RELEVANT";
+export type GoogleCloudDialogflowV2AgentAssistantFeedbackCompanionFeedback =
+  GoogleCloudDialogflowV2ResponseMessageEndInteraction;
+export interface GoogleCloudDialogflowV2AgentAssistantFeedbackKnowledgeSearchFeedback {
+  answerCopied?: boolean | undefined;
+  clickedUris?: StringList | undefined;
 }
 export interface GoogleCloudDialogflowV2AgentAssistantFeedbackKnowledgeAssistFeedback {
   clickedUris?: StringList | undefined;
   answerCopied?: boolean | undefined;
 }
-export type GoogleCloudDialogflowV2AgentAssistantFeedbackCompanionFeedback =
-  GoogleCloudDialogflowV2ResponseMessageEndInteraction;
-export type GoogleCloudDialogflowV2AgentAssistantFeedbackKnowledgeSearchFeedback =
-  GoogleCloudDialogflowV2AgentAssistantFeedbackKnowledgeAssistFeedback;
+export type GoogleCloudDialogflowV2AgentAssistantFeedbackDocumentEfficiencyEnum =
+  | "DOCUMENT_EFFICIENCY_UNSPECIFIED"
+  | "INEFFICIENT"
+  | "EFFICIENT";
 export interface GoogleCloudDialogflowV2AgentAssistantFeedback {
-  answerRelevance?:
-    | GoogleCloudDialogflowV2AgentAssistantFeedbackAnswerRelevanceEnum
-    | (string & {})
+  summarizationFeedback?:
+    | GoogleCloudDialogflowV2AgentAssistantFeedbackSummarizationFeedback
     | undefined;
   documentCorrectness?:
     | GoogleCloudDialogflowV2AgentAssistantFeedbackDocumentCorrectnessEnum
     | (string & {})
     | undefined;
-  documentEfficiency?:
-    | GoogleCloudDialogflowV2AgentAssistantFeedbackDocumentEfficiencyEnum
+  answerRelevance?:
+    | GoogleCloudDialogflowV2AgentAssistantFeedbackAnswerRelevanceEnum
     | (string & {})
     | undefined;
-  summarizationFeedback?:
-    | GoogleCloudDialogflowV2AgentAssistantFeedbackSummarizationFeedback
+  companionFeedback?: GoogleCloudDialogflowV2ResponseMessageEndInteraction | undefined;
+  knowledgeSearchFeedback?:
+    | GoogleCloudDialogflowV2AgentAssistantFeedbackKnowledgeSearchFeedback
     | undefined;
   knowledgeAssistFeedback?:
     | GoogleCloudDialogflowV2AgentAssistantFeedbackKnowledgeAssistFeedback
     | undefined;
-  companionFeedback?: GoogleCloudDialogflowV2ResponseMessageEndInteraction | undefined;
-  knowledgeSearchFeedback?:
-    | GoogleCloudDialogflowV2AgentAssistantFeedbackKnowledgeAssistFeedback
+  documentEfficiency?:
+    | GoogleCloudDialogflowV2AgentAssistantFeedbackDocumentEfficiencyEnum
+    | (string & {})
     | undefined;
 }
 export type GoogleCloudDialogflowV2AnswerFeedbackCorrectnessLevelEnum =
@@ -3826,18 +3805,43 @@ export type GoogleCloudDialogflowV2AnswerFeedbackCorrectnessLevelEnum =
   | "FULLY_CORRECT";
 export interface GoogleCloudDialogflowV2AnswerFeedback {
   displayed?: boolean | undefined;
+  clickTime?: string | undefined;
   agentAssistantDetailFeedback?: GoogleCloudDialogflowV2AgentAssistantFeedback | undefined;
   clicked?: boolean | undefined;
-  displayTime?: string | undefined;
-  clickTime?: string | undefined;
   correctnessLevel?:
     | GoogleCloudDialogflowV2AnswerFeedbackCorrectnessLevelEnum
     | (string & {})
     | undefined;
+  displayTime?: string | undefined;
+}
+export interface GoogleCloudDialogflowV2IntentSuggestion {
+  intentV2?: string | undefined;
+  description?: string | undefined;
+  displayName?: string | undefined;
+}
+export interface GoogleCloudDialogflowV2DialogflowAssistAnswer {
+  intentSuggestion?: GoogleCloudDialogflowV2IntentSuggestion | undefined;
+  queryResult?: GoogleCloudDialogflowV2QueryResult | undefined;
+  answerRecord?: string | undefined;
+}
+export interface GoogleCloudDialogflowV2StreamingReactiveCompanionSuggestionsResponseReactiveModeResponse {
+  response?: string | undefined;
+  groundingMetadata?: GoogleCloudDialogflowV2GroundingMetadata | undefined;
+  toolCalls?: GoogleCloudDialogflowV2ToolCallSuggestionList | undefined;
+}
+export interface GoogleCloudDialogflowV2AgentAssistantRecord {
+  faqAnswer?: GoogleCloudDialogflowV2FaqAnswer | undefined;
+  companionSuggestion?: GoogleCloudDialogflowV2CompanionSuggestion | undefined;
+  dialogflowAssistAnswer?: GoogleCloudDialogflowV2DialogflowAssistAnswer | undefined;
+  articleSuggestionAnswer?: GoogleCloudDialogflowV2ArticleAnswer | undefined;
+  reactiveCompanionSuggestion?:
+    | GoogleCloudDialogflowV2StreamingReactiveCompanionSuggestionsResponseReactiveModeResponse
+    | undefined;
+  generatorSuggestion?: GoogleCloudDialogflowV2GeneratorSuggestion | undefined;
 }
 export interface GoogleCloudDialogflowV2AnswerRecord {
-  agentAssistantRecord?: GoogleCloudDialogflowV2AgentAssistantRecord | undefined;
   answerFeedback?: GoogleCloudDialogflowV2AnswerFeedback | undefined;
+  agentAssistantRecord?: GoogleCloudDialogflowV2AgentAssistantRecord | undefined;
   name?: string | undefined;
 }
 export type GoogleCloudDialogflowV2AnswerRecordList = Array<GoogleCloudDialogflowV2AnswerRecord>;
@@ -3848,9 +3852,9 @@ export interface GoogleCloudDialogflowV2ListAnswerRecordsResponse {
 export interface ListProjectsConversationDatasetsRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  pageToken?: string | undefined;
-  parent: string;
   pageSize?: number | undefined;
+  parent: string;
+  pageToken?: string | undefined;
 }
 export type GoogleCloudDialogflowV2ConversationDatasetList =
   Array<GoogleCloudDialogflowV2ConversationDataset>;
@@ -3861,34 +3865,34 @@ export interface GoogleCloudDialogflowV2ListConversationDatasetsResponse {
 export interface ListProjectsConversationModelsRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  parent: string;
   pageSize?: number | undefined;
   pageToken?: string | undefined;
+  parent: string;
 }
 export type GoogleCloudDialogflowV2ConversationModelList =
   Array<GoogleCloudDialogflowV2ConversationModel>;
 export interface GoogleCloudDialogflowV2ListConversationModelsResponse {
-  conversationModels?: GoogleCloudDialogflowV2ConversationModelList | undefined;
   nextPageToken?: string | undefined;
+  conversationModels?: GoogleCloudDialogflowV2ConversationModelList | undefined;
 }
 export interface ListProjectsConversationModelsEvaluationsRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  pageToken?: string | undefined;
-  parent: string;
   pageSize?: number | undefined;
+  parent: string;
+  pageToken?: string | undefined;
 }
 export type GoogleCloudDialogflowV2ConversationModelEvaluationList =
   Array<GoogleCloudDialogflowV2ConversationModelEvaluation>;
 export interface GoogleCloudDialogflowV2ListConversationModelEvaluationsResponse {
-  nextPageToken?: string | undefined;
   conversationModelEvaluations?: GoogleCloudDialogflowV2ConversationModelEvaluationList | undefined;
+  nextPageToken?: string | undefined;
 }
 export interface ListProjectsConversationProfilesRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  pageSize?: number | undefined;
   pageToken?: string | undefined;
+  pageSize?: number | undefined;
   parent: string;
 }
 export type GoogleCloudDialogflowV2ConversationProfileList =
@@ -3900,10 +3904,10 @@ export interface GoogleCloudDialogflowV2ListConversationProfilesResponse {
 export interface ListProjectsConversationsRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  filter?: string | undefined;
-  pageToken?: string | undefined;
   pageSize?: number | undefined;
+  pageToken?: string | undefined;
   parent: string;
+  filter?: string | undefined;
 }
 export type GoogleCloudDialogflowV2ConversationList = Array<GoogleCloudDialogflowV2Conversation>;
 export interface GoogleCloudDialogflowV2ListConversationsResponse {
@@ -3913,26 +3917,26 @@ export interface GoogleCloudDialogflowV2ListConversationsResponse {
 export interface ListProjectsConversationsMessagesRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
+  pageSize?: number | undefined;
   parent: string;
   pageToken?: string | undefined;
-  pageSize?: number | undefined;
   filter?: string | undefined;
 }
 export interface GoogleCloudDialogflowV2ListMessagesResponse {
-  messages?: GoogleCloudDialogflowV2MessageList | undefined;
   nextPageToken?: string | undefined;
+  messages?: GoogleCloudDialogflowV2MessageList | undefined;
 }
 export interface ListProjectsConversationsParticipantsRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  pageToken?: string | undefined;
   parent: string;
+  pageToken?: string | undefined;
   pageSize?: number | undefined;
 }
 export type GoogleCloudDialogflowV2ParticipantList = Array<GoogleCloudDialogflowV2Participant>;
 export interface GoogleCloudDialogflowV2ListParticipantsResponse {
-  nextPageToken?: string | undefined;
   participants?: GoogleCloudDialogflowV2ParticipantList | undefined;
+  nextPageToken?: string | undefined;
 }
 export interface ListProjectsGeneratorsRequest {
   /** Selector specifying which fields to include in a partial response. */
@@ -3943,53 +3947,53 @@ export interface ListProjectsGeneratorsRequest {
 }
 export type GoogleCloudDialogflowV2GeneratorList = Array<GoogleCloudDialogflowV2Generator>;
 export interface GoogleCloudDialogflowV2ListGeneratorsResponse {
-  nextPageToken?: string | undefined;
   generators?: GoogleCloudDialogflowV2GeneratorList | undefined;
+  nextPageToken?: string | undefined;
 }
 export interface ListProjectsKnowledgeBasesRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  pageToken?: string | undefined;
   pageSize?: number | undefined;
   parent: string;
   filter?: string | undefined;
+  pageToken?: string | undefined;
 }
 export interface ListProjectsKnowledgeBasesDocumentsRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
   pageToken?: string | undefined;
-  filter?: string | undefined;
   parent: string;
+  filter?: string | undefined;
   pageSize?: number | undefined;
 }
 export interface ListProjectsLocationsRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
   pageToken?: string | undefined;
-  extraLocationTypes?: StringList | undefined;
   name: string;
-  filter?: string | undefined;
   pageSize?: number | undefined;
+  extraLocationTypes?: StringList | undefined;
+  filter?: string | undefined;
 }
 export type GoogleCloudLocationLocationList = Array<GoogleCloudLocationLocation>;
 export interface GoogleCloudLocationListLocationsResponse {
-  locations?: GoogleCloudLocationLocationList | undefined;
   nextPageToken?: string | undefined;
+  locations?: GoogleCloudLocationLocationList | undefined;
 }
 export interface ListProjectsLocationsAgentEntityTypesRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  pageToken?: string | undefined;
-  pageSize?: number | undefined;
-  languageCode?: string | undefined;
   parent: string;
+  pageToken?: string | undefined;
+  languageCode?: string | undefined;
+  pageSize?: number | undefined;
 }
 export interface ListProjectsLocationsAgentEnvironmentsRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
+  pageToken?: string | undefined;
   pageSize?: number | undefined;
   parent: string;
-  pageToken?: string | undefined;
 }
 export type ListProjectsLocationsAgentEnvironmentsIntentsIntentViewEnum =
   | "INTENT_VIEW_UNSPECIFIED"
@@ -3997,28 +4001,28 @@ export type ListProjectsLocationsAgentEnvironmentsIntentsIntentViewEnum =
 export interface ListProjectsLocationsAgentEnvironmentsIntentsRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
+  pageSize?: number | undefined;
+  parent: string;
+  languageCode?: string | undefined;
   pageToken?: string | undefined;
   intentView?:
     | ListProjectsLocationsAgentEnvironmentsIntentsIntentViewEnum
     | (string & {})
     | undefined;
-  languageCode?: string | undefined;
-  parent: string;
-  pageSize?: number | undefined;
 }
 export interface ListProjectsLocationsAgentEnvironmentsUsersSessionsContextsRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
+  parent: string;
   pageToken?: string | undefined;
   pageSize?: number | undefined;
-  parent: string;
 }
 export interface ListProjectsLocationsAgentEnvironmentsUsersSessionsEntityTypesRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  pageSize?: number | undefined;
   pageToken?: string | undefined;
   parent: string;
+  pageSize?: number | undefined;
 }
 export type ListProjectsLocationsAgentIntentsIntentViewEnum =
   | "INTENT_VIEW_UNSPECIFIED"
@@ -4026,25 +4030,25 @@ export type ListProjectsLocationsAgentIntentsIntentViewEnum =
 export interface ListProjectsLocationsAgentIntentsRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  parent: string;
-  languageCode?: string | undefined;
-  pageSize?: number | undefined;
-  pageToken?: string | undefined;
   intentView?: ListProjectsLocationsAgentIntentsIntentViewEnum | (string & {}) | undefined;
+  languageCode?: string | undefined;
+  pageToken?: string | undefined;
+  pageSize?: number | undefined;
+  parent: string;
 }
 export interface ListProjectsLocationsAgentSessionsContextsRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  pageSize?: number | undefined;
   parent: string;
   pageToken?: string | undefined;
+  pageSize?: number | undefined;
 }
 export interface ListProjectsLocationsAgentSessionsEntityTypesRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
   parent: string;
-  pageToken?: string | undefined;
   pageSize?: number | undefined;
+  pageToken?: string | undefined;
 }
 export interface ListProjectsLocationsAgentVersionsRequest {
   /** Selector specifying which fields to include in a partial response. */
@@ -4056,58 +4060,58 @@ export interface ListProjectsLocationsAgentVersionsRequest {
 export interface ListProjectsLocationsAnswerRecordsRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  parent: string;
   pageSize?: number | undefined;
-  pageToken?: string | undefined;
   filter?: string | undefined;
+  parent: string;
+  pageToken?: string | undefined;
 }
 export interface ListProjectsLocationsCompanionAgentsRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  parent: string;
-  pageToken?: string | undefined;
   pageSize?: number | undefined;
+  pageToken?: string | undefined;
+  parent: string;
 }
 export type GoogleCloudDialogflowV2CompanionAgentList =
   Array<GoogleCloudDialogflowV2CompanionAgent>;
 export interface GoogleCloudDialogflowV2ListCompanionAgentsResponse {
-  companionAgents?: GoogleCloudDialogflowV2CompanionAgentList | undefined;
   nextPageToken?: string | undefined;
+  companionAgents?: GoogleCloudDialogflowV2CompanionAgentList | undefined;
 }
 export interface ListProjectsLocationsConversationDatasetsRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  parent: string;
-  pageSize?: number | undefined;
   pageToken?: string | undefined;
+  pageSize?: number | undefined;
+  parent: string;
 }
 export interface ListProjectsLocationsConversationModelsRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  parent: string;
-  pageSize?: number | undefined;
   pageToken?: string | undefined;
+  pageSize?: number | undefined;
+  parent: string;
 }
 export interface ListProjectsLocationsConversationModelsEvaluationsRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
+  pageToken?: string | undefined;
   pageSize?: number | undefined;
   parent: string;
-  pageToken?: string | undefined;
 }
 export interface ListProjectsLocationsConversationProfilesRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  pageSize?: number | undefined;
-  parent: string;
   pageToken?: string | undefined;
+  parent: string;
+  pageSize?: number | undefined;
 }
 export interface ListProjectsLocationsConversationsRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
+  parent: string;
   pageSize?: number | undefined;
   filter?: string | undefined;
-  parent: string;
   pageToken?: string | undefined;
 }
 export interface ListProjectsLocationsConversationsMessagesRequest {
@@ -4122,15 +4126,15 @@ export interface ListProjectsLocationsConversationsParticipantsRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
   parent: string;
-  pageSize?: number | undefined;
   pageToken?: string | undefined;
+  pageSize?: number | undefined;
 }
 export interface ListProjectsLocationsGeneratorsRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  pageSize?: number | undefined;
-  pageToken?: string | undefined;
   parent: string;
+  pageToken?: string | undefined;
+  pageSize?: number | undefined;
 }
 export interface ListProjectsLocationsGeneratorsEvaluationsRequest {
   /** Selector specifying which fields to include in a partial response. */
@@ -4148,40 +4152,40 @@ export interface GoogleCloudDialogflowV2ListGeneratorEvaluationsResponse {
 export interface ListProjectsLocationsKnowledgeBasesRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  parent: string;
+  filter?: string | undefined;
   pageToken?: string | undefined;
   pageSize?: number | undefined;
-  filter?: string | undefined;
+  parent: string;
 }
 export interface ListProjectsLocationsKnowledgeBasesDocumentsRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  pageToken?: string | undefined;
-  pageSize?: number | undefined;
   filter?: string | undefined;
+  pageSize?: number | undefined;
   parent: string;
+  pageToken?: string | undefined;
 }
 export interface ListProjectsLocationsOperationsRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  filter?: string | undefined;
-  pageToken?: string | undefined;
-  name: string;
-  returnPartialSuccess?: boolean | undefined;
   pageSize?: number | undefined;
+  returnPartialSuccess?: boolean | undefined;
+  name: string;
+  pageToken?: string | undefined;
+  filter?: string | undefined;
 }
 export type GoogleLongrunningOperationList = Array<GoogleLongrunningOperation>;
 export interface GoogleLongrunningListOperationsResponse {
+  unreachable?: StringList | undefined;
   nextPageToken?: string | undefined;
   operations?: GoogleLongrunningOperationList | undefined;
-  unreachable?: StringList | undefined;
 }
 export interface ListProjectsLocationsSipTrunksRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
   pageSize?: number | undefined;
-  pageToken?: string | undefined;
   parent: string;
+  pageToken?: string | undefined;
 }
 export type GoogleCloudDialogflowV2SipTrunkList = Array<GoogleCloudDialogflowV2SipTrunk>;
 export interface GoogleCloudDialogflowV2ListSipTrunksResponse {
@@ -4192,22 +4196,22 @@ export interface ListProjectsLocationsToolsRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
   pageSize?: number | undefined;
-  parent: string;
   pageToken?: string | undefined;
+  parent: string;
 }
 export type GoogleCloudDialogflowV2ToolList = Array<GoogleCloudDialogflowV2Tool>;
 export interface GoogleCloudDialogflowV2ListToolsResponse {
-  nextPageToken?: string | undefined;
   tools?: GoogleCloudDialogflowV2ToolList | undefined;
+  nextPageToken?: string | undefined;
 }
 export interface ListProjectsOperationsRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
+  pageSize?: number | undefined;
+  name: string;
+  pageToken?: string | undefined;
   filter?: string | undefined;
   returnPartialSuccess?: boolean | undefined;
-  pageSize?: number | undefined;
-  pageToken?: string | undefined;
-  name: string;
 }
 export interface PatchProjectsAgentEntityTypesRequest extends Omit<
   GoogleCloudDialogflowV2EntityType,
@@ -4215,9 +4219,9 @@ export interface PatchProjectsAgentEntityTypesRequest extends Omit<
 > {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  name: string;
-  languageCode?: string | undefined;
   updateMask?: string | undefined;
+  languageCode?: string | undefined;
+  name: string;
 }
 export interface PatchProjectsAgentEnvironmentsRequest extends Omit<
   GoogleCloudDialogflowV2Environment,
@@ -4256,10 +4260,10 @@ export interface PatchProjectsAgentIntentsRequest extends Omit<
 > {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  name: string;
-  languageCode?: string | undefined;
   updateMask?: string | undefined;
   intentView?: PatchProjectsAgentIntentsIntentViewEnum | (string & {}) | undefined;
+  name: string;
+  languageCode?: string | undefined;
 }
 export interface PatchProjectsAgentKnowledgeBasesRequest extends Omit<
   GoogleCloudDialogflowV2KnowledgeBase,
@@ -4267,8 +4271,8 @@ export interface PatchProjectsAgentKnowledgeBasesRequest extends Omit<
 > {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  name: string;
   updateMask?: string | undefined;
+  name: string;
 }
 export interface PatchProjectsAgentKnowledgeBasesDocumentsRequest extends Omit<
   GoogleCloudDialogflowV2Document,
@@ -4285,8 +4289,8 @@ export interface PatchProjectsAgentSessionsContextsRequest extends Omit<
 > {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  name: string;
   updateMask?: string | undefined;
+  name: string;
 }
 export interface PatchProjectsAgentSessionsEntityTypesRequest extends Omit<
   GoogleCloudDialogflowV2SessionEntityType,
@@ -4294,8 +4298,8 @@ export interface PatchProjectsAgentSessionsEntityTypesRequest extends Omit<
 > {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  updateMask?: string | undefined;
   name: string;
+  updateMask?: string | undefined;
 }
 export interface PatchProjectsAgentVersionsRequest extends Omit<
   GoogleCloudDialogflowV2Version,
@@ -4312,8 +4316,8 @@ export interface PatchProjectsAnswerRecordsRequest extends Omit<
 > {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  updateMask?: string | undefined;
   name: string;
+  updateMask?: string | undefined;
 }
 export interface PatchProjectsConversationProfilesRequest extends Omit<
   GoogleCloudDialogflowV2ConversationProfile,
@@ -4321,8 +4325,8 @@ export interface PatchProjectsConversationProfilesRequest extends Omit<
 > {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  name: string;
   updateMask?: string | undefined;
+  name: string;
 }
 export interface PatchProjectsConversationsParticipantsRequest extends Omit<
   GoogleCloudDialogflowV2Participant,
@@ -4330,8 +4334,8 @@ export interface PatchProjectsConversationsParticipantsRequest extends Omit<
 > {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  name: string;
   updateMask?: string | undefined;
+  name: string;
 }
 export interface PatchProjectsKnowledgeBasesRequest extends Omit<
   GoogleCloudDialogflowV2KnowledgeBase,
@@ -4339,8 +4343,8 @@ export interface PatchProjectsKnowledgeBasesRequest extends Omit<
 > {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  updateMask?: string | undefined;
   name: string;
+  updateMask?: string | undefined;
 }
 export interface PatchProjectsKnowledgeBasesDocumentsRequest extends Omit<
   GoogleCloudDialogflowV2Document,
@@ -4348,8 +4352,8 @@ export interface PatchProjectsKnowledgeBasesDocumentsRequest extends Omit<
 > {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  updateMask?: string | undefined;
   name: string;
+  updateMask?: string | undefined;
 }
 export interface PatchProjectsLocationsAgentEntityTypesRequest extends Omit<
   GoogleCloudDialogflowV2EntityType,
@@ -4367,9 +4371,9 @@ export interface PatchProjectsLocationsAgentEnvironmentsRequest extends Omit<
 > {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
+  name: string;
   allowLoadToDraftAndDiscardChanges?: boolean | undefined;
   updateMask?: string | undefined;
-  name: string;
 }
 export interface PatchProjectsLocationsAgentEnvironmentsUsersSessionsContextsRequest extends Omit<
   GoogleCloudDialogflowV2Context,
@@ -4377,8 +4381,8 @@ export interface PatchProjectsLocationsAgentEnvironmentsUsersSessionsContextsReq
 > {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  name: string;
   updateMask?: string | undefined;
+  name: string;
 }
 export interface PatchProjectsLocationsAgentEnvironmentsUsersSessionsEntityTypesRequest extends Omit<
   GoogleCloudDialogflowV2SessionEntityType,
@@ -4399,9 +4403,9 @@ export interface PatchProjectsLocationsAgentIntentsRequest extends Omit<
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
   languageCode?: string | undefined;
-  name: string;
   updateMask?: string | undefined;
   intentView?: PatchProjectsLocationsAgentIntentsIntentViewEnum | (string & {}) | undefined;
+  name: string;
 }
 export interface PatchProjectsLocationsAgentSessionsContextsRequest extends Omit<
   GoogleCloudDialogflowV2Context,
@@ -4409,8 +4413,8 @@ export interface PatchProjectsLocationsAgentSessionsContextsRequest extends Omit
 > {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  updateMask?: string | undefined;
   name: string;
+  updateMask?: string | undefined;
 }
 export interface PatchProjectsLocationsAgentSessionsEntityTypesRequest extends Omit<
   GoogleCloudDialogflowV2SessionEntityType,
@@ -4418,8 +4422,8 @@ export interface PatchProjectsLocationsAgentSessionsEntityTypesRequest extends O
 > {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  name: string;
   updateMask?: string | undefined;
+  name: string;
 }
 export interface PatchProjectsLocationsAgentVersionsRequest extends Omit<
   GoogleCloudDialogflowV2Version,
@@ -4427,8 +4431,8 @@ export interface PatchProjectsLocationsAgentVersionsRequest extends Omit<
 > {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  name: string;
   updateMask?: string | undefined;
+  name: string;
 }
 export interface PatchProjectsLocationsAnswerRecordsRequest extends Omit<
   GoogleCloudDialogflowV2AnswerRecord,
@@ -4436,8 +4440,8 @@ export interface PatchProjectsLocationsAnswerRecordsRequest extends Omit<
 > {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  updateMask?: string | undefined;
   name: string;
+  updateMask?: string | undefined;
 }
 export interface PatchProjectsLocationsCompanionAgentsRequest extends Omit<
   GoogleCloudDialogflowV2CompanionAgent,
@@ -4445,8 +4449,8 @@ export interface PatchProjectsLocationsCompanionAgentsRequest extends Omit<
 > {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  name: string;
   updateMask?: string | undefined;
+  name: string;
 }
 export interface PatchProjectsLocationsConversationProfilesRequest extends Omit<
   GoogleCloudDialogflowV2ConversationProfile,
@@ -4463,8 +4467,8 @@ export interface PatchProjectsLocationsConversationsParticipantsRequest extends 
 > {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  name: string;
   updateMask?: string | undefined;
+  name: string;
 }
 export interface PatchProjectsLocationsGeneratorsRequest extends Omit<
   GoogleCloudDialogflowV2Generator,
@@ -4512,9 +4516,9 @@ export interface PatchProjectsLocationsToolsRequest extends Omit<
   updateMask?: string | undefined;
 }
 export interface GoogleCloudDialogflowV2ReloadDocumentRequest {
-  smartMessagingPartialUpdate?: boolean | undefined;
-  importGcsCustomMetadata?: boolean | undefined;
   contentUri?: string | undefined;
+  importGcsCustomMetadata?: boolean | undefined;
+  smartMessagingPartialUpdate?: boolean | undefined;
 }
 export interface ReloadProjectsAgentKnowledgeBasesDocumentsRequest extends GoogleCloudDialogflowV2ReloadDocumentRequest {
   /** Selector specifying which fields to include in a partial response. */
@@ -4531,56 +4535,57 @@ export interface ReloadProjectsLocationsKnowledgeBasesDocumentsRequest extends G
   fields?: string | undefined;
   name: string;
 }
-export type GoogleCloudDialogflowV2RestoreAgentRequest = GoogleCloudDialogflowV2ImportAgentRequest;
-export interface RestoreProjectsAgentRequest extends GoogleCloudDialogflowV2ImportAgentRequest {
+export interface GoogleCloudDialogflowV2RestoreAgentRequest {
+  agentContent?: string | undefined;
+  agentUri?: string | undefined;
+}
+export interface RestoreProjectsAgentRequest extends GoogleCloudDialogflowV2RestoreAgentRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
   parent: string;
 }
-export interface RestoreProjectsLocationsAgentRequest extends GoogleCloudDialogflowV2ImportAgentRequest {
+export interface RestoreProjectsLocationsAgentRequest extends GoogleCloudDialogflowV2RestoreAgentRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
   parent: string;
 }
-export interface GoogleCloudDialogflowV2SearchKnowledgeRequestSearchConfigFilterSpecs {
-  filter?: string | undefined;
-  dataStores?: StringList | undefined;
-}
-export type GoogleCloudDialogflowV2SearchKnowledgeRequestSearchConfigFilterSpecsList =
-  Array<GoogleCloudDialogflowV2SearchKnowledgeRequestSearchConfigFilterSpecs>;
+export type GoogleCloudDialogflowV2SearchKnowledgeRequestQuerySourceEnum =
+  | "QUERY_SOURCE_UNSPECIFIED"
+  | "AGENT_QUERY"
+  | "SUGGESTED_QUERY";
 export interface GoogleCloudDialogflowV2SearchKnowledgeRequestSearchConfigBoostSpecsBoostSpecConditionBoostSpecBoostControlSpecControlPoint {
-  boostAmount?: number | undefined;
   attributeValue?: string | undefined;
+  boostAmount?: number | undefined;
 }
 export type GoogleCloudDialogflowV2SearchKnowledgeRequestSearchConfigBoostSpecsBoostSpecConditionBoostSpecBoostControlSpecControlPointList =
   Array<GoogleCloudDialogflowV2SearchKnowledgeRequestSearchConfigBoostSpecsBoostSpecConditionBoostSpecBoostControlSpecControlPoint>;
-export type GoogleCloudDialogflowV2SearchKnowledgeRequestSearchConfigBoostSpecsBoostSpecConditionBoostSpecBoostControlSpecInterpolationTypeEnum =
-  | "INTERPOLATION_TYPE_UNSPECIFIED"
-  | "LINEAR";
 export type GoogleCloudDialogflowV2SearchKnowledgeRequestSearchConfigBoostSpecsBoostSpecConditionBoostSpecBoostControlSpecAttributeTypeEnum =
   | "ATTRIBUTE_TYPE_UNSPECIFIED"
   | "NUMERICAL"
   | "FRESHNESS";
+export type GoogleCloudDialogflowV2SearchKnowledgeRequestSearchConfigBoostSpecsBoostSpecConditionBoostSpecBoostControlSpecInterpolationTypeEnum =
+  | "INTERPOLATION_TYPE_UNSPECIFIED"
+  | "LINEAR";
 export interface GoogleCloudDialogflowV2SearchKnowledgeRequestSearchConfigBoostSpecsBoostSpecConditionBoostSpecBoostControlSpec {
   controlPoints?:
     | GoogleCloudDialogflowV2SearchKnowledgeRequestSearchConfigBoostSpecsBoostSpecConditionBoostSpecBoostControlSpecControlPointList
+    | undefined;
+  attributeType?:
+    | GoogleCloudDialogflowV2SearchKnowledgeRequestSearchConfigBoostSpecsBoostSpecConditionBoostSpecBoostControlSpecAttributeTypeEnum
+    | (string & {})
     | undefined;
   fieldName?: string | undefined;
   interpolationType?:
     | GoogleCloudDialogflowV2SearchKnowledgeRequestSearchConfigBoostSpecsBoostSpecConditionBoostSpecBoostControlSpecInterpolationTypeEnum
     | (string & {})
     | undefined;
-  attributeType?:
-    | GoogleCloudDialogflowV2SearchKnowledgeRequestSearchConfigBoostSpecsBoostSpecConditionBoostSpecBoostControlSpecAttributeTypeEnum
-    | (string & {})
-    | undefined;
 }
 export interface GoogleCloudDialogflowV2SearchKnowledgeRequestSearchConfigBoostSpecsBoostSpecConditionBoostSpec {
+  boost?: number | undefined;
   boostControlSpec?:
     | GoogleCloudDialogflowV2SearchKnowledgeRequestSearchConfigBoostSpecsBoostSpecConditionBoostSpecBoostControlSpec
     | undefined;
   condition?: string | undefined;
-  boost?: number | undefined;
 }
 export type GoogleCloudDialogflowV2SearchKnowledgeRequestSearchConfigBoostSpecsBoostSpecConditionBoostSpecList =
   Array<GoogleCloudDialogflowV2SearchKnowledgeRequestSearchConfigBoostSpecsBoostSpecConditionBoostSpec>;
@@ -4599,30 +4604,32 @@ export interface GoogleCloudDialogflowV2SearchKnowledgeRequestSearchConfigBoostS
 }
 export type GoogleCloudDialogflowV2SearchKnowledgeRequestSearchConfigBoostSpecsList =
   Array<GoogleCloudDialogflowV2SearchKnowledgeRequestSearchConfigBoostSpecs>;
+export interface GoogleCloudDialogflowV2SearchKnowledgeRequestSearchConfigFilterSpecs {
+  filter?: string | undefined;
+  dataStores?: StringList | undefined;
+}
+export type GoogleCloudDialogflowV2SearchKnowledgeRequestSearchConfigFilterSpecsList =
+  Array<GoogleCloudDialogflowV2SearchKnowledgeRequestSearchConfigFilterSpecs>;
 export interface GoogleCloudDialogflowV2SearchKnowledgeRequestSearchConfig {
+  boostSpecs?: GoogleCloudDialogflowV2SearchKnowledgeRequestSearchConfigBoostSpecsList | undefined;
   filterSpecs?:
     | GoogleCloudDialogflowV2SearchKnowledgeRequestSearchConfigFilterSpecsList
     | undefined;
-  boostSpecs?: GoogleCloudDialogflowV2SearchKnowledgeRequestSearchConfigBoostSpecsList | undefined;
 }
-export type GoogleCloudDialogflowV2SearchKnowledgeRequestQuerySourceEnum =
-  | "QUERY_SOURCE_UNSPECIFIED"
-  | "AGENT_QUERY"
-  | "SUGGESTED_QUERY";
 export interface GoogleCloudDialogflowV2SearchKnowledgeRequest {
-  conversationProfile?: string | undefined;
-  parent?: string | undefined;
-  latestMessage?: string | undefined;
-  exactSearch?: boolean | undefined;
-  query?: GoogleCloudDialogflowV2TextInput | undefined;
-  sessionId?: string | undefined;
-  endUserMetadata?: DocumentMap | undefined;
-  searchConfig?: GoogleCloudDialogflowV2SearchKnowledgeRequestSearchConfig | undefined;
-  conversation?: string | undefined;
   querySource?:
     | GoogleCloudDialogflowV2SearchKnowledgeRequestQuerySourceEnum
     | (string & {})
     | undefined;
+  conversation?: string | undefined;
+  latestMessage?: string | undefined;
+  endUserMetadata?: DocumentMap | undefined;
+  exactSearch?: boolean | undefined;
+  parent?: string | undefined;
+  conversationProfile?: string | undefined;
+  sessionId?: string | undefined;
+  query?: GoogleCloudDialogflowV2TextInput | undefined;
+  searchConfig?: GoogleCloudDialogflowV2SearchKnowledgeRequestSearchConfig | undefined;
 }
 export interface SearchKnowledgeProjectsConversationsSuggestionsRequest extends Omit<
   GoogleCloudDialogflowV2SearchKnowledgeRequest,
@@ -4632,29 +4639,6 @@ export interface SearchKnowledgeProjectsConversationsSuggestionsRequest extends 
   fields?: string | undefined;
   conversation: string;
 }
-export type GoogleCloudDialogflowV2SearchKnowledgeAnswerAnswerTypeEnum =
-  | "ANSWER_TYPE_UNSPECIFIED"
-  | "FAQ"
-  | "GENERATIVE"
-  | "INTENT"
-  | "PLAYBOOK"
-  | "EVENT";
-export interface GoogleCloudDialogflowV2SearchKnowledgeAnswerAnswerSource {
-  metadata?: DocumentMap | undefined;
-  uri?: string | undefined;
-  snippet?: string | undefined;
-  title?: string | undefined;
-}
-export type GoogleCloudDialogflowV2SearchKnowledgeAnswerAnswerSourceList =
-  Array<GoogleCloudDialogflowV2SearchKnowledgeAnswerAnswerSource>;
-export interface GoogleCloudDialogflowV2SearchKnowledgeAnswer {
-  answerType?: GoogleCloudDialogflowV2SearchKnowledgeAnswerAnswerTypeEnum | undefined;
-  answer?: string | undefined;
-  answerRecord?: string | undefined;
-  answerSources?: GoogleCloudDialogflowV2SearchKnowledgeAnswerAnswerSourceList | undefined;
-}
-export type GoogleCloudDialogflowV2SearchKnowledgeAnswerList =
-  Array<GoogleCloudDialogflowV2SearchKnowledgeAnswer>;
 export type GoogleCloudDialogflowV2SearchKnowledgeDebugInfoDatastoreResponseReasonEnum =
   | "DATASTORE_RESPONSE_REASON_UNSPECIFIED"
   | "NONE"
@@ -4672,22 +4656,45 @@ export interface GoogleCloudDialogflowV2SearchKnowledgeDebugInfoSearchKnowledgeB
   thirdPartyConnectorAllowed?: boolean | undefined;
 }
 export interface GoogleCloudDialogflowV2SearchKnowledgeDebugInfo {
-  cesDebugInfo?: DocumentMap | undefined;
-  datastoreResponseReason?:
-    | GoogleCloudDialogflowV2SearchKnowledgeDebugInfoDatastoreResponseReasonEnum
-    | undefined;
   ingestedContextReferenceDebugInfo?:
     | GoogleCloudDialogflowV2IngestedContextReferenceDebugInfo
     | undefined;
+  datastoreResponseReason?:
+    | GoogleCloudDialogflowV2SearchKnowledgeDebugInfoDatastoreResponseReasonEnum
+    | undefined;
+  cesDebugInfo?: DocumentMap | undefined;
   serviceLatency?: GoogleCloudDialogflowV2ServiceLatency | undefined;
   searchKnowledgeBehavior?:
     | GoogleCloudDialogflowV2SearchKnowledgeDebugInfoSearchKnowledgeBehavior
     | undefined;
 }
+export type GoogleCloudDialogflowV2SearchKnowledgeAnswerAnswerTypeEnum =
+  | "ANSWER_TYPE_UNSPECIFIED"
+  | "FAQ"
+  | "GENERATIVE"
+  | "INTENT"
+  | "PLAYBOOK"
+  | "EVENT";
+export interface GoogleCloudDialogflowV2SearchKnowledgeAnswerAnswerSource {
+  uri?: string | undefined;
+  snippet?: string | undefined;
+  title?: string | undefined;
+  metadata?: DocumentMap | undefined;
+}
+export type GoogleCloudDialogflowV2SearchKnowledgeAnswerAnswerSourceList =
+  Array<GoogleCloudDialogflowV2SearchKnowledgeAnswerAnswerSource>;
+export interface GoogleCloudDialogflowV2SearchKnowledgeAnswer {
+  answer?: string | undefined;
+  answerType?: GoogleCloudDialogflowV2SearchKnowledgeAnswerAnswerTypeEnum | undefined;
+  answerSources?: GoogleCloudDialogflowV2SearchKnowledgeAnswerAnswerSourceList | undefined;
+  answerRecord?: string | undefined;
+}
+export type GoogleCloudDialogflowV2SearchKnowledgeAnswerList =
+  Array<GoogleCloudDialogflowV2SearchKnowledgeAnswer>;
 export interface GoogleCloudDialogflowV2SearchKnowledgeResponse {
+  searchKnowledgeDebugInfo?: GoogleCloudDialogflowV2SearchKnowledgeDebugInfo | undefined;
   rewrittenQuery?: string | undefined;
   answers?: GoogleCloudDialogflowV2SearchKnowledgeAnswerList | undefined;
-  searchKnowledgeDebugInfo?: GoogleCloudDialogflowV2SearchKnowledgeDebugInfo | undefined;
 }
 export interface SearchKnowledgeProjectsLocationsConversationsSuggestionsRequest extends Omit<
   GoogleCloudDialogflowV2SearchKnowledgeRequest,
@@ -4716,27 +4723,27 @@ export interface SearchKnowledgeProjectsSuggestionsRequest extends Omit<
 export interface SearchProjectsAgentRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  parent: string;
   pageSize?: number | undefined;
   pageToken?: string | undefined;
+  parent: string;
 }
 export type GoogleCloudDialogflowV2AgentList = Array<GoogleCloudDialogflowV2Agent>;
 export interface GoogleCloudDialogflowV2SearchAgentsResponse {
-  nextPageToken?: string | undefined;
   agents?: GoogleCloudDialogflowV2AgentList | undefined;
+  nextPageToken?: string | undefined;
 }
 export interface SearchProjectsLocationsAgentRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  parent: string;
   pageToken?: string | undefined;
   pageSize?: number | undefined;
+  parent: string;
 }
 export interface SetAgentProjectsRequest extends Omit<GoogleCloudDialogflowV2Agent, "parent"> {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  updateMask?: string | undefined;
   parent: string;
+  updateMask?: string | undefined;
 }
 export interface SetAgentProjectsLocationsRequest extends Omit<
   GoogleCloudDialogflowV2Agent,
@@ -4787,9 +4794,9 @@ export interface SuggestArticlesProjectsLocationsConversationsParticipantsSugges
   parent: string;
 }
 export interface GoogleCloudDialogflowV2SuggestConversationSummaryRequest {
-  latestMessage?: string | undefined;
   assistQueryParams?: GoogleCloudDialogflowV2AssistQueryParameters | undefined;
   contextSize?: number | undefined;
+  latestMessage?: string | undefined;
 }
 export interface SuggestConversationSummaryProjectsConversationsSuggestionsRequest extends GoogleCloudDialogflowV2SuggestConversationSummaryRequest {
   /** Selector specifying which fields to include in a partial response. */
@@ -4803,18 +4810,18 @@ export interface GoogleCloudDialogflowV2SuggestConversationSummaryResponseSummar
 export type GoogleCloudDialogflowV2SuggestConversationSummaryResponseSummarySummarySectionList =
   Array<GoogleCloudDialogflowV2SuggestConversationSummaryResponseSummarySummarySection>;
 export interface GoogleCloudDialogflowV2SuggestConversationSummaryResponseSummary {
-  answerRecord?: string | undefined;
   sortedTextSections?:
     | GoogleCloudDialogflowV2SuggestConversationSummaryResponseSummarySummarySectionList
     | undefined;
   textSections?: StringMap | undefined;
-  baselineModelVersion?: string | undefined;
   text?: string | undefined;
+  baselineModelVersion?: string | undefined;
+  answerRecord?: string | undefined;
 }
 export interface GoogleCloudDialogflowV2SuggestConversationSummaryResponse {
-  latestMessage?: string | undefined;
   summary?: GoogleCloudDialogflowV2SuggestConversationSummaryResponseSummary | undefined;
   contextSize?: number | undefined;
+  latestMessage?: string | undefined;
 }
 export interface SuggestConversationSummaryProjectsLocationsConversationsSuggestionsRequest extends GoogleCloudDialogflowV2SuggestConversationSummaryRequest {
   /** Selector specifying which fields to include in a partial response. */
@@ -4822,20 +4829,20 @@ export interface SuggestConversationSummaryProjectsLocationsConversationsSuggest
   conversation: string;
 }
 export type GoogleCloudDialogflowV2SuggestFaqAnswersRequest =
-  GoogleCloudDialogflowV2SuggestConversationSummaryRequest;
-export interface SuggestFaqAnswersProjectsConversationsParticipantsSuggestionsRequest extends GoogleCloudDialogflowV2SuggestConversationSummaryRequest {
+  GoogleCloudDialogflowV2SuggestArticlesRequest;
+export interface SuggestFaqAnswersProjectsConversationsParticipantsSuggestionsRequest extends GoogleCloudDialogflowV2SuggestArticlesRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
   parent: string;
 }
-export interface SuggestFaqAnswersProjectsLocationsConversationsParticipantsSuggestionsRequest extends GoogleCloudDialogflowV2SuggestConversationSummaryRequest {
+export interface SuggestFaqAnswersProjectsLocationsConversationsParticipantsSuggestionsRequest extends GoogleCloudDialogflowV2SuggestArticlesRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
   parent: string;
 }
 export interface GoogleCloudDialogflowV2SuggestKnowledgeAssistRequest {
-  previousSuggestedQuery?: string | undefined;
   contextSize?: number | undefined;
+  previousSuggestedQuery?: string | undefined;
   latestMessage?: string | undefined;
 }
 export interface SuggestKnowledgeAssistProjectsConversationsParticipantsSuggestionsRequest extends GoogleCloudDialogflowV2SuggestKnowledgeAssistRequest {
@@ -4901,8 +4908,8 @@ export interface UpdateFulfillmentProjectsAgentRequest extends Omit<
 > {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  name: string;
   updateMask?: string | undefined;
+  name: string;
 }
 export interface UpdateFulfillmentProjectsLocationsAgentRequest extends Omit<
   GoogleCloudDialogflowV2Fulfillment,
@@ -4910,8 +4917,8 @@ export interface UpdateFulfillmentProjectsLocationsAgentRequest extends Omit<
 > {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  updateMask?: string | undefined;
   name: string;
+  updateMask?: string | undefined;
 }
 export type AnalyzeContentProjectsConversationsParticipantsError =
   | NotFound
@@ -5471,8 +5478,8 @@ export const createProjectsAgentEnvironments: API.OperationMethod<
   CreateProjectsAgentEnvironmentsError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(7552, __c236, 0) as any as S.Schema<CreateProjectsAgentEnvironmentsRequest>,
-  output: __S(7618, __c238, 2) as any as S.Schema<GoogleCloudDialogflowV2Environment>,
+  input: __S(7584, __c237, 0) as any as S.Schema<CreateProjectsAgentEnvironmentsRequest>,
+  output: __S(7650, __c239, 2) as any as S.Schema<GoogleCloudDialogflowV2Environment>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -5854,7 +5861,7 @@ export const createProjectsLocationsAgentEnvironments: API.OperationMethod<
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(10400, __c325, 0) as any as S.Schema<CreateProjectsLocationsAgentEnvironmentsRequest>,
-  output: __S(7618, __c238, 2) as any as S.Schema<GoogleCloudDialogflowV2Environment>,
+  output: __S(7650, __c239, 2) as any as S.Schema<GoogleCloudDialogflowV2Environment>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -7632,7 +7639,7 @@ export const getFulfillmentProjectsAgent: API.OperationMethod<
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(1056, __c33, 0) as any as S.Schema<GetFulfillmentProjectsAgentRequest>,
-  output: __S(7586, __c237, 2) as any as S.Schema<GoogleCloudDialogflowV2Fulfillment>,
+  output: __S(7618, __c238, 2) as any as S.Schema<GoogleCloudDialogflowV2Fulfillment>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -7649,7 +7656,7 @@ export const getFulfillmentProjectsLocationsAgent: API.OperationMethod<
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(1088, __c34, 0) as any as S.Schema<GetFulfillmentProjectsLocationsAgentRequest>,
-  output: __S(7586, __c237, 2) as any as S.Schema<GoogleCloudDialogflowV2Fulfillment>,
+  output: __S(7618, __c238, 2) as any as S.Schema<GoogleCloudDialogflowV2Fulfillment>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -7725,7 +7732,7 @@ export const getProjectsAgentEnvironments: API.OperationMethod<
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(1248, __c39, 0) as any as S.Schema<GetProjectsAgentEnvironmentsRequest>,
-  output: __S(7618, __c238, 2) as any as S.Schema<GoogleCloudDialogflowV2Environment>,
+  output: __S(7650, __c239, 2) as any as S.Schema<GoogleCloudDialogflowV2Environment>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -7927,9 +7934,9 @@ export const getProjectsConversationModelsEvaluations: API.OperationMethod<
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(1632, __c51, 0) as any as S.Schema<GetProjectsConversationModelsEvaluationsRequest>,
   output: __S(
-    10917,
+    10918,
     __c341,
-    5,
+    6,
   ) as any as S.Schema<GoogleCloudDialogflowV2ConversationModelEvaluation>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
@@ -8066,7 +8073,7 @@ export const getProjectsLocationsAgentEnvironments: API.OperationMethod<
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(2048, __c64, 0) as any as S.Schema<GetProjectsLocationsAgentEnvironmentsRequest>,
-  output: __S(7618, __c238, 2) as any as S.Schema<GoogleCloudDialogflowV2Environment>,
+  output: __S(7650, __c239, 2) as any as S.Schema<GoogleCloudDialogflowV2Environment>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -8262,9 +8269,9 @@ export const getProjectsLocationsConversationModelsEvaluations: API.OperationMet
     0,
   ) as any as S.Schema<GetProjectsLocationsConversationModelsEvaluationsRequest>,
   output: __S(
-    10917,
+    10918,
     __c341,
-    5,
+    6,
   ) as any as S.Schema<GoogleCloudDialogflowV2ConversationModelEvaluation>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
@@ -9775,7 +9782,7 @@ export const patchProjectsAgentEnvironments: API.OperationMethod<
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(5760, __c180, 0) as any as S.Schema<PatchProjectsAgentEnvironmentsRequest>,
-  output: __S(7618, __c238, 2) as any as S.Schema<GoogleCloudDialogflowV2Environment>,
+  output: __S(7650, __c239, 2) as any as S.Schema<GoogleCloudDialogflowV2Environment>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -9981,7 +9988,7 @@ export const patchProjectsAnswerRecords: API.OperationMethod<
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(6080, __c190, 0) as any as S.Schema<PatchProjectsAnswerRecordsRequest>,
-  output: __S(4072, __c127, 8) as any as S.Schema<GoogleCloudDialogflowV2AnswerRecord>,
+  output: __S(4073, __c127, 9) as any as S.Schema<GoogleCloudDialogflowV2AnswerRecord>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -10113,7 +10120,7 @@ export const patchProjectsLocationsAgentEnvironments: API.OperationMethod<
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(6464, __c202, 0) as any as S.Schema<PatchProjectsLocationsAgentEnvironmentsRequest>,
-  output: __S(7618, __c238, 2) as any as S.Schema<GoogleCloudDialogflowV2Environment>,
+  output: __S(7650, __c239, 2) as any as S.Schema<GoogleCloudDialogflowV2Environment>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -10283,7 +10290,7 @@ export const patchProjectsLocationsAnswerRecords: API.OperationMethod<
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(6688, __c209, 0) as any as S.Schema<PatchProjectsLocationsAnswerRecordsRequest>,
-  output: __S(4072, __c127, 8) as any as S.Schema<GoogleCloudDialogflowV2AnswerRecord>,
+  output: __S(4073, __c127, 9) as any as S.Schema<GoogleCloudDialogflowV2AnswerRecord>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -10575,7 +10582,7 @@ export const restoreProjectsLocationsAgent: API.OperationMethod<
   RestoreProjectsLocationsAgentError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(7200, __c225, 0) as any as S.Schema<RestoreProjectsLocationsAgentRequest>,
+  input: __S(7232, __c226, 0) as any as S.Schema<RestoreProjectsLocationsAgentRequest>,
   output: __S(11200, __c350, 0) as any as S.Schema<GoogleLongrunningOperation>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
@@ -10598,11 +10605,11 @@ export const searchKnowledgeProjectsConversationsSuggestions: API.OperationMetho
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    7232,
-    __c226,
+    7264,
+    __c227,
     0,
   ) as any as S.Schema<SearchKnowledgeProjectsConversationsSuggestionsRequest>,
-  output: __S(7283, __c227, 19) as any as S.Schema<GoogleCloudDialogflowV2SearchKnowledgeResponse>,
+  output: __S(7315, __c228, 19) as any as S.Schema<GoogleCloudDialogflowV2SearchKnowledgeResponse>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -10624,11 +10631,11 @@ export const searchKnowledgeProjectsLocationsConversationsSuggestions: API.Opera
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    7296,
-    __c228,
+    7328,
+    __c229,
     0,
   ) as any as S.Schema<SearchKnowledgeProjectsLocationsConversationsSuggestionsRequest>,
-  output: __S(7283, __c227, 19) as any as S.Schema<GoogleCloudDialogflowV2SearchKnowledgeResponse>,
+  output: __S(7315, __c228, 19) as any as S.Schema<GoogleCloudDialogflowV2SearchKnowledgeResponse>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -10650,11 +10657,11 @@ export const searchKnowledgeProjectsLocationsSuggestions: API.OperationMethod<
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    7328,
-    __c229,
+    7360,
+    __c230,
     0,
   ) as any as S.Schema<SearchKnowledgeProjectsLocationsSuggestionsRequest>,
-  output: __S(7283, __c227, 19) as any as S.Schema<GoogleCloudDialogflowV2SearchKnowledgeResponse>,
+  output: __S(7315, __c228, 19) as any as S.Schema<GoogleCloudDialogflowV2SearchKnowledgeResponse>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -10675,8 +10682,8 @@ export const searchKnowledgeProjectsSuggestions: API.OperationMethod<
   SearchKnowledgeProjectsSuggestionsError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(7360, __c230, 0) as any as S.Schema<SearchKnowledgeProjectsSuggestionsRequest>,
-  output: __S(7283, __c227, 19) as any as S.Schema<GoogleCloudDialogflowV2SearchKnowledgeResponse>,
+  input: __S(7392, __c231, 0) as any as S.Schema<SearchKnowledgeProjectsSuggestionsRequest>,
+  output: __S(7315, __c228, 19) as any as S.Schema<GoogleCloudDialogflowV2SearchKnowledgeResponse>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -10693,8 +10700,8 @@ export const searchProjectsAgent: API.PaginatedOperationMethod<
   GcpOpContext,
   GoogleCloudDialogflowV2SearchAgentsResponse
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(7392, __c231, 0) as any as S.Schema<SearchProjectsAgentRequest>,
-  output: __S(7425, __c232, 1) as any as S.Schema<GoogleCloudDialogflowV2SearchAgentsResponse>,
+  input: __S(7424, __c232, 0) as any as S.Schema<SearchProjectsAgentRequest>,
+  output: __S(7457, __c233, 1) as any as S.Schema<GoogleCloudDialogflowV2SearchAgentsResponse>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -10712,8 +10719,8 @@ export const searchProjectsLocationsAgent: API.PaginatedOperationMethod<
   GcpOpContext,
   GoogleCloudDialogflowV2SearchAgentsResponse
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(7456, __c233, 0) as any as S.Schema<SearchProjectsLocationsAgentRequest>,
-  output: __S(7425, __c232, 1) as any as S.Schema<GoogleCloudDialogflowV2SearchAgentsResponse>,
+  input: __S(7488, __c234, 0) as any as S.Schema<SearchProjectsLocationsAgentRequest>,
+  output: __S(7457, __c233, 1) as any as S.Schema<GoogleCloudDialogflowV2SearchAgentsResponse>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -10730,7 +10737,7 @@ export const setAgentProjects: API.OperationMethod<
   SetAgentProjectsError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(7488, __c234, 0) as any as S.Schema<SetAgentProjectsRequest>,
+  input: __S(7520, __c235, 0) as any as S.Schema<SetAgentProjectsRequest>,
   output: __S(896, __c28, 0) as any as S.Schema<GoogleCloudDialogflowV2Agent>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
@@ -10752,7 +10759,7 @@ export const setAgentProjectsLocations: API.OperationMethod<
   SetAgentProjectsLocationsError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(7520, __c235, 0) as any as S.Schema<SetAgentProjectsLocationsRequest>,
+  input: __S(7552, __c236, 0) as any as S.Schema<SetAgentProjectsLocationsRequest>,
   output: __S(896, __c28, 0) as any as S.Schema<GoogleCloudDialogflowV2Agent>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
@@ -10775,8 +10782,8 @@ export const setSuggestionFeatureConfigProjectsConversationProfiles: API.Operati
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    7648,
-    __c239,
+    7680,
+    __c240,
     0,
   ) as any as S.Schema<SetSuggestionFeatureConfigProjectsConversationProfilesRequest>,
   output: __S(11200, __c350, 0) as any as S.Schema<GoogleLongrunningOperation>,
@@ -10801,8 +10808,8 @@ export const setSuggestionFeatureConfigProjectsLocationsConversationProfiles: AP
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    7712,
-    __c241,
+    7744,
+    __c242,
     0,
   ) as any as S.Schema<SetSuggestionFeatureConfigProjectsLocationsConversationProfilesRequest>,
   output: __S(11200, __c350, 0) as any as S.Schema<GoogleLongrunningOperation>,
@@ -10827,8 +10834,8 @@ export const suggestArticlesProjectsConversationsParticipantsSuggestions: API.Op
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    7744,
-    __c242,
+    7776,
+    __c243,
     0,
   ) as any as S.Schema<SuggestArticlesProjectsConversationsParticipantsSuggestionsRequest>,
   output: __S(9825, __c307, 1) as any as S.Schema<GoogleCloudDialogflowV2SuggestArticlesResponse>,
@@ -10853,8 +10860,8 @@ export const suggestArticlesProjectsLocationsConversationsParticipantsSuggestion
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    7808,
-    __c244,
+    7840,
+    __c245,
     0,
   ) as any as S.Schema<SuggestArticlesProjectsLocationsConversationsParticipantsSuggestionsRequest>,
   output: __S(9825, __c307, 1) as any as S.Schema<GoogleCloudDialogflowV2SuggestArticlesResponse>,
@@ -10879,14 +10886,14 @@ export const suggestConversationSummaryProjectsConversationsSuggestions: API.Ope
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    7840,
-    __c245,
+    7872,
+    __c246,
     0,
   ) as any as S.Schema<SuggestConversationSummaryProjectsConversationsSuggestionsRequest>,
   output: __S(
-    7875,
-    __c246,
-    3,
+    7908,
+    __c247,
+    4,
   ) as any as S.Schema<GoogleCloudDialogflowV2SuggestConversationSummaryResponse>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
@@ -10914,9 +10921,9 @@ export const suggestConversationSummaryProjectsLocationsConversationsSuggestions
     0,
   ) as any as S.Schema<SuggestConversationSummaryProjectsLocationsConversationsSuggestionsRequest>,
   output: __S(
-    7875,
-    __c246,
-    3,
+    7908,
+    __c247,
+    4,
   ) as any as S.Schema<GoogleCloudDialogflowV2SuggestConversationSummaryResponse>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
@@ -11198,7 +11205,7 @@ export const updateFulfillmentProjectsAgent: API.OperationMethod<
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(8384, __c262, 0) as any as S.Schema<UpdateFulfillmentProjectsAgentRequest>,
-  output: __S(7586, __c237, 2) as any as S.Schema<GoogleCloudDialogflowV2Fulfillment>,
+  output: __S(7618, __c238, 2) as any as S.Schema<GoogleCloudDialogflowV2Fulfillment>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -11220,7 +11227,7 @@ export const updateFulfillmentProjectsLocationsAgent: API.OperationMethod<
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(8416, __c263, 0) as any as S.Schema<UpdateFulfillmentProjectsLocationsAgentRequest>,
-  output: __S(7586, __c237, 2) as any as S.Schema<GoogleCloudDialogflowV2Fulfillment>,
+  output: __S(7618, __c238, 2) as any as S.Schema<GoogleCloudDialogflowV2Fulfillment>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -11361,19 +11368,19 @@ function __c8(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          audioConfig: S.optional(__S(9351, __c292, 7)),
-          event: S.optional(__S(9345, __c292, 1)),
           text: S.optional(__S(9472, __c296, 0)),
+          audioConfig: S.optional(__S(9346, __c292, 2)),
+          event: S.optional(__S(9347, __c292, 3)),
         }),
       ).annotate({ identifier: "GoogleCloudDialogflowV2QueryInput" });
     case 1:
       return S.suspend(() =>
         S.Struct({
-          outputAudioConfig: S.optional(__S(9344, __c292, 0)),
+          queryParams: S.optional(__S(9351, __c292, 7)),
+          outputAudioConfigMask: S.optional(S.String),
           inputAudio: S.optional(S.String),
           queryInput: S.optional(__S(256, __c8, 0)),
-          queryParams: S.optional(__S(9348, __c292, 4)),
-          outputAudioConfigMask: S.optional(S.String),
+          outputAudioConfig: S.optional(__S(9348, __c292, 4)),
         }),
       ).annotate({ identifier: "GoogleCloudDialogflowV2DetectIntentRequest" });
   }
@@ -11496,8 +11503,8 @@ function __c15(j: number): any {
       return S.suspend(() =>
         S.Struct({
           smartMessagingPartialUpdate: S.optional(S.Boolean),
-          exportFullContent: S.optional(S.Boolean),
           gcsDestination: S.optional(__S(9184, __c287, 0)),
+          exportFullContent: S.optional(S.Boolean),
         }),
       ).annotate({ identifier: "GoogleCloudDialogflowV2ExportDocumentRequest" });
   }
@@ -11618,12 +11625,12 @@ function __c22(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          conversationContext: S.optional(__S(10277, __c321, 5)),
+          contextReferences: S.optional(__S(6371, __c199, 3)),
+          generator: S.optional(__S(10289, __c321, 17)),
           securitySettings: S.optional(S.String),
           generatorName: S.optional(S.String),
-          contextReferences: S.optional(__S(6371, __c199, 3)),
-          conversationContext: S.optional(__S(10276, __c321, 4)),
           triggerEvents: S.optional(__S(9088, __c284, 0)),
-          generator: S.optional(__S(10289, __c321, 17)),
         }),
       ).annotate({ identifier: "GoogleCloudDialogflowV2GenerateStatelessSuggestionRequest" });
     case 1:
@@ -11693,15 +11700,15 @@ function __c24(j: number): any {
       return S.suspend(() =>
         S.Struct({
           text: S.optional(S.String),
-          baselineModelVersion: S.optional(S.String),
           textSections: S.optional(__S(9792, __c306, 0)),
+          baselineModelVersion: S.optional(S.String),
         }),
       ).annotate({ identifier: "GoogleCloudDialogflowV2GenerateStatelessSummaryResponseSummary" });
     case 3:
       return S.suspend(() =>
         S.Struct({
-          summary: S.optional(__S(770, __c24, 2)),
           contextSize: S.optional(S.Number),
+          summary: S.optional(__S(770, __c24, 2)),
           latestMessage: S.optional(S.String),
         }),
       ).annotate({ identifier: "GoogleCloudDialogflowV2GenerateStatelessSummaryResponse" });
@@ -11755,18 +11762,18 @@ function __c28(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          parent: S.optional(S.String),
           displayName: S.optional(S.String),
           timeZone: S.optional(S.String),
-          defaultLanguageCode: S.optional(S.String),
-          description: S.optional(S.String),
-          enableLogging: S.optional(S.Boolean),
-          tier: S.optional(S.String),
           avatarUri: S.optional(S.String),
-          supportedLanguageCodes: S.optional(__S(10176, __c318, 0)),
-          classificationThreshold: S.optional(S.Number),
-          matchMode: S.optional(S.String),
           apiVersion: S.optional(S.String),
+          supportedLanguageCodes: S.optional(__S(10176, __c318, 0)),
+          parent: S.optional(S.String),
+          tier: S.optional(S.String),
+          classificationThreshold: S.optional(S.Number),
+          enableLogging: S.optional(S.Boolean),
+          defaultLanguageCode: S.optional(S.String),
+          matchMode: S.optional(S.String),
+          description: S.optional(S.String),
         }),
       ).annotate({ identifier: "GoogleCloudDialogflowV2Agent" });
   }
@@ -11876,9 +11883,9 @@ function __c35(j: number): any {
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
-          pageToken: S.optional(S.String.pipe(T.Query())),
-          pageSize: S.optional(S.Number.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
+          pageSize: S.optional(S.Number.pipe(T.Query())),
+          pageToken: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -11904,8 +11911,8 @@ function __c36(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          entries: S.optional(__S(1153, __c36, 1)),
           parent: S.optional(S.String),
+          entries: S.optional(__S(1153, __c36, 1)),
           nextPageToken: S.optional(S.String),
         }),
       ).annotate({ identifier: "GoogleCloudDialogflowV2EnvironmentHistory" });
@@ -11917,9 +11924,9 @@ function __c37(j: number): any {
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
-          pageToken: S.optional(S.String.pipe(T.Query())),
-          pageSize: S.optional(S.Number.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
+          pageSize: S.optional(S.Number.pipe(T.Query())),
+          pageToken: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -12006,8 +12013,8 @@ function __c42(j: number): any {
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
-          languageCode: S.optional(S.String.pipe(T.Query())),
           intentView: S.optional(S.String.pipe(T.Query())),
+          languageCode: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -12256,10 +12263,10 @@ function __c56(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          languageCode: S.optional(S.String),
-          entityTypeBatchUri: S.optional(S.String),
-          updateMask: S.optional(S.String),
           entityTypeBatchInline: S.optional(__S(1792, __c56, 0)),
+          languageCode: S.optional(S.String),
+          updateMask: S.optional(S.String),
+          entityTypeBatchUri: S.optional(S.String),
         }),
       ).annotate({ identifier: "GoogleCloudDialogflowV2BatchUpdateEntityTypesRequest" });
   }
@@ -12276,11 +12283,11 @@ function __c58(j: number): any {
       return S.suspend(() =>
         S.Struct({
           kind: S.optional(S.String),
-          enableFuzzyExtraction: S.optional(S.Boolean),
           displayName: S.optional(S.String),
+          entities: S.optional(__S(10081, __c315, 1)),
+          enableFuzzyExtraction: S.optional(S.Boolean),
           autoExpansionMode: S.optional(S.String),
           name: S.optional(S.String),
-          entities: S.optional(__S(10081, __c315, 1)),
         }),
       ).annotate({ identifier: "GoogleCloudDialogflowV2EntityType" });
   }
@@ -12341,11 +12348,11 @@ function __c62(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          name: S.optional(S.String),
-          labels: S.optional(__S(9792, __c306, 0)),
           metadata: S.optional(__S(10112, __c316, 0)),
-          locationId: S.optional(S.String),
           displayName: S.optional(S.String),
+          labels: S.optional(__S(9792, __c306, 0)),
+          name: S.optional(S.String),
+          locationId: S.optional(S.String),
         }),
       ).annotate({ identifier: "GoogleCloudLocationLocation" });
   }
@@ -12356,8 +12363,8 @@ function __c63(j: number): any {
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
-          name: S.String.pipe(T.Label()),
           languageCode: S.optional(S.String.pipe(T.Query())),
+          name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
             method: "GET",
@@ -12429,9 +12436,9 @@ function __c67(j: number): any {
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
-          intentView: S.optional(S.String.pipe(T.Query())),
-          name: S.String.pipe(T.Label()),
           languageCode: S.optional(S.String.pipe(T.Query())),
+          name: S.String.pipe(T.Label()),
+          intentView: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -12502,8 +12509,8 @@ function __c71(j: number): any {
       return S.suspend(() =>
         S.Struct({
           languageCode: S.optional(S.String),
-          updateMask: S.optional(S.String),
           entities: S.optional(__S(10081, __c315, 1)),
+          updateMask: S.optional(S.String),
         }),
       ).annotate({ identifier: "GoogleCloudDialogflowV2BatchUpdateEntitiesRequest" });
   }
@@ -12703,11 +12710,11 @@ function __c83(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          intentBatchInline: S.optional(__S(32, __c1, 0)),
-          languageCode: S.optional(S.String),
-          intentBatchUri: S.optional(S.String),
           updateMask: S.optional(S.String),
+          intentBatchUri: S.optional(S.String),
           intentView: S.optional(S.String),
+          languageCode: S.optional(S.String),
+          intentBatchInline: S.optional(__S(32, __c1, 0)),
         }),
       ).annotate({ identifier: "GoogleCloudDialogflowV2BatchUpdateIntentsRequest" });
   }
@@ -12999,16 +13006,16 @@ function __c100(j: number): any {
       return S.suspend(() =>
         S.Struct({
           mimeType: S.optional(S.String),
-          metadata: S.optional(__S(9792, __c306, 0)),
           knowledgeTypes: S.optional(__S(9088, __c284, 0)),
+          metadata: S.optional(__S(9792, __c306, 0)),
         }),
       ).annotate({ identifier: "GoogleCloudDialogflowV2ImportDocumentTemplate" });
     case 1:
       return S.suspend(() =>
         S.Struct({
-          documentTemplate: S.optional(__S(3200, __c100, 0)),
-          importGcsCustomMetadata: S.optional(S.Boolean),
           gcsSource: S.optional(__S(10752, __c336, 0)),
+          importGcsCustomMetadata: S.optional(S.Boolean),
+          documentTemplate: S.optional(__S(3200, __c100, 0)),
         }),
       ).annotate({ identifier: "GoogleCloudDialogflowV2ImportDocumentsRequest" });
   }
@@ -13117,10 +13124,10 @@ function __c105(j: number): any {
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
-          parent: S.String.pipe(T.Label()),
           pageSize: S.optional(S.Number.pipe(T.Query())),
           languageCode: S.optional(S.String.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
+          parent: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
             method: "GET",
@@ -13149,8 +13156,8 @@ function __c107(j: number): any {
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
-          pageSize: S.optional(S.Number.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
+          pageSize: S.optional(S.Number.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -13164,12 +13171,12 @@ function __c107(j: number): any {
 function __c108(j: number): any {
   switch (j) {
     case 0:
-      return S.Array(__S(7618, __c238, 2));
+      return S.Array(__S(7650, __c239, 2));
     case 1:
       return S.suspend(() =>
         S.Struct({
-          nextPageToken: S.optional(S.String),
           environments: S.optional(__S(3456, __c108, 0)),
+          nextPageToken: S.optional(S.String),
         }),
       ).annotate({ identifier: "GoogleCloudDialogflowV2ListEnvironmentsResponse" });
   }
@@ -13180,11 +13187,11 @@ function __c109(j: number): any {
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
-          languageCode: S.optional(S.String.pipe(T.Query())),
-          intentView: S.optional(S.String.pipe(T.Query())),
-          pageSize: S.optional(S.Number.pipe(T.Query())),
-          parent: S.String.pipe(T.Label()),
           pageToken: S.optional(S.String.pipe(T.Query())),
+          intentView: S.optional(S.String.pipe(T.Query())),
+          parent: S.String.pipe(T.Label()),
+          languageCode: S.optional(S.String.pipe(T.Query())),
+          pageSize: S.optional(S.Number.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -13230,8 +13237,8 @@ function __c112(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          nextPageToken: S.optional(S.String),
           contexts: S.optional(__S(9248, __c289, 0)),
+          nextPageToken: S.optional(S.String),
         }),
       ).annotate({ identifier: "GoogleCloudDialogflowV2ListContextsResponse" });
   }
@@ -13262,9 +13269,9 @@ function __c114(j: number): any {
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
-          pageSize: S.optional(S.Number.pipe(T.Query())),
-          pageToken: S.optional(S.String.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
+          pageToken: S.optional(S.String.pipe(T.Query())),
+          pageSize: S.optional(S.Number.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -13280,8 +13287,8 @@ function __c115(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          sessionEntityTypes: S.optional(__S(9408, __c294, 0)),
           nextPageToken: S.optional(S.String),
+          sessionEntityTypes: S.optional(__S(9408, __c294, 0)),
         }),
       ).annotate({ identifier: "GoogleCloudDialogflowV2ListSessionEntityTypesResponse" });
   }
@@ -13292,11 +13299,11 @@ function __c116(j: number): any {
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
-          pageToken: S.optional(S.String.pipe(T.Query())),
+          intentView: S.optional(S.String.pipe(T.Query())),
           languageCode: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
-          intentView: S.optional(S.String.pipe(T.Query())),
+          pageToken: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -13347,9 +13354,9 @@ function __c119(j: number): any {
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
-          pageToken: S.optional(S.String.pipe(T.Query())),
-          filter: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
+          filter: S.optional(S.String.pipe(T.Query())),
+          pageToken: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -13367,8 +13374,8 @@ function __c120(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          nextPageToken: S.optional(S.String),
           documents: S.optional(__S(3840, __c120, 0)),
+          nextPageToken: S.optional(S.String),
         }),
       ).annotate({ identifier: "GoogleCloudDialogflowV2ListDocumentsResponse" });
   }
@@ -13380,8 +13387,8 @@ function __c121(j: number): any {
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
-          pageToken: S.optional(S.String.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
+          pageToken: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -13398,9 +13405,9 @@ function __c122(j: number): any {
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
-          pageToken: S.optional(S.String.pipe(T.Query())),
-          pageSize: S.optional(S.Number.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
+          pageSize: S.optional(S.Number.pipe(T.Query())),
+          pageToken: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -13417,8 +13424,8 @@ function __c123(j: number): any {
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
-          pageToken: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
+          pageToken: S.optional(S.String.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -13437,8 +13444,8 @@ function __c124(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          nextPageToken: S.optional(S.String),
           versions: S.optional(__S(3968, __c124, 0)),
+          nextPageToken: S.optional(S.String),
         }),
       ).annotate({ identifier: "GoogleCloudDialogflowV2ListVersionsResponse" });
   }
@@ -13449,10 +13456,10 @@ function __c125(j: number): any {
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
-          parent: S.String.pipe(T.Label()),
           pageSize: S.optional(S.Number.pipe(T.Query())),
-          pageToken: S.optional(S.String.pipe(T.Query())),
+          parent: S.String.pipe(T.Label()),
           filter: S.optional(S.String.pipe(T.Query())),
+          pageToken: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -13466,7 +13473,7 @@ function __c125(j: number): any {
 function __c126(j: number): any {
   switch (j) {
     case 0:
-      return S.Array(__S(4072, __c127, 8));
+      return S.Array(__S(4073, __c127, 9));
     case 1:
       return S.suspend(() =>
         S.Struct({
@@ -13481,53 +13488,24 @@ function __c127(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          intentV2: S.optional(S.String),
-          displayName: S.optional(S.String),
-          description: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "GoogleCloudDialogflowV2IntentSuggestion" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          intentSuggestion: S.optional(__S(4064, __c127, 0)),
-          answerRecord: S.optional(S.String),
-          queryResult: S.optional(__S(9440, __c295, 0)),
-        }),
-      ).annotate({ identifier: "GoogleCloudDialogflowV2DialogflowAssistAnswer" });
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
-          groundingMetadata: S.optional(__S(9580, __c299, 12)),
-          response: S.optional(S.String),
-          toolCalls: S.optional(__S(9571, __c299, 3)),
-        }),
-      ).annotate({
-        identifier:
-          "GoogleCloudDialogflowV2StreamingReactiveCompanionSuggestionsResponseReactiveModeResponse",
-      });
-    case 3:
-      return S.suspend(() =>
-        S.Struct({
-          dialogflowAssistAnswer: S.optional(__S(4065, __c127, 1)),
-          faqAnswer: S.optional(__S(9632, __c301, 0)),
-          generatorSuggestion: S.optional(__S(10042, __c313, 26)),
-          companionSuggestion: S.optional(__S(9583, __c299, 15)),
-          reactiveCompanionSuggestion: S.optional(__S(4066, __c127, 2)),
-          articleSuggestionAnswer: S.optional(__S(9600, __c300, 0)),
-        }),
-      ).annotate({ identifier: "GoogleCloudDialogflowV2AgentAssistantRecord" });
-    case 4:
-      return S.suspend(() =>
-        S.Struct({
+          startTime: S.optional(S.String),
           submitTime: S.optional(S.String),
           textSections: S.optional(__S(9792, __c306, 0)),
           summaryText: S.optional(S.String),
-          startTime: S.optional(S.String),
         }),
       ).annotate({
         identifier: "GoogleCloudDialogflowV2AgentAssistantFeedbackSummarizationFeedback",
       });
-    case 5:
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          answerCopied: S.optional(S.Boolean),
+          clickedUris: S.optional(__S(10176, __c318, 0)),
+        }),
+      ).annotate({
+        identifier: "GoogleCloudDialogflowV2AgentAssistantFeedbackKnowledgeSearchFeedback",
+      });
+    case 2:
       return S.suspend(() =>
         S.Struct({
           clickedUris: S.optional(__S(10176, __c318, 0)),
@@ -13536,34 +13514,72 @@ function __c127(j: number): any {
       ).annotate({
         identifier: "GoogleCloudDialogflowV2AgentAssistantFeedbackKnowledgeAssistFeedback",
       });
-    case 6:
+    case 3:
       return S.suspend(() =>
         S.Struct({
-          answerRelevance: S.optional(S.String),
+          summarizationFeedback: S.optional(__S(4064, __c127, 0)),
           documentCorrectness: S.optional(S.String),
-          documentEfficiency: S.optional(S.String),
-          summarizationFeedback: S.optional(__S(4068, __c127, 4)),
-          knowledgeAssistFeedback: S.optional(__S(4069, __c127, 5)),
+          answerRelevance: S.optional(S.String),
           companionFeedback: S.optional(__S(9664, __c302, 0)),
-          knowledgeSearchFeedback: S.optional(__S(4069, __c127, 5)),
+          knowledgeSearchFeedback: S.optional(__S(4065, __c127, 1)),
+          knowledgeAssistFeedback: S.optional(__S(4066, __c127, 2)),
+          documentEfficiency: S.optional(S.String),
         }),
       ).annotate({ identifier: "GoogleCloudDialogflowV2AgentAssistantFeedback" });
-    case 7:
+    case 4:
       return S.suspend(() =>
         S.Struct({
           displayed: S.optional(S.Boolean),
-          agentAssistantDetailFeedback: S.optional(__S(4070, __c127, 6)),
-          clicked: S.optional(S.Boolean),
-          displayTime: S.optional(S.String),
           clickTime: S.optional(S.String),
+          agentAssistantDetailFeedback: S.optional(__S(4067, __c127, 3)),
+          clicked: S.optional(S.Boolean),
           correctnessLevel: S.optional(S.String),
+          displayTime: S.optional(S.String),
         }),
       ).annotate({ identifier: "GoogleCloudDialogflowV2AnswerFeedback" });
+    case 5:
+      return S.suspend(() =>
+        S.Struct({
+          intentV2: S.optional(S.String),
+          description: S.optional(S.String),
+          displayName: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "GoogleCloudDialogflowV2IntentSuggestion" });
+    case 6:
+      return S.suspend(() =>
+        S.Struct({
+          intentSuggestion: S.optional(__S(4069, __c127, 5)),
+          queryResult: S.optional(__S(9440, __c295, 0)),
+          answerRecord: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "GoogleCloudDialogflowV2DialogflowAssistAnswer" });
+    case 7:
+      return S.suspend(() =>
+        S.Struct({
+          response: S.optional(S.String),
+          groundingMetadata: S.optional(__S(9580, __c299, 12)),
+          toolCalls: S.optional(__S(9569, __c299, 1)),
+        }),
+      ).annotate({
+        identifier:
+          "GoogleCloudDialogflowV2StreamingReactiveCompanionSuggestionsResponseReactiveModeResponse",
+      });
     case 8:
       return S.suspend(() =>
         S.Struct({
-          agentAssistantRecord: S.optional(__S(4067, __c127, 3)),
-          answerFeedback: S.optional(__S(4071, __c127, 7)),
+          faqAnswer: S.optional(__S(9632, __c301, 0)),
+          companionSuggestion: S.optional(__S(9583, __c299, 15)),
+          dialogflowAssistAnswer: S.optional(__S(4070, __c127, 6)),
+          articleSuggestionAnswer: S.optional(__S(9600, __c300, 0)),
+          reactiveCompanionSuggestion: S.optional(__S(4071, __c127, 7)),
+          generatorSuggestion: S.optional(__S(10042, __c313, 26)),
+        }),
+      ).annotate({ identifier: "GoogleCloudDialogflowV2AgentAssistantRecord" });
+    case 9:
+      return S.suspend(() =>
+        S.Struct({
+          answerFeedback: S.optional(__S(4068, __c127, 4)),
+          agentAssistantRecord: S.optional(__S(4072, __c127, 8)),
           name: S.optional(S.String),
         }),
       ).annotate({ identifier: "GoogleCloudDialogflowV2AnswerRecord" });
@@ -13575,9 +13591,9 @@ function __c128(j: number): any {
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
-          pageToken: S.optional(S.String.pipe(T.Query())),
-          parent: S.String.pipe(T.Label()),
           pageSize: S.optional(S.Number.pipe(T.Query())),
+          parent: S.String.pipe(T.Label()),
+          pageToken: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -13607,9 +13623,9 @@ function __c130(j: number): any {
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
-          parent: S.String.pipe(T.Label()),
           pageSize: S.optional(S.Number.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
+          parent: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
             method: "GET",
@@ -13627,8 +13643,8 @@ function __c131(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          conversationModels: S.optional(__S(4192, __c131, 0)),
           nextPageToken: S.optional(S.String),
+          conversationModels: S.optional(__S(4192, __c131, 0)),
         }),
       ).annotate({ identifier: "GoogleCloudDialogflowV2ListConversationModelsResponse" });
   }
@@ -13659,9 +13675,9 @@ function __c133(j: number): any {
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
-          pageToken: S.optional(S.String.pipe(T.Query())),
-          parent: S.String.pipe(T.Label()),
           pageSize: S.optional(S.Number.pipe(T.Query())),
+          parent: S.String.pipe(T.Label()),
+          pageToken: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -13675,12 +13691,12 @@ function __c133(j: number): any {
 function __c134(j: number): any {
   switch (j) {
     case 0:
-      return S.Array(__S(10917, __c341, 5));
+      return S.Array(__S(10918, __c341, 6));
     case 1:
       return S.suspend(() =>
         S.Struct({
-          nextPageToken: S.optional(S.String),
           conversationModelEvaluations: S.optional(__S(4288, __c134, 0)),
+          nextPageToken: S.optional(S.String),
         }),
       ).annotate({ identifier: "GoogleCloudDialogflowV2ListConversationModelEvaluationsResponse" });
   }
@@ -13691,8 +13707,8 @@ function __c135(j: number): any {
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
-          pageSize: S.optional(S.Number.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
+          pageSize: S.optional(S.Number.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -13723,10 +13739,10 @@ function __c137(j: number): any {
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
-          filter: S.optional(S.String.pipe(T.Query())),
-          pageToken: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
+          pageToken: S.optional(S.String.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
+          filter: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -13756,9 +13772,9 @@ function __c139(j: number): any {
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
+          pageSize: S.optional(S.Number.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
           pageToken: S.optional(S.String.pipe(T.Query())),
-          pageSize: S.optional(S.Number.pipe(T.Query())),
           filter: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
@@ -13775,8 +13791,8 @@ function __c140(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          messages: S.optional(__S(800, __c25, 0)),
           nextPageToken: S.optional(S.String),
+          messages: S.optional(__S(800, __c25, 0)),
         }),
       ).annotate({ identifier: "GoogleCloudDialogflowV2ListMessagesResponse" });
   }
@@ -13787,8 +13803,8 @@ function __c141(j: number): any {
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
-          pageToken: S.optional(S.String.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
+          pageToken: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
         }).pipe(
           T.Http({
@@ -13807,8 +13823,8 @@ function __c142(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          nextPageToken: S.optional(S.String),
           participants: S.optional(__S(4544, __c142, 0)),
+          nextPageToken: S.optional(S.String),
         }),
       ).annotate({ identifier: "GoogleCloudDialogflowV2ListParticipantsResponse" });
   }
@@ -13839,8 +13855,8 @@ function __c144(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          nextPageToken: S.optional(S.String),
           generators: S.optional(__S(4608, __c144, 0)),
+          nextPageToken: S.optional(S.String),
         }),
       ).annotate({ identifier: "GoogleCloudDialogflowV2ListGeneratorsResponse" });
   }
@@ -13851,10 +13867,10 @@ function __c145(j: number): any {
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
-          pageToken: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
           filter: S.optional(S.String.pipe(T.Query())),
+          pageToken: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -13872,8 +13888,8 @@ function __c146(j: number): any {
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
-          filter: S.optional(S.String.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
+          filter: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
         }).pipe(
           T.Http({
@@ -13892,10 +13908,10 @@ function __c147(j: number): any {
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
-          extraLocationTypes: S.optional(__S(10176, __c318, 0).pipe(T.Query())),
           name: S.String.pipe(T.Label()),
-          filter: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
+          extraLocationTypes: S.optional(__S(10176, __c318, 0).pipe(T.Query())),
+          filter: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -13909,8 +13925,8 @@ function __c147(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          locations: S.optional(__S(4705, __c147, 1)),
           nextPageToken: S.optional(S.String),
+          locations: S.optional(__S(4705, __c147, 1)),
         }),
       ).annotate({ identifier: "GoogleCloudLocationListLocationsResponse" });
   }
@@ -13921,10 +13937,10 @@ function __c148(j: number): any {
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
-          pageToken: S.optional(S.String.pipe(T.Query())),
-          pageSize: S.optional(S.Number.pipe(T.Query())),
-          languageCode: S.optional(S.String.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
+          pageToken: S.optional(S.String.pipe(T.Query())),
+          languageCode: S.optional(S.String.pipe(T.Query())),
+          pageSize: S.optional(S.Number.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -13958,9 +13974,9 @@ function __c150(j: number): any {
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
+          pageToken: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
-          pageToken: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -13977,11 +13993,11 @@ function __c151(j: number): any {
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
+          pageSize: S.optional(S.Number.pipe(T.Query())),
+          parent: S.String.pipe(T.Label()),
+          languageCode: S.optional(S.String.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
           intentView: S.optional(S.String.pipe(T.Query())),
-          languageCode: S.optional(S.String.pipe(T.Query())),
-          parent: S.String.pipe(T.Label()),
-          pageSize: S.optional(S.Number.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -13998,9 +14014,9 @@ function __c152(j: number): any {
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
+          parent: S.String.pipe(T.Label()),
           pageToken: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
-          parent: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
             method: "GET",
@@ -14019,9 +14035,9 @@ function __c153(j: number): any {
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
-          pageSize: S.optional(S.Number.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
+          pageSize: S.optional(S.Number.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -14040,11 +14056,11 @@ function __c154(j: number): any {
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
-          parent: S.String.pipe(T.Label()),
-          languageCode: S.optional(S.String.pipe(T.Query())),
-          pageSize: S.optional(S.Number.pipe(T.Query())),
-          pageToken: S.optional(S.String.pipe(T.Query())),
           intentView: S.optional(S.String.pipe(T.Query())),
+          languageCode: S.optional(S.String.pipe(T.Query())),
+          pageToken: S.optional(S.String.pipe(T.Query())),
+          pageSize: S.optional(S.Number.pipe(T.Query())),
+          parent: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
             method: "GET",
@@ -14061,9 +14077,9 @@ function __c155(j: number): any {
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
-          pageSize: S.optional(S.Number.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
           pageToken: S.optional(S.String.pipe(T.Query())),
+          pageSize: S.optional(S.Number.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -14081,8 +14097,8 @@ function __c156(j: number): any {
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
-          pageToken: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
+          pageToken: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -14118,10 +14134,10 @@ function __c158(j: number): any {
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
-          parent: S.String.pipe(T.Label()),
           pageSize: S.optional(S.Number.pipe(T.Query())),
-          pageToken: S.optional(S.String.pipe(T.Query())),
           filter: S.optional(S.String.pipe(T.Query())),
+          parent: S.String.pipe(T.Label()),
+          pageToken: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -14138,9 +14154,9 @@ function __c159(j: number): any {
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
-          parent: S.String.pipe(T.Label()),
-          pageToken: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
+          pageToken: S.optional(S.String.pipe(T.Query())),
+          parent: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
             method: "GET",
@@ -14154,8 +14170,8 @@ function __c159(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          companionAgents: S.optional(__S(5089, __c159, 1)),
           nextPageToken: S.optional(S.String),
+          companionAgents: S.optional(__S(5089, __c159, 1)),
         }),
       ).annotate({ identifier: "GoogleCloudDialogflowV2ListCompanionAgentsResponse" });
   }
@@ -14183,9 +14199,9 @@ function __c161(j: number): any {
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
-          parent: S.String.pipe(T.Label()),
-          pageSize: S.optional(S.Number.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
+          pageSize: S.optional(S.Number.pipe(T.Query())),
+          parent: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
             method: "GET",
@@ -14202,9 +14218,9 @@ function __c162(j: number): any {
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
-          parent: S.String.pipe(T.Label()),
-          pageSize: S.optional(S.Number.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
+          pageSize: S.optional(S.Number.pipe(T.Query())),
+          parent: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
             method: "GET",
@@ -14221,9 +14237,9 @@ function __c163(j: number): any {
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
+          pageToken: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
-          pageToken: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -14240,9 +14256,9 @@ function __c164(j: number): any {
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
-          pageSize: S.optional(S.Number.pipe(T.Query())),
-          parent: S.String.pipe(T.Label()),
           pageToken: S.optional(S.String.pipe(T.Query())),
+          parent: S.String.pipe(T.Label()),
+          pageSize: S.optional(S.Number.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -14259,9 +14275,9 @@ function __c165(j: number): any {
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
+          parent: S.String.pipe(T.Label()),
           pageSize: S.optional(S.Number.pipe(T.Query())),
           filter: S.optional(S.String.pipe(T.Query())),
-          parent: S.String.pipe(T.Label()),
           pageToken: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
@@ -14300,8 +14316,8 @@ function __c167(j: number): any {
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
-          pageSize: S.optional(S.Number.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
+          pageSize: S.optional(S.Number.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -14318,9 +14334,9 @@ function __c168(j: number): any {
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
-          pageSize: S.optional(S.Number.pipe(T.Query())),
-          pageToken: S.optional(S.String.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
+          pageToken: S.optional(S.String.pipe(T.Query())),
+          pageSize: S.optional(S.Number.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -14365,10 +14381,10 @@ function __c170(j: number): any {
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
-          parent: S.String.pipe(T.Label()),
+          filter: S.optional(S.String.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
-          filter: S.optional(S.String.pipe(T.Query())),
+          parent: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
             method: "GET",
@@ -14404,8 +14420,8 @@ function __c172(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          suggestionFeatureType: S.optional(S.String),
           participantRole: S.optional(S.String),
+          suggestionFeatureType: S.optional(S.String),
         }),
       ).annotate({ identifier: "GoogleCloudDialogflowV2ClearSuggestionFeatureConfigRequest" });
   }
@@ -14416,10 +14432,10 @@ function __c173(j: number): any {
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
-          pageToken: S.optional(S.String.pipe(T.Query())),
-          pageSize: S.optional(S.Number.pipe(T.Query())),
           filter: S.optional(S.String.pipe(T.Query())),
+          pageSize: S.optional(S.Number.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
+          pageToken: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -14436,11 +14452,11 @@ function __c174(j: number): any {
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
-          filter: S.optional(S.String.pipe(T.Query())),
-          pageToken: S.optional(S.String.pipe(T.Query())),
-          name: S.String.pipe(T.Label()),
-          returnPartialSuccess: S.optional(S.Boolean.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
+          returnPartialSuccess: S.optional(S.Boolean.pipe(T.Query())),
+          name: S.String.pipe(T.Label()),
+          pageToken: S.optional(S.String.pipe(T.Query())),
+          filter: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -14458,9 +14474,9 @@ function __c175(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
+          unreachable: S.optional(__S(10176, __c318, 0)),
           nextPageToken: S.optional(S.String),
           operations: S.optional(__S(5600, __c175, 0)),
-          unreachable: S.optional(__S(10176, __c318, 0)),
         }),
       ).annotate({ identifier: "GoogleLongrunningListOperationsResponse" });
   }
@@ -14472,8 +14488,8 @@ function __c176(j: number): any {
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
-          pageToken: S.optional(S.String.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
+          pageToken: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -14500,8 +14516,8 @@ function __c177(j: number): any {
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
-          parent: S.String.pipe(T.Label()),
           pageToken: S.optional(S.String.pipe(T.Query())),
+          parent: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
             method: "GET",
@@ -14515,8 +14531,8 @@ function __c177(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          nextPageToken: S.optional(S.String),
           tools: S.optional(__S(5665, __c177, 1)),
+          nextPageToken: S.optional(S.String),
         }),
       ).annotate({ identifier: "GoogleCloudDialogflowV2ListToolsResponse" });
   }
@@ -14527,11 +14543,11 @@ function __c178(j: number): any {
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
+          pageSize: S.optional(S.Number.pipe(T.Query())),
+          name: S.String.pipe(T.Label()),
+          pageToken: S.optional(S.String.pipe(T.Query())),
           filter: S.optional(S.String.pipe(T.Query())),
           returnPartialSuccess: S.optional(S.Boolean.pipe(T.Query())),
-          pageSize: S.optional(S.Number.pipe(T.Query())),
-          pageToken: S.optional(S.String.pipe(T.Query())),
-          name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
             method: "GET",
@@ -14550,9 +14566,9 @@ function __c179(j: number): any {
           __S(1856, __c58, 0),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
-            name: S.String.pipe(T.Label()),
-            languageCode: S.optional(S.String.pipe(T.Query())),
             updateMask: S.optional(S.String.pipe(T.Query())),
+            languageCode: S.optional(S.String.pipe(T.Query())),
+            name: S.String.pipe(T.Label()),
           }),
         ).pipe(
           T.Http({
@@ -14569,7 +14585,7 @@ function __c180(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(7618, __c238, 2),
+          __S(7650, __c239, 2),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
             allowLoadToDraftAndDiscardChanges: S.optional(S.Boolean.pipe(T.Query())),
@@ -14636,10 +14652,10 @@ function __c183(j: number): any {
           __S(9325, __c291, 13),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
-            name: S.String.pipe(T.Label()),
-            languageCode: S.optional(S.String.pipe(T.Query())),
             updateMask: S.optional(S.String.pipe(T.Query())),
             intentView: S.optional(S.String.pipe(T.Query())),
+            name: S.String.pipe(T.Label()),
+            languageCode: S.optional(S.String.pipe(T.Query())),
           }),
         ).pipe(
           T.Http({
@@ -14681,8 +14697,8 @@ function __c185(j: number): any {
           __S(8544, __c267, 0),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
-            name: S.String.pipe(T.Label()),
             updateMask: S.optional(S.String.pipe(T.Query())),
+            name: S.String.pipe(T.Label()),
           }),
         ).pipe(
           T.Http({
@@ -14723,8 +14739,8 @@ function __c187(j: number): any {
           __S(9120, __c285, 0),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
-            name: S.String.pipe(T.Label()),
             updateMask: S.optional(S.String.pipe(T.Query())),
+            name: S.String.pipe(T.Label()),
           }),
         ).pipe(
           T.Http({
@@ -14744,8 +14760,8 @@ function __c188(j: number): any {
           __S(9984, __c312, 0),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
-            updateMask: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
+            updateMask: S.optional(S.String.pipe(T.Query())),
           }),
         ).pipe(
           T.Http({
@@ -14783,11 +14799,11 @@ function __c190(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(4072, __c127, 8),
+          __S(4073, __c127, 9),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
-            updateMask: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
+            updateMask: S.optional(S.String.pipe(T.Query())),
           }),
         ).pipe(
           T.Http({
@@ -14807,8 +14823,8 @@ function __c191(j: number): any {
           __S(6317, __c197, 13),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
-            name: S.String.pipe(T.Label()),
             updateMask: S.optional(S.String.pipe(T.Query())),
+            name: S.String.pipe(T.Label()),
           }),
         ).pipe(
           T.Http({
@@ -14828,8 +14844,8 @@ function __c192(j: number): any {
           __S(8992, __c281, 0),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
-            name: S.String.pipe(T.Label()),
             updateMask: S.optional(S.String.pipe(T.Query())),
+            name: S.String.pipe(T.Label()),
           }),
         ).pipe(
           T.Http({
@@ -14849,8 +14865,8 @@ function __c193(j: number): any {
           __S(8544, __c267, 0),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
-            updateMask: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
+            updateMask: S.optional(S.String.pipe(T.Query())),
           }),
         ).pipe(
           T.Http({
@@ -14870,8 +14886,8 @@ function __c194(j: number): any {
           __S(8609, __c269, 1),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
-            updateMask: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
+            updateMask: S.optional(S.String.pipe(T.Query())),
           }),
         ).pipe(
           T.Http({
@@ -14916,88 +14932,95 @@ function __c197(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          enableStackdriverLogging: S.optional(S.Boolean),
+        }),
+      ).annotate({ identifier: "GoogleCloudDialogflowV2LoggingConfig" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          maxAudioRecordingDuration: S.optional(S.String),
+          copyInboundCallLegHeaders: S.optional(__S(10176, __c318, 0)),
+          allowVirtualAgentInteraction: S.optional(S.Boolean),
+          keepConversationRunning: S.optional(S.Boolean),
+          ignoreReinviteMediaDirection: S.optional(S.Boolean),
+          inactiveStart: S.optional(S.Boolean),
+          createConversationOnTheFly: S.optional(S.Boolean),
+        }),
+      ).annotate({ identifier: "GoogleCloudDialogflowV2SipConfig" });
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
           messageFormat: S.optional(S.String),
           topic: S.optional(S.String),
         }),
       ).annotate({ identifier: "GoogleCloudDialogflowV2NotificationConfig" });
-    case 1:
+    case 3:
       return S.suspend(() =>
         S.Struct({
-          sampleRateHertz: S.optional(S.Number),
           disableInterimInputTranscripts: S.optional(S.Boolean),
-          profanityFilter: S.optional(S.Boolean),
-          useGeminiAsr: S.optional(S.Boolean),
+          enableWordInfo: S.optional(S.Boolean),
+          audioEncoding: S.optional(S.String),
+          useTimeoutBasedEndpointing: S.optional(S.Boolean),
           alternativeLanguageCodes: S.optional(__S(10176, __c318, 0)),
           phraseSets: S.optional(__S(10176, __c318, 0)),
           model: S.optional(S.String),
-          geminiAsrConfig: S.optional(__S(9728, __c304, 0)),
-          audioEncoding: S.optional(S.String),
           languageCode: S.optional(S.String),
+          sampleRateHertz: S.optional(S.Number),
+          geminiAsrConfig: S.optional(__S(9728, __c304, 0)),
+          profanityFilter: S.optional(S.Boolean),
+          useGeminiAsr: S.optional(S.Boolean),
           speechModelVariant: S.optional(S.String),
-          enableWordInfo: S.optional(S.Boolean),
-          useTimeoutBasedEndpointing: S.optional(S.Boolean),
         }),
       ).annotate({ identifier: "GoogleCloudDialogflowV2SpeechToTextConfig" });
-    case 2:
+    case 4:
+      return S.suspend(() =>
+        S.Struct({
+          sessionTtl: S.optional(S.String),
+          agent: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "GoogleCloudDialogflowV2AutomatedAgentConfig" });
+    case 5:
       return S.suspend(() =>
         S.Struct({
           accountNumber: S.optional(S.String),
         }),
       ).annotate({ identifier: "GoogleCloudDialogflowV2HumanAgentHandoffConfigLivePersonConfig" });
-    case 3:
+    case 6:
       return S.suspend(() =>
         S.Struct({
-          buttonId: S.optional(S.String),
           endpointDomain: S.optional(S.String),
-          deploymentId: S.optional(S.String),
+          buttonId: S.optional(S.String),
           organizationId: S.optional(S.String),
+          deploymentId: S.optional(S.String),
         }),
       ).annotate({
         identifier: "GoogleCloudDialogflowV2HumanAgentHandoffConfigSalesforceLiveAgentConfig",
       });
-    case 4:
+    case 7:
       return S.suspend(() =>
         S.Struct({
-          livePersonConfig: S.optional(__S(6306, __c197, 2)),
-          salesforceLiveAgentConfig: S.optional(__S(6307, __c197, 3)),
+          livePersonConfig: S.optional(__S(6309, __c197, 5)),
+          salesforceLiveAgentConfig: S.optional(__S(6310, __c197, 6)),
         }),
       ).annotate({ identifier: "GoogleCloudDialogflowV2HumanAgentHandoffConfig" });
-    case 5:
-      return S.suspend(() =>
-        S.Struct({
-          maxAudioRecordingDuration: S.optional(S.String),
-          copyInboundCallLegHeaders: S.optional(__S(10176, __c318, 0)),
-          ignoreReinviteMediaDirection: S.optional(S.Boolean),
-          inactiveStart: S.optional(S.Boolean),
-          keepConversationRunning: S.optional(S.Boolean),
-          allowVirtualAgentInteraction: S.optional(S.Boolean),
-          createConversationOnTheFly: S.optional(S.Boolean),
-        }),
-      ).annotate({ identifier: "GoogleCloudDialogflowV2SipConfig" });
-    case 6:
-      return S.suspend(() =>
-        S.Struct({
-          enableStackdriverLogging: S.optional(S.Boolean),
-        }),
-      ).annotate({ identifier: "GoogleCloudDialogflowV2LoggingConfig" });
-    case 7:
-      return S.Array(__S(6349, __c198, 13));
     case 8:
+      return S.Array(__S(6349, __c198, 13));
+    case 9:
       return S.suspend(() =>
         S.Struct({
-          disableHighLatencyFeaturesSyncDelivery: S.optional(S.Boolean),
-          enableAsyncToolCall: S.optional(S.Boolean),
-          skipEmptyEventBasedSuggestion: S.optional(S.Boolean),
+          featureConfigs: S.optional(__S(6312, __c197, 8)),
           useUnredactedConversationData: S.optional(S.Boolean),
-          generators: S.optional(__S(10176, __c318, 0)),
-          companionAgent: S.optional(S.String),
+          enableAsyncToolCall: S.optional(S.Boolean),
+          disableHighLatencyFeaturesSyncDelivery: S.optional(S.Boolean),
           groupSuggestionResponses: S.optional(S.Boolean),
-          featureConfigs: S.optional(__S(6311, __c197, 7)),
+          companionAgent: S.optional(S.String),
+          generators: S.optional(__S(10176, __c318, 0)),
+          skipEmptyEventBasedSuggestion: S.optional(S.Boolean),
         }),
       ).annotate({
         identifier: "GoogleCloudDialogflowV2HumanAgentAssistantConfigSuggestionConfig",
       });
-    case 9:
+    case 10:
       return S.suspend(() =>
         S.Struct({
           version: S.optional(S.String),
@@ -15006,53 +15029,46 @@ function __c197(j: number): any {
         identifier:
           "GoogleCloudDialogflowV2HumanAgentAssistantConfigMessageAnalysisConfigSentimentAnalysisConfig",
       });
-    case 10:
+    case 11:
       return S.suspend(() =>
         S.Struct({
-          enableSentimentAnalysis: S.optional(S.Boolean),
-          enableSentimentAnalysisV3: S.optional(S.Boolean),
-          sentimentAnalysisConfig: S.optional(__S(6313, __c197, 9)),
           enableEntityExtraction: S.optional(S.Boolean),
+          sentimentAnalysisConfig: S.optional(__S(6314, __c197, 10)),
+          enableSentimentAnalysisV3: S.optional(S.Boolean),
+          enableSentimentAnalysis: S.optional(S.Boolean),
         }),
       ).annotate({
         identifier: "GoogleCloudDialogflowV2HumanAgentAssistantConfigMessageAnalysisConfig",
       });
-    case 11:
-      return S.suspend(() =>
-        S.Struct({
-          humanAgentSuggestionConfig: S.optional(__S(6312, __c197, 8)),
-          endUserSuggestionConfig: S.optional(__S(6312, __c197, 8)),
-          notificationConfig: S.optional(__S(6304, __c197, 0)),
-          messageAnalysisConfig: S.optional(__S(6314, __c197, 10)),
-        }),
-      ).annotate({ identifier: "GoogleCloudDialogflowV2HumanAgentAssistantConfig" });
     case 12:
       return S.suspend(() =>
         S.Struct({
-          agent: S.optional(S.String),
-          sessionTtl: S.optional(S.String),
+          humanAgentSuggestionConfig: S.optional(__S(6313, __c197, 9)),
+          messageAnalysisConfig: S.optional(__S(6315, __c197, 11)),
+          endUserSuggestionConfig: S.optional(__S(6313, __c197, 9)),
+          notificationConfig: S.optional(__S(6306, __c197, 2)),
         }),
-      ).annotate({ identifier: "GoogleCloudDialogflowV2AutomatedAgentConfig" });
+      ).annotate({ identifier: "GoogleCloudDialogflowV2HumanAgentAssistantConfig" });
     case 13:
       return S.suspend(() =>
         S.Struct({
-          name: S.optional(S.String),
-          newMessageEventNotificationConfig: S.optional(__S(6304, __c197, 0)),
-          sttConfig: S.optional(__S(6305, __c197, 1)),
-          humanAgentHandoffConfig: S.optional(__S(6308, __c197, 4)),
-          securitySettings: S.optional(S.String),
-          displayName: S.optional(S.String),
-          sipConfig: S.optional(__S(6309, __c197, 5)),
-          loggingConfig: S.optional(__S(6310, __c197, 6)),
-          humanAgentAssistantConfig: S.optional(__S(6315, __c197, 11)),
-          ttsConfig: S.optional(__S(9699, __c303, 3)),
-          notificationConfig: S.optional(__S(6304, __c197, 0)),
-          automatedAgentConfig: S.optional(__S(6316, __c197, 12)),
-          timeZone: S.optional(S.String),
-          languageCode: S.optional(S.String),
+          loggingConfig: S.optional(__S(6304, __c197, 0)),
           createTime: S.optional(S.String),
+          sipConfig: S.optional(__S(6305, __c197, 1)),
+          newRecognitionResultNotificationConfig: S.optional(__S(6306, __c197, 2)),
+          sttConfig: S.optional(__S(6307, __c197, 3)),
+          automatedAgentConfig: S.optional(__S(6308, __c197, 4)),
+          timeZone: S.optional(S.String),
+          displayName: S.optional(S.String),
+          name: S.optional(S.String),
+          humanAgentHandoffConfig: S.optional(__S(6311, __c197, 7)),
+          notificationConfig: S.optional(__S(6306, __c197, 2)),
+          newMessageEventNotificationConfig: S.optional(__S(6306, __c197, 2)),
           updateTime: S.optional(S.String),
-          newRecognitionResultNotificationConfig: S.optional(__S(6304, __c197, 0)),
+          ttsConfig: S.optional(__S(9699, __c303, 3)),
+          securitySettings: S.optional(S.String),
+          humanAgentAssistantConfig: S.optional(__S(6316, __c197, 12)),
+          languageCode: S.optional(S.String),
         }),
       ).annotate({ identifier: "GoogleCloudDialogflowV2ConversationProfile" });
   }
@@ -15062,32 +15078,28 @@ function __c198(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          noSmalltalk: S.optional(S.Boolean),
-          onlyEndUser: S.optional(S.Boolean),
+          category: S.optional(S.String),
+          sensitivityLevel: S.optional(S.String),
         }),
-      ).annotate({
-        identifier: "GoogleCloudDialogflowV2HumanAgentAssistantConfigSuggestionTriggerSettings",
-      });
+      ).annotate({ identifier: "GoogleCloudDialogflowV2RaiSettingsRaiCategoryConfig" });
     case 1:
-      return S.suspend(() =>
-        S.Struct({
-          agent: S.optional(S.String),
-        }),
-      ).annotate({
-        identifier:
-          "GoogleCloudDialogflowV2HumanAgentAssistantConfigSuggestionQueryConfigDialogflowQuerySourceHumanAgentSideConfig",
-      });
+      return S.Array(__S(6336, __c198, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          humanAgentSideConfig: S.optional(__S(6337, __c198, 1)),
-          agent: S.optional(S.String),
+          raiCategoryConfigs: S.optional(__S(6337, __c198, 1)),
+        }),
+      ).annotate({ identifier: "GoogleCloudDialogflowV2RaiSettings" });
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          baselineModelVersion: S.optional(S.String),
+          model: S.optional(S.String),
         }),
       ).annotate({
-        identifier:
-          "GoogleCloudDialogflowV2HumanAgentAssistantConfigSuggestionQueryConfigDialogflowQuerySource",
+        identifier: "GoogleCloudDialogflowV2HumanAgentAssistantConfigConversationModelConfig",
       });
-    case 3:
+    case 4:
       return S.suspend(() =>
         S.Struct({
           dropHandoffMessages: S.optional(S.Boolean),
@@ -15097,15 +15109,6 @@ function __c198(j: number): any {
       ).annotate({
         identifier:
           "GoogleCloudDialogflowV2HumanAgentAssistantConfigSuggestionQueryConfigContextFilterSettings",
-      });
-    case 4:
-      return S.suspend(() =>
-        S.Struct({
-          documents: S.optional(__S(10176, __c318, 0)),
-        }),
-      ).annotate({
-        identifier:
-          "GoogleCloudDialogflowV2HumanAgentAssistantConfigSuggestionQueryConfigDocumentQuerySource",
       });
     case 5:
       return S.suspend(() =>
@@ -15127,43 +15130,47 @@ function __c198(j: number): any {
     case 7:
       return S.suspend(() =>
         S.Struct({
-          dialogflowQuerySource: S.optional(__S(6338, __c198, 2)),
-          contextFilterSettings: S.optional(__S(6339, __c198, 3)),
-          documentQuerySource: S.optional(__S(6340, __c198, 4)),
-          contextSize: S.optional(S.Number),
-          confidenceThreshold: S.optional(S.Number),
-          sections: S.optional(__S(6341, __c198, 5)),
-          maxResults: S.optional(S.Number),
-          knowledgeBaseQuerySource: S.optional(__S(6342, __c198, 6)),
+          documents: S.optional(__S(10176, __c318, 0)),
         }),
       ).annotate({
-        identifier: "GoogleCloudDialogflowV2HumanAgentAssistantConfigSuggestionQueryConfig",
+        identifier:
+          "GoogleCloudDialogflowV2HumanAgentAssistantConfigSuggestionQueryConfigDocumentQuerySource",
       });
     case 8:
       return S.suspend(() =>
         S.Struct({
-          baselineModelVersion: S.optional(S.String),
-          model: S.optional(S.String),
+          agent: S.optional(S.String),
         }),
       ).annotate({
-        identifier: "GoogleCloudDialogflowV2HumanAgentAssistantConfigConversationModelConfig",
+        identifier:
+          "GoogleCloudDialogflowV2HumanAgentAssistantConfigSuggestionQueryConfigDialogflowQuerySourceHumanAgentSideConfig",
       });
     case 9:
       return S.suspend(() =>
         S.Struct({
-          sensitivityLevel: S.optional(S.String),
-          category: S.optional(S.String),
+          agent: S.optional(S.String),
+          humanAgentSideConfig: S.optional(__S(6344, __c198, 8)),
         }),
-      ).annotate({ identifier: "GoogleCloudDialogflowV2RaiSettingsRaiCategoryConfig" });
+      ).annotate({
+        identifier:
+          "GoogleCloudDialogflowV2HumanAgentAssistantConfigSuggestionQueryConfigDialogflowQuerySource",
+      });
     case 10:
-      return S.Array(__S(6345, __c198, 9));
-    case 11:
       return S.suspend(() =>
         S.Struct({
-          raiCategoryConfigs: S.optional(__S(6346, __c198, 10)),
+          contextFilterSettings: S.optional(__S(6340, __c198, 4)),
+          sections: S.optional(__S(6341, __c198, 5)),
+          knowledgeBaseQuerySource: S.optional(__S(6342, __c198, 6)),
+          confidenceThreshold: S.optional(S.Number),
+          maxResults: S.optional(S.Number),
+          documentQuerySource: S.optional(__S(6343, __c198, 7)),
+          contextSize: S.optional(S.Number),
+          dialogflowQuerySource: S.optional(__S(6345, __c198, 9)),
         }),
-      ).annotate({ identifier: "GoogleCloudDialogflowV2RaiSettings" });
-    case 12:
+      ).annotate({
+        identifier: "GoogleCloudDialogflowV2HumanAgentAssistantConfigSuggestionQueryConfig",
+      });
+    case 11:
       return S.suspend(() =>
         S.Struct({
           recentSentencesCount: S.optional(S.Number),
@@ -15171,22 +15178,31 @@ function __c198(j: number): any {
       ).annotate({
         identifier: "GoogleCloudDialogflowV2HumanAgentAssistantConfigConversationProcessConfig",
       });
+    case 12:
+      return S.suspend(() =>
+        S.Struct({
+          noSmalltalk: S.optional(S.Boolean),
+          onlyEndUser: S.optional(S.Boolean),
+        }),
+      ).annotate({
+        identifier: "GoogleCloudDialogflowV2HumanAgentAssistantConfigSuggestionTriggerSettings",
+      });
     case 13:
       return S.suspend(() =>
         S.Struct({
-          suggestionTriggerSettings: S.optional(__S(6336, __c198, 0)),
+          enableQuerySuggestionWhenNoAnswer: S.optional(S.Boolean),
           suggestionFeature: S.optional(__S(6272, __c196, 0)),
-          queryConfig: S.optional(__S(6343, __c198, 7)),
-          enableEventBasedSuggestion: S.optional(S.Boolean),
-          disableQuerySearchContext: S.optional(S.Boolean),
-          conversationModelConfig: S.optional(__S(6344, __c198, 8)),
-          suggestionTriggerEvent: S.optional(S.String),
+          raiSettings: S.optional(__S(6338, __c198, 2)),
+          conversationModelConfig: S.optional(__S(6339, __c198, 3)),
           enableQuerySuggestionOnly: S.optional(S.Boolean),
           enableConversationAugmentedQuery: S.optional(S.Boolean),
-          raiSettings: S.optional(__S(6347, __c198, 11)),
-          enableQuerySuggestionWhenNoAnswer: S.optional(S.Boolean),
+          suggestionTriggerEvent: S.optional(S.String),
           enableResponseDebugInfo: S.optional(S.Boolean),
-          conversationProcessConfig: S.optional(__S(6348, __c198, 12)),
+          enableEventBasedSuggestion: S.optional(S.Boolean),
+          queryConfig: S.optional(__S(6346, __c198, 10)),
+          conversationProcessConfig: S.optional(__S(6347, __c198, 11)),
+          suggestionTriggerSettings: S.optional(__S(6348, __c198, 12)),
+          disableQuerySearchContext: S.optional(S.Boolean),
           disableAgentQueryLogging: S.optional(S.Boolean),
         }),
       ).annotate({
@@ -15199,10 +15215,10 @@ function __c199(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          content: S.optional(S.String),
           answerRecord: S.optional(S.String),
           contentFormat: S.optional(S.String),
           ingestionTime: S.optional(S.String),
+          content: S.optional(S.String),
         }),
       ).annotate({
         identifier: "GoogleCloudDialogflowV2ConversationContextReferenceContextContent",
@@ -15212,9 +15228,9 @@ function __c199(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          contextContents: S.optional(__S(6369, __c199, 1)),
           updateMode: S.optional(S.String),
           createTime: S.optional(S.String),
+          contextContents: S.optional(__S(6369, __c199, 1)),
           languageCode: S.optional(S.String),
         }),
       ).annotate({ identifier: "GoogleCloudDialogflowV2ConversationContextReference" });
@@ -15235,11 +15251,22 @@ function __c200(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          countryCode: S.optional(S.Number),
           phoneNumber: S.optional(S.String),
+          countryCode: S.optional(S.Number),
         }),
       ).annotate({ identifier: "GoogleCloudDialogflowV2ConversationPhoneNumber" });
     case 3:
+      return S.suspend(() =>
+        S.Struct({
+          value: S.optional(S.String),
+          name: S.optional(S.String),
+        }),
+      ).annotate({
+        identifier: "GoogleCloudDialogflowV2ConversationTelephonyConnectionInfoSipHeader",
+      });
+    case 4:
+      return S.Array(__S(6403, __c200, 3));
+    case 5:
       return S.suspend(() =>
         S.Struct({
           mimeType: S.optional(S.String),
@@ -15248,42 +15275,31 @@ function __c200(j: number): any {
       ).annotate({
         identifier: "GoogleCloudDialogflowV2ConversationTelephonyConnectionInfoMimeContent",
       });
-    case 4:
-      return S.Array(__S(6403, __c200, 3));
-    case 5:
-      return S.suspend(() =>
-        S.Struct({
-          name: S.optional(S.String),
-          value: S.optional(S.String),
-        }),
-      ).annotate({
-        identifier: "GoogleCloudDialogflowV2ConversationTelephonyConnectionInfoSipHeader",
-      });
     case 6:
       return S.Array(__S(6405, __c200, 5));
     case 7:
       return S.suspend(() =>
         S.Struct({
+          sipHeaders: S.optional(__S(6404, __c200, 4)),
+          extraMimeContents: S.optional(__S(6406, __c200, 6)),
           sdp: S.optional(S.String),
           dialedNumber: S.optional(S.String),
-          extraMimeContents: S.optional(__S(6404, __c200, 4)),
-          sipHeaders: S.optional(__S(6406, __c200, 6)),
         }),
       ).annotate({ identifier: "GoogleCloudDialogflowV2ConversationTelephonyConnectionInfo" });
     case 8:
       return S.suspend(() =>
         S.Struct({
-          name: S.optional(S.String),
           initialConversationProfile: S.optional(__S(6317, __c197, 13)),
-          ingestedContextReferences: S.optional(__S(6371, __c199, 3)),
-          initialGeneratorContexts: S.optional(__S(6401, __c200, 1)),
-          startTime: S.optional(S.String),
-          phoneNumber: S.optional(__S(6402, __c200, 2)),
-          endTime: S.optional(S.String),
-          telephonyConnectionInfo: S.optional(__S(6407, __c200, 7)),
-          conversationStage: S.optional(S.String),
-          conversationProfile: S.optional(S.String),
           lifecycleState: S.optional(S.String),
+          name: S.optional(S.String),
+          initialGeneratorContexts: S.optional(__S(6401, __c200, 1)),
+          phoneNumber: S.optional(__S(6402, __c200, 2)),
+          ingestedContextReferences: S.optional(__S(6371, __c199, 3)),
+          telephonyConnectionInfo: S.optional(__S(6407, __c200, 7)),
+          endTime: S.optional(S.String),
+          conversationProfile: S.optional(S.String),
+          conversationStage: S.optional(S.String),
+          startTime: S.optional(S.String),
         }),
       ).annotate({ identifier: "GoogleCloudDialogflowV2Conversation" });
   }
@@ -15315,12 +15331,12 @@ function __c202(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(7618, __c238, 2),
+          __S(7650, __c239, 2),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
+            name: S.String.pipe(T.Label()),
             allowLoadToDraftAndDiscardChanges: S.optional(S.Boolean.pipe(T.Query())),
             updateMask: S.optional(S.String.pipe(T.Query())),
-            name: S.String.pipe(T.Label()),
           }),
         ).pipe(
           T.Http({
@@ -15340,8 +15356,8 @@ function __c203(j: number): any {
           __S(9120, __c285, 0),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
-            name: S.String.pipe(T.Label()),
             updateMask: S.optional(S.String.pipe(T.Query())),
+            name: S.String.pipe(T.Label()),
           }),
         ).pipe(
           T.Http({
@@ -15387,9 +15403,9 @@ function __c205(j: number): any {
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
             languageCode: S.optional(S.String.pipe(T.Query())),
-            name: S.String.pipe(T.Label()),
             updateMask: S.optional(S.String.pipe(T.Query())),
             intentView: S.optional(S.String.pipe(T.Query())),
+            name: S.String.pipe(T.Label()),
           }),
         ).pipe(
           T.Http({
@@ -15409,8 +15425,8 @@ function __c206(j: number): any {
           __S(9120, __c285, 0),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
-            updateMask: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
+            updateMask: S.optional(S.String.pipe(T.Query())),
           }),
         ).pipe(
           T.Http({
@@ -15430,8 +15446,8 @@ function __c207(j: number): any {
           __S(9984, __c312, 0),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
-            name: S.String.pipe(T.Label()),
             updateMask: S.optional(S.String.pipe(T.Query())),
+            name: S.String.pipe(T.Label()),
           }),
         ).pipe(
           T.Http({
@@ -15451,8 +15467,8 @@ function __c208(j: number): any {
           __S(8736, __c273, 0),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
-            name: S.String.pipe(T.Label()),
             updateMask: S.optional(S.String.pipe(T.Query())),
+            name: S.String.pipe(T.Label()),
           }),
         ).pipe(
           T.Http({
@@ -15469,11 +15485,11 @@ function __c209(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(4072, __c127, 8),
+          __S(4073, __c127, 9),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
-            updateMask: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
+            updateMask: S.optional(S.String.pipe(T.Query())),
           }),
         ).pipe(
           T.Http({
@@ -15493,8 +15509,8 @@ function __c210(j: number): any {
           __S(10693, __c334, 5),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
-            name: S.String.pipe(T.Label()),
             updateMask: S.optional(S.String.pipe(T.Query())),
+            name: S.String.pipe(T.Label()),
           }),
         ).pipe(
           T.Http({
@@ -15553,8 +15569,8 @@ function __c213(j: number): any {
           __S(8992, __c281, 0),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
-            name: S.String.pipe(T.Label()),
             updateMask: S.optional(S.String.pipe(T.Query())),
+            name: S.String.pipe(T.Label()),
           }),
         ).pipe(
           T.Http({
@@ -15696,9 +15712,9 @@ function __c220(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          smartMessagingPartialUpdate: S.optional(S.Boolean),
-          importGcsCustomMetadata: S.optional(S.Boolean),
           contentUri: S.optional(S.String),
+          importGcsCustomMetadata: S.optional(S.Boolean),
+          smartMessagingPartialUpdate: S.optional(S.Boolean),
         }),
       ).annotate({ identifier: "GoogleCloudDialogflowV2ReloadDocumentRequest" });
   }
@@ -15751,8 +15767,8 @@ function __c223(j: number): any {
           __S(1856, __c58, 0),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
-            languageCode: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
+            languageCode: S.optional(S.String.pipe(T.Query())),
           }),
         ).pipe(
           T.Http({
@@ -15769,7 +15785,7 @@ function __c224(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(3136, __c98, 0),
+          __S(7200, __c225, 0),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
@@ -15788,8 +15804,19 @@ function __c225(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
+        S.Struct({
+          agentContent: S.optional(S.String),
+          agentUri: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "GoogleCloudDialogflowV2RestoreAgentRequest" });
+  }
+}
+function __c226(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
         S.Extend(
-          __S(3136, __c98, 0),
+          __S(7200, __c225, 0),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
@@ -15804,12 +15831,12 @@ function __c225(j: number): any {
       ).annotate({ identifier: "RestoreProjectsLocationsAgentRequest" });
   }
 }
-function __c226(j: number): any {
+function __c227(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(7276, __c227, 12),
+          __S(7308, __c228, 12),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
             conversation: S.String.pipe(T.Label()),
@@ -15824,9 +15851,67 @@ function __c226(j: number): any {
       ).annotate({ identifier: "SearchKnowledgeProjectsConversationsSuggestionsRequest" });
   }
 }
-function __c227(j: number): any {
+function __c228(j: number): any {
   switch (j) {
     case 0:
+      return S.suspend(() =>
+        S.Struct({
+          attributeValue: S.optional(S.String),
+          boostAmount: S.optional(S.Number),
+        }),
+      ).annotate({
+        identifier:
+          "GoogleCloudDialogflowV2SearchKnowledgeRequestSearchConfigBoostSpecsBoostSpecConditionBoostSpecBoostControlSpecControlPoint",
+      });
+    case 1:
+      return S.Array(__S(7296, __c228, 0));
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          controlPoints: S.optional(__S(7297, __c228, 1)),
+          attributeType: S.optional(S.String),
+          fieldName: S.optional(S.String),
+          interpolationType: S.optional(S.String),
+        }),
+      ).annotate({
+        identifier:
+          "GoogleCloudDialogflowV2SearchKnowledgeRequestSearchConfigBoostSpecsBoostSpecConditionBoostSpecBoostControlSpec",
+      });
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          boost: S.optional(S.Number),
+          boostControlSpec: S.optional(__S(7298, __c228, 2)),
+          condition: S.optional(S.String),
+        }),
+      ).annotate({
+        identifier:
+          "GoogleCloudDialogflowV2SearchKnowledgeRequestSearchConfigBoostSpecsBoostSpecConditionBoostSpec",
+      });
+    case 4:
+      return S.Array(__S(7299, __c228, 3));
+    case 5:
+      return S.suspend(() =>
+        S.Struct({
+          conditionBoostSpecs: S.optional(__S(7300, __c228, 4)),
+        }),
+      ).annotate({
+        identifier: "GoogleCloudDialogflowV2SearchKnowledgeRequestSearchConfigBoostSpecsBoostSpec",
+      });
+    case 6:
+      return S.Array(__S(7301, __c228, 5));
+    case 7:
+      return S.suspend(() =>
+        S.Struct({
+          dataStores: S.optional(__S(10176, __c318, 0)),
+          spec: S.optional(__S(7302, __c228, 6)),
+        }),
+      ).annotate({
+        identifier: "GoogleCloudDialogflowV2SearchKnowledgeRequestSearchConfigBoostSpecs",
+      });
+    case 8:
+      return S.Array(__S(7303, __c228, 7));
+    case 9:
       return S.suspend(() =>
         S.Struct({
           filter: S.optional(S.String),
@@ -15835,111 +15920,31 @@ function __c227(j: number): any {
       ).annotate({
         identifier: "GoogleCloudDialogflowV2SearchKnowledgeRequestSearchConfigFilterSpecs",
       });
-    case 1:
-      return S.Array(__S(7264, __c227, 0));
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
-          boostAmount: S.optional(S.Number),
-          attributeValue: S.optional(S.String),
-        }),
-      ).annotate({
-        identifier:
-          "GoogleCloudDialogflowV2SearchKnowledgeRequestSearchConfigBoostSpecsBoostSpecConditionBoostSpecBoostControlSpecControlPoint",
-      });
-    case 3:
-      return S.Array(__S(7266, __c227, 2));
-    case 4:
-      return S.suspend(() =>
-        S.Struct({
-          controlPoints: S.optional(__S(7267, __c227, 3)),
-          fieldName: S.optional(S.String),
-          interpolationType: S.optional(S.String),
-          attributeType: S.optional(S.String),
-        }),
-      ).annotate({
-        identifier:
-          "GoogleCloudDialogflowV2SearchKnowledgeRequestSearchConfigBoostSpecsBoostSpecConditionBoostSpecBoostControlSpec",
-      });
-    case 5:
-      return S.suspend(() =>
-        S.Struct({
-          boostControlSpec: S.optional(__S(7268, __c227, 4)),
-          condition: S.optional(S.String),
-          boost: S.optional(S.Number),
-        }),
-      ).annotate({
-        identifier:
-          "GoogleCloudDialogflowV2SearchKnowledgeRequestSearchConfigBoostSpecsBoostSpecConditionBoostSpec",
-      });
-    case 6:
-      return S.Array(__S(7269, __c227, 5));
-    case 7:
-      return S.suspend(() =>
-        S.Struct({
-          conditionBoostSpecs: S.optional(__S(7270, __c227, 6)),
-        }),
-      ).annotate({
-        identifier: "GoogleCloudDialogflowV2SearchKnowledgeRequestSearchConfigBoostSpecsBoostSpec",
-      });
-    case 8:
-      return S.Array(__S(7271, __c227, 7));
-    case 9:
-      return S.suspend(() =>
-        S.Struct({
-          dataStores: S.optional(__S(10176, __c318, 0)),
-          spec: S.optional(__S(7272, __c227, 8)),
-        }),
-      ).annotate({
-        identifier: "GoogleCloudDialogflowV2SearchKnowledgeRequestSearchConfigBoostSpecs",
-      });
     case 10:
-      return S.Array(__S(7273, __c227, 9));
+      return S.Array(__S(7305, __c228, 9));
     case 11:
       return S.suspend(() =>
         S.Struct({
-          filterSpecs: S.optional(__S(7265, __c227, 1)),
-          boostSpecs: S.optional(__S(7274, __c227, 10)),
+          boostSpecs: S.optional(__S(7304, __c228, 8)),
+          filterSpecs: S.optional(__S(7306, __c228, 10)),
         }),
       ).annotate({ identifier: "GoogleCloudDialogflowV2SearchKnowledgeRequestSearchConfig" });
     case 12:
       return S.suspend(() =>
         S.Struct({
-          conversationProfile: S.optional(S.String),
-          parent: S.optional(S.String),
-          latestMessage: S.optional(S.String),
-          exactSearch: S.optional(S.Boolean),
-          query: S.optional(__S(9472, __c296, 0)),
-          sessionId: S.optional(S.String),
-          endUserMetadata: S.optional(__S(10112, __c316, 0)),
-          searchConfig: S.optional(__S(7275, __c227, 11)),
-          conversation: S.optional(S.String),
           querySource: S.optional(S.String),
+          conversation: S.optional(S.String),
+          latestMessage: S.optional(S.String),
+          endUserMetadata: S.optional(__S(10112, __c316, 0)),
+          exactSearch: S.optional(S.Boolean),
+          parent: S.optional(S.String),
+          conversationProfile: S.optional(S.String),
+          sessionId: S.optional(S.String),
+          query: S.optional(__S(9472, __c296, 0)),
+          searchConfig: S.optional(__S(7307, __c228, 11)),
         }),
       ).annotate({ identifier: "GoogleCloudDialogflowV2SearchKnowledgeRequest" });
     case 13:
-      return S.suspend(() =>
-        S.Struct({
-          metadata: S.optional(__S(10112, __c316, 0)),
-          uri: S.optional(S.String),
-          snippet: S.optional(S.String),
-          title: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "GoogleCloudDialogflowV2SearchKnowledgeAnswerAnswerSource" });
-    case 14:
-      return S.Array(__S(7277, __c227, 13));
-    case 15:
-      return S.suspend(() =>
-        S.Struct({
-          answerType: S.optional(S.String),
-          answer: S.optional(S.String),
-          answerRecord: S.optional(S.String),
-          answerSources: S.optional(__S(7278, __c227, 14)),
-        }),
-      ).annotate({ identifier: "GoogleCloudDialogflowV2SearchKnowledgeAnswer" });
-    case 16:
-      return S.Array(__S(7279, __c227, 15));
-    case 17:
       return S.suspend(() =>
         S.Struct({
           endUserMetadataIncluded: S.optional(S.Boolean),
@@ -15949,32 +15954,54 @@ function __c227(j: number): any {
       ).annotate({
         identifier: "GoogleCloudDialogflowV2SearchKnowledgeDebugInfoSearchKnowledgeBehavior",
       });
-    case 18:
+    case 14:
       return S.suspend(() =>
         S.Struct({
-          cesDebugInfo: S.optional(__S(10112, __c316, 0)),
-          datastoreResponseReason: S.optional(S.String),
           ingestedContextReferenceDebugInfo: S.optional(__S(9765, __c305, 5)),
+          datastoreResponseReason: S.optional(S.String),
+          cesDebugInfo: S.optional(__S(10112, __c316, 0)),
           serviceLatency: S.optional(__S(9762, __c305, 2)),
-          searchKnowledgeBehavior: S.optional(__S(7281, __c227, 17)),
+          searchKnowledgeBehavior: S.optional(__S(7309, __c228, 13)),
         }),
       ).annotate({ identifier: "GoogleCloudDialogflowV2SearchKnowledgeDebugInfo" });
+    case 15:
+      return S.suspend(() =>
+        S.Struct({
+          uri: S.optional(S.String),
+          snippet: S.optional(S.String),
+          title: S.optional(S.String),
+          metadata: S.optional(__S(10112, __c316, 0)),
+        }),
+      ).annotate({ identifier: "GoogleCloudDialogflowV2SearchKnowledgeAnswerAnswerSource" });
+    case 16:
+      return S.Array(__S(7311, __c228, 15));
+    case 17:
+      return S.suspend(() =>
+        S.Struct({
+          answer: S.optional(S.String),
+          answerType: S.optional(S.String),
+          answerSources: S.optional(__S(7312, __c228, 16)),
+          answerRecord: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "GoogleCloudDialogflowV2SearchKnowledgeAnswer" });
+    case 18:
+      return S.Array(__S(7313, __c228, 17));
     case 19:
       return S.suspend(() =>
         S.Struct({
+          searchKnowledgeDebugInfo: S.optional(__S(7310, __c228, 14)),
           rewrittenQuery: S.optional(S.String),
-          answers: S.optional(__S(7280, __c227, 16)),
-          searchKnowledgeDebugInfo: S.optional(__S(7282, __c227, 18)),
+          answers: S.optional(__S(7314, __c228, 18)),
         }),
       ).annotate({ identifier: "GoogleCloudDialogflowV2SearchKnowledgeResponse" });
   }
 }
-function __c228(j: number): any {
+function __c229(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(7276, __c227, 12),
+          __S(7308, __c228, 12),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
             conversation: S.String.pipe(T.Label()),
@@ -15989,12 +16016,12 @@ function __c228(j: number): any {
       ).annotate({ identifier: "SearchKnowledgeProjectsLocationsConversationsSuggestionsRequest" });
   }
 }
-function __c229(j: number): any {
+function __c230(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(7276, __c227, 12),
+          __S(7308, __c228, 12),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
@@ -16009,12 +16036,12 @@ function __c229(j: number): any {
       ).annotate({ identifier: "SearchKnowledgeProjectsLocationsSuggestionsRequest" });
   }
 }
-function __c230(j: number): any {
+function __c231(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(7276, __c227, 12),
+          __S(7308, __c228, 12),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
@@ -16029,15 +16056,15 @@ function __c230(j: number): any {
       ).annotate({ identifier: "SearchKnowledgeProjectsSuggestionsRequest" });
   }
 }
-function __c231(j: number): any {
+function __c232(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
-          parent: S.String.pipe(T.Label()),
           pageSize: S.optional(S.Number.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
+          parent: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
             method: "GET",
@@ -16048,28 +16075,28 @@ function __c231(j: number): any {
       ).annotate({ identifier: "SearchProjectsAgentRequest" });
   }
 }
-function __c232(j: number): any {
+function __c233(j: number): any {
   switch (j) {
     case 0:
       return S.Array(__S(896, __c28, 0));
     case 1:
       return S.suspend(() =>
         S.Struct({
+          agents: S.optional(__S(7456, __c233, 0)),
           nextPageToken: S.optional(S.String),
-          agents: S.optional(__S(7424, __c232, 0)),
         }),
       ).annotate({ identifier: "GoogleCloudDialogflowV2SearchAgentsResponse" });
   }
 }
-function __c233(j: number): any {
+function __c234(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
-          parent: S.String.pipe(T.Label()),
           pageToken: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
+          parent: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
             method: "GET",
@@ -16080,7 +16107,7 @@ function __c233(j: number): any {
       ).annotate({ identifier: "SearchProjectsLocationsAgentRequest" });
   }
 }
-function __c234(j: number): any {
+function __c235(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -16088,8 +16115,8 @@ function __c234(j: number): any {
           __S(896, __c28, 0),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
-            updateMask: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
+            updateMask: S.optional(S.String.pipe(T.Query())),
           }),
         ).pipe(
           T.Http({
@@ -16101,7 +16128,7 @@ function __c234(j: number): any {
       ).annotate({ identifier: "SetAgentProjectsRequest" });
   }
 }
-function __c235(j: number): any {
+function __c236(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -16122,12 +16149,12 @@ function __c235(j: number): any {
       ).annotate({ identifier: "SetAgentProjectsLocationsRequest" });
   }
 }
-function __c236(j: number): any {
+function __c237(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(7618, __c238, 2),
+          __S(7650, __c239, 2),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
             environmentId: S.optional(S.String.pipe(T.Query())),
@@ -16143,16 +16170,16 @@ function __c236(j: number): any {
       ).annotate({ identifier: "CreateProjectsAgentEnvironmentsRequest" });
   }
 }
-function __c237(j: number): any {
+function __c238(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          uri: S.optional(S.String),
-          requestHeaders: S.optional(__S(9792, __c306, 0)),
-          username: S.optional(S.String),
           isCloudFunction: S.optional(S.Boolean),
+          requestHeaders: S.optional(__S(9792, __c306, 0)),
           password: S.optional(S.String.pipe(T.SensitiveValue({}))),
+          username: S.optional(S.String),
+          uri: S.optional(S.String),
         }),
       ).annotate({ identifier: "GoogleCloudDialogflowV2FulfillmentGenericWebService" });
     case 1:
@@ -16160,23 +16187,23 @@ function __c237(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          genericWebService: S.optional(__S(7584, __c237, 0)),
-          features: S.optional(__S(7585, __c237, 1)),
-          name: S.optional(S.String),
+          genericWebService: S.optional(__S(7616, __c238, 0)),
           enabled: S.optional(S.Boolean),
+          features: S.optional(__S(7617, __c238, 1)),
           displayName: S.optional(S.String),
+          name: S.optional(S.String),
         }),
       ).annotate({ identifier: "GoogleCloudDialogflowV2Fulfillment" });
   }
 }
-function __c238(j: number): any {
+function __c239(j: number): any {
   switch (j) {
     case 0:
       return S.Record(S.String, __S(9699, __c303, 3));
     case 1:
       return S.suspend(() =>
         S.Struct({
-          synthesizeSpeechConfigs: S.optional(__S(7616, __c238, 0)),
+          synthesizeSpeechConfigs: S.optional(__S(7648, __c239, 0)),
           enableTextToSpeech: S.optional(S.Boolean),
           sampleRateHertz: S.optional(S.Number),
           outputAudioEncoding: S.optional(S.String),
@@ -16185,23 +16212,23 @@ function __c238(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          fulfillment: S.optional(__S(7586, __c237, 2)),
-          name: S.optional(S.String),
-          agentVersion: S.optional(S.String),
-          textToSpeechSettings: S.optional(__S(7617, __c238, 1)),
           state: S.optional(S.String),
-          updateTime: S.optional(S.String),
           description: S.optional(S.String),
+          fulfillment: S.optional(__S(7618, __c238, 2)),
+          updateTime: S.optional(S.String),
+          agentVersion: S.optional(S.String),
+          textToSpeechSettings: S.optional(__S(7649, __c239, 1)),
+          name: S.optional(S.String),
         }),
       ).annotate({ identifier: "GoogleCloudDialogflowV2Environment" });
   }
 }
-function __c239(j: number): any {
+function __c240(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(7680, __c240, 0),
+          __S(7712, __c241, 0),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
             conversationProfile: S.String.pipe(T.Label()),
@@ -16216,7 +16243,7 @@ function __c239(j: number): any {
       ).annotate({ identifier: "SetSuggestionFeatureConfigProjectsConversationProfilesRequest" });
   }
 }
-function __c240(j: number): any {
+function __c241(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -16227,12 +16254,12 @@ function __c240(j: number): any {
       ).annotate({ identifier: "GoogleCloudDialogflowV2SetSuggestionFeatureConfigRequest" });
   }
 }
-function __c241(j: number): any {
+function __c242(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(7680, __c240, 0),
+          __S(7712, __c241, 0),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
             conversationProfile: S.String.pipe(T.Label()),
@@ -16249,12 +16276,12 @@ function __c241(j: number): any {
       });
   }
 }
-function __c242(j: number): any {
+function __c243(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(7776, __c243, 0),
+          __S(7808, __c244, 0),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
@@ -16271,7 +16298,7 @@ function __c242(j: number): any {
       });
   }
 }
-function __c243(j: number): any {
+function __c244(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -16283,12 +16310,12 @@ function __c243(j: number): any {
       ).annotate({ identifier: "GoogleCloudDialogflowV2SuggestArticlesRequest" });
   }
 }
-function __c244(j: number): any {
+function __c245(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(7776, __c243, 0),
+          __S(7808, __c244, 0),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
@@ -16305,7 +16332,7 @@ function __c244(j: number): any {
       });
   }
 }
-function __c245(j: number): any {
+function __c246(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -16327,9 +16354,17 @@ function __c245(j: number): any {
       });
   }
 }
-function __c246(j: number): any {
+function __c247(j: number): any {
   switch (j) {
     case 0:
+      return S.suspend(() =>
+        S.Struct({
+          assistQueryParams: S.optional(__S(9856, __c308, 0)),
+          contextSize: S.optional(S.Number),
+          latestMessage: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "GoogleCloudDialogflowV2SuggestConversationSummaryRequest" });
+    case 1:
       return S.suspend(() =>
         S.Struct({
           section: S.optional(S.String),
@@ -16339,40 +16374,28 @@ function __c246(j: number): any {
         identifier:
           "GoogleCloudDialogflowV2SuggestConversationSummaryResponseSummarySummarySection",
       });
-    case 1:
-      return S.Array(__S(7872, __c246, 0));
     case 2:
+      return S.Array(__S(7905, __c247, 1));
+    case 3:
       return S.suspend(() =>
         S.Struct({
-          answerRecord: S.optional(S.String),
-          sortedTextSections: S.optional(__S(7873, __c246, 1)),
+          sortedTextSections: S.optional(__S(7906, __c247, 2)),
           textSections: S.optional(__S(9792, __c306, 0)),
-          baselineModelVersion: S.optional(S.String),
           text: S.optional(S.String),
+          baselineModelVersion: S.optional(S.String),
+          answerRecord: S.optional(S.String),
         }),
       ).annotate({
         identifier: "GoogleCloudDialogflowV2SuggestConversationSummaryResponseSummary",
       });
-    case 3:
+    case 4:
       return S.suspend(() =>
         S.Struct({
-          latestMessage: S.optional(S.String),
-          summary: S.optional(__S(7874, __c246, 2)),
+          summary: S.optional(__S(7907, __c247, 3)),
           contextSize: S.optional(S.Number),
+          latestMessage: S.optional(S.String),
         }),
       ).annotate({ identifier: "GoogleCloudDialogflowV2SuggestConversationSummaryResponse" });
-  }
-}
-function __c247(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          latestMessage: S.optional(S.String),
-          assistQueryParams: S.optional(__S(9856, __c308, 0)),
-          contextSize: S.optional(S.Number),
-        }),
-      ).annotate({ identifier: "GoogleCloudDialogflowV2SuggestConversationSummaryRequest" });
   }
 }
 function __c248(j: number): any {
@@ -16402,7 +16425,7 @@ function __c249(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(7904, __c247, 0),
+          __S(7808, __c244, 0),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
@@ -16424,7 +16447,7 @@ function __c250(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(7904, __c247, 0),
+          __S(7808, __c244, 0),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
@@ -16468,8 +16491,8 @@ function __c252(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          previousSuggestedQuery: S.optional(S.String),
           contextSize: S.optional(S.Number),
+          previousSuggestedQuery: S.optional(S.String),
           latestMessage: S.optional(S.String),
         }),
       ).annotate({ identifier: "GoogleCloudDialogflowV2SuggestKnowledgeAssistRequest" });
@@ -16652,11 +16675,11 @@ function __c262(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(7586, __c237, 2),
+          __S(7618, __c238, 2),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
-            name: S.String.pipe(T.Label()),
             updateMask: S.optional(S.String.pipe(T.Query())),
+            name: S.String.pipe(T.Label()),
           }),
         ).pipe(
           T.Http({
@@ -16673,11 +16696,11 @@ function __c263(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(7586, __c237, 2),
+          __S(7618, __c238, 2),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
-            updateMask: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
+            updateMask: S.optional(S.String.pipe(T.Query())),
           }),
         ).pipe(
           T.Http({
@@ -16717,8 +16740,8 @@ function __c265(j: number): any {
           __S(9325, __c291, 13),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
-            parent: S.String.pipe(T.Label()),
             languageCode: S.optional(S.String.pipe(T.Query())),
+            parent: S.String.pipe(T.Label()),
             intentView: S.optional(S.String.pipe(T.Query())),
           }),
         ).pipe(
@@ -16756,8 +16779,8 @@ function __c267(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          languageCode: S.optional(S.String),
           name: S.optional(S.String),
+          languageCode: S.optional(S.String),
           displayName: S.optional(S.String),
         }),
       ).annotate({ identifier: "GoogleCloudDialogflowV2KnowledgeBase" });
@@ -16795,16 +16818,16 @@ function __c269(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          contentUri: S.optional(S.String),
-          enableAutoReload: S.optional(S.Boolean),
-          knowledgeTypes: S.optional(__S(9088, __c284, 0)),
-          mimeType: S.optional(S.String),
           rawContent: S.optional(S.String),
-          latestReloadStatus: S.optional(__S(8608, __c269, 0)),
-          name: S.optional(S.String),
           displayName: S.optional(S.String),
           state: S.optional(S.String),
+          name: S.optional(S.String),
+          latestReloadStatus: S.optional(__S(8608, __c269, 0)),
+          mimeType: S.optional(S.String),
+          enableAutoReload: S.optional(S.Boolean),
           metadata: S.optional(__S(9792, __c306, 0)),
+          contentUri: S.optional(S.String),
+          knowledgeTypes: S.optional(__S(9088, __c284, 0)),
         }),
       ).annotate({ identifier: "GoogleCloudDialogflowV2Document" });
   }
@@ -16874,11 +16897,11 @@ function __c273(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          createTime: S.optional(S.String),
-          versionNumber: S.optional(S.Number),
-          name: S.optional(S.String),
-          description: S.optional(S.String),
           status: S.optional(S.String),
+          createTime: S.optional(S.String),
+          description: S.optional(S.String),
+          name: S.optional(S.String),
+          versionNumber: S.optional(S.Number),
         }),
       ).annotate({ identifier: "GoogleCloudDialogflowV2Version" });
   }
@@ -16910,20 +16933,20 @@ function __c275(j: number): any {
         S.Struct({
           trainingModelType: S.optional(S.String),
         }),
-      ).annotate({ identifier: "GoogleCloudDialogflowV2SmartReplyModelMetadata" });
+      ).annotate({ identifier: "GoogleCloudDialogflowV2ArticleSuggestionModelMetadata" });
     case 1:
       return S.suspend(() =>
         S.Struct({
-          satisfiesPzi: S.optional(S.Boolean),
-          smartReplyModelMetadata: S.optional(__S(8800, __c275, 0)),
+          datasets: S.optional(__S(8832, __c276, 0)),
           articleSuggestionModelMetadata: S.optional(__S(8800, __c275, 0)),
           createTime: S.optional(S.String),
-          state: S.optional(S.String),
-          datasets: S.optional(__S(8832, __c276, 0)),
-          languageCode: S.optional(S.String),
-          satisfiesPzs: S.optional(S.Boolean),
           name: S.optional(S.String),
+          languageCode: S.optional(S.String),
+          smartReplyModelMetadata: S.optional(__S(8800, __c275, 0)),
+          state: S.optional(S.String),
           displayName: S.optional(S.String),
+          satisfiesPzs: S.optional(S.Boolean),
+          satisfiesPzi: S.optional(S.Boolean),
         }),
       ).annotate({ identifier: "GoogleCloudDialogflowV2ConversationModel" });
   }
@@ -17010,12 +17033,12 @@ function __c281(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          sipRecordingMediaLabel: S.optional(S.String),
-          name: S.optional(S.String),
-          documentsMetadataFilters: S.optional(__S(9792, __c306, 0)),
-          obfuscatedExternalUserId: S.optional(S.String),
-          agentDesktopSource: S.optional(S.String),
           role: S.optional(S.String),
+          name: S.optional(S.String),
+          sipRecordingMediaLabel: S.optional(S.String),
+          documentsMetadataFilters: S.optional(__S(9792, __c306, 0)),
+          agentDesktopSource: S.optional(S.String),
+          obfuscatedExternalUserId: S.optional(S.String),
         }),
       ).annotate({ identifier: "GoogleCloudDialogflowV2Participant" });
   }
@@ -17046,93 +17069,93 @@ function __c283(j: number): any {
       return S.suspend(() =>
         S.Struct({
           sendTime: S.optional(S.String),
-          parameters: S.optional(__S(10112, __c316, 0)),
-          answerRecord: S.optional(S.String),
           action: S.optional(S.String),
+          answerRecord: S.optional(S.String),
+          parameters: S.optional(__S(10112, __c316, 0)),
         }),
       ).annotate({ identifier: "GoogleCloudDialogflowV2SuggestionInput" });
     case 1:
       return S.suspend(() =>
         S.Struct({
+          config: S.optional(__S(9346, __c292, 2)),
           audio: S.optional(S.String),
-          config: S.optional(__S(9351, __c292, 7)),
         }),
       ).annotate({ identifier: "GoogleCloudDialogflowV2AudioInput" });
     case 2:
       return S.suspend(() =>
         S.Struct({
-          assistQueryParams: S.optional(__S(9856, __c308, 0)),
-          replyAudioConfig: S.optional(__S(9344, __c292, 0)),
-          eventInput: S.optional(__S(9345, __c292, 1)),
-          cxParameters: S.optional(__S(10112, __c316, 0)),
-          queryParams: S.optional(__S(9348, __c292, 4)),
-          suggestionInput: S.optional(__S(9056, __c283, 0)),
-          audioInput: S.optional(__S(9057, __c283, 1)),
           requestId: S.optional(S.String),
+          suggestionInput: S.optional(__S(9056, __c283, 0)),
           textInput: S.optional(__S(9472, __c296, 0)),
+          audioInput: S.optional(__S(9057, __c283, 1)),
+          eventInput: S.optional(__S(9347, __c292, 3)),
+          cxParameters: S.optional(__S(10112, __c316, 0)),
+          replyAudioConfig: S.optional(__S(9348, __c292, 4)),
+          assistQueryParams: S.optional(__S(9856, __c308, 0)),
+          queryParams: S.optional(__S(9351, __c292, 7)),
         }),
       ).annotate({ identifier: "GoogleCloudDialogflowV2AnalyzeContentRequest" });
     case 3:
       return S.suspend(() =>
         S.Struct({
-          config: S.optional(__S(9344, __c292, 0)),
-          audio: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "GoogleCloudDialogflowV2OutputAudio" });
-    case 4:
-      return S.suspend(() =>
-        S.Struct({
           acceptsDtmfInput: S.optional(S.Boolean),
         }),
       ).annotate({ identifier: "GoogleCloudDialogflowV2DtmfParameters" });
+    case 4:
+      return S.suspend(() =>
+        S.Struct({
+          companionSuggestion: S.optional(__S(9583, __c299, 15)),
+          answerRecord: S.optional(S.String),
+          suggestionIndex: S.optional(S.Number),
+          latestMessage: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "GoogleCloudDialogflowV2GenerateCompanionSuggestionsResponse" });
     case 5:
       return S.suspend(() =>
         S.Struct({
-          latestMessage: S.optional(S.String),
-          companionSuggestion: S.optional(__S(9583, __c299, 15)),
-          suggestionIndex: S.optional(S.Number),
-          answerRecord: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "GoogleCloudDialogflowV2GenerateCompanionSuggestionsResponse" });
-    case 6:
-      return S.suspend(() =>
-        S.Struct({
+          generateCompanionSuggestionsResponse: S.optional(__S(9060, __c283, 4)),
           error: S.optional(__S(10145, __c317, 1)),
-          suggestArticlesResponse: S.optional(__S(9825, __c307, 1)),
+          suggestKnowledgeAssistResponse: S.optional(__S(9935, __c310, 15)),
           suggestFaqAnswersResponse: S.optional(__S(9889, __c309, 1)),
           suggestSmartRepliesResponse: S.optional(__S(9954, __c311, 2)),
           generateSuggestionsResponse: S.optional(__S(9506, __c297, 2)),
-          suggestKnowledgeAssistResponse: S.optional(__S(9935, __c310, 15)),
-          generateCompanionSuggestionsResponse: S.optional(__S(9061, __c283, 5)),
+          suggestArticlesResponse: S.optional(__S(9825, __c307, 1)),
         }),
       ).annotate({ identifier: "GoogleCloudDialogflowV2SuggestionResult" });
+    case 6:
+      return S.Array(__S(9061, __c283, 5));
     case 7:
-      return S.Array(__S(9062, __c283, 6));
+      return S.suspend(() =>
+        S.Struct({
+          cxCurrentPage: S.optional(S.String),
+          detectIntentResponse: S.optional(__S(9352, __c292, 8)),
+          parameters: S.optional(__S(10112, __c316, 0)),
+          matchConfidence: S.optional(S.Number),
+          allowCancellation: S.optional(S.Boolean),
+          automatedAgentReplyType: S.optional(S.String),
+          callCompanionAuthCode: S.optional(S.String),
+          event: S.optional(S.String),
+          responseMessages: S.optional(__S(9542, __c298, 6)),
+          intent: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "GoogleCloudDialogflowV2AutomatedAgentReply" });
     case 8:
       return S.suspend(() =>
         S.Struct({
-          automatedAgentReplyType: S.optional(S.String),
-          callCompanionAuthCode: S.optional(S.String),
-          cxCurrentPage: S.optional(S.String),
-          event: S.optional(S.String),
-          parameters: S.optional(__S(10112, __c316, 0)),
-          responseMessages: S.optional(__S(9542, __c298, 6)),
-          intent: S.optional(S.String),
-          allowCancellation: S.optional(S.Boolean),
-          matchConfidence: S.optional(S.Number),
-          detectIntentResponse: S.optional(__S(9352, __c292, 8)),
+          config: S.optional(__S(9348, __c292, 4)),
+          audio: S.optional(S.String),
         }),
-      ).annotate({ identifier: "GoogleCloudDialogflowV2AutomatedAgentReply" });
+      ).annotate({ identifier: "GoogleCloudDialogflowV2OutputAudio" });
     case 9:
       return S.suspend(() =>
         S.Struct({
-          replyAudio: S.optional(__S(9059, __c283, 3)),
-          dtmfParameters: S.optional(__S(9060, __c283, 4)),
-          humanAgentSuggestionResults: S.optional(__S(9063, __c283, 7)),
+          dtmfParameters: S.optional(__S(9059, __c283, 3)),
+          endUserSuggestionResults: S.optional(__S(9062, __c283, 6)),
           replyText: S.optional(S.String),
-          endUserSuggestionResults: S.optional(__S(9063, __c283, 7)),
+          automatedAgentReply: S.optional(__S(9063, __c283, 7)),
           message: S.optional(__S(9546, __c298, 10)),
-          automatedAgentReply: S.optional(__S(9064, __c283, 8)),
+          replyAudio: S.optional(__S(9064, __c283, 8)),
+          humanAgentSuggestionResults: S.optional(__S(9062, __c283, 6)),
         }),
       ).annotate({ identifier: "GoogleCloudDialogflowV2AnalyzeContentResponse" });
   }
@@ -17184,7 +17207,7 @@ function __c288(j: number): any {
         S.Struct({
           text: S.optional(__S(10176, __c318, 0)),
         }),
-      ).annotate({ identifier: "GoogleCloudDialogflowV2ResponseMessageText" });
+      ).annotate({ identifier: "GoogleCloudDialogflowV2IntentMessageText" });
   }
 }
 function __c289(j: number): any {
@@ -17198,312 +17221,312 @@ function __c290(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          synonyms: S.optional(__S(10176, __c318, 0)),
-          key: S.optional(S.String),
+          followupIntentName: S.optional(S.String),
+          parentFollowupIntentName: S.optional(S.String),
         }),
-      ).annotate({ identifier: "GoogleCloudDialogflowV2IntentMessageSelectItemInfo" });
+      ).annotate({ identifier: "GoogleCloudDialogflowV2IntentFollowupIntentInfo" });
     case 1:
+      return S.Array(__S(9280, __c290, 0));
+    case 2:
       return S.suspend(() =>
         S.Struct({
           accessibilityText: S.optional(S.String),
           imageUri: S.optional(S.String),
         }),
       ).annotate({ identifier: "GoogleCloudDialogflowV2IntentMessageImage" });
-    case 2:
+    case 3:
       return S.suspend(() =>
         S.Struct({
-          description: S.optional(S.String),
-          info: S.optional(__S(9280, __c290, 0)),
-          image: S.optional(__S(9281, __c290, 1)),
-          title: S.optional(S.String),
+          key: S.optional(S.String),
+          synonyms: S.optional(__S(10176, __c318, 0)),
         }),
-      ).annotate({ identifier: "GoogleCloudDialogflowV2IntentMessageCarouselSelectItem" });
-    case 3:
-      return S.Array(__S(9282, __c290, 2));
+      ).annotate({ identifier: "GoogleCloudDialogflowV2IntentMessageSelectItemInfo" });
     case 4:
       return S.suspend(() =>
         S.Struct({
-          items: S.optional(__S(9283, __c290, 3)),
+          image: S.optional(__S(9282, __c290, 2)),
+          title: S.optional(S.String),
+          description: S.optional(S.String),
+          info: S.optional(__S(9283, __c290, 3)),
         }),
-      ).annotate({ identifier: "GoogleCloudDialogflowV2IntentMessageCarouselSelect" });
+      ).annotate({ identifier: "GoogleCloudDialogflowV2IntentMessageListSelectItem" });
     case 5:
-      return S.suspend(() =>
-        S.Struct({
-          uri: S.optional(S.String),
-          destinationName: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "GoogleCloudDialogflowV2IntentMessageLinkOutSuggestion" });
+      return S.Array(__S(9284, __c290, 4));
     case 6:
       return S.suspend(() =>
         S.Struct({
-          urlTypeHint: S.optional(S.String),
-          url: S.optional(S.String),
-        }),
-      ).annotate({
-        identifier:
-          "GoogleCloudDialogflowV2IntentMessageBrowseCarouselCardBrowseCarouselCardItemOpenUrlAction",
-      });
-    case 7:
-      return S.suspend(() =>
-        S.Struct({
-          image: S.optional(__S(9281, __c290, 1)),
-          title: S.optional(S.String),
-          openUriAction: S.optional(__S(9286, __c290, 6)),
-          footer: S.optional(S.String),
-          description: S.optional(S.String),
-        }),
-      ).annotate({
-        identifier: "GoogleCloudDialogflowV2IntentMessageBrowseCarouselCardBrowseCarouselCardItem",
-      });
-    case 8:
-      return S.Array(__S(9287, __c290, 7));
-    case 9:
-      return S.suspend(() =>
-        S.Struct({
-          items: S.optional(__S(9288, __c290, 8)),
-          imageDisplayOptions: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "GoogleCloudDialogflowV2IntentMessageBrowseCarouselCard" });
-    case 10:
-      return S.suspend(() =>
-        S.Struct({
-          ssml: S.optional(S.String),
-          displayText: S.optional(S.String),
-          textToSpeech: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "GoogleCloudDialogflowV2IntentMessageSimpleResponse" });
-    case 11:
-      return S.Array(__S(9290, __c290, 10));
-    case 12:
-      return S.suspend(() =>
-        S.Struct({
-          simpleResponses: S.optional(__S(9291, __c290, 11)),
-        }),
-      ).annotate({ identifier: "GoogleCloudDialogflowV2IntentMessageSimpleResponses" });
-    case 13:
-      return S.suspend(() =>
-        S.Struct({
-          postback: S.optional(S.String),
-          text: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "GoogleCloudDialogflowV2IntentMessageCardButton" });
-    case 14:
-      return S.Array(__S(9293, __c290, 13));
-    case 15:
-      return S.suspend(() =>
-        S.Struct({
           title: S.optional(S.String),
           subtitle: S.optional(S.String),
-          buttons: S.optional(__S(9294, __c290, 14)),
-          imageUri: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "GoogleCloudDialogflowV2IntentMessageCard" });
-    case 16:
-      return S.suspend(() =>
-        S.Struct({
-          title: S.optional(S.String),
-          info: S.optional(__S(9280, __c290, 0)),
-          description: S.optional(S.String),
-          image: S.optional(__S(9281, __c290, 1)),
-        }),
-      ).annotate({ identifier: "GoogleCloudDialogflowV2IntentMessageListSelectItem" });
-    case 17:
-      return S.Array(__S(9296, __c290, 16));
-    case 18:
-      return S.suspend(() =>
-        S.Struct({
-          subtitle: S.optional(S.String),
-          items: S.optional(__S(9297, __c290, 17)),
-          title: S.optional(S.String),
+          items: S.optional(__S(9285, __c290, 5)),
         }),
       ).annotate({ identifier: "GoogleCloudDialogflowV2IntentMessageListSelect" });
-    case 19:
-      return S.suspend(() =>
-        S.Struct({
-          name: S.optional(S.String),
-          contentUrl: S.optional(S.String),
-          description: S.optional(S.String),
-          icon: S.optional(__S(9281, __c290, 1)),
-          largeImage: S.optional(__S(9281, __c290, 1)),
-        }),
-      ).annotate({
-        identifier: "GoogleCloudDialogflowV2IntentMessageMediaContentResponseMediaObject",
-      });
-    case 20:
-      return S.Array(__S(9299, __c290, 19));
-    case 21:
-      return S.suspend(() =>
-        S.Struct({
-          mediaType: S.optional(S.String),
-          mediaObjects: S.optional(__S(9300, __c290, 20)),
-        }),
-      ).annotate({ identifier: "GoogleCloudDialogflowV2IntentMessageMediaContent" });
-    case 22:
-      return S.Array(__S(9152, __c286, 0));
-    case 23:
-      return S.suspend(() =>
-        S.Struct({
-          dividerAfter: S.optional(S.Boolean),
-          cells: S.optional(__S(9302, __c290, 22)),
-        }),
-      ).annotate({ identifier: "GoogleCloudDialogflowV2IntentMessageTableCardRow" });
-    case 24:
-      return S.Array(__S(9303, __c290, 23));
-    case 25:
-      return S.suspend(() =>
-        S.Struct({
-          horizontalAlignment: S.optional(S.String),
-          header: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "GoogleCloudDialogflowV2IntentMessageColumnProperties" });
-    case 26:
-      return S.Array(__S(9305, __c290, 25));
-    case 27:
+    case 7:
       return S.suspend(() =>
         S.Struct({
           openUriAction: S.optional(__S(9184, __c287, 0)),
           title: S.optional(S.String),
         }),
       ).annotate({ identifier: "GoogleCloudDialogflowV2IntentMessageBasicCardButton" });
-    case 28:
-      return S.Array(__S(9307, __c290, 27));
-    case 29:
+    case 8:
+      return S.Array(__S(9287, __c290, 7));
+    case 9:
       return S.suspend(() =>
         S.Struct({
-          image: S.optional(__S(9281, __c290, 1)),
-          rows: S.optional(__S(9304, __c290, 24)),
           title: S.optional(S.String),
-          columnProperties: S.optional(__S(9306, __c290, 26)),
-          buttons: S.optional(__S(9308, __c290, 28)),
           subtitle: S.optional(S.String),
+          formattedText: S.optional(S.String),
+          image: S.optional(__S(9282, __c290, 2)),
+          buttons: S.optional(__S(9288, __c290, 8)),
         }),
-      ).annotate({ identifier: "GoogleCloudDialogflowV2IntentMessageTableCard" });
-    case 30:
+      ).annotate({ identifier: "GoogleCloudDialogflowV2IntentMessageBasicCard" });
+    case 10:
       return S.suspend(() =>
         S.Struct({
           title: S.optional(S.String),
         }),
       ).annotate({ identifier: "GoogleCloudDialogflowV2IntentMessageSuggestion" });
+    case 11:
+      return S.Array(__S(9290, __c290, 10));
+    case 12:
+      return S.suspend(() =>
+        S.Struct({
+          suggestions: S.optional(__S(9291, __c290, 11)),
+        }),
+      ).annotate({ identifier: "GoogleCloudDialogflowV2IntentMessageSuggestions" });
+    case 13:
+      return S.suspend(() =>
+        S.Struct({
+          url: S.optional(S.String),
+          urlTypeHint: S.optional(S.String),
+        }),
+      ).annotate({
+        identifier:
+          "GoogleCloudDialogflowV2IntentMessageBrowseCarouselCardBrowseCarouselCardItemOpenUrlAction",
+      });
+    case 14:
+      return S.suspend(() =>
+        S.Struct({
+          openUriAction: S.optional(__S(9293, __c290, 13)),
+          title: S.optional(S.String),
+          description: S.optional(S.String),
+          footer: S.optional(S.String),
+          image: S.optional(__S(9282, __c290, 2)),
+        }),
+      ).annotate({
+        identifier: "GoogleCloudDialogflowV2IntentMessageBrowseCarouselCardBrowseCarouselCardItem",
+      });
+    case 15:
+      return S.Array(__S(9294, __c290, 14));
+    case 16:
+      return S.suspend(() =>
+        S.Struct({
+          imageDisplayOptions: S.optional(S.String),
+          items: S.optional(__S(9295, __c290, 15)),
+        }),
+      ).annotate({ identifier: "GoogleCloudDialogflowV2IntentMessageBrowseCarouselCard" });
+    case 17:
+      return S.suspend(() =>
+        S.Struct({
+          title: S.optional(S.String),
+          quickReplies: S.optional(__S(10176, __c318, 0)),
+        }),
+      ).annotate({ identifier: "GoogleCloudDialogflowV2IntentMessageQuickReplies" });
+    case 18:
+      return S.suspend(() =>
+        S.Struct({
+          icon: S.optional(__S(9282, __c290, 2)),
+          description: S.optional(S.String),
+          largeImage: S.optional(__S(9282, __c290, 2)),
+          contentUrl: S.optional(S.String),
+          name: S.optional(S.String),
+        }),
+      ).annotate({
+        identifier: "GoogleCloudDialogflowV2IntentMessageMediaContentResponseMediaObject",
+      });
+    case 19:
+      return S.Array(__S(9298, __c290, 18));
+    case 20:
+      return S.suspend(() =>
+        S.Struct({
+          mediaType: S.optional(S.String),
+          mediaObjects: S.optional(__S(9299, __c290, 19)),
+        }),
+      ).annotate({ identifier: "GoogleCloudDialogflowV2IntentMessageMediaContent" });
+    case 21:
+      return S.suspend(() =>
+        S.Struct({
+          uri: S.optional(S.String),
+          destinationName: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "GoogleCloudDialogflowV2IntentMessageLinkOutSuggestion" });
+    case 22:
+      return S.suspend(() =>
+        S.Struct({
+          info: S.optional(__S(9283, __c290, 3)),
+          title: S.optional(S.String),
+          description: S.optional(S.String),
+          image: S.optional(__S(9282, __c290, 2)),
+        }),
+      ).annotate({ identifier: "GoogleCloudDialogflowV2IntentMessageCarouselSelectItem" });
+    case 23:
+      return S.Array(__S(9302, __c290, 22));
+    case 24:
+      return S.suspend(() =>
+        S.Struct({
+          items: S.optional(__S(9303, __c290, 23)),
+        }),
+      ).annotate({ identifier: "GoogleCloudDialogflowV2IntentMessageCarouselSelect" });
+    case 25:
+      return S.Array(__S(9152, __c286, 0));
+    case 26:
+      return S.suspend(() =>
+        S.Struct({
+          dividerAfter: S.optional(S.Boolean),
+          cells: S.optional(__S(9305, __c290, 25)),
+        }),
+      ).annotate({ identifier: "GoogleCloudDialogflowV2IntentMessageTableCardRow" });
+    case 27:
+      return S.Array(__S(9306, __c290, 26));
+    case 28:
+      return S.suspend(() =>
+        S.Struct({
+          header: S.optional(S.String),
+          horizontalAlignment: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "GoogleCloudDialogflowV2IntentMessageColumnProperties" });
+    case 29:
+      return S.Array(__S(9308, __c290, 28));
+    case 30:
+      return S.suspend(() =>
+        S.Struct({
+          subtitle: S.optional(S.String),
+          buttons: S.optional(__S(9288, __c290, 8)),
+          image: S.optional(__S(9282, __c290, 2)),
+          rows: S.optional(__S(9307, __c290, 27)),
+          columnProperties: S.optional(__S(9309, __c290, 29)),
+          title: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "GoogleCloudDialogflowV2IntentMessageTableCard" });
     case 31:
-      return S.Array(__S(9310, __c290, 30));
+      return S.suspend(() =>
+        S.Struct({
+          displayText: S.optional(S.String),
+          ssml: S.optional(S.String),
+          textToSpeech: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "GoogleCloudDialogflowV2IntentMessageSimpleResponse" });
   }
 }
 function __c291(j: number): any {
   switch (j) {
     case 0:
-      return S.suspend(() =>
-        S.Struct({
-          suggestions: S.optional(__S(9311, __c290, 31)),
-        }),
-      ).annotate({ identifier: "GoogleCloudDialogflowV2IntentMessageSuggestions" });
+      return S.Array(__S(9311, __c290, 31));
     case 1:
       return S.suspend(() =>
         S.Struct({
-          quickReplies: S.optional(__S(10176, __c318, 0)),
-          title: S.optional(S.String),
+          simpleResponses: S.optional(__S(9312, __c291, 0)),
         }),
-      ).annotate({ identifier: "GoogleCloudDialogflowV2IntentMessageQuickReplies" });
+      ).annotate({ identifier: "GoogleCloudDialogflowV2IntentMessageSimpleResponses" });
     case 2:
       return S.suspend(() =>
         S.Struct({
-          image: S.optional(__S(9281, __c290, 1)),
-          subtitle: S.optional(S.String),
-          title: S.optional(S.String),
-          buttons: S.optional(__S(9308, __c290, 28)),
-          formattedText: S.optional(S.String),
+          text: S.optional(S.String),
+          postback: S.optional(S.String),
         }),
-      ).annotate({ identifier: "GoogleCloudDialogflowV2IntentMessageBasicCard" });
+      ).annotate({ identifier: "GoogleCloudDialogflowV2IntentMessageCardButton" });
     case 3:
+      return S.Array(__S(9314, __c291, 2));
+    case 4:
       return S.suspend(() =>
         S.Struct({
-          carouselSelect: S.optional(__S(9284, __c290, 4)),
-          linkOutSuggestion: S.optional(__S(9285, __c290, 5)),
-          image: S.optional(__S(9281, __c290, 1)),
-          payload: S.optional(__S(10112, __c316, 0)),
-          browseCarouselCard: S.optional(__S(9289, __c290, 9)),
-          simpleResponses: S.optional(__S(9292, __c290, 12)),
-          card: S.optional(__S(9295, __c290, 15)),
-          listSelect: S.optional(__S(9298, __c290, 18)),
-          mediaContent: S.optional(__S(9301, __c290, 21)),
-          tableCard: S.optional(__S(9309, __c290, 29)),
-          suggestions: S.optional(__S(9312, __c291, 0)),
-          quickReplies: S.optional(__S(9313, __c291, 1)),
-          platform: S.optional(S.String),
-          text: S.optional(__S(9216, __c288, 0)),
-          basicCard: S.optional(__S(9314, __c291, 2)),
+          subtitle: S.optional(S.String),
+          title: S.optional(S.String),
+          imageUri: S.optional(S.String),
+          buttons: S.optional(__S(9315, __c291, 3)),
         }),
-      ).annotate({ identifier: "GoogleCloudDialogflowV2IntentMessage" });
-    case 4:
-      return S.Array(__S(9315, __c291, 3));
+      ).annotate({ identifier: "GoogleCloudDialogflowV2IntentMessageCard" });
     case 5:
       return S.suspend(() =>
         S.Struct({
-          userDefined: S.optional(S.Boolean),
-          alias: S.optional(S.String),
-          text: S.optional(S.String),
-          entityType: S.optional(S.String),
+          listSelect: S.optional(__S(9286, __c290, 6)),
+          basicCard: S.optional(__S(9289, __c290, 9)),
+          text: S.optional(__S(9216, __c288, 0)),
+          image: S.optional(__S(9282, __c290, 2)),
+          suggestions: S.optional(__S(9292, __c290, 12)),
+          browseCarouselCard: S.optional(__S(9296, __c290, 16)),
+          quickReplies: S.optional(__S(9297, __c290, 17)),
+          mediaContent: S.optional(__S(9300, __c290, 20)),
+          linkOutSuggestion: S.optional(__S(9301, __c290, 21)),
+          carouselSelect: S.optional(__S(9304, __c290, 24)),
+          payload: S.optional(__S(10112, __c316, 0)),
+          tableCard: S.optional(__S(9310, __c290, 30)),
+          simpleResponses: S.optional(__S(9313, __c291, 1)),
+          platform: S.optional(S.String),
+          card: S.optional(__S(9316, __c291, 4)),
         }),
-      ).annotate({ identifier: "GoogleCloudDialogflowV2IntentTrainingPhrasePart" });
+      ).annotate({ identifier: "GoogleCloudDialogflowV2IntentMessage" });
     case 6:
       return S.Array(__S(9317, __c291, 5));
     case 7:
       return S.suspend(() =>
         S.Struct({
-          timesAddedCount: S.optional(S.Number),
-          name: S.optional(S.String),
-          type: S.optional(S.String),
-          parts: S.optional(__S(9318, __c291, 6)),
+          entityType: S.optional(S.String),
+          alias: S.optional(S.String),
+          userDefined: S.optional(S.Boolean),
+          text: S.optional(S.String),
         }),
-      ).annotate({ identifier: "GoogleCloudDialogflowV2IntentTrainingPhrase" });
+      ).annotate({ identifier: "GoogleCloudDialogflowV2IntentTrainingPhrasePart" });
     case 8:
       return S.Array(__S(9319, __c291, 7));
     case 9:
       return S.suspend(() =>
         S.Struct({
-          value: S.optional(S.String),
-          isList: S.optional(S.Boolean),
-          prompts: S.optional(__S(10176, __c318, 0)),
-          displayName: S.optional(S.String),
-          defaultValue: S.optional(S.String),
+          type: S.optional(S.String),
+          timesAddedCount: S.optional(S.Number),
           name: S.optional(S.String),
-          mandatory: S.optional(S.Boolean),
-          entityTypeDisplayName: S.optional(S.String),
+          parts: S.optional(__S(9320, __c291, 8)),
         }),
-      ).annotate({ identifier: "GoogleCloudDialogflowV2IntentParameter" });
+      ).annotate({ identifier: "GoogleCloudDialogflowV2IntentTrainingPhrase" });
     case 10:
       return S.Array(__S(9321, __c291, 9));
     case 11:
       return S.suspend(() =>
         S.Struct({
-          parentFollowupIntentName: S.optional(S.String),
-          followupIntentName: S.optional(S.String),
+          mandatory: S.optional(S.Boolean),
+          entityTypeDisplayName: S.optional(S.String),
+          name: S.optional(S.String),
+          prompts: S.optional(__S(10176, __c318, 0)),
+          value: S.optional(S.String),
+          displayName: S.optional(S.String),
+          defaultValue: S.optional(S.String),
+          isList: S.optional(S.Boolean),
         }),
-      ).annotate({ identifier: "GoogleCloudDialogflowV2IntentFollowupIntentInfo" });
+      ).annotate({ identifier: "GoogleCloudDialogflowV2IntentParameter" });
     case 12:
       return S.Array(__S(9323, __c291, 11));
     case 13:
       return S.suspend(() =>
         S.Struct({
           action: S.optional(S.String),
-          messages: S.optional(__S(9316, __c291, 4)),
-          trainingPhrases: S.optional(__S(9320, __c291, 8)),
-          mlDisabled: S.optional(S.Boolean),
-          displayName: S.optional(S.String),
-          parameters: S.optional(__S(9322, __c291, 10)),
-          name: S.optional(S.String),
-          endInteraction: S.optional(S.Boolean),
-          events: S.optional(__S(10176, __c318, 0)),
-          inputContextNames: S.optional(__S(10176, __c318, 0)),
-          liveAgentHandoff: S.optional(S.Boolean),
-          followupIntentInfo: S.optional(__S(9324, __c291, 12)),
-          outputContexts: S.optional(__S(9248, __c289, 0)),
+          followupIntentInfo: S.optional(__S(9281, __c290, 1)),
+          messages: S.optional(__S(9318, __c291, 6)),
+          trainingPhrases: S.optional(__S(9322, __c291, 10)),
           rootFollowupIntentName: S.optional(S.String),
-          parentFollowupIntentName: S.optional(S.String),
+          endInteraction: S.optional(S.Boolean),
+          liveAgentHandoff: S.optional(S.Boolean),
+          inputContextNames: S.optional(__S(10176, __c318, 0)),
           webhookState: S.optional(S.String),
-          priority: S.optional(S.Number),
-          resetContexts: S.optional(S.Boolean),
-          isFallback: S.optional(S.Boolean),
+          events: S.optional(__S(10176, __c318, 0)),
           defaultResponsePlatforms: S.optional(__S(9088, __c284, 0)),
+          displayName: S.optional(S.String),
+          parameters: S.optional(__S(9324, __c291, 12)),
+          isFallback: S.optional(S.Boolean),
+          parentFollowupIntentName: S.optional(S.String),
+          priority: S.optional(S.Number),
+          outputContexts: S.optional(__S(9248, __c289, 0)),
+          name: S.optional(S.String),
+          mlDisabled: S.optional(S.Boolean),
+          resetContexts: S.optional(S.Boolean),
         }),
       ).annotate({ identifier: "GoogleCloudDialogflowV2Intent" });
   }
@@ -17513,87 +17536,87 @@ function __c292(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          phrases: S.optional(__S(10176, __c318, 0)),
+          boost: S.optional(S.Number),
+        }),
+      ).annotate({ identifier: "GoogleCloudDialogflowV2SpeechContext" });
+    case 1:
+      return S.Array(__S(9344, __c292, 0));
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          speechContexts: S.optional(__S(9345, __c292, 1)),
+          modelVariant: S.optional(S.String),
+          enableVoiceActivityEvents: S.optional(S.Boolean),
+          enableAutomaticPunctuation: S.optional(S.Boolean),
+          phraseSets: S.optional(__S(10176, __c318, 0)),
+          phraseHints: S.optional(__S(10176, __c318, 0)),
+          useGeminiAsr: S.optional(S.Boolean),
+          enableWordInfo: S.optional(S.Boolean),
+          audioEncoding: S.optional(S.String),
+          disableNoSpeechRecognizedEvent: S.optional(S.Boolean),
+          singleUtterance: S.optional(S.Boolean),
+          profanityFilter: S.optional(S.Boolean),
+          languageCode: S.optional(S.String),
+          optOutConformerModelMigration: S.optional(S.Boolean),
+          sampleRateHertz: S.optional(S.Number),
+          geminiAsrConfig: S.optional(__S(9728, __c304, 0)),
+          disableInterimInputTranscripts: S.optional(S.Boolean),
+          model: S.optional(S.String),
+          alternativeLanguageCodes: S.optional(__S(10176, __c318, 0)),
+        }),
+      ).annotate({ identifier: "GoogleCloudDialogflowV2InputAudioConfig" });
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          languageCode: S.optional(S.String),
+          parameters: S.optional(__S(10112, __c316, 0)),
+          name: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "GoogleCloudDialogflowV2EventInput" });
+    case 4:
+      return S.suspend(() =>
+        S.Struct({
           audioEncoding: S.optional(S.String),
           synthesizeSpeechConfig: S.optional(__S(9699, __c303, 3)),
           sampleRateHertz: S.optional(S.Number),
         }),
       ).annotate({ identifier: "GoogleCloudDialogflowV2OutputAudioConfig" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          name: S.optional(S.String),
-          parameters: S.optional(__S(10112, __c316, 0)),
-          languageCode: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "GoogleCloudDialogflowV2EventInput" });
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
-          analyzeQueryTextSentiment: S.optional(S.Boolean),
-        }),
-      ).annotate({ identifier: "GoogleCloudDialogflowV2SentimentAnalysisRequestConfig" });
-    case 3:
+    case 5:
       return S.suspend(() =>
         S.Struct({
           longitude: S.optional(S.Number),
           latitude: S.optional(S.Number),
         }),
       ).annotate({ identifier: "GoogleTypeLatLng" });
-    case 4:
-      return S.suspend(() =>
-        S.Struct({
-          resetContexts: S.optional(S.Boolean),
-          webhookHeaders: S.optional(__S(9792, __c306, 0)),
-          sessionEntityTypes: S.optional(__S(9408, __c294, 0)),
-          platform: S.optional(S.String),
-          timeZone: S.optional(S.String),
-          sentimentAnalysisRequestConfig: S.optional(__S(9346, __c292, 2)),
-          contexts: S.optional(__S(9248, __c289, 0)),
-          geoLocation: S.optional(__S(9347, __c292, 3)),
-          payload: S.optional(__S(10112, __c316, 0)),
-        }),
-      ).annotate({ identifier: "GoogleCloudDialogflowV2QueryParameters" });
-    case 5:
-      return S.suspend(() =>
-        S.Struct({
-          boost: S.optional(S.Number),
-          phrases: S.optional(__S(10176, __c318, 0)),
-        }),
-      ).annotate({ identifier: "GoogleCloudDialogflowV2SpeechContext" });
     case 6:
-      return S.Array(__S(9349, __c292, 5));
+      return S.suspend(() =>
+        S.Struct({
+          analyzeQueryTextSentiment: S.optional(S.Boolean),
+        }),
+      ).annotate({ identifier: "GoogleCloudDialogflowV2SentimentAnalysisRequestConfig" });
     case 7:
       return S.suspend(() =>
         S.Struct({
-          geminiAsrConfig: S.optional(__S(9728, __c304, 0)),
-          enableAutomaticPunctuation: S.optional(S.Boolean),
-          profanityFilter: S.optional(S.Boolean),
-          useGeminiAsr: S.optional(S.Boolean),
-          disableNoSpeechRecognizedEvent: S.optional(S.Boolean),
-          model: S.optional(S.String),
-          sampleRateHertz: S.optional(S.Number),
-          phraseHints: S.optional(__S(10176, __c318, 0)),
-          modelVariant: S.optional(S.String),
-          optOutConformerModelMigration: S.optional(S.Boolean),
-          speechContexts: S.optional(__S(9350, __c292, 6)),
-          languageCode: S.optional(S.String),
-          disableInterimInputTranscripts: S.optional(S.Boolean),
-          audioEncoding: S.optional(S.String),
-          enableWordInfo: S.optional(S.Boolean),
-          enableVoiceActivityEvents: S.optional(S.Boolean),
-          alternativeLanguageCodes: S.optional(__S(10176, __c318, 0)),
-          singleUtterance: S.optional(S.Boolean),
-          phraseSets: S.optional(__S(10176, __c318, 0)),
+          webhookHeaders: S.optional(__S(9792, __c306, 0)),
+          geoLocation: S.optional(__S(9349, __c292, 5)),
+          sentimentAnalysisRequestConfig: S.optional(__S(9350, __c292, 6)),
+          timeZone: S.optional(S.String),
+          payload: S.optional(__S(10112, __c316, 0)),
+          platform: S.optional(S.String),
+          resetContexts: S.optional(S.Boolean),
+          sessionEntityTypes: S.optional(__S(9408, __c294, 0)),
+          contexts: S.optional(__S(9248, __c289, 0)),
         }),
-      ).annotate({ identifier: "GoogleCloudDialogflowV2InputAudioConfig" });
+      ).annotate({ identifier: "GoogleCloudDialogflowV2QueryParameters" });
     case 8:
       return S.suspend(() =>
         S.Struct({
-          responseId: S.optional(S.String),
           outputAudio: S.optional(S.String),
-          queryResult: S.optional(__S(9440, __c295, 0)),
-          outputAudioConfig: S.optional(__S(9344, __c292, 0)),
           webhookStatus: S.optional(__S(10145, __c317, 1)),
+          queryResult: S.optional(__S(9440, __c295, 0)),
+          outputAudioConfig: S.optional(__S(9348, __c292, 4)),
+          responseId: S.optional(S.String),
         }),
       ).annotate({ identifier: "GoogleCloudDialogflowV2DetectIntentResponse" });
   }
@@ -17610,8 +17633,8 @@ function __c293(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          status: S.optional(__S(10145, __c317, 1)),
           queryTextSentiment: S.optional(__S(9376, __c293, 0)),
+          status: S.optional(__S(10145, __c317, 1)),
         }),
       ).annotate({ identifier: "GoogleCloudDialogflowV2SentimentAnalysisResult" });
   }
@@ -17627,22 +17650,22 @@ function __c295(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          cancelsSlotFilling: S.optional(S.Boolean),
-          allRequiredParamsPresent: S.optional(S.Boolean),
           intent: S.optional(__S(9325, __c291, 13)),
-          webhookSource: S.optional(S.String),
-          action: S.optional(S.String),
-          webhookPayload: S.optional(__S(10112, __c316, 0)),
-          fulfillmentMessages: S.optional(__S(9316, __c291, 4)),
-          languageCode: S.optional(S.String),
           sentimentAnalysisResult: S.optional(__S(9377, __c293, 1)),
-          intentDetectionConfidence: S.optional(S.Number),
-          speechRecognitionConfidence: S.optional(S.Number),
-          outputContexts: S.optional(__S(9248, __c289, 0)),
-          queryText: S.optional(S.String),
-          diagnosticInfo: S.optional(__S(10112, __c316, 0)),
+          webhookSource: S.optional(S.String),
           fulfillmentText: S.optional(S.String),
           parameters: S.optional(__S(10112, __c316, 0)),
+          speechRecognitionConfidence: S.optional(S.Number),
+          action: S.optional(S.String),
+          outputContexts: S.optional(__S(9248, __c289, 0)),
+          queryText: S.optional(S.String),
+          languageCode: S.optional(S.String),
+          diagnosticInfo: S.optional(__S(10112, __c316, 0)),
+          intentDetectionConfidence: S.optional(S.Number),
+          allRequiredParamsPresent: S.optional(S.Boolean),
+          fulfillmentMessages: S.optional(__S(9318, __c291, 6)),
+          cancelsSlotFilling: S.optional(S.Boolean),
+          webhookPayload: S.optional(__S(10112, __c316, 0)),
         }),
       ).annotate({ identifier: "GoogleCloudDialogflowV2QueryResult" });
   }
@@ -17652,8 +17675,8 @@ function __c296(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          languageCode: S.optional(S.String),
           text: S.optional(S.String),
+          languageCode: S.optional(S.String),
         }),
       ).annotate({ identifier: "GoogleCloudDialogflowV2TextInput" });
   }
@@ -17663,9 +17686,9 @@ function __c297(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          generatorSuggestion: S.optional(__S(10042, __c313, 26)),
           sourceGenerator: S.optional(S.String),
           answerRecord: S.optional(S.String),
-          generatorSuggestion: S.optional(__S(10042, __c313, 26)),
         }),
       ).annotate({
         identifier: "GoogleCloudDialogflowV2GenerateSuggestionsResponseGeneratorSuggestionAnswer",
@@ -17686,9 +17709,9 @@ function __c298(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          allowPlaybackInterruption: S.optional(S.Boolean),
           uri: S.optional(S.String),
           audio: S.optional(S.String),
-          allowPlaybackInterruption: S.optional(S.Boolean),
         }),
       ).annotate({ identifier: "GoogleCloudDialogflowV2ResponseMessageMixedAudioSegment" });
     case 1:
@@ -17702,25 +17725,25 @@ function __c298(j: number): any {
     case 3:
       return S.suspend(() =>
         S.Struct({
-          metadata: S.optional(__S(10112, __c316, 0)),
+          phoneNumber: S.optional(S.String),
+          sipUri: S.optional(S.String),
         }),
-      ).annotate({ identifier: "GoogleCloudDialogflowV2ResponseMessageLiveAgentHandoff" });
+      ).annotate({ identifier: "GoogleCloudDialogflowV2ResponseMessageTelephonyTransferCall" });
     case 4:
       return S.suspend(() =>
         S.Struct({
-          sipUri: S.optional(S.String),
-          phoneNumber: S.optional(S.String),
+          metadata: S.optional(__S(10112, __c316, 0)),
         }),
-      ).annotate({ identifier: "GoogleCloudDialogflowV2ResponseMessageTelephonyTransferCall" });
+      ).annotate({ identifier: "GoogleCloudDialogflowV2ResponseMessageLiveAgentHandoff" });
     case 5:
       return S.suspend(() =>
         S.Struct({
-          mixedAudio: S.optional(__S(9538, __c298, 2)),
-          payload: S.optional(__S(10112, __c316, 0)),
-          endInteraction: S.optional(__S(9664, __c302, 0)),
-          liveAgentHandoff: S.optional(__S(9539, __c298, 3)),
           text: S.optional(__S(9216, __c288, 0)),
-          telephonyTransferCall: S.optional(__S(9540, __c298, 4)),
+          payload: S.optional(__S(10112, __c316, 0)),
+          mixedAudio: S.optional(__S(9538, __c298, 2)),
+          telephonyTransferCall: S.optional(__S(9539, __c298, 3)),
+          liveAgentHandoff: S.optional(__S(9540, __c298, 4)),
+          endInteraction: S.optional(__S(9664, __c302, 0)),
         }),
       ).annotate({ identifier: "GoogleCloudDialogflowV2ResponseMessage" });
     case 6:
@@ -17729,8 +17752,8 @@ function __c298(j: number): any {
       return S.suspend(() =>
         S.Struct({
           text: S.optional(S.String),
-          formattedValue: S.optional(S.Unknown),
           entityType: S.optional(S.String),
+          formattedValue: S.optional(S.Unknown),
         }),
       ).annotate({ identifier: "GoogleCloudDialogflowV2AnnotatedMessagePart" });
     case 8:
@@ -17746,15 +17769,15 @@ function __c298(j: number): any {
       return S.suspend(() =>
         S.Struct({
           name: S.optional(S.String),
-          content: S.optional(S.String),
           participantRole: S.optional(S.String),
           createTime: S.optional(S.String),
-          sendTime: S.optional(S.String),
           responseMessages: S.optional(__S(9542, __c298, 6)),
-          participant: S.optional(S.String),
-          messageAnnotation: S.optional(__S(9545, __c298, 9)),
-          languageCode: S.optional(S.String),
           sentimentAnalysis: S.optional(__S(9377, __c293, 1)),
+          sendTime: S.optional(S.String),
+          languageCode: S.optional(S.String),
+          messageAnnotation: S.optional(__S(9545, __c298, 9)),
+          participant: S.optional(S.String),
+          content: S.optional(S.String),
         }),
       ).annotate({ identifier: "GoogleCloudDialogflowV2Message" });
   }
@@ -17764,45 +17787,45 @@ function __c299(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          knowledgeSnippet: S.optional(S.String),
-          knowledgeArticleUrl: S.optional(S.String),
-          knowledgeArticleTitle: S.optional(S.String),
+          toolCallInfo: S.optional(__S(10019, __c313, 3)),
+          textUpdate: S.optional(S.String),
         }),
-      ).annotate({
-        identifier: "GoogleCloudDialogflowV2CompanionSuggestionGuidanceKnowledgeSource",
-      });
+      ).annotate({ identifier: "GoogleCloudDialogflowV2ToolCallSuggestion" });
     case 1:
       return S.Array(__S(9568, __c299, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          textUpdate: S.optional(S.String),
-          toolCallInfo: S.optional(__S(10036, __c313, 20)),
+          knowledgeSnippet: S.optional(S.String),
+          knowledgeArticleTitle: S.optional(S.String),
+          knowledgeArticleUrl: S.optional(S.String),
         }),
-      ).annotate({ identifier: "GoogleCloudDialogflowV2ToolCallSuggestion" });
+      ).annotate({
+        identifier: "GoogleCloudDialogflowV2CompanionSuggestionGuidanceKnowledgeSource",
+      });
     case 3:
       return S.Array(__S(9570, __c299, 2));
     case 4:
       return S.suspend(() =>
         S.Struct({
-          uri: S.optional(S.String),
-          text: S.optional(S.String),
           title: S.optional(S.String),
+          uri: S.optional(S.String),
+          domain: S.optional(S.String),
         }),
-      ).annotate({ identifier: "GoogleCloudDialogflowV2GroundingChunkRetrievedContext" });
+      ).annotate({ identifier: "GoogleCloudDialogflowV2GroundingChunkWeb" });
     case 5:
       return S.suspend(() =>
         S.Struct({
-          uri: S.optional(S.String),
-          domain: S.optional(S.String),
           title: S.optional(S.String),
+          text: S.optional(S.String),
+          uri: S.optional(S.String),
         }),
-      ).annotate({ identifier: "GoogleCloudDialogflowV2GroundingChunkWeb" });
+      ).annotate({ identifier: "GoogleCloudDialogflowV2GroundingChunkRetrievedContext" });
     case 6:
       return S.suspend(() =>
         S.Struct({
-          retrievedContext: S.optional(__S(9572, __c299, 4)),
-          web: S.optional(__S(9573, __c299, 5)),
+          web: S.optional(__S(9572, __c299, 4)),
+          retrievedContext: S.optional(__S(9573, __c299, 5)),
         }),
       ).annotate({ identifier: "GoogleCloudDialogflowV2GroundingChunk" });
     case 7:
@@ -17810,46 +17833,46 @@ function __c299(j: number): any {
     case 8:
       return S.suspend(() =>
         S.Struct({
-          endIndex: S.optional(S.Number),
-          startIndex: S.optional(S.Number),
-          text: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "GoogleCloudDialogflowV2Segment" });
-    case 9:
-      return S.suspend(() =>
-        S.Struct({
-          groundingChunkIndices: S.optional(__S(10018, __c313, 2)),
-          segment: S.optional(__S(9576, __c299, 8)),
-        }),
-      ).annotate({ identifier: "GoogleCloudDialogflowV2GroundingSupport" });
-    case 10:
-      return S.Array(__S(9577, __c299, 9));
-    case 11:
-      return S.suspend(() =>
-        S.Struct({
           renderedContent: S.optional(S.String),
         }),
       ).annotate({ identifier: "GoogleCloudDialogflowV2SearchEntryPoint" });
+    case 9:
+      return S.suspend(() =>
+        S.Struct({
+          endIndex: S.optional(S.Number),
+          text: S.optional(S.String),
+          startIndex: S.optional(S.Number),
+        }),
+      ).annotate({ identifier: "GoogleCloudDialogflowV2Segment" });
+    case 10:
+      return S.suspend(() =>
+        S.Struct({
+          segment: S.optional(__S(9577, __c299, 9)),
+          groundingChunkIndices: S.optional(__S(10020, __c313, 4)),
+        }),
+      ).annotate({ identifier: "GoogleCloudDialogflowV2GroundingSupport" });
+    case 11:
+      return S.Array(__S(9578, __c299, 10));
     case 12:
       return S.suspend(() =>
         S.Struct({
-          webSearchQueries: S.optional(__S(10176, __c318, 0)),
           groundingChunks: S.optional(__S(9575, __c299, 7)),
-          groundingSupports: S.optional(__S(9578, __c299, 10)),
-          searchEntryPoint: S.optional(__S(9579, __c299, 11)),
+          searchEntryPoint: S.optional(__S(9576, __c299, 8)),
+          webSearchQueries: S.optional(__S(10176, __c318, 0)),
+          groundingSupports: S.optional(__S(9579, __c299, 11)),
         }),
       ).annotate({ identifier: "GoogleCloudDialogflowV2GroundingMetadata" });
     case 13:
       return S.suspend(() =>
         S.Struct({
-          knowledgeSources: S.optional(__S(9569, __c299, 1)),
           explanation: S.optional(S.String),
-          toolCalls: S.optional(__S(9571, __c299, 3)),
-          suggestedReply: S.optional(S.String),
+          toolCalls: S.optional(__S(9569, __c299, 1)),
           instructionSource: S.optional(__S(10050, __c314, 2)),
-          suggestedAction: S.optional(S.String),
-          groundingMetadata: S.optional(__S(9580, __c299, 12)),
           triggeringToolCallAnswerRecords: S.optional(__S(10176, __c318, 0)),
+          suggestedAction: S.optional(S.String),
+          knowledgeSources: S.optional(__S(9571, __c299, 3)),
+          groundingMetadata: S.optional(__S(9580, __c299, 12)),
+          suggestedReply: S.optional(S.String),
         }),
       ).annotate({ identifier: "GoogleCloudDialogflowV2CompanionSuggestionGuidance" });
     case 14:
@@ -17867,12 +17890,12 @@ function __c300(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          uri: S.optional(S.String),
-          metadata: S.optional(__S(9792, __c306, 0)),
           title: S.optional(S.String),
           answerRecord: S.optional(S.String),
-          confidence: S.optional(S.Number),
           snippets: S.optional(__S(10176, __c318, 0)),
+          metadata: S.optional(__S(9792, __c306, 0)),
+          uri: S.optional(S.String),
+          confidence: S.optional(S.Number),
         }),
       ).annotate({ identifier: "GoogleCloudDialogflowV2ArticleAnswer" });
   }
@@ -17882,10 +17905,10 @@ function __c301(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          source: S.optional(S.String),
           answer: S.optional(S.String),
-          answerRecord: S.optional(S.String),
           question: S.optional(S.String),
+          source: S.optional(S.String),
+          answerRecord: S.optional(S.String),
           confidence: S.optional(S.Number),
           metadata: S.optional(__S(9792, __c306, 0)),
         }),
@@ -17905,8 +17928,8 @@ function __c303(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          name: S.optional(S.String),
           ssmlGender: S.optional(S.String),
+          name: S.optional(S.String),
         }),
       ).annotate({ identifier: "GoogleCloudDialogflowV2VoiceSelectionParams" });
     case 1:
@@ -17922,12 +17945,12 @@ function __c303(j: number): any {
     case 3:
       return S.suspend(() =>
         S.Struct({
-          voice: S.optional(__S(9696, __c303, 0)),
           speakingRate: S.optional(S.Number),
+          pitch: S.optional(S.Number),
+          voice: S.optional(__S(9696, __c303, 0)),
+          pronunciations: S.optional(__S(9698, __c303, 2)),
           volumeGainDb: S.optional(S.Number),
           effectsProfileId: S.optional(__S(10176, __c318, 0)),
-          pitch: S.optional(S.Number),
-          pronunciations: S.optional(__S(9698, __c303, 2)),
         }),
       ).annotate({ identifier: "GoogleCloudDialogflowV2SynthesizeSpeechConfig" });
   }
@@ -17937,10 +17960,10 @@ function __c304(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          endOfSpeechSensitivity: S.optional(S.String),
-          silenceDurationMs: S.optional(S.Number),
-          prefixPaddingMs: S.optional(S.Number),
           startOfSpeechSensitivity: S.optional(S.String),
+          silenceDurationMs: S.optional(S.Number),
+          endOfSpeechSensitivity: S.optional(S.String),
+          prefixPaddingMs: S.optional(S.Number),
         }),
       ).annotate({ identifier: "GoogleCloudDialogflowV2SpeechToTextConfigGeminiAsrConfig" });
   }
@@ -17967,8 +17990,8 @@ function __c305(j: number): any {
     case 3:
       return S.suspend(() =>
         S.Struct({
-          ingestionStatus: S.optional(S.String),
           parameter: S.optional(S.String),
+          ingestionStatus: S.optional(S.String),
         }),
       ).annotate({
         identifier:
@@ -17979,9 +18002,9 @@ function __c305(j: number): any {
     case 5:
       return S.suspend(() =>
         S.Struct({
+          ingestedParametersDebugInfo: S.optional(__S(9764, __c305, 4)),
           contextReferenceRetrieved: S.optional(S.Boolean),
           projectNotAllowlisted: S.optional(S.Boolean),
-          ingestedParametersDebugInfo: S.optional(__S(9764, __c305, 4)),
         }),
       ).annotate({ identifier: "GoogleCloudDialogflowV2IngestedContextReferenceDebugInfo" });
   }
@@ -18023,9 +18046,9 @@ function __c309(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
+          faqAnswers: S.optional(__S(9888, __c309, 0)),
           contextSize: S.optional(S.Number),
           latestMessage: S.optional(S.String),
-          faqAnswers: S.optional(__S(9888, __c309, 0)),
         }),
       ).annotate({ identifier: "GoogleCloudDialogflowV2SuggestFaqAnswersResponse" });
   }
@@ -18035,73 +18058,84 @@ function __c310(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          thinkingBudgetTokens: S.optional(S.Number),
-          thinkingLevel: S.optional(S.String),
-          promptTokenCount: S.optional(S.Number),
-          similarityToLastQuery: S.optional(S.Number),
-          totalTokenCount: S.optional(S.Number),
-          similarityToLastQueryThreshold: S.optional(S.Number),
-          candidatesTokenCount: S.optional(S.Number),
-        }),
-      ).annotate({
-        identifier: "GoogleCloudDialogflowV2KnowledgeAssistDebugInfoQueryGenerationDebugInfo",
-      });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          answerGenerationRewriterOn: S.optional(S.Boolean),
-          usePubsubDelivery: S.optional(S.Boolean),
-          queryContainedSearchContext: S.optional(S.Boolean),
-          appendedSearchContextCount: S.optional(S.Number),
-          primaryQueryRedactedAndReplaced: S.optional(S.Boolean),
-          previousQueriesIncluded: S.optional(S.Boolean),
-          returnQueryOnly: S.optional(S.Boolean),
-          endUserMetadataIncluded: S.optional(S.Boolean),
-          queryGenerationAgentLanguageMismatch: S.optional(S.Boolean),
-          useTranslatedMessage: S.optional(S.Boolean),
-          useCustomSafetyFilterLevel: S.optional(S.Boolean),
-          multipleQueriesGenerated: S.optional(S.Boolean),
-          queryGenerationEndUserLanguageMismatch: S.optional(S.Boolean),
-          thirdPartyConnectorAllowed: S.optional(S.Boolean),
-          invalidItemsQuerySuggestionSkipped: S.optional(S.Boolean),
-          conversationTranscriptHasMixedLanguages: S.optional(S.Boolean),
-          disableSyncDelivery: S.optional(S.Boolean),
-        }),
-      ).annotate({
-        identifier: "GoogleCloudDialogflowV2KnowledgeAssistDebugInfoKnowledgeAssistBehavior",
-      });
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
-          datastoreResponseReason: S.optional(S.String),
-          serviceLatency: S.optional(__S(9762, __c305, 2)),
-          queryGenerationDebugInfo: S.optional(__S(9920, __c310, 0)),
-          queryCategorizationFailureReason: S.optional(S.String),
-          cesDebugInfo: S.optional(__S(10112, __c316, 0)),
-          ingestedContextReferenceDebugInfo: S.optional(__S(9765, __c305, 5)),
-          queryGenerationFailureReason: S.optional(S.String),
-          knowledgeAssistBehavior: S.optional(__S(9921, __c310, 1)),
-        }),
-      ).annotate({ identifier: "GoogleCloudDialogflowV2KnowledgeAssistDebugInfo" });
-    case 3:
-      return S.suspend(() =>
-        S.Struct({
           key: S.optional(S.String),
           value: S.optional(S.String),
         }),
       ).annotate({
         identifier: "GoogleCloudDialogflowV2KnowledgeAssistAnswerSuggestedQuerySearchContext",
       });
+    case 1:
+      return S.Array(__S(9920, __c310, 0));
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          queryText: S.optional(S.String),
+          searchContexts: S.optional(__S(9921, __c310, 1)),
+        }),
+      ).annotate({ identifier: "GoogleCloudDialogflowV2KnowledgeAssistAnswerSuggestedQuery" });
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          suggestedQuery: S.optional(__S(9922, __c310, 2)),
+          answerRecord: S.optional(S.String),
+        }),
+      ).annotate({
+        identifier: "GoogleCloudDialogflowV2KnowledgeAssistAnswerAdditionalSuggestedQueryResult",
+      });
     case 4:
       return S.Array(__S(9923, __c310, 3));
     case 5:
       return S.suspend(() =>
         S.Struct({
-          queryText: S.optional(S.String),
-          searchContexts: S.optional(__S(9924, __c310, 4)),
+          conversationTranscriptHasMixedLanguages: S.optional(S.Boolean),
+          invalidItemsQuerySuggestionSkipped: S.optional(S.Boolean),
+          appendedSearchContextCount: S.optional(S.Number),
+          disableSyncDelivery: S.optional(S.Boolean),
+          queryContainedSearchContext: S.optional(S.Boolean),
+          previousQueriesIncluded: S.optional(S.Boolean),
+          primaryQueryRedactedAndReplaced: S.optional(S.Boolean),
+          returnQueryOnly: S.optional(S.Boolean),
+          endUserMetadataIncluded: S.optional(S.Boolean),
+          thirdPartyConnectorAllowed: S.optional(S.Boolean),
+          answerGenerationRewriterOn: S.optional(S.Boolean),
+          multipleQueriesGenerated: S.optional(S.Boolean),
+          useTranslatedMessage: S.optional(S.Boolean),
+          usePubsubDelivery: S.optional(S.Boolean),
+          useCustomSafetyFilterLevel: S.optional(S.Boolean),
+          queryGenerationEndUserLanguageMismatch: S.optional(S.Boolean),
+          queryGenerationAgentLanguageMismatch: S.optional(S.Boolean),
         }),
-      ).annotate({ identifier: "GoogleCloudDialogflowV2KnowledgeAssistAnswerSuggestedQuery" });
+      ).annotate({
+        identifier: "GoogleCloudDialogflowV2KnowledgeAssistDebugInfoKnowledgeAssistBehavior",
+      });
     case 6:
+      return S.suspend(() =>
+        S.Struct({
+          promptTokenCount: S.optional(S.Number),
+          similarityToLastQuery: S.optional(S.Number),
+          totalTokenCount: S.optional(S.Number),
+          thinkingBudgetTokens: S.optional(S.Number),
+          thinkingLevel: S.optional(S.String),
+          candidatesTokenCount: S.optional(S.Number),
+          similarityToLastQueryThreshold: S.optional(S.Number),
+        }),
+      ).annotate({
+        identifier: "GoogleCloudDialogflowV2KnowledgeAssistDebugInfoQueryGenerationDebugInfo",
+      });
+    case 7:
+      return S.suspend(() =>
+        S.Struct({
+          knowledgeAssistBehavior: S.optional(__S(9925, __c310, 5)),
+          serviceLatency: S.optional(__S(9762, __c305, 2)),
+          queryGenerationFailureReason: S.optional(S.String),
+          cesDebugInfo: S.optional(__S(10112, __c316, 0)),
+          queryGenerationDebugInfo: S.optional(__S(9926, __c310, 6)),
+          ingestedContextReferenceDebugInfo: S.optional(__S(9765, __c305, 5)),
+          datastoreResponseReason: S.optional(S.String),
+          queryCategorizationFailureReason: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "GoogleCloudDialogflowV2KnowledgeAssistDebugInfo" });
+    case 8:
       return S.suspend(() =>
         S.Struct({
           question: S.optional(S.String),
@@ -18109,74 +18143,63 @@ function __c310(j: number): any {
       ).annotate({
         identifier: "GoogleCloudDialogflowV2KnowledgeAssistAnswerKnowledgeAnswerFaqSource",
       });
-    case 7:
+    case 9:
       return S.suspend(() =>
         S.Struct({
-          title: S.optional(S.String),
-          text: S.optional(S.String),
           metadata: S.optional(__S(10112, __c316, 0)),
+          text: S.optional(S.String),
           uri: S.optional(S.String),
+          title: S.optional(S.String),
         }),
       ).annotate({
         identifier:
           "GoogleCloudDialogflowV2KnowledgeAssistAnswerKnowledgeAnswerGenerativeSourceSnippet",
       });
-    case 8:
-      return S.Array(__S(9927, __c310, 7));
-    case 9:
+    case 10:
+      return S.Array(__S(9929, __c310, 9));
+    case 11:
       return S.suspend(() =>
         S.Struct({
-          snippets: S.optional(__S(9928, __c310, 8)),
+          snippets: S.optional(__S(9930, __c310, 10)),
         }),
       ).annotate({
         identifier: "GoogleCloudDialogflowV2KnowledgeAssistAnswerKnowledgeAnswerGenerativeSource",
       });
-    case 10:
+    case 12:
       return S.suspend(() =>
         S.Struct({
-          snippets: S.optional(__S(9929, __c310, 9)),
           event: S.optional(S.String),
+          snippets: S.optional(__S(9931, __c310, 11)),
         }),
       ).annotate({
         identifier: "GoogleCloudDialogflowV2KnowledgeAssistAnswerKnowledgeAnswerEventSource",
       });
-    case 11:
-      return S.suspend(() =>
-        S.Struct({
-          faqSource: S.optional(__S(9926, __c310, 6)),
-          eventSource: S.optional(__S(9930, __c310, 10)),
-          generativeSource: S.optional(__S(9929, __c310, 9)),
-          answerText: S.optional(S.String),
-          playbookSource: S.optional(__S(9929, __c310, 9)),
-        }),
-      ).annotate({ identifier: "GoogleCloudDialogflowV2KnowledgeAssistAnswerKnowledgeAnswer" });
-    case 12:
-      return S.suspend(() =>
-        S.Struct({
-          knowledgeAssistDebugInfo: S.optional(__S(9922, __c310, 2)),
-          answerRecord: S.optional(S.String),
-          suggestedQuery: S.optional(__S(9925, __c310, 5)),
-          suggestedQueryAnswer: S.optional(__S(9931, __c310, 11)),
-        }),
-      ).annotate({ identifier: "GoogleCloudDialogflowV2KnowledgeAssistAnswer" });
     case 13:
       return S.suspend(() =>
         S.Struct({
-          suggestedQuery: S.optional(__S(9925, __c310, 5)),
-          answerRecord: S.optional(S.String),
+          faqSource: S.optional(__S(9928, __c310, 8)),
+          generativeSource: S.optional(__S(9931, __c310, 11)),
+          eventSource: S.optional(__S(9932, __c310, 12)),
+          playbookSource: S.optional(__S(9931, __c310, 11)),
+          answerText: S.optional(S.String),
         }),
-      ).annotate({
-        identifier: "GoogleCloudDialogflowV2KnowledgeAssistAnswerAdditionalSuggestedQueryResult",
-      });
+      ).annotate({ identifier: "GoogleCloudDialogflowV2KnowledgeAssistAnswerKnowledgeAnswer" });
     case 14:
-      return S.Array(__S(9933, __c310, 13));
+      return S.suspend(() =>
+        S.Struct({
+          knowledgeAssistDebugInfo: S.optional(__S(9927, __c310, 7)),
+          suggestedQuery: S.optional(__S(9922, __c310, 2)),
+          answerRecord: S.optional(S.String),
+          suggestedQueryAnswer: S.optional(__S(9933, __c310, 13)),
+        }),
+      ).annotate({ identifier: "GoogleCloudDialogflowV2KnowledgeAssistAnswer" });
     case 15:
       return S.suspend(() =>
         S.Struct({
           latestMessage: S.optional(S.String),
+          additionalSuggestedQueryResults: S.optional(__S(9924, __c310, 4)),
+          knowledgeAssistAnswer: S.optional(__S(9934, __c310, 14)),
           contextSize: S.optional(S.Number),
-          knowledgeAssistAnswer: S.optional(__S(9932, __c310, 12)),
-          additionalSuggestedQueryResults: S.optional(__S(9934, __c310, 14)),
         }),
       ).annotate({ identifier: "GoogleCloudDialogflowV2SuggestKnowledgeAssistResponse" });
   }
@@ -18197,8 +18220,8 @@ function __c311(j: number): any {
       return S.suspend(() =>
         S.Struct({
           smartReplyAnswers: S.optional(__S(9953, __c311, 1)),
-          contextSize: S.optional(S.Number),
           latestMessage: S.optional(S.String),
+          contextSize: S.optional(S.Number),
         }),
       ).annotate({ identifier: "GoogleCloudDialogflowV2SuggestSmartRepliesResponse" });
   }
@@ -18208,9 +18231,9 @@ function __c312(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          entityOverrideMode: S.optional(S.String),
           entities: S.optional(__S(10081, __c315, 1)),
           name: S.optional(S.String),
+          entityOverrideMode: S.optional(S.String),
         }),
       ).annotate({ identifier: "GoogleCloudDialogflowV2SessionEntityType" });
   }
@@ -18220,62 +18243,124 @@ function __c313(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          action: S.optional(S.String),
+          toolDisplayName: S.optional(S.String),
+          inputParameters: S.optional(__S(10112, __c316, 0)),
+          cesToolset: S.optional(S.String),
           createTime: S.optional(S.String),
-          role: S.optional(S.String),
-          text: S.optional(S.String),
-          languageCode: S.optional(S.String),
+          tool: S.optional(S.String),
+          cesTool: S.optional(S.String),
+          toolDisplayDetails: S.optional(S.String),
+          cesApp: S.optional(S.String),
+          state: S.optional(S.String),
+          answerRecord: S.optional(S.String),
         }),
-      ).annotate({ identifier: "GoogleCloudDialogflowV2MessageEntry" });
+      ).annotate({ identifier: "GoogleCloudDialogflowV2ToolCall" });
     case 1:
       return S.suspend(() =>
         S.Struct({
-          originalMessage: S.optional(__S(10016, __c313, 0)),
-          translatedMessage: S.optional(__S(10016, __c313, 0)),
+          message: S.optional(S.String),
+          retryable: S.optional(S.Boolean),
         }),
-      ).annotate({ identifier: "GoogleCloudDialogflowV2TranslationSuggestion" });
+      ).annotate({ identifier: "GoogleCloudDialogflowV2ToolCallResultError" });
     case 2:
-      return S.Array(S.Number);
+      return S.suspend(() =>
+        S.Struct({
+          content: S.optional(S.String),
+          error: S.optional(__S(10017, __c313, 1)),
+          cesToolset: S.optional(S.String),
+          cesApp: S.optional(S.String),
+          cesTool: S.optional(S.String),
+          action: S.optional(S.String),
+          rawContent: S.optional(S.String),
+          createTime: S.optional(S.String),
+          tool: S.optional(S.String),
+          answerRecord: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "GoogleCloudDialogflowV2ToolCallResult" });
     case 3:
       return S.suspend(() =>
         S.Struct({
-          instructionIndexes: S.optional(__S(10018, __c313, 2)),
+          toolCall: S.optional(__S(10016, __c313, 0)),
+          toolCallResult: S.optional(__S(10018, __c313, 2)),
         }),
-      ).annotate({ identifier: "GoogleCloudDialogflowV2AgentCoachingSuggestionSources" });
+      ).annotate({ identifier: "GoogleCloudDialogflowV2GeneratorSuggestionToolCallInfo" });
     case 4:
+      return S.Array(S.Number);
+    case 5:
+      return S.Array(__S(10019, __c313, 3));
+    case 6:
       return S.suspend(() =>
         S.Struct({
-          suggestionIndex: S.optional(S.Number),
-          sources: S.optional(__S(10019, __c313, 3)),
+          createTime: S.optional(S.String),
+          role: S.optional(S.String),
+          languageCode: S.optional(S.String),
+          text: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "GoogleCloudDialogflowV2MessageEntry" });
+    case 7:
+      return S.suspend(() =>
+        S.Struct({
+          translatedMessage: S.optional(__S(10022, __c313, 6)),
+          originalMessage: S.optional(__S(10022, __c313, 6)),
+        }),
+      ).annotate({ identifier: "GoogleCloudDialogflowV2TranslationSuggestion" });
+    case 8:
+      return S.suspend(() =>
+        S.Struct({
+          summary: S.optional(S.String),
+          section: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "GoogleCloudDialogflowV2SummarySuggestionSummarySection" });
+    case 9:
+      return S.Array(__S(10024, __c313, 8));
+    case 10:
+      return S.suspend(() =>
+        S.Struct({
+          summarySections: S.optional(__S(10025, __c313, 9)),
+        }),
+      ).annotate({ identifier: "GoogleCloudDialogflowV2SummarySuggestion" });
+    case 11:
+      return S.suspend(() =>
+        S.Struct({
+          instructionIndexes: S.optional(__S(10020, __c313, 4)),
+        }),
+      ).annotate({ identifier: "GoogleCloudDialogflowV2AgentCoachingSuggestionSources" });
+    case 12:
+      return S.suspend(() =>
+        S.Struct({
           similarityScore: S.optional(S.Number),
+          sources: S.optional(__S(10027, __c313, 11)),
           answerRecord: S.optional(S.String),
+          suggestionIndex: S.optional(S.Number),
         }),
       ).annotate({
         identifier:
           "GoogleCloudDialogflowV2AgentCoachingSuggestionDuplicateCheckResultDuplicateSuggestion",
       });
-    case 5:
-      return S.Array(__S(10020, __c313, 4));
-    case 6:
+    case 13:
+      return S.Array(__S(10028, __c313, 12));
+    case 14:
       return S.suspend(() =>
         S.Struct({
-          duplicateSuggestions: S.optional(__S(10021, __c313, 5)),
+          duplicateSuggestions: S.optional(__S(10029, __c313, 13)),
         }),
       ).annotate({
         identifier: "GoogleCloudDialogflowV2AgentCoachingSuggestionDuplicateCheckResult",
       });
-    case 7:
+    case 15:
       return S.suspend(() =>
         S.Struct({
-          duplicateCheckResult: S.optional(__S(10022, __c313, 6)),
+          sources: S.optional(__S(10027, __c313, 11)),
+          duplicateCheckResult: S.optional(__S(10030, __c313, 14)),
           agentAction: S.optional(S.String),
-          sources: S.optional(__S(10019, __c313, 3)),
         }),
       ).annotate({
         identifier: "GoogleCloudDialogflowV2AgentCoachingSuggestionAgentActionSuggestion",
       });
-    case 8:
-      return S.Array(__S(10023, __c313, 7));
-    case 9:
+    case 16:
+      return S.Array(__S(10031, __c313, 15));
+    case 17:
       return S.suspend(() =>
         S.Struct({
           similarityScore: S.optional(S.Number),
@@ -18286,124 +18371,62 @@ function __c313(j: number): any {
         identifier:
           "GoogleCloudDialogflowV2AgentCoachingInstructionDuplicateCheckResultDuplicateSuggestion",
       });
-    case 10:
-      return S.Array(__S(10025, __c313, 9));
-    case 11:
+    case 18:
+      return S.Array(__S(10033, __c313, 17));
+    case 19:
       return S.suspend(() =>
         S.Struct({
-          duplicateSuggestions: S.optional(__S(10026, __c313, 10)),
+          duplicateSuggestions: S.optional(__S(10034, __c313, 18)),
         }),
       ).annotate({
         identifier: "GoogleCloudDialogflowV2AgentCoachingInstructionDuplicateCheckResult",
       });
-    case 12:
+    case 20:
       return S.suspend(() =>
         S.Struct({
-          displayName: S.optional(S.String),
-          condition: S.optional(S.String),
           systemAction: S.optional(S.String),
+          condition: S.optional(S.String),
+          duplicateCheckResult: S.optional(__S(10035, __c313, 19)),
+          displayName: S.optional(S.String),
           triggeringEvent: S.optional(S.String),
-          duplicateCheckResult: S.optional(__S(10027, __c313, 11)),
           agentAction: S.optional(S.String),
           displayDetails: S.optional(S.String),
         }),
       ).annotate({ identifier: "GoogleCloudDialogflowV2AgentCoachingInstruction" });
-    case 13:
-      return S.Array(__S(10028, __c313, 12));
-    case 14:
-      return S.suspend(() =>
-        S.Struct({
-          sources: S.optional(__S(10019, __c313, 3)),
-          responseText: S.optional(S.String),
-          duplicateCheckResult: S.optional(__S(10022, __c313, 6)),
-        }),
-      ).annotate({ identifier: "GoogleCloudDialogflowV2AgentCoachingSuggestionSampleResponse" });
-    case 15:
-      return S.Array(__S(10030, __c313, 14));
-    case 16:
-      return S.suspend(() =>
-        S.Struct({
-          agentActionSuggestions: S.optional(__S(10024, __c313, 8)),
-          applicableInstructions: S.optional(__S(10029, __c313, 13)),
-          sampleResponses: S.optional(__S(10031, __c313, 15)),
-        }),
-      ).annotate({ identifier: "GoogleCloudDialogflowV2AgentCoachingSuggestion" });
-    case 17:
-      return S.suspend(() =>
-        S.Struct({
-          message: S.optional(S.String),
-          retryable: S.optional(S.Boolean),
-        }),
-      ).annotate({ identifier: "GoogleCloudDialogflowV2ToolCallResultError" });
-    case 18:
-      return S.suspend(() =>
-        S.Struct({
-          action: S.optional(S.String),
-          tool: S.optional(S.String),
-          rawContent: S.optional(S.String),
-          error: S.optional(__S(10033, __c313, 17)),
-          cesTool: S.optional(S.String),
-          cesToolset: S.optional(S.String),
-          answerRecord: S.optional(S.String),
-          createTime: S.optional(S.String),
-          content: S.optional(S.String),
-          cesApp: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "GoogleCloudDialogflowV2ToolCallResult" });
-    case 19:
-      return S.suspend(() =>
-        S.Struct({
-          toolDisplayName: S.optional(S.String),
-          cesToolset: S.optional(S.String),
-          tool: S.optional(S.String),
-          toolDisplayDetails: S.optional(S.String),
-          cesTool: S.optional(S.String),
-          createTime: S.optional(S.String),
-          inputParameters: S.optional(__S(10112, __c316, 0)),
-          cesApp: S.optional(S.String),
-          state: S.optional(S.String),
-          action: S.optional(S.String),
-          answerRecord: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "GoogleCloudDialogflowV2ToolCall" });
-    case 20:
-      return S.suspend(() =>
-        S.Struct({
-          toolCallResult: S.optional(__S(10034, __c313, 18)),
-          toolCall: S.optional(__S(10035, __c313, 19)),
-        }),
-      ).annotate({ identifier: "GoogleCloudDialogflowV2GeneratorSuggestionToolCallInfo" });
     case 21:
       return S.Array(__S(10036, __c313, 20));
     case 22:
       return S.suspend(() =>
         S.Struct({
-          response: S.optional(S.String),
+          responseText: S.optional(S.String),
+          duplicateCheckResult: S.optional(__S(10030, __c313, 14)),
+          sources: S.optional(__S(10027, __c313, 11)),
         }),
-      ).annotate({ identifier: "GoogleCloudDialogflowV2FreeFormSuggestion" });
+      ).annotate({ identifier: "GoogleCloudDialogflowV2AgentCoachingSuggestionSampleResponse" });
     case 23:
+      return S.Array(__S(10038, __c313, 22));
+    case 24:
       return S.suspend(() =>
         S.Struct({
-          summary: S.optional(S.String),
-          section: S.optional(S.String),
+          agentActionSuggestions: S.optional(__S(10032, __c313, 16)),
+          applicableInstructions: S.optional(__S(10037, __c313, 21)),
+          sampleResponses: S.optional(__S(10039, __c313, 23)),
         }),
-      ).annotate({ identifier: "GoogleCloudDialogflowV2SummarySuggestionSummarySection" });
-    case 24:
-      return S.Array(__S(10039, __c313, 23));
+      ).annotate({ identifier: "GoogleCloudDialogflowV2AgentCoachingSuggestion" });
     case 25:
       return S.suspend(() =>
         S.Struct({
-          summarySections: S.optional(__S(10040, __c313, 24)),
+          response: S.optional(S.String),
         }),
-      ).annotate({ identifier: "GoogleCloudDialogflowV2SummarySuggestion" });
+      ).annotate({ identifier: "GoogleCloudDialogflowV2FreeFormSuggestion" });
     case 26:
       return S.suspend(() =>
         S.Struct({
-          translationSuggestion: S.optional(__S(10017, __c313, 1)),
-          agentCoachingSuggestion: S.optional(__S(10032, __c313, 16)),
-          toolCallInfo: S.optional(__S(10037, __c313, 21)),
-          freeFormSuggestion: S.optional(__S(10038, __c313, 22)),
-          summarySuggestion: S.optional(__S(10041, __c313, 25)),
+          toolCallInfo: S.optional(__S(10021, __c313, 5)),
+          translationSuggestion: S.optional(__S(10023, __c313, 7)),
+          summarySuggestion: S.optional(__S(10026, __c313, 10)),
+          agentCoachingSuggestion: S.optional(__S(10040, __c313, 24)),
+          freeFormSuggestion: S.optional(__S(10041, __c313, 25)),
         }),
       ).annotate({ identifier: "GoogleCloudDialogflowV2GeneratorSuggestion" });
   }
@@ -18422,11 +18445,11 @@ function __c314(j: number): any {
       return S.suspend(() =>
         S.Struct({
           displayDetails: S.optional(S.String),
-          triggerEvent: S.optional(S.String),
           actions: S.optional(__S(10049, __c314, 1)),
-          disableSuggestedReply: S.optional(S.Boolean),
+          triggerEvent: S.optional(S.String),
           displayName: S.optional(S.String),
           condition: S.optional(S.String),
+          disableSuggestedReply: S.optional(S.Boolean),
         }),
       ).annotate({ identifier: "GoogleCloudDialogflowV2GuidanceInstruction" });
   }
@@ -18457,9 +18480,9 @@ function __c317(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
+          message: S.optional(S.String),
           code: S.optional(S.Number),
           details: S.optional(__S(10144, __c317, 0)),
-          message: S.optional(S.String),
         }),
       ).annotate({ identifier: "GoogleRpcStatus" });
   }
@@ -18478,8 +18501,8 @@ function __c319(j: number): any {
           __S(10289, __c321, 17),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
-            generatorId: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
+            generatorId: S.optional(S.String.pipe(T.Query())),
           }),
         ).pipe(
           T.Http({
@@ -18496,9 +18519,9 @@ function __c320(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          parameterName: S.optional(S.String),
           contextReferenceKey: S.optional(S.String),
           fieldPath: S.optional(S.String),
-          parameterName: S.optional(S.String),
         }),
       ).annotate({ identifier: "GoogleCloudDialogflowV2ParameterOverride" });
     case 1:
@@ -18506,26 +18529,26 @@ function __c320(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          confirmationRequirement: S.optional(S.String),
-          reactiveEnabled: S.optional(S.Boolean),
-          cesTool: S.optional(S.String),
           parameterOverrides: S.optional(__S(10241, __c320, 1)),
           proactiveEnabled: S.optional(S.Boolean),
+          reactiveEnabled: S.optional(S.Boolean),
+          operationId: S.optional(S.String),
+          toolset: S.optional(S.String),
+          confirmationRequirement: S.optional(S.String),
         }),
-      ).annotate({ identifier: "GoogleCloudDialogflowV2CesToolSpec" });
+      ).annotate({ identifier: "GoogleCloudDialogflowV2ToolsetTool" });
     case 3:
       return S.Array(__S(10242, __c320, 2));
     case 4:
       return S.suspend(() =>
         S.Struct({
+          reactiveEnabled: S.optional(S.Boolean),
           confirmationRequirement: S.optional(S.String),
           proactiveEnabled: S.optional(S.Boolean),
-          reactiveEnabled: S.optional(S.Boolean),
+          cesTool: S.optional(S.String),
           parameterOverrides: S.optional(__S(10241, __c320, 1)),
-          operationId: S.optional(S.String),
-          toolset: S.optional(S.String),
         }),
-      ).annotate({ identifier: "GoogleCloudDialogflowV2ToolsetTool" });
+      ).annotate({ identifier: "GoogleCloudDialogflowV2CesToolSpec" });
     case 5:
       return S.Array(__S(10244, __c320, 4));
   }
@@ -18535,126 +18558,126 @@ function __c321(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          definition: S.optional(S.String),
-          type: S.optional(S.String),
-          key: S.optional(S.String),
+          temperature: S.optional(S.Number),
+          topP: S.optional(S.Number),
+          topK: S.optional(S.Number),
+          maxOutputTokens: S.optional(S.Number),
         }),
-      ).annotate({ identifier: "GoogleCloudDialogflowV2SummarizationSection" });
+      ).annotate({ identifier: "GoogleCloudDialogflowV2InferenceParameter" });
     case 1:
-      return S.Array(__S(10272, __c321, 0));
+      return S.suspend(() =>
+        S.Struct({
+          confirmationRequirement: S.optional(S.String),
+          cesApp: S.optional(S.String),
+          proactiveEnabled: S.optional(S.Boolean),
+          reactiveEnabled: S.optional(S.Boolean),
+        }),
+      ).annotate({ identifier: "GoogleCloudDialogflowV2CesAppSpec" });
     case 2:
-      return S.suspend(() =>
-        S.Struct({
-          summarizationSections: S.optional(__S(10273, __c321, 1)),
-        }),
-      ).annotate({ identifier: "GoogleCloudDialogflowV2SummarizationSectionList" });
+      return S.Array(__S(10273, __c321, 1));
     case 3:
-      return S.Array(__S(10016, __c313, 0));
-    case 4:
       return S.suspend(() =>
         S.Struct({
-          messageEntries: S.optional(__S(10275, __c321, 3)),
+          enableDeduping: S.optional(S.Boolean),
+          similarityThreshold: S.optional(S.Number),
         }),
-      ).annotate({ identifier: "GoogleCloudDialogflowV2ConversationContext" });
+      ).annotate({ identifier: "GoogleCloudDialogflowV2SuggestionDedupingConfig" });
+    case 4:
+      return S.Array(__S(10022, __c313, 6));
     case 5:
       return S.suspend(() =>
         S.Struct({
-          extraInfo: S.optional(__S(9792, __c306, 0)),
-          summarizationSectionList: S.optional(__S(10274, __c321, 2)),
-          output: S.optional(__S(10042, __c313, 26)),
-          conversationContext: S.optional(__S(10276, __c321, 4)),
+          messageEntries: S.optional(__S(10276, __c321, 4)),
         }),
-      ).annotate({ identifier: "GoogleCloudDialogflowV2FewShotExample" });
+      ).annotate({ identifier: "GoogleCloudDialogflowV2ConversationContext" });
     case 6:
-      return S.Array(__S(10277, __c321, 5));
-    case 7:
       return S.suspend(() =>
         S.Struct({
-          fewShotExamples: S.optional(__S(10278, __c321, 6)),
-          summarizationSections: S.optional(__S(10273, __c321, 1)),
-          version: S.optional(S.String),
-          outputLanguageCode: S.optional(S.String),
+          type: S.optional(S.String),
+          key: S.optional(S.String),
+          definition: S.optional(S.String),
         }),
-      ).annotate({ identifier: "GoogleCloudDialogflowV2SummarizationContext" });
+      ).annotate({ identifier: "GoogleCloudDialogflowV2SummarizationSection" });
+    case 7:
+      return S.Array(__S(10278, __c321, 6));
     case 8:
       return S.suspend(() =>
         S.Struct({
-          customerLanguageGlossary: S.optional(S.String),
-          agentLanguageGlossary: S.optional(S.String),
+          summarizationSections: S.optional(__S(10279, __c321, 7)),
         }),
-      ).annotate({ identifier: "GoogleCloudDialogflowV2TranslationCustomizationGlossaryTerm" });
+      ).annotate({ identifier: "GoogleCloudDialogflowV2SummarizationSectionList" });
     case 9:
-      return S.Array(__S(10280, __c321, 8));
-    case 10:
       return S.suspend(() =>
         S.Struct({
-          glossaryTerms: S.optional(__S(10281, __c321, 9)),
+          extraInfo: S.optional(__S(9792, __c306, 0)),
+          conversationContext: S.optional(__S(10277, __c321, 5)),
+          summarizationSectionList: S.optional(__S(10280, __c321, 8)),
+          output: S.optional(__S(10042, __c313, 26)),
         }),
-      ).annotate({ identifier: "GoogleCloudDialogflowV2TranslationCustomization" });
+      ).annotate({ identifier: "GoogleCloudDialogflowV2FewShotExample" });
+    case 10:
+      return S.Array(__S(10281, __c321, 9));
     case 11:
       return S.suspend(() =>
         S.Struct({
-          customerLanguageCode: S.optional(S.String),
+          fewShotExamples: S.optional(__S(10282, __c321, 10)),
           version: S.optional(S.String),
-          agentLanguageCode: S.optional(S.String),
-          translationCustomization: S.optional(__S(10282, __c321, 10)),
+          summarizationSections: S.optional(__S(10279, __c321, 7)),
+          outputLanguageCode: S.optional(S.String),
         }),
-      ).annotate({ identifier: "GoogleCloudDialogflowV2TranslationContext" });
+      ).annotate({ identifier: "GoogleCloudDialogflowV2SummarizationContext" });
     case 12:
       return S.suspend(() =>
         S.Struct({
-          overarchingGuidance: S.optional(S.String),
           outputLanguageCode: S.optional(S.String),
-          instructions: S.optional(__S(10029, __c313, 13)),
+          instructions: S.optional(__S(10037, __c313, 21)),
+          overarchingGuidance: S.optional(S.String),
           version: S.optional(S.String),
         }),
       ).annotate({ identifier: "GoogleCloudDialogflowV2AgentCoachingContext" });
     case 13:
       return S.suspend(() =>
         S.Struct({
-          topP: S.optional(S.Number),
-          temperature: S.optional(S.Number),
-          topK: S.optional(S.Number),
-          maxOutputTokens: S.optional(S.Number),
+          customerLanguageGlossary: S.optional(S.String),
+          agentLanguageGlossary: S.optional(S.String),
         }),
-      ).annotate({ identifier: "GoogleCloudDialogflowV2InferenceParameter" });
+      ).annotate({ identifier: "GoogleCloudDialogflowV2TranslationCustomizationGlossaryTerm" });
     case 14:
-      return S.suspend(() =>
-        S.Struct({
-          similarityThreshold: S.optional(S.Number),
-          enableDeduping: S.optional(S.Boolean),
-        }),
-      ).annotate({ identifier: "GoogleCloudDialogflowV2SuggestionDedupingConfig" });
+      return S.Array(__S(10285, __c321, 13));
     case 15:
       return S.suspend(() =>
         S.Struct({
-          cesApp: S.optional(S.String),
-          confirmationRequirement: S.optional(S.String),
-          proactiveEnabled: S.optional(S.Boolean),
-          reactiveEnabled: S.optional(S.Boolean),
+          glossaryTerms: S.optional(__S(10286, __c321, 14)),
         }),
-      ).annotate({ identifier: "GoogleCloudDialogflowV2CesAppSpec" });
+      ).annotate({ identifier: "GoogleCloudDialogflowV2TranslationCustomization" });
     case 16:
-      return S.Array(__S(10287, __c321, 15));
+      return S.suspend(() =>
+        S.Struct({
+          version: S.optional(S.String),
+          translationCustomization: S.optional(__S(10287, __c321, 15)),
+          customerLanguageCode: S.optional(S.String),
+          agentLanguageCode: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "GoogleCloudDialogflowV2TranslationContext" });
     case 17:
       return S.suspend(() =>
         S.Struct({
-          cesToolSpecs: S.optional(__S(10243, __c320, 3)),
-          tools: S.optional(__S(10176, __c318, 0)),
-          name: S.optional(S.String),
-          summarizationContext: S.optional(__S(10279, __c321, 7)),
-          translationContext: S.optional(__S(10283, __c321, 11)),
-          agentCoachingContext: S.optional(__S(10284, __c321, 12)),
-          publishedModel: S.optional(S.String),
+          inferenceParameter: S.optional(__S(10272, __c321, 0)),
+          toolsetTools: S.optional(__S(10243, __c320, 3)),
           freeFormContext: S.optional(__S(9152, __c286, 0)),
-          inferenceParameter: S.optional(__S(10285, __c321, 13)),
-          suggestionDedupingConfig: S.optional(__S(10286, __c321, 14)),
-          cesAppSpecs: S.optional(__S(10288, __c321, 16)),
-          createTime: S.optional(S.String),
-          updateTime: S.optional(S.String),
-          triggerEvent: S.optional(S.String),
+          cesAppSpecs: S.optional(__S(10274, __c321, 2)),
+          suggestionDedupingConfig: S.optional(__S(10275, __c321, 3)),
+          tools: S.optional(__S(10176, __c318, 0)),
+          summarizationContext: S.optional(__S(10283, __c321, 11)),
           description: S.optional(S.String),
-          toolsetTools: S.optional(__S(10245, __c320, 5)),
+          cesToolSpecs: S.optional(__S(10245, __c320, 5)),
+          createTime: S.optional(S.String),
+          triggerEvent: S.optional(S.String),
+          agentCoachingContext: S.optional(__S(10284, __c321, 12)),
+          translationContext: S.optional(__S(10288, __c321, 16)),
+          publishedModel: S.optional(S.String),
+          updateTime: S.optional(S.String),
+          name: S.optional(S.String),
         }),
       ).annotate({ identifier: "GoogleCloudDialogflowV2Generator" });
   }
@@ -18707,8 +18730,8 @@ function __c324(j: number): any {
           __S(1856, __c58, 0),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
-            parent: S.String.pipe(T.Label()),
             languageCode: S.optional(S.String.pipe(T.Query())),
+            parent: S.String.pipe(T.Label()),
           }),
         ).pipe(
           T.Http({
@@ -18725,7 +18748,7 @@ function __c325(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(7618, __c238, 2),
+          __S(7650, __c239, 2),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
             environmentId: S.optional(S.String.pipe(T.Query())),
@@ -18915,8 +18938,8 @@ function __c334(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          guidanceInstructions: S.optional(__S(10688, __c334, 0)),
           knowledgeSource: S.optional(__S(9664, __c302, 0)),
+          guidanceInstructions: S.optional(__S(10688, __c334, 0)),
           overarchingGuidance: S.optional(S.String),
         }),
       ).annotate({ identifier: "GoogleCloudDialogflowV2CompanionAgentGuidanceSkillConfig" });
@@ -18931,8 +18954,8 @@ function __c334(j: number): any {
       return S.suspend(() =>
         S.Struct({
           guidanceSkillConfig: S.optional(__S(10689, __c334, 1)),
-          translationSkillConfig: S.optional(__S(10690, __c334, 2)),
           skillTriggeringEvent: S.optional(S.String),
+          translationSkillConfig: S.optional(__S(10690, __c334, 2)),
         }),
       ).annotate({ identifier: "GoogleCloudDialogflowV2CompanionAgentSkillConfig" });
     case 4:
@@ -18940,14 +18963,14 @@ function __c334(j: number): any {
     case 5:
       return S.suspend(() =>
         S.Struct({
-          name: S.optional(S.String),
-          cesToolSpecs: S.optional(__S(10243, __c320, 3)),
           displayName: S.optional(S.String),
+          name: S.optional(S.String),
+          toolsetTools: S.optional(__S(10243, __c320, 3)),
           createTime: S.optional(S.String),
-          updateTime: S.optional(S.String),
+          cesToolSpecs: S.optional(__S(10245, __c320, 5)),
           skillConfigs: S.optional(__S(10692, __c334, 4)),
+          updateTime: S.optional(S.String),
           description: S.optional(S.String),
-          toolsetTools: S.optional(__S(10245, __c320, 5)),
         }),
       ).annotate({ identifier: "GoogleCloudDialogflowV2CompanionAgent" });
   }
@@ -19003,15 +19026,15 @@ function __c338(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          conversationCount: S.optional(S.String),
-          satisfiesPzs: S.optional(S.Boolean),
-          conversationInfo: S.optional(__S(10816, __c338, 0)),
-          inputConfig: S.optional(__S(10784, __c337, 0)),
-          displayName: S.optional(S.String),
-          createTime: S.optional(S.String),
-          name: S.optional(S.String),
           description: S.optional(S.String),
+          conversationCount: S.optional(S.BigInt.pipe(T.BigIntString())),
+          displayName: S.optional(S.String),
+          name: S.optional(S.String),
+          inputConfig: S.optional(__S(10784, __c337, 0)),
+          createTime: S.optional(S.String),
           satisfiesPzi: S.optional(S.Boolean),
+          conversationInfo: S.optional(__S(10816, __c338, 0)),
+          satisfiesPzs: S.optional(S.Boolean),
         }),
       ).annotate({ identifier: "GoogleCloudDialogflowV2ConversationDataset" });
   }
@@ -19041,7 +19064,7 @@ function __c340(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          conversationModelEvaluation: S.optional(__S(10917, __c341, 5)),
+          conversationModelEvaluation: S.optional(__S(10918, __c341, 6)),
         }),
       ).annotate({ identifier: "GoogleCloudDialogflowV2CreateConversationModelEvaluationRequest" });
     case 1:
@@ -19077,8 +19100,8 @@ function __c341(j: number): any {
       return S.suspend(() =>
         S.Struct({
           topNMetrics: S.optional(__S(10913, __c341, 1)),
+          conversationCount: S.optional(S.BigInt.pipe(T.BigIntString())),
           allowlistCoverage: S.optional(S.Number),
-          conversationCount: S.optional(S.String),
         }),
       ).annotate({ identifier: "GoogleCloudDialogflowV2SmartReplyMetrics" });
     case 3:
@@ -19091,20 +19114,27 @@ function __c341(j: number): any {
     case 4:
       return S.suspend(() =>
         S.Struct({
-          smartComposeConfig: S.optional(__S(10915, __c341, 3)),
-          datasets: S.optional(__S(8832, __c276, 0)),
-          smartReplyConfig: S.optional(__S(10915, __c341, 3)),
+          maxResultCount: S.optional(S.Number),
+          allowlistDocument: S.optional(S.String),
         }),
-      ).annotate({ identifier: "GoogleCloudDialogflowV2EvaluationConfig" });
+      ).annotate({ identifier: "GoogleCloudDialogflowV2EvaluationConfigSmartReplyConfig" });
     case 5:
       return S.suspend(() =>
         S.Struct({
-          rawHumanEvalTemplateCsv: S.optional(S.String),
-          displayName: S.optional(S.String),
+          datasets: S.optional(__S(8832, __c276, 0)),
+          smartComposeConfig: S.optional(__S(10915, __c341, 3)),
+          smartReplyConfig: S.optional(__S(10916, __c341, 4)),
+        }),
+      ).annotate({ identifier: "GoogleCloudDialogflowV2EvaluationConfig" });
+    case 6:
+      return S.suspend(() =>
+        S.Struct({
           smartReplyMetrics: S.optional(__S(10914, __c341, 2)),
           createTime: S.optional(S.String),
+          evaluationConfig: S.optional(__S(10917, __c341, 5)),
+          displayName: S.optional(S.String),
+          rawHumanEvalTemplateCsv: S.optional(S.String),
           name: S.optional(S.String),
-          evaluationConfig: S.optional(__S(10916, __c341, 4)),
         }),
       ).annotate({ identifier: "GoogleCloudDialogflowV2ConversationModelEvaluation" });
   }
@@ -19137,8 +19167,8 @@ function __c343(j: number): any {
           __S(6408, __c200, 8),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
-            conversationId: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
+            conversationId: S.optional(S.String.pipe(T.Query())),
           }),
         ).pipe(
           T.Http({
@@ -19178,8 +19208,8 @@ function __c345(j: number): any {
           __S(10289, __c321, 17),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
-            parent: S.String.pipe(T.Label()),
             generatorId: S.optional(S.String.pipe(T.Query())),
+            parent: S.String.pipe(T.Label()),
           }),
         ).pipe(
           T.Http({
@@ -19216,20 +19246,15 @@ function __c347(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          enableAccuracyEvaluation: S.optional(S.Boolean),
-          enableCompletenessEvaluation: S.optional(S.Boolean),
-          accuracyEvaluationVersion: S.optional(S.String),
-          completenessEvaluationVersion: S.optional(S.String),
-          evaluatorVersion: S.optional(S.String),
+          done: S.optional(S.Boolean),
+          pipelineStatus: S.optional(__S(10145, __c317, 1)),
         }),
-      ).annotate({
-        identifier: "GoogleCloudDialogflowV2GeneratorEvaluationConfigSummarizationConfig",
-      });
+      ).annotate({ identifier: "GoogleCloudDialogflowV2EvaluationStatus" });
     case 1:
       return S.suspend(() =>
         S.Struct({
-          startTime: S.optional(S.String),
           endTime: S.optional(S.String),
+          startTime: S.optional(S.String),
         }),
       ).annotate({
         identifier: "GoogleCloudDialogflowV2GeneratorEvaluationConfigAgentAssistInputDataConfig",
@@ -19237,43 +19262,78 @@ function __c347(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          sampleSize: S.optional(S.Number),
-          agentAssistInputDataConfig: S.optional(__S(11105, __c347, 1)),
           datasetInputDataConfig: S.optional(__S(8864, __c277, 0)),
+          sampleSize: S.optional(S.Number),
           summaryGenerationOption: S.optional(S.String),
-          inputDataSourceType: S.optional(S.String),
           endTime: S.optional(S.String),
-          isSummaryGenerationAllowed: S.optional(S.Boolean),
           startTime: S.optional(S.String),
+          inputDataSourceType: S.optional(S.String),
+          isSummaryGenerationAllowed: S.optional(S.Boolean),
+          agentAssistInputDataConfig: S.optional(__S(11105, __c347, 1)),
         }),
       ).annotate({ identifier: "GoogleCloudDialogflowV2GeneratorEvaluationConfigInputDataConfig" });
     case 3:
       return S.suspend(() =>
         S.Struct({
-          summarizationConfig: S.optional(__S(11104, __c347, 0)),
-          outputGcsBucketPath: S.optional(S.String),
-          inputDataConfig: S.optional(__S(11106, __c347, 2)),
+          evaluatorVersion: S.optional(S.String),
+          enableAccuracyEvaluation: S.optional(S.Boolean),
+          completenessEvaluationVersion: S.optional(S.String),
+          accuracyEvaluationVersion: S.optional(S.String),
+          enableCompletenessEvaluation: S.optional(S.Boolean),
         }),
-      ).annotate({ identifier: "GoogleCloudDialogflowV2GeneratorEvaluationConfig" });
+      ).annotate({
+        identifier: "GoogleCloudDialogflowV2GeneratorEvaluationConfigSummarizationConfig",
+      });
     case 4:
       return S.suspend(() =>
         S.Struct({
-          pipelineStatus: S.optional(__S(10145, __c317, 1)),
-          done: S.optional(S.Boolean),
+          inputDataConfig: S.optional(__S(11106, __c347, 2)),
+          outputGcsBucketPath: S.optional(S.String),
+          summarizationConfig: S.optional(__S(11107, __c347, 3)),
         }),
-      ).annotate({ identifier: "GoogleCloudDialogflowV2EvaluationStatus" });
+      ).annotate({ identifier: "GoogleCloudDialogflowV2GeneratorEvaluationConfig" });
     case 5:
       return S.suspend(() =>
         S.Struct({
-          tokenCount: S.optional(S.String),
-          section: S.optional(S.String),
+          accuracyReasoning: S.optional(S.String),
+          point: S.optional(S.String),
+          isAccurate: S.optional(S.Boolean),
         }),
       ).annotate({
-        identifier: "GoogleCloudDialogflowV2SummarizationEvaluationMetricsSectionToken",
+        identifier: "GoogleCloudDialogflowV2SummarizationEvaluationMetricsAccuracyDecomposition",
       });
     case 6:
-      return S.Array(__S(11109, __c347, 5));
+      return S.suspend(() =>
+        S.Struct({
+          isAdherent: S.optional(S.Boolean),
+          point: S.optional(S.String),
+          adherenceReasoning: S.optional(S.String),
+        }),
+      ).annotate({
+        identifier: "GoogleCloudDialogflowV2SummarizationEvaluationMetricsAdherenceDecomposition",
+      });
     case 7:
+      return S.suspend(() =>
+        S.Struct({
+          accuracyDecomposition: S.optional(__S(11109, __c347, 5)),
+          adherenceDecomposition: S.optional(__S(11110, __c347, 6)),
+        }),
+      ).annotate({
+        identifier: "GoogleCloudDialogflowV2SummarizationEvaluationMetricsDecomposition",
+      });
+    case 8:
+      return S.Array(__S(11111, __c347, 7));
+    case 9:
+      return S.suspend(() =>
+        S.Struct({
+          isAddressed: S.optional(S.Boolean),
+          reasoning: S.optional(S.String),
+          question: S.optional(S.String),
+        }),
+      ).annotate({
+        identifier: "GoogleCloudDialogflowV2SummarizationEvaluationMetricsAdherenceRubric",
+      });
+    case 10:
       return S.suspend(() =>
         S.Struct({
           isAddressed: S.optional(S.Boolean),
@@ -19282,117 +19342,36 @@ function __c347(j: number): any {
       ).annotate({
         identifier: "GoogleCloudDialogflowV2SummarizationEvaluationMetricsCompletenessRubric",
       });
-    case 8:
+    case 11:
       return S.suspend(() =>
         S.Struct({
-          question: S.optional(S.String),
-          isAddressed: S.optional(S.Boolean),
-          reasoning: S.optional(S.String),
-        }),
-      ).annotate({
-        identifier: "GoogleCloudDialogflowV2SummarizationEvaluationMetricsAdherenceRubric",
-      });
-    case 9:
-      return S.suspend(() =>
-        S.Struct({
-          accuracyReasoning: S.optional(S.String),
-          isAccurate: S.optional(S.Boolean),
-          point: S.optional(S.String),
-        }),
-      ).annotate({
-        identifier: "GoogleCloudDialogflowV2SummarizationEvaluationMetricsAccuracyDecomposition",
-      });
-    case 10:
-      return S.suspend(() =>
-        S.Struct({
-          completenessRubric: S.optional(__S(11111, __c347, 7)),
-          adherenceRubric: S.optional(__S(11112, __c347, 8)),
-          accuracyDecomposition: S.optional(__S(11113, __c347, 9)),
+          adherenceRubric: S.optional(__S(11113, __c347, 9)),
+          completenessRubric: S.optional(__S(11114, __c347, 10)),
+          accuracyDecomposition: S.optional(__S(11109, __c347, 5)),
         }),
       ).annotate({
         identifier: "GoogleCloudDialogflowV2SummarizationEvaluationMetricsEvaluationResult",
       });
-    case 11:
-      return S.Array(__S(11114, __c347, 10));
     case 12:
-      return S.suspend(() =>
-        S.Struct({
-          adherenceReasoning: S.optional(S.String),
-          point: S.optional(S.String),
-          isAdherent: S.optional(S.Boolean),
-        }),
-      ).annotate({
-        identifier: "GoogleCloudDialogflowV2SummarizationEvaluationMetricsAdherenceDecomposition",
-      });
+      return S.Array(__S(11115, __c347, 11));
     case 13:
       return S.suspend(() =>
         S.Struct({
-          accuracyDecomposition: S.optional(__S(11113, __c347, 9)),
-          adherenceDecomposition: S.optional(__S(11116, __c347, 12)),
-        }),
-      ).annotate({
-        identifier: "GoogleCloudDialogflowV2SummarizationEvaluationMetricsDecomposition",
-      });
-    case 14:
-      return S.Array(__S(11117, __c347, 13));
-    case 15:
-      return S.suspend(() =>
-        S.Struct({
           sectionSummary: S.optional(S.String),
-          evaluationResults: S.optional(__S(11115, __c347, 11)),
-          decompositions: S.optional(__S(11118, __c347, 14)),
+          decompositions: S.optional(__S(11112, __c347, 8)),
           score: S.optional(S.Number),
-          section: S.optional(S.String),
+          evaluationResults: S.optional(__S(11116, __c347, 12)),
           sessionId: S.optional(S.String),
           metric: S.optional(S.String),
+          section: S.optional(S.String),
         }),
       ).annotate({
         identifier:
           "GoogleCloudDialogflowV2SummarizationEvaluationMetricsSummarizationEvaluationResult",
       });
-    case 16:
-      return S.Array(__S(11119, __c347, 15));
-    case 17:
-      return S.suspend(() =>
-        S.Struct({
-          score: S.optional(S.Number),
-          sectionSummary: S.optional(S.String),
-          evaluationResults: S.optional(__S(11115, __c347, 11)),
-          section: S.optional(S.String),
-        }),
-      ).annotate({
-        identifier:
-          "GoogleCloudDialogflowV2SummarizationEvaluationMetricsConversationDetailMetricDetailSectionDetail",
-      });
-    case 18:
-      return S.Array(__S(11121, __c347, 17));
-    case 19:
-      return S.suspend(() =>
-        S.Struct({
-          score: S.optional(S.Number),
-          metric: S.optional(S.String),
-          sectionDetails: S.optional(__S(11122, __c347, 18)),
-        }),
-      ).annotate({
-        identifier:
-          "GoogleCloudDialogflowV2SummarizationEvaluationMetricsConversationDetailMetricDetail",
-      });
-    case 20:
-      return S.Array(__S(11123, __c347, 19));
-    case 21:
-      return S.suspend(() =>
-        S.Struct({
-          summarySections: S.optional(__S(10040, __c313, 24)),
-          metricDetails: S.optional(__S(11124, __c347, 20)),
-          sectionTokens: S.optional(__S(11110, __c347, 6)),
-          messageEntries: S.optional(__S(10275, __c321, 3)),
-        }),
-      ).annotate({
-        identifier: "GoogleCloudDialogflowV2SummarizationEvaluationMetricsConversationDetail",
-      });
-    case 22:
-      return S.Array(__S(11125, __c347, 21));
-    case 23:
+    case 14:
+      return S.Array(__S(11117, __c347, 13));
+    case 15:
       return S.suspend(() =>
         S.Struct({
           metric: S.optional(S.String),
@@ -19400,31 +19379,82 @@ function __c347(j: number): any {
       ).annotate({
         identifier: "GoogleCloudDialogflowV2SummarizationEvaluationMetricsOverallScoresByMetric",
       });
+    case 16:
+      return S.Array(__S(11119, __c347, 15));
+    case 17:
+      return S.suspend(() =>
+        S.Struct({
+          section: S.optional(S.String),
+          tokenCount: S.optional(S.BigInt.pipe(T.BigIntString())),
+        }),
+      ).annotate({
+        identifier: "GoogleCloudDialogflowV2SummarizationEvaluationMetricsSectionToken",
+      });
+    case 18:
+      return S.Array(__S(11121, __c347, 17));
+    case 19:
+      return S.suspend(() =>
+        S.Struct({
+          evaluationResults: S.optional(__S(11116, __c347, 12)),
+          sectionSummary: S.optional(S.String),
+          score: S.optional(S.Number),
+          section: S.optional(S.String),
+        }),
+      ).annotate({
+        identifier:
+          "GoogleCloudDialogflowV2SummarizationEvaluationMetricsConversationDetailMetricDetailSectionDetail",
+      });
+    case 20:
+      return S.Array(__S(11123, __c347, 19));
+    case 21:
+      return S.suspend(() =>
+        S.Struct({
+          sectionDetails: S.optional(__S(11124, __c347, 20)),
+          metric: S.optional(S.String),
+          score: S.optional(S.Number),
+        }),
+      ).annotate({
+        identifier:
+          "GoogleCloudDialogflowV2SummarizationEvaluationMetricsConversationDetailMetricDetail",
+      });
+    case 22:
+      return S.Array(__S(11125, __c347, 21));
+    case 23:
+      return S.suspend(() =>
+        S.Struct({
+          summarySections: S.optional(__S(10025, __c313, 9)),
+          metricDetails: S.optional(__S(11126, __c347, 22)),
+          sectionTokens: S.optional(__S(11122, __c347, 18)),
+          messageEntries: S.optional(__S(10276, __c321, 4)),
+        }),
+      ).annotate({
+        identifier: "GoogleCloudDialogflowV2SummarizationEvaluationMetricsConversationDetail",
+      });
     case 24:
       return S.Array(__S(11127, __c347, 23));
     case 25:
       return S.suspend(() =>
         S.Struct({
+          summarizationEvaluationResults: S.optional(__S(11118, __c347, 14)),
+          overallMetrics: S.optional(__S(11120, __c347, 16)),
+          overallSectionTokens: S.optional(__S(11122, __c347, 18)),
           summarizationEvaluationMergedResultsUri: S.optional(S.String),
-          overallSectionTokens: S.optional(__S(11110, __c347, 6)),
-          summarizationEvaluationResults: S.optional(__S(11120, __c347, 16)),
-          conversationDetails: S.optional(__S(11126, __c347, 22)),
-          overallMetrics: S.optional(__S(11128, __c347, 24)),
+          conversationDetails: S.optional(__S(11128, __c347, 24)),
         }),
       ).annotate({ identifier: "GoogleCloudDialogflowV2SummarizationEvaluationMetrics" });
     case 26:
       return S.suspend(() =>
         S.Struct({
-          satisfiesPzi: S.optional(S.Boolean),
-          name: S.optional(S.String),
-          generatorEvaluationConfig: S.optional(__S(11107, __c347, 3)),
-          initialGenerator: S.optional(__S(10289, __c321, 17)),
-          evaluationStatus: S.optional(__S(11108, __c347, 4)),
-          summarizationMetrics: S.optional(__S(11129, __c347, 25)),
-          displayName: S.optional(S.String),
+          evaluationStatus: S.optional(__S(11104, __c347, 0)),
           completeTime: S.optional(S.String),
-          createTime: S.optional(S.String),
+          name: S.optional(S.String),
           satisfiesPzs: S.optional(S.Boolean),
+          initialGenerator: S.optional(__S(10289, __c321, 17)),
+          satisfiesPzi: S.optional(S.Boolean),
+          generatorEvaluationConfig: S.optional(__S(11108, __c347, 4)),
+          displayName: S.optional(S.String),
+          createTime: S.optional(S.String),
+          summarizationMetrics: S.optional(__S(11129, __c347, 25)),
         }),
       ).annotate({ identifier: "GoogleCloudDialogflowV2GeneratorEvaluation" });
   }
@@ -19454,8 +19484,8 @@ function __c349(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          languageCode: S.optional(S.String),
           entities: S.optional(__S(10081, __c315, 1)),
+          languageCode: S.optional(S.String),
         }),
       ).annotate({ identifier: "GoogleCloudDialogflowV2BatchCreateEntitiesRequest" });
   }
@@ -19465,11 +19495,11 @@ function __c350(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          response: S.optional(__S(10112, __c316, 0)),
-          name: S.optional(S.String),
-          done: S.optional(S.Boolean),
           error: S.optional(__S(10145, __c317, 1)),
+          done: S.optional(S.Boolean),
           metadata: S.optional(__S(10112, __c316, 0)),
+          name: S.optional(S.String),
+          response: S.optional(__S(10112, __c316, 0)),
         }),
       ).annotate({ identifier: "GoogleLongrunningOperation" });
   }
@@ -19542,49 +19572,49 @@ function __c354(j: number): any {
           errorMessage: S.optional(S.String),
           certificateState: S.optional(S.String),
         }),
-      ).annotate({ identifier: "GoogleCloudDialogflowV2ConnectionErrorDetails" });
+      ).annotate({ identifier: "GoogleCloudDialogflowV2SipHostnameHostnameErrorDetails" });
     case 1:
       return S.suspend(() =>
         S.Struct({
-          state: S.optional(S.String),
-          updateTime: S.optional(S.String),
-          connectionId: S.optional(S.String),
-          errorDetails: S.optional(__S(11328, __c354, 0)),
-        }),
-      ).annotate({ identifier: "GoogleCloudDialogflowV2Connection" });
-    case 2:
-      return S.Array(__S(11329, __c354, 1));
-    case 3:
-      return S.suspend(() =>
-        S.Struct({
-          initTime: S.optional(S.String),
           probeStatus: S.optional(S.String),
+          initTime: S.optional(S.String),
           optionsLatency: S.optional(S.String),
         }),
       ).annotate({ identifier: "GoogleCloudDialogflowV2ProbeDetails" });
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          errorDetails: S.optional(__S(11328, __c354, 0)),
+          connectionState: S.optional(S.String),
+          peerSocketAddress: S.optional(S.String),
+          peerHostname: S.optional(S.String),
+          pingInterval: S.optional(S.String),
+          enabledSipPing: S.optional(S.Boolean),
+          probeDetails: S.optional(__S(11329, __c354, 1)),
+        }),
+      ).annotate({ identifier: "GoogleCloudDialogflowV2SipHostname" });
+    case 3:
+      return S.Array(__S(11330, __c354, 2));
     case 4:
       return S.suspend(() =>
         S.Struct({
-          peerSocketAddress: S.optional(S.String),
+          updateTime: S.optional(S.String),
           errorDetails: S.optional(__S(11328, __c354, 0)),
-          probeDetails: S.optional(__S(11331, __c354, 3)),
-          connectionState: S.optional(S.String),
-          enabledSipPing: S.optional(S.Boolean),
-          peerHostname: S.optional(S.String),
-          pingInterval: S.optional(S.String),
+          connectionId: S.optional(S.String),
+          state: S.optional(S.String),
         }),
-      ).annotate({ identifier: "GoogleCloudDialogflowV2SipHostname" });
+      ).annotate({ identifier: "GoogleCloudDialogflowV2Connection" });
     case 5:
       return S.Array(__S(11332, __c354, 4));
     case 6:
       return S.suspend(() =>
         S.Struct({
-          googleRootCertFile: S.optional(S.String),
-          connections: S.optional(__S(11330, __c354, 2)),
-          displayName: S.optional(S.String),
-          name: S.optional(S.String),
-          peerHostnames: S.optional(__S(11333, __c354, 5)),
           expectedHostname: S.optional(__S(10176, __c318, 0)),
+          peerHostnames: S.optional(__S(11331, __c354, 3)),
+          name: S.optional(S.String),
+          connections: S.optional(__S(11333, __c354, 5)),
+          displayName: S.optional(S.String),
+          googleRootCertFile: S.optional(S.String),
         }),
       ).annotate({ identifier: "GoogleCloudDialogflowV2SipTrunk" });
   }
@@ -19597,8 +19627,8 @@ function __c355(j: number): any {
           __S(11409, __c356, 17),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
-            parent: S.String.pipe(T.Label()),
             toolId: S.optional(S.String.pipe(T.Query())),
+            parent: S.String.pipe(T.Label()),
           }),
         ).pipe(
           T.Http({
@@ -19613,8 +19643,6 @@ function __c355(j: number): any {
 function __c356(j: number): any {
   switch (j) {
     case 0:
-      return S.Record(S.String, S.String);
-    case 1:
       return S.suspend(() =>
         S.Struct({
           methodType: S.optional(S.String),
@@ -19622,24 +19650,85 @@ function __c356(j: number): any {
           outputSchema: S.optional(__S(10112, __c316, 0)),
         }),
       ).annotate({ identifier: "GoogleCloudDialogflowV2ToolFunctionTool" });
+    case 1:
+      return S.Record(S.String, S.String);
     case 2:
       return S.suspend(() =>
         S.Struct({
-          clientSecret: S.optional(S.String.pipe(T.SensitiveValue({}))),
-          oauthGrantType: S.optional(S.String),
-          secretVersionForClientSecret: S.optional(S.String),
-          scopes: S.optional(__S(10176, __c318, 0)),
-          tokenEndpoint: S.optional(S.String),
-          clientId: S.optional(S.String),
+          name: S.optional(S.String),
         }),
-      ).annotate({ identifier: "GoogleCloudDialogflowV2ToolAuthenticationOAuthConfig" });
+      ).annotate({ identifier: "GoogleCloudDialogflowV2ToolExtensionTool" });
     case 3:
+      return S.suspend(() =>
+        S.Struct({
+          entityId: S.optional(S.String),
+          operation: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "GoogleCloudDialogflowV2ToolConnectorToolActionEntityOperation" });
+    case 4:
+      return S.suspend(() =>
+        S.Struct({
+          inputFields: S.optional(__S(10176, __c318, 0)),
+          connectionActionId: S.optional(S.String),
+          entityOperation: S.optional(__S(11395, __c356, 3)),
+          outputFields: S.optional(__S(10176, __c318, 0)),
+        }),
+      ).annotate({ identifier: "GoogleCloudDialogflowV2ToolConnectorToolAction" });
+    case 5:
+      return S.Array(__S(11396, __c356, 4));
+    case 6:
+      return S.suspend(() =>
+        S.Struct({
+          actions: S.optional(__S(11397, __c356, 5)),
+          name: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "GoogleCloudDialogflowV2ToolConnectorTool" });
+    case 7:
+      return S.suspend(() =>
+        S.Struct({
+          cert: S.optional(S.String),
+          displayName: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "GoogleCloudDialogflowV2ToolTLSConfigCACert" });
+    case 8:
+      return S.Array(__S(11399, __c356, 7));
+    case 9:
+      return S.suspend(() =>
+        S.Struct({
+          caCerts: S.optional(__S(11400, __c356, 8)),
+        }),
+      ).annotate({ identifier: "GoogleCloudDialogflowV2ToolTLSConfig" });
+    case 10:
+      return S.suspend(() =>
+        S.Struct({
+          service: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "GoogleCloudDialogflowV2ToolServiceDirectoryConfig" });
+    case 11:
       return S.suspend(() =>
         S.Struct({
           serviceAgentAuth: S.optional(S.String),
         }),
       ).annotate({ identifier: "GoogleCloudDialogflowV2ToolAuthenticationServiceAgentAuthConfig" });
-    case 4:
+    case 12:
+      return S.suspend(() =>
+        S.Struct({
+          token: S.optional(S.String.pipe(T.SensitiveValue({}))),
+          secretVersionForToken: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "GoogleCloudDialogflowV2ToolAuthenticationBearerTokenConfig" });
+    case 13:
+      return S.suspend(() =>
+        S.Struct({
+          scopes: S.optional(__S(10176, __c318, 0)),
+          tokenEndpoint: S.optional(S.String),
+          clientId: S.optional(S.String),
+          secretVersionForClientSecret: S.optional(S.String),
+          clientSecret: S.optional(S.String.pipe(T.SensitiveValue({}))),
+          oauthGrantType: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "GoogleCloudDialogflowV2ToolAuthenticationOAuthConfig" });
+    case 14:
       return S.suspend(() =>
         S.Struct({
           keyName: S.optional(S.String),
@@ -19648,99 +19737,40 @@ function __c356(j: number): any {
           requestLocation: S.optional(S.String),
         }),
       ).annotate({ identifier: "GoogleCloudDialogflowV2ToolAuthenticationApiKeyConfig" });
-    case 5:
+    case 15:
       return S.suspend(() =>
         S.Struct({
-          token: S.optional(S.String.pipe(T.SensitiveValue({}))),
-          secretVersionForToken: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "GoogleCloudDialogflowV2ToolAuthenticationBearerTokenConfig" });
-    case 6:
-      return S.suspend(() =>
-        S.Struct({
-          oauthConfig: S.optional(__S(11394, __c356, 2)),
-          serviceAgentAuthConfig: S.optional(__S(11395, __c356, 3)),
-          apiKeyConfig: S.optional(__S(11396, __c356, 4)),
-          bearerTokenConfig: S.optional(__S(11397, __c356, 5)),
+          serviceAgentAuthConfig: S.optional(__S(11403, __c356, 11)),
+          bearerTokenConfig: S.optional(__S(11404, __c356, 12)),
+          oauthConfig: S.optional(__S(11405, __c356, 13)),
+          apiKeyConfig: S.optional(__S(11406, __c356, 14)),
         }),
       ).annotate({ identifier: "GoogleCloudDialogflowV2ToolAuthentication" });
-    case 7:
-      return S.suspend(() =>
-        S.Struct({
-          service: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "GoogleCloudDialogflowV2ToolServiceDirectoryConfig" });
-    case 8:
-      return S.suspend(() =>
-        S.Struct({
-          cert: S.optional(S.String),
-          displayName: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "GoogleCloudDialogflowV2ToolTLSConfigCACert" });
-    case 9:
-      return S.Array(__S(11400, __c356, 8));
-    case 10:
-      return S.suspend(() =>
-        S.Struct({
-          caCerts: S.optional(__S(11401, __c356, 9)),
-        }),
-      ).annotate({ identifier: "GoogleCloudDialogflowV2ToolTLSConfig" });
-    case 11:
-      return S.suspend(() =>
-        S.Struct({
-          authentication: S.optional(__S(11398, __c356, 6)),
-          serviceDirectoryConfig: S.optional(__S(11399, __c356, 7)),
-          tlsConfig: S.optional(__S(11402, __c356, 10)),
-          textSchema: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "GoogleCloudDialogflowV2ToolOpenApiTool" });
-    case 12:
-      return S.suspend(() =>
-        S.Struct({
-          name: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "GoogleCloudDialogflowV2ToolExtensionTool" });
-    case 13:
-      return S.suspend(() =>
-        S.Struct({
-          operation: S.optional(S.String),
-          entityId: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "GoogleCloudDialogflowV2ToolConnectorToolActionEntityOperation" });
-    case 14:
-      return S.suspend(() =>
-        S.Struct({
-          entityOperation: S.optional(__S(11405, __c356, 13)),
-          outputFields: S.optional(__S(10176, __c318, 0)),
-          inputFields: S.optional(__S(10176, __c318, 0)),
-          connectionActionId: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "GoogleCloudDialogflowV2ToolConnectorToolAction" });
-    case 15:
-      return S.Array(__S(11406, __c356, 14));
     case 16:
       return S.suspend(() =>
         S.Struct({
-          actions: S.optional(__S(11407, __c356, 15)),
-          name: S.optional(S.String),
+          tlsConfig: S.optional(__S(11401, __c356, 9)),
+          serviceDirectoryConfig: S.optional(__S(11402, __c356, 10)),
+          authentication: S.optional(__S(11407, __c356, 15)),
+          textSchema: S.optional(S.String),
         }),
-      ).annotate({ identifier: "GoogleCloudDialogflowV2ToolConnectorTool" });
+      ).annotate({ identifier: "GoogleCloudDialogflowV2ToolOpenApiTool" });
     case 17:
       return S.suspend(() =>
         S.Struct({
-          actionConfirmationRequirement: S.optional(__S(11392, __c356, 0)),
-          satisfiesPzs: S.optional(S.Boolean),
-          toolKey: S.optional(S.String),
-          satisfiesPzi: S.optional(S.Boolean),
-          functionSpec: S.optional(__S(11393, __c356, 1)),
-          openApiSpec: S.optional(__S(11403, __c356, 11)),
-          name: S.optional(S.String),
-          displayName: S.optional(S.String),
+          functionSpec: S.optional(__S(11392, __c356, 0)),
           createTime: S.optional(S.String),
+          displayName: S.optional(S.String),
+          toolKey: S.optional(S.String),
+          actionConfirmationRequirement: S.optional(__S(11393, __c356, 1)),
+          name: S.optional(S.String),
+          satisfiesPzi: S.optional(S.Boolean),
           updateTime: S.optional(S.String),
+          satisfiesPzs: S.optional(S.Boolean),
+          extensionSpec: S.optional(__S(11394, __c356, 2)),
+          connectorSpec: S.optional(__S(11398, __c356, 6)),
           description: S.optional(S.String),
-          extensionSpec: S.optional(__S(11404, __c356, 12)),
-          connectorSpec: S.optional(__S(11408, __c356, 16)),
+          openApiSpec: S.optional(__S(11408, __c356, 16)),
         }),
       ).annotate({ identifier: "GoogleCloudDialogflowV2Tool" });
   }

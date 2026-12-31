@@ -1,0 +1,25 @@
+{
+  "description": "Mark the Azure Batch account key and the Google service account JSON key sensitive. The spec describes both as keys and marks them `writeOnly`, but the names (`batchKey`, `data`) do not say secret.",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/shapes/io.seqera.identities#AzureSecurityKeys/members/batchKey/traits/smithy.api#sensitive",
+      "value": {}
+    },
+    {
+      "op": "add",
+      "path": "/shapes/io.seqera.identities#AzureCloudKeys/members/batchKey/traits/smithy.api#sensitive",
+      "value": {}
+    },
+    {
+      "op": "add",
+      "path": "/shapes/io.seqera.identities#AzureEntraKeys/members/batchKey/traits/smithy.api#sensitive",
+      "value": {}
+    },
+    {
+      "op": "add",
+      "path": "/shapes/io.seqera.identities#GoogleSecurityKeys/members/data/traits/smithy.api#sensitive",
+      "value": {}
+    }
+  ]
+}

@@ -175,7 +175,7 @@ export type GrafanaToken = string;
 export interface AssociateLicenseRequest {
   workspaceId: string;
   licenseType: string;
-  grafanaToken?: string | undefined;
+  grafanaToken?: redacted.Redacted<string> | undefined;
 }
 export type AccountAccessType = string;
 export type DataSourceType = string;
@@ -188,7 +188,7 @@ export type OrganizationRoleName = redacted.Redacted<string>;
 export type NotificationDestinationType = string;
 export type NotificationDestinationsList = string[];
 export type OrganizationalUnit = string;
-export type OrganizationalUnitList = string[];
+export type OrganizationalUnitList = redacted.Redacted<string>[];
 export type PermissionType = string;
 export type StackSetName = string;
 export type WorkspaceStatus = string;
@@ -234,7 +234,7 @@ export interface WorkspaceDescription {
   name?: redacted.Redacted<string> | undefined;
   organizationRoleName?: redacted.Redacted<string> | undefined;
   notificationDestinations?: string[] | undefined;
-  organizationalUnits?: string[] | undefined;
+  organizationalUnits?: redacted.Redacted<string>[] | undefined;
   permissionType?: string | undefined;
   stackSetName?: string | undefined;
   status: string;
@@ -247,7 +247,7 @@ export interface WorkspaceDescription {
   tags?: { [key: string]: string | undefined } | undefined;
   vpcConfiguration?: VpcConfiguration | undefined;
   networkAccessControl?: NetworkAccessConfiguration | undefined;
-  grafanaToken?: string | undefined;
+  grafanaToken?: redacted.Redacted<string> | undefined;
   ipAddressType?: string | undefined;
   kmsKeyId?: string | undefined;
   degradedWorkspaceReason?: string | undefined;
@@ -267,7 +267,7 @@ export interface CreateWorkspaceRequest {
   workspaceDescription?: redacted.Redacted<string> | undefined;
   workspaceName?: redacted.Redacted<string> | undefined;
   workspaceNotificationDestinations?: string[] | undefined;
-  workspaceOrganizationalUnits?: string[] | undefined;
+  workspaceOrganizationalUnits?: redacted.Redacted<string>[] | undefined;
   workspaceRoleArn?: redacted.Redacted<string> | undefined;
   authenticationProviders: string[];
   tags?: { [key: string]: string | undefined } | undefined;
@@ -378,10 +378,10 @@ export interface AssertionAttributes {
   org?: string | undefined;
 }
 export type RoleValue = string;
-export type RoleValueList = string[];
+export type RoleValueList = redacted.Redacted<string>[];
 export interface RoleValues {
-  editor?: string[] | undefined;
-  admin?: string[] | undefined;
+  editor?: redacted.Redacted<string>[] | undefined;
+  admin?: redacted.Redacted<string>[] | undefined;
 }
 export type AllowedOrganization = string;
 export type AllowedOrganizations = string[];
@@ -480,7 +480,7 @@ export interface WorkspaceSummary {
   authentication: AuthenticationSummary;
   tags?: { [key: string]: string | undefined } | undefined;
   licenseType?: string | undefined;
-  grafanaToken?: string | undefined;
+  grafanaToken?: redacted.Redacted<string> | undefined;
 }
 export type WorkspaceList = WorkspaceSummary[];
 export interface ListWorkspacesResponse {
@@ -566,7 +566,7 @@ export interface UpdateWorkspaceRequest {
   workspaceId: string;
   workspaceName?: redacted.Redacted<string> | undefined;
   workspaceNotificationDestinations?: string[] | undefined;
-  workspaceOrganizationalUnits?: string[] | undefined;
+  workspaceOrganizationalUnits?: redacted.Redacted<string>[] | undefined;
   workspaceRoleArn?: redacted.Redacted<string> | undefined;
   vpcConfiguration?: VpcConfiguration | undefined;
   removeVpcConfiguration?: boolean | undefined;
@@ -614,7 +614,7 @@ export const associateLicense: API.OperationMethod<
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(208, __c26, 0) as any as S.Schema<AssociateLicenseRequest>,
-  output: __S(243, __c30, 3) as any as S.Schema<AssociateLicenseResponse>,
+  output: __S(251, __c31, 3) as any as S.Schema<AssociateLicenseResponse>,
   errors: [
     AccessDeniedException,
     InternalServerException,
@@ -649,8 +649,8 @@ export const createWorkspace: API.OperationMethod<
   CreateWorkspaceError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(248, __c31, 0) as any as S.Schema<CreateWorkspaceRequest>,
-  output: __S(243, __c30, 3) as any as S.Schema<CreateWorkspaceResponse>,
+  input: __S(256, __c32, 0) as any as S.Schema<CreateWorkspaceRequest>,
+  output: __S(251, __c31, 3) as any as S.Schema<CreateWorkspaceResponse>,
   errors: [
     AccessDeniedException,
     ConflictException,
@@ -687,8 +687,8 @@ export const createWorkspaceApiKey: API.OperationMethod<
   CreateWorkspaceApiKeyError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(256, __c32, 0) as any as S.Schema<CreateWorkspaceApiKeyRequest>,
-  output: __S(257, __c32, 1) as any as S.Schema<CreateWorkspaceApiKeyResponse>,
+  input: __S(264, __c33, 0) as any as S.Schema<CreateWorkspaceApiKeyRequest>,
+  output: __S(265, __c33, 1) as any as S.Schema<CreateWorkspaceApiKeyResponse>,
   errors: [
     AccessDeniedException,
     ConflictException,
@@ -810,7 +810,7 @@ export const deleteWorkspace: API.OperationMethod<
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(16, __c2, 0) as any as S.Schema<DeleteWorkspaceRequest>,
-  output: __S(243, __c30, 3) as any as S.Schema<DeleteWorkspaceResponse>,
+  output: __S(251, __c31, 3) as any as S.Schema<DeleteWorkspaceResponse>,
   errors: [
     AccessDeniedException,
     ConflictException,
@@ -959,7 +959,7 @@ export const describeWorkspace: API.OperationMethod<
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(48, __c6, 0) as any as S.Schema<DescribeWorkspaceRequest>,
-  output: __S(243, __c30, 3) as any as S.Schema<DescribeWorkspaceResponse>,
+  output: __S(251, __c31, 3) as any as S.Schema<DescribeWorkspaceResponse>,
   errors: [
     AccessDeniedException,
     InternalServerException,
@@ -1058,7 +1058,7 @@ export const disassociateLicense: API.OperationMethod<
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(80, __c10, 0) as any as S.Schema<DisassociateLicenseRequest>,
-  output: __S(243, __c30, 3) as any as S.Schema<DisassociateLicenseResponse>,
+  output: __S(251, __c31, 3) as any as S.Schema<DisassociateLicenseResponse>,
   errors: [
     AccessDeniedException,
     InternalServerException,
@@ -1432,7 +1432,7 @@ export const updateWorkspace: API.OperationMethod<
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(176, __c22, 0) as any as S.Schema<UpdateWorkspaceRequest>,
-  output: __S(243, __c30, 3) as any as S.Schema<UpdateWorkspaceResponse>,
+  output: __S(251, __c31, 3) as any as S.Schema<UpdateWorkspaceResponse>,
   errors: [
     AccessDeniedException,
     ConflictException,
@@ -1734,7 +1734,7 @@ function __c8(j: number): any {
       ).annotate({ identifier: "AssertionAttributes" });
     case 2:
       return S.suspend(() =>
-        S.Struct({ editor: S.optional(__S(216, __c27, 0)), admin: S.optional(__S(216, __c27, 0)) }),
+        S.Struct({ editor: S.optional(__S(224, __c28, 0)), admin: S.optional(__S(224, __c28, 0)) }),
       ).annotate({ identifier: "RoleValues" });
     case 3:
       return S.suspend(() =>
@@ -1867,7 +1867,7 @@ function __c13(j: number): any {
         ),
       ).annotate({ identifier: "ListTagsForResourceRequest" });
     case 1:
-      return S.suspend(() => S.Struct({ tags: S.optional(__S(224, __c28, 0)) })).annotate({
+      return S.suspend(() => S.Struct({ tags: S.optional(__S(232, __c29, 0)) })).annotate({
         identifier: "ListTagsForResourceResponse",
       });
   }
@@ -1912,10 +1912,10 @@ function __c15(j: number): any {
           name: S.optional(SensitiveString),
           notificationDestinations: S.optional(__S(216, __c27, 0)),
           status: S.String,
-          authentication: __S(232, __c29, 0),
-          tags: S.optional(__S(224, __c28, 0)),
+          authentication: __S(240, __c30, 0),
+          tags: S.optional(__S(232, __c29, 0)),
           licenseType: S.optional(S.String),
-          grafanaToken: S.optional(S.String),
+          grafanaToken: S.optional(SensitiveString),
         }),
       ).annotate({ identifier: "WorkspaceSummary" });
     case 2:
@@ -2013,7 +2013,7 @@ function __c18(j: number): any {
       return S.suspend(() =>
         S.Struct({
           resourceArn: S.String.pipe(T.HttpLabel("resourceArn")),
-          tags: __S(224, __c28, 0),
+          tags: __S(232, __c29, 0),
         }).pipe(
           T.all(
             T.Http({ method: "POST", uri: "/tags/{resourceArn}" }),
@@ -2105,11 +2105,11 @@ function __c22(j: number): any {
           workspaceId: S.String.pipe(T.HttpLabel("workspaceId")),
           workspaceName: S.optional(SensitiveString),
           workspaceNotificationDestinations: S.optional(__S(216, __c27, 0)),
-          workspaceOrganizationalUnits: S.optional(__S(216, __c27, 0)),
+          workspaceOrganizationalUnits: S.optional(__S(224, __c28, 0)),
           workspaceRoleArn: S.optional(SensitiveString),
-          vpcConfiguration: S.optional(__S(240, __c30, 0)),
+          vpcConfiguration: S.optional(__S(248, __c31, 0)),
           removeVpcConfiguration: S.optional(S.Boolean),
-          networkAccessControl: S.optional(__S(241, __c30, 1)),
+          networkAccessControl: S.optional(__S(249, __c31, 1)),
           removeNetworkAccessConfiguration: S.optional(S.Boolean),
           ipAddressType: S.optional(S.String),
         }).pipe(
@@ -2184,7 +2184,7 @@ function __c26(j: number): any {
         S.Struct({
           workspaceId: S.String.pipe(T.HttpLabel("workspaceId")),
           licenseType: S.String.pipe(T.HttpLabel("licenseType")),
-          grafanaToken: S.optional(S.String).pipe(T.HttpHeader("Grafana-Token")),
+          grafanaToken: S.optional(SensitiveString).pipe(T.HttpHeader("Grafana-Token")),
         }).pipe(
           T.all(
             T.Http({ method: "POST", uri: "/workspaces/{workspaceId}/licenses/{licenseType}" }),
@@ -2207,10 +2207,16 @@ function __c27(j: number): any {
 function __c28(j: number): any {
   switch (j) {
     case 0:
-      return S.Record(S.String, /*@__PURE__*/ S.String.pipe(S.optional));
+      return S.Array(SensitiveString);
   }
 }
 function __c29(j: number): any {
+  switch (j) {
+    case 0:
+      return S.Record(S.String, /*@__PURE__*/ S.String.pipe(S.optional));
+  }
+}
+function __c30(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2218,7 +2224,7 @@ function __c29(j: number): any {
       ).annotate({ identifier: "AuthenticationSummary" });
   }
 }
-function __c30(j: number): any {
+function __c31(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2242,7 +2248,7 @@ function __c30(j: number): any {
           name: S.optional(SensitiveString),
           organizationRoleName: S.optional(SensitiveString),
           notificationDestinations: S.optional(__S(216, __c27, 0)),
-          organizationalUnits: S.optional(__S(216, __c27, 0)),
+          organizationalUnits: S.optional(__S(224, __c28, 0)),
           permissionType: S.optional(S.String),
           stackSetName: S.optional(S.String),
           status: S.String,
@@ -2251,23 +2257,23 @@ function __c30(j: number): any {
           freeTrialConsumed: S.optional(S.Boolean),
           licenseExpiration: S.optional(S.Date.pipe(T.TimestampFormat("epoch-seconds"))),
           freeTrialExpiration: S.optional(S.Date.pipe(T.TimestampFormat("epoch-seconds"))),
-          authentication: __S(232, __c29, 0),
-          tags: S.optional(__S(224, __c28, 0)),
-          vpcConfiguration: S.optional(__S(240, __c30, 0)),
-          networkAccessControl: S.optional(__S(241, __c30, 1)),
-          grafanaToken: S.optional(S.String),
+          authentication: __S(240, __c30, 0),
+          tags: S.optional(__S(232, __c29, 0)),
+          vpcConfiguration: S.optional(__S(248, __c31, 0)),
+          networkAccessControl: S.optional(__S(249, __c31, 1)),
+          grafanaToken: S.optional(SensitiveString),
           ipAddressType: S.optional(S.String),
           kmsKeyId: S.optional(S.String),
           degradedWorkspaceReason: S.optional(S.String),
         }),
       ).annotate({ identifier: "WorkspaceDescription" });
     case 3:
-      return S.suspend(() => S.Struct({ workspace: __S(242, __c30, 2) })).annotate({
+      return S.suspend(() => S.Struct({ workspace: __S(250, __c31, 2) })).annotate({
         identifier: "AssociateLicenseResponse",
       });
   }
 }
-function __c31(j: number): any {
+function __c32(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2281,13 +2287,13 @@ function __c31(j: number): any {
           workspaceDescription: S.optional(SensitiveString),
           workspaceName: S.optional(SensitiveString),
           workspaceNotificationDestinations: S.optional(__S(216, __c27, 0)),
-          workspaceOrganizationalUnits: S.optional(__S(216, __c27, 0)),
+          workspaceOrganizationalUnits: S.optional(__S(224, __c28, 0)),
           workspaceRoleArn: S.optional(SensitiveString),
           authenticationProviders: __S(216, __c27, 0),
-          tags: S.optional(__S(224, __c28, 0)),
-          vpcConfiguration: S.optional(__S(240, __c30, 0)),
+          tags: S.optional(__S(232, __c29, 0)),
+          vpcConfiguration: S.optional(__S(248, __c31, 0)),
           configuration: S.optional(S.String),
-          networkAccessControl: S.optional(__S(241, __c30, 1)),
+          networkAccessControl: S.optional(__S(249, __c31, 1)),
           grafanaVersion: S.optional(S.String),
           ipAddressType: S.optional(S.String),
           kmsKeyId: S.optional(S.String),
@@ -2297,7 +2303,7 @@ function __c31(j: number): any {
       ).annotate({ identifier: "CreateWorkspaceRequest" });
   }
 }
-function __c32(j: number): any {
+function __c33(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>

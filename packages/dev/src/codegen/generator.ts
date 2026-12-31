@@ -41,7 +41,16 @@ import {
   streamsSseEvents,
   streamsOutput,
 } from "./members.ts";
-import { camel as _camel, local, lowerFirst, oneLine, q, tsKey, upperFirst } from "./naming.ts";
+import {
+  camel as _camel,
+  identifierOrThrow,
+  local,
+  lowerFirst,
+  oneLine,
+  q,
+  tsKey,
+  upperFirst,
+} from "./naming.ts";
 import {
   collectOperations,
   collectOpErrorIds,
@@ -174,6 +183,12 @@ export const QUERY_PARAMS_TRAIT = "com.distilled.openapi#queryParams";
  * `T.Header(name, { json: true })`.
  */
 export const JSON_HEADER_TRAIT = "com.distilled.openapi#jsonHeader";
+/**
+ * A body member that JSON carries as a 64-bit integer past 2^53, set by a
+ * patch to `"signed"` or `"unsigned"`. Emitted as a `bigint`
+ * (`T.BigInt(kind)`), whatever the member's target.
+ */
+export const BIG_INT_TRAIT = "com.distilled.openapi#bigInt";
 const QUERY_STYLE_PIPES: ReadonlyArray<readonly [string, string]> = [
   [COMMA_DELIMITED_TRAIT, "T.CommaDelimited()"],
   [DEEP_OBJECT_TRAIT, "T.DeepObject()"],
@@ -537,6 +552,10 @@ export interface OperationEmit {
   readonly outputSchema: string;
   /** Declared error class names present in the model. */
   readonly errorNames: readonly string[];
+  /** No member of the input is required, so a caller may leave the input out. */
+  readonly inputOptional: boolean;
+  /** The output shape's members, by their model names. */
+  readonly outputMembers: Readonly<Record<string, unknown>> | undefined;
   readonly doc: string | undefined;
   /** The validated pagination trait, when the op paginates. */
   readonly pagination: unknown | undefined;
@@ -1279,6 +1298,7 @@ export const generateService = (model: any, spec: SdkSpec): GeneratedService => 
     tsRefFn: (target: string) => string,
   ): string | undefined =>
     (binaryBody(info) ? "BinaryStream" : rawUploadBody(info) ? "RawBody" : undefined) ??
+    (BIG_INT_TRAIT in info.traits ? `bigint${info.nullable ? " | null" : ""}` : undefined) ??
     secretTsType(info, tsRefFn) ??
     spec.memberTsType?.(info, tsRefFn) ??
     (spec.extraBindings ?? []).find((b) => b.binding === info.binding && b.tsType !== undefined)
@@ -1303,6 +1323,7 @@ export const generateService = (model: any, spec: SdkSpec): GeneratedService => 
   const redactable = (rawTarget: string): boolean => {
     const target = canon(rawTarget);
     if (target === "smithy.api#String" || target === "smithy.api#Document") return true;
+    if (target === "smithy.api#Blob") return rawTsRef(target) === "string";
     const type = (shapes[target] as { type?: string } | undefined)?.type;
     return type === "string" || type === "enum" || type === "document";
   };
@@ -1313,8 +1334,10 @@ export const generateService = (model: any, spec: SdkSpec): GeneratedService => 
       ? "BinaryStream"
       : rawUploadBody(info)
         ? "RawBody"
-        : (spec.memberSchema?.(info, (target) => ref(target, selfIdx)) ??
-          ref(info.target, selfIdx));
+        : BIG_INT_TRAIT in info.traits
+          ? `S.BigInt.pipe(T.BigInt(${q(info.traits[BIG_INT_TRAIT])}))`
+          : (spec.memberSchema?.(info, (target) => ref(target, selfIdx)) ??
+            ref(info.target, selfIdx));
     if (info.nullable) expr = `S.NullOr(${expr})`;
     const pipes = [...memberPipes(info), ...(binary ? ["T.BinaryResponse()"] : [])];
     if (pipes.length) expr = `${expr}.pipe(${pipes.join(", ")})`;
@@ -1414,6 +1437,11 @@ export const generateService = (model: any, spec: SdkSpec): GeneratedService => 
   let usesCategories = false;
   let usesDuration = false;
   const errorIds = collectOpErrorIds(selected, shapes);
+  for (const id of [...errorIds, ...order]) identifierOrThrow(local(id), "shape name");
+  for (const op of selected) {
+    identifierOrThrow(local(op.id), "operation name");
+    identifierOrThrow(opExportName(local(op.id)), "operation export name");
+  }
   const errorIdSet = new Set(errorIds);
   const errorNames = new Set(errorIds.map(local));
   const emittedNames = new Set(order.filter((id) => !errorIdSet.has(id)).map(local));
@@ -2226,6 +2254,10 @@ export const generateService = (model: any, spec: SdkSpec): GeneratedService => 
         outputTsType: tsRef(op.def.__output),
         outputSchema: ref(op.def.__output, indexOf.size),
         errorNames: errNames,
+        inputOptional: memberInfos(shapes[op.def.__input] ?? {}, op.def.__input).every(
+          (m) => !m.required,
+        ),
+        outputMembers: shapes[op.def.__output]?.members,
         doc: oneLine(op.def.traits?.["smithy.api#documentation"]),
         pagination: op.def.__pagination,
         telemetry: telemetryLines(op),

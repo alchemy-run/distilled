@@ -266,7 +266,7 @@ export interface DataCatalogMetric {
   status: string;
   /** True when the definition has drifted from its linked source insight (or the insight is gone). */
   is_drifted: boolean;
-  /** Why the metric matched the search, best match first, e.g. 'name match', 'acronym of the name', 'all words in the description', 'some words in the description'. Null when the list has no search. */
+  /** Why the metric matched the search, best match first, e.g. 'name match', 'acronym of the name', 'all words of "billable usage" in the description', 'some words of "billable usage" in the name'. A word match quotes the one comma-separated term that matched, not the whole search. Null when the list has no search. */
   match_reason: string | null;
   approved_at: string | null;
   /** User who approved this metric as canonical, or null. */
@@ -797,7 +797,7 @@ export interface SuggestedMetric {
   agents: AgentSource | null;
   /** How hard the query is to write by hand: 1 low, 2 medium, 3 high, 0 when it does not parse. */
   complexity: number;
-  /** Rank score from complexity and the people who built or viewed the measures. A higher score ranks first. 0 on scans before the score existed. */
+  /** Usage score: 2 for each time the query was written and 1 for each person who only viewed it. Metrics that several people built rank first, then the higher score. 0 on scans before the score existed. */
   priority: number;
 }
 /** The rows of this page, highest rank first. Empty for a reader without query access. */
@@ -893,7 +893,7 @@ export interface ProposedMetric {
   agents: AgentSource | null;
   /** How hard the query is to write by hand: 1 low, 2 medium, 3 high, 0 when it does not parse. */
   complexity: number;
-  /** Rank score from complexity, the people who built or viewed the measures, and how many measures the proposal merges. A higher score ranks first. */
+  /** Usage score: 2 for each time the query was written and 1 for each person who only viewed it. Metrics that several people built rank first, then the higher score. */
   priority: number;
 }
 export interface MetricSuggestion {
@@ -909,6 +909,8 @@ export interface MetricSuggestionEntry {
   name: string;
   /** The proposals with this name, most used first. Each variant has its own definition. */
   variants: MetricSuggestionEntryVariantsList;
+  /** Shared by the entries that the same queries compute, which have the same usage. The list puts the entries of a group next to each other. Null when no other entry comes from the same queries. */
+  group: string | null;
 }
 /** The project's proposed metrics from the latest run, one entry per name, best first. A proposal is left out when it may read a table or view you can't access. */
 export type MetricSuggestionListResultsList = Array<MetricSuggestionEntry>;
@@ -2401,6 +2403,7 @@ function __c29(j: number): any {
         S.Struct({
           name: S.String,
           variants: __S(467, __c29, 3),
+          group: S.NullOr(S.String),
         }),
       ).annotate({ identifier: "MetricSuggestionEntry" });
     case 5:

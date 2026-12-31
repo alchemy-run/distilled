@@ -6,8 +6,8 @@
  * Input:  .generated-specs/<model>.json  (written by scripts/convert.ts)
  * Output: src/services/<model>.ts  +  src/services/index.ts
  *         for network, protect, innerspace (console-hosted apps, reached
- *         locally or through the cloud connector) and mobility, site_manager,
- *         carrier_fabric (served by api.ui.com alone).
+ *         locally or through the cloud connector) and mobility, site_manager
+ *         (served by api.ui.com alone).
  *
  * The smithy→SDK compiler and CLI pipeline live in
  * `@distilled.cloud/dev/codegen`; this script is UniFi's provider spec. UniFi
@@ -19,12 +19,12 @@
  * `{ data: [...] }` (Network adds `totalCount`). There is no next-page token,
  * so the converter's `detectPagination` never fires and
  * {@link stampPagination} marks those operations directly. Site Manager
- * (`nextToken`) and Carrier Fabric (`meta.nextCursor`) page by token and are
- * left to the converter.
+ * (`nextToken`) pages by token and is left to the converter.
  */
 
 import { runGeneratorCli } from "@distilled.cloud/dev/codegen/cli";
 import type { SdkSpec } from "@distilled.cloud/dev/codegen/generator";
+import { MESSAGE_TRAIT, messageEmission } from "@distilled.cloud/dev/codegen/messages";
 import {
   ERROR_MATCHERS_TRAIT,
   NULLABLE_TRAIT,
@@ -44,12 +44,8 @@ const camel = (slug: string): string =>
 
 /**
  * Stamp `smithy.api#paginated` on the lists the converter's detection misses:
- *
- *   - `offset` + `limit` in, a `data` list out (Network, Mobility).
- *     `totalCount`, when the output has it, ends the traversal; otherwise a
- *     short page does.
- *   - `cursor` + `limit` in, a `data` list and `meta.nextCursor` out
- *     (Carrier Fabric).
+ * `offset` + `limit` in, a `data` list out (Network, Mobility). `totalCount`,
+ * when the output has it, ends the traversal; otherwise a short page does.
  */
 const stampPagination = (model: any): string => {
   const shapes = model?.shapes ?? {};
@@ -60,9 +56,7 @@ const stampPagination = (model: any): string => {
     if (shape?.type !== "operation") continue;
 
     const input = shape.input?.target ? shapes[shape.input.target] : undefined;
-    const byOffset = input?.members?.offset && input?.members?.limit;
-    const byCursor = input?.members?.cursor && input?.members?.limit;
-    if (!byOffset && !byCursor) continue;
+    if (!input?.members?.offset || !input?.members?.limit) continue;
 
     const output = shape.output?.target ? shapes[shape.output.target] : undefined;
     const members: Record<string, any> = output?.members ?? {};
@@ -73,26 +67,18 @@ const stampPagination = (model: any): string => {
     }
 
     shape.traits ??= {};
-    shape.traits[PAGINATED_TRAIT] = byOffset
-      ? {
-          inputToken: "offset",
-          // Not a token: the collection's size. `paginateOffset` stops once
-          // the offset reaches it.
-          outputToken: members.totalCount ? "totalCount" : undefined,
-          items: "data",
-          pageSize: "limit",
-        }
-      : {
-          mode: "cursor",
-          inputToken: "cursor",
-          outputToken: "meta.nextCursor",
-          items: "data",
-          pageSize: "limit",
-        };
+    shape.traits[PAGINATED_TRAIT] = {
+      inputToken: "offset",
+      // Not a token: the collection's size. `paginateOffset` stops once the
+      // offset reaches it.
+      outputToken: members.totalCount ? "totalCount" : undefined,
+      items: "data",
+      pageSize: "limit",
+    };
     paginated.push(name);
   }
 
-  return `paginated ${paginated.length} operation(s); ${skipped.length} with offset|cursor/limit left unpaginated (${skipped.join(", ")})`;
+  return `paginated ${paginated.length} operation(s); ${skipped.length} with offset/limit left unpaginated (${skipped.join(", ")})`;
 };
 
 const namespaceOf = (model: any): string => {
@@ -242,7 +228,27 @@ const specs: Record<string, SdkSpec> = {
   "com.ui.innerspace": consoleSpec("UniFiInnerSpaceProtocol"),
   "com.ui.mobility": cloud,
   "com.ui.sitemanager": cloud,
-  "com.ui.carrierfabric": cloud,
+};
+
+/** A subscription model's message; its protocol and connection are named after it. */
+const messageOf = (model: any): string | undefined =>
+  Object.entries<any>(model?.shapes ?? {})
+    .find(([, shape]) => shape?.traits?.[MESSAGE_TRAIT] !== undefined)?.[0]
+    .split("#")[1];
+
+const subscriptionSpec = (message: string): SdkSpec => {
+  const emission = messageEmission({
+    protocol: `${message}Protocol`,
+    connection: `${message}Connection`,
+    commonErrorType: "ProtectSubscriptionError",
+    from: "../protect-subscriptions-protocol.ts",
+    sourceNote: ".generated-specs (specs/spec-mirror-unifi/specs/protect.json)",
+  });
+  return {
+    ...base,
+    ...emission,
+    postProcess: (code) => emission.postProcess(base.postProcess!(code)),
+  };
 };
 
 runGeneratorCli({
@@ -253,10 +259,12 @@ runGeneratorCli({
   patchesDir: false,
   barrelExportName: camel,
   transformModel: (model) =>
-    CONSOLE_NAMESPACES[namespaceOf(model)]
+    messageOf(model) === undefined && CONSOLE_NAMESPACES[namespaceOf(model)]
       ? `${stampPagination(model)}; ${addConsoleMember(model)}`
       : stampPagination(model),
   spec: (model) => {
+    const message = messageOf(model);
+    if (message !== undefined) return subscriptionSpec(message);
     const spec = specs[namespaceOf(model)];
     if (spec === undefined) throw new Error(`no UniFi spec for ${namespaceOf(model)}`);
     return spec;

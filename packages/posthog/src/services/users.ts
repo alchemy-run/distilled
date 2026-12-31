@@ -955,7 +955,8 @@ export type OnboardingSkippedReasonEnum =
 export type UserOutputActiveRealtimeNotificationTypesList = Array<string>;
 /** Shape of each item in UserSerializer.pending_invites. */
 export interface PendingInvite {
-  id?: string | undefined;
+  /** The invite ID, which is enough to accept the invite. Null when the organization enforces two-factor authentication, because only the emailed link can accept those invites. */
+  id?: string | null | undefined;
   target_email?: string | undefined;
   organization_id?: string | undefined;
   organization_name?: string | undefined;
@@ -3864,7 +3865,7 @@ function __c47(j: number): any {
     case 19:
       return S.suspend(() =>
         S.Struct({
-          id: S.optional(S.String),
+          id: S.optional(S.NullOr(S.String)),
           target_email: S.optional(S.String),
           organization_id: S.optional(S.String),
           organization_name: S.optional(S.String),

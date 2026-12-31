@@ -1,0 +1,55 @@
+{
+  "description": "Microsoft.DeviceUpdate answers a write or delete while a previous long-running operation on the account or instance is still running with HTTP 400 `{\"code\":\"OperationInProgress\",\"message\":\"ValidationException\"}`. Type it on this service only: `OperationInProgress` is a generic ARM lock/conflict code other resource providers return too, so it cannot stay in the client-level `AZURE_ERROR_CODE_MAP`. Evidence: the wire response recorded on the class in #687 and the collision table in #2986.",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/shapes/com.azure.deviceupdate#DeviceUpdateOperationInProgress",
+      "value": {
+        "type": "structure",
+        "members": {
+          "message": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#documentation": "The service's error message."
+            }
+          }
+        },
+        "traits": {
+          "smithy.api#error": "client",
+          "smithy.api#httpError": 400,
+          "smithy.api#documentation": "Microsoft.DeviceUpdate: an account or instance is written or deleted while a previous long-running operation on it is still running (HTTP 400 `{\"code\":\"OperationInProgress\",\"message\":\"ValidationException\"}`); retry until it settles.",
+          "com.distilled.openapi#errorMatchers": [
+            {
+              "status": 400,
+              "body": {
+                "/code": "OperationInProgress"
+              }
+            },
+            {
+              "status": 400,
+              "body": {
+                "/error/code": "OperationInProgress"
+              }
+            },
+            {
+              "status": 400,
+              "body": {
+                "/error/details/0/code": "OperationInProgress"
+              }
+            }
+          ],
+          "distilled.errors#categories": ["ConflictError"]
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.azure.deviceupdate#Deviceupdate/errors",
+      "value": [
+        {
+          "target": "com.azure.deviceupdate#DeviceUpdateOperationInProgress"
+        }
+      ]
+    }
+  ]
+}

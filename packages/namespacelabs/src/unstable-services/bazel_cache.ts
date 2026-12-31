@@ -141,7 +141,7 @@ export interface EnsureBazelCacheRequest {
   /** A key to identify the purpose. Currently 'ci' or 'workstation' are supported. */
   key?: string | undefined;
   /** Cache version number. */
-  version?: string | undefined;
+  version?: bigint | undefined;
   /** Optional site preference (e.g., "iad", "ord"). If not set, the site is determined from the caller's location or workload context. */
   site?: string | undefined;
   /** When true, the returned response will include a remote asset endpoint suitable for use with bazel's `--experimental_remote_downloader`. */
@@ -217,7 +217,7 @@ function __c0(j: number): any {
       return S.suspend(() =>
         S.Struct({
           key: S.optional(S.String),
-          version: S.optional(S.String),
+          version: S.optional(S.BigInt.pipe(T.BigIntString())),
           site: S.optional(S.String),
           enableRemoteAssetApi: S.optional(S.Boolean),
           experimentalDirectMtls: S.optional(S.Boolean),

@@ -28,6 +28,9 @@ description: Build or update a distilled SDK for an API provider — sourcing it
   packages/<pkg>/src/services/*.ts                                   (committed)
 ```
 
+An SDK supports only the latest version of its provider's API (`AGENTS.md`
+rule 21). Do not build version negotiation or fallbacks for older ones.
+
 Two facts follow from this and shape everything below:
 
 - **The generated output is committed.** PR CI fetches no spec. The merge

@@ -763,15 +763,15 @@ export interface QuickResponseSearchExpression {
 }
 export type ContactAttributeKey = string;
 export type ContactAttributeValue = string;
-export type ContactAttributes = { [key: string]: string | undefined };
+export type ContactAttributes = { [key: string]: redacted.Redacted<string> | undefined };
 export interface SearchQuickResponsesRequest {
   knowledgeBaseId: string;
   searchExpression: QuickResponseSearchExpression;
   nextToken?: string | undefined;
   maxResults?: number | undefined;
-  attributes?: { [key: string]: string | undefined } | undefined;
+  attributes?: { [key: string]: redacted.Redacted<string> | undefined } | undefined;
 }
-export type ContactAttributeKeys = string[];
+export type ContactAttributeKeys = redacted.Redacted<string>[];
 export interface QuickResponseSearchResultData {
   quickResponseArn: string;
   quickResponseId: string;
@@ -790,8 +790,8 @@ export interface QuickResponseSearchResultData {
   lastModifiedBy?: string | undefined;
   channels?: redacted.Redacted<string>[] | undefined;
   language?: string | undefined;
-  attributesNotInterpolated?: string[] | undefined;
-  attributesInterpolated?: string[] | undefined;
+  attributesNotInterpolated?: redacted.Redacted<string>[] | undefined;
+  attributesInterpolated?: redacted.Redacted<string>[] | undefined;
   tags?: { [key: string]: string | undefined } | undefined;
 }
 export type QuickResponseSearchResultsList = QuickResponseSearchResultData[];
@@ -1836,8 +1836,8 @@ export const searchQuickResponses: API.PaginatedOperationMethod<
   Credentials | HttpClient.HttpClient,
   QuickResponseSearchResultData
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(726, __c45, 6) as any as S.Schema<SearchQuickResponsesRequest>,
-  output: __S(729, __c45, 9) as any as S.Schema<SearchQuickResponsesResponse>,
+  input: __S(727, __c45, 7) as any as S.Schema<SearchQuickResponsesRequest>,
+  output: __S(730, __c45, 10) as any as S.Schema<SearchQuickResponsesResponse>,
   errors: [
     AccessDeniedException,
     RequestTimeoutException,
@@ -3175,13 +3175,15 @@ function __c45(j: number): any {
         }),
       ).annotate({ identifier: "QuickResponseSearchExpression" });
     case 6:
+      return S.Record(S.String, /*@__PURE__*/ SensitiveString.pipe(S.optional));
+    case 7:
       return S.suspend(() =>
         S.Struct({
           knowledgeBaseId: S.String.pipe(T.HttpLabel("knowledgeBaseId")),
           searchExpression: __S(725, __c45, 5),
           nextToken: S.optional(S.String).pipe(T.HttpQuery("nextToken")),
           maxResults: S.optional(S.Number).pipe(T.HttpQuery("maxResults")),
-          attributes: S.optional(__S(944, __c59, 0)),
+          attributes: S.optional(__S(726, __c45, 6)),
         }).pipe(
           T.all(
             T.Http({
@@ -3196,7 +3198,7 @@ function __c45(j: number): any {
           ),
         ),
       ).annotate({ identifier: "SearchQuickResponsesRequest" });
-    case 7:
+    case 8:
       return S.suspend(() =>
         S.Struct({
           quickResponseArn: S.String,
@@ -3216,16 +3218,16 @@ function __c45(j: number): any {
           lastModifiedBy: S.optional(S.String),
           channels: S.optional(__S(112, __c7, 0)),
           language: S.optional(S.String),
-          attributesNotInterpolated: S.optional(__S(48, __c3, 0)),
-          attributesInterpolated: S.optional(__S(48, __c3, 0)),
+          attributesNotInterpolated: S.optional(__S(112, __c7, 0)),
+          attributesInterpolated: S.optional(__S(112, __c7, 0)),
           tags: S.optional(__S(944, __c59, 0)),
         }),
       ).annotate({ identifier: "QuickResponseSearchResultData" });
-    case 8:
-      return S.Array(__S(727, __c45, 7));
     case 9:
+      return S.Array(__S(728, __c45, 8));
+    case 10:
       return S.suspend(() =>
-        S.Struct({ results: __S(728, __c45, 8), nextToken: S.optional(S.String) }),
+        S.Struct({ results: __S(729, __c45, 9), nextToken: S.optional(S.String) }),
       ).annotate({ identifier: "SearchQuickResponsesResponse" });
   }
 }

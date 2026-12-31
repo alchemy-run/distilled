@@ -1,0 +1,10 @@
+{
+  "description": "`CustomerEncryptionKey.rawKey` is the 256-bit customer-supplied encryption key: the Discovery document describes it as \"Optional. Specifies a 256-bit customer-supplied encryption key.\" The shared secret-name rule does not match `rawKey`, so it stays a plain string; mark it sensitive. Docs: https://cloud.google.com/backup-disaster-recovery/docs/reference/rest/v1beta/projects.locations.backupVaults.dataSources.backups#CustomerEncryptionKey. Reported in #2980.",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/shapes/com.gcp.backupdr_v1beta#CustomerEncryptionKey/members/rawKey/traits/smithy.api#sensitive",
+      "value": {}
+    }
+  ]
+}

@@ -1116,6 +1116,8 @@ export interface ListSurveysRequest {
   /** Project ID of the project you're trying to access. To find the ID of the project, make a call to /api/projects/. */
   project_id: string;
   archived?: boolean | undefined;
+  /** Return only `id`, `name`, `archived` and `created_at` for each survey. Faster than the full list, for pickers and lookups. The same surveys are returned in the same order, and all filters still apply. */
+  basic?: boolean | undefined;
   /** Filter surveys by the ID of the user who created them. */
   created_by?: number | undefined;
   /** Multiple values may be separated by commas. */
@@ -2195,6 +2197,7 @@ function __c4(j: number): any {
         S.Struct({
           project_id: S.String.pipe(T.Label()),
           archived: S.optional(S.Boolean.pipe(T.Query())),
+          basic: S.optional(S.Boolean.pipe(T.Query())),
           created_by: S.optional(S.Number.pipe(T.Query())),
           ids: S.optional(__S(320, __c20, 0).pipe(T.Query(), T.CommaDelimited())),
           limit: S.optional(S.Number.pipe(T.Query())),

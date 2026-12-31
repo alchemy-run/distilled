@@ -264,8 +264,10 @@ for (const { page, name } of ENDPOINTS) {
   addParams(tableRows(section(md, /\*\*HTTPS POST Request Parameters:\*\*/)), "body");
   const input =
     Object.keys(members).length > 0
-      ? ((shapes[id(`${name}Request`)] = { type: "structure", members, traits: {} }),
-        { target: id(`${name}Request`) })
+      ? (
+          (shapes[id(`${name}Request`)] = { type: "structure", members, traits: {} }),
+          { target: id(`${name}Request`) }
+        )
       : { target: "smithy.api#Unit" };
 
   // Output
@@ -278,8 +280,10 @@ for (const { page, name } of ENDPOINTS) {
   const outName = OUTPUT_NAMES[name] ?? `${name}Response`;
   const output =
     example === undefined
-      ? ((shapes[id(outName)] = { type: "structure", members: {}, traits: {} }),
-        { target: id(outName) })
+      ? (
+          (shapes[id(outName)] = { type: "structure", members: {}, traits: {} }),
+          { target: id(outName) }
+        )
       : { target: shapeFor(parseExample(example), outName, docs) };
 
   shapes[id(name)] = {

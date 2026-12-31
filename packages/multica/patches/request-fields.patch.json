@@ -1,5 +1,5 @@
 {
-  "description": "Request fields Multica's typed client declares stricter than the server reads them. `SetAgentRuntimeSkillEnabled.name` and `UpdateAgentApps.apps[].level` are optional: the handlers decode them into plain Go strings, `name` is trimmed and may be empty, and an empty `level` becomes the agent's default level (server/internal/handler/agent_runtime_skills.go, connected_apps.go in multica-ai/multica@6a42e75). A live PUT /api/agents/{id}/runtime-skills/enabled without `name` returned 204 on 2026-12-07. `CreateProject.icon`, `CreateAutopilot.issue_title_template` and the `label` of a project resource on create accept `null`, as their update requests already declare: POST /api/projects with `\"icon\": null`, POST /api/autopilots with `\"issue_title_template\": null` and POST /api/projects/{id}/resources with `\"label\": null` each returned 201 on 2026-12-07.",
+  "description": "Request fields Multica's typed client declares stricter than the server reads them. `SetAgentRuntimeSkillEnabled.name` and `UpdateAgentApps.apps[].level` are optional: the handlers decode them into plain Go strings, `name` is trimmed and may be empty, and an empty `level` becomes the agent's default level (server/internal/handler/agent_runtime_skills.go, connected_apps.go in multica-ai/multica@6a42e75). A live PUT /api/agents/{id}/runtime-skills/enabled without `name` returned 204 on 2026-12-07. `CreateProject.icon`, `CreateAutopilot.issue_title_template` and the `label` of a project resource on create accept `null`, as their update requests already declare: POST /api/projects with `\"icon\": null`, POST /api/autopilots with `\"issue_title_template\": null` and POST /api/projects/{id}/resources with `\"label\": null` each returned 201 on 2026-12-07. `UnsnoozeInbox.read` and `PreviewWorkspacePlanChange.accept_period_end` are optional too: the client always sends them, but the handlers accept a request without them and read a missing value as false (server/internal/handler/inbox_snooze.go, cloud_billing.go in multica-ai/multica@4be41e5). `signup_source` of `VerifyCode` and `GoogleLogin` is a string: the client fills it from a function the reader does not follow (`getSignupSourcePayload(): string | undefined`), and the handlers decode a Go string (server/internal/handler/auth.go in multica-ai/multica@13f45c9).",
   "patches": [
     {
       "op": "remove",
@@ -12,22 +12,48 @@
     {
       "op": "add",
       "path": "/shapes/ai.multica.api#CreateProjectRequest/members/icon/traits",
-      "value": { "com.distilled.openapi#nullable": {} }
+      "value": {
+        "com.distilled.openapi#nullable": {}
+      }
     },
     {
       "op": "add",
       "path": "/shapes/ai.multica.api#CreateAutopilotRequest/members/issue_title_template/traits",
-      "value": { "com.distilled.openapi#nullable": {} }
+      "value": {
+        "com.distilled.openapi#nullable": {}
+      }
     },
     {
       "op": "add",
       "path": "/shapes/ai.multica.api#CreateProjectResourceRequest/members/label/traits",
-      "value": { "com.distilled.openapi#nullable": {} }
+      "value": {
+        "com.distilled.openapi#nullable": {}
+      }
     },
     {
       "op": "add",
       "path": "/shapes/ai.multica.api#CreateProjectResourceRequest2/members/label/traits",
-      "value": { "com.distilled.openapi#nullable": {} }
+      "value": {
+        "com.distilled.openapi#nullable": {}
+      }
+    },
+    {
+      "op": "remove",
+      "path": "/shapes/ai.multica.api#UnsnoozeInboxRequest/members/read/traits/smithy.api#required"
+    },
+    {
+      "op": "remove",
+      "path": "/shapes/ai.multica.api#PreviewWorkspacePlanChangeRequest/members/accept_period_end/traits/smithy.api#required"
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/ai.multica.api#VerifyCodeRequest/members/signup_source/target",
+      "value": "smithy.api#String"
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/ai.multica.api#GoogleLoginRequest/members/signup_source/target",
+      "value": "smithy.api#String"
     }
   ]
 }

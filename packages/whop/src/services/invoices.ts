@@ -324,7 +324,7 @@ export interface CreateInvoiceRequestBillingAddress {
 }
 /** The variants being invoiced, all in the same currency. Each variant may appear once. Use quantity for multiple units. A recurring variant must belong to a product. Its first invoice charges `initial_price` plus `renewal_price`. Later invoices charge only `renewal_price`. When the variant has `trial_period_days`, the first invoice charges only `initial_price`. Paying it starts the trial, and the first renewal is billed when the trial ends. A customer who already had a subscription to the variant gets no trial, so paying starts a paid billing period immediately. Renewal invoices never start a trial. When the trial leaves nothing due, issuing or sending needs a `payment_method_id` or the `send_invoice` collection method. The subscription uses the `collection_method` the invoice was sent or issued with. A finite payment count includes the first paid invoice. With several items, every item that has a product must be a regular product, and all items need compatible payment, tax, access, and trial settings. */
 export type CreateInvoiceRequestItemsList = Array<unknown>;
-/** Up to 50 caller-owned string key/value pairs. The `invoice_memo` key is reserved and ignored; set `memo` instead. */
+/** Up to 50 caller-owned string key/value pairs. The `invoice_memo` key is reserved and ignored. Set `memo` instead. Can be updated on draft, open, or uncollectible invoices. Keys that Whop manages can't be added or changed. */
 export type CreateInvoiceRequestMetadataMap = { [key: string]: string | undefined };
 /** The different types of payment methods that can be used. */
 export type PaymentMethodTypes =
@@ -518,7 +518,7 @@ export interface CreateInvoiceRequest {
   member_id?: string | null | undefined;
   /** A note to the customer, shown on the invoice email, PDF, and checkout page with its line breaks kept. Trimmed; `null` or blank clears it. Can be updated on draft, open, or uncollectible invoices. */
   memo?: string | null | undefined;
-  /** Up to 50 caller-owned string key/value pairs. The `invoice_memo` key is reserved and ignored; set `memo` instead. */
+  /** Up to 50 caller-owned string key/value pairs. The `invoice_memo` key is reserved and ignored. Set `memo` instead. Can be updated on draft, open, or uncollectible invoices. Keys that Whop manages can't be added or changed. */
   metadata?: CreateInvoiceRequestMetadataMap | undefined;
   /** The payment methods the customer can choose from when paying through the invoice's checkout link, in the shape a variant or checkout configuration takes. It takes precedence over the invoice's variants and the account, and changes neither. Send both lists. `null` uses its variants' payment methods. Can be updated on drafts. */
   payment_method_configuration?: CreateInvoiceRequestPaymentMethodConfiguration | null | undefined;
@@ -746,8 +746,8 @@ export interface UnscheduleInvoiceRequest {
 export type UpdateInvoiceRequestBillingAddress = CreateInvoiceRequestBillingAddress;
 /** The variants being invoiced, all in the same currency. Each variant may appear once. Use quantity for multiple units. A recurring variant must belong to a product. Its first invoice charges `initial_price` plus `renewal_price`. Later invoices charge only `renewal_price`. When the variant has `trial_period_days`, the first invoice charges only `initial_price`. Paying it starts the trial, and the first renewal is billed when the trial ends. A customer who already had a subscription to the variant gets no trial, so paying starts a paid billing period immediately. Renewal invoices never start a trial. When the trial leaves nothing due, issuing or sending needs a `payment_method_id` or the `send_invoice` collection method. The subscription uses the `collection_method` the invoice was sent or issued with. A finite payment count includes the first paid invoice. With several items, every item that has a product must be a regular product, and all items need compatible payment, tax, access, and trial settings. */
 export type UpdateInvoiceRequestItemsList = Array<unknown>;
-/** Up to 50 caller-owned string key/value pairs. The `invoice_memo` key is reserved and ignored; set `memo` instead. */
-export type UpdateInvoiceRequestMetadataMap = { [key: string]: string | undefined };
+/** An update sets the keys you send and keeps the rest. Send a key as `null` to remove it. Up to 50 caller-owned string key/value pairs. The `invoice_memo` key is reserved and ignored. Set `memo` instead. Can be updated on draft, open, or uncollectible invoices. Keys that Whop manages can't be added or changed. */
+export type UpdateInvoiceRequestMetadataMap = { [key: string]: string | null | undefined };
 /** Payment method types explicitly disabled for this invoice. Use the `type` values from the payment method types catalogue. Types Whop no longer offers, and the read-only `unknown` placeholder, are dropped. */
 export type UpdateInvoiceRequestPaymentMethodConfigurationDisabledList = Array<
   PaymentMethodTypes | (string & {})
@@ -790,7 +790,7 @@ export interface UpdateInvoiceRequest {
   member_id?: string | null | undefined;
   /** A note to the customer, shown on the invoice email, PDF, and checkout page with its line breaks kept. Trimmed; `null` or blank clears it. Can be updated on draft, open, or uncollectible invoices. */
   memo?: string | null | undefined;
-  /** Up to 50 caller-owned string key/value pairs. The `invoice_memo` key is reserved and ignored; set `memo` instead. */
+  /** An update sets the keys you send and keeps the rest. Send a key as `null` to remove it. Up to 50 caller-owned string key/value pairs. The `invoice_memo` key is reserved and ignored. Set `memo` instead. Can be updated on draft, open, or uncollectible invoices. Keys that Whop manages can't be added or changed. */
   metadata?: UpdateInvoiceRequestMetadataMap | undefined;
   /** The payment methods the customer can choose from when paying through the invoice's checkout link, in the shape a variant or checkout configuration takes. It takes precedence over the invoice's variants and the account, and changes neither. Send both lists. `null` uses its variants' payment methods. Can be updated on drafts. */
   payment_method_configuration?: UpdateInvoiceRequestPaymentMethodConfiguration | null | undefined;
@@ -1039,14 +1039,14 @@ export const unscheduleInvoice: API.OperationMethod<
 }));
 
 export type UpdateInvoiceError = BadRequest | Forbidden | WhopOpError;
-/** Update Invoice Updates draft invoice items and billing fields. Updates of only `recipient_emails`, `memo`, `bill_to_name`, and `reminders_enabled` are also allowed on unpaid invoices. The customer is set when the draft is created and can't change. To bill someone else, first void the draft. Then create a new invoice. Edit customer contact details through the member API. A draft with no saved payment method and no scheduled send needs `invoice:update`, `invoice:create`, or `payment:charge`. Every other update, and setting `payment_method_id`, needs `payment:charge`. */
+/** Update Invoice Updates draft invoice items and billing fields. Updates of only `recipient_emails`, `memo`, `bill_to_name`, `reminders_enabled`, and `metadata` are also allowed on unpaid invoices. The customer is set when the draft is created and can't change. To bill someone else, first void the draft. Then create a new invoice. Edit customer contact details through the member API. A draft with no saved payment method and no scheduled send needs `invoice:update`, `invoice:create`, or `payment:charge`. Every other update, and setting `payment_method_id`, needs `payment:charge`. */
 export const updateInvoice: API.OperationMethod<
   UpdateInvoiceRequest,
   Invoice,
   UpdateInvoiceError,
   WhopOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(96, __c6, 0) as any as S.Schema<UpdateInvoiceRequest>,
+  input: __S(97, __c6, 1) as any as S.Schema<UpdateInvoiceRequest>,
   output: __S(153, __c9, 9) as any as S.Schema<Invoice>,
   errors: [BadRequest, Forbidden],
   serviceErrors: WhopServiceErrors,
@@ -1245,6 +1245,8 @@ function __c5(j: number): any {
 function __c6(j: number): any {
   switch (j) {
     case 0:
+      return S.Record(S.String, /*@__PURE__*/ S.NullOr(S.String));
+    case 1:
       return S.suspend(() =>
         S.Struct({
           id: S.String.pipe(T.Label()),
@@ -1258,7 +1260,7 @@ function __c6(j: number): any {
           mailing_address_id: S.optional(S.NullOr(S.String)),
           member_id: S.optional(S.NullOr(S.String)),
           memo: S.optional(S.NullOr(S.String)),
-          metadata: S.optional(__S(149, __c9, 5)),
+          metadata: S.optional(__S(96, __c6, 0)),
           payment_method_configuration: S.optional(S.NullOr(__S(210, __c13, 2))),
           payment_method_id: S.optional(S.NullOr(S.String)),
           recipient_emails: S.optional(__S(128, __c8, 0)),

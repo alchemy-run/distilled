@@ -1,0 +1,9 @@
+{
+  "description": "GetReservationPurchase reads an earlier purchase by the `Idempotency-Key` that purchase was sent with: the parameter is required and described as \"The key sent with the original purchase\". The converter marks every `Idempotency-Key` header as an idempotency token, which makes it optional and fills in a random key that no purchase has. Without the token trait the caller must pass the key. Source: daytona/clients contract/api-openapi.json, GET /reservations/purchase.",
+  "patches": [
+    {
+      "op": "remove",
+      "path": "/shapes/com.daytona.reservations#GetReservationPurchaseRequest/members/idempotencyKey/traits/smithy.api#idempotencyToken"
+    }
+  ]
+}

@@ -233,7 +233,7 @@ export interface ListRulesRequest {
   /** ID of the organization to list authentication policy rules for. */
   organizationId?: string | undefined;
   /** Maximum number of authentication policy rules to return. */
-  pageSize?: string | undefined;
+  pageSize?: bigint | undefined;
   /** Page token returned in [ListRulesResponse.next_page_token] by a previous request. */
   pageToken?: string | undefined;
   /** Filter expression applied to the returned rules. Only [AuthenticationPolicyRule.name] and [AuthenticationPolicyRule.id] support filtering. */
@@ -657,7 +657,7 @@ function __c8(j: number): any {
       return S.suspend(() =>
         S.Struct({
           organizationId: S.optional(S.String.pipe(T.Query())),
-          pageSize: S.optional(S.String.pipe(T.Query())),
+          pageSize: S.optional(S.BigInt.pipe(T.BigIntString()).pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
           filter: S.optional(S.String.pipe(T.Query())),
         }).pipe(

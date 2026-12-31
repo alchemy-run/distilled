@@ -862,6 +862,8 @@ export interface WarehouseSavedQueriesDestroyRequest {
   project_id: string;
   /** A UUID string identifying this data warehouse saved query. */
   id: string;
+  /** Delete the view even though insights, notebooks or other consumers read it, after a person has seen the list in the refusal and agreed that they break. Views, endpoints and metrics built on the view, access rules on the view, and readers the caller can't see still block the delete. */
+  confirm_consumers?: boolean | undefined;
 }
 export interface WarehouseSavedQueriesDestroyResponse {}
 export interface WarehouseSavedQueriesRenameCreateRequest {
@@ -904,6 +906,22 @@ export interface SavedQueryRenameBlocked {
 }
 /** The models that read this model and whose SQL cannot be updated. The rename is refused while any model is blocked. */
 export type SavedQueryRenamePlanBlockedList = Array<SavedQueryRenameBlocked>;
+export interface SavedQueryRenameBlockedConsumer {
+  /** Registered lineage consumer type that blocks the rename (e.g. insight, notebook, batch_export). */
+  consumer_type: string;
+  /** Primary key of the consumer in its owning product. */
+  consumer_id: string;
+  /** Human-readable label of the consumer. */
+  label: string;
+  /** In-app URL to open the consumer, if any. */
+  url: string | null;
+  /** Icon key for the consumer, if any. */
+  icon: string | null;
+  /** Why the rename would change the consumer's results, as a sentence to show the user. */
+  reason: string;
+}
+/** Consumers that read this model through other models and whose results the rename would change. The rename is refused while any consumer is blocked, including one you cannot view. */
+export type SavedQueryRenamePlanBlockedConsumersList = Array<SavedQueryRenameBlockedConsumer>;
 export interface SavedQueryRenameJoin {
   /** Id of the saved join the rename updates. */
   id: string;
@@ -943,6 +961,10 @@ export interface SavedQueryRenamePlan {
   dependents: SavedQueryRenamePlanDependentsList;
   /** The models that read this model and whose SQL cannot be updated. The rename is refused while any model is blocked. */
   blocked: SavedQueryRenamePlanBlockedList;
+  /** Consumers that read this model through other models and whose results the rename would change. The rename is refused while any consumer is blocked, including one you cannot view. */
+  blocked_consumers: SavedQueryRenamePlanBlockedConsumersList;
+  /** True when at least one consumer that you do not have access to view blocks the rename. */
+  has_hidden_blocked_consumers: boolean;
   /** The saved joins that name this model as their source or joining table. The rename changes that name to the new one. */
   joins: SavedQueryRenamePlanJoinsList;
   /** External consumers that read this model, with whether each is automatically rewritten during the rename. */
@@ -1436,7 +1458,7 @@ export const warehouseSavedQueriesDestroy: API.OperationMethod<
 }));
 
 export type WarehouseSavedQueriesRenameCreateError = Forbidden | Conflict | PosthogOpError;
-/** Rename this model and update the models that read it and the joins that name it, in one change. Every reference to the old name becomes the new name, and keeps its `models.` prefix if it had one. The update does not change what those models compute, so none of them is rebuilt. Nothing is renamed when any of them is blocked. */
+/** Rename this model and update the models that read it and the joins that name it, in one change. Every reference to the old name becomes the new name, and keeps its `models.` prefix if it had one. The update does not change what those models compute, so none of them is rebuilt. Nothing is renamed when any of them, or a consumer that reads one of them, is blocked. */
 export const warehouseSavedQueriesRenameCreate: API.OperationMethod<
   WarehouseSavedQueriesRenameCreateRequest,
   DataWarehouseSavedQueryOutput,
@@ -1462,7 +1484,7 @@ export const warehouseSavedQueriesRenamePlanCreate: API.OperationMethod<
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(256, __c16, 0) as any as S.Schema<WarehouseSavedQueriesRenamePlanCreateRequest>,
-  output: __S(265, __c16, 9) as any as S.Schema<SavedQueryRenamePlan>,
+  output: __S(267, __c16, 11) as any as S.Schema<SavedQueryRenamePlan>,
   errors: [Forbidden],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -1948,6 +1970,7 @@ function __c14(j: number): any {
         S.Struct({
           project_id: S.String.pipe(T.Label()),
           id: S.String.pipe(T.Label()),
+          confirm_consumers: S.optional(S.Boolean.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "DELETE",
@@ -2017,6 +2040,19 @@ function __c16(j: number): any {
     case 5:
       return S.suspend(() =>
         S.Struct({
+          consumer_type: S.String,
+          consumer_id: S.String,
+          label: S.String,
+          url: S.NullOr(S.String),
+          icon: S.NullOr(S.String),
+          reason: S.String,
+        }),
+      ).annotate({ identifier: "SavedQueryRenameBlockedConsumer" });
+    case 6:
+      return S.Array(__S(261, __c16, 5));
+    case 7:
+      return S.suspend(() =>
+        S.Struct({
           id: S.String,
           field_name: S.String,
           source_table_name_before: S.String,
@@ -2025,9 +2061,9 @@ function __c16(j: number): any {
           joining_table_name_after: S.String,
         }),
       ).annotate({ identifier: "SavedQueryRenameJoin" });
-    case 6:
-      return S.Array(__S(261, __c16, 5));
-    case 7:
+    case 8:
+      return S.Array(__S(263, __c16, 7));
+    case 9:
       return S.suspend(() =>
         S.Struct({
           consumer_type: S.String,
@@ -2038,16 +2074,18 @@ function __c16(j: number): any {
           will_auto_update: S.optional(S.Boolean),
         }),
       ).annotate({ identifier: "SavedQueryRenameConsumer" });
-    case 8:
-      return S.Array(__S(263, __c16, 7));
-    case 9:
+    case 10:
+      return S.Array(__S(265, __c16, 9));
+    case 11:
       return S.suspend(() =>
         S.Struct({
           name: S.String,
           dependents: __S(258, __c16, 2),
           blocked: __S(260, __c16, 4),
-          joins: __S(262, __c16, 6),
-          consumers: __S(264, __c16, 8),
+          blocked_consumers: __S(262, __c16, 6),
+          has_hidden_blocked_consumers: S.Boolean,
+          joins: __S(264, __c16, 8),
+          consumers: __S(266, __c16, 10),
           has_hidden_consumers: S.Boolean,
           plan_token: S.String.pipe(T.SensitiveValue({})),
         }),

@@ -530,7 +530,12 @@ export interface PutEventsRequest {
   /** Region the call goes to (`X-TC-Region`), e.g. `ap-guangzhou`. Overrides the `Region` layer and the credentials' region. Leave it unset for a product that is not regional. */
   region?: string | undefined;
 }
+export interface PutEventsRespEventList {
+  Id?: string | null | undefined;
+}
+export type PutEventsRespEventListList = Array<PutEventsRespEventList>;
 export interface PutEventsResponse {
+  EventList?: PutEventsRespEventListList | undefined;
   RequestId?: string | undefined;
 }
 export interface SearchLogRequest {
@@ -1058,7 +1063,7 @@ export const putEvents: API.OperationMethod<
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(200, __c25, 0) as any as S.Schema<PutEventsRequest>,
-  output: __S(8, __c1, 0) as any as S.Schema<PutEventsResponse>,
+  output: __S(203, __c25, 3) as any as S.Schema<PutEventsResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -1845,6 +1850,21 @@ function __c25(j: number): any {
           region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
         }).pipe(T.Action({ service: "eb", version: "2021-04-16", action: "PutEvents" })),
       ).annotate({ identifier: "PutEventsRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          Id: S.optional(S.NullOr(S.String)),
+        }),
+      ).annotate({ identifier: "PutEventsRespEventList" });
+    case 2:
+      return S.Array(__S(201, __c25, 1));
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          EventList: S.optional(__S(202, __c25, 2)),
+          RequestId: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "PutEventsResponse" });
   }
 }
 function __c26(j: number): any {

@@ -162,6 +162,10 @@ export interface Ip {
   reverse?: string | undefined;
   /** IP tags. */
   tags?: IpTagsList | undefined;
+  /** ID of the IPAM IP address associated with the flexible IP. (UUID format) */
+  ipam_ip_id?: string | null | undefined;
+  /** The SRN of the IPAM IP address associated with the flexible IP. */
+  ipam_ip_srn?: string | null | undefined;
   /** The region the IP address is in. */
   region?: string | undefined;
   /** The zone the IP address is in. */
@@ -176,6 +180,8 @@ export interface IpamIP {
   id?: string | undefined;
   /** Actual IP address. */
   ip_address?: string | undefined;
+  /** The SRN of the IPAM IP. */
+  ip_srn?: string | undefined;
 }
 /** List of public IPAM IP addresses attached to the Load Balancer. */
 export type LbIpamIpsList = Array<IpamIP>;
@@ -384,6 +390,8 @@ export interface PrivateNetwork {
   dhcp_config?: PrivateNetworkDHCPConfig | null | undefined;
   /** Private Network ID. */
   private_network_id?: string | undefined;
+  /** The SRN of the Private Network. */
+  private_network_srn?: string | undefined;
   /** Status of Private Network connection. */
   status?: PrivateNetworkStatus | undefined;
   /** Date on which the Private Network was created. (RFC 3339 format) */
@@ -1544,7 +1552,7 @@ export interface MigrateLbRequest {
   /** Load Balancer type to migrate to (use the List all Load Balancer offer types endpoint to get a list of available offer types). */
   type: string;
 }
-export type MoveIpamRegionalIPRequestZone =
+export type MoveRegionalIpamIPRequestZone =
   | "fr-par-1"
   | "fr-par-2"
   | "nl-ams-1"
@@ -1553,15 +1561,15 @@ export type MoveIpamRegionalIPRequestZone =
   | "pl-waw-1"
   | "pl-waw-2"
   | "pl-waw-3";
-export interface MoveIpamRegionalIPRequest {
+export interface MoveRegionalIpamIPRequest {
   /** The zone you want to target */
-  zone?: MoveIpamRegionalIPRequestZone | (string & {}) | undefined;
+  zone?: MoveRegionalIpamIPRequestZone | (string & {}) | undefined;
   /** Load Balancer ID. */
   lb_id: string;
   /** Ipam ID. */
   ipam_id: string;
 }
-export interface MoveIpamRegionalIPResponse {}
+export interface MoveRegionalIpamIPResponse {}
 export type ReleaseIpRequestZone =
   | "fr-par-1"
   | "fr-par-2"
@@ -2780,21 +2788,21 @@ export const migrateLb: API.OperationMethod<
   span: "MigrateLb",
 }));
 
-export type MoveIpamRegionalIPError = ScalewayOpError;
-export const moveIpamRegionalIP: API.OperationMethod<
-  MoveIpamRegionalIPRequest,
-  MoveIpamRegionalIPResponse,
-  MoveIpamRegionalIPError,
+export type MoveRegionalIpamIPError = ScalewayOpError;
+export const moveRegionalIpamIP: API.OperationMethod<
+  MoveRegionalIpamIPRequest,
+  MoveRegionalIpamIPResponse,
+  MoveRegionalIpamIPError,
   ScalewayOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(376, __c47, 0) as any as S.Schema<MoveIpamRegionalIPRequest>,
-  output: __S(80, __c10, 0) as any as S.Schema<MoveIpamRegionalIPResponse>,
+  input: __S(376, __c47, 0) as any as S.Schema<MoveRegionalIpamIPRequest>,
+  output: __S(80, __c10, 0) as any as S.Schema<MoveRegionalIpamIPResponse>,
   errors: [],
   serviceErrors: ScalewayServiceErrors,
   protocol: ScalewayProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
-  span: "MoveIpamRegionalIP",
+  span: "MoveRegionalIpamIP",
 }));
 
 export type ReleaseIpError = ScalewayOpError;
@@ -3093,6 +3101,8 @@ function __c1(j: number): any {
           lb_id: S.optional(S.NullOr(S.String)),
           reverse: S.optional(S.String),
           tags: S.optional(__S(8, __c1, 0)),
+          ipam_ip_id: S.optional(S.NullOr(S.String)),
+          ipam_ip_srn: S.optional(S.NullOr(S.String)),
           region: S.optional(S.String),
           zone: S.optional(S.String),
           srn: S.optional(S.String),
@@ -3154,6 +3164,7 @@ function __c4(j: number): any {
         S.Struct({
           id: S.optional(S.String),
           ip_address: S.optional(S.String),
+          ip_srn: S.optional(S.String),
         }),
       ).annotate({ identifier: "IpamIP" });
     case 3:
@@ -3524,6 +3535,7 @@ function __c20(j: number): any {
           static_config: S.optional(S.NullOr(__S(160, __c20, 0))),
           dhcp_config: S.optional(S.NullOr(__S(161, __c20, 1))),
           private_network_id: S.optional(S.String),
+          private_network_srn: S.optional(S.String),
           status: S.optional(S.String),
           created_at: S.optional(S.NullOr(S.String)),
           updated_at: S.optional(S.NullOr(S.String)),
@@ -4262,12 +4274,12 @@ function __c47(j: number): any {
         }).pipe(
           T.Http({
             method: "POST",
-            uri: "/lb/v1/zones/{zone}/lbs/{lb_id}/move-ipam",
+            uri: "/lb/v1/zones/{zone}/lbs/{lb_id}/move-regional-ipam-ip",
             code: 200,
             baseUrl: "https://api.scaleway.com",
           }),
         ),
-      ).annotate({ identifier: "MoveIpamRegionalIPRequest" });
+      ).annotate({ identifier: "MoveRegionalIpamIPRequest" });
   }
 }
 function __c48(j: number): any {

@@ -74,7 +74,7 @@ export type AutoTranscode = "AUTO_TRANSCODE_UNSPECIFIED" | "ENABLE" | "DISABLE" 
 export type StringMap = { [key: string]: string | undefined };
 export interface VideoTUSDParams {
   /** Total size of the file to be uploaded, in bytes. MUST be positive if upload length is not deferred, otherwise MUST be 0. */
-  fileSize?: string | undefined;
+  fileSize?: bigint | undefined;
   /** Original name of the file being uploaded. This is used for reference and does not affect the upload process. */
   fileName?: string | undefined;
   /** Defer upload file size. File size MUST be provided by first client's PATCH request. @see https://tus.io/protocols/resumable-upload#post */
@@ -232,7 +232,7 @@ export interface VideoFeaturesSummarySummaryURL {
   /** Short-lived URL to the summarization result file. */
   url: string;
   /** Input audio track index (one-based) that was summarized. */
-  trackIndex: string;
+  trackIndex: bigint;
   /** Source track language represented as a three-letter code according to ISO 639-2/T. */
   srcLang: string;
 }
@@ -249,7 +249,7 @@ export interface VideoFeaturesSpeechToTextSpeechToTextURL {
   /** Short-lived URL to the speech-to-text result file. */
   url: string;
   /** Input audio track index (one-based) that was transcribed. */
-  trackIndex: string;
+  trackIndex: bigint;
   /** Source track language represented as a three-letter code according to ISO 639-2/T. */
   srcLang: string;
 }
@@ -274,7 +274,7 @@ export interface VideoTUSDSource {
   /** URL endpoint for uploading the video via the TUS protocol. */
   url: string;
   /** Total size of the uploaded file, in bytes. */
-  fileSize: string;
+  fileSize: bigint;
 }
 /** Represents public access rights for a video. When this access type is set, the video is publicly accessible via direct link. */
 export type VideoPublicAccessRights = VideoPublicAccessParams;
@@ -418,7 +418,7 @@ export interface ListVideoRequest {
   /** ID of the channel containing the videos to list. */
   channelId?: string | undefined;
   /** The maximum number of videos to return per page. */
-  pageSize?: string | undefined;
+  pageSize?: bigint | undefined;
   /** Page token for retrieving the next page of results. This token is obtained from the next_page_token field in the previous ListVideoResponse. */
   pageToken?: string | undefined;
   /** Specifies the ordering of results. Format is "<field> <order>" (e.g., "createdAt desc"). Default: "id asc". Supported fields: ["id", "title", "createdAt", "updatedAt"]. Both snake_case and camelCase field names are supported. */
@@ -494,7 +494,7 @@ export interface RenewSourceResponse {
 }
 export interface VideoTranslationSettingsInputTrack {
   /** Input audio track index (one-based). */
-  trackIndex?: string | undefined;
+  trackIndex?: bigint | undefined;
   /** Source track language represented as a three-letter code according to ISO 639-2/T. Track language will be deduced automatically if not provided. In the latter case the deduction accuracy is not guaranteed. For better performance please do specify the source track language when possible. */
   srcLang?: string | undefined;
 }
@@ -524,7 +524,7 @@ export interface VideoTranslationSettings {
 }
 export interface VideoSummarizationSettingsInputTrack {
   /** Input audio track index (one-based). */
-  trackIndex?: string | undefined;
+  trackIndex?: bigint | undefined;
   /** Source track language represented as a three-letter code according to ISO 639-2/T. It will be deduced automatically if not provided. In the latter case the deduction accuracy is not guaranteed. For better performance please do specify the source track language when possible. */
   srcLang?: string | undefined;
 }
@@ -1028,7 +1028,7 @@ function __c5(j: number): any {
       return S.suspend(() =>
         S.Struct({
           channelId: S.optional(S.String.pipe(T.Query())),
-          pageSize: S.optional(S.String.pipe(T.Query())),
+          pageSize: S.optional(S.BigInt.pipe(T.BigIntString()).pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
           orderBy: S.optional(S.String.pipe(T.Query())),
           filter: S.optional(S.String.pipe(T.Query())),
@@ -1093,7 +1093,7 @@ function __c8(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          trackIndex: S.optional(S.String),
+          trackIndex: S.optional(S.BigInt.pipe(T.BigIntString())),
           srcLang: S.optional(S.String),
         }),
       ).annotate({ identifier: "VideoTranslationSettingsInputTrack" });
@@ -1217,7 +1217,7 @@ function __c11(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          fileSize: S.optional(S.String),
+          fileSize: S.optional(S.BigInt.pipe(T.BigIntString())),
           fileName: S.optional(S.String),
           isDeferred: S.optional(S.Boolean),
         }),
@@ -1352,7 +1352,7 @@ function __c19(j: number): any {
       return S.suspend(() =>
         S.Struct({
           url: S.String.pipe(S.withDecodingDefaultKey("")),
-          trackIndex: S.String.pipe(S.withDecodingDefaultKey("0")),
+          trackIndex: S.BigInt.pipe(T.BigIntString()).pipe(S.withDecodingDefaultKey("0")),
           srcLang: S.String.pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "VideoFeaturesSummarySummaryURL" });
@@ -1376,7 +1376,7 @@ function __c19(j: number): any {
       return S.suspend(() =>
         S.Struct({
           url: S.String.pipe(S.withDecodingDefaultKey("")),
-          fileSize: S.String.pipe(S.withDecodingDefaultKey("0")),
+          fileSize: S.BigInt.pipe(T.BigIntString()).pipe(S.withDecodingDefaultKey("0")),
         }),
       ).annotate({ identifier: "VideoTUSDSource" });
     case 5:

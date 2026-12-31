@@ -213,12 +213,28 @@ export interface DomainPixelAuditFixAction {
   type: DomainPixelAuditFixActionType;
 }
 export type DomainPixelAuditFixCampaignIdsList = Array<string>;
+/** The parts of the site or campaign the fix changes. Empty for older fixes. */
+export type DomainPixelAuditFixKindsItem =
+  | "tracking"
+  | "goal"
+  | "landing_page"
+  | "budget"
+  | "offer"
+  | "settings"
+  | "cost_target"
+  | "network_copy"
+  | "copy_delivery"
+  | "delivery"
+  | "creative"
+  | "other";
+export type DomainPixelAuditFixKindsList = Array<DomainPixelAuditFixKindsItem>;
 export interface DomainPixelAuditFix {
   /** The change in the ads dashboard that makes the whole fix in one click, while it still applies to the account's campaigns. `null` when the fix is on the site, needs more than one change, or you can't read the account's ad campaigns. */
   action: DomainPixelAuditFixAction | null;
   campaign_ids: DomainPixelAuditFixCampaignIdsList;
   /** Whether the account's campaigns already have the change `action` makes: the daily budget is the recommended amount, or the ad group is paused. A done fix has no `action`. `false` when you can't read the account's ad campaigns. */
   done: boolean;
+  kinds: DomainPixelAuditFixKindsList;
   /** The last day those campaigns spent, as an ISO 8601 date. `null` when they spent nothing in the last 30 days. */
   last_spend_date: string | null;
   /** The recording that shows the problem, from `recordings`. `null` when no recording shows it. */
@@ -934,11 +950,14 @@ function __c2(j: number): any {
         }),
       ).annotate({ identifier: "DomainPixelAuditFixAction" });
     case 10:
+      return S.Array(S.String);
+    case 11:
       return S.suspend(() =>
         S.Struct({
           action: S.NullOr(__S(73, __c2, 9)),
           campaign_ids: __S(72, __c2, 8),
           done: S.Boolean,
+          kinds: __S(74, __c2, 10),
           last_spend_date: S.NullOr(S.String),
           recording_id: S.NullOr(S.String),
           recording_seconds: S.NullOr(S.Number),
@@ -948,9 +967,9 @@ function __c2(j: number): any {
           title: S.String,
         }),
       ).annotate({ identifier: "DomainPixelAuditFix" });
-    case 11:
-      return S.Array(__S(74, __c2, 10));
     case 12:
+      return S.Array(__S(75, __c2, 11));
+    case 13:
       return S.suspend(() =>
         S.Struct({
           duration_seconds: S.Number,
@@ -958,31 +977,31 @@ function __c2(j: number): any {
           url: S.String,
         }),
       ).annotate({ identifier: "DomainPixelAuditRecording" });
-    case 13:
-      return S.Array(__S(76, __c2, 12));
     case 14:
+      return S.Array(__S(77, __c2, 13));
+    case 15:
       return S.suspend(() =>
         S.Struct({
           checked_at: S.String,
           fix_prompt: S.NullOr(S.String),
-          fixes: __S(75, __c2, 11),
+          fixes: __S(76, __c2, 12),
           headline: S.NullOr(S.String),
           next_check_at: S.NullOr(S.String),
           pages_checked: __S(72, __c2, 8),
-          recordings: __S(77, __c2, 13),
+          recordings: __S(78, __c2, 14),
           status: S.String,
           verdict: S.String,
           whop_website_id: S.NullOr(S.String),
         }),
       ).annotate({ identifier: "DomainPixelAudit" });
-    case 15:
+    case 16:
       return S.suspend(() =>
         S.Struct({
-          audit: S.NullOr(__S(78, __c2, 14)),
+          audit: S.NullOr(__S(79, __c2, 15)),
           state: S.NullOr(S.String),
         }),
       ).annotate({ identifier: "DomainPixel" });
-    case 16:
+    case 17:
       return S.suspend(() =>
         S.Struct({
           amount_due: S.NullOr(__S(65, __c2, 1)),
@@ -996,13 +1015,13 @@ function __c2(j: number): any {
           state: S.String,
         }),
       ).annotate({ identifier: "DomainRegistration" });
-    case 17:
+    case 18:
       return S.suspend(() =>
         S.Struct({
           unique_visitors_last_7_days: S.Number,
         }),
       ).annotate({ identifier: "DomainStats" });
-    case 18:
+    case 19:
       return S.suspend(() =>
         S.Struct({
           code: S.NullOr(S.String),
@@ -1010,24 +1029,24 @@ function __c2(j: number): any {
           state: S.String,
         }),
       ).annotate({ identifier: "DomainTransfer" });
-    case 19:
+    case 20:
       return S.suspend(() =>
         S.Struct({
           state: S.String,
           verification_expires_at: S.NullOr(S.String),
         }),
       ).annotate({ identifier: "DomainVerification" });
-    case 20:
+    case 21:
       return S.suspend(() =>
         S.Struct({
           base_url: S.NullOr(S.String),
           id: S.String,
         }),
       ).annotate({ identifier: "DomainWebsiteApp" });
-    case 21:
+    case 22:
       return S.suspend(() =>
         S.Struct({
-          app: S.NullOr(__S(84, __c2, 20)),
+          app: S.NullOr(__S(85, __c2, 21)),
           state: S.String,
         }),
       ).annotate({ identifier: "DomainWebsite" });
@@ -1083,17 +1102,17 @@ function __c3(j: number): any {
           issues: __S(70, __c2, 6),
           metadata: __S(96, __c3, 0),
           owned_by: S.NullOr(__S(71, __c2, 7)),
-          pixel: S.NullOr(__S(79, __c2, 15)),
+          pixel: S.NullOr(__S(80, __c2, 16)),
           platform: S.NullOr(__S(64, __c2, 0)),
           public_record: S.NullOr(__S(99, __c3, 3)),
-          registration: S.NullOr(__S(80, __c2, 16)),
-          stats: S.NullOr(__S(81, __c2, 17)),
+          registration: S.NullOr(__S(81, __c2, 17)),
+          stats: S.NullOr(__S(82, __c2, 18)),
           status: S.NullOr(S.String),
           subdomain: S.NullOr(__S(64, __c2, 0)),
-          transfer: S.NullOr(__S(82, __c2, 18)),
+          transfer: S.NullOr(__S(83, __c2, 19)),
           updated_at: S.NullOr(S.String),
-          verification: S.NullOr(__S(83, __c2, 19)),
-          website: S.NullOr(__S(85, __c2, 21)),
+          verification: S.NullOr(__S(84, __c2, 20)),
+          website: S.NullOr(__S(86, __c2, 22)),
         }),
       ).annotate({ identifier: "Domain" });
   }
@@ -1207,16 +1226,16 @@ function __c8(j: number): any {
           issues: __S(70, __c2, 6),
           metadata: S.Unknown,
           owned_by: S.NullOr(__S(71, __c2, 7)),
-          pixel: S.NullOr(__S(79, __c2, 15)),
+          pixel: S.NullOr(__S(80, __c2, 16)),
           platform: S.NullOr(__S(64, __c2, 0)),
-          registration: S.NullOr(__S(80, __c2, 16)),
-          stats: S.NullOr(__S(81, __c2, 17)),
+          registration: S.NullOr(__S(81, __c2, 17)),
+          stats: S.NullOr(__S(82, __c2, 18)),
           status: S.NullOr(S.String),
           subdomain: S.NullOr(__S(64, __c2, 0)),
-          transfer: S.NullOr(__S(82, __c2, 18)),
+          transfer: S.NullOr(__S(83, __c2, 19)),
           updated_at: S.NullOr(S.String),
-          verification: S.NullOr(__S(83, __c2, 19)),
-          website: S.NullOr(__S(85, __c2, 21)),
+          verification: S.NullOr(__S(84, __c2, 20)),
+          website: S.NullOr(__S(86, __c2, 22)),
         }),
       ).annotate({ identifier: "DomainListItem" });
     case 2:

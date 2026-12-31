@@ -59,6 +59,7 @@ export interface DeleteProjectIssueMetricImageRequest {
   /** ID of the metric image. */
   metric_image_id: number;
 }
+export interface DeleteProjectIssueMetricImageResponse {}
 export interface GetProjectIssueMetricImagesRequest {
   /** ID or URL-encoded path of the project. */
   id: string;
@@ -106,7 +107,7 @@ export const createProjectIssueMetricImagesAuthorize: API.OperationMethod<
   GitLabOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(8, __c2, 0) as any as S.Schema<CreateProjectIssueMetricImagesAuthorizeRequest>,
-  output: __S(9, __c2, 1) as any as S.Schema<CreateProjectIssueMetricImagesAuthorizeResponse>,
+  output: __S(12, __c3, 0) as any as S.Schema<CreateProjectIssueMetricImagesAuthorizeResponse>,
   errors: [],
   serviceErrors: GitLabServiceErrors,
   protocol: GitLabProtocol,
@@ -119,12 +120,12 @@ export type DeleteProjectIssueMetricImageError = GitLabOpError;
 /** Delete a metric image from an incident Deletes a metric image from an incident. */
 export const deleteProjectIssueMetricImage: API.OperationMethod<
   DeleteProjectIssueMetricImageRequest,
-  APIEntitiesIssuableMetricImage,
+  DeleteProjectIssueMetricImageResponse,
   DeleteProjectIssueMetricImageError,
   GitLabOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(12, __c3, 0) as any as S.Schema<DeleteProjectIssueMetricImageRequest>,
-  output: __S(4, __c1, 0) as any as S.Schema<APIEntitiesIssuableMetricImage>,
+  input: __S(16, __c4, 0) as any as S.Schema<DeleteProjectIssueMetricImageRequest>,
+  output: __S(12, __c3, 0) as any as S.Schema<DeleteProjectIssueMetricImageResponse>,
   errors: [],
   serviceErrors: GitLabServiceErrors,
   protocol: GitLabProtocol,
@@ -141,8 +142,8 @@ export const getProjectIssueMetricImages: API.OperationMethod<
   GetProjectIssueMetricImagesError,
   GitLabOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(16, __c4, 0) as any as S.Schema<GetProjectIssueMetricImagesRequest>,
-  output: __S(18, __c4, 2) as any as S.Schema<GetProjectIssueMetricImagesResponse>,
+  input: __S(20, __c5, 0) as any as S.Schema<GetProjectIssueMetricImagesRequest>,
+  output: __S(22, __c5, 2) as any as S.Schema<GetProjectIssueMetricImagesResponse>,
   errors: [],
   serviceErrors: GitLabServiceErrors,
   protocol: GitLabProtocol,
@@ -159,7 +160,7 @@ export const putProjectIssueMetricImage: API.OperationMethod<
   PutProjectIssueMetricImageError,
   GitLabOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(20, __c5, 0) as any as S.Schema<PutProjectIssueMetricImageRequest>,
+  input: __S(24, __c6, 0) as any as S.Schema<PutProjectIssueMetricImageRequest>,
   output: __S(4, __c1, 0) as any as S.Schema<APIEntitiesIssuableMetricImage>,
   errors: [],
   serviceErrors: GitLabServiceErrors,
@@ -223,13 +224,17 @@ function __c2(j: number): any {
           }),
         ),
       ).annotate({ identifier: "CreateProjectIssueMetricImagesAuthorizeRequest" });
-    case 1:
+  }
+}
+function __c3(j: number): any {
+  switch (j) {
+    case 0:
       return S.suspend(() => S.Struct({})).annotate({
         identifier: "CreateProjectIssueMetricImagesAuthorizeResponse",
       });
   }
 }
-function __c3(j: number): any {
+function __c4(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -247,7 +252,7 @@ function __c3(j: number): any {
       ).annotate({ identifier: "DeleteProjectIssueMetricImageRequest" });
   }
 }
-function __c4(j: number): any {
+function __c5(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -265,12 +270,12 @@ function __c4(j: number): any {
     case 1:
       return S.Array(__S(4, __c1, 0));
     case 2:
-      return S.suspend(() => __S(17, __c4, 1).pipe(T.RawResponseRoot())).annotate({
+      return S.suspend(() => __S(21, __c5, 1).pipe(T.RawResponseRoot())).annotate({
         identifier: "GetProjectIssueMetricImagesResponse",
       });
   }
 }
-function __c5(j: number): any {
+function __c6(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>

@@ -195,7 +195,7 @@ export interface ListAudienceRequest {
   /** id of the MFA enforcement */
   mfaEnforcementId: string;
   /** the maximum number of results per page to return */
-  pageSize?: string | undefined;
+  pageSize?: bigint | undefined;
   /** page token */
   pageToken?: string | undefined;
 }
@@ -216,7 +216,7 @@ export interface ListExcludedAudienceRequest {
   /** id of the MFA enforcement */
   mfaEnforcementId: string;
   /** the maximum number of results per page to return */
-  pageSize?: string | undefined;
+  pageSize?: bigint | undefined;
   /** page token */
   pageToken?: string | undefined;
 }
@@ -232,7 +232,7 @@ export interface ListMfaEnforcementsRequest {
   /** organization id */
   organizationId?: string | undefined;
   /** the maximum number of results per page to return */
-  pageSize?: string | undefined;
+  pageSize?: bigint | undefined;
   /** page token */
   pageToken?: string | undefined;
 }
@@ -787,7 +787,7 @@ function __c9(j: number): any {
       return S.suspend(() =>
         S.Struct({
           mfaEnforcementId: S.String.pipe(T.Label()),
-          pageSize: S.optional(S.String.pipe(T.Query())),
+          pageSize: S.optional(S.BigInt.pipe(T.BigIntString()).pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
@@ -826,7 +826,7 @@ function __c11(j: number): any {
       return S.suspend(() =>
         S.Struct({
           mfaEnforcementId: S.String.pipe(T.Label()),
-          pageSize: S.optional(S.String.pipe(T.Query())),
+          pageSize: S.optional(S.BigInt.pipe(T.BigIntString()).pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
@@ -845,7 +845,7 @@ function __c12(j: number): any {
       return S.suspend(() =>
         S.Struct({
           organizationId: S.optional(S.String.pipe(T.Query())),
-          pageSize: S.optional(S.String.pipe(T.Query())),
+          pageSize: S.optional(S.BigInt.pipe(T.BigIntString()).pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({

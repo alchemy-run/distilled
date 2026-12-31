@@ -1263,6 +1263,27 @@ export interface BindingKindFederatedCredentialAws {
 }
 /** The provider the binding exchanges credentials with. */
 export type FederatedCredentialGcpProvider = "gcp";
+/** 1 to 20 OAuth scopes under `https://www.googleapis.com/auth/`. Without them, the binding asks for `https://www.googleapis.com/auth/cloud-platform`. Required with `subject`. */
+export type BindingKindFederatedCredentialGcpAccessTokenScopes = Array<string>;
+/** Sends the Worker's requests to Google APIs with an access token. Without `service_account`, the binding uses the federated token directly, as the workload identity pool principal. With `service_account`, it impersonates that service account; with `subject` too, it acts as that Google Workspace user through domain-wide delegation. */
+export interface BindingKindFederatedCredentialGcpAccessToken {
+  /** The `aud` claim of the token exchanged at the provider: 1 to 2048 printable ASCII characters, with no whitespace. Without it, the provider's usual audience is used, and reads always return the audience in effect. */
+  audience?: string | null | undefined;
+  /** A JavaScript variable name for the binding. */
+  name: string;
+  /** The provider the binding exchanges credentials with. */
+  provider: FederatedCredentialGcpProvider;
+  /** 1 to 20 OAuth scopes under `https://www.googleapis.com/auth/`. Without them, the binding asks for `https://www.googleapis.com/auth/cloud-platform`. Required with `subject`. */
+  scopes?: BindingKindFederatedCredentialGcpAccessTokenScopes | null | undefined;
+  /** The email address of a service account to impersonate. */
+  serviceAccount?: string | null | undefined;
+  /** The Google Workspace user to act as, through domain-wide delegation. Requires `service_account` and `scopes`. */
+  subject?: string | null | undefined;
+  /** The kind of resource that the binding provides. */
+  type: FederatedCredentialType;
+  /** The resource name of the workload identity pool provider that trusts the Worker's issuer. */
+  workloadIdentityProvider: string;
+}
 /** Sends a service account's ID token, with the service's URL as its audience, to one Cloud Run service, and to no other host. */
 export interface BindingKindFederatedCredentialGcpCloudRun {
   /** The `aud` claim of the token exchanged at the provider: 1 to 2048 printable ASCII characters, with no whitespace. Without it, the provider's usual audience is used, and reads always return the audience in effect. */
@@ -1281,7 +1302,9 @@ export interface BindingKindFederatedCredentialGcpCloudRun {
   workloadIdentityProvider: string;
 }
 /** Exchanges the Worker's identity through Google Cloud Workload Identity Federation. With `target_url`, the binding sends a service account's ID token to that one Cloud Run service; otherwise it sends an access token to Google APIs. */
-export type BindingKindFederatedCredentialGcp = unknown | BindingKindFederatedCredentialGcpCloudRun;
+export type BindingKindFederatedCredentialGcp =
+  | BindingKindFederatedCredentialGcpAccessToken
+  | BindingKindFederatedCredentialGcpCloudRun;
 /** The provider the binding exchanges credentials with. */
 export type BindingKindFederatedCredentialAnthropicProvider = "anthropic";
 /** Exchanges the Worker's identity under an Anthropic federation rule and sends the Worker's requests to the Claude API with an access token. */
@@ -4329,7 +4352,7 @@ function __c19(j: number): any {
         __S(717, __c22, 13),
         __S(97, __c3, 1),
         __S(718, __c22, 14),
-        __S(725, __c22, 21),
+        __S(726, __c22, 22),
       ]);
     case 1:
       return S.Array(__S(608, __c19, 0));
@@ -4703,15 +4726,28 @@ function __c22(j: number): any {
           audience: S.optional(S.NullOr(S.String)),
           name: S.String,
           provider: S.String,
+          scopes: S.optional(S.NullOr(__S(320, __c10, 0))),
+          serviceAccount: S.optional(S.NullOr(S.String).pipe(T.Body("service_account"))),
+          subject: S.optional(S.NullOr(S.String)),
+          type: S.String,
+          workloadIdentityProvider: S.String.pipe(T.Body("workload_identity_provider")),
+        }),
+      ).annotate({ identifier: "BindingKindFederatedCredentialGcpAccessToken" });
+    case 17:
+      return S.suspend(() =>
+        S.Struct({
+          audience: S.optional(S.NullOr(S.String)),
+          name: S.String,
+          provider: S.String,
           serviceAccount: S.String.pipe(T.Body("service_account")),
           targetUrl: S.String.pipe(T.Body("target_url")),
           type: S.String,
           workloadIdentityProvider: S.String.pipe(T.Body("workload_identity_provider")),
         }),
       ).annotate({ identifier: "BindingKindFederatedCredentialGcpCloudRun" });
-    case 17:
-      return S.Union([S.Unknown, __S(720, __c22, 16)]);
     case 18:
+      return S.Union([__S(720, __c22, 16), __S(721, __c22, 17)]);
+    case 19:
       return S.suspend(() =>
         S.Struct({
           audience: S.optional(S.NullOr(S.String)),
@@ -4724,7 +4760,7 @@ function __c22(j: number): any {
           workspaceId: S.optional(S.NullOr(S.String).pipe(T.Body("workspace_id"))),
         }),
       ).annotate({ identifier: "BindingKindFederatedCredentialAnthropic" });
-    case 19:
+    case 20:
       return S.suspend(() =>
         S.Struct({
           audience: S.optional(S.NullOr(S.String)),
@@ -4735,7 +4771,7 @@ function __c22(j: number): any {
           type: S.String,
         }),
       ).annotate({ identifier: "BindingKindFederatedCredentialOpenai" });
-    case 20:
+    case 21:
       return S.suspend(() =>
         S.Struct({
           audience: S.optional(S.NullOr(S.String)),
@@ -4746,15 +4782,15 @@ function __c22(j: number): any {
           type: S.String,
         }),
       ).annotate({ identifier: "BindingKindFederatedCredentialAzure" });
-    case 21:
+    case 22:
       return S.Union([
         __S(719, __c22, 15),
-        __S(721, __c22, 17),
         __S(722, __c22, 18),
         __S(723, __c22, 19),
         __S(724, __c22, 20),
+        __S(725, __c22, 21),
       ]);
-    case 22:
+    case 23:
       return S.Union([
         __S(97, __c3, 1),
         __S(704, __c22, 0),
@@ -4796,10 +4832,10 @@ function __c22(j: number): any {
         __S(717, __c22, 13),
         __S(97, __c3, 1),
         __S(718, __c22, 14),
-        __S(725, __c22, 21),
+        __S(726, __c22, 22),
       ]);
-    case 23:
-      return S.Array(__S(726, __c22, 22));
+    case 24:
+      return S.Array(__S(727, __c22, 23));
   }
 }
 function __c23(j: number): any {
@@ -5024,7 +5060,7 @@ function __c24(j: number): any {
     case 13:
       return S.suspend(() =>
         S.Struct({
-          bindings: S.optional(S.NullOr(__S(727, __c22, 23))),
+          bindings: S.optional(S.NullOr(__S(728, __c22, 24))),
           cacheOptions: S.optional(S.NullOr(__S(640, __c20, 0)).pipe(T.Body("cache_options"))),
           compatibilityDate: S.optional(S.NullOr(S.String).pipe(T.Body("compatibility_date"))),
           compatibilityFlags: S.optional(S.NullOr(S.Unknown).pipe(T.Body("compatibility_flags"))),
@@ -5329,7 +5365,7 @@ function __c31(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          result: __S(727, __c22, 23).pipe(T.EnvelopePayload()),
+          result: __S(728, __c22, 24).pipe(T.EnvelopePayload()),
           resultInfo: S.optional(S.NullOr(ResultInfo).pipe(T.ResultInfo())),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "GetDispatchNamespaceScriptBindingResponse" });

@@ -276,6 +276,7 @@ export interface APIEntitiesApplicationSetting {
   pages_extra_deployments_default_expiry_seconds?: string | undefined;
   polling_interval_multiplier?: string | undefined;
   project_export_enabled?: string | undefined;
+  project_topics_require_authentication?: string | undefined;
   prometheus_metrics_enabled?: string | undefined;
   recaptcha_enabled?: string | undefined;
   recaptcha_private_key?: Redacted.Redacted<string> | undefined;
@@ -555,6 +556,7 @@ export interface APIEntitiesApplicationSetting {
   graphql_participant_fields_request_limit?: string | undefined;
   participant_walk_seconds_limit?: string | undefined;
   work_item_hierarchy_add_children_limit?: string | undefined;
+  work_item_link_create_limit?: string | undefined;
   work_item_move_limit?: string | undefined;
   work_item_update_limit?: string | undefined;
   track_namespace_visits_limit?: string | undefined;
@@ -721,6 +723,7 @@ export interface APIEntitiesApplicationSetting {
   duo_availability?: string | undefined;
   duo_agent_platform_enabled?: string | undefined;
   duo_cli_enabled?: string | undefined;
+  duo_project_memory_enabled?: boolean | undefined;
   ai_audit_events_streaming_enabled?: boolean | undefined;
   duo_token_usage_tracking_enabled?: boolean | undefined;
   duo_workflow_file_attachments_enabled?: boolean | undefined;
@@ -774,6 +777,8 @@ export interface APIEntitiesApplicationSetting {
   insights_query_limit?: string | undefined;
   issues_analytics_limit?: string | undefined;
   dast_configuration_show_limit?: string | undefined;
+  dependency_firewall_cache_evaluation_limit?: string | undefined;
+  dependency_firewall_evaluation_limit?: string | undefined;
   scanned_resources_artifacts_count_limit?: string | undefined;
   scanned_resources_artifacts_size_limit_megabytes?: string | undefined;
   scanned_resources_csv_download_limit?: string | undefined;
@@ -1198,7 +1203,7 @@ export type PutApplicationSettingsRequestAllowedIntegrationsList = Array<string>
 export type PutApplicationSettingsRequestElasticsearchReplicas = number | unknown;
 /** Number of shards for Elasticsearch indices. Use an integer to set all indices to the same value. Use an object to set per-index values. For example: `{"gitlab-production": 5, "gitlab-production-notes": 3}`. When using an object, you must provide both `elasticsearch_shards` and `elasticsearch_replicas` for each index. If either value is missing for an index, that index is skipped. Premium and Ultimate only. */
 export type PutApplicationSettingsRequestElasticsearchShards = number | unknown;
-/** List of [package registry metadata to sync](https://docs.gitlab.com/administration/settings/security_and_compliance/#choose-package-registry-metadata-to-sync). See [the list](https://gitlab.com/gitlab-org/gitlab/-/blob/ace16c20d5da7c4928dd03fb139692638b557fe3/app/models/concerns/enums/package_metadata.rb#L5) of the available values. GitLab Self-Managed, Ultimate only. */
+/** List of [package registry metadata to sync](https://docs.gitlab.com/administration/settings/security_and_compliance/#choose-package-registry-metadata-to-sync). See [the list](https://gitlab.com/gitlab-org/gitlab/-/blob/ace16c20d5da7c4928dd03fb139692638b557fe3/app/models/concerns/enums/package_metadata.rb#L5) of the available values. GitLab Self-Managed, Premium and Ultimate only. On Premium, the dependency firewall must be available. */
 export type PutApplicationSettingsRequestPackageMetadataPurlTypesList = Array<number>;
 export interface PutApplicationSettingsRequest {
   /** If `true`, requires administrators to re-authenticate before performing potentially dangerous administrative operations. */
@@ -1225,7 +1230,7 @@ export interface PutApplicationSettingsRequest {
   asset_proxy_whitelist?: PutApplicationSettingsRequestAssetProxyWhitelistList | null | undefined;
   /** Assets that match these domains are not proxied. Wildcards allowed. Your GitLab installation URL is automatically allowlisted. GitLab restart is required to apply changes. */
   asset_proxy_allowlist?: PutApplicationSettingsRequestAssetProxyAllowlistList | null | undefined;
-  /** If `true`, runs cleanup workers that permanently delete authentication login history older than one year, and previously revoked OAuth access tokens and grants older than one month. Default is `false`. [Introduced](https://gitlab.com/gitlab-org/gitlab/-/work_items/579002) in GitLab 18.7. */
+  /** If `true`, runs cleanup workers that permanently delete authentication login history older than one year, previously revoked OAuth access tokens and grants older than one month, and delivered IAM outbox rows older than seven days. Default is `false`. [Introduced](https://gitlab.com/gitlab-org/gitlab/-/work_items/579002) in GitLab 18.7. Deletion of delivered IAM outbox rows [introduced](https://gitlab.com/gitlab-org/gitlab/-/work_items/648627) in GitLab 19.8. */
   authn_data_retention_cleanup_enabled?: boolean | null | undefined;
   /** Duration, in minutes, that container registry authorization tokens remain valid. */
   container_registry_token_expire_delay?: number | null | undefined;
@@ -1422,7 +1427,7 @@ export interface PutApplicationSettingsRequest {
   merge_requests_create_limit?: number | null | undefined;
   /** Maximum number of merge ref requests per minute for each user or IP address. Default: `0`, which disables the rate limit. Introduced in GitLab 19.7. */
   merge_requests_merge_ref_limit?: number | null | undefined;
-  /** Maximum number of merge request rebases per minute for each user. Applies to the `PUT /projects/:id/merge_requests/:merge_request_iid/rebase` endpoint, rebasing from the UI, and the `/rebase` quick action. Default: `30`. Set to `0` to disable the rate limit. Behind a feature flag named `merge_requests_rebase_rate_limit`, disabled by default. [Introduced](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/267972) in GitLab 19.6. This parameter is in beta and might be changed or removed without notice. */
+  /** Maximum number of merge request rebases per minute for each user. Applies to the `PUT /projects/:id/merge_requests/:merge_request_iid/rebase` endpoint, rebasing from the UI, and the `/rebase` quick action. Default: `0`, which disables the rate limit. On GitLab.com, the limit is `30`. [Introduced](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/267972) in GitLab 19.6. */
   merge_requests_rebase_limit?: number | null | undefined;
   /** Maximum number of merge request changes, diffs, raw diffs, and diff version API requests per minute for each user, or for each IP address for unauthenticated requests. The endpoints share the limit. Default: `300`. Set to `0` to disable the rate limit. Behind a feature flag named `merge_requests_read_diffs_rate_limit_enforce`, disabled by default. While the flag is disabled, requests over the limit are logged but not blocked. [Introduced](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/270291) in GitLab 19.7. This parameter is in beta and might be changed or removed without notice. */
   merge_requests_read_diffs_limit?: number | null | undefined;
@@ -1432,7 +1437,7 @@ export interface PutApplicationSettingsRequest {
   value_stream_stage_metrics_limit?: number | null | undefined;
   /** Method call is only tracked if it takes longer than this threshold, in milliseconds. */
   metrics_method_call_threshold?: number | null | undefined;
-  /** Maximum number of note edit requests per minute for each user. Default: `300`. Set to `0` to disable the rate limit. Introduced in GitLab 19.7. */
+  /** Maximum number of note edit requests per minute for each user. Default: `0`, which disables the rate limit. [Introduced](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/274796) in GitLab 19.7. */
   notes_update_limit?: number | null | undefined;
   /** API key GitLab sends to the Observability provisioner. GitLab.com only. Not returned in responses. [Introduced](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/262322) in GitLab 19.6. */
   o11y_provisioner_api_key?: Redacted.Redacted<string> | null | undefined;
@@ -1444,6 +1449,8 @@ export interface PutApplicationSettingsRequest {
   pages_domain_verify_limit?: number | null | undefined;
   /** Maximum number of seconds per minute that each user, or each IP address for unauthenticated requests, can spend finding the participants of issues and work items in REST API requests. Default: `120`. Set to `0` to disable the rate limit. [Introduced](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/276027) in GitLab 19.7. */
   participant_walk_seconds_limit?: number | null | undefined;
+  /** Maximum number of work items each user can link every minute through the `workItemAddLinkedItems` GraphQL mutation. Each linked work item counts once. Default: `0`, which disables the rate limit. Behind a feature flag named `work_item_link_create_rate_limit`, disabled by default. This parameter is in beta and might be changed or removed without notice. */
+  work_item_link_create_limit?: number | null | undefined;
   /** Flag indicating if password authentication is enabled for the web interface. Mutually exclusive with `password_authentication_enabled_for_web`, `signin_enabled`. */
   password_authentication_enabled?: boolean | null | undefined;
   /** If `true`, enables authentication for the web interface via a GitLab account password. Defaults to `true`. Mutually exclusive with `password_authentication_enabled`, `signin_enabled`. */
@@ -1478,6 +1485,8 @@ export interface PutApplicationSettingsRequest {
   polling_interval_multiplier?: number | null | undefined;
   /** If `true`, enables project export. */
   project_export_enabled?: boolean | null | undefined;
+  /** If `true`, project topics are visible only to authenticated users, including topics on public projects. Default is `false`. */
+  project_topics_require_authentication?: boolean | null | undefined;
   /** If `true`, enables Prometheus metrics. */
   prometheus_metrics_enabled?: boolean | null | undefined;
   /** Maximum number of changes (branches or tags) in a single push above which webhooks and integrations are not triggered. Setting to `0` does not disable throttling. Default: `3`. */
@@ -1850,7 +1859,7 @@ export interface PutApplicationSettingsRequest {
   ci_partitions_in_seconds_limit_human_readable?: string | null | undefined;
   /** Custom hostname (for private commit emails). */
   commit_email_hostname?: string | null | undefined;
-  /** Maximum number of simultaneous project file exports to process. Default: `25`. Behind a feature flag named `limit_concurrent_project_exports`, disabled by default. [Introduced](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/250244) in GitLab 19.4. */
+  /** Maximum number of simultaneous project file exports to process. Default: `25`. [Introduced](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/250244) in GitLab 19.4. */
   concurrent_relation_export_limit?: number | null | undefined;
   /** If `true`, enables [cleanup policies](https://docs.gitlab.com/user/packages/container_registry/reduce_container_registry_storage/#enable-the-cleanup-policy) for all projects. */
   container_expiration_policies_enable_historic_entries?: boolean | null | undefined;
@@ -2372,6 +2381,10 @@ export interface PutApplicationSettingsRequest {
   group_audit_events_api_limit?: number | null | undefined;
   /** Maximum number of Insights chart queries per minute for each user or IP address, for each group or project. Default: `0`, which disables the rate limit. GitLab.com uses `60`. Ultimate only. */
   insights_query_limit?: number | null | undefined;
+  /** Maximum number of packages the Dependency Firewall evaluates from a CI/CD cache every minute for each project, pipeline, and user. Each package counts once. Default: `5000`. Set to `0` to disable the rate limit. A value below `500`, the most packages the cache check sends in one request, makes every full request fail with `429`. Premium and Ultimate only. [Introduced](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/281457) in GitLab 19.8. */
+  dependency_firewall_cache_evaluation_limit?: number | null | undefined;
+  /** Maximum number of packages the Dependency Firewall job proxy evaluates every minute for each project, pipeline, and user. Default: `5000`. Set to `0` to disable the rate limit. Premium and Ultimate only. [Introduced](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/284232) in GitLab 19.8. */
+  dependency_firewall_evaluation_limit?: number | null | undefined;
   /** Maximum number of DAST configuration page views per minute for each user. Default: `0`, which disables the rate limit. GitLab.com uses `10`. Ultimate only. Behind a feature flag named `dast_configuration_rate_limit`, disabled by default. [Introduced](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/272432) in GitLab 19.7. */
   dast_configuration_show_limit?: number | null | undefined;
   /** Maximum number of DAST and API fuzzing artifacts parsed for the scanned resources CSV and the `scannedResources` and `scannedResourcesCount` GraphQL fields of a pipeline. Default: `0`, which disables the limit. GitLab.com uses `100`. Ultimate only. Behind feature flags named `scanned_resources_csv_limits` for the CSV and `scanned_resources_graphql_limits` for the GraphQL fields, both disabled by default. [Introduced](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/272432) in GitLab 19.7. */
@@ -2583,6 +2596,8 @@ export interface PutApplicationSettingsRequest {
   disable_invite_members?: boolean | null | undefined;
   /** If `true`, turns on GitLab Duo Agent Platform features for this instance. Default: `true`. GitLab Self-Managed, Premium and Ultimate only. */
   duo_agent_platform_enabled?: boolean | null | undefined;
+  /** If `true`, allows project memory for this instance. Default: `false`. GitLab Self-Managed and GitLab Dedicated, Premium and Ultimate only. */
+  duo_project_memory_enabled?: boolean | null | undefined;
   /** GitLab Duo availability setting for this instance. Valid values are `always_on`, `default_on`, `default_off`, and `never_on`. `default_on` and `default_off` turn GitLab Duo on and off by default. `always_on` and `never_on` lock GitLab Duo on and off for a top-level group. `never_on` also turns off experiment and beta GitLab Duo features. Sets `duo_features_enabled` and `lock_duo_features_enabled`. GitLab Self-Managed, Premium and Ultimate only. */
   duo_availability?: string | null | undefined;
   /** If `true`, GitLab records the input and output tokens that each GitLab Duo Non-Agentic Chat request uses, by user and model. Defaults to `true`. GitLab Self-Managed, Premium and Ultimate only. [Introduced](https://gitlab.com/gitlab-org/gitlab/-/work_items/631777) in GitLab 19.6. */
@@ -2635,7 +2650,7 @@ export interface PutApplicationSettingsRequest {
   mirror_max_capacity?: number | null | undefined;
   /** Maximum time (in minutes) between updates that a mirror can have when scheduled to synchronize. Premium and Ultimate only. */
   mirror_max_delay?: number | null | undefined;
-  /** List of [package registry metadata to sync](https://docs.gitlab.com/administration/settings/security_and_compliance/#choose-package-registry-metadata-to-sync). See [the list](https://gitlab.com/gitlab-org/gitlab/-/blob/ace16c20d5da7c4928dd03fb139692638b557fe3/app/models/concerns/enums/package_metadata.rb#L5) of the available values. GitLab Self-Managed, Ultimate only. */
+  /** List of [package registry metadata to sync](https://docs.gitlab.com/administration/settings/security_and_compliance/#choose-package-registry-metadata-to-sync). See [the list](https://gitlab.com/gitlab-org/gitlab/-/blob/ace16c20d5da7c4928dd03fb139692638b557fe3/app/models/concerns/enums/package_metadata.rb#L5) of the available values. GitLab Self-Managed, Premium and Ultimate only. On Premium, the dependency firewall must be available. */
   package_metadata_purl_types?:
     | PutApplicationSettingsRequestPackageMetadataPurlTypesList
     | null
@@ -3179,6 +3194,7 @@ function __c3(j: number): any {
           pages_extra_deployments_default_expiry_seconds: S.optional(S.String),
           polling_interval_multiplier: S.optional(S.String),
           project_export_enabled: S.optional(S.String),
+          project_topics_require_authentication: S.optional(S.String),
           prometheus_metrics_enabled: S.optional(S.String),
           recaptcha_enabled: S.optional(S.String),
           recaptcha_private_key: S.optional(S.String.pipe(T.SensitiveValue({}))),
@@ -3456,6 +3472,7 @@ function __c3(j: number): any {
           graphql_participant_fields_request_limit: S.optional(S.String),
           participant_walk_seconds_limit: S.optional(S.String),
           work_item_hierarchy_add_children_limit: S.optional(S.String),
+          work_item_link_create_limit: S.optional(S.String),
           work_item_move_limit: S.optional(S.String),
           work_item_update_limit: S.optional(S.String),
           track_namespace_visits_limit: S.optional(S.String),
@@ -3618,6 +3635,7 @@ function __c3(j: number): any {
           duo_availability: S.optional(S.String),
           duo_agent_platform_enabled: S.optional(S.String),
           duo_cli_enabled: S.optional(S.String),
+          duo_project_memory_enabled: S.optional(S.Boolean),
           ai_audit_events_streaming_enabled: S.optional(S.Boolean),
           duo_token_usage_tracking_enabled: S.optional(S.Boolean),
           duo_workflow_file_attachments_enabled: S.optional(S.Boolean),
@@ -3669,6 +3687,8 @@ function __c3(j: number): any {
           insights_query_limit: S.optional(S.String),
           issues_analytics_limit: S.optional(S.String),
           dast_configuration_show_limit: S.optional(S.String),
+          dependency_firewall_cache_evaluation_limit: S.optional(S.String),
+          dependency_firewall_evaluation_limit: S.optional(S.String),
           scanned_resources_artifacts_count_limit: S.optional(S.String),
           scanned_resources_artifacts_size_limit_megabytes: S.optional(S.String),
           scanned_resources_csv_download_limit: S.optional(S.String),
@@ -4078,6 +4098,7 @@ function __c6(j: number): any {
           pages_domain_create_limit: S.optional(S.NullOr(S.Number)),
           pages_domain_verify_limit: S.optional(S.NullOr(S.Number)),
           participant_walk_seconds_limit: S.optional(S.NullOr(S.Number)),
+          work_item_link_create_limit: S.optional(S.NullOr(S.Number)),
           password_authentication_enabled: S.optional(S.NullOr(S.Boolean)),
           password_authentication_enabled_for_web: S.optional(S.NullOr(S.Boolean)),
           signin_enabled: S.optional(S.NullOr(S.Boolean)),
@@ -4095,6 +4116,7 @@ function __c6(j: number): any {
           diagramsnet_url: S.optional(S.NullOr(S.String)),
           polling_interval_multiplier: S.optional(S.NullOr(S.Number)),
           project_export_enabled: S.optional(S.NullOr(S.Boolean)),
+          project_topics_require_authentication: S.optional(S.NullOr(S.Boolean)),
           prometheus_metrics_enabled: S.optional(S.NullOr(S.Boolean)),
           push_event_hooks_limit: S.optional(S.NullOr(S.Number)),
           push_event_activities_limit: S.optional(S.NullOr(S.Number)),
@@ -4524,6 +4546,8 @@ function __c6(j: number): any {
           project_audit_events_api_limit: S.optional(S.NullOr(S.Number)),
           group_audit_events_api_limit: S.optional(S.NullOr(S.Number)),
           insights_query_limit: S.optional(S.NullOr(S.Number)),
+          dependency_firewall_cache_evaluation_limit: S.optional(S.NullOr(S.Number)),
+          dependency_firewall_evaluation_limit: S.optional(S.NullOr(S.Number)),
           dast_configuration_show_limit: S.optional(S.NullOr(S.Number)),
           scanned_resources_artifacts_count_limit: S.optional(S.NullOr(S.Number)),
           scanned_resources_artifacts_size_limit_megabytes: S.optional(S.NullOr(S.Number)),
@@ -4623,6 +4647,7 @@ function __c6(j: number): any {
           dependency_scanning_sbom_scan_api_upload_limit: S.optional(S.NullOr(S.Number)),
           disable_invite_members: S.optional(S.NullOr(S.Boolean)),
           duo_agent_platform_enabled: S.optional(S.NullOr(S.Boolean)),
+          duo_project_memory_enabled: S.optional(S.NullOr(S.Boolean)),
           duo_availability: S.optional(S.NullOr(S.String)),
           duo_token_usage_tracking_enabled: S.optional(S.NullOr(S.Boolean)),
           duo_workflow_file_attachments_enabled: S.optional(S.NullOr(S.Boolean)),

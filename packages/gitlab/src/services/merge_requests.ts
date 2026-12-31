@@ -650,7 +650,7 @@ export interface CreateProjectMergeRequestPipelineRequest {
   id: string;
   /** Internal ID of the merge request. */
   merge_request_iid: number;
-  /** If `true`, creates the merge request pipeline asynchronously outside the API request, returning an empty response with a `202` status code. Pipeline creation can still fail after a `202` response. */
+  /** If `true`, creates the pipeline asynchronously and returns `202 Accepted` without the pipeline in the response. Pipeline creation can still fail after the `202` response. Default is `false`. Introduced in GitLab 17.3. */
   async?: boolean | null | undefined;
 }
 export interface CreateProjectMergeRequestResetSpentTimeRequest {
@@ -2295,7 +2295,7 @@ export const putProjectMergeRequestMerge: API.OperationMethod<
 }));
 
 export type PutProjectMergeRequestRebaseError = GitLabOpError;
-/** Rebase a merge request Rebases a merge request. Automatically rebases the `source_branch` of the merge request against its `target_branch`. The rebase runs asynchronously. To check its status, poll the retrieve merge request endpoint with `include_rebase_in_progress` set to `true`. While the rebase runs, `rebase_in_progress` is `true`. When it ends, `rebase_in_progress` is `false`, and `merge_error` holds the error if the rebase failed. By default, this endpoint has a rate limit of 30 requests every minute for each user, set by the `merge_requests_rebase_limit` application setting. Rebases from the UI and the `/rebase` quick action count toward the same limit. Set the limit to `0` to turn it off. Exceeding the limit returns `429 Too Many Requests`. The rate limit is behind a feature flag named `merge_requests_rebase_rate_limit`, disabled by default. */
+/** Rebase a merge request Rebases a merge request. Automatically rebases the `source_branch` of the merge request against its `target_branch`. The rebase runs asynchronously. To check its status, poll the retrieve merge request endpoint with `include_rebase_in_progress` set to `true`. While the rebase runs, `rebase_in_progress` is `true`. When it ends, `rebase_in_progress` is `false`, and `merge_error` holds the error if the rebase failed. This endpoint can have a rate limit for each user, set by the `merge_requests_rebase_limit` application setting. Default: `0`, which turns off the limit. On GitLab.com, the limit is 30 requests every minute. Rebases from the UI and the `/rebase` quick action count toward the same limit. Exceeding the limit returns `429 Too Many Requests`. */
 export const putProjectMergeRequestRebase: API.OperationMethod<
   PutProjectMergeRequestRebaseRequest,
   PutProjectMergeRequestRebaseResponse,

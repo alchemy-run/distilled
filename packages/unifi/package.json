@@ -51,6 +51,12 @@
       "worker": "./src/protocol.ts",
       "default": "./lib/protocol.js"
     },
+    "./ProtectSubscriptions": {
+      "types": "./lib/protect-subscriptions.d.ts",
+      "bun": "./src/protect-subscriptions.ts",
+      "worker": "./src/protect-subscriptions.ts",
+      "default": "./lib/protect-subscriptions.js"
+    },
     "./Retry": {
       "types": "./lib/retry.d.ts",
       "bun": "./src/retry.ts",
@@ -84,7 +90,7 @@
     "effect": "catalog:"
   },
   "distilled": {
-    "generatedAt": "2026-12-23",
+    "generatedAt": "2026-12-31",
     "specUpdatedAt": "2026-12-15"
   }
 }

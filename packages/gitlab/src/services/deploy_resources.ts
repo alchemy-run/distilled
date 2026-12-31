@@ -960,17 +960,17 @@ export interface GetProjectDeploymentsRequest {
   page?: number | undefined;
   /** Number of items to list per page. */
   per_page?: number | undefined;
-  /** Sort results by the specified field. */
+  /** Sort results by the specified field. `order_by=finished_at` requires `finished_after`, `finished_before`, or a `status` of `success`, `failed`, or `canceled`. */
   order_by?: GetProjectDeploymentsRequestOrderBy | (string & {}) | undefined;
   /** Sort results in ascending or descending order. */
   sort?: GetProjectDeploymentsRequestSort | (string & {}) | undefined;
-  /** Return deployments updated after the specified date. Expected in ISO 8601 format (`2019-03-15T08:00:00Z`) */
+  /** Return deployments updated after the specified ISO 8601 date, such as `2019-03-15T08:00:00Z`. Requires `order_by=updated_at`. Cannot be combined with `finished_after` or `finished_before`. */
   updated_after?: string | undefined;
-  /** Return deployments updated before the specified date. Expected in ISO 8601 format (`2019-03-15T08:00:00Z`) */
+  /** Return deployments updated before the specified ISO 8601 date, such as `2019-03-15T08:00:00Z`. Requires `order_by=updated_at`. Cannot be combined with `finished_after` or `finished_before`. */
   updated_before?: string | undefined;
-  /** Return deployments finished after the specified date. Expected in ISO 8601 format (`2019-03-15T08:00:00Z`) */
+  /** Return deployments finished after the specified ISO 8601 date, such as `2019-03-15T08:00:00Z`. Requires `order_by=finished_at` and `status=success`. Cannot be combined with `updated_after` or `updated_before`. */
   finished_after?: string | undefined;
-  /** Return deployments finished before the specified date. Expected in ISO 8601 format (`2019-03-15T08:00:00Z`) */
+  /** Return deployments finished before the specified ISO 8601 date, such as `2019-03-15T08:00:00Z`. Requires `order_by=finished_at` and `status=success`. Cannot be combined with `updated_after` or `updated_before`. */
   finished_before?: string | undefined;
   /** Name of the [environment](https://docs.gitlab.com/ci/environments/) to filter deployments by. */
   environment?: string | undefined;

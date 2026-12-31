@@ -42,9 +42,9 @@ export interface ProjectSettings {
 }
 export interface ProjectLimits {
   /** The number of units that can be spent per hour. */
-  maxUnitsPerHour?: string | undefined;
+  maxUnitsPerHour?: bigint | undefined;
   /** The number of units that can be spent on the one execution. */
-  maxUnitsPerExecution?: string | undefined;
+  maxUnitsPerExecution?: bigint | undefined;
 }
 export interface CreateProjectRequest {
   /** ID of the folder to create a project in. To get the folder ID use a [yandex.cloud.resourcemanager.v1.FolderService.List] request. */
@@ -169,13 +169,13 @@ export interface GetUnitBalanceRequest {
 }
 export interface GetUnitBalanceResponse {
   /** The number of units available to the project. */
-  unitBalance?: string | undefined;
+  unitBalance?: bigint | undefined;
 }
 export interface ListProjectsRequest {
   /** ID of the folder to list projects in. To get the folder ID use a [yandex.cloud.resourcemanager.v1.FolderService.List] request. */
   folderId?: string | undefined;
   /** The maximum number of results per page to return. If the number of available results is larger than [page_size], the service returns a [ListProjectsResponse.next_page_token] that can be used to get the next page of results in subsequent list requests. */
-  pageSize?: string | undefined;
+  pageSize?: bigint | undefined;
   /** Page token. To get the next page of results, set [page_token] to the [ListProjectsResponse.next_page_token] returned by a previous list request. */
   pageToken?: string | undefined;
 }
@@ -230,7 +230,7 @@ export interface SetUnitBalanceRequest {
   /** ID of the project to set the unit balance for. */
   projectId: string;
   /** The number of units available to the project. */
-  unitBalance?: string | undefined;
+  unitBalance?: bigint | undefined;
 }
 export interface SetUnitBalanceResponse {}
 export interface UpdateProjectRequest {
@@ -509,8 +509,8 @@ function __c3(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          maxUnitsPerHour: S.optional(S.String),
-          maxUnitsPerExecution: S.optional(S.String),
+          maxUnitsPerHour: S.optional(S.BigInt.pipe(T.BigIntString())),
+          maxUnitsPerExecution: S.optional(S.BigInt.pipe(T.BigIntString())),
         }),
       ).annotate({ identifier: "ProjectLimits" });
   }
@@ -604,7 +604,7 @@ function __c8(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          unitBalance: S.optional(S.String),
+          unitBalance: S.optional(S.BigInt.pipe(T.BigIntString())),
         }),
       ).annotate({ identifier: "GetUnitBalanceResponse" });
   }
@@ -615,7 +615,7 @@ function __c9(j: number): any {
       return S.suspend(() =>
         S.Struct({
           folderId: S.optional(S.String.pipe(T.Query())),
-          pageSize: S.optional(S.String.pipe(T.Query())),
+          pageSize: S.optional(S.BigInt.pipe(T.BigIntString()).pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
@@ -660,7 +660,7 @@ function __c11(j: number): any {
       return S.suspend(() =>
         S.Struct({
           projectId: S.String.pipe(T.Label()),
-          unitBalance: S.optional(S.String),
+          unitBalance: S.optional(S.BigInt.pipe(T.BigIntString())),
         }).pipe(
           T.Http({
             method: "POST",

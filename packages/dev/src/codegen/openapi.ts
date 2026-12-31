@@ -14,8 +14,10 @@
  *     is `"verbNoun"`
  *   • input `<Op>Request`: path params → `smithy.api#httpLabel` (+required),
  *     query params → `smithy.api#httpQuery`, header params →
- *     `smithy.api#httpHeader` when `headerParams` is on (dropped otherwise,
- *     as cookie params always are),
+ *     `smithy.api#httpHeader` when `headerParams` is on, and always for an
+ *     idempotency-key header (`Idempotency-Key`, `X-Idempotency-Key`, …) so
+ *     core fills it once per call (other headers are dropped, as cookie
+ *     params always are),
  *     body properties flattened alongside
  *     (labels win, then query, then headers, then body);
  *     non-object bodies become a sole `body` member with `smithy.api#httpPayload`
@@ -55,7 +57,13 @@ import {
   QUERY_PARAMS_TRAIT,
   RAW_RESPONSE_TRAIT,
 } from "./generator.ts";
-import { ADDITIONAL_PROPERTIES_TRAIT, OPEN_ENUM_TRAIT, SERVER_STREAMING_TRAIT } from "./members.ts";
+import { isIdempotencyKeyHeader } from "./idempotency.ts";
+import {
+  ADDITIONAL_PROPERTIES_TRAIT,
+  OPEN_ENUM_TRAIT,
+  SERVER_STREAMING_TRAIT,
+  STREAM_WHEN_TRAIT,
+} from "./members.ts";
 import {
   isMechanicalOperationId,
   isVerbatimRouteId,
@@ -165,7 +173,10 @@ const CARRIER_WORDS = new Set([
   "base64",
   "encoded",
   "json",
+  "content",
 ]);
+/** Words that say how a key is encoded; a bare `pem` is as often a certificate. */
+const ENCODING_WORDS = new Set(["pem"]);
 /** One-word nouns that name a secret. */
 const SECRET_NOUNS = new Set([
   "password",
@@ -177,12 +188,17 @@ const SECRET_NOUNS = new Set([
   "credentials",
   "kubeconfig",
   "otp",
+  "jwt",
+  "cvc",
+  "cvv",
 ]);
 /** Nouns that name a secret only with the words before them. */
 const SECRET_PHRASES = [
   "api key",
   "apikey",
   "private key",
+  "private ssh key",
+  "private pem",
   "secret key",
   "signing key",
   "encryption key",
@@ -198,6 +214,10 @@ const SECRET_PHRASES = [
   "account access key",
   "storage access key",
   "secret access key",
+  "recovery code",
+  "recovery codes",
+  "backup code",
+  "backup codes",
 ].map((p) => p.split(" "));
 /** A `token` after one of these is a cursor, a version or a request id. */
 const NOT_SECRET_TOKEN = new Set([
@@ -271,14 +291,14 @@ const endsWithPhrase = (ws: readonly string[], end: number): boolean =>
  */
 export const isSecretName = (
   name: string,
-  where: "body" | "query" | "header" = "body",
+  where: "body" | "query" | "header" | "path" = "body",
   notSecret: ReadonlySet<string> = new Set(),
 ): boolean => {
   const ws = nameWords(name);
   // `connection string` is a phrase before `string` is a carrier word.
   if (endsWithPhrase(ws, ws.length - 1) && !ws.some((w) => NOT_SECRET_FORMS.has(w))) return true;
   let end = ws.length - 1;
-  while (end >= 0 && CARRIER_WORDS.has(ws[end]!)) end--;
+  while (end >= 0 && (CARRIER_WORDS.has(ws[end]!) || ENCODING_WORDS.has(ws[end]!))) end--;
   if (end < 0) return false;
   const noun = ws[end]!;
   if (notSecret.has(noun)) return false;
@@ -311,6 +331,8 @@ const PARENT_NOISE_WORDS = new Set([
   "props",
   "spec",
   "payload",
+  "attributes",
+  "created",
 ]);
 
 /**
@@ -322,7 +344,7 @@ export const isSecretParentName = (
   parent: string,
   notSecret: ReadonlySet<string> = new Set(),
 ): boolean => {
-  const ws = nameWords(parent).filter((w) => !PARENT_NOISE_WORDS.has(w) && !/^v?\d+$/.test(w));
+  const ws = parentWords(parent);
   const last = ws.length - 1;
   if (last < 0) return false;
   const noun = ws[last]!.replace(/s$/, "");
@@ -333,6 +355,28 @@ export const isSecretParentName = (
     noun === "password" ||
     noun === "credential" ||
     endsWithPhrase(ws, last)
+  );
+};
+
+const parentWords = (parent: string): string[] =>
+  nameWords(parent).filter((w) => !PARENT_NOISE_WORDS.has(w) && !/^v?\d+$/.test(w));
+
+/**
+ * Whether an object named `parent` is a token or an API key, so its bare
+ * `key` member holds it: `ApiKey`, `FullPersonalAccessTokenAttributes`.
+ * In a `Secret`, `key` is the secret's name.
+ */
+export const isKeyParentName = (
+  parent: string,
+  notSecret: ReadonlySet<string> = new Set(),
+): boolean => {
+  const ws = parentWords(parent);
+  const last = ws.length - 1;
+  if (last < 0 || ws.some((w) => NOT_SECRET_FORMS.has(w))) return false;
+  const noun = ws[last]!.replace(/s$/, "");
+  if (notSecret.has(noun)) return false;
+  return (
+    noun === "token" || noun === "apikey" || (noun === "key" && last > 0 && ws[last - 1] === "api")
   );
 };
 
@@ -347,7 +391,7 @@ export const isSecretParentName = (
 export const isSensitiveMemberName = (
   name: string,
   options: {
-    readonly where?: "body" | "query" | "header";
+    readonly where?: "body" | "query" | "header" | "path";
     /** The name of the structure that holds the member. */
     readonly parent?: string;
     readonly patterns?: readonly RegExp[];
@@ -361,8 +405,9 @@ export const isSensitiveMemberName = (
     isSecretName(name, where, notSecret) ||
     (where === "body" &&
       options.parent !== undefined &&
-      nameWords(name).every((w) => CARRIER_WORDS.has(w)) &&
-      isSecretParentName(options.parent, notSecret))
+      (nameWords(name).every((w) => CARRIER_WORDS.has(w))
+        ? isSecretParentName(options.parent, notSecret)
+        : /^key$/i.test(name) && isKeyParentName(options.parent, notSecret)))
   );
 };
 
@@ -421,7 +466,10 @@ export interface OpenApiConvertOptions {
    * declare ones the protocol already sends itself (Accept, Authorization,
    * an API-version pin). Providers whose headers are real per-call inputs
    * — Vercel's `x-Artifact-*` remote-cache metadata, `x-Vercel-Digest` —
-   * ask for them.
+   * ask for them. An idempotency-key header (`Idempotency-Key`,
+   * `X-Idempotency-Key`, `X-Neon-Idempotency-Key`) is always emitted even
+   * when this is off: core fills it once per call and reuses it on every
+   * retry, so a retried create stays idempotent.
    */
   readonly headerParams?: boolean;
   /**
@@ -449,6 +497,32 @@ export interface OpenApiConvertOptions {
    * Default false: such a response is left without a body.
    */
   readonly serverStreaming?: boolean;
+  /**
+   * Schemas of `components.schemas` to convert even when no operation uses
+   * them, each with every schema it references. A package's patch files
+   * list them (`schemas` in a patch file, read with `patchSchemas`), for a
+   * patch that targets a spec schema no operation reaches. A name the spec
+   * lacks fails the convert; a name an operation already reaches warns, so
+   * the patch can drop it.
+   */
+  readonly extraSchemas?: readonly string[];
+  /**
+   * The inputs that ask this API for a stream, for a success response that
+   * documents both a body and a stream of messages: `[{ stream: true }]`
+   * for an API that answers JSON, or Server-Sent Events when the request
+   * sets `stream`. Such an operation takes the first entry whose members
+   * its input has, keeps its body as the output, and carries the
+   * `streamWhen` trait with the schema of one message, so the generator
+   * emits it as `API.makeStreamable`. An operation with none of them keeps
+   * its body alone, with a warning. Default: the stream is ignored.
+   */
+  readonly streamWhen?: ReadonlyArray<Readonly<Record<string, string | boolean>>>;
+  /**
+   * Read a string `const` as an `enum` of one value, so a union told apart
+   * by it (`type: { const: "response.completed" }`) narrows in TypeScript.
+   * Default false: the member is a plain `string`.
+   */
+  readonly constEnums?: boolean;
   /**
    * Names for the hosts an OpenAPI 3 operation (or its path item) declares
    * in its own `servers`, keyed by that URL. An operation on a named host
@@ -1539,6 +1613,7 @@ const specMarksSecret = (ctx: Ctx, def: any, depth = 0): boolean => {
   if (typeof def.$ref === "string") {
     return specMarksSecret(ctx, resolvePointer(ctx.spec, def.$ref), depth + 1);
   }
+  if (def.type === "array" && specMarksSecret(ctx, def.items, depth + 1)) return true;
   return ["allOf", "anyOf", "oneOf"].some(
     (k) => Array.isArray(def[k]) && def[k].some((s: any) => specMarksSecret(ctx, s, depth + 1)),
   );
@@ -1548,7 +1623,11 @@ const specMarksSecret = (ctx: Ctx, def: any, depth = 0): boolean => {
  * What a converted member target holds that a sensitive mark can cover: a
  * string, or a map of strings (the mark goes on the map's value).
  */
-const secretCarrier = (ctx: Ctx, target: string, def?: any): "string" | "map" | undefined => {
+const secretCarrier = (
+  ctx: Ctx,
+  target: string,
+  def?: any,
+): "string" | "map" | "list" | undefined => {
   if (target === PRELUDE.String) return "string";
   // A `type: string` schema the converter could not narrow (`allOf` of
   // patterns) becomes a Document; it still holds a string.
@@ -1559,14 +1638,24 @@ const secretCarrier = (ctx: Ctx, target: string, def?: any): "string" | "map" | 
   const shape = ctx.shapes[target];
   if (shape?.type === "string") return "string";
   if (shape?.type === "map" && secretCarrier(ctx, shape.value?.target) === "string") return "map";
+  if (shape?.type === "list" && secretCarrier(ctx, shape.member?.target) === "string")
+    return "list";
   return undefined;
+};
+
+/** Whether `{label}` follows the collection it is named after: `/secrets/{secret}`, `/api_keys/{api_key}`. */
+const labelNamesItsCollection = (uri: string, label: string): boolean => {
+  const segments = uri.split("/");
+  const collection = segments[segments.indexOf(`{${label}}`) - 1] ?? "";
+  const noun = nameWords(label).join(" ");
+  return nameWords(collection).join(" ").replace(/s$/, "") === noun;
 };
 
 /**
  * Mark a member sensitive when the spec says so or its name names a secret
  * (see {@link isSecretName}; a bare `value` / `data` member counts inside an
  * object {@link isSecretParentName} names a secret). A string member gets
- * `smithy.api#sensitive`; a map of strings gets it on its value.
+ * `smithy.api#sensitive`; a map or a list of strings gets it on its value.
  */
 const markIfSensitive = (
   ctx: Ctx,
@@ -1576,7 +1665,9 @@ const markIfSensitive = (
     def: any;
     target: string;
     parent: string;
-    where: "body" | "query" | "header";
+    where: "body" | "query" | "header" | "path";
+    /** `false` when the name says nothing: `{secret}` in `/secrets/{secret}` is an id. */
+    named?: boolean;
   },
 ): void => {
   const carrier = secretCarrier(ctx, member.target, member.def);
@@ -1589,19 +1680,21 @@ const markIfSensitive = (
       ? ops.upstream + member.parent.slice(ops.final.length)
       : member.parent;
   const byName =
+    member.named !== false &&
     ctx.sensitivePatterns.length > 0 &&
     isSensitiveMemberName(member.name, {
       where: member.where,
       parent,
-      patterns: ctx.sensitivePatterns,
+      patterns: member.where === "path" ? [] : ctx.sensitivePatterns,
       notSecret: ctx.notSecretNouns,
     });
   if (!byName && !specMarksSecret(ctx, member.def)) return;
   if (carrier === "string") {
     traits["smithy.api#sensitive"] = {};
   } else {
-    const map = ctx.shapes[member.target];
-    map.value = { ...map.value, traits: { ...map.value.traits, "smithy.api#sensitive": {} } };
+    const shape = ctx.shapes[member.target];
+    const key = carrier === "map" ? "value" : "member";
+    shape[key] = { ...shape[key], traits: { ...shape[key].traits, "smithy.api#sensitive": {} } };
   }
 };
 
@@ -1928,12 +2021,23 @@ const isSseEvent = (ctx: Ctx, schema: any): boolean => {
   return props.includes("data") && props.every((p) => SSE_EVENT_FIELDS.has(p));
 };
 
+/** One message of a streaming response: see {@link streamItemSchema}. */
+interface StreamItem {
+  readonly schema: any;
+  readonly mediaType: string;
+  readonly envelope: boolean;
+}
+
+const mediaTypeOf = (type: string): string => type.split(";")[0]!.trim().toLowerCase();
+
 /**
  * The schema of one message of a streaming response and the media type it is
- * streamed as, or `undefined` when the success response is not one. A response is a stream when its only
- * content is a streaming media type ({@link STREAM_MEDIA_TYPES}); its schema
- * then describes one message, the usual reading of an event stream. A schema
- * that is a bare string says nothing about a message, so it is no stream.
+ * streamed as, or `undefined` when the success response is not one. A
+ * response is a stream when its only content is a streaming media type
+ * ({@link STREAM_MEDIA_TYPES}), or with `mixed` when it documents a body
+ * beside one; its schema then describes one message, the usual reading of an
+ * event stream. A schema that is a bare string says nothing about a message,
+ * so it is no stream.
  *
  * An SSE schema that describes the whole event (`{ event, data, id? }`) sets
  * `envelope`: each message is the event with its `data` parsed, and the SDK
@@ -1943,7 +2047,8 @@ const streamItemSchema = (
   ctx: Ctx,
   responses: any,
   order: readonly string[],
-): { readonly schema: any; readonly mediaType: string; readonly envelope: boolean } | undefined => {
+  mixed = false,
+): StreamItem | undefined => {
   if (ctx.version === "2.0") return undefined;
   for (const code of order) {
     const raw = responses?.[code];
@@ -1952,17 +2057,13 @@ const streamItemSchema = (
     const content = resp?.content;
     if (!content || typeof content !== "object") return undefined;
     const types = Object.keys(content);
-    if (
-      types.length === 0 ||
-      !types.every((t) => STREAM_MEDIA_TYPES.has(t.split(";")[0]!.trim().toLowerCase()))
-    ) {
-      return undefined;
-    }
-    for (const [type, media] of Object.entries<any>(content)) {
-      const schema = media?.schema;
+    const streamed = types.filter((t) => STREAM_MEDIA_TYPES.has(mediaTypeOf(t)));
+    if (streamed.length === 0 || streamed.length < types.length !== mixed) return undefined;
+    for (const type of streamed) {
+      const schema = content[type]?.schema;
       if (schema === undefined || typeof schema !== "object") continue;
       if (deref(ctx, schema)?.type === "string") continue;
-      const mediaType = type.split(";")[0]!.trim().toLowerCase();
+      const mediaType = mediaTypeOf(type);
       if (mediaType !== "text/event-stream" || !isSseEvent(ctx, schema)) {
         return { schema, mediaType, envelope: false };
       }
@@ -2189,11 +2290,25 @@ const jsonPointerToken = (key: string): string => key.replace(/~/g, "~0").replac
 
 export { RENAME_METADATA_KEY };
 
+/** `node` with every string `const` also given as an `enum` of one. */
+const constsToEnums = (node: any): any => {
+  if (Array.isArray(node)) return node.map(constsToEnums);
+  if (node === null || typeof node !== "object") return node;
+  const out = Object.fromEntries(
+    Object.entries(node).map(([key, value]) => [key, constsToEnums(value)]),
+  );
+  return typeof out.const === "string" && out.enum === undefined
+    ? { ...out, type: "string", enum: [out.const] }
+    : out;
+};
+
 export const convertOpenApiToSmithy = (
   input: unknown,
   options: OpenApiConvertOptions,
 ): SmithyModel => {
-  const { spec, stats } = unionizeDiscriminators(input);
+  const { spec, stats } = unionizeDiscriminators(
+    options.constEnums === true ? constsToEnums(input) : input,
+  );
   for (const conflict of stats.conflicts) {
     console.warn(`   ⚠️  ${options.namespace}: discriminator keys disagree for ${conflict}`);
   }
@@ -2424,14 +2539,21 @@ const convertOnce = (spec: unknown, options: OpenApiConvertOptions): SmithyModel
         const san = memberIdent(raw);
         if (san !== raw) uri = uri.split(`{${raw}}`).join(`{${san}}`);
         const p = params.find((x) => x.in === "path" && x.name === raw);
-        addMember(san, {
-          target: labelTarget(ctx, p?.schema, `${opName}Request${pascal(san)}`),
-          traits: {
-            "smithy.api#httpLabel": {},
-            "smithy.api#required": {},
-            ...(p?.description ? { "smithy.api#documentation": p.description } : {}),
-          },
+        const target = labelTarget(ctx, p?.schema, `${opName}Request${pascal(san)}`);
+        const traits: Record<string, any> = {
+          "smithy.api#httpLabel": {},
+          "smithy.api#required": {},
+          ...(p?.description ? { "smithy.api#documentation": p.description } : {}),
+        };
+        markIfSensitive(ctx, traits, {
+          name: raw,
+          def: p?.schema,
+          target,
+          parent: `${opName}Request`,
+          where: "path",
+          named: !labelNamesItsCollection(uri, san),
         });
+        addMember(san, { target, traits });
       }
 
       // ---- Query params ----
@@ -2459,28 +2581,30 @@ const convertOnce = (spec: unknown, options: OpenApiConvertOptions): SmithyModel
         addMember(san, { target: conv.target, traits });
       }
 
-      // ---- Header params (opt-in) ----
-      if (options.headerParams) {
-        for (const p of params) {
-          if (p.in !== "header") continue;
-          const conv = convertSchema(ctx, p.schema, `${opName}Request${pascal(p.name)}`, 0, "in");
-          const traits: Record<string, any> = {
-            // The wire name rides on the trait, so the member is free to be
-            // a normal identifier.
-            "smithy.api#httpHeader": p.name,
-            ...(p.json ? { [JSON_HEADER_TRAIT]: {} } : {}),
-            ...(p.required ? { "smithy.api#required": {} } : {}),
-            ...(p.description ? { "smithy.api#documentation": p.description } : {}),
-          };
-          markIfSensitive(ctx, traits, {
-            name: p.name,
-            def: p.schema,
-            target: conv.target,
-            parent: `${opName}Request`,
-            where: "header",
-          });
-          addMember(headerMemberName(p.name), { target: conv.target, traits });
-        }
+      // ---- Header params ----
+      // `headerParams` opts in to every declared header; an idempotency key
+      // is always kept, because core fills it once per call and reuses it on
+      // every retry (`markIdempotencyKeyHeaders` marks it in finalizeConvert).
+      for (const p of params) {
+        if (p.in !== "header") continue;
+        if (!options.headerParams && !isIdempotencyKeyHeader(p.name)) continue;
+        const conv = convertSchema(ctx, p.schema, `${opName}Request${pascal(p.name)}`, 0, "in");
+        const traits: Record<string, any> = {
+          // The wire name rides on the trait, so the member is free to be
+          // a normal identifier.
+          "smithy.api#httpHeader": p.name,
+          ...(p.json ? { [JSON_HEADER_TRAIT]: {} } : {}),
+          ...(p.required ? { "smithy.api#required": {} } : {}),
+          ...(p.description ? { "smithy.api#documentation": p.description } : {}),
+        };
+        markIfSensitive(ctx, traits, {
+          name: p.name,
+          def: p.schema,
+          target: conv.target,
+          parent: `${opName}Request`,
+          where: "header",
+        });
+        addMember(headerMemberName(p.name), { target: conv.target, traits });
       }
 
       // ---- Request body (json > form-urlencoded > multipart) ----
@@ -2659,6 +2783,30 @@ const convertOnce = (spec: unknown, options: OpenApiConvertOptions): SmithyModel
         }
       }
 
+      // ---- Stream the input asks for (opt-in) ----
+      const conditional =
+        options.streamWhen !== undefined && method !== "head"
+          ? streamItemSchema(ctx, op.responses, successStatuses, true)
+          : undefined;
+      let streamWhen: Record<string, unknown> | undefined;
+      if (conditional !== undefined) {
+        const input = options.streamWhen!.find((entry) =>
+          Object.keys(entry).every((name) => name in members),
+        );
+        if (input === undefined) {
+          console.warn(
+            `   ⚠️  ${method.toUpperCase()} ${rawPath}: documents a stream, but its input has no member of \`streamWhen\``,
+          );
+        } else {
+          streamWhen = {
+            input,
+            items: convertSchema(ctx, conditional.schema, `${opName}StreamItem`, 0, "out").target,
+            mediaType: conditional.mediaType,
+            ...(conditional.envelope ? { envelope: true } : {}),
+          };
+        }
+      }
+
       // ---- Response headers (opt-in) ----
       let pendingHeaders: Record<string, any> | undefined;
       if (allowedResponseHeaders.size > 0 && method !== "head") {
@@ -2764,6 +2912,7 @@ const convertOnce = (spec: unknown, options: OpenApiConvertOptions): SmithyModel
           ? { mediaType: stream.mediaType, envelope: true }
           : { mediaType: stream.mediaType };
       }
+      if (streamWhen !== undefined) traits[STREAM_WHEN_TRAIT] = streamWhen;
       if (errorBodies.length > 0) traits[ERROR_BODIES_TRAIT] = errorBodies;
       if (contentType) traits[CONTENT_TYPE_TRAIT] = contentType;
       if (options.apiVersion !== undefined) {
@@ -2826,6 +2975,21 @@ const convertOnce = (spec: unknown, options: OpenApiConvertOptions): SmithyModel
         });
       }
     }
+  }
+
+  // ---- Schemas no operation reaches, which a patch names ----
+  for (const name of options.extraSchemas ?? []) {
+    const ref = `#/components/schemas/${jsonPointerToken(name)}`;
+    if (resolvePointer(ctx.spec, ref) === undefined) {
+      throw new Error(`${options.namespace}: extraSchemas names ${name}, which the spec lacks`);
+    }
+    if ([...ctx.refs.keys()].some((key) => key.endsWith(`:${ref}`))) {
+      console.warn(
+        `   ⚠️  ${options.namespace}: an operation already uses ${name}; drop it from the patch's \`schemas\``,
+      );
+      continue;
+    }
+    convertSchema(ctx, { $ref: ref }, pascal(name), 0, "out");
   }
 
   // ---- Error shapes (one per used class) ----

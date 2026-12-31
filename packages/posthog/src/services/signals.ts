@@ -2505,11 +2505,12 @@ export interface CreateSignalsReportPrReviewCommentReactionRequest {
 export interface PullRequestReviewCommentReactionCreateResponse {
   reaction: PullRequestCommentReaction;
 }
-/** * `get_it_merged` - Get it merged * `make_it_green` - Make it green * `resolve_conflicts` - Resolve conflicts * `implement` - Implement * `suggested_prompt` - Suggested prompt * `recommended_action` - Recommended action * `ask` - Ask */
+/** * `get_it_merged` - Get it merged * `make_it_green` - Make it green * `resolve_conflicts` - Resolve conflicts * `fix_review_blockers` - Fix review blockers * `implement` - Implement * `suggested_prompt` - Suggested prompt * `recommended_action` - Recommended action * `ask` - Ask */
 export type ReportTaskActionKindEnum =
   | "get_it_merged"
   | "make_it_green"
   | "resolve_conflicts"
+  | "fix_review_blockers"
   | "implement"
   | "suggested_prompt"
   | "recommended_action"
@@ -2519,11 +2520,11 @@ export interface CreateSignalsReportsActionsRunRequest {
   project_id: string;
   /** A UUID string identifying this signal report. */
   id: string;
-  /** The action to run. Use a value from the actions list, or `ask` to send your own `message`. * `get_it_merged` - Get it merged * `make_it_green` - Make it green * `resolve_conflicts` - Resolve conflicts * `implement` - Implement * `suggested_prompt` - Suggested prompt * `recommended_action` - Recommended action * `ask` - Ask */
+  /** The action to run. Use a value from the actions list, or `ask` to send your own `message`. * `get_it_merged` - Get it merged * `make_it_green` - Make it green * `resolve_conflicts` - Resolve conflicts * `fix_review_blockers` - Fix review blockers * `implement` - Implement * `suggested_prompt` - Suggested prompt * `recommended_action` - Recommended action * `ask` - Ask */
   action: ReportTaskActionKindEnum | (string & {});
   /** Required for `suggested_prompt`: the `suggested_prompt_index` from the actions list. */
   suggested_prompt_index?: number | undefined;
-  /** Your own request for the run. Required for `ask`, where it is the question or the work you want done on the report. Optional for `get_it_merged`, `make_it_green`, and `resolve_conflicts`, where it replaces the action's fixed request and keeps its instructions and gates: pass it when you know something the report does not, such as a merge order, a failure that is already on the base branch, or an expected conflict. Optional for `implement`, where it is added to the prompt as extra instructions. Not accepted for `suggested_prompt` or `recommended_action`. */
+  /** Your own request for the run. Required for `ask`, where it is the question or the work you want done on the report. Optional for `get_it_merged`, `make_it_green`, `resolve_conflicts`, and `fix_review_blockers`, where it replaces the action's fixed request and keeps its instructions and gates: pass it when you know something the report does not, such as a merge order, a failure that is already on the base branch, or an expected conflict. Optional for `implement`, where it is added to the prompt as extra instructions. Not accepted for `suggested_prompt` or `recommended_action`. */
   message?: string | undefined;
   /** Only for `implement`: the repository to implement in, in 'owner/repo' format (case-insensitive). It must be connected to the project, and it becomes the report's repo selection. Omit it to use the report's own repository. A report whose repository cannot be resolved returns `report_implementation_repository_unresolved`. */
   repository?: string | undefined;
@@ -3699,7 +3700,7 @@ export type SourceFilterPreviewRecordFieldValuesValue =
   | string
   | number
   | SourceFilterPreviewRecordFieldValuesValueCase2List;
-/** Each catalog field's value for this record. A malformed value reads as null, or an empty array. */
+/** Each catalog field's value for this record. A malformed value reads as null, or an empty array. Empty for a scout run. */
 export type SourceFilterPreviewRecordFieldValuesMap = {
   [key: string]: SourceFilterPreviewRecordFieldValuesValue | null | undefined;
 };
@@ -3710,15 +3711,15 @@ export interface SourceFilterPreviewRecord {
   id: string;
   /** Short identifier people use for the record. */
   identifier: string | null;
-  /** The record's title. */
+  /** The record's title. Null for a scout run. */
   title: string | null;
-  /** Link to the record in the source. */
+  /** Link to the record in the source. Null for a scout run. */
   url: string | null;
   /** When the record was created, as emission reads it. */
   created_at: string | null;
   /** True when a field the expression uses holds a value that cannot be read, so the record never passes. */
   malformed: boolean;
-  /** Each catalog field's value for this record. A malformed value reads as null, or an empty array. */
+  /** Each catalog field's value for this record. A malformed value reads as null, or an empty array. Empty for a scout run. */
   field_values: SourceFilterPreviewRecordFieldValuesMap;
   /** For an excluded record, the conditions of the expression that the record does not pass, as written in the expression and in expression order. The conditions are the operands of a top-level AND, or the whole expression when it is one condition. A condition that reads a malformed value fails. Null for records that pass, and for every record when the expression's top level is OR or the expression has more than 8 conditions. */
   failed_conditions: SourceFilterPreviewRecordFailedConditionsList | null;
@@ -3734,7 +3735,7 @@ export interface SourceFilterPreviewResponse {
   error_start: number | null;
   /** 0-based character offset in `expression` just after the invalid part, so the part is `expression[error_start:error_end]`. Equal to `error_start` when the error is at one point, for example an expression that ends too early. Null when `error_start` is null. */
   error_end: number | null;
-  /** `ok` when the counts and records are filled in. `invalid_expression` when the expression cannot be saved. `not_connected` when the project has no syncing import for the source. `not_synced` when the import has not finished a first sync. `access_denied` when you cannot read the source's warehouse table. `incompatible_table` when the table does not have the columns the filter fields read. `query_failed` when the preview query did not run. * `ok` - ok * `invalid_expression` - invalid_expression * `not_connected` - not_connected * `not_synced` - not_synced * `access_denied` - access_denied * `incompatible_table` - incompatible_table * `query_failed` - query_failed */
+  /** `ok` when the counts and records are filled in. `invalid_expression` when the expression cannot be saved. `not_connected` when the project has no syncing import for the source, or every GitHub repository it imports is public, paused, or not checked in the last day. `not_synced` when the import has not finished a first sync. `access_denied` when you cannot read the source's warehouse table. `incompatible_table` when the table does not have the columns the filter fields read. `query_failed` when the preview query did not run. * `ok` - ok * `invalid_expression` - invalid_expression * `not_connected` - not_connected * `not_synced` - not_synced * `access_denied` - access_denied * `incompatible_table` - incompatible_table * `query_failed` - query_failed */
   status: SourceFilterPreviewStatusEnum;
   /** Why the status is not `ok`, when there is a reason. */
   error: string | null;
@@ -8346,7 +8347,7 @@ export interface ListSignalsReportsActionsRequest {
 }
 /** One report action that starts an agent run, with whether the report offers it now. */
 export interface SignalReportTaskAction {
-  /** The action. `get_it_merged` fixes CI on the report's open, approved pull request and merges it. `make_it_green` fixes failing CI and resolves merge conflicts on the report's open pull request, and stops without merging it. `resolve_conflicts` updates the report's open pull request from its base branch, resolves the conflicts, pushes, and stops without merging it or fixing unrelated CI. `implement` starts the run the inbox's Implement button starts: it claims the report, implements the fix, and opens a pull request that is attached to the report. `recommended_action` runs the action the report recommends: a `pull_request` action starts the `implement` run, and any other kind starts a run that carries the action out. `suggested_prompt` sends one of the prompts the report suggests. * `get_it_merged` - Get it merged * `make_it_green` - Make it green * `resolve_conflicts` - Resolve conflicts * `implement` - Implement * `suggested_prompt` - Suggested prompt * `recommended_action` - Recommended action * `ask` - Ask */
+  /** The action. `get_it_merged` fixes CI on the report's open, approved pull request and merges it. `make_it_green` fixes failing CI and resolves merge conflicts on the report's open pull request, and stops without merging it. `resolve_conflicts` updates the report's open pull request from its base branch, resolves the conflicts, pushes, and stops without merging it or fixing unrelated CI. `fix_review_blockers` fixes the outstanding review blockers on the report's open pull request, pushes the fixes, replies to the reviewers with links to the commits, and stops without approving or merging it. `implement` starts the run the inbox's Implement button starts: it claims the report, implements the fix, and opens a pull request that is attached to the report. `recommended_action` runs the action the report recommends: a `pull_request` action starts the `implement` run, and any other kind starts a run that carries the action out. `suggested_prompt` sends one of the prompts the report suggests. * `get_it_merged` - Get it merged * `make_it_green` - Make it green * `resolve_conflicts` - Resolve conflicts * `fix_review_blockers` - Fix review blockers * `implement` - Implement * `suggested_prompt` - Suggested prompt * `recommended_action` - Recommended action * `ask` - Ask */
   action: ReportTaskActionKindEnum;
   /** Whether a run of this action can start now. */
   available: boolean;
@@ -13088,7 +13089,7 @@ export const listSignalsReports: API.OperationMethod<
 }));
 
 export type ListSignalsReportsActionsError = PosthogOpError;
-/** List the report actions that start an agent run List the actions on this report that start an agent run, read from the report's current state. `get_it_merged` is available only while the report has an open, approved pull request. `make_it_green` is available only while CI fails on the report's open pull request, or while it conflicts with its base branch. `resolve_conflicts` is available only while the report's open pull request conflicts with its base branch. `implement` is available only while the report is ready and actionable, or waiting on input, has no pull request, is not a plan, has no implementation run in progress, and nobody else holds its claim. `recommended_action` is listed only when the report recommends an action. A `pull_request` action has the gates of `implement`. Any other kind is available only while the report is ready and actionable, or waiting on input, is not already addressed, has no pull request, and has no implementation run in progress. `suggested_prompt` has one entry per prompt the report suggests. Start one with the run endpoint. */
+/** List the report actions that start an agent run List the actions on this report that start an agent run, read from the report's current state. `get_it_merged` is available only while the report has an open, approved pull request. `make_it_green` is available only while CI fails on the report's open pull request, or while it conflicts with its base branch. `resolve_conflicts` is available only while the report's open pull request conflicts with its base branch. `fix_review_blockers` is available while the report has an open pull request, whatever its CI or approval state. `implement` is available only while the report is ready and actionable, or waiting on input, has no pull request, is not a plan, has no implementation run in progress, and nobody else holds its claim. `recommended_action` is listed only when the report recommends an action. A `pull_request` action has the gates of `implement`. Any other kind is available only while the report is ready and actionable, or waiting on input, is not already addressed, has no pull request, and has no implementation run in progress. `suggested_prompt` has one entry per prompt the report suggests. Start one with the run endpoint. */
 export const listSignalsReportsActions: API.OperationMethod<
   ListSignalsReportsActionsRequest,
   SignalReportTaskActionListResponse,

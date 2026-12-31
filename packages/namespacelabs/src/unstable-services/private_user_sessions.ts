@@ -170,7 +170,7 @@ export interface RequestMetadata {
   uaDevice: string;
   uaDeviceKind: RequestMetadataUaDeviceKind;
   ipAddress: string;
-  ipCityId: string;
+  ipCityId: bigint;
   ipCityEn: string;
   ipCountryIso: string;
   ipCountryEn: string;
@@ -350,7 +350,7 @@ function __c0(j: number): any {
           uaDevice: S.String.pipe(S.withDecodingDefaultKey("")),
           uaDeviceKind: S.String.pipe(S.withDecodingDefaultKey("UA_DEVICE_KIND_UNKNOWN")),
           ipAddress: S.String.pipe(S.withDecodingDefaultKey("")),
-          ipCityId: S.String.pipe(S.withDecodingDefaultKey("0")),
+          ipCityId: S.BigInt.pipe(T.BigIntString()).pipe(S.withDecodingDefaultKey("0")),
           ipCityEn: S.String.pipe(S.withDecodingDefaultKey("")),
           ipCountryIso: S.String.pipe(S.withDecodingDefaultKey("")),
           ipCountryEn: S.String.pipe(S.withDecodingDefaultKey("")),

@@ -516,6 +516,11 @@ export interface UntagResourceInput {
   tagKeys: string[];
 }
 export interface UntagResourceResponse {}
+export interface VersionEntryRequest {
+  version: string;
+  action: VersionAction;
+}
+export type VersionEntryRequestList = VersionEntryRequest[];
 export interface UpdateClusterInput {
   identifier: string;
   deletionProtectionEnabled?: boolean | undefined;
@@ -524,6 +529,7 @@ export interface UpdateClusterInput {
   multiRegionProperties?: MultiRegionProperties | undefined;
   recoveryPeriodInDays?: number | undefined;
   metricGroups?: MetricGroupRequest[] | undefined;
+  versions?: VersionEntryRequest[] | undefined;
 }
 export interface UpdateClusterOutput {
   identifier: string;
@@ -1129,7 +1135,7 @@ export type UpdateClusterError =
   | ThrottlingException
   | CommonErrors;
 /**
- * The *UpdateCluster* API allows you to modify both single-Region and multi-Region cluster configurations. Use the *multiRegionProperties* parameter to set the peer clusters of a multi-Region cluster. For a cluster that has a witness Region, you can also set the witness Region.
+ * With the *UpdateCluster* API, you can modify both single-Region and multi-Region cluster configurations. Use the *multiRegionProperties* parameter to set the peer clusters of a multi-Region cluster. For a cluster that has a witness Region, you can also set the witness Region. Use the *versions* parameter to start and manage a major version upgrade.
  *
  * *UpdateCluster* accepts *multiRegionProperties* when a multi-Region cluster is in the `PENDING_SETUP` state. After peering completes, *UpdateCluster* rejects any request that includes *multiRegionProperties*. To use a different witness Region or peer clusters, create a new multi-Region cluster.
  *
@@ -1146,6 +1152,12 @@ export type UpdateClusterError =
  * ### dsql:UpdateClusterRecoveryConfiguration
  *
  * With this permission, you can set the cluster's recovery period. You need this permission when you specify `recoveryPeriodInDays`.
+ *
+ * Resources: `arn:aws:dsql:*region*:*account-id*:cluster/*cluster-id* `
+ *
+ * ### dsql:UpdateClusterVersions
+ *
+ * To specify `versions` in *UpdateCluster*, you must have the `dsql:UpdateClusterVersions` permission. You specify `versions` to start and manage a major version upgrade of the cluster.
  *
  * Resources: `arn:aws:dsql:*region*:*account-id*:cluster/*cluster-id* `
  *
@@ -1199,7 +1211,7 @@ export const updateCluster: API.OperationMethod<
   UpdateClusterError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(112, __c14, 0) as any as S.Schema<UpdateClusterInput>,
+  input: __S(114, __c14, 2) as any as S.Schema<UpdateClusterInput>,
   output: __S(192, __c24, 0) as any as S.Schema<UpdateClusterOutput>,
   errors: [ConflictException, ResourceNotFoundException],
   serviceErrors: awsServiceErrorsWith(
@@ -1556,6 +1568,12 @@ function __c13(j: number): any {
 function __c14(j: number): any {
   switch (j) {
     case 0:
+      return S.suspend(() => S.Struct({ version: S.String, action: S.String })).annotate({
+        identifier: "VersionEntryRequest",
+      });
+    case 1:
+      return S.Array(__S(112, __c14, 0));
+    case 2:
       return S.suspend(() =>
         S.Struct({
           identifier: S.String.pipe(T.HttpLabel("identifier")),
@@ -1565,6 +1583,7 @@ function __c14(j: number): any {
           multiRegionProperties: S.optional(__S(152, __c19, 0)),
           recoveryPeriodInDays: S.optional(S.Number),
           metricGroups: S.optional(__S(154, __c19, 2)),
+          versions: S.optional(__S(113, __c14, 1)),
         }).pipe(
           T.all(
             T.Http({ method: "POST", uri: "/cluster/{identifier}" }),

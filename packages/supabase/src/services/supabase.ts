@@ -114,6 +114,8 @@ export interface JitAccessResponseOutput {
 export interface V1ApplyAMigrationRequest {
   /** Project ref */
   ref: string;
+  /** A unique key to ensure the same migration is tracked only once. */
+  idempotencyKey?: string | undefined;
   query: string;
   name?: string | undefined;
   rollback?: string | undefined;
@@ -271,7 +273,7 @@ export interface V1CancelAProjectRestorationResponse {}
 export interface V1ClaimProjectForOrganizationRequest {
   /** Organization slug */
   slug: string;
-  token: string;
+  token: Redacted.Redacted<string>;
 }
 export interface V1ClaimProjectForOrganizationResponse {}
 export type V1CreateABranchRequestDesiredInstanceSize =
@@ -1774,7 +1776,7 @@ export interface V1ListEntitlementsResponseOutput {
 export interface V1GetOrganizationProjectClaimRequest {
   /** Organization slug */
   slug: string;
-  token: string;
+  token: Redacted.Redacted<string>;
 }
 export interface OrganizationProjectClaimResponseOutputProject {
   ref: string;
@@ -3223,7 +3225,7 @@ export interface V1UpdateAFunctionRequest {
   function_slug: string;
   slug?: string | undefined;
   name?: string | undefined;
-  verify_jwt?: string | undefined;
+  verify_jwt?: Redacted.Redacted<string> | undefined;
   import_map?: string | undefined;
   entrypoint_path?: string | undefined;
   import_map_path?: string | undefined;
@@ -3829,6 +3831,8 @@ export interface V1UpdateStorageConfigResponse {}
 export interface V1UpsertAMigrationRequest {
   /** Project ref */
   ref: string;
+  /** A unique key to ensure the same migration is tracked only once. */
+  idempotencyKey?: string | undefined;
   query: string;
   name?: string | undefined;
   rollback?: string | undefined;
@@ -4014,7 +4018,7 @@ export const v1ClaimProjectForOrganization: API.OperationMethod<
   protocol: SupabaseProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
-  span: "V1ClaimProjectForOrganization",
+  span: { op: "V1ClaimProjectForOrganization", input: { token: [] } },
 }));
 
 export type V1CreateABranchError = BadRequest | Forbidden | NotFound | SupabaseOpError;
@@ -4841,7 +4845,7 @@ export const v1GetOrganizationProjectClaim: API.OperationMethod<
   protocol: SupabaseProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
-  span: "V1GetOrganizationProjectClaim",
+  span: { op: "V1GetOrganizationProjectClaim", input: { token: [] } },
 }));
 
 export type V1GetPoolerConfigError = BadRequest | Forbidden | SupabaseOpError;
@@ -6496,7 +6500,7 @@ function __c12(j: number): any {
       return S.suspend(() =>
         S.Struct({
           slug: S.String.pipe(T.Label()),
-          token: S.String.pipe(T.Label()),
+          token: S.String.pipe(T.Label(), T.SensitiveValue({})),
         }).pipe(
           T.Http({
             method: "POST",
@@ -6654,7 +6658,7 @@ function __c22(j: number): any {
           function_slug: S.String.pipe(T.Label()),
           slug: S.optional(S.String.pipe(T.Query())),
           name: S.optional(S.String.pipe(T.Query())),
-          verify_jwt: S.optional(S.String.pipe(T.Query())),
+          verify_jwt: S.optional(S.String.pipe(T.Query(), T.SensitiveValue({}))),
           import_map: S.optional(S.String.pipe(T.Query())),
           entrypoint_path: S.optional(S.String.pipe(T.Query())),
           import_map_path: S.optional(S.String.pipe(T.Query())),
@@ -7360,6 +7364,9 @@ function __c42(j: number): any {
       return S.suspend(() =>
         S.Struct({
           ref: S.String.pipe(T.Label()),
+          idempotencyKey: S.optional(
+            S.String.pipe(T.Header("Idempotency-Key"), T.IdempotencyToken()),
+          ),
           query: S.String,
           name: S.optional(S.String),
           rollback: S.optional(S.String),
@@ -8163,6 +8170,9 @@ function __c81(j: number): any {
       return S.suspend(() =>
         S.Struct({
           ref: S.String.pipe(T.Label()),
+          idempotencyKey: S.optional(
+            S.String.pipe(T.Header("Idempotency-Key"), T.IdempotencyToken()),
+          ),
           query: S.String,
           name: S.optional(S.String),
           rollback: S.optional(S.String),
@@ -8895,7 +8905,7 @@ function __c104(j: number): any {
       return S.suspend(() =>
         S.Struct({
           slug: S.String.pipe(T.Label()),
-          token: S.String.pipe(T.Label()),
+          token: S.String.pipe(T.Label(), T.SensitiveValue({})),
         }).pipe(
           T.Http({
             method: "GET",

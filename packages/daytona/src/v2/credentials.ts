@@ -35,7 +35,6 @@
 import * as EffectConfig from "@distilled.cloud/core/config";
 import type { Checked } from "@distilled.cloud/core/config";
 import { ConfigError } from "@distilled.cloud/core/errors";
-import { checkLabel } from "@distilled.cloud/core/protocol-http";
 import { reveal } from "@distilled.cloud/core/redacted";
 import { responseStatusOf } from "@distilled.cloud/core/response-status";
 import { lenient } from "@distilled.cloud/core/response-validation";
@@ -47,6 +46,7 @@ import * as HttpClient from "effect/http/HttpClient";
 import * as Layer from "effect/Layer";
 import * as Option from "effect/Option";
 import * as Redacted from "effect/Redacted";
+import { invalidSandboxId } from "../sandbox-id.ts";
 import { TokenRequestFailed } from "./errors.ts";
 
 /** Daytona Cloud's v2 API. */
@@ -76,7 +76,7 @@ export interface Config {
    * `token` is a sandbox access token (`Sandboxes.mintSandboxAccessToken`),
    * set by {@link withSandbox} with a `sandboxToken` and by `withSandboxToken`
    * when it minted one. Only such a token travels in a URL
-   * (`attachPty`'s `?daytona_token=`).
+   * (`Pty.connect`'s `?daytona_token=`).
    */
   readonly isSandboxToken?: boolean;
 }
@@ -186,21 +186,9 @@ const checkToken = (
 ): Effect.Effect<Redacted.Redacted<string>, ConfigError> =>
   Redacted.value(token).trim() === "" ? invalid(`Daytona ${name} is empty`) : Effect.succeed(token);
 
-/** Whether `value` holds a C0 control character or DEL. */
-const hasControl = (value: string): boolean =>
-  Array.from(value).some((c) => c.charCodeAt(0) < 0x20 || c.charCodeAt(0) === 0x7f);
-
-/**
- * A sandbox id goes into the toolbox URL's path as one segment: not blank,
- * no `/`, `?`, `#` or control character, and none of what core's
- * `checkLabel` refuses (`.`, `..`, a lone UTF-16 surrogate).
- */
 const checkSandboxId = (sandboxId: string | undefined): Effect.Effect<void, ConfigError> => {
-  if (sandboxId === undefined) return Effect.void;
-  const message = `Daytona sandboxId must be one non-empty path segment, got ${JSON.stringify(String(sandboxId))}`;
-  return sandboxId.trim() === "" || /[/?#]/.test(sandboxId) || hasControl(sandboxId)
-    ? invalid(message)
-    : checkLabel("sandboxId", sandboxId).pipe(Effect.mapError(() => new ConfigError({ message })));
+  const refused = sandboxId === undefined ? undefined : invalidSandboxId(sandboxId);
+  return refused === undefined ? Effect.void : Effect.fail(refused);
 };
 
 /** A region goes into the `x-daytona-region` header. */

@@ -554,54 +554,142 @@ export interface AccountResolutionCenterAutoRefundControl {
   /** Whop automatically refunds Resolution Center cases on PayPal and Venmo payments up to this amount in USD. `null` when Whop does not automatically refund these cases. You can change it with `PATCH /accounts/{id}` while `locked` is `false`. */
   paypal_threshold_usd: number | null;
 }
-/** Card brands blocked at checkout for this account. Empty when none are blocked. The account cannot re-enable them itself. */
+/** Card brands and payment methods blocked at checkout for this account. Empty when none are blocked. The account cannot re-enable them itself. */
 export type AccountPaymentControlsRestrictedPaymentMethodsItem =
   | "card_visa"
   | "card_mastercard"
   | "card_american_express"
   | "card_discover_global_network"
+  | "acss_debit"
   | "addi"
   | "affirm"
   | "afterpay_clearpay"
+  | "alipay"
+  | "alipayhk"
   | "alma"
+  | "alma_3x"
+  | "alma_4x"
+  | "amazon_pay"
+  | "au_bank_transfer"
+  | "au_becs_debit"
+  | "bacs_debit"
+  | "bancolombia"
+  | "bancontact"
+  | "bank_wire"
   | "billie"
+  | "bizum"
+  | "blik"
+  | "boleto"
+  | "bre_b"
+  | "ca_bank_transfer"
   | "capchase_pay"
-  | "claritypay"
-  | "flex_pay"
-  | "klarna"
-  | "kriya"
-  | "kueski"
-  | "mondu"
-  | "oney"
-  | "scalapay"
-  | "sequra"
-  | "sezzle"
-  | "splitit"
-  | "sunbit"
-  | "tabby"
-  | "tamara"
-  | "zip"
   | "card_installments_three"
   | "card_installments_six"
   | "card_installments_twelve"
+  | "cashapp"
+  | "claritypay"
+  | "coinbase"
+  | "crypto"
+  | "crypto_subscription"
+  | "duitnow_qr"
+  | "efecty"
+  | "eps"
+  | "eu_bank_transfer"
+  | "fpx"
+  | "flex_pay"
+  | "gb_bank_transfer"
+  | "gcash"
+  | "giropay"
+  | "gopay"
+  | "grabpay"
+  | "id_bank_transfer"
+  | "ideal"
+  | "interac"
+  | "international_bank_wire"
+  | "kakao_pay"
+  | "klarna"
+  | "klarna_pay_later"
+  | "klarna_pay_now"
+  | "konbini"
+  | "kr_card"
+  | "kr_market"
+  | "kriya"
+  | "kueski"
+  | "link"
+  | "mb_way"
+  | "m_pesa"
+  | "mercado_pago"
+  | "mercado_pago_ar"
+  | "mercado_pago_mx"
+  | "mobilepay"
+  | "modo"
+  | "mondu"
+  | "multibanco"
+  | "naver_pay"
+  | "nequi"
+  | "netbanking"
+  | "ng_bank"
+  | "ng_bank_transfer"
+  | "ng_card"
+  | "ng_market"
+  | "ng_ussd"
+  | "ng_wallet"
+  | "nupay"
+  | "nz_bank_account"
+  | "oney"
   | "oney_3x"
   | "oney_4x"
-  | "alma_3x"
-  | "alma_4x"
-  | "klarna_pay_now"
-  | "us_bank_account"
-  | "sepa_debit"
-  | "bacs_debit"
-  | "au_becs_debit"
-  | "acss_debit"
+  | "opay"
+  | "oxxo"
+  | "p24"
+  | "pago_efectivo"
+  | "pse"
   | "pay_by_bank"
-  | "payto"
+  | "payco"
+  | "paynow"
   | "paypal"
-  | "cashapp"
+  | "paypay"
+  | "payto"
+  | "payto_email"
+  | "payto_phone"
+  | "payto_bank_account"
+  | "pix"
+  | "pix_automatico"
+  | "promptpay"
+  | "qris"
+  | "rapipago"
+  | "rechnung"
+  | "revolut_pay"
+  | "samsung_pay"
+  | "satispay"
+  | "scalapay"
+  | "sencillito"
+  | "sepa_debit"
+  | "sequra"
+  | "servipag"
+  | "sezzle"
+  | "shop_pay"
+  | "shopeepay"
+  | "sofort"
+  | "south_korea_market"
+  | "spei"
+  | "splitit"
+  | "sunbit"
+  | "swish"
+  | "tabby"
+  | "tamara"
+  | "touch_n_go"
+  | "twint"
+  | "upi"
+  | "us_bank_account"
+  | "us_bank_transfer"
   | "venmo"
-  | "amazon_pay"
-  | "link"
-  | "wechat_pay";
+  | "vipps"
+  | "webpay"
+  | "wechat_pay"
+  | "wero"
+  | "yape"
+  | "zip";
 export type AccountPaymentControlsRestrictedPaymentMethodsList =
   Array<AccountPaymentControlsRestrictedPaymentMethodsItem>;
 /** Why pending funds without a settlement date aren't moving yet. `kyc_incomplete`, `pending_information_request`, and `update_payout_profile` are things the merchant can act on. `compliance_review` means a verification the merchant already submitted is being reviewed, so these funds stay pending until it clears. `withdrawals_disabled` means Whop has blocked withdrawals, so these funds cannot become available. `null` when there's no reason to show -- still clearing, or held for a reason that isn't named here. */
@@ -2108,6 +2196,29 @@ export interface GetAccountPreferencesResponseFeedbackOptionsItem {
 /** The account's own cancel reasons, in the order members see them when they cancel. Each is filed under a standard category, saved as the membership's `cancel_option`, so reports keep grouping cancellations. Empty when the account uses Whop's default reasons. */
 export type GetAccountPreferencesResponseFeedbackOptionsList =
   Array<GetAccountPreferencesResponseFeedbackOptionsItem>;
+/** The funding source kind: a Whop balance or a saved card. */
+export type GetAccountPreferencesResponseHandwrittenCardsPaymentMethodType =
+  | "platform_balance"
+  | "card";
+/** How the account pays for handwritten cards. The account's balance unless a saved card is set. `null` when neither can pay, or when the caller lacks `payment:manage`. */
+export interface GetAccountPreferencesResponseHandwrittenCardsPaymentMethod {
+  /** Card brand, present for `card` entries. */
+  card_brand?: string | null | undefined;
+  /** Expiration month, present for `card` entries. */
+  exp_month?: number | null | undefined;
+  /** Expiration year, present for `card` entries. */
+  exp_year?: number | null | undefined;
+  /** Balance owner icon URL, present for `platform_balance` entries. */
+  icon_url?: string | null | undefined;
+  /** The funding source ID: a Whop balance (`ldgr_`) for `platform_balance`, or a payment method (`payt_`) for `card`. */
+  id: string;
+  /** Last four digits, present for `card` entries. */
+  last4?: string | null | undefined;
+  /** Balance name, present for account `platform_balance` entries (null for a personal balance). */
+  title?: string | null | undefined;
+  /** The funding source kind: a Whop balance or a saved card. */
+  type: GetAccountPreferencesResponseHandwrittenCardsPaymentMethodType;
+}
 /** The merchant of record for the account's payments. `whop` means Whop is the merchant of record and the account can switch. `null` means Whop is the merchant of record and the account cannot switch. `pending` means the account switched and waits for approval. Checkout takes no payments until then. `rejected` means the payment provider declined the account. Checkout takes no payments. Contact support. `account` means the account is the merchant of record. */
 export type GetAccountPreferencesResponseMerchantOfRecord =
   | "whop"
@@ -2182,6 +2293,8 @@ export interface GetAccountPreferencesResponse {
   ads_triple_whale_integration: GetAccountPreferencesResponseAdsTripleWhaleIntegration;
   /** The account's affiliate program: its instructions, its application and the product it features for affiliates. `GET /accounts/{account_id}/affiliate_program` returns the same object without authentication. */
   affiliate_program: AccountAffiliateProgram;
+  /** Whether off-session charges, such as renewals, can use a saved card of a brand the account turned off. `false` by default. Checkouts still refuse that brand. Brands that Whop restricted for the account are always refused. */
+  allow_disabled_card_brands_on_rebills: boolean;
   /** Who pays Apple's 30% fee on one-time purchases made in the Whop iOS app. `buyer` (the default) adds about 43% to the iOS price, so the buyer pays the fee. `company` keeps the product's own price, and the fee comes out of the sale. */
   apple_iap_fee_payer: GetAccountPreferencesResponseAppleIapFeePayer;
   /** Whether Whop emails members when their membership is canceled or terminated. `true` by default. Set it to `false` to stop these emails while keeping the account's other customer emails. They also stop while the account's `send_customer_emails` is `false`. */
@@ -2230,6 +2343,8 @@ export interface GetAccountPreferencesResponse {
   failed_payment_emails: boolean;
   /** The account's own cancel reasons, in the order members see them when they cancel. Each is filed under a standard category, saved as the membership's `cancel_option`, so reports keep grouping cancellations. Empty when the account uses Whop's default reasons. */
   feedback_options: GetAccountPreferencesResponseFeedbackOptionsList;
+  /** How the account pays for handwritten cards. The account's balance unless a saved card is set. `null` when neither can pay, or when the caller lacks `payment:manage`. */
+  handwritten_cards_payment_method: GetAccountPreferencesResponseHandwrittenCardsPaymentMethod | null;
   /** Whether Whop emails customers past due reminders for unpaid invoices, from the day after the due date up to 60 days after it. `true` by default. Set it to `false` to stop them, including ones already scheduled. The invoice itself is still sent. */
   invoice_reminder_emails: boolean;
   /** The merchant of record for the account's payments. `whop` means Whop is the merchant of record and the account can switch. `null` means Whop is the merchant of record and the account cannot switch. `pending` means the account switched and waits for approval. Checkout takes no payments until then. `rejected` means the payment provider declined the account. Checkout takes no payments. Contact support. `account` means the account is the merchant of record. */
@@ -3944,6 +4059,17 @@ export interface UpdateAccountPreferencesRequestFeedbackOptionsItem {
 /** Replaces the account's own cancel reasons, shown to members in this order when they cancel. Pass an option's `id` to keep it, for example when renaming it. Options without an `id` are added, and options left out are removed. Pass an empty array to go back to Whop's default reasons. Members who already picked an option keep the label they saw. Requires the `company:manage_checkout` scope on your API key. */
 export type UpdateAccountPreferencesRequestFeedbackOptionsList =
   Array<UpdateAccountPreferencesRequestFeedbackOptionsItem>;
+/** The funding source kind. */
+export type UpdateAccountPreferencesRequestHandwrittenCardsPaymentMethodType =
+  | "platform_balance"
+  | "card";
+/** How the account pays for handwritten cards, replaced as a whole. */
+export interface UpdateAccountPreferencesRequestHandwrittenCardsPaymentMethod {
+  /** The signed-in user's saved card, from `GET /payment_methods`, prefixed `payt_`. Required for `card`. Leave it out for the account's balance. */
+  id?: string | undefined;
+  /** The funding source kind. */
+  type: UpdateAccountPreferencesRequestHandwrittenCardsPaymentMethodType | (string & {});
+}
 /** Set it to `account` to make the account the merchant of record. Only some business categories can switch. A subaccount can also switch when Whop has approved its platform. Its business category must not be prohibited. The business must be verified and registered in the United States. The switch cannot be undone. The response shows `pending` until approval. Checkout takes no payments until then. After the switch, the account accepts only card, Apple Pay, Google Pay, crypto and bank wire payments. The account is the merchant of record for card, Apple Pay and Google Pay payments. Whop stays the merchant of record for crypto and bank wire payments. PayPal, buy now pay later and local payment methods stop. Requires the `payout:account:update` scope on your API key. */
 export type UpdateAccountPreferencesRequestMerchantOfRecord = "account";
 /** Size of the printed logo. */
@@ -4029,6 +4155,8 @@ export interface UpdateAccountPreferencesRequest {
     | undefined;
   /** The account's affiliate program. Only the fields you send change, and fields left out keep their current values. To clear a field, set it to `null`. To turn affiliates on or off, set `global_affiliate_status` and `member_affiliate_status` on each product with `PATCH /products/{id}`. Requires the `affiliate:update` scope on your API key. */
   affiliate_program?: UpdateAccountPreferencesRequestAffiliateProgram | undefined;
+  /** Whether off-session charges, such as renewals, can use a saved card of a brand the account turned off. `false` by default. Checkouts still refuse that brand. Brands that Whop restricted for the account are always refused. Requires the `company:manage_checkout` scope on your API key. */
+  allow_disabled_card_brands_on_rebills?: boolean | undefined;
   /** Who pays Apple's 30% fee on one-time purchases made in the Whop iOS app. Set it to `company` to sell at the product's own price and pay the fee from the sale. Set it to `buyer` to add about 43% to the iOS price, so the buyer pays the fee. Requires the `company:update` scope on your API key. */
   apple_iap_fee_payer?: UpdateAccountPreferencesRequestAppleIapFeePayer | (string & {}) | undefined;
   /** Whether Whop emails members when their membership is canceled or terminated. Set it to `false` to stop these emails while keeping the account's other customer emails. Requires the `company:update` scope on your API key. */
@@ -4064,6 +4192,10 @@ export interface UpdateAccountPreferencesRequest {
   failed_payment_emails?: boolean | undefined;
   /** Replaces the account's own cancel reasons, shown to members in this order when they cancel. Pass an option's `id` to keep it, for example when renaming it. Options without an `id` are added, and options left out are removed. Pass an empty array to go back to Whop's default reasons. Members who already picked an option keep the label they saw. Requires the `company:manage_checkout` scope on your API key. */
   feedback_options?: UpdateAccountPreferencesRequestFeedbackOptionsList | undefined;
+  /** How the account pays for handwritten cards, replaced as a whole. */
+  handwritten_cards_payment_method?:
+    | UpdateAccountPreferencesRequestHandwrittenCardsPaymentMethod
+    | undefined;
   /** Whether Whop emails customers past due reminders for unpaid invoices. Set it to `false` to stop them, including ones already scheduled. The invoice itself is still sent. Requires the `company:update` scope on your API key. */
   invoice_reminder_emails?: boolean | undefined;
   /** Set it to `account` to make the account the merchant of record. Only some business categories can switch. A subaccount can also switch when Whop has approved its platform. Its business category must not be prohibited. The business must be verified and registered in the United States. The switch cannot be undone. The response shows `pending` until approval. Checkout takes no payments until then. After the switch, the account accepts only card, Apple Pay, Google Pay, crypto and bank wire payments. The account is the merchant of record for card, Apple Pay and Google Pay payments. Whop stays the merchant of record for crypto and bank wire payments. PayPal, buy now pay later and local payment methods stop. Requires the `payout:account:update` scope on your API key. */
@@ -4261,6 +4393,29 @@ export interface UpdateAccountPreferencesResponseFeedbackOptionsItem {
 /** The account's own cancel reasons, in the order members see them when they cancel. Each is filed under a standard category, saved as the membership's `cancel_option`, so reports keep grouping cancellations. Empty when the account uses Whop's default reasons. */
 export type UpdateAccountPreferencesResponseFeedbackOptionsList =
   Array<UpdateAccountPreferencesResponseFeedbackOptionsItem>;
+/** The funding source kind: a Whop balance or a saved card. */
+export type UpdateAccountPreferencesResponseHandwrittenCardsPaymentMethodType =
+  | "platform_balance"
+  | "card";
+/** How the account pays for handwritten cards. The account's balance unless a saved card is set. `null` when neither can pay, or when the caller lacks `payment:manage`. */
+export interface UpdateAccountPreferencesResponseHandwrittenCardsPaymentMethod {
+  /** Card brand, present for `card` entries. */
+  card_brand?: string | null | undefined;
+  /** Expiration month, present for `card` entries. */
+  exp_month?: number | null | undefined;
+  /** Expiration year, present for `card` entries. */
+  exp_year?: number | null | undefined;
+  /** Balance owner icon URL, present for `platform_balance` entries. */
+  icon_url?: string | null | undefined;
+  /** The funding source ID: a Whop balance (`ldgr_`) for `platform_balance`, or a payment method (`payt_`) for `card`. */
+  id: string;
+  /** Last four digits, present for `card` entries. */
+  last4?: string | null | undefined;
+  /** Balance name, present for account `platform_balance` entries (null for a personal balance). */
+  title?: string | null | undefined;
+  /** The funding source kind: a Whop balance or a saved card. */
+  type: UpdateAccountPreferencesResponseHandwrittenCardsPaymentMethodType;
+}
 /** The merchant of record for the account's payments. `whop` means Whop is the merchant of record and the account can switch. `null` means Whop is the merchant of record and the account cannot switch. `pending` means the account switched and waits for approval. Checkout takes no payments until then. `rejected` means the payment provider declined the account. Checkout takes no payments. Contact support. `account` means the account is the merchant of record. */
 export type UpdateAccountPreferencesResponseMerchantOfRecord =
   | "whop"
@@ -4291,6 +4446,8 @@ export interface UpdateAccountPreferencesResponse {
   ads_triple_whale_integration: UpdateAccountPreferencesResponseAdsTripleWhaleIntegration;
   /** The account's affiliate program: its instructions, its application and the product it features for affiliates. `GET /accounts/{account_id}/affiliate_program` returns the same object without authentication. */
   affiliate_program: AccountAffiliateProgram;
+  /** Whether off-session charges, such as renewals, can use a saved card of a brand the account turned off. `false` by default. Checkouts still refuse that brand. Brands that Whop restricted for the account are always refused. */
+  allow_disabled_card_brands_on_rebills: boolean;
   /** Who pays Apple's 30% fee on one-time purchases made in the Whop iOS app. `buyer` (the default) adds about 43% to the iOS price, so the buyer pays the fee. `company` keeps the product's own price, and the fee comes out of the sale. */
   apple_iap_fee_payer: UpdateAccountPreferencesResponseAppleIapFeePayer;
   /** Whether Whop emails members when their membership is canceled or terminated. `true` by default. Set it to `false` to stop these emails while keeping the account's other customer emails. They also stop while the account's `send_customer_emails` is `false`. */
@@ -4339,6 +4496,8 @@ export interface UpdateAccountPreferencesResponse {
   failed_payment_emails: boolean;
   /** The account's own cancel reasons, in the order members see them when they cancel. Each is filed under a standard category, saved as the membership's `cancel_option`, so reports keep grouping cancellations. Empty when the account uses Whop's default reasons. */
   feedback_options: UpdateAccountPreferencesResponseFeedbackOptionsList;
+  /** How the account pays for handwritten cards. The account's balance unless a saved card is set. `null` when neither can pay, or when the caller lacks `payment:manage`. */
+  handwritten_cards_payment_method: UpdateAccountPreferencesResponseHandwrittenCardsPaymentMethod | null;
   /** Whether Whop emails customers past due reminders for unpaid invoices, from the day after the due date up to 60 days after it. `true` by default. Set it to `false` to stop them, including ones already scheduled. The invoice itself is still sent. */
   invoice_reminder_emails: boolean;
   /** The merchant of record for the account's payments. `whop` means Whop is the merchant of record and the account can switch. `null` means Whop is the merchant of record and the account cannot switch. `pending` means the account switched and waits for approval. Checkout takes no payments until then. `rejected` means the payment provider declined the account. Checkout takes no payments. Contact support. `account` means the account is the merchant of record. */
@@ -4415,7 +4574,7 @@ export const createSuspensionAppeal: API.OperationMethod<
 }));
 
 export type DeleteAccountError = BadRequest | Forbidden | NotFound | WhopOpError;
-/** Delete a Subaccount Deletes a subaccount directly owned by the authenticated platform account. The account must have no settled, pending, or reserved balance in any currency and no active, trialing, or past-due memberships. The account stops resolving immediately, and its products, plans, and team access are removed in the background; payment history is retained. Deletion cannot be undone through the API. This cannot delete the platform account itself or an account owned by another platform. */
+/** Delete a Subaccount Deletes a subaccount directly owned by the authenticated platform account. The account must have no settled, pending, or reserved balance in any currency and no active, trialing, or past-due memberships. Memberships with payments paused and no resume date do not block deletion, unless Whop has disabled payments for the account. The account stops resolving immediately, and its products, plans, and team access are removed in the background. Payment history is retained. Deletion cannot be undone through the API. This cannot delete the platform account itself or an account owned by another platform. */
 export const deleteAccount: API.OperationMethod<
   DeleteAccountRequest,
   DeleteAccountResponse,
@@ -4755,7 +4914,7 @@ export type UpdateAccountPreferencesError =
   | NotFound
   | Conflict
   | WhopOpError;
-/** Update Account Preferences Updates the account's preferences. Keys left out keep their current values. In `affiliate_program` and `ads_triple_whale_integration`, only the fields you send change. `customer_tracking`, `card_surcharge` and `ads_payment_methods` replace their stored value as a whole. The required scope depends on which preferences you update. - `ad_campaign:create`: `ads_payment_methods`, `ads_reporting_currency`, `ads_scheduling_timezone`, `ads_triple_whale_integration`, `ads_certifications`. - `payout:account:update`: `cards_auto_top_up`, `cards_notifications`, `card_application_image`, `covers_subaccount_negative_balances`, `merchant_of_record`, `card_present_enabled`. - `payment:manage`: `off_session_payment_rules`. - `payment:dispute`: `dispute_fighter_enabled`, `dispute_insurance`, `dispute_alert_auto_refund_threshold_usd`. - `company:update`: `economic_intelligence_duration_key`, `economic_intelligence_auto_renew`, `review_request_emails`, `cancellation_emails`, `renewal_reminder_emails`, `failed_payment_emails`, `invoice_reminder_emails`, `subaccount_notifications`, `subaccount_team_view_only`, `card_surcharge`, `apple_iap_fee_payer`. - `company:manage_checkout`: `feedback_options`, `customer_tracking`, `pos_receipt`. - `affiliate:update`: `affiliate_program`. To update keys under more than one scope, the API key needs all of those scopes. */
+/** Update Account Preferences Updates the account's preferences. Keys left out keep their current values. In `affiliate_program` and `ads_triple_whale_integration`, only the fields you send change. `customer_tracking`, `card_surcharge`, `ads_payment_methods` and `handwritten_cards_payment_method` replace their stored value as a whole. The required scope depends on which preferences you update. - `ad_campaign:create`: `ads_payment_methods`, `ads_reporting_currency`, `ads_scheduling_timezone`, `ads_triple_whale_integration`, `ads_certifications`. - `payout:account:update`: `cards_auto_top_up`, `cards_notifications`, `card_application_image`, `covers_subaccount_negative_balances`, `merchant_of_record`, `card_present_enabled`. - `payment:manage`: `off_session_payment_rules`, `handwritten_cards_payment_method`. - `payment:dispute`: `dispute_fighter_enabled`, `dispute_insurance`, `dispute_alert_auto_refund_threshold_usd`. - `company:update`: `economic_intelligence_duration_key`, `economic_intelligence_auto_renew`, `review_request_emails`, `cancellation_emails`, `renewal_reminder_emails`, `failed_payment_emails`, `invoice_reminder_emails`, `subaccount_notifications`, `subaccount_team_view_only`, `card_surcharge`, `apple_iap_fee_payer`. - `company:manage_checkout`: `feedback_options`, `allow_disabled_card_brands_on_rebills`, `customer_tracking`, `pos_receipt`. - `affiliate:update`: `affiliate_program`. To update keys under more than one scope, the API key needs all of those scopes. */
 export const updateAccountPreferences: API.OperationMethod<
   UpdateAccountPreferencesRequest,
   UpdateAccountPreferencesResponse,
@@ -5114,6 +5273,7 @@ function __c5(j: number): any {
           ads_scheduling_timezone: S.String,
           ads_triple_whale_integration: __S(165, __c5, 5),
           affiliate_program: __S(1058, __c33, 2),
+          allow_disabled_card_brands_on_rebills: S.Boolean,
           apple_iap_fee_payer: S.String,
           cancellation_emails: S.Boolean,
           card_application_image_account_id: S.NullOr(S.String),
@@ -5138,6 +5298,7 @@ function __c5(j: number): any {
           economic_intelligence_previous_period: S.NullOr(__S(170, __c5, 10)),
           failed_payment_emails: S.Boolean,
           feedback_options: __S(172, __c5, 12),
+          handwritten_cards_payment_method: S.NullOr(__S(163, __c5, 3)),
           invoice_reminder_emails: S.Boolean,
           merchant_of_record: S.NullOr(S.String),
           off_session_payment_rules: S.Boolean,
@@ -5800,6 +5961,7 @@ function __c17(j: number): any {
           ads_scheduling_timezone: S.optional(S.String),
           ads_triple_whale_integration: S.optional(__S(548, __c17, 4)),
           affiliate_program: S.optional(__S(551, __c17, 7)),
+          allow_disabled_card_brands_on_rebills: S.optional(S.Boolean),
           apple_iap_fee_payer: S.optional(S.String),
           cancellation_emails: S.optional(S.Boolean),
           card_application_image: S.optional(S.NullOr(__S(552, __c17, 8))),
@@ -5816,6 +5978,7 @@ function __c17(j: number): any {
           economic_intelligence_duration_key: S.optional(S.String),
           failed_payment_emails: S.optional(S.Boolean),
           feedback_options: S.optional(__S(557, __c17, 13)),
+          handwritten_cards_payment_method: S.optional(__S(546, __c17, 2)),
           invoice_reminder_emails: S.optional(S.Boolean),
           merchant_of_record: S.optional(S.String),
           off_session_payment_rules: S.optional(S.Boolean),

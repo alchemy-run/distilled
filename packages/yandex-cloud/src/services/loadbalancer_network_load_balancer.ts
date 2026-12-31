@@ -54,7 +54,7 @@ export interface ListenerSpec {
   /** Name of the listener. The name must be unique for each listener on a single load balancer. 3-63 characters long. The value must match the regular expression: `|[a-z][-a-z0-9]{1,61}[a-z0-9]`. This field is required. */
   name?: string | undefined;
   /** Port for incoming traffic. The value must be between 1 and 65535. */
-  port?: string | undefined;
+  port?: bigint | undefined;
   /** Protocol for incoming traffic. This field is required. */
   protocol?: ListenerProtocol | undefined;
   /** External IP address specification. */
@@ -62,7 +62,7 @@ export interface ListenerSpec {
   /** Internal IP address specification. */
   internalAddressSpec?: InternalAddressSpec | undefined;
   /** Port of a target. Acceptable values are 1 to 65535, inclusive. */
-  targetPort?: string | undefined;
+  targetPort?: bigint | undefined;
 }
 export interface AddListenerRequest {
   /** ID of the network load balancer to add a listener to. To get the network load balancer ID, use a [NetworkLoadBalancerService.List] request. The length must be less than or equal to 50. This field is required. */
@@ -103,12 +103,12 @@ export interface AddListenerResponse {
 /** Configuration option for a TCP health check. */
 export interface HealthCheckTcpOptions {
   /** Port to use for TCP health checks. The value must be between 1 and 65535. */
-  port?: string | undefined;
+  port?: bigint | undefined;
 }
 /** Configuration option for an HTTP health check. */
 export interface HealthCheckHttpOptions {
   /** Port to use for HTTP health checks. The value must be between 1 and 65535. */
-  port?: string | undefined;
+  port?: bigint | undefined;
   /** URL path to set for health checking requests for every target in the target group. For example `` /ping ``. The default path is `` / ``. */
   path?: string | undefined;
 }
@@ -121,9 +121,9 @@ export interface HealthCheck {
   /** Timeout for a target to return a response for the health check. The default is 1 second. */
   timeout?: string | undefined;
   /** Number of failed health checks before changing the status to `` UNHEALTHY ``. The default is 2. The value must be between 2 and 10. */
-  unhealthyThreshold?: string | undefined;
+  unhealthyThreshold?: bigint | undefined;
   /** Number of successful health checks required in order to set the `` HEALTHY `` status for the target. The default is 2. The value must be between 2 and 10. */
-  healthyThreshold?: string | undefined;
+  healthyThreshold?: bigint | undefined;
   /** Options for TCP health check. */
   tcpOptions?: HealthCheckTcpOptions | undefined;
   /** Options for HTTP health check. */
@@ -340,13 +340,13 @@ export interface Listener {
   /** IP address for the listener. */
   address: string;
   /** Port. */
-  port: string;
+  port: bigint;
   /** Network protocol for incoming traffic. */
   protocol: ListenerProtocol;
   /** IP version of the external address. */
   ipVersion: IpVersion;
   /** Port of a target. */
-  targetPort: string;
+  targetPort: bigint;
   /** ID of the subnet. */
   subnetId: string;
 }
@@ -426,7 +426,7 @@ export interface ListNetworkLoadBalancersRequest {
   /** ID of the folder that the network load balancer belongs to. To get the folder ID, use a [NetworkLoadBalancerService.List] request. The length must be less than or equal to 50. This field is required. */
   folderId?: string | undefined;
   /** The maximum number of results per page to return. If the number of available results is larger than [page_size], the service returns a [<ResponseMessage>.next_page_token] that can be used to get the next page of results in subsequent list requests. Default value: 100. The value must be less than or equal to 1000. */
-  pageSize?: string | undefined;
+  pageSize?: bigint | undefined;
   /** Page token. To get the next page of results, set [page_token] to the [ListNetworkLoadBalancersResponse.next_page_token] returned by a previous list request. The length must be less than or equal to 100. */
   pageToken?: string | undefined;
   /** A filter expression that filters resources listed in the response. The expression must specify: 1. The field name. Currently you can only filter by the [NetworkLoadBalancer.name] field. 2. An `=` operator. 3. The value in double quotes (`"`). Must be 3-63 characters long and match the regular expression `[a-z][-a-z0-9]{1,61}[a-z0-9]`. The length must be less than or equal to 1000. */
@@ -476,7 +476,7 @@ export interface ListOperationsRequest {
   /** ID of the NetworkLoadBalancer resource to list operations for. The length must be less than or equal to 50. This field is required. */
   networkLoadBalancerId: string;
   /** The maximum number of results per page that should be returned. If the number of available results is larger than [page_size], the service returns a [ListNetworkLoadBalancerOperationsResponse.next_page_token] that can be used to get the next page of results in subsequent list requests. Default value: 100. The value must be less than or equal to 1000. */
-  pageSize?: string | undefined;
+  pageSize?: bigint | undefined;
   /** Page token. To get the next page of results, set [page_token] to the [ListNetworkLoadBalancerOperationsResponse.next_page_token] returned by a previous list request. The length must be less than or equal to 100. */
   pageToken?: string | undefined;
 }
@@ -980,11 +980,11 @@ function __c2(j: number): any {
       return S.suspend(() =>
         S.Struct({
           name: S.optional(S.String),
-          port: S.optional(S.String),
+          port: S.optional(S.BigInt.pipe(T.BigIntString())),
           protocol: S.optional(S.String),
           externalAddressSpec: S.optional(__S(16, __c2, 0)),
           internalAddressSpec: S.optional(__S(17, __c2, 1)),
-          targetPort: S.optional(S.String),
+          targetPort: S.optional(S.BigInt.pipe(T.BigIntString())),
         }),
       ).annotate({ identifier: "ListenerSpec" });
   }
@@ -1012,13 +1012,13 @@ function __c4(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          port: S.optional(S.String).pipe(S.withDecodingDefaultKey("0")),
+          port: S.optional(S.BigInt.pipe(T.BigIntString())).pipe(S.withDecodingDefaultKey("0")),
         }),
       ).annotate({ identifier: "HealthCheckTcpOptions" });
     case 1:
       return S.suspend(() =>
         S.Struct({
-          port: S.optional(S.String).pipe(S.withDecodingDefaultKey("0")),
+          port: S.optional(S.BigInt.pipe(T.BigIntString())).pipe(S.withDecodingDefaultKey("0")),
           path: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "HealthCheckHttpOptions" });
@@ -1028,8 +1028,12 @@ function __c4(j: number): any {
           name: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
           interval: S.optional(S.String),
           timeout: S.optional(S.String),
-          unhealthyThreshold: S.optional(S.String).pipe(S.withDecodingDefaultKey("0")),
-          healthyThreshold: S.optional(S.String).pipe(S.withDecodingDefaultKey("0")),
+          unhealthyThreshold: S.optional(S.BigInt.pipe(T.BigIntString())).pipe(
+            S.withDecodingDefaultKey("0"),
+          ),
+          healthyThreshold: S.optional(S.BigInt.pipe(T.BigIntString())).pipe(
+            S.withDecodingDefaultKey("0"),
+          ),
           tcpOptions: S.optional(__S(32, __c4, 0)),
           httpOptions: S.optional(__S(33, __c4, 1)),
         }),
@@ -1051,7 +1055,7 @@ function __c5(j: number): any {
       return S.suspend(() =>
         S.Struct({
           networkLoadBalancerId: S.String.pipe(T.Label()),
-          pageSize: S.optional(S.String.pipe(T.Query())),
+          pageSize: S.optional(S.BigInt.pipe(T.BigIntString()).pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
@@ -1292,10 +1296,10 @@ function __c19(j: number): any {
         S.Struct({
           name: S.String.pipe(S.withDecodingDefaultKey("")),
           address: S.String.pipe(S.withDecodingDefaultKey("")),
-          port: S.String.pipe(S.withDecodingDefaultKey("0")),
+          port: S.BigInt.pipe(T.BigIntString()).pipe(S.withDecodingDefaultKey("0")),
           protocol: S.String.pipe(S.withDecodingDefaultKey("PROTOCOL_UNSPECIFIED")),
           ipVersion: S.String.pipe(S.withDecodingDefaultKey("IP_VERSION_UNSPECIFIED")),
-          targetPort: S.String.pipe(S.withDecodingDefaultKey("0")),
+          targetPort: S.BigInt.pipe(T.BigIntString()).pipe(S.withDecodingDefaultKey("0")),
           subnetId: S.String.pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "Listener" });
@@ -1373,7 +1377,7 @@ function __c21(j: number): any {
       return S.suspend(() =>
         S.Struct({
           folderId: S.optional(S.String.pipe(T.Query())),
-          pageSize: S.optional(S.String.pipe(T.Query())),
+          pageSize: S.optional(S.BigInt.pipe(T.BigIntString()).pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
           filter: S.optional(S.String.pipe(T.Query())),
         }).pipe(

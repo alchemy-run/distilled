@@ -140,16 +140,14 @@ export function parseXmlReference(xml: string, options: XmlParseOptions = {}): X
             entity[1] === "x"
               ? Number.parseInt(entity.slice(2), 16)
               : Number.parseInt(entity.slice(1), 10);
-          if (
-            !(
-              code === 9 ||
-              code === 10 ||
-              code === 13 ||
-              (code >= 0x20 && code <= 0xd7ff) ||
-              (code >= 0xe000 && code <= 0xfffd) ||
-              (code >= 0x10000 && code <= 0x10ffff)
-            )
-          ) {
+          if (!(
+            code === 9 ||
+            code === 10 ||
+            code === 13 ||
+            (code >= 0x20 && code <= 0xd7ff) ||
+            (code >= 0xe000 && code <= 0xfffd) ||
+            (code >= 0x10000 && code <= 0x10ffff)
+          )) {
             fail("Invalid character reference", offset + amp);
           }
           parts.push(String.fromCodePoint(code));

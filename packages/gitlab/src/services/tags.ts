@@ -111,7 +111,7 @@ export interface GetProjectRepositoryTagsRequest {
   id: string;
   /** Sort results in ascending or descending order. */
   sort?: GetProjectRepositoryTagsRequestSort | (string & {}) | undefined;
-  /** Sort results by the specified field. Sorting by version uses the semantic version number. */
+  /** Sort results by the specified field. With `order_by=version`, GitLab sorts tag names of any format using the `version:refname` order in Git. */
   order_by?: GetProjectRepositoryTagsRequestOrderBy | (string & {}) | undefined;
   /** Return only tags matching the search criteria. Use `^term` to find tags that begin with `term`, and `term$` to find tags that end with `term`. No other regular expressions are supported. */
   search?: string | undefined;

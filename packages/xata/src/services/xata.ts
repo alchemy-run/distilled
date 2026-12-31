@@ -1515,6 +1515,8 @@ export type ProvisionResourceRequestMetadataMap = { [key: string]: unknown | und
 export interface ProvisionResourceRequest {
   /** Vercel installation id (icfg_...). */
   installationId: string;
+  /** A stable key Vercel sends to make retries safe. A repeat with the same key returns the existing resource; reusing it with a different body is a conflict (409). Optional -- without it each call provisions a new resource. */
+  idempotencyKey?: string | undefined;
   /** The partner-specific product id/slug. */
   productId: string;
   /** User-inputted resource name. */
@@ -5139,6 +5141,9 @@ function __c71(j: number): any {
       return S.suspend(() =>
         S.Struct({
           installationId: S.String.pipe(T.Label()),
+          idempotencyKey: S.optional(
+            S.String.pipe(T.Header("Idempotency-Key"), T.IdempotencyToken()),
+          ),
           productId: S.String,
           name: S.String,
           metadata: __S(800, __c50, 0),

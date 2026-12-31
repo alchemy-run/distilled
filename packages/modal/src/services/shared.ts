@@ -96,8 +96,8 @@ export type FileEntryFileType =
 export interface FileEntry {
   path: string;
   type: FileEntryFileType;
-  mtime: string;
-  size: string;
+  mtime: bigint;
+  size: bigint;
 }
 export type FileEntryList = Array<FileEntry>;
 export interface SharedVolumeListFilesResponse {
@@ -429,8 +429,8 @@ function __c7(j: number): any {
         S.Struct({
           path: S.String,
           type: S.String,
-          mtime: S.String,
-          size: S.String,
+          mtime: S.BigInt.pipe(T.BigIntString()),
+          size: S.BigInt.pipe(T.BigIntString()),
         }),
       ).annotate({ identifier: "FileEntry" });
     case 1:

@@ -3722,44 +3722,68 @@ export interface WorkflowsInsightsTimespanInput {
   readonly start: string;
 }
 
-export type AccountUsageMetadata = AccountUsageEASBuildMetadata;
+export interface AccountUsageMetadata {
+  readonly __typename: "AccountUsageEASBuildMetadata";
+}
 
-export type ChannelBuildOrEmbeddedUpdate = Build | EmbeddedUpdate;
+export interface ChannelBuildOrEmbeddedUpdate {
+  readonly __typename: "Build" | "EmbeddedUpdate";
+}
 
-export type ConcurrencyConsumer = Build | JobRun;
+export interface ConcurrencyConsumer {
+  readonly __typename: "Build" | "JobRun";
+}
 
-export type DeviceRunSessionRemoteConfig =
-  | AgentDeviceRunSessionRemoteConfig
-  | AppiumRunSessionRemoteConfig
-  | ArgentRunSessionRemoteConfig
-  | ServeSimRunSessionRemoteConfig
-  | WebPreviewOnlyRunSessionRemoteConfig;
+export interface DeviceRunSessionRemoteConfig {
+  readonly __typename:
+    | "AgentDeviceRunSessionRemoteConfig"
+    | "AppiumRunSessionRemoteConfig"
+    | "ArgentRunSessionRemoteConfig"
+    | "ServeSimRunSessionRemoteConfig"
+    | "WebPreviewOnlyRunSessionRemoteConfig";
+}
 
-export type FcmSnippet = FcmSnippetLegacy | FcmSnippetV1;
+export interface FcmSnippet {
+  readonly __typename: "FcmSnippetLegacy" | "FcmSnippetV1";
+}
 
-export type NotificationMetadata =
-  | BuildLimitThresholdExceededMetadata
-  | BuildPlanCreditThresholdExceededMetadata
-  | TestNotificationMetadata;
+export interface NotificationMetadata {
+  readonly __typename:
+    | "BuildLimitThresholdExceededMetadata"
+    | "BuildPlanCreditThresholdExceededMetadata"
+    | "TestNotificationMetadata";
+}
 
 /** Union type representing either account-level or app-level notification preferences */
-export type NotificationPreferenceItem = AccountNotificationPreference | AppNotificationPreference;
+export interface NotificationPreferenceItem {
+  readonly __typename: "AccountNotificationPreference" | "AppNotificationPreference";
+}
 
-export type PlanEnablement = Concurrencies | EASTotalPlanEnablement;
+export interface PlanEnablement {
+  readonly __typename: "Concurrencies" | "EASTotalPlanEnablement";
+}
 
-export type StartPostHogConnectionResult = PostHogOrganizationConnection | PostHogPendingConnection;
+export interface StartPostHogConnectionResult {
+  readonly __typename: "PostHogOrganizationConnection" | "PostHogPendingConnection";
+}
 
-export type UpdatesTimelineItem = EmbeddedUpdate | UpdateGroup;
+export interface UpdatesTimelineItem {
+  readonly __typename: "EmbeddedUpdate" | "UpdateGroup";
+}
 
-export type WorkflowJobSkipReason =
-  | WorkflowJobSkipReasonIfConditionNotMet
-  | WorkflowJobSkipReasonUnsuccessfulDependencies;
+export interface WorkflowJobSkipReason {
+  readonly __typename:
+    | "WorkflowJobSkipReasonIfConditionNotMet"
+    | "WorkflowJobSkipReasonUnsuccessfulDependencies";
+}
 
-export type WorkflowRunCancelReason =
-  | WorkflowRunCancelReasonConcurrencyGroup
-  | WorkflowRunCancelReasonConcurrencyGroupQueueFull
-  | WorkflowRunCancelReasonConcurrencyGroupReplaced
-  | WorkflowRunCancelReasonWorkflowCall;
+export interface WorkflowRunCancelReason {
+  readonly __typename:
+    | "WorkflowRunCancelReasonConcurrencyGroup"
+    | "WorkflowRunCancelReasonConcurrencyGroupQueueFull"
+    | "WorkflowRunCancelReasonConcurrencyGroupReplaced"
+    | "WorkflowRunCancelReasonWorkflowCall";
+}
 
 export interface AcceptUserInvitationResult {
   readonly success: boolean;
@@ -3856,7 +3880,7 @@ export interface Account {
     AccountBillingPeriodUsage | null,
     { readonly date: string }
   >;
-  readonly concurrencyConsumers: ReadonlyArray<Build | JobRun>;
+  readonly concurrencyConsumers: ReadonlyArray<ConcurrencyConsumer>;
   readonly convexTeamConnections: ReadonlyArray<ConvexTeamConnection>;
   readonly createdAt: string;
   readonly credentialsProtectionEnabled: boolean;
@@ -3886,7 +3910,7 @@ export interface Account {
   readonly onboardingStats: AccountOnboardingStats;
   readonly owner: User | null;
   readonly ownerUserActor: UserActor | null;
-  readonly pendingConcurrencyConsumers: ReadonlyArray<Build | JobRun>;
+  readonly pendingConcurrencyConsumers: ReadonlyArray<ConcurrencyConsumer>;
   readonly pendingSentryInstallation: PendingSentryInstallation | null;
   readonly posthogOrganizationConnection: PostHogOrganizationConnection | null;
   readonly profileImageUrl: string;
@@ -3915,9 +3939,7 @@ export interface Account {
   readonly users: ReadonlyArray<UserPermission>;
   readonly userSpecifiedAccountUsage: "COMPANY" | "PERSONAL" | null;
   readonly vexoAccountConnection: VexoAccountConnection | null;
-  readonly viewerNotificationPreferences: ReadonlyArray<
-    AccountNotificationPreference | AppNotificationPreference
-  >;
+  readonly viewerNotificationPreferences: ReadonlyArray<NotificationPreferenceItem>;
   readonly viewerUserPermission: UserPermission;
   readonly viewerUserPermission2: ViewerUserPermission;
 }
@@ -4196,7 +4218,7 @@ export interface AccountSSOConfiguration {
     | "RIPPLING"
     | "STUB_IDP";
   readonly clientIdentifier: string;
-  readonly clientSecret: string;
+  readonly clientSecret: Redacted.Redacted<string>;
   readonly createdAt: string;
   readonly id: string;
   readonly issuer: string;
@@ -4379,15 +4401,15 @@ export interface AddonDetails {
 }
 
 export interface AgentDeviceRunSessionRemoteConfig {
-  readonly agentDeviceRemoteSessionToken: string;
+  readonly agentDeviceRemoteSessionToken: Redacted.Redacted<string>;
   readonly agentDeviceRemoteSessionUrl: string;
   readonly applicationIdentifier: string | null;
   readonly egressFingerprint: string | null;
   readonly egressPort: number | null;
-  readonly egressToken: string | null;
+  readonly egressToken: Redacted.Redacted<string> | null;
   readonly egressUrl: string | null;
   readonly previewApiUrl: string | null;
-  readonly webPreviewToken: string | null;
+  readonly webPreviewToken: Redacted.Redacted<string> | null;
   readonly webPreviewUrl: string | null;
 }
 
@@ -4552,7 +4574,7 @@ export interface AndroidFcm {
   readonly createdAt: string;
   readonly credential: unknown;
   readonly id: string;
-  readonly snippet: FcmSnippetLegacy | FcmSnippetV1;
+  readonly snippet: FcmSnippet;
   readonly updatedAt: string;
   readonly version: "LEGACY" | "V1";
 }
@@ -4570,9 +4592,9 @@ export interface AndroidKeystore {
   readonly createdAt: string;
   readonly id: string;
   readonly keyAlias: string;
-  readonly keyPassword: string | null;
+  readonly keyPassword: Redacted.Redacted<string> | null;
   readonly keystore: string;
-  readonly keystorePassword: string;
+  readonly keystorePassword: Redacted.Redacted<string>;
   readonly md5CertificateFingerprint: string | null;
   readonly sha1CertificateFingerprint: string | null;
   readonly sha256CertificateFingerprint: string | null;
@@ -4686,13 +4708,11 @@ export interface App {
   readonly updateGroups: ReadonlyArray<ReadonlyArray<Update>>;
   readonly updates: ReadonlyArray<Update>;
   readonly updatesPaginated: ReadonlyArray<Update>;
-  readonly updatesTimeline: ReadonlyArray<EmbeddedUpdate | UpdateGroup>;
+  readonly updatesTimeline: ReadonlyArray<UpdatesTimelineItem>;
   readonly usageMetrics: AppUsageMetrics;
   readonly username: string;
   readonly vexoApp: VexoApp | null;
-  readonly viewerNotificationPreferences: ReadonlyArray<
-    AccountNotificationPreference | AppNotificationPreference
-  >;
+  readonly viewerNotificationPreferences: ReadonlyArray<NotificationPreferenceItem>;
   readonly webhooks: ReadonlyArray<Webhook>;
   readonly workerCustomDomain: WorkerCustomDomain | null;
   readonly workerDeployment: FieldWithArgs<
@@ -6288,10 +6308,10 @@ export interface AppiumRunSessionRemoteConfig {
   readonly capabilities: unknown;
   readonly egressFingerprint: string | null;
   readonly egressPort: number | null;
-  readonly egressToken: string | null;
+  readonly egressToken: Redacted.Redacted<string> | null;
   readonly egressUrl: string | null;
   readonly previewApiUrl: string | null;
-  readonly webPreviewToken: string | null;
+  readonly webPreviewToken: Redacted.Redacted<string> | null;
   readonly webPreviewUrl: string | null;
 }
 
@@ -6375,8 +6395,8 @@ export interface AppleDistributionCertificate {
   readonly account: Account;
   readonly appleTeam: AppleTeam | null;
   readonly certificateP12: string | null;
-  readonly certificatePassword: string | null;
-  readonly certificatePrivateSigningKey: string | null;
+  readonly certificatePassword: Redacted.Redacted<string> | null;
+  readonly certificatePrivateSigningKey: Redacted.Redacted<string> | null;
   readonly createdAt: string;
   readonly developerPortalIdentifier: string | null;
   readonly id: string;
@@ -6499,12 +6519,12 @@ export interface AppleTeamQuery {
 export interface ArgentRunSessionRemoteConfig {
   readonly egressFingerprint: string | null;
   readonly egressPort: number | null;
-  readonly egressToken: string | null;
+  readonly egressToken: Redacted.Redacted<string> | null;
   readonly egressUrl: string | null;
   readonly previewApiUrl: string | null;
-  readonly toolsAuthToken: string | null;
+  readonly toolsAuthToken: Redacted.Redacted<string> | null;
   readonly toolsUrl: string;
-  readonly webPreviewToken: string | null;
+  readonly webPreviewToken: Redacted.Redacted<string> | null;
   readonly webPreviewUrl: string | null;
 }
 
@@ -7015,7 +7035,7 @@ export interface BuildSubmissionsConnection {
 
 export interface ChannelBuildOrEmbeddedUpdateEdge {
   readonly cursor: string;
-  readonly node: Build | EmbeddedUpdate;
+  readonly node: ChannelBuildOrEmbeddedUpdate;
 }
 
 export interface ChannelBuildsAndEmbeddedUpdatesConnection {
@@ -7138,7 +7158,7 @@ export interface ConvexTeamConnectionMutation {
 
 export interface CreateAccessTokenResponse {
   readonly accessToken: AccessToken;
-  readonly token: string;
+  readonly token: Redacted.Redacted<string>;
 }
 
 export interface CreateBrownfieldArtifactResult {
@@ -7473,13 +7493,7 @@ export interface DeviceRunSession {
   readonly packageVersion: string | null;
   readonly platform: "ANDROID" | "IOS";
   readonly publicPreview: boolean;
-  readonly remoteConfig:
-    | AgentDeviceRunSessionRemoteConfig
-    | AppiumRunSessionRemoteConfig
-    | ArgentRunSessionRemoteConfig
-    | ServeSimRunSessionRemoteConfig
-    | WebPreviewOnlyRunSessionRemoteConfig
-    | null;
+  readonly remoteConfig: DeviceRunSessionRemoteConfig | null;
   readonly startedAt: string | null;
   readonly status: "ERRORED" | "IN_PROGRESS" | "NEW" | "QUEUED" | "STARTING" | "STOPPED";
   readonly tags: ReadonlyArray<string>;
@@ -7713,7 +7727,7 @@ export interface EnvironmentVariableWithSecret {
   readonly type: "FILE_BASE64" | "STRING";
   readonly updatedAt: string;
   readonly value: FieldWithArgs<
-    string | null,
+    Redacted.Redacted<string> | null,
     { readonly includeFileContent?: boolean | null | undefined },
     false
   >;
@@ -7723,7 +7737,7 @@ export interface EnvironmentVariableWithSecret {
 export interface EstimatedOverageAndCost {
   readonly id: string;
   readonly limit: number;
-  readonly metadata: AccountUsageEASBuildMetadata | null;
+  readonly metadata: AccountUsageMetadata | null;
   readonly metricType: "BANDWIDTH" | "BUILD" | "EVENT" | "MINUTE" | "REQUEST" | "UPDATE" | "USER";
   readonly service: "BUILDS" | "JOBS" | "MCP" | "OBSERVE" | "SIMULATOR" | "UPDATES";
   readonly serviceMetric:
@@ -7913,13 +7927,13 @@ export interface GenerateLogRocketOrganizationLinkResult {
 
 export interface GenerateLogRocketReplayTokenResult {
   readonly orgSlug: string;
-  readonly replayToken: string;
+  readonly replayToken: Redacted.Redacted<string>;
 }
 
 export interface GenerateSentryTokenResult {
   readonly installationId: string;
   readonly orgSlug: string;
-  readonly token: string;
+  readonly token: Redacted.Redacted<string>;
 }
 
 export interface GetSignedAssetUploadSpecificationsResult {
@@ -8115,10 +8129,6 @@ export interface GitHubRepositoryMetadata {
 }
 
 export interface GitHubRepositoryMutation {
-  readonly configureEAS: FieldWithArgs<
-    BackgroundJobReceipt,
-    { readonly githubRepositoryId: string }
-  >;
   readonly createGitHubRepository: FieldWithArgs<
     GitHubRepository,
     { readonly githubRepositoryData: CreateGitHubRepositoryInput }
@@ -8603,11 +8613,7 @@ export interface Notification {
     | "TEST";
   readonly id: string;
   readonly isRead: boolean;
-  readonly metadata:
-    | BuildLimitThresholdExceededMetadata
-    | BuildPlanCreditThresholdExceededMetadata
-    | TestNotificationMetadata
-    | null;
+  readonly metadata: NotificationMetadata | null;
   readonly type: "EMAIL" | "EXPO_SERVICES_APP_PUSH" | "WEB";
   readonly updatedAt: string;
   readonly websiteMessage: string;
@@ -8631,11 +8637,11 @@ export interface NotificationPreference {
 
 export interface NotificationPreferenceMutation {
   readonly setAccountNotificationPreference: FieldWithArgs<
-    AccountNotificationPreference | AppNotificationPreference,
+    NotificationPreferenceItem,
     { readonly input: AccountNotificationPreferenceInput }
   >;
   readonly setAppNotificationPreference: FieldWithArgs<
-    AccountNotificationPreference | AppNotificationPreference,
+    NotificationPreferenceItem,
     { readonly input: AppNotificationPreferenceInput }
   >;
 }
@@ -8794,7 +8800,7 @@ export interface PostHogOrganizationConnectionMutation {
   >;
   readonly deletePostHogOrganizationConnection: FieldWithArgs<string, { readonly id: string }>;
   readonly startPostHogConnection: FieldWithArgs<
-    PostHogOrganizationConnection | PostHogPendingConnection,
+    StartPostHogConnectionResult,
     { readonly input: CreatePostHogAccountRequestInput }
   >;
 }
@@ -8815,7 +8821,7 @@ export interface PostHogProject {
   readonly posthogOrganizationConnection: PostHogOrganizationConnection;
   readonly posthogProjectIdentifier: string;
   readonly posthogProjectName: string;
-  readonly posthogProjectToken: string;
+  readonly posthogProjectToken: Redacted.Redacted<string>;
   readonly updatedAt: string;
 }
 
@@ -8849,12 +8855,12 @@ export interface PublicArtifacts {
 }
 
 export interface RealtimeLogsCentrifugoConnectionToken {
-  readonly token: string;
+  readonly token: Redacted.Redacted<string>;
 }
 
 export interface RealtimeLogsCentrifugoSubscriptionToken {
   readonly channel: string;
-  readonly token: string;
+  readonly token: Redacted.Redacted<string>;
 }
 
 export interface RealtimeLogsMutation {
@@ -9070,16 +9076,16 @@ export interface SecondFactorBooleanResult {
 export interface SecondFactorDeviceConfigurationResult {
   readonly keyURI: string;
   readonly secondFactorDevice: UserSecondFactorDevice;
-  readonly secret: string;
+  readonly secret: Redacted.Redacted<string>;
 }
 
 export interface SecondFactorInitiationResult {
   readonly configurationResults: ReadonlyArray<SecondFactorDeviceConfigurationResult>;
-  readonly plaintextBackupCodes: ReadonlyArray<string>;
+  readonly plaintextBackupCodes: ReadonlyArray<Redacted.Redacted<string>>;
 }
 
 export interface SecondFactorRegenerateBackupCodesResult {
-  readonly plaintextBackupCodes: ReadonlyArray<string>;
+  readonly plaintextBackupCodes: ReadonlyArray<Redacted.Redacted<string>>;
 }
 
 export interface SentryInstallation {
@@ -9171,10 +9177,10 @@ WebPreviewOnlyRunSessionRemoteConfig instead. */
 export interface ServeSimRunSessionRemoteConfig {
   readonly egressFingerprint: string | null;
   readonly egressPort: number | null;
-  readonly egressToken: string | null;
+  readonly egressToken: Redacted.Redacted<string> | null;
   readonly egressUrl: string | null;
   readonly previewApiUrl: string | null;
-  readonly previewToken: string | null;
+  readonly previewToken: Redacted.Redacted<string> | null;
   readonly previewUrl: string;
 }
 
@@ -9216,7 +9222,7 @@ export interface SnapbackAccessTokenResult {
   readonly controlPlaneUrl: string;
   readonly environment: string;
   readonly expiresAt: string;
-  readonly token: string;
+  readonly token: Redacted.Redacted<string>;
 }
 
 /** One deployment of the app's hosted Snapback backend, as the snapback-deployment-api reported it to www
@@ -9415,7 +9421,7 @@ export interface SubscriptionDetails {
   readonly nextInvoiceAmountDueCents: number | null;
   readonly paymentFailedAt: string | null;
   readonly planEnablement: FieldWithArgs<
-    Concurrencies | EASTotalPlanEnablement | null,
+    PlanEnablement | null,
     {
       readonly serviceMetric:
         | "ASSETS_REQUESTS"
@@ -9568,7 +9574,7 @@ the relay. Reading this decrypts the connection secret, so it is gated at accoun
 export interface TurtleSshConnectionConfig {
   readonly host: string;
   readonly reconnecting: boolean;
-  readonly secret: string;
+  readonly secret: Redacted.Redacted<string>;
   readonly type: "UPTERM_V1";
 }
 
@@ -9690,7 +9696,7 @@ export interface UpdateChannel {
   readonly appId: string;
   readonly branchMapping: string;
   readonly buildCount: number;
-  readonly buildsAndEmbeddedUpdatesPaginated: ReadonlyArray<Build | EmbeddedUpdate>;
+  readonly buildsAndEmbeddedUpdatesPaginated: ReadonlyArray<ChannelBuildOrEmbeddedUpdate>;
   readonly createdAt: string;
   readonly embeddedUpdateCount: number;
   readonly id: string;
@@ -9843,7 +9849,7 @@ export interface UpdatesTimelineConnection {
 
 export interface UpdatesTimelineEdge {
   readonly cursor: string;
-  readonly node: EmbeddedUpdate | UpdateGroup;
+  readonly node: UpdatesTimelineItem;
 }
 
 export interface UploadSession {
@@ -10263,7 +10269,7 @@ export interface UserSecondFactorDevice {
 }
 
 export interface VexoAccountAccessToken {
-  readonly access_token: string;
+  readonly access_token: Redacted.Redacted<string>;
   readonly expires_at: string | null;
   readonly token_type: string;
 }
@@ -10325,10 +10331,10 @@ export interface ViewerUserPermission {
 export interface WebPreviewOnlyRunSessionRemoteConfig {
   readonly egressFingerprint: string | null;
   readonly egressPort: number | null;
-  readonly egressToken: string | null;
+  readonly egressToken: Redacted.Redacted<string> | null;
   readonly egressUrl: string | null;
   readonly previewApiUrl: string | null;
-  readonly webPreviewToken: string | null;
+  readonly webPreviewToken: Redacted.Redacted<string> | null;
   readonly webPreviewUrl: string;
 }
 
@@ -10963,10 +10969,7 @@ export interface WorkflowJob {
   readonly outputs: unknown;
   readonly requiredJobKeys: ReadonlyArray<string>;
   readonly rolloutUpdateGroup: ReadonlyArray<Update>;
-  readonly skipReason:
-    | WorkflowJobSkipReasonIfConditionNotMet
-    | WorkflowJobSkipReasonUnsuccessfulDependencies
-    | null;
+  readonly skipReason: WorkflowJobSkipReason | null;
   readonly status:
     | "ACTION_REQUIRED"
     | "CANCELED"
@@ -11118,12 +11121,7 @@ export interface WorkflowRun {
   readonly actor: Actor | null;
   readonly app: App;
   readonly blockingWorkflowRun: WorkflowRun | null;
-  readonly cancelReason:
-    | WorkflowRunCancelReasonConcurrencyGroup
-    | WorkflowRunCancelReasonConcurrencyGroupQueueFull
-    | WorkflowRunCancelReasonConcurrencyGroupReplaced
-    | WorkflowRunCancelReasonWorkflowCall
-    | null;
+  readonly cancelReason: WorkflowRunCancelReason | null;
   readonly createdAt: string;
   readonly displayTitle: string | null;
   readonly durationSeconds: number | null;
@@ -15935,7 +15933,7 @@ const AccountFields: TypeMeta["fields"] = {
     { date: "DateTime!" },
     "AccountBillingPeriodUsage",
   ),
-  concurrencyConsumers: objectField(
+  concurrencyConsumers: listField(
     "concurrencyConsumers",
     ConcurrencyConsumer,
     { limit: "Int!" },
@@ -16060,7 +16058,7 @@ const AccountFields: TypeMeta["fields"] = {
   ),
   owner: objectField("owner", User, undefined, "User"),
   ownerUserActor: objectField("ownerUserActor", UserActor, undefined, "UserActor"),
-  pendingConcurrencyConsumers: objectField(
+  pendingConcurrencyConsumers: listField(
     "pendingConcurrencyConsumers",
     ConcurrencyConsumer,
     { limit: "Int!" },
@@ -16137,7 +16135,7 @@ const AccountFields: TypeMeta["fields"] = {
     undefined,
     "VexoAccountConnection",
   ),
-  viewerNotificationPreferences: objectField(
+  viewerNotificationPreferences: listField(
     "viewerNotificationPreferences",
     NotificationPreferenceItem,
     undefined,
@@ -16463,7 +16461,7 @@ const AccountSSOConfigurationFields: TypeMeta["fields"] = {
     check: "string",
   }),
   clientIdentifier: scalarField("clientIdentifier", { type: "String!" }),
-  clientSecret: scalarField("clientSecret", { type: "String!" }),
+  clientSecret: scalarField("clientSecret", { sensitive: true, type: "String!" }),
   createdAt: scalarField("createdAt", { type: "DateTime!", check: "string" }),
   id: scalarField("id", { type: "ID!" }),
   issuer: scalarField("issuer", { type: "String!" }),
@@ -16627,15 +16625,18 @@ const AddonDetailsFields: TypeMeta["fields"] = {
 };
 
 const AgentDeviceRunSessionRemoteConfigFields: TypeMeta["fields"] = {
-  agentDeviceRemoteSessionToken: scalarField("agentDeviceRemoteSessionToken", { type: "String!" }),
+  agentDeviceRemoteSessionToken: scalarField("agentDeviceRemoteSessionToken", {
+    sensitive: true,
+    type: "String!",
+  }),
   agentDeviceRemoteSessionUrl: scalarField("agentDeviceRemoteSessionUrl", { type: "String!" }),
   applicationIdentifier: scalarField("applicationIdentifier", { type: "String" }),
   egressFingerprint: scalarField("egressFingerprint", { type: "String" }),
   egressPort: scalarField("egressPort", { type: "Int" }),
-  egressToken: scalarField("egressToken", { type: "String" }),
+  egressToken: scalarField("egressToken", { sensitive: true, type: "String" }),
   egressUrl: scalarField("egressUrl", { type: "String" }),
   previewApiUrl: scalarField("previewApiUrl", { type: "String" }),
-  webPreviewToken: scalarField("webPreviewToken", { type: "String" }),
+  webPreviewToken: scalarField("webPreviewToken", { sensitive: true, type: "String" }),
   webPreviewUrl: scalarField("webPreviewUrl", { type: "String" }),
 };
 
@@ -16889,9 +16890,9 @@ const AndroidKeystoreFields: TypeMeta["fields"] = {
   createdAt: scalarField("createdAt", { type: "DateTime!", check: "string" }),
   id: scalarField("id", { type: "ID!" }),
   keyAlias: scalarField("keyAlias", { type: "String!" }),
-  keyPassword: scalarField("keyPassword", { type: "String" }),
+  keyPassword: scalarField("keyPassword", { sensitive: true, type: "String" }),
   keystore: scalarField("keystore", { type: "String!" }),
-  keystorePassword: scalarField("keystorePassword", { type: "String!" }),
+  keystorePassword: scalarField("keystorePassword", { sensitive: true, type: "String!" }),
   md5CertificateFingerprint: scalarField("md5CertificateFingerprint", { type: "String" }),
   sha1CertificateFingerprint: scalarField("sha1CertificateFingerprint", { type: "String" }),
   sha256CertificateFingerprint: scalarField("sha256CertificateFingerprint", { type: "String" }),
@@ -17264,7 +17265,7 @@ const AppFields: TypeMeta["fields"] = {
   usageMetrics: objectField("usageMetrics", AppUsageMetrics, undefined, "AppUsageMetrics!"),
   username: scalarField("username", { type: "String!" }),
   vexoApp: objectField("vexoApp", VexoApp, undefined, "VexoApp"),
-  viewerNotificationPreferences: objectField(
+  viewerNotificationPreferences: listField(
     "viewerNotificationPreferences",
     NotificationPreferenceItem,
     undefined,
@@ -19460,10 +19461,10 @@ const AppiumRunSessionRemoteConfigFields: TypeMeta["fields"] = {
   capabilities: scalarField("capabilities", { type: "JSONObject!" }),
   egressFingerprint: scalarField("egressFingerprint", { type: "String" }),
   egressPort: scalarField("egressPort", { type: "Int" }),
-  egressToken: scalarField("egressToken", { type: "String" }),
+  egressToken: scalarField("egressToken", { sensitive: true, type: "String" }),
   egressUrl: scalarField("egressUrl", { type: "String" }),
   previewApiUrl: scalarField("previewApiUrl", { type: "String" }),
-  webPreviewToken: scalarField("webPreviewToken", { type: "String" }),
+  webPreviewToken: scalarField("webPreviewToken", { sensitive: true, type: "String" }),
   webPreviewUrl: scalarField("webPreviewUrl", { type: "String" }),
 };
 
@@ -19567,8 +19568,11 @@ const AppleDistributionCertificateFields: TypeMeta["fields"] = {
   account: objectField("account", Account, undefined, "Account!"),
   appleTeam: objectField("appleTeam", AppleTeam, undefined, "AppleTeam"),
   certificateP12: scalarField("certificateP12", { type: "String" }),
-  certificatePassword: scalarField("certificatePassword", { type: "String" }),
-  certificatePrivateSigningKey: scalarField("certificatePrivateSigningKey", { type: "String" }),
+  certificatePassword: scalarField("certificatePassword", { sensitive: true, type: "String" }),
+  certificatePrivateSigningKey: scalarField("certificatePrivateSigningKey", {
+    sensitive: true,
+    type: "String",
+  }),
   createdAt: scalarField("createdAt", { type: "DateTime!", check: "string" }),
   developerPortalIdentifier: scalarField("developerPortalIdentifier", { type: "String" }),
   id: scalarField("id", { type: "ID!" }),
@@ -19764,12 +19768,12 @@ const AppleTeamQueryFields: TypeMeta["fields"] = {
 const ArgentRunSessionRemoteConfigFields: TypeMeta["fields"] = {
   egressFingerprint: scalarField("egressFingerprint", { type: "String" }),
   egressPort: scalarField("egressPort", { type: "Int" }),
-  egressToken: scalarField("egressToken", { type: "String" }),
+  egressToken: scalarField("egressToken", { sensitive: true, type: "String" }),
   egressUrl: scalarField("egressUrl", { type: "String" }),
   previewApiUrl: scalarField("previewApiUrl", { type: "String" }),
-  toolsAuthToken: scalarField("toolsAuthToken", { type: "String" }),
+  toolsAuthToken: scalarField("toolsAuthToken", { sensitive: true, type: "String" }),
   toolsUrl: scalarField("toolsUrl", { type: "String!" }),
-  webPreviewToken: scalarField("webPreviewToken", { type: "String" }),
+  webPreviewToken: scalarField("webPreviewToken", { sensitive: true, type: "String" }),
   webPreviewUrl: scalarField("webPreviewUrl", { type: "String" }),
 };
 
@@ -20367,7 +20371,7 @@ const ConvexTeamConnectionMutationFields: TypeMeta["fields"] = {
 
 const CreateAccessTokenResponseFields: TypeMeta["fields"] = {
   accessToken: objectField("accessToken", AccessToken, undefined, "AccessToken!"),
-  token: scalarField("token", { type: "String!" }),
+  token: scalarField("token", { sensitive: true, type: "String!" }),
 };
 
 const CreateBrownfieldArtifactResultFields: TypeMeta["fields"] = {
@@ -21039,7 +21043,11 @@ const EnvironmentVariableWithSecretFields: TypeMeta["fields"] = {
   sensitive: scalarField("sensitive", { type: "Boolean!" }),
   type: scalarField("type", { type: "EnvironmentSecretType!", check: "string" }),
   updatedAt: scalarField("updatedAt", { type: "DateTime!", check: "string" }),
-  value: scalarField("value", { argTypes: { includeFileContent: "Boolean" }, type: "String" }),
+  value: scalarField("value", {
+    argTypes: { includeFileContent: "Boolean" },
+    sensitive: true,
+    type: "String",
+  }),
   visibility: scalarField("visibility", {
     type: "EnvironmentVariableVisibility!",
     check: "string",
@@ -21272,13 +21280,13 @@ const GenerateLogRocketOrganizationLinkResultFields: TypeMeta["fields"] = {
 
 const GenerateLogRocketReplayTokenResultFields: TypeMeta["fields"] = {
   orgSlug: scalarField("orgSlug", { type: "String!" }),
-  replayToken: scalarField("replayToken", { type: "String!" }),
+  replayToken: scalarField("replayToken", { sensitive: true, type: "String!" }),
 };
 
 const GenerateSentryTokenResultFields: TypeMeta["fields"] = {
   installationId: scalarField("installationId", { type: "ID!" }),
   orgSlug: scalarField("orgSlug", { type: "String!" }),
-  token: scalarField("token", { type: "String!" }),
+  token: scalarField("token", { sensitive: true, type: "String!" }),
 };
 
 const GetSignedAssetUploadSpecificationsResultFields: TypeMeta["fields"] = {
@@ -21556,12 +21564,6 @@ const GitHubRepositoryMetadataFields: TypeMeta["fields"] = {
 };
 
 const GitHubRepositoryMutationFields: TypeMeta["fields"] = {
-  configureEAS: objectField(
-    "configureEAS",
-    BackgroundJobReceipt,
-    { githubRepositoryId: "ID!" },
-    "BackgroundJobReceipt!",
-  ),
   createGitHubRepository: objectField(
     "createGitHubRepository",
     GitHubRepository,
@@ -22350,7 +22352,7 @@ const PostHogProjectFields: TypeMeta["fields"] = {
   ),
   posthogProjectIdentifier: scalarField("posthogProjectIdentifier", { type: "String!" }),
   posthogProjectName: scalarField("posthogProjectName", { type: "String!" }),
-  posthogProjectToken: scalarField("posthogProjectToken", { type: "String!" }),
+  posthogProjectToken: scalarField("posthogProjectToken", { sensitive: true, type: "String!" }),
   updatedAt: scalarField("updatedAt", { type: "DateTime!", check: "string" }),
 };
 
@@ -22389,12 +22391,12 @@ const PublicArtifactsFields: TypeMeta["fields"] = {
 };
 
 const RealtimeLogsCentrifugoConnectionTokenFields: TypeMeta["fields"] = {
-  token: scalarField("token", { type: "String!" }),
+  token: scalarField("token", { sensitive: true, type: "String!" }),
 };
 
 const RealtimeLogsCentrifugoSubscriptionTokenFields: TypeMeta["fields"] = {
   channel: scalarField("channel", { type: "String!" }),
-  token: scalarField("token", { type: "String!" }),
+  token: scalarField("token", { sensitive: true, type: "String!" }),
 };
 
 const RealtimeLogsMutationFields: TypeMeta["fields"] = {
@@ -22702,7 +22704,7 @@ const SecondFactorDeviceConfigurationResultFields: TypeMeta["fields"] = {
     undefined,
     "UserSecondFactorDevice!",
   ),
-  secret: scalarField("secret", { type: "String!" }),
+  secret: scalarField("secret", { sensitive: true, type: "String!" }),
 };
 
 const SecondFactorInitiationResultFields: TypeMeta["fields"] = {
@@ -22712,11 +22714,17 @@ const SecondFactorInitiationResultFields: TypeMeta["fields"] = {
     undefined,
     "[SecondFactorDeviceConfigurationResult!]!",
   ),
-  plaintextBackupCodes: scalarField("plaintextBackupCodes", { type: "[String!]!" }),
+  plaintextBackupCodes: scalarField("plaintextBackupCodes", {
+    sensitive: true,
+    type: "[String!]!",
+  }),
 };
 
 const SecondFactorRegenerateBackupCodesResultFields: TypeMeta["fields"] = {
-  plaintextBackupCodes: scalarField("plaintextBackupCodes", { type: "[String!]!" }),
+  plaintextBackupCodes: scalarField("plaintextBackupCodes", {
+    sensitive: true,
+    type: "[String!]!",
+  }),
 };
 
 const SentryInstallationFields: TypeMeta["fields"] = {
@@ -22818,10 +22826,10 @@ const SentryProjectMutationFields: TypeMeta["fields"] = {
 const ServeSimRunSessionRemoteConfigFields: TypeMeta["fields"] = {
   egressFingerprint: scalarField("egressFingerprint", { type: "String" }),
   egressPort: scalarField("egressPort", { type: "Int" }),
-  egressToken: scalarField("egressToken", { type: "String" }),
+  egressToken: scalarField("egressToken", { sensitive: true, type: "String" }),
   egressUrl: scalarField("egressUrl", { type: "String" }),
   previewApiUrl: scalarField("previewApiUrl", { type: "String" }),
-  previewToken: scalarField("previewToken", { type: "String" }),
+  previewToken: scalarField("previewToken", { sensitive: true, type: "String" }),
   previewUrl: scalarField("previewUrl", { type: "String!" }),
 };
 
@@ -22863,7 +22871,7 @@ const SnapbackAccessTokenResultFields: TypeMeta["fields"] = {
   controlPlaneUrl: scalarField("controlPlaneUrl", { type: "String!" }),
   environment: scalarField("environment", { type: "String!" }),
   expiresAt: scalarField("expiresAt", { type: "DateTime!", check: "string" }),
-  token: scalarField("token", { type: "String!" }),
+  token: scalarField("token", { sensitive: true, type: "String!" }),
 };
 
 const SnapbackDeploymentFields: TypeMeta["fields"] = {
@@ -23276,7 +23284,7 @@ const TurtleBrownfieldArtifactQueryFields: TypeMeta["fields"] = {
 const TurtleSshConnectionConfigFields: TypeMeta["fields"] = {
   host: scalarField("host", { type: "String!" }),
   reconnecting: scalarField("reconnecting", { type: "Boolean!" }),
-  secret: scalarField("secret", { type: "String!" }),
+  secret: scalarField("secret", { sensitive: true, type: "String!" }),
   type: scalarField("type", { type: "TurtleSshTransportType!", check: "string" }),
 };
 
@@ -24187,7 +24195,7 @@ const UserSecondFactorDeviceFields: TypeMeta["fields"] = {
 };
 
 const VexoAccountAccessTokenFields: TypeMeta["fields"] = {
-  access_token: scalarField("access_token", { type: "String!" }),
+  access_token: scalarField("access_token", { sensitive: true, type: "String!" }),
   expires_at: scalarField("expires_at", { type: "String" }),
   token_type: scalarField("token_type", { type: "String!" }),
 };
@@ -24263,10 +24271,10 @@ const ViewerUserPermissionFields: TypeMeta["fields"] = {
 const WebPreviewOnlyRunSessionRemoteConfigFields: TypeMeta["fields"] = {
   egressFingerprint: scalarField("egressFingerprint", { type: "String" }),
   egressPort: scalarField("egressPort", { type: "Int" }),
-  egressToken: scalarField("egressToken", { type: "String" }),
+  egressToken: scalarField("egressToken", { sensitive: true, type: "String" }),
   egressUrl: scalarField("egressUrl", { type: "String" }),
   previewApiUrl: scalarField("previewApiUrl", { type: "String" }),
-  webPreviewToken: scalarField("webPreviewToken", { type: "String" }),
+  webPreviewToken: scalarField("webPreviewToken", { sensitive: true, type: "String" }),
   webPreviewUrl: scalarField("webPreviewUrl", { type: "String!" }),
 };
 

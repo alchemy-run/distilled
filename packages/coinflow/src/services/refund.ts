@@ -823,8 +823,6 @@ export interface CrbMerchantSettings {
   environment?: CrbEnvironment | undefined;
   mcc?: string | undefined;
   businessType?: CrbBusinessType | undefined;
-  p2cVisaEnabled?: boolean | undefined;
-  p2cMastercardEnabled?: boolean | undefined;
 }
 export interface HighnoteMerchantSettings {
   businessId: string;
@@ -1130,7 +1128,7 @@ export interface ApplePayIntegratorRegistration {
 }
 export interface CardSettingsApplePayCertificates {
   merchantIdCert: string;
-  privatePem: string;
+  privatePem: Redacted.Redacted<string>;
   certPem: string;
   merchantDisplay: string;
   merchantIdentifier: string;
@@ -1943,6 +1941,19 @@ export interface PartialRecordCurrencyNumber {
 }
 export type CardPayoutProvider = "aptpay" | "checkbook" | "shift4" | "citcon" | "crb" | "MOCK";
 export type IMerchantStringP2cPayoutProvidersList = Array<CardPayoutProvider>;
+export type PartialRecordCardPayoutProviderCardTypeArrayAptpayList = Array<CardType>;
+export type PartialRecordCardPayoutProviderCardTypeArrayCheckbookList = Array<CardType>;
+export type PartialRecordCardPayoutProviderCardTypeArrayCitconList = Array<CardType>;
+export type PartialRecordCardPayoutProviderCardTypeArrayCrbList = Array<CardType>;
+export type PartialRecordCardPayoutProviderCardTypeArrayMOCKList = Array<CardType>;
+/** Make all properties in T optional */
+export interface PartialRecordCardPayoutProviderCardTypeArray {
+  aptpay?: PartialRecordCardPayoutProviderCardTypeArrayAptpayList | undefined;
+  checkbook?: PartialRecordCardPayoutProviderCardTypeArrayCheckbookList | undefined;
+  citcon?: PartialRecordCardPayoutProviderCardTypeArrayCitconList | undefined;
+  crb?: PartialRecordCardPayoutProviderCardTypeArrayCrbList | undefined;
+  MOCK?: PartialRecordCardPayoutProviderCardTypeArrayMOCKList | undefined;
+}
 export type ApplePayPayoutProvider = "aptpay" | "MOCK";
 export type VenmoPayoutProvider = "checkbook" | "citcon" | "mock" | "paypal";
 export type IMerchantStringVenmoPayoutProvidersList = Array<VenmoPayoutProvider>;
@@ -2321,6 +2332,7 @@ export interface IMerchantString {
   payoutFxMarkupBps?: PartialRecordCurrencyNumber | undefined;
   eftPayoutProvider?: EftPayoutProvider | undefined;
   p2cPayoutProviders?: IMerchantStringP2cPayoutProvidersList | undefined;
+  p2cPayoutCardNetworks?: PartialRecordCardPayoutProviderCardTypeArray | undefined;
   p2cPayoutProvider?: CardPayoutProvider | undefined;
   globalP2cPayoutProvider?: CardPayoutProvider | undefined;
   appleP2cPayoutProvider?: ApplePayPayoutProvider | undefined;
@@ -2421,6 +2433,12 @@ export interface IMerchantString {
 export type ICustomerStringMerchant = string | IMerchantString;
 export type FailedAttemptSetting = "Standard" | "Exempt";
 export type CustomerVerificationSetting = "Enforced" | "Exempt";
+export type CustomerCardRiskStateRequire3DS = "require_3ds";
+export type CustomerCardRiskStateBlocked = "blocked";
+/** Exempt is stored as `exempt3DS`; only the other non-default states live here. */
+export type ICustomerStringCardRiskState =
+  | CustomerCardRiskStateRequire3DS
+  | CustomerCardRiskStateBlocked;
 export type OverrideMethodCustomerOverride = "customer_override";
 export type EditorType = "Coinflow" | "Merchant" | "System" | "Isv";
 export interface CustomerOverrideAuditLog {
@@ -2552,6 +2570,8 @@ export interface ICustomerString {
   failedAttemptSetting: FailedAttemptSetting;
   verificationSetting: CustomerVerificationSetting;
   exempt3DS?: boolean | undefined;
+  /** Exempt is stored as `exempt3DS`; only the other non-default states live here. */
+  cardRiskState?: ICustomerStringCardRiskState | undefined;
   chargebackProtectionOverrideLog?: CustomerOverrideAuditLog | undefined;
   geoBlockOverride?: IGeoBlockOverride | undefined;
   /** Per-customer overrides of merchant `blockConfig`. Only honored when they raise the effective limit. */
@@ -3493,6 +3513,37 @@ export interface TokenSubtotal {
   /** Number of decimals for the token */
   decimals?: number | undefined;
 }
+export type ThreeDSReason =
+  | "merchant_request"
+  | "customer_setting"
+  | "rule"
+  | "amount_threshold"
+  | "fraud_hint"
+  | "coinflow_step_up"
+  | "external"
+  | "customer_exempt"
+  | "below_threshold"
+  | "sca_not_required"
+  | "flow_not_supported";
+export type CardRiskBlockReason = "rule" | "customer" | "email";
+export type CardRiskRuleAction = "require_3ds" | "block";
+export type CardRiskRuleMode = "live" | "shadow" | "disabled";
+export interface CardRiskRuleMatch {
+  ruleId: string;
+  name: string;
+  action: CardRiskRuleAction;
+  mode: CardRiskRuleMode;
+}
+export type CardRiskOutcomeMatchedRulesList = Array<CardRiskRuleMatch>;
+export interface CardRiskOutcome {
+  threeDSReason?: ThreeDSReason | undefined;
+  threeDSRuleId?: string | undefined;
+  threeDSRuleName?: string | undefined;
+  blockReason?: CardRiskBlockReason | undefined;
+  blockRuleId?: string | undefined;
+  blockRuleName?: string | undefined;
+  matchedRules?: CardRiskOutcomeMatchedRulesList | undefined;
+}
 export type Verification3DS = "Required" | "Exempt" | "NotApplicable";
 export type MobileWallet = "applePay" | "googlePay" | "paze";
 export type CardPaymentStatus =
@@ -3544,6 +3595,7 @@ export interface IPaymentStringCardInfo {
   tokenSubtotal?: TokenSubtotal | undefined;
   transaction?: string | undefined;
   secureTransactionId?: string | undefined;
+  cardRisk?: CardRiskOutcome | undefined;
   processed3DS?: Verification3DS | undefined;
   cardType?: CardType | undefined;
   last4?: string | undefined;
@@ -4401,6 +4453,7 @@ export interface IMerchantMongooseTypesObjectId {
   payoutFxMarkupBps?: PartialRecordCurrencyNumber | undefined;
   eftPayoutProvider?: EftPayoutProvider | undefined;
   p2cPayoutProviders?: IMerchantMongooseTypesObjectIdP2cPayoutProvidersList | undefined;
+  p2cPayoutCardNetworks?: PartialRecordCardPayoutProviderCardTypeArray | undefined;
   p2cPayoutProvider?: CardPayoutProvider | undefined;
   globalP2cPayoutProvider?: CardPayoutProvider | undefined;
   appleP2cPayoutProvider?: ApplePayPayoutProvider | undefined;
@@ -4501,6 +4554,10 @@ export interface IMerchantMongooseTypesObjectId {
   updatedAt?: string | undefined;
 }
 export type ICustomerMongooseTypesObjectIdMerchant = string | IMerchantMongooseTypesObjectId;
+/** Exempt is stored as `exempt3DS`; only the other non-default states live here. */
+export type ICustomerMongooseTypesObjectIdCardRiskState =
+  | CustomerCardRiskStateRequire3DS
+  | CustomerCardRiskStateBlocked;
 /** Per-customer overrides of merchant `blockConfig`. Only honored when they raise the effective limit. */
 export type ICustomerMongooseTypesObjectIdBlockConfigOverride = ICustomerStringBlockConfigOverride;
 export type ICustomerVerisoulMongooseTypesObjectIdCountriesList = Array<string>;
@@ -4558,6 +4615,8 @@ export interface ICustomerMongooseTypesObjectId {
   failedAttemptSetting: FailedAttemptSetting;
   verificationSetting: CustomerVerificationSetting;
   exempt3DS?: boolean | undefined;
+  /** Exempt is stored as `exempt3DS`; only the other non-default states live here. */
+  cardRiskState?: ICustomerMongooseTypesObjectIdCardRiskState | undefined;
   chargebackProtectionOverrideLog?: CustomerOverrideAuditLog | undefined;
   geoBlockOverride?: IGeoBlockOverride | undefined;
   /** Per-customer overrides of merchant `blockConfig`. Only honored when they raise the effective limit. */
@@ -4612,6 +4671,7 @@ export interface IPaymentMongooseTypesObjectIdCardInfo {
   tokenSubtotal?: TokenSubtotal | undefined;
   transaction?: string | undefined;
   secureTransactionId?: string | undefined;
+  cardRisk?: CardRiskOutcome | undefined;
   processed3DS?: Verification3DS | undefined;
   cardType?: CardType | undefined;
   last4?: string | undefined;

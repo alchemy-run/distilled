@@ -93,7 +93,6 @@ export type CountServersResponse = unknown;
 export type CreateServerRequestServerType = "deploy" | "build";
 export interface CreateServerRequest {
   name: string;
-  description: string | null;
   ipAddress: string;
   port: number;
   username: string;
@@ -109,7 +108,6 @@ export type DeleteServerResponse = unknown;
 export type GenerateServerConnectCommandRequestServerType = "deploy" | "build";
 export interface GenerateServerConnectCommandRequest {
   name: string;
-  description?: string | undefined;
   serverType?: GenerateServerConnectCommandRequestServerType | (string & {}) | undefined;
   enableDockerCleanup?: boolean | undefined;
   onboarding?: boolean | undefined;
@@ -123,7 +121,7 @@ export type GetServerAgentContainerMetricsRequestRange = "1h" | "12h" | "24h" | 
 export interface GetServerAgentContainerMetricsRequest {
   serverId?: string | undefined;
   serviceId?: string | undefined;
-  appName: string;
+  appName?: string | undefined;
   range: GetServerAgentContainerMetricsRequestRange | (string & {});
 }
 export type GetServerAgentContainerMetricsResponse = unknown;
@@ -199,7 +197,6 @@ export type SetupServerMonitoringResponse = unknown;
 export type UpdateServerRequestServerType = "deploy" | "build";
 export interface UpdateServerRequest {
   name: string;
-  description: string | null;
   serverId: string;
   ipAddress: string;
   port: number;
@@ -769,7 +766,7 @@ function __c1(j: number): any {
         S.Struct({
           serverId: S.optional(S.String.pipe(T.Query())),
           serviceId: S.optional(S.String.pipe(T.Query())),
-          appName: S.String.pipe(T.Query()),
+          appName: S.optional(S.String.pipe(T.Query())),
           range: S.String.pipe(T.Query()),
         }).pipe(T.Http({ method: "GET", uri: "/server.getAgentContainerMetrics", code: 200 })),
       ).annotate({ identifier: "GetServerAgentContainerMetricsRequest" });
@@ -957,7 +954,6 @@ function __c19(j: number): any {
       return S.suspend(() =>
         S.Struct({
           name: S.String,
-          description: S.NullOr(S.String),
           serverId: S.String,
           ipAddress: S.String,
           port: S.Number,
@@ -1031,7 +1027,6 @@ function __c26(j: number): any {
       return S.suspend(() =>
         S.Struct({
           name: S.String,
-          description: S.NullOr(S.String),
           ipAddress: S.String,
           port: S.Number,
           username: S.String,
@@ -1058,7 +1053,6 @@ function __c28(j: number): any {
       return S.suspend(() =>
         S.Struct({
           name: S.String,
-          description: S.optional(S.String),
           serverType: S.optional(S.String),
           enableDockerCleanup: S.optional(S.Boolean),
           onboarding: S.optional(S.Boolean),

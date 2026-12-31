@@ -29,7 +29,11 @@
  */
 
 import { operationConst, suspendConst, suspendRef, PURE } from "@distilled.cloud/dev/codegen/emit";
-import { errorCategories, type SdkSpec } from "@distilled.cloud/dev/codegen/generator";
+import {
+  ERROR_CATEGORIES_TRAIT,
+  errorCategories,
+  type SdkSpec,
+} from "@distilled.cloud/dev/codegen/generator";
 import { cyclicShapeIds } from "@distilled.cloud/dev/codegen/graph";
 import { q } from "@distilled.cloud/dev/codegen/naming";
 import {
@@ -715,6 +719,17 @@ function collectPayloadUnionShapeIds(model: SmithyModel): Set<string> {
   return ids;
 }
 
+type Traited = { traits?: Record<string, unknown> };
+type ShapeMember = Traited & { target: string };
+
+/** Whether @sensitive on a member, or on the shape that holds it, covers the member. */
+const isMarkedSensitive = (container: Traited, member: Traited): boolean =>
+  container.traits?.["smithy.api#sensitive"] != null ||
+  member.traits?.["smithy.api#sensitive"] != null;
+
+const isStringShape = (model: SmithyModel, id: string): boolean =>
+  id === "smithy.api#String" || model.shapes[id]?.type === "string";
+
 /** Shape ids carrying the @sensitive trait. */
 function collectSensitiveShapeIds(model: SmithyModel): Set<string> {
   const sensitiveShapeIds = new Set<string>();
@@ -833,6 +848,9 @@ function collectSoftRequiredMembers(
           tsType = (memberTargetShape && typeMap[memberTargetShape.type]) ?? "unknown";
         } else {
           tsType = shapeName;
+        }
+        if (isMarkedSensitive(shape, member) && isStringShape(model, member.target)) {
+          tsType = "redacted.Redacted<string>";
         }
 
         softRequiredMembers.push({ memberName, tsType });
@@ -1428,14 +1446,14 @@ export const awsSpec = (model: SmithyModel): SdkSpec => {
         // the last member. A `@sparse` list holds null elements.
         const elementType =
           shape.traits?.["smithy.api#sparse"] != null
-            ? `${tsTypeOf(shape.member.target)} | null`
-            : tsTypeOf(shape.member.target);
+            ? `${tsTypeOfMember(shape, shape.member)} | null`
+            : tsTypeOfMember(shape, shape.member);
         return elementType.includes("|") ? `(${elementType})[]` : `${elementType}[]`;
       }
       case "map": {
         // Include | undefined so users can pass objects with undefined
         // values (dropped during serialization); a `@sparse` map holds nulls.
-        const valueType = tsTypeOf(shape.value.target);
+        const valueType = tsTypeOfMember(shape, shape.value);
         const sparse = shape.traits?.["smithy.api#sparse"] != null ? " | null" : "";
         return `{ [key: string]: ${valueType}${sparse} | undefined }`;
       }
@@ -1449,11 +1467,34 @@ export const awsSpec = (model: SmithyModel): SdkSpec => {
   };
 
   /**
+   * Schema and type of a string, or a list of strings, that @sensitive on its
+   * member or container covers. Other targets keep their own schema.
+   */
+  const sensitiveRef = (
+    container: Traited,
+    member: ShapeMember,
+  ): { schema: string; tsType: string } | undefined => {
+    if (!isMarkedSensitive(container, member)) return undefined;
+    if (isStringShape(model, member.target)) {
+      return { schema: "SensitiveString", tsType: "redacted.Redacted<string>" };
+    }
+    const target = shapes[member.target];
+    if (target?.type === "list" && isStringShape(model, target.member.target)) {
+      return {
+        schema: `S.Array(${applyTraitsToSchema("SensitiveString", target.member.traits, undefined, undefined)})`,
+        tsType: "Array<redacted.Redacted<string>>",
+      };
+    }
+    return undefined;
+  };
+
+  /**
    * TS type of a member/element reference. Enum openness lives on the
    * ALIAS (`type X = "a" | (string & {})`, v0 surface), so references are
    * always the plain alias regardless of direction.
    */
-  const tsTypeAt = (target: string, _ownerName: string): string => tsTypeOf(target);
+  const tsTypeOfMember = (container: Traited, member: ShapeMember): string =>
+    sensitiveRef(container, member)?.tsType ?? tsTypeOf(member.target);
 
   // --- Member conversion (shared by structures and error classes) -----------
 
@@ -1467,9 +1508,9 @@ export const awsSpec = (model: SmithyModel): SdkSpec => {
   }
 
   const convertMember = (
-    ownerName: string,
+    owner: Traited,
     memberName: string,
-    member: { target: string; traits?: Record<string, unknown> },
+    member: ShapeMember,
     ctx: {
       isCurrentCyclic: boolean;
       isOperationInput: boolean;
@@ -1525,8 +1566,7 @@ export const awsSpec = (model: SmithyModel): SdkSpec => {
       tsType = `stream.Stream<${tsTypeOf(member.target)}, Error, never>`;
     } else {
       schema = schemaExprOf(member.target);
-      // Request-only owners re-open enum member references inline.
-      tsType = tsTypeAt(member.target, ownerName);
+      tsType = tsTypeOf(member.target);
     }
 
     // Timestamp members: the protocol's body format is the default only in
@@ -1597,28 +1637,10 @@ export const awsSpec = (model: SmithyModel): SdkSpec => {
       schema = suspendRef(schema, cyclicClasses.has(memberTargetName));
     }
 
-    // Member-level @sensitive (a patch in patches/<sdkId>/shapes.json; the
-    // published model only marks the target string shape). Swap the wire schema for
-    // SensitiveString: a secret is Redacted both ways. Responses decode to
-    // Redacted, and a request takes Redacted values (unwrapped for the wire).
-    // Upstream models also put @sensitive on non-string members; those
-    // keep their schema (the trait is informational there).
-    if (traits["smithy.api#sensitive"] != null && !isMemberErrorShape) {
-      const listMemberTarget =
-        memberTargetShape?.type === "list" ? memberTargetShape.member?.target : undefined;
-      const isStringList =
-        listMemberTarget !== undefined &&
-        (listMemberTarget === "smithy.api#String" || shapes[listMemberTarget]?.type === "string");
-      if (schema === "S.String") {
-        schema = "SensitiveString";
-        tsType = "redacted.Redacted<string>";
-      } else if (isStringList) {
-        // Sensitive list of strings (e.g. ElastiCache user Passwords) —
-        // each element decodes to Redacted, replacing the named list const.
-        schema = "S.Array(SensitiveString)";
-        tsType = "Array<redacted.Redacted<string>>";
-      }
-    }
+    // @sensitive on the member (a patch in patches/<sdkId>/shapes.json) or on
+    // the structure (upstream models): a secret is Redacted both ways.
+    const sensitive = sensitiveRef(owner, member);
+    if (sensitive) ({ schema, tsType } = sensitive);
 
     // "Soft required" (@clientOptional + @required): optional in the input
     // schema, required in output types.
@@ -1864,7 +1886,7 @@ export const awsSpec = (model: SmithyModel): SdkSpec => {
           const memberTargetName = formatName(def.member.target);
           const isSparse = def.traits?.["smithy.api#sparse"] != null;
 
-          let innerType = schemaExprOf(def.member.target);
+          let innerType = sensitiveRef(def, def.member)?.schema ?? schemaExprOf(def.member.target);
           if (errorShapeIds.has(def.member.target)) {
             innerType = suspendRef(innerType);
           } else if (cyclicSchemas.has(memberTargetName)) {
@@ -1881,8 +1903,8 @@ export const awsSpec = (model: SmithyModel): SdkSpec => {
           // A `@sparse` list holds null elements, sent and returned as null.
           if (isSparse) innerType = `S.NullOr(${innerType})`;
           const memberTsType = isSparse
-            ? `${tsTypeAt(def.member.target, name)} | null`
-            : tsTypeAt(def.member.target, name);
+            ? `${tsTypeOfMember(def, def.member)} | null`
+            : tsTypeOfMember(def, def.member);
           const memberTsTypeForArray = memberTsType.includes("|")
             ? `(${memberTsType})`
             : memberTsType;
@@ -1902,7 +1924,8 @@ export const awsSpec = (model: SmithyModel): SdkSpec => {
           const valueTargetName = formatName(def.value.target);
           const isSparse = def.traits?.["smithy.api#sparse"] != null;
           const keySchema = schemaExprOf(def.key.target);
-          const valueSchema = schemaExprOf(def.value.target);
+          const valueSchema =
+            sensitiveRef(def, def.value)?.schema ?? schemaExprOf(def.value.target);
           const keyShape = def.key.target.startsWith("smithy.api#") ? null : shapes[def.key.target];
           // Enum keys need a partial mapped type: AWS returns partial maps
           // (not every enum value present).
@@ -1947,8 +1970,8 @@ export const awsSpec = (model: SmithyModel): SdkSpec => {
           // A `@sparse` map holds null values, sent and returned as null.
           if (isSparse) wrappedValue = `S.NullOr(${wrappedValue})`;
           const valueTsType = isSparse
-            ? `${tsTypeAt(def.value.target, name)} | null`
-            : tsTypeAt(def.value.target, name);
+            ? `${tsTypeOfMember(def, def.value)} | null`
+            : tsTypeOfMember(def, def.value);
           // Value piped through S.optional so undefined values are accepted
           // (and dropped during serialization).
           const recordExpr = `S.Record(${wrappedKey}, ${wrappedValue}.pipe(S.optional))${sparsePipe}`;
@@ -1981,7 +2004,7 @@ export const awsSpec = (model: SmithyModel): SdkSpec => {
           const variantTypes: string[] = [];
           for (const [memberName, member] of memberEntries) {
             const memberTargetName = formatName(member.target);
-            let wrapped = schemaExprOf(member.target);
+            let wrapped = sensitiveRef(def, member)?.schema ?? schemaExprOf(member.target);
             if (errorShapeIds.has(member.target)) {
               wrapped = suspendRef(wrapped);
             } else if (isCurrentCyclic && cyclicSchemas.has(memberTargetName)) {
@@ -2003,7 +2026,7 @@ export const awsSpec = (model: SmithyModel): SdkSpec => {
                 : "";
             wrappedMembers.push(`S.Struct({ ${memberName}: ${wrapped} })${encodeKeys}`);
             variantTypes.push(
-              generateUnionVariant(allMemberNames, memberName, tsTypeAt(member.target, name)),
+              generateUnionVariant(allMemberNames, memberName, tsTypeOfMember(def, member)),
             );
           }
           const typeAlias = `export type ${name} = ${variantTypes.join(" | ")};`;
@@ -2050,7 +2073,7 @@ export const awsSpec = (model: SmithyModel): SdkSpec => {
               { target: string; traits?: Record<string, unknown> }
             >,
           ).map(([memberName, member]) =>
-            convertMember(name, memberName, member, {
+            convertMember(def, memberName, member, {
               isCurrentCyclic,
               isOperationInput,
               isOperationOutput,
@@ -2160,7 +2183,7 @@ export const awsSpec = (model: SmithyModel): SdkSpec => {
             { target: string; traits?: Record<string, unknown> }
           >,
         ).map(([memberName, member]) =>
-          convertMember(name, memberName, member, {
+          convertMember(def, memberName, member, {
             isCurrentCyclic: cyclicSchemas.has(name),
             isOperationInput: false,
             isOperationOutput: false,
@@ -2244,13 +2267,20 @@ export const awsSpec = (model: SmithyModel): SdkSpec => {
         // (`smithy.api#httpError`, `smithy.api#retryable` and
         // `distilled.errors#categories`), the same one every other SDK uses.
         // AWS's own retry codes and the name heuristics run last.
+        // A declared quota is not a rate limit: waiting doesn't clear it, so a
+        // `*LimitExceeded` name must not make it retryable.
+        const declaredQuota = (
+          shapeTraits?.[ERROR_CATEGORIES_TRAIT] as readonly string[] | undefined
+        )?.includes("QuotaError");
         categories.push(
           ...errorCategories(shapeTraits, [
             ...awsRetryCategories(
               errorTraits?.awsQueryError?.code ?? name,
               errorTraits?.httpError ?? errorTraits?.awsQueryError?.httpResponseCode,
             ),
-            ...inferCategoriesFromName(name),
+            ...inferCategoriesFromName(name).filter(
+              (category) => !(declaredQuota && category === "ThrottlingError"),
+            ),
           ]).map((cat) => `C.with${cat}`),
         );
 

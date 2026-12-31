@@ -502,12 +502,15 @@ export type ActivePlatformFlag =
   | "CS_MCP"
   | "CS_MCP_EXPRESS"
   | "CTRD_IMAGE_STORE_ROLLOUT"
+  | "CVE_SHADOW_READS"
   | "DEFAULT_USAGE_ALERTS"
   | "DEK_REGISTRY_CACHE"
   | "DEK_REGISTRY_RECORD_ON_MISS"
   | "DEMO_PERCENTAGE_ROLLOUT"
   | "DEPLOYMENT_ARCHIVE_PRODUCE"
+  | "DEPLOYMENT_ARCHIVE_READ"
   | "DEPLOYMENT_DIAGNOSIS_KILLSWITCH"
+  | "DEPLOYMENT_PRUNE"
   | "DEPLOYMENT_RETENTION_ARCHIVE"
   | "DEPLOYMENT_RETENTION_SEED"
   | "DEPLOY_SUPERSEDE_ON_PUSH"
@@ -919,12 +922,15 @@ export type PlatformFeatureFlag =
   | "CS_MCP"
   | "CS_MCP_EXPRESS"
   | "CTRD_IMAGE_STORE_ROLLOUT"
+  | "CVE_SHADOW_READS"
   | "DEFAULT_USAGE_ALERTS"
   | "DEK_REGISTRY_CACHE"
   | "DEK_REGISTRY_RECORD_ON_MISS"
   | "DEMO_PERCENTAGE_ROLLOUT"
   | "DEPLOYMENT_ARCHIVE_PRODUCE"
+  | "DEPLOYMENT_ARCHIVE_READ"
   | "DEPLOYMENT_DIAGNOSIS_KILLSWITCH"
+  | "DEPLOYMENT_PRUNE"
   | "DEPLOYMENT_RETENTION_ARCHIVE"
   | "DEPLOYMENT_RETENTION_SEED"
   | "DEPLOY_SUPERSEDE_ON_PUSH"
@@ -1119,6 +1125,15 @@ export type SandboxStatus =
   | "FAILED"
   | "RUNNING"
   | "SLEEPING";
+
+/** Lifecycle state of a temporary volume attached to a sandbox. */
+export type SandboxTempVolumeState =
+  | "DELETED"
+  | "DELETING"
+  | "PROMOTING"
+  | "PROVISIONING"
+  | "READY"
+  | "UNKNOWN";
 
 export type SandboxTemplateBuildStatus = "BUILDING" | "FAILED" | "PENDING" | "READY";
 
@@ -3091,13 +3106,21 @@ export interface customerTogglePayoutsToCreditsInput {
   readonly isWithdrawingToCredits: boolean;
 }
 
-export type NotificationDeliveryUpdate = NotificationDeliveryCreated | NotificationDeliveryResolved;
+export interface NotificationDeliveryUpdate {
+  readonly __typename: "NotificationDeliveryCreated" | "NotificationDeliveryResolved";
+}
 
-export type ObservabilityDashboardMonitorConfig = MonitorThresholdConfig;
+export interface ObservabilityDashboardMonitorConfig {
+  readonly __typename: "MonitorThresholdConfig";
+}
 
-export type PublicProjectInvitation = InviteCode | ProjectInvitation;
+export interface PublicProjectInvitation {
+  readonly __typename: "InviteCode" | "ProjectInvitation";
+}
 
-export type RailqlResult = RailqlRowsResult | RailqlScalarResult | RailqlSeriesResult;
+export interface RailqlResult {
+  readonly __typename: "RailqlRowsResult" | "RailqlScalarResult" | "RailqlSeriesResult";
+}
 
 export interface AccessGroup {
   readonly createdAt: string;
@@ -3226,7 +3249,7 @@ export interface AllDomains {
 export interface ApiToken {
   readonly createdAt: string;
   readonly creator: UserSummary;
-  readonly displayToken: string;
+  readonly displayToken: Redacted.Redacted<string>;
   readonly expiresAt: string | null;
   readonly id: string;
   readonly name: string;
@@ -3310,7 +3333,7 @@ export interface BucketInstanceDetails {
 }
 
 export interface BucketS3CompatibleCredentials {
-  readonly accessKeyId: string;
+  readonly accessKeyId: Redacted.Redacted<string>;
   readonly bucketName: string;
   readonly createdAt: string;
   readonly endpoint: string;
@@ -3417,6 +3440,7 @@ export interface CloudAgent {
   readonly sessions: ReadonlyArray<CloudAgentSnapshot>;
   readonly source: CloudAgentSource | null;
   readonly status: "CRASHED" | "DELETING" | "FAILED" | "RUNNING" | "SLEEPING" | "STARTING";
+  readonly tempVolumes: ReadonlyArray<SandboxTempVolume>;
   readonly viewerCanDrive: boolean;
   readonly workStatus: CloudAgentWorkStatus;
 }
@@ -4810,7 +4834,7 @@ export interface ObservabilityDashboardItemInstance {
 
 export interface ObservabilityDashboardMonitor {
   readonly alerts: ReadonlyArray<ObservabilityDashboardAlert>;
-  readonly config: MonitorThresholdConfig;
+  readonly config: ObservabilityDashboardMonitorConfig;
   readonly createdAt: string;
   readonly id: string;
   readonly updatedAt: string;
@@ -4968,12 +4992,15 @@ export interface PlatformFeatureFlagStatus {
     | "CS_MCP"
     | "CS_MCP_EXPRESS"
     | "CTRD_IMAGE_STORE_ROLLOUT"
+    | "CVE_SHADOW_READS"
     | "DEFAULT_USAGE_ALERTS"
     | "DEK_REGISTRY_CACHE"
     | "DEK_REGISTRY_RECORD_ON_MISS"
     | "DEMO_PERCENTAGE_ROLLOUT"
     | "DEPLOYMENT_ARCHIVE_PRODUCE"
+    | "DEPLOYMENT_ARCHIVE_READ"
     | "DEPLOYMENT_DIAGNOSIS_KILLSWITCH"
+    | "DEPLOYMENT_PRUNE"
     | "DEPLOYMENT_RETENTION_ARCHIVE"
     | "DEPLOYMENT_RETENTION_SEED"
     | "DEPLOY_SUPERSEDE_ON_PUSH"
@@ -5452,7 +5479,7 @@ export interface ProjectServicesConnectionEdge {
 
 export interface ProjectToken {
   readonly createdAt: string;
-  readonly displayToken: string;
+  readonly displayToken: Redacted.Redacted<string>;
   readonly environment: Environment;
   readonly environmentId: string;
   readonly id: string;
@@ -6136,6 +6163,7 @@ export interface Sandbox {
   readonly region: string;
   readonly sleepAfterIdleMinutes: number | null;
   readonly status: "CREATING" | "DESTROYED" | "DESTROYING" | "FAILED" | "RUNNING" | "SLEEPING";
+  readonly tempVolumes: ReadonlyArray<SandboxTempVolume>;
 }
 
 /** A bootable snapshot of a sandbox's disk, scoped to an environment. Built from a template recipe or captured from a running sandbox. */
@@ -6177,6 +6205,13 @@ export interface SandboxSessionRunState {
   readonly exitCode: number;
   readonly exitedAt: string | null;
   readonly running: boolean;
+}
+
+/** One temporary volume attached to a sandbox or cloud agent. */
+export interface SandboxTempVolume {
+  readonly mountPath: string;
+  readonly sizeMb: number | null;
+  readonly state: "DELETED" | "DELETING" | "PROMOTING" | "PROVISIONING" | "READY" | "UNKNOWN";
 }
 
 /** The state of a template build, derived from its workflow and the existence of its checkpoint. READY means the checkpoint exists and can be booted. */
@@ -6796,12 +6831,15 @@ export interface User {
     | "CS_MCP"
     | "CS_MCP_EXPRESS"
     | "CTRD_IMAGE_STORE_ROLLOUT"
+    | "CVE_SHADOW_READS"
     | "DEFAULT_USAGE_ALERTS"
     | "DEK_REGISTRY_CACHE"
     | "DEK_REGISTRY_RECORD_ON_MISS"
     | "DEMO_PERCENTAGE_ROLLOUT"
     | "DEPLOYMENT_ARCHIVE_PRODUCE"
+    | "DEPLOYMENT_ARCHIVE_READ"
     | "DEPLOYMENT_DIAGNOSIS_KILLSWITCH"
+    | "DEPLOYMENT_PRUNE"
     | "DEPLOYMENT_RETENTION_ARCHIVE"
     | "DEPLOYMENT_RETENTION_SEED"
     | "DEPLOY_SUPERSEDE_ON_PUSH"
@@ -9235,6 +9273,12 @@ export const SandboxSessionRunState: TypeMeta = {
     return SandboxSessionRunStateFields;
   },
 };
+export const SandboxTempVolume: TypeMeta = {
+  name: "SandboxTempVolume",
+  get fields() {
+    return SandboxTempVolumeFields;
+  },
+};
 export const SandboxTemplateBuild: TypeMeta = {
   name: "SandboxTemplateBuild",
   get fields() {
@@ -9933,7 +9977,7 @@ const AllDomainsFields: TypeMeta["fields"] = {
 const ApiTokenFields: TypeMeta["fields"] = {
   createdAt: scalarField("createdAt", { type: "DateTime!", check: "string" }),
   creator: objectField("creator", UserSummary, undefined, "UserSummary!"),
-  displayToken: scalarField("displayToken", { type: "String!" }),
+  displayToken: scalarField("displayToken", { sensitive: true, type: "String!" }),
   expiresAt: scalarField("expiresAt", { type: "DateTime", check: "string" }),
   id: scalarField("id", { type: "ID!" }),
   name: scalarField("name", { type: "String!" }),
@@ -10015,7 +10059,7 @@ const BucketInstanceDetailsFields: TypeMeta["fields"] = {
 };
 
 const BucketS3CompatibleCredentialsFields: TypeMeta["fields"] = {
-  accessKeyId: scalarField("accessKeyId", { type: "String!" }),
+  accessKeyId: scalarField("accessKeyId", { sensitive: true, type: "String!" }),
   bucketName: scalarField("bucketName", { type: "String!" }),
   createdAt: scalarField("createdAt", { type: "DateTime!", check: "string" }),
   endpoint: scalarField("endpoint", { type: "String!" }),
@@ -10114,6 +10158,7 @@ const CloudAgentFields: TypeMeta["fields"] = {
   sessions: listField("sessions", CloudAgentSnapshot, undefined, "[CloudAgentSnapshot!]!"),
   source: objectField("source", CloudAgentSource, undefined, "CloudAgentSource"),
   status: scalarField("status", { type: "CloudAgentStatus!", check: "string" }),
+  tempVolumes: listField("tempVolumes", SandboxTempVolume, undefined, "[SandboxTempVolume!]!"),
   viewerCanDrive: scalarField("viewerCanDrive", { type: "Boolean!" }),
   workStatus: objectField("workStatus", CloudAgentWorkStatus, undefined, "CloudAgentWorkStatus!"),
 };
@@ -12135,7 +12180,7 @@ const ProjectServicesConnectionEdgeFields: TypeMeta["fields"] = {
 
 const ProjectTokenFields: TypeMeta["fields"] = {
   createdAt: scalarField("createdAt", { type: "DateTime!", check: "string" }),
-  displayToken: scalarField("displayToken", { type: "String!" }),
+  displayToken: scalarField("displayToken", { sensitive: true, type: "String!" }),
   environment: objectField("environment", Environment, undefined, "Environment!"),
   environmentId: scalarField("environmentId", { type: "String!" }),
   id: scalarField("id", { type: "ID!" }),
@@ -12973,6 +13018,7 @@ const SandboxFields: TypeMeta["fields"] = {
   region: scalarField("region", { type: "String!" }),
   sleepAfterIdleMinutes: scalarField("sleepAfterIdleMinutes", { type: "Int" }),
   status: scalarField("status", { type: "SandboxStatus!", check: "string" }),
+  tempVolumes: listField("tempVolumes", SandboxTempVolume, undefined, "[SandboxTempVolume!]!"),
 };
 
 const SandboxCheckpointFields: TypeMeta["fields"] = {
@@ -13010,6 +13056,12 @@ const SandboxSessionRunStateFields: TypeMeta["fields"] = {
   exitCode: scalarField("exitCode", { type: "Int!" }),
   exitedAt: scalarField("exitedAt", { type: "DateTime", check: "string" }),
   running: scalarField("running", { type: "Boolean!" }),
+};
+
+const SandboxTempVolumeFields: TypeMeta["fields"] = {
+  mountPath: scalarField("mountPath", { type: "String!" }),
+  sizeMb: scalarField("sizeMb", { type: "Int" }),
+  state: scalarField("state", { type: "SandboxTempVolumeState!", check: "string" }),
 };
 
 const SandboxTemplateBuildFields: TypeMeta["fields"] = {
@@ -15576,10 +15628,16 @@ export const Railway = {
     ),
   projectInvitation: (args: {
     readonly code: Redacted.Redacted<string>;
-  }): Query<InviteCode | ProjectInvitation, RailwayGlobalError> =>
-    rootLeaf("query", "projectInvitation", false, args, { code: "String!" }, globalErrors, {
-      type: "PublicProjectInvitation!",
-    }),
+  }): Query<PublicProjectInvitation, RailwayGlobalError> =>
+    root(
+      "query",
+      "projectInvitation",
+      PublicProjectInvitation,
+      args,
+      { code: "String!" },
+      globalErrors,
+      { type: "PublicProjectInvitation!" },
+    ),
   projectInvitations: (args: {
     readonly id: string;
   }): Query<ReadonlyArray<ProjectInvitation>, RailwayGlobalError> =>
@@ -15764,11 +15822,11 @@ export const Railway = {
     readonly rows?: RailqlRowsInput | null | undefined;
     readonly stepSeconds?: number | null | undefined;
     readonly workspaceId?: string | null | undefined;
-  }): Query<RailqlRowsResult | RailqlScalarResult | RailqlSeriesResult, RailwayGlobalError> =>
-    rootLeaf(
+  }): Query<RailqlResult, RailwayGlobalError> =>
+    root(
       "query",
       "railqlQuery",
-      false,
+      RailqlResult,
       args,
       {
         endDate: "DateTime",
@@ -17222,6 +17280,20 @@ export const Railway = {
       { input: "CloudAgentTaskRespondInput!" },
       globalErrors,
       { type: "CloudAgentTaskRespondResult!" },
+    ),
+  cloudAgentTempVolumePromote: (args: {
+    readonly cloudAgentId: string;
+    readonly environmentId: string;
+    readonly mountPath: string;
+  }): Query<Volume, RailwayGlobalError> =>
+    root(
+      "mutation",
+      "cloudAgentTempVolumePromote",
+      Volume,
+      args,
+      { cloudAgentId: "ID!", environmentId: "ID!", mountPath: "String!" },
+      globalErrors,
+      { type: "Volume!" },
     ),
   cloudAgentUnarchive: (args: { readonly id: string }): Query<boolean, RailwayGlobalError> =>
     rootLeaf("mutation", "cloudAgentUnarchive", false, args, { id: "ID!" }, globalErrors, {
@@ -18726,6 +18798,20 @@ export const Railway = {
       { environmentId: "String!", input: "SandboxTemplateInput!" },
       globalErrors,
       { type: "SandboxTemplateBuild!" },
+    ),
+  sandboxTempVolumePromote: (args: {
+    readonly environmentId: string;
+    readonly mountPath: string;
+    readonly sandboxId: string;
+  }): Query<Volume, RailwayGlobalError> =>
+    root(
+      "mutation",
+      "sandboxTempVolumePromote",
+      Volume,
+      args,
+      { environmentId: "String!", mountPath: "String!", sandboxId: "String!" },
+      globalErrors,
+      { type: "Volume!" },
     ),
   serviceConnect: (args: {
     readonly id: string;

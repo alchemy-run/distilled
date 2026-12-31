@@ -91,11 +91,11 @@ export interface PasswordQualityPolicyRequiredClasses {
 /** Deprecated. Use Smart instead. */
 export interface PasswordQualityPolicyMinLengthByClassSettings {
   /** Minimum length for passwords with one character class. */
-  one?: string | undefined;
+  one?: bigint | undefined;
   /** Minimum length for passwords with two character classes. */
-  two?: string | undefined;
+  two?: bigint | undefined;
   /** Minimum length for passwords with three character classes. */
-  three?: string | undefined;
+  three?: bigint | undefined;
 }
 /** Fixed complexity policy enforces uniform password rules with required character classes and minimum length. */
 export interface PasswordQualityPolicyFixed {
@@ -108,29 +108,29 @@ export interface PasswordQualityPolicyFixed {
   /** Whether special characters are required in the password. */
   specialsRequired?: boolean | undefined;
   /** Minimum length required for all passwords. */
-  minLength?: string | undefined;
+  minLength?: bigint | undefined;
 }
 /** Smart complexity policy applies adaptive requirements based on character class diversity. Zero value means passwords with this number of classes are forbidden. */
 export interface PasswordQualityPolicySmart {
   /** For passwords with one class of characters */
-  oneClass?: string | undefined;
+  oneClass?: bigint | undefined;
   /** For passwords with two classes of characters */
-  twoClasses?: string | undefined;
+  twoClasses?: bigint | undefined;
   /** For passwords with three classes of characters */
-  threeClasses?: string | undefined;
+  threeClasses?: bigint | undefined;
   /** For passwords with all four classes of characters */
-  fourClasses?: string | undefined;
+  fourClasses?: bigint | undefined;
 }
 /** Policy that defines password quality requirements. */
 export interface PasswordQualityPolicy {
   /** Whether passwords similar to previous ones are allowed. */
   allowSimilar?: boolean | undefined;
   /** Maximum password length. Zero means no maximum length is enforced. */
-  maxLength?: string | undefined;
+  maxLength?: bigint | undefined;
   /** Deprecated. Use Fixed instead. */
-  minLength?: string | undefined;
+  minLength?: bigint | undefined;
   /** Minimum length of substrings to check for similarity to vulnerable sequences. */
-  matchLength?: string | undefined;
+  matchLength?: bigint | undefined;
   /** Deprecated. Use Fixed instead. */
   requiredClasses?: PasswordQualityPolicyRequiredClasses | undefined;
   /** Deprecated. Use Smart instead. */
@@ -143,9 +143,9 @@ export interface PasswordQualityPolicy {
 /** Policy that defines password lifetime requirements. */
 export interface PasswordLifetimePolicy {
   /** Minimum number of days before a password can be changed. */
-  minDaysCount?: string | undefined;
+  minDaysCount?: bigint | undefined;
   /** Maximum number of days a password remains valid. Zero means passwords never expire. */
-  maxDaysCount?: string | undefined;
+  maxDaysCount?: bigint | undefined;
 }
 /** Policy that defines protection against brute force attacks. Zero or empty values disable bruteforce protection. */
 export interface BruteforceProtectionPolicy {
@@ -154,7 +154,7 @@ export interface BruteforceProtectionPolicy {
   /** Duration of the block after too many failed attempts. */
   block?: string | undefined;
   /** Number of failed attempts allowed within the window before blocking. */
-  attempts?: string | undefined;
+  attempts?: bigint | undefined;
 }
 /** Policy that defines password blacklist requirements. */
 export interface PasswordBlacklistPolicy {
@@ -365,7 +365,7 @@ export interface ListAccessBindingsRequest {
   /** ID of the resource to list access bindings for. To get the resource ID, use a corresponding List request. For example, use the [yandex.cloud.resourcemanager.v1.CloudService.List] request to get the Cloud resource ID. */
   resourceId: string;
   /** The maximum number of results per page that should be returned. If the number of available results is larger than [page_size], the service returns a [ListAccessBindingsResponse.next_page_token] that can be used to get the next page of results in subsequent list requests. Default value: 100. */
-  pageSize?: string | undefined;
+  pageSize?: bigint | undefined;
   /** Page token. Set [page_token] to the [ListAccessBindingsResponse.next_page_token] returned by a previous list request to get the next page of results. */
   pageToken?: string | undefined;
 }
@@ -395,7 +395,7 @@ export interface ListDomainsRequest {
   /** ID of the userpool to list domains for. */
   userpoolId: string;
   /** The maximum number of results per page to return. */
-  pageSize?: string | undefined;
+  pageSize?: bigint | undefined;
   /** Page token for pagination. */
   pageToken?: string | undefined;
   /** A filter expression that filters resources listed in the response. */
@@ -429,7 +429,7 @@ export interface ListOperationsRequest {
   /** ID of the userpool to list operations for. */
   userpoolId: string;
   /** The maximum number of results per page to return. */
-  pageSize?: string | undefined;
+  pageSize?: bigint | undefined;
   /** Page token for pagination. */
   pageToken?: string | undefined;
 }
@@ -465,7 +465,7 @@ export interface ListUserpoolsRequest {
   /** ID of the organization to list userpools in. */
   organizationId?: string | undefined;
   /** The maximum number of results per page to return. If the number of available results is larger than [page_size], the service returns a [ListUserpoolsResponse.next_page_token] that can be used to get the next page of results in subsequent list requests. Default value: 100. */
-  pageSize?: string | undefined;
+  pageSize?: bigint | undefined;
   /** Page token. To get the next page of results, set [page_token] to the [ListUserpoolsResponse.next_page_token] returned by a previous list request. */
   pageToken?: string | undefined;
   /** A filter expression that filters resources listed in the response. */
@@ -1033,9 +1033,9 @@ function __c3(j: number): any {
     case 3:
       return S.suspend(() =>
         S.Struct({
-          one: S.optional(S.String).pipe(S.withDecodingDefaultKey("0")),
-          two: S.optional(S.String).pipe(S.withDecodingDefaultKey("0")),
-          three: S.optional(S.String).pipe(S.withDecodingDefaultKey("0")),
+          one: S.optional(S.BigInt.pipe(T.BigIntString())).pipe(S.withDecodingDefaultKey("0")),
+          two: S.optional(S.BigInt.pipe(T.BigIntString())).pipe(S.withDecodingDefaultKey("0")),
+          three: S.optional(S.BigInt.pipe(T.BigIntString())).pipe(S.withDecodingDefaultKey("0")),
         }),
       ).annotate({ identifier: "PasswordQualityPolicyMinLengthByClassSettings" });
     case 4:
@@ -1045,25 +1045,39 @@ function __c3(j: number): any {
           uppersRequired: S.optional(S.Boolean).pipe(S.withDecodingDefaultKey(false)),
           digitsRequired: S.optional(S.Boolean).pipe(S.withDecodingDefaultKey(false)),
           specialsRequired: S.optional(S.Boolean).pipe(S.withDecodingDefaultKey(false)),
-          minLength: S.optional(S.String).pipe(S.withDecodingDefaultKey("0")),
+          minLength: S.optional(S.BigInt.pipe(T.BigIntString())).pipe(
+            S.withDecodingDefaultKey("0"),
+          ),
         }),
       ).annotate({ identifier: "PasswordQualityPolicyFixed" });
     case 5:
       return S.suspend(() =>
         S.Struct({
-          oneClass: S.optional(S.String).pipe(S.withDecodingDefaultKey("0")),
-          twoClasses: S.optional(S.String).pipe(S.withDecodingDefaultKey("0")),
-          threeClasses: S.optional(S.String).pipe(S.withDecodingDefaultKey("0")),
-          fourClasses: S.optional(S.String).pipe(S.withDecodingDefaultKey("0")),
+          oneClass: S.optional(S.BigInt.pipe(T.BigIntString())).pipe(S.withDecodingDefaultKey("0")),
+          twoClasses: S.optional(S.BigInt.pipe(T.BigIntString())).pipe(
+            S.withDecodingDefaultKey("0"),
+          ),
+          threeClasses: S.optional(S.BigInt.pipe(T.BigIntString())).pipe(
+            S.withDecodingDefaultKey("0"),
+          ),
+          fourClasses: S.optional(S.BigInt.pipe(T.BigIntString())).pipe(
+            S.withDecodingDefaultKey("0"),
+          ),
         }),
       ).annotate({ identifier: "PasswordQualityPolicySmart" });
     case 6:
       return S.suspend(() =>
         S.Struct({
           allowSimilar: S.optional(S.Boolean).pipe(S.withDecodingDefaultKey(false)),
-          maxLength: S.optional(S.String).pipe(S.withDecodingDefaultKey("0")),
-          minLength: S.optional(S.String).pipe(S.withDecodingDefaultKey("0")),
-          matchLength: S.optional(S.String).pipe(S.withDecodingDefaultKey("0")),
+          maxLength: S.optional(S.BigInt.pipe(T.BigIntString())).pipe(
+            S.withDecodingDefaultKey("0"),
+          ),
+          minLength: S.optional(S.BigInt.pipe(T.BigIntString())).pipe(
+            S.withDecodingDefaultKey("0"),
+          ),
+          matchLength: S.optional(S.BigInt.pipe(T.BigIntString())).pipe(
+            S.withDecodingDefaultKey("0"),
+          ),
           requiredClasses: S.optional(__S(50, __c3, 2)),
           minLengthByClassSettings: S.optional(__S(51, __c3, 3)),
           fixed: S.optional(__S(52, __c3, 4)),
@@ -1073,8 +1087,12 @@ function __c3(j: number): any {
     case 7:
       return S.suspend(() =>
         S.Struct({
-          minDaysCount: S.optional(S.String).pipe(S.withDecodingDefaultKey("0")),
-          maxDaysCount: S.optional(S.String).pipe(S.withDecodingDefaultKey("0")),
+          minDaysCount: S.optional(S.BigInt.pipe(T.BigIntString())).pipe(
+            S.withDecodingDefaultKey("0"),
+          ),
+          maxDaysCount: S.optional(S.BigInt.pipe(T.BigIntString())).pipe(
+            S.withDecodingDefaultKey("0"),
+          ),
         }),
       ).annotate({ identifier: "PasswordLifetimePolicy" });
     case 8:
@@ -1082,7 +1100,7 @@ function __c3(j: number): any {
         S.Struct({
           window: S.optional(S.String),
           block: S.optional(S.String),
-          attempts: S.optional(S.String).pipe(S.withDecodingDefaultKey("0")),
+          attempts: S.optional(S.BigInt.pipe(T.BigIntString())).pipe(S.withDecodingDefaultKey("0")),
         }),
       ).annotate({ identifier: "BruteforceProtectionPolicy" });
     case 9:
@@ -1319,7 +1337,7 @@ function __c14(j: number): any {
       return S.suspend(() =>
         S.Struct({
           resourceId: S.String.pipe(T.Label()),
-          pageSize: S.optional(S.String.pipe(T.Query())),
+          pageSize: S.optional(S.BigInt.pipe(T.BigIntString()).pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
@@ -1370,7 +1388,7 @@ function __c17(j: number): any {
       return S.suspend(() =>
         S.Struct({
           userpoolId: S.String.pipe(T.Label()),
-          pageSize: S.optional(S.String.pipe(T.Query())),
+          pageSize: S.optional(S.BigInt.pipe(T.BigIntString()).pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
           filter: S.optional(S.String.pipe(T.Query())),
         }).pipe(
@@ -1399,7 +1417,7 @@ function __c18(j: number): any {
       return S.suspend(() =>
         S.Struct({
           userpoolId: S.String.pipe(T.Label()),
-          pageSize: S.optional(S.String.pipe(T.Query())),
+          pageSize: S.optional(S.BigInt.pipe(T.BigIntString()).pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
@@ -1427,7 +1445,7 @@ function __c19(j: number): any {
       return S.suspend(() =>
         S.Struct({
           organizationId: S.optional(S.String.pipe(T.Query())),
-          pageSize: S.optional(S.String.pipe(T.Query())),
+          pageSize: S.optional(S.BigInt.pipe(T.BigIntString()).pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
           filter: S.optional(S.String.pipe(T.Query())),
         }).pipe(

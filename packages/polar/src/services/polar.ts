@@ -3478,7 +3478,7 @@ export interface CheckoutsUpdateRequest {
   embed_origin?: string | null | undefined;
 }
 export interface ClaimCustomerSeatsGetInfoRequest {
-  invitation_token: string;
+  invitation_token: Redacted.Redacted<string>;
 }
 /** Read-only information about a seat claim invitation. Safe for email scanners - no side effects when fetched. */
 export interface SeatClaimInfo {
@@ -3566,7 +3566,7 @@ export interface CheckoutConfirmSharedPaymentToken {
 export type CheckoutConfirm = CheckoutConfirmStripe | CheckoutConfirmSharedPaymentToken;
 export interface ConfirmCheckoutsClientRequest {
   /** The checkout session client secret. */
-  client_secret: string;
+  client_secret: Redacted.Redacted<string>;
   body: CheckoutConfirm;
 }
 export type CheckoutPublicConfirmedCustomFieldDataValue = string | number | boolean;
@@ -6076,14 +6076,14 @@ export type CustomersCreateResponse = Customer;
 export interface CustomersDeleteRequest {
   /** The customer ID. */
   id: string;
-  /** If true, also anonymize the customer's personal data for GDPR compliance. This replaces email with a hashed version, hashes name and billing name (name preserved for businesses with tax_id), clears billing address, and removes OAuth account data. */
+  /** If true, also anonymize the customer's personal data for GDPR compliance. This replaces email with a hashed version, hashes name and billing name (name preserved for businesses with tax_id), clears billing address, and removes OAuth account data. The customer's member records are anonymized too. */
   anonymize?: boolean | undefined;
 }
 export interface CustomersDeleteResponse {}
 export interface CustomersDeleteExternalRequest {
   /** The customer external ID. */
   external_id: string;
-  /** If true, also anonymize the customer's personal data for GDPR compliance. */
+  /** If true, also anonymize the customer's personal data for GDPR compliance. The customer's member records are anonymized too. */
   anonymize?: boolean | undefined;
 }
 export interface CustomersDeleteExternalResponse {}
@@ -9013,7 +9013,7 @@ export interface FilesUploadedRequest {
 export type FilesUploadedResponse = FileRead;
 export interface GetCheckoutsClientRequest {
   /** The checkout session client secret. */
-  client_secret: string;
+  client_secret: Redacted.Redacted<string>;
 }
 export type CheckoutPublicCustomFieldDataValue = string | number | boolean;
 /** Key-value object storing custom field values. */
@@ -14522,7 +14522,7 @@ export type UpdateCheckoutsClientRequestCustomFieldDataMap = {
 };
 export interface UpdateCheckoutsClientRequest {
   /** The checkout session client secret. */
-  client_secret: string;
+  client_secret: Redacted.Redacted<string>;
   /** Key-value object storing custom field values. */
   custom_field_data?: UpdateCheckoutsClientRequestCustomFieldDataMap | undefined;
   /** ID of the product to checkout. Must be present in the checkout's product list. */
@@ -15301,7 +15301,7 @@ export const claimCustomerSeatsGetInfo: API.OperationMethod<
   protocol: PolarProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
-  span: "ClaimCustomerSeatsGetInfo",
+  span: { op: "ClaimCustomerSeatsGetInfo", input: { invitation_token: [] } },
 }));
 
 export type ConfirmCheckoutsClientError =
@@ -15325,7 +15325,7 @@ export const confirmCheckoutsClient: API.OperationMethod<
   protocol: PolarProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
-  span: "ConfirmCheckoutsClient",
+  span: { op: "ConfirmCheckoutsClient", input: { client_secret: [] } },
 }));
 
 export type CustomerMetersCreditsError = Forbidden | Conflict | UnprocessableEntity | PolarOpError;
@@ -17484,7 +17484,7 @@ export const getCheckoutsClient: API.OperationMethod<
   protocol: PolarProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
-  span: "GetCheckoutsClient",
+  span: { op: "GetCheckoutsClient", input: { client_secret: [] } },
 }));
 
 export type LicenseKeysActivateError = Forbidden | NotFound | UnprocessableEntity | PolarOpError;
@@ -18976,7 +18976,7 @@ export const updateCheckoutsClient: API.OperationMethod<
   protocol: PolarProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
-  span: "UpdateCheckoutsClient",
+  span: { op: "UpdateCheckoutsClient", input: { client_secret: [] } },
 }));
 
 export type UpdateCustomerPortalCustomersCheckEmailError = UnprocessableEntity | PolarOpError;
@@ -19964,7 +19964,7 @@ function __c44(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          client_secret: S.String.pipe(T.Label()),
+          client_secret: S.String.pipe(T.Label(), T.SensitiveValue({})),
         }).pipe(T.Http({ method: "GET", uri: "/v1/checkouts/client/{client_secret}", code: 200 })),
       ).annotate({ identifier: "GetCheckoutsClientRequest" });
   }
@@ -22114,7 +22114,7 @@ function __c140(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          client_secret: S.String.pipe(T.Label()),
+          client_secret: S.String.pipe(T.Label(), T.SensitiveValue({})),
           custom_field_data: S.optional(__S(1120, __c140, 0)),
           product_id: S.optional(S.String),
           amount: S.optional(S.Number),
@@ -22794,7 +22794,7 @@ function __c173(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          invitation_token: S.String.pipe(T.Label()),
+          invitation_token: S.String.pipe(T.Label(), T.SensitiveValue({})),
         }).pipe(
           T.Http({ method: "GET", uri: "/v1/customer-seats/claim/{invitation_token}", code: 200 }),
         ),
@@ -22817,7 +22817,7 @@ function __c174(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          client_secret: S.String.pipe(T.Label()),
+          client_secret: S.String.pipe(T.Label(), T.SensitiveValue({})),
           body: S.Unknown.pipe(T.HttpBody()),
         }).pipe(
           T.Http({

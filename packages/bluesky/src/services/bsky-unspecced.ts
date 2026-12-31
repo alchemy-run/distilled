@@ -108,6 +108,7 @@ export interface GetAtmosphereActivityRecommendationsRequest {
 }
 export interface GetAtmosphereActivityRecommendationsItem {
   uri: string;
+  feedContext?: string | undefined;
 }
 export type GetAtmosphereActivityRecommendationsResponseItemsList =
   Array<GetAtmosphereActivityRecommendationsItem>;
@@ -117,7 +118,7 @@ export interface GetAtmosphereActivityRecommendationsResponse {
   recIdStr: string;
 }
 export interface GetAtmosphereAppsRequest {
-  /** Only return apps with this category (exact match). Omit to return all apps. */
+  /** Use 'featured' to return up to 10 featured apps in curated order. Other values match the app card's category exactly. Omit to return all apps. */
   category?: string | undefined;
   /** The service the PDS forwards this call to, as `<did>#<service id>` (e.g. `did:web:api.bsky.chat#bsky_chat`). Overrides the `AtprotoProxy` layer and the service's default. */
   atprotoProxy?: string | undefined;
@@ -496,6 +497,7 @@ export interface ActorProfileViewBasic {
   displayName?: string | undefined;
   pronouns?: string | undefined;
   avatar?: string | undefined;
+  banner?: string | undefined;
   associated?: ActorProfileAssociated | undefined;
   viewer?: ActorViewerState | undefined;
   labels?: ActorProfileViewBasicLabelsList | undefined;
@@ -570,6 +572,8 @@ export interface GetAtmosphereAppsAppCard {
   banner?: string | undefined;
   url?: string | undefined;
   category?: string | undefined;
+  /** Hex color (#rrggbb) to show behind the app's avatar. */
+  overlayColor?: string | undefined;
   profile?: ActorProfileViewDetailed | undefined;
 }
 export type GetAtmosphereAppsResponseAppsList = Array<GetAtmosphereAppsAppCard>;
@@ -583,10 +587,11 @@ export interface GetAtmosphereExploreArticleRecommendationsRequest {
   /** The service the PDS forwards this call to, as `<did>#<service id>` (e.g. `did:web:api.bsky.chat#bsky_chat`). Overrides the `AtprotoProxy` layer and the service's default. */
   atprotoProxy?: string | undefined;
 }
-export type GetAtmosphereExploreArticleRecommendationsArticle =
-  GetAtmosphereActivityRecommendationsItem;
+export interface GetAtmosphereExploreArticleRecommendationsArticle {
+  uri: string;
+}
 export type GetAtmosphereExploreArticleRecommendationsResponseArticlesList =
-  Array<GetAtmosphereActivityRecommendationsItem>;
+  Array<GetAtmosphereExploreArticleRecommendationsArticle>;
 export interface GetAtmosphereExploreArticleRecommendationsResponse {
   articles: GetAtmosphereExploreArticleRecommendationsResponseArticlesList;
   /** Snowflake for this recommendation, use when submitting recommendation events. */
@@ -600,11 +605,27 @@ export interface GetAtmosphereExploreGalleryRecommendationsRequest {
   atprotoProxy?: string | undefined;
 }
 export type GetAtmosphereExploreGalleryRecommendationsGallery =
-  GetAtmosphereActivityRecommendationsItem;
+  GetAtmosphereExploreArticleRecommendationsArticle;
 export type GetAtmosphereExploreGalleryRecommendationsResponseGalleriesList =
-  Array<GetAtmosphereActivityRecommendationsItem>;
+  Array<GetAtmosphereExploreArticleRecommendationsArticle>;
 export interface GetAtmosphereExploreGalleryRecommendationsResponse {
   galleries: GetAtmosphereExploreGalleryRecommendationsResponseGalleriesList;
+  /** Snowflake for this recommendation, use when submitting recommendation events. */
+  recIdStr: string;
+}
+export interface GetAtmosphereExplorePublicationRecommendationsRequest {
+  /** DID of the account making the request. Omitted for unauthenticated requests. */
+  viewer?: string | undefined;
+  limit?: number | undefined;
+  /** The service the PDS forwards this call to, as `<did>#<service id>` (e.g. `did:web:api.bsky.chat#bsky_chat`). Overrides the `AtprotoProxy` layer and the service's default. */
+  atprotoProxy?: string | undefined;
+}
+export type GetAtmosphereExplorePublicationRecommendationsPublication =
+  GetAtmosphereActivityRecommendationsItem;
+export type GetAtmosphereExplorePublicationRecommendationsResponsePublicationsList =
+  Array<GetAtmosphereActivityRecommendationsItem>;
+export interface GetAtmosphereExplorePublicationRecommendationsResponse {
+  publications: GetAtmosphereExplorePublicationRecommendationsResponsePublicationsList;
   /** Snowflake for this recommendation, use when submitting recommendation events. */
   recIdStr: string;
 }
@@ -744,6 +765,7 @@ export interface ActorProfileView {
   pronouns?: string | undefined;
   description?: string | undefined;
   avatar?: string | undefined;
+  banner?: string | undefined;
   associated?: ActorProfileAssociated | undefined;
   indexedAt?: string | undefined;
   createdAt?: string | undefined;
@@ -894,7 +916,7 @@ export interface FeedPostView {
   repostCount?: number | undefined;
   likeCount?: number | undefined;
   quoteCount?: number | undefined;
-  /** Approximate number of times the post has been viewed. Only included in authenticated responses to the post's author when eligible to see the count. Counts less than 100 are omitted. */
+  /** Approximate number of times the post has been viewed. Only included in authenticated responses to the post's author when eligible to see the count. */
   viewCount?: number | undefined;
   indexedAt: string;
   /** Present if the post has been edited. Timestamp when the version of the post in this view was indexed. indexedAt is unchanged by edits. */
@@ -980,11 +1002,40 @@ export interface GetAtmosphereExploreTabResponse {
   livestreams: GetAtmosphereExploreTabLivestreamList;
   apps: GetAtmosphereExploreTabResponseAppsList;
 }
-/** Preferred languages for article recommendations. Overrides the Accept-Language header when nonempty. */
+/** Preferred languages for recommendations. Overrides the Accept-Language header when nonempty. */
+export type GetAtmosphereRecommendationsRequestLangsList = Array<string>;
+export interface GetAtmosphereRecommendationsRequest {
+  /** Recommendation kind. Each kind has its own recommendation source and feedback destination. Unknown kinds are rejected. */
+  kind: string;
+  limit?: number | undefined;
+  /** Preferred languages for recommendations. Overrides the Accept-Language header when nonempty. */
+  langs?: GetAtmosphereRecommendationsRequestLangsList | undefined;
+  /** The service the PDS forwards this call to, as `<did>#<service id>` (e.g. `did:web:api.bsky.chat#bsky_chat`). Overrides the `AtprotoProxy` layer and the service's default. */
+  atprotoProxy?: string | undefined;
+}
+export type GetAtmosphereRecommendationsItemView =
+  | EmbedExternalViewArticle
+  | EmbedExternalViewArticlePublication
+  | EmbedExternalViewGallery;
+export interface GetAtmosphereRecommendationsItem {
+  view: GetAtmosphereRecommendationsItemView;
+  feedContext?: string | undefined;
+}
+export type GetAtmosphereRecommendationsResponseItemsList = Array<GetAtmosphereRecommendationsItem>;
+export interface GetAtmosphereRecommendationsResponse {
+  items: GetAtmosphereRecommendationsResponseItemsList;
+  /** Snowflake for this recommendation, use when submitting recommendation events. */
+  recIdStr: string;
+  /** Feed URI to send interaction feedback for this recommendation batch to. */
+  feedUri: string;
+  /** Service DID of the feed generator that receives interaction feedback for this recommendation batch. */
+  feedDid: string;
+}
+/** Preferred languages for recommendations. Overrides the Accept-Language header when nonempty. */
 export type GetAtmosphereRecommendedActivityRequestLangsList = Array<string>;
 export interface GetAtmosphereRecommendedActivityRequest {
   limit?: number | undefined;
-  /** Preferred languages for article recommendations. Overrides the Accept-Language header when nonempty. */
+  /** Preferred languages for recommendations. Overrides the Accept-Language header when nonempty. */
   langs?: GetAtmosphereRecommendedActivityRequestLangsList | undefined;
   /** The service the PDS forwards this call to, as `<did>#<service id>` (e.g. `did:web:api.bsky.chat#bsky_chat`). Overrides the `AtprotoProxy` layer and the service's default. */
   atprotoProxy?: string | undefined;
@@ -994,6 +1045,7 @@ export type GetAtmosphereRecommendedActivityItemView =
   | EmbedExternalViewGallery;
 export interface GetAtmosphereRecommendedActivityItem {
   view: GetAtmosphereRecommendedActivityItemView;
+  feedContext?: string | undefined;
 }
 export type GetAtmosphereRecommendedActivityResponseItemsList =
   Array<GetAtmosphereRecommendedActivityItem>;
@@ -1001,6 +1053,10 @@ export interface GetAtmosphereRecommendedActivityResponse {
   items: GetAtmosphereRecommendedActivityResponseItemsList;
   /** Snowflake for this recommendation, use when submitting recommendation events. */
   recIdStr: string;
+  /** Feed URI to send interaction feedback for this recommendation batch to. */
+  feedUri?: string | undefined;
+  /** Service DID of the feed generator that receives interaction feedback for this recommendation batch. */
+  feedDid?: string | undefined;
 }
 export interface GetAtmosphereRecordViewRequest {
   /** Complete DID-based AT-URI of the record, including collection and record key. */
@@ -1063,114 +1119,6 @@ export type GetAtmosphereRecordViewsResponseViewsList = Array<GetAtmosphereRecor
 export interface GetAtmosphereRecordViewsResponse {
   /** Index-aligned with the input records. Missing or invisible roots produce empty objects. Visible roots without a supported view still return raw associations. Each result includes only its own dependencies. */
   views: GetAtmosphereRecordViewsResponseViewsList;
-}
-export interface GetAtmosphereTimelineRequest {
-  cursor?: string | undefined;
-  /** The service the PDS forwards this call to, as `<did>#<service id>` (e.g. `did:web:api.bsky.chat#bsky_chat`). Overrides the `AtprotoProxy` layer and the service's default. */
-  atprotoProxy?: string | undefined;
-}
-export type GetAtmosphereTimelineActivityItemType =
-  "app.bsky.unspecced.getAtmosphereTimeline#activityItem";
-export interface GetAtmosphereTimelineActivityRecord {
-  uri: string;
-  cid: string;
-  indexedAt: string;
-}
-export interface GetAtmosphereTimelineViewerState {
-  subscribed: boolean;
-}
-/** An unhydrated group item. Its actor DID is the authority of its record URI. */
-export interface GetAtmosphereTimelineActivityGroupItem {
-  record: GetAtmosphereTimelineActivityRecord;
-  collection: string;
-}
-/** Visible activity references in newest-first timeline order. Every activity has the bucket's collection. */
-export type GetAtmosphereTimelineActivityRelatedGroupActivitiesList =
-  Array<GetAtmosphereTimelineActivityGroupItem>;
-/** Unique actors in first-appearance order among the bucket's activities. */
-export type GetAtmosphereTimelineActivityRelatedGroupActorsList = Array<ActorProfileViewBasic>;
-/** Visible activities in one collection targeting the parent item's record, without a time window. Contains references and profiles only, not a shared subject or hydrated action views. Buckets follow newest-first first appearance. */
-export interface GetAtmosphereTimelineActivityRelatedGroup {
-  collection: string;
-  /** Visible activity references in newest-first timeline order. Every activity has the bucket's collection. */
-  activities: GetAtmosphereTimelineActivityRelatedGroupActivitiesList;
-  /** Unique actors in first-appearance order among the bucket's activities. */
-  actors: GetAtmosphereTimelineActivityRelatedGroupActorsList;
-}
-/** Collection-specific activity references targeting this item's record. Article creations with related activity remain standalone; only the parent item's view is hydrated. */
-export type GetAtmosphereTimelineActivityItemRelatedActivityList =
-  Array<GetAtmosphereTimelineActivityRelatedGroup>;
-export type GetAtmosphereTimelineActivityItemView =
-  | EmbedExternalViewArticle
-  | EmbedExternalViewArticlePublication
-  | EmbedExternalViewGallery
-  | EmbedExternalViewLivestream
-  | FeedPostView;
-export interface GetAtmosphereTimelineActivityItem {
-  $type?: GetAtmosphereTimelineActivityItemType | undefined;
-  record: GetAtmosphereTimelineActivityRecord;
-  collection: string;
-  viewerState: GetAtmosphereTimelineViewerState;
-  /** Collection-specific activity references targeting this item's record. Article creations with related activity remain standalone; only the parent item's view is hydrated. */
-  relatedActivity?: GetAtmosphereTimelineActivityItemRelatedActivityList | undefined;
-  bskyPostRef?: AtprotoRepoStrongRef | undefined;
-  viewBskyPost?: FeedPostView | undefined;
-  view?: GetAtmosphereTimelineActivityItemView | undefined;
-}
-export type GetAtmosphereTimelineActivityActorGroupType =
-  "app.bsky.unspecced.getAtmosphereTimeline#activityActorGroup";
-/** All visible group item URIs, including the hydrated item, in newest-first timeline order. */
-export type GetAtmosphereTimelineActivityActorGroupUrisList = Array<string>;
-/** Activities by one actor in one collection, positioned at the newest group item. Only the newest item is hydrated. Article creations with related activity remain standalone. */
-export interface GetAtmosphereTimelineActivityActorGroup {
-  $type?: GetAtmosphereTimelineActivityActorGroupType | undefined;
-  id: string;
-  collection: string;
-  indexedAt: string;
-  actor: string;
-  item: GetAtmosphereTimelineActivityItem;
-  /** All visible group item URIs, including the hydrated item, in newest-first timeline order. */
-  uris: GetAtmosphereTimelineActivityActorGroupUrisList;
-}
-export type GetAtmosphereTimelineActivitySubjectGroupType =
-  "app.bsky.unspecced.getAtmosphereTimeline#activitySubjectGroup";
-export type GetAtmosphereTimelineActivitySubjectView =
-  | EmbedExternalViewArticle
-  | EmbedExternalViewArticlePublication
-  | EmbedExternalViewGallery;
-/** The shared target of grouped activities, not an activity itself. */
-export interface GetAtmosphereTimelineActivitySubject {
-  uri: string;
-  viewerState: GetAtmosphereTimelineViewerState;
-  bskyPostRef?: AtprotoRepoStrongRef | undefined;
-  viewBskyPost?: FeedPostView | undefined;
-  view: GetAtmosphereTimelineActivitySubjectView;
-}
-/** Visible group items in newest-first timeline order. Every activity has the group's collection. */
-export type GetAtmosphereTimelineActivitySubjectGroupActivitiesList =
-  Array<GetAtmosphereTimelineActivityGroupItem>;
-/** Unique actors in first-appearance order among group items. At least two distinct actors are required. */
-export type GetAtmosphereTimelineActivitySubjectGroupActorsList = Array<ActorProfileViewBasic>;
-/** Activities in one collection sharing a target, by at least two distinct actors, positioned at the newest group item. Article recommendations and shares group separately across the returned page without a time window. Article creations are not subject-group items. Publication subscriptions and gallery favorites retain age-based grouping windows. */
-export interface GetAtmosphereTimelineActivitySubjectGroup {
-  $type?: GetAtmosphereTimelineActivitySubjectGroupType | undefined;
-  id: string;
-  collection: string;
-  indexedAt: string;
-  subject: GetAtmosphereTimelineActivitySubject;
-  /** Visible group items in newest-first timeline order. Every activity has the group's collection. */
-  activities: GetAtmosphereTimelineActivitySubjectGroupActivitiesList;
-  /** Unique actors in first-appearance order among group items. At least two distinct actors are required. */
-  actors: GetAtmosphereTimelineActivitySubjectGroupActorsList;
-}
-export type GetAtmosphereTimelineResponseFeedItem =
-  | GetAtmosphereTimelineActivityItem
-  | GetAtmosphereTimelineActivityActorGroup
-  | GetAtmosphereTimelineActivitySubjectGroup;
-export type GetAtmosphereTimelineResponseFeedList = Array<GetAtmosphereTimelineResponseFeedItem>;
-export interface GetAtmosphereTimelineResponse {
-  cursor?: string | undefined;
-  feed: GetAtmosphereTimelineResponseFeedList;
 }
 export interface GetAtmosphereTimelineV2Request {
   cursor?: string | undefined;
@@ -1320,6 +1268,8 @@ export type GetOnboardingSuggestedStarterPacksResponseStarterPacksList =
   Array<GraphStarterPackView>;
 export interface GetOnboardingSuggestedStarterPacksResponse {
   starterPacks: GetOnboardingSuggestedStarterPacksResponseStarterPacksList;
+  /** Snowflake for this recommendation, use when submitting recommendation events. */
+  recIdStr?: string | undefined;
 }
 export interface GetOnboardingSuggestedStarterPacksSkeletonRequest {
   /** DID of the account making the request (not included for public/unauthenticated queries). */
@@ -1331,6 +1281,8 @@ export interface GetOnboardingSuggestedStarterPacksSkeletonRequest {
 export type GetOnboardingSuggestedStarterPacksSkeletonResponseStarterPacksList = Array<string>;
 export interface GetOnboardingSuggestedStarterPacksSkeletonResponse {
   starterPacks: GetOnboardingSuggestedStarterPacksSkeletonResponseStarterPacksList;
+  /** Snowflake for this recommendation, use when submitting recommendation events. */
+  recIdStr?: string | undefined;
 }
 export interface GetOnboardingSuggestedUsersSkeletonRequest {
   /** DID of the account making the request (not included for public/unauthenticated queries). */
@@ -1453,6 +1405,8 @@ export interface GetSuggestedFeedsRequest {
 export type GetSuggestedFeedsResponseFeedsList = Array<FeedGeneratorView>;
 export interface GetSuggestedFeedsResponse {
   feeds: GetSuggestedFeedsResponseFeedsList;
+  /** Snowflake for this recommendation, use when submitting recommendation events. */
+  recIdStr?: string | undefined;
 }
 export interface GetSuggestedFeedsSkeletonRequest {
   /** DID of the account making the request (not included for public/unauthenticated queries). */
@@ -1464,6 +1418,8 @@ export interface GetSuggestedFeedsSkeletonRequest {
 export type GetSuggestedFeedsSkeletonResponseFeedsList = Array<string>;
 export interface GetSuggestedFeedsSkeletonResponse {
   feeds: GetSuggestedFeedsSkeletonResponseFeedsList;
+  /** Snowflake for this recommendation, use when submitting recommendation events. */
+  recIdStr?: string | undefined;
 }
 export interface GetSuggestedOnboardingUsersRequest {
   /** Category of users to get suggestions for. */
@@ -1488,6 +1444,8 @@ export interface GetSuggestedStarterPacksRequest {
 export type GetSuggestedStarterPacksResponseStarterPacksList = Array<GraphStarterPackView>;
 export interface GetSuggestedStarterPacksResponse {
   starterPacks: GetSuggestedStarterPacksResponseStarterPacksList;
+  /** Snowflake for this recommendation, use when submitting recommendation events. */
+  recIdStr?: string | undefined;
 }
 export interface GetSuggestedStarterPacksSkeletonRequest {
   /** DID of the account making the request (not included for public/unauthenticated queries). */
@@ -1499,6 +1457,8 @@ export interface GetSuggestedStarterPacksSkeletonRequest {
 export type GetSuggestedStarterPacksSkeletonResponseStarterPacksList = Array<string>;
 export interface GetSuggestedStarterPacksSkeletonResponse {
   starterPacks: GetSuggestedStarterPacksSkeletonResponseStarterPacksList;
+  /** Snowflake for this recommendation, use when submitting recommendation events. */
+  recIdStr?: string | undefined;
 }
 export interface GetSuggestedUsersRequest {
   /** Category of users to get suggestions for. */
@@ -1777,8 +1737,9 @@ export interface SearchPostsSkeletonRequest {
   /** The service the PDS forwards this call to, as `<did>#<service id>` (e.g. `did:web:api.bsky.chat#bsky_chat`). Overrides the `AtprotoProxy` layer and the service's default. */
   atprotoProxy?: string | undefined;
 }
-export type SkeletonSearchPost = GetAtmosphereActivityRecommendationsItem;
-export type SearchPostsSkeletonResponsePostsList = Array<GetAtmosphereActivityRecommendationsItem>;
+export type SkeletonSearchPost = GetAtmosphereExploreArticleRecommendationsArticle;
+export type SearchPostsSkeletonResponsePostsList =
+  Array<GetAtmosphereExploreArticleRecommendationsArticle>;
 export interface SearchPostsSkeletonResponse {
   cursor?: string | undefined;
   /** Count of search hits. Optional, may be rounded/truncated, and may not be possible to paginate through all hits. */
@@ -1796,9 +1757,9 @@ export interface SearchStarterPacksSkeletonRequest {
   /** The service the PDS forwards this call to, as `<did>#<service id>` (e.g. `did:web:api.bsky.chat#bsky_chat`). Overrides the `AtprotoProxy` layer and the service's default. */
   atprotoProxy?: string | undefined;
 }
-export type SkeletonSearchStarterPack = GetAtmosphereActivityRecommendationsItem;
+export type SkeletonSearchStarterPack = GetAtmosphereExploreArticleRecommendationsArticle;
 export type SearchStarterPacksSkeletonResponseStarterPacksList =
-  Array<GetAtmosphereActivityRecommendationsItem>;
+  Array<GetAtmosphereExploreArticleRecommendationsArticle>;
 export interface SearchStarterPacksSkeletonResponse {
   cursor?: string | undefined;
   /** Count of search hits. Optional, may be rounded/truncated, and may not be possible to paginate through all hits. */
@@ -1813,8 +1774,8 @@ export const getAgeAssuranceState: API.OperationMethod<
   GetAgeAssuranceStateError,
   BlueskyOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1312, __c41, 0) as any as S.Schema<GetAgeAssuranceStateRequest>,
-  output: __S(1344, __c42, 0) as any as S.Schema<AgeAssuranceState>,
+  input: __S(1440, __c45, 0) as any as S.Schema<GetAgeAssuranceStateRequest>,
+  output: __S(1472, __c46, 0) as any as S.Schema<AgeAssuranceState>,
   errors: [],
   serviceErrors: BlueskyServiceErrors,
   protocol: BlueskyProtocol,
@@ -1831,8 +1792,8 @@ export const getAtmosphereActivityRecommendations: API.OperationMethod<
   GetAtmosphereActivityRecommendationsError,
   BlueskyOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1504, __c47, 0) as any as S.Schema<GetAtmosphereActivityRecommendationsRequest>,
-  output: __S(1505, __c47, 1) as any as S.Schema<GetAtmosphereActivityRecommendationsResponse>,
+  input: __S(1664, __c52, 0) as any as S.Schema<GetAtmosphereActivityRecommendationsRequest>,
+  output: __S(1665, __c52, 1) as any as S.Schema<GetAtmosphereActivityRecommendationsResponse>,
   errors: [],
   serviceErrors: BlueskyServiceErrors,
   protocol: BlueskyProtocol,
@@ -1849,8 +1810,8 @@ export const getAtmosphereApps: API.OperationMethod<
   GetAtmosphereAppsError,
   BlueskyOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1568, __c49, 0) as any as S.Schema<GetAtmosphereAppsRequest>,
-  output: __S(1571, __c49, 3) as any as S.Schema<GetAtmosphereAppsResponse>,
+  input: __S(1728, __c54, 0) as any as S.Schema<GetAtmosphereAppsRequest>,
+  output: __S(1731, __c54, 3) as any as S.Schema<GetAtmosphereAppsResponse>,
   errors: [],
   serviceErrors: BlueskyServiceErrors,
   protocol: BlueskyProtocol,
@@ -1867,10 +1828,10 @@ export const getAtmosphereExploreArticleRecommendations: API.OperationMethod<
   GetAtmosphereExploreArticleRecommendationsError,
   BlueskyOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1728, __c54, 0) as any as S.Schema<GetAtmosphereExploreArticleRecommendationsRequest>,
+  input: __S(1888, __c59, 0) as any as S.Schema<GetAtmosphereExploreArticleRecommendationsRequest>,
   output: __S(
-    1729,
-    __c54,
+    1889,
+    __c59,
     1,
   ) as any as S.Schema<GetAtmosphereExploreArticleRecommendationsResponse>,
   errors: [],
@@ -1889,10 +1850,10 @@ export const getAtmosphereExploreGalleryRecommendations: API.OperationMethod<
   GetAtmosphereExploreGalleryRecommendationsError,
   BlueskyOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1760, __c55, 0) as any as S.Schema<GetAtmosphereExploreGalleryRecommendationsRequest>,
+  input: __S(1952, __c61, 0) as any as S.Schema<GetAtmosphereExploreGalleryRecommendationsRequest>,
   output: __S(
-    1761,
-    __c55,
+    1953,
+    __c61,
     1,
   ) as any as S.Schema<GetAtmosphereExploreGalleryRecommendationsResponse>,
   errors: [],
@@ -1903,6 +1864,32 @@ export const getAtmosphereExploreGalleryRecommendations: API.OperationMethod<
   span: "GetAtmosphereExploreGalleryRecommendations",
 }));
 
+export type GetAtmosphereExplorePublicationRecommendationsError = BlueskyOpError;
+/** Get an ordered skeleton of recommended Standard.site publications. */
+export const getAtmosphereExplorePublicationRecommendations: API.OperationMethod<
+  GetAtmosphereExplorePublicationRecommendationsRequest,
+  GetAtmosphereExplorePublicationRecommendationsResponse,
+  GetAtmosphereExplorePublicationRecommendationsError,
+  BlueskyOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(
+    1984,
+    __c62,
+    0,
+  ) as any as S.Schema<GetAtmosphereExplorePublicationRecommendationsRequest>,
+  output: __S(
+    1985,
+    __c62,
+    1,
+  ) as any as S.Schema<GetAtmosphereExplorePublicationRecommendationsResponse>,
+  errors: [],
+  serviceErrors: BlueskyServiceErrors,
+  protocol: BlueskyProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "GetAtmosphereExplorePublicationRecommendations",
+}));
+
 export type GetAtmosphereExploreTabError = BlueskyOpError;
 /** Get Atmosphere Explore content. Articles and photo galleries are recommended when their algorithmic recommendations are enabled for the request, and curated otherwise; other sections are curated. Curated content is selected using the x-atproto-bsky-geo-country, x-atproto-bsky-geo-region, and x-atproto-bsky-topics request headers. Authentication is optional; authenticated requests include viewer-specific profile state. */
 export const getAtmosphereExploreTab: API.OperationMethod<
@@ -1911,8 +1898,8 @@ export const getAtmosphereExploreTab: API.OperationMethod<
   GetAtmosphereExploreTabError,
   BlueskyOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1802, __c56, 10) as any as S.Schema<GetAtmosphereExploreTabRequest>,
-  output: __S(1818, __c56, 26) as any as S.Schema<GetAtmosphereExploreTabResponse>,
+  input: __S(10, __c0, 10) as any as S.Schema<GetAtmosphereExploreTabRequest>,
+  output: __S(26, __c0, 26) as any as S.Schema<GetAtmosphereExploreTabResponse>,
   errors: [],
   serviceErrors: BlueskyServiceErrors,
   protocol: BlueskyProtocol,
@@ -1921,16 +1908,34 @@ export const getAtmosphereExploreTab: API.OperationMethod<
   span: "GetAtmosphereExploreTab",
 }));
 
+export type GetAtmosphereRecommendationsError = BlueskyOpError;
+/** Get dedicated Atmosphere recommendations of a single kind in recommendation order. Authentication is optional. Unavailable items are omitted, so the response may contain fewer than the requested limit. Send feedback for the returned items to feedUri via feedDid. */
+export const getAtmosphereRecommendations: API.OperationMethod<
+  GetAtmosphereRecommendationsRequest,
+  GetAtmosphereRecommendationsResponse,
+  GetAtmosphereRecommendationsError,
+  BlueskyOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(160, __c5, 0) as any as S.Schema<GetAtmosphereRecommendationsRequest>,
+  output: __S(163, __c5, 3) as any as S.Schema<GetAtmosphereRecommendationsResponse>,
+  errors: [],
+  serviceErrors: BlueskyServiceErrors,
+  protocol: BlueskyProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "GetAtmosphereRecommendations",
+}));
+
 export type GetAtmosphereRecommendedActivityError = BlueskyOpError;
-/** Get recommended Standard.site articles and Grain galleries for Atmosphere Activity in recommendation order. Authentication is optional. Unavailable items are omitted, so the response may contain fewer than the requested limit. */
+/** Get mixed Atmosphere Activity recommendations in recommendation order. Authentication is optional. Unavailable items are omitted, so the response may contain fewer than the requested limit. Send feedback for the returned items to feedUri via feedDid. */
 export const getAtmosphereRecommendedActivity: API.OperationMethod<
   GetAtmosphereRecommendedActivityRequest,
   GetAtmosphereRecommendedActivityResponse,
   GetAtmosphereRecommendedActivityError,
   BlueskyOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(0, __c0, 0) as any as S.Schema<GetAtmosphereRecommendedActivityRequest>,
-  output: __S(3, __c0, 3) as any as S.Schema<GetAtmosphereRecommendedActivityResponse>,
+  input: __S(192, __c6, 0) as any as S.Schema<GetAtmosphereRecommendedActivityRequest>,
+  output: __S(195, __c6, 3) as any as S.Schema<GetAtmosphereRecommendedActivityResponse>,
   errors: [],
   serviceErrors: BlueskyServiceErrors,
   protocol: BlueskyProtocol,
@@ -1947,8 +1952,8 @@ export const getAtmosphereRecordView: API.OperationMethod<
   GetAtmosphereRecordViewError,
   BlueskyOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(32, __c1, 0) as any as S.Schema<GetAtmosphereRecordViewRequest>,
-  output: __S(33, __c1, 1) as any as S.Schema<GetAtmosphereRecordViewResponse>,
+  input: __S(224, __c7, 0) as any as S.Schema<GetAtmosphereRecordViewRequest>,
+  output: __S(225, __c7, 1) as any as S.Schema<GetAtmosphereRecordViewResponse>,
   errors: [],
   serviceErrors: BlueskyServiceErrors,
   protocol: BlueskyProtocol,
@@ -1965,8 +1970,8 @@ export const getAtmosphereRecordViews: API.OperationMethod<
   GetAtmosphereRecordViewsError,
   BlueskyOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(98, __c3, 2) as any as S.Schema<GetAtmosphereRecordViewsRequest>,
-  output: __S(101, __c3, 5) as any as S.Schema<GetAtmosphereRecordViewsResponse>,
+  input: __S(290, __c9, 2) as any as S.Schema<GetAtmosphereRecordViewsRequest>,
+  output: __S(293, __c9, 5) as any as S.Schema<GetAtmosphereRecordViewsResponse>,
   errors: [],
   serviceErrors: BlueskyServiceErrors,
   protocol: BlueskyProtocol,
@@ -1974,34 +1979,6 @@ export const getAtmosphereRecordViews: API.OperationMethod<
   telemetry: TELEMETRY,
   span: "GetAtmosphereRecordViews",
 }));
-
-export type GetAtmosphereTimelineError = BlueskyOpError;
-/** Get the authenticated viewer's Atmosphere activity timeline. Groups contain visible activities from the returned page. */
-export const getAtmosphereTimeline: API.PaginatedOperationMethod<
-  GetAtmosphereTimelineRequest,
-  GetAtmosphereTimelineResponse,
-  GetAtmosphereTimelineError,
-  BlueskyOpContext,
-  GetAtmosphereTimelineResponseFeedItem
-> = /*@__PURE__*/ API.makePaginated(
-  () => ({
-    input: __S(128, __c4, 0) as any as S.Schema<GetAtmosphereTimelineRequest>,
-    output: __S(130, __c4, 2) as any as S.Schema<GetAtmosphereTimelineResponse>,
-    errors: [],
-    serviceErrors: BlueskyServiceErrors,
-    protocol: BlueskyProtocol,
-    retry: Retry.Retry,
-    telemetry: TELEMETRY,
-    span: "GetAtmosphereTimeline",
-    pagination: {
-      mode: "cursor",
-      inputToken: "cursor",
-      outputToken: "cursor",
-      items: "feed",
-    } as const,
-  }),
-  paginateCursor,
-) as any;
 
 export type GetAtmosphereTimelineV2Error = BlueskyOpError;
 /** Get the requesting account's Atmosphere activity timeline, pre-grouped for rendering. Requires auth. */
@@ -2013,8 +1990,8 @@ export const getAtmosphereTimelineV2: API.PaginatedOperationMethod<
   GetAtmosphereTimelineV2ResponseFeedItem
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(160, __c5, 0) as any as S.Schema<GetAtmosphereTimelineV2Request>,
-    output: __S(162, __c5, 2) as any as S.Schema<GetAtmosphereTimelineV2Response>,
+    input: __S(320, __c10, 0) as any as S.Schema<GetAtmosphereTimelineV2Request>,
+    output: __S(322, __c10, 2) as any as S.Schema<GetAtmosphereTimelineV2Response>,
     errors: [],
     serviceErrors: BlueskyServiceErrors,
     protocol: BlueskyProtocol,
@@ -2039,8 +2016,8 @@ export const getConfig: API.OperationMethod<
   GetConfigError,
   BlueskyOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(192, __c6, 0) as any as S.Schema<GetConfigRequest>,
-  output: __S(195, __c6, 3) as any as S.Schema<GetConfigResponse>,
+  input: __S(352, __c11, 0) as any as S.Schema<GetConfigRequest>,
+  output: __S(355, __c11, 3) as any as S.Schema<GetConfigResponse>,
   errors: [],
   serviceErrors: BlueskyServiceErrors,
   protocol: BlueskyProtocol,
@@ -2057,8 +2034,8 @@ export const getOnboardingSuggestedStarterPacks: API.OperationMethod<
   GetOnboardingSuggestedStarterPacksError,
   BlueskyOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(224, __c7, 0) as any as S.Schema<GetOnboardingSuggestedStarterPacksRequest>,
-  output: __S(324, __c10, 4) as any as S.Schema<GetOnboardingSuggestedStarterPacksResponse>,
+  input: __S(384, __c12, 0) as any as S.Schema<GetOnboardingSuggestedStarterPacksRequest>,
+  output: __S(484, __c15, 4) as any as S.Schema<GetOnboardingSuggestedStarterPacksResponse>,
   errors: [],
   serviceErrors: BlueskyServiceErrors,
   protocol: BlueskyProtocol,
@@ -2075,8 +2052,8 @@ export const getOnboardingSuggestedStarterPacksSkeleton: API.OperationMethod<
   GetOnboardingSuggestedStarterPacksSkeletonError,
   BlueskyOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(352, __c11, 0) as any as S.Schema<GetOnboardingSuggestedStarterPacksSkeletonRequest>,
-  output: __S(384, __c12, 0) as any as S.Schema<GetOnboardingSuggestedStarterPacksSkeletonResponse>,
+  input: __S(512, __c16, 0) as any as S.Schema<GetOnboardingSuggestedStarterPacksSkeletonRequest>,
+  output: __S(544, __c17, 0) as any as S.Schema<GetOnboardingSuggestedStarterPacksSkeletonResponse>,
   errors: [],
   serviceErrors: BlueskyServiceErrors,
   protocol: BlueskyProtocol,
@@ -2093,8 +2070,8 @@ export const getOnboardingSuggestedUsersSkeleton: API.OperationMethod<
   GetOnboardingSuggestedUsersSkeletonError,
   BlueskyOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(416, __c13, 0) as any as S.Schema<GetOnboardingSuggestedUsersSkeletonRequest>,
-  output: __S(448, __c14, 0) as any as S.Schema<GetOnboardingSuggestedUsersSkeletonResponse>,
+  input: __S(576, __c18, 0) as any as S.Schema<GetOnboardingSuggestedUsersSkeletonRequest>,
+  output: __S(608, __c19, 0) as any as S.Schema<GetOnboardingSuggestedUsersSkeletonResponse>,
   errors: [],
   serviceErrors: BlueskyServiceErrors,
   protocol: BlueskyProtocol,
@@ -2113,8 +2090,8 @@ export const getPopularFeedGenerators: API.PaginatedOperationMethod<
   FeedGeneratorView
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(480, __c15, 0) as any as S.Schema<GetPopularFeedGeneratorsRequest>,
-    output: __S(481, __c15, 1) as any as S.Schema<GetPopularFeedGeneratorsResponse>,
+    input: __S(640, __c20, 0) as any as S.Schema<GetPopularFeedGeneratorsRequest>,
+    output: __S(641, __c20, 1) as any as S.Schema<GetPopularFeedGeneratorsResponse>,
     errors: [],
     serviceErrors: BlueskyServiceErrors,
     protocol: BlueskyProtocol,
@@ -2140,8 +2117,8 @@ export const getPostThreadOtherV2: API.OperationMethod<
   GetPostThreadOtherV2Error,
   BlueskyOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(512, __c16, 0) as any as S.Schema<GetPostThreadOtherV2Request>,
-  output: __S(516, __c16, 4) as any as S.Schema<GetPostThreadOtherV2Response>,
+  input: __S(672, __c21, 0) as any as S.Schema<GetPostThreadOtherV2Request>,
+  output: __S(676, __c21, 4) as any as S.Schema<GetPostThreadOtherV2Response>,
   errors: [],
   serviceErrors: BlueskyServiceErrors,
   protocol: BlueskyProtocol,
@@ -2158,8 +2135,8 @@ export const getPostThreadV2: API.OperationMethod<
   GetPostThreadV2Error,
   BlueskyOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(544, __c17, 0) as any as S.Schema<GetPostThreadV2Request>,
-  output: __S(547, __c17, 3) as any as S.Schema<GetPostThreadV2Response>,
+  input: __S(704, __c22, 0) as any as S.Schema<GetPostThreadV2Request>,
+  output: __S(707, __c22, 3) as any as S.Schema<GetPostThreadV2Response>,
   errors: [],
   serviceErrors: BlueskyServiceErrors,
   protocol: BlueskyProtocol,
@@ -2176,8 +2153,8 @@ export const getSuggestedFeeds: API.OperationMethod<
   GetSuggestedFeedsError,
   BlueskyOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(576, __c18, 0) as any as S.Schema<GetSuggestedFeedsRequest>,
-  output: __S(577, __c18, 1) as any as S.Schema<GetSuggestedFeedsResponse>,
+  input: __S(736, __c23, 0) as any as S.Schema<GetSuggestedFeedsRequest>,
+  output: __S(737, __c23, 1) as any as S.Schema<GetSuggestedFeedsResponse>,
   errors: [],
   serviceErrors: BlueskyServiceErrors,
   protocol: BlueskyProtocol,
@@ -2194,8 +2171,8 @@ export const getSuggestedFeedsSkeleton: API.OperationMethod<
   GetSuggestedFeedsSkeletonError,
   BlueskyOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(608, __c19, 0) as any as S.Schema<GetSuggestedFeedsSkeletonRequest>,
-  output: __S(609, __c19, 1) as any as S.Schema<GetSuggestedFeedsSkeletonResponse>,
+  input: __S(768, __c24, 0) as any as S.Schema<GetSuggestedFeedsSkeletonRequest>,
+  output: __S(769, __c24, 1) as any as S.Schema<GetSuggestedFeedsSkeletonResponse>,
   errors: [],
   serviceErrors: BlueskyServiceErrors,
   protocol: BlueskyProtocol,
@@ -2212,8 +2189,8 @@ export const getSuggestedOnboardingUsers: API.OperationMethod<
   GetSuggestedOnboardingUsersError,
   BlueskyOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(640, __c20, 0) as any as S.Schema<GetSuggestedOnboardingUsersRequest>,
-  output: __S(672, __c21, 0) as any as S.Schema<GetSuggestedOnboardingUsersResponse>,
+  input: __S(800, __c25, 0) as any as S.Schema<GetSuggestedOnboardingUsersRequest>,
+  output: __S(832, __c26, 0) as any as S.Schema<GetSuggestedOnboardingUsersResponse>,
   errors: [],
   serviceErrors: BlueskyServiceErrors,
   protocol: BlueskyProtocol,
@@ -2230,8 +2207,8 @@ export const getSuggestedStarterPacks: API.OperationMethod<
   GetSuggestedStarterPacksError,
   BlueskyOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(736, __c23, 0) as any as S.Schema<GetSuggestedStarterPacksRequest>,
-  output: __S(324, __c10, 4) as any as S.Schema<GetSuggestedStarterPacksResponse>,
+  input: __S(896, __c28, 0) as any as S.Schema<GetSuggestedStarterPacksRequest>,
+  output: __S(484, __c15, 4) as any as S.Schema<GetSuggestedStarterPacksResponse>,
   errors: [],
   serviceErrors: BlueskyServiceErrors,
   protocol: BlueskyProtocol,
@@ -2248,8 +2225,8 @@ export const getSuggestedStarterPacksSkeleton: API.OperationMethod<
   GetSuggestedStarterPacksSkeletonError,
   BlueskyOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(768, __c24, 0) as any as S.Schema<GetSuggestedStarterPacksSkeletonRequest>,
-  output: __S(384, __c12, 0) as any as S.Schema<GetSuggestedStarterPacksSkeletonResponse>,
+  input: __S(928, __c29, 0) as any as S.Schema<GetSuggestedStarterPacksSkeletonRequest>,
+  output: __S(544, __c17, 0) as any as S.Schema<GetSuggestedStarterPacksSkeletonResponse>,
   errors: [],
   serviceErrors: BlueskyServiceErrors,
   protocol: BlueskyProtocol,
@@ -2266,8 +2243,8 @@ export const getSuggestedUsers: API.OperationMethod<
   GetSuggestedUsersError,
   BlueskyOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(800, __c25, 0) as any as S.Schema<GetSuggestedUsersRequest>,
-  output: __S(672, __c21, 0) as any as S.Schema<GetSuggestedUsersResponse>,
+  input: __S(960, __c30, 0) as any as S.Schema<GetSuggestedUsersRequest>,
+  output: __S(832, __c26, 0) as any as S.Schema<GetSuggestedUsersResponse>,
   errors: [],
   serviceErrors: BlueskyServiceErrors,
   protocol: BlueskyProtocol,
@@ -2284,8 +2261,8 @@ export const getSuggestedUsersForDiscover: API.OperationMethod<
   GetSuggestedUsersForDiscoverError,
   BlueskyOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(832, __c26, 0) as any as S.Schema<GetSuggestedUsersForDiscoverRequest>,
-  output: __S(864, __c27, 0) as any as S.Schema<GetSuggestedUsersForDiscoverResponse>,
+  input: __S(992, __c31, 0) as any as S.Schema<GetSuggestedUsersForDiscoverRequest>,
+  output: __S(1024, __c32, 0) as any as S.Schema<GetSuggestedUsersForDiscoverResponse>,
   errors: [],
   serviceErrors: BlueskyServiceErrors,
   protocol: BlueskyProtocol,
@@ -2302,8 +2279,8 @@ export const getSuggestedUsersForDiscoverSkeleton: API.OperationMethod<
   GetSuggestedUsersForDiscoverSkeletonError,
   BlueskyOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(896, __c28, 0) as any as S.Schema<GetSuggestedUsersForDiscoverSkeletonRequest>,
-  output: __S(928, __c29, 0) as any as S.Schema<GetSuggestedUsersForDiscoverSkeletonResponse>,
+  input: __S(1056, __c33, 0) as any as S.Schema<GetSuggestedUsersForDiscoverSkeletonRequest>,
+  output: __S(1088, __c34, 0) as any as S.Schema<GetSuggestedUsersForDiscoverSkeletonResponse>,
   errors: [],
   serviceErrors: BlueskyServiceErrors,
   protocol: BlueskyProtocol,
@@ -2320,8 +2297,8 @@ export const getSuggestedUsersForExplore: API.OperationMethod<
   GetSuggestedUsersForExploreError,
   BlueskyOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(960, __c30, 0) as any as S.Schema<GetSuggestedUsersForExploreRequest>,
-  output: __S(864, __c27, 0) as any as S.Schema<GetSuggestedUsersForExploreResponse>,
+  input: __S(1120, __c35, 0) as any as S.Schema<GetSuggestedUsersForExploreRequest>,
+  output: __S(1024, __c32, 0) as any as S.Schema<GetSuggestedUsersForExploreResponse>,
   errors: [],
   serviceErrors: BlueskyServiceErrors,
   protocol: BlueskyProtocol,
@@ -2338,8 +2315,8 @@ export const getSuggestedUsersForExploreSkeleton: API.OperationMethod<
   GetSuggestedUsersForExploreSkeletonError,
   BlueskyOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(992, __c31, 0) as any as S.Schema<GetSuggestedUsersForExploreSkeletonRequest>,
-  output: __S(928, __c29, 0) as any as S.Schema<GetSuggestedUsersForExploreSkeletonResponse>,
+  input: __S(1152, __c36, 0) as any as S.Schema<GetSuggestedUsersForExploreSkeletonRequest>,
+  output: __S(1088, __c34, 0) as any as S.Schema<GetSuggestedUsersForExploreSkeletonResponse>,
   errors: [],
   serviceErrors: BlueskyServiceErrors,
   protocol: BlueskyProtocol,
@@ -2356,8 +2333,8 @@ export const getSuggestedUsersForSeeMore: API.OperationMethod<
   GetSuggestedUsersForSeeMoreError,
   BlueskyOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1024, __c32, 0) as any as S.Schema<GetSuggestedUsersForSeeMoreRequest>,
-  output: __S(864, __c27, 0) as any as S.Schema<GetSuggestedUsersForSeeMoreResponse>,
+  input: __S(1184, __c37, 0) as any as S.Schema<GetSuggestedUsersForSeeMoreRequest>,
+  output: __S(1024, __c32, 0) as any as S.Schema<GetSuggestedUsersForSeeMoreResponse>,
   errors: [],
   serviceErrors: BlueskyServiceErrors,
   protocol: BlueskyProtocol,
@@ -2374,8 +2351,8 @@ export const getSuggestedUsersForSeeMoreSkeleton: API.OperationMethod<
   GetSuggestedUsersForSeeMoreSkeletonError,
   BlueskyOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1056, __c33, 0) as any as S.Schema<GetSuggestedUsersForSeeMoreSkeletonRequest>,
-  output: __S(928, __c29, 0) as any as S.Schema<GetSuggestedUsersForSeeMoreSkeletonResponse>,
+  input: __S(1216, __c38, 0) as any as S.Schema<GetSuggestedUsersForSeeMoreSkeletonRequest>,
+  output: __S(1088, __c34, 0) as any as S.Schema<GetSuggestedUsersForSeeMoreSkeletonResponse>,
   errors: [],
   serviceErrors: BlueskyServiceErrors,
   protocol: BlueskyProtocol,
@@ -2392,8 +2369,8 @@ export const getSuggestedUsersSkeleton: API.OperationMethod<
   GetSuggestedUsersSkeletonError,
   BlueskyOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1088, __c34, 0) as any as S.Schema<GetSuggestedUsersSkeletonRequest>,
-  output: __S(448, __c14, 0) as any as S.Schema<GetSuggestedUsersSkeletonResponse>,
+  input: __S(1248, __c39, 0) as any as S.Schema<GetSuggestedUsersSkeletonRequest>,
+  output: __S(608, __c19, 0) as any as S.Schema<GetSuggestedUsersSkeletonResponse>,
   errors: [],
   serviceErrors: BlueskyServiceErrors,
   protocol: BlueskyProtocol,
@@ -2412,8 +2389,8 @@ export const getSuggestionsSkeleton: API.PaginatedOperationMethod<
   SkeletonSearchActor
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(1120, __c35, 0) as any as S.Schema<GetSuggestionsSkeletonRequest>,
-    output: __S(1121, __c35, 1) as any as S.Schema<GetSuggestionsSkeletonResponse>,
+    input: __S(1280, __c40, 0) as any as S.Schema<GetSuggestionsSkeletonRequest>,
+    output: __S(1281, __c40, 1) as any as S.Schema<GetSuggestionsSkeletonResponse>,
     errors: [],
     serviceErrors: BlueskyServiceErrors,
     protocol: BlueskyProtocol,
@@ -2439,8 +2416,8 @@ export const getTaggedSuggestions: API.OperationMethod<
   GetTaggedSuggestionsError,
   BlueskyOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1184, __c37, 0) as any as S.Schema<GetTaggedSuggestionsRequest>,
-  output: __S(1187, __c37, 3) as any as S.Schema<GetTaggedSuggestionsResponse>,
+  input: __S(1344, __c42, 0) as any as S.Schema<GetTaggedSuggestionsRequest>,
+  output: __S(1347, __c42, 3) as any as S.Schema<GetTaggedSuggestionsResponse>,
   errors: [],
   serviceErrors: BlueskyServiceErrors,
   protocol: BlueskyProtocol,
@@ -2457,8 +2434,8 @@ export const getTrendingTopics: API.OperationMethod<
   GetTrendingTopicsError,
   BlueskyOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1216, __c38, 0) as any as S.Schema<GetTrendingTopicsRequest>,
-  output: __S(1219, __c38, 3) as any as S.Schema<GetTrendingTopicsResponse>,
+  input: __S(1376, __c43, 0) as any as S.Schema<GetTrendingTopicsRequest>,
+  output: __S(1379, __c43, 3) as any as S.Schema<GetTrendingTopicsResponse>,
   errors: [],
   serviceErrors: BlueskyServiceErrors,
   protocol: BlueskyProtocol,
@@ -2475,8 +2452,8 @@ export const getTrends: API.OperationMethod<
   GetTrendsError,
   BlueskyOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1248, __c39, 0) as any as S.Schema<GetTrendsRequest>,
-  output: __S(1251, __c39, 3) as any as S.Schema<GetTrendsResponse>,
+  input: __S(1408, __c44, 0) as any as S.Schema<GetTrendsRequest>,
+  output: __S(1411, __c44, 3) as any as S.Schema<GetTrendsResponse>,
   errors: [],
   serviceErrors: BlueskyServiceErrors,
   protocol: BlueskyProtocol,
@@ -2493,8 +2470,8 @@ export const getTrendsSkeleton: API.OperationMethod<
   GetTrendsSkeletonError,
   BlueskyOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1280, __c40, 0) as any as S.Schema<GetTrendsSkeletonRequest>,
-  output: __S(1283, __c40, 3) as any as S.Schema<GetTrendsSkeletonResponse>,
+  input: __S(1504, __c47, 0) as any as S.Schema<GetTrendsSkeletonRequest>,
+  output: __S(1507, __c47, 3) as any as S.Schema<GetTrendsSkeletonResponse>,
   errors: [],
   serviceErrors: BlueskyServiceErrors,
   protocol: BlueskyProtocol,
@@ -2511,8 +2488,8 @@ export const initAgeAssurance: API.OperationMethod<
   InitAgeAssuranceError,
   BlueskyOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1376, __c43, 0) as any as S.Schema<InitAgeAssuranceRequest>,
-  output: __S(1344, __c42, 0) as any as S.Schema<AgeAssuranceState>,
+  input: __S(1536, __c48, 0) as any as S.Schema<InitAgeAssuranceRequest>,
+  output: __S(1472, __c46, 0) as any as S.Schema<AgeAssuranceState>,
   errors: [InvalidEmail, DidTooLong, InvalidInitiation],
   serviceErrors: BlueskyServiceErrors,
   protocol: BlueskyProtocol,
@@ -2531,8 +2508,8 @@ export const searchActorsSkeleton: API.PaginatedOperationMethod<
   SkeletonSearchActor
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(1408, __c44, 0) as any as S.Schema<SearchActorsSkeletonRequest>,
-    output: __S(1409, __c44, 1) as any as S.Schema<SearchActorsSkeletonResponse>,
+    input: __S(1568, __c49, 0) as any as S.Schema<SearchActorsSkeletonRequest>,
+    output: __S(1569, __c49, 1) as any as S.Schema<SearchActorsSkeletonResponse>,
     errors: [BadQueryString],
     serviceErrors: BlueskyServiceErrors,
     protocol: BlueskyProtocol,
@@ -2557,11 +2534,11 @@ export const searchPostsSkeleton: API.PaginatedOperationMethod<
   SearchPostsSkeletonResponse,
   SearchPostsSkeletonError,
   BlueskyOpContext,
-  GetAtmosphereActivityRecommendationsItem
+  GetAtmosphereExploreArticleRecommendationsArticle
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(1440, __c45, 0) as any as S.Schema<SearchPostsSkeletonRequest>,
-    output: __S(1441, __c45, 1) as any as S.Schema<SearchPostsSkeletonResponse>,
+    input: __S(1600, __c50, 0) as any as S.Schema<SearchPostsSkeletonRequest>,
+    output: __S(1601, __c50, 1) as any as S.Schema<SearchPostsSkeletonResponse>,
     errors: [BadQueryString],
     serviceErrors: BlueskyServiceErrors,
     protocol: BlueskyProtocol,
@@ -2586,11 +2563,11 @@ export const searchStarterPacksSkeleton: API.PaginatedOperationMethod<
   SearchStarterPacksSkeletonResponse,
   SearchStarterPacksSkeletonError,
   BlueskyOpContext,
-  GetAtmosphereActivityRecommendationsItem
+  GetAtmosphereExploreArticleRecommendationsArticle
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(1472, __c46, 0) as any as S.Schema<SearchStarterPacksSkeletonRequest>,
-    output: __S(1473, __c46, 1) as any as S.Schema<SearchStarterPacksSkeletonResponse>,
+    input: __S(1632, __c51, 0) as any as S.Schema<SearchStarterPacksSkeletonRequest>,
+    output: __S(1633, __c51, 1) as any as S.Schema<SearchStarterPacksSkeletonResponse>,
     errors: [BadQueryString],
     serviceErrors: BlueskyServiceErrors,
     protocol: BlueskyProtocol,
@@ -2614,8 +2591,370 @@ function __c0(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          background: S.optional(S.String),
+          foreground: S.optional(S.String),
+          accent: S.optional(S.String),
+          accentForeground: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "EmbedExternalViewArticlePublicationTheme" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          subscription: S.optional(S.String),
+          knownSubscribers: S.optional(__S(1860, __c58, 4)),
+          knownSubscriberCount: S.optional(S.Number),
+        }),
+      ).annotate({ identifier: "EmbedExternalViewArticlePublicationViewerState" });
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          $type: S.optional(S.String),
+          providerId: S.optional(S.String),
+          uri: S.String,
+          title: S.String,
+          description: S.String,
+          createdAt: S.optional(S.String),
+          updatedAt: S.optional(S.String),
+          labels: S.optional(__S(1826, __c57, 2)),
+          associatedRefs: S.optional(__S(1793, __c56, 1)),
+          associatedProfiles: S.optional(__S(1860, __c58, 4)),
+          logo: S.optional(S.String),
+          image: S.optional(S.String),
+          theme: S.optional(__S(0, __c0, 0)),
+          viewer: S.optional(__S(1, __c0, 1)),
+          subscriptionCount: S.optional(S.Number),
+          subscribers: S.optional(__S(1860, __c58, 4)),
+        }),
+      ).annotate({ identifier: "EmbedExternalViewArticlePublication" });
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          like: S.optional(S.String),
+          knownLikers: S.optional(__S(1860, __c58, 4)),
+          knownLikerCount: S.optional(S.Number),
+        }),
+      ).annotate({ identifier: "EmbedExternalViewArticleViewerState" });
+    case 4:
+      return S.suspend(() =>
+        S.Struct({
+          $type: S.optional(S.String),
+          providerId: S.optional(S.String),
+          uri: S.String,
+          title: S.String,
+          description: S.String,
+          createdAt: S.optional(S.String),
+          updatedAt: S.optional(S.String),
+          labels: S.optional(__S(1826, __c57, 2)),
+          associatedRefs: S.optional(__S(1793, __c56, 1)),
+          associatedProfiles: S.optional(__S(1860, __c58, 4)),
+          image: S.optional(S.String),
+          publisher: S.optional(__S(2, __c0, 2)),
+          readingTime: S.optional(S.Number),
+          viewer: S.optional(__S(3, __c0, 3)),
+          likeCount: S.optional(S.Number),
+          likers: S.optional(__S(1860, __c58, 4)),
+        }),
+      ).annotate({ identifier: "EmbedExternalViewArticle" });
+    case 5:
+      return S.suspend(() =>
+        S.Struct({
+          width: S.Number,
+          height: S.Number,
+        }),
+      ).annotate({ identifier: "EmbedAspectRatio" });
+    case 6:
+      return S.suspend(() =>
+        S.Struct({
+          $type: S.optional(S.String),
+          thumbnail: S.String,
+          fullsize: S.String,
+          alt: S.optional(S.String),
+          aspectRatio: S.optional(__S(5, __c0, 5)),
+        }),
+      ).annotate({ identifier: "EmbedExternalViewGalleryImage" });
+    case 7:
+      return S.Array(__S(6, __c0, 6));
+    case 8:
+      return S.suspend(() =>
+        S.Struct({
+          $type: S.optional(S.String),
+          providerId: S.optional(S.String),
+          uri: S.String,
+          title: S.String,
+          description: S.String,
+          createdAt: S.optional(S.String),
+          updatedAt: S.optional(S.String),
+          labels: S.optional(__S(1826, __c57, 2)),
+          associatedRefs: S.optional(__S(1793, __c56, 1)),
+          associatedProfiles: S.optional(__S(1860, __c58, 4)),
+          items: __S(7, __c0, 7),
+          photoCount: S.optional(S.Number),
+          viewer: S.optional(__S(3, __c0, 3)),
+          likeCount: S.optional(S.Number),
+          likers: S.optional(__S(1860, __c58, 4)),
+        }),
+      ).annotate({ identifier: "EmbedExternalViewGallery" });
+    case 9:
+      return S.suspend(() =>
+        S.Struct({
+          $type: S.optional(S.String),
+          providerId: S.optional(S.String),
+          uri: S.String,
+          title: S.String,
+          description: S.String,
+          createdAt: S.optional(S.String),
+          updatedAt: S.optional(S.String),
+          labels: S.optional(__S(1826, __c57, 2)),
+          associatedRefs: S.optional(__S(1793, __c56, 1)),
+          associatedProfiles: S.optional(__S(1860, __c58, 4)),
+          image: S.optional(S.String),
+          active: S.Boolean,
+          startedAt: S.optional(S.String),
+          endedAt: S.optional(S.String),
+          lastSeenAt: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "EmbedExternalViewLivestream" });
+    case 10:
+      return S.suspend(() =>
+        S.Struct({
+          langs: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          atprotoProxy: S.optional(S.String.pipe(T.Header("atproto-proxy"))),
+        }).pipe(
+          T.Http({
+            method: "GET",
+            uri: "/xrpc/app.bsky.unspecced.getAtmosphereExploreTab",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "GetAtmosphereExploreTabRequest" });
+    case 11:
+      return S.suspend(() =>
+        S.Struct({
+          id: S.optional(S.String),
+          title: S.optional(S.String),
+          description: S.optional(S.String),
+          url: S.optional(S.String),
+          image: S.optional(S.String),
+          overlayColor: S.optional(S.String),
+          textColor: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "GetAtmosphereExploreTabAnnouncementBanner" });
+    case 12:
+      return S.suspend(() =>
+        S.Struct({
+          featured: S.Boolean,
+          bskyPostRef: S.optional(__S(1792, __c56, 0)),
+          viewBskyPost: S.optional(__S(98, __c3, 2)),
+          view: __S(4, __c0, 4),
+        }),
+      ).annotate({ identifier: "GetAtmosphereExploreTabArticleItem" });
+    case 13:
+      return S.Array(__S(12, __c0, 12));
+    case 14:
+      return S.suspend(() =>
+        S.Struct({
+          items: __S(13, __c0, 13),
+          recIdStr: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "GetAtmosphereExploreTabArticleList" });
+    case 15:
+      return S.suspend(() =>
+        S.Struct({
+          featured: S.Boolean,
+          view: __S(2, __c0, 2),
+        }),
+      ).annotate({ identifier: "GetAtmosphereExploreTabPublicationItem" });
+    case 16:
+      return S.Array(__S(15, __c0, 15));
+    case 17:
+      return S.suspend(() =>
+        S.Struct({
+          items: __S(16, __c0, 16),
+          recIdStr: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "GetAtmosphereExploreTabPublicationList" });
+    case 18:
+      return S.suspend(() =>
+        S.Struct({
+          featured: S.Boolean,
+          view: __S(8, __c0, 8),
+        }),
+      ).annotate({ identifier: "GetAtmosphereExploreTabGalleryItem" });
+    case 19:
+      return S.Array(__S(18, __c0, 18));
+    case 20:
+      return S.suspend(() =>
+        S.Struct({
+          items: __S(19, __c0, 19),
+          recIdStr: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "GetAtmosphereExploreTabGalleryList" });
+    case 21:
+      return S.suspend(() =>
+        S.Struct({
+          featured: S.Boolean,
+          bskyPostRef: S.optional(__S(1792, __c56, 0)),
+          viewBskyPost: S.optional(__S(98, __c3, 2)),
+          view: __S(9, __c0, 9),
+        }),
+      ).annotate({ identifier: "GetAtmosphereExploreTabLivestreamItem" });
+    case 22:
+      return S.Array(__S(21, __c0, 21));
+    case 23:
+      return S.suspend(() =>
+        S.Struct({
+          items: __S(22, __c0, 22),
+          recIdStr: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "GetAtmosphereExploreTabLivestreamList" });
+    case 24:
+      return S.suspend(() =>
+        S.Struct({
+          id: S.optional(S.String),
+          title: S.optional(S.String),
+          description: S.optional(S.String),
+          logo: S.optional(S.String),
+          backgroundImage: S.optional(S.String),
+          overlayColor: S.optional(S.String),
+          textColor: S.optional(S.String),
+          url: S.optional(S.String),
+          category: S.optional(S.String),
+          profile: S.optional(__S(1763, __c55, 3)),
+        }),
+      ).annotate({ identifier: "GetAtmosphereExploreTabAppCard" });
+    case 25:
+      return S.Array(__S(24, __c0, 24));
+    case 26:
+      return S.suspend(() =>
+        S.Struct({
+          announcementBanner: S.optional(__S(11, __c0, 11)),
+          articles: __S(14, __c0, 14),
+          publications: __S(17, __c0, 17),
+          photos: __S(20, __c0, 20),
+          livestreams: __S(23, __c0, 23),
+          apps: __S(25, __c0, 25),
+        }),
+      ).annotate({ identifier: "GetAtmosphereExploreTabResponse" });
+  }
+}
+function __c1(j: number): any {
+  switch (j) {
+    case 0:
+      return S.Array(S.String);
+  }
+}
+function __c2(j: number): any {
+  switch (j) {
+    case 0:
+      return S.Array(__S(1873, __c58, 17));
+  }
+}
+function __c3(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          count: S.Number,
+          actors: __S(64, __c2, 0),
+        }),
+      ).annotate({ identifier: "FeedKnownLikers" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          repost: S.optional(S.String),
+          like: S.optional(S.String),
+          bookmarked: S.optional(S.Boolean),
+          threadMuted: S.optional(S.Boolean),
+          replyDisabled: S.optional(S.Boolean),
+          embeddingDisabled: S.optional(S.Boolean),
+          pinned: S.optional(S.Boolean),
+          knownLikers: S.optional(__S(96, __c3, 0)),
+        }),
+      ).annotate({ identifier: "FeedViewerState" });
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          $type: S.optional(S.String),
+          uri: S.String,
+          cid: S.String,
+          author: __S(1873, __c58, 17),
+          record: S.Unknown,
+          embed: S.optional(S.Unknown),
+          bookmarkCount: S.optional(S.Number),
+          replyCount: S.optional(S.Number),
+          repostCount: S.optional(S.Number),
+          likeCount: S.optional(S.Number),
+          quoteCount: S.optional(S.Number),
+          viewCount: S.optional(S.Number),
+          indexedAt: S.String,
+          editedAt: S.optional(S.String),
+          viewer: S.optional(__S(97, __c3, 1)),
+          labels: S.optional(__S(1826, __c57, 2)),
+          threadgate: S.optional(__S(129, __c4, 1)),
+          debug: S.optional(S.Unknown),
+        }),
+      ).annotate({ identifier: "FeedPostView" });
+  }
+}
+function __c4(j: number): any {
+  switch (j) {
+    case 0:
+      return S.Array(__S(1828, __c57, 4));
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          uri: S.optional(S.String),
+          cid: S.optional(S.String),
+          record: S.optional(S.Unknown),
+          lists: S.optional(__S(128, __c4, 0)),
+        }),
+      ).annotate({ identifier: "FeedThreadgateView" });
+  }
+}
+function __c5(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          kind: S.String.pipe(T.Query()),
           limit: S.optional(S.Number.pipe(T.Query())),
-          langs: S.optional(__S(1824, __c57, 0).pipe(T.Query())),
+          langs: S.optional(__S(32, __c1, 0).pipe(T.Query())),
+          atprotoProxy: S.optional(S.String.pipe(T.Header("atproto-proxy"))),
+        }).pipe(
+          T.Http({
+            method: "GET",
+            uri: "/xrpc/app.bsky.unspecced.getAtmosphereRecommendations",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "GetAtmosphereRecommendationsRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          view: S.Unknown,
+          feedContext: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "GetAtmosphereRecommendationsItem" });
+    case 2:
+      return S.Array(__S(161, __c5, 1));
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          items: __S(162, __c5, 2),
+          recIdStr: S.String,
+          feedUri: S.String,
+          feedDid: S.String,
+        }),
+      ).annotate({ identifier: "GetAtmosphereRecommendationsResponse" });
+  }
+}
+function __c6(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          limit: S.optional(S.Number.pipe(T.Query())),
+          langs: S.optional(__S(32, __c1, 0).pipe(T.Query())),
           atprotoProxy: S.optional(S.String.pipe(T.Header("atproto-proxy"))),
         }).pipe(
           T.Http({
@@ -2629,20 +2968,23 @@ function __c0(j: number): any {
       return S.suspend(() =>
         S.Struct({
           view: S.Unknown,
+          feedContext: S.optional(S.String),
         }),
       ).annotate({ identifier: "GetAtmosphereRecommendedActivityItem" });
     case 2:
-      return S.Array(__S(1, __c0, 1));
+      return S.Array(__S(193, __c6, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          items: __S(2, __c0, 2),
+          items: __S(194, __c6, 2),
           recIdStr: S.String,
+          feedUri: S.optional(S.String),
+          feedDid: S.optional(S.String),
         }),
       ).annotate({ identifier: "GetAtmosphereRecommendedActivityResponse" });
   }
 }
-function __c1(j: number): any {
+function __c7(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2662,19 +3004,19 @@ function __c1(j: number): any {
       return S.suspend(() =>
         S.Struct({
           view: S.optional(S.Unknown),
-          associatedRefs: S.optional(__S(1633, __c51, 1)),
-          associatedRecords: S.optional(__S(64, __c2, 0)),
+          associatedRefs: S.optional(__S(1793, __c56, 1)),
+          associatedRecords: S.optional(__S(256, __c8, 0)),
         }),
       ).annotate({ identifier: "GetAtmosphereRecordViewResponse" });
   }
 }
-function __c2(j: number): any {
+function __c8(j: number): any {
   switch (j) {
     case 0:
       return S.Array(S.Unknown);
   }
 }
-function __c3(j: number): any {
+function __c9(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2684,12 +3026,12 @@ function __c3(j: number): any {
         }),
       ).annotate({ identifier: "GetAtmosphereRecordViewsRecordRef" });
     case 1:
-      return S.Array(__S(96, __c3, 0));
+      return S.Array(__S(288, __c9, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
           atprotoProxy: S.optional(S.String.pipe(T.Header("atproto-proxy"))),
-          records: __S(97, __c3, 1),
+          records: __S(289, __c9, 1),
         }).pipe(
           T.Http({
             method: "POST",
@@ -2702,47 +3044,21 @@ function __c3(j: number): any {
       return S.suspend(() =>
         S.Struct({
           view: S.optional(S.Unknown),
-          associatedRefs: S.optional(__S(1633, __c51, 1)),
-          associatedRecords: S.optional(__S(64, __c2, 0)),
+          associatedRefs: S.optional(__S(1793, __c56, 1)),
+          associatedRecords: S.optional(__S(256, __c8, 0)),
         }),
       ).annotate({ identifier: "GetAtmosphereRecordViewsRecordView" });
     case 4:
-      return S.Array(__S(99, __c3, 3));
+      return S.Array(__S(291, __c9, 3));
     case 5:
       return S.suspend(() =>
         S.Struct({
-          views: __S(100, __c3, 4),
+          views: __S(292, __c9, 4),
         }),
       ).annotate({ identifier: "GetAtmosphereRecordViewsResponse" });
   }
 }
-function __c4(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          cursor: S.optional(S.String.pipe(T.Query())),
-          atprotoProxy: S.optional(S.String.pipe(T.Header("atproto-proxy"))),
-        }).pipe(
-          T.Http({
-            method: "GET",
-            uri: "/xrpc/app.bsky.unspecced.getAtmosphereTimeline",
-            code: 200,
-          }),
-        ),
-      ).annotate({ identifier: "GetAtmosphereTimelineRequest" });
-    case 1:
-      return S.Array(S.Unknown);
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
-          cursor: S.optional(S.String),
-          feed: __S(129, __c4, 1),
-        }),
-      ).annotate({ identifier: "GetAtmosphereTimelineResponse" });
-  }
-}
-function __c5(j: number): any {
+function __c10(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2763,13 +3079,13 @@ function __c5(j: number): any {
       return S.suspend(() =>
         S.Struct({
           cursor: S.optional(S.String),
-          feed: __S(161, __c5, 1),
-          relatedViews: __S(1856, __c58, 0),
+          feed: __S(321, __c10, 1),
+          relatedViews: __S(64, __c2, 0),
         }),
       ).annotate({ identifier: "GetAtmosphereTimelineV2Response" });
   }
 }
-function __c6(j: number): any {
+function __c11(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2781,21 +3097,21 @@ function __c6(j: number): any {
       return S.suspend(() =>
         S.Struct({
           did: S.String,
-          domains: __S(1824, __c57, 0),
+          domains: __S(32, __c1, 0),
         }),
       ).annotate({ identifier: "GetConfigLiveNowConfig" });
     case 2:
-      return S.Array(__S(193, __c6, 1));
+      return S.Array(__S(353, __c11, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
           checkEmailConfirmed: S.optional(S.Boolean),
-          liveNow: S.optional(__S(194, __c6, 2)),
+          liveNow: S.optional(__S(354, __c11, 2)),
         }),
       ).annotate({ identifier: "GetConfigResponse" });
   }
 }
-function __c7(j: number): any {
+function __c12(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2812,7 +3128,7 @@ function __c7(j: number): any {
       ).annotate({ identifier: "GetOnboardingSuggestedStarterPacksRequest" });
   }
 }
-function __c8(j: number): any {
+function __c13(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2823,19 +3139,20 @@ function __c8(j: number): any {
           pronouns: S.optional(S.String),
           description: S.optional(S.String),
           avatar: S.optional(S.String),
-          associated: S.optional(__S(1699, __c53, 3)),
+          banner: S.optional(S.String),
+          associated: S.optional(__S(1859, __c58, 3)),
           indexedAt: S.optional(S.String),
           createdAt: S.optional(S.String),
-          viewer: S.optional(__S(1703, __c53, 7)),
-          labels: S.optional(__S(1666, __c52, 2)),
-          verification: S.optional(__S(1706, __c53, 10)),
-          status: S.optional(__S(1712, __c53, 16)),
+          viewer: S.optional(__S(1863, __c58, 7)),
+          labels: S.optional(__S(1826, __c57, 2)),
+          verification: S.optional(__S(1866, __c58, 10)),
+          status: S.optional(__S(1872, __c58, 16)),
           debug: S.optional(S.Unknown),
         }),
       ).annotate({ identifier: "ActorProfileView" });
   }
 }
-function __c9(j: number): any {
+function __c14(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2849,12 +3166,12 @@ function __c9(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          index: __S(288, __c9, 0),
-          features: __S(289, __c9, 1),
+          index: __S(448, __c14, 0),
+          features: __S(449, __c14, 1),
         }),
       ).annotate({ identifier: "RichtextFacet" });
     case 3:
-      return S.Array(__S(290, __c9, 2));
+      return S.Array(__S(450, __c14, 2));
     case 4:
       return S.suspend(() =>
         S.Struct({
@@ -2868,62 +3185,63 @@ function __c9(j: number): any {
           uri: S.String,
           cid: S.String,
           did: S.String,
-          creator: __S(256, __c8, 0),
+          creator: __S(416, __c13, 0),
           displayName: S.String,
           description: S.optional(S.String),
-          descriptionFacets: S.optional(__S(291, __c9, 3)),
+          descriptionFacets: S.optional(__S(451, __c14, 3)),
           avatar: S.optional(S.String),
           likeCount: S.optional(S.Number),
           acceptsInteractions: S.optional(S.Boolean),
-          labels: S.optional(__S(1666, __c52, 2)),
-          viewer: S.optional(__S(292, __c9, 4)),
+          labels: S.optional(__S(1826, __c57, 2)),
+          viewer: S.optional(__S(452, __c14, 4)),
           contentMode: S.optional(S.String),
           indexedAt: S.String,
         }),
       ).annotate({ identifier: "FeedGeneratorView" });
     case 6:
-      return S.Array(__S(293, __c9, 5));
+      return S.Array(__S(453, __c14, 5));
   }
 }
-function __c10(j: number): any {
+function __c15(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           uri: S.String,
-          subject: __S(256, __c8, 0),
+          subject: __S(416, __c13, 0),
           subjectOptedOut: S.optional(S.Boolean),
         }),
       ).annotate({ identifier: "GraphListItemView" });
     case 1:
-      return S.Array(__S(320, __c10, 0));
+      return S.Array(__S(480, __c15, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
           uri: S.String,
           cid: S.String,
           record: S.Unknown,
-          creator: __S(1713, __c53, 17),
-          list: S.optional(__S(1668, __c52, 4)),
-          listItemsSample: S.optional(__S(321, __c10, 1)),
-          feeds: S.optional(__S(294, __c9, 6)),
+          creator: __S(1873, __c58, 17),
+          list: S.optional(__S(1828, __c57, 4)),
+          listItemsSample: S.optional(__S(481, __c15, 1)),
+          feeds: S.optional(__S(454, __c14, 6)),
           joinedWeekCount: S.optional(S.Number),
           joinedAllTimeCount: S.optional(S.Number),
-          labels: S.optional(__S(1666, __c52, 2)),
+          labels: S.optional(__S(1826, __c57, 2)),
           indexedAt: S.String,
         }),
       ).annotate({ identifier: "GraphStarterPackView" });
     case 3:
-      return S.Array(__S(322, __c10, 2));
+      return S.Array(__S(482, __c15, 2));
     case 4:
       return S.suspend(() =>
         S.Struct({
-          starterPacks: __S(323, __c10, 3),
+          starterPacks: __S(483, __c15, 3),
+          recIdStr: S.optional(S.String),
         }),
       ).annotate({ identifier: "GetOnboardingSuggestedStarterPacksResponse" });
   }
 }
-function __c11(j: number): any {
+function __c16(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2941,17 +3259,18 @@ function __c11(j: number): any {
       ).annotate({ identifier: "GetOnboardingSuggestedStarterPacksSkeletonRequest" });
   }
 }
-function __c12(j: number): any {
+function __c17(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          starterPacks: __S(1824, __c57, 0),
+          starterPacks: __S(32, __c1, 0),
+          recIdStr: S.optional(S.String),
         }),
       ).annotate({ identifier: "GetOnboardingSuggestedStarterPacksSkeletonResponse" });
   }
 }
-function __c13(j: number): any {
+function __c18(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2970,19 +3289,19 @@ function __c13(j: number): any {
       ).annotate({ identifier: "GetOnboardingSuggestedUsersSkeletonRequest" });
   }
 }
-function __c14(j: number): any {
+function __c19(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          dids: __S(1824, __c57, 0),
+          dids: __S(32, __c1, 0),
           recId: S.optional(S.String),
           recIdStr: S.optional(S.String),
         }),
       ).annotate({ identifier: "GetOnboardingSuggestedUsersSkeletonResponse" });
   }
 }
-function __c15(j: number): any {
+function __c20(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3003,12 +3322,12 @@ function __c15(j: number): any {
       return S.suspend(() =>
         S.Struct({
           cursor: S.optional(S.String),
-          feeds: __S(294, __c9, 6),
+          feeds: __S(454, __c14, 6),
         }),
       ).annotate({ identifier: "GetPopularFeedGeneratorsResponse" });
   }
 }
-function __c16(j: number): any {
+function __c21(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3027,7 +3346,7 @@ function __c16(j: number): any {
       return S.suspend(() =>
         S.Struct({
           $type: S.optional(S.String),
-          post: __S(1890, __c59, 2),
+          post: __S(98, __c3, 2),
           moreParents: S.Boolean,
           moreReplies: S.Number,
           opThread: S.Boolean,
@@ -3042,20 +3361,20 @@ function __c16(j: number): any {
         S.Struct({
           uri: S.String,
           depth: S.Number,
-          value: __S(513, __c16, 1),
+          value: __S(673, __c21, 1),
         }),
       ).annotate({ identifier: "GetPostThreadOtherV2ThreadItem" });
     case 3:
-      return S.Array(__S(514, __c16, 2));
+      return S.Array(__S(674, __c21, 2));
     case 4:
       return S.suspend(() =>
         S.Struct({
-          thread: __S(515, __c16, 3),
+          thread: __S(675, __c21, 3),
         }),
       ).annotate({ identifier: "GetPostThreadOtherV2Response" });
   }
 }
-function __c17(j: number): any {
+function __c22(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3079,18 +3398,18 @@ function __c17(j: number): any {
         }),
       ).annotate({ identifier: "GetPostThreadV2ThreadItem" });
     case 2:
-      return S.Array(__S(545, __c17, 1));
+      return S.Array(__S(705, __c22, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          thread: __S(546, __c17, 2),
-          threadgate: S.optional(__S(1921, __c60, 1)),
+          thread: __S(706, __c22, 2),
+          threadgate: S.optional(__S(129, __c4, 1)),
           hasOtherReplies: S.Boolean,
         }),
       ).annotate({ identifier: "GetPostThreadV2Response" });
   }
 }
-function __c18(j: number): any {
+function __c23(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3104,12 +3423,13 @@ function __c18(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          feeds: __S(294, __c9, 6),
+          feeds: __S(454, __c14, 6),
+          recIdStr: S.optional(S.String),
         }),
       ).annotate({ identifier: "GetSuggestedFeedsResponse" });
   }
 }
-function __c19(j: number): any {
+function __c24(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3128,12 +3448,13 @@ function __c19(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          feeds: __S(1824, __c57, 0),
+          feeds: __S(32, __c1, 0),
+          recIdStr: S.optional(S.String),
         }),
       ).annotate({ identifier: "GetSuggestedFeedsSkeletonResponse" });
   }
 }
-function __c20(j: number): any {
+function __c25(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3151,25 +3472,25 @@ function __c20(j: number): any {
       ).annotate({ identifier: "GetSuggestedOnboardingUsersRequest" });
   }
 }
-function __c21(j: number): any {
+function __c26(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          actors: __S(704, __c22, 0),
+          actors: __S(864, __c27, 0),
           recId: S.optional(S.String),
           recIdStr: S.optional(S.String),
         }),
       ).annotate({ identifier: "GetSuggestedOnboardingUsersResponse" });
   }
 }
-function __c22(j: number): any {
+function __c27(j: number): any {
   switch (j) {
     case 0:
-      return S.Array(__S(256, __c8, 0));
+      return S.Array(__S(416, __c13, 0));
   }
 }
-function __c23(j: number): any {
+function __c28(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3186,7 +3507,7 @@ function __c23(j: number): any {
       ).annotate({ identifier: "GetSuggestedStarterPacksRequest" });
   }
 }
-function __c24(j: number): any {
+function __c29(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3204,7 +3525,7 @@ function __c24(j: number): any {
       ).annotate({ identifier: "GetSuggestedStarterPacksSkeletonRequest" });
   }
 }
-function __c25(j: number): any {
+function __c30(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3218,7 +3539,7 @@ function __c25(j: number): any {
       ).annotate({ identifier: "GetSuggestedUsersRequest" });
   }
 }
-function __c26(j: number): any {
+function __c31(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3235,18 +3556,18 @@ function __c26(j: number): any {
       ).annotate({ identifier: "GetSuggestedUsersForDiscoverRequest" });
   }
 }
-function __c27(j: number): any {
+function __c32(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          actors: __S(704, __c22, 0),
+          actors: __S(864, __c27, 0),
           recIdStr: S.optional(S.String),
         }),
       ).annotate({ identifier: "GetSuggestedUsersForDiscoverResponse" });
   }
 }
-function __c28(j: number): any {
+function __c33(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3264,18 +3585,18 @@ function __c28(j: number): any {
       ).annotate({ identifier: "GetSuggestedUsersForDiscoverSkeletonRequest" });
   }
 }
-function __c29(j: number): any {
+function __c34(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          dids: __S(1824, __c57, 0),
+          dids: __S(32, __c1, 0),
           recIdStr: S.optional(S.String),
         }),
       ).annotate({ identifier: "GetSuggestedUsersForDiscoverSkeletonResponse" });
   }
 }
-function __c30(j: number): any {
+function __c35(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3293,7 +3614,7 @@ function __c30(j: number): any {
       ).annotate({ identifier: "GetSuggestedUsersForExploreRequest" });
   }
 }
-function __c31(j: number): any {
+function __c36(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3312,7 +3633,7 @@ function __c31(j: number): any {
       ).annotate({ identifier: "GetSuggestedUsersForExploreSkeletonRequest" });
   }
 }
-function __c32(j: number): any {
+function __c37(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3330,7 +3651,7 @@ function __c32(j: number): any {
       ).annotate({ identifier: "GetSuggestedUsersForSeeMoreRequest" });
   }
 }
-function __c33(j: number): any {
+function __c38(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3349,7 +3670,7 @@ function __c33(j: number): any {
       ).annotate({ identifier: "GetSuggestedUsersForSeeMoreSkeletonRequest" });
   }
 }
-function __c34(j: number): any {
+function __c39(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3368,7 +3689,7 @@ function __c34(j: number): any {
       ).annotate({ identifier: "GetSuggestedUsersSkeletonRequest" });
   }
 }
-function __c35(j: number): any {
+function __c40(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3390,7 +3711,7 @@ function __c35(j: number): any {
       return S.suspend(() =>
         S.Struct({
           cursor: S.optional(S.String),
-          actors: __S(1153, __c36, 1),
+          actors: __S(1313, __c41, 1),
           relativeToDid: S.optional(S.String),
           recId: S.optional(S.Number),
           recIdStr: S.optional(S.String),
@@ -3398,7 +3719,7 @@ function __c35(j: number): any {
       ).annotate({ identifier: "GetSuggestionsSkeletonResponse" });
   }
 }
-function __c36(j: number): any {
+function __c41(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3407,10 +3728,10 @@ function __c36(j: number): any {
         }),
       ).annotate({ identifier: "SkeletonSearchActor" });
     case 1:
-      return S.Array(__S(1152, __c36, 0));
+      return S.Array(__S(1312, __c41, 0));
   }
 }
-function __c37(j: number): any {
+function __c42(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3433,16 +3754,16 @@ function __c37(j: number): any {
         }),
       ).annotate({ identifier: "GetTaggedSuggestionsSuggestion" });
     case 2:
-      return S.Array(__S(1185, __c37, 1));
+      return S.Array(__S(1345, __c42, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          suggestions: __S(1186, __c37, 2),
+          suggestions: __S(1346, __c42, 2),
         }),
       ).annotate({ identifier: "GetTaggedSuggestionsResponse" });
   }
 }
-function __c38(j: number): any {
+function __c43(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3464,17 +3785,17 @@ function __c38(j: number): any {
         }),
       ).annotate({ identifier: "TrendingTopic" });
     case 2:
-      return S.Array(__S(1217, __c38, 1));
+      return S.Array(__S(1377, __c43, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          topics: __S(1218, __c38, 2),
-          suggested: __S(1218, __c38, 2),
+          topics: __S(1378, __c43, 2),
+          suggested: __S(1378, __c43, 2),
         }),
       ).annotate({ identifier: "GetTrendingTopicsResponse" });
   }
 }
-function __c39(j: number): any {
+function __c44(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3494,21 +3815,48 @@ function __c39(j: number): any {
           postCount: S.Number,
           status: S.optional(S.String),
           category: S.optional(S.String),
-          actors: __S(1856, __c58, 0),
+          actors: __S(64, __c2, 0),
         }),
       ).annotate({ identifier: "TrendView" });
     case 2:
-      return S.Array(__S(1249, __c39, 1));
+      return S.Array(__S(1409, __c44, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          trends: __S(1250, __c39, 2),
+          trends: __S(1410, __c44, 2),
           recIdStr: S.optional(S.String),
         }),
       ).annotate({ identifier: "GetTrendsResponse" });
   }
 }
-function __c40(j: number): any {
+function __c45(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          atprotoProxy: S.optional(S.String.pipe(T.Header("atproto-proxy"))),
+        }).pipe(
+          T.Http({
+            method: "GET",
+            uri: "/xrpc/app.bsky.unspecced.getAgeAssuranceState",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "GetAgeAssuranceStateRequest" });
+  }
+}
+function __c46(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          lastInitiatedAt: S.optional(S.String),
+          status: S.String,
+        }),
+      ).annotate({ identifier: "AgeAssuranceState" });
+  }
+}
+function __c47(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3531,48 +3879,21 @@ function __c40(j: number): any {
           postCount: S.Number,
           status: S.optional(S.String),
           category: S.optional(S.String),
-          dids: __S(1824, __c57, 0),
+          dids: __S(32, __c1, 0),
         }),
       ).annotate({ identifier: "SkeletonTrend" });
     case 2:
-      return S.Array(__S(1281, __c40, 1));
+      return S.Array(__S(1505, __c47, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          trends: __S(1282, __c40, 2),
+          trends: __S(1506, __c47, 2),
           recIdStr: S.optional(S.String),
         }),
       ).annotate({ identifier: "GetTrendsSkeletonResponse" });
   }
 }
-function __c41(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          atprotoProxy: S.optional(S.String.pipe(T.Header("atproto-proxy"))),
-        }).pipe(
-          T.Http({
-            method: "GET",
-            uri: "/xrpc/app.bsky.unspecced.getAgeAssuranceState",
-            code: 200,
-          }),
-        ),
-      ).annotate({ identifier: "GetAgeAssuranceStateRequest" });
-  }
-}
-function __c42(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          lastInitiatedAt: S.optional(S.String),
-          status: S.String,
-        }),
-      ).annotate({ identifier: "AgeAssuranceState" });
-  }
-}
-function __c43(j: number): any {
+function __c48(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3587,7 +3908,7 @@ function __c43(j: number): any {
       ).annotate({ identifier: "InitAgeAssuranceRequest" });
   }
 }
-function __c44(j: number): any {
+function __c49(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3611,12 +3932,12 @@ function __c44(j: number): any {
         S.Struct({
           cursor: S.optional(S.String),
           hitsTotal: S.optional(S.Number),
-          actors: __S(1153, __c36, 1),
+          actors: __S(1313, __c41, 1),
         }),
       ).annotate({ identifier: "SearchActorsSkeletonResponse" });
   }
 }
-function __c45(j: number): any {
+function __c50(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3630,7 +3951,7 @@ function __c45(j: number): any {
           lang: S.optional(S.String.pipe(T.Query())),
           domain: S.optional(S.String.pipe(T.Query())),
           url: S.optional(S.String.pipe(T.Query())),
-          tag: S.optional(__S(1824, __c57, 0).pipe(T.Query())),
+          tag: S.optional(__S(32, __c1, 0).pipe(T.Query())),
           viewer: S.optional(S.String.pipe(T.Query())),
           limit: S.optional(S.Number.pipe(T.Query())),
           cursor: S.optional(S.String.pipe(T.Query())),
@@ -3644,12 +3965,12 @@ function __c45(j: number): any {
         S.Struct({
           cursor: S.optional(S.String),
           hitsTotal: S.optional(S.Number),
-          posts: __S(1537, __c48, 1),
+          posts: __S(1921, __c60, 1),
         }),
       ).annotate({ identifier: "SearchPostsSkeletonResponse" });
   }
 }
-function __c46(j: number): any {
+function __c51(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3672,12 +3993,12 @@ function __c46(j: number): any {
         S.Struct({
           cursor: S.optional(S.String),
           hitsTotal: S.optional(S.Number),
-          starterPacks: __S(1537, __c48, 1),
+          starterPacks: __S(1921, __c60, 1),
         }),
       ).annotate({ identifier: "SearchStarterPacksSkeletonResponse" });
   }
 }
-function __c47(j: number): any {
+function __c52(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3696,25 +4017,26 @@ function __c47(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          items: __S(1537, __c48, 1),
+          items: __S(1697, __c53, 1),
           recIdStr: S.String,
         }),
       ).annotate({ identifier: "GetAtmosphereActivityRecommendationsResponse" });
   }
 }
-function __c48(j: number): any {
+function __c53(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           uri: S.String,
+          feedContext: S.optional(S.String),
         }),
       ).annotate({ identifier: "GetAtmosphereActivityRecommendationsItem" });
     case 1:
-      return S.Array(__S(1536, __c48, 0));
+      return S.Array(__S(1696, __c53, 0));
   }
 }
-function __c49(j: number): any {
+function __c54(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3735,20 +4057,21 @@ function __c49(j: number): any {
           banner: S.optional(S.String),
           url: S.optional(S.String),
           category: S.optional(S.String),
-          profile: S.optional(__S(1603, __c50, 3)),
+          overlayColor: S.optional(S.String),
+          profile: S.optional(__S(1763, __c55, 3)),
         }),
       ).annotate({ identifier: "GetAtmosphereAppsAppCard" });
     case 2:
-      return S.Array(__S(1569, __c49, 1));
+      return S.Array(__S(1729, __c54, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          apps: __S(1570, __c49, 2),
+          apps: __S(1730, __c54, 2),
         }),
       ).annotate({ identifier: "GetAtmosphereAppsResponse" });
   }
 }
-function __c50(j: number): any {
+function __c55(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3757,11 +4080,11 @@ function __c50(j: number): any {
           uri: S.String,
           cid: S.String,
           record: S.Unknown,
-          creator: __S(1713, __c53, 17),
+          creator: __S(1873, __c58, 17),
           listItemCount: S.optional(S.Number),
           joinedWeekCount: S.optional(S.Number),
           joinedAllTimeCount: S.optional(S.Number),
-          labels: S.optional(__S(1666, __c52, 2)),
+          labels: S.optional(__S(1826, __c57, 2)),
           indexedAt: S.String,
         }),
       ).annotate({ identifier: "GraphStarterPackViewBasic" });
@@ -3773,11 +4096,11 @@ function __c50(j: number): any {
           url: S.String,
           title: S.optional(S.String),
           icon: S.optional(S.String),
-          labels: S.optional(__S(1666, __c52, 2)),
+          labels: S.optional(__S(1826, __c57, 2)),
         }),
       ).annotate({ identifier: "ActorProfileLinkView" });
     case 2:
-      return S.Array(__S(1601, __c50, 1));
+      return S.Array(__S(1761, __c55, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
@@ -3792,22 +4115,22 @@ function __c50(j: number): any {
           followersCount: S.optional(S.Number),
           followsCount: S.optional(S.Number),
           postsCount: S.optional(S.Number),
-          associated: S.optional(__S(1699, __c53, 3)),
-          joinedViaStarterPack: S.optional(__S(1600, __c50, 0)),
+          associated: S.optional(__S(1859, __c58, 3)),
+          joinedViaStarterPack: S.optional(__S(1760, __c55, 0)),
           indexedAt: S.optional(S.String),
           createdAt: S.optional(S.String),
-          viewer: S.optional(__S(1703, __c53, 7)),
-          labels: S.optional(__S(1666, __c52, 2)),
-          pinnedPost: S.optional(__S(1632, __c51, 0)),
-          links: S.optional(__S(1602, __c50, 2)),
-          verification: S.optional(__S(1706, __c53, 10)),
-          status: S.optional(__S(1712, __c53, 16)),
+          viewer: S.optional(__S(1863, __c58, 7)),
+          labels: S.optional(__S(1826, __c57, 2)),
+          pinnedPost: S.optional(__S(1792, __c56, 0)),
+          links: S.optional(__S(1762, __c55, 2)),
+          verification: S.optional(__S(1866, __c58, 10)),
+          status: S.optional(__S(1872, __c58, 16)),
           debug: S.optional(S.Unknown),
         }),
       ).annotate({ identifier: "ActorProfileViewDetailed" });
   }
 }
-function __c51(j: number): any {
+function __c56(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3818,10 +4141,10 @@ function __c51(j: number): any {
         }),
       ).annotate({ identifier: "AtprotoRepoStrongRef" });
     case 1:
-      return S.Array(__S(1632, __c51, 0));
+      return S.Array(__S(1792, __c56, 0));
   }
 }
-function __c52(j: number): any {
+function __c57(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3840,11 +4163,11 @@ function __c52(j: number): any {
           neg: S.optional(S.Boolean),
           cts: S.String,
           exp: S.optional(S.String),
-          sig: S.optional(__S(1664, __c52, 0)),
+          sig: S.optional(__S(1824, __c57, 0)),
         }),
       ).annotate({ identifier: "AtprotoLabelLabel" });
     case 2:
-      return S.Array(__S(1665, __c52, 1));
+      return S.Array(__S(1825, __c57, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
@@ -3862,14 +4185,14 @@ function __c52(j: number): any {
           purpose: S.String,
           avatar: S.optional(S.String),
           listItemCount: S.optional(S.Number),
-          labels: S.optional(__S(1666, __c52, 2)),
-          viewer: S.optional(__S(1667, __c52, 3)),
+          labels: S.optional(__S(1826, __c57, 2)),
+          viewer: S.optional(__S(1827, __c57, 3)),
           indexedAt: S.optional(S.String),
         }),
       ).annotate({ identifier: "GraphListViewBasic" });
   }
 }
-function __c53(j: number): any {
+function __c58(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3898,18 +4221,18 @@ function __c53(j: number): any {
           feedgens: S.optional(S.Number),
           starterPacks: S.optional(S.Number),
           labeler: S.optional(S.Boolean),
-          chat: S.optional(__S(1696, __c53, 0)),
-          activitySubscription: S.optional(__S(1697, __c53, 1)),
-          germ: S.optional(__S(1698, __c53, 2)),
+          chat: S.optional(__S(1856, __c58, 0)),
+          activitySubscription: S.optional(__S(1857, __c58, 1)),
+          germ: S.optional(__S(1858, __c58, 2)),
         }),
       ).annotate({ identifier: "ActorProfileAssociated" });
     case 4:
-      return S.Array(/*@__PURE__*/ S.suspend(() => __S(1713, __c53, 17)));
+      return S.Array(/*@__PURE__*/ S.suspend(() => __S(1873, __c58, 17)));
     case 5:
       return S.suspend(() =>
         S.Struct({
           count: S.Number,
-          followers: __S(1700, __c53, 4),
+          followers: __S(1860, __c58, 4),
         }),
       ).annotate({ identifier: "ActorKnownFollowers" });
     case 6:
@@ -3925,14 +4248,14 @@ function __c53(j: number): any {
           muted: S.optional(S.Boolean),
           mutedOnlyReposts: S.optional(S.Boolean),
           mutedOnlyQuoteposts: S.optional(S.Boolean),
-          mutedByList: S.optional(__S(1668, __c52, 4)),
+          mutedByList: S.optional(__S(1828, __c57, 4)),
           blockedBy: S.optional(S.Boolean),
           blocking: S.optional(S.String),
-          blockingByList: S.optional(__S(1668, __c52, 4)),
+          blockingByList: S.optional(__S(1828, __c57, 4)),
           following: S.optional(S.String),
           followedBy: S.optional(S.String),
-          knownFollowers: S.optional(__S(1701, __c53, 5)),
-          activitySubscription: S.optional(__S(1702, __c53, 6)),
+          knownFollowers: S.optional(__S(1861, __c58, 5)),
+          activitySubscription: S.optional(__S(1862, __c58, 6)),
         }),
       ).annotate({ identifier: "ActorViewerState" });
     case 8:
@@ -3947,11 +4270,11 @@ function __c53(j: number): any {
         }),
       ).annotate({ identifier: "ActorVerificationView" });
     case 9:
-      return S.Array(__S(1704, __c53, 8));
+      return S.Array(__S(1864, __c58, 8));
     case 10:
       return S.suspend(() =>
         S.Struct({
-          verifications: __S(1705, __c53, 9),
+          verifications: __S(1865, __c58, 9),
           verifiedStatus: S.String,
           trustedVerifierStatus: S.String,
         }),
@@ -3967,10 +4290,10 @@ function __c53(j: number): any {
     case 12:
       return S.suspend(() =>
         S.Struct({
-          backgroundRGB: S.optional(__S(1707, __c53, 11)),
-          foregroundRGB: S.optional(__S(1707, __c53, 11)),
-          accentRGB: S.optional(__S(1707, __c53, 11)),
-          accentForegroundRGB: S.optional(__S(1707, __c53, 11)),
+          backgroundRGB: S.optional(__S(1867, __c58, 11)),
+          foregroundRGB: S.optional(__S(1867, __c58, 11)),
+          accentRGB: S.optional(__S(1867, __c58, 11)),
+          accentForegroundRGB: S.optional(__S(1867, __c58, 11)),
         }),
       ).annotate({ identifier: "EmbedExternalViewExternalSourceTheme" });
     case 13:
@@ -3980,7 +4303,7 @@ function __c53(j: number): any {
           icon: S.optional(S.String),
           title: S.String,
           description: S.optional(S.String),
-          theme: S.optional(__S(1708, __c53, 12)),
+          theme: S.optional(__S(1868, __c58, 12)),
         }),
       ).annotate({ identifier: "EmbedExternalViewExternalSource" });
     case 14:
@@ -3993,17 +4316,17 @@ function __c53(j: number): any {
           createdAt: S.optional(S.String),
           updatedAt: S.optional(S.String),
           readingTime: S.optional(S.Number),
-          labels: S.optional(__S(1666, __c52, 2)),
-          source: S.optional(__S(1709, __c53, 13)),
-          associatedRefs: S.optional(__S(1633, __c51, 1)),
-          associatedProfiles: S.optional(__S(1700, __c53, 4)),
+          labels: S.optional(__S(1826, __c57, 2)),
+          source: S.optional(__S(1869, __c58, 13)),
+          associatedRefs: S.optional(__S(1793, __c56, 1)),
+          associatedProfiles: S.optional(__S(1860, __c58, 4)),
         }),
       ).annotate({ identifier: "EmbedExternalViewExternal" });
     case 15:
       return S.suspend(() =>
         S.Struct({
           $type: S.optional(S.String),
-          external: __S(1710, __c53, 14),
+          external: __S(1870, __c58, 14),
           data: S.optional(S.Unknown),
         }),
       ).annotate({ identifier: "EmbedExternalView" });
@@ -4014,8 +4337,8 @@ function __c53(j: number): any {
           cid: S.optional(S.String),
           status: S.String,
           record: S.Unknown,
-          embed: S.optional(__S(1711, __c53, 15)),
-          labels: S.optional(__S(1666, __c52, 2)),
+          embed: S.optional(__S(1871, __c58, 15)),
+          labels: S.optional(__S(1826, __c57, 2)),
           expiresAt: S.optional(S.String),
           isActive: S.optional(S.Boolean),
           isDisabled: S.optional(S.Boolean),
@@ -4030,18 +4353,19 @@ function __c53(j: number): any {
           displayName: S.optional(S.String),
           pronouns: S.optional(S.String),
           avatar: S.optional(S.String),
-          associated: S.optional(__S(1699, __c53, 3)),
-          viewer: S.optional(__S(1703, __c53, 7)),
-          labels: S.optional(__S(1666, __c52, 2)),
+          banner: S.optional(S.String),
+          associated: S.optional(__S(1859, __c58, 3)),
+          viewer: S.optional(__S(1863, __c58, 7)),
+          labels: S.optional(__S(1826, __c57, 2)),
           createdAt: S.optional(S.String),
-          verification: S.optional(__S(1706, __c53, 10)),
-          status: S.optional(__S(1712, __c53, 16)),
+          verification: S.optional(__S(1866, __c58, 10)),
+          status: S.optional(__S(1872, __c58, 16)),
           debug: S.optional(S.Unknown),
         }),
       ).annotate({ identifier: "ActorProfileViewBasic" });
   }
 }
-function __c54(j: number): any {
+function __c59(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4060,13 +4384,25 @@ function __c54(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          articles: __S(1537, __c48, 1),
+          articles: __S(1921, __c60, 1),
           recIdStr: S.String,
         }),
       ).annotate({ identifier: "GetAtmosphereExploreArticleRecommendationsResponse" });
   }
 }
-function __c55(j: number): any {
+function __c60(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          uri: S.String,
+        }),
+      ).annotate({ identifier: "GetAtmosphereExploreArticleRecommendationsArticle" });
+    case 1:
+      return S.Array(__S(1920, __c60, 0));
+  }
+}
+function __c61(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4085,335 +4421,35 @@ function __c55(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          galleries: __S(1537, __c48, 1),
+          galleries: __S(1921, __c60, 1),
           recIdStr: S.String,
         }),
       ).annotate({ identifier: "GetAtmosphereExploreGalleryRecommendationsResponse" });
   }
 }
-function __c56(j: number): any {
+function __c62(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          background: S.optional(S.String),
-          foreground: S.optional(S.String),
-          accent: S.optional(S.String),
-          accentForeground: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "EmbedExternalViewArticlePublicationTheme" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          subscription: S.optional(S.String),
-          knownSubscribers: S.optional(__S(1700, __c53, 4)),
-          knownSubscriberCount: S.optional(S.Number),
-        }),
-      ).annotate({ identifier: "EmbedExternalViewArticlePublicationViewerState" });
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
-          $type: S.optional(S.String),
-          providerId: S.optional(S.String),
-          uri: S.String,
-          title: S.String,
-          description: S.String,
-          createdAt: S.optional(S.String),
-          updatedAt: S.optional(S.String),
-          labels: S.optional(__S(1666, __c52, 2)),
-          associatedRefs: S.optional(__S(1633, __c51, 1)),
-          associatedProfiles: S.optional(__S(1700, __c53, 4)),
-          logo: S.optional(S.String),
-          image: S.optional(S.String),
-          theme: S.optional(__S(1792, __c56, 0)),
-          viewer: S.optional(__S(1793, __c56, 1)),
-          subscriptionCount: S.optional(S.Number),
-          subscribers: S.optional(__S(1700, __c53, 4)),
-        }),
-      ).annotate({ identifier: "EmbedExternalViewArticlePublication" });
-    case 3:
-      return S.suspend(() =>
-        S.Struct({
-          like: S.optional(S.String),
-          knownLikers: S.optional(__S(1700, __c53, 4)),
-          knownLikerCount: S.optional(S.Number),
-        }),
-      ).annotate({ identifier: "EmbedExternalViewArticleViewerState" });
-    case 4:
-      return S.suspend(() =>
-        S.Struct({
-          $type: S.optional(S.String),
-          providerId: S.optional(S.String),
-          uri: S.String,
-          title: S.String,
-          description: S.String,
-          createdAt: S.optional(S.String),
-          updatedAt: S.optional(S.String),
-          labels: S.optional(__S(1666, __c52, 2)),
-          associatedRefs: S.optional(__S(1633, __c51, 1)),
-          associatedProfiles: S.optional(__S(1700, __c53, 4)),
-          image: S.optional(S.String),
-          publisher: S.optional(__S(1794, __c56, 2)),
-          readingTime: S.optional(S.Number),
-          viewer: S.optional(__S(1795, __c56, 3)),
-          likeCount: S.optional(S.Number),
-          likers: S.optional(__S(1700, __c53, 4)),
-        }),
-      ).annotate({ identifier: "EmbedExternalViewArticle" });
-    case 5:
-      return S.suspend(() =>
-        S.Struct({
-          width: S.Number,
-          height: S.Number,
-        }),
-      ).annotate({ identifier: "EmbedAspectRatio" });
-    case 6:
-      return S.suspend(() =>
-        S.Struct({
-          $type: S.optional(S.String),
-          thumbnail: S.String,
-          fullsize: S.String,
-          alt: S.optional(S.String),
-          aspectRatio: S.optional(__S(1797, __c56, 5)),
-        }),
-      ).annotate({ identifier: "EmbedExternalViewGalleryImage" });
-    case 7:
-      return S.Array(__S(1798, __c56, 6));
-    case 8:
-      return S.suspend(() =>
-        S.Struct({
-          $type: S.optional(S.String),
-          providerId: S.optional(S.String),
-          uri: S.String,
-          title: S.String,
-          description: S.String,
-          createdAt: S.optional(S.String),
-          updatedAt: S.optional(S.String),
-          labels: S.optional(__S(1666, __c52, 2)),
-          associatedRefs: S.optional(__S(1633, __c51, 1)),
-          associatedProfiles: S.optional(__S(1700, __c53, 4)),
-          items: __S(1799, __c56, 7),
-          photoCount: S.optional(S.Number),
-          viewer: S.optional(__S(1795, __c56, 3)),
-          likeCount: S.optional(S.Number),
-          likers: S.optional(__S(1700, __c53, 4)),
-        }),
-      ).annotate({ identifier: "EmbedExternalViewGallery" });
-    case 9:
-      return S.suspend(() =>
-        S.Struct({
-          $type: S.optional(S.String),
-          providerId: S.optional(S.String),
-          uri: S.String,
-          title: S.String,
-          description: S.String,
-          createdAt: S.optional(S.String),
-          updatedAt: S.optional(S.String),
-          labels: S.optional(__S(1666, __c52, 2)),
-          associatedRefs: S.optional(__S(1633, __c51, 1)),
-          associatedProfiles: S.optional(__S(1700, __c53, 4)),
-          image: S.optional(S.String),
-          active: S.Boolean,
-          startedAt: S.optional(S.String),
-          endedAt: S.optional(S.String),
-          lastSeenAt: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "EmbedExternalViewLivestream" });
-    case 10:
-      return S.suspend(() =>
-        S.Struct({
-          langs: S.optional(__S(1824, __c57, 0).pipe(T.Query())),
+          viewer: S.optional(S.String.pipe(T.Query())),
+          limit: S.optional(S.Number.pipe(T.Query())),
           atprotoProxy: S.optional(S.String.pipe(T.Header("atproto-proxy"))),
         }).pipe(
           T.Http({
             method: "GET",
-            uri: "/xrpc/app.bsky.unspecced.getAtmosphereExploreTab",
+            uri: "/xrpc/app.bsky.unspecced.getAtmosphereExplorePublicationRecommendations",
             code: 200,
           }),
         ),
-      ).annotate({ identifier: "GetAtmosphereExploreTabRequest" });
-    case 11:
-      return S.suspend(() =>
-        S.Struct({
-          id: S.optional(S.String),
-          title: S.optional(S.String),
-          description: S.optional(S.String),
-          url: S.optional(S.String),
-          image: S.optional(S.String),
-          overlayColor: S.optional(S.String),
-          textColor: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "GetAtmosphereExploreTabAnnouncementBanner" });
-    case 12:
-      return S.suspend(() =>
-        S.Struct({
-          featured: S.Boolean,
-          bskyPostRef: S.optional(__S(1632, __c51, 0)),
-          viewBskyPost: S.optional(__S(1890, __c59, 2)),
-          view: __S(1796, __c56, 4),
-        }),
-      ).annotate({ identifier: "GetAtmosphereExploreTabArticleItem" });
-    case 13:
-      return S.Array(__S(1804, __c56, 12));
-    case 14:
-      return S.suspend(() =>
-        S.Struct({
-          items: __S(1805, __c56, 13),
-          recIdStr: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "GetAtmosphereExploreTabArticleList" });
-    case 15:
-      return S.suspend(() =>
-        S.Struct({
-          featured: S.Boolean,
-          view: __S(1794, __c56, 2),
-        }),
-      ).annotate({ identifier: "GetAtmosphereExploreTabPublicationItem" });
-    case 16:
-      return S.Array(__S(1807, __c56, 15));
-    case 17:
-      return S.suspend(() =>
-        S.Struct({
-          items: __S(1808, __c56, 16),
-          recIdStr: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "GetAtmosphereExploreTabPublicationList" });
-    case 18:
-      return S.suspend(() =>
-        S.Struct({
-          featured: S.Boolean,
-          view: __S(1800, __c56, 8),
-        }),
-      ).annotate({ identifier: "GetAtmosphereExploreTabGalleryItem" });
-    case 19:
-      return S.Array(__S(1810, __c56, 18));
-    case 20:
-      return S.suspend(() =>
-        S.Struct({
-          items: __S(1811, __c56, 19),
-          recIdStr: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "GetAtmosphereExploreTabGalleryList" });
-    case 21:
-      return S.suspend(() =>
-        S.Struct({
-          featured: S.Boolean,
-          bskyPostRef: S.optional(__S(1632, __c51, 0)),
-          viewBskyPost: S.optional(__S(1890, __c59, 2)),
-          view: __S(1801, __c56, 9),
-        }),
-      ).annotate({ identifier: "GetAtmosphereExploreTabLivestreamItem" });
-    case 22:
-      return S.Array(__S(1813, __c56, 21));
-    case 23:
-      return S.suspend(() =>
-        S.Struct({
-          items: __S(1814, __c56, 22),
-          recIdStr: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "GetAtmosphereExploreTabLivestreamList" });
-    case 24:
-      return S.suspend(() =>
-        S.Struct({
-          id: S.optional(S.String),
-          title: S.optional(S.String),
-          description: S.optional(S.String),
-          logo: S.optional(S.String),
-          backgroundImage: S.optional(S.String),
-          overlayColor: S.optional(S.String),
-          textColor: S.optional(S.String),
-          url: S.optional(S.String),
-          category: S.optional(S.String),
-          profile: S.optional(__S(1603, __c50, 3)),
-        }),
-      ).annotate({ identifier: "GetAtmosphereExploreTabAppCard" });
-    case 25:
-      return S.Array(__S(1816, __c56, 24));
-    case 26:
-      return S.suspend(() =>
-        S.Struct({
-          announcementBanner: S.optional(__S(1803, __c56, 11)),
-          articles: __S(1806, __c56, 14),
-          publications: __S(1809, __c56, 17),
-          photos: __S(1812, __c56, 20),
-          livestreams: __S(1815, __c56, 23),
-          apps: __S(1817, __c56, 25),
-        }),
-      ).annotate({ identifier: "GetAtmosphereExploreTabResponse" });
-  }
-}
-function __c57(j: number): any {
-  switch (j) {
-    case 0:
-      return S.Array(S.String);
-  }
-}
-function __c58(j: number): any {
-  switch (j) {
-    case 0:
-      return S.Array(__S(1713, __c53, 17));
-  }
-}
-function __c59(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          count: S.Number,
-          actors: __S(1856, __c58, 0),
-        }),
-      ).annotate({ identifier: "FeedKnownLikers" });
+      ).annotate({ identifier: "GetAtmosphereExplorePublicationRecommendationsRequest" });
     case 1:
       return S.suspend(() =>
         S.Struct({
-          repost: S.optional(S.String),
-          like: S.optional(S.String),
-          bookmarked: S.optional(S.Boolean),
-          threadMuted: S.optional(S.Boolean),
-          replyDisabled: S.optional(S.Boolean),
-          embeddingDisabled: S.optional(S.Boolean),
-          pinned: S.optional(S.Boolean),
-          knownLikers: S.optional(__S(1888, __c59, 0)),
+          publications: __S(1697, __c53, 1),
+          recIdStr: S.String,
         }),
-      ).annotate({ identifier: "FeedViewerState" });
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
-          $type: S.optional(S.String),
-          uri: S.String,
-          cid: S.String,
-          author: __S(1713, __c53, 17),
-          record: S.Unknown,
-          embed: S.optional(S.Unknown),
-          bookmarkCount: S.optional(S.Number),
-          replyCount: S.optional(S.Number),
-          repostCount: S.optional(S.Number),
-          likeCount: S.optional(S.Number),
-          quoteCount: S.optional(S.Number),
-          viewCount: S.optional(S.Number),
-          indexedAt: S.String,
-          editedAt: S.optional(S.String),
-          viewer: S.optional(__S(1889, __c59, 1)),
-          labels: S.optional(__S(1666, __c52, 2)),
-          threadgate: S.optional(__S(1921, __c60, 1)),
-          debug: S.optional(S.Unknown),
-        }),
-      ).annotate({ identifier: "FeedPostView" });
-  }
-}
-function __c60(j: number): any {
-  switch (j) {
-    case 0:
-      return S.Array(__S(1668, __c52, 4));
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          uri: S.optional(S.String),
-          cid: S.optional(S.String),
-          record: S.optional(S.Unknown),
-          lists: S.optional(__S(1920, __c60, 0)),
-        }),
-      ).annotate({ identifier: "FeedThreadgateView" });
+      ).annotate({ identifier: "GetAtmosphereExplorePublicationRecommendationsResponse" });
   }
 }
 // Schema table: entry i is schema j of builder f, made on first reach.

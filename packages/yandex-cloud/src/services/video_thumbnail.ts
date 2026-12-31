@@ -47,9 +47,9 @@ export interface ThumbnailDownloadURLScaledURL {
   /** URL for downloading this scaled version of the thumbnail. */
   url: string;
   /** Maximum width in pixels of the scaled image. The actual width may be smaller to maintain the aspect ratio. */
-  maxWidth: string;
+  maxWidth: bigint;
   /** Maximum height in pixels of the scaled image. The actual height may be smaller to maintain the aspect ratio. */
-  maxHeight: string;
+  maxHeight: bigint;
   /** Format of the scaled image (JPEG, WebP, etc.). Different formats offer different trade-offs between quality and file size. */
   imageFormat: ThumbnailDownloadURLImageFormat;
 }
@@ -159,7 +159,7 @@ export interface ListThumbnailRequest {
   /** ID of the video containing the thumbnails to list. */
   videoId?: string | undefined;
   /** The maximum number of thumbnails to return per page. */
-  pageSize?: string | undefined;
+  pageSize?: bigint | undefined;
   /** Page token for retrieving the next page of results. This token is obtained from the next_page_token field in the previous ListThumbnailResponse. */
   pageToken?: string | undefined;
 }
@@ -324,8 +324,8 @@ function __c0(j: number): any {
       return S.suspend(() =>
         S.Struct({
           url: S.String.pipe(S.withDecodingDefaultKey("")),
-          maxWidth: S.String.pipe(S.withDecodingDefaultKey("0")),
-          maxHeight: S.String.pipe(S.withDecodingDefaultKey("0")),
+          maxWidth: S.BigInt.pipe(T.BigIntString()).pipe(S.withDecodingDefaultKey("0")),
+          maxHeight: S.BigInt.pipe(T.BigIntString()).pipe(S.withDecodingDefaultKey("0")),
           imageFormat: S.String.pipe(S.withDecodingDefaultKey("IMAGE_FORMAT_UNSPECIFIED")),
         }),
       ).annotate({ identifier: "ThumbnailDownloadURLScaledURL" });
@@ -474,7 +474,7 @@ function __c7(j: number): any {
           channelId: S.optional(S.String.pipe(T.Query())),
           episodeId: S.optional(S.String.pipe(T.Query())),
           videoId: S.optional(S.String.pipe(T.Query())),
-          pageSize: S.optional(S.String.pipe(T.Query())),
+          pageSize: S.optional(S.BigInt.pipe(T.BigIntString()).pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({

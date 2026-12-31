@@ -39,6 +39,35 @@ const Live = Layer.mergeAll(
 program.pipe(Effect.provide(Live), Effect.runPromise);
 ```
 
+## Downloading files
+
+`Storage.getObjects` returns an object as a stream of bytes, and
+`Storage.getObjectsMetadata` returns its JSON metadata. Every method that Google
+marks as a media download has the same pair, such as Drive's `getFiles` and
+`getFilesMetadata`. A method with no JSON response, such as Drive's
+`exportFiles`, has only the download.
+
+```ts
+const { body, contentType } = yield* Storage.getObjects({ bucket, object }); // body: Stream<Uint8Array, …>
+const { size, md5Hash } = yield* Storage.getObjectsMetadata({ bucket, object });
+```
+
+## Streaming methods
+
+Some methods stream their answer, such as Firestore's `runQuery`, Spanner's
+`executeStreamingSql` and Google Ads' `searchStream`. Google sends it as one
+JSON array of messages. A plain call returns the whole array; `.stream()`
+emits each message as it arrives, so a large answer never sits in memory at
+once.
+
+```ts
+const all = yield* Firestore.runQueryProjectsDatabasesDocuments({ parent, structuredQuery }); // RunQueryResponse[]
+
+yield* Firestore.runQueryProjectsDatabasesDocuments.stream({ parent, structuredQuery }).pipe(
+  Stream.runForEach(({ document }) => Effect.log(document?.name)),
+);
+```
+
 ## Auth
 
 `CredentialsFromEnv` reads `GOOGLE_ACCESS_TOKEN` (required) and
@@ -300,6 +329,6 @@ program.pipe(Effect.provide(Live), Effect.runPromise);
 ```
 
 Every operation takes `loginCustomerId` and `linkedCustomerId`, sent as the
-`login-customer-id` and `linked-customer-id` headers. Use
-`searchCustomersGoogleAds` for reports: `searchStreamCustomersGoogleAds`
-returns a JSON array, and its type describes one element.
+`login-customer-id` and `linked-customer-id` headers.
+`searchStreamCustomersGoogleAds` returns a large report without pages: see
+[Streaming methods](#streaming-methods).

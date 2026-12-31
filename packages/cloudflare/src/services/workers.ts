@@ -2132,6 +2132,27 @@ export interface BindingKindFederatedCredentialAws {
 }
 /** The provider the binding exchanges credentials with. */
 export type FederatedCredentialGcpProvider = "gcp";
+/** 1 to 20 OAuth scopes under `https://www.googleapis.com/auth/`. Without them, the binding asks for `https://www.googleapis.com/auth/cloud-platform`. Required with `subject`. */
+export type BindingKindFederatedCredentialGcpAccessTokenScopes = Array<string>;
+/** Sends the Worker's requests to Google APIs with an access token. Without `service_account`, the binding uses the federated token directly, as the workload identity pool principal. With `service_account`, it impersonates that service account; with `subject` too, it acts as that Google Workspace user through domain-wide delegation. */
+export interface BindingKindFederatedCredentialGcpAccessToken {
+  /** The `aud` claim of the token exchanged at the provider: 1 to 2048 printable ASCII characters, with no whitespace. Without it, the provider's usual audience is used, and reads always return the audience in effect. */
+  audience?: string | null | undefined;
+  /** A JavaScript variable name for the binding. */
+  name: string;
+  /** The provider the binding exchanges credentials with. */
+  provider: FederatedCredentialGcpProvider;
+  /** 1 to 20 OAuth scopes under `https://www.googleapis.com/auth/`. Without them, the binding asks for `https://www.googleapis.com/auth/cloud-platform`. Required with `subject`. */
+  scopes?: BindingKindFederatedCredentialGcpAccessTokenScopes | null | undefined;
+  /** The email address of a service account to impersonate. */
+  serviceAccount?: string | null | undefined;
+  /** The Google Workspace user to act as, through domain-wide delegation. Requires `service_account` and `scopes`. */
+  subject?: string | null | undefined;
+  /** The kind of resource that the binding provides. */
+  type: FederatedCredentialType;
+  /** The resource name of the workload identity pool provider that trusts the Worker's issuer. */
+  workloadIdentityProvider: string;
+}
 /** Sends a service account's ID token, with the service's URL as its audience, to one Cloud Run service, and to no other host. */
 export interface BindingKindFederatedCredentialGcpCloudRun {
   /** The `aud` claim of the token exchanged at the provider: 1 to 2048 printable ASCII characters, with no whitespace. Without it, the provider's usual audience is used, and reads always return the audience in effect. */
@@ -2150,7 +2171,9 @@ export interface BindingKindFederatedCredentialGcpCloudRun {
   workloadIdentityProvider: string;
 }
 /** Exchanges the Worker's identity through Google Cloud Workload Identity Federation. With `target_url`, the binding sends a service account's ID token to that one Cloud Run service; otherwise it sends an access token to Google APIs. */
-export type BindingKindFederatedCredentialGcp = unknown | BindingKindFederatedCredentialGcpCloudRun;
+export type BindingKindFederatedCredentialGcp =
+  | BindingKindFederatedCredentialGcpAccessToken
+  | BindingKindFederatedCredentialGcpCloudRun;
 /** The provider the binding exchanges credentials with. */
 export type BindingKindFederatedCredentialAnthropicProvider = "anthropic";
 /** Exchanges the Worker's identity under an Anthropic federation rule and sends the Worker's requests to the Claude API with an access token. */
@@ -9954,15 +9977,28 @@ function __c40(j: number): any {
           audience: S.optional(S.NullOr(S.String)),
           name: S.String,
           provider: S.String,
+          scopes: S.optional(S.NullOr(__S(608, __c19, 0))),
+          serviceAccount: S.optional(S.NullOr(S.String).pipe(T.Body("service_account"))),
+          subject: S.optional(S.NullOr(S.String)),
+          type: S.String,
+          workloadIdentityProvider: S.String.pipe(T.Body("workload_identity_provider")),
+        }),
+      ).annotate({ identifier: "BindingKindFederatedCredentialGcpAccessToken" });
+    case 17:
+      return S.suspend(() =>
+        S.Struct({
+          audience: S.optional(S.NullOr(S.String)),
+          name: S.String,
+          provider: S.String,
           serviceAccount: S.String.pipe(T.Body("service_account")),
           targetUrl: S.String.pipe(T.Body("target_url")),
           type: S.String,
           workloadIdentityProvider: S.String.pipe(T.Body("workload_identity_provider")),
         }),
       ).annotate({ identifier: "BindingKindFederatedCredentialGcpCloudRun" });
-    case 17:
-      return S.Union([S.Unknown, __S(1296, __c40, 16)]);
     case 18:
+      return S.Union([__S(1296, __c40, 16), __S(1297, __c40, 17)]);
+    case 19:
       return S.suspend(() =>
         S.Struct({
           audience: S.optional(S.NullOr(S.String)),
@@ -9975,7 +10011,7 @@ function __c40(j: number): any {
           workspaceId: S.optional(S.NullOr(S.String).pipe(T.Body("workspace_id"))),
         }),
       ).annotate({ identifier: "BindingKindFederatedCredentialAnthropic" });
-    case 19:
+    case 20:
       return S.suspend(() =>
         S.Struct({
           audience: S.optional(S.NullOr(S.String)),
@@ -9986,7 +10022,7 @@ function __c40(j: number): any {
           type: S.String,
         }),
       ).annotate({ identifier: "BindingKindFederatedCredentialOpenai" });
-    case 20:
+    case 21:
       return S.suspend(() =>
         S.Struct({
           audience: S.optional(S.NullOr(S.String)),
@@ -9997,15 +10033,15 @@ function __c40(j: number): any {
           type: S.String,
         }),
       ).annotate({ identifier: "BindingKindFederatedCredentialAzure" });
-    case 21:
+    case 22:
       return S.Union([
         __S(1295, __c40, 15),
-        __S(1297, __c40, 17),
         __S(1298, __c40, 18),
         __S(1299, __c40, 19),
         __S(1300, __c40, 20),
+        __S(1301, __c40, 21),
       ]);
-    case 22:
+    case 23:
       return S.Union([
         __S(417, __c13, 1),
         __S(1280, __c40, 0),
@@ -10047,10 +10083,10 @@ function __c40(j: number): any {
         __S(1293, __c40, 13),
         __S(417, __c13, 1),
         __S(1294, __c40, 14),
-        __S(1301, __c40, 21),
+        __S(1302, __c40, 22),
       ]);
-    case 23:
-      return S.Array(__S(1302, __c40, 22));
+    case 24:
+      return S.Array(__S(1303, __c40, 23));
   }
 }
 function __c41(j: number): any {
@@ -10357,7 +10393,7 @@ function __c47(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          bindings: S.optional(S.NullOr(__S(1303, __c40, 23))),
+          bindings: S.optional(S.NullOr(__S(1304, __c40, 24))),
           script: S.optional(S.NullOr(__S(1504, __c47, 0))),
           scriptRuntime: S.optional(S.NullOr(__S(1505, __c47, 1)).pipe(T.Body("script_runtime"))),
         }),
@@ -11103,7 +11139,7 @@ function __c62(j: number): any {
         __S(1293, __c40, 13),
         __S(417, __c13, 1),
         __S(1294, __c40, 14),
-        __S(1301, __c40, 21),
+        __S(1302, __c40, 22),
       ]);
     case 2:
       return S.Array(__S(1985, __c62, 1));
@@ -11192,7 +11228,7 @@ function __c65(j: number): any {
           assets: S.optional(S.NullOr(__S(2117, __c66, 5))),
           authorEmail: S.optional(S.NullOr(S.String).pipe(T.Body("author_email"))),
           authorId: S.optional(S.NullOr(S.String).pipe(T.Body("author_id"))),
-          bindings: S.optional(S.NullOr(__S(1303, __c40, 23))),
+          bindings: S.optional(S.NullOr(__S(1304, __c40, 24))),
           cacheOptions: S.optional(S.NullOr(__S(1920, __c60, 0)).pipe(T.Body("cache_options"))),
           compatibilityDate: S.optional(S.NullOr(S.String).pipe(T.Body("compatibility_date"))),
           compatibilityFlags: S.optional(
@@ -11856,7 +11892,7 @@ function __c90(j: number): any {
       return S.suspend(() =>
         S.Struct({
           annotations: S.optional(S.NullOr(__S(2016, __c63, 0))),
-          bindings: S.optional(S.NullOr(__S(1303, __c40, 23))),
+          bindings: S.optional(S.NullOr(__S(1304, __c40, 24))),
           cacheOptions: S.optional(S.NullOr(__S(1920, __c60, 0)).pipe(T.Body("cache_options"))),
           compatibilityDate: S.optional(S.NullOr(S.String).pipe(T.Body("compatibility_date"))),
           compatibilityFlags: S.optional(
@@ -12966,7 +13002,7 @@ function __c135(j: number): any {
           assets: S.optional(S.NullOr(__S(2117, __c66, 5))),
           authorEmail: S.optional(S.NullOr(S.String).pipe(T.Body("author_email"))),
           authorId: S.optional(S.NullOr(S.String).pipe(T.Body("author_id"))),
-          bindings: S.optional(S.NullOr(__S(1303, __c40, 23))),
+          bindings: S.optional(S.NullOr(__S(1304, __c40, 24))),
           cacheOptions: S.optional(S.NullOr(__S(1920, __c60, 0)).pipe(T.Body("cache_options"))),
           compatibilityDate: S.optional(S.NullOr(S.String).pipe(T.Body("compatibility_date"))),
           compatibilityFlags: S.optional(

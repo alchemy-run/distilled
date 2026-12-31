@@ -791,6 +791,8 @@ export type BskyActorBskyAppStatePrefNuxsList = Array<BskyActorNux>;
 export interface BskyActorBskyAppStatePref {
   $type?: BskyActorBskyAppStatePrefType | undefined;
   activeProgressGuide?: BskyActorBskyAppProgressGuide | undefined;
+  /** Hide post view counts in the app. Defaults to false. */
+  hidePostViewCounts?: boolean | undefined;
   /** Indicates if the user is participating in the beta features program. */
   isBetaUser?: boolean | undefined;
   /** An array of tokens which identify nudges (modals, popups, tours, highlight dots) that should be shown to the user. */
@@ -1516,6 +1518,7 @@ export interface ScheduleActionRequest {
   createdBy: string;
   scheduling: ScheduleActionSchedulingConfig;
   modTool?: ModTool | undefined;
+  reportAction?: EmitEventReportAction | undefined;
 }
 export type ScheduleActionScheduledActionResultsSucceededList = Array<string>;
 export interface ScheduleActionFailedScheduling {
@@ -1569,7 +1572,7 @@ export const emitEvent: API.OperationMethod<
   BlueskyOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(208, __c26, 0) as any as S.Schema<EmitEventRequest>,
-  output: __S(232, __c29, 0) as any as S.Schema<ModEventView>,
+  output: __S(224, __c28, 0) as any as S.Schema<ModEventView>,
   errors: [SubjectHasAction, DuplicateExternalId],
   serviceErrors: BlueskyServiceErrors,
   protocol: BlueskyProtocol,
@@ -1906,7 +1909,7 @@ function __c0(j: number): any {
           subject: S.Unknown,
           subjectBlobCids: S.optional(__S(200, __c25, 0)),
           externalId: S.optional(S.String),
-          reportAction: S.optional(__S(219, __c27, 3)),
+          reportAction: S.optional(__S(235, __c29, 3)),
         }),
       ).annotate({ identifier: "EmitEventsSubjectEntry" });
     case 1:
@@ -1918,7 +1921,7 @@ function __c0(j: number): any {
           event: S.Unknown,
           subjects: __S(1, __c0, 1),
           createdBy: S.String,
-          modTool: S.optional(__S(224, __c28, 0)),
+          modTool: S.optional(__S(216, __c27, 0)),
         }).pipe(
           T.Http({ method: "POST", uri: "/xrpc/tools.ozone.moderation.emitEvents", code: 200 }),
         ),
@@ -1945,7 +1948,7 @@ function __c0(j: number): any {
 function __c1(j: number): any {
   switch (j) {
     case 0:
-      return S.Array(__S(232, __c29, 0));
+      return S.Array(__S(224, __c28, 0));
   }
 }
 function __c2(j: number): any {
@@ -2033,7 +2036,7 @@ function __c4(j: number): any {
           subjectBlobs: __S(57, __c7, 1),
           createdBy: S.String,
           createdAt: S.String,
-          modTool: S.optional(__S(224, __c28, 0)),
+          modTool: S.optional(__S(216, __c27, 0)),
         }),
       ).annotate({ identifier: "ModEventViewDetail" });
   }
@@ -2549,7 +2552,8 @@ function __c22(j: number): any {
           subjects: __S(200, __c25, 0),
           createdBy: S.String,
           scheduling: __S(177, __c22, 1),
-          modTool: S.optional(__S(224, __c28, 0)),
+          modTool: S.optional(__S(216, __c27, 0)),
+          reportAction: S.optional(__S(235, __c29, 3)),
         }).pipe(
           T.Http({ method: "POST", uri: "/xrpc/tools.ozone.moderation.scheduleAction", code: 200 }),
         ),
@@ -2649,9 +2653,9 @@ function __c26(j: number): any {
           subject: S.Unknown,
           subjectBlobCids: S.optional(__S(200, __c25, 0)),
           createdBy: S.String,
-          modTool: S.optional(__S(224, __c28, 0)),
+          modTool: S.optional(__S(216, __c27, 0)),
           externalId: S.optional(S.String),
-          reportAction: S.optional(__S(219, __c27, 3)),
+          reportAction: S.optional(__S(235, __c29, 3)),
         }).pipe(
           T.Http({ method: "POST", uri: "/xrpc/tools.ozone.moderation.emitEvent", code: 200 }),
         ),
@@ -2659,29 +2663,6 @@ function __c26(j: number): any {
   }
 }
 function __c27(j: number): any {
-  switch (j) {
-    case 0:
-      return S.Array(S.Number);
-    case 1:
-      return S.Array(S.Unknown);
-    case 2:
-      return S.Array(S.String);
-    case 3:
-      return S.suspend(() =>
-        S.Struct({
-          ids: S.optional(__S(216, __c27, 0)),
-          types: S.optional(__S(200, __c25, 0)),
-          all: S.optional(S.Boolean),
-          allOwned: S.optional(S.Boolean),
-          subjects: S.optional(__S(217, __c27, 1)),
-          subjectTypes: S.optional(__S(218, __c27, 2)),
-          note: S.optional(S.String),
-          isAutomated: S.optional(S.Boolean),
-        }),
-      ).annotate({ identifier: "EmitEventReportAction" });
-  }
-}
-function __c28(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2692,7 +2673,7 @@ function __c28(j: number): any {
       ).annotate({ identifier: "ModTool" });
   }
 }
-function __c29(j: number): any {
+function __c28(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2705,9 +2686,32 @@ function __c29(j: number): any {
           createdAt: S.String,
           creatorHandle: S.optional(S.String),
           subjectHandle: S.optional(S.String),
-          modTool: S.optional(__S(224, __c28, 0)),
+          modTool: S.optional(__S(216, __c27, 0)),
         }),
       ).annotate({ identifier: "ModEventView" });
+  }
+}
+function __c29(j: number): any {
+  switch (j) {
+    case 0:
+      return S.Array(S.Number);
+    case 1:
+      return S.Array(S.Unknown);
+    case 2:
+      return S.Array(S.String);
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          ids: S.optional(__S(232, __c29, 0)),
+          types: S.optional(__S(200, __c25, 0)),
+          all: S.optional(S.Boolean),
+          allOwned: S.optional(S.Boolean),
+          subjects: S.optional(__S(233, __c29, 1)),
+          subjectTypes: S.optional(__S(234, __c29, 2)),
+          note: S.optional(S.String),
+          isAutomated: S.optional(S.Boolean),
+        }),
+      ).annotate({ identifier: "EmitEventReportAction" });
   }
 }
 // Schema table: entry i is schema j of builder f, made on first reach.

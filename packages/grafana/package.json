@@ -51,11 +51,67 @@
       "worker": "./src/protocol.ts",
       "default": "./lib/protocol.js"
     },
+    "./Namespace": {
+      "types": "./lib/namespace.d.ts",
+      "bun": "./src/namespace.ts",
+      "worker": "./src/namespace.ts",
+      "default": "./lib/namespace.js"
+    },
     "./Retry": {
       "types": "./lib/retry.d.ts",
       "bun": "./src/retry.ts",
       "worker": "./src/retry.ts",
       "default": "./lib/retry.js"
+    },
+    "./cloud": {
+      "types": "./lib/cloud/index.d.ts",
+      "bun": "./src/cloud/index.ts",
+      "worker": "./src/cloud/index.ts",
+      "distilled-lazy": "./lib/cloud/index.lazy.js",
+      "default": "./lib/cloud/index.js"
+    },
+    "./cloud/Credentials": {
+      "types": "./lib/cloud/credentials.d.ts",
+      "bun": "./src/cloud/credentials.ts",
+      "worker": "./src/cloud/credentials.ts",
+      "default": "./lib/cloud/credentials.js"
+    },
+    "./cloud/Errors": {
+      "types": "./lib/cloud/errors.d.ts",
+      "bun": "./src/cloud/errors.ts",
+      "worker": "./src/cloud/errors.ts",
+      "default": "./lib/cloud/errors.js"
+    },
+    "./cloud/Traits": {
+      "types": "./lib/cloud/traits.d.ts",
+      "bun": "./src/cloud/traits.ts",
+      "worker": "./src/cloud/traits.ts",
+      "default": "./lib/cloud/traits.js"
+    },
+    "./cloud/Pagination": {
+      "types": "./lib/cloud/pagination.d.ts",
+      "bun": "./src/cloud/pagination.ts",
+      "worker": "./src/cloud/pagination.ts",
+      "default": "./lib/cloud/pagination.js"
+    },
+    "./cloud/Protocol": {
+      "types": "./lib/cloud/protocol.d.ts",
+      "bun": "./src/cloud/protocol.ts",
+      "worker": "./src/cloud/protocol.ts",
+      "default": "./lib/cloud/protocol.js"
+    },
+    "./cloud/Retry": {
+      "types": "./lib/cloud/retry.d.ts",
+      "bun": "./src/cloud/retry.ts",
+      "worker": "./src/cloud/retry.ts",
+      "default": "./lib/cloud/retry.js"
+    },
+    "./cloud/*": {
+      "types": "./lib/cloud/services/*.d.ts",
+      "bun": "./src/cloud/services/*.ts",
+      "worker": "./src/cloud/services/*.ts",
+      "distilled-lazy": "./lib/cloud/services.lazy/*.js",
+      "default": "./lib/cloud/services/*.js"
     },
     "./unstable/*": {
       "types": "./lib/unstable-services/*.d.ts",
@@ -74,11 +130,11 @@
   },
   "scripts": {
     "build": "tsrs -b",
-    "convert": "node --conditions=bun scripts/convert.ts",
-    "generate": "node --conditions=bun scripts/generate.ts",
+    "convert": "node --conditions=bun scripts/convert.ts && node --conditions=bun scripts/cloud/convert.ts",
+    "generate": "node --conditions=bun scripts/generate.ts && node --conditions=bun scripts/cloud/generate.ts",
     "typecheck": "tsrs -p tsconfig.json",
-    "specs:fetch": "git submodule update --force --init --depth=1 specs/spec-mirror-grafana",
-    "specs:update": "git submodule update --remote --force --depth=1 specs/spec-mirror-grafana"
+    "specs:fetch": "git submodule update --force --init --depth=1 specs/spec-mirror-grafana specs/spec-mirror-grafana-cloud",
+    "specs:update": "git submodule update --remote --force --depth=1 specs/spec-mirror-grafana specs/spec-mirror-grafana-cloud"
   },
   "dependencies": {
     "@distilled.cloud/core": "workspace:*"
@@ -91,7 +147,7 @@
     "effect": "catalog:"
   },
   "distilled": {
-    "generatedAt": "2026-12-23",
+    "generatedAt": "2026-12-31",
     "specUpdatedAt": "2026-12-19"
   }
 }

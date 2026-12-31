@@ -111,8 +111,11 @@ separate from the observed numeric IDs.
 
 ## Sensitive fields
 
-A scalar output field that returns a credential (a string or JSON/variable map
-scalar) is marked with
+The shared name rule marks `String` and `ID` fields named like a secret (`token`,
+`secretAccessKey`). [92-not-sensitive.json](92-not-sensitive.json) unmarks the
+domain verification tokens, which are published in DNS. Any other scalar output
+field that returns a credential (a string or JSON/variable map scalar) is marked
+with
 `{ "op": "add", "path": "/types/<Type>/fields/<field>/sensitive", "value": true }`
 ([90-sensitive-fields.json](90-sensitive-fields.json)). The generated type
 becomes `Redacted.Redacted<...>`, and the client wraps the value in `Redacted`

@@ -11,7 +11,7 @@ import { AwsServiceErrors } from "../errors.ts";
 import { AwsProtocol } from "../protocol.ts";
 import type { RegionInput } from "../region.ts";
 import { Retry } from "../retry.ts";
-import { SensitiveString } from "../sensitive.ts";
+import { SensitiveString, SensitiveBlob } from "../sensitive.ts";
 import * as T from "../traits.ts";
 // Schema table, filled on first reach (see __S at the end).
 const __s: any[] = [];
@@ -459,7 +459,7 @@ export interface ClearDefaultAuthorizerRequest {}
 export interface ClearDefaultAuthorizerResponse {}
 export type ConfirmationToken = string;
 export interface ConfirmTopicRuleDestinationRequest {
-  confirmationToken: string;
+  confirmationToken: redacted.Redacted<string>;
 }
 export interface ConfirmTopicRuleDestinationResponse {}
 export type AuditCheckName = string;
@@ -1207,7 +1207,7 @@ export interface CreatePackageResponse {
 }
 export type ResourceAttributeKey = string;
 export type ResourceAttributeValue = string;
-export type ResourceAttributes = { [key: string]: string | undefined };
+export type ResourceAttributes = { [key: string]: redacted.Redacted<string> | undefined };
 export interface PackageVersionArtifact {
   s3Location?: S3Location | undefined;
 }
@@ -1216,7 +1216,7 @@ export interface CreatePackageVersionRequest {
   packageName: string;
   versionName: string;
   description?: redacted.Redacted<string> | undefined;
-  attributes?: { [key: string]: string | undefined } | undefined;
+  attributes?: { [key: string]: redacted.Redacted<string> | undefined } | undefined;
   artifact?: PackageVersionArtifact | undefined;
   recipe?: redacted.Redacted<string> | undefined;
   tags?: { [key: string]: string | undefined } | undefined;
@@ -1229,7 +1229,7 @@ export interface CreatePackageVersionResponse {
   packageName?: string | undefined;
   versionName?: string | undefined;
   description?: redacted.Redacted<string> | undefined;
-  attributes?: { [key: string]: string | undefined } | undefined;
+  attributes?: { [key: string]: redacted.Redacted<string> | undefined } | undefined;
   status?: PackageVersionStatus | undefined;
   errorReason?: string | undefined;
 }
@@ -1658,7 +1658,7 @@ export interface ElasticsearchAction {
 export type SalesforceToken = string;
 export type SalesforceEndpoint = string;
 export interface SalesforceAction {
-  token: string;
+  token: redacted.Redacted<string>;
   url: string;
 }
 export type ChannelName = string;
@@ -3279,7 +3279,7 @@ export interface GetPackageVersionResponse {
   packageName?: string | undefined;
   versionName?: string | undefined;
   description?: redacted.Redacted<string> | undefined;
-  attributes?: { [key: string]: string | undefined } | undefined;
+  attributes?: { [key: string]: redacted.Redacted<string> | undefined } | undefined;
   artifact?: PackageVersionArtifact | undefined;
   status?: PackageVersionStatus | undefined;
   errorReason?: string | undefined;
@@ -4767,11 +4767,11 @@ export interface HttpContext {
   queryString?: string | undefined;
 }
 export type MqttUsername = string;
-export type MqttPassword = Uint8Array;
+export type MqttPassword = redacted.Redacted<Uint8Array>;
 export type MqttClientId = string;
 export interface MqttContext {
   username?: string | undefined;
-  password?: Uint8Array | undefined;
+  password?: redacted.Redacted<Uint8Array> | undefined;
   clientId?: string | undefined;
 }
 export type ServerName = string;
@@ -4780,8 +4780,8 @@ export interface TlsContext {
 }
 export interface TestInvokeAuthorizerRequest {
   authorizerName: string;
-  token?: string | undefined;
-  tokenSignature?: string | undefined;
+  token?: redacted.Redacted<string> | undefined;
+  tokenSignature?: redacted.Redacted<string> | undefined;
   httpContext?: HttpContext | undefined;
   mqttContext?: MqttContext | undefined;
   tlsContext?: TlsContext | undefined;
@@ -5001,7 +5001,7 @@ export interface UpdatePackageVersionRequest {
   packageName: string;
   versionName: string;
   description?: redacted.Redacted<string> | undefined;
-  attributes?: { [key: string]: string | undefined } | undefined;
+  attributes?: { [key: string]: redacted.Redacted<string> | undefined } | undefined;
   artifact?: PackageVersionArtifact | undefined;
   action?: PackageVersionAction | undefined;
   recipe?: redacted.Redacted<string> | undefined;
@@ -6535,8 +6535,8 @@ export const createPolicy: API.OperationMethod<
   CreatePolicyError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(9664, __c302, 0) as any as S.Schema<CreatePolicyRequest>,
-  output: __S(9665, __c302, 1) as any as S.Schema<CreatePolicyResponse>,
+  input: __S(9696, __c303, 0) as any as S.Schema<CreatePolicyRequest>,
+  output: __S(9697, __c303, 1) as any as S.Schema<CreatePolicyResponse>,
   errors: [
     InternalFailureException,
     InvalidRequestException,
@@ -6582,8 +6582,8 @@ export const createPolicyVersion: API.OperationMethod<
   CreatePolicyVersionError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(9696, __c303, 0) as any as S.Schema<CreatePolicyVersionRequest>,
-  output: __S(9697, __c303, 1) as any as S.Schema<CreatePolicyVersionResponse>,
+  input: __S(9728, __c304, 0) as any as S.Schema<CreatePolicyVersionRequest>,
+  output: __S(9729, __c304, 1) as any as S.Schema<CreatePolicyVersionResponse>,
   errors: [
     InternalFailureException,
     InvalidRequestException,
@@ -6621,8 +6621,8 @@ export const createProvisioningClaim: API.OperationMethod<
   CreateProvisioningClaimError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(9728, __c304, 0) as any as S.Schema<CreateProvisioningClaimRequest>,
-  output: __S(9729, __c304, 1) as any as S.Schema<CreateProvisioningClaimResponse>,
+  input: __S(9760, __c305, 0) as any as S.Schema<CreateProvisioningClaimRequest>,
+  output: __S(9761, __c305, 1) as any as S.Schema<CreateProvisioningClaimResponse>,
   errors: [
     InternalFailureException,
     InvalidRequestException,
@@ -6658,8 +6658,8 @@ export const createProvisioningTemplate: API.OperationMethod<
   CreateProvisioningTemplateError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(9760, __c305, 0) as any as S.Schema<CreateProvisioningTemplateRequest>,
-  output: __S(9761, __c305, 1) as any as S.Schema<CreateProvisioningTemplateResponse>,
+  input: __S(9792, __c306, 0) as any as S.Schema<CreateProvisioningTemplateRequest>,
+  output: __S(9793, __c306, 1) as any as S.Schema<CreateProvisioningTemplateResponse>,
   errors: [
     InternalFailureException,
     InvalidRequestException,
@@ -6696,8 +6696,8 @@ export const createProvisioningTemplateVersion: API.OperationMethod<
   CreateProvisioningTemplateVersionError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(9824, __c307, 0) as any as S.Schema<CreateProvisioningTemplateVersionRequest>,
-  output: __S(9825, __c307, 1) as any as S.Schema<CreateProvisioningTemplateVersionResponse>,
+  input: __S(9856, __c308, 0) as any as S.Schema<CreateProvisioningTemplateVersionRequest>,
+  output: __S(9857, __c308, 1) as any as S.Schema<CreateProvisioningTemplateVersionResponse>,
   errors: [
     ConflictingResourceUpdateException,
     InternalFailureException,
@@ -6742,8 +6742,8 @@ export const createRoleAlias: API.OperationMethod<
   CreateRoleAliasError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(9856, __c308, 0) as any as S.Schema<CreateRoleAliasRequest>,
-  output: __S(9888, __c309, 0) as any as S.Schema<CreateRoleAliasResponse>,
+  input: __S(9888, __c309, 0) as any as S.Schema<CreateRoleAliasRequest>,
+  output: __S(9920, __c310, 0) as any as S.Schema<CreateRoleAliasResponse>,
   errors: [
     InternalFailureException,
     InvalidRequestException,
@@ -6780,8 +6780,8 @@ export const createScheduledAudit: API.OperationMethod<
   CreateScheduledAuditError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(9920, __c310, 0) as any as S.Schema<CreateScheduledAuditRequest>,
-  output: __S(9952, __c311, 0) as any as S.Schema<CreateScheduledAuditResponse>,
+  input: __S(9952, __c311, 0) as any as S.Schema<CreateScheduledAuditRequest>,
+  output: __S(9984, __c312, 0) as any as S.Schema<CreateScheduledAuditResponse>,
   errors: [
     InternalFailureException,
     InvalidRequestException,
@@ -6816,8 +6816,8 @@ export const createSecurityProfile: API.OperationMethod<
   CreateSecurityProfileError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(9984, __c312, 0) as any as S.Schema<CreateSecurityProfileRequest>,
-  output: __S(9985, __c312, 1) as any as S.Schema<CreateSecurityProfileResponse>,
+  input: __S(10016, __c313, 0) as any as S.Schema<CreateSecurityProfileRequest>,
+  output: __S(10017, __c313, 1) as any as S.Schema<CreateSecurityProfileResponse>,
   errors: [
     InternalFailureException,
     InvalidRequestException,
@@ -6855,8 +6855,8 @@ export const createStream: API.OperationMethod<
   CreateStreamError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(10176, __c318, 0) as any as S.Schema<CreateStreamRequest>,
-  output: __S(10240, __c320, 0) as any as S.Schema<CreateStreamResponse>,
+  input: __S(10208, __c319, 0) as any as S.Schema<CreateStreamRequest>,
+  output: __S(10272, __c321, 0) as any as S.Schema<CreateStreamResponse>,
   errors: [
     InternalFailureException,
     InvalidRequestException,
@@ -6901,8 +6901,8 @@ export const createThing: API.OperationMethod<
   CreateThingError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(10272, __c321, 0) as any as S.Schema<CreateThingRequest>,
-  output: __S(10273, __c321, 1) as any as S.Schema<CreateThingResponse>,
+  input: __S(10304, __c322, 0) as any as S.Schema<CreateThingRequest>,
+  output: __S(10305, __c322, 1) as any as S.Schema<CreateThingResponse>,
   errors: [
     InternalFailureException,
     InvalidRequestException,
@@ -6943,8 +6943,8 @@ export const createThingGroup: API.OperationMethod<
   CreateThingGroupError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(10304, __c322, 0) as any as S.Schema<CreateThingGroupRequest>,
-  output: __S(10305, __c322, 1) as any as S.Schema<CreateThingGroupResponse>,
+  input: __S(10336, __c323, 0) as any as S.Schema<CreateThingGroupRequest>,
+  output: __S(10337, __c323, 1) as any as S.Schema<CreateThingGroupResponse>,
   errors: [
     InternalFailureException,
     InvalidRequestException,
@@ -6980,8 +6980,8 @@ export const createThingType: API.OperationMethod<
   CreateThingTypeError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(10336, __c323, 0) as any as S.Schema<CreateThingTypeRequest>,
-  output: __S(10337, __c323, 1) as any as S.Schema<CreateThingTypeResponse>,
+  input: __S(10368, __c324, 0) as any as S.Schema<CreateThingTypeRequest>,
+  output: __S(10369, __c324, 1) as any as S.Schema<CreateThingTypeResponse>,
   errors: [
     InternalFailureException,
     InvalidRequestException,
@@ -7019,7 +7019,7 @@ export const createTopicRule: API.OperationMethod<
   CreateTopicRuleError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(10400, __c325, 0) as any as S.Schema<CreateTopicRuleRequest>,
+  input: __S(10432, __c326, 0) as any as S.Schema<CreateTopicRuleRequest>,
   output: __S(7648, __c239, 0) as any as S.Schema<CreateTopicRuleResponse>,
   errors: [
     ConflictingResourceUpdateException,
@@ -7057,8 +7057,8 @@ export const createTopicRuleDestination: API.OperationMethod<
   CreateTopicRuleDestinationError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(10532, __c329, 4) as any as S.Schema<CreateTopicRuleDestinationRequest>,
-  output: __S(10561, __c330, 1) as any as S.Schema<CreateTopicRuleDestinationResponse>,
+  input: __S(10564, __c330, 4) as any as S.Schema<CreateTopicRuleDestinationRequest>,
+  output: __S(10593, __c331, 1) as any as S.Schema<CreateTopicRuleDestinationResponse>,
   errors: [
     ConflictingResourceUpdateException,
     InternalException,
@@ -7094,7 +7094,7 @@ export const deleteAccountAuditConfiguration: API.OperationMethod<
   DeleteAccountAuditConfigurationError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(10624, __c332, 0) as any as S.Schema<DeleteAccountAuditConfigurationRequest>,
+  input: __S(10656, __c333, 0) as any as S.Schema<DeleteAccountAuditConfigurationRequest>,
   output: __S(7648, __c239, 0) as any as S.Schema<DeleteAccountAuditConfigurationResponse>,
   errors: [
     InternalFailureException,
@@ -7126,7 +7126,7 @@ export const deleteAuditSuppression: API.OperationMethod<
   DeleteAuditSuppressionError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(10656, __c333, 0) as any as S.Schema<DeleteAuditSuppressionRequest>,
+  input: __S(10688, __c334, 0) as any as S.Schema<DeleteAuditSuppressionRequest>,
   output: __S(7648, __c239, 0) as any as S.Schema<DeleteAuditSuppressionResponse>,
   errors: [InternalFailureException, InvalidRequestException, ThrottlingException],
   serviceErrors: AwsServiceErrors,
@@ -7157,7 +7157,7 @@ export const deleteAuthorizer: API.OperationMethod<
   DeleteAuthorizerError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(10688, __c334, 0) as any as S.Schema<DeleteAuthorizerRequest>,
+  input: __S(10720, __c335, 0) as any as S.Schema<DeleteAuthorizerRequest>,
   output: __S(7648, __c239, 0) as any as S.Schema<DeleteAuthorizerResponse>,
   errors: [
     DeleteConflictException,
@@ -7193,7 +7193,7 @@ export const deleteBillingGroup: API.OperationMethod<
   DeleteBillingGroupError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(10720, __c335, 0) as any as S.Schema<DeleteBillingGroupRequest>,
+  input: __S(10752, __c336, 0) as any as S.Schema<DeleteBillingGroupRequest>,
   output: __S(7648, __c239, 0) as any as S.Schema<DeleteBillingGroupResponse>,
   errors: [
     InternalFailureException,
@@ -7229,7 +7229,7 @@ export const deleteCACertificate: API.OperationMethod<
   DeleteCACertificateError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(10752, __c336, 0) as any as S.Schema<DeleteCACertificateRequest>,
+  input: __S(10784, __c337, 0) as any as S.Schema<DeleteCACertificateRequest>,
   output: __S(7648, __c239, 0) as any as S.Schema<DeleteCACertificateResponse>,
   errors: [
     CertificateStateException,
@@ -7273,7 +7273,7 @@ export const deleteCertificate: API.OperationMethod<
   DeleteCertificateError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(10784, __c337, 0) as any as S.Schema<DeleteCertificateRequest>,
+  input: __S(10816, __c338, 0) as any as S.Schema<DeleteCertificateRequest>,
   output: __S(7648, __c239, 0) as any as S.Schema<DeleteCertificateResponse>,
   errors: [
     CertificateStateException,
@@ -7317,7 +7317,7 @@ export const deleteCertificateProvider: API.OperationMethod<
   DeleteCertificateProviderError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(10816, __c338, 0) as any as S.Schema<DeleteCertificateProviderRequest>,
+  input: __S(10848, __c339, 0) as any as S.Schema<DeleteCertificateProviderRequest>,
   output: __S(7648, __c239, 0) as any as S.Schema<DeleteCertificateProviderResponse>,
   errors: [
     DeleteConflictException,
@@ -7351,8 +7351,8 @@ export const deleteCommand: API.OperationMethod<
   DeleteCommandError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(10848, __c339, 0) as any as S.Schema<DeleteCommandRequest>,
-  output: __S(10849, __c339, 1) as any as S.Schema<DeleteCommandResponse>,
+  input: __S(10880, __c340, 0) as any as S.Schema<DeleteCommandRequest>,
+  output: __S(10881, __c340, 1) as any as S.Schema<DeleteCommandResponse>,
   errors: [ConflictException, InternalServerException, ThrottlingException, ValidationException],
   serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
@@ -7380,7 +7380,7 @@ export const deleteCommandExecution: API.OperationMethod<
   DeleteCommandExecutionError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(10880, __c340, 0) as any as S.Schema<DeleteCommandExecutionRequest>,
+  input: __S(10912, __c341, 0) as any as S.Schema<DeleteCommandExecutionRequest>,
   output: __S(7648, __c239, 0) as any as S.Schema<DeleteCommandExecutionResponse>,
   errors: [ConflictException, InternalServerException, ThrottlingException, ValidationException],
   serviceErrors: AwsServiceErrors,
@@ -7416,7 +7416,7 @@ export const deleteCustomMetric: API.OperationMethod<
   DeleteCustomMetricError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(10912, __c341, 0) as any as S.Schema<DeleteCustomMetricRequest>,
+  input: __S(10944, __c342, 0) as any as S.Schema<DeleteCustomMetricRequest>,
   output: __S(7648, __c239, 0) as any as S.Schema<DeleteCustomMetricResponse>,
   errors: [InternalFailureException, InvalidRequestException, ThrottlingException],
   serviceErrors: AwsServiceErrors,
@@ -7445,7 +7445,7 @@ export const deleteDimension: API.OperationMethod<
   DeleteDimensionError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(10944, __c342, 0) as any as S.Schema<DeleteDimensionRequest>,
+  input: __S(10976, __c343, 0) as any as S.Schema<DeleteDimensionRequest>,
   output: __S(7648, __c239, 0) as any as S.Schema<DeleteDimensionResponse>,
   errors: [InternalFailureException, InvalidRequestException, ThrottlingException],
   serviceErrors: AwsServiceErrors,
@@ -7475,7 +7475,7 @@ export const deleteDomainConfiguration: API.OperationMethod<
   DeleteDomainConfigurationError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(10976, __c343, 0) as any as S.Schema<DeleteDomainConfigurationRequest>,
+  input: __S(11008, __c344, 0) as any as S.Schema<DeleteDomainConfigurationRequest>,
   output: __S(7648, __c239, 0) as any as S.Schema<DeleteDomainConfigurationResponse>,
   errors: [
     InternalFailureException,
@@ -7510,7 +7510,7 @@ export const deleteDynamicThingGroup: API.OperationMethod<
   DeleteDynamicThingGroupError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(11008, __c344, 0) as any as S.Schema<DeleteDynamicThingGroupRequest>,
+  input: __S(11040, __c345, 0) as any as S.Schema<DeleteDynamicThingGroupRequest>,
   output: __S(7648, __c239, 0) as any as S.Schema<DeleteDynamicThingGroupResponse>,
   errors: [
     InternalFailureException,
@@ -7546,7 +7546,7 @@ export const deleteFleetMetric: API.OperationMethod<
   DeleteFleetMetricError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(11040, __c345, 0) as any as S.Schema<DeleteFleetMetricRequest>,
+  input: __S(11072, __c346, 0) as any as S.Schema<DeleteFleetMetricRequest>,
   output: __S(7648, __c239, 0) as any as S.Schema<DeleteFleetMetricResponse>,
   errors: [
     InternalFailureException,
@@ -7591,7 +7591,7 @@ export const deleteJob: API.OperationMethod<
   DeleteJobError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(11072, __c346, 0) as any as S.Schema<DeleteJobRequest>,
+  input: __S(11104, __c347, 0) as any as S.Schema<DeleteJobRequest>,
   output: __S(7648, __c239, 0) as any as S.Schema<DeleteJobResponse>,
   errors: [
     InvalidRequestException,
@@ -7627,7 +7627,7 @@ export const deleteJobExecution: API.OperationMethod<
   DeleteJobExecutionError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(11104, __c347, 0) as any as S.Schema<DeleteJobExecutionRequest>,
+  input: __S(11136, __c348, 0) as any as S.Schema<DeleteJobExecutionRequest>,
   output: __S(7648, __c239, 0) as any as S.Schema<DeleteJobExecutionResponse>,
   errors: [
     InvalidRequestException,
@@ -7659,7 +7659,7 @@ export const deleteJobTemplate: API.OperationMethod<
   DeleteJobTemplateError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(11136, __c348, 0) as any as S.Schema<DeleteJobTemplateRequest>,
+  input: __S(11168, __c349, 0) as any as S.Schema<DeleteJobTemplateRequest>,
   output: __S(7648, __c239, 0) as any as S.Schema<DeleteJobTemplateResponse>,
   errors: [
     InternalFailureException,
@@ -10623,7 +10623,7 @@ export const getTopicRuleDestination: API.OperationMethod<
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(3200, __c100, 0) as any as S.Schema<GetTopicRuleDestinationRequest>,
-  output: __S(10561, __c330, 1) as any as S.Schema<GetTopicRuleDestinationResponse>,
+  output: __S(10593, __c331, 1) as any as S.Schema<GetTopicRuleDestinationResponse>,
   errors: [
     InternalException,
     InvalidRequestException,
@@ -15080,7 +15080,7 @@ export const updateRoleAlias: API.OperationMethod<
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(7296, __c228, 0) as any as S.Schema<UpdateRoleAliasRequest>,
-  output: __S(9888, __c309, 0) as any as S.Schema<UpdateRoleAliasResponse>,
+  output: __S(9920, __c310, 0) as any as S.Schema<UpdateRoleAliasResponse>,
   errors: [
     InternalFailureException,
     InvalidRequestException,
@@ -15116,7 +15116,7 @@ export const updateScheduledAudit: API.OperationMethod<
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(7328, __c229, 0) as any as S.Schema<UpdateScheduledAuditRequest>,
-  output: __S(9952, __c311, 0) as any as S.Schema<UpdateScheduledAuditResponse>,
+  output: __S(9984, __c312, 0) as any as S.Schema<UpdateScheduledAuditResponse>,
   errors: [
     InternalFailureException,
     InvalidRequestException,
@@ -15189,7 +15189,7 @@ export const updateStream: API.OperationMethod<
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(7392, __c231, 0) as any as S.Schema<UpdateStreamRequest>,
-  output: __S(10240, __c320, 0) as any as S.Schema<UpdateStreamResponse>,
+  output: __S(10272, __c321, 0) as any as S.Schema<UpdateStreamResponse>,
   errors: [
     InternalFailureException,
     InvalidRequestException,
@@ -16833,7 +16833,7 @@ function __c58(j: number): any {
           templateBody: S.optional(S.String),
           enabled: S.optional(S.Boolean),
           provisioningRoleArn: S.optional(S.String),
-          preProvisioningHook: S.optional(__S(9792, __c306, 0)),
+          preProvisioningHook: S.optional(__S(9824, __c307, 0)),
           type: S.optional(S.String),
         }),
       ).annotate({ identifier: "DescribeProvisioningTemplateResponse" });
@@ -16957,14 +16957,14 @@ function __c63(j: number): any {
           securityProfileName: S.optional(S.String),
           securityProfileArn: S.optional(S.String),
           securityProfileDescription: S.optional(S.String),
-          behaviors: S.optional(__S(10144, __c317, 0)),
-          alertTargets: S.optional(__S(10113, __c316, 1)),
+          behaviors: S.optional(__S(10176, __c318, 0)),
+          alertTargets: S.optional(__S(10145, __c317, 1)),
           additionalMetricsToRetain: S.optional(__S(7904, __c247, 0)),
-          additionalMetricsToRetainV2: S.optional(__S(10115, __c316, 3)),
+          additionalMetricsToRetainV2: S.optional(__S(10147, __c317, 3)),
           version: S.optional(S.Number),
           creationDate: S.optional(S.Date.pipe(T.TimestampFormat("epoch-seconds"))),
           lastModifiedDate: S.optional(S.Date.pipe(T.TimestampFormat("epoch-seconds"))),
-          metricsExportConfig: S.optional(__S(10116, __c316, 4)),
+          metricsExportConfig: S.optional(__S(10148, __c317, 4)),
         }),
       ).annotate({ identifier: "DescribeSecurityProfileResponse" });
   }
@@ -16991,7 +16991,7 @@ function __c64(j: number): any {
           streamArn: S.optional(S.String),
           streamVersion: S.optional(S.Number),
           description: S.optional(S.String),
-          files: S.optional(__S(10209, __c319, 1)),
+          files: S.optional(__S(10241, __c320, 1)),
           createdAt: S.optional(S.Date.pipe(T.TimestampFormat("epoch-seconds"))),
           lastUpdatedAt: S.optional(S.Date.pipe(T.TimestampFormat("epoch-seconds"))),
           roleArn: S.optional(S.String),
@@ -17138,7 +17138,7 @@ function __c69(j: number): any {
           thingTypeName: S.optional(S.String),
           thingTypeId: S.optional(S.String),
           thingTypeArn: S.optional(S.String),
-          thingTypeProperties: S.optional(__S(10371, __c324, 3)),
+          thingTypeProperties: S.optional(__S(10403, __c325, 3)),
           thingTypeMetadata: S.optional(__S(2240, __c70, 0)),
         }),
       ).annotate({ identifier: "DescribeThingTypeResponse" });
@@ -17744,7 +17744,7 @@ function __c92(j: number): any {
           packageName: S.optional(S.String),
           versionName: S.optional(S.String),
           description: S.optional(SensitiveString),
-          attributes: S.optional(__S(8256, __c258, 0)),
+          attributes: S.optional(__S(9664, __c302, 0)),
           artifact: S.optional(__S(7808, __c244, 0)),
           status: S.optional(S.String),
           errorReason: S.optional(S.String),
@@ -17766,7 +17766,7 @@ function __c93(j: number): any {
           queryString: S.String,
           aggregationField: S.optional(S.String),
           queryVersion: S.optional(S.String),
-          percents: S.optional(__S(10016, __c313, 0)),
+          percents: S.optional(__S(10048, __c314, 0)),
         }).pipe(
           T.all(
             T.Http({ method: "POST", uri: "/indices/percentiles" }),
@@ -17958,10 +17958,10 @@ function __c99(j: number): any {
           sql: S.optional(S.String),
           description: S.optional(S.String),
           createdAt: S.optional(S.Date.pipe(T.TimestampFormat("epoch-seconds"))),
-          actions: S.optional(__S(10474, __c327, 10)),
+          actions: S.optional(__S(10506, __c328, 10)),
           ruleDisabled: S.optional(S.Boolean),
           awsIotSqlVersion: S.optional(S.String),
-          errorAction: S.optional(__S(10473, __c327, 9)),
+          errorAction: S.optional(__S(10505, __c328, 9)),
         }),
       ).annotate({ identifier: "TopicRule" });
     case 2:
@@ -18042,8 +18042,8 @@ function __c103(j: number): any {
           violationId: S.optional(S.String),
           thingName: S.optional(S.String),
           securityProfileName: S.optional(S.String),
-          behavior: S.optional(__S(10084, __c315, 4)),
-          lastViolationValue: S.optional(__S(10048, __c314, 0)),
+          behavior: S.optional(__S(10116, __c316, 4)),
+          lastViolationValue: S.optional(__S(10080, __c315, 0)),
           violationEventAdditionalInfo: S.optional(__S(3328, __c104, 0)),
           verificationState: S.optional(S.String),
           verificationStateDescription: S.optional(S.String),
@@ -18973,7 +18973,7 @@ function __c135(j: number): any {
       return S.suspend(() =>
         S.Struct({
           timestamp: S.optional(S.Date.pipe(T.TimestampFormat("epoch-seconds"))),
-          value: S.optional(__S(10048, __c314, 0)),
+          value: S.optional(__S(10080, __c315, 0)),
         }),
       ).annotate({ identifier: "MetricDatum" });
     case 2:
@@ -19939,7 +19939,7 @@ function __c172(j: number): any {
         S.Struct({
           thingTypeName: S.optional(S.String),
           thingTypeArn: S.optional(S.String),
-          thingTypeProperties: S.optional(__S(10371, __c324, 3)),
+          thingTypeProperties: S.optional(__S(10403, __c325, 3)),
           thingTypeMetadata: S.optional(__S(2240, __c70, 0)),
         }),
       ).annotate({ identifier: "ThingTypeDefinition" });
@@ -19970,9 +19970,9 @@ function __c173(j: number): any {
           createdAt: S.optional(S.Date.pipe(T.TimestampFormat("epoch-seconds"))),
           lastUpdatedAt: S.optional(S.Date.pipe(T.TimestampFormat("epoch-seconds"))),
           statusReason: S.optional(S.String),
-          httpUrlSummary: S.optional(__S(10592, __c331, 0)),
-          vpcDestinationSummary: S.optional(__S(10593, __c331, 1)),
-          influxDBSummary: S.optional(__S(10594, __c331, 2)),
+          httpUrlSummary: S.optional(__S(10624, __c332, 0)),
+          vpcDestinationSummary: S.optional(__S(10625, __c332, 1)),
+          influxDBSummary: S.optional(__S(10626, __c332, 2)),
         }),
       ).annotate({ identifier: "TopicRuleDestinationSummary" });
     case 2:
@@ -20078,8 +20078,8 @@ function __c177(j: number): any {
           violationId: S.optional(S.String),
           thingName: S.optional(S.String),
           securityProfileName: S.optional(S.String),
-          behavior: S.optional(__S(10084, __c315, 4)),
-          metricValue: S.optional(__S(10048, __c314, 0)),
+          behavior: S.optional(__S(10116, __c316, 4)),
+          metricValue: S.optional(__S(10080, __c315, 0)),
           violationEventAdditionalInfo: S.optional(__S(3328, __c104, 0)),
           violationEventType: S.optional(S.String),
           verificationState: S.optional(S.String),
@@ -20271,7 +20271,7 @@ function __c187(j: number): any {
       return S.suspend(() =>
         S.Struct({
           ruleName: S.String.pipe(T.HttpLabel("ruleName")),
-          topicRulePayload: __S(10496, __c328, 0)
+          topicRulePayload: __S(10528, __c329, 0)
             .pipe(T.HttpPayload())
             .annotate({ identifier: "TopicRulePayload" }),
         }).pipe(
@@ -20611,7 +20611,7 @@ function __c202(j: number): any {
       return S.suspend(() =>
         S.Struct({
           username: S.optional(S.String),
-          password: S.optional(T.Blob),
+          password: S.optional(SensitiveBlob),
           clientId: S.optional(S.String),
         }),
       ).annotate({ identifier: "MqttContext" });
@@ -20623,8 +20623,8 @@ function __c202(j: number): any {
       return S.suspend(() =>
         S.Struct({
           authorizerName: S.String.pipe(T.HttpLabel("authorizerName")),
-          token: S.optional(S.String),
-          tokenSignature: S.optional(S.String),
+          token: S.optional(SensitiveString),
+          tokenSignature: S.optional(SensitiveString),
           httpContext: S.optional(__S(6464, __c202, 0)),
           mqttContext: S.optional(__S(6465, __c202, 1)),
           tlsContext: S.optional(__S(6466, __c202, 2)),
@@ -21142,7 +21142,7 @@ function __c226(j: number): any {
           packageName: S.String.pipe(T.HttpLabel("packageName")),
           versionName: S.String.pipe(T.HttpLabel("versionName")),
           description: S.optional(SensitiveString),
-          attributes: S.optional(__S(8256, __c258, 0)),
+          attributes: S.optional(__S(9664, __c302, 0)),
           artifact: S.optional(__S(7808, __c244, 0)),
           action: S.optional(S.String),
           recipe: S.optional(SensitiveString),
@@ -21170,7 +21170,7 @@ function __c227(j: number): any {
           enabled: S.optional(S.Boolean),
           defaultVersionId: S.optional(S.Number),
           provisioningRoleArn: S.optional(S.String),
-          preProvisioningHook: S.optional(__S(9792, __c306, 0)),
+          preProvisioningHook: S.optional(__S(9824, __c307, 0)),
           removePreProvisioningHook: S.optional(S.Boolean),
         }).pipe(
           T.all(
@@ -21236,15 +21236,15 @@ function __c230(j: number): any {
         S.Struct({
           securityProfileName: S.String.pipe(T.HttpLabel("securityProfileName")),
           securityProfileDescription: S.optional(S.String),
-          behaviors: S.optional(__S(10144, __c317, 0)),
-          alertTargets: S.optional(__S(10113, __c316, 1)),
+          behaviors: S.optional(__S(10176, __c318, 0)),
+          alertTargets: S.optional(__S(10145, __c317, 1)),
           additionalMetricsToRetain: S.optional(__S(7904, __c247, 0)),
-          additionalMetricsToRetainV2: S.optional(__S(10115, __c316, 3)),
+          additionalMetricsToRetainV2: S.optional(__S(10147, __c317, 3)),
           deleteBehaviors: S.optional(S.Boolean),
           deleteAlertTargets: S.optional(S.Boolean),
           deleteAdditionalMetricsToRetain: S.optional(S.Boolean),
           expectedVersion: S.optional(S.Number).pipe(T.HttpQuery("expectedVersion")),
-          metricsExportConfig: S.optional(__S(10116, __c316, 4)),
+          metricsExportConfig: S.optional(__S(10148, __c317, 4)),
           deleteMetricsExportConfig: S.optional(S.Boolean),
         }).pipe(
           T.all(
@@ -21266,7 +21266,7 @@ function __c231(j: number): any {
         S.Struct({
           streamId: S.String.pipe(T.HttpLabel("streamId")),
           description: S.optional(S.String),
-          files: S.optional(__S(10209, __c319, 1)),
+          files: S.optional(__S(10241, __c320, 1)),
           roleArn: S.optional(S.String),
         }).pipe(
           T.all(
@@ -21353,7 +21353,7 @@ function __c235(j: number): any {
       return S.suspend(() =>
         S.Struct({
           thingTypeName: S.String.pipe(T.HttpLabel("thingTypeName")),
-          thingTypeProperties: S.optional(__S(10371, __c324, 3)),
+          thingTypeProperties: S.optional(__S(10403, __c325, 3)),
         }).pipe(
           T.all(
             T.Http({ method: "PATCH", uri: "/thing-types/{thingTypeName}" }),
@@ -21381,7 +21381,7 @@ function __c237(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
-        S.Struct({ behaviors: __S(10144, __c317, 0) }).pipe(
+        S.Struct({ behaviors: __S(10176, __c318, 0) }).pipe(
           T.all(
             T.Http({ method: "POST", uri: "/security-profile-behaviors/validate" }),
             svc,
@@ -21789,7 +21789,9 @@ function __c260(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
-        S.Struct({ confirmationToken: S.String.pipe(T.HttpLabel("confirmationToken")) }).pipe(
+        S.Struct({
+          confirmationToken: SensitiveString.pipe(T.HttpLabel("confirmationToken")),
+        }).pipe(
           T.all(
             T.Http({ method: "GET", uri: "/confirmdestination/{confirmationToken+}" }),
             svc,
@@ -22731,7 +22733,7 @@ function __c301(j: number): any {
           packageName: S.String.pipe(T.HttpLabel("packageName")),
           versionName: S.String.pipe(T.HttpLabel("versionName")),
           description: S.optional(SensitiveString),
-          attributes: S.optional(__S(8256, __c258, 0)),
+          attributes: S.optional(__S(9664, __c302, 0)),
           artifact: S.optional(__S(7808, __c244, 0)),
           recipe: S.optional(SensitiveString),
           tags: S.optional(__S(8256, __c258, 0)),
@@ -22754,7 +22756,7 @@ function __c301(j: number): any {
           packageName: S.optional(S.String),
           versionName: S.optional(S.String),
           description: S.optional(SensitiveString),
-          attributes: S.optional(__S(8256, __c258, 0)),
+          attributes: S.optional(__S(9664, __c302, 0)),
           status: S.optional(S.String),
           errorReason: S.optional(S.String),
         }),
@@ -22762,6 +22764,12 @@ function __c301(j: number): any {
   }
 }
 function __c302(j: number): any {
+  switch (j) {
+    case 0:
+      return S.Record(S.String, /*@__PURE__*/ SensitiveString.pipe(S.optional));
+  }
+}
+function __c303(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -22791,7 +22799,7 @@ function __c302(j: number): any {
       ).annotate({ identifier: "CreatePolicyResponse" });
   }
 }
-function __c303(j: number): any {
+function __c304(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -22821,7 +22829,7 @@ function __c303(j: number): any {
       ).annotate({ identifier: "CreatePolicyVersionResponse" });
   }
 }
-function __c304(j: number): any {
+function __c305(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -22850,7 +22858,7 @@ function __c304(j: number): any {
       ).annotate({ identifier: "CreateProvisioningClaimResponse" });
   }
 }
-function __c305(j: number): any {
+function __c306(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -22860,7 +22868,7 @@ function __c305(j: number): any {
           templateBody: S.String,
           enabled: S.optional(S.Boolean),
           provisioningRoleArn: S.String,
-          preProvisioningHook: S.optional(__S(9792, __c306, 0)),
+          preProvisioningHook: S.optional(__S(9824, __c307, 0)),
           tags: S.optional(__S(8481, __c265, 1)),
           type: S.optional(S.String),
         }).pipe(
@@ -22884,7 +22892,7 @@ function __c305(j: number): any {
       ).annotate({ identifier: "CreateProvisioningTemplateResponse" });
   }
 }
-function __c306(j: number): any {
+function __c307(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -22892,7 +22900,7 @@ function __c306(j: number): any {
       ).annotate({ identifier: "ProvisioningHook" });
   }
 }
-function __c307(j: number): any {
+function __c308(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -22922,7 +22930,7 @@ function __c307(j: number): any {
       ).annotate({ identifier: "CreateProvisioningTemplateVersionResponse" });
   }
 }
-function __c308(j: number): any {
+function __c309(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -22944,7 +22952,7 @@ function __c308(j: number): any {
       ).annotate({ identifier: "CreateRoleAliasRequest" });
   }
 }
-function __c309(j: number): any {
+function __c310(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -22952,7 +22960,7 @@ function __c309(j: number): any {
       ).annotate({ identifier: "CreateRoleAliasResponse" });
   }
 }
-function __c310(j: number): any {
+function __c311(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -22976,7 +22984,7 @@ function __c310(j: number): any {
       ).annotate({ identifier: "CreateScheduledAuditRequest" });
   }
 }
-function __c311(j: number): any {
+function __c312(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() => S.Struct({ scheduledAuditArn: S.optional(S.String) })).annotate({
@@ -22984,19 +22992,19 @@ function __c311(j: number): any {
       });
   }
 }
-function __c312(j: number): any {
+function __c313(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           securityProfileName: S.String.pipe(T.HttpLabel("securityProfileName")),
           securityProfileDescription: S.optional(S.String),
-          behaviors: S.optional(__S(10144, __c317, 0)),
-          alertTargets: S.optional(__S(10113, __c316, 1)),
+          behaviors: S.optional(__S(10176, __c318, 0)),
+          alertTargets: S.optional(__S(10145, __c317, 1)),
           additionalMetricsToRetain: S.optional(__S(7904, __c247, 0)),
-          additionalMetricsToRetainV2: S.optional(__S(10115, __c316, 3)),
+          additionalMetricsToRetainV2: S.optional(__S(10147, __c317, 3)),
           tags: S.optional(__S(8481, __c265, 1)),
-          metricsExportConfig: S.optional(__S(10116, __c316, 4)),
+          metricsExportConfig: S.optional(__S(10148, __c317, 4)),
         }).pipe(
           T.all(
             T.Http({ method: "POST", uri: "/security-profiles/{securityProfileName}" }),
@@ -23017,28 +23025,28 @@ function __c312(j: number): any {
       ).annotate({ identifier: "CreateSecurityProfileResponse" });
   }
 }
-function __c313(j: number): any {
+function __c314(j: number): any {
   switch (j) {
     case 0:
       return S.Array(S.Number);
   }
 }
-function __c314(j: number): any {
+function __c315(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           count: S.optional(S.Number),
           cidrs: S.optional(__S(7904, __c247, 0)),
-          ports: S.optional(__S(10016, __c313, 0)),
+          ports: S.optional(__S(10048, __c314, 0)),
           number: S.optional(S.Number),
-          numbers: S.optional(__S(10016, __c313, 0)),
+          numbers: S.optional(__S(10048, __c314, 0)),
           strings: S.optional(__S(7904, __c247, 0)),
         }),
       ).annotate({ identifier: "MetricValue" });
   }
 }
-function __c315(j: number): any {
+function __c316(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -23056,12 +23064,12 @@ function __c315(j: number): any {
       return S.suspend(() =>
         S.Struct({
           comparisonOperator: S.optional(S.String),
-          value: S.optional(__S(10048, __c314, 0)),
+          value: S.optional(__S(10080, __c315, 0)),
           durationSeconds: S.optional(S.Number),
           consecutiveDatapointsToAlarm: S.optional(S.Number),
           consecutiveDatapointsToClear: S.optional(S.Number),
-          statisticalThreshold: S.optional(__S(10081, __c315, 1)),
-          mlDetectionConfig: S.optional(__S(10082, __c315, 2)),
+          statisticalThreshold: S.optional(__S(10113, __c316, 1)),
+          mlDetectionConfig: S.optional(__S(10114, __c316, 2)),
         }),
       ).annotate({ identifier: "BehaviorCriteria" });
     case 4:
@@ -23069,52 +23077,52 @@ function __c315(j: number): any {
         S.Struct({
           name: S.String,
           metric: S.optional(S.String),
-          metricDimension: S.optional(__S(10080, __c315, 0)),
-          criteria: S.optional(__S(10083, __c315, 3)),
+          metricDimension: S.optional(__S(10112, __c316, 0)),
+          criteria: S.optional(__S(10115, __c316, 3)),
           suppressAlerts: S.optional(S.Boolean),
           exportMetric: S.optional(S.Boolean),
         }),
       ).annotate({ identifier: "Behavior" });
   }
 }
-function __c316(j: number): any {
+function __c317(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() => S.Struct({ alertTargetArn: S.String, roleArn: S.String })).annotate({
         identifier: "AlertTarget",
       });
     case 1:
-      return S.Record(S.String, /*@__PURE__*/ __S(10112, __c316, 0).pipe(S.optional));
+      return S.Record(S.String, /*@__PURE__*/ __S(10144, __c317, 0).pipe(S.optional));
     case 2:
       return S.suspend(() =>
         S.Struct({
           metric: S.String,
-          metricDimension: S.optional(__S(10080, __c315, 0)),
+          metricDimension: S.optional(__S(10112, __c316, 0)),
           exportMetric: S.optional(S.Boolean),
         }),
       ).annotate({ identifier: "MetricToRetain" });
     case 3:
-      return S.Array(__S(10114, __c316, 2));
+      return S.Array(__S(10146, __c317, 2));
     case 4:
       return S.suspend(() => S.Struct({ mqttTopic: S.String, roleArn: S.String })).annotate({
         identifier: "MetricsExportConfig",
       });
   }
 }
-function __c317(j: number): any {
+function __c318(j: number): any {
   switch (j) {
     case 0:
-      return S.Array(__S(10084, __c315, 4));
+      return S.Array(__S(10116, __c316, 4));
   }
 }
-function __c318(j: number): any {
+function __c319(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           streamId: S.String.pipe(T.HttpLabel("streamId")),
           description: S.optional(S.String),
-          files: __S(10209, __c319, 1),
+          files: __S(10241, __c320, 1),
           roleArn: S.String,
           tags: S.optional(__S(8481, __c265, 1)),
         }).pipe(
@@ -23130,17 +23138,17 @@ function __c318(j: number): any {
       ).annotate({ identifier: "CreateStreamRequest" });
   }
 }
-function __c319(j: number): any {
+function __c320(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({ fileId: S.optional(S.Number), s3Location: S.optional(__S(7776, __c243, 0)) }),
       ).annotate({ identifier: "StreamFile" });
     case 1:
-      return S.Array(__S(10208, __c319, 0));
+      return S.Array(__S(10240, __c320, 0));
   }
 }
-function __c320(j: number): any {
+function __c321(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -23153,7 +23161,7 @@ function __c320(j: number): any {
       ).annotate({ identifier: "CreateStreamResponse" });
   }
 }
-function __c321(j: number): any {
+function __c322(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -23183,7 +23191,7 @@ function __c321(j: number): any {
       ).annotate({ identifier: "CreateThingResponse" });
   }
 }
-function __c322(j: number): any {
+function __c323(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -23213,13 +23221,13 @@ function __c322(j: number): any {
       ).annotate({ identifier: "CreateThingGroupResponse" });
   }
 }
-function __c323(j: number): any {
+function __c324(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           thingTypeName: S.String.pipe(T.HttpLabel("thingTypeName")),
-          thingTypeProperties: S.optional(__S(10371, __c324, 3)),
+          thingTypeProperties: S.optional(__S(10403, __c325, 3)),
           tags: S.optional(__S(8481, __c265, 1)),
         }).pipe(
           T.all(
@@ -23242,7 +23250,7 @@ function __c323(j: number): any {
       ).annotate({ identifier: "CreateThingTypeResponse" });
   }
 }
-function __c324(j: number): any {
+function __c325(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -23253,28 +23261,28 @@ function __c324(j: number): any {
         }),
       ).annotate({ identifier: "PropagatingAttribute" });
     case 1:
-      return S.Array(__S(10368, __c324, 0));
+      return S.Array(__S(10400, __c325, 0));
     case 2:
       return S.suspend(() =>
-        S.Struct({ propagatingAttributes: S.optional(__S(10369, __c324, 1)) }),
+        S.Struct({ propagatingAttributes: S.optional(__S(10401, __c325, 1)) }),
       ).annotate({ identifier: "Mqtt5Configuration" });
     case 3:
       return S.suspend(() =>
         S.Struct({
           thingTypeDescription: S.optional(S.String),
           searchableAttributes: S.optional(__S(7904, __c247, 0)),
-          mqtt5Configuration: S.optional(__S(10370, __c324, 2)),
+          mqtt5Configuration: S.optional(__S(10402, __c325, 2)),
         }),
       ).annotate({ identifier: "ThingTypeProperties" });
   }
 }
-function __c325(j: number): any {
+function __c326(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           ruleName: S.String.pipe(T.HttpLabel("ruleName")),
-          topicRulePayload: __S(10496, __c328, 0)
+          topicRulePayload: __S(10528, __c329, 0)
             .pipe(T.HttpPayload())
             .annotate({ identifier: "TopicRulePayload" }),
           tags: S.optional(S.String).pipe(T.HttpHeader("x-amz-tagging")),
@@ -23284,7 +23292,7 @@ function __c325(j: number): any {
       ).annotate({ identifier: "CreateTopicRuleRequest" });
   }
 }
-function __c326(j: number): any {
+function __c327(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -23307,7 +23315,7 @@ function __c326(j: number): any {
       });
     case 2:
       return S.suspend(() =>
-        S.Struct({ roleArn: S.String, putItem: __S(10433, __c326, 1) }),
+        S.Struct({ roleArn: S.String, putItem: __S(10465, __c327, 1) }),
       ).annotate({ identifier: "DynamoDBv2Action" });
     case 3:
       return S.suspend(() => S.Struct({ functionArn: S.String })).annotate({
@@ -23330,7 +23338,7 @@ function __c326(j: number): any {
         identifier: "UserProperty",
       });
     case 8:
-      return S.Array(__S(10439, __c326, 7));
+      return S.Array(__S(10471, __c327, 7));
     case 9:
       return S.suspend(() =>
         S.Struct({
@@ -23339,7 +23347,7 @@ function __c326(j: number): any {
           responseTopic: S.optional(S.String),
           correlationData: S.optional(S.String),
           messageExpiry: S.optional(S.String),
-          userProperties: S.optional(__S(10440, __c326, 8)),
+          userProperties: S.optional(__S(10472, __c327, 8)),
         }),
       ).annotate({ identifier: "MqttHeaders" });
     case 10:
@@ -23348,7 +23356,7 @@ function __c326(j: number): any {
           roleArn: S.String,
           topic: S.String,
           qos: S.optional(S.Number),
-          headers: S.optional(__S(10441, __c326, 9)),
+          headers: S.optional(__S(10473, __c327, 9)),
         }),
       ).annotate({ identifier: "RepublishAction" });
     case 11:
@@ -23404,7 +23412,7 @@ function __c326(j: number): any {
         }),
       ).annotate({ identifier: "ElasticsearchAction" });
     case 17:
-      return S.suspend(() => S.Struct({ token: S.String, url: S.String })).annotate({
+      return S.suspend(() => S.Struct({ token: SensitiveString, url: S.String })).annotate({
         identifier: "SalesforceAction",
       });
     case 18:
@@ -23439,13 +23447,13 @@ function __c326(j: number): any {
     case 22:
       return S.suspend(() =>
         S.Struct({
-          value: __S(10452, __c326, 20),
-          timestamp: __S(10453, __c326, 21),
+          value: __S(10484, __c327, 20),
+          timestamp: __S(10485, __c327, 21),
           quality: S.optional(S.String),
         }),
       ).annotate({ identifier: "AssetPropertyValue" });
     case 23:
-      return S.Array(__S(10454, __c326, 22));
+      return S.Array(__S(10486, __c327, 22));
     case 24:
       return S.suspend(() =>
         S.Struct({
@@ -23453,14 +23461,14 @@ function __c326(j: number): any {
           assetId: S.optional(S.String),
           propertyId: S.optional(S.String),
           propertyAlias: S.optional(S.String),
-          propertyValues: __S(10455, __c326, 23),
+          propertyValues: __S(10487, __c327, 23),
         }),
       ).annotate({ identifier: "PutAssetPropertyValueEntry" });
     case 25:
-      return S.Array(__S(10456, __c326, 24));
+      return S.Array(__S(10488, __c327, 24));
     case 26:
       return S.suspend(() =>
-        S.Struct({ putAssetPropertyValueEntries: __S(10457, __c326, 25), roleArn: S.String }),
+        S.Struct({ putAssetPropertyValueEntries: __S(10489, __c327, 25), roleArn: S.String }),
       ).annotate({ identifier: "IotSiteWiseAction" });
     case 27:
       return S.suspend(() =>
@@ -23475,7 +23483,7 @@ function __c326(j: number): any {
         identifier: "TimestreamDimension",
       });
     case 29:
-      return S.Array(__S(10460, __c326, 28));
+      return S.Array(__S(10492, __c327, 28));
     case 30:
       return S.suspend(() => S.Struct({ value: S.String, unit: S.String })).annotate({
         identifier: "TimestreamTimestamp",
@@ -23486,20 +23494,20 @@ function __c326(j: number): any {
           roleArn: S.String,
           databaseName: S.String,
           tableName: S.String,
-          dimensions: __S(10461, __c326, 29),
-          timestamp: S.optional(__S(10462, __c326, 30)),
+          dimensions: __S(10493, __c327, 29),
+          timestamp: S.optional(__S(10494, __c327, 30)),
         }),
       ).annotate({ identifier: "TimestreamAction" });
   }
 }
-function __c327(j: number): any {
+function __c328(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({ signingRegion: S.String, serviceName: S.String, roleArn: S.String }),
       ).annotate({ identifier: "SigV4Authorization" });
     case 1:
-      return S.suspend(() => S.Struct({ sigv4: S.optional(__S(10464, __c327, 0)) })).annotate({
+      return S.suspend(() => S.Struct({ sigv4: S.optional(__S(10496, __c328, 0)) })).annotate({
         identifier: "HttpAuthorization",
       });
     case 2:
@@ -23516,10 +23524,10 @@ function __c327(j: number): any {
         S.Struct({
           url: S.String,
           confirmationUrl: S.optional(S.String),
-          headers: S.optional(__S(10440, __c326, 8)),
-          auth: S.optional(__S(10465, __c327, 1)),
+          headers: S.optional(__S(10472, __c327, 8)),
+          auth: S.optional(__S(10497, __c328, 1)),
           enableBatching: S.optional(S.Boolean),
-          batchConfig: S.optional(__S(10466, __c327, 2)),
+          batchConfig: S.optional(__S(10498, __c328, 2)),
         }),
       ).annotate({ identifier: "HttpAction" });
     case 4:
@@ -23530,7 +23538,7 @@ function __c327(j: number): any {
           key: S.optional(S.String),
           partition: S.optional(S.String),
           clientProperties: __S(8256, __c258, 0),
-          headers: S.optional(__S(10440, __c326, 8)),
+          headers: S.optional(__S(10472, __c327, 8)),
         }),
       ).annotate({ identifier: "KafkaAction" });
     case 5:
@@ -23543,7 +23551,7 @@ function __c327(j: number): any {
           roleArn: S.String,
           trackerName: S.String,
           deviceId: S.String,
-          timestamp: S.optional(__S(10469, __c327, 5)),
+          timestamp: S.optional(__S(10501, __c328, 5)),
           latitude: S.String,
           longitude: S.String,
         }),
@@ -23567,58 +23575,58 @@ function __c327(j: number): any {
           organization: S.optional(S.String),
           tags: S.optional(__S(8256, __c258, 0)),
           timestampUnit: S.optional(S.String),
-          batchConfig: S.optional(__S(10471, __c327, 7)),
+          batchConfig: S.optional(__S(10503, __c328, 7)),
         }),
       ).annotate({ identifier: "InfluxDBAction" });
     case 9:
       return S.suspend(() =>
         S.Struct({
-          dynamoDB: S.optional(__S(10432, __c326, 0)),
-          dynamoDBv2: S.optional(__S(10434, __c326, 2)),
-          lambda: S.optional(__S(10435, __c326, 3)),
-          sns: S.optional(__S(10436, __c326, 4)),
-          sqs: S.optional(__S(10437, __c326, 5)),
-          kinesis: S.optional(__S(10438, __c326, 6)),
-          republish: S.optional(__S(10442, __c326, 10)),
-          s3: S.optional(__S(10443, __c326, 11)),
-          firehose: S.optional(__S(10444, __c326, 12)),
-          cloudwatchMetric: S.optional(__S(10445, __c326, 13)),
-          cloudwatchAlarm: S.optional(__S(10446, __c326, 14)),
-          cloudwatchLogs: S.optional(__S(10447, __c326, 15)),
-          elasticsearch: S.optional(__S(10448, __c326, 16)),
-          salesforce: S.optional(__S(10449, __c326, 17)),
-          iotAnalytics: S.optional(__S(10450, __c326, 18)),
-          iotEvents: S.optional(__S(10451, __c326, 19)),
-          iotSiteWise: S.optional(__S(10458, __c326, 26)),
-          stepFunctions: S.optional(__S(10459, __c326, 27)),
-          timestream: S.optional(__S(10463, __c326, 31)),
-          http: S.optional(__S(10467, __c327, 3)),
-          kafka: S.optional(__S(10468, __c327, 4)),
-          openSearch: S.optional(__S(10448, __c326, 16)),
-          location: S.optional(__S(10470, __c327, 6)),
-          influxDB: S.optional(__S(10472, __c327, 8)),
+          dynamoDB: S.optional(__S(10464, __c327, 0)),
+          dynamoDBv2: S.optional(__S(10466, __c327, 2)),
+          lambda: S.optional(__S(10467, __c327, 3)),
+          sns: S.optional(__S(10468, __c327, 4)),
+          sqs: S.optional(__S(10469, __c327, 5)),
+          kinesis: S.optional(__S(10470, __c327, 6)),
+          republish: S.optional(__S(10474, __c327, 10)),
+          s3: S.optional(__S(10475, __c327, 11)),
+          firehose: S.optional(__S(10476, __c327, 12)),
+          cloudwatchMetric: S.optional(__S(10477, __c327, 13)),
+          cloudwatchAlarm: S.optional(__S(10478, __c327, 14)),
+          cloudwatchLogs: S.optional(__S(10479, __c327, 15)),
+          elasticsearch: S.optional(__S(10480, __c327, 16)),
+          salesforce: S.optional(__S(10481, __c327, 17)),
+          iotAnalytics: S.optional(__S(10482, __c327, 18)),
+          iotEvents: S.optional(__S(10483, __c327, 19)),
+          iotSiteWise: S.optional(__S(10490, __c327, 26)),
+          stepFunctions: S.optional(__S(10491, __c327, 27)),
+          timestream: S.optional(__S(10495, __c327, 31)),
+          http: S.optional(__S(10499, __c328, 3)),
+          kafka: S.optional(__S(10500, __c328, 4)),
+          openSearch: S.optional(__S(10480, __c327, 16)),
+          location: S.optional(__S(10502, __c328, 6)),
+          influxDB: S.optional(__S(10504, __c328, 8)),
         }),
       ).annotate({ identifier: "Action" });
     case 10:
-      return S.Array(__S(10473, __c327, 9));
+      return S.Array(__S(10505, __c328, 9));
   }
 }
-function __c328(j: number): any {
+function __c329(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           sql: S.String,
           description: S.optional(S.String),
-          actions: __S(10474, __c327, 10),
+          actions: __S(10506, __c328, 10),
           ruleDisabled: S.optional(S.Boolean),
           awsIotSqlVersion: S.optional(S.String),
-          errorAction: S.optional(__S(10473, __c327, 9)),
+          errorAction: S.optional(__S(10505, __c328, 9)),
         }),
       ).annotate({ identifier: "TopicRulePayload" });
   }
 }
-function __c329(j: number): any {
+function __c330(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() => S.Struct({ confirmationUrl: S.String })).annotate({
@@ -23646,20 +23654,20 @@ function __c329(j: number): any {
     case 3:
       return S.suspend(() =>
         S.Struct({
-          httpUrlConfiguration: S.optional(__S(10528, __c329, 0)),
-          vpcConfiguration: S.optional(__S(10529, __c329, 1)),
-          influxDBConfiguration: S.optional(__S(10530, __c329, 2)),
+          httpUrlConfiguration: S.optional(__S(10560, __c330, 0)),
+          vpcConfiguration: S.optional(__S(10561, __c330, 1)),
+          influxDBConfiguration: S.optional(__S(10562, __c330, 2)),
         }),
       ).annotate({ identifier: "TopicRuleDestinationConfiguration" });
     case 4:
       return S.suspend(() =>
-        S.Struct({ destinationConfiguration: __S(10531, __c329, 3) }).pipe(
+        S.Struct({ destinationConfiguration: __S(10563, __c330, 3) }).pipe(
           T.all(T.Http({ method: "POST", uri: "/destinations" }), svc, auth, proto, ver, rules),
         ),
       ).annotate({ identifier: "CreateTopicRuleDestinationRequest" });
   }
 }
-function __c330(j: number): any {
+function __c331(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -23669,18 +23677,18 @@ function __c330(j: number): any {
           createdAt: S.optional(S.Date.pipe(T.TimestampFormat("epoch-seconds"))),
           lastUpdatedAt: S.optional(S.Date.pipe(T.TimestampFormat("epoch-seconds"))),
           statusReason: S.optional(S.String),
-          httpUrlProperties: S.optional(__S(10592, __c331, 0)),
-          vpcProperties: S.optional(__S(10593, __c331, 1)),
-          influxDBProperties: S.optional(__S(10594, __c331, 2)),
+          httpUrlProperties: S.optional(__S(10624, __c332, 0)),
+          vpcProperties: S.optional(__S(10625, __c332, 1)),
+          influxDBProperties: S.optional(__S(10626, __c332, 2)),
         }),
       ).annotate({ identifier: "TopicRuleDestination" });
     case 1:
       return S.suspend(() =>
-        S.Struct({ topicRuleDestination: S.optional(__S(10560, __c330, 0)) }),
+        S.Struct({ topicRuleDestination: S.optional(__S(10592, __c331, 0)) }),
       ).annotate({ identifier: "CreateTopicRuleDestinationResponse" });
   }
 }
-function __c331(j: number): any {
+function __c332(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() => S.Struct({ confirmationUrl: S.optional(S.String) })).annotate({
@@ -23707,7 +23715,7 @@ function __c331(j: number): any {
       ).annotate({ identifier: "InfluxDBDestinationProperties" });
   }
 }
-function __c332(j: number): any {
+function __c333(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -23726,7 +23734,7 @@ function __c332(j: number): any {
       ).annotate({ identifier: "DeleteAccountAuditConfigurationRequest" });
   }
 }
-function __c333(j: number): any {
+function __c334(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -23743,7 +23751,7 @@ function __c333(j: number): any {
       ).annotate({ identifier: "DeleteAuditSuppressionRequest" });
   }
 }
-function __c334(j: number): any {
+function __c335(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -23760,7 +23768,7 @@ function __c334(j: number): any {
       ).annotate({ identifier: "DeleteAuthorizerRequest" });
   }
 }
-function __c335(j: number): any {
+function __c336(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -23780,7 +23788,7 @@ function __c335(j: number): any {
       ).annotate({ identifier: "DeleteBillingGroupRequest" });
   }
 }
-function __c336(j: number): any {
+function __c337(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -23797,7 +23805,7 @@ function __c336(j: number): any {
       ).annotate({ identifier: "DeleteCACertificateRequest" });
   }
 }
-function __c337(j: number): any {
+function __c338(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -23817,7 +23825,7 @@ function __c337(j: number): any {
       ).annotate({ identifier: "DeleteCertificateRequest" });
   }
 }
-function __c338(j: number): any {
+function __c339(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -23836,7 +23844,7 @@ function __c338(j: number): any {
       ).annotate({ identifier: "DeleteCertificateProviderRequest" });
   }
 }
-function __c339(j: number): any {
+function __c340(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -23857,7 +23865,7 @@ function __c339(j: number): any {
       ).annotate({ identifier: "DeleteCommandResponse" });
   }
 }
-function __c340(j: number): any {
+function __c341(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -23877,7 +23885,7 @@ function __c340(j: number): any {
       ).annotate({ identifier: "DeleteCommandExecutionRequest" });
   }
 }
-function __c341(j: number): any {
+function __c342(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -23894,7 +23902,7 @@ function __c341(j: number): any {
       ).annotate({ identifier: "DeleteCustomMetricRequest" });
   }
 }
-function __c342(j: number): any {
+function __c343(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -23911,7 +23919,7 @@ function __c342(j: number): any {
       ).annotate({ identifier: "DeleteDimensionRequest" });
   }
 }
-function __c343(j: number): any {
+function __c344(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -23930,7 +23938,7 @@ function __c343(j: number): any {
       ).annotate({ identifier: "DeleteDomainConfigurationRequest" });
   }
 }
-function __c344(j: number): any {
+function __c345(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -23950,7 +23958,7 @@ function __c344(j: number): any {
       ).annotate({ identifier: "DeleteDynamicThingGroupRequest" });
   }
 }
-function __c345(j: number): any {
+function __c346(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -23970,7 +23978,7 @@ function __c345(j: number): any {
       ).annotate({ identifier: "DeleteFleetMetricRequest" });
   }
 }
-function __c346(j: number): any {
+function __c347(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -23984,7 +23992,7 @@ function __c346(j: number): any {
       ).annotate({ identifier: "DeleteJobRequest" });
   }
 }
-function __c347(j: number): any {
+function __c348(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -24010,7 +24018,7 @@ function __c347(j: number): any {
       ).annotate({ identifier: "DeleteJobExecutionRequest" });
   }
 }
-function __c348(j: number): any {
+function __c349(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>

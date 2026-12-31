@@ -15,8 +15,8 @@
  *     (`https://<host>/proxy/<app>/integration`) or relayed through the cloud
  *     connector on the cloud origin
  *     (`/v1/connector/consoles/<consoleId>/proxy/<app>/integration`).
- *     Site Manager, Mobility and Carrier Fabric are served by the cloud
- *     origin alone, so they need the key and no console.
+ *     Site Manager and Mobility are served by the cloud origin alone, so
+ *     they need the key and no console.
  *
  * Each service holds an *effect* that resolves its value on every request
  * (the protocol resolves it per request on the calling fiber). Swap the
@@ -41,8 +41,8 @@ import * as Layer from "effect/Layer";
 import * as Redacted from "effect/Redacted";
 
 /**
- * Default origin of the UniFi cloud: Site Manager, Mobility, Carrier Fabric
- * and the connector. `apiBaseUrl` on the credentials replaces it.
+ * Default origin of the UniFi cloud: Site Manager, Mobility and the
+ * connector. `apiBaseUrl` on the credentials replaces it.
  */
 export const DEFAULT_CLOUD_BASE_URL = "https://api.ui.com";
 
@@ -220,8 +220,8 @@ export class Console
 /**
  * Layer from a redacted API key, an optional cloud origin (`apiBaseUrl`,
  * {@link DEFAULT_CLOUD_BASE_URL} by default) and, for Network, Protect and
- * InnerSpace, the console every call in its scope goes to. Site Manager,
- * Mobility and Carrier Fabric need no console. An `apiBaseUrl` that is not a
+ * InnerSpace, the console every call in its scope goes to. Site Manager and
+ * Mobility need no console. An `apiBaseUrl` that is not a
  * host or origin, or a console that fails {@link check}, fails the layer with
  * {@link ConfigError}.
  *

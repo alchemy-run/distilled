@@ -1,0 +1,15 @@
+{
+  "description": "CodeBuild: Webhook.secret is the secret token of the repository's webhook (CodeBuild API reference, Webhook), and SSMSession.tokenValue is an encrypted token with session and caller information (CodeBuild API reference, SSMSession). The model marks neither sensitive.",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/shapes/com.amazonaws.codebuild#Webhook/members/secret/traits/smithy.api#sensitive",
+      "value": {}
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.amazonaws.codebuild#SSMSession/members/tokenValue/traits/smithy.api#sensitive",
+      "value": {}
+    }
+  ]
+}

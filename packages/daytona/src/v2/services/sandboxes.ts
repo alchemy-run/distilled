@@ -256,6 +256,50 @@ export class IfMatchRequired
   declare readonly headers?: { readonly [key: string]: string };
 }
 
+/** Daytona error `IMAGE_CLASS_MISMATCH` (HTTP 409, source `DAYTONA_API`). */
+export class ImageClassMismatch
+  extends /*@__PURE__*/ T.applyErrorMatchers(
+    /*@__PURE__*/ S.TaggedError<ImageClassMismatch>()("ImageClassMismatch", {
+      message: S.String,
+      source: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.NullOr(S.String)),
+      trace_id: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.NullOr(S.String)),
+      body: /*@__PURE__*/ S.optional(
+        /*@__PURE__*/ S.Union([/*@__PURE__*/ S.suspend(() => __S(0, __c0, 0)), S.String]),
+      ),
+      headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
+    }).pipe(C.withConflictError),
+    [{ status: 409, body: { "/code": "IMAGE_CLASS_MISMATCH" } }],
+  )
+{
+  declare readonly message: string;
+  declare readonly source?: string | null;
+  declare readonly trace_id?: string | null;
+  declare readonly body?: ErrorBody | string;
+  declare readonly headers?: { readonly [key: string]: string };
+}
+
+/** Daytona error `IMAGE_NOT_READY` (HTTP 409, source `DAYTONA_API`). */
+export class ImageNotReady
+  extends /*@__PURE__*/ T.applyErrorMatchers(
+    /*@__PURE__*/ S.TaggedError<ImageNotReady>()("ImageNotReady", {
+      message: S.String,
+      source: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.NullOr(S.String)),
+      trace_id: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.NullOr(S.String)),
+      body: /*@__PURE__*/ S.optional(
+        /*@__PURE__*/ S.Union([/*@__PURE__*/ S.suspend(() => __S(0, __c0, 0)), S.String]),
+      ),
+      headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
+    }).pipe(C.withConflictError),
+    [{ status: 409, body: { "/code": "IMAGE_NOT_READY" } }],
+  )
+{
+  declare readonly message: string;
+  declare readonly source?: string | null;
+  declare readonly trace_id?: string | null;
+  declare readonly body?: ErrorBody | string;
+  declare readonly headers?: { readonly [key: string]: string };
+}
+
 /** Daytona error `INSUFFICIENT_BALANCE` (HTTP 402, source `DAYTONA_API`). */
 export class InsufficientBalance
   extends /*@__PURE__*/ T.applyErrorMatchers(
@@ -589,6 +633,28 @@ export class RateLimited
   declare readonly retryAfter?: Duration.Duration;
 }
 
+/** Daytona error `RESERVATION_UNAVAILABLE` (HTTP 409, source `DAYTONA_API`). */
+export class ReservationUnavailable
+  extends /*@__PURE__*/ T.applyErrorMatchers(
+    /*@__PURE__*/ S.TaggedError<ReservationUnavailable>()("ReservationUnavailable", {
+      message: S.String,
+      source: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.NullOr(S.String)),
+      trace_id: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.NullOr(S.String)),
+      body: /*@__PURE__*/ S.optional(
+        /*@__PURE__*/ S.Union([/*@__PURE__*/ S.suspend(() => __S(0, __c0, 0)), S.String]),
+      ),
+      headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
+    }).pipe(C.withConflictError),
+    [{ status: 409, body: { "/code": "RESERVATION_UNAVAILABLE" } }],
+  )
+{
+  declare readonly message: string;
+  declare readonly source?: string | null;
+  declare readonly trace_id?: string | null;
+  declare readonly body?: ErrorBody | string;
+  declare readonly headers?: { readonly [key: string]: string };
+}
+
 /** Daytona error `SANDBOX_ABUSE_HOLD` (HTTP 403, source `DAYTONA_API`). */
 export class SandboxAbuseHold
   extends /*@__PURE__*/ T.applyErrorMatchers(
@@ -729,6 +795,28 @@ export class SnapshotNotReady
   declare readonly headers?: { readonly [key: string]: string };
 }
 
+/** Daytona error `SOURCE_AMBIGUOUS` (HTTP 409, source `DAYTONA_API`). */
+export class SourceAmbiguous
+  extends /*@__PURE__*/ T.applyErrorMatchers(
+    /*@__PURE__*/ S.TaggedError<SourceAmbiguous>()("SourceAmbiguous", {
+      message: S.String,
+      source: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.NullOr(S.String)),
+      trace_id: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.NullOr(S.String)),
+      body: /*@__PURE__*/ S.optional(
+        /*@__PURE__*/ S.Union([/*@__PURE__*/ S.suspend(() => __S(0, __c0, 0)), S.String]),
+      ),
+      headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
+    }).pipe(C.withConflictError),
+    [{ status: 409, body: { "/code": "SOURCE_AMBIGUOUS" } }],
+  )
+{
+  declare readonly message: string;
+  declare readonly source?: string | null;
+  declare readonly trace_id?: string | null;
+  declare readonly body?: ErrorBody | string;
+  declare readonly headers?: { readonly [key: string]: string };
+}
+
 /** Daytona error `STALE_NETWORK_POLICY_REVISION` (HTTP 412, source `DAYTONA_API`). */
 export class StaleNetworkPolicyRevision
   extends /*@__PURE__*/ T.applyErrorMatchers(
@@ -798,15 +886,24 @@ export class StaleSecretsRevision
 /** Environment variables defined when the sandbox is created. */
 export type CreateGpuSandboxRequestEnvMap = { [key: string]: string | undefined };
 /** One GPU type slug: a `GpuType` value, or another type the platform accepts. */
-export type GpuTypeSelectorCase0 = "gb10" | "h100" | (string & {});
-/** A GPU type the platform offers: `gb10` (an NVIDIA DGX Spark, the whole host) or `h100` (NVIDIA H100). More types may be added: `gpu_type` also accepts, and a sandbox's `gpu_type` may report, a type that is not listed here. */
-export type GpuType = "gb10" | "h100";
+export type GpuTypeSelectorCase0 = "gb10" | "h100" | "rtx-pro-6000" | "t4" | (string & {});
+/** A GPU type the platform offers: `gb10` (an NVIDIA DGX Spark, the whole host), `h100` (NVIDIA H100), `rtx-pro-6000` (NVIDIA RTX PRO 6000) or `t4` (NVIDIA T4). More types may be added: `gpu_type` also accepts, and a sandbox's `gpu_type` may report, a type that is not listed here. */
+export type GpuType = "gb10" | "h100" | "rtx-pro-6000" | "t4";
 export type GpuTypeSelectorCase1Case0List = Array<GpuType | (string & {})>;
 export type GpuTypeSelectorCase1Case1List = Array<string>;
 /** GPU type slugs in order of preference: `GpuType` values, or other types the platform accepts. */
 export type GpuTypeSelectorCase1 = GpuTypeSelectorCase1Case0List | GpuTypeSelectorCase1Case1List;
 /** A GPU type slug, or several slugs in order of preference. */
 export type GpuTypeSelector = GpuTypeSelectorCase0 | GpuTypeSelectorCase1;
+/** The AWS hosts whose requests are signed: 1 to 50 hostnames or `*.` wildcards below a public suffix. List only the hosts the sandbox needs, such as `*.s3.us-east-1.amazonaws.com`. `*` is not accepted. Every call to IAM, Lake Formation, Deadline Cloud, DataZone and EKS Pod Identity, STS calls other than `GetCallerIdentity`, and some other calls whose answers carry AWS credentials are refused with 403; every other call within these hosts is signed, and its answer reaches the sandbox, credentials included (an ECR registry token, for example). */
+export type SandboxIdentityAwsRoleAllowedDomainsList = Array<string>;
+/** An IAM role for the sandbox's AWS requests: the sandbox gets a placeholder access key in `AWS_ACCESS_KEY_ID`, and a request it signs with it to one of `allowed_domains` is signed again at egress with temporary credentials of `role_arn`. Daytona obtains them from AWS STS `AssumeRoleWithWebIdentity` with the sandbox's identity token, whose audience is `daytona:aws-egress`. A sandbox has one AWS source: an `aws` secret or an `aws_role`. */
+export interface SandboxIdentityAwsRole {
+  /** The AWS hosts whose requests are signed: 1 to 50 hostnames or `*.` wildcards below a public suffix. List only the hosts the sandbox needs, such as `*.s3.us-east-1.amazonaws.com`. `*` is not accepted. Every call to IAM, Lake Formation, Deadline Cloud, DataZone and EKS Pod Identity, STS calls other than `GetCallerIdentity`, and some other calls whose answers carry AWS credentials are refused with 403; every other call within these hosts is signed, and its answer reaches the sandbox, credentials included (an ECR registry token, for example). */
+  allowed_domains: SandboxIdentityAwsRoleAllowedDomainsList;
+  /** The ARN of an IAM role in the `aws` partition, at most 2048 characters. Its trust policy must allow `sts:AssumeRoleWithWebIdentity` for the organization's Daytona identity provider with the audience `daytona:aws-egress`, and should match the token's subject to the project with `StringLike` (`org:<org_id>:project:<project_id>:*`); without that, sandboxes of every project of the organization can use the role. */
+  role_arn: string;
+}
 /** The algorithm a token is signed with. */
 export type IdentityTokenAlgorithm = "ES256" | "ML-DSA-65";
 /** One audience of the fetch endpoint and the algorithm its tokens are signed with. */
@@ -818,19 +915,34 @@ export interface SandboxIdentityFetchAudience {
 }
 /** The audiences the sandbox may fetch a token for: 1 to 5, each listed once. */
 export type SandboxIdentityFetchAudiencesList = Array<SandboxIdentityFetchAudience>;
+/** Keys from `claim_labels` whose tags pass on when the session assumes another role (`transitive_tag_keys`). No token is issued while one of these labels is missing or is not a tag value: in a role chain AWS lets the caller set any tag key not passed on, so the sandbox's source answers an error instead. */
+export type SandboxIdentityAwsSessionTagsTransitiveTagKeysList = Array<string>;
+/** AWS STS session tags in the `https://aws.amazon.com/tags` claim, which `AssumeRoleWithWebIdentity` turns into the session's principal tags. Each label of the token's `labels` claim is a tag when its value is letters, numbers and spaces of any script and `_ . : / = + - @` (STS's tag value pattern) and does not start with `aws:`; other labels are left out of the tags. Every key in `claim_labels` must be a session tag key: 1 to 128 ASCII letters, digits, spaces and `_ . : / = + - @`, not starting with `aws:`, and no two keys differing only in case. The role's trust policy must allow `sts:TagSession`, or STS refuses every token that carries tags. Applies to ES256 tokens; AWS STS does not verify ML-DSA-65. */
+export interface SandboxIdentityAwsSessionTags {
+  /** Keys from `claim_labels` whose tags pass on when the session assumes another role (`transitive_tag_keys`). No token is issued while one of these labels is missing or is not a tag value: in a role chain AWS lets the caller set any tag key not passed on, so the sandbox's source answers an error instead. */
+  transitive_tag_keys?: SandboxIdentityAwsSessionTagsTransitiveTagKeysList | undefined;
+}
 /** Up to 5 sandbox label keys whose current values the tokens carry in their `labels` claim. */
 export type SandboxIdentityFetchClaimLabelsList = Array<string>;
 /** The identity token fetch endpoint: the sandbox fetches a short-lived identity token for one of `audiences` from `http://169.254.255.1:15082` (`PUT /v1/identity/session` for a session token, then `GET /v1/identity/token?audience=<audience>` with it in `Daytona-Metadata-Token`). */
 export interface SandboxIdentityFetch {
   /** The audiences the sandbox may fetch a token for: 1 to 5, each listed once. */
   audiences: SandboxIdentityFetchAudiencesList;
+  /** AWS session tags from the ES256 tokens' `labels` claim. Omit it for none. Refused when no audience is ES256. */
+  aws_session_tags?: SandboxIdentityAwsSessionTags | null | undefined;
   /** Up to 5 sandbox label keys whose current values the tokens carry in their `labels` claim. */
   claim_labels?: SandboxIdentityFetchClaimLabelsList | undefined;
   /** The tokens' lifetime in seconds, 60 to 900. */
   expiration_seconds?: number | undefined;
+  /** How many routing hops inside the sandbox a session response may travel, 1 to 64, as AWS IMDSv2's hop limit. 1 stops a caller whose traffic the sandbox's kernel forwards, such as a container on a Docker bridge; 2 lets it through. A container whose network a userspace process in the sandbox proxies (rootless Docker, Podman) is not stopped. */
+  hop_limit?: number | undefined;
+  /** A template for the tokens' `sub`, which is otherwise `org:<org_id>:project:<project_id>:sandbox:<sandbox_id>`. At most 256 bytes, starting with `org:{org_id}:project:{project_id}:`, printable ASCII outside its placeholders `{org_id}`, `{project_id}`, `{sandbox_id}` and `{labels.<key>}` (a key in `claim_labels`), each used at most once. `sandbox:` may follow the start only as `sandbox:{sandbox_id}`, and no label may follow it where its value could spell `sandbox:`. A label the `labels` claim leaves out, or whose value has control characters, is empty. Refused when its text and the two ids alone render more than 255 characters, the longest `sub` AWS STS documents; `{sandbox_id}` and label values can still take a `sub` past 255, which STS may refuse. Applies to ES256 tokens; an ML-DSA-65 token keeps the default `sub`. Refused when no audience is ES256. */
+  sub_template?: string | null | undefined;
 }
 /** The sandbox's identity settings beside its `identity_tokens`. */
 export interface SandboxIdentitySettings {
+  /** The IAM role whose temporary credentials sign the sandbox's AWS requests. Omit it for none. */
+  aws_role?: SandboxIdentityAwsRole | null | undefined;
   /** The identity token fetch endpoint. Omit it for none. */
   fetch?: SandboxIdentityFetch | null | undefined;
 }
@@ -846,6 +958,8 @@ export interface SandboxIdentityToken {
   allowed_domains: SandboxIdentityTokenAllowedDomainsList;
   /** The token's audience (`aud`): 1 to 512 bytes, no control characters, not starting with `daytona:`. */
   audience: string;
+  /** AWS session tags from the token's `labels` claim. Omit it for none. Refused on an ML-DSA-65 binding. */
+  aws_session_tags?: SandboxIdentityAwsSessionTags | null | undefined;
   /** Up to 5 sandbox label keys whose current values the token carries in its `labels` claim. */
   claim_labels?: SandboxIdentityTokenClaimLabelsList | undefined;
   /** The token's lifetime in seconds, 300 to 3600. */
@@ -856,6 +970,8 @@ export interface SandboxIdentityToken {
   name: string;
   /** Printable ASCII sent before the token in `header`, such as `Bearer `. Requires `header`. */
   prefix?: string | null | undefined;
+  /** A template for the token's `sub`, which is otherwise `org:<org_id>:project:<project_id>:sandbox:<sandbox_id>`. At most 256 bytes, starting with `org:{org_id}:project:{project_id}:`, printable ASCII outside its placeholders `{org_id}`, `{project_id}`, `{sandbox_id}` and `{labels.<key>}` (a key in `claim_labels`), each used at most once. `sandbox:` may follow the start only as `sandbox:{sandbox_id}`, and no label may follow it where its value could spell `sandbox:`. A label the `labels` claim leaves out, or whose value has control characters, is empty. Refused when its text and the two ids alone render more than 255 characters, the longest `sub` AWS STS documents; `{sandbox_id}` and label values can still take a `sub` past 255, which STS may refuse. Refused on an ML-DSA-65 binding. */
+  sub_template?: string | null | undefined;
 }
 /** Identity token bindings: each puts a placeholder in an environment variable of the sandbox, which a request to one of the binding's `allowed_domains` carries replaced by a short-lived identity token. Requires permission to read the project's secrets. Not supported with `gpu_type` `gb10`. */
 export type CreateGpuSandboxRequestIdentityTokensList = Array<SandboxIdentityToken>;
@@ -886,18 +1002,24 @@ export interface OutboundProxySettings {
   credentials_secret?: string | null | undefined;
   /** Sends the sandbox's identity token to the proxy on every `CONNECT`, in the `Daytona-Identity-Token` header, with the proxy URL's origin as the token's audience. Requires an `https` proxy and permission to read the project's secrets, except when a policy update keeps `identity` and the `url` the current policy already has. Defaults to `false`. */
   identity?: boolean | undefined;
+  /** Sends every outbound TCP connection of the sandbox through the proxy, not only HTTP and HTTPS, so SSH, Git over SSH and database clients work without a proxy setting. macOS sandboxes only. Defaults to `false`. The proxy receives `CONNECT` with the hostname and port the client asked for. Everything the proxy can't carry is blocked, including UDP. DNS lookups in the sandbox return stand-in addresses, and the proxy resolves the real ones. `block_all` may be omitted; `false`, `allow_domains` and a non-empty `allow_cidrs` or `passthrough_domains` are rejected. Turning it on in a running sandbox ends its open connections. Ports 80 and 443 carry only HTTP and TLS with a server name, respectively. SSH on port 443 closes. The sandbox needs a reserved Mac that supports transparent TCP and cannot have volumes. These limits also apply to copies of disks that have received stand-in addresses, even after opting out. To turn the option off and still block direct connections, keep `block_all: true` in the replacement policy. Omitting both opens direct access. With `identity`, every connection closes if only the sandbox's `ca_certificates` verify the proxy's certificate, because such a proxy never gets the identity token. */
+  transparent_tcp?: boolean | undefined;
   /** The proxy URL: `http://` or `https://`, a host, and an optional port (default 80 for `http`, 443 for `https`). It must not contain credentials, a path other than `/`, a query, or a fragment. A host that is an IP address in a private or reserved range is rejected. `https` is required when `credentials_secret` is set. */
   url: string;
 }
+/** Domain entries from `allow_domains` whose TCP 443 connections are relayed by SNI without TLS termination. Each entry must also appear in `allow_domains`; a `*.` entry matches subdomains only, as it does there. Omitted or empty means every allowed domain is terminated. Passthrough does not inspect HTTP, so a destination that shares a TLS endpoint with other tenants can be used for domain fronting, and secrets are never substituted on these connections. An entry that overlaps the `allowed_domains` of a secret attached to the sandbox (`["*"]` overlaps every entry) is rejected. When no capacity in the region supports passthrough yet, the request is refused with `503`. */
+export type SetSandboxNetworkPolicyRequestPassthroughDomainsList = Array<string>;
 export interface SetSandboxNetworkPolicyRequest {
   /** IPv4 addresses and network-aligned CIDR ranges allowed by the policy. Host bits in a CIDR are rejected; bare IPv4 addresses are accepted. Duplicates are removed in input order. Defaults to an empty list. A non-empty list requires `block_all: true` or non-null `allow_domains`; otherwise it has no effect and is rejected with `400 BAD_REQUEST`. */
   allow_cidrs?: SetSandboxNetworkPolicyRequestAllowCidrsList | undefined;
   /** ASCII hostnames (at least two LDH labels) or leading `*.` wildcards, lowercased, with one trailing dot removed and duplicates removed in input order. Null means domain filtering is not configured; a non-null list implies `block_all: true` when that field is omitted or null. */
   allow_domains?: SetSandboxNetworkPolicyRequestAllowDomainsList | null | undefined;
-  /** Default-deny toggle. With a non-null `allow_domains`, omitted or null normalizes to `true`, and an explicit `false` is rejected with `400 NETWORK_POLICY_DOMAINS_REQUIRE_BLOCK_ALL`. With `allow_domains` null, omitted or null normalizes to `false`. */
+  /** Default-deny toggle. With a non-null `allow_domains`, omitted or null normalizes to `true`, and an explicit `false` is rejected with `400 NETWORK_POLICY_DOMAINS_REQUIRE_BLOCK_ALL`. With `outbound_proxy.transparent_tcp`, omitted or null normalizes to `true` too, and an explicit `false` is rejected with `400 BAD_REQUEST`. Otherwise, omitted or null normalizes to `false`. */
   block_all?: boolean | null | undefined;
-  /** Sends the sandbox's web egress through this HTTP or HTTPS forward proxy. Omitted or null means egress is not proxied. Combines with every other rule in the policy; destinations inside `allow_cidrs` are still reached directly. */
+  /** Sends the sandbox's web egress through this HTTP or HTTPS forward proxy. Omitted or null means egress is not proxied. Combines with every other rule in the policy; destinations inside `allow_cidrs` are still reached directly. With `transparent_tcp` it can't be combined with `allow_domains`, `allow_cidrs` or `passthrough_domains`. */
   outbound_proxy?: OutboundProxySettings | null | undefined;
+  /** Domain entries from `allow_domains` whose TCP 443 connections are relayed by SNI without TLS termination. Each entry must also appear in `allow_domains`; a `*.` entry matches subdomains only, as it does there. Omitted or empty means every allowed domain is terminated. Passthrough does not inspect HTTP, so a destination that shares a TLS endpoint with other tenants can be used for domain fronting, and secrets are never substituted on these connections. An entry that overlaps the `allowed_domains` of a secret attached to the sandbox (`["*"]` overlaps every entry) is rejected. When no capacity in the region supports passthrough yet, the request is refused with `503`. */
+  passthrough_domains?: SetSandboxNetworkPolicyRequestPassthroughDomainsList | undefined;
 }
 /** One port exposed when the sandbox is created. */
 export interface PortMapping {
@@ -937,7 +1059,7 @@ export interface CreateGpuSandboxRequest {
   cores_max?: number | null | undefined;
   /** Reserved CPU, in cores (1 core = 2 vCPUs). Absent => 8 (16 vCPUs); with `gpu_type` `gb10`, the CPU sandbox default. */
   cpu?: number | null | undefined;
-  /** Seconds allowed for the sandbox to reach `running`. Defaults to 3600; `-1` uses the maximum. */
+  /** Seconds allowed for the sandbox to reach `running`. Defaults to 86400 (one day) where timed-out creates are kept, otherwise 3600 (one hour); `-1` uses the maximum. */
   create_timeout_seconds?: number | null | undefined;
   /** Disk limit in MiB: the writable layer's size, at most the per-card bound (1048576, 1 TiB, by default) times `gpu`; absent => that maximum. With `gpu_type` `gb10`, the CPU sandbox cap instead. When the image is a disk capture, it must equal the captured disk size or be absent. */
   disk_max_mib?: number | null | undefined;
@@ -947,7 +1069,7 @@ export interface CreateGpuSandboxRequest {
   env?: CreateGpuSandboxRequestEnvMap | undefined;
   /** Number of GPUs passed through to the sandbox's virtual machine. Each one is a whole card that no other sandbox uses. Must be 1 with `gpu_type` `gb10`, which takes a whole DGX Spark. */
   gpu: number;
-  /** The GPU type to run on, or several in order of preference. Absent means any type the platform offers by default. An unknown type is a 400 that lists the valid ones. `gb10` takes a whole DGX Spark (one container with its one GPU) and cannot be listed with other types. */
+  /** The GPU type to run on, or several in order of preference. Absent means any type the platform offers by default. An unknown type is a 400 that lists the valid ones. `gb10` takes a whole DGX Spark (one container with its one GPU) and cannot be listed with other types. Once it runs, the sandbox reports the machine's measured cores, memory and disk as its size; a value not measured stays the size it was created with. */
   gpu_type?: GpuTypeSelector | null | undefined;
   /** Key used to replay the same create operation safely. */
   idempotency_key?: string | null | undefined;
@@ -971,7 +1093,7 @@ export interface CreateGpuSandboxRequest {
   network_policy?: SetSandboxNetworkPolicyRequest | null | undefined;
   /** Ports exposed when the sandbox starts. */
   ports?: CreateGpuSandboxRequestPortsList | undefined;
-  /** The region to create the sandbox in. Any listed region, including `earth` (anywhere). When omitted: the project's default region, then the organization's, then `earth`. */
+  /** The region to create the sandbox in. Any listed region, including `earth` (anywhere). When omitted: the project's own region if it has one, else `earth`. Where region-less GPU creates are not placed across regions, an omitted region is the project's default region, then the organization's, then `earth`. */
   region_id?: string | null | undefined;
   /** Project secrets to attach. Each is a secret name, injected under an environment variable of the same name, or an object that names the variable: `{"name": "tenant-a-openai", "env": "OPENAI_API_KEY"}`. */
   secrets?: CreateGpuSandboxRequestSecretsList | undefined;
@@ -1026,6 +1148,8 @@ export interface SandboxCreateOperation {
   lifecycle_policy?: LifecyclePolicy | null | undefined;
   /** Sandbox name (caller-provided or the generated `sandbox-<short-id>`). */
   name: string;
+  /** The region the sandbox reports, as `GET /sandboxes/{id}` returns it. */
+  region_id: string;
   /** The Mac reservation that the sandbox runs on; null until the sandbox reaches a Mac. */
   reservation_id?: string | null | undefined;
   /** Initial lifecycle status -- `pending`, or the sandbox's current status on an idempotent replay. */
@@ -1034,6 +1158,19 @@ export interface SandboxCreateOperation {
   toolbox_proxy_url: string;
   /** Maximum server-side create wait in seconds. `0` when the server skipped the hold because the organization already has its limit of held creates; wait for the rest of `wait_seconds` client-side. */
   wait_cap_seconds: number;
+}
+/** CA certificates to trust for TLS in this sandbox, each one PEM-encoded X.509 certificate. Processes the sandbox's daemon starts trust them through `SSL_CERT_FILE`, `REQUESTS_CA_BUNDLE`, `CURL_CA_BUNDLE`, `NODE_EXTRA_CA_CERTS`, `GIT_SSL_CAINFO` and `DENO_CERT`, and the platform's egress proxy trusts them for this sandbox's upstream connections. Apps that use the macOS system trust store do not trust them. At most 4. */
+export type CreateMacosSandboxRequestCaCertificatesList = Array<string>;
+/** Desktop size in pixels. Choose one of: 1280x800, 1600x900, 1920x1080. Omit for 1280x800. */
+export interface MacDesktopResolution {
+  /** Height in pixels. */
+  height: number;
+  /** Width in pixels. */
+  width: number;
+}
+export interface MacDesktop {
+  /** Desktop size in pixels. Choose one of: 1280x800, 1600x900, 1920x1080. Omit for 1280x800. */
+  resolution?: MacDesktopResolution | undefined;
 }
 /** Sandbox-specific environment variables. Names must be valid environment variable names. */
 export type CreateMacosSandboxRequestEnvMap = { [key: string]: string | undefined };
@@ -1050,11 +1187,15 @@ export type CreateMacosSandboxRequestVolumesList = Array<VolumeMount>;
 export interface CreateMacosSandboxRequest {
   /** With `reservation: "new"` only: whether the bought reservation renews itself while a sandbox is active on it. Defaults to the organization's auto-reserve setting. */
   auto_renew?: boolean | null | undefined;
+  /** CA certificates to trust for TLS in this sandbox, each one PEM-encoded X.509 certificate. Processes the sandbox's daemon starts trust them through `SSL_CERT_FILE`, `REQUESTS_CA_BUNDLE`, `CURL_CA_BUNDLE`, `NODE_EXTRA_CA_CERTS`, `GIT_SSL_CAINFO` and `DENO_CERT`, and the platform's egress proxy trusts them for this sandbox's upstream connections. Apps that use the macOS system trust store do not trust them. At most 4. */
+  ca_certificates?: CreateMacosSandboxRequestCaCertificatesList | undefined;
   /** CPU cores for this sandbox, at least 4. A Mac core is one CPU of the Mac (Apple Silicon has no SMT). Omitted or null uses the Mac model's default size (`default_size` in `GET /mac-models`). */
   cores?: number | null | undefined;
-  /** Seconds the sandbox can take to reach `running`: 3600 by default, or 86400 for an image captured on an earlier version of macOS sandboxes. `-1` uses the maximum, 86400. After this time, the platform deletes the sandbox. The time includes the wait for a Mac. A reservation that this create bought stays bought and charged after that delete. */
+  /** Seconds allowed for the sandbox to reach `running`. Defaults to 86400 (one day) where timed-out creates are kept, otherwise 3600 (one hour); a create from an image that is converted on the Mac first defaults to 86400, and the time includes the conversion. `-1` uses the maximum. A reservation that this create bought stays bought and charged after the create times out. */
   create_timeout_seconds?: number | null | undefined;
-  /** Disk for this sandbox in MiB, macOS included, at least 81920. Omitted or null uses the Mac model's default size (`default_size` in `GET /mac-models`). For a create from a captured image, omitted or null uses the image's `disk_mib`, and a smaller value returns 400. The disk and the disk volumes must fit the disk space of the sandbox's Mac (`sandbox_disk_mib` in `GET /mac-models`). */
+  /** Choose the macOS desktop resolution. An empty object or no desktop setting keeps the default of 1280x800. The size applies to the live desktop, screenshots, recordings and mouse coordinates. It survives stop and start, including on another Mac, and pause and resume. */
+  desktop?: MacDesktop | undefined;
+  /** Disk for this sandbox in MiB, macOS included, at least 81920. Omitted or null uses the Mac model's default size (`default_size` in `GET /mac-models`). For a create from a captured image, omitted or null uses the image's `disk_mib`, and a smaller value returns 400 unless image disk sizes are enabled for the organization and the image's `disk_sizes` lists that size `ready`; a smaller size prepared for the image may be unavailable in a region other than the image's, where the 400 names the image's region. When the organization has image disk sizes and the Mac supports them, a create at a size listed `ready` in the image's `disk_sizes` boots without changing the disk; in a region other than the image's, the first boot at a larger size may still expand the disk. The disk and the disk volumes must fit the disk space of the sandbox's Mac (`sandbox_disk_mib` in `GET /mac-models`). */
   disk_mib?: number | null | undefined;
   /** Sandbox-specific environment variables. Names must be valid environment variable names. */
   env?: CreateMacosSandboxRequestEnvMap | undefined;
@@ -1064,7 +1205,7 @@ export interface CreateMacosSandboxRequest {
   identity?: SandboxIdentitySettings | null | undefined;
   /** Identity token bindings, as on the Linux create: each puts a placeholder in an environment variable of the sandbox, which a request to one of the binding's `allowed_domains` carries replaced by a short-lived identity token. Requires permission to read the project's secrets. */
   identity_tokens?: CreateMacosSandboxRequestIdentityTokensList | undefined;
-  /** The macOS image, by name or `img_...` id: a platform macOS image, typically `base-macos`, or a macOS image of this project in the request's region, such as an image captured from a macOS sandbox. */
+  /** The name or `img_...` ID of a platform macOS image such as `base-macos`, or a macOS image in this project. You can also use a project image from another eligible region when regional sharing is enabled; use the ID for an anonymous image. */
   image: string;
   /** User-defined labels. Not visible inside the sandbox. */
   labels?: CreateMacosSandboxRequestLabelsMap | undefined;
@@ -1072,6 +1213,8 @@ export interface CreateMacosSandboxRequest {
   lifecycle_policy?: UpdateSandboxLifecyclePolicyRequest | null | undefined;
   /** Memory for this sandbox in MiB, at least 4096. Omitted or null uses the Mac model's default size (`default_size` in `GET /mac-models`). */
   memory_mib?: number | null | undefined;
+  /** With `reservation: "new"`, the ID of the Mac model to buy from `GET /mac-models`. Case and surrounding spaces are ignored. The sandbox starts on the Mac you buy. The API returns `400` if the sandbox cannot fit and `409 NO_MAC_AVAILABLE` if the model is unavailable. Omit `model` or pass null to buy the cheapest available model that fits. */
+  model?: string | null | undefined;
   /** Optional sandbox name (defaults to `sandbox-<short-id>`). */
   name?: string | null | undefined;
   /** Egress policy, as on the Linux create: enforced from the sandbox's first boot. Change it later with `PUT /sandboxes/{id}/network-policy`. */
@@ -1082,7 +1225,7 @@ export interface CreateMacosSandboxRequest {
   ports?: CreateMacosSandboxRequestPortsList | undefined;
   /** The region to create the sandbox in. When omitted: the named reservation's region. Otherwise, when Macs are offered in exactly one region, that region; when they are offered in several, the project's or organization's default region if it is one of them, else `region_id` is required (`400 BAD_REQUEST`). With no Mac region offered, the project's default region, then the organization's, then `earth`. */
   region_id?: string | null | undefined;
-  /** Omitted uses any Mac reservation of the organization in the region that fits this size. "new" buys a reservation of the cheapest available Mac model that fits this size. A reservation ID uses only that reservation. An accepted create can wait for space on a Mac until `create_timeout_seconds`. */
+  /** Pass a reservation ID to use only that Mac. Pass `"new"` to buy a new reservation. If omitted, the API uses a reservation that fits or follows the organization's auto-reserve setting. A sandbox with `outbound_proxy.transparent_tcp` or an image that used it requires an existing reservation. It cannot use `"new"` or auto-reserve. An accepted create can wait for space until `create_timeout_seconds`. */
   reservation?: string | null | undefined;
   /** Project secrets to attach. Each is a secret name, injected under an environment variable of the same name, or an object that names the variable: `{"name": "tenant-a-openai", "env": "OPENAI_API_KEY"}`. Secret values are used only for requests to their allowed hosts. */
   secrets?: CreateMacosSandboxRequestSecretsList | undefined;
@@ -1096,18 +1239,13 @@ export interface CreateMacosSandboxRequest {
 /** Linux desktop session selected at create time. */
 export type DesktopEnvironment = "xfce" | "gnome";
 /** Supported display geometry: 1024×768, 1280×720, or 1920×1080. */
-export interface DesktopResolution {
-  /** Height in pixels. */
-  height: number;
-  /** Width in pixels. */
-  width: number;
-}
+export type DesktopResolution = MacDesktopResolution;
 /** Desktop settings. Omit a member for its default: xfce, 1280×720. */
 export interface DesktopConfig {
   /** Desktop session: xfce or gnome. Omitted = xfce. */
   environment?: DesktopEnvironment | (string & {}) | undefined;
   /** Desktop resolution: 1024x768, 1280x720 or 1920x1080. Omitted = 1280x720. */
-  resolution?: DesktopResolution | undefined;
+  resolution?: MacDesktopResolution | undefined;
 }
 /** Sandbox-specific environment variables (real values, verbatim). Names must be POSIX-ish identifiers (`[A-Za-z_][A-Za-z0-9_]*`). Names the platform reserves for its own use, including every `DAYTONA_*` name other than `DAYTONA_API_URL`, `DAYTONA_OTEL_ENDPOINT` and `DAYTONA_DOCKER_START` (so `DAYTONA_SANDBOX_TOKEN` too), fail the create with 400 naming the key. */
 export type CreateSandboxRequestEnvMap = { [key: string]: string | undefined };
@@ -1130,7 +1268,7 @@ export interface CreateSandboxRequest {
   cpu_arch?: string | null | undefined;
   /** Preferred CPU type. */
   cpu_type?: string | null | undefined;
-  /** Seconds allowed for the sandbox to reach `running`. Defaults to 3600; `-1` uses the maximum. */
+  /** Seconds allowed for the sandbox to reach `running`. Defaults to 86400 (one day) where timed-out creates are kept, otherwise 3600 (one hour); `-1` uses the maximum. */
   create_timeout_seconds?: number | null | undefined;
   /** Provision a Linux desktop. An empty object selects XFCE at 1280×720. Requires desktop creates to be enabled. Boot limits must be at least 1 core and 2048 MiB for XFCE, or 2 cores and 8192 MiB for GNOME. */
   desktop?: DesktopConfig | undefined;
@@ -1186,7 +1324,7 @@ export type CreateSandboxFromSnapshotRequestLabelsMap = { [key: string]: string 
 /** Ports exposed when the sandbox starts. */
 export type CreateSandboxFromSnapshotRequestPortsList = Array<PortMapping>;
 export interface CreateSandboxFromSnapshotRequest {
-  /** Seconds allowed for the sandbox to reach `running`. Defaults to 3600; `-1` uses the maximum. */
+  /** Seconds allowed for the sandbox to reach `running`. Defaults to 86400 (one day) where timed-out creates are kept, otherwise 3600 (one hour); `-1` uses the maximum. */
   create_timeout_seconds?: number | null | undefined;
   /** Key that makes a retried create return the first create's sandbox (`Idempotency-Key`). Generated once per call when unset. */
   idempotency_key?: string | undefined;
@@ -1255,6 +1393,8 @@ export interface DeleteSandboxProcessExitActionRequest {
 }
 export interface DeleteSandboxProcessExitActionResponse {}
 export interface ForkSandboxRequest {
+  /** Seconds allowed for the sandbox to reach `running`. Defaults to 86400 (one day); `-1` uses the maximum. The wait is capped by the deployment. When it passes, the fork is removed; where timed-out creates are kept, a fork whose copy never started ends `failed` with error `queue_timed_out` instead (not a macOS fork). */
+  create_timeout_seconds?: number | null | undefined;
   /** Key used to replay the same fork safely. Must agree with `Idempotency-Key` if both are set. */
   idempotency_key?: string | null | undefined;
   /** Whether to copy memory so the child can continue the source's running processes. On Linux, the default is `true`; `false` copies only the disk, and a stopped source is always copied disk-only. On Windows, omit this field or pass `true` for a live memory fork; `false` is unsupported. On macOS, omit this field or pass `false` for a disk-only fork; `true` is unsupported. */
@@ -1275,7 +1415,7 @@ export interface ForkSandboxOperation {
   forked_from: string;
   /** The ID of the new fork. */
   id: string;
-  /** On the first acceptance, `pending`. On an idempotent replay, the fork's current status. A successful Windows fork goes directly to `running` with its own identity; a Windows child left `stopped` does not start automatically. On Linux and macOS, a child of a running source starts or resumes automatically; a child of a paused or stopped source stays `paused` if memory was copied, otherwise `stopped`. */
+  /** On the first acceptance, `pending`. On an idempotent replay, the fork's current status. A Windows child of a running source either goes directly to `running` with its own identity, or lands `paused` and resumes automatically, depending on the source host; a Windows child of a paused source stays `paused`. A Windows child left `stopped` does not start automatically. On Linux and macOS, a child of a running source starts or resumes automatically; a child of a paused or stopped source stays `paused` if memory was copied, otherwise `stopped`. */
   status: string;
   /** The fork's toolbox base URL in its source region, also returned by `GET /sandboxes/{id}`. */
   toolbox_proxy_url: string;
@@ -1290,6 +1430,8 @@ export interface GetSandboxRequest {
   /** Maximum time to block, in milliseconds. Default 30000, maximum 60000. */
   timeout_ms?: number | undefined;
 }
+/** Lowercase hex SHA-256 fingerprints of this macOS sandbox's CA certificates, in request order without duplicates. Omitted when empty. */
+export type SandboxCaCertificateFingerprintsList = Array<string>;
 export type SandboxClass = "linux" | "gpu" | "macos";
 /** The data policy of an organization, project or sandbox. `standard`: the default. `zdr`: zero data retention, which is not available yet: no sandbox can be created under it. */
 export type DataPolicy = "standard" | "zdr";
@@ -1298,10 +1440,10 @@ export interface DesktopSettings {
   /** Desktop session the sandbox was created with. */
   environment: DesktopEnvironment;
   /** Exactly 1024×768, 1280×720, or 1920×1080. */
-  resolution: DesktopResolution;
+  resolution: MacDesktopResolution;
 }
 /** The GPU type the sandbox was placed on, for example `h100`, or `gb10` for a DGX Spark. With a `gpu_type` preference list, this is the type the sandbox got. Absent for a sandbox without GPUs, and while a GPU sandbox's type is not known: before it is placed on a machine (again, after a placement is undone), or when its machine reports no GPU type. */
-export type SandboxGpuType = "gb10" | "h100" | (string & {});
+export type SandboxGpuType = "gb10" | "h100" | "rtx-pro-6000" | "t4" | (string & {});
 /** The source platform and resource ID of an imported resource. */
 export interface ImportedFrom {
   /** The resource's ID on the source platform. */
@@ -1311,6 +1453,8 @@ export interface ImportedFrom {
 }
 /** User-defined sandbox labels. */
 export type SandboxLabelsMap = { [key: string]: string | undefined };
+/** Why the last start, resume or restart a sandbox accepted ended without running it. */
+export type SandboxLastError = "QUEUE_TIMEOUT";
 export type PortProtocol = "tcp" | "udp";
 /** A port the platform exposes for a sandbox. */
 export interface PortAssignment {
@@ -1332,13 +1476,15 @@ export interface SnapshotReference {
 }
 /** A sandbox and its current configuration. */
 export interface Sandbox {
+  /** Lowercase hex SHA-256 fingerprints of this macOS sandbox's CA certificates, in request order without duplicates. Omitted when empty. */
+  ca_certificate_fingerprints?: SandboxCaCertificateFingerprintsList | undefined;
   /** Sandbox class. */
   class: SandboxClass;
   /** Maximum CPU, in cores (1 core = 2 vCPUs): the size the sandbox boots at, a multiple of 0.5. */
   cores_max: number;
   /** Reserved CPU, in cores (1 core = 2 vCPUs). */
   cpu: number;
-  /** Create deadline; absent after the sandbox reaches its target status. */
+  /** Create deadline; absent after the sandbox reaches its target status. A create that timed out keeps the deadline that passed. */
   create_timeout_at?: string | null | undefined;
   /** When the sandbox was created. */
   created_at?: string | null | undefined;
@@ -1346,13 +1492,13 @@ export interface Sandbox {
   data_policy?: DataPolicy | undefined;
   /** When the sandbox was deleted. Present only on `GET /sandboxes/{id}`, and only when the status is `deleted`; omitted from batch-wait (`GET /sandboxes/batch-wait`) snapshots. A deleted sandbox stays readable for a while after its deletion; after that, reading it returns 404. */
   deleted_at?: string | undefined;
-  /** Desktop settings this sandbox was created with: the create request, or for a restored or forked sandbox the settings captured from its source. Not live state: a desktop restart can change them. GET /computeruse/display/info reports the live display size. Omitted when the sandbox has no desktop, and from batch-wait (`GET /sandboxes/batch-wait`) snapshots. */
+  /** Desktop settings this sandbox was created with: the create request, or for a restored or forked sandbox the settings captured from its source. Not live state: a desktop restart can change them. GET /computeruse/display/info reports the live display size. Omitted when the sandbox has no desktop, for every macOS sandbox, also one created with `desktop.resolution`, and from batch-wait (`GET /sandboxes/batch-wait`) snapshots. */
   desktop?: DesktopSettings | undefined;
   /** Maximum writable disk size in MiB. */
   disk_max_mib?: number | null | undefined;
   /** Writable disk size in MiB. */
   disk_mib: number;
-  /** Failure detail, or null when no failure is recorded. */
+  /** Failure detail, or null when no failure is recorded. `queue_timed_out` when the sandbox was not placed before `create_timeout_at`; `boot_timed_out` when it was placed but did not reach `running` before then; `image_build_timed_out` when the image build it waited for timed out before it started. */
   error?: string | null | undefined;
   /** Source sandbox ID when this sandbox is a fork. */
   forked_from?: string | null | undefined;
@@ -1376,6 +1522,8 @@ export interface Sandbox {
   labels?: SandboxLabelsMap | null | undefined;
   /** When activity was last observed. */
   last_activity_at?: string | null | undefined;
+  /** Why the last start, resume or restart this sandbox accepted ended without running it, or null. `QUEUE_TIMEOUT`: it was not placed before `start_timeout_at`. Cleared when the next start, resume or restart is accepted. */
+  last_error?: SandboxLastError | null | undefined;
   /** Automatic timeout and idle-expiry behavior. */
   lifecycle_policy?: LifecyclePolicy | null | undefined;
   /** How a macOS sandbox resumed; absent when it has not resumed. */
@@ -1392,6 +1540,8 @@ export interface Sandbox {
   port_map: SandboxPortMapList;
   /** The region the sandbox runs in. */
   region_id: string;
+  /** The region the sandbox was requested in: the `region_id` its create named or, when the create named none, the default it resolved to (the project's, then the organization's, then `earth`). A restore that names no region reports the region its usage is priced at. A fork names no region and reports the region its usage is priced at. When this is a broader region such as `earth`, `region_id` names the narrower region inside it that the sandbox runs in. Equal to `region_id` for a sandbox created before Daytona recorded the request. Absent from a search result indexed before the field existed. */
+  requested_region_id?: string | undefined;
   /** The Mac reservation that the macOS sandbox runs on, or ran on last. Null before the sandbox first reaches a Mac; absent for other sandbox classes. */
   reservation_id?: string | null | undefined;
   /** The snapshot the sandbox was created from; absent when it was created from an image. */
@@ -1404,8 +1554,10 @@ export interface Sandbox {
   ssh_gateway_host?: string | null | undefined;
   /** SSH gateway port for the sandbox region. */
   ssh_gateway_port?: number | null | undefined;
-  /** Whether a start this sandbox accepted has not run yet: the start of a paused macOS sandbox, which stops it and boots its disk once the disk is saved, or a restart. The start runs without another call; `POST /sandboxes/{sandbox_id}/stop` cancels it. */
+  /** Whether a start, resume or restart this sandbox accepted has not reached `running` yet. `POST /sandboxes/{sandbox_id}/stop` cancels it. */
   start_pending?: boolean | null | undefined;
+  /** Deadline of the pending start, resume or restart; absent when none is pending. */
+  start_timeout_at?: string | undefined;
   /** When the sandbox most recently started. */
   started_at?: string | null | undefined;
   /** Current lifecycle status. */
@@ -1418,6 +1570,8 @@ export interface Sandbox {
   updated_at?: string | null | undefined;
   /** Default operating-system user. */
   user?: string | null | undefined;
+  /** Counter that increases with every change to this sandbox. Compare it with the `version` of a start, resume or restart response to ignore older reads. `0` on a read whose `status` may predate its version: read again. */
+  version?: number | undefined;
 }
 export interface GetSandboxBuildLogsUrlRequest {
   /** The sandbox ID */
@@ -1449,6 +1603,8 @@ export interface SandboxIdentityBinding {
   allowed_domains: SandboxIdentityBindingAllowedDomainsList;
   /** The token's audience (`aud`). */
   audience: string;
+  /** The AWS session tags the token carries, or null for none. */
+  aws_session_tags?: SandboxIdentityAwsSessionTags | null | undefined;
   /** The sandbox label keys the token carries in its `labels` claim. */
   claim_labels: SandboxIdentityBindingClaimLabelsList;
   /** The token's lifetime in seconds. */
@@ -1459,6 +1615,8 @@ export interface SandboxIdentityBinding {
   name: string;
   /** The text sent before the token in `header`, or null. */
   prefix?: string | null | undefined;
+  /** The template of the token's `sub`, or null for the default `sub`. */
+  sub_template?: string | null | undefined;
 }
 /** The sandbox's identity token bindings, with defaults filled. */
 export type SandboxIdentityIdentityTokensList = Array<SandboxIdentityBinding>;
@@ -1466,6 +1624,8 @@ export type SandboxIdentityIdentityTokensList = Array<SandboxIdentityBinding>;
 export interface SandboxIdentity {
   /** Revision the sandbox has applied, or null before the first one. */
   applied_revision?: number | null | undefined;
+  /** The IAM role that signs the sandbox's AWS requests, or null when it has none. */
+  aws_role?: SandboxIdentityAwsRole | null | undefined;
   /** Revision of the desired state, shared with the sandbox secrets. */
   desired_revision: number;
   /** Failure detail when the desired state could not be applied. */
@@ -1496,9 +1656,13 @@ export interface OutboundProxy {
   credentials_secret?: string | undefined;
   /** Whether the sandbox sends its identity token to the proxy; omitted when it does not. */
   identity?: boolean | undefined;
+  /** Whether every outbound TCP connection goes through the proxy; omitted when only web traffic does. */
+  transparent_tcp?: boolean | undefined;
   /** The proxy URL in normalized form: `<scheme>://<host>:<port>`, with the host lowercased, an IPv6 address in brackets, and the scheme's default port filled in. */
   url: string;
 }
+/** Allowed domains whose TCP 443 connections are relayed by SNI without TLS termination. Empty when every allowed domain is terminated. Passthrough does not inspect HTTP, so domain fronting on a shared TLS endpoint is possible, and secrets are never substituted on these connections. */
+export type NetworkPolicyRulesPassthroughDomainsList = Array<string>;
 export interface NetworkPolicyRules {
   /** IPv4 addresses and CIDR ranges allowed by the policy. */
   allow_cidrs: NetworkPolicyRulesAllowCidrsList;
@@ -1508,7 +1672,9 @@ export interface NetworkPolicyRules {
   block_all: boolean;
   /** The forward proxy the sandbox's egress is sent through, or omitted when egress is not proxied. */
   outbound_proxy?: OutboundProxy | undefined;
-  /** Policy format version: `4` when `outbound_proxy.identity` is true, `3` when `outbound_proxy` is set otherwise, else `2`. */
+  /** Allowed domains whose TCP 443 connections are relayed by SNI without TLS termination. Empty when every allowed domain is terminated. Passthrough does not inspect HTTP, so domain fronting on a shared TLS endpoint is possible, and secrets are never substituted on these connections. */
+  passthrough_domains?: NetworkPolicyRulesPassthroughDomainsList | undefined;
+  /** Policy format version: `4` when `outbound_proxy.identity` is true, `3` when `outbound_proxy` is set otherwise, else `2`; `3` more (`7`, `6` or `5`) when `passthrough_domains` is not empty. `8` with `outbound_proxy.transparent_tcp`, `9` with it and `outbound_proxy.identity`. */
   version: number;
 }
 export interface NetworkPolicy {
@@ -1631,13 +1797,46 @@ export interface SandboxLifecyclePolicy {
   /** The updated policy and its effective deadlines and activity information. */
   lifecycle_policy: LifecyclePolicy;
 }
-export interface RestartSandboxRequest {
+export interface ResizeSandboxRequest {
   /** The sandbox ID */
   sandbox_id: string;
+  /** CPU cores, at least 4 and at most the cores of the largest Mac model. Omitted or null keeps the current cores. */
+  cores?: number | null | undefined;
+  /** Memory in MiB, at least 4096 and at most the memory of the largest Mac model. Omitted or null keeps the current memory. */
+  memory_mib?: number | null | undefined;
 }
-export interface ResumeSandboxRequest {
+/** Options for a sandbox restart. */
+export interface RestartSandboxRequest {
+  /** Seconds the start that follows the restart's stop may wait for capacity. Defaults to 86400 (one day); `-1` uses the maximum. The wait is capped by the deployment, and has no effect where the deployment does not queue wakes. */
+  queue_timeout_seconds?: number | null | undefined;
+}
+export interface RestartSandboxRequest2 {
   /** The sandbox ID */
   sandbox_id: string;
+  body?: RestartSandboxRequest | null | undefined;
+}
+/** An accepted start, resume or restart of a sandbox: the `AsyncOperation` envelope plus the pending wake. */
+export interface SandboxWakeOperation {
+  /** The ID of the sandbox. */
+  id: string;
+  /** Whether a start, resume or restart this sandbox accepted has not reached `running` yet. `POST /sandboxes/{sandbox_id}/stop` cancels it. */
+  start_pending: boolean;
+  /** Deadline of the pending start, resume or restart; absent when none is pending. */
+  start_timeout_at?: string | undefined;
+  /** The sandbox's lifecycle status at acceptance. */
+  status: string;
+  /** The sandbox's version at acceptance. Clients ignore observations of this sandbox with a lower `version`. */
+  version: number;
+}
+/** Options for a sandbox resume. */
+export interface ResumeSandboxRequest {
+  /** Seconds the resume may wait for capacity. Defaults to 86400 (one day); `-1` uses the maximum. The wait is capped by the deployment, and has no effect where the deployment does not queue wakes. */
+  queue_timeout_seconds?: number | null | undefined;
+}
+export interface ResumeSandboxRequest2 {
+  /** The sandbox ID */
+  sandbox_id: string;
+  body?: ResumeSandboxRequest | null | undefined;
 }
 export interface RotateSandboxSigningKeyRequest {
   /** The sandbox ID */
@@ -1731,21 +1930,25 @@ export interface SearchSandboxesRequest {
   /** The region the router sends the request to (`x-daytona-region`). Defaults to the credentials' `region`. */
   region?: string | undefined;
 }
+/** Lowercase hex SHA-256 fingerprints of this macOS sandbox's CA certificates, in request order without duplicates. Omitted when empty. */
+export type SandboxListItemCaCertificateFingerprintsList = Array<string>;
 /** The GPU type the sandbox was placed on, for example `h100`, or `gb10` for a DGX Spark. With a `gpu_type` preference list, this is the type the sandbox got. Absent for a sandbox without GPUs, and while a GPU sandbox's type is not known: before it is placed on a machine (again, after a placement is undone), or when its machine reports no GPU type. */
-export type SandboxListItemGpuType = "gb10" | "h100" | (string & {});
+export type SandboxListItemGpuType = "gb10" | "h100" | "rtx-pro-6000" | "t4" | (string & {});
 /** User-defined sandbox labels. */
 export type SandboxListItemLabelsMap = { [key: string]: string | undefined };
 /** Port assignments reported for the sandbox. */
 export type SandboxListItemPortMapList = Array<PortAssignment>;
 /** One sandbox in a paginated response. */
 export interface SandboxListItem {
+  /** Lowercase hex SHA-256 fingerprints of this macOS sandbox's CA certificates, in request order without duplicates. Omitted when empty. */
+  ca_certificate_fingerprints?: SandboxListItemCaCertificateFingerprintsList | undefined;
   /** Sandbox class. */
   class: SandboxClass;
   /** Maximum CPU, in cores (1 core = 2 vCPUs): the size the sandbox boots at, a multiple of 0.5. */
   cores_max: number;
   /** Reserved CPU, in cores (1 core = 2 vCPUs). */
   cpu: number;
-  /** Create deadline; absent after the sandbox reaches its target status. */
+  /** Create deadline; absent after the sandbox reaches its target status. A create that timed out keeps the deadline that passed. */
   create_timeout_at?: string | null | undefined;
   /** When the sandbox was created. */
   created_at?: string | null | undefined;
@@ -1753,13 +1956,13 @@ export interface SandboxListItem {
   data_policy?: DataPolicy | undefined;
   /** When the sandbox was deleted. Present only on `GET /sandboxes/{id}`, and only when the status is `deleted`; omitted from batch-wait (`GET /sandboxes/batch-wait`) snapshots. A deleted sandbox stays readable for a while after its deletion; after that, reading it returns 404. */
   deleted_at?: string | undefined;
-  /** Desktop settings this sandbox was created with: the create request, or for a restored or forked sandbox the settings captured from its source. Not live state: a desktop restart can change them. GET /computeruse/display/info reports the live display size. Omitted when the sandbox has no desktop, and from batch-wait (`GET /sandboxes/batch-wait`) snapshots. */
+  /** Desktop settings this sandbox was created with: the create request, or for a restored or forked sandbox the settings captured from its source. Not live state: a desktop restart can change them. GET /computeruse/display/info reports the live display size. Omitted when the sandbox has no desktop, for every macOS sandbox, also one created with `desktop.resolution`, and from batch-wait (`GET /sandboxes/batch-wait`) snapshots. */
   desktop?: DesktopSettings | undefined;
   /** Maximum writable disk size in MiB. */
   disk_max_mib?: number | null | undefined;
   /** Writable disk size in MiB. */
   disk_mib: number;
-  /** Failure detail, or null when no failure is recorded. */
+  /** Failure detail, or null when no failure is recorded. `queue_timed_out` when the sandbox was not placed before `create_timeout_at`; `boot_timed_out` when it was placed but did not reach `running` before then; `image_build_timed_out` when the image build it waited for timed out before it started. */
   error?: string | null | undefined;
   /** Source sandbox ID when this sandbox is a fork. */
   forked_from?: string | null | undefined;
@@ -1783,6 +1986,8 @@ export interface SandboxListItem {
   labels?: SandboxListItemLabelsMap | null | undefined;
   /** When activity was last observed. */
   last_activity_at?: string | null | undefined;
+  /** Why the last start, resume or restart this sandbox accepted ended without running it, or null. `QUEUE_TIMEOUT`: it was not placed before `start_timeout_at`. Cleared when the next start, resume or restart is accepted. */
+  last_error?: SandboxLastError | null | undefined;
   /** Automatic timeout and idle-expiry behavior. */
   lifecycle_policy?: LifecyclePolicy | null | undefined;
   /** How a macOS sandbox resumed; absent when it has not resumed. */
@@ -1799,6 +2004,8 @@ export interface SandboxListItem {
   port_map: SandboxListItemPortMapList;
   /** The region the sandbox runs in. */
   region_id: string;
+  /** The region the sandbox was requested in: the `region_id` its create named or, when the create named none, the default it resolved to (the project's, then the organization's, then `earth`). A restore that names no region reports the region its usage is priced at. A fork names no region and reports the region its usage is priced at. When this is a broader region such as `earth`, `region_id` names the narrower region inside it that the sandbox runs in. Equal to `region_id` for a sandbox created before Daytona recorded the request. Absent from a search result indexed before the field existed. */
+  requested_region_id?: string | undefined;
   /** The Mac reservation that the macOS sandbox runs on, or ran on last. Null before the sandbox first reaches a Mac; absent for other sandbox classes. */
   reservation_id?: string | null | undefined;
   /** The snapshot the sandbox was created from; absent when it was created from an image. */
@@ -1811,8 +2018,10 @@ export interface SandboxListItem {
   ssh_gateway_host?: string | null | undefined;
   /** SSH gateway port for the sandbox region. */
   ssh_gateway_port?: number | null | undefined;
-  /** Whether a start this sandbox accepted has not run yet: the start of a paused macOS sandbox, which stops it and boots its disk once the disk is saved, or a restart. The start runs without another call; `POST /sandboxes/{sandbox_id}/stop` cancels it. */
+  /** Whether a start, resume or restart this sandbox accepted has not reached `running` yet. `POST /sandboxes/{sandbox_id}/stop` cancels it. */
   start_pending?: boolean | null | undefined;
+  /** Deadline of the pending start, resume or restart; absent when none is pending. */
+  start_timeout_at?: string | undefined;
   /** When the sandbox most recently started. */
   started_at?: string | null | undefined;
   /** Current lifecycle status. */
@@ -1825,6 +2034,8 @@ export interface SandboxListItem {
   updated_at?: string | null | undefined;
   /** Default operating-system user. */
   user?: string | null | undefined;
+  /** Counter that increases with every change to this sandbox. Compare it with the `version` of a start, resume or restart response to ignore older reads. `0` on a read whose `status` may predate its version: read again. */
+  version?: number | undefined;
   /** Opaque token that resumes immediately after this sandbox. */
   cursor: string;
 }
@@ -1849,6 +2060,8 @@ export interface SetSandboxIdentityRequest {
   sandbox_id: string;
   /** The `ETag` from the last read or update of these identity tokens or of the sandbox secrets */
   ifMatch: string;
+  /** The IAM role that signs the sandbox's AWS requests. Omit it, or send null, to remove it. A role that stays keeps the placeholder in `AWS_ACCESS_KEY_ID`. */
+  aws_role?: SandboxIdentityAwsRole | null | undefined;
   /** The identity token fetch endpoint. Omit it, or send null, to remove it. */
   fetch?: SandboxIdentityFetch | null | undefined;
   /** The complete desired set of identity token bindings. A binding that keeps its name keeps its placeholder. Required; send `[]` to remove every binding. */
@@ -1888,6 +2101,25 @@ export interface SetSandboxSecretsRequest {
   /** The complete desired set of project secrets. Each is a secret name or an object that names the variable. A secret already attached keeps its variable unless the item sets `env`; a newly attached one is injected under its own name unless the item sets `env`. Required; send `[]` to detach every secret. */
   secrets: SetSandboxSecretsRequestSecretsList;
 }
+/** What a signature authorizes. Each value is one proxy door. */
+export type SandboxAccessOperation = "process_attach" | "desktop";
+export interface SignSandboxAccessUrlRequest {
+  /** The sandbox ID */
+  sandbox_id: string;
+  /** The connection the signature authorizes. */
+  operation: SandboxAccessOperation | (string & {});
+}
+/** The signed query of a sandbox access URL. */
+export interface SignedSandboxAccessUrl {
+  /** The value of the URL's `expires` query parameter: the expiry as a Unix time in seconds. */
+  expires: number;
+  /** The same expiry (RFC 3339). */
+  expires_at: string;
+  /** The connection the signature authorizes. */
+  operation: SandboxAccessOperation;
+  /** The value of the URL's `signature` query parameter. Pass it back unchanged. */
+  signature: Redacted.Redacted<string>;
+}
 export interface SignSandboxFileUrlRequest {
   /** The sandbox ID */
   sandbox_id: string;
@@ -1911,9 +2143,15 @@ export interface SignedFileUrl {
   /** The full pre-signed file URL. */
   url: Redacted.Redacted<string>;
 }
+/** Options for a sandbox start. */
 export interface StartSandboxRequest {
+  /** Seconds the start may wait for capacity. Defaults to 86400 (one day); `-1` uses the maximum. The wait is capped by the deployment, and has no effect where the deployment does not queue wakes. */
+  queue_timeout_seconds?: number | null | undefined;
+}
+export interface StartSandboxRequest2 {
   /** The sandbox ID */
   sandbox_id: string;
+  body?: StartSandboxRequest | null | undefined;
 }
 export interface StopSandboxRequest {
   /** The sandbox ID */
@@ -1994,6 +2232,7 @@ export type ApiErrorCode =
   | "PLAN_CHANGE_PENDING"
   | "PLAN_MANAGED_BY_OPERATOR"
   | "PAYMENT_METHOD_REQUIRED"
+  | "UNPAID_INVOICES"
   | "BILLING_ACCOUNT_CONFLICT"
   | "UNKNOWN_PLAN"
   | "PLAN_REQUIRES_SALES"
@@ -2028,6 +2267,7 @@ export type ApiErrorCode =
   | "NO_ACTIVE_RESERVATION"
   | "NO_FREE_SLOT"
   | "RESERVATION_NOT_FOUND"
+  | "RESERVATION_UNAVAILABLE"
   | "NO_MAC_AVAILABLE"
   | "MAC_DISK_FULL"
   | "DISK_NOT_READY"
@@ -2167,10 +2407,14 @@ export type CreateMacosSandboxError =
   | FeatureNotEnabled
   | NoFreeSlot
   | MacDiskFull
+  | ReservationUnavailable
   | NoActiveReservation
   | AutoReserveLimitReached
   | NoMacAvailable
   | IdempotencyKeyReused
+  | SourceAmbiguous
+  | ImageClassMismatch
+  | ImageNotReady
   | RateLimited
   | Overloaded
   | LimitExceeded
@@ -2183,7 +2427,7 @@ export const createMacosSandbox: API.OperationMethod<
   CreateMacosSandboxError,
   DaytonaOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(96, __c12, 0) as any as S.Schema<CreateMacosSandboxRequest>,
+  input: __S(97, __c12, 1) as any as S.Schema<CreateMacosSandboxRequest>,
   output: __S(27, __c3, 3) as any as S.Schema<SandboxCreateOperation>,
   errors: [
     OrgSuspended,
@@ -2193,10 +2437,14 @@ export const createMacosSandbox: API.OperationMethod<
     FeatureNotEnabled,
     NoFreeSlot,
     MacDiskFull,
+    ReservationUnavailable,
     NoActiveReservation,
     AutoReserveLimitReached,
     NoMacAvailable,
     IdempotencyKeyReused,
+    SourceAmbiguous,
+    ImageClassMismatch,
+    ImageNotReady,
     RateLimited,
     Overloaded,
     LimitExceeded,
@@ -2227,7 +2475,7 @@ export const createSandbox: API.OperationMethod<
   CreateSandboxError,
   DaytonaOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(105, __c13, 1) as any as S.Schema<CreateSandboxRequest>,
+  input: __S(113, __c14, 1) as any as S.Schema<CreateSandboxRequest>,
   output: __S(27, __c3, 3) as any as S.Schema<SandboxCreateOperation>,
   errors: [
     CreateTtlOutOfRange,
@@ -2288,6 +2536,7 @@ export const createSandboxFromSnapshot: API.OperationMethod<
 export type CreateSandboxProcessExitActionError =
   | FeatureNotEnabled
   | NotSupportedForClass
+  | SandboxTransitionInProgress
   | RateLimited
   | Overloaded
   | LimitExceeded
@@ -2305,6 +2554,7 @@ export const createSandboxProcessExitAction: API.OperationMethod<
   errors: [
     FeatureNotEnabled,
     NotSupportedForClass,
+    SandboxTransitionInProgress,
     RateLimited,
     Overloaded,
     LimitExceeded,
@@ -2342,6 +2592,7 @@ export const deleteSandbox: API.OperationMethod<
 
 export type DeleteSandboxProcessExitActionError =
   | NotSupportedForClass
+  | SandboxTransitionInProgress
   | StaleProcessExitAction
   | IfMatchRequired
   | RateLimited
@@ -2360,6 +2611,7 @@ export const deleteSandboxProcessExitAction: API.OperationMethod<
   output: __S(168, __c21, 0) as any as S.Schema<DeleteSandboxProcessExitActionResponse>,
   errors: [
     NotSupportedForClass,
+    SandboxTransitionInProgress,
     StaleProcessExitAction,
     IfMatchRequired,
     RateLimited,
@@ -2375,6 +2627,7 @@ export const deleteSandboxProcessExitAction: API.OperationMethod<
 }));
 
 export type ForkSandboxError =
+  | CreateTtlOutOfRange
   | OrgSuspended
   | ProjectBudgetExceeded
   | SandboxAbuseHold
@@ -2388,7 +2641,7 @@ export type ForkSandboxError =
   | LimitExceeded
   | DeleteLockTimeout
   | DaytonaOpError;
-/** Fork a sandbox Forks a persistent Linux, Windows or macOS sandbox. A Windows fork requires `windows_machine_state` and `windows_sandboxes` for the organization, a running source with a persistent disk and no attached volumes, and memory fork support on the source host. The Windows child restores on that host and goes directly to `running`, without a separate resume or start from `paused` or `stopped`. */
+/** Fork a sandbox Forks a persistent Linux, Windows or macOS sandbox. A Windows fork requires `windows_machine_state` and `windows_sandboxes` for the organization, a running or paused source with a persistent disk and no attached volumes, and, for a running source, memory fork support on the source host. A Windows child of a running source either restores on the source host and goes directly to `running`, or lands `paused` and resumes automatically on a compatible host in the region; a Windows child of a paused source stays `paused` until you resume it. */
 export const forkSandbox: API.OperationMethod<
   ForkSandboxRequest2,
   ForkSandboxOperation,
@@ -2398,6 +2651,7 @@ export const forkSandbox: API.OperationMethod<
   input: __S(177, __c22, 1) as any as S.Schema<ForkSandboxRequest2>,
   output: __S(178, __c22, 2) as any as S.Schema<ForkSandboxOperation>,
   errors: [
+    CreateTtlOutOfRange,
     OrgSuspended,
     ProjectBudgetExceeded,
     SandboxAbuseHold,
@@ -2558,6 +2812,7 @@ export const getSandboxNetworkPolicy: API.OperationMethod<
 
 export type GetSandboxProcessExitActionError =
   | NotSupportedForClass
+  | SandboxTransitionInProgress
   | RateLimited
   | Overloaded
   | LimitExceeded
@@ -2572,7 +2827,14 @@ export const getSandboxProcessExitAction: API.OperationMethod<
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(272, __c34, 0) as any as S.Schema<GetSandboxProcessExitActionRequest>,
   output: __S(136, __c17, 0) as any as S.Schema<SandboxProcessExitAction>,
-  errors: [NotSupportedForClass, RateLimited, Overloaded, LimitExceeded, DeleteLockTimeout],
+  errors: [
+    NotSupportedForClass,
+    SandboxTransitionInProgress,
+    RateLimited,
+    Overloaded,
+    LimitExceeded,
+    DeleteLockTimeout,
+  ],
   serviceErrors: DaytonaServiceErrors,
   protocol: DaytonaProtocol,
   retry: Retry.Retry,
@@ -2632,7 +2894,7 @@ export type MintSandboxEventTicketError =
   | LimitExceeded
   | DeleteLockTimeout
   | DaytonaOpError;
-/** Mint a sandbox event ticket Returns a single-use ticket that opens the sandbox event stream at `GET /events/{region}`, valid for `expires_in_ms` after it is minted. Send both requests to the same base URL: the `api_base_url` that `GET /regions` lists for the region. Present the ticket in the `Sec-WebSocket-Protocol` header as `daytona.events.v1, daytona.ticket.<ticket>`; it is not accepted as a bearer token or a query parameter. */
+/** Mint a sandbox event ticket Returns a single-use ticket that opens the sandbox event stream at `GET /events/{region}`, valid for `expires_in_ms` after it is minted. Send both requests to the same base URL: the `api_base_url` that `GET /regions` lists for the region, or the default API URL when the region lists none. Present the ticket in the `Sec-WebSocket-Protocol` header as `daytona.events.v1, daytona.ticket.<ticket>`; it is not accepted as a bearer token or a query parameter. */
 export const mintSandboxEventTicket: API.OperationMethod<
   MintSandboxEventTicketRequest,
   SandboxEventTicket,
@@ -2696,6 +2958,40 @@ export const resetSandboxIdleTimer: API.OperationMethod<
   span: "ResetSandboxIdleTimer",
 }));
 
+export type ResizeSandboxError =
+  | FeatureNotEnabled
+  | NotSupportedForClass
+  | SandboxTransitionInProgress
+  | RateLimited
+  | Overloaded
+  | LimitExceeded
+  | DeleteLockTimeout
+  | DaytonaOpError;
+/** Resize a sandbox Changes the CPU and memory of a stopped macOS sandbox, which keeps its ID and disk. Its next start boots at the new size and checks that the size fits a Mac of the organization. */
+export const resizeSandbox: API.OperationMethod<
+  ResizeSandboxRequest,
+  Sandbox,
+  ResizeSandboxError,
+  DaytonaOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(336, __c42, 0) as any as S.Schema<ResizeSandboxRequest>,
+  output: __S(200, __c25, 0) as any as S.Schema<Sandbox>,
+  errors: [
+    FeatureNotEnabled,
+    NotSupportedForClass,
+    SandboxTransitionInProgress,
+    RateLimited,
+    Overloaded,
+    LimitExceeded,
+    DeleteLockTimeout,
+  ],
+  serviceErrors: DaytonaServiceErrors,
+  protocol: DaytonaProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "ResizeSandbox",
+}));
+
 export type RestartSandboxError =
   | OrgSuspended
   | ProjectBudgetExceeded
@@ -2707,13 +3003,13 @@ export type RestartSandboxError =
   | DaytonaOpError;
 /** Restart a sandbox Restarts a running sandbox: a persistent Linux or Windows sandbox stops and starts again, and a GPU sandbox that runs in a virtual machine reboots in place, keeping its GPUs and address. The disk is kept; running processes and memory are not. Other GPU sandboxes, such as a DGX Spark one (`gpu_type` `gb10`), cannot be restarted. */
 export const restartSandbox: API.OperationMethod<
-  RestartSandboxRequest,
-  AsyncOperation,
+  RestartSandboxRequest2,
+  SandboxWakeOperation,
   RestartSandboxError,
   DaytonaOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(336, __c42, 0) as any as S.Schema<RestartSandboxRequest>,
-  output: __S(152, __c19, 0) as any as S.Schema<AsyncOperation>,
+  input: __S(344, __c43, 0) as any as S.Schema<RestartSandboxRequest2>,
+  output: __S(353, __c44, 1) as any as S.Schema<SandboxWakeOperation>,
   errors: [
     OrgSuspended,
     ProjectBudgetExceeded,
@@ -2741,13 +3037,13 @@ export type ResumeSandboxError =
   | DaytonaOpError;
 /** Resume a sandbox */
 export const resumeSandbox: API.OperationMethod<
-  ResumeSandboxRequest,
-  AsyncOperation,
+  ResumeSandboxRequest2,
+  SandboxWakeOperation,
   ResumeSandboxError,
   DaytonaOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(344, __c43, 0) as any as S.Schema<ResumeSandboxRequest>,
-  output: __S(152, __c19, 0) as any as S.Schema<AsyncOperation>,
+  input: __S(360, __c45, 0) as any as S.Schema<ResumeSandboxRequest2>,
+  output: __S(353, __c44, 1) as any as S.Schema<SandboxWakeOperation>,
   errors: [
     OrgSuspended,
     ProjectBudgetExceeded,
@@ -2777,7 +3073,7 @@ export const rotateSandboxSigningKey: API.OperationMethod<
   RotateSandboxSigningKeyError,
   DaytonaOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(352, __c44, 0) as any as S.Schema<RotateSandboxSigningKeyRequest>,
+  input: __S(368, __c46, 0) as any as S.Schema<RotateSandboxSigningKeyRequest>,
   output: __S(168, __c21, 0) as any as S.Schema<RotateSandboxSigningKeyResponse>,
   errors: [RateLimited, Overloaded, LimitExceeded, DeleteLockTimeout],
   serviceErrors: DaytonaServiceErrors,
@@ -2804,8 +3100,8 @@ export const searchSandboxes: API.PaginatedOperationMethod<
   SandboxListItem
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(361, __c45, 1) as any as S.Schema<SearchSandboxesRequest>,
-    output: __S(364, __c45, 4) as any as S.Schema<SandboxSearchPage>,
+    input: __S(377, __c47, 1) as any as S.Schema<SearchSandboxesRequest>,
+    output: __S(380, __c47, 4) as any as S.Schema<SandboxSearchPage>,
     errors: [
       RateLimited,
       Overloaded,
@@ -2839,14 +3135,14 @@ export type SetSandboxIdentityError =
   | LimitExceeded
   | DeleteLockTimeout
   | DaytonaOpError;
-/** Set the sandbox identity tokens Replaces the sandbox's identity token bindings and fetch endpoint, which share their revision and `ETag` with the sandbox secrets. Each binding puts a placeholder in an environment variable of the sandbox; a request the sandbox sends over verified TLS to one of the binding's `allowed_domains` carries a short-lived identity token in place of the placeholder. With `fetch`, the sandbox fetches identity tokens for the listed audiences from `http://169.254.255.1:15082`. */
+/** Set the sandbox identity tokens Replaces the sandbox's identity token bindings and fetch endpoint, which share their revision and `ETag` with the sandbox secrets. Each binding puts a placeholder in an environment variable of the sandbox; a request the sandbox sends over verified TLS to one of the binding's `allowed_domains` carries a short-lived identity token in place of the placeholder. With `fetch`, the sandbox fetches identity tokens for the listed audiences from `http://169.254.255.1:15082`; with `aws_role`, the AWS requests the sandbox signs with the placeholder key in `AWS_ACCESS_KEY_ID` are signed again at egress with temporary credentials of the role. */
 export const setSandboxIdentity: API.OperationMethod<
   SetSandboxIdentityRequest,
   SandboxIdentity,
   SetSandboxIdentityError,
   DaytonaOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(368, __c46, 0) as any as S.Schema<SetSandboxIdentityRequest>,
+  input: __S(384, __c48, 0) as any as S.Schema<SetSandboxIdentityRequest>,
   output: __S(242, __c30, 2) as any as S.Schema<SandboxIdentity>,
   errors: [
     SecretsTransitionInProgress,
@@ -2877,8 +3173,8 @@ export const setSandboxLabels: API.OperationMethod<
   SetSandboxLabelsError,
   DaytonaOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(376, __c47, 0) as any as S.Schema<SetSandboxLabelsRequest>,
-  output: __S(377, __c47, 1) as any as S.Schema<SandboxLabels>,
+  input: __S(392, __c49, 0) as any as S.Schema<SetSandboxLabelsRequest>,
+  output: __S(393, __c49, 1) as any as S.Schema<SandboxLabels>,
   errors: [RateLimited, Overloaded, LimitExceeded, DeleteLockTimeout],
   serviceErrors: DaytonaServiceErrors,
   protocol: DaytonaProtocol,
@@ -2889,6 +3185,7 @@ export const setSandboxLabels: API.OperationMethod<
 
 export type SetSandboxNetworkPolicyError =
   | NetworkPolicyDomainsRequireBlockAll
+  | FeatureNotEnabled
   | NetworkPolicyTransitionInProgress
   | MacosOutboundProxyRemovalRequiresStop
   | StaleNetworkPolicyRevision
@@ -2905,10 +3202,11 @@ export const setSandboxNetworkPolicy: API.OperationMethod<
   SetSandboxNetworkPolicyError,
   DaytonaOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(384, __c48, 0) as any as S.Schema<SetSandboxNetworkPolicyRequest2>,
+  input: __S(400, __c50, 0) as any as S.Schema<SetSandboxNetworkPolicyRequest2>,
   output: __S(266, __c33, 2) as any as S.Schema<NetworkPolicy>,
   errors: [
     NetworkPolicyDomainsRequireBlockAll,
+    FeatureNotEnabled,
     NetworkPolicyTransitionInProgress,
     MacosOutboundProxyRemovalRequiresStop,
     StaleNetworkPolicyRevision,
@@ -2942,7 +3240,7 @@ export const setSandboxSecrets: API.OperationMethod<
   SetSandboxSecretsError,
   DaytonaOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(392, __c49, 0) as any as S.Schema<SetSandboxSecretsRequest>,
+  input: __S(408, __c51, 0) as any as S.Schema<SetSandboxSecretsRequest>,
   output: __S(290, __c36, 2) as any as S.Schema<SandboxSecrets>,
   errors: [
     SecretsTransitionInProgress,
@@ -2961,6 +3259,29 @@ export const setSandboxSecrets: API.OperationMethod<
   span: "SetSandboxSecrets",
 }));
 
+export type SignSandboxAccessUrlError =
+  | RateLimited
+  | Overloaded
+  | LimitExceeded
+  | DeleteLockTimeout
+  | DaytonaOpError;
+/** Sign a sandbox access URL Signs a URL that opens one kind of connection to the sandbox, a browser WebSocket to the process attach stream or to the desktop, for clients that cannot send an Authorization header; put `signature` and `expires` in the URL's query parameters of the same names. The signature opens only that operation on this sandbox, can be used more than once, and expires 30 seconds after signing, or sooner when the signing credential expires first. A connection opened before the expiry stays open after it. */
+export const signSandboxAccessUrl: API.OperationMethod<
+  SignSandboxAccessUrlRequest,
+  SignedSandboxAccessUrl,
+  SignSandboxAccessUrlError,
+  DaytonaOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(416, __c52, 0) as any as S.Schema<SignSandboxAccessUrlRequest>,
+  output: __S(417, __c52, 1) as any as S.Schema<SignedSandboxAccessUrl>,
+  errors: [RateLimited, Overloaded, LimitExceeded, DeleteLockTimeout],
+  serviceErrors: DaytonaServiceErrors,
+  protocol: DaytonaProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "SignSandboxAccessUrl",
+}));
+
 export type SignSandboxFileUrlError =
   | RateLimited
   | Overloaded
@@ -2974,8 +3295,8 @@ export const signSandboxFileUrl: API.OperationMethod<
   SignSandboxFileUrlError,
   DaytonaOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(400, __c50, 0) as any as S.Schema<SignSandboxFileUrlRequest>,
-  output: __S(401, __c50, 1) as any as S.Schema<SignedFileUrl>,
+  input: __S(424, __c53, 0) as any as S.Schema<SignSandboxFileUrlRequest>,
+  output: __S(425, __c53, 1) as any as S.Schema<SignedFileUrl>,
   errors: [RateLimited, Overloaded, LimitExceeded, DeleteLockTimeout],
   serviceErrors: DaytonaServiceErrors,
   protocol: DaytonaProtocol,
@@ -3003,13 +3324,13 @@ export type StartSandboxError =
   | DaytonaOpError;
 /** Start a sandbox Cold-boots a paused or stopped persistent sandbox from its disk, discarding saved memory and processes; use POST /sandboxes/{sandbox_id}/resume to restore memory from a paused sandbox. macOS first stops a paused sandbox, then boots its disk on an eligible Mac of the organization (sign in to iCloud again on a different Mac). macOS buys a reservation when the organization has none in the region and auto-reserve is enabled; a legacy disk instead requires its own Mac under its own active reservation. */
 export const startSandbox: API.OperationMethod<
-  StartSandboxRequest,
-  AsyncOperation,
+  StartSandboxRequest2,
+  SandboxWakeOperation,
   StartSandboxError,
   DaytonaOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(408, __c51, 0) as any as S.Schema<StartSandboxRequest>,
-  output: __S(152, __c19, 0) as any as S.Schema<AsyncOperation>,
+  input: __S(432, __c54, 0) as any as S.Schema<StartSandboxRequest2>,
+  output: __S(353, __c44, 1) as any as S.Schema<SandboxWakeOperation>,
   errors: [
     OrgSuspended,
     ProjectBudgetExceeded,
@@ -3047,7 +3368,7 @@ export const stopSandbox: API.OperationMethod<
   StopSandboxError,
   DaytonaOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(416, __c52, 0) as any as S.Schema<StopSandboxRequest>,
+  input: __S(440, __c55, 0) as any as S.Schema<StopSandboxRequest>,
   output: __S(152, __c19, 0) as any as S.Schema<AsyncOperation>,
   errors: [RateLimited, Overloaded, LimitExceeded, DeleteLockTimeout],
   serviceErrors: DaytonaServiceErrors,
@@ -3058,6 +3379,7 @@ export const stopSandbox: API.OperationMethod<
 }));
 
 export type UpdateSandboxLifecyclePolicyError =
+  | OrgSuspended
   | RateLimited
   | Overloaded
   | LimitExceeded
@@ -3070,9 +3392,9 @@ export const updateSandboxLifecyclePolicy: API.OperationMethod<
   UpdateSandboxLifecyclePolicyError,
   DaytonaOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(424, __c53, 0) as any as S.Schema<UpdateSandboxLifecyclePolicyRequest2>,
+  input: __S(448, __c56, 0) as any as S.Schema<UpdateSandboxLifecyclePolicyRequest2>,
   output: __S(328, __c41, 0) as any as S.Schema<SandboxLifecyclePolicy>,
-  errors: [RateLimited, Overloaded, LimitExceeded, DeleteLockTimeout],
+  errors: [OrgSuspended, RateLimited, Overloaded, LimitExceeded, DeleteLockTimeout],
   serviceErrors: DaytonaServiceErrors,
   protocol: DaytonaProtocol,
   retry: Retry.Retry,
@@ -3093,8 +3415,8 @@ export const waitSandboxes: API.OperationMethod<
   WaitSandboxesError,
   DaytonaOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(432, __c54, 0) as any as S.Schema<WaitSandboxesRequest>,
-  output: __S(434, __c54, 2) as any as S.Schema<SandboxList>,
+  input: __S(456, __c57, 0) as any as S.Schema<WaitSandboxesRequest>,
+  output: __S(458, __c57, 2) as any as S.Schema<SandboxList>,
   errors: [RateLimited, Overloaded, LimitExceeded, DeleteLockTimeout],
   serviceErrors: DaytonaServiceErrors,
   protocol: DaytonaProtocol,
@@ -3164,7 +3486,8 @@ function __c2(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          fetch: S.optional(S.NullOr(__S(66, __c8, 2))),
+          aws_role: S.optional(S.NullOr(__S(64, __c8, 0))),
+          fetch: S.optional(S.NullOr(__S(68, __c8, 4))),
         }),
       ).annotate({ identifier: "SandboxIdentitySettings" });
     case 1:
@@ -3211,6 +3534,7 @@ function __c3(j: number): any {
           image: S.optional(S.NullOr(__S(48, __c6, 0))),
           lifecycle_policy: S.optional(S.NullOr(__S(32, __c4, 0))),
           name: S.String,
+          region_id: S.String,
           reservation_id: S.optional(S.NullOr(S.String)),
           status: S.String,
           toolbox_proxy_url: S.String,
@@ -3265,18 +3589,34 @@ function __c8(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          allowed_domains: __S(56, __c7, 0),
+          role_arn: S.String,
+        }),
+      ).annotate({ identifier: "SandboxIdentityAwsRole" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
           alg: S.optional(S.String),
           audience: S.String,
         }),
       ).annotate({ identifier: "SandboxIdentityFetchAudience" });
-    case 1:
-      return S.Array(__S(64, __c8, 0));
     case 2:
+      return S.Array(__S(65, __c8, 1));
+    case 3:
       return S.suspend(() =>
         S.Struct({
-          audiences: __S(65, __c8, 1),
+          transitive_tag_keys: S.optional(__S(56, __c7, 0)),
+        }),
+      ).annotate({ identifier: "SandboxIdentityAwsSessionTags" });
+    case 4:
+      return S.suspend(() =>
+        S.Struct({
+          audiences: __S(66, __c8, 2),
+          aws_session_tags: S.optional(S.NullOr(__S(67, __c8, 3))),
           claim_labels: S.optional(__S(56, __c7, 0)),
           expiration_seconds: S.optional(S.Number),
+          hop_limit: S.optional(S.Number),
+          sub_template: S.optional(S.NullOr(S.String)),
         }),
       ).annotate({ identifier: "SandboxIdentityFetch" });
   }
@@ -3289,11 +3629,13 @@ function __c9(j: number): any {
           alg: S.optional(S.String),
           allowed_domains: __S(56, __c7, 0),
           audience: S.String,
+          aws_session_tags: S.optional(S.NullOr(__S(67, __c8, 3))),
           claim_labels: S.optional(__S(56, __c7, 0)),
           expiration_seconds: S.optional(S.Number),
           header: S.optional(S.NullOr(S.String)),
           name: S.String,
           prefix: S.optional(S.NullOr(S.String)),
+          sub_template: S.optional(S.NullOr(S.String)),
         }),
       ).annotate({ identifier: "SandboxIdentityToken" });
     case 1:
@@ -3307,6 +3649,7 @@ function __c10(j: number): any {
         S.Struct({
           credentials_secret: S.optional(S.NullOr(S.String)),
           identity: S.optional(S.Boolean),
+          transparent_tcp: S.optional(S.Boolean),
           url: S.String,
         }),
       ).annotate({ identifier: "OutboundProxySettings" });
@@ -3317,6 +3660,7 @@ function __c10(j: number): any {
           allow_domains: S.optional(S.NullOr(__S(56, __c7, 0))),
           block_all: S.optional(S.NullOr(S.Boolean)),
           outbound_proxy: S.optional(S.NullOr(__S(80, __c10, 0))),
+          passthrough_domains: S.optional(__S(56, __c7, 0)),
         }),
       ).annotate({ identifier: "SetSandboxNetworkPolicyRequest" });
   }
@@ -3332,9 +3676,17 @@ function __c12(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          resolution: S.optional(__S(104, __c13, 0)),
+        }),
+      ).annotate({ identifier: "MacDesktop" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
           auto_renew: S.optional(S.NullOr(S.Boolean)),
+          ca_certificates: S.optional(__S(56, __c7, 0)),
           cores: S.optional(S.NullOr(S.Number)),
           create_timeout_seconds: S.optional(S.NullOr(S.Number)),
+          desktop: S.optional(__S(96, __c12, 0)),
           disk_mib: S.optional(S.NullOr(S.Number)),
           env: S.optional(__S(40, __c5, 0)),
           idempotency_key: S.optional(
@@ -3346,6 +3698,7 @@ function __c12(j: number): any {
           labels: S.optional(__S(40, __c5, 0)),
           lifecycle_policy: S.optional(S.NullOr(__S(24, __c3, 0))),
           memory_mib: S.optional(S.NullOr(S.Number)),
+          model: S.optional(S.NullOr(S.String)),
           name: S.optional(S.NullOr(S.String)),
           network_policy: S.optional(S.NullOr(__S(81, __c10, 1))),
           persistent: S.optional(S.Boolean),
@@ -3365,8 +3718,19 @@ function __c13(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          height: S.Number,
+          width: S.Number,
+        }),
+      ).annotate({ identifier: "MacDesktopResolution" });
+  }
+}
+function __c14(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
           environment: S.optional(S.String),
-          resolution: S.optional(__S(112, __c14, 0)),
+          resolution: S.optional(__S(104, __c13, 0)),
         }),
       ).annotate({ identifier: "DesktopConfig" });
     case 1:
@@ -3377,7 +3741,7 @@ function __c13(j: number): any {
           cpu_arch: S.optional(S.NullOr(S.String)),
           cpu_type: S.optional(S.NullOr(S.String)),
           create_timeout_seconds: S.optional(S.NullOr(S.Number)),
-          desktop: S.optional(__S(104, __c13, 0)),
+          desktop: S.optional(__S(112, __c14, 0)),
           disk_max_mib: S.optional(S.NullOr(S.Number)),
           disk_mib: S.optional(S.NullOr(S.Number)),
           env: S.optional(__S(40, __c5, 0)),
@@ -3405,17 +3769,6 @@ function __c13(j: number): any {
           region: S.optional(S.String.pipe(T.Header("x-daytona-region"))),
         }).pipe(T.Http({ method: "POST", uri: "/sandboxes", code: 200 })),
       ).annotate({ identifier: "CreateSandboxRequest" });
-  }
-}
-function __c14(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          height: S.Number,
-          width: S.Number,
-        }),
-      ).annotate({ identifier: "DesktopResolution" });
   }
 }
 function __c15(j: number): any {
@@ -3520,6 +3873,7 @@ function __c22(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          create_timeout_seconds: S.optional(S.NullOr(S.Number)),
           idempotency_key: S.optional(S.NullOr(S.String)),
           memory: S.optional(S.NullOr(S.Boolean)),
           name: S.optional(S.NullOr(S.String)),
@@ -3565,7 +3919,7 @@ function __c24(j: number): any {
       return S.suspend(() =>
         S.Struct({
           environment: S.String,
-          resolution: __S(112, __c14, 0),
+          resolution: __S(104, __c13, 0),
         }),
       ).annotate({ identifier: "DesktopSettings" });
     case 1:
@@ -3592,6 +3946,7 @@ function __c25(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          ca_certificate_fingerprints: S.optional(__S(56, __c7, 0)),
           class: S.String,
           cores_max: S.Number,
           cpu: S.Number,
@@ -3614,6 +3969,7 @@ function __c25(j: number): any {
           kvm: S.optional(S.NullOr(S.Boolean)),
           labels: S.optional(S.NullOr(__S(40, __c5, 0))),
           last_activity_at: S.optional(S.NullOr(S.String)),
+          last_error: S.optional(S.NullOr(S.String)),
           lifecycle_policy: S.optional(S.NullOr(__S(32, __c4, 0))),
           mac_boot_mode: S.optional(S.NullOr(S.String)),
           memory_max_mib: S.optional(S.NullOr(S.Number)),
@@ -3622,6 +3978,7 @@ function __c25(j: number): any {
           persistent: S.optional(S.NullOr(S.Boolean)),
           port_map: __S(195, __c24, 3),
           region_id: S.String,
+          requested_region_id: S.optional(S.String),
           reservation_id: S.optional(S.NullOr(S.String)),
           snapshot: S.optional(S.NullOr(__S(48, __c6, 0))),
           spot: S.optional(S.NullOr(S.Boolean)),
@@ -3629,12 +3986,14 @@ function __c25(j: number): any {
           ssh_gateway_host: S.optional(S.NullOr(S.String)),
           ssh_gateway_port: S.optional(S.NullOr(S.Number)),
           start_pending: S.optional(S.NullOr(S.Boolean)),
+          start_timeout_at: S.optional(S.String),
           started_at: S.optional(S.NullOr(S.String)),
           status: S.String,
           stopped_at: S.optional(S.NullOr(S.String)),
           toolbox_proxy_url: S.optional(S.NullOr(S.String)),
           updated_at: S.optional(S.NullOr(S.String)),
           user: S.optional(S.NullOr(S.String)),
+          version: S.optional(S.Number),
         }),
       ).annotate({ identifier: "Sandbox" });
   }
@@ -3693,11 +4052,13 @@ function __c30(j: number): any {
           alg: S.String,
           allowed_domains: __S(56, __c7, 0),
           audience: S.String,
+          aws_session_tags: S.optional(S.NullOr(__S(67, __c8, 3))),
           claim_labels: __S(56, __c7, 0),
           expiration_seconds: S.Number,
           header: S.optional(S.NullOr(S.String)),
           name: S.String,
           prefix: S.optional(S.NullOr(S.String)),
+          sub_template: S.optional(S.NullOr(S.String)),
         }),
       ).annotate({ identifier: "SandboxIdentityBinding" });
     case 1:
@@ -3706,9 +4067,10 @@ function __c30(j: number): any {
       return S.suspend(() =>
         S.Struct({
           applied_revision: S.optional(S.NullOr(S.Number)),
+          aws_role: S.optional(S.NullOr(__S(64, __c8, 0))),
           desired_revision: S.Number,
           error: S.optional(S.NullOr(S.String)),
-          fetch: S.optional(S.NullOr(__S(66, __c8, 2))),
+          fetch: S.optional(S.NullOr(__S(68, __c8, 4))),
           identity_tokens: __S(241, __c30, 1),
           status: S.optional(S.NullOr(S.String)),
         }),
@@ -3744,6 +4106,7 @@ function __c33(j: number): any {
         S.Struct({
           credentials_secret: S.optional(S.String),
           identity: S.optional(S.Boolean),
+          transparent_tcp: S.optional(S.Boolean),
           url: S.String,
         }),
       ).annotate({ identifier: "OutboundProxy" });
@@ -3754,6 +4117,7 @@ function __c33(j: number): any {
           allow_domains: S.optional(S.NullOr(__S(56, __c7, 0))),
           block_all: S.Boolean,
           outbound_proxy: S.optional(__S(264, __c33, 0)),
+          passthrough_domains: S.optional(__S(56, __c7, 0)),
           version: S.Number,
         }),
       ).annotate({ identifier: "NetworkPolicyRules" });
@@ -3909,8 +4273,10 @@ function __c42(j: number): any {
       return S.suspend(() =>
         S.Struct({
           sandbox_id: S.String.pipe(T.Label()),
-        }).pipe(T.Http({ method: "POST", uri: "/sandboxes/{sandbox_id}/restart", code: 200 })),
-      ).annotate({ identifier: "RestartSandboxRequest" });
+          cores: S.optional(S.NullOr(S.Number)),
+          memory_mib: S.optional(S.NullOr(S.Number)),
+        }).pipe(T.Http({ method: "POST", uri: "/sandboxes/{sandbox_id}/resize", code: 200 })),
+      ).annotate({ identifier: "ResizeSandboxRequest" });
   }
 }
 function __c43(j: number): any {
@@ -3919,11 +4285,43 @@ function __c43(j: number): any {
       return S.suspend(() =>
         S.Struct({
           sandbox_id: S.String.pipe(T.Label()),
-        }).pipe(T.Http({ method: "POST", uri: "/sandboxes/{sandbox_id}/resume", code: 200 })),
-      ).annotate({ identifier: "ResumeSandboxRequest" });
+          body: S.optional(S.NullOr(__S(352, __c44, 0)).pipe(T.HttpBody())),
+        }).pipe(T.Http({ method: "POST", uri: "/sandboxes/{sandbox_id}/restart", code: 200 })),
+      ).annotate({ identifier: "RestartSandboxRequest2" });
   }
 }
 function __c44(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          queue_timeout_seconds: S.optional(S.NullOr(S.Number)),
+        }),
+      ).annotate({ identifier: "RestartSandboxRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          id: S.String,
+          start_pending: S.Boolean,
+          start_timeout_at: S.optional(S.String),
+          status: S.String,
+          version: S.Number,
+        }),
+      ).annotate({ identifier: "SandboxWakeOperation" });
+  }
+}
+function __c45(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          sandbox_id: S.String.pipe(T.Label()),
+          body: S.optional(S.NullOr(__S(352, __c44, 0)).pipe(T.HttpBody())),
+        }).pipe(T.Http({ method: "POST", uri: "/sandboxes/{sandbox_id}/resume", code: 200 })),
+      ).annotate({ identifier: "ResumeSandboxRequest2" });
+  }
+}
+function __c46(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3935,7 +4333,7 @@ function __c44(j: number): any {
       ).annotate({ identifier: "RotateSandboxSigningKeyRequest" });
   }
 }
-function __c45(j: number): any {
+function __c47(j: number): any {
   switch (j) {
     case 0:
       return S.Array(S.String);
@@ -3945,8 +4343,8 @@ function __c45(j: number): any {
           q: S.optional(S.String.pipe(T.Query())),
           name_prefix: S.optional(S.String.pipe(T.Query())),
           id_prefix: S.optional(S.String.pipe(T.Query())),
-          status: S.optional(__S(360, __c45, 0).pipe(T.Query(), T.CommaDelimited())),
-          class: S.optional(__S(360, __c45, 0).pipe(T.Query(), T.CommaDelimited())),
+          status: S.optional(__S(376, __c47, 0).pipe(T.Query(), T.CommaDelimited())),
+          class: S.optional(__S(376, __c47, 0).pipe(T.Query(), T.CommaDelimited())),
           region_ids: S.optional(S.String.pipe(T.Query())),
           image_ref: S.optional(S.String.pipe(T.Query())),
           image_ref_prefix: S.optional(S.String.pipe(T.Query())),
@@ -3977,6 +4375,7 @@ function __c45(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
+          ca_certificate_fingerprints: S.optional(__S(56, __c7, 0)),
           class: S.String,
           cores_max: S.Number,
           cpu: S.Number,
@@ -3999,6 +4398,7 @@ function __c45(j: number): any {
           kvm: S.optional(S.NullOr(S.Boolean)),
           labels: S.optional(S.NullOr(__S(40, __c5, 0))),
           last_activity_at: S.optional(S.NullOr(S.String)),
+          last_error: S.optional(S.NullOr(S.String)),
           lifecycle_policy: S.optional(S.NullOr(__S(32, __c4, 0))),
           mac_boot_mode: S.optional(S.NullOr(S.String)),
           memory_max_mib: S.optional(S.NullOr(S.Number)),
@@ -4007,6 +4407,7 @@ function __c45(j: number): any {
           persistent: S.optional(S.NullOr(S.Boolean)),
           port_map: __S(195, __c24, 3),
           region_id: S.String,
+          requested_region_id: S.optional(S.String),
           reservation_id: S.optional(S.NullOr(S.String)),
           snapshot: S.optional(S.NullOr(__S(48, __c6, 0))),
           spot: S.optional(S.NullOr(S.Boolean)),
@@ -4014,42 +4415,45 @@ function __c45(j: number): any {
           ssh_gateway_host: S.optional(S.NullOr(S.String)),
           ssh_gateway_port: S.optional(S.NullOr(S.Number)),
           start_pending: S.optional(S.NullOr(S.Boolean)),
+          start_timeout_at: S.optional(S.String),
           started_at: S.optional(S.NullOr(S.String)),
           status: S.String,
           stopped_at: S.optional(S.NullOr(S.String)),
           toolbox_proxy_url: S.optional(S.NullOr(S.String)),
           updated_at: S.optional(S.NullOr(S.String)),
           user: S.optional(S.NullOr(S.String)),
+          version: S.optional(S.Number),
           cursor: S.String,
         }),
       ).annotate({ identifier: "SandboxListItem" });
     case 3:
-      return S.Array(__S(362, __c45, 2));
+      return S.Array(__S(378, __c47, 2));
     case 4:
       return S.suspend(() =>
         S.Struct({
           next_cursor: S.optional(S.NullOr(S.String)),
-          sandboxes: __S(363, __c45, 3),
+          sandboxes: __S(379, __c47, 3),
           total: S.Number,
           total_relation: S.String,
         }),
       ).annotate({ identifier: "SandboxSearchPage" });
   }
 }
-function __c46(j: number): any {
+function __c48(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           sandbox_id: S.String.pipe(T.Label()),
           ifMatch: S.String.pipe(T.Header("If-Match")),
-          fetch: S.optional(S.NullOr(__S(66, __c8, 2))),
+          aws_role: S.optional(S.NullOr(__S(64, __c8, 0))),
+          fetch: S.optional(S.NullOr(__S(68, __c8, 4))),
           identity_tokens: __S(73, __c9, 1),
         }).pipe(T.Http({ method: "PUT", uri: "/sandboxes/{sandbox_id}/identity", code: 200 })),
       ).annotate({ identifier: "SetSandboxIdentityRequest" });
   }
 }
-function __c47(j: number): any {
+function __c49(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4067,7 +4471,7 @@ function __c47(j: number): any {
       ).annotate({ identifier: "SandboxLabels" });
   }
 }
-function __c48(j: number): any {
+function __c50(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4081,7 +4485,7 @@ function __c48(j: number): any {
       ).annotate({ identifier: "SetSandboxNetworkPolicyRequest2" });
   }
 }
-function __c49(j: number): any {
+function __c51(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4093,7 +4497,27 @@ function __c49(j: number): any {
       ).annotate({ identifier: "SetSandboxSecretsRequest" });
   }
 }
-function __c50(j: number): any {
+function __c52(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          sandbox_id: S.String.pipe(T.Label()),
+          operation: S.String,
+        }).pipe(T.Http({ method: "POST", uri: "/sandboxes/{sandbox_id}/access/sign", code: 200 })),
+      ).annotate({ identifier: "SignSandboxAccessUrlRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          expires: S.Number,
+          expires_at: S.String,
+          operation: S.String,
+          signature: S.String.pipe(T.SensitiveValue({})),
+        }),
+      ).annotate({ identifier: "SignedSandboxAccessUrl" });
+  }
+}
+function __c53(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4116,17 +4540,18 @@ function __c50(j: number): any {
       ).annotate({ identifier: "SignedFileUrl" });
   }
 }
-function __c51(j: number): any {
+function __c54(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           sandbox_id: S.String.pipe(T.Label()),
+          body: S.optional(S.NullOr(__S(352, __c44, 0)).pipe(T.HttpBody())),
         }).pipe(T.Http({ method: "POST", uri: "/sandboxes/{sandbox_id}/start", code: 200 })),
-      ).annotate({ identifier: "StartSandboxRequest" });
+      ).annotate({ identifier: "StartSandboxRequest2" });
   }
 }
-function __c52(j: number): any {
+function __c55(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4136,7 +4561,7 @@ function __c52(j: number): any {
       ).annotate({ identifier: "StopSandboxRequest" });
   }
 }
-function __c53(j: number): any {
+function __c56(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4153,7 +4578,7 @@ function __c53(j: number): any {
       ).annotate({ identifier: "UpdateSandboxLifecyclePolicyRequest2" });
   }
 }
-function __c54(j: number): any {
+function __c57(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4169,7 +4594,7 @@ function __c54(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          sandboxes: __S(433, __c54, 1),
+          sandboxes: __S(457, __c57, 1),
         }),
       ).annotate({ identifier: "SandboxList" });
   }

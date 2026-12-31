@@ -73,6 +73,13 @@ export interface HttpTrait {
    */
   readonly contentType?: "multipart" | "form-urlencoded";
   /**
+   * How a multipart body spells a list or an object. By default it is one
+   * JSON part, and a list of files repeats the key. `"brackets"` sends one
+   * part per value: `include[]=a`, `include[]=b`, `expires_after[seconds]=60`
+   * (OpenAI).
+   */
+  readonly formStyle?: "brackets";
+  /**
    * Explicit `Content-Type` for a whole-body (`HttpBody()`) member carrying a
    * preserialized payload, when the API requires a specific media type rather
    * than JSON (e.g. `application/x-ndjson` for Vectorize insert/upsert). The
@@ -143,6 +150,8 @@ export const Header = (name?: string, options?: { readonly json?: boolean }) =>
 
 export const bodySymbol = /*@__PURE__*/ Symbol.for("@distilled.cloud/core/http/body");
 export const Body = (name?: string) => makeAnnotation(bodySymbol, name ?? true);
+
+export { BigInt, BigIntString, bigIntSymbol } from "./bigint.ts";
 
 export const querySymbol = /*@__PURE__*/ Symbol.for("@distilled.cloud/core/http/query");
 export const Query = (name?: string) => makeAnnotation(querySymbol, name ?? true);
