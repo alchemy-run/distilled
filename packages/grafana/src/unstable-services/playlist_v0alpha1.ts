@@ -3,13 +3,17 @@ import * as API from "@distilled.cloud/core/api";
 import * as S from "@distilled.cloud/core/schema-lite";
 import * as __L from "@distilled.cloud/core/schema-lite";
 import { GrafanaServiceErrors } from "../errors.ts";
-import { GrafanaProtocol, type GrafanaOpError, type GrafanaOpContext } from "../protocol.ts";
+import {
+  GrafanaApisProtocol,
+  type GrafanaApisOpError,
+  type GrafanaApisOpContext,
+} from "../protocol.ts";
 import * as Retry from "../retry.ts";
 import * as T from "../traits.ts";
 // Schema table, filled on first reach (see __S at the end).
 const __s: any[] = [];
 
-export type { GrafanaOpError, GrafanaOpContext };
+export type { GrafanaApisOpError, GrafanaApisOpContext };
 
 /** Span facts shared by every operation (com.distilled.telemetry#service). */
 const TELEMETRY = {
@@ -142,7 +146,7 @@ export interface PlaylistStatus {
 }
 export interface CreatePlaylistRequest {
   /** object name and auth scope, such as for teams and projects */
-  namespace: string;
+  namespace?: string | undefined;
   /** If 'true', then the output is pretty printed. Defaults to 'false' unless the user-agent indicates a browser or command-line HTTP tool (curl and wget). */
   pretty?: string | undefined;
   /** When present, indicates that modifications should not be persisted. An invalid or unrecognized dryRun directive will result in an error response and no further processing of the request. Valid values are: - All: all dry run stages will be processed */
@@ -170,7 +174,7 @@ export interface Playlist {
 }
 export interface DeletecollectionPlaylistRequest {
   /** object name and auth scope, such as for teams and projects */
-  namespace: string;
+  namespace?: string | undefined;
   /** If 'true', then the output is pretty printed. Defaults to 'false' unless the user-agent indicates a browser or command-line HTTP tool (curl and wget). */
   pretty?: string | undefined;
   /** The continue option should be set when retrieving more results from the server. Since this value is server defined, clients may only use the continue value from a previous query result with identical query parameters (except for the value of continue) and the server may reject a continue value it does not recognize. If the specified continue value is no longer valid whether due to expiration (generally five to fifteen minutes) or a configuration change on the server, the server will respond with a 410 ResourceExpired error together with a continue token. If the client needs a consistent list, it must restart their list without the continue field. Otherwise, the client may send another list request with the token received with the 410 error, the server will respond with a list starting from the next key, but from the latest snapshot, which is inconsistent from the previous list results - objects that are created, modified, or deleted after the first list request will be included in the response, as long as their keys are after the "next key". This field is not supported when watch is true. Clients may start a watch from the last resourceVersion value returned by the server and not miss any modifications. */
@@ -260,7 +264,7 @@ export interface Status {
 }
 export interface DeletePlaylistRequest {
   /** object name and auth scope, such as for teams and projects */
-  namespace: string;
+  namespace?: string | undefined;
   /** name of the Playlist */
   name: string;
   /** If 'true', then the output is pretty printed. Defaults to 'false' unless the user-agent indicates a browser or command-line HTTP tool (curl and wget). */
@@ -321,7 +325,7 @@ export interface APIResourceList {
 }
 export interface GetPlaylistRequest {
   /** object name and auth scope, such as for teams and projects */
-  namespace: string;
+  namespace?: string | undefined;
   /** name of the Playlist */
   name: string;
   /** If 'true', then the output is pretty printed. Defaults to 'false' unless the user-agent indicates a browser or command-line HTTP tool (curl and wget). */
@@ -329,7 +333,7 @@ export interface GetPlaylistRequest {
 }
 export interface GetPlaylistStatusRequest {
   /** object name and auth scope, such as for teams and projects */
-  namespace: string;
+  namespace?: string | undefined;
   /** name of the Playlist */
   name: string;
   /** If 'true', then the output is pretty printed. Defaults to 'false' unless the user-agent indicates a browser or command-line HTTP tool (curl and wget). */
@@ -337,7 +341,7 @@ export interface GetPlaylistStatusRequest {
 }
 export interface ListPlaylistRequest {
   /** object name and auth scope, such as for teams and projects */
-  namespace: string;
+  namespace?: string | undefined;
   /** If 'true', then the output is pretty printed. Defaults to 'false' unless the user-agent indicates a browser or command-line HTTP tool (curl and wget). */
   pretty?: string | undefined;
   /** The continue option should be set when retrieving more results from the server. Since this value is server defined, clients may only use the continue value from a previous query result with identical query parameters (except for the value of continue) and the server may reject a continue value it does not recognize. If the specified continue value is no longer valid whether due to expiration (generally five to fifteen minutes) or a configuration change on the server, the server will respond with a 410 ResourceExpired error together with a continue token. If the client needs a consistent list, it must restart their list without the continue field. Otherwise, the client may send another list request with the token received with the 410 error, the server will respond with a list starting from the next key, but from the latest snapshot, which is inconsistent from the previous list results - objects that are created, modified, or deleted after the first list request will be included in the response, as long as their keys are after the "next key". This field is not supported when watch is true. Clients may start a watch from the last resourceVersion value returned by the server and not miss any modifications. */
@@ -449,7 +453,7 @@ export interface WhereNode {
 }
 export interface ListPlaylistSearchV0alpha1Request {
   /** workspace */
-  namespace: string;
+  namespace?: string | undefined;
   /** APIVersion defines the versioned schema of this representation of an object. Servers should convert recognized schemas to the latest internal value, and may reject unrecognized values. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#resources */
   apiVersion?: string | undefined;
   /** Continue is an opaque pagination token from a previous page. */
@@ -514,7 +518,7 @@ export interface SearchResults {
 }
 export interface ReplacePlaylistRequest {
   /** object name and auth scope, such as for teams and projects */
-  namespace: string;
+  namespace?: string | undefined;
   /** name of the Playlist */
   name: string;
   /** If 'true', then the output is pretty printed. Defaults to 'false' unless the user-agent indicates a browser or command-line HTTP tool (curl and wget). */
@@ -535,7 +539,7 @@ export interface ReplacePlaylistRequest {
 }
 export interface ReplacePlaylistStatusRequest {
   /** object name and auth scope, such as for teams and projects */
-  namespace: string;
+  namespace?: string | undefined;
   /** name of the Playlist */
   name: string;
   /** If 'true', then the output is pretty printed. Defaults to 'false' unless the user-agent indicates a browser or command-line HTTP tool (curl and wget). */
@@ -561,7 +565,7 @@ export type PatchType =
   | "application/strategic-merge-patch+json";
 export interface UpdatePlaylistRequest {
   /** object name and auth scope, such as for teams and projects */
-  namespace: string;
+  namespace?: string | undefined;
   /** name of the Playlist */
   name: string;
   /** If 'true', then the output is pretty printed. Defaults to 'false' unless the user-agent indicates a browser or command-line HTTP tool (curl and wget). */
@@ -588,7 +592,7 @@ export interface UpdatePlaylistRequest {
 }
 export interface UpdatePlaylistStatusRequest {
   /** object name and auth scope, such as for teams and projects */
-  namespace: string;
+  namespace?: string | undefined;
   /** name of the Playlist */
   name: string;
   /** If 'true', then the output is pretty printed. Defaults to 'false' unless the user-agent indicates a browser or command-line HTTP tool (curl and wget). */
@@ -613,217 +617,217 @@ export interface UpdatePlaylistStatusRequest {
   spec?: T.MergePatch<PlaylistSpec> | undefined;
   status?: T.MergePatch<PlaylistStatus> | undefined;
 }
-export type CreatePlaylistError = GrafanaOpError;
+export type CreatePlaylistError = GrafanaApisOpError;
 /** create a Playlist */
 export const createPlaylist: API.OperationMethod<
   CreatePlaylistRequest,
   Playlist,
   CreatePlaylistError,
-  GrafanaOpContext
+  GrafanaApisOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(0, __c0, 0) as any as S.Schema<CreatePlaylistRequest>,
   output: __S(107, __c3, 11) as any as S.Schema<Playlist>,
   errors: [],
   serviceErrors: GrafanaServiceErrors,
-  protocol: GrafanaProtocol,
+  protocol: GrafanaApisProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "CreatePlaylist",
 }));
 
-export type DeletecollectionPlaylistError = GrafanaOpError;
+export type DeletecollectionPlaylistError = GrafanaApisOpError;
 /** delete collection of Playlist */
 export const deletecollectionPlaylist: API.OperationMethod<
   DeletecollectionPlaylistRequest,
   Status,
   DeletecollectionPlaylistError,
-  GrafanaOpContext
+  GrafanaApisOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(128, __c4, 0) as any as S.Schema<DeletecollectionPlaylistRequest>,
   output: __S(163, __c5, 3) as any as S.Schema<Status>,
   errors: [],
   serviceErrors: GrafanaServiceErrors,
-  protocol: GrafanaProtocol,
+  protocol: GrafanaApisProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "DeletecollectionPlaylist",
 }));
 
-export type DeletePlaylistError = GrafanaOpError;
+export type DeletePlaylistError = GrafanaApisOpError;
 /** delete a Playlist */
 export const deletePlaylist: API.OperationMethod<
   DeletePlaylistRequest,
   Status,
   DeletePlaylistError,
-  GrafanaOpContext
+  GrafanaApisOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(288, __c9, 0) as any as S.Schema<DeletePlaylistRequest>,
   output: __S(163, __c5, 3) as any as S.Schema<Status>,
   errors: [],
   serviceErrors: GrafanaServiceErrors,
-  protocol: GrafanaProtocol,
+  protocol: GrafanaApisProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "DeletePlaylist",
 }));
 
-export type GetAPIResourcesError = GrafanaOpError;
+export type GetAPIResourcesError = GrafanaApisOpError;
 /** Describe the available kubernetes resources */
 export const getAPIResources: API.OperationMethod<
   GetAPIResourcesRequest,
   APIResourceList,
   GetAPIResourcesError,
-  GrafanaOpContext
+  GrafanaApisOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(320, __c10, 0) as any as S.Schema<GetAPIResourcesRequest>,
   output: __S(323, __c10, 3) as any as S.Schema<APIResourceList>,
   errors: [],
   serviceErrors: GrafanaServiceErrors,
-  protocol: GrafanaProtocol,
+  protocol: GrafanaApisProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "GetAPIResources",
 }));
 
-export type GetPlaylistError = GrafanaOpError;
+export type GetPlaylistError = GrafanaApisOpError;
 /** read the specified Playlist */
 export const getPlaylist: API.OperationMethod<
   GetPlaylistRequest,
   Playlist,
   GetPlaylistError,
-  GrafanaOpContext
+  GrafanaApisOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(352, __c11, 0) as any as S.Schema<GetPlaylistRequest>,
   output: __S(107, __c3, 11) as any as S.Schema<Playlist>,
   errors: [],
   serviceErrors: GrafanaServiceErrors,
-  protocol: GrafanaProtocol,
+  protocol: GrafanaApisProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "GetPlaylist",
 }));
 
-export type GetPlaylistStatusError = GrafanaOpError;
+export type GetPlaylistStatusError = GrafanaApisOpError;
 /** read status of the specified Playlist */
 export const getPlaylistStatus: API.OperationMethod<
   GetPlaylistStatusRequest,
   Playlist,
   GetPlaylistStatusError,
-  GrafanaOpContext
+  GrafanaApisOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(384, __c12, 0) as any as S.Schema<GetPlaylistStatusRequest>,
   output: __S(107, __c3, 11) as any as S.Schema<Playlist>,
   errors: [],
   serviceErrors: GrafanaServiceErrors,
-  protocol: GrafanaProtocol,
+  protocol: GrafanaApisProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "GetPlaylistStatus",
 }));
 
-export type ListPlaylistError = GrafanaOpError;
+export type ListPlaylistError = GrafanaApisOpError;
 /** list or watch objects of kind Playlist */
 export const listPlaylist: API.OperationMethod<
   ListPlaylistRequest,
   PlaylistList,
   ListPlaylistError,
-  GrafanaOpContext
+  GrafanaApisOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(416, __c13, 0) as any as S.Schema<ListPlaylistRequest>,
   output: __S(418, __c13, 2) as any as S.Schema<PlaylistList>,
   errors: [],
   serviceErrors: GrafanaServiceErrors,
-  protocol: GrafanaProtocol,
+  protocol: GrafanaApisProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListPlaylist",
 }));
 
-export type ListPlaylistSearchV0alpha1Error = GrafanaOpError;
+export type ListPlaylistSearchV0alpha1Error = GrafanaApisOpError;
 /** Search Playlist resources in a namespace. */
 export const listPlaylistSearchV0alpha1: API.OperationMethod<
   ListPlaylistSearchV0alpha1Request,
   SearchResults,
   ListPlaylistSearchV0alpha1Error,
-  GrafanaOpContext
+  GrafanaApisOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(460, __c14, 12) as any as S.Schema<ListPlaylistSearchV0alpha1Request>,
   output: __S(468, __c14, 20) as any as S.Schema<SearchResults>,
   errors: [],
   serviceErrors: GrafanaServiceErrors,
-  protocol: GrafanaProtocol,
+  protocol: GrafanaApisProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListPlaylistSearchV0alpha1",
 }));
 
-export type ReplacePlaylistError = GrafanaOpError;
+export type ReplacePlaylistError = GrafanaApisOpError;
 /** replace the specified Playlist */
 export const replacePlaylist: API.OperationMethod<
   ReplacePlaylistRequest,
   Playlist,
   ReplacePlaylistError,
-  GrafanaOpContext
+  GrafanaApisOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(480, __c15, 0) as any as S.Schema<ReplacePlaylistRequest>,
   output: __S(107, __c3, 11) as any as S.Schema<Playlist>,
   errors: [],
   serviceErrors: GrafanaServiceErrors,
-  protocol: GrafanaProtocol,
+  protocol: GrafanaApisProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ReplacePlaylist",
 }));
 
-export type ReplacePlaylistStatusError = GrafanaOpError;
+export type ReplacePlaylistStatusError = GrafanaApisOpError;
 /** replace status of the specified Playlist */
 export const replacePlaylistStatus: API.OperationMethod<
   ReplacePlaylistStatusRequest,
   Playlist,
   ReplacePlaylistStatusError,
-  GrafanaOpContext
+  GrafanaApisOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(512, __c16, 0) as any as S.Schema<ReplacePlaylistStatusRequest>,
   output: __S(107, __c3, 11) as any as S.Schema<Playlist>,
   errors: [],
   serviceErrors: GrafanaServiceErrors,
-  protocol: GrafanaProtocol,
+  protocol: GrafanaApisProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ReplacePlaylistStatus",
 }));
 
-export type UpdatePlaylistError = GrafanaOpError;
+export type UpdatePlaylistError = GrafanaApisOpError;
 /** partially update the specified Playlist */
 export const updatePlaylist: API.OperationMethod<
   UpdatePlaylistRequest,
   Playlist,
   UpdatePlaylistError,
-  GrafanaOpContext
+  GrafanaApisOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(224, __c7, 0) as any as S.Schema<UpdatePlaylistRequest>,
   output: __S(107, __c3, 11) as any as S.Schema<Playlist>,
   errors: [],
   serviceErrors: GrafanaServiceErrors,
-  protocol: GrafanaProtocol,
+  protocol: GrafanaApisProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "UpdatePlaylist",
 }));
 
-export type UpdatePlaylistStatusError = GrafanaOpError;
+export type UpdatePlaylistStatusError = GrafanaApisOpError;
 /** partially update status of the specified Playlist */
 export const updatePlaylistStatus: API.OperationMethod<
   UpdatePlaylistStatusRequest,
   Playlist,
   UpdatePlaylistStatusError,
-  GrafanaOpContext
+  GrafanaApisOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(256, __c8, 0) as any as S.Schema<UpdatePlaylistStatusRequest>,
   output: __S(107, __c3, 11) as any as S.Schema<Playlist>,
   errors: [],
   serviceErrors: GrafanaServiceErrors,
-  protocol: GrafanaProtocol,
+  protocol: GrafanaApisProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "UpdatePlaylistStatus",
@@ -835,7 +839,7 @@ function __c0(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          namespace: S.String.pipe(T.Label()),
+          namespace: S.optional(S.String.pipe(T.Label())),
           pretty: S.optional(S.String.pipe(T.Query())),
           dryRun: S.optional(S.String.pipe(T.Query())),
           fieldManager: S.optional(S.String.pipe(T.Query())),
@@ -971,7 +975,7 @@ function __c4(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          namespace: S.String.pipe(T.Label()),
+          namespace: S.optional(S.String.pipe(T.Label())),
           pretty: S.optional(S.String.pipe(T.Query())),
           continue: S.optional(S.String.pipe(T.Query())),
           dryRun: S.optional(S.String.pipe(T.Query())),
@@ -1053,7 +1057,7 @@ function __c7(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          namespace: S.String.pipe(T.Label()),
+          namespace: S.optional(S.String.pipe(T.Label())),
           name: S.String.pipe(T.Label()),
           pretty: S.optional(S.String.pipe(T.Query())),
           dryRun: S.optional(S.String.pipe(T.Query())),
@@ -1082,7 +1086,7 @@ function __c8(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          namespace: S.String.pipe(T.Label()),
+          namespace: S.optional(S.String.pipe(T.Label())),
           name: S.String.pipe(T.Label()),
           pretty: S.optional(S.String.pipe(T.Query())),
           dryRun: S.optional(S.String.pipe(T.Query())),
@@ -1111,7 +1115,7 @@ function __c9(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          namespace: S.String.pipe(T.Label()),
+          namespace: S.optional(S.String.pipe(T.Label())),
           name: S.String.pipe(T.Label()),
           pretty: S.optional(S.String.pipe(T.Query())),
           dryRun: S.optional(S.String.pipe(T.Query())),
@@ -1170,7 +1174,7 @@ function __c11(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          namespace: S.String.pipe(T.Label()),
+          namespace: S.optional(S.String.pipe(T.Label())),
           name: S.String.pipe(T.Label()),
           pretty: S.optional(S.String.pipe(T.Query())),
         }).pipe(
@@ -1188,7 +1192,7 @@ function __c12(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          namespace: S.String.pipe(T.Label()),
+          namespace: S.optional(S.String.pipe(T.Label())),
           name: S.String.pipe(T.Label()),
           pretty: S.optional(S.String.pipe(T.Query())),
         }).pipe(
@@ -1206,7 +1210,7 @@ function __c13(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          namespace: S.String.pipe(T.Label()),
+          namespace: S.optional(S.String.pipe(T.Label())),
           pretty: S.optional(S.String.pipe(T.Query())),
           continue: S.optional(S.String.pipe(T.Query())),
           fieldSelector: S.optional(S.String.pipe(T.Query())),
@@ -1322,7 +1326,7 @@ function __c14(j: number): any {
     case 12:
       return S.suspend(() =>
         S.Struct({
-          namespace: S.String.pipe(T.Label()),
+          namespace: S.optional(S.String.pipe(T.Label())),
           apiVersion: S.optional(S.String),
           continue: S.optional(S.String),
           facetLimit: S.optional(S.Number),
@@ -1396,7 +1400,7 @@ function __c15(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          namespace: S.String.pipe(T.Label()),
+          namespace: S.optional(S.String.pipe(T.Label())),
           name: S.String.pipe(T.Label()),
           pretty: S.optional(S.String.pipe(T.Query())),
           dryRun: S.optional(S.String.pipe(T.Query())),
@@ -1422,7 +1426,7 @@ function __c16(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          namespace: S.String.pipe(T.Label()),
+          namespace: S.optional(S.String.pipe(T.Label())),
           name: S.String.pipe(T.Label()),
           pretty: S.optional(S.String.pipe(T.Query())),
           dryRun: S.optional(S.String.pipe(T.Query())),

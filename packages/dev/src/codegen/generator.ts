@@ -41,7 +41,16 @@ import {
   streamsSseEvents,
   streamsOutput,
 } from "./members.ts";
-import { camel as _camel, local, lowerFirst, oneLine, q, tsKey, upperFirst } from "./naming.ts";
+import {
+  camel as _camel,
+  identifierOrThrow,
+  local,
+  lowerFirst,
+  oneLine,
+  q,
+  tsKey,
+  upperFirst,
+} from "./naming.ts";
 import {
   collectOperations,
   collectOpErrorIds,
@@ -1427,6 +1436,11 @@ export const generateService = (model: any, spec: SdkSpec): GeneratedService => 
   let usesCategories = false;
   let usesDuration = false;
   const errorIds = collectOpErrorIds(selected, shapes);
+  for (const id of [...errorIds, ...order]) identifierOrThrow(local(id), "shape name");
+  for (const op of selected) {
+    identifierOrThrow(local(op.id), "operation name");
+    identifierOrThrow(opExportName(local(op.id)), "operation export name");
+  }
   const errorIdSet = new Set(errorIds);
   const errorNames = new Set(errorIds.map(local));
   const emittedNames = new Set(order.filter((id) => !errorIdSet.has(id)).map(local));

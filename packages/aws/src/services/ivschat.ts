@@ -172,13 +172,13 @@ export type UserID = redacted.Redacted<string>;
 export type ChatTokenCapability = string;
 export type ChatTokenCapabilities = string[];
 export type SessionDurationInMinutes = number;
-export type ChatTokenAttributes = { [key: string]: string | undefined };
+export type ChatTokenAttributes = { [key: string]: redacted.Redacted<string> | undefined };
 export interface CreateChatTokenRequest {
   roomIdentifier: string;
   userId: redacted.Redacted<string>;
   capabilities?: string[] | undefined;
   sessionDurationInMinutes?: number | undefined;
-  attributes?: { [key: string]: string | undefined } | undefined;
+  attributes?: { [key: string]: redacted.Redacted<string> | undefined } | undefined;
 }
 export type ChatToken = redacted.Redacted<string>;
 export interface CreateChatTokenResponse {
@@ -459,8 +459,8 @@ export const createChatToken: API.OperationMethod<
   CreateChatTokenError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(160, __c20, 0) as any as S.Schema<CreateChatTokenRequest>,
-  output: __S(161, __c20, 1) as any as S.Schema<CreateChatTokenResponse>,
+  input: __S(161, __c20, 1) as any as S.Schema<CreateChatTokenRequest>,
+  output: __S(162, __c20, 2) as any as S.Schema<CreateChatTokenResponse>,
   errors: [
     AccessDeniedException,
     PendingVerification,
@@ -494,7 +494,7 @@ export const createLoggingConfiguration: API.OperationMethod<
   CreateLoggingConfigurationError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(184, __c23, 0) as any as S.Schema<CreateLoggingConfigurationRequest>,
+  input: __S(176, __c22, 0) as any as S.Schema<CreateLoggingConfigurationRequest>,
   output: __S(196, __c24, 4) as any as S.Schema<CreateLoggingConfigurationResponse>,
   errors: [
     AccessDeniedException,
@@ -1027,7 +1027,7 @@ function __c0(j: number): any {
           maximumMessageRatePerSecond: S.optional(S.Number),
           maximumMessageLength: S.optional(S.Number),
           messageReviewHandler: S.optional(__S(8, __c1, 0)),
-          tags: S.optional(__S(176, __c22, 0)),
+          tags: S.optional(__S(184, __c23, 0)),
           loggingConfigurationIdentifiers: S.optional(__S(168, __c21, 0)),
         }).pipe(
           T.all(T.Http({ method: "POST", uri: "/CreateRoom" }), svc, auth, proto, ver, rules),
@@ -1056,7 +1056,7 @@ function __c2(j: number): any {
           maximumMessageRatePerSecond: S.optional(S.Number),
           maximumMessageLength: S.optional(S.Number),
           messageReviewHandler: S.optional(__S(8, __c1, 0)),
-          tags: S.optional(__S(176, __c22, 0)),
+          tags: S.optional(__S(184, __c23, 0)),
           loggingConfigurationIdentifiers: S.optional(__S(168, __c21, 0)),
         }),
       ).annotate({ identifier: "CreateRoomResponse" });
@@ -1200,7 +1200,7 @@ function __c12(j: number): any {
           messageReviewHandler: S.optional(__S(8, __c1, 0)),
           createTime: S.optional(T.DateFromString.pipe(T.TimestampFormat("date-time"))),
           updateTime: S.optional(T.DateFromString.pipe(T.TimestampFormat("date-time"))),
-          tags: S.optional(__S(176, __c22, 0)),
+          tags: S.optional(__S(184, __c23, 0)),
           loggingConfigurationIdentifiers: S.optional(__S(168, __c21, 0)),
         }),
       ).annotate({ identifier: "RoomSummary" });
@@ -1228,7 +1228,7 @@ function __c13(j: number): any {
         ),
       ).annotate({ identifier: "ListTagsForResourceRequest" });
     case 1:
-      return S.suspend(() => S.Struct({ tags: __S(176, __c22, 0) })).annotate({
+      return S.suspend(() => S.Struct({ tags: __S(184, __c23, 0) })).annotate({
         identifier: "ListTagsForResourceResponse",
       });
   }
@@ -1240,7 +1240,7 @@ function __c14(j: number): any {
         S.Struct({
           roomIdentifier: S.String,
           eventName: S.String,
-          attributes: S.optional(__S(176, __c22, 0)),
+          attributes: S.optional(__S(184, __c23, 0)),
         }).pipe(T.all(T.Http({ method: "POST", uri: "/SendEvent" }), svc, auth, proto, ver, rules)),
       ).annotate({ identifier: "SendEventRequest" });
   }
@@ -1251,7 +1251,7 @@ function __c15(j: number): any {
       return S.suspend(() =>
         S.Struct({
           resourceArn: S.String.pipe(T.HttpLabel("resourceArn")),
-          tags: __S(176, __c22, 0),
+          tags: __S(184, __c23, 0),
         }).pipe(
           T.all(
             T.Http({ method: "POST", uri: "/tags/{resourceArn}" }),
@@ -1336,18 +1336,20 @@ function __c19(j: number): any {
 function __c20(j: number): any {
   switch (j) {
     case 0:
+      return S.Record(S.String, /*@__PURE__*/ SensitiveString.pipe(S.optional));
+    case 1:
       return S.suspend(() =>
         S.Struct({
           roomIdentifier: S.String,
           userId: SensitiveString,
           capabilities: S.optional(__S(168, __c21, 0)),
           sessionDurationInMinutes: S.optional(S.Number),
-          attributes: S.optional(__S(176, __c22, 0)),
+          attributes: S.optional(__S(160, __c20, 0)),
         }).pipe(
           T.all(T.Http({ method: "POST", uri: "/CreateChatToken" }), svc, auth, proto, ver, rules),
         ),
       ).annotate({ identifier: "CreateChatTokenRequest" });
-    case 1:
+    case 2:
       return S.suspend(() =>
         S.Struct({
           token: S.optional(SensitiveString),
@@ -1366,17 +1368,11 @@ function __c21(j: number): any {
 function __c22(j: number): any {
   switch (j) {
     case 0:
-      return S.Record(S.String, /*@__PURE__*/ S.String.pipe(S.optional));
-  }
-}
-function __c23(j: number): any {
-  switch (j) {
-    case 0:
       return S.suspend(() =>
         S.Struct({
           name: S.optional(S.String),
           destinationConfiguration: __S(195, __c24, 3),
-          tags: S.optional(__S(176, __c22, 0)),
+          tags: S.optional(__S(184, __c23, 0)),
         }).pipe(
           T.all(
             T.Http({ method: "POST", uri: "/CreateLoggingConfiguration" }),
@@ -1388,6 +1384,12 @@ function __c23(j: number): any {
           ),
         ),
       ).annotate({ identifier: "CreateLoggingConfigurationRequest" });
+  }
+}
+function __c23(j: number): any {
+  switch (j) {
+    case 0:
+      return S.Record(S.String, /*@__PURE__*/ S.String.pipe(S.optional));
   }
 }
 function __c24(j: number): any {
@@ -1420,7 +1422,7 @@ function __c24(j: number): any {
           name: S.optional(S.String),
           destinationConfiguration: S.optional(__S(195, __c24, 3)),
           state: S.optional(S.String),
-          tags: S.optional(__S(176, __c22, 0)),
+          tags: S.optional(__S(184, __c23, 0)),
         }),
       ).annotate({ identifier: "CreateLoggingConfigurationResponse" });
   }

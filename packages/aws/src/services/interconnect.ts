@@ -261,12 +261,12 @@ export interface GetPartnerAvailabilitySearchRequest {
 }
 export type SearchStatus = "PENDING" | "PARTIAL" | "COMPLETE" | "FAILED" | (string & {});
 export interface Address {
-  street: string;
-  addressNumber?: string | undefined;
-  locality: string;
-  region: string;
-  postalCode: string;
-  country: string;
+  street: redacted.Redacted<string>;
+  addressNumber?: redacted.Redacted<string> | undefined;
+  locality: redacted.Redacted<string>;
+  region: redacted.Redacted<string>;
+  postalCode: redacted.Redacted<string>;
+  country: redacted.Redacted<string>;
 }
 export interface PartnerAvailabilitySearchMetadata {
   id: string;
@@ -1243,12 +1243,12 @@ function __c7(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          street: S.String,
-          addressNumber: S.optional(S.String),
-          locality: S.String,
-          region: S.String,
-          postalCode: S.String,
-          country: S.String,
+          street: SensitiveString,
+          addressNumber: S.optional(SensitiveString),
+          locality: SensitiveString,
+          region: SensitiveString,
+          postalCode: SensitiveString,
+          country: SensitiveString,
         }),
       ).annotate({ identifier: "Address" });
   }

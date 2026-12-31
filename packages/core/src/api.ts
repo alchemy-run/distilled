@@ -33,7 +33,7 @@ import {
 import { SdkError } from "./sdk-error.ts";
 import * as Send from "./send.ts";
 import * as Telemetry from "./telemetry.ts";
-import { idempotencyTokenSymbol } from "./trait.ts";
+import { httpSymbol, idempotencyTokenSymbol, type HttpTrait } from "./trait.ts";
 
 //#region Protocol
 
@@ -654,10 +654,18 @@ const runWith = (
     const context = fiber.context as Context.Context<any>;
     const client = Context.get(context, HttpClient.HttpClient);
     return Effect.flatMap(protocol.encode({ input, inputAst, config: cfg }), (request) =>
-      Effect.flatMap(Send.send(context, client, request), (response) =>
-        Effect.mapError(protocol.decode({ response, outputAst, errors, config: cfg }), (error) =>
-          withResponseStatus(error, response.status),
+      Effect.flatMap(
+        Send.send(
+          context,
+          client,
+          request,
+          undefined,
+          (getAnn(inputAst, httpSymbol) as HttpTrait | undefined)?.uri,
         ),
+        (response) =>
+          Effect.mapError(protocol.decode({ response, outputAst, errors, config: cfg }), (error) =>
+            withResponseStatus(error, response.status),
+          ),
       ),
     );
   });

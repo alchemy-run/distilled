@@ -23,6 +23,7 @@ import { spawn } from "node:child_process";
 import { readFileSync } from "node:fs";
 import { Readable, Writable } from "node:stream";
 import * as Effect from "effect/Effect";
+import * as Result from "effect/Result";
 import * as Socket from "effect/socket/Socket";
 import * as Stream from "effect/Stream";
 import * as Acp from "@distilled.cloud/acp";
@@ -43,7 +44,12 @@ const program = Effect.gen(function* () {
 
     // What the agent says while it works.
     yield* Acp.sessionUpdates().pipe(
-      Stream.runForEach(({ update }) => Effect.log(update.sessionUpdate)),
+      Stream.runForEach(
+        Result.match({
+          onSuccess: ({ update }) => Effect.log(update.sessionUpdate),
+          onFailure: (error) => Effect.logWarning("unreadable update", error),
+        }),
+      ),
       Effect.forkScoped,
     );
 
@@ -78,4 +84,7 @@ program.pipe(Effect.scoped, Effect.runPromise).finally(() => agent.kill());
 | Answer with a handler on `connect`: `onRequestPermission`, `onReadTextFile`, `onWriteTextFile`, `onCreateTerminal`, … | Asks and waits for your answer. Fail with `Duplex.AskRefused` to send it an error |
 
 The connection opens when the `connect` layer is built and closes with its scope. A broken or closed connection
-fails what waits with `AcpConnectionError`; a message that is not JSON-RPC fails with `AcpParseError`.
+fails what waits with `AcpConnectionError`; a message that is not JSON-RPC fails the waiting requests with `AcpParseError`.
+
+Each item of a stream is a `Result`. Under `ResponseValidation.strict` or `additionalProperties`, an update that does
+not match its schema is a failed `Result` with an `AcpParseError`, and the stream goes on. Only the connection ends it.

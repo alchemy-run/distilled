@@ -95,6 +95,9 @@ export const verify = /*@__PURE__*/ Effect.fn("StandardWebhooks.verify")(functio
     }
   }
   if (options.keys.length === 0) return yield* fail("The secret has no signing key");
+  if (options.keys.some((key) => key.byteLength === 0)) {
+    return yield* fail("The secret has an empty signing key");
+  }
 
   const candidates = signature
     .split(" ")

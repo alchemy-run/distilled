@@ -222,7 +222,12 @@ interface Built {
   readonly resumable?: ResumableUpload;
   /** The body is the caller's stream, sent once. */
   readonly oneShot: boolean;
+  /** The request's path with its `{label}` names: the `template` of `Send.send`. */
+  readonly template: string;
 }
+
+const templateOf = (base: string, path: string): string =>
+  `${base.replace(/^[a-z][a-z\d+.-]*:\/\/[^/]*/i, "").replace(/^(?!\/)/, "/")}${path}`;
 
 /**
  * The headers every request of a call carries: the bearer token, and the
@@ -389,6 +394,7 @@ const buildWith =
         return {
           request: opening(http.media.root, mediaUri, session.contentType, session.size),
           oneShot: false,
+          template: templateOf(http.media.root, http.media.path),
         } satisfies Built;
       }
 
@@ -401,7 +407,11 @@ const buildWith =
         if (body !== undefined && http.method !== "GET" && http.method !== "HEAD") {
           request = request.pipe(HttpClientRequest.bodyJsonUnsafe(body));
         }
-        return { request, oneShot: false } satisfies Built;
+        return {
+          request,
+          oneShot: false,
+          template: templateOf(http.baseUrl, http.uri),
+        } satisfies Built;
       }
 
       // A file goes to the method's upload URL (see ./media-upload.ts).
@@ -430,12 +440,14 @@ const buildWith =
             ),
           ),
           oneShot,
+          template: templateOf(http.media.root, http.media.path),
         } satisfies Built;
       }
       return {
         request: opening(http.media.root, mediaUri, contentType, size),
         resumable: { media, contentType, headers, oneShot },
         oneShot,
+        template: templateOf(http.media.root, http.media.path),
       } satisfies Built;
     });
 
@@ -569,10 +581,12 @@ const callWith =
           (error) => withResponseStatus(error, response.status),
         );
       return Effect.flatMap(builder({ input, inputAst: op.inputAst }), (built) =>
-        Effect.flatMap(Send.send(context, client, built.request, built.oneShot), (response) =>
-          built.resumable === undefined || response.status < 200 || response.status >= 300
-            ? finish(response)
-            : Effect.flatMap(uploadResumable(context, client, built.resumable, response), finish),
+        Effect.flatMap(
+          Send.send(context, client, built.request, built.oneShot, built.template),
+          (response) =>
+            built.resumable === undefined || response.status < 200 || response.status >= 300
+              ? finish(response)
+              : Effect.flatMap(uploadResumable(context, client, built.resumable, response), finish),
         ),
       );
     });
@@ -594,39 +608,42 @@ const streamWith =
       const context = fiber.context as Context.Context<any>;
       const client = Context.get(context, HttpClient.HttpClient);
       return Effect.flatMap(builder({ input, inputAst: op.inputAst }), (built) =>
-        Effect.flatMap(Send.send(context, client, built.request, built.oneShot), (response) =>
-          response.status >= 400
-            ? Effect.flatMap(
-                Effect.mapError(
-                  decode({
-                    response,
-                    outputAst: op.outputAst,
-                    errors: op.errors,
-                    config: op.config,
-                  }),
-                  (error) => withResponseStatus(error, response.status),
-                ),
-                // A failed status always decodes to a failure.
-                () =>
-                  Effect.fail(
-                    new SdkError({ message: `HTTP ${response.status} decoded as a success` }),
+        Effect.flatMap(
+          Send.send(context, client, built.request, built.oneShot, built.template),
+          (response) =>
+            response.status >= 400
+              ? Effect.flatMap(
+                  Effect.mapError(
+                    decode({
+                      response,
+                      outputAst: op.outputAst,
+                      errors: op.errors,
+                      config: op.config,
+                    }),
+                    (error) => withResponseStatus(error, response.status),
                   ),
-              )
-            : Effect.succeed<FramedBody<Failure | E | SdkError>>({
-                body: response.stream,
-                item: (json, text) => decodeSuccess(itemAst, json, text, false),
-                invalid: (text) =>
-                  new GCPParseError({
-                    body: hasSensitiveMember(itemAst) ? "[REDACTED]" : text,
-                    cause: "Invalid JSON frame",
-                  }),
-                error: (json, text) =>
-                  new UnknownGCPError({
-                    status: response.status,
-                    message: extractGCPErrorEnvelope(json).message ?? `the stream failed: ${text}`,
-                    body: json ?? text,
-                  }),
-              }),
+                  // A failed status always decodes to a failure.
+                  () =>
+                    Effect.fail(
+                      new SdkError({ message: `HTTP ${response.status} decoded as a success` }),
+                    ),
+                )
+              : Effect.succeed<FramedBody<Failure | E | SdkError>>({
+                  body: response.stream,
+                  item: (json, text) => decodeSuccess(itemAst, json, text, false),
+                  invalid: (text) =>
+                    new GCPParseError({
+                      body: hasSensitiveMember(itemAst) ? "[REDACTED]" : text,
+                      cause: "Invalid JSON frame",
+                    }),
+                  error: (json, text) =>
+                    new UnknownGCPError({
+                      status: response.status,
+                      message:
+                        extractGCPErrorEnvelope(json).message ?? `the stream failed: ${text}`,
+                      body: json ?? text,
+                    }),
+                }),
         ),
       );
     });

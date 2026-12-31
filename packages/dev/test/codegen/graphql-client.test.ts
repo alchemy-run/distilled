@@ -515,6 +515,36 @@ describe("GraphQL Query SDK generator", () => {
     expect(output).not.toContain("Redacted");
   });
 
+  test("the shared name rule marks string output fields", () => {
+    const model = convertGraphQLClient({
+      ...fixture,
+      types: [
+        ...fixture.types,
+        {
+          kind: "OBJECT",
+          name: "ApiSecret",
+          fields: [
+            field("clientSecret", named("String", "SCALAR")),
+            field("token", required(named("Int", "SCALAR"))),
+            field("password", named("User", "OBJECT")),
+            field("nextToken", named("String", "SCALAR")),
+            field("value", required(named("String", "SCALAR"))),
+          ],
+        },
+      ],
+    });
+    validateGraphQLModel(model);
+    const output = generateGraphQLClient(model, options);
+    expect(output).toContain("readonly clientSecret: Redacted.Redacted<string> | null;");
+    expect(output).toContain(
+      'clientSecret: scalarField("clientSecret", { sensitive: true, type: "String" }),',
+    );
+    expect(output).toContain("readonly value: Redacted.Redacted<string>;");
+    expect(output).toContain("readonly token: number;");
+    expect(output).toContain("readonly password: User | null;");
+    expect(output).toContain("readonly nextToken: string | null;");
+  });
+
   test("rejects a sensitive mark on a field that is not a scalar", () => {
     const model = convertGraphQLClient(fixture);
     applyOperation(model, { op: "add", path: "/types/Query/fields/me/sensitive", value: true });
