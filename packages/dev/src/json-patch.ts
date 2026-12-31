@@ -33,6 +33,12 @@ export type JsonPatch = JsonPatchOperation[];
 
 export interface PatchFile {
   description?: string;
+  /**
+   * Spec schemas (`components.schemas` names) the OpenAPI converter turns
+   * into this model even when no operation uses them, for `patches` that
+   * target one (see `extraSchemas` in the OpenAPI converter).
+   */
+  schemas?: string[];
   patches: JsonPatch;
 }
 
