@@ -194,6 +194,11 @@ export const verifySignature = ({
   toleranceSeconds = DEFAULT_WEBHOOK_TOLERANCE_SECONDS,
 }: VerifySignatureOptions): Effect.Effect<void, StripeWebhookSignatureError, TimingSafeEqual> =>
   Effect.gen(function* () {
+    if (Redacted.value(secret) === "") {
+      return yield* Effect.fail(
+        new StripeWebhookSignatureError({ message: "Stripe webhook secret is empty" }),
+      );
+    }
     const parsed = parseSignatureHeader(signature);
     if (parsed instanceof StripeWebhookSignatureError) {
       return yield* Effect.fail(parsed);
