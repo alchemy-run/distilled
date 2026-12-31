@@ -18,7 +18,7 @@ import * as fs from "node:fs/promises";
 import * as path from "node:path";
 import { writeModel } from "./models.ts";
 import { convertOpenApiToSmithy, type OpenApiConvertOptions } from "./openapi.ts";
-import { finalizeConvert } from "./patches.ts";
+import { finalizeConvert, patchSchemas } from "./patches.ts";
 import { resolveSpecPath } from "./spec-path.ts";
 
 export interface OpenApiSpecEntry {
@@ -113,10 +113,16 @@ export const runOpenApiConvert = async (o: RunOpenApiConvertOptions): Promise<vo
     }
 
     // ---- Convert, write ----
+    const patchDir = patchDirs.get(entry.name);
+    const extraSchemas =
+      patchRoot !== undefined && patchDir !== undefined
+        ? await patchSchemas(path.join(patchRoot, patchDir))
+        : [];
     const model = convertOpenApiToSmithy(spec, {
       deferNaming: true,
       ...o.options,
       ...entry.options,
+      ...(extraSchemas.length > 0 ? { extraSchemas } : {}),
     });
     const opCount = Object.values(model.shapes).filter((s: any) => s.type === "operation").length;
     const outPath = path.join(outDir, `${entry.name}.json`);

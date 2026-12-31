@@ -461,6 +461,15 @@ export interface OpenApiConvertOptions {
    */
   readonly serverStreaming?: boolean;
   /**
+   * Schemas of `components.schemas` to convert even when no operation uses
+   * them, each with every schema it references. A package's patch files
+   * list them (`schemas` in a patch file, read with `patchSchemas`), for a
+   * patch that targets a spec schema no operation reaches. A name the spec
+   * lacks fails the convert; a name an operation already reaches warns, so
+   * the patch can drop it.
+   */
+  readonly extraSchemas?: readonly string[];
+  /**
    * The inputs that ask this API for a stream, for a success response that
    * documents both a body and a stream of messages: `[{ stream: true }]`
    * for an API that answers JSON, or Server-Sent Events when the request
@@ -2903,6 +2912,21 @@ const convertOnce = (spec: unknown, options: OpenApiConvertOptions): SmithyModel
         });
       }
     }
+  }
+
+  // ---- Schemas no operation reaches, which a patch names ----
+  for (const name of options.extraSchemas ?? []) {
+    const ref = `#/components/schemas/${jsonPointerToken(name)}`;
+    if (resolvePointer(ctx.spec, ref) === undefined) {
+      throw new Error(`${options.namespace}: extraSchemas names ${name}, which the spec lacks`);
+    }
+    if ([...ctx.refs.keys()].some((key) => key.endsWith(`:${ref}`))) {
+      console.warn(
+        `   ⚠️  ${options.namespace}: an operation already uses ${name}; drop it from the patch's \`schemas\``,
+      );
+      continue;
+    }
+    convertSchema(ctx, { $ref: ref }, pascal(name), 0, "out");
   }
 
   // ---- Error shapes (one per used class) ----
