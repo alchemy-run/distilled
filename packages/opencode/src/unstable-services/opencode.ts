@@ -736,6 +736,8 @@ export interface ExperimentalArtifactsViewRequest {
   artifactID: string;
   /** Location to run the request in, sent as location[directory]. Omit to use the server's default location. */
   location?: AddExperimentalIntegrationWellknownRequestLocation | undefined;
+  /** File to serve, relative to the artifact's root. Example: `assets/app.js`. Omit to use the artifact's entry file. */
+  path?: string | undefined;
 }
 export interface ExperimentalArtifactsViewResponse {
   body: BinaryStream;
@@ -2698,6 +2700,8 @@ export interface ExperimentalSkillFileRequest {
   skillID: string;
   /** Location to run the request in, sent as location[directory]. Omit to use the server's default location. */
   location?: AddExperimentalIntegrationWellknownRequestLocation | undefined;
+  /** File to read, relative to the skill's folder. Example: `SKILL.md`. */
+  path: string;
 }
 export interface ExperimentalSkillFileResponse {
   body: BinaryStream;
@@ -6338,10 +6342,11 @@ function __c34(j: number): any {
         S.Struct({
           artifactID: S.String.pipe(T.Label()),
           location: S.optional(__S(2400, __c75, 0).pipe(T.Query(), T.QueryParams())),
+          path: S.optional(S.String.pipe(T.Label())),
         }).pipe(
           T.Http({
             method: "GET",
-            uri: "/api/experimental/artifacts/{artifactID}/view/*",
+            uri: "/api/experimental/artifacts/{artifactID}/view/{path+}",
             code: 200,
           }),
         ),
@@ -7490,8 +7495,13 @@ function __c77(j: number): any {
         S.Struct({
           skillID: S.String.pipe(T.Label()),
           location: S.optional(__S(2400, __c75, 0).pipe(T.Query(), T.QueryParams())),
+          path: S.String.pipe(T.Label()),
         }).pipe(
-          T.Http({ method: "GET", uri: "/api/experimental/skill/{skillID}/file/*", code: 200 }),
+          T.Http({
+            method: "GET",
+            uri: "/api/experimental/skill/{skillID}/file/{path+}",
+            code: 200,
+          }),
         ),
       ).annotate({ identifier: "ExperimentalSkillFileRequest" });
   }
