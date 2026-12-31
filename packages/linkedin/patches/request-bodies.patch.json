@@ -1,0 +1,841 @@
+{
+  "description": "The docs show some request bodies in a way the converter doesn't read (mostly `curl` samples), so the converted operations send no body. Fields come from the Microsoft Learn pages. Credibility signals: credibility-signal-v2 (Request Body Fields), activity-metrics (ActivityMetric Object), articles (`offLinkedInDeliverables`, update only). Profile components: profile-components (Schema), shared/references/v2/object-types. Inline creatives: article-ads-integrations and create-and-manage-creatives. Live videos: live-video-scheduled-live. Top-level fields stay optional: an update sends only what changes, and the pages disagree on whether `issuer` is required for `APP`. Not probed live.",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/shapes/com.linkedin#CredibilitySignalV2ActivityMetric",
+      "value": {
+        "type": "structure",
+        "members": {
+          "activityLabelKey": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#required": {}
+            }
+          },
+          "displayValue": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#required": {}
+            }
+          }
+        },
+        "traits": {}
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.linkedin#CredibilitySignalV2ActivityMetricsList",
+      "value": {
+        "type": "list",
+        "member": {
+          "target": "com.linkedin#CredibilitySignalV2ActivityMetric"
+        },
+        "traits": {}
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.linkedin#CredibilitySignalV2Article",
+      "value": {
+        "type": "structure",
+        "members": {
+          "articleUrl": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#required": {}
+            }
+          }
+        },
+        "traits": {}
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.linkedin#CredibilitySignalV2OffLinkedInDeliverable",
+      "value": {
+        "type": "structure",
+        "members": {
+          "article": {
+            "target": "com.linkedin#CredibilitySignalV2Article"
+          }
+        },
+        "traits": {}
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.linkedin#CredibilitySignalV2OffLinkedInDeliverablesList",
+      "value": {
+        "type": "list",
+        "member": {
+          "target": "com.linkedin#CredibilitySignalV2OffLinkedInDeliverable"
+        },
+        "traits": {}
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.linkedin#CreateCredibilitySignalV2Request",
+      "value": {
+        "type": "structure",
+        "members": {
+          "entityType": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#documentation": "The profile entity type. LinkedIn supports only `APP`."
+            }
+          },
+          "issuer": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#documentation": "The issuer value LinkedIn gave the partner."
+            }
+          },
+          "metadata": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#documentation": "A JSON-encoded string: `externalId` and `productVanityName`, and optionally `capabilityTemplateId`, `isTopUser` and `topUserPercentile`."
+            }
+          },
+          "activityMetrics": {
+            "target": "com.linkedin#CredibilitySignalV2ActivityMetricsList",
+            "traits": {
+              "smithy.api#documentation": "At most two metrics. On an update, the list replaces the stored one and an empty list clears it."
+            }
+          },
+          "username": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#documentation": "The member's username on the partner's platform. Needs `LinkedIn-Version` 202609 or later."
+            }
+          },
+          "userAccountUrl": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#documentation": "The URL of the member's account on the partner's platform. Needs `LinkedIn-Version` 202609 or later."
+            }
+          }
+        },
+        "traits": {
+          "smithy.api#input": {}
+        }
+      }
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.linkedin#CreateCredibilitySignalV2/input/target",
+      "value": "com.linkedin#CreateCredibilitySignalV2Request"
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.linkedin#ReplaceCredibilitySignalV2Request/members/entityType",
+      "value": {
+        "target": "smithy.api#String",
+        "traits": {
+          "smithy.api#documentation": "The profile entity type. LinkedIn supports only `APP`."
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.linkedin#ReplaceCredibilitySignalV2Request/members/issuer",
+      "value": {
+        "target": "smithy.api#String",
+        "traits": {
+          "smithy.api#documentation": "The issuer value LinkedIn gave the partner."
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.linkedin#ReplaceCredibilitySignalV2Request/members/metadata",
+      "value": {
+        "target": "smithy.api#String",
+        "traits": {
+          "smithy.api#documentation": "A JSON-encoded string: `externalId` and `productVanityName`, and optionally `capabilityTemplateId`, `isTopUser` and `topUserPercentile`."
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.linkedin#ReplaceCredibilitySignalV2Request/members/activityMetrics",
+      "value": {
+        "target": "com.linkedin#CredibilitySignalV2ActivityMetricsList",
+        "traits": {
+          "smithy.api#documentation": "At most two metrics. On an update, the list replaces the stored one and an empty list clears it."
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.linkedin#ReplaceCredibilitySignalV2Request/members/username",
+      "value": {
+        "target": "smithy.api#String",
+        "traits": {
+          "smithy.api#documentation": "The member's username on the partner's platform. Needs `LinkedIn-Version` 202609 or later."
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.linkedin#ReplaceCredibilitySignalV2Request/members/userAccountUrl",
+      "value": {
+        "target": "smithy.api#String",
+        "traits": {
+          "smithy.api#documentation": "The URL of the member's account on the partner's platform. Needs `LinkedIn-Version` 202609 or later."
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.linkedin#ReplaceCredibilitySignalV2Request/members/offLinkedInDeliverables",
+      "value": {
+        "target": "com.linkedin#CredibilitySignalV2OffLinkedInDeliverablesList",
+        "traits": {
+          "smithy.api#documentation": "At most two articles, for approved partners. The list replaces the stored one and an empty list clears it. Needs `entityType` `APP` and `LinkedIn-Version` 202610 or 202611."
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.linkedin#ProfileComponentLocale",
+      "value": {
+        "type": "structure",
+        "members": {
+          "country": {
+            "target": "smithy.api#String"
+          },
+          "language": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#required": {}
+            }
+          }
+        },
+        "traits": {}
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.linkedin#ProfileComponentLocalizedStringMap",
+      "value": {
+        "type": "map",
+        "key": {
+          "target": "smithy.api#String"
+        },
+        "value": {
+          "target": "smithy.api#String"
+        },
+        "traits": {}
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.linkedin#ProfileComponentMultiLocaleString",
+      "value": {
+        "type": "structure",
+        "members": {
+          "localized": {
+            "target": "com.linkedin#ProfileComponentLocalizedStringMap",
+            "traits": {
+              "smithy.api#required": {},
+              "smithy.api#documentation": "Keyed by locale, for example `en_US`."
+            }
+          },
+          "preferredLocale": {
+            "target": "com.linkedin#ProfileComponentLocale"
+          }
+        },
+        "traits": {}
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.linkedin#ProfileComponentRichText",
+      "value": {
+        "type": "structure",
+        "members": {
+          "rawText": {
+            "target": "smithy.api#String"
+          }
+        },
+        "traits": {}
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.linkedin#ProfileComponentLocalizedRichTextMap",
+      "value": {
+        "type": "map",
+        "key": {
+          "target": "smithy.api#String"
+        },
+        "value": {
+          "target": "com.linkedin#ProfileComponentRichText"
+        },
+        "traits": {}
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.linkedin#ProfileComponentMultiLocaleRichText",
+      "value": {
+        "type": "structure",
+        "members": {
+          "localized": {
+            "target": "com.linkedin#ProfileComponentLocalizedRichTextMap",
+            "traits": {
+              "smithy.api#required": {},
+              "smithy.api#documentation": "Keyed by locale, for example `en_US`."
+            }
+          },
+          "preferredLocale": {
+            "target": "com.linkedin#ProfileComponentLocale"
+          }
+        },
+        "traits": {}
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.linkedin#ProfileComponentDate",
+      "value": {
+        "type": "structure",
+        "members": {
+          "day": {
+            "target": "smithy.api#Integer"
+          },
+          "month": {
+            "target": "smithy.api#Integer"
+          },
+          "year": {
+            "target": "smithy.api#Integer"
+          }
+        },
+        "traits": {}
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.linkedin#ProfileComponentMediaContent",
+      "value": {
+        "type": "structure",
+        "members": {
+          "image": {
+            "target": "smithy.api#String"
+          },
+          "document": {
+            "target": "smithy.api#String"
+          },
+          "url": {
+            "target": "smithy.api#String"
+          }
+        },
+        "traits": {}
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.linkedin#ProfileComponentMedia",
+      "value": {
+        "type": "structure",
+        "members": {
+          "content": {
+            "target": "com.linkedin#ProfileComponentMediaContent",
+            "traits": {
+              "smithy.api#required": {},
+              "smithy.api#documentation": "Set one of `image`, `document` and `url`."
+            }
+          },
+          "title": {
+            "target": "com.linkedin#ProfileComponentMultiLocaleString"
+          },
+          "description": {
+            "target": "com.linkedin#ProfileComponentMultiLocaleString"
+          },
+          "previewImage": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#documentation": "Supported only when `content` is a `url`."
+            }
+          }
+        },
+        "traits": {}
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.linkedin#ProfileComponentMediaList",
+      "value": {
+        "type": "list",
+        "member": {
+          "target": "com.linkedin#ProfileComponentMedia"
+        },
+        "traits": {}
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.linkedin#ProfileComponentConnectedApplicationAttributes",
+      "value": {
+        "type": "structure",
+        "members": {
+          "profileCredibilitySignalUrn": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#required": {}
+            }
+          }
+        },
+        "traits": {}
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.linkedin#ProfileComponentProject",
+      "value": {
+        "type": "structure",
+        "members": {
+          "title": {
+            "target": "com.linkedin#ProfileComponentMultiLocaleString",
+            "traits": {
+              "smithy.api#required": {}
+            }
+          },
+          "description": {
+            "target": "com.linkedin#ProfileComponentMultiLocaleRichText"
+          },
+          "startMonthYear": {
+            "target": "com.linkedin#ProfileComponentDate"
+          },
+          "endMonthYear": {
+            "target": "com.linkedin#ProfileComponentDate"
+          },
+          "media": {
+            "target": "com.linkedin#ProfileComponentMediaList"
+          },
+          "connectedApplicationAttributes": {
+            "target": "com.linkedin#ProfileComponentConnectedApplicationAttributes"
+          },
+          "activityMetrics": {
+            "target": "com.linkedin#CredibilitySignalV2ActivityMetricsList",
+            "traits": {
+              "smithy.api#documentation": "At most two metrics."
+            }
+          }
+        },
+        "traits": {}
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.linkedin#ProfileComponentPosition",
+      "value": {
+        "type": "structure",
+        "members": {
+          "title": {
+            "target": "com.linkedin#ProfileComponentMultiLocaleString",
+            "traits": {
+              "smithy.api#required": {}
+            }
+          },
+          "companyName": {
+            "target": "com.linkedin#ProfileComponentMultiLocaleString",
+            "traits": {
+              "smithy.api#required": {}
+            }
+          },
+          "companyNameMemberInput": {
+            "target": "smithy.api#Boolean"
+          },
+          "companyUrn": {
+            "target": "smithy.api#String"
+          },
+          "description": {
+            "target": "com.linkedin#ProfileComponentMultiLocaleRichText"
+          },
+          "startMonthYear": {
+            "target": "com.linkedin#ProfileComponentDate"
+          },
+          "endMonthYear": {
+            "target": "com.linkedin#ProfileComponentDate"
+          },
+          "location": {
+            "target": "com.linkedin#ProfileComponentMultiLocaleString"
+          },
+          "employmentStatusUrn": {
+            "target": "smithy.api#String"
+          },
+          "promotionIndicated": {
+            "target": "smithy.api#Boolean"
+          }
+        },
+        "traits": {}
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.linkedin#ProfileComponentEntity",
+      "value": {
+        "type": "structure",
+        "members": {
+          "project": {
+            "target": "com.linkedin#ProfileComponentProject"
+          },
+          "position": {
+            "target": "com.linkedin#ProfileComponentPosition",
+            "traits": {
+              "smithy.api#documentation": "Needs `LinkedIn-Version` 202609 or later."
+            }
+          }
+        },
+        "traits": {}
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.linkedin#ProfileComponent",
+      "value": {
+        "type": "structure",
+        "members": {
+          "entity": {
+            "target": "com.linkedin#ProfileComponentEntity",
+            "traits": {
+              "smithy.api#required": {}
+            }
+          }
+        },
+        "traits": {}
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.linkedin#ProfileComponentsList",
+      "value": {
+        "type": "list",
+        "member": {
+          "target": "com.linkedin#ProfileComponent"
+        },
+        "traits": {}
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.linkedin#CreateProfileComponentRequest",
+      "value": {
+        "type": "structure",
+        "members": {
+          "elements": {
+            "target": "com.linkedin#ProfileComponentsList"
+          }
+        },
+        "traits": {
+          "smithy.api#input": {}
+        }
+      }
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.linkedin#CreateProfileComponent/input/target",
+      "value": "com.linkedin#CreateProfileComponentRequest"
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.linkedin#BatchCreateProfileComponentsRequest",
+      "value": {
+        "type": "structure",
+        "members": {
+          "elements": {
+            "target": "com.linkedin#ProfileComponentsList"
+          }
+        },
+        "traits": {
+          "smithy.api#input": {}
+        }
+      }
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.linkedin#BatchCreateProfileComponents/input/target",
+      "value": "com.linkedin#BatchCreateProfileComponentsRequest"
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.linkedin#InlineCreativeText",
+      "value": {
+        "type": "structure",
+        "members": {
+          "text": {
+            "target": "smithy.api#String"
+          }
+        },
+        "traits": {}
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.linkedin#InlineCreativeCallToAction",
+      "value": {
+        "type": "structure",
+        "members": {
+          "type": {
+            "target": "smithy.api#String"
+          }
+        },
+        "traits": {}
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.linkedin#InlineCreativeSponsoredImageVariables",
+      "value": {
+        "type": "structure",
+        "members": {
+          "clickUri": {
+            "target": "smithy.api#String"
+          },
+          "headline": {
+            "target": "com.linkedin#InlineCreativeText"
+          },
+          "description": {
+            "target": "com.linkedin#InlineCreativeText"
+          },
+          "callToAction": {
+            "target": "com.linkedin#InlineCreativeCallToAction"
+          }
+        },
+        "traits": {}
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.linkedin#InlineCreativeVariablesData",
+      "value": {
+        "type": "structure",
+        "members": {
+          "com.linkedin.ads.SponsoredImageCreativeVariables": {
+            "target": "com.linkedin#InlineCreativeSponsoredImageVariables"
+          }
+        },
+        "traits": {}
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.linkedin#InlineCreativeVariables",
+      "value": {
+        "type": "structure",
+        "members": {
+          "data": {
+            "target": "com.linkedin#InlineCreativeVariablesData"
+          }
+        },
+        "traits": {}
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.linkedin#InlineCreativeAdContext",
+      "value": {
+        "type": "structure",
+        "members": {
+          "isDsc": {
+            "target": "smithy.api#Boolean"
+          },
+          "dscAdAccount": {
+            "target": "smithy.api#String"
+          },
+          "dscStatus": {
+            "target": "smithy.api#String"
+          },
+          "dscName": {
+            "target": "smithy.api#String"
+          }
+        },
+        "traits": {}
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.linkedin#InlineCreativePost",
+      "value": {
+        "type": "structure",
+        "members": {
+          "adContext": {
+            "target": "com.linkedin#InlineCreativeAdContext"
+          },
+          "author": {
+            "target": "smithy.api#String"
+          },
+          "commentary": {
+            "target": "smithy.api#String"
+          },
+          "visibility": {
+            "target": "smithy.api#String"
+          },
+          "lifecycleState": {
+            "target": "smithy.api#String"
+          },
+          "isReshareDisabledByAuthor": {
+            "target": "smithy.api#Boolean"
+          },
+          "content": {
+            "target": "com.linkedin#CreatePostRequestContent"
+          },
+          "contentCallToActionLabel": {
+            "target": "smithy.api#String"
+          },
+          "contentLandingPage": {
+            "target": "smithy.api#String"
+          }
+        },
+        "traits": {}
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.linkedin#InlineCreativeContent",
+      "value": {
+        "type": "structure",
+        "members": {
+          "post": {
+            "target": "com.linkedin#InlineCreativePost"
+          }
+        },
+        "traits": {}
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.linkedin#InlineCreative",
+      "value": {
+        "type": "structure",
+        "members": {
+          "inlineContent": {
+            "target": "com.linkedin#InlineCreativeContent"
+          },
+          "campaign": {
+            "target": "smithy.api#String"
+          },
+          "intendedStatus": {
+            "target": "smithy.api#String"
+          },
+          "name": {
+            "target": "smithy.api#String"
+          },
+          "variables": {
+            "target": "com.linkedin#InlineCreativeVariables"
+          }
+        },
+        "traits": {}
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.linkedin#CreateInlineCreativeRequest",
+      "value": {
+        "type": "structure",
+        "members": {
+          "creative": {
+            "target": "com.linkedin#InlineCreative"
+          }
+        },
+        "traits": {
+          "smithy.api#input": {}
+        }
+      }
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.linkedin#CreateInlineCreative/input/target",
+      "value": "com.linkedin#CreateInlineCreativeRequest"
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.linkedin#CreateLiveVideoRequestAuthor",
+      "value": {
+        "type": "structure",
+        "members": {
+          "member": {
+            "target": "smithy.api#String"
+          },
+          "organization": {
+            "target": "smithy.api#String"
+          }
+        },
+        "traits": {}
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.linkedin#CreateLiveVideoRequestAnnouncementImageTitle",
+      "value": {
+        "type": "structure",
+        "members": {
+          "text": {
+            "target": "smithy.api#String"
+          },
+          "inferredLocale": {
+            "target": "smithy.api#String"
+          }
+        },
+        "traits": {}
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.linkedin#CreateLiveVideoRequestAnnouncementImage",
+      "value": {
+        "type": "structure",
+        "members": {
+          "media": {
+            "target": "smithy.api#String"
+          },
+          "title": {
+            "target": "com.linkedin#CreateLiveVideoRequestAnnouncementImageTitle"
+          }
+        },
+        "traits": {}
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.linkedin#CreateLiveVideoRequest",
+      "value": {
+        "type": "structure",
+        "members": {
+          "author": {
+            "target": "com.linkedin#CreateLiveVideoRequestAuthor",
+            "traits": {
+              "smithy.api#documentation": "Set one of `member` and `organization`."
+            }
+          },
+          "scheduledAt": {
+            "target": "smithy.api#Integer",
+            "traits": {
+              "smithy.api#documentation": "The start time in epoch milliseconds."
+            }
+          },
+          "announcementImage": {
+            "target": "com.linkedin#CreateLiveVideoRequestAnnouncementImage"
+          },
+          "name": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#documentation": "At most 75 characters."
+            }
+          }
+        },
+        "traits": {
+          "smithy.api#input": {}
+        }
+      }
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.linkedin#CreateLiveVideo/input/target",
+      "value": "com.linkedin#CreateLiveVideoRequest"
+    }
+  ]
+}
