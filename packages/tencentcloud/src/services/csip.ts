@@ -13611,6 +13611,9 @@ export interface UserItem {
   ShareFromAppID?: number | undefined;
   ShareFromUser?: string | undefined;
   IsTrialOrder?: number | undefined;
+  IsExpireWithinOneMonth?: number | undefined;
+  ManagerHasOrder?: boolean | undefined;
+  IsSelfBoughtExpired?: boolean | undefined;
 }
 export interface DescribeNetScanQuotaInfoResponse {
   UserInfo?: UserItem | undefined;
@@ -14093,6 +14096,7 @@ export interface PublicAssetInfo {
   AssetRID?: string | undefined;
   CustomTags?: CustomTagList | undefined;
   AssetTypeIconURL?: string | undefined;
+  DNSCheckStatus?: number | undefined;
 }
 export type PublicAssetInfoList = Array<PublicAssetInfo>;
 export interface DescribePublicCloudAssetsResponse {
@@ -57556,6 +57560,9 @@ function __c729(j: number): any {
           ShareFromAppID: S.optional(S.Number),
           ShareFromUser: S.optional(S.String),
           IsTrialOrder: S.optional(S.Number),
+          IsExpireWithinOneMonth: S.optional(S.Number),
+          ManagerHasOrder: S.optional(S.Boolean),
+          IsSelfBoughtExpired: S.optional(S.Boolean),
         }),
       ).annotate({ identifier: "UserItem" });
     case 1:
@@ -58395,6 +58402,7 @@ function __c757(j: number): any {
           AssetRID: S.optional(S.String),
           CustomTags: S.optional(__S(3249, __c203, 1)),
           AssetTypeIconURL: S.optional(S.String),
+          DNSCheckStatus: S.optional(S.Number),
         }),
       ).annotate({ identifier: "PublicAssetInfo" });
     case 2:
