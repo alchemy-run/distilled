@@ -1462,7 +1462,7 @@ export interface StartSandboxConnectionInput {
 }
 export interface SSMSession {
   sessionId?: string | undefined;
-  tokenValue?: string | undefined;
+  tokenValue?: redacted.Redacted<string> | undefined;
   streamUrl?: string | undefined;
 }
 export interface StartSandboxConnectionOutput {
@@ -4290,7 +4290,7 @@ function __c68(j: number): any {
       return S.suspend(() =>
         S.Struct({
           sessionId: S.optional(S.String),
-          tokenValue: S.optional(S.String),
+          tokenValue: S.optional(SensitiveString),
           streamUrl: S.optional(S.String),
         }),
       ).annotate({ identifier: "SSMSession" });
