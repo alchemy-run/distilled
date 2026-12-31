@@ -3841,15 +3841,15 @@ export type WebhookTriggerBillingParamsDocumentType =
   | "supplemental_service_credit_note"
   | "prefunding_credit_note"
   | "reconciliation_credit_note"
+  | "cor_service_invoice"
   | "credit_note"
-  | "peo_payroll_invoice"
-  | "eor_reserve_credit_note"
-  | "remote_plan_invoice"
-  | "eor_reserve_invoice"
   | "peo_service_invoice"
+  | "eor_reserve_credit_note"
+  | "eor_reserve_invoice"
+  | "peo_payroll_invoice"
   | "contractor_management_invoice"
-  | "payroll_service_invoice"
-  | "cor_service_invoice";
+  | "remote_plan_invoice"
+  | "payroll_service_invoice";
 export type WebhookTriggerBillingParamsEventType = "billing_document.issued";
 export interface WebhookTriggerBillingParams {
   document_type: WebhookTriggerBillingParamsDocumentType | (string & {});
@@ -4720,21 +4720,21 @@ export interface GetBillingDocumentPdfRequest {
 }
 export interface GetBillingDocumentPdfResponse {}
 export type GetBillingDocumentsRequestType =
+  | "cor_service_invoice"
   | "credit_note"
-  | "peo_payroll_invoice"
-  | "supplemental_service_invoice"
-  | "eor_reserve_credit_note"
-  | "prefunding_credit_note"
-  | "remote_plan_invoice"
-  | "prefunding_invoice"
-  | "eor_reserve_invoice"
   | "peo_service_invoice"
-  | "contractor_management_invoice"
-  | "payroll_service_invoice"
-  | "supplemental_service_credit_note"
   | "reconciliation_credit_note"
+  | "prefunding_invoice"
+  | "eor_reserve_credit_note"
+  | "supplemental_service_invoice"
+  | "eor_reserve_invoice"
   | "reconciliation_invoice"
-  | "cor_service_invoice";
+  | "peo_payroll_invoice"
+  | "contractor_management_invoice"
+  | "remote_plan_invoice"
+  | "supplemental_service_credit_note"
+  | "prefunding_credit_note"
+  | "payroll_service_invoice";
 export interface GetBillingDocumentsRequest {
   /** The month for the billing documents (in ISO-8601 format) */
   period?: string | undefined;
@@ -4746,21 +4746,21 @@ export interface GetBillingDocumentsRequest {
   page_size?: number | undefined;
 }
 export type BillingDocumentsResponseDataBillingDocumentsItemBillingDocumentType =
+  | "cor_service_invoice"
   | "credit_note"
-  | "peo_payroll_invoice"
-  | "supplemental_service_invoice"
-  | "eor_reserve_credit_note"
-  | "prefunding_credit_note"
-  | "remote_plan_invoice"
-  | "prefunding_invoice"
-  | "eor_reserve_invoice"
   | "peo_service_invoice"
-  | "contractor_management_invoice"
-  | "payroll_service_invoice"
-  | "supplemental_service_credit_note"
   | "reconciliation_credit_note"
+  | "prefunding_invoice"
+  | "eor_reserve_credit_note"
+  | "supplemental_service_invoice"
+  | "eor_reserve_invoice"
   | "reconciliation_invoice"
-  | "cor_service_invoice";
+  | "peo_payroll_invoice"
+  | "contractor_management_invoice"
+  | "remote_plan_invoice"
+  | "supplemental_service_credit_note"
+  | "prefunding_credit_note"
+  | "payroll_service_invoice";
 export interface BillingDocumentsResponseDataBillingDocumentsItem {
   /** The entity issuing the billing document. Null if not applicable. */
   bill_from?: string | null | undefined;
@@ -12097,26 +12097,26 @@ export interface ConflictResponse {
 }
 /** A machine-readable error code identifying the specific type of resource error. */
 export type ResourceErrorResponseMessageCode =
-  | "resource_not_eligible"
-  | "resource_already_exists"
-  | "action_unrecognized"
   | "action_invalid"
-  | "parameter_value_invalid"
+  | "action_unrecognized"
   | "parameter_invalid_date"
-  | "parameter_required_missing"
-  | "resource_not_found"
-  | "resource_restricted"
-  | "resource_invalid_state"
-  | "parameter_value_unknown"
-  | "request_body_empty"
-  | "request_internal_server_error"
+  | "parameter_map_empty"
   | "parameter_one_of_required_missing"
+  | "parameter_required_missing"
   | "parameter_too_many"
   | "parameter_unknown"
-  | "parameter_map_empty"
+  | "parameter_value_invalid"
+  | "parameter_value_unknown"
+  | "request_body_empty"
   | "request_idempotency_in_progress"
   | "request_idempotency_key_reused"
-  | "resource_not_supported_for_country";
+  | "request_internal_server_error"
+  | "resource_already_exists"
+  | "resource_invalid_state"
+  | "resource_not_eligible"
+  | "resource_not_found"
+  | "resource_not_supported_for_country"
+  | "resource_restricted";
 export interface ResourceErrorResponseMessage {
   /** A machine-readable error code identifying the specific type of resource error. */
   code?: ResourceErrorResponseMessageCode | undefined;
