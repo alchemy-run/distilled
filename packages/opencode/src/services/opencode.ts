@@ -2854,6 +2854,8 @@ export type ReadFsRequestLocation = CancelIntegrationCommandRequestLocation;
 export interface ReadFsRequest {
   /** Location to run the request in, sent as location[directory]. Omit to use the server's default location. */
   location?: CancelIntegrationCommandRequestLocation | undefined;
+  /** File to read, relative to the requested location. Example: `src/index.ts`. */
+  path: string;
 }
 export interface ReadFsResponse {
   body: BinaryStream;
@@ -10439,7 +10441,8 @@ function __c135(j: number): any {
       return S.suspend(() =>
         S.Struct({
           location: S.optional(__S(3104, __c97, 0).pipe(T.Query(), T.DeepObject())),
-        }).pipe(T.Http({ method: "GET", uri: "/api/fs/read/*", code: 200 })),
+          path: S.String.pipe(T.Label()),
+        }).pipe(T.Http({ method: "GET", uri: "/api/fs/read/{path+}", code: 200 })),
       ).annotate({ identifier: "ReadFsRequest" });
     case 1:
       return S.suspend(() =>
