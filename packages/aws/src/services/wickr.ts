@@ -150,7 +150,7 @@ export interface BatchCreateUserRequestItem {
   lastName?: redacted.Redacted<string> | undefined;
   securityGroupIds: string[];
   username: string;
-  inviteCode?: string | undefined;
+  inviteCode?: redacted.Redacted<string> | undefined;
   inviteCodeTtl?: number | undefined;
   codeValidation?: boolean | undefined;
 }
@@ -179,7 +179,7 @@ export interface User {
   challengeFailures?: number | undefined;
   isInviteExpired?: boolean | undefined;
   isUser?: boolean | undefined;
-  inviteCode?: string | undefined;
+  inviteCode?: redacted.Redacted<string> | undefined;
   codeValidation?: boolean | undefined;
   uname?: string | undefined;
 }
@@ -549,9 +549,9 @@ export interface OidcConfigInfo {
 export interface OidcTokenInfo {
   codeVerifier?: string | undefined;
   codeChallenge?: string | undefined;
-  accessToken?: string | undefined;
-  idToken?: string | undefined;
-  refreshToken?: string | undefined;
+  accessToken?: redacted.Redacted<string> | undefined;
+  idToken?: redacted.Redacted<string> | undefined;
+  refreshToken?: redacted.Redacted<string> | undefined;
   tokenType?: string | undefined;
   expiresIn?: number | undefined;
 }
@@ -947,7 +947,7 @@ export interface UpdateUserDetails {
   lastName?: redacted.Redacted<string> | undefined;
   username?: string | undefined;
   securityGroupIds?: string[] | undefined;
-  inviteCode?: string | undefined;
+  inviteCode?: redacted.Redacted<string> | undefined;
   inviteCodeTtl?: number | undefined;
   codeValidation?: boolean | undefined;
 }
@@ -966,7 +966,7 @@ export interface UpdateUserResponse {
   suspended: boolean;
   modified?: number | undefined;
   status?: number | undefined;
-  inviteCode?: string | undefined;
+  inviteCode?: redacted.Redacted<string> | undefined;
   inviteExpiration?: number | undefined;
   codeValidation?: boolean | undefined;
 }
@@ -3602,9 +3602,9 @@ function __c25(j: number): any {
         S.Struct({
           codeVerifier: S.optional(S.String),
           codeChallenge: S.optional(S.String),
-          accessToken: S.optional(S.String),
-          idToken: S.optional(S.String),
-          refreshToken: S.optional(S.String),
+          accessToken: S.optional(SensitiveString),
+          idToken: S.optional(SensitiveString),
+          refreshToken: S.optional(SensitiveString),
           tokenType: S.optional(S.String),
           expiresIn: S.optional(S.Number),
         }),
@@ -4434,7 +4434,7 @@ function __c58(j: number): any {
           lastName: S.optional(SensitiveString),
           username: S.optional(S.String),
           securityGroupIds: S.optional(__S(1008, __c63, 0)),
-          inviteCode: S.optional(S.String),
+          inviteCode: S.optional(SensitiveString),
           inviteCodeTtl: S.optional(S.Number),
           codeValidation: S.optional(S.Boolean),
         }),
@@ -4468,7 +4468,7 @@ function __c58(j: number): any {
           suspended: S.Boolean,
           modified: S.optional(S.Number),
           status: S.optional(S.Number),
-          inviteCode: S.optional(S.String),
+          inviteCode: S.optional(SensitiveString),
           inviteExpiration: S.optional(S.Number),
           codeValidation: S.optional(S.Boolean),
         }),
@@ -4494,7 +4494,7 @@ function __c60(j: number): any {
           lastName: S.optional(SensitiveString),
           securityGroupIds: __S(1008, __c63, 0),
           username: S.String,
-          inviteCode: S.optional(S.String),
+          inviteCode: S.optional(SensitiveString),
           inviteCodeTtl: S.optional(S.Number),
           codeValidation: S.optional(S.Boolean),
         }),
@@ -4552,7 +4552,7 @@ function __c61(j: number): any {
           challengeFailures: S.optional(S.Number),
           isInviteExpired: S.optional(S.Boolean),
           isUser: S.optional(S.Boolean),
-          inviteCode: S.optional(S.String),
+          inviteCode: S.optional(SensitiveString),
           codeValidation: S.optional(S.Boolean),
           uname: S.optional(S.String),
         }),

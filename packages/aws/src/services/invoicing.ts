@@ -269,7 +269,7 @@ export interface TestEnvPreferenceInput {
   BuyerIdentifier: string;
   SupplierDomain: SupplierDomain;
   SupplierIdentifier: string;
-  ProcurementPortalSharedSecret?: string | undefined;
+  ProcurementPortalSharedSecret?: redacted.Redacted<string> | undefined;
   ProcurementPortalInstanceEndpoint?: string | undefined;
   EinvoiceDeliveryEmail?: redacted.Redacted<string> | undefined;
 }
@@ -412,7 +412,7 @@ export interface TestEnvPreference {
   BuyerIdentifier: string;
   SupplierDomain: SupplierDomain;
   SupplierIdentifier: string;
-  ProcurementPortalSharedSecret?: string | undefined;
+  ProcurementPortalSharedSecret?: redacted.Redacted<string> | undefined;
   ProcurementPortalInstanceEndpoint?: string | undefined;
   PurchaseOrderRetrievalEndpoint?: string | undefined;
   EinvoiceDeliveryEmail?: redacted.Redacted<string> | undefined;
@@ -436,7 +436,7 @@ export interface ProcurementPortalPreference {
   SupplierDomain: SupplierDomain;
   SupplierIdentifier: string;
   Selector?: ProcurementPortalPreferenceSelector | undefined;
-  ProcurementPortalSharedSecret?: string | undefined;
+  ProcurementPortalSharedSecret?: redacted.Redacted<string> | undefined;
   ProcurementPortalInstanceEndpoint?: string | undefined;
   PurchaseOrderRetrievalEndpoint?: string | undefined;
   TestEnvPreference?: TestEnvPreference | undefined;
@@ -1684,7 +1684,7 @@ function __c6(j: number): any {
           BuyerIdentifier: S.String,
           SupplierDomain: S.String,
           SupplierIdentifier: S.String,
-          ProcurementPortalSharedSecret: S.optional(S.String),
+          ProcurementPortalSharedSecret: S.optional(SensitiveString),
           ProcurementPortalInstanceEndpoint: S.optional(S.String),
           PurchaseOrderRetrievalEndpoint: S.optional(S.String),
           EinvoiceDeliveryEmail: S.optional(SensitiveString),
@@ -1702,7 +1702,7 @@ function __c6(j: number): any {
           SupplierDomain: S.String,
           SupplierIdentifier: S.String,
           Selector: S.optional(__S(480, __c30, 0)),
-          ProcurementPortalSharedSecret: S.optional(S.String),
+          ProcurementPortalSharedSecret: S.optional(SensitiveString),
           ProcurementPortalInstanceEndpoint: S.optional(S.String),
           PurchaseOrderRetrievalEndpoint: S.optional(S.String),
           TestEnvPreference: S.optional(__S(97, __c6, 1)),
@@ -2286,7 +2286,7 @@ function __c33(j: number): any {
           BuyerIdentifier: S.String,
           SupplierDomain: S.String,
           SupplierIdentifier: S.String,
-          ProcurementPortalSharedSecret: S.optional(S.String),
+          ProcurementPortalSharedSecret: S.optional(SensitiveString),
           ProcurementPortalInstanceEndpoint: S.optional(S.String),
           EinvoiceDeliveryEmail: S.optional(SensitiveString),
         }),

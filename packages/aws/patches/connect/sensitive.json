@@ -1,0 +1,30 @@
+{
+  "description": "The AWS API reference documents ConnectionToken, ParticipantToken as a credential, a key or a one-time code, and the model does not mark them sensitive.",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/shapes/com.amazonaws.connect#ConnectionCredentials/members/ConnectionToken/traits/smithy.api#sensitive",
+      "value": {}
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.amazonaws.connect#ParticipantTokenCredentials/members/ParticipantToken/traits/smithy.api#sensitive",
+      "value": {}
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.amazonaws.connect#StartAssistantContactResponse/members/ParticipantToken/traits/smithy.api#sensitive",
+      "value": {}
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.amazonaws.connect#StartChatContactResponse/members/ParticipantToken/traits/smithy.api#sensitive",
+      "value": {}
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.amazonaws.connect#StartWebRTCContactResponse/members/ParticipantToken/traits/smithy.api#sensitive",
+      "value": {}
+    }
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "description": "The AWS API reference documents deviceCode as the code a device exchanges for a session token, and the model does not mark it sensitive.",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/shapes/com.amazonaws.ssooidc#CreateTokenRequest/members/deviceCode/traits/smithy.api#sensitive",
+      "value": {}
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.amazonaws.ssooidc#StartDeviceAuthorizationResponse/members/deviceCode/traits/smithy.api#sensitive",
+      "value": {}
+    }
+  ]
+}

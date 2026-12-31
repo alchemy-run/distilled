@@ -1,0 +1,50 @@
+{
+  "description": "The AWS API reference documents authKey as a credential, a key or a one-time code, and the model does not mark it sensitive.",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/shapes/com.amazonaws.directconnect#BGPPeer/members/authKey/traits/smithy.api#sensitive",
+      "value": {}
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.amazonaws.directconnect#NewBGPPeer/members/authKey/traits/smithy.api#sensitive",
+      "value": {}
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.amazonaws.directconnect#NewPrivateVirtualInterface/members/authKey/traits/smithy.api#sensitive",
+      "value": {}
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.amazonaws.directconnect#NewPrivateVirtualInterfaceAllocation/members/authKey/traits/smithy.api#sensitive",
+      "value": {}
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.amazonaws.directconnect#NewPublicVirtualInterface/members/authKey/traits/smithy.api#sensitive",
+      "value": {}
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.amazonaws.directconnect#NewPublicVirtualInterfaceAllocation/members/authKey/traits/smithy.api#sensitive",
+      "value": {}
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.amazonaws.directconnect#NewTransitVirtualInterface/members/authKey/traits/smithy.api#sensitive",
+      "value": {}
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.amazonaws.directconnect#NewTransitVirtualInterfaceAllocation/members/authKey/traits/smithy.api#sensitive",
+      "value": {}
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.amazonaws.directconnect#VirtualInterface/members/authKey/traits/smithy.api#sensitive",
+      "value": {}
+    }
+  ]
+}

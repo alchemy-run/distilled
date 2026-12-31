@@ -1428,7 +1428,7 @@ export interface HlsAkamaiSettings {
   NumRetries?: number | undefined;
   RestartDelay?: number | undefined;
   Salt?: string | undefined;
-  Token?: string | undefined;
+  Token?: redacted.Redacted<string> | undefined;
 }
 export interface HlsBasicPutSettings {
   ConnectionRetryInterval?: number | undefined;
@@ -16097,7 +16097,7 @@ function __c51(j: number): any {
           NumRetries: S.optional(S.Number),
           RestartDelay: S.optional(S.Number),
           Salt: S.optional(S.String),
-          Token: S.optional(S.String),
+          Token: S.optional(SensitiveString),
         }).pipe(
           S.encodeKeys({
             ConnectionRetryInterval: "connectionRetryInterval",

@@ -3,6 +3,7 @@
  */
 
 import * as Effect from "effect/Effect";
+import * as Redacted from "effect/Redacted";
 import { createLazyProvider, regionFromEnv } from "../credentials-service.ts";
 import type { RegionName } from "../region.ts";
 import type { CredentialSource } from "./credential-source.ts";
@@ -43,10 +44,8 @@ export const temporaryCredentialsSource = (
       RoleSessionName: options.params.RoleSessionName ?? `aws-sdk-js-${Date.now()}`,
     };
     if (params.SerialNumber && params.TokenCode === undefined) {
-      params.TokenCode = yield* mfaCode(
-        params.SerialNumber,
-        "Temporary credentials",
-        options.mfaCodeProvider,
+      params.TokenCode = Redacted.make(
+        yield* mfaCode(params.SerialNumber, "Temporary credentials", options.mfaCodeProvider),
       );
     }
     const sourceCredentials = yield* options.masterCredentials ?? envSource;
