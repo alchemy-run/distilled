@@ -1442,7 +1442,6 @@ export interface ConfigInfoEncodedExperimental {
   console_watches?: boolean | undefined;
   model_promotions?: boolean | undefined;
   model_speeds?: boolean | undefined;
-  tool_updates?: boolean | undefined;
   full_codemode?: boolean | undefined;
   codemode_repl?: boolean | undefined;
   codemode_agents?: boolean | undefined;
@@ -1457,6 +1456,7 @@ export interface ConfigInfoEncodedExperimental {
   mcp_apps?: boolean | undefined;
   sidebar_multi_select?: boolean | undefined;
   side_threads?: boolean | undefined;
+  remote_gui_plugins?: boolean | undefined;
   video_generate?: ConfigInfoEncodedExperimentalVideoGenerate | undefined;
   part_rows?: boolean | undefined;
   image_generate?: ConfigInfoEncodedExperimentalImageGenerate | undefined;
@@ -2820,26 +2820,16 @@ export interface MoveSessionRequest {
 }
 export interface MoveSessionResponse {}
 export type PluginGuiRequestLocation = CancelIntegrationCommandRequestLocation;
-export type PluginGuiRequestInclude = "files";
 export interface PluginGuiRequest {
   /** Location to run the request in, sent as location[directory]. Omit to use the server's default location. */
   location?: CancelIntegrationCommandRequestLocation | undefined;
   id: string;
-  include?: PluginGuiRequestInclude | (string & {}) | undefined;
-  revision?: string | undefined;
 }
-export interface PluginGuiFile {
-  path: string;
-  content: string;
-}
-export type PluginGuiBundleFilesList = Array<PluginGuiFile>;
 export interface PluginGuiBundle {
   directory: string;
   manifest: string;
   revision: string;
   options: unknown;
-  files?: PluginGuiBundleFilesList | undefined;
-  filesError?: string | undefined;
 }
 export interface PluginGuiResponse {
   location: LocationPublicRef;
@@ -4657,6 +4647,7 @@ export interface JobImage {
   progress?: JobProgress | undefined;
   path: string;
   model: string;
+  callID?: string | undefined;
 }
 export type JobVideoKind = "video";
 export interface JobVideo {
@@ -4668,6 +4659,7 @@ export interface JobVideo {
   time: ShellInfoTime;
   progress?: JobProgress | undefined;
   path: string;
+  callID?: string | undefined;
 }
 export type JobCodeModeKind = "codemode";
 export interface JobCodeMode {
@@ -6977,7 +6969,7 @@ export const moveSession: API.OperationMethod<
 }));
 
 export type PluginGuiError = BadRequest | NotFound | OpencodeOpError;
-/** Read plugin GUI manifest Read an active plugin's Psychoscript `./gui-experimental` manifest descriptor (`directory`, `manifest`, `revision`, and `options`). Pass `include=files` to also return the folder's UTF-8 source and asset files for web and remote clients. Fails with not found when no active plugin has the id or the plugin exports no supported `./gui-experimental` manifest. */
+/** Read plugin GUI manifest Read an active plugin's Psychoscript `./gui-experimental` manifest descriptor (`directory`, `manifest`, `revision`, and `options`). Fails with not found when no active plugin has the id or the plugin exports no supported `./gui-experimental` manifest. */
 export const pluginGui: API.OperationMethod<
   PluginGuiRequest,
   PluginGuiResponse,
@@ -6985,7 +6977,7 @@ export const pluginGui: API.OperationMethod<
   OpencodeOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(4256, __c133, 0) as any as S.Schema<PluginGuiRequest>,
-  output: __S(4260, __c133, 4) as any as S.Schema<PluginGuiResponse>,
+  output: __S(4258, __c133, 2) as any as S.Schema<PluginGuiResponse>,
   errors: [BadRequest, NotFound],
   serviceErrors: OpencodeServiceErrors,
   protocol: OpencodeProtocol,
@@ -10391,35 +10383,22 @@ function __c133(j: number): any {
         S.Struct({
           location: S.optional(__S(3104, __c97, 0).pipe(T.Query(), T.DeepObject())),
           id: S.String.pipe(T.Query()),
-          include: S.optional(S.String.pipe(T.Query())),
-          revision: S.optional(S.String.pipe(T.Query())),
         }).pipe(T.Http({ method: "GET", uri: "/api/plugin/gui", code: 200 })),
       ).annotate({ identifier: "PluginGuiRequest" });
     case 1:
-      return S.suspend(() =>
-        S.Struct({
-          path: S.String,
-          content: S.String,
-        }),
-      ).annotate({ identifier: "PluginGuiFile" });
-    case 2:
-      return S.Array(__S(4257, __c133, 1));
-    case 3:
       return S.suspend(() =>
         S.Struct({
           directory: S.String,
           manifest: S.String,
           revision: S.String,
           options: S.Unknown,
-          files: S.optional(__S(4258, __c133, 2)),
-          filesError: S.optional(S.String),
         }),
       ).annotate({ identifier: "PluginGuiBundle" });
-    case 4:
+    case 2:
       return S.suspend(() =>
         S.Struct({
           location: __S(2080, __c65, 0),
-          data: __S(4259, __c133, 3),
+          data: __S(4257, __c133, 1),
         }),
       ).annotate({ identifier: "PluginGuiResponse" });
   }
