@@ -2,6 +2,7 @@
 
 import { readIntrospection, type TypeRef } from "./graphql.ts";
 import { jsonSchemaToTs, type JsonSchema } from "./json-schema-ts.ts";
+import { identifierOrThrow } from "./naming.ts";
 import { isSensitiveMemberName } from "./openapi.ts";
 
 export interface GraphQLArgument {
@@ -213,10 +214,13 @@ export const validateGraphQLModel = (model: GraphQLModel): void => {
   }
   for (const error of model.globalErrors) checkError(error, "globalErrors");
   for (const [name, type] of Object.entries(model.types)) {
+    identifierOrThrow(name, "GraphQL type");
     for (const [fieldName, field] of Object.entries(type.fields ?? {})) {
+      identifierOrThrow(fieldName, `${name}: GraphQL field`);
       const coordinate = `${name}.${fieldName}`;
       checkType(field.type, coordinate);
       for (const [argName, arg] of Object.entries(field.args)) {
+        identifierOrThrow(argName, `${coordinate}: GraphQL argument`);
         const at = `${coordinate}(${argName})`;
         checkInput(arg, at);
         if (arg.directive && name !== model.queryType && name !== model.mutationType)
@@ -231,6 +235,7 @@ export const validateGraphQLModel = (model: GraphQLModel): void => {
         throw new Error(`${coordinate}: only scalar fields can be sensitive`);
     }
     for (const [fieldName, field] of Object.entries(type.inputFields ?? {})) {
+      identifierOrThrow(fieldName, `${name}: GraphQL input field`);
       const at = `${name}.${fieldName}`;
       checkInput(field, at);
       if (field.directive) throw new Error(`${at}: an input field can't be sent in a directive`);
