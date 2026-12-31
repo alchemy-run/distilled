@@ -39,6 +39,19 @@ const Live = Layer.mergeAll(
 program.pipe(Effect.provide(Live), Effect.runPromise);
 ```
 
+## Downloading files
+
+`Storage.getObjects` returns an object as a stream of bytes, and
+`Storage.getObjectsMetadata` returns its JSON metadata. Every method that Google
+marks as a media download has the same pair, such as Drive's `getFiles` and
+`getFilesMetadata`. A method with no JSON response, such as Drive's
+`exportFiles`, has only the download.
+
+```ts
+const { body, contentType } = yield* Storage.getObjects({ bucket, object }); // body: Stream<Uint8Array, …>
+const { size, md5Hash } = yield* Storage.getObjectsMetadata({ bucket, object });
+```
+
 ## Auth
 
 `CredentialsFromEnv` reads `GOOGLE_ACCESS_TOKEN` (required) and
