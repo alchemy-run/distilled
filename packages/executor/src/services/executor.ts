@@ -345,7 +345,7 @@ export class AccountSelectionInvalid
           /*@__PURE__*/ S.suspend(() => S.Unknown),
           /*@__PURE__*/ S.suspend(() => S.Unknown),
           /*@__PURE__*/ S.suspend(() => S.Unknown),
-          /*@__PURE__*/ S.suspend(() => __S(192, __c6, 0)),
+          /*@__PURE__*/ S.suspend(() => __S(128, __c4, 0)),
           /*@__PURE__*/ S.suspend(() => S.Unknown),
           /*@__PURE__*/ S.suspend(() => S.Unknown),
           S.String,
@@ -537,7 +537,7 @@ export class AppNotDeployed
           /*@__PURE__*/ S.suspend(() => S.Unknown),
           /*@__PURE__*/ S.suspend(() => S.Unknown),
           /*@__PURE__*/ S.suspend(() => S.Unknown),
-          /*@__PURE__*/ S.suspend(() => __S(4320, __c135, 0)),
+          /*@__PURE__*/ S.suspend(() => __S(4288, __c134, 0)),
           /*@__PURE__*/ S.suspend(() => S.Unknown),
           /*@__PURE__*/ S.suspend(() => S.Unknown),
           /*@__PURE__*/ S.suspend(() => S.Unknown),
@@ -573,7 +573,7 @@ export class AppNotFound
       message: S.String,
       body: /*@__PURE__*/ S.optional(
         /*@__PURE__*/ S.Union([
-          /*@__PURE__*/ S.suspend(() => __S(4320, __c135, 0)),
+          /*@__PURE__*/ S.suspend(() => __S(4288, __c134, 0)),
           /*@__PURE__*/ S.suspend(() => S.Unknown),
           /*@__PURE__*/ S.suspend(() => S.Unknown),
           /*@__PURE__*/ S.suspend(() => S.Unknown),
@@ -742,7 +742,7 @@ export class AppUiUnavailable
   )
 {
   declare readonly message: string;
-  declare readonly body?: Error503Body8 | string;
+  declare readonly body?: Error503Body10 | string;
   declare readonly headers?: { readonly [key: string]: string };
   declare readonly retryAfter?: Duration.Duration;
 }
@@ -761,7 +761,7 @@ export class AppUnavailable
   )
 {
   declare readonly message: string;
-  declare readonly body?: Error503Body9 | string;
+  declare readonly body?: Error503Body11 | string;
   declare readonly headers?: { readonly [key: string]: string };
   declare readonly retryAfter?: Duration.Duration;
 }
@@ -842,6 +842,8 @@ export class AuthenticationUnavailable
           /*@__PURE__*/ S.suspend(() => S.Unknown),
           /*@__PURE__*/ S.suspend(() => S.Unknown),
           /*@__PURE__*/ S.suspend(() => S.Unknown),
+          /*@__PURE__*/ S.suspend(() => S.Unknown),
+          /*@__PURE__*/ S.suspend(() => S.Unknown),
           S.String,
         ]),
       ),
@@ -855,14 +857,16 @@ export class AuthenticationUnavailable
   declare readonly body?:
     | AuthenticationUnavailableEncoded
     | Error503Body3
-    | Error503Body9
-    | Error503Body8
-    | Error503Body5
+    | Error503Body11
+    | Error503Body10
+    | Error503Body7
     | Error503Body
     | Error503Body2
-    | Error503Body4
-    | Error503Body7
     | Error503Body6
+    | Error503Body4
+    | Error503Body9
+    | Error503Body5
+    | Error503Body8
     | string;
   declare readonly headers?: { readonly [key: string]: string };
   declare readonly retryAfter?: Duration.Duration;
@@ -1137,7 +1141,7 @@ export class FeedbackUnavailable
   )
 {
   declare readonly message: string;
-  declare readonly body?: Error503Body6 | string;
+  declare readonly body?: Error503Body8 | string;
   declare readonly headers?: { readonly [key: string]: string };
   declare readonly retryAfter?: Duration.Duration;
 }
@@ -1254,7 +1258,7 @@ export class GroupsUnavailable
   )
 {
   declare readonly message: string;
-  declare readonly body?: Error503Body5 | string;
+  declare readonly body?: Error503Body7 | string;
   declare readonly headers?: { readonly [key: string]: string };
   declare readonly retryAfter?: Duration.Duration;
 }
@@ -1308,7 +1312,7 @@ export class NewFormatAppAccounts
       body: /*@__PURE__*/ S.optional(
         /*@__PURE__*/ S.Union([
           /*@__PURE__*/ S.suspend(() => S.Unknown),
-          /*@__PURE__*/ S.suspend(() => __S(4320, __c135, 0)),
+          /*@__PURE__*/ S.suspend(() => __S(4288, __c134, 0)),
           S.String,
         ]),
       ),
@@ -1629,7 +1633,7 @@ export class OrganizationIconUnavailable
   )
 {
   declare readonly message: string;
-  declare readonly body?: Error503Body4 | string;
+  declare readonly body?: Error503Body6 | string;
   declare readonly headers?: { readonly [key: string]: string };
   declare readonly retryAfter?: Duration.Duration;
 }
@@ -2201,7 +2205,7 @@ export class ToolCallLogBusy
   )
 {
   declare readonly message: string;
-  declare readonly body?: Error503Body7 | string;
+  declare readonly body?: Error503Body9 | string;
   declare readonly headers?: { readonly [key: string]: string };
   declare readonly retryAfter?: Duration.Duration;
 }
@@ -2238,6 +2242,29 @@ export class ToolKindMismatch
   declare readonly message: string;
   declare readonly body?: Error409Body13 | string;
   declare readonly headers?: { readonly [key: string]: string };
+}
+
+export class ToolListingBusy
+  extends /*@__PURE__*/ T.applyErrorMatchers(
+    /*@__PURE__*/ S.TaggedError<ToolListingBusy>()("ToolListingBusy", {
+      message: S.String,
+      body: /*@__PURE__*/ S.optional(
+        /*@__PURE__*/ S.Union([
+          /*@__PURE__*/ S.suspend(() => S.Unknown),
+          /*@__PURE__*/ S.suspend(() => S.Unknown),
+          S.String,
+        ]),
+      ),
+      headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
+      retryAfter: /*@__PURE__*/ S.optional(S.Duration),
+    }).pipe(C.withServerError),
+    [{ status: 503, body: { "/_tag": "ToolListingBusy" } }],
+  )
+{
+  declare readonly message: string;
+  declare readonly body?: Error503Body4 | Error503Body5 | string;
+  declare readonly headers?: { readonly [key: string]: string };
+  declare readonly retryAfter?: Duration.Duration;
 }
 
 export class ToolListingTimedOut
@@ -3322,6 +3349,7 @@ export interface AccountsOauthSetupRequest {
   organization: string;
   provider: string;
   method: string;
+  account?: string | undefined;
 }
 export type AccountsOauthSetupResponseBodyCase0Mode = "automatic" | "client-required";
 export type AccountsOauthSetupResponseBodyCase0ScopesList = Array<string>;
@@ -3398,6 +3426,7 @@ export interface AccountsOauthSetupResponseBodyCase0 {
     | undefined;
   userScopes?: AccountsOauthSetupResponseBodyCase0UserScopesList | null | undefined;
   chooseAgain?: boolean | undefined;
+  callbackUnknown?: boolean | undefined;
   clients: AccountsOauthSetupResponseBodyCase0ClientsList;
 }
 export type AccountsOauthSetupResponseBodyCase1Mode = "automatic" | "client-required";
@@ -8166,6 +8195,8 @@ export interface DeployAppRequest {
   app: string;
   body: DeployAppRequestBody;
 }
+export type DeployAppResponseWarningsItem = ActivateAppResponseWarningsItem;
+export type DeployAppResponseWarningsList = Array<ActivateAppResponseWarningsItem>;
 export type DeployAppResponseAppCopiedFrom = ActivateAppResponseCopiedFrom;
 export type DeployAppResponseAppRequirementsCapabilities =
   ActivateAppResponseRequirementsCapabilities;
@@ -9252,8 +9283,6 @@ export interface DeployAppResponseSettingsItem {
 }
 /** The settings the app declares: each one's name, whether it is a secret, and whether it has a value yet (one a person set, the app's default, or one Executor generates). Never a value. A person sets them on the app's Settings page; empty when the app declares none. */
 export type DeployAppResponseSettingsList = Array<DeployAppResponseSettingsItem>;
-export type DeployAppResponseWarningsItem = ActivateAppResponseWarningsItem;
-export type DeployAppResponseWarningsList = Array<ActivateAppResponseWarningsItem>;
 export type DeployAppResponseAccountChangesRequiredList = Array<string>;
 export type DeployAppResponseAccountChangesNoLongerRequiredList = Array<string>;
 /** The accounts (`name (scope)`) whose existing links now need linking again: the new version asks for a scope a link was neither granted nor asked for, or signs in somewhere else. */
@@ -9275,6 +9304,7 @@ export interface DeployAppResponseAccountHooks {
   onUnlink: DeployAppResponseAccountHooksOnUnlink;
 }
 export interface DeployAppResponse {
+  warnings?: DeployAppResponseWarningsList | undefined;
   app: DeployAppResponseApp;
   version?: DeployAppResponseVersion | undefined;
   deployment?: DeployAppResponseVersion | undefined;
@@ -9283,7 +9313,6 @@ export interface DeployAppResponse {
   publicPaths?: DeployAppResponsePublicPathsList | undefined;
   /** The settings the app declares: each one's name, whether it is a secret, and whether it has a value yet (one a person set, the app's default, or one Executor generates). Never a value. A person sets them on the app's Settings page; empty when the app declares none. */
   settings?: DeployAppResponseSettingsList | undefined;
-  warnings?: DeployAppResponseWarningsList | undefined;
   accountChanges?: DeployAppResponseAccountChanges | undefined;
   accountHooks?: DeployAppResponseAccountHooks | undefined;
 }
@@ -11704,6 +11733,8 @@ export interface GetAppAccountRequirementResponse {
   provider: string;
   cardinality: GetAppAccountRequirementResponseCardinality;
   accounts: GetAppAccountRequirementResponseAccountsList;
+  /** This is the Executor app the organization started with, and somebody changed it. Executor links nobody's access to a changed version by itself, so you decide whether to link an account to it. Present only while you have none linked. */
+  changedApp?: boolean | undefined;
 }
 export interface GetAppAuthoringRequest {
   organization: string;
@@ -12870,6 +12901,8 @@ export interface GetUserAccountRequirementResponse {
   provider: string;
   cardinality: GetUserAccountRequirementResponseCardinality;
   accounts: GetUserAccountRequirementResponseAccountsList;
+  /** This is the Executor app the organization started with, and somebody changed it. Executor links nobody's access to a changed version by itself, so you decide whether to link an account to it. Present only while you have none linked. */
+  changedApp?: boolean | undefined;
 }
 export interface GetViewerRequest {}
 export interface GetViewerResponse {
@@ -23544,13 +23577,13 @@ export interface AppUiUnavailableEncoded {
   _tag: AppUiUnavailableEncodedTag;
   message: string;
 }
-export type Error503Body8 = AppUiUnavailableEncoded | AuthenticationUnavailableEncoded;
+export type Error503Body10 = AppUiUnavailableEncoded | AuthenticationUnavailableEncoded;
 export type AppUnavailableEncodedTag = "AppUnavailable";
 export interface AppUnavailableEncoded {
   _tag: AppUnavailableEncodedTag;
   message: string;
 }
-export type Error503Body9 = AppUnavailableEncoded | AuthenticationUnavailableEncoded;
+export type Error503Body11 = AppUnavailableEncoded | AuthenticationUnavailableEncoded;
 export type AppWebhooksActiveEncodedTag = "AppWebhooksActive";
 /** Remove the app's webhook subscriptions before deleting it. */
 export interface AppWebhooksActiveEncoded {
@@ -23585,7 +23618,7 @@ export interface GroupsUnavailableEncoded {
   _tag: GroupsUnavailableEncodedTag;
   message: string;
 }
-export type Error503Body5 = GroupsUnavailableEncoded | AuthenticationUnavailableEncoded;
+export type Error503Body7 = GroupsUnavailableEncoded | AuthenticationUnavailableEncoded;
 export type Error503Body2 = SourceUnavailableEncoded | AuthenticationUnavailableEncoded;
 export type OrganizationIconUnavailableEncodedTag = "OrganizationIconUnavailable";
 /** Executor's image storage could not complete this request. Try again. */
@@ -23593,7 +23626,21 @@ export interface OrganizationIconUnavailableEncoded {
   _tag: OrganizationIconUnavailableEncodedTag;
   message: string;
 }
-export type Error503Body4 = OrganizationIconUnavailableEncoded | AuthenticationUnavailableEncoded;
+export type Error503Body6 = OrganizationIconUnavailableEncoded | AuthenticationUnavailableEncoded;
+export type ToolListingBusyEncodedTag = "ToolListingBusy";
+export type ToolListingBusyEncodedWaitedMsCase1 = "Infinity" | "-Infinity" | "NaN";
+export type ToolListingBusyEncodedWaitedMs = number | ToolListingBusyEncodedWaitedMsCase1;
+export type ToolListingBusyEncodedRecovery = OAuthSetupFailedEncodedRecovery;
+export interface ToolListingBusyEncoded {
+  _tag: ToolListingBusyEncodedTag;
+  /** App ID, such as app_..., from the app's `id`. An app's slug or name is not accepted. */
+  app: string;
+  version: string;
+  waitedMs: ToolListingBusyEncodedWaitedMs;
+  message: string;
+  recovery: OAuthSetupFailedEncodedRecovery;
+}
+export type Error503Body4 = ToolListingBusyEncoded | AuthenticationUnavailableEncoded;
 export type ToolCallLogBusyEncodedTag = "ToolCallLogBusy";
 export type ToolCallLogBusyEncodedRecovery = OAuthSetupFailedEncodedRecovery;
 /** Executor stopped reading the tool call log because it took too long. Try again, or narrow the time range, filters or search. */
@@ -23602,14 +23649,31 @@ export interface ToolCallLogBusyEncoded {
   message: string;
   recovery: OAuthSetupFailedEncodedRecovery;
 }
-export type Error503Body7 = AuthenticationUnavailableEncoded | ToolCallLogBusyEncoded;
+export type Error503Body9 = AuthenticationUnavailableEncoded | ToolCallLogBusyEncoded;
+export type ToolListingBusyWithReferenceTag = "ToolListingBusy";
+export type ToolListingBusyWithReferenceWaitedMsCase1 = "Infinity" | "-Infinity" | "NaN";
+export type ToolListingBusyWithReferenceWaitedMs =
+  | number
+  | ToolListingBusyWithReferenceWaitedMsCase1;
+export type ToolListingBusyWithReferenceRecovery = OAuthSetupFailedEncodedRecovery;
+export interface ToolListingBusyWithReference {
+  _tag: ToolListingBusyWithReferenceTag;
+  /** App ID, such as app_..., from the app's `id`. An app's slug or name is not accepted. */
+  app: string;
+  version: string;
+  waitedMs: ToolListingBusyWithReferenceWaitedMs;
+  message: string;
+  recovery: OAuthSetupFailedEncodedRecovery;
+  reference?: string | undefined;
+}
+export type Error503Body5 = ToolListingBusyWithReference | AuthenticationUnavailableEncoded;
 export type FeedbackUnavailableEncodedTag = "FeedbackUnavailable";
 /** Executor could not confirm that the feedback was received. Try again later. */
 export interface FeedbackUnavailableEncoded {
   _tag: FeedbackUnavailableEncodedTag;
   message: string;
 }
-export type Error503Body6 = FeedbackUnavailableEncoded | AuthenticationUnavailableEncoded;
+export type Error503Body8 = FeedbackUnavailableEncoded | AuthenticationUnavailableEncoded;
 export type Error422Body7 = AuthMethodInvalidEncoded | OAuthSetupFailedEncoded;
 export type CatalogUnavailableEncodedTag = "CatalogUnavailable";
 /** This Executor server could not read its app catalog feed just now, so this request to list or add Executor's official apps did not complete. Nothing was added, and the apps still exist. Try again shortly; if it still fails, add the app from its MCP server URL or build it. If it keeps failing on Executor Cloud, contact Executor support; on a self-hosted or local server, whoever runs it should check its EXECUTOR_CATALOG_URL setting, its outbound internet access, and that the feed returns valid catalog data. */
@@ -24080,8 +24144,8 @@ export const accountsCheckCredentials: API.OperationMethod<
   AccountsCheckCredentialsError,
   ExecutorOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(128, __c4, 0) as any as S.Schema<AccountsCheckCredentialsRequest>,
-  output: __S(130, __c4, 2) as any as S.Schema<AccountsCheckCredentialsResponse>,
+  input: __S(160, __c5, 0) as any as S.Schema<AccountsCheckCredentialsRequest>,
+  output: __S(162, __c5, 2) as any as S.Schema<AccountsCheckCredentialsResponse>,
   errors: [
     RequestInvalid,
     Unauthorized,
@@ -24208,7 +24272,7 @@ export type AccountsOauthSetupError =
   | CredentialsError
   | AuthenticationUnavailable
   | ExecutorOpError;
-/** Check how an OAuth method will connect before the user signs in. scopes are the permissions sign-in will ask the provider for, and userScopes the ones Slack's user_scope asks for the user's own token; the connection form lists them too. Tell the user what will be requested before giving them the connection link. Without declared scopes, an MCP sign-in asks for the scopes the server's challenge names, which can be narrower than the ones it advertises. For other access, declare scopes on the app's provider and deploy it, then connect without account (appAccounts.userConnect or appAccounts.appConnect): declaring scopes changes the provider, so this creates a new account and links it to the requirement. The old account keeps its credentials and stays linked wherever else it is used. Pass account only to replace credentials for an unchanged provider. clients lists the registered OAuth clients the caller may connect with; clients outside the caller's audience are not listed. */
+/** Check how an OAuth method will connect before the user signs in. scopes are the permissions sign-in will ask the provider for, and userScopes the ones Slack's user_scope asks for the user's own token; the connection form lists them too. Tell the user what will be requested before giving them the connection link. Without declared scopes, an MCP sign-in asks for the scopes the server's challenge names, which can be narrower than the ones it advertises. For other access, declare scopes on the app's provider and deploy it, then connect without account (appAccounts.userConnect or appAccounts.appConnect): declaring scopes changes the provider, so this creates a new account and links it to the requirement. The old account keeps its credentials and stays linked wherever else it is used. Pass account only to replace credentials for an unchanged provider. clients lists the registered OAuth clients the caller may connect with; clients outside the caller's audience are not listed. Pass account when reconnecting it: callbackUnknown then means its saved OAuth client may not allow this redirect URL, so if the service refuses it, add the URL to that client or connect with another client. */
 export const accountsOauthSetup: API.OperationMethod<
   AccountsOauthSetupRequest,
   AccountsOauthSetupResponse,
@@ -27148,6 +27212,7 @@ export type GetToolError =
   | AppEvaluationFailed
   | AppProviderFailed
   | OAuthRenewalFailed
+  | ToolListingBusy
   | AuthenticationUnavailable
   | ToolListingTimedOut
   | ExecutorOpError;
@@ -27178,6 +27243,7 @@ export const getTool: API.OperationMethod<
     AppEvaluationFailed,
     AppProviderFailed,
     OAuthRenewalFailed,
+    ToolListingBusy,
     AuthenticationUnavailable,
     ToolListingTimedOut,
   ],
@@ -27199,7 +27265,7 @@ export type GetUserAccountRequirementError =
   | StorageError
   | AuthenticationUnavailable
   | ExecutorOpError;
-/** Read one of this app's user requirements: the accounts you linked to it, then the other accounts of its provider you can use and could link, each marked linked or not. Choose from these accounts before linking. */
+/** Read one of this app's user requirements: the accounts you linked to it, then the other accounts of its provider you can use and could link, each marked linked or not. Choose from these accounts before linking. changedApp means Executor no longer links your access to this app by itself, because it was changed. */
 export const getUserAccountRequirement: API.OperationMethod<
   GetUserAccountRequirementRequest,
   GetUserAccountRequirementResponse,
@@ -28269,6 +28335,7 @@ export type ListToolsError =
   | AppEvaluationFailed
   | AppProviderFailed
   | OAuthRenewalFailed
+  | ToolListingBusy
   | AuthenticationUnavailable
   | ToolListingTimedOut
   | ExecutorOpError;
@@ -28298,6 +28365,7 @@ export const listTools: API.OperationMethod<
     AppEvaluationFailed,
     AppProviderFailed,
     OAuthRenewalFailed,
+    ToolListingBusy,
     AuthenticationUnavailable,
     ToolListingTimedOut,
   ],
@@ -28544,7 +28612,7 @@ export const mutateAppData: API.OperationMethod<
   MutateAppDataError,
   ExecutorOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4288, __c134, 0) as any as S.Schema<MutateAppDataRequest>,
+  input: __S(4320, __c135, 0) as any as S.Schema<MutateAppDataRequest>,
   output: __S(640, __c20, 0) as any as S.Schema<MutateAppDataResponse>,
   errors: [
     AccountChoiceUnsupported,
@@ -29353,6 +29421,7 @@ export type RunToolError =
   | AppProviderFailed
   | OAuthRenewalFailed
   | ToolCallFailed
+  | ToolListingBusy
   | AuthenticationUnavailable
   | ToolListingTimedOut
   | ExecutorOpError;
@@ -29391,6 +29460,7 @@ export const runTool: API.OperationMethod<
     AppProviderFailed,
     OAuthRenewalFailed,
     ToolCallFailed,
+    ToolListingBusy,
     AuthenticationUnavailable,
     ToolListingTimedOut,
   ],
@@ -30195,6 +30265,7 @@ export type ToolsAnswerError =
   | AppEvaluationFailed
   | AppProviderFailed
   | OAuthRenewalFailed
+  | ToolListingBusy
   | AuthenticationUnavailable
   | ToolListingTimedOut
   | ExecutorOpError;
@@ -30227,6 +30298,7 @@ export const toolsAnswer: API.OperationMethod<
     AppEvaluationFailed,
     AppProviderFailed,
     OAuthRenewalFailed,
+    ToolListingBusy,
     AuthenticationUnavailable,
     ToolListingTimedOut,
   ],
@@ -30257,6 +30329,7 @@ export type ToolsApprovalError =
   | AppEvaluationFailed
   | AppProviderFailed
   | OAuthRenewalFailed
+  | ToolListingBusy
   | AuthenticationUnavailable
   | ToolListingTimedOut
   | ExecutorOpError;
@@ -30289,6 +30362,7 @@ export const toolsApproval: API.OperationMethod<
     AppEvaluationFailed,
     AppProviderFailed,
     OAuthRenewalFailed,
+    ToolListingBusy,
     AuthenticationUnavailable,
     ToolListingTimedOut,
   ],
@@ -30325,6 +30399,7 @@ export type ToolsCallError =
   | AppProviderFailed
   | OAuthRenewalFailed
   | ToolCallFailed
+  | ToolListingBusy
   | AuthenticationUnavailable
   | ToolListingTimedOut
   | ExecutorOpError;
@@ -30363,6 +30438,7 @@ export const toolsCall: API.OperationMethod<
     AppProviderFailed,
     OAuthRenewalFailed,
     ToolCallFailed,
+    ToolListingBusy,
     AuthenticationUnavailable,
     ToolListingTimedOut,
   ],
@@ -30391,6 +30467,7 @@ export type ToolsIndexError =
   | AppEvaluationFailed
   | AppProviderFailed
   | OAuthRenewalFailed
+  | ToolListingBusy
   | AuthenticationUnavailable
   | ToolListingTimedOut
   | ExecutorOpError;
@@ -30420,6 +30497,7 @@ export const toolsIndex: API.OperationMethod<
     AppEvaluationFailed,
     AppProviderFailed,
     OAuthRenewalFailed,
+    ToolListingBusy,
     AuthenticationUnavailable,
     ToolListingTimedOut,
   ],
@@ -31353,6 +31431,21 @@ function __c4(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          _tag: S.String,
+          app: S.String,
+          slot: S.String,
+          reason: S.String,
+          message: S.String,
+          recovery: __S(64, __c2, 0),
+        }),
+      ).annotate({ identifier: "AccountSelectionInvalidEncoded" });
+  }
+}
+function __c5(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
           organization: S.String.pipe(T.Label()),
           app: S.String.pipe(T.Label()),
           provider: S.String,
@@ -31370,17 +31463,17 @@ function __c4(j: number): any {
       return S.suspend(() =>
         S.Struct({
           status: S.String,
-          info: S.NullOr(__S(160, __c5, 0)),
+          info: S.NullOr(__S(192, __c6, 0)),
           message: S.optional(S.String),
         }),
       ).annotate({ identifier: "AccountsCheckCredentialsResponseBody" });
     case 2:
-      return S.suspend(() => S.NullOr(__S(129, __c4, 1)).pipe(T.RawResponseRoot())).annotate({
+      return S.suspend(() => S.NullOr(__S(161, __c5, 1)).pipe(T.RawResponseRoot())).annotate({
         identifier: "AccountsCheckCredentialsResponse",
       });
   }
 }
-function __c5(j: number): any {
+function __c6(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -31393,21 +31486,6 @@ function __c5(j: number): any {
           profileUrl: S.optional(S.String),
         }),
       ).annotate({ identifier: "AccountsCheckCredentialsResponseBodyInfo" });
-  }
-}
-function __c6(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          _tag: S.String,
-          app: S.String,
-          slot: S.String,
-          reason: S.String,
-          message: S.String,
-          recovery: __S(64, __c2, 0),
-        }),
-      ).annotate({ identifier: "AccountSelectionInvalidEncoded" });
   }
 }
 function __c7(j: number): any {
@@ -31521,6 +31599,7 @@ function __c12(j: number): any {
           organization: S.String.pipe(T.Label()),
           provider: S.String.pipe(T.Label()),
           method: S.String.pipe(T.Label()),
+          account: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -32636,7 +32715,7 @@ function __c49(j: number): any {
       return S.suspend(() =>
         S.Struct({
           account: S.String,
-          info: S.NullOr(__S(160, __c5, 0)),
+          info: S.NullOr(__S(192, __c6, 0)),
           infoCheckedAt: S.NullOr(S.String),
           apps: __S(1570, __c49, 2),
         }),
@@ -33343,13 +33422,13 @@ function __c66(j: number): any {
     case 18:
       return S.suspend(() =>
         S.Struct({
+          warnings: S.optional(__S(577, __c18, 1)),
           app: __S(2127, __c66, 15),
           version: S.optional(__S(2128, __c66, 16)),
           deployment: S.optional(__S(2128, __c66, 16)),
           address: S.optional(__S(2144, __c67, 0)),
           publicPaths: S.optional(__S(320, __c10, 0)),
           settings: S.optional(__S(2146, __c67, 2)),
-          warnings: S.optional(__S(577, __c18, 1)),
           accountChanges: S.optional(__S(2147, __c67, 3)),
           accountHooks: S.optional(__S(2129, __c66, 17)),
         }),
@@ -33861,6 +33940,7 @@ function __c76(j: number): any {
           provider: S.String,
           cardinality: S.String,
           accounts: __S(2433, __c76, 1),
+          changedApp: S.optional(S.Boolean),
         }),
       ).annotate({ identifier: "GetAppAccountRequirementResponse" });
   }
@@ -35909,6 +35989,19 @@ function __c134(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          _tag: S.String,
+          app: S.String,
+          message: S.String,
+          recovery: __S(64, __c2, 0),
+        }),
+      ).annotate({ identifier: "AppNotFoundEncoded" });
+  }
+}
+function __c135(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
           organization: S.String.pipe(T.Label()),
           app: S.String.pipe(T.Label()),
           version: S.optional(S.NullOr(S.String)),
@@ -35923,19 +36016,6 @@ function __c134(j: number): any {
           }),
         ),
       ).annotate({ identifier: "MutateAppDataRequest" });
-  }
-}
-function __c135(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          _tag: S.String,
-          app: S.String,
-          message: S.String,
-          recovery: __S(64, __c2, 0),
-        }),
-      ).annotate({ identifier: "AppNotFoundEncoded" });
   }
 }
 function __c136(j: number): any {

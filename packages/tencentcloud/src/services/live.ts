@@ -784,7 +784,6 @@ export interface CreateLiveSmartEraseTemplateRequest {
   ImageBizType?: string | undefined;
   AudioBizType?: string | undefined;
   AudioTextBizType?: string | undefined;
-  DisplayMode?: number | undefined;
   DisplayDelayTime?: number | undefined;
   PrivacyProtection?: string | undefined;
   AudioErasureMode?: number | undefined;
@@ -4454,7 +4453,6 @@ export interface ModifyLiveSmartEraseTemplateRequest {
   ImageBizType?: string | undefined;
   AudioBizType?: string | undefined;
   AudioTextBizType?: string | undefined;
-  DisplayMode?: number | undefined;
   DisplayDelayTime?: number | undefined;
   PrivacyProtection?: string | undefined;
   AudioErasureMode?: number | undefined;
@@ -15453,7 +15451,6 @@ function __c203(j: number): any {
           ImageBizType: S.optional(S.String),
           AudioBizType: S.optional(S.String),
           AudioTextBizType: S.optional(S.String),
-          DisplayMode: S.optional(S.Number),
           DisplayDelayTime: S.optional(S.Number),
           PrivacyProtection: S.optional(S.String),
           AudioErasureMode: S.optional(S.Number),
@@ -16646,7 +16643,6 @@ function __c263(j: number): any {
           ImageBizType: S.optional(S.String),
           AudioBizType: S.optional(S.String),
           AudioTextBizType: S.optional(S.String),
-          DisplayMode: S.optional(S.Number),
           DisplayDelayTime: S.optional(S.Number),
           PrivacyProtection: S.optional(S.String),
           AudioErasureMode: S.optional(S.Number),
