@@ -10,15 +10,94 @@ npm install @distilled.cloud/instabox effect
 
 ## Quick start
 
+### Inspect a sandbox and run a command
+
+Set `INSTABOX_API_KEY` and replace `my-sandbox` with the name or ID of a
+sandbox you own. This checks readiness before running a harmless command,
+without creating or starting a sandbox explicitly. Execution can wake an
+auto-paused sandbox if its state changes, and may consume resources.
+
 ```ts
 import { Effect, Layer } from "effect";
+import * as FetchHttpClient from "effect/http/FetchHttpClient";
+import * as Instabox from "@distilled.cloud/instabox";
+import * as Machines from "@distilled.cloud/instabox/machines";
+import * as Connections from "@distilled.cloud/instabox/connections";
+
+const program = Effect.gen(function* () {
+  const machine = yield* Machines.getMachine({ id: "my-sandbox" });
+  const command = machine.runtime.ready
+    ? yield* Connections.execCommand({
+        id: machine.id,
+        argv: ["printf", "%s\n", "Hello from Instabox"],
+        timeoutSeconds: 10,
+      })
+    : null;
+  return { state: machine.state, resources: machine.spec, command };
+});
+
+const Live = Layer.mergeAll(FetchHttpClient.layer, Instabox.CredentialsFromEnv);
+program.pipe(Effect.provide(Live), Effect.runPromise);
+```
+
+`command` contains stdout, stderr and the exit code when the command runs.
+A non-zero exit code is a command result, not an HTTP error.
+For a non-ready machine, `command` is `null` and no execution is attempted;
+the readiness check is not atomic with command submission.
+
+## Common workflows
+
+### Stream a file from a sandbox
+
+Set `INSTABOX_SESSION_ACCESS_TOKEN` to an already obtained session token.
+Read an existing file you own and count its raw bytes without buffering
+the whole download. Replace the path with your own known small file.
+File reads may wake an auto-paused sandbox and transfer data.
+
+```ts
+import { Effect, Layer, Stream } from "effect";
 import * as FetchHttpClient from "effect/http/FetchHttpClient";
 import * as Instabox from "@distilled.cloud/instabox";
 import * as Machines from "@distilled.cloud/instabox/machines";
 
 const program = Effect.gen(function* () {
   const machine = yield* Machines.getMachine({ id: "my-sandbox" });
-  return machine.state;
+  const file = yield* Machines.downloadMachineFile({
+    id: machine.id,
+    path: "/data/output.txt",
+  });
+  const bytes = yield* Stream.runFold(file.body, () => 0, (n, chunk) => n + chunk.byteLength);
+  return { bytes, eTag: file.eTag, contentLength: file.contentLength };
+});
+
+const Live = Layer.mergeAll(FetchHttpClient.layer, Instabox.SessionCredentialsFromEnv);
+program.pipe(Effect.provide(Live), Effect.runPromise);
+```
+
+The binary body is a Stream of bytes. Use a file sink instead of the counter
+to save the download; resume controls are exposed as `range` and `ifRange`.
+
+### Observe desktop events
+
+With your own VNC session already open on the sandbox, read up to three
+desktop status or stale events. The observer completes after three events,
+a server end event or stream EOF; if the observation exceeds 15 seconds, it requests
+interruption and returns a typed timeout after cleanup. It does not open a
+VNC session or reconnect.
+
+```ts
+import { Effect, Layer, Stream } from "effect";
+import * as FetchHttpClient from "effect/http/FetchHttpClient";
+import * as Instabox from "@distilled.cloud/instabox";
+import * as Machines from "@distilled.cloud/instabox/machines";
+
+const program = Effect.gen(function* () {
+  const machine = yield* Machines.getMachine({ id: "my-sandbox" });
+  return yield* Machines.watchMachineDesktop({ id: machine.id }).pipe(
+    Stream.take(3),
+    Stream.runCollect,
+    Effect.timeout("15 seconds"),
+  );
 });
 
 const Live = Layer.mergeAll(FetchHttpClient.layer, Instabox.CredentialsFromEnv);
@@ -46,6 +125,11 @@ origin is `https://api.instabox.sh`; the generated routes already include
 Session-only modules require the distinct `SessionCredentials` service, which
 the session layer supplies and the API-key layer does not.
 
+Local synthetic SDK and wire controls ran with Effect 4.2.3 on Node 22.19,
+22.24, 26.15.1 and Bun 1.4.4. Node loopback controls also covered native
+WebSockets. These are local checks, not live provider certification.
+WebSocket capabilities depend on the supplied constructor.
+
 The native Fetch adapter omits ambient cookies for session, public, bootstrap
 and desktop-link state calls. Session, bootstrap and desktop-link state REST
 calls refuse redirects before following them (`redirect: "error"`).
@@ -60,13 +144,20 @@ Explicitly reveal that body only when needed, as it may carry private data.
 The SDK covers **193 current API capabilities** from the published 218
 operations: 190 HTTP operations and three scoped WebSocket connections.
 
-- 103 HTTP operations admit either API-key or session credentials, grouped by
-  the API's tags (`machines`, `connections`, `operations`,
-`snapshots`, `exports`, `orgs`, `secrets`, `vault`, `identities`,
-`webhooks`, `usage`, `auth`, and `support`).
+- 103 HTTP operations admit either API-key or session credentials. Create,
+  start, suspend, resize and inspect sandboxes, manage apps, files, and public
+  ports (`machines`, `operations`); execute commands and obtain SSH
+  connection information (`connections`); manage snapshots and exports
+  (`snapshots`, `exports`); manage organizations, identities, secrets,
+  sandbox Vault delivery and webhooks (`orgs`, `identities`, `secrets`,
+  `vault`, `webhooks`); read usage and metrics, inspect the caller, and
+  send feedback (`usage`, `auth`, `support`).
 - 72 session-only HTTP operations use `session_auth`, `session_integrations`,
   `session_keys`, `session_oauth`, `session_orca`, `session_orgs`,
-  `session_sessions`, `session_support` and `session_vault`.
+  `session_sessions`, `session_support` and `session_vault`. They cover
+  personal integration settings, API-key and session management, OAuth apps
+  and grants, workspace billing, support tickets, Vault items and issuing
+  Orca connection tickets.
 - Eight public GETs use `public_auth`, `public_docs`, `public_oauth` and
   `public_orca`: API status/OpenAPI, public Orca keys, OAuth discovery
   metadata, available authentication providers and CLI-provider capability.
@@ -83,6 +174,10 @@ not generated.
 
 - Cursor pages and items are available on the machine, GPU queue, execution history
   and webhook delivery lists. Other lists expose their documented request parameters.
+  Use `Machines.listMachines.pages({ limit: 20 })` for pages or
+  `Machines.listMachines.items({ limit: 20 })` for individual machines;
+  both are Effect streams. Listing machines is scoped to the caller's
+  accessible organizations.
 - A lifecycle mutation returning an operation has been accepted, not necessarily
   completed. Read it with `@distilled.cloud/instabox/operations` until the
   state is terminal; `updateMachine` can return a machine or an operation.
@@ -134,6 +229,8 @@ registration, device login, CLI exchange and token renewal primitives. These
 calls take their own input credentials, require no SDK API key or session
 token, and do not perform browser login, automatic polling, approval, storage
 or refresh.
+See the provider's [API documentation](https://instabox.sh/docs/api-reference/introduction.md)
+for human approval and consent; the SDK deliberately does not manage this workflow.
 
 - `registerAgent` returns the registration information for human approval.
   `pollAgentToken` returns the claimed key and its metadata on HTTP 200.
@@ -169,27 +266,16 @@ operations. Import them from `@distilled.cloud/instabox/Sessions`.
 They require a `Socket.WebSocketConstructor` that supports handshake headers;
 for example, the Node `NodeWS` layer from `@effect/platform-node`.
 Browser WebSockets cannot send these authentication headers.
-Install `@effect/platform-node` alongside the SDK for this Node example.
+Install `@effect/platform-node` alongside the SDK when using NodeWS.
 Use a constructor that refuses redirects (NodeWS does by default); the SDK
 never puts either credential in the WebSocket URL and does not implement redirect
 or reconnection logic.
 
-```ts
-import { Effect, Layer } from "effect";
-import * as NodeWS from "@effect/platform-node/NodeWS";
-import * as Instabox from "@distilled.cloud/instabox";
-import * as Sessions from "@distilled.cloud/instabox/Sessions";
-
-const program = Effect.scoped(
-  Effect.gen(function* () {
-    // Attach only if the sandbox is already running.
-    const terminal = yield* Sessions.openTerminal({ id: "my-sandbox", wake: "0" });
-    return yield* terminal.pull;
-  }),
-);
-const Live = Layer.mergeAll(Instabox.CredentialsFromEnv, NodeWS.layerWebSocketConstructor);
-program.pipe(Effect.provide(Live), Effect.runPromise);
-```
+For Node, import `NodeWS` from `@effect/platform-node/NodeWS` and provide
+`NodeWS.layerWebSocketConstructor` alongside `Instabox.CredentialsFromEnv`.
+Run `Sessions.openTerminal({ id: "my-sandbox", wake: "0" })` or
+`Sessions.openVnc({ id: "my-sandbox" })` inside `Effect.scoped` to keep
+the connection lifetime tied to the program.
 
 `openTerminal` pulls raw binary terminal bytes and typed session, exit,
 taken and error controls in order; `write` sends binary bytes and `resize`

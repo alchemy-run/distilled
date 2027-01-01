@@ -8,10 +8,18 @@
  * import * as FetchHttpClient from "effect/http/FetchHttpClient";
  * import * as Instabox from "@distilled.cloud/instabox";
  * import * as Machines from "@distilled.cloud/instabox/machines";
+ * import * as Connections from "@distilled.cloud/instabox/connections";
  *
  * const program = Effect.gen(function* () {
  *   const machine = yield* Machines.getMachine({ id: "my-sandbox" });
- *   return machine.state;
+ *   const command = machine.runtime.ready
+ *     ? yield* Connections.execCommand({
+ *         id: machine.id,
+ *         argv: ["printf", "%s\n", "Hello from Instabox"],
+ *         timeoutSeconds: 10,
+ *       })
+ *     : null;
+ *   return { state: machine.state, resources: machine.spec, command };
  * });
  *
  * const Live = Layer.mergeAll(FetchHttpClient.layer, Instabox.CredentialsFromEnv);
