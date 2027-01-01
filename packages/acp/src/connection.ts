@@ -7,11 +7,11 @@
  * it in as an Effect `Socket`. ACP sends one JSON-RPC 2.0 message per line.
  */
 
-import * as Duplex from "@distilled.cloud/core/duplex";
-import * as Effect from "effect/Effect";
+import type * as Duplex from "@distilled.cloud/core/duplex";
 import * as Layer from "effect/Layer";
 import type * as Socket from "effect/socket/Socket";
-import { AcpConnectionError, AcpParseError } from "./errors.ts";
+import type { AcpConnectionError } from "./errors.ts";
+import { open } from "./open.ts";
 import { AcpConnection } from "./protocol.ts";
 import { ASKS, EVENTS, type Handlers } from "./services/acp.ts";
 
@@ -31,22 +31,10 @@ export const connect = <R = never>({
 }: ConnectOptions<R>): Layer.Layer<AcpConnection, AcpConnectionError, R> =>
   Layer.effect(
     AcpConnection,
-    Effect.gen(function* () {
-      const onUnreadable = ({ body, cause }: { body: unknown; cause: unknown }) =>
-        new AcpParseError({ body, cause });
-      return yield* Duplex.open<AcpConnectionError | AcpParseError, R>({
-        events: EVENTS(),
-        asks: ASKS(),
-        handlers: handlers as Duplex.Handlers<R>,
-        wire: Duplex.jsonRpc({ onUnreadable }),
-        transport: yield* Duplex.lineTransport(socket, {
-          onError: (cause) =>
-            new AcpConnectionError({ message: "the connection to the agent failed", cause }),
-        }),
-        onInvalid: onUnreadable,
-        onClosed: () => new AcpConnectionError({ message: "the agent closed the connection" }),
-        onOverflow: (type) =>
-          new AcpConnectionError({ message: `${type} messages were not read fast enough` }),
-      });
+    open({
+      socket,
+      events: EVENTS(),
+      asks: ASKS(),
+      handlers: handlers as Duplex.Handlers<R>,
     }),
   );
