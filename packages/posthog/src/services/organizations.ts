@@ -3156,10 +3156,14 @@ export interface OrganizationAIAccessRequestResponse {
   /** Whether the access request was accepted and the organization admins were notified. */
   success: boolean;
 }
+/** * `8` - administrator */
+export type RoleOrganizationAccessLevelEnum = 8;
 export interface CreateRoleRequest {
   /** ID of the organization you're trying to access. To find the ID of the organization, make a call to /api/organizations/. */
   organization_id: string;
   name?: string | undefined;
+  /** Set to 8 to grant organization admin access to role members, or null to remove the grant. * `8` - administrator */
+  organization_access_level?: RoleOrganizationAccessLevelEnum | (number & {}) | null | undefined;
 }
 export type RoleMembersItemMap = { [key: string]: unknown | undefined };
 /** Members assigned to this role */
@@ -3172,6 +3176,8 @@ export interface Role {
   /** Members assigned to this role */
   members?: RoleMembersList | undefined;
   is_default?: boolean | undefined;
+  /** Set to 8 to grant organization admin access to role members, or null to remove the grant. * `8` - administrator */
+  organization_access_level?: RoleOrganizationAccessLevelEnum | null | undefined;
 }
 export interface CreateRoleExternalReferenceRequest {
   /** ID of the organization you're trying to access. To find the ID of the organization, make a call to /api/organizations/. */
@@ -7074,6 +7080,8 @@ export interface UpdateRoleRequest {
   /** A UUID string identifying this role. */
   id: string;
   name?: string | undefined;
+  /** Set to 8 to grant organization admin access to role members, or null to remove the grant. * `8` - administrator */
+  organization_access_level?: RoleOrganizationAccessLevelEnum | (number & {}) | null | undefined;
 }
 export interface UpdateRolesPartialRequest {
   /** ID of the organization you're trying to access. To find the ID of the organization, make a call to /api/organizations/. */
@@ -7081,6 +7089,8 @@ export interface UpdateRolesPartialRequest {
   /** A UUID string identifying this role. */
   id: string;
   name?: string | undefined;
+  /** Set to 8 to grant organization admin access to role members, or null to remove the grant. * `8` - administrator */
+  organization_access_level?: RoleOrganizationAccessLevelEnum | (number & {}) | null | undefined;
 }
 /** API scopes granted to the key. Use '*' for all scopes. */
 export type UpdateServiceAccountsApiKeysPartialRequestScopesList = Array<string>;
@@ -11907,6 +11917,7 @@ function __c60(j: number): any {
           organization_id: S.String.pipe(T.Label()),
           id: S.String.pipe(T.Label()),
           name: S.optional(S.String),
+          organization_access_level: S.optional(S.NullOr(S.Number)),
         }).pipe(
           T.Http({
             method: "PUT",
@@ -11925,6 +11936,7 @@ function __c61(j: number): any {
           organization_id: S.String.pipe(T.Label()),
           id: S.String.pipe(T.Label()),
           name: S.optional(S.String),
+          organization_access_level: S.optional(S.NullOr(S.Number)),
         }).pipe(
           T.Http({
             method: "PATCH",
@@ -12672,6 +12684,7 @@ function __c76(j: number): any {
         S.Struct({
           organization_id: S.String.pipe(T.Label()),
           name: S.optional(S.String),
+          organization_access_level: S.optional(S.NullOr(S.Number)),
         }).pipe(
           T.Http({ method: "POST", uri: "/api/organizations/{organization_id}/roles/", code: 200 }),
         ),
@@ -12689,6 +12702,7 @@ function __c77(j: number): any {
           created_by: S.optional(S.NullOr(__S(5312, __c166, 0))),
           members: S.optional(__S(4160, __c130, 0)),
           is_default: S.optional(S.Boolean),
+          organization_access_level: S.optional(S.NullOr(S.Number)),
         }),
       ).annotate({ identifier: "Role" });
   }

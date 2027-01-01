@@ -795,7 +795,7 @@ export interface SuggestedMetric {
   surfaces: SuggestedMetricSurfacesList;
   /** Agent use, or null when no agent use was counted. */
   agents: AgentSource | null;
-  /** How hard the query is to write by hand: 1 low, 2 medium, 3 high, 0 when it does not parse. */
+  /** Points for what the query computes beyond a basic count. Filters, aggregations of a value, calculations, joins and the project's own tables add points. A count of one built-in event has 0. */
   complexity: number;
   /** Usage score: 2 for each time the query was written and 1 for each person who only viewed it. Metrics that several people built rank first, then the higher score. 0 on scans before the score existed. */
   priority: number;
@@ -891,7 +891,7 @@ export interface ProposedMetric {
   surfaces: ProposedMetricSurfacesList;
   /** Agent use, or null when no agent ran it. */
   agents: AgentSource | null;
-  /** How hard the query is to write by hand: 1 low, 2 medium, 3 high, 0 when it does not parse. */
+  /** Points for what the query computes beyond a basic count. Filters, aggregations of a value, calculations, joins and the project's own tables add points. A count of one built-in event has 0. */
   complexity: number;
   /** Usage score: 2 for each time the query was written and 1 for each person who only viewed it. Metrics that several people built rank first, then the higher score. */
   priority: number;
