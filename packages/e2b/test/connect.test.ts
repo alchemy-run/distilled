@@ -1,8 +1,9 @@
-import { expect, test } from "vitest";
+import { expect, test, vi } from "vitest";
 import {
   connectError,
   decodeProcessEvent,
   decodeWatchDirEvent,
+  emptyEnvelope,
   encodeEnvelope,
   takeEnvelopes,
 } from "../src/connect.ts";
@@ -39,14 +40,35 @@ test("takeEnvelopes decodes messages and the end-of-stream trailer across arbitr
   );
   // Split at every byte boundary: the decoder must carry partial headers and payloads.
   for (let split = 0; split <= wire.length; split++) {
-    const [rest, first] = takeEnvelopes(new Uint8Array(0), wire.subarray(0, split));
+    const [rest, first] = takeEnvelopes(emptyEnvelope(), wire.subarray(0, split));
     const [remainder, second] = takeEnvelopes(rest, wire.subarray(split));
-    expect(remainder.length).toBe(0);
+    expect(remainder.size).toBe(0);
     expect([...first, ...second]).toEqual([
       { _tag: "Message", json: { event: { start: { pid: 7 } } } },
       { _tag: "Message", json: { event: { data: { stdout: btoa("hi") } } } },
       { _tag: "End", json: {} },
     ]);
+  }
+});
+
+test("takeEnvelopes copies the bytes of an envelope once, however many chunks it arrives in", () => {
+  const json = { data: "x".repeat(64 * 1024) };
+  const wire = encodeEnvelope(json);
+  const set = vi.spyOn(Uint8Array.prototype, "set");
+  try {
+    let pending = emptyEnvelope();
+    const envelopes: unknown[] = [];
+    for (let at = 0; at < wire.length; at += 64) {
+      const [rest, taken] = takeEnvelopes(pending, wire.subarray(at, at + 64));
+      pending = rest;
+      envelopes.push(...taken);
+    }
+    const copied = set.mock.calls.reduce((n, [bytes]) => n + bytes.length, 0);
+    expect(copied).toBeLessThan(wire.length * 2);
+    expect(envelopes).toEqual([{ _tag: "Message", json }]);
+    expect(pending.size).toBe(0);
+  } finally {
+    set.mockRestore();
   }
 });
 

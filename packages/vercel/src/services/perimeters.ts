@@ -489,8 +489,8 @@ export const createPerimeter: API.OperationMethod<
   CreatePerimeterError,
   VercelOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(27, __c3, 3) as any as S.Schema<CreatePerimeterRequest>,
-  output: __S(43, __c5, 3) as any as S.Schema<Perimeter>,
+  input: __S(97, __c3, 1) as any as S.Schema<CreatePerimeterRequest>,
+  output: __S(182, __c5, 22) as any as S.Schema<Perimeter>,
   errors: [BadRequest, Forbidden, NotFound, Conflict],
   serviceErrors: VercelServiceErrors,
   protocol: VercelProtocol,
@@ -507,8 +507,8 @@ export const deletePerimeter: API.OperationMethod<
   DeletePerimeterError,
   VercelOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(56, __c7, 0) as any as S.Schema<DeletePerimeterRequest>,
-  output: __S(57, __c7, 1) as any as S.Schema<DeletePerimeterResponse>,
+  input: __S(224, __c7, 0) as any as S.Schema<DeletePerimeterRequest>,
+  output: __S(225, __c7, 1) as any as S.Schema<DeletePerimeterResponse>,
   errors: [BadRequest, Forbidden, NotFound, Conflict],
   serviceErrors: VercelServiceErrors,
   protocol: VercelProtocol,
@@ -525,8 +525,8 @@ export const getPerimeter: API.OperationMethod<
   GetPerimeterError,
   VercelOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(64, __c8, 0) as any as S.Schema<GetPerimeterRequest>,
-  output: __S(43, __c5, 3) as any as S.Schema<Perimeter>,
+  input: __S(256, __c8, 0) as any as S.Schema<GetPerimeterRequest>,
+  output: __S(182, __c5, 22) as any as S.Schema<Perimeter>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: VercelServiceErrors,
   protocol: VercelProtocol,
@@ -543,8 +543,8 @@ export const getPerimeterVersion: API.OperationMethod<
   GetPerimeterVersionError,
   VercelOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(72, __c9, 0) as any as S.Schema<GetPerimeterVersionRequest>,
-  output: __S(43, __c5, 3) as any as S.Schema<Perimeter>,
+  input: __S(288, __c9, 0) as any as S.Schema<GetPerimeterVersionRequest>,
+  output: __S(182, __c5, 22) as any as S.Schema<Perimeter>,
   errors: [BadRequest, Forbidden, NotFound, Conflict],
   serviceErrors: VercelServiceErrors,
   protocol: VercelProtocol,
@@ -561,8 +561,8 @@ export const listPerimeters: API.OperationMethod<
   ListPerimetersError,
   VercelOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(80, __c10, 0) as any as S.Schema<ListPerimetersRequest>,
-  output: __S(83, __c10, 3) as any as S.Schema<ListPerimetersResponse>,
+  input: __S(320, __c10, 0) as any as S.Schema<ListPerimetersRequest>,
+  output: __S(323, __c10, 3) as any as S.Schema<ListPerimetersResponse>,
   errors: [BadRequest, Forbidden, NotFound, Conflict],
   serviceErrors: VercelServiceErrors,
   protocol: VercelProtocol,
@@ -584,8 +584,8 @@ export const listPerimeterVersions: API.OperationMethod<
   ListPerimeterVersionsError,
   VercelOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(96, __c12, 0) as any as S.Schema<ListPerimeterVersionsRequest>,
-  output: __S(100, __c12, 4) as any as S.Schema<ListPerimeterVersionsResponse>,
+  input: __S(384, __c12, 0) as any as S.Schema<ListPerimeterVersionsRequest>,
+  output: __S(388, __c12, 4) as any as S.Schema<ListPerimeterVersionsResponse>,
   errors: [BadRequest, Forbidden, NotFound, Conflict],
   serviceErrors: VercelServiceErrors,
   protocol: VercelProtocol,
@@ -602,8 +602,8 @@ export const putPerimeter: API.OperationMethod<
   PutPerimeterError,
   VercelOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2, __c0, 2) as any as S.Schema<PutPerimeterRequest>,
-  output: __S(43, __c5, 3) as any as S.Schema<Perimeter>,
+  input: __S(0, __c0, 0) as any as S.Schema<PutPerimeterRequest>,
+  output: __S(182, __c5, 22) as any as S.Schema<Perimeter>,
   errors: [BadRequest, Forbidden, NotFound, Conflict],
   serviceErrors: VercelServiceErrors,
   protocol: VercelProtocol,
@@ -620,8 +620,8 @@ export const renamePerimeter: API.OperationMethod<
   RenamePerimeterError,
   VercelOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(8, __c1, 0) as any as S.Schema<RenamePerimeterRequest>,
-  output: __S(43, __c5, 3) as any as S.Schema<Perimeter>,
+  input: __S(32, __c1, 0) as any as S.Schema<RenamePerimeterRequest>,
+  output: __S(182, __c5, 22) as any as S.Schema<Perimeter>,
   errors: [BadRequest, Forbidden, NotFound, Conflict],
   serviceErrors: VercelServiceErrors,
   protocol: VercelProtocol,
@@ -638,8 +638,8 @@ export const rollbackPerimeter: API.OperationMethod<
   RollbackPerimeterError,
   VercelOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(16, __c2, 0) as any as S.Schema<RollbackPerimeterRequest>,
-  output: __S(43, __c5, 3) as any as S.Schema<Perimeter>,
+  input: __S(64, __c2, 0) as any as S.Schema<RollbackPerimeterRequest>,
+  output: __S(182, __c5, 22) as any as S.Schema<Perimeter>,
   errors: [BadRequest, Forbidden, NotFound, Conflict],
   serviceErrors: VercelServiceErrors,
   protocol: VercelProtocol,
@@ -654,24 +654,14 @@ function __c0(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          match: __S(35, __c4, 3),
-          useDefault: S.optional(S.Unknown),
-          route: S.optional(S.Unknown),
-        }),
-      ).annotate({ identifier: "PutPerimeterRequestRoutesItem" });
-    case 1:
-      return S.Array(__S(0, __c0, 0));
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
           perimeterId: S.String.pipe(T.Label()),
           previousVersion: S.Number.pipe(T.Query()),
           teamId: S.optional(S.String.pipe(T.Query())),
           slug: S.optional(S.String.pipe(T.Query())),
           policy: S.NullOr(S.Unknown),
-          authorizedWorkloads: __S(33, __c4, 1),
-          defaultRoute: S.Unknown,
-          routes: S.optional(__S(1, __c0, 1)),
+          authorizedWorkloads: __S(129, __c4, 1),
+          defaultRoute: __S(131, __c4, 3),
+          routes: S.optional(__S(134, __c4, 6)),
           description: S.optional(S.String),
         }).pipe(T.Http({ method: "PUT", uri: "/v1/perimeters/{perimeterId}", code: 200 })),
       ).annotate({ identifier: "PutPerimeterRequest" });
@@ -720,23 +710,13 @@ function __c3(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          match: __S(35, __c4, 3),
-          useDefault: S.optional(S.Unknown),
-          route: S.optional(S.Unknown),
-        }),
-      ).annotate({ identifier: "CreatePerimeterRequestRoutesItem" });
-    case 2:
-      return S.Array(__S(25, __c3, 1));
-    case 3:
-      return S.suspend(() =>
-        S.Struct({
           teamId: S.optional(S.String.pipe(T.Query())),
           slug: S.optional(S.String.pipe(T.Query())),
-          metadata: __S(24, __c3, 0),
+          metadata: __S(96, __c3, 0),
           policy: S.optional(S.Unknown),
-          authorizedWorkloads: S.optional(__S(33, __c4, 1)),
-          defaultRoute: S.Unknown,
-          routes: S.optional(__S(26, __c3, 2)),
+          authorizedWorkloads: S.optional(__S(129, __c4, 1)),
+          defaultRoute: __S(131, __c4, 3),
+          routes: S.optional(__S(134, __c4, 6)),
         }).pipe(T.Http({ method: "POST", uri: "/v1/perimeters", code: 200 })),
       ).annotate({ identifier: "CreatePerimeterRequest" });
   }
@@ -753,21 +733,62 @@ function __c4(j: number): any {
         }),
       ).annotate({ identifier: "CreatePerimeterRequestAuthorizedWorkloadsItem" });
     case 1:
-      return S.Array(__S(32, __c4, 0));
+      return S.Array(__S(128, __c4, 0));
     case 2:
-      return S.Array(S.String);
-    case 3:
       return S.suspend(() =>
         S.Struct({
-          domains: S.optional(__S(34, __c4, 2)),
-          cidrs: S.optional(__S(34, __c4, 2)),
+          directInternet: S.Unknown,
+        }),
+      ).annotate({ identifier: "CreatePerimeterRequestDefaultRouteCase0" });
+    case 3:
+      return S.Union([__S(130, __c4, 2), __S(163, __c5, 3)]);
+    case 4:
+      return S.suspend(() =>
+        S.Struct({
+          domains: S.optional(__S(164, __c5, 4)),
+          cidrs: S.optional(__S(164, __c5, 4)),
         }),
       ).annotate({ identifier: "CreatePerimeterRequestRoutesItemMatch" });
+    case 5:
+      return S.suspend(() =>
+        S.Struct({
+          match: __S(132, __c4, 4),
+          useDefault: S.optional(S.Unknown),
+          route: S.optional(__S(131, __c4, 3)),
+        }),
+      ).annotate({ identifier: "CreatePerimeterRequestRoutesItem" });
+    case 6:
+      return S.Array(__S(133, __c4, 5));
   }
 }
 function __c5(j: number): any {
   switch (j) {
     case 0:
+      return S.suspend(() =>
+        S.Struct({
+          networkId: S.String,
+          region: S.String,
+        }),
+      ).annotate({
+        identifier: "CreatePerimeterRequestDefaultRouteCase1SecureComputeNetworksItem",
+      });
+    case 1:
+      return S.Array(__S(160, __c5, 0));
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          networks: __S(161, __c5, 1),
+        }),
+      ).annotate({ identifier: "CreatePerimeterRequestDefaultRouteCase1SecureCompute" });
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          secureCompute: __S(162, __c5, 2),
+        }),
+      ).annotate({ identifier: "CreatePerimeterRequestDefaultRouteCase1" });
+    case 4:
+      return S.Array(S.String);
+    case 5:
       return S.suspend(() =>
         S.Struct({
           allProjects: S.optional(S.Boolean),
@@ -776,18 +797,90 @@ function __c5(j: number): any {
           workloadType: S.String,
         }),
       ).annotate({ identifier: "PerimeterAuthorizedWorkloadsItem" });
-    case 1:
-      return S.Array(__S(40, __c5, 0));
-    case 2:
-      return S.Array(S.Unknown);
-    case 3:
+    case 6:
+      return S.Array(__S(165, __c5, 5));
+    case 7:
+      return S.Record(S.String, S.Unknown);
+    case 8:
       return S.suspend(() =>
         S.Struct({
-          authorizedWorkloads: S.optional(__S(41, __c5, 1)),
-          defaultRoute: S.Unknown,
-          metadata: __S(48, __c6, 0),
-          policy: S.optional(S.Unknown),
-          routes: S.optional(__S(42, __c5, 2)),
+          directInternet: __S(167, __c5, 7),
+        }),
+      ).annotate({ identifier: "PerimeterDefaultRouteCase0" });
+    case 9:
+      return S.Union([__S(168, __c5, 8), __S(163, __c5, 3)]);
+    case 10:
+      return S.suspend(() =>
+        S.Struct({
+          denied: __S(167, __c5, 7),
+        }),
+      ).annotate({ identifier: "PerimeterPolicyCase0" });
+    case 11:
+      return S.suspend(() =>
+        S.Struct({
+          allowedCidrs: S.optional(__S(164, __c5, 4)),
+          allowedDomains: S.optional(__S(164, __c5, 4)),
+          deniedCidrs: S.optional(__S(164, __c5, 4)),
+        }),
+      ).annotate({ identifier: "PerimeterPolicyCase1Internet" });
+    case 12:
+      return S.suspend(() =>
+        S.Struct({
+          internet: __S(171, __c5, 11),
+        }),
+      ).annotate({ identifier: "PerimeterPolicyCase1" });
+    case 13:
+      return S.Record(S.String, __S(167, __c5, 7));
+    case 14:
+      return S.suspend(() =>
+        S.Struct({
+          allowedCidrs: S.optional(__S(164, __c5, 4)),
+          allowedDomains: S.optional(__S(173, __c5, 13)),
+          deniedCidrs: S.optional(__S(164, __c5, 4)),
+          deniedDomains: S.optional(__S(164, __c5, 4)),
+        }),
+      ).annotate({ identifier: "PerimeterPolicyCase2User" });
+    case 15:
+      return S.suspend(() =>
+        S.Struct({
+          user: __S(174, __c5, 14),
+        }),
+      ).annotate({ identifier: "PerimeterPolicyCase2" });
+    case 16:
+      return S.Union([__S(170, __c5, 10), __S(172, __c5, 12), __S(175, __c5, 15)]);
+    case 17:
+      return S.suspend(() =>
+        S.Struct({
+          cidrs: S.optional(__S(164, __c5, 4)),
+          domains: S.optional(__S(164, __c5, 4)),
+        }),
+      ).annotate({ identifier: "PerimeterRoutesItemCase0Match" });
+    case 18:
+      return S.suspend(() =>
+        S.Struct({
+          match: __S(177, __c5, 17),
+          useDefault: __S(167, __c5, 7),
+        }),
+      ).annotate({ identifier: "PerimeterRoutesItemCase0" });
+    case 19:
+      return S.suspend(() =>
+        S.Struct({
+          match: __S(177, __c5, 17),
+          route: __S(169, __c5, 9),
+        }),
+      ).annotate({ identifier: "PerimeterRoutesItemCase1" });
+    case 20:
+      return S.Union([__S(178, __c5, 18), __S(179, __c5, 19)]);
+    case 21:
+      return S.Array(__S(180, __c5, 20));
+    case 22:
+      return S.suspend(() =>
+        S.Struct({
+          authorizedWorkloads: S.optional(__S(166, __c5, 6)),
+          defaultRoute: __S(169, __c5, 9),
+          metadata: __S(192, __c6, 0),
+          policy: S.optional(__S(176, __c5, 16)),
+          routes: S.optional(__S(181, __c5, 21)),
         }),
       ).annotate({ identifier: "Perimeter" });
   }
@@ -866,16 +959,16 @@ function __c10(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          metadata: __S(48, __c6, 0),
+          metadata: __S(192, __c6, 0),
         }),
       ).annotate({ identifier: "ListPerimetersResponsePerimetersItem" });
     case 2:
-      return S.Array(__S(81, __c10, 1));
+      return S.Array(__S(321, __c10, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          pagination: __S(88, __c11, 0),
-          perimeters: __S(82, __c10, 2),
+          pagination: __S(352, __c11, 0),
+          perimeters: __S(322, __c10, 2),
         }),
       ).annotate({ identifier: "ListPerimetersResponse" });
   }
@@ -913,7 +1006,7 @@ function __c12(j: number): any {
       return S.suspend(() =>
         S.Struct({
           createdAt: S.String,
-          createdBy: S.optional(__S(97, __c12, 1)),
+          createdBy: S.optional(__S(385, __c12, 1)),
           description: S.optional(S.String),
           name: S.String,
           operation: S.String,
@@ -922,12 +1015,12 @@ function __c12(j: number): any {
         }),
       ).annotate({ identifier: "PerimeterVersion" });
     case 3:
-      return S.Array(__S(98, __c12, 2));
+      return S.Array(__S(386, __c12, 2));
     case 4:
       return S.suspend(() =>
         S.Struct({
-          pagination: __S(88, __c11, 0),
-          versions: __S(99, __c12, 3),
+          pagination: __S(352, __c11, 0),
+          versions: __S(387, __c12, 3),
         }),
       ).annotate({ identifier: "ListPerimeterVersionsResponse" });
   }

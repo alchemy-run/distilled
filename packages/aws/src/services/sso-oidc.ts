@@ -260,7 +260,7 @@ export interface CreateTokenRequest {
   clientId: string;
   clientSecret: redacted.Redacted<string>;
   grantType: string;
-  deviceCode?: string | undefined;
+  deviceCode?: redacted.Redacted<string> | undefined;
   code?: string | undefined;
   refreshToken?: redacted.Redacted<string> | undefined;
   scope?: string[] | undefined;
@@ -339,7 +339,7 @@ export interface StartDeviceAuthorizationRequest {
 export type UserCode = string;
 export type IntervalInSeconds = number;
 export interface StartDeviceAuthorizationResponse {
-  deviceCode?: string | undefined;
+  deviceCode?: redacted.Redacted<string> | undefined;
   userCode?: string | undefined;
   verificationUri?: string | undefined;
   verificationUriComplete?: string | undefined;
@@ -538,7 +538,7 @@ function __c0(j: number): any {
           clientId: S.String,
           clientSecret: SensitiveString,
           grantType: S.String,
-          deviceCode: S.optional(S.String),
+          deviceCode: S.optional(SensitiveString),
           code: S.optional(S.String),
           refreshToken: S.optional(SensitiveString),
           scope: S.optional(__S(4, __c1, 0)),
@@ -669,7 +669,7 @@ function __c4(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          deviceCode: S.optional(S.String),
+          deviceCode: S.optional(SensitiveString),
           userCode: S.optional(S.String),
           verificationUri: S.optional(S.String),
           verificationUriComplete: S.optional(S.String),

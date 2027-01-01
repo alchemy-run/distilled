@@ -591,7 +591,7 @@ export interface GetTaxRegistrationRequest {
 }
 export type TaxDocumentAccessToken = string;
 export interface TaxDocumentMetadata {
-  taxDocumentAccessToken: string;
+  taxDocumentAccessToken: redacted.Redacted<string>;
   taxDocumentName: string;
 }
 export type TaxDocumentMetadatas = TaxDocumentMetadata[];
@@ -1762,7 +1762,7 @@ function __c6(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
-        S.Struct({ taxDocumentAccessToken: S.String, taxDocumentName: S.String }),
+        S.Struct({ taxDocumentAccessToken: SensitiveString, taxDocumentName: S.String }),
       ).annotate({ identifier: "TaxDocumentMetadata" });
   }
 }

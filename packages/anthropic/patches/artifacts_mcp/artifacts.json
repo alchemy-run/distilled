@@ -1,0 +1,1170 @@
+{
+  "description": "Anthropic's spec leaves out the artifacts MCP server at `/api/artifacts/mcp` (JSON-RPC over HTTP), which Claude's clients publish files with. It is documented nowhere and can change without notice. Each `/tools/<name>` route is one of its tools, which ArtifactsProtocol sends as a `tools/call`; `uploadArtifactFile` is a plain `PUT` to the URL that `authorize_upload` answers with. Observed live on 2026-12-31 with a claude.ai bearer token, on private artifacts made from types. The inputs are the `inputSchema`s of the server's `tools/list`, less the members that only serve a model or a local client: `path`, `offset`, `limit` and `max_bytes` of `read_file` (with `path`, a text file comes back inside an `<untrusted-document-...>` tag; with `paths`, each file's own bytes come back in base64) and `files[].path` of `publish_files`, a path on the client's disk. The server declares no `outputSchema`, so the results are the answers it gave: `list_files`, `read_file`, `create_from_type`, `authorize_upload` for a new file (`upload: { method: \"PUT\", url, headers: { \"X-Upload-Token\" }, expiresAt }`) and for a held one (no `upload`), the `PUT` (200 `{ sha256, size }`), and `publish_files` with new, held and removed files. `files_downloads` was in the answer to a publish by Claude's own client on 2026-12-30. \"Not seen live\" marks what no answer or recorded call had. Of these, the `read` values other than `owner`, `ref` and `resolved_ref` are from the tools' descriptions, and `text` is from MCP's resource contents.",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/shapes/com.anthropic.artifacts_mcp#ArtifactsMcp/operations/-",
+      "value": {
+        "target": "com.anthropic.artifacts_mcp#ListArtifactFiles"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.anthropic.artifacts_mcp#ArtifactsMcp/operations/-",
+      "value": {
+        "target": "com.anthropic.artifacts_mcp#ReadArtifactFiles"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.anthropic.artifacts_mcp#ArtifactsMcp/operations/-",
+      "value": {
+        "target": "com.anthropic.artifacts_mcp#CreateArtifactFromType"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.anthropic.artifacts_mcp#ArtifactsMcp/operations/-",
+      "value": {
+        "target": "com.anthropic.artifacts_mcp#AuthorizeArtifactUpload"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.anthropic.artifacts_mcp#ArtifactsMcp/operations/-",
+      "value": {
+        "target": "com.anthropic.artifacts_mcp#UploadArtifactFile"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.anthropic.artifacts_mcp#ArtifactsMcp/operations/-",
+      "value": {
+        "target": "com.anthropic.artifacts_mcp#PublishArtifactUploads"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.anthropic.artifacts_mcp#ListArtifactFilesRequest",
+      "value": {
+        "type": "structure",
+        "members": {
+          "slug": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#documentation": "The artifact's slug.",
+              "smithy.api#required": {}
+            }
+          }
+        },
+        "traits": {
+          "smithy.api#input": {}
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.anthropic.artifacts_mcp#ArtifactFileList",
+      "value": {
+        "type": "structure",
+        "members": {
+          "slug": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#required": {}
+            }
+          },
+          "version": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#required": {}
+            }
+          },
+          "read": {
+            "target": "com.anthropic.artifacts_mcp#ArtifactFileListRead",
+            "traits": {
+              "smithy.api#documentation": "Who the artifact is shared with: `owner`, `users`, `org` or `public`. Only `owner` was seen live.",
+              "smithy.api#required": {}
+            }
+          },
+          "folder_audience": {
+            "target": "smithy.api#String"
+          },
+          "type_slug": {
+            "target": "smithy.api#String"
+          },
+          "blank": {
+            "target": "smithy.api#Boolean"
+          },
+          "content": {
+            "target": "com.anthropic.artifacts_mcp#ArtifactFileListContent"
+          },
+          "files": {
+            "target": "com.anthropic.artifacts_mcp#ArtifactFileListFilesList",
+            "traits": {
+              "smithy.api#required": {}
+            }
+          },
+          "of_type_paths_and_bytes": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#documentation": "The type's other files, one `<path> <bytes>` a line."
+            }
+          },
+          "note": {
+            "target": "smithy.api#String"
+          }
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.anthropic.artifacts_mcp#ArtifactFileListRead",
+      "value": {
+        "type": "enum",
+        "members": {
+          "OWNER": {
+            "target": "smithy.api#Unit",
+            "traits": {
+              "smithy.api#enumValue": "owner"
+            }
+          },
+          "USERS": {
+            "target": "smithy.api#Unit",
+            "traits": {
+              "smithy.api#enumValue": "users"
+            }
+          },
+          "ORG": {
+            "target": "smithy.api#Unit",
+            "traits": {
+              "smithy.api#enumValue": "org"
+            }
+          },
+          "PUBLIC": {
+            "target": "smithy.api#Unit",
+            "traits": {
+              "smithy.api#enumValue": "public"
+            }
+          }
+        },
+        "traits": {
+          "smithy.api#documentation": "Who the artifact is shared with: `owner`, `users`, `org` or `public`. Only `owner` was seen live.",
+          "com.distilled.codegen#openEnum": {}
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.anthropic.artifacts_mcp#ArtifactFileListContent",
+      "value": {
+        "type": "structure",
+        "members": {
+          "index": {
+            "target": "smithy.api#String"
+          },
+          "kept_in": {
+            "target": "smithy.api#String"
+          }
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.anthropic.artifacts_mcp#ArtifactFile",
+      "value": {
+        "type": "structure",
+        "members": {
+          "path": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#required": {}
+            }
+          },
+          "size": {
+            "target": "smithy.api#Integer"
+          },
+          "content_type": {
+            "target": "smithy.api#String"
+          },
+          "sha256": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#documentation": "64 lowercase hex characters."
+            }
+          },
+          "of_type": {
+            "target": "smithy.api#Boolean",
+            "traits": {
+              "smithy.api#documentation": "The file came with the artifact's type and cannot be changed."
+            }
+          },
+          "ref": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#documentation": "The reference to another artifact's file. Not seen live."
+            }
+          },
+          "resolved_ref": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#documentation": "Not seen live."
+            }
+          }
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.anthropic.artifacts_mcp#ArtifactFileListFilesList",
+      "value": {
+        "type": "list",
+        "member": {
+          "target": "com.anthropic.artifacts_mcp#ArtifactFile"
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.anthropic.artifacts_mcp#ListArtifactFiles",
+      "value": {
+        "type": "operation",
+        "input": {
+          "target": "com.anthropic.artifacts_mcp#ListArtifactFilesRequest"
+        },
+        "output": {
+          "target": "com.anthropic.artifacts_mcp#ArtifactFileList"
+        },
+        "traits": {
+          "smithy.api#http": {
+            "method": "POST",
+            "uri": "/api/artifacts/mcp/tools/list_files",
+            "code": 200
+          },
+          "smithy.api#documentation": "List the files of an artifact, with the version to give as `base_version` in a publish."
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.anthropic.artifacts_mcp#ReadArtifactFilesRequestPathsList",
+      "value": {
+        "type": "list",
+        "member": {
+          "target": "smithy.api#String"
+        },
+        "traits": {
+          "smithy.api#documentation": "1 to 32 different served paths, 4194304 bytes in all at most, or 11534336 bytes for one text file by itself."
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.anthropic.artifacts_mcp#ReadArtifactFilesRequest",
+      "value": {
+        "type": "structure",
+        "members": {
+          "paths": {
+            "target": "com.anthropic.artifacts_mcp#ReadArtifactFilesRequestPathsList",
+            "traits": {
+              "smithy.api#documentation": "1 to 32 different served paths, 4194304 bytes in all at most, or 11534336 bytes for one text file by itself.",
+              "smithy.api#required": {}
+            }
+          },
+          "slug": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#documentation": "The artifact's slug.",
+              "smithy.api#required": {}
+            }
+          }
+        },
+        "traits": {
+          "smithy.api#input": {}
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.anthropic.artifacts_mcp#ArtifactFileContents",
+      "value": {
+        "type": "structure",
+        "members": {
+          "slug": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#required": {}
+            }
+          },
+          "version": {
+            "target": "smithy.api#String"
+          },
+          "files": {
+            "target": "com.anthropic.artifacts_mcp#ArtifactFileContentsFilesList",
+            "traits": {
+              "smithy.api#required": {}
+            }
+          },
+          "missing": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#documentation": "Says which of `paths` name no file."
+            }
+          },
+          "notice": {
+            "target": "smithy.api#String"
+          },
+          "contents": {
+            "target": "com.anthropic.artifacts_mcp#ArtifactFileContentsContentsList",
+            "traits": {
+              "smithy.api#documentation": "The bytes of `files`, matched by `uri`."
+            }
+          }
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.anthropic.artifacts_mcp#ReadArtifactFile",
+      "value": {
+        "type": "structure",
+        "members": {
+          "uri": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#required": {}
+            }
+          },
+          "path": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#required": {}
+            }
+          },
+          "content_type": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#required": {}
+            }
+          },
+          "size": {
+            "target": "smithy.api#Integer",
+            "traits": {
+              "smithy.api#required": {}
+            }
+          },
+          "sha256": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#required": {}
+            }
+          }
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.anthropic.artifacts_mcp#ArtifactFileContentsFilesList",
+      "value": {
+        "type": "list",
+        "member": {
+          "target": "com.anthropic.artifacts_mcp#ReadArtifactFile"
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.anthropic.artifacts_mcp#ArtifactResource",
+      "value": {
+        "type": "structure",
+        "members": {
+          "uri": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#required": {}
+            }
+          },
+          "mimeType": {
+            "target": "smithy.api#String"
+          },
+          "blob": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#documentation": "The file's bytes in base64."
+            }
+          },
+          "text": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#documentation": "Not seen live."
+            }
+          }
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.anthropic.artifacts_mcp#ArtifactFileContentsContentsList",
+      "value": {
+        "type": "list",
+        "member": {
+          "target": "com.anthropic.artifacts_mcp#ArtifactResource"
+        },
+        "traits": {
+          "smithy.api#documentation": "The bytes of `files`, matched by `uri`."
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.anthropic.artifacts_mcp#ReadArtifactFiles",
+      "value": {
+        "type": "operation",
+        "input": {
+          "target": "com.anthropic.artifacts_mcp#ReadArtifactFilesRequest"
+        },
+        "output": {
+          "target": "com.anthropic.artifacts_mcp#ArtifactFileContents"
+        },
+        "traits": {
+          "smithy.api#http": {
+            "method": "POST",
+            "uri": "/api/artifacts/mcp/tools/read_file",
+            "code": 200
+          },
+          "smithy.api#documentation": "Read 1 to 32 files of an artifact whole. A file that came with the artifact's type is refused, and so is a file of an artifact made from a type that is neither text nor a known media type."
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.anthropic.artifacts_mcp#CreateArtifactFromTypeRequest",
+      "value": {
+        "type": "structure",
+        "members": {
+          "slug": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#documentation": "The type's slug (UUID).",
+              "smithy.api#required": {}
+            }
+          },
+          "title": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#documentation": "The new artifact's title. Omit to take the type's."
+            }
+          }
+        },
+        "traits": {
+          "smithy.api#input": {}
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.anthropic.artifacts_mcp#CreatedArtifact",
+      "value": {
+        "type": "structure",
+        "members": {
+          "slug": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#required": {}
+            }
+          },
+          "url": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#required": {}
+            }
+          },
+          "version": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#required": {}
+            }
+          },
+          "title": {
+            "target": "smithy.api#String"
+          },
+          "type": {
+            "target": "com.anthropic.artifacts_mcp#CreatedArtifactType"
+          },
+          "files": {
+            "target": "com.anthropic.artifacts_mcp#CreatedArtifactFilesList"
+          },
+          "content": {
+            "target": "com.anthropic.artifacts_mcp#CreatedArtifactContent"
+          },
+          "instructions_truncated": {
+            "target": "smithy.api#Boolean"
+          },
+          "next": {
+            "target": "smithy.api#String"
+          },
+          "notice": {
+            "target": "smithy.api#String"
+          },
+          "tool_spelling": {
+            "target": "smithy.api#String"
+          },
+          "embeds_note": {
+            "target": "smithy.api#String"
+          },
+          "viewer_note": {
+            "target": "smithy.api#String"
+          },
+          "authorship_notice": {
+            "target": "smithy.api#String"
+          }
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.anthropic.artifacts_mcp#CreatedArtifactType",
+      "value": {
+        "type": "structure",
+        "members": {
+          "slug": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#required": {}
+            }
+          },
+          "current": {
+            "target": "smithy.api#String"
+          },
+          "target": {
+            "target": "smithy.api#String",
+            "traits": {
+              "com.distilled.openapi#nullable": {}
+            }
+          }
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.anthropic.artifacts_mcp#CreatedArtifactFilesList",
+      "value": {
+        "type": "list",
+        "member": {
+          "target": "smithy.api#String"
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.anthropic.artifacts_mcp#CreatedArtifactContent",
+      "value": {
+        "type": "structure",
+        "members": {
+          "index": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#documentation": "Not seen live."
+            }
+          },
+          "kept_in": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#documentation": "Where the type keeps its content; `database` was seen live."
+            }
+          }
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.anthropic.artifacts_mcp#CreateArtifactFromType",
+      "value": {
+        "type": "operation",
+        "input": {
+          "target": "com.anthropic.artifacts_mcp#CreateArtifactFromTypeRequest"
+        },
+        "output": {
+          "target": "com.anthropic.artifacts_mcp#CreatedArtifact"
+        },
+        "traits": {
+          "smithy.api#http": {
+            "method": "POST",
+            "uri": "/api/artifacts/mcp/tools/create_from_type",
+            "code": 200
+          },
+          "smithy.api#documentation": "Create a private artifact from an artifact type."
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.anthropic.artifacts_mcp#AuthorizeArtifactUploadRequestFilesItem",
+      "value": {
+        "type": "structure",
+        "members": {
+          "name": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#required": {}
+            }
+          },
+          "sha256": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#documentation": "64 lowercase hex characters.",
+              "smithy.api#required": {}
+            }
+          },
+          "size": {
+            "target": "smithy.api#Integer",
+            "traits": {
+              "smithy.api#required": {}
+            }
+          }
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.anthropic.artifacts_mcp#AuthorizeArtifactUploadRequestFilesList",
+      "value": {
+        "type": "list",
+        "member": {
+          "target": "com.anthropic.artifacts_mcp#AuthorizeArtifactUploadRequestFilesItem"
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.anthropic.artifacts_mcp#AuthorizeArtifactUploadRequest",
+      "value": {
+        "type": "structure",
+        "members": {
+          "files": {
+            "target": "com.anthropic.artifacts_mcp#AuthorizeArtifactUploadRequestFilesList",
+            "traits": {
+              "smithy.api#required": {}
+            }
+          },
+          "for_tool": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#documentation": "The tool the files are for: `publish_files` or `upload_asset`. Only `publish_files` was seen live.",
+              "smithy.api#required": {}
+            }
+          },
+          "slug": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#documentation": "The artifact. Omit to reserve a new one, which was not seen live."
+            }
+          }
+        },
+        "traits": {
+          "smithy.api#input": {}
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.anthropic.artifacts_mcp#ArtifactUploads",
+      "value": {
+        "type": "structure",
+        "members": {
+          "arguments": {
+            "target": "com.anthropic.artifacts_mcp#ArtifactUploadsArguments"
+          },
+          "files": {
+            "target": "com.anthropic.artifacts_mcp#ArtifactUploadsFilesList",
+            "traits": {
+              "smithy.api#required": {}
+            }
+          }
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.anthropic.artifacts_mcp#ArtifactUploadsArguments",
+      "value": {
+        "type": "structure",
+        "members": {
+          "slug": {
+            "target": "smithy.api#String"
+          }
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.anthropic.artifacts_mcp#ArtifactUpload",
+      "value": {
+        "type": "structure",
+        "members": {
+          "sha256": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#required": {}
+            }
+          },
+          "uri": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#documentation": "What `files[].uri` of a publish takes.",
+              "smithy.api#required": {}
+            }
+          },
+          "upload": {
+            "target": "com.anthropic.artifacts_mcp#ArtifactUploadTarget"
+          }
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.anthropic.artifacts_mcp#ArtifactUploadTarget",
+      "value": {
+        "type": "structure",
+        "members": {
+          "method": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#required": {}
+            }
+          },
+          "url": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#required": {}
+            }
+          },
+          "headers": {
+            "target": "com.anthropic.artifacts_mcp#ArtifactUploadTargetHeaders",
+            "traits": {
+              "smithy.api#required": {}
+            }
+          },
+          "expiresAt": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#required": {}
+            }
+          }
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.anthropic.artifacts_mcp#ArtifactUploadTargetHeaders",
+      "value": {
+        "type": "structure",
+        "members": {
+          "X_Upload_Token": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#required": {},
+              "smithy.api#jsonName": "X-Upload-Token",
+              "smithy.api#sensitive": {}
+            }
+          }
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.anthropic.artifacts_mcp#ArtifactUploadsFilesList",
+      "value": {
+        "type": "list",
+        "member": {
+          "target": "com.anthropic.artifacts_mcp#ArtifactUpload"
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.anthropic.artifacts_mcp#AuthorizeArtifactUpload",
+      "value": {
+        "type": "operation",
+        "input": {
+          "target": "com.anthropic.artifacts_mcp#AuthorizeArtifactUploadRequest"
+        },
+        "output": {
+          "target": "com.anthropic.artifacts_mcp#ArtifactUploads"
+        },
+        "traits": {
+          "smithy.api#http": {
+            "method": "POST",
+            "uri": "/api/artifacts/mcp/tools/authorize_upload",
+            "code": 200
+          },
+          "smithy.api#documentation": "Ask where to upload files before a publish names them. A file that the artifact already holds has no `upload`."
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.anthropic.artifacts_mcp#UploadArtifactFileRequest",
+      "value": {
+        "type": "structure",
+        "members": {
+          "upload_id": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#httpLabel": {},
+              "smithy.api#required": {}
+            }
+          },
+          "xUploadToken": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#httpHeader": "X-Upload-Token",
+              "smithy.api#required": {},
+              "smithy.api#sensitive": {}
+            }
+          },
+          "body": {
+            "target": "smithy.api#Blob",
+            "traits": {
+              "smithy.api#httpPayload": {},
+              "smithy.api#required": {}
+            }
+          }
+        },
+        "traits": {
+          "smithy.api#input": {}
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.anthropic.artifacts_mcp#StoredArtifactFile",
+      "value": {
+        "type": "structure",
+        "members": {
+          "sha256": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#required": {}
+            }
+          },
+          "size": {
+            "target": "smithy.api#Integer",
+            "traits": {
+              "smithy.api#required": {}
+            }
+          }
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.anthropic.artifacts_mcp#UploadArtifactFile",
+      "value": {
+        "type": "operation",
+        "input": {
+          "target": "com.anthropic.artifacts_mcp#UploadArtifactFileRequest"
+        },
+        "output": {
+          "target": "com.anthropic.artifacts_mcp#StoredArtifactFile"
+        },
+        "traits": {
+          "smithy.api#http": {
+            "method": "PUT",
+            "uri": "/api/artifacts/mcp/upload/{upload_id}",
+            "code": 200,
+            "bodyMediaType": "application/octet-stream"
+          },
+          "smithy.api#documentation": "Upload the bytes of one file that `authorizeArtifactUpload` gave an upload for. An upload can be used once: after its bytes are stored, a second one fails with `UploadAlreadyUsed`. One that was refused can be used again."
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.anthropic.artifacts_mcp#PublishArtifactUploadsRequestFilesItem",
+      "value": {
+        "type": "structure",
+        "members": {
+          "as": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#documentation": "The path the file is served at, e.g. `css/site.css`.",
+              "smithy.api#required": {}
+            }
+          },
+          "uri": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#documentation": "The `uri` that `authorizeArtifactUpload` gave for the file's bytes.",
+              "smithy.api#required": {}
+            }
+          }
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.anthropic.artifacts_mcp#PublishArtifactUploadsRequestFilesList",
+      "value": {
+        "type": "list",
+        "member": {
+          "target": "com.anthropic.artifacts_mcp#PublishArtifactUploadsRequestFilesItem"
+        },
+        "traits": {
+          "smithy.api#documentation": "The files to add or replace. Send an empty list to only `remove`."
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.anthropic.artifacts_mcp#PublishArtifactUploadsRequestRemoveList",
+      "value": {
+        "type": "list",
+        "member": {
+          "target": "smithy.api#String"
+        },
+        "traits": {
+          "smithy.api#documentation": "Served paths to delete. A path the artifact does not hold is ignored."
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.anthropic.artifacts_mcp#PublishArtifactUploadsRequest",
+      "value": {
+        "type": "structure",
+        "members": {
+          "artifact_title": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#documentation": "The artifact's current title. Needed when `shared_live` is `public`. Not seen live."
+            }
+          },
+          "base_version": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#documentation": "Required when republishing: the version this publish replaces."
+            }
+          },
+          "contract": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#documentation": "Optional runtime-contract version. Leave it out to keep the current one. Not seen live."
+            }
+          },
+          "files": {
+            "target": "com.anthropic.artifacts_mcp#PublishArtifactUploadsRequestFilesList",
+            "traits": {
+              "smithy.api#documentation": "The files to add or replace. Send an empty list to only `remove`.",
+              "smithy.api#required": {}
+            }
+          },
+          "icon": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#documentation": "One short, generic word for the tab icon. Pass one when creating. Not seen live."
+            }
+          },
+          "label": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#documentation": "Optional short version label. Not seen live."
+            }
+          },
+          "mode": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#documentation": "`patch` (default): only the files named change. `replace`: the files named become the artifact's own files, and any other file of its own is removed. Only `patch` was seen live."
+            }
+          },
+          "remove": {
+            "target": "com.anthropic.artifacts_mcp#PublishArtifactUploadsRequestRemoveList",
+            "traits": {
+              "smithy.api#documentation": "Served paths to delete. A path the artifact does not hold is ignored."
+            }
+          },
+          "shared_live": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#documentation": "Who the artifact is already shared with: its `read`. Required when that is `users`, `org` or `public`, and refused when it is `owner`. It changes nothing. Not seen live."
+            }
+          },
+          "slug": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#documentation": "The artifact. Omit to create one, which was not seen live."
+            }
+          },
+          "title": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#documentation": "The artifact's title. Required when creating. Not seen live."
+            }
+          }
+        },
+        "traits": {
+          "smithy.api#input": {}
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.anthropic.artifacts_mcp#PublishedArtifact",
+      "value": {
+        "type": "structure",
+        "members": {
+          "slug": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#required": {}
+            }
+          },
+          "url": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#required": {}
+            }
+          },
+          "version": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#required": {}
+            }
+          },
+          "read": {
+            "target": "com.anthropic.artifacts_mcp#PublishedArtifactRead",
+            "traits": {
+              "smithy.api#documentation": "Who the artifact is shared with: `owner`, `users`, `org` or `public`. Only `owner` was seen live.",
+              "smithy.api#required": {}
+            }
+          },
+          "seq": {
+            "target": "smithy.api#Integer"
+          },
+          "own_file_count": {
+            "target": "smithy.api#Integer"
+          },
+          "updated_at": {
+            "target": "smithy.api#String"
+          },
+          "appliedOver": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#documentation": "The version that this one replaced."
+            }
+          },
+          "history": {
+            "target": "com.anthropic.artifacts_mcp#PublishedArtifactHistoryList"
+          },
+          "contract": {
+            "target": "smithy.api#String"
+          },
+          "minContract": {
+            "target": "smithy.api#String"
+          },
+          "preferredContract": {
+            "target": "smithy.api#String"
+          },
+          "folder_audience": {
+            "target": "smithy.api#String"
+          },
+          "files_downloads": {
+            "target": "smithy.api#String"
+          },
+          "files_kept": {
+            "target": "smithy.api#String"
+          },
+          "wake": {
+            "target": "com.anthropic.artifacts_mcp#PublishedArtifactWake"
+          },
+          "authorship_notice": {
+            "target": "smithy.api#String"
+          }
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.anthropic.artifacts_mcp#PublishedArtifactRead",
+      "value": {
+        "type": "enum",
+        "members": {
+          "OWNER": {
+            "target": "smithy.api#Unit",
+            "traits": {
+              "smithy.api#enumValue": "owner"
+            }
+          },
+          "USERS": {
+            "target": "smithy.api#Unit",
+            "traits": {
+              "smithy.api#enumValue": "users"
+            }
+          },
+          "ORG": {
+            "target": "smithy.api#Unit",
+            "traits": {
+              "smithy.api#enumValue": "org"
+            }
+          },
+          "PUBLIC": {
+            "target": "smithy.api#Unit",
+            "traits": {
+              "smithy.api#enumValue": "public"
+            }
+          }
+        },
+        "traits": {
+          "smithy.api#documentation": "Who the artifact is shared with: `owner`, `users`, `org` or `public`. Only `owner` was seen live.",
+          "com.distilled.codegen#openEnum": {}
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.anthropic.artifacts_mcp#PublishedArtifactHistoryList",
+      "value": {
+        "type": "list",
+        "member": {
+          "target": "smithy.api#String"
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.anthropic.artifacts_mcp#PublishedArtifactWake",
+      "value": {
+        "type": "structure",
+        "members": {
+          "state": {
+            "target": "smithy.api#String"
+          },
+          "reason": {
+            "target": "smithy.api#String"
+          }
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.anthropic.artifacts_mcp#PublishArtifactUploads",
+      "value": {
+        "type": "operation",
+        "input": {
+          "target": "com.anthropic.artifacts_mcp#PublishArtifactUploadsRequest"
+        },
+        "output": {
+          "target": "com.anthropic.artifacts_mcp#PublishedArtifact"
+        },
+        "traits": {
+          "smithy.api#http": {
+            "method": "POST",
+            "uri": "/api/artifacts/mcp/tools/publish_files",
+            "code": 200
+          },
+          "smithy.api#documentation": "Publish uploaded files as one new version of an artifact. A `base_version` that is not live is a `Conflict`."
+        }
+      }
+    }
+  ]
+}

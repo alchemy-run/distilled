@@ -1,0 +1,64 @@
+{
+  "description": "macOS instance creation takes `spec.egressHeaders`, which the spec leaves out. The official TypeScript SDK declares it (limrun-inc/typescript-sdk@1b7fd5d src/resources/macos-instances.ts, `MacosInstanceCreateParams.Spec`). Observed on 2026-12-04, `POST /v1/macos_instances`: an unknown spec field (`bogusField: 1`) is ignored, while `egressHeaders` with no domain answered 400 `{\"message\":\"spec.egressHeaders: at least one domain is required\"}` and with no header `... at least one header is required`. A get does not echo it.",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/shapes/com.limrun#MacOSEgressHeadersDomainsList",
+      "value": {
+        "type": "list",
+        "member": {
+          "target": "smithy.api#String"
+        },
+        "traits": {}
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.limrun#MacOSEgressHeadersHeadersMap",
+      "value": {
+        "type": "map",
+        "key": {
+          "target": "smithy.api#String"
+        },
+        "value": {
+          "target": "smithy.api#String"
+        },
+        "traits": {}
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.limrun#MacOSEgressHeaders",
+      "value": {
+        "type": "structure",
+        "members": {
+          "domains": {
+            "target": "com.limrun#MacOSEgressHeadersDomainsList",
+            "traits": {
+              "smithy.api#required": {},
+              "smithy.api#documentation": "One to 64 exact names such as `api.example.com`, or wildcards such as `*.example.com` that cover every subdomain but not the name itself."
+            }
+          },
+          "headers": {
+            "target": "com.limrun#MacOSEgressHeadersHeadersMap",
+            "traits": {
+              "smithy.api#required": {},
+              "smithy.api#documentation": "One to 16 HTTP headers, by name, to add to those requests."
+            }
+          }
+        },
+        "traits": {}
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.limrun#CreateMacOSInstanceRequestSpec/members/egressHeaders",
+      "value": {
+        "target": "com.limrun#MacOSEgressHeaders",
+        "traits": {
+          "smithy.api#documentation": "HTTP headers the instance adds to its own requests to the named domains, without a tunnel."
+        }
+      }
+    }
+  ]
+}

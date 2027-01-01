@@ -9,7 +9,7 @@
  * fallback for older distilled consumers. Optional `FLY_API_HOSTNAME`
  * overrides the Machines API host (default `https://api.machines.dev`).
  *
- * Managed REST (MPG) and GraphQL add-ons (Tigris, Redis) reuse this token.
+ * GraphQL add-ons (Tigris, Redis) reuse this token.
  *
  * Sprites has its own service, {@link SpritesCredentials}: the Sprites API
  * rejects a Fly token, and the SDK never mints a Sprites token from one.
@@ -19,6 +19,7 @@
 
 import * as EffectConfig from "@distilled.cloud/core/config";
 import { ConfigError } from "@distilled.cloud/core/errors";
+import { checkBaseUrl } from "@distilled.cloud/core/protocol-http";
 import * as Context from "effect/Context";
 import * as Effect from "effect/Effect";
 import * as Layer from "effect/Layer";
@@ -31,7 +32,7 @@ import * as Redacted from "effect/Redacted";
  */
 export const DEFAULT_API_BASE_URL = "https://api.machines.dev";
 
-/** UI-EX REST + GraphQL host (MPG, Tigris, Redis). Not overridable via an invented env var. */
+/** GraphQL host (Tigris, Redis). Not overridable via an invented env var. */
 export const DEFAULT_FLY_API_BASE_URL = "https://api.fly.io";
 
 /** Sprites REST root. Auth is the {@link SpritesCredentials} token as a bearer. */
@@ -68,10 +69,14 @@ export const ApiBaseUrl = /*@__PURE__*/ Context.Reference<Effect.Effect<string>>
   { defaultValue: () => Effect.succeed(DEFAULT_API_BASE_URL) },
 );
 
-const layerOf = (config: Config): Layer.Layer<Credentials> =>
-  Layer.mergeAll(
-    Layer.succeed(Credentials, Effect.succeed(config)),
-    Layer.succeed(ApiBaseUrl, Effect.succeed(config.apiBaseUrl)),
+const layerOf = (config: Config): Layer.Layer<Credentials, ConfigError> =>
+  Layer.unwrap(
+    Effect.map(checkBaseUrl("Fly.io apiBaseUrl", config.apiBaseUrl), (apiBaseUrl) =>
+      Layer.mergeAll(
+        Layer.succeed(Credentials, Effect.succeed({ ...config, apiBaseUrl })),
+        Layer.succeed(ApiBaseUrl, Effect.succeed(apiBaseUrl)),
+      ),
+    ),
   );
 
 const envConfig = /*@__PURE__*/ EffectConfig.all({
@@ -109,7 +114,7 @@ export const CredentialsFromEnv: Layer.Layer<Credentials, ConfigError> = /*@__PU
 export const credentials = (config: {
   readonly apiKey: Redacted.Redacted<string>;
   readonly apiBaseUrl?: string;
-}): Layer.Layer<Credentials> =>
+}): Layer.Layer<Credentials, ConfigError> =>
   layerOf({
     apiKey: config.apiKey,
     apiBaseUrl: normalizeApiBaseUrl(config.apiBaseUrl),

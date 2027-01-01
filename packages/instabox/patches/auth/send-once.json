@@ -1,0 +1,19 @@
+{
+  "description": "A CLI code works once and a refresh token rotates on use, so a repeated request would fail and hide the first answer.",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/shapes/com.instabox.auth#ExchangeCLICode/traits/distilled.retry#policy",
+      "value": {
+        "maxAttempts": 1
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.instabox.auth#RefreshTokens/traits/distilled.retry#policy",
+      "value": {
+        "maxAttempts": 1
+      }
+    }
+  ]
+}

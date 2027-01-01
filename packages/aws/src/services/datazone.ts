@@ -1302,7 +1302,7 @@ export interface OAuth2ClientApplication {
 }
 export type TokenUrlParametersMap = { [key: string]: string | undefined };
 export interface AuthorizationCodeProperties {
-  authorizationCode?: string | undefined;
+  authorizationCode?: redacted.Redacted<string> | undefined;
   redirectUri?: string | undefined;
 }
 export interface GlueOAuth2Credentials {
@@ -20501,7 +20501,10 @@ function __c157(j: number): any {
       ).annotate({ identifier: "OAuth2ClientApplication" });
     case 6:
       return S.suspend(() =>
-        S.Struct({ authorizationCode: S.optional(S.String), redirectUri: S.optional(S.String) }),
+        S.Struct({
+          authorizationCode: S.optional(SensitiveString),
+          redirectUri: S.optional(S.String),
+        }),
       ).annotate({ identifier: "AuthorizationCodeProperties" });
     case 7:
       return S.suspend(() =>

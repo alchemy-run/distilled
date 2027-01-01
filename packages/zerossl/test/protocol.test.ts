@@ -1,4 +1,5 @@
 import { inspect } from "node:util";
+import type { ConfigError } from "@distilled.cloud/core/errors";
 import * as ResponseValidation from "@distilled.cloud/core/response-validation";
 import * as Duration from "effect/Duration";
 import * as Effect from "effect/Effect";
@@ -60,11 +61,11 @@ const fakeHttp = (reply: Reply) => {
 const run = <A, E>(
   operation: Effect.Effect<A, E, ZeroSslOpContext>,
   reply: Reply,
-  creds: Layer.Layer<Credentials> = defaultCreds,
+  creds: Layer.Layer<Credentials, ConfigError> = defaultCreds,
 ) => {
   const { requests, http } = fakeHttp(reply);
   const promise = Effect.runPromise(
-    operation.pipe(Retry.none, Effect.provide(Layer.mergeAll(http, creds))),
+    operation.pipe(Retry.none, Effect.provide(Layer.mergeAll(http, Layer.orDie(creds)))),
   );
   return { requests, promise };
 };

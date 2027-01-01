@@ -1,0 +1,20 @@
+{
+  "description": "The AWS API reference documents ProcurementPortalSharedSecret as a credential, a key or a one-time code, and the model does not mark it sensitive.",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/shapes/com.amazonaws.invoicing#ProcurementPortalPreference/members/ProcurementPortalSharedSecret/traits/smithy.api#sensitive",
+      "value": {}
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.amazonaws.invoicing#TestEnvPreference/members/ProcurementPortalSharedSecret/traits/smithy.api#sensitive",
+      "value": {}
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.amazonaws.invoicing#TestEnvPreferenceInput/members/ProcurementPortalSharedSecret/traits/smithy.api#sensitive",
+      "value": {}
+    }
+  ]
+}

@@ -151,7 +151,7 @@ export interface Tag {
 }
 export type Tags = Tag[];
 export interface ActivateGatewayInput {
-  ActivationKey: string;
+  ActivationKey: redacted.Redacted<string>;
   GatewayName: string;
   GatewayTimezone: string;
   GatewayRegion: string;
@@ -5135,7 +5135,7 @@ function __c28(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          ActivationKey: S.String,
+          ActivationKey: SensitiveString,
           GatewayName: S.String,
           GatewayTimezone: S.String,
           GatewayRegion: S.String,

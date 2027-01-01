@@ -1,0 +1,172 @@
+{
+  "description": "Convex Cloud, 2026-12-30. Authorizing a missing preview returned 404 PreviewNotFound. After project deletion, the same request returned 404 ProjectNotFound. Deployment lookup and WorkOS environment health then returned 404 DeploymentNotFound. Before deletion, a deployment without WorkOS returned 400 WorkOSEnvironmentNotProvisioned. On 2026-12-31, reading a missing WorkOS project environment and checking its health both returned 404 EnvironmentNotFound.",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/shapes/com.convex.cli#DeploymentNotFound",
+      "value": {
+        "type": "structure",
+        "members": {
+          "message": {
+            "target": "smithy.api#String"
+          }
+        },
+        "traits": {
+          "smithy.api#error": "client",
+          "smithy.api#httpError": 404,
+          "com.distilled.openapi#errorMatchers": [
+            {
+              "body": {
+                "/code": "DeploymentNotFound"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.convex.cli#EnvironmentNotFound",
+      "value": {
+        "type": "structure",
+        "members": {
+          "message": {
+            "target": "smithy.api#String"
+          }
+        },
+        "traits": {
+          "smithy.api#error": "client",
+          "smithy.api#httpError": 404,
+          "com.distilled.openapi#errorMatchers": [
+            {
+              "status": 404,
+              "body": {
+                "/code": "EnvironmentNotFound"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.convex.cli#PreviewNotFound",
+      "value": {
+        "type": "structure",
+        "members": {
+          "message": {
+            "target": "smithy.api#String"
+          }
+        },
+        "traits": {
+          "smithy.api#error": "client",
+          "smithy.api#httpError": 404,
+          "com.distilled.openapi#errorMatchers": [
+            {
+              "body": {
+                "/code": "PreviewNotFound"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.convex.cli#ProjectNotFound",
+      "value": {
+        "type": "structure",
+        "members": {
+          "message": {
+            "target": "smithy.api#String"
+          }
+        },
+        "traits": {
+          "smithy.api#error": "client",
+          "smithy.api#httpError": 404,
+          "com.distilled.openapi#errorMatchers": [
+            {
+              "body": {
+                "/code": "ProjectNotFound"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.convex.cli#WorkOSEnvironmentNotProvisioned",
+      "value": {
+        "type": "structure",
+        "members": {
+          "message": {
+            "target": "smithy.api#String"
+          }
+        },
+        "traits": {
+          "smithy.api#error": "client",
+          "smithy.api#httpError": 400,
+          "com.distilled.openapi#errorMatchers": [
+            {
+              "body": {
+                "/code": "WorkOSEnvironmentNotProvisioned"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.convex.cli#AuthorizePreview/errors",
+      "value": [
+        {
+          "target": "com.convex.cli#PreviewNotFound"
+        },
+        {
+          "target": "com.convex.cli#ProjectNotFound"
+        }
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.convex.cli#CheckProjectEnvironmentHealth/errors",
+      "value": [
+        {
+          "target": "com.convex.cli#EnvironmentNotFound"
+        }
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.convex.cli#GetDeploymentTeamAndProject/errors",
+      "value": [
+        {
+          "target": "com.convex.cli#DeploymentNotFound"
+        }
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.convex.cli#GetProjectWorkosEnvironment/errors",
+      "value": [
+        {
+          "target": "com.convex.cli#EnvironmentNotFound"
+        }
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.convex.cli#GetWorkosEnvironmentHealth/errors",
+      "value": [
+        {
+          "target": "com.convex.cli#DeploymentNotFound"
+        },
+        {
+          "target": "com.convex.cli#WorkOSEnvironmentNotProvisioned"
+        }
+      ]
+    }
+  ]
+}

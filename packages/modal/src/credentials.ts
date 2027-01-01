@@ -12,6 +12,7 @@ import { ConfigError } from "@distilled.cloud/core/errors";
 import { GrpcTransport } from "@distilled.cloud/core/grpc-transport";
 import * as CloudflareHttp2 from "@distilled.cloud/core/grpc-transport-cloudflare-http2";
 import * as NodeHttp2 from "@distilled.cloud/core/grpc-transport-node-http2";
+import { checkBaseUrl } from "@distilled.cloud/core/protocol-http";
 import * as Context from "effect/Context";
 import * as Data from "effect/Data";
 import * as Effect from "effect/Effect";
@@ -111,11 +112,7 @@ export const CredentialsFromEnv: Layer.Layer<Credentials, ConfigError> = /*@__PU
           }),
       ),
     ),
-    (config) =>
-      Layer.mergeAll(
-        Layer.succeed(Credentials, Effect.succeed(config)),
-        apiBaseUrlLayer(config.apiBaseUrl),
-      ),
+    (config) => credentials(config),
   ),
 );
 
@@ -138,16 +135,24 @@ export const credentials = (config: {
   readonly tokenId: Redacted.Redacted<string>;
   readonly tokenSecret: Redacted.Redacted<string>;
   readonly apiBaseUrl?: string;
-}): Layer.Layer<Credentials> => {
-  const apiBaseUrl = config.apiBaseUrl ?? DEFAULT_API_BASE_URL;
-  return Layer.mergeAll(
-    Layer.succeed(
-      Credentials,
-      Effect.succeed({ tokenId: config.tokenId, tokenSecret: config.tokenSecret, apiBaseUrl }),
+}): Layer.Layer<Credentials, ConfigError> =>
+  Layer.unwrap(
+    Effect.map(
+      checkBaseUrl("Modal apiBaseUrl", config.apiBaseUrl ?? DEFAULT_API_BASE_URL),
+      (apiBaseUrl) =>
+        Layer.mergeAll(
+          Layer.succeed(
+            Credentials,
+            Effect.succeed({
+              tokenId: config.tokenId,
+              tokenSecret: config.tokenSecret,
+              apiBaseUrl,
+            }),
+          ),
+          apiBaseUrlLayer(apiBaseUrl),
+        ),
     ),
-    apiBaseUrlLayer(apiBaseUrl),
   );
-};
 
 /** Modal's API socket inside its containers, from `MODAL_SERVER_URL`. */
 export const CONTAINER_SOCKET_PREFIX = "unix:";

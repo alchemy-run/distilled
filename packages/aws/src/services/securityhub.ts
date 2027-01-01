@@ -2108,7 +2108,7 @@ export interface AwsRedshiftClusterPendingModifiedValues {
   EncryptionType?: string | undefined;
   EnhancedVpcRouting?: boolean | undefined;
   MaintenanceTrackName?: string | undefined;
-  MasterUserPassword?: string | undefined;
+  MasterUserPassword?: redacted.Redacted<string> | undefined;
   NodeType?: string | undefined;
   NumberOfNodes?: number | undefined;
   PubliclyAccessible?: boolean | undefined;
@@ -2444,7 +2444,7 @@ export type AwsRdsDbProcessorFeatures = AwsRdsDbProcessorFeature[];
 export interface AwsRdsDbPendingModifiedValues {
   DbInstanceClass?: string | undefined;
   AllocatedStorage?: number | undefined;
-  MasterUserPassword?: string | undefined;
+  MasterUserPassword?: redacted.Redacted<string> | undefined;
   Port?: number | undefined;
   BackupRetentionPeriod?: number | undefined;
   MultiAZ?: boolean | undefined;
@@ -3171,7 +3171,7 @@ export interface AwsEc2VpnConnectionOptionsTunnelOptionsDetails {
   Phase2EncryptionAlgorithms?: string[] | undefined;
   Phase2IntegrityAlgorithms?: string[] | undefined;
   Phase2LifetimeSeconds?: number | undefined;
-  PreSharedKey?: string | undefined;
+  PreSharedKey?: redacted.Redacted<string> | undefined;
   RekeyFuzzPercentage?: number | undefined;
   RekeyMarginTimeSeconds?: number | undefined;
   ReplayWindowSize?: number | undefined;
@@ -3266,7 +3266,7 @@ export interface AwsOpenSearchServiceDomainLogPublishingOptionsDetails {
 export interface AwsOpenSearchServiceDomainMasterUserOptionsDetails {
   MasterUserArn?: string | undefined;
   MasterUserName?: string | undefined;
-  MasterUserPassword?: string | undefined;
+  MasterUserPassword?: redacted.Redacted<string> | undefined;
 }
 export interface AwsOpenSearchServiceDomainAdvancedSecurityOptionsDetails {
   Enabled?: boolean | undefined;
@@ -8317,7 +8317,7 @@ export interface PutProviderParametersResponse {
   Error?: string | undefined;
 }
 export interface RegisterConnectorV2Request {
-  AuthCode?: string | undefined;
+  AuthCode?: redacted.Redacted<string> | undefined;
   AuthState?: string | undefined;
 }
 export interface RegisterConnectorV2Response {
@@ -15411,7 +15411,7 @@ function __c34(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
-        S.Struct({ AuthCode: S.optional(S.String), AuthState: S.optional(S.String) }).pipe(
+        S.Struct({ AuthCode: S.optional(SensitiveString), AuthState: S.optional(S.String) }).pipe(
           T.all(
             T.Http({ method: "POST", uri: "/connectorsv2/register" }),
             svc,
@@ -18279,7 +18279,7 @@ function __c97(j: number): any {
           EncryptionType: S.optional(S.String),
           EnhancedVpcRouting: S.optional(S.Boolean),
           MaintenanceTrackName: S.optional(S.String),
-          MasterUserPassword: S.optional(S.String),
+          MasterUserPassword: S.optional(SensitiveString),
           NodeType: S.optional(S.String),
           NumberOfNodes: S.optional(S.Number),
           PubliclyAccessible: S.optional(S.Boolean),
@@ -18706,7 +18706,7 @@ function __c99(j: number): any {
         S.Struct({
           DbInstanceClass: S.optional(S.String),
           AllocatedStorage: S.optional(S.Number),
-          MasterUserPassword: S.optional(S.String),
+          MasterUserPassword: S.optional(SensitiveString),
           Port: S.optional(S.Number),
           BackupRetentionPeriod: S.optional(S.Number),
           MultiAZ: S.optional(S.Boolean),
@@ -19541,7 +19541,7 @@ function __c102(j: number): any {
           Phase2EncryptionAlgorithms: S.optional(__S(1984, __c62, 0)),
           Phase2IntegrityAlgorithms: S.optional(__S(1984, __c62, 0)),
           Phase2LifetimeSeconds: S.optional(S.Number),
-          PreSharedKey: S.optional(S.String),
+          PreSharedKey: S.optional(SensitiveString),
           RekeyFuzzPercentage: S.optional(S.Number),
           RekeyMarginTimeSeconds: S.optional(S.Number),
           ReplayWindowSize: S.optional(S.Number),
@@ -19644,7 +19644,7 @@ function __c103(j: number): any {
         S.Struct({
           MasterUserArn: S.optional(S.String),
           MasterUserName: S.optional(S.String),
-          MasterUserPassword: S.optional(S.String),
+          MasterUserPassword: S.optional(SensitiveString),
         }),
       ).annotate({ identifier: "AwsOpenSearchServiceDomainMasterUserOptionsDetails" });
     case 2:

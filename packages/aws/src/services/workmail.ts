@@ -216,7 +216,7 @@ export interface AssumeImpersonationRoleRequest {
 export type ImpersonationToken = string;
 export type ExpiresIn = number;
 export interface AssumeImpersonationRoleResponse {
-  Token?: string | undefined;
+  Token?: redacted.Redacted<string> | undefined;
   ExpiresIn?: number | undefined;
 }
 export type IdempotencyClientToken = string;
@@ -4651,7 +4651,7 @@ function __c17(j: number): any {
       ).annotate({ identifier: "AssumeImpersonationRoleRequest" });
     case 1:
       return S.suspend(() =>
-        S.Struct({ Token: S.optional(S.String), ExpiresIn: S.optional(S.Number) }),
+        S.Struct({ Token: S.optional(SensitiveString), ExpiresIn: S.optional(S.Number) }),
       ).annotate({ identifier: "AssumeImpersonationRoleResponse" });
   }
 }

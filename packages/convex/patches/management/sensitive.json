@@ -1,5 +1,5 @@
 {
-  "description": "Mark minted credentials sensitive so they decode as Redacted: deploy keys, preview deploy keys, personal and team access tokens, and the AI gateway JWT.",
+  "description": "Mark minted credentials sensitive so they decode as Redacted: deploy keys, preview deploy keys, personal and team access tokens, and the AI gateway JWT. The management API carries project environment defaults in the changes list on update and the items list on read. Verified with TelemetryDebug on 2026-12-31 that marking both lists hides their values in logs and preserves the original request and response types.",
   "patches": [
     {
       "op": "add",
@@ -24,6 +24,16 @@
     {
       "op": "add",
       "path": "/shapes/com.convex.api#MintLocalAiGatewayJwtResponse/members/token/traits/smithy.api#sensitive",
+      "value": {}
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.convex.api#UpdateDefaultEnvironmentVariablesRequest/members/changes/traits/smithy.api#sensitive",
+      "value": {}
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.convex.api#PaginatedDefaultEnvironmentVariablesResponse/members/items/traits/smithy.api#sensitive",
       "value": {}
     }
   ]

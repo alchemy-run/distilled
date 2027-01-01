@@ -1323,6 +1323,7 @@ export const generateService = (model: any, spec: SdkSpec): GeneratedService => 
   const redactable = (rawTarget: string): boolean => {
     const target = canon(rawTarget);
     if (target === "smithy.api#String" || target === "smithy.api#Document") return true;
+    if (target === "smithy.api#Blob") return rawTsRef(target) === "string";
     const type = (shapes[target] as { type?: string } | undefined)?.type;
     return type === "string" || type === "enum" || type === "document";
   };
@@ -1731,9 +1732,23 @@ export const generateService = (model: any, spec: SdkSpec): GeneratedService => 
       if (spec.union) {
         out.push(...spec.union({ name, caseTargets, caseKeys, tsRef }));
       } else if (spec.unionStyle === "untagged") {
+        const sensitivePipe = spec.memberTraitPipes?.[SENSITIVE_TRAIT];
+        const arms = Object.values<any>(d.members ?? {})
+          .filter((m) => m.target !== id)
+          .map((m) => ({
+            target: m.target as string,
+            secret:
+              sensitivePipe !== undefined &&
+              SENSITIVE_TRAIT in (m.traits ?? {}) &&
+              redactable(m.target),
+          }));
+        const armType = (a: (typeof arms)[number]) =>
+          a.secret ? `Redacted.Redacted<${tsRefAt(a.target, id)}>` : tsRefAt(a.target, id);
+        const armSchema = (a: (typeof arms)[number]) =>
+          a.secret ? `${ref(a.target, i)}.pipe(${sensitivePipe}({}))` : ref(a.target, i);
         out.push(
-          `export type ${name} = ${caseTargets.map((t) => tsRefAt(t, id)).join(" | ") || "never"};`,
-          `export const ${name} = ${pure}S.Union([${caseTargets.map((t) => ref(t, i)).join(", ")}]) as any as S.Schema<${name}>;\n`,
+          `export type ${name} = ${arms.map(armType).join(" | ") || "never"};`,
+          `export const ${name} = ${pure}S.Union([${arms.map(armSchema).join(", ")}]) as any as S.Schema<${name}>;\n`,
         );
       } else if (
         spec.unionStyle === "primitive" &&

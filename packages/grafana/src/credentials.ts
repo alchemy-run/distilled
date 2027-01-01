@@ -29,6 +29,7 @@ import { toBase64 } from "@distilled.cloud/core/base64";
 import * as EffectConfig from "@distilled.cloud/core/config";
 import type { Checked } from "@distilled.cloud/core/config";
 import { ConfigError } from "@distilled.cloud/core/errors";
+import { baseUrlFromConfig } from "@distilled.cloud/core/protocol-http";
 import * as Context from "effect/Context";
 import * as Effect from "effect/Effect";
 import * as Layer from "effect/Layer";
@@ -63,15 +64,14 @@ const refuse = (message: string) => Effect.fail(new ConfigError({ message }));
  *     token in `Bearer <token>`;
  *   - `apiBaseUrl` is an `http:` or `https:` URL, with no user name,
  *     password, query or fragment. It may have a path, because Grafana can be
- *     served under one, which core `originFromConfig` refuses;
+ *     served under one;
  *   - `orgId`, when set, is a positive whole number, written plainly: Grafana
  *     reads `X-Grafana-Org-Id` as a base-10 integer and acts in the user's
  *     default organization when it can't, so `"1e3"` or `"0x10"` would
  *     silently act in the wrong one.
  *
  * The checked `apiBaseUrl` has no trailing `/` or `/api`, and the checked
- * `orgId` is a number. No message repeats a value, because a URL or a header
- * can hold a secret.
+ * `orgId` is a number. No message repeats a secret.
  */
 export const check = (config: Config): Effect.Effect<Checked<Config>, ConfigError> => {
   const authorization = Redacted.value(config.authorization);
@@ -79,17 +79,9 @@ export const check = (config: Config): Effect.Effect<Checked<Config>, ConfigErro
   if (space <= 0 || authorization.slice(space + 1).trim() === "") {
     return refuse("The Grafana credential must not be empty");
   }
-  const url = URL.parse(config.apiBaseUrl);
-  if (url === null || (url.protocol !== "https:" && url.protocol !== "http:")) {
-    return refuse("The Grafana URL must be an http: or https: URL");
-  }
-  if (url.username !== "" || url.password !== "") {
-    return refuse(
-      "The Grafana URL must not hold a user name or password: use fromBasicAuth instead",
-    );
-  }
-  if (url.search !== "" || url.hash !== "") {
-    return refuse("The Grafana URL must not have a query or a fragment");
+  const url = baseUrlFromConfig("Grafana URL", config.apiBaseUrl);
+  if (typeof url !== "string") {
+    return refuse(`${url.message}. For a user name and password, use fromBasicAuth`);
   }
   const orgId = config.orgId === undefined ? undefined : Number(config.orgId);
   if (
@@ -98,7 +90,7 @@ export const check = (config: Config): Effect.Effect<Checked<Config>, ConfigErro
   ) {
     return refuse("The Grafana organization ID must be a positive whole number");
   }
-  const apiBaseUrl = `${url.origin}${url.pathname}`.replace(/\/+$/, "").replace(/\/api$/, "");
+  const apiBaseUrl = url.replace(/\/api$/, "");
   // The one place that says a Config is checked.
   return Effect.succeed({ ...config, apiBaseUrl, orgId } as Checked<Config>);
 };

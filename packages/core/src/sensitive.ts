@@ -114,10 +114,13 @@ const wrap = (
   // The value's own type is sensitive: a response whose whole body is the
   // secret (a bare-payload root).
   if (isSensitive(ast) && isSecretValue(ast, value, whole)) return Redacted.make(value);
-  if (value === null || typeof value !== "object" || isOpaqueValue(value)) {
-    return value;
-  }
   const node = resolveNode(ast);
+  if (value === null || typeof value !== "object" || isOpaqueValue(value)) {
+    return node._tag === "Union" &&
+      node.types.some((arm) => isSensitive(arm) && isSecretValue(arm, value, whole))
+      ? Redacted.make(value)
+      : value;
+  }
   if (node._tag === "Union") {
     // Redact every possible sensitive member, including in partial responses.
     let named = armNames.get(node);

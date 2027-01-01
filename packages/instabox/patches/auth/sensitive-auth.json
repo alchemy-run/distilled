@@ -1,0 +1,55 @@
+{
+  "description": "Agent and device codes, filled verification URLs, the delivered API-key secret, CLI exchange credentials and invitations carry authority. Native converter marks claimToken, accessToken and refreshToken already; ordinary verification and redirect URIs are not secret.",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/shapes/com.instabox.auth#AgentRegistration/members/userCode/traits/smithy.api#sensitive",
+      "value": {}
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.instabox.auth#AgentRegistration/members/verificationUriComplete/traits/smithy.api#sensitive",
+      "value": {}
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.instabox.auth#AgentClaimed/members/key/traits/smithy.api#sensitive",
+      "value": {}
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.instabox.auth#ExchangeCLICodeRequest/members/code/traits/smithy.api#sensitive",
+      "value": {}
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.instabox.auth#ExchangeCLICodeRequest/members/codeVerifier/traits/smithy.api#sensitive",
+      "value": {}
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.instabox.auth#StartDeviceLoginRequest/members/invite/traits/smithy.api#sensitive",
+      "value": {}
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.instabox.auth#DeviceStart/members/deviceCode/traits/smithy.api#sensitive",
+      "value": {}
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.instabox.auth#DeviceStart/members/userCode/traits/smithy.api#sensitive",
+      "value": {}
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.instabox.auth#DeviceStart/members/verificationUriComplete/traits/smithy.api#sensitive",
+      "value": {}
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.instabox.auth#PollDeviceTokenRequest/members/deviceCode/traits/smithy.api#sensitive",
+      "value": {}
+    }
+  ]
+}

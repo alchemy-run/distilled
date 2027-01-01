@@ -3,6 +3,7 @@ import * as S from "@distilled.cloud/core/schema-lite";
 import * as __L from "@distilled.cloud/core/schema-lite";
 import * as TxXray from "@distilled.cloud/core/telemetry-xray";
 import type * as HttpClient from "effect/http/HttpClient";
+import type * as redacted from "effect/Redacted";
 import * as C from "../category.ts";
 import type { Credentials } from "../credentials.ts";
 import type { CommonErrors } from "../errors.ts";
@@ -10,6 +11,7 @@ import { AwsServiceErrors } from "../errors.ts";
 import { AwsProtocol } from "../protocol.ts";
 import type { RegionInput } from "../region.ts";
 import { Retry } from "../retry.ts";
+import { SensitiveString } from "../sensitive.ts";
 import * as T from "../traits.ts";
 // Schema table, filled on first reach (see __S at the end).
 const __s: any[] = [];
@@ -308,7 +310,7 @@ export interface NewPrivateVirtualInterfaceAllocation {
   asn?: number | undefined;
   asnLong?: number | undefined;
   mtu?: number | undefined;
-  authKey?: string | undefined;
+  authKey?: redacted.Redacted<string> | undefined;
   amazonAddress?: string | undefined;
   addressFamily?: AddressFamily | undefined;
   customerAddress?: string | undefined;
@@ -348,7 +350,7 @@ export interface BGPPeer {
   bgpPeerId?: string | undefined;
   asn?: number | undefined;
   asnLong?: number | undefined;
-  authKey?: string | undefined;
+  authKey?: redacted.Redacted<string> | undefined;
   addressFamily?: AddressFamily | undefined;
   amazonAddress?: string | undefined;
   customerAddress?: string | undefined;
@@ -371,7 +373,7 @@ export interface VirtualInterface {
   asn?: number | undefined;
   asnLong?: number | undefined;
   amazonSideAsn?: number | undefined;
-  authKey?: string | undefined;
+  authKey?: redacted.Redacted<string> | undefined;
   amazonAddress?: string | undefined;
   customerAddress?: string | undefined;
   addressFamily?: AddressFamily | undefined;
@@ -397,7 +399,7 @@ export interface NewPublicVirtualInterfaceAllocation {
   vlan: number;
   asn?: number | undefined;
   asnLong?: number | undefined;
-  authKey?: string | undefined;
+  authKey?: redacted.Redacted<string> | undefined;
   amazonAddress?: string | undefined;
   customerAddress?: string | undefined;
   addressFamily?: AddressFamily | undefined;
@@ -416,7 +418,7 @@ export interface NewTransitVirtualInterfaceAllocation {
   asn?: number | undefined;
   asnLong?: number | undefined;
   mtu?: number | undefined;
-  authKey?: string | undefined;
+  authKey?: redacted.Redacted<string> | undefined;
   amazonAddress?: string | undefined;
   customerAddress?: string | undefined;
   addressFamily?: AddressFamily | undefined;
@@ -517,7 +519,7 @@ export interface ConfirmTransitVirtualInterfaceResponse {
 export interface NewBGPPeer {
   asn?: number | undefined;
   asnLong?: number | undefined;
-  authKey?: string | undefined;
+  authKey?: redacted.Redacted<string> | undefined;
   addressFamily?: AddressFamily | undefined;
   amazonAddress?: string | undefined;
   customerAddress?: string | undefined;
@@ -707,7 +709,7 @@ export interface NewPrivateVirtualInterface {
   asn?: number | undefined;
   asnLong?: number | undefined;
   mtu?: number | undefined;
-  authKey?: string | undefined;
+  authKey?: redacted.Redacted<string> | undefined;
   amazonAddress?: string | undefined;
   customerAddress?: string | undefined;
   addressFamily?: AddressFamily | undefined;
@@ -728,7 +730,7 @@ export interface NewPublicVirtualInterface {
   vlan: number;
   asn?: number | undefined;
   asnLong?: number | undefined;
-  authKey?: string | undefined;
+  authKey?: redacted.Redacted<string> | undefined;
   amazonAddress?: string | undefined;
   customerAddress?: string | undefined;
   addressFamily?: AddressFamily | undefined;
@@ -773,7 +775,7 @@ export interface NewTransitVirtualInterface {
   asn?: number | undefined;
   asnLong?: number | undefined;
   mtu?: number | undefined;
-  authKey?: string | undefined;
+  authKey?: redacted.Redacted<string> | undefined;
   amazonAddress?: string | undefined;
   customerAddress?: string | undefined;
   addressFamily?: AddressFamily | undefined;
@@ -3492,7 +3494,7 @@ function __c0(j: number): any {
           asn: S.optional(S.Number),
           asnLong: S.optional(S.Number),
           mtu: S.optional(S.Number),
-          authKey: S.optional(S.String),
+          authKey: S.optional(SensitiveString),
           amazonAddress: S.optional(S.String),
           customerAddress: S.optional(S.String),
           addressFamily: S.optional(S.String),
@@ -3687,7 +3689,7 @@ function __c17(j: number): any {
         S.Struct({
           asn: S.optional(S.Number),
           asnLong: S.optional(S.Number),
-          authKey: S.optional(S.String),
+          authKey: S.optional(SensitiveString),
           addressFamily: S.optional(S.String),
           amazonAddress: S.optional(S.String),
           customerAddress: S.optional(S.String),
@@ -3924,7 +3926,7 @@ function __c31(j: number): any {
           asn: S.optional(S.Number),
           asnLong: S.optional(S.Number),
           mtu: S.optional(S.Number),
-          authKey: S.optional(S.String),
+          authKey: S.optional(SensitiveString),
           amazonAddress: S.optional(S.String),
           customerAddress: S.optional(S.String),
           addressFamily: S.optional(S.String),
@@ -3998,7 +4000,7 @@ function __c35(j: number): any {
           asn: S.optional(S.Number),
           asnLong: S.optional(S.Number),
           mtu: S.optional(S.Number),
-          authKey: S.optional(S.String),
+          authKey: S.optional(SensitiveString),
           amazonAddress: S.optional(S.String),
           customerAddress: S.optional(S.String),
           addressFamily: S.optional(S.String),
@@ -5026,7 +5028,7 @@ function __c98(j: number): any {
           asn: S.optional(S.Number),
           asnLong: S.optional(S.Number),
           mtu: S.optional(S.Number),
-          authKey: S.optional(S.String),
+          authKey: S.optional(SensitiveString),
           amazonAddress: S.optional(S.String),
           addressFamily: S.optional(S.String),
           customerAddress: S.optional(S.String),
@@ -5052,7 +5054,7 @@ function __c99(j: number): any {
           bgpPeerId: S.optional(S.String),
           asn: S.optional(S.Number),
           asnLong: S.optional(S.Number),
-          authKey: S.optional(S.String),
+          authKey: S.optional(SensitiveString),
           addressFamily: S.optional(S.String),
           amazonAddress: S.optional(S.String),
           customerAddress: S.optional(S.String),
@@ -5077,7 +5079,7 @@ function __c99(j: number): any {
           asn: S.optional(S.Number),
           asnLong: S.optional(S.Number),
           amazonSideAsn: S.optional(S.Number),
-          authKey: S.optional(S.String),
+          authKey: S.optional(SensitiveString),
           amazonAddress: S.optional(S.String),
           customerAddress: S.optional(S.String),
           addressFamily: S.optional(S.String),
@@ -5122,7 +5124,7 @@ function __c101(j: number): any {
           vlan: S.Number,
           asn: S.optional(S.Number),
           asnLong: S.optional(S.Number),
-          authKey: S.optional(S.String),
+          authKey: S.optional(SensitiveString),
           amazonAddress: S.optional(S.String),
           customerAddress: S.optional(S.String),
           addressFamily: S.optional(S.String),

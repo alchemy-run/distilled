@@ -402,6 +402,13 @@
       "path": "./packages/revenuecat/tsconfig.scripts.json"
     },
     {
+      "path": "./packages/rex/tsconfig.json"
+    },
+    { "path": "./packages/rex/tsconfig.test.json" },
+    {
+      "path": "./packages/rex/tsconfig.scripts.json"
+    },
+    {
       "path": "./packages/surrealdb/tsconfig.json"
     },
     {
@@ -536,6 +543,15 @@
     },
     {
       "path": "./packages/inngest/tsconfig.scripts.json"
+    },
+    {
+      "path": "./packages/instabox/tsconfig.json"
+    },
+    {
+      "path": "./packages/instabox/tsconfig.scripts.json"
+    },
+    {
+      "path": "./packages/instabox/tsconfig.test.json"
     },
     {
       "path": "./packages/intercom/tsconfig.json"
@@ -963,6 +979,9 @@
     },
     {
       "path": "./packages/anthropic/tsconfig.json"
+    },
+    {
+      "path": "./packages/anthropic/tsconfig.test.json"
     },
     {
       "path": "./packages/anthropic/tsconfig.scripts.json"

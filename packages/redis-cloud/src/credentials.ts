@@ -17,6 +17,7 @@
 
 import * as EffectConfig from "@distilled.cloud/core/config";
 import { ConfigError } from "@distilled.cloud/core/errors";
+import { checkBaseUrl } from "@distilled.cloud/core/protocol-http";
 import * as Context from "effect/Context";
 import * as Effect from "effect/Effect";
 import * as Layer from "effect/Layer";
@@ -58,15 +59,19 @@ export const fromApiKey = (config: {
   readonly apiSecretKey: Redacted.Redacted<string>;
   readonly authToken?: Redacted.Redacted<string>;
   readonly apiBaseUrl?: string;
-}): Layer.Layer<Credentials> =>
-  Layer.succeed(
+}): Layer.Layer<Credentials, ConfigError> =>
+  Layer.effect(
     Credentials,
-    Effect.succeed({
-      apiKey: config.apiKey,
-      apiSecretKey: config.apiSecretKey,
-      authToken: config.authToken !== undefined ? config.authToken : undefined,
-      apiBaseUrl: config.apiBaseUrl ?? DEFAULT_API_BASE_URL,
-    }),
+    Effect.map(
+      checkBaseUrl("RedisCloud apiBaseUrl", config.apiBaseUrl ?? DEFAULT_API_BASE_URL),
+      (apiBaseUrl) =>
+        Effect.succeed({
+          apiKey: config.apiKey,
+          apiSecretKey: config.apiSecretKey,
+          authToken: config.authToken !== undefined ? config.authToken : undefined,
+          apiBaseUrl,
+        }),
+    ),
   );
 
 /**
@@ -95,7 +100,10 @@ export const CredentialsFromEnv: Layer.Layer<Credentials, ConfigError> = /*@__PU
         apiKey: Redacted.make(apiKey),
         apiSecretKey: Redacted.make(apiSecretKey),
         authToken: authToken !== undefined ? Redacted.make(authToken) : undefined,
-        apiBaseUrl: (yield* EffectConfig.get("REDIS_CLOUD_API_BASE_URL")) ?? DEFAULT_API_BASE_URL,
+        apiBaseUrl: yield* checkBaseUrl(
+          "REDIS_CLOUD_API_BASE_URL",
+          (yield* EffectConfig.get("REDIS_CLOUD_API_BASE_URL")) ?? DEFAULT_API_BASE_URL,
+        ),
       };
     }),
     (config) => Effect.succeed(config),

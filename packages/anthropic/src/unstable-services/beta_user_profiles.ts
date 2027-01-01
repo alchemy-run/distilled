@@ -890,8 +890,8 @@ export const createUserProfile: API.OperationMethod<
   CreateUserProfileError,
   AnthropicOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(32, __c2, 0) as any as S.Schema<CreateUserProfileRequest>,
-  output: __S(74, __c4, 10) as any as S.Schema<BetaUserProfile>,
+  input: __S(64, __c2, 0) as any as S.Schema<CreateUserProfileRequest>,
+  output: __S(205, __c6, 13) as any as S.Schema<BetaUserProfile>,
   errors: [],
   serviceErrors: AnthropicServiceErrors,
   protocol: AnthropicProtocol,
@@ -908,8 +908,8 @@ export const createUserProfileActionUrl: API.OperationMethod<
   CreateUserProfileActionUrlError,
   AnthropicOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(113, __c7, 1) as any as S.Schema<CreateUserProfileActionUrlRequest>,
-  output: __S(114, __c7, 2) as any as S.Schema<BetaUserProfileActionUrl>,
+  input: __S(288, __c9, 0) as any as S.Schema<CreateUserProfileActionUrlRequest>,
+  output: __S(289, __c9, 1) as any as S.Schema<BetaUserProfileActionUrl>,
   errors: [],
   serviceErrors: AnthropicServiceErrors,
   protocol: AnthropicProtocol,
@@ -926,8 +926,8 @@ export const deleteUserProfile: API.OperationMethod<
   DeleteUserProfileError,
   AnthropicOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(128, __c8, 0) as any as S.Schema<DeleteUserProfileRequest>,
-  output: __S(129, __c8, 1) as any as S.Schema<BetaDeletedUserProfile>,
+  input: __S(320, __c10, 0) as any as S.Schema<DeleteUserProfileRequest>,
+  output: __S(321, __c10, 1) as any as S.Schema<BetaDeletedUserProfile>,
   errors: [],
   serviceErrors: AnthropicServiceErrors,
   protocol: AnthropicProtocol,
@@ -944,8 +944,8 @@ export const downloadEligibilityList: API.OperationMethod<
   DownloadEligibilityListError,
   AnthropicOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(144, __c9, 0) as any as S.Schema<DownloadEligibilityListRequest>,
-  output: __S(145, __c9, 1) as any as S.Schema<DownloadEligibilityListResponse>,
+  input: __S(352, __c11, 0) as any as S.Schema<DownloadEligibilityListRequest>,
+  output: __S(353, __c11, 1) as any as S.Schema<DownloadEligibilityListResponse>,
   errors: [],
   serviceErrors: AnthropicServiceErrors,
   protocol: AnthropicProtocol,
@@ -962,8 +962,8 @@ export const getEligibilityList: API.OperationMethod<
   GetEligibilityListError,
   AnthropicOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(160, __c10, 0) as any as S.Schema<GetEligibilityListRequest>,
-  output: __S(177, __c11, 1) as any as S.Schema<BetaEligibilityList>,
+  input: __S(384, __c12, 0) as any as S.Schema<GetEligibilityListRequest>,
+  output: __S(417, __c13, 1) as any as S.Schema<BetaEligibilityList>,
   errors: [],
   serviceErrors: AnthropicServiceErrors,
   protocol: AnthropicProtocol,
@@ -980,8 +980,8 @@ export const getGoogleManagedDataControls: API.OperationMethod<
   GetGoogleManagedDataControlsError,
   AnthropicOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(192, __c12, 0) as any as S.Schema<GetGoogleManagedDataControlsRequest>,
-  output: __S(208, __c13, 0) as any as S.Schema<BetaGoogleManagedDataControls>,
+  input: __S(448, __c14, 0) as any as S.Schema<GetGoogleManagedDataControlsRequest>,
+  output: __S(506, __c15, 26) as any as S.Schema<BetaGoogleManagedDataControls>,
   errors: [],
   serviceErrors: AnthropicServiceErrors,
   protocol: AnthropicProtocol,
@@ -998,8 +998,8 @@ export const getUserProfile: API.OperationMethod<
   GetUserProfileError,
   AnthropicOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(224, __c14, 0) as any as S.Schema<GetUserProfileRequest>,
-  output: __S(74, __c4, 10) as any as S.Schema<BetaUserProfile>,
+  input: __S(512, __c16, 0) as any as S.Schema<GetUserProfileRequest>,
+  output: __S(205, __c6, 13) as any as S.Schema<BetaUserProfile>,
   errors: [],
   serviceErrors: AnthropicServiceErrors,
   protocol: AnthropicProtocol,
@@ -1018,8 +1018,8 @@ export const listEligibilityLists: API.PaginatedOperationMethod<
   BetaEligibilityList
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(240, __c15, 0) as any as S.Schema<ListEligibilityListsRequest>,
-    output: __S(242, __c15, 2) as any as S.Schema<BetaListEligibilityListsResponse>,
+    input: __S(544, __c17, 0) as any as S.Schema<ListEligibilityListsRequest>,
+    output: __S(546, __c17, 2) as any as S.Schema<BetaListEligibilityListsResponse>,
     errors: [],
     serviceErrors: AnthropicServiceErrors,
     protocol: AnthropicProtocol,
@@ -1047,8 +1047,8 @@ export const listUserProfiles: API.PaginatedOperationMethod<
   BetaUserProfile
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(256, __c16, 0) as any as S.Schema<ListUserProfilesRequest>,
-    output: __S(258, __c16, 2) as any as S.Schema<BetaListUserProfilesResponse>,
+    input: __S(576, __c18, 0) as any as S.Schema<ListUserProfilesRequest>,
+    output: __S(578, __c18, 2) as any as S.Schema<BetaListUserProfilesResponse>,
     errors: [],
     serviceErrors: AnthropicServiceErrors,
     protocol: AnthropicProtocol,
@@ -1074,8 +1074,8 @@ export const updateGoogleManagedDataControls: API.OperationMethod<
   UpdateGoogleManagedDataControlsError,
   AnthropicOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(80, __c5, 0) as any as S.Schema<UpdateGoogleManagedDataControlsRequest>,
-  output: __S(208, __c13, 0) as any as S.Schema<BetaGoogleManagedDataControls>,
+  input: __S(230, __c7, 6) as any as S.Schema<UpdateGoogleManagedDataControlsRequest>,
+  output: __S(506, __c15, 26) as any as S.Schema<BetaGoogleManagedDataControls>,
   errors: [],
   serviceErrors: AnthropicServiceErrors,
   protocol: AnthropicProtocol,
@@ -1092,8 +1092,8 @@ export const updateUserProfile: API.OperationMethod<
   UpdateUserProfileError,
   AnthropicOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(96, __c6, 0) as any as S.Schema<UpdateUserProfileRequest>,
-  output: __S(74, __c4, 10) as any as S.Schema<BetaUserProfile>,
+  input: __S(256, __c8, 0) as any as S.Schema<UpdateUserProfileRequest>,
+  output: __S(205, __c6, 13) as any as S.Schema<BetaUserProfile>,
   errors: [],
   serviceErrors: AnthropicServiceErrors,
   protocol: AnthropicProtocol,
@@ -1110,7 +1110,7 @@ function __c0(j: number): any {
         S.Struct({
           user_profile_id: S.String.pipe(T.Label()),
           anthropicVersion: S.optional(S.String.pipe(T.Header("anthropic-version"))),
-          anthropicBeta: S.optional(__S(16, __c1, 0).pipe(T.Header("anthropic-beta"))),
+          anthropicBeta: S.optional(__S(32, __c1, 0).pipe(T.Header("anthropic-beta"))),
           anthropicWorkspaceId: S.optional(S.String.pipe(T.Header("anthropic-workspace-id"))),
         }).pipe(
           T.Http({
@@ -1142,13 +1142,13 @@ function __c2(j: number): any {
       return S.suspend(() =>
         S.Struct({
           anthropicVersion: S.optional(S.String.pipe(T.Header("anthropic-version"))),
-          anthropicBeta: S.optional(__S(16, __c1, 0).pipe(T.Header("anthropic-beta"))),
+          anthropicBeta: S.optional(__S(32, __c1, 0).pipe(T.Header("anthropic-beta"))),
           anthropicWorkspaceId: S.optional(S.String.pipe(T.Header("anthropic-workspace-id"))),
           name: S.optional(S.NullOr(S.String)),
           access_type: S.optional(S.String),
-          policy_attestations: S.optional(__S(48, __c3, 0)),
-          external_user_details: S.optional(__S(49, __c3, 1)),
-          metadata: S.optional(__S(64, __c4, 0)),
+          policy_attestations: S.optional(__S(97, __c3, 1)),
+          external_user_details: S.optional(__S(98, __c3, 2)),
+          metadata: S.optional(__S(160, __c5, 0)),
         }).pipe(T.Http({ method: "POST", uri: "/v1/user_profiles", code: 200 })),
       ).annotate({ identifier: "CreateUserProfileRequest" });
   }
@@ -1156,8 +1156,10 @@ function __c2(j: number): any {
 function __c3(j: number): any {
   switch (j) {
     case 0:
-      return S.Record(S.String, /*@__PURE__*/ S.NullOr(S.Unknown));
+      return S.Union([__S(192, __c6, 0), __S(128, __c4, 0)]);
     case 1:
+      return S.Record(S.String, /*@__PURE__*/ S.NullOr(__S(96, __c3, 0)));
+    case 2:
       return S.suspend(() =>
         S.Struct({
           reference_id: S.optional(S.NullOr(S.String)),
@@ -1174,10 +1176,33 @@ function __c3(j: number): any {
 function __c4(j: number): any {
   switch (j) {
     case 0:
+      return S.suspend(() =>
+        S.Struct({
+          type: S.String,
+        }),
+      ).annotate({ identifier: "BetaUserProfilePolicyAttestationDefinition" });
+  }
+}
+function __c5(j: number): any {
+  switch (j) {
+    case 0:
       return S.Record(S.String, S.String);
+  }
+}
+function __c6(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          type: S.String,
+          eligibility_list_id: S.String,
+        }),
+      ).annotate({ identifier: "BetaUserProfilePolicyAttestationListMatch" });
     case 1:
-      return S.Record(S.String, S.Unknown);
+      return S.Union([__S(192, __c6, 0), __S(128, __c4, 0), __S(128, __c4, 0)]);
     case 2:
+      return S.Record(S.String, __S(193, __c6, 1));
+    case 3:
       return S.suspend(() =>
         S.Struct({
           reference_id: S.NullOr(S.String),
@@ -1189,75 +1214,110 @@ function __c4(j: number): any {
           email_hash: S.NullOr(S.String),
         }),
       ).annotate({ identifier: "BetaUserProfileExternalUserDetails" });
-    case 3:
-      return S.Array(S.Unknown);
     case 4:
+      return S.suspend(() =>
+        S.Struct({
+          type: S.String,
+          id: S.String,
+          reason: S.String,
+          action: S.NullOr(S.String),
+          opened_at: S.String,
+          expires_at: S.NullOr(S.String),
+        }),
+      ).annotate({ identifier: "BetaUserProfileEnforcementActionRestriction" });
+    case 5:
+      return S.Union([__S(196, __c6, 4), __S(196, __c6, 4)]);
+    case 6:
+      return S.Array(__S(197, __c6, 5));
+    case 7:
       return S.suspend(() =>
         S.Struct({
           status: S.String,
         }),
       ).annotate({ identifier: "BetaUserProfileCyberTier" });
-    case 5:
-      return S.Record(S.String, __S(68, __c4, 4));
-    case 6:
+    case 8:
+      return S.Record(S.String, __S(199, __c6, 7));
+    case 9:
       return S.suspend(() =>
         S.Struct({
           data_retention: S.Boolean,
           human_review: S.Boolean,
         }),
       ).annotate({ identifier: "BetaUserProfileCyberRequirements" });
-    case 7:
+    case 10:
       return S.suspend(() =>
         S.Struct({
           status: S.String,
-          tiers: __S(69, __c4, 5),
-          requirements: S.NullOr(__S(70, __c4, 6)),
+          tiers: __S(200, __c6, 8),
+          requirements: S.NullOr(__S(201, __c6, 9)),
         }),
       ).annotate({ identifier: "BetaUserProfileCyberProgram" });
-    case 8:
+    case 11:
       return S.suspend(() =>
         S.Struct({
           status: S.String,
-          features: __S(69, __c4, 5),
+          features: __S(200, __c6, 8),
         }),
       ).annotate({ identifier: "BetaUserProfileEfsProgram" });
-    case 9:
+    case 12:
       return S.suspend(() =>
         S.Struct({
-          cyber: S.NullOr(__S(71, __c4, 7)),
-          efs: S.NullOr(__S(72, __c4, 8)),
+          cyber: S.NullOr(__S(202, __c6, 10)),
+          efs: S.NullOr(__S(203, __c6, 11)),
         }),
       ).annotate({ identifier: "BetaUserProfilePrograms" });
-    case 10:
+    case 13:
       return S.suspend(() =>
         S.Struct({
           id: S.String,
           type: S.String,
           name: S.NullOr(S.String),
           access_type: S.String,
-          policy_attestations: __S(65, __c4, 1),
-          external_user_details: __S(66, __c4, 2),
+          policy_attestations: __S(194, __c6, 2),
+          external_user_details: __S(195, __c6, 3),
           enforcement_status: S.String,
-          enforcement_actions: __S(67, __c4, 3),
-          programs: __S(73, __c4, 9),
+          enforcement_actions: __S(198, __c6, 6),
+          programs: __S(204, __c6, 12),
           created_at: S.String,
-          metadata: __S(64, __c4, 0),
+          metadata: __S(160, __c5, 0),
           updated_at: S.String,
         }),
       ).annotate({ identifier: "BetaUserProfile" });
   }
 }
-function __c5(j: number): any {
+function __c7(j: number): any {
   switch (j) {
     case 0:
+      return S.Record(S.String, /*@__PURE__*/ S.NullOr(S.String));
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          type: S.String,
+          external_key_ids: S.optional(S.NullOr(__S(224, __c7, 0))),
+        }),
+      ).annotate({ identifier: "BetaGoogleManagedCmekEnabledParams" });
+    case 2:
+      return S.Union([__S(128, __c4, 0), __S(225, __c7, 1)]);
+    case 3:
+      return S.Record(S.String, /*@__PURE__*/ S.NullOr(__S(496, __c15, 16)));
+    case 4:
+      return S.suspend(() =>
+        S.Struct({
+          type: S.String,
+          buckets: S.optional(__S(227, __c7, 3)),
+        }),
+      ).annotate({ identifier: "BetaGoogleManagedStorageEnabledParams" });
+    case 5:
+      return S.Union([__S(128, __c4, 0), __S(228, __c7, 4)]);
+    case 6:
       return S.suspend(() =>
         S.Struct({
           user_profile_id: S.String.pipe(T.Label()),
           anthropicVersion: S.optional(S.String.pipe(T.Header("anthropic-version"))),
-          anthropicBeta: S.optional(__S(16, __c1, 0).pipe(T.Header("anthropic-beta"))),
+          anthropicBeta: S.optional(__S(32, __c1, 0).pipe(T.Header("anthropic-beta"))),
           anthropicWorkspaceId: S.optional(S.String.pipe(T.Header("anthropic-workspace-id"))),
-          cmek: S.optional(S.Unknown),
-          storage: S.optional(S.Unknown),
+          cmek: S.optional(__S(226, __c7, 2)),
+          storage: S.optional(__S(229, __c7, 5)),
         }).pipe(
           T.Http({
             method: "POST",
@@ -1268,40 +1328,34 @@ function __c5(j: number): any {
       ).annotate({ identifier: "UpdateGoogleManagedDataControlsRequest" });
   }
 }
-function __c6(j: number): any {
+function __c8(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           user_profile_id: S.String.pipe(T.Label()),
           anthropicVersion: S.optional(S.String.pipe(T.Header("anthropic-version"))),
-          anthropicBeta: S.optional(__S(16, __c1, 0).pipe(T.Header("anthropic-beta"))),
+          anthropicBeta: S.optional(__S(32, __c1, 0).pipe(T.Header("anthropic-beta"))),
           anthropicWorkspaceId: S.optional(S.String.pipe(T.Header("anthropic-workspace-id"))),
-          metadata: S.optional(__S(64, __c4, 0)),
+          metadata: S.optional(__S(160, __c5, 0)),
           name: S.optional(S.NullOr(S.String)),
           access_type: S.optional(S.NullOr(S.String)),
-          policy_attestations: S.optional(__S(48, __c3, 0)),
-          external_user_details: S.optional(__S(49, __c3, 1)),
+          policy_attestations: S.optional(__S(97, __c3, 1)),
+          external_user_details: S.optional(__S(98, __c3, 2)),
         }).pipe(T.Http({ method: "POST", uri: "/v1/user_profiles/{user_profile_id}", code: 200 })),
       ).annotate({ identifier: "UpdateUserProfileRequest" });
   }
 }
-function __c7(j: number): any {
+function __c9(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          type: S.String,
-        }),
-      ).annotate({ identifier: "BetaUserProfilePolicyAttestationDefinition" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
           user_profile_id: S.String.pipe(T.Label()),
           anthropicVersion: S.optional(S.String.pipe(T.Header("anthropic-version"))),
-          anthropicBeta: S.optional(__S(16, __c1, 0).pipe(T.Header("anthropic-beta"))),
+          anthropicBeta: S.optional(__S(32, __c1, 0).pipe(T.Header("anthropic-beta"))),
           anthropicWorkspaceId: S.optional(S.String.pipe(T.Header("anthropic-workspace-id"))),
-          action: __S(112, __c7, 0),
+          action: __S(128, __c4, 0),
         }).pipe(
           T.Http({
             method: "POST",
@@ -1310,7 +1364,7 @@ function __c7(j: number): any {
           }),
         ),
       ).annotate({ identifier: "CreateUserProfileActionUrlRequest" });
-    case 2:
+    case 1:
       return S.suspend(() =>
         S.Struct({
           type: S.String,
@@ -1320,14 +1374,14 @@ function __c7(j: number): any {
       ).annotate({ identifier: "BetaUserProfileActionUrl" });
   }
 }
-function __c8(j: number): any {
+function __c10(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           user_profile_id: S.String.pipe(T.Label()),
           anthropicVersion: S.optional(S.String.pipe(T.Header("anthropic-version"))),
-          anthropicBeta: S.optional(__S(16, __c1, 0).pipe(T.Header("anthropic-beta"))),
+          anthropicBeta: S.optional(__S(32, __c1, 0).pipe(T.Header("anthropic-beta"))),
           anthropicWorkspaceId: S.optional(S.String.pipe(T.Header("anthropic-workspace-id"))),
         }).pipe(
           T.Http({ method: "DELETE", uri: "/v1/user_profiles/{user_profile_id}", code: 200 }),
@@ -1343,14 +1397,14 @@ function __c8(j: number): any {
       ).annotate({ identifier: "BetaDeletedUserProfile" });
   }
 }
-function __c9(j: number): any {
+function __c11(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           eligibility_list_id: S.String.pipe(T.Label()),
           anthropicVersion: S.optional(S.String.pipe(T.Header("anthropic-version"))),
-          anthropicBeta: S.optional(__S(16, __c1, 0).pipe(T.Header("anthropic-beta"))),
+          anthropicBeta: S.optional(__S(32, __c1, 0).pipe(T.Header("anthropic-beta"))),
           anthropicWorkspaceId: S.optional(S.String.pipe(T.Header("anthropic-workspace-id"))),
         }).pipe(
           T.Http({
@@ -1369,14 +1423,14 @@ function __c9(j: number): any {
       ).annotate({ identifier: "DownloadEligibilityListResponse" });
   }
 }
-function __c10(j: number): any {
+function __c12(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           eligibility_list_id: S.String.pipe(T.Label()),
           anthropicVersion: S.optional(S.String.pipe(T.Header("anthropic-version"))),
-          anthropicBeta: S.optional(__S(16, __c1, 0).pipe(T.Header("anthropic-beta"))),
+          anthropicBeta: S.optional(__S(32, __c1, 0).pipe(T.Header("anthropic-beta"))),
           anthropicWorkspaceId: S.optional(S.String.pipe(T.Header("anthropic-workspace-id"))),
         }).pipe(
           T.Http({
@@ -1388,7 +1442,7 @@ function __c10(j: number): any {
       ).annotate({ identifier: "GetEligibilityListRequest" });
   }
 }
-function __c11(j: number): any {
+function __c13(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1403,20 +1457,20 @@ function __c11(j: number): any {
           type: S.String,
           id: S.String,
           policy: S.String,
-          file: __S(176, __c11, 0),
+          file: __S(416, __c13, 0),
           created_at: S.String,
         }),
       ).annotate({ identifier: "BetaEligibilityList" });
   }
 }
-function __c12(j: number): any {
+function __c14(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           user_profile_id: S.String.pipe(T.Label()),
           anthropicVersion: S.optional(S.String.pipe(T.Header("anthropic-version"))),
-          anthropicBeta: S.optional(__S(16, __c1, 0).pipe(T.Header("anthropic-beta"))),
+          anthropicBeta: S.optional(__S(32, __c1, 0).pipe(T.Header("anthropic-beta"))),
           anthropicWorkspaceId: S.optional(S.String.pipe(T.Header("anthropic-workspace-id"))),
         }).pipe(
           T.Http({
@@ -1428,35 +1482,198 @@ function __c12(j: number): any {
       ).annotate({ identifier: "GetGoogleManagedDataControlsRequest" });
   }
 }
-function __c13(j: number): any {
+function __c15(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          external_key_id: S.String,
+          region: S.String,
+          expires_at: S.String,
+        }),
+      ).annotate({ identifier: "BetaGoogleManagedRetiredKey" });
+    case 1:
+      return S.Array(__S(480, __c15, 0));
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          type: S.String,
+          retired_keys: __S(481, __c15, 1),
+        }),
+      ).annotate({ identifier: "BetaGoogleManagedCmekDisabled" });
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          type: S.String,
+          effective_external_key_id: S.NullOr(S.String),
+        }),
+      ).annotate({ identifier: "BetaGoogleManagedCmekRegionNotConfigured" });
+    case 4:
+      return S.suspend(() =>
+        S.Struct({
+          type: S.String,
+          effective_external_key_id: S.NullOr(S.String),
+          error: S.NullOr(S.String),
+        }),
+      ).annotate({ identifier: "BetaGoogleManagedCmekRegionPending" });
+    case 5:
+      return S.suspend(() =>
+        S.Struct({
+          type: S.String,
+          effective_external_key_id: S.NullOr(S.String),
+          validated_at: S.String,
+          last_checked_at: S.NullOr(S.String),
+          error: S.NullOr(S.String),
+        }),
+      ).annotate({ identifier: "BetaGoogleManagedCmekRegionActive" });
+    case 6:
+      return S.suspend(() =>
+        S.Struct({
+          type: S.String,
+          effective_external_key_id: S.NullOr(S.String),
+          error: S.String,
+        }),
+      ).annotate({ identifier: "BetaGoogleManagedCmekRegionFailed" });
+    case 7:
+      return S.Union([
+        __S(483, __c15, 3),
+        __S(484, __c15, 4),
+        __S(485, __c15, 5),
+        __S(486, __c15, 6),
+        __S(483, __c15, 3),
+      ]);
+    case 8:
+      return S.Record(S.String, __S(487, __c15, 7));
+    case 9:
+      return S.suspend(() =>
+        S.Struct({
+          type: S.String,
+          external_key_ids: __S(160, __c5, 0),
+          status: __S(488, __c15, 8),
+          retired_keys: __S(481, __c15, 1),
+        }),
+      ).annotate({ identifier: "BetaGoogleManagedCmekEnabled" });
+    case 10:
+      return S.Union([__S(482, __c15, 2), __S(489, __c15, 9)]);
+    case 11:
+      return S.suspend(() =>
+        S.Struct({
+          project_number: S.String,
+          bucket_name: S.String,
+          region: S.String,
+          expires_at: S.String,
+        }),
+      ).annotate({ identifier: "BetaGoogleManagedRetiredBucket" });
+    case 12:
+      return S.Array(__S(491, __c15, 11));
+    case 13:
+      return S.suspend(() =>
+        S.Struct({
+          type: S.String,
+          retired_buckets: __S(492, __c15, 12),
+        }),
+      ).annotate({ identifier: "BetaGoogleManagedStorageDisabled" });
+    case 14:
+      return S.suspend(() =>
+        S.Struct({
+          project_number: S.String,
+          bucket_name: S.String,
+          project_id: S.NullOr(S.String),
+          kms_key_name: S.NullOr(S.String),
+          location: S.NullOr(S.String),
+        }),
+      ).annotate({ identifier: "BetaGoogleManagedStorageBucket" });
+    case 15:
+      return S.Record(S.String, __S(494, __c15, 14));
+    case 16:
+      return S.suspend(() =>
+        S.Struct({
+          project_number: S.String,
+          bucket_name: S.String,
+        }),
+      ).annotate({ identifier: "BetaGoogleManagedBucketReference" });
+    case 17:
+      return S.suspend(() =>
+        S.Struct({
+          type: S.String,
+          effective_bucket: S.NullOr(__S(496, __c15, 16)),
+        }),
+      ).annotate({ identifier: "BetaGoogleManagedStorageRegionNotConfigured" });
+    case 18:
+      return S.suspend(() =>
+        S.Struct({
+          check: S.String,
+          role: S.NullOr(S.String),
+          message: S.String,
+        }),
+      ).annotate({ identifier: "BetaGoogleManagedStorageFailedCheck" });
+    case 19:
+      return S.Array(__S(498, __c15, 18));
+    case 20:
+      return S.suspend(() =>
+        S.Struct({
+          type: S.String,
+          effective_bucket: S.NullOr(__S(496, __c15, 16)),
+          failed_checks: __S(499, __c15, 19),
+        }),
+      ).annotate({ identifier: "BetaGoogleManagedStorageRegionPending" });
+    case 21:
+      return S.suspend(() =>
+        S.Struct({
+          type: S.String,
+          effective_bucket: S.NullOr(__S(496, __c15, 16)),
+          validated_at: S.String,
+          failed_checks: __S(499, __c15, 19),
+        }),
+      ).annotate({ identifier: "BetaGoogleManagedStorageRegionActive" });
+    case 22:
+      return S.Union([
+        __S(497, __c15, 17),
+        __S(500, __c15, 20),
+        __S(501, __c15, 21),
+        __S(500, __c15, 20),
+        __S(497, __c15, 17),
+      ]);
+    case 23:
+      return S.Record(S.String, __S(502, __c15, 22));
+    case 24:
+      return S.suspend(() =>
+        S.Struct({
+          type: S.String,
+          buckets: __S(495, __c15, 15),
+          status: __S(503, __c15, 23),
+          retired_buckets: __S(492, __c15, 12),
+        }),
+      ).annotate({ identifier: "BetaGoogleManagedStorageEnabled" });
+    case 25:
+      return S.Union([__S(493, __c15, 13), __S(504, __c15, 24)]);
+    case 26:
+      return S.suspend(() =>
+        S.Struct({
           type: S.String,
           user_profile_id: S.String,
-          cmek: S.Unknown,
+          cmek: __S(490, __c15, 10),
           updated_at: S.String,
-          storage: S.Unknown,
+          storage: __S(505, __c15, 25),
           bucket_label_value: S.String,
         }),
       ).annotate({ identifier: "BetaGoogleManagedDataControls" });
   }
 }
-function __c14(j: number): any {
+function __c16(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           user_profile_id: S.String.pipe(T.Label()),
           anthropicVersion: S.optional(S.String.pipe(T.Header("anthropic-version"))),
-          anthropicBeta: S.optional(__S(16, __c1, 0).pipe(T.Header("anthropic-beta"))),
+          anthropicBeta: S.optional(__S(32, __c1, 0).pipe(T.Header("anthropic-beta"))),
           anthropicWorkspaceId: S.optional(S.String.pipe(T.Header("anthropic-workspace-id"))),
         }).pipe(T.Http({ method: "GET", uri: "/v1/user_profiles/{user_profile_id}", code: 200 })),
       ).annotate({ identifier: "GetUserProfileRequest" });
   }
 }
-function __c15(j: number): any {
+function __c17(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1465,22 +1682,22 @@ function __c15(j: number): any {
           page: S.optional(S.String.pipe(T.Query())),
           limit: S.optional(S.Number.pipe(T.Query())),
           anthropicVersion: S.optional(S.String.pipe(T.Header("anthropic-version"))),
-          anthropicBeta: S.optional(__S(16, __c1, 0).pipe(T.Header("anthropic-beta"))),
+          anthropicBeta: S.optional(__S(32, __c1, 0).pipe(T.Header("anthropic-beta"))),
           anthropicWorkspaceId: S.optional(S.String.pipe(T.Header("anthropic-workspace-id"))),
         }).pipe(T.Http({ method: "GET", uri: "/v1/user_profiles/eligibility_lists", code: 200 })),
       ).annotate({ identifier: "ListEligibilityListsRequest" });
     case 1:
-      return S.Array(__S(177, __c11, 1));
+      return S.Array(__S(417, __c13, 1));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          data: __S(241, __c15, 1),
+          data: __S(545, __c17, 1),
           next_page: S.NullOr(S.String),
         }),
       ).annotate({ identifier: "BetaListEligibilityListsResponse" });
   }
 }
-function __c16(j: number): any {
+function __c18(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1489,18 +1706,18 @@ function __c16(j: number): any {
           page: S.optional(S.String.pipe(T.Query())),
           order: S.optional(S.String.pipe(T.Query())),
           order_by: S.optional(S.String.pipe(T.Query())),
-          enforcement_status__: S.optional(__S(16, __c1, 0).pipe(T.Query("enforcement_status[]"))),
+          enforcement_status__: S.optional(__S(32, __c1, 0).pipe(T.Query("enforcement_status[]"))),
           anthropicVersion: S.optional(S.String.pipe(T.Header("anthropic-version"))),
-          anthropicBeta: S.optional(__S(16, __c1, 0).pipe(T.Header("anthropic-beta"))),
+          anthropicBeta: S.optional(__S(32, __c1, 0).pipe(T.Header("anthropic-beta"))),
           anthropicWorkspaceId: S.optional(S.String.pipe(T.Header("anthropic-workspace-id"))),
         }).pipe(T.Http({ method: "GET", uri: "/v1/user_profiles", code: 200 })),
       ).annotate({ identifier: "ListUserProfilesRequest" });
     case 1:
-      return S.Array(__S(74, __c4, 10));
+      return S.Array(__S(205, __c6, 13));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          data: __S(257, __c16, 1),
+          data: __S(577, __c18, 1),
           next_page: S.NullOr(S.String),
         }),
       ).annotate({ identifier: "BetaListUserProfilesResponse" });

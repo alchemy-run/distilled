@@ -1,0 +1,15 @@
+{
+  "description": "The AWS API reference documents activationCode, token as a credential, a key or a one-time code, and the model does not mark them sensitive.",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/shapes/com.amazonaws.eks#ConnectorConfigResponse/members/activationCode/traits/smithy.api#sensitive",
+      "value": {}
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.amazonaws.eks#License/members/token/traits/smithy.api#sensitive",
+      "value": {}
+    }
+  ]
+}

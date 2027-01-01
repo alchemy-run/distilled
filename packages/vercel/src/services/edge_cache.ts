@@ -157,7 +157,7 @@ export const dangerouslyDeleteBySrcImages: API.OperationMethod<
   VercelOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(0, __c0, 0) as any as S.Schema<DangerouslyDeleteBySrcImagesRequest>,
-  output: __S(2, __c1, 0) as any as S.Schema<DangerouslyDeleteBySrcImagesResponse>,
+  output: __S(3, __c1, 1) as any as S.Schema<DangerouslyDeleteBySrcImagesResponse>,
   errors: [BadRequest, PaymentRequired, Forbidden, NotFound],
   serviceErrors: VercelServiceErrors,
   protocol: VercelProtocol,
@@ -174,8 +174,8 @@ export const dangerouslyDeleteByTags: API.OperationMethod<
   DangerouslyDeleteByTagsError,
   VercelOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(6, __c3, 0) as any as S.Schema<DangerouslyDeleteByTagsRequest>,
-  output: __S(2, __c1, 0) as any as S.Schema<DangerouslyDeleteByTagsResponse>,
+  input: __S(4, __c2, 0) as any as S.Schema<DangerouslyDeleteByTagsRequest>,
+  output: __S(3, __c1, 1) as any as S.Schema<DangerouslyDeleteByTagsResponse>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: VercelServiceErrors,
   protocol: VercelProtocol,
@@ -198,7 +198,7 @@ export const invalidateBySrcImages: API.OperationMethod<
   VercelOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(8, __c4, 0) as any as S.Schema<InvalidateBySrcImagesRequest>,
-  output: __S(2, __c1, 0) as any as S.Schema<InvalidateBySrcImagesResponse>,
+  output: __S(3, __c1, 1) as any as S.Schema<InvalidateBySrcImagesResponse>,
   errors: [BadRequest, PaymentRequired, Forbidden, NotFound],
   serviceErrors: VercelServiceErrors,
   protocol: VercelProtocol,
@@ -216,7 +216,7 @@ export const invalidateByTags: API.OperationMethod<
   VercelOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(10, __c5, 0) as any as S.Schema<InvalidateByTagsRequest>,
-  output: __S(2, __c1, 0) as any as S.Schema<InvalidateByTagsResponse>,
+  output: __S(3, __c1, 1) as any as S.Schema<InvalidateByTagsResponse>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: VercelServiceErrors,
   protocol: VercelProtocol,
@@ -235,7 +235,7 @@ function __c0(j: number): any {
           teamId: S.optional(S.String.pipe(T.Query())),
           slug: S.optional(S.String.pipe(T.Query())),
           revalidationDeadlineSeconds: S.optional(S.Number),
-          srcImages: __S(4, __c2, 0),
+          srcImages: __S(2, __c1, 0),
         }).pipe(
           T.Http({
             method: "POST",
@@ -249,6 +249,8 @@ function __c0(j: number): any {
 function __c1(j: number): any {
   switch (j) {
     case 0:
+      return S.Array(S.String);
+    case 1:
       return S.suspend(() => S.Struct({})).annotate({
         identifier: "DangerouslyDeleteBySrcImagesResponse",
       });
@@ -257,24 +259,24 @@ function __c1(j: number): any {
 function __c2(j: number): any {
   switch (j) {
     case 0:
-      return S.Array(S.String);
-  }
-}
-function __c3(j: number): any {
-  switch (j) {
-    case 0:
       return S.suspend(() =>
         S.Struct({
           projectIdOrName: S.String.pipe(T.Query()),
           teamId: S.optional(S.String.pipe(T.Query())),
           slug: S.optional(S.String.pipe(T.Query())),
           revalidationDeadlineSeconds: S.optional(S.Number),
-          tags: S.Unknown,
+          tags: __S(6, __c3, 0),
           target: S.optional(S.String),
         }).pipe(
           T.Http({ method: "POST", uri: "/v1/edge-cache/dangerously-delete-by-tags", code: 200 }),
         ),
       ).annotate({ identifier: "DangerouslyDeleteByTagsRequest" });
+  }
+}
+function __c3(j: number): any {
+  switch (j) {
+    case 0:
+      return S.Union([__S(2, __c1, 0), S.String]);
   }
 }
 function __c4(j: number): any {
@@ -285,7 +287,7 @@ function __c4(j: number): any {
           projectIdOrName: S.String.pipe(T.Query()),
           teamId: S.optional(S.String.pipe(T.Query())),
           slug: S.optional(S.String.pipe(T.Query())),
-          srcImages: __S(4, __c2, 0),
+          srcImages: __S(2, __c1, 0),
         }).pipe(
           T.Http({ method: "POST", uri: "/v1/edge-cache/invalidate-by-src-images", code: 200 }),
         ),
@@ -300,7 +302,7 @@ function __c5(j: number): any {
           projectIdOrName: S.String.pipe(T.Query()),
           teamId: S.optional(S.String.pipe(T.Query())),
           slug: S.optional(S.String.pipe(T.Query())),
-          tags: S.Unknown,
+          tags: __S(6, __c3, 0),
           target: S.optional(S.String),
         }).pipe(T.Http({ method: "POST", uri: "/v1/edge-cache/invalidate-by-tags", code: 200 })),
       ).annotate({ identifier: "InvalidateByTagsRequest" });

@@ -1,5 +1,6 @@
 import { inspect } from "node:util";
 import * as CoreErrors from "@distilled.cloud/core/errors";
+import type { ConfigError } from "@distilled.cloud/core/errors";
 import * as ResponseValidation from "@distilled.cloud/core/response-validation";
 import * as Effect from "effect/Effect";
 import * as HttpClient from "effect/http/HttpClient";
@@ -64,8 +65,11 @@ const token = fromAccessToken({ accessToken: Redacted.make("atlas-token") });
 const run = <A, E>(
   operation: Effect.Effect<A, E, Credentials | HttpClient.HttpClient>,
   http: Layer.Layer<HttpClient.HttpClient>,
-  creds: Layer.Layer<Credentials> = token,
-) => Effect.runPromise(operation.pipe(Retry.none, Effect.provide(creds), Effect.provide(http)));
+  creds: Layer.Layer<Credentials, ConfigError> = token,
+) =>
+  Effect.runPromise(
+    operation.pipe(Retry.none, Effect.provide(Layer.orDie(creds)), Effect.provide(http)),
+  );
 
 const runFlip = <A, E>(
   operation: Effect.Effect<A, E, Credentials | HttpClient.HttpClient>,

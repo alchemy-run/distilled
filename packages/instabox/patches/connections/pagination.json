@@ -1,0 +1,15 @@
+{
+  "description": "Exec history returns nextCursor, not nextToken; the cursor parameter advances the commands list.",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/shapes/com.instabox.connections#ListExecHistory/traits/smithy.api#paginated",
+      "value": {
+        "inputToken": "cursor",
+        "outputToken": "nextCursor",
+        "items": "commands",
+        "pageSize": "limit"
+      }
+    }
+  ]
+}

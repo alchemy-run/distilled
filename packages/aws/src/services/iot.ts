@@ -11,7 +11,7 @@ import { AwsServiceErrors } from "../errors.ts";
 import { AwsProtocol } from "../protocol.ts";
 import type { RegionInput } from "../region.ts";
 import { Retry } from "../retry.ts";
-import { SensitiveString } from "../sensitive.ts";
+import { SensitiveString, SensitiveBlob } from "../sensitive.ts";
 import * as T from "../traits.ts";
 // Schema table, filled on first reach (see __S at the end).
 const __s: any[] = [];
@@ -459,7 +459,7 @@ export interface ClearDefaultAuthorizerRequest {}
 export interface ClearDefaultAuthorizerResponse {}
 export type ConfirmationToken = string;
 export interface ConfirmTopicRuleDestinationRequest {
-  confirmationToken: string;
+  confirmationToken: redacted.Redacted<string>;
 }
 export interface ConfirmTopicRuleDestinationResponse {}
 export type AuditCheckName = string;
@@ -1658,7 +1658,7 @@ export interface ElasticsearchAction {
 export type SalesforceToken = string;
 export type SalesforceEndpoint = string;
 export interface SalesforceAction {
-  token: string;
+  token: redacted.Redacted<string>;
   url: string;
 }
 export type ChannelName = string;
@@ -4767,11 +4767,11 @@ export interface HttpContext {
   queryString?: string | undefined;
 }
 export type MqttUsername = string;
-export type MqttPassword = Uint8Array;
+export type MqttPassword = redacted.Redacted<Uint8Array>;
 export type MqttClientId = string;
 export interface MqttContext {
   username?: string | undefined;
-  password?: Uint8Array | undefined;
+  password?: redacted.Redacted<Uint8Array> | undefined;
   clientId?: string | undefined;
 }
 export type ServerName = string;
@@ -4780,8 +4780,8 @@ export interface TlsContext {
 }
 export interface TestInvokeAuthorizerRequest {
   authorizerName: string;
-  token?: string | undefined;
-  tokenSignature?: string | undefined;
+  token?: redacted.Redacted<string> | undefined;
+  tokenSignature?: redacted.Redacted<string> | undefined;
   httpContext?: HttpContext | undefined;
   mqttContext?: MqttContext | undefined;
   tlsContext?: TlsContext | undefined;
@@ -20611,7 +20611,7 @@ function __c202(j: number): any {
       return S.suspend(() =>
         S.Struct({
           username: S.optional(S.String),
-          password: S.optional(T.Blob),
+          password: S.optional(SensitiveBlob),
           clientId: S.optional(S.String),
         }),
       ).annotate({ identifier: "MqttContext" });
@@ -20623,8 +20623,8 @@ function __c202(j: number): any {
       return S.suspend(() =>
         S.Struct({
           authorizerName: S.String.pipe(T.HttpLabel("authorizerName")),
-          token: S.optional(S.String),
-          tokenSignature: S.optional(S.String),
+          token: S.optional(SensitiveString),
+          tokenSignature: S.optional(SensitiveString),
           httpContext: S.optional(__S(6464, __c202, 0)),
           mqttContext: S.optional(__S(6465, __c202, 1)),
           tlsContext: S.optional(__S(6466, __c202, 2)),
@@ -21789,7 +21789,9 @@ function __c260(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
-        S.Struct({ confirmationToken: S.String.pipe(T.HttpLabel("confirmationToken")) }).pipe(
+        S.Struct({
+          confirmationToken: SensitiveString.pipe(T.HttpLabel("confirmationToken")),
+        }).pipe(
           T.all(
             T.Http({ method: "GET", uri: "/confirmdestination/{confirmationToken+}" }),
             svc,
@@ -23410,7 +23412,7 @@ function __c327(j: number): any {
         }),
       ).annotate({ identifier: "ElasticsearchAction" });
     case 17:
-      return S.suspend(() => S.Struct({ token: S.String, url: S.String })).annotate({
+      return S.suspend(() => S.Struct({ token: SensitiveString, url: S.String })).annotate({
         identifier: "SalesforceAction",
       });
     case 18:

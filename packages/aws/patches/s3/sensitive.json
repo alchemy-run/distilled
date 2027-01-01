@@ -1,0 +1,20 @@
+{
+  "description": "The AWS API reference documents MFA as a credential, a key or a one-time code, and the model does not mark it sensitive.",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/shapes/com.amazonaws.s3#DeleteObjectRequest/members/MFA/traits/smithy.api#sensitive",
+      "value": {}
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.amazonaws.s3#DeleteObjectsRequest/members/MFA/traits/smithy.api#sensitive",
+      "value": {}
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.amazonaws.s3#PutBucketVersioningRequest/members/MFA/traits/smithy.api#sensitive",
+      "value": {}
+    }
+  ]
+}

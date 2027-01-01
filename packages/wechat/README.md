@@ -87,9 +87,9 @@ Every API but the token APIs takes the access token in its query, as an
 optional `access_token` member: the SDK fills it in from the credentials when
 the call leaves it out, and a value the call passes wins. The web
 authorization APIs (`snsUserInfo`, `snsAuth`) take a user's OAuth access
-token there, so pass it. When a request fails in transport, the SDK replaces
-the token in the `HttpClientError`'s URL with `<redacted>`, so the error does
-not leak it into logs.
+token there, so pass it. When a request fails in transport, the
+`HttpClientError`'s URL has no query, so the error does not leak the token
+into logs.
 
 ## Responses and errors
 

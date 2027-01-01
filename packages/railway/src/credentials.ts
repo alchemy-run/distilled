@@ -15,6 +15,7 @@
 
 import * as EffectConfig from "@distilled.cloud/core/config";
 import { ConfigError } from "@distilled.cloud/core/errors";
+import { checkBaseUrl } from "@distilled.cloud/core/protocol-http";
 import * as Context from "effect/Context";
 import * as Effect from "effect/Effect";
 import * as Layer from "effect/Layer";
@@ -62,21 +63,30 @@ export class Credentials
     "RailwayCredentials",
   ) {}
 
+const checked = (config: Config): Effect.Effect<Effect.Effect<Config>, ConfigError> =>
+  Effect.map(checkBaseUrl("Railway apiBaseUrl", config.apiBaseUrl), (apiBaseUrl) =>
+    Effect.succeed({ ...config, apiBaseUrl }),
+  );
+
 type TokenInput = {
   readonly token: Redacted.Redacted<string>;
   readonly apiBaseUrl?: string | undefined;
 };
 
 /** Build {@link Credentials} from a project token, sent as `Project-Access-Token`. */
-export const CredentialsFromProjectToken = (config: TokenInput): Layer.Layer<Credentials> =>
-  Layer.succeed(Credentials, Effect.succeed(toConfig({ ...config, tokenKind: "project" })));
+export const CredentialsFromProjectToken = (
+  config: TokenInput,
+): Layer.Layer<Credentials, ConfigError> =>
+  Layer.effect(Credentials, checked(toConfig({ ...config, tokenKind: "project" })));
 
 /**
  * Build {@link Credentials} from an account or workspace token, sent as
  * `Authorization: Bearer`.
  */
-export const CredentialsFromApiToken = (config: TokenInput): Layer.Layer<Credentials> =>
-  Layer.succeed(Credentials, Effect.succeed(toConfig({ ...config, tokenKind: "account" })));
+export const CredentialsFromApiToken = (
+  config: TokenInput,
+): Layer.Layer<Credentials, ConfigError> =>
+  Layer.effect(Credentials, checked(toConfig({ ...config, tokenKind: "account" })));
 
 const envConfig = /*@__PURE__*/ EffectConfig.all({
   apiToken: /*@__PURE__*/ EffectConfig.option(
@@ -110,7 +120,7 @@ const MISSING_TOKEN =
  */
 export const CredentialsFromEnv: Layer.Layer<Credentials, ConfigError> = /*@__PURE__*/ Layer.effect(
   Credentials,
-  /*@__PURE__*/ Effect.map(
+  /*@__PURE__*/ Effect.flatMap(
     /*@__PURE__*/ Effect.gen(function* () {
       const config = yield* envConfig.pipe(
         Effect.mapError(
@@ -134,6 +144,6 @@ export const CredentialsFromEnv: Layer.Layer<Credentials, ConfigError> = /*@__PU
         apiBaseUrl: apiBaseUrl ? apiBaseUrl : DEFAULT_API_BASE_URL,
       } satisfies Config;
     }),
-    (config) => Effect.succeed(config),
+    checked,
   ),
 );

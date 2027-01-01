@@ -174,11 +174,14 @@ export const encodeEnvelope = (message: unknown): Uint8Array => {
   return frame;
 };
 
-const concat = (a: Uint8Array, b: Uint8Array): Uint8Array => {
-  if (a.length === 0) return b;
-  const out = new Uint8Array(a.length + b.length);
-  out.set(a, 0);
-  out.set(b, a.length);
+const concat = (chunks: ReadonlyArray<Uint8Array>): Uint8Array => {
+  if (chunks.length === 1) return chunks[0]!;
+  const out = new Uint8Array(chunks.reduce((n, chunk) => n + chunk.length, 0));
+  let at = 0;
+  for (const chunk of chunks) {
+    out.set(chunk, at);
+    at += chunk.length;
+  }
   return out;
 };
 
@@ -191,56 +194,66 @@ const parseJson = (bytes: Uint8Array): unknown => {
   }
 };
 
+/** The bytes of an incomplete envelope: `needed` is how many it takes to read on. */
+export interface PendingEnvelope {
+  readonly chunks: Uint8Array[];
+  readonly size: number;
+  readonly needed: number;
+}
+
+export const emptyEnvelope = (): PendingEnvelope => ({ chunks: [], size: 0, needed: HEADER_BYTES });
+
 /**
  * Splits a chunk into the envelopes it completes, keeping the remainder.
- * Pure, so a chunk boundary anywhere (mid-header, mid-payload) is safe. An
- * envelope announcing more than `limit` bytes is left at the start of the
- * remainder, undecoded.
+ * A chunk boundary anywhere (mid-header, mid-payload) is safe. An envelope
+ * announcing more than `limit` bytes is left at the start of the remainder,
+ * undecoded.
  */
 export const takeEnvelopes = (
-  buffer: Uint8Array,
+  pending: PendingEnvelope,
   chunk: Uint8Array,
   limit: number = Infinity,
-): readonly [remainder: Uint8Array, envelopes: ReadonlyArray<Envelope>] => {
-  let data = concat(buffer, chunk);
+): readonly [remainder: PendingEnvelope, envelopes: ReadonlyArray<Envelope>] => {
+  const { chunks } = pending;
+  chunks.push(chunk);
+  const size = pending.size + chunk.length;
+  if (size < pending.needed) return [{ chunks, size, needed: pending.needed }, []];
+  const data = concat(chunks);
+  const view = new DataView(data.buffer, data.byteOffset, data.byteLength);
   const envelopes: Envelope[] = [];
-  while (data.length >= HEADER_BYTES) {
-    const view = new DataView(data.buffer, data.byteOffset, data.byteLength);
-    const flags = view.getUint8(0);
-    const length = view.getUint32(1, false);
-    if (length > limit || data.length < HEADER_BYTES + length) break;
-    const json = parseJson(data.subarray(HEADER_BYTES, HEADER_BYTES + length));
+  let at = 0;
+  let needed = HEADER_BYTES;
+  while (data.length - at >= HEADER_BYTES) {
+    const flags = view.getUint8(at);
+    const length = view.getUint32(at + 1, false);
+    const end = at + HEADER_BYTES + length;
+    if (length > limit || data.length < end) {
+      needed = HEADER_BYTES + length;
+      break;
+    }
+    const json = parseJson(data.subarray(at + HEADER_BYTES, end));
     envelopes.push(
       (flags & END_STREAM_FLAG) !== 0 ? { _tag: "End", json } : { _tag: "Message", json },
     );
-    data = data.slice(HEADER_BYTES + length);
+    at = end;
   }
-  return [data, envelopes];
-};
-
-/** The payload length the next envelope in `buffer` announces, if it is over `limit`. */
-const oversizedEnvelope = (buffer: Uint8Array, limit: number): number | undefined => {
-  if (buffer.length < HEADER_BYTES) return undefined;
-  const length = new DataView(buffer.buffer, buffer.byteOffset, buffer.byteLength).getUint32(
-    1,
-    false,
-  );
-  return length > limit ? length : undefined;
+  const rest = data.length - at;
+  return [{ chunks: rest > 0 ? [data.subarray(at)] : [], size: rest, needed }, envelopes];
 };
 
 /** {@link takeEnvelopes}, failing once the next envelope announces more than `limit` bytes. */
 const takeEnvelopesBounded =
   (limit: number) =>
   (
-    buffer: Uint8Array,
+    pending: PendingEnvelope,
     chunk: Uint8Array,
   ): Effect.Effect<
-    readonly [remainder: Uint8Array, envelopes: ReadonlyArray<Envelope>],
+    readonly [remainder: PendingEnvelope, envelopes: ReadonlyArray<Envelope>],
     E2BParseError
   > => {
-    const [remainder, envelopes] = takeEnvelopes(buffer, chunk, limit);
-    const length = oversizedEnvelope(remainder, limit);
-    return length === undefined
+    const [remainder, envelopes] = takeEnvelopes(pending, chunk, limit);
+    const length = remainder.needed - HEADER_BYTES;
+    return length <= limit
       ? Effect.succeed([remainder, envelopes] as const)
       : Effect.fail(
           new E2BParseError({
@@ -394,7 +407,7 @@ export const serverStream = (
         );
       }
       return response.stream.pipe(
-        Stream.mapAccumEffect(() => new Uint8Array(0), takeEnvelopesBounded(limit)),
+        Stream.mapAccumEffect(emptyEnvelope, takeEnvelopesBounded(limit)),
         Stream.mapEffect((envelope) => {
           if (envelope._tag === "Message") {
             return Effect.succeed([envelope.json] as ReadonlyArray<unknown>);

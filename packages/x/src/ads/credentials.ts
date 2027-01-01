@@ -14,6 +14,7 @@
 import * as EffectConfig from "@distilled.cloud/core/config";
 import type { Checked } from "@distilled.cloud/core/config";
 import { ConfigError } from "@distilled.cloud/core/errors";
+import { baseUrlFromConfig } from "@distilled.cloud/core/protocol-http";
 import * as Context from "effect/Context";
 import * as Effect from "effect/Effect";
 import * as Layer from "effect/Layer";
@@ -41,40 +42,17 @@ export class Credentials
     "XAdsCredentials",
   ) {}
 
-const trimSlash = (url: string): string => url.replace(/\/+$/, "");
-
 const isBlank = (secret: Redacted.Redacted<string>): boolean =>
   Redacted.value(secret).trim().length === 0;
 
 /**
  * Validate `config`: checks that `apiBaseUrl` is a valid `http://` or
- * `https://` URL without query or fragment, and that every required secret is
+ * `https://` URL without user, query or fragment, and that every required secret is
  * non-empty. For custom `Credentials` layers (for example, token rotation).
  */
 export const check = (config: Config): Effect.Effect<Checked<Config>, ConfigError> => {
-  const apiBaseUrl = trimSlash(config.apiBaseUrl);
-  if (!URL.canParse(apiBaseUrl)) {
-    return Effect.fail(
-      new ConfigError({
-        message: `The configured X Ads API base URL ${JSON.stringify(String(config.apiBaseUrl))} is not a valid URL`,
-      }),
-    );
-  }
-  const parsed = new URL(apiBaseUrl);
-  if (parsed.protocol !== "https:" && parsed.protocol !== "http:") {
-    return Effect.fail(
-      new ConfigError({
-        message: `The configured X Ads API base URL ${JSON.stringify(String(config.apiBaseUrl))} must use https:// or http://`,
-      }),
-    );
-  }
-  if (parsed.search !== "" || parsed.hash !== "") {
-    return Effect.fail(
-      new ConfigError({
-        message: `The configured X Ads API base URL ${JSON.stringify(String(config.apiBaseUrl))} must not include a query string or fragment`,
-      }),
-    );
-  }
+  const apiBaseUrl = baseUrlFromConfig("X Ads API base URL", config.apiBaseUrl);
+  if (typeof apiBaseUrl !== "string") return Effect.fail(apiBaseUrl);
   if (config.auth._tag === "OAuth1") {
     if (
       isBlank(config.auth.consumerKey) ||
@@ -125,7 +103,7 @@ export const fromOAuth1 = (config: {
         accessToken: config.accessToken,
         accessTokenSecret: config.accessTokenSecret,
       },
-      apiBaseUrl: trimSlash(config.apiBaseUrl ?? DEFAULT_API_BASE_URL),
+      apiBaseUrl: config.apiBaseUrl ?? DEFAULT_API_BASE_URL,
     }),
   );
 
@@ -142,7 +120,7 @@ export const fromBearerToken = (config: {
         _tag: "Bearer",
         bearerToken: config.bearerToken,
       },
-      apiBaseUrl: trimSlash(config.apiBaseUrl ?? DEFAULT_API_BASE_URL),
+      apiBaseUrl: config.apiBaseUrl ?? DEFAULT_API_BASE_URL,
     }),
   );
 
@@ -179,7 +157,7 @@ export const CredentialsFromEnv: Layer.Layer<Credentials, ConfigError> = /*@__PU
           accessToken,
           accessTokenSecret,
         },
-        apiBaseUrl: trimSlash(apiBaseUrl),
+        apiBaseUrl,
       }),
     ),
   ),

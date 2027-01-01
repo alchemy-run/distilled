@@ -18051,7 +18051,7 @@ export type TokenValue = string;
 export interface StartSessionResponse {
   SessionId?: string | undefined;
   StreamUrl?: string | undefined;
-  TokenValue?: string | undefined;
+  TokenValue?: redacted.Redacted<string> | undefined;
 }
 export interface StopAIBenchmarkJobRequest {
   AIBenchmarkJobName?: string | undefined;
@@ -42257,7 +42257,7 @@ function __c425(j: number): any {
         S.Struct({
           SessionId: S.optional(S.String),
           StreamUrl: S.optional(S.String),
-          TokenValue: S.optional(S.String),
+          TokenValue: S.optional(SensitiveString),
         }).pipe(ns),
       ).annotate({ identifier: "StartSessionResponse" });
   }

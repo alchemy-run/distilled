@@ -3841,15 +3841,15 @@ export type WebhookTriggerBillingParamsDocumentType =
   | "supplemental_service_credit_note"
   | "prefunding_credit_note"
   | "reconciliation_credit_note"
-  | "cor_service_invoice"
-  | "credit_note"
-  | "peo_service_invoice"
+  | "payroll_service_invoice"
   | "eor_reserve_credit_note"
-  | "eor_reserve_invoice"
-  | "peo_payroll_invoice"
-  | "contractor_management_invoice"
   | "remote_plan_invoice"
-  | "payroll_service_invoice";
+  | "contractor_management_invoice"
+  | "credit_note"
+  | "eor_reserve_invoice"
+  | "cor_service_invoice"
+  | "peo_service_invoice"
+  | "peo_payroll_invoice";
 export type WebhookTriggerBillingParamsEventType = "billing_document.issued";
 export interface WebhookTriggerBillingParams {
   document_type: WebhookTriggerBillingParamsDocumentType | (string & {});
@@ -4720,21 +4720,21 @@ export interface GetBillingDocumentPdfRequest {
 }
 export interface GetBillingDocumentPdfResponse {}
 export type GetBillingDocumentsRequestType =
-  | "cor_service_invoice"
-  | "credit_note"
-  | "peo_service_invoice"
   | "reconciliation_credit_note"
-  | "prefunding_invoice"
-  | "eor_reserve_credit_note"
-  | "supplemental_service_invoice"
-  | "eor_reserve_invoice"
   | "reconciliation_invoice"
-  | "peo_payroll_invoice"
-  | "contractor_management_invoice"
+  | "payroll_service_invoice"
+  | "eor_reserve_credit_note"
   | "remote_plan_invoice"
   | "supplemental_service_credit_note"
+  | "contractor_management_invoice"
   | "prefunding_credit_note"
-  | "payroll_service_invoice";
+  | "credit_note"
+  | "eor_reserve_invoice"
+  | "cor_service_invoice"
+  | "peo_service_invoice"
+  | "peo_payroll_invoice"
+  | "prefunding_invoice"
+  | "supplemental_service_invoice";
 export interface GetBillingDocumentsRequest {
   /** The month for the billing documents (in ISO-8601 format) */
   period?: string | undefined;
@@ -4746,21 +4746,21 @@ export interface GetBillingDocumentsRequest {
   page_size?: number | undefined;
 }
 export type BillingDocumentsResponseDataBillingDocumentsItemBillingDocumentType =
-  | "cor_service_invoice"
-  | "credit_note"
-  | "peo_service_invoice"
   | "reconciliation_credit_note"
-  | "prefunding_invoice"
-  | "eor_reserve_credit_note"
-  | "supplemental_service_invoice"
-  | "eor_reserve_invoice"
   | "reconciliation_invoice"
-  | "peo_payroll_invoice"
-  | "contractor_management_invoice"
+  | "payroll_service_invoice"
+  | "eor_reserve_credit_note"
   | "remote_plan_invoice"
   | "supplemental_service_credit_note"
+  | "contractor_management_invoice"
   | "prefunding_credit_note"
-  | "payroll_service_invoice";
+  | "credit_note"
+  | "eor_reserve_invoice"
+  | "cor_service_invoice"
+  | "peo_service_invoice"
+  | "peo_payroll_invoice"
+  | "prefunding_invoice"
+  | "supplemental_service_invoice";
 export interface BillingDocumentsResponseDataBillingDocumentsItem {
   /** The entity issuing the billing document. Null if not applicable. */
   bill_from?: string | null | undefined;

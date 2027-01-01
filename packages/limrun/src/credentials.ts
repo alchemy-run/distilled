@@ -10,6 +10,7 @@
 
 import * as EffectConfig from "@distilled.cloud/core/config";
 import { ConfigError } from "@distilled.cloud/core/errors";
+import { baseUrlFromConfig } from "@distilled.cloud/core/protocol-http";
 import { loadModule } from "@distilled.cloud/core/sdk-error";
 import { refreshing } from "@distilled.cloud/core/token-cache";
 import * as Clock from "effect/Clock";
@@ -97,9 +98,6 @@ export class InstanceConnection
     Effect.Effect<InstanceConnectionConfig>
   >()("LimrunInstanceConnection") {}
 
-const isHttpUrl = (value: string): boolean =>
-  URL.canParse(value) && /^https?:$/.test(new URL(value).protocol);
-
 /**
  * Addresses the guest API calls below it to one instance. The URL is
  * checked once, when the layer is built: one that is not an http(s) URL
@@ -107,13 +105,15 @@ const isHttpUrl = (value: string): boolean =>
  */
 export const instanceConnection = (
   config: InstanceConnectionConfig,
-): Layer.Layer<InstanceConnection, ConfigError> =>
-  Layer.effect(
+): Layer.Layer<InstanceConnection, ConfigError> => {
+  const apiUrl = baseUrlFromConfig("Limrun instance apiUrl", config.apiUrl);
+  return Layer.effect(
     InstanceConnection,
-    isHttpUrl(config.apiUrl)
-      ? Effect.succeed(Effect.succeed({ apiUrl: trimUrl(config.apiUrl), token: config.token }))
-      : Effect.fail(new ConfigError({ message: "Limrun instance apiUrl must be an http(s) URL" })),
+    typeof apiUrl === "string"
+      ? Effect.succeed(Effect.succeed({ apiUrl, token: config.token }))
+      : Effect.fail(apiUrl),
   );
+};
 
 /** Credentials from a redacted API key and optional base URLs. */
 export const fromApiKey = (config: {
@@ -156,12 +156,15 @@ export class TokenService
 export const tokenService = (
   config: { readonly stsBaseUrl?: string } = {},
 ): Layer.Layer<TokenService, ConfigError> => {
-  const stsBaseUrl = config.stsBaseUrl ?? DEFAULT_STS_BASE_URL;
+  const stsBaseUrl = baseUrlFromConfig(
+    "Limrun stsBaseUrl",
+    config.stsBaseUrl ?? DEFAULT_STS_BASE_URL,
+  );
   return Layer.effect(
     TokenService,
-    isHttpUrl(stsBaseUrl)
-      ? Effect.succeed(Effect.succeed({ stsBaseUrl: trimUrl(stsBaseUrl) }))
-      : Effect.fail(new ConfigError({ message: "Limrun stsBaseUrl must be an http(s) URL" })),
+    typeof stsBaseUrl === "string"
+      ? Effect.succeed(Effect.succeed({ stsBaseUrl }))
+      : Effect.fail(stsBaseUrl),
   );
 };
 

@@ -3,6 +3,7 @@ import * as S from "@distilled.cloud/core/schema-lite";
 import * as __L from "@distilled.cloud/core/schema-lite";
 import * as TxXray from "@distilled.cloud/core/telemetry-xray";
 import type * as HttpClient from "effect/http/HttpClient";
+import type * as redacted from "effect/Redacted";
 import * as C from "../category.ts";
 import type { Credentials } from "../credentials.ts";
 import type { CommonErrors } from "../errors.ts";
@@ -10,6 +11,7 @@ import { AwsServiceErrors } from "../errors.ts";
 import { AwsProtocol } from "../protocol.ts";
 import type { RegionInput } from "../region.ts";
 import { Retry } from "../retry.ts";
+import { SensitiveString } from "../sensitive.ts";
 import * as T from "../traits.ts";
 // Schema table, filled on first reach (see __S at the end).
 const __s: any[] = [];
@@ -1515,7 +1517,7 @@ export interface DeleteBaiduChannelRequest {
 export interface BaiduChannelResponse {
   ApplicationId?: string | undefined;
   CreationDate?: string | undefined;
-  Credential?: string | undefined;
+  Credential?: redacted.Redacted<string> | undefined;
   Enabled?: boolean | undefined;
   HasCredential?: boolean | undefined;
   Id?: string | undefined;
@@ -1526,7 +1528,10 @@ export interface BaiduChannelResponse {
   Version?: number | undefined;
 }
 export interface DeleteBaiduChannelResponse {
-  BaiduChannelResponse: BaiduChannelResponse & { Credential: string; Platform: string };
+  BaiduChannelResponse: BaiduChannelResponse & {
+    Credential: redacted.Redacted<string>;
+    Platform: string;
+  };
 }
 export interface DeleteCampaignRequest {
   ApplicationId: string;
@@ -1773,7 +1778,7 @@ export interface DeleteGcmChannelRequest {
 export interface GCMChannelResponse {
   ApplicationId?: string | undefined;
   CreationDate?: string | undefined;
-  Credential?: string | undefined;
+  Credential?: redacted.Redacted<string> | undefined;
   DefaultAuthenticationMethod?: string | undefined;
   Enabled?: boolean | undefined;
   HasCredential?: boolean | undefined;
@@ -2220,7 +2225,10 @@ export interface GetBaiduChannelRequest {
   ApplicationId: string;
 }
 export interface GetBaiduChannelResponse {
-  BaiduChannelResponse: BaiduChannelResponse & { Credential: string; Platform: string };
+  BaiduChannelResponse: BaiduChannelResponse & {
+    Credential: redacted.Redacted<string>;
+    Platform: string;
+  };
 }
 export interface GetCampaignRequest {
   ApplicationId: string;
@@ -4541,7 +4549,7 @@ export interface UntagResourceRequest {
 export interface UntagResourceResponse {}
 export interface ADMChannelRequest {
   ClientId?: string | undefined;
-  ClientSecret?: string | undefined;
+  ClientSecret?: redacted.Redacted<string> | undefined;
   Enabled?: boolean | undefined;
 }
 export interface UpdateAdmChannelRequest {
@@ -4556,9 +4564,9 @@ export interface APNSChannelRequest {
   Certificate?: string | undefined;
   DefaultAuthenticationMethod?: string | undefined;
   Enabled?: boolean | undefined;
-  PrivateKey?: string | undefined;
+  PrivateKey?: redacted.Redacted<string> | undefined;
   TeamId?: string | undefined;
-  TokenKey?: string | undefined;
+  TokenKey?: redacted.Redacted<string> | undefined;
   TokenKeyId?: string | undefined;
 }
 export interface UpdateApnsChannelRequest {
@@ -4573,9 +4581,9 @@ export interface APNSSandboxChannelRequest {
   Certificate?: string | undefined;
   DefaultAuthenticationMethod?: string | undefined;
   Enabled?: boolean | undefined;
-  PrivateKey?: string | undefined;
+  PrivateKey?: redacted.Redacted<string> | undefined;
   TeamId?: string | undefined;
-  TokenKey?: string | undefined;
+  TokenKey?: redacted.Redacted<string> | undefined;
   TokenKeyId?: string | undefined;
 }
 export interface UpdateApnsSandboxChannelRequest {
@@ -4590,9 +4598,9 @@ export interface APNSVoipChannelRequest {
   Certificate?: string | undefined;
   DefaultAuthenticationMethod?: string | undefined;
   Enabled?: boolean | undefined;
-  PrivateKey?: string | undefined;
+  PrivateKey?: redacted.Redacted<string> | undefined;
   TeamId?: string | undefined;
-  TokenKey?: string | undefined;
+  TokenKey?: redacted.Redacted<string> | undefined;
   TokenKeyId?: string | undefined;
 }
 export interface UpdateApnsVoipChannelRequest {
@@ -4607,9 +4615,9 @@ export interface APNSVoipSandboxChannelRequest {
   Certificate?: string | undefined;
   DefaultAuthenticationMethod?: string | undefined;
   Enabled?: boolean | undefined;
-  PrivateKey?: string | undefined;
+  PrivateKey?: redacted.Redacted<string> | undefined;
   TeamId?: string | undefined;
-  TokenKey?: string | undefined;
+  TokenKey?: redacted.Redacted<string> | undefined;
   TokenKeyId?: string | undefined;
 }
 export interface UpdateApnsVoipSandboxChannelRequest {
@@ -4635,16 +4643,19 @@ export interface UpdateApplicationSettingsResponse {
   ApplicationSettingsResource: ApplicationSettingsResource & { ApplicationId: string };
 }
 export interface BaiduChannelRequest {
-  ApiKey?: string | undefined;
+  ApiKey?: redacted.Redacted<string> | undefined;
   Enabled?: boolean | undefined;
-  SecretKey?: string | undefined;
+  SecretKey?: redacted.Redacted<string> | undefined;
 }
 export interface UpdateBaiduChannelRequest {
   ApplicationId: string;
   BaiduChannelRequest?: BaiduChannelRequest | undefined;
 }
 export interface UpdateBaiduChannelResponse {
-  BaiduChannelResponse: BaiduChannelResponse & { Credential: string; Platform: string };
+  BaiduChannelResponse: BaiduChannelResponse & {
+    Credential: redacted.Redacted<string>;
+    Platform: string;
+  };
 }
 export interface UpdateCampaignRequest {
   ApplicationId: string;
@@ -4841,7 +4852,7 @@ export interface UpdateEndpointsBatchResponse {
   MessageBody: MessageBody;
 }
 export interface GCMChannelRequest {
-  ApiKey?: string | undefined;
+  ApiKey?: redacted.Redacted<string> | undefined;
   DefaultAuthenticationMethod?: string | undefined;
   Enabled?: boolean | undefined;
   ServiceJson?: string | undefined;
@@ -5319,7 +5330,7 @@ export interface UpdateVoiceTemplateResponse {
 }
 export interface VerifyOTPMessageRequestParameters {
   DestinationIdentity?: string | undefined;
-  Otp?: string | undefined;
+  Otp?: redacted.Redacted<string> | undefined;
   ReferenceId?: string | undefined;
 }
 export interface VerifyOTPMessageRequest {
@@ -10263,7 +10274,7 @@ function __c13(j: number): any {
       return S.suspend(() =>
         S.Struct({
           ClientId: S.optional(S.String),
-          ClientSecret: S.optional(S.String),
+          ClientSecret: S.optional(SensitiveString),
           Enabled: S.optional(S.Boolean),
         }),
       ).annotate({ identifier: "ADMChannelRequest" });
@@ -10318,9 +10329,9 @@ function __c15(j: number): any {
           Certificate: S.optional(S.String),
           DefaultAuthenticationMethod: S.optional(S.String),
           Enabled: S.optional(S.Boolean),
-          PrivateKey: S.optional(S.String),
+          PrivateKey: S.optional(SensitiveString),
           TeamId: S.optional(S.String),
-          TokenKey: S.optional(S.String),
+          TokenKey: S.optional(SensitiveString),
           TokenKeyId: S.optional(S.String),
         }),
       ).annotate({ identifier: "APNSChannelRequest" });
@@ -10495,9 +10506,9 @@ function __c23(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          ApiKey: S.optional(S.String),
+          ApiKey: S.optional(SensitiveString),
           Enabled: S.optional(S.Boolean),
-          SecretKey: S.optional(S.String),
+          SecretKey: S.optional(SensitiveString),
         }),
       ).annotate({ identifier: "BaiduChannelRequest" });
     case 1:
@@ -10673,7 +10684,7 @@ function __c29(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          ApiKey: S.optional(S.String),
+          ApiKey: S.optional(SensitiveString),
           DefaultAuthenticationMethod: S.optional(S.String),
           Enabled: S.optional(S.Boolean),
           ServiceJson: S.optional(S.String),
@@ -11051,7 +11062,7 @@ function __c44(j: number): any {
       return S.suspend(() =>
         S.Struct({
           DestinationIdentity: S.optional(S.String),
-          Otp: S.optional(S.String),
+          Otp: S.optional(SensitiveString),
           ReferenceId: S.optional(S.String),
         }),
       ).annotate({ identifier: "VerifyOTPMessageRequestParameters" });
@@ -12069,7 +12080,7 @@ function __c84(j: number): any {
         S.Struct({
           ApplicationId: S.optional(S.String),
           CreationDate: S.optional(S.String),
-          Credential: S.optional(S.String),
+          Credential: S.optional(SensitiveString),
           Enabled: S.optional(S.Boolean),
           HasCredential: S.optional(S.Boolean),
           Id: S.optional(S.String),
@@ -12354,7 +12365,7 @@ function __c98(j: number): any {
         S.Struct({
           ApplicationId: S.optional(S.String),
           CreationDate: S.optional(S.String),
-          Credential: S.optional(S.String),
+          Credential: S.optional(SensitiveString),
           DefaultAuthenticationMethod: S.optional(S.String),
           Enabled: S.optional(S.Boolean),
           HasCredential: S.optional(S.Boolean),

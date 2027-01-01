@@ -4564,7 +4564,7 @@ export const visionScannersCreateDashboardCreate: API.OperationMethod<
   span: "VisionScannersCreateDashboardCreate",
 }));
 
-export type VisionScannersDestroyError = PosthogOpError;
+export type VisionScannersDestroyError = Conflict | PosthogOpError;
 /** CRUD for Replay Vision scanners. */
 export const visionScannersDestroy: API.OperationMethod<
   VisionScannersDestroyRequest,
@@ -4574,7 +4574,7 @@ export const visionScannersDestroy: API.OperationMethod<
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(2816, __c88, 0) as any as S.Schema<VisionScannersDestroyRequest>,
   output: __S(2240, __c70, 0) as any as S.Schema<VisionScannersDestroyResponse>,
-  errors: [],
+  errors: [Conflict],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
   retry: Retry.Retry,

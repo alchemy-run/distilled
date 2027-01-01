@@ -115,10 +115,34 @@ export class NotFound
   declare readonly headers?: { readonly [key: string]: string };
 }
 
+export type BucketByTimePeriodTypeEnum = "day" | "week" | "month";
+export interface BucketByTimePeriod {
+  value?: number | undefined;
+  /** org.joda.timezone.DateTimeZone */
+  timeZoneId?: string | undefined;
+  type?: BucketByTimePeriodTypeEnum | (string & {}) | undefined;
+}
+export interface BucketByTime {
+  period?: BucketByTimePeriod | undefined;
+  /** Specifies that result buckets aggregate data by exactly durationMillis time frames. Time frames that contain no data will be included in the response with an empty dataset. */
+  durationMillis?: bigint | undefined;
+}
+/** The specification of which data to aggregate. */
+export interface AggregateBy {
+  /** A data source ID to aggregate. Only data from the specified data source ID will be included in the aggregation. If specified, this data source must exist; the OAuth scopes in the supplied credentials must grant read access to this data type. The dataset in the response will have the same data source ID. Note: Data can be aggregated by either the dataTypeName or the dataSourceId, not both. */
+  dataSourceId?: string | undefined;
+  /** The data type to aggregate. All data sources providing this data type will contribute data to the aggregation. The response will contain a single dataset for this data type name. The dataset will have a data source ID of derived::com.google.android.gms:aggregated. If the user has no data for this data type, an empty data set will be returned. Note: Data can be aggregated by either the dataTypeName or the dataSourceId, not both. */
+  dataTypeName?: string | undefined;
+}
+export type AggregateByList = Array<AggregateBy>;
 export interface BucketByActivity {
+  /** Specifies that only activity segments of duration longer than minDurationMillis are considered and used as a container for aggregated data. */
+  minDurationMillis?: bigint | undefined;
   /** The default activity stream will be used if a specific activityDataSourceId is not specified. */
   activityDataSourceId?: string | undefined;
-  /** Specifies that only activity segments of duration longer than minDurationMillis are considered and used as a container for aggregated data. */
+}
+export interface BucketBySession {
+  /** Specifies that only sessions of duration longer than minDurationMillis are considered and used as a container for aggregated data. */
   minDurationMillis?: bigint | undefined;
 }
 export type AggregateRequestFilteredDataQualityStandardItemEnum =
@@ -135,48 +159,24 @@ export type AggregateRequestFilteredDataQualityStandardItemEnum =
 export type AggregateRequestFilteredDataQualityStandardItemEnumList = Array<
   AggregateRequestFilteredDataQualityStandardItemEnum | (string & {})
 >;
-/** The specification of which data to aggregate. */
-export interface AggregateBy {
-  /** A data source ID to aggregate. Only data from the specified data source ID will be included in the aggregation. If specified, this data source must exist; the OAuth scopes in the supplied credentials must grant read access to this data type. The dataset in the response will have the same data source ID. Note: Data can be aggregated by either the dataTypeName or the dataSourceId, not both. */
-  dataSourceId?: string | undefined;
-  /** The data type to aggregate. All data sources providing this data type will contribute data to the aggregation. The response will contain a single dataset for this data type name. The dataset will have a data source ID of derived::com.google.android.gms:aggregated. If the user has no data for this data type, an empty data set will be returned. Note: Data can be aggregated by either the dataTypeName or the dataSourceId, not both. */
-  dataTypeName?: string | undefined;
-}
-export type AggregateByList = Array<AggregateBy>;
-export type BucketByTimePeriodTypeEnum = "day" | "week" | "month";
-export interface BucketByTimePeriod {
-  value?: number | undefined;
-  type?: BucketByTimePeriodTypeEnum | (string & {}) | undefined;
-  /** org.joda.timezone.DateTimeZone */
-  timeZoneId?: string | undefined;
-}
-export interface BucketByTime {
-  /** Specifies that result buckets aggregate data by exactly durationMillis time frames. Time frames that contain no data will be included in the response with an empty dataset. */
-  durationMillis?: bigint | undefined;
-  period?: BucketByTimePeriod | undefined;
-}
-export interface BucketBySession {
-  /** Specifies that only sessions of duration longer than minDurationMillis are considered and used as a container for aggregated data. */
-  minDurationMillis?: bigint | undefined;
-}
 /** Next id: 10 */
 export interface AggregateRequest {
-  /** Specifies that data be aggregated by the type of activity being performed when the data was recorded. All data that was recorded during a certain activity type (.for the given time range) will be aggregated into the same bucket. Data that was recorded while the user was not active will not be included in the response. Mutually exclusive of other bucketing specifications. */
-  bucketByActivityType?: BucketByActivity | undefined;
-  /** DO NOT POPULATE THIS FIELD. It is ignored. */
-  filteredDataQualityStandard?: AggregateRequestFilteredDataQualityStandardItemEnumList | undefined;
+  /** Specifies that data be aggregated by a single time interval. Mutually exclusive of other bucketing specifications. */
+  bucketByTime?: BucketByTime | undefined;
   /** The specification of data to be aggregated. At least one aggregateBy spec must be provided. All data that is specified will be aggregated using the same bucketing criteria. There will be one dataset in the response for every aggregateBy spec. */
   aggregateBy?: AggregateByList | undefined;
   /** Specifies that data be aggregated each activity segment recorded for a user. Similar to bucketByActivitySegment, but bucketing is done for each activity segment rather than all segments of the same type. Mutually exclusive of other bucketing specifications. */
   bucketByActivitySegment?: BucketByActivity | undefined;
-  /** The start of a window of time. Data that intersects with this time window will be aggregated. The time is in milliseconds since epoch, inclusive. */
-  startTimeMillis?: bigint | undefined;
-  /** Specifies that data be aggregated by a single time interval. Mutually exclusive of other bucketing specifications. */
-  bucketByTime?: BucketByTime | undefined;
   /** The end of a window of time. Data that intersects with this time window will be aggregated. The time is in milliseconds since epoch, inclusive. The maximum allowed difference between start_time_millis // and end_time_millis is 7776000000 (roughly 90 days). */
   endTimeMillis?: bigint | undefined;
+  /** The start of a window of time. Data that intersects with this time window will be aggregated. The time is in milliseconds since epoch, inclusive. */
+  startTimeMillis?: bigint | undefined;
   /** Specifies that data be aggregated by user sessions. Data that does not fall within the time range of a session will not be included in the response. Mutually exclusive of other bucketing specifications. */
   bucketBySession?: BucketBySession | undefined;
+  /** Specifies that data be aggregated by the type of activity being performed when the data was recorded. All data that was recorded during a certain activity type (.for the given time range) will be aggregated into the same bucket. Data that was recorded while the user was not active will not be included in the response. Mutually exclusive of other bucketing specifications. */
+  bucketByActivityType?: BucketByActivity | undefined;
+  /** DO NOT POPULATE THIS FIELD. It is ignored. */
+  filteredDataQualityStandard?: AggregateRequestFilteredDataQualityStandardItemEnumList | undefined;
 }
 export interface AggregateUsersDatasetRequest extends AggregateRequest {
   /** Selector specifying which fields to include in a partial response. */
@@ -184,43 +184,6 @@ export interface AggregateUsersDatasetRequest extends AggregateRequest {
   /** Aggregate data for the person identified. Use me to indicate the authenticated user. Only me is supported at this time. */
   userId: string;
 }
-export interface Application {
-  /** Package name for this application. This is used as a unique identifier when created by Android applications, but cannot be specified by REST clients. REST clients will have their developer project number reflected into the Data Source data stream IDs, instead of the packageName. */
-  packageName?: string | undefined;
-  /** The name of this application. This is required for REST clients, but we do not enforce uniqueness of this name. It is provided as a matter of convenience for other developers who would like to identify which REST created an Application or Data Source. */
-  name?: string | undefined;
-  /** Version of the application. You should update this field whenever the application changes in a way that affects the computation of the data. */
-  version?: string | undefined;
-  /** An optional URI that can be used to link back to the application. */
-  detailsUrl?: string | undefined;
-}
-/** Sessions contain metadata, such as a user-friendly name and time interval information. */
-export interface Session {
-  /** A timestamp that indicates when the session was last modified. */
-  modifiedTimeMillis?: bigint | undefined;
-  /** A human readable name of the session. */
-  name?: string | undefined;
-  /** An end time, in milliseconds since epoch, inclusive. */
-  endTimeMillis?: bigint | undefined;
-  /** A client-generated identifier that is unique across all sessions owned by this particular user. */
-  id?: string | undefined;
-  /** Session active time. While start_time_millis and end_time_millis define the full session time, the active time can be shorter and specified by active_time_millis. If the inactive time during the session is known, it should also be inserted via a com.google.activity.segment data point with a STILL activity value */
-  activeTimeMillis?: bigint | undefined;
-  /** The type of activity this session represents. */
-  activityType?: number | undefined;
-  /** The application that created the session. */
-  application?: Application | undefined;
-  /** A start time, in milliseconds since epoch, inclusive. */
-  startTimeMillis?: bigint | undefined;
-  /** A description for this session. */
-  description?: string | undefined;
-}
-export type AggregateBucketTypeEnum =
-  | "unknown"
-  | "time"
-  | "session"
-  | "activityType"
-  | "activitySegment";
 /** Holder object for the value of an entry in a map field of a data point. A map value supports a subset of the formats that the regular Value supports. */
 export interface MapValue {
   /** Floating point value. */
@@ -233,10 +196,10 @@ export interface ValueMapValEntry {
 export type ValueMapValEntryList = Array<ValueMapValEntry>;
 /** Holder object for the value of a single field in a data point. A field value has a particular format and is only ever set to one of an integer or a floating point value. */
 export interface Value {
-  /** Integer value. When this is set, other values must not be set. */
-  intVal?: number | undefined;
   /** Floating point value. When this is set, other values must not be set. */
   fpVal?: number | undefined;
+  /** Integer value. When this is set, other values must not be set. */
+  intVal?: number | undefined;
   /** String value. When this is set, other values must not be set. Strings should be kept small whenever possible. Data streams with large string values and high data frequency may be down sampled. */
   stringVal?: string | undefined;
   /** Map value. The valid key space and units for the corresponding value of each entry should be documented as part of the data type definition. Keys should be kept small whenever possible. Data streams with large keys and high data frequency may be down sampled. */
@@ -245,57 +208,95 @@ export interface Value {
 export type ValueList = Array<Value>;
 /** Represents a single data point, generated by a particular data source. A data point holds a value for each field, an end timestamp and an optional start time. The exact semantics of each of these attributes are specified in the documentation for the particular data type. A data point can represent an instantaneous measurement, reading or input observation, as well as averages or aggregates over a time interval. Check the data type documentation to determine which is the case for a particular data type. Data points always contain one value for each field of the data type. */
 export interface DataPoint {
+  /** The end time of the interval represented by this data point, in nanoseconds since epoch. */
+  endTimeNanos?: bigint | undefined;
+  /** The start time of the interval represented by this data point, in nanoseconds since epoch. */
+  startTimeNanos?: bigint | undefined;
+  /** Indicates the last time this data point was modified. Useful only in contexts where we are listing the data changes, rather than representing the current state of the data. */
+  modifiedTimeMillis?: bigint | undefined;
+  /** If the data point is contained in a dataset for a derived data source, this field will be populated with the data source stream ID that created the data point originally. WARNING: do not rely on this field for anything other than debugging. The value of this field, if it is set at all, is an implementation detail and is not guaranteed to remain consistent. */
+  originDataSourceId?: string | undefined;
   /** The data type defining the format of the values in this data point. */
   dataTypeName?: string | undefined;
   /** Values of each data type field for the data point. It is expected that each value corresponding to a data type field will occur in the same order that the field is listed with in the data type specified in a data source. Only one of integer and floating point fields will be populated, depending on the format enum value within data source's type field. */
   value?: ValueList | undefined;
-  /** The end time of the interval represented by this data point, in nanoseconds since epoch. */
-  endTimeNanos?: bigint | undefined;
-  /** DO NOT USE THIS FIELD. It is ignored, and not stored. */
-  computationTimeMillis?: bigint | undefined;
-  /** If the data point is contained in a dataset for a derived data source, this field will be populated with the data source stream ID that created the data point originally. WARNING: do not rely on this field for anything other than debugging. The value of this field, if it is set at all, is an implementation detail and is not guaranteed to remain consistent. */
-  originDataSourceId?: string | undefined;
   /** The raw timestamp from the original SensorEvent. */
   rawTimestampNanos?: bigint | undefined;
-  /** Indicates the last time this data point was modified. Useful only in contexts where we are listing the data changes, rather than representing the current state of the data. */
-  modifiedTimeMillis?: bigint | undefined;
-  /** The start time of the interval represented by this data point, in nanoseconds since epoch. */
-  startTimeNanos?: bigint | undefined;
+  /** DO NOT USE THIS FIELD. It is ignored, and not stored. */
+  computationTimeMillis?: bigint | undefined;
 }
 export type DataPointList = Array<DataPoint>;
 /** A dataset represents a projection container for data points. They do not carry any info of their own. Datasets represent a set of data points from a particular data source. A data point can be found in more than one dataset. */
 export interface Dataset {
-  /** The data stream ID of the data source that created the points in this dataset. */
-  dataSourceId?: string | undefined;
-  /** The largest end time of all data points in this possibly partial representation of the dataset. Time is in nanoseconds from epoch. This should also match the second part of the dataset identifier. */
-  maxEndTimeNs?: bigint | undefined;
   /** The smallest start time of all data points in this possibly partial representation of the dataset. Time is in nanoseconds from epoch. This should also match the first part of the dataset identifier. */
   minStartTimeNs?: bigint | undefined;
   /** A partial list of data points contained in the dataset, ordered by endTimeNanos. This list is considered complete when retrieving a small dataset and partial when patching a dataset or retrieving a dataset that is too large to include in a single response. */
   point?: DataPointList | undefined;
   /** This token will be set when a dataset is received in response to a GET request and the dataset is too large to be included in a single response. Provide this value in a subsequent GET request to return the next page of data points within this dataset. */
   nextPageToken?: string | undefined;
+  /** The largest end time of all data points in this possibly partial representation of the dataset. Time is in nanoseconds from epoch. This should also match the second part of the dataset identifier. */
+  maxEndTimeNs?: bigint | undefined;
+  /** The data stream ID of the data source that created the points in this dataset. */
+  dataSourceId?: string | undefined;
 }
 export type DatasetList = Array<Dataset>;
+export type AggregateBucketTypeEnum =
+  | "unknown"
+  | "time"
+  | "session"
+  | "activityType"
+  | "activitySegment";
+export interface Application {
+  /** Package name for this application. This is used as a unique identifier when created by Android applications, but cannot be specified by REST clients. REST clients will have their developer project number reflected into the Data Source data stream IDs, instead of the packageName. */
+  packageName?: string | undefined;
+  /** Version of the application. You should update this field whenever the application changes in a way that affects the computation of the data. */
+  version?: string | undefined;
+  /** The name of this application. This is required for REST clients, but we do not enforce uniqueness of this name. It is provided as a matter of convenience for other developers who would like to identify which REST created an Application or Data Source. */
+  name?: string | undefined;
+  /** An optional URI that can be used to link back to the application. */
+  detailsUrl?: string | undefined;
+}
+/** Sessions contain metadata, such as a user-friendly name and time interval information. */
+export interface Session {
+  /** A timestamp that indicates when the session was last modified. */
+  modifiedTimeMillis?: bigint | undefined;
+  /** A description for this session. */
+  description?: string | undefined;
+  /** The application that created the session. */
+  application?: Application | undefined;
+  /** A human readable name of the session. */
+  name?: string | undefined;
+  /** A client-generated identifier that is unique across all sessions owned by this particular user. */
+  id?: string | undefined;
+  /** The type of activity this session represents. */
+  activityType?: number | undefined;
+  /** An end time, in milliseconds since epoch, inclusive. */
+  endTimeMillis?: bigint | undefined;
+  /** Session active time. While start_time_millis and end_time_millis define the full session time, the active time can be shorter and specified by active_time_millis. If the inactive time during the session is known, it should also be inserted via a com.google.activity.segment data point with a STILL activity value */
+  activeTimeMillis?: bigint | undefined;
+  /** A start time, in milliseconds since epoch, inclusive. */
+  startTimeMillis?: bigint | undefined;
+}
 export interface AggregateBucket {
-  /** Available for Bucket.Type.SESSION */
-  session?: Session | undefined;
-  /** Available for Bucket.Type.ACTIVITY_TYPE, Bucket.Type.ACTIVITY_SEGMENT */
-  activity?: number | undefined;
   /** The end time for the aggregated data, in milliseconds since epoch, inclusive. */
   endTimeMillis?: bigint | undefined;
+  /** There will be one dataset per AggregateBy in the request. */
+  dataset?: DatasetList | undefined;
+  /** Available for Bucket.Type.ACTIVITY_TYPE, Bucket.Type.ACTIVITY_SEGMENT */
+  activity?: number | undefined;
   /** The start time for the aggregated data, in milliseconds since epoch, inclusive. */
   startTimeMillis?: bigint | undefined;
   /** The type of a bucket signifies how the data aggregation is performed in the bucket. */
   type?: AggregateBucketTypeEnum | undefined;
-  /** There will be one dataset per AggregateBy in the request. */
-  dataset?: DatasetList | undefined;
+  /** Available for Bucket.Type.SESSION */
+  session?: Session | undefined;
 }
 export type AggregateBucketList = Array<AggregateBucket>;
 export interface AggregateResponse {
   /** A list of buckets containing the aggregated data. */
   bucket?: AggregateBucketList | undefined;
 }
+export type DataSourceTypeEnum = "raw" | "derived";
 export type DataTypeFieldFormatEnum =
   | "integer"
   | "floatPoint"
@@ -319,6 +320,20 @@ export interface DataType {
   /** A field represents one dimension of a data type. */
   field?: DataTypeFieldList | undefined;
 }
+export type DataSourceDataQualityStandardItemEnum =
+  | "dataQualityUnknown"
+  | "dataQualityBloodPressureEsh2002"
+  | "dataQualityBloodPressureEsh2010"
+  | "dataQualityBloodPressureAami"
+  | "dataQualityBloodPressureBhsAA"
+  | "dataQualityBloodPressureBhsAB"
+  | "dataQualityBloodPressureBhsBA"
+  | "dataQualityBloodPressureBhsBB"
+  | "dataQualityBloodGlucoseIso151972003"
+  | "dataQualityBloodGlucoseIso151972013";
+export type DataSourceDataQualityStandardItemEnumList = Array<
+  DataSourceDataQualityStandardItemEnum | (string & {})
+>;
 export type DeviceTypeEnum =
   | "unknown"
   | "phone"
@@ -334,46 +349,31 @@ export interface Device {
   type?: DeviceTypeEnum | (string & {}) | undefined;
   /** Version string for the device hardware/software. */
   version?: string | undefined;
-  /** Manufacturer of the product/hardware. */
-  manufacturer?: string | undefined;
   /** End-user visible model name for the device. */
   model?: string | undefined;
   /** The serial number or other unique ID for the hardware. This field is obfuscated when read by any REST or Android client that did not create the data source. Only the data source creator will see the uid field in clear and normal form. The obfuscation preserves equality; that is, given two IDs, if id1 == id2, obfuscated(id1) == obfuscated(id2). */
   uid?: string | undefined;
+  /** Manufacturer of the product/hardware. */
+  manufacturer?: string | undefined;
 }
-export type DataSourceDataQualityStandardItemEnum =
-  | "dataQualityUnknown"
-  | "dataQualityBloodPressureEsh2002"
-  | "dataQualityBloodPressureEsh2010"
-  | "dataQualityBloodPressureAami"
-  | "dataQualityBloodPressureBhsAA"
-  | "dataQualityBloodPressureBhsAB"
-  | "dataQualityBloodPressureBhsBA"
-  | "dataQualityBloodPressureBhsBB"
-  | "dataQualityBloodGlucoseIso151972003"
-  | "dataQualityBloodGlucoseIso151972013";
-export type DataSourceDataQualityStandardItemEnumList = Array<
-  DataSourceDataQualityStandardItemEnum | (string & {})
->;
-export type DataSourceTypeEnum = "raw" | "derived";
 /** Definition of a unique source of sensor data. Data sources can expose raw data coming from hardware sensors on local or companion devices. They can also expose derived data, created by transforming or merging other data sources. Multiple data sources can exist for the same data type. Every data point inserted into or read from this service has an associated data source. The data source contains enough information to uniquely identify its data, including the hardware device and the application that collected and/or transformed the data. It also holds useful metadata, such as the hardware and application versions, and the device type. Each data source produces a unique stream of data, with a unique identifier. Not all changes to data source affect the stream identifier, so that data collected by updated versions of the same application/device can still be considered to belong to the same data stream. */
 export interface DataSource {
-  /** Information about an application which feeds sensor data into the platform. */
-  application?: Application | undefined;
-  /** The data type defines the schema for a stream of data being collected by, inserted into, or queried from the Fitness API. */
-  dataType?: DataType | undefined;
-  /** Representation of an integrated device (such as a phone or a wearable) that can hold sensors. */
-  device?: Device | undefined;
-  /** DO NOT POPULATE THIS FIELD. It is never populated in responses from the platform, and is ignored in queries. It will be removed in a future version entirely. */
-  dataQualityStandard?: DataSourceDataQualityStandardItemEnumList | undefined;
-  /** A unique identifier for the data stream produced by this data source. The identifier includes: - The physical device's manufacturer, model, and serial number (UID). - The application's package name or name. Package name is used when the data source was created by an Android application. The developer project number is used when the data source was created by a REST client. - The data source's type. - The data source's stream name. Note that not all attributes of the data source are used as part of the stream identifier. In particular, the version of the hardware/the application isn't used. This allows us to preserve the same stream through version updates. This also means that two DataSource objects may represent the same data stream even if they're not equal. The exact format of the data stream ID created by an Android application is: type:dataType.name:application.packageName:device.manufacturer:device.model:device.uid:dataStreamName The exact format of the data stream ID created by a REST client is: type:dataType.name:developer project number:device.manufacturer:device.model:device.uid:dataStreamName When any of the optional fields that make up the data stream ID are absent, they will be omitted from the data stream ID. The minimum viable data stream ID would be: type:dataType.name:developer project number Finally, the developer project number and device UID are obfuscated when read by any REST or Android client that did not create the data source. Only the data source creator will see the developer project number in clear and normal form. This means a client will see a different set of data_stream_ids than another client with different credentials. */
-  dataStreamId?: string | undefined;
-  /** A constant describing the type of this data source. Indicates whether this data source produces raw or derived data. */
-  type?: DataSourceTypeEnum | (string & {}) | undefined;
-  /** The stream name uniquely identifies this particular data source among other data sources of the same type from the same underlying producer. Setting the stream name is optional, but should be done whenever an application exposes two streams for the same data type, or when a device has two equivalent sensors. */
-  dataStreamName?: string | undefined;
   /** An end-user visible name for this data source. */
   name?: string | undefined;
+  /** A constant describing the type of this data source. Indicates whether this data source produces raw or derived data. */
+  type?: DataSourceTypeEnum | (string & {}) | undefined;
+  /** The data type defines the schema for a stream of data being collected by, inserted into, or queried from the Fitness API. */
+  dataType?: DataType | undefined;
+  /** The stream name uniquely identifies this particular data source among other data sources of the same type from the same underlying producer. Setting the stream name is optional, but should be done whenever an application exposes two streams for the same data type, or when a device has two equivalent sensors. */
+  dataStreamName?: string | undefined;
+  /** DO NOT POPULATE THIS FIELD. It is never populated in responses from the platform, and is ignored in queries. It will be removed in a future version entirely. */
+  dataQualityStandard?: DataSourceDataQualityStandardItemEnumList | undefined;
+  /** Information about an application which feeds sensor data into the platform. */
+  application?: Application | undefined;
+  /** A unique identifier for the data stream produced by this data source. The identifier includes: - The physical device's manufacturer, model, and serial number (UID). - The application's package name or name. Package name is used when the data source was created by an Android application. The developer project number is used when the data source was created by a REST client. - The data source's type. - The data source's stream name. Note that not all attributes of the data source are used as part of the stream identifier. In particular, the version of the hardware/the application isn't used. This allows us to preserve the same stream through version updates. This also means that two DataSource objects may represent the same data stream even if they're not equal. The exact format of the data stream ID created by an Android application is: type:dataType.name:application.packageName:device.manufacturer:device.model:device.uid:dataStreamName The exact format of the data stream ID created by a REST client is: type:dataType.name:developer project number:device.manufacturer:device.model:device.uid:dataStreamName When any of the optional fields that make up the data stream ID are absent, they will be omitted from the data stream ID. The minimum viable data stream ID would be: type:dataType.name:developer project number Finally, the developer project number and device UID are obfuscated when read by any REST or Android client that did not create the data source. Only the data source creator will see the developer project number in clear and normal form. This means a client will see a different set of data_stream_ids than another client with different credentials. */
+  dataStreamId?: string | undefined;
+  /** Representation of an integrated device (such as a phone or a wearable) that can hold sensors. */
+  device?: Device | undefined;
 }
 export interface CreateUsersDataSourcesRequest extends DataSource {
   /** Selector specifying which fields to include in a partial response. */
@@ -392,42 +392,42 @@ export interface DeleteUsersDataSourcesRequest {
 export interface DeleteUsersDataSourcesDatasetsRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  /** Delete a dataset for the person identified. Use me to indicate the authenticated user. Only me is supported at this time. */
-  userId: string;
   /** The data stream ID of the data source that created the dataset. */
   dataSourceId: string;
   /** Dataset identifier that is a composite of the minimum data point start time and maximum data point end time represented as nanoseconds from the epoch. The ID is formatted like: "startTime-endTime" where startTime and endTime are 64 bit integers. */
   datasetId: string;
+  /** Delete a dataset for the person identified. Use me to indicate the authenticated user. Only me is supported at this time. */
+  userId: string;
 }
 export interface DeleteUsersDataSourcesDatasetsResponse {}
 export interface DeleteUsersSessionsRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  /** The ID of the session to be deleted. */
-  sessionId: string;
   /** Delete a session for the person identified. Use me to indicate the authenticated user. Only me is supported at this time. */
   userId: string;
+  /** The ID of the session to be deleted. */
+  sessionId: string;
 }
 export interface DeleteUsersSessionsResponse {}
 export interface GetUsersDataSourcesRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  /** Retrieve a data source for the person identified. Use me to indicate the authenticated user. Only me is supported at this time. */
-  userId: string;
   /** The data stream ID of the data source to retrieve. */
   dataSourceId: string;
+  /** Retrieve a data source for the person identified. Use me to indicate the authenticated user. Only me is supported at this time. */
+  userId: string;
 }
 export interface GetUsersDataSourcesDatasetsRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  /** Retrieve a dataset for the person identified. Use me to indicate the authenticated user. Only me is supported at this time. */
-  userId: string;
-  /** The data stream ID of the data source that created the dataset. */
-  dataSourceId: string;
   /** The continuation token, which is used to page through large datasets. To get the next page of a dataset, set this parameter to the value of nextPageToken from the previous response. Each subsequent call will yield a partial dataset with data point end timestamps that are strictly smaller than those in the previous partial response. */
   pageToken?: string | undefined;
+  /** Retrieve a dataset for the person identified. Use me to indicate the authenticated user. Only me is supported at this time. */
+  userId: string;
   /** If specified, no more than this many data points will be included in the dataset. If there are more data points in the dataset, nextPageToken will be set in the dataset response. The limit is applied from the end of the time range. That is, if pageToken is absent, the limit most recent data points will be returned. */
   limit?: number | undefined;
+  /** The data stream ID of the data source that created the dataset. */
+  dataSourceId: string;
   /** Dataset identifier that is a composite of the minimum data point start time and maximum data point end time represented as nanoseconds from the epoch. The ID is formatted like: "startTime-endTime" where startTime and endTime are 64 bit integers. */
   datasetId: string;
 }
@@ -435,10 +435,10 @@ export type StringList = Array<string>;
 export interface ListUsersDataSourcesRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  /** List data sources for the person identified. Use me to indicate the authenticated user. Only me is supported at this time. */
-  userId: string;
   /** The names of data types to include in the list. If not specified, all data sources will be returned. */
   dataTypeName?: StringList | undefined;
+  /** List data sources for the person identified. Use me to indicate the authenticated user. Only me is supported at this time. */
+  userId: string;
 }
 export type DataSourceList = Array<DataSource>;
 export interface ListDataSourcesResponse {
@@ -448,62 +448,62 @@ export interface ListDataSourcesResponse {
 export interface ListUsersDataSourcesDataPointChangesRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
+  /** If specified, no more than this many data point changes will be included in the response. */
+  limit?: number | undefined;
   /** The data stream ID of the data source that created the dataset. */
   dataSourceId: string;
   /** The continuation token, which is used to page through large result sets. To get the next page of results, set this parameter to the value of nextPageToken from the previous response. */
   pageToken?: string | undefined;
-  /** If specified, no more than this many data point changes will be included in the response. */
-  limit?: number | undefined;
   /** List data points for the person identified. Use me to indicate the authenticated user. Only me is supported at this time. */
   userId: string;
 }
 export interface ListDataPointChangesResponse {
-  /** Deleted data points for the user. Note, for modifications this should be parsed before handling insertions. */
-  deletedDataPoint?: DataPointList | undefined;
   /** The data stream ID of the data source with data point changes. */
   dataSourceId?: string | undefined;
-  /** The continuation token, which is used to page through large result sets. Provide this value in a subsequent request to return the next page of results. */
-  nextPageToken?: string | undefined;
   /** Inserted data points for the user. */
   insertedDataPoint?: DataPointList | undefined;
+  /** Deleted data points for the user. Note, for modifications this should be parsed before handling insertions. */
+  deletedDataPoint?: DataPointList | undefined;
+  /** The continuation token, which is used to page through large result sets. Provide this value in a subsequent request to return the next page of results. */
+  nextPageToken?: string | undefined;
 }
 export type IntegerList = Array<number>;
 export interface ListUsersSessionsRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  /** An RFC3339 timestamp. Only sessions starting before endTime and ending after startTime up to (endTime + 1 day) will be included in the response. If this time is omitted but endTime is specified, all sessions starting before endTime and ending after the start of time up to (endTime + 1 day) will be returned. */
-  startTime?: string | undefined;
-  /** An RFC3339 timestamp. Only sessions starting before endTime and ending after startTime up to (endTime + 1 day) will be included in the response. If this time is omitted but startTime is specified, all sessions ending after startTime to the end of time will be returned. */
-  endTime?: string | undefined;
-  /** If non-empty, only sessions with these activity types should be returned. */
-  activityType?: IntegerList | undefined;
-  /** If true, and if both startTime and endTime are omitted, session deletions will be returned. */
-  includeDeleted?: boolean | undefined;
   /** The continuation token, which is used for incremental syncing. To get the next batch of changes, set this parameter to the value of nextPageToken from the previous response. The page token is ignored if either start or end time is specified. If none of start time, end time, and the page token is specified, sessions modified in the last 30 days are returned. */
   pageToken?: string | undefined;
   /** List sessions for the person identified. Use me to indicate the authenticated user. Only me is supported at this time. */
   userId: string;
+  /** If non-empty, only sessions with these activity types should be returned. */
+  activityType?: IntegerList | undefined;
+  /** An RFC3339 timestamp. Only sessions starting before endTime and ending after startTime up to (endTime + 1 day) will be included in the response. If this time is omitted but startTime is specified, all sessions ending after startTime to the end of time will be returned. */
+  endTime?: string | undefined;
+  /** If true, and if both startTime and endTime are omitted, session deletions will be returned. */
+  includeDeleted?: boolean | undefined;
+  /** An RFC3339 timestamp. Only sessions starting before endTime and ending after startTime up to (endTime + 1 day) will be included in the response. If this time is omitted but endTime is specified, all sessions starting before endTime and ending after the start of time up to (endTime + 1 day) will be returned. */
+  startTime?: string | undefined;
 }
 export type SessionList = Array<Session>;
 export interface ListSessionsResponse {
+  /** Sessions starting before endTime of the request and ending after startTime of the request up to (endTime of the request + 1 day). */
+  session?: SessionList | undefined;
   /** If includeDeleted is set to true in the request, and startTime and endTime are omitted, this will include sessions which were deleted since the last sync. */
   deletedSession?: SessionList | undefined;
   /** The sync token which is used to sync further changes. This will only be provided if both startTime and endTime are omitted from the request. */
   nextPageToken?: string | undefined;
   /** Flag to indicate server has more data to transfer. DO NOT USE THIS FIELD. It is never populated in responses from the server. */
   hasMoreData?: boolean | undefined;
-  /** Sessions starting before endTime of the request and ending after startTime of the request up to (endTime of the request + 1 day). */
-  session?: SessionList | undefined;
 }
 export interface PatchUsersDataSourcesDatasetsRequest extends Omit<Dataset, "dataSourceId"> {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  /** This field is not used, and can be safely omitted. */
-  datasetId: string;
   /** Patch a dataset for the person identified. Use me to indicate the authenticated user. Only me is supported at this time. */
   userId: string;
   /** The data stream ID of the data source that created the dataset. */
   dataSourceId: string;
+  /** This field is not used, and can be safely omitted. */
+  datasetId: string;
 }
 export interface UpdateUsersDataSourcesRequest extends DataSource {
   /** Selector specifying which fields to include in a partial response. */
@@ -778,10 +778,10 @@ function __c0(j: number): any {
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
-          userId: S.String.pipe(T.Label()),
-          dataSourceId: S.String.pipe(T.Label()),
           pageToken: S.optional(S.String.pipe(T.Query())),
+          userId: S.String.pipe(T.Label()),
           limit: S.optional(S.Number.pipe(T.Query())),
+          dataSourceId: S.String.pipe(T.Label()),
           datasetId: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -801,8 +801,8 @@ function __c1(j: number): any {
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
-          userId: S.String.pipe(T.Label()),
           dataTypeName: S.optional(__S(16, __c1, 0).pipe(T.Query())),
+          userId: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
             method: "GET",
@@ -827,9 +827,9 @@ function __c2(j: number): any {
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
+          limit: S.optional(S.Number.pipe(T.Query())),
           dataSourceId: S.String.pipe(T.Label()),
           pageToken: S.optional(S.String.pipe(T.Query())),
-          limit: S.optional(S.Number.pipe(T.Query())),
           userId: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -842,10 +842,10 @@ function __c2(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          deletedDataPoint: S.optional(__S(134, __c8, 6)),
           dataSourceId: S.optional(S.String),
-          nextPageToken: S.optional(S.String),
           insertedDataPoint: S.optional(__S(134, __c8, 6)),
+          deletedDataPoint: S.optional(__S(134, __c8, 6)),
+          nextPageToken: S.optional(S.String),
         }),
       ).annotate({ identifier: "ListDataPointChangesResponse" });
   }
@@ -858,12 +858,12 @@ function __c3(j: number): any {
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
-          startTime: S.optional(S.String.pipe(T.Query())),
-          endTime: S.optional(S.String.pipe(T.Query())),
-          activityType: S.optional(__S(48, __c3, 0).pipe(T.Query())),
-          includeDeleted: S.optional(S.Boolean.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
           userId: S.String.pipe(T.Label()),
+          activityType: S.optional(__S(48, __c3, 0).pipe(T.Query())),
+          endTime: S.optional(S.String.pipe(T.Query())),
+          includeDeleted: S.optional(S.Boolean.pipe(T.Query())),
+          startTime: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -877,10 +877,10 @@ function __c3(j: number): any {
     case 3:
       return S.suspend(() =>
         S.Struct({
+          session: S.optional(__S(50, __c3, 2)),
           deletedSession: S.optional(__S(50, __c3, 2)),
           nextPageToken: S.optional(S.String),
           hasMoreData: S.optional(S.Boolean),
-          session: S.optional(__S(50, __c3, 2)),
         }),
       ).annotate({ identifier: "ListSessionsResponse" });
   }
@@ -893,9 +893,9 @@ function __c4(j: number): any {
           __S(144, __c9, 0),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
-            datasetId: S.String.pipe(T.Label()),
             userId: S.String.pipe(T.Label()),
             dataSourceId: S.String.pipe(T.Label()),
+            datasetId: S.String.pipe(T.Label()),
           }),
         ).pipe(
           T.Http({
@@ -954,34 +954,34 @@ function __c7(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          activityDataSourceId: S.optional(S.String),
-          minDurationMillis: S.optional(S.BigInt.pipe(T.BigIntString())),
+          value: S.optional(S.Number),
+          timeZoneId: S.optional(S.String),
+          type: S.optional(S.String),
         }),
-      ).annotate({ identifier: "BucketByActivity" });
+      ).annotate({ identifier: "BucketByTimePeriod" });
     case 1:
+      return S.suspend(() =>
+        S.Struct({
+          period: S.optional(__S(112, __c7, 0)),
+          durationMillis: S.optional(S.BigInt.pipe(T.BigIntString())),
+        }),
+      ).annotate({ identifier: "BucketByTime" });
+    case 2:
       return S.suspend(() =>
         S.Struct({
           dataSourceId: S.optional(S.String),
           dataTypeName: S.optional(S.String),
         }),
       ).annotate({ identifier: "AggregateBy" });
-    case 2:
-      return S.Array(__S(113, __c7, 1));
     case 3:
-      return S.suspend(() =>
-        S.Struct({
-          value: S.optional(S.Number),
-          type: S.optional(S.String),
-          timeZoneId: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "BucketByTimePeriod" });
+      return S.Array(__S(114, __c7, 2));
     case 4:
       return S.suspend(() =>
         S.Struct({
-          durationMillis: S.optional(S.BigInt.pipe(T.BigIntString())),
-          period: S.optional(__S(115, __c7, 3)),
+          minDurationMillis: S.optional(S.BigInt.pipe(T.BigIntString())),
+          activityDataSourceId: S.optional(S.String),
         }),
-      ).annotate({ identifier: "BucketByTime" });
+      ).annotate({ identifier: "BucketByActivity" });
     case 5:
       return S.suspend(() =>
         S.Struct({
@@ -991,14 +991,14 @@ function __c7(j: number): any {
     case 6:
       return S.suspend(() =>
         S.Struct({
-          bucketByActivityType: S.optional(__S(112, __c7, 0)),
-          filteredDataQualityStandard: S.optional(__S(192, __c12, 0)),
-          aggregateBy: S.optional(__S(114, __c7, 2)),
-          bucketByActivitySegment: S.optional(__S(112, __c7, 0)),
-          startTimeMillis: S.optional(S.BigInt.pipe(T.BigIntString())),
-          bucketByTime: S.optional(__S(116, __c7, 4)),
+          bucketByTime: S.optional(__S(113, __c7, 1)),
+          aggregateBy: S.optional(__S(115, __c7, 3)),
+          bucketByActivitySegment: S.optional(__S(116, __c7, 4)),
           endTimeMillis: S.optional(S.BigInt.pipe(T.BigIntString())),
+          startTimeMillis: S.optional(S.BigInt.pipe(T.BigIntString())),
           bucketBySession: S.optional(__S(117, __c7, 5)),
+          bucketByActivityType: S.optional(__S(116, __c7, 4)),
+          filteredDataQualityStandard: S.optional(__S(192, __c12, 0)),
         }),
       ).annotate({ identifier: "AggregateRequest" });
     case 7:
@@ -1022,12 +1022,12 @@ function __c7(j: number): any {
     case 9:
       return S.suspend(() =>
         S.Struct({
-          session: S.optional(__S(160, __c10, 0)),
-          activity: S.optional(S.Number),
           endTimeMillis: S.optional(S.BigInt.pipe(T.BigIntString())),
+          dataset: S.optional(__S(120, __c7, 8)),
+          activity: S.optional(S.Number),
           startTimeMillis: S.optional(S.BigInt.pipe(T.BigIntString())),
           type: S.optional(S.String),
-          dataset: S.optional(__S(120, __c7, 8)),
+          session: S.optional(__S(160, __c10, 0)),
         }),
       ).annotate({ identifier: "AggregateBucket" });
     case 10:
@@ -1060,8 +1060,8 @@ function __c8(j: number): any {
     case 3:
       return S.suspend(() =>
         S.Struct({
-          intVal: S.optional(S.Number),
           fpVal: S.optional(S.Number),
+          intVal: S.optional(S.Number),
           stringVal: S.optional(S.String),
           mapVal: S.optional(__S(130, __c8, 2)),
         }),
@@ -1071,14 +1071,14 @@ function __c8(j: number): any {
     case 5:
       return S.suspend(() =>
         S.Struct({
+          endTimeNanos: S.optional(S.BigInt.pipe(T.BigIntString())),
+          startTimeNanos: S.optional(S.BigInt.pipe(T.BigIntString())),
+          modifiedTimeMillis: S.optional(S.BigInt.pipe(T.BigIntString())),
+          originDataSourceId: S.optional(S.String),
           dataTypeName: S.optional(S.String),
           value: S.optional(__S(132, __c8, 4)),
-          endTimeNanos: S.optional(S.BigInt.pipe(T.BigIntString())),
-          computationTimeMillis: S.optional(S.BigInt.pipe(T.BigIntString())),
-          originDataSourceId: S.optional(S.String),
           rawTimestampNanos: S.optional(S.BigInt.pipe(T.BigIntString())),
-          modifiedTimeMillis: S.optional(S.BigInt.pipe(T.BigIntString())),
-          startTimeNanos: S.optional(S.BigInt.pipe(T.BigIntString())),
+          computationTimeMillis: S.optional(S.BigInt.pipe(T.BigIntString())),
         }),
       ).annotate({ identifier: "DataPoint" });
     case 6:
@@ -1090,11 +1090,11 @@ function __c9(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          dataSourceId: S.optional(S.String),
-          maxEndTimeNs: S.optional(S.BigInt.pipe(T.BigIntString())),
           minStartTimeNs: S.optional(S.BigInt.pipe(T.BigIntString())),
           point: S.optional(__S(134, __c8, 6)),
           nextPageToken: S.optional(S.String),
+          maxEndTimeNs: S.optional(S.BigInt.pipe(T.BigIntString())),
+          dataSourceId: S.optional(S.String),
         }),
       ).annotate({ identifier: "Dataset" });
   }
@@ -1105,14 +1105,14 @@ function __c10(j: number): any {
       return S.suspend(() =>
         S.Struct({
           modifiedTimeMillis: S.optional(S.BigInt.pipe(T.BigIntString())),
-          name: S.optional(S.String),
-          endTimeMillis: S.optional(S.BigInt.pipe(T.BigIntString())),
-          id: S.optional(S.String),
-          activeTimeMillis: S.optional(S.BigInt.pipe(T.BigIntString())),
-          activityType: S.optional(S.Number),
-          application: S.optional(__S(176, __c11, 0)),
-          startTimeMillis: S.optional(S.BigInt.pipe(T.BigIntString())),
           description: S.optional(S.String),
+          application: S.optional(__S(176, __c11, 0)),
+          name: S.optional(S.String),
+          id: S.optional(S.String),
+          activityType: S.optional(S.Number),
+          endTimeMillis: S.optional(S.BigInt.pipe(T.BigIntString())),
+          activeTimeMillis: S.optional(S.BigInt.pipe(T.BigIntString())),
+          startTimeMillis: S.optional(S.BigInt.pipe(T.BigIntString())),
         }),
       ).annotate({ identifier: "Session" });
   }
@@ -1123,8 +1123,8 @@ function __c11(j: number): any {
       return S.suspend(() =>
         S.Struct({
           packageName: S.optional(S.String),
-          name: S.optional(S.String),
           version: S.optional(S.String),
+          name: S.optional(S.String),
           detailsUrl: S.optional(S.String),
         }),
       ).annotate({ identifier: "Application" });
@@ -1180,22 +1180,22 @@ function __c14(j: number): any {
         S.Struct({
           type: S.optional(S.String),
           version: S.optional(S.String),
-          manufacturer: S.optional(S.String),
           model: S.optional(S.String),
           uid: S.optional(S.String),
+          manufacturer: S.optional(S.String),
         }),
       ).annotate({ identifier: "Device" });
     case 4:
       return S.suspend(() =>
         S.Struct({
-          application: S.optional(__S(176, __c11, 0)),
-          dataType: S.optional(__S(226, __c14, 2)),
-          device: S.optional(__S(227, __c14, 3)),
-          dataQualityStandard: S.optional(__S(192, __c12, 0)),
-          dataStreamId: S.optional(S.String),
-          type: S.optional(S.String),
-          dataStreamName: S.optional(S.String),
           name: S.optional(S.String),
+          type: S.optional(S.String),
+          dataType: S.optional(__S(226, __c14, 2)),
+          dataStreamName: S.optional(S.String),
+          dataQualityStandard: S.optional(__S(192, __c12, 0)),
+          application: S.optional(__S(176, __c11, 0)),
+          dataStreamId: S.optional(S.String),
+          device: S.optional(__S(227, __c14, 3)),
         }),
       ).annotate({ identifier: "DataSource" });
   }
@@ -1224,9 +1224,9 @@ function __c16(j: number): any {
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
-          userId: S.String.pipe(T.Label()),
           dataSourceId: S.String.pipe(T.Label()),
           datasetId: S.String.pipe(T.Label()),
+          userId: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
             method: "DELETE",
@@ -1251,8 +1251,8 @@ function __c18(j: number): any {
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
-          sessionId: S.String.pipe(T.Label()),
           userId: S.String.pipe(T.Label()),
+          sessionId: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
             method: "DELETE",
@@ -1269,8 +1269,8 @@ function __c19(j: number): any {
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
-          userId: S.String.pipe(T.Label()),
           dataSourceId: S.String.pipe(T.Label()),
+          userId: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
             method: "GET",

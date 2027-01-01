@@ -4,19 +4,21 @@
  * The `Credentials` service holds an *effect* that resolves the current
  * credentials, so the protocol picks up rotations per request.
  *
- * Convex speaks from two places. The Management API lives at
+ * The Management API lives at
  * `https://api.convex.dev/v1`. The Deployment API and the public HTTP API
  * live on each deployment's own URL, so the deployment is part of the client
  * configuration, not of any operation input: set `deploymentUrl` to call the
- * `deployment` and `functions` services.
+ * `deployment`, `functions` and `unstable/admin` services.
+ * CLI and dashboard management use the management host without /v1.
  *
  * `token` is a team access token for the Management API, and a team access
  * token, deploy key or self-hosted admin key for the Deployment API. The
- * public API takes no token.
+ * functions service takes authorization explicitly per request.
  */
 
 import * as EffectConfig from "@distilled.cloud/core/config";
 import { ConfigError } from "@distilled.cloud/core/errors";
+import { checkBaseUrl } from "@distilled.cloud/core/protocol-http";
 import * as Context from "effect/Context";
 import * as Effect from "effect/Effect";
 import * as Layer from "effect/Layer";
@@ -51,7 +53,7 @@ const envConfig = /*@__PURE__*/ EffectConfig.all({
  */
 export const CredentialsFromEnv = /*@__PURE__*/ Layer.effect(
   Credentials,
-  /*@__PURE__*/ Effect.map(
+  /*@__PURE__*/ Effect.flatMap(
     /*@__PURE__*/ envConfig.pipe(
       /*@__PURE__*/ Effect.mapError(
         () =>
@@ -60,27 +62,28 @@ export const CredentialsFromEnv = /*@__PURE__*/ Layer.effect(
           }),
       ),
     ),
-    (config) => Effect.succeed(config),
+    (config) =>
+      Effect.map(checkBaseUrl("CONVEX_API_BASE_URL", config.apiBaseUrl), (apiBaseUrl) =>
+        Effect.succeed({ ...config, apiBaseUrl }),
+      ),
   ),
 );
 
-/** Credentials for the Management API from a team access token. */
+/** Bearer credentials for management, CLI and dashboard operations. */
 export const fromToken = (token: Redacted.Redacted<string>) =>
   Layer.succeed(Credentials, Effect.succeed({ token, apiBaseUrl: DEFAULT_API_BASE_URL }));
 
 /**
- * Credentials for one deployment's `deployment` and `functions` services. The
- * public API needs only `url`.
+ * Credentials for one deployment. Anonymous queries and network diagnostics
+ * need only the URL.
  */
 export const fromDeployment = (input: {
   readonly url: string;
   readonly token?: Redacted.Redacted<string>;
 }) =>
-  Layer.succeed(
+  Layer.effect(
     Credentials,
-    Effect.succeed({
-      token: input.token,
-      apiBaseUrl: DEFAULT_API_BASE_URL,
-      deploymentUrl: input.url,
-    }),
+    Effect.map(checkBaseUrl("Convex deployment url", input.url), (deploymentUrl) =>
+      Effect.succeed({ token: input.token, apiBaseUrl: DEFAULT_API_BASE_URL, deploymentUrl }),
+    ),
   );
