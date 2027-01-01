@@ -1,0 +1,71 @@
+{
+  "description": "Type the live-observed 400 not_provider_sprite error on the 6 automation operations (observed 2026-12-18 against https://api.sprites.dev/v1/sprites/{name}/automations* with Sprites-Api-Version: 2026-12-01 on a sprites_1-backed sprite: HTTP 400 {\"error\":{\"code\":\"not_provider_sprite\",\"message\":\"This operation requires a provider-backed sprite.\",\"details\":{},\"request_id\":\"...\"}}).",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/shapes/com.flyio.spritesV2#NotProviderSprite",
+      "value": {
+        "type": "structure",
+        "members": {
+          "message": {
+            "target": "smithy.api#String"
+          }
+        },
+        "traits": {
+          "smithy.api#error": "client",
+          "smithy.api#httpError": 400,
+          "com.distilled.openapi#errorMatchers": [
+            {
+              "status": 400,
+              "body": {
+                "/error/code": "not_provider_sprite"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.flyio.spritesV2#ListAutomations/errors/-",
+      "value": {
+        "target": "com.flyio.spritesV2#NotProviderSprite"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.flyio.spritesV2#GetAutomation/errors/-",
+      "value": {
+        "target": "com.flyio.spritesV2#NotProviderSprite"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.flyio.spritesV2#PutAutomation/errors/-",
+      "value": {
+        "target": "com.flyio.spritesV2#NotProviderSprite"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.flyio.spritesV2#PatchAutomation/errors/-",
+      "value": {
+        "target": "com.flyio.spritesV2#NotProviderSprite"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.flyio.spritesV2#DeleteAutomation/errors/-",
+      "value": {
+        "target": "com.flyio.spritesV2#NotProviderSprite"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.flyio.spritesV2#RunAutomation/errors/-",
+      "value": {
+        "target": "com.flyio.spritesV2#NotProviderSprite"
+      }
+    }
+  ]
+}

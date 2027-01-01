@@ -1,0 +1,25 @@
+{
+  "description": "Mark secret fields missed by default sensitive-name heuristics in Sprites 2.0 (2026-12-01): SpriteConfig/SpriteConfigInput.image_auth carries base64 registry credentials ('USER:PASSWORD or USER:TOKEN for a private image'), and CompleteOauthConnectorRequest.code and .payload carry OAuth authorization codes and provider callback credentials.",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/shapes/com.flyio.spritesV2#SpriteConfig/members/image_auth/traits/smithy.api#sensitive",
+      "value": {}
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.flyio.spritesV2#SpriteConfigInput/members/image_auth/traits/smithy.api#sensitive",
+      "value": {}
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.flyio.spritesV2#CompleteOauthConnectorRequest/members/code/traits/smithy.api#sensitive",
+      "value": {}
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.flyio.spritesV2#CompleteOauthConnectorRequest/members/payload/traits/smithy.api#sensitive",
+      "value": {}
+    }
+  ]
+}

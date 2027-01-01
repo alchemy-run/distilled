@@ -13,6 +13,12 @@
  *             → .generated-specs/sprites.json
  *             patches: patches/sprites/*.patch.json (Smithy)
  *
+ *   sprites-v2 OpenAPI  specs/spec-mirror-fly-io/specs/sprites-v2.json
+ *              (https://api.sprites.dev/openapi.json?version=2026-12-01;
+ *              names pinned in sprites-operation-ids.ts)
+ *              → .generated-specs/sprites-v2.json
+ *              patches: patches/sprites-v2/*.json (Smithy)
+ *
  *   mpg       OpenAPI  specs/spec-mirror-fly-io/specs/mpg.json (hand-written
  *             for flyctl's internal /api/v1/.../postgresv2 endpoints; edit it in
  *             stacks/distilled-submodules/spec-repos/fly-io/models/)
@@ -31,7 +37,11 @@ import { ERROR_MATCHERS_TRAIT } from "@distilled.cloud/dev/codegen/openapi";
 import { runOpenApiConvert } from "@distilled.cloud/dev/codegen/openapi-cli";
 import { finalizeConvert } from "@distilled.cloud/dev/codegen/patches";
 import { MACHINES_OPERATION_NAMES } from "./machines-operation-ids.ts";
-import { SPRITES_OPERATION_NAMES, stripSpritesV1 } from "./sprites-operation-ids.ts";
+import {
+  SPRITES_OPERATION_NAMES,
+  SPRITES_V2_OPERATION_NAMES,
+  stripSpritesV1,
+} from "./sprites-operation-ids.ts";
 
 // `convert --resource machines` (run directly) converts machines alone;
 // generate imports this module with its own argv and converts everything.
@@ -53,6 +63,23 @@ const STATUS_TO_ERROR = {
 } as const;
 
 const DEFAULT_ERROR_STATUSES = ["401", "429", "500", "502", "503", "504"];
+
+const SPRITES_NOT_ENABLED_ERROR_SHAPES = {
+  SpritesNotEnabled: {
+    members: {
+      code: { target: "smithy.api#Integer" },
+      message: { target: "smithy.api#String" },
+    },
+    traits: {
+      [ERROR_MATCHERS_TRAIT]: [
+        {
+          status: 401,
+          message: { matches: "[Ss]prites not enabled" },
+        },
+      ],
+    },
+  },
+};
 
 // ---------------------------------------------------------------------------
 // machines — patches/machines/ apply in the finalizeConvert below
@@ -108,22 +135,29 @@ await runOpenApiConvert({
           ...STATUS_TO_ERROR,
           401: "SpritesNotEnabled",
         },
-        errorShapes: {
-          SpritesNotEnabled: {
-            members: {
-              code: { target: "smithy.api#Integer" },
-              message: { target: "smithy.api#String" },
-            },
-            traits: {
-              [ERROR_MATCHERS_TRAIT]: [
-                {
-                  status: 401,
-                  message: { matches: "[Ss]prites not enabled" },
-                },
-              ],
-            },
-          },
+        errorShapes: SPRITES_NOT_ENABLED_ERROR_SHAPES,
+      },
+    },
+    {
+      name: "sprites-v2",
+      specPath: "specs/spec-mirror-fly-io/specs/sprites-v2.json",
+      preprocess: stripSpritesV1,
+      options: {
+        operationNaming: "verbNoun",
+        operationNames: SPRITES_V2_OPERATION_NAMES,
+        namespace: "com.flyio.spritesV2",
+        serviceName: "FlySpritesV2",
+        binaryTypes: true,
+        serverStreaming: true,
+        successStatuses: ["200", "201", "202", "204"],
+        // A 401 "sprites not enabled" is SpritesNotEnabled (message-matched), not the
+        // catch-all Unauthorized that defaultErrorStatuses would swallow.
+        defaultErrorStatuses: DEFAULT_ERROR_STATUSES.filter((s) => s !== "401"),
+        statusToErrorClass: {
+          ...STATUS_TO_ERROR,
+          401: "SpritesNotEnabled",
         },
+        errorShapes: SPRITES_NOT_ENABLED_ERROR_SHAPES,
       },
     },
     {

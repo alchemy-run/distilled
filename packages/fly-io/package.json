@@ -71,6 +71,13 @@
       "distilled-lazy": "./lib/services.lazy/sprites.js",
       "default": "./lib/services/sprites.js"
     },
+    "./sprites-v2": {
+      "types": "./lib/services/sprites-v2.d.ts",
+      "bun": "./src/services/sprites-v2.ts",
+      "worker": "./src/services/sprites-v2.ts",
+      "distilled-lazy": "./lib/services.lazy/sprites-v2.js",
+      "default": "./lib/services/sprites-v2.js"
+    },
     "./mpg": {
       "types": "./lib/services/mpg.d.ts",
       "bun": "./src/services/mpg.ts",

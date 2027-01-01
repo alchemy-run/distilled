@@ -85,3 +85,24 @@ import * as Sprites from "@distilled.cloud/fly-io/sprites";
 
 yield* Sprites.listSprites({}).pipe(Effect.provide(SpritesCredentialsFromEnv));
 ```
+
+For the Sprites 2.0 (`2026-12-01`) API (NDJSON streaming, service grants, automations, and scoped tokens), import from `@distilled.cloud/fly-io/sprites-v2`:
+
+```ts
+import { Effect, Layer, Stream } from "effect";
+import * as FetchHttpClient from "effect/http/FetchHttpClient";
+import { SpritesCredentialsFromEnv } from "@distilled.cloud/fly-io";
+import * as SpritesV2 from "@distilled.cloud/fly-io/sprites-v2";
+
+const program = Effect.gen(function* () {
+  const sprite = yield* SpritesV2.createSprite({ name: "my-sprite" });
+  const events = yield* SpritesV2.execCommand({
+    name: sprite.name,
+    argv: ["echo", "hello"],
+  }).pipe(Stream.runCollect);
+  return events;
+});
+
+const Live = Layer.mergeAll(FetchHttpClient.layer, SpritesCredentialsFromEnv);
+program.pipe(Effect.provide(Live), Effect.runPromise);
+```

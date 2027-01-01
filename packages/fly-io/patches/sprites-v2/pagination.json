@@ -1,0 +1,38 @@
+{
+  "description": "Add cursor pagination traits to the three Sprites 2.0 (2026-12-01) paginated list operations (ListSprites, ListServiceGrants, ListSshKeys).",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/shapes/com.flyio.spritesV2#ListSprites/traits/smithy.api#paginated",
+      "value": {
+        "inputToken": "continuation_token",
+        "outputToken": "next_continuation_token",
+        "items": "sprites",
+        "pageSize": "max_results",
+        "mode": "cursor"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.flyio.spritesV2#ListServiceGrants/traits/smithy.api#paginated",
+      "value": {
+        "inputToken": "page_token",
+        "outputToken": "pagination.next_page_token",
+        "items": "data",
+        "pageSize": "page_size",
+        "mode": "cursor"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.flyio.spritesV2#ListSshKeys/traits/smithy.api#paginated",
+      "value": {
+        "inputToken": "page_token",
+        "outputToken": "pagination.next_page_token",
+        "items": "data",
+        "pageSize": "page_size",
+        "mode": "cursor"
+      }
+    }
+  ]
+}

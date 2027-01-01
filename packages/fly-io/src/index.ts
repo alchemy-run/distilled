@@ -32,12 +32,15 @@ export {
   FlyApiProtocol,
   FlyIoPublicProtocol,
   SpritesProtocol,
+  SpritesV2Protocol,
+  SPRITES_V2_API_VERSION,
   MachineIdentity,
   type FlyIoOpError,
   type FlyIoOpContext,
   type FlyIoPublicOpContext,
   type SpritesOpError,
   type SpritesOpContext,
+  type SpritesV2OpError,
 } from "./protocol.ts";
 export * as Retry from "./retry.ts";
 export * as Pagination from "./pagination.ts";

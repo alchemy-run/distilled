@@ -3,10 +3,17 @@ import * as HttpClient from "effect/http/HttpClient";
 import * as HttpClientResponse from "effect/http/HttpClientResponse";
 import * as Layer from "effect/Layer";
 import * as Redacted from "effect/Redacted";
+import * as Stream from "effect/Stream";
 import { describe, expect, test } from "vitest";
 import { credentials, spritesCredentials } from "../src/credentials.ts";
-import { BadRequest, UnknownFlyIoError } from "../src/errors.ts";
-import type { FlyIoOpContext } from "../src/protocol.ts";
+import {
+  BadRequest,
+  FlyIoParseError,
+  SpritesNotEnabled,
+  Unauthorized,
+  UnknownFlyIoError,
+} from "../src/errors.ts";
+import { SPRITES_V2_API_VERSION, type FlyIoOpContext } from "../src/protocol.ts";
 import * as Retry from "../src/retry.ts";
 import {
   MachineStartFromCreatedState,
@@ -15,7 +22,9 @@ import {
   stopMachine,
   waitMachine,
 } from "../src/services/machines.ts";
+import * as SpritesV2 from "../src/services/sprites-v2.ts";
 import { getSprite } from "../src/services/sprites.ts";
+import { spritesNdjson } from "../src/traits.ts";
 
 const recordedMessage =
   "failed_precondition: unable to start machine from current state: 'created'";
@@ -292,5 +301,155 @@ describe("Sprites error decoding", () => {
   test("a plain-text error body is the message", async () => {
     const error = await failWith(418, "plain text reason", "text/plain");
     expect(error.message).toBe("plain text reason");
+  });
+});
+
+const spritesV2 = (
+  body: string,
+  status = 200,
+  headers: Record<string, string> = { "content-type": "application/json" },
+  onHeaders?: (headers: Record<string, string>) => void,
+) =>
+  Layer.mergeAll(
+    Layer.succeed(
+      HttpClient.HttpClient,
+      HttpClient.make((request) =>
+        Effect.sync(() => {
+          onHeaders?.(request.headers as Record<string, string>);
+          return HttpClientResponse.fromWeb(request, new Response(body, { status, headers }));
+        }),
+      ),
+    ),
+    spritesCredentials({ token: Redacted.make("sprites-v2-test-token") }),
+  );
+
+describe("SpritesV2Protocol", () => {
+  test("injects Sprites-Api-Version and Accept: application/json on listSprites", async () => {
+    let seen: Record<string, string> = {};
+    const result = await Effect.runPromise(
+      SpritesV2.listSprites({}).pipe(
+        Effect.provide(
+          spritesV2('{"has_more":false,"sprites":[]}', 200, undefined, (h) => {
+            seen = h;
+          }),
+        ),
+      ),
+    );
+    expect(seen.authorization).toBe("Bearer sprites-v2-test-token");
+    expect(seen["sprites-api-version"]).toBe(SPRITES_V2_API_VERSION);
+    expect(seen.accept).toBe("application/json");
+    expect(result.sprites).toEqual([]);
+  });
+
+  test("streams NDJSON, fails on HTTP 200 ErrorEvent, and reports invalid NDJSON", async () => {
+    const grant = SpritesV2.createServiceGrant({
+      service_name: "http",
+      source: { labels_all: ["caller"] },
+      target: { labels_all: ["callee"] },
+    });
+    const run = (body: string, onHeaders?: (h: Record<string, string>) => void) =>
+      grant.pipe(
+        Stream.runCollect,
+        Effect.provide(spritesV2(body, 200, { "content-type": "application/x-ndjson" }, onHeaders)),
+      );
+
+    let seen: Record<string, string> = {};
+    const ok =
+      '{"type":"service_grant","id":"grant-1","service_name":"http","scope":"org","source":{"labels_all":["caller"]},"target":{"labels_all":["callee"]},"created_at":1,"updated_at":1}\n';
+    const frames = await Effect.runPromise(
+      run(ok, (h) => {
+        seen = h;
+      }),
+    );
+    expect(seen["sprites-api-version"]).toBe(SPRITES_V2_API_VERSION);
+    expect(seen.accept).toBe("application/x-ndjson");
+    expect(frames).toHaveLength(1);
+    expect(frames[0]).toMatchObject({ type: "service_grant", id: "grant-1" });
+
+    const errLine =
+      '{"type":"error","error":{"code":"invalid_selector_label","message":"Invalid selector label."}}\n';
+    const streamErr = await Effect.runPromise(run(errLine).pipe(Effect.flip));
+    expect(streamErr).toBeInstanceOf(UnknownFlyIoError);
+    expect(streamErr).toMatchObject({
+      status: 200,
+      code: "invalid_selector_label",
+      message: "Invalid selector label.",
+    });
+
+    const parseErr = await Effect.runPromise(run("not-json\n").pipe(Effect.flip));
+    expect(parseErr).toBeInstanceOf(FlyIoParseError);
+  });
+
+  test("decodes v2 error envelopes, numeric codes, NotProviderSprite, and 401 SpritesNotEnabled", async () => {
+    const hdrs = { "content-type": "application/json", "x-request-id": "req-v2" };
+    const fail = (
+      op: Effect.Effect<unknown, unknown, SpritesV2.SpritesOpContext>,
+      status: number,
+      body: unknown,
+    ) =>
+      Effect.runPromise(
+        op.pipe(
+          Retry.none,
+          Effect.provide(spritesV2(JSON.stringify(body), status, hdrs)),
+          Effect.flip,
+        ),
+      );
+
+    const list = SpritesV2.listSprites({});
+    const create = SpritesV2.createSprite({ name: "bad" });
+
+    const detail = await fail(list, 401, { errors: { detail: "Not authorized" } });
+    expect(detail).toBeInstanceOf(Unauthorized);
+    expect(detail).toMatchObject({ message: "Not authorized" });
+
+    const fields = await fail(create, 400, {
+      errors: { detail: "Invalid", name: ["must be lowercase"] },
+    });
+    expect(fields).toBeInstanceOf(BadRequest);
+    expect(fields).toMatchObject({ message: "Invalid; name: must be lowercase" });
+
+    const legacy = await fail(SpritesV2.listAutomations({ name: "legacy" }), 400, {
+      error: { code: "not_provider_sprite", message: "not on compute provider" },
+    });
+    expect(legacy).toBeInstanceOf(SpritesV2.NotProviderSprite);
+    expect(legacy).toMatchObject({ message: "not on compute provider" });
+
+    const nested = await fail(create, 418, { error: { code: 4001, message: "nested" } });
+    expect(nested).toBeInstanceOf(UnknownFlyIoError);
+    expect(nested).toMatchObject({ status: 418, code: "4001", message: "nested" });
+
+    const top = await fail(create, 418, { error: "top", code: 4002 });
+    expect(top).toBeInstanceOf(UnknownFlyIoError);
+    expect(top).toMatchObject({ status: 418, code: "4002", message: "top" });
+
+    const body = { error: "sprites not enabled for this organization" };
+    const disabled = await fail(list, 401, body);
+    expect(disabled).toBeInstanceOf(SpritesNotEnabled);
+    expect(disabled).toMatchObject({
+      message: body.error,
+      body,
+      headers: { "x-request-id": "req-v2" },
+    });
+    const non401 = await fail(list, 400, body);
+    expect(non401).toBeInstanceOf(BadRequest);
+    expect(non401).not.toBeInstanceOf(SpritesNotEnabled);
+  });
+
+  test("spritesNdjson.collect handles non-NDJSON, valid lines, and invalid or error frames", () => {
+    expect(spritesNdjson.collect('{"ok":true}\n', "application/json")).toBeUndefined();
+    expect(spritesNdjson.collect('{"ok":true}\n', undefined)).toBeUndefined();
+    expect(
+      spritesNdjson.collect('\n{"a":1}\r\n  \n{"a":2}\n', "application/x-ndjson; charset=utf-8"),
+    ).toEqual({ json: { items: [{ a: 1 }, { a: 2 }] }, nonJson: false });
+    expect(spritesNdjson.collect("not-json\n", "application/x-ndjson")).toEqual({
+      json: undefined,
+      nonJson: true,
+    });
+    expect(
+      spritesNdjson.collect(
+        '{"a":1}\n{"type":"error","error":{"code":"boom","message":"failed"}}\n',
+        "application/x-ndjson",
+      ),
+    ).toEqual({ json: undefined, nonJson: true });
   });
 });
