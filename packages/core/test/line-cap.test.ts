@@ -1,3 +1,4 @@
+import * as Cause from "effect/Cause";
 import * as Effect from "effect/Effect";
 import * as Socket from "effect/socket/Socket";
 import * as Stream from "effect/Stream";
@@ -37,8 +38,11 @@ const transportLines = (...chunks: ReadonlyArray<string>) =>
       onError: (error) => error.reason._tag,
       onTooLong: (message) => `too long: ${message}`,
     });
-    return yield* Stream.fromPull(Effect.succeed(transport.pull)).pipe(
-      Stream.runCollect,
+    const frames: Array<unknown> = [];
+    return yield* transport.pull.pipe(
+      Effect.map((pulled) => void frames.push(...pulled)),
+      Effect.forever,
+      Effect.catchIf(Cause.isDone, () => Effect.succeed(frames)),
       Effect.result,
     );
   }).pipe(Effect.scoped);
