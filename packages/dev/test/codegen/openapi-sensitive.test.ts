@@ -160,12 +160,15 @@ describe("convertOpenApiToSmithy sensitive marks", () => {
             pins: { type: "array", items: { type: "string", format: "password" } },
             recovery_codes: { type: "array", items: { type: "string" } },
             names: { type: "array", items: { type: "string" } },
+            api_token: { oneOf: [{ type: "string" }, { $ref: "#/components/schemas/Reference" }] },
+            owner: { oneOf: [{ type: "string" }, { $ref: "#/components/schemas/Reference" }] },
             name: { type: "string" },
             value: { type: "string" },
             secret: { $ref: "#/components/schemas/Secret" },
           },
         },
         Password: { type: "string" },
+        Reference: { type: "object", properties: { arn: { type: "string" } } },
       },
     },
   };
@@ -203,6 +206,16 @@ describe("convertOpenApiToSmithy sensitive marks", () => {
     expect(SENSITIVE in (member("pins").traits ?? {})).toBe(true);
     expect(SENSITIVE in (member("recovery_codes").traits ?? {})).toBe(true);
     expect(SENSITIVE in (member("names").traits ?? {})).toBe(false);
+  });
+
+  test("a union is marked on its string arms", () => {
+    const arms = (name: string) =>
+      Object.values<any>(shapes[shapes[`${ns}#Holder`].members[name].target].members).map(
+        (arm) => SENSITIVE in (arm.traits ?? {}),
+      );
+    expect(arms("api_token")).toEqual([true, false]);
+    expect(arms("owner")).toEqual([false, false]);
+    expect(marked("Holder", "api_token")).toBe(false);
   });
 
   test("path labels are marked", () => {

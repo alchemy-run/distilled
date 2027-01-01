@@ -1627,7 +1627,7 @@ const secretCarrier = (
   ctx: Ctx,
   target: string,
   def?: any,
-): "string" | "map" | "list" | undefined => {
+): "string" | "map" | "list" | "union" | undefined => {
   if (target === PRELUDE.String) return "string";
   // A `type: string` schema the converter could not narrow (`allOf` of
   // patterns) becomes a Document; it still holds a string.
@@ -1640,8 +1640,15 @@ const secretCarrier = (
   if (shape?.type === "map" && secretCarrier(ctx, shape.value?.target) === "string") return "map";
   if (shape?.type === "list" && secretCarrier(ctx, shape.member?.target) === "string")
     return "list";
+  if (shape?.type === "union" && Object.values<any>(shape.members ?? {}).some(isStringArm(ctx)))
+    return "union";
   return undefined;
 };
+
+const isStringArm =
+  (ctx: Ctx) =>
+  (arm: { target: string }): boolean =>
+    arm.target === PRELUDE.String || ctx.shapes[arm.target]?.type === "string";
 
 /** Whether `{label}` follows the collection it is named after: `/secrets/{secret}`, `/api_keys/{api_key}`. */
 const labelNamesItsCollection = (uri: string, label: string): boolean => {
@@ -1655,7 +1662,8 @@ const labelNamesItsCollection = (uri: string, label: string): boolean => {
  * Mark a member sensitive when the spec says so or its name names a secret
  * (see {@link isSecretName}; a bare `value` / `data` member counts inside an
  * object {@link isSecretParentName} names a secret). A string member gets
- * `smithy.api#sensitive`; a map or a list of strings gets it on its value.
+ * `smithy.api#sensitive`; a map or a list of strings gets it on its value,
+ * and a union (a secret or a reference to one) on its string arms.
  */
 const markIfSensitive = (
   ctx: Ctx,
@@ -1691,6 +1699,13 @@ const markIfSensitive = (
   if (!byName && !specMarksSecret(ctx, member.def)) return;
   if (carrier === "string") {
     traits["smithy.api#sensitive"] = {};
+  } else if (carrier === "union") {
+    const arms = ctx.shapes[member.target].members;
+    for (const [name, arm] of Object.entries<any>(arms)) {
+      if (isStringArm(ctx)(arm)) {
+        arms[name] = { ...arm, traits: { ...arm.traits, "smithy.api#sensitive": {} } };
+      }
+    }
   } else {
     const shape = ctx.shapes[member.target];
     const key = carrier === "map" ? "value" : "member";
