@@ -1,0 +1,159 @@
+{
+  "description": "The official desktop watch SSE response describes status Desktop and stale {message} data; end is a named terminating event without a documented payload. Emit only status/stale items and consume end by name in the provider's native SSE framing.",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/shapes/com.instabox.machines#DesktopWatchStatusName",
+      "value": {
+        "type": "enum",
+        "members": {
+          "STATUS": {
+            "target": "smithy.api#Unit",
+            "traits": {
+              "smithy.api#enumValue": "status"
+            }
+          }
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.instabox.machines#DesktopWatchStatusEvent",
+      "value": {
+        "type": "structure",
+        "members": {
+          "event": {
+            "target": "com.instabox.machines#DesktopWatchStatusName",
+            "traits": {
+              "smithy.api#required": {}
+            }
+          },
+          "data": {
+            "target": "com.instabox.machines#Desktop",
+            "traits": {
+              "smithy.api#required": {}
+            }
+          },
+          "id": {
+            "target": "smithy.api#String"
+          }
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.instabox.machines#DesktopWatchStaleName",
+      "value": {
+        "type": "enum",
+        "members": {
+          "STALE": {
+            "target": "smithy.api#Unit",
+            "traits": {
+              "smithy.api#enumValue": "stale"
+            }
+          }
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.instabox.machines#DesktopWatchStaleData",
+      "value": {
+        "type": "structure",
+        "members": {
+          "message": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#required": {}
+            }
+          }
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.instabox.machines#DesktopWatchStaleEvent",
+      "value": {
+        "type": "structure",
+        "members": {
+          "event": {
+            "target": "com.instabox.machines#DesktopWatchStaleName",
+            "traits": {
+              "smithy.api#required": {}
+            }
+          },
+          "data": {
+            "target": "com.instabox.machines#DesktopWatchStaleData",
+            "traits": {
+              "smithy.api#required": {}
+            }
+          },
+          "id": {
+            "target": "smithy.api#String"
+          }
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.instabox.machines#DesktopWatchEvent",
+      "value": {
+        "type": "union",
+        "members": {
+          "Status": {
+            "target": "com.instabox.machines#DesktopWatchStatusEvent"
+          },
+          "Stale": {
+            "target": "com.instabox.machines#DesktopWatchStaleEvent"
+          }
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.instabox.machines#DesktopWatchEvents",
+      "value": {
+        "type": "list",
+        "member": {
+          "target": "com.instabox.machines#DesktopWatchEvent"
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.instabox.machines#WatchMachineDesktopResponse",
+      "value": {
+        "type": "structure",
+        "members": {
+          "items": {
+            "target": "com.instabox.machines#DesktopWatchEvents",
+            "traits": {
+              "smithy.api#required": {}
+            }
+          }
+        },
+        "traits": {
+          "smithy.api#output": {}
+        }
+      }
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.instabox.machines#WatchMachineDesktop/output/target",
+      "value": "com.instabox.machines#WatchMachineDesktopResponse"
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.instabox.machines#WatchMachineDesktop/traits/com.distilled.grpc#serverStreaming",
+      "value": {
+        "mediaType": "text/event-stream",
+        "envelope": true
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.instabox.machines#WatchMachineDesktop/traits/com.instabox.sse#stopEvent",
+      "value": "end"
+    }
+  ]
+}

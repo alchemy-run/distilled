@@ -25,3 +25,4 @@ import { make as makeSse } from "@distilled.cloud/core/sse";
 
 /** The command's stdout/stderr chunks, exit result, or a terminal error event. */
 export const execSse = /*@__PURE__*/ makeSse({ envelope: true, last: ["exit"], error: ["error"] });
+export { desktopWatchSse } from "./watch-framing.ts";

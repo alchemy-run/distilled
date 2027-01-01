@@ -39,7 +39,7 @@ const tagFor = (route: string, op: Record<string, any>) => {
 
 const bucket = (spec: Spec) => {
   const groups = new Map<string, Record<string, Record<string, any>>>();
-  const skipped = { deprecated: 0, auth: 0, upgrade: 0, unmodeledStream: 0 };
+  const skipped = { deprecated: 0, auth: 0, upgrade: 0 };
   for (const [route, pathItem] of Object.entries(spec.paths)) {
     for (const method of methods) {
       const op = pathItem[method];
@@ -55,17 +55,6 @@ const bucket = (spec: Spec) => {
       // HTTP 101 is a WebSocket upgrade, not a successful REST response.
       if (op.responses?.["101"]) {
         skipped.upgrade++;
-        continue;
-      }
-      // A stream-only response whose item schema is just text/event-stream's
-      // wire text cannot become a normal REST operation. In particular the
-      // desktop watch's terminal event has no documented JSON data contract.
-      const content = op.responses?.["200"]?.content;
-      if (
-        content?.["text/event-stream"]?.schema?.type === "string" &&
-        Object.keys(content).length === 1
-      ) {
-        skipped.unmodeledStream++;
         continue;
       }
       const tag = tagFor(route, op);

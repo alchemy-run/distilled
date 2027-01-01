@@ -32,7 +32,12 @@ const spec: SdkSpec = {
     serviceErrors: "InstaboxServiceErrors",
     protocol: "InstaboxProtocol",
     retry: "Retry.Retry",
-    extraConfig: ({ op }) => (streamsOutput(op.def.traits) ? ["framing: T.execSse"] : []),
+    extraConfig: ({ op }) =>
+      op.def.traits?.["com.instabox.sse#stopEvent"] === "end"
+        ? ["framing: T.desktopWatchSse"]
+        : streamsOutput(op.def.traits)
+          ? ["framing: T.execSse"]
+          : [],
   },
 };
 
