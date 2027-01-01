@@ -493,7 +493,7 @@ export interface TableEntityQueryResponse {
   /** The metadata response of the table. */
   odata_metadata?: string | undefined;
   /** List of table entities. */
-  value?: TableEntityQueryResponseValueList | undefined;
+  value: TableEntityQueryResponseValueList;
   /** Continuation token: pass it as `NextPartitionKey` to read the next page. Absent on the last page. */
   xMsContinuationNextPartitionKey?: string | undefined;
   /** Continuation token: pass it as `NextRowKey` to read the next page. */
@@ -776,12 +776,13 @@ export const TableQuery: API.PaginatedOperationMethod<
 
 export type TableQueryEntitiesError = TableNotFound | TablePermissionDenied | AzureOpError;
 /** Queries entities under the given table. */
-export const TableQueryEntities: API.OperationMethod<
+export const TableQueryEntities: API.PaginatedOperationMethod<
   TableQueryEntitiesRequest,
   TableEntityQueryResponse,
   TableQueryEntitiesError,
-  AzureOpContext
-> = /*@__PURE__*/ API.make(() => ({
+  AzureOpContext,
+  TableEntityQueryResponseValueItemMap
+> = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(104, __c13, 0) as any as S.Schema<TableQueryEntitiesRequest>,
   output: __S(106, __c13, 2) as any as S.Schema<TableEntityQueryResponse>,
   errors: [TableNotFound, TablePermissionDenied],
@@ -790,7 +791,15 @@ export const TableQueryEntities: API.OperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "TableQueryEntities",
-}));
+  pagination: {
+    mode: "cursor",
+    inputToken: "NextPartitionKey",
+    outputToken: "xMsContinuationNextPartitionKey",
+    extraTokens: { NextRowKey: "xMsContinuationNextRowKey" },
+    items: "value",
+    pageSize: "_top",
+  } as const,
+})) as any;
 
 export type TableQueryEntityWithPartitionAndRowKeyError =
   | TableEntityNotFound
@@ -1242,7 +1251,7 @@ function __c13(j: number): any {
       return S.suspend(() =>
         S.Struct({
           odata_metadata: S.optional(S.String.pipe(T.Body("odata.metadata"))),
-          value: S.optional(__S(105, __c13, 1)),
+          value: __S(105, __c13, 1),
           xMsContinuationNextPartitionKey: S.optional(
             S.String.pipe(T.Header("x-ms-continuation-NextPartitionKey")),
           ),

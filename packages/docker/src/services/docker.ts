@@ -1175,7 +1175,7 @@ export type ContainerBlkioStatsIoTimeRecursiveList = Array<ContainerBlkioStatEnt
 export type ContainerBlkioStatsSectorsRecursiveList = Array<ContainerBlkioStatEntry | null>;
 /** BlkioStats stores all IO service stats for data read and write. This type is Linux-specific and holds many fields that are specific to cgroups v1. On a cgroup v2 host, all fields other than `io_service_bytes_recursive` are omitted or `null`. This type is only populated on Linux and omitted for Windows containers. */
 export interface ContainerBlkioStats {
-  io_service_bytes_recursive?: ContainerBlkioStatsIoServiceBytesRecursiveList | undefined;
+  io_service_bytes_recursive?: ContainerBlkioStatsIoServiceBytesRecursiveList | null | undefined;
   /** This field is only available when using Linux containers with cgroups v1. It is omitted or `null` when using cgroups v2. */
   io_serviced_recursive?: ContainerBlkioStatsIoServicedRecursiveList | null | undefined;
   /** This field is only available when using Linux containers with cgroups v1. It is omitted or `null` when using cgroups v2. */
@@ -1220,6 +1220,10 @@ export interface ContainerStatsResponse {
   /** Date and time at which this first sample was collected. This field is not propagated if the "one-shot" option is set. If the "one-shot" option is set, this field may be omitted, empty, or set to a default date (`0001-01-01T00:00:00Z`). The value is formatted as [RFC 3339](https://www.ietf.org/rfc/rfc3339.txt) with nano-seconds. */
   preread?: string | undefined;
   precpu_stats?: ContainerCPUStats | null | undefined;
+}
+export type DockerStatsItems = Array<ContainerStatsResponse>;
+export interface ContainerStatsStreamResponse {
+  items: DockerStatsItems;
 }
 export interface ContainerTopRequest {
   /** ID or name of the container */
@@ -1358,7 +1362,34 @@ export interface CreateImageRequest {
   xRegistryAuth?: Redacted.Redacted<string> | undefined;
   body?: RawBody | undefined;
 }
-export interface CreateImageResponse {}
+export interface DockerProgressDetail {
+  current?: number | undefined;
+  total?: number | undefined;
+  start?: number | undefined;
+  hidecounts?: boolean | undefined;
+  units?: string | undefined;
+}
+export interface DockerProgressErrorDetail {
+  code?: number | undefined;
+  message?: string | undefined;
+}
+export interface DockerProgressEvent {
+  id?: string | undefined;
+  stream?: string | undefined;
+  status?: string | undefined;
+  progress?: string | undefined;
+  error?: string | undefined;
+  from?: string | undefined;
+  progressDetail?: DockerProgressDetail | undefined;
+  errorDetail?: DockerProgressErrorDetail | undefined;
+  aux?: unknown | undefined;
+  time?: number | undefined;
+  timeNano?: number | undefined;
+}
+export type DockerProgressItems = Array<DockerProgressEvent>;
+export interface CreateImageResponse {
+  items: DockerProgressItems;
+}
 /** The config-only network source to provide the configuration for this network. */
 export interface ConfigReference {
   /** The name of the config-only network that provides the network's configuration. The specified network must be an existing config-only network. Only network names are allowed, not network IDs. */
@@ -2443,7 +2474,9 @@ export interface ImageBuildRequest {
   xRegistryConfig?: Redacted.Redacted<string> | undefined;
   body?: RawBody | undefined;
 }
-export interface ImageBuildResponse {}
+export interface ImageBuildResponse {
+  items: DockerProgressItems;
+}
 export type ImageGetAllRequestNamesList = Array<string>;
 export type ImageGetAllRequestPlatformList = Array<string>;
 export interface ImageGetAllRequest {
@@ -2732,7 +2765,9 @@ export interface ImageLoadRequest {
   platform?: ImageLoadRequestPlatformList | undefined;
   body?: RawBody | undefined;
 }
-export interface ImageLoadResponse {}
+export interface ImageLoadResponse {
+  items: DockerProgressItems;
+}
 export interface ImagePruneRequest {
   /** Filters to process on the prune list, encoded as JSON (a `map[string][]string`). Available filters: - `dangling=<boolean>` When set to `true` (or `1`), prune only unused *and* untagged images. When set to `false` (or `0`), all unused images are pruned. - `until=<string>` Prune images created before this timestamp. The `<timestamp>` can be Unix timestamps, date formatted timestamps, or Go duration strings (e.g. `10m`, `1h30m`) computed relative to the daemon machine's time. - `label` (`label=<key>`, `label=<key>=<value>`, `label!=<key>`, or `label!=<key>=<value>`) Prune images with (or without, in case `label!=...` is used) the specified labels. */
   filters?: string | undefined;
@@ -2755,7 +2790,9 @@ export interface ImagePushRequest {
   /** A base64url-encoded auth configuration. Refer to the [authentication section](#section/Authentication) for details. */
   xRegistryAuth: Redacted.Redacted<string>;
 }
-export interface ImagePushResponse {}
+export interface ImagePushResponse {
+  items: DockerProgressItems;
+}
 export interface ImageTagRequest {
   /** Image name or ID to tag. */
   name: string;
@@ -3451,13 +3488,17 @@ export interface PluginPullRequest {
   xRegistryAuth?: Redacted.Redacted<string> | undefined;
   body?: PluginPullRequestBodyList | undefined;
 }
-export interface PluginPullResponse {}
+export interface PluginPullResponse {
+  items: DockerProgressItems;
+}
 export interface PluginPushRequest {
   /** The name of the plugin. The `:latest` tag is optional, and is the default if omitted. */
   name: string;
   xRegistryAuth?: Redacted.Redacted<string> | undefined;
 }
-export interface PluginPushResponse {}
+export interface PluginPushResponse {
+  items: DockerProgressItems;
+}
 export type PluginUpgradeRequestBodyList = Array<PluginPrivilege>;
 export interface PluginUpgradeRequest {
   /** The name of the plugin. The `:latest` tag is optional, and is the default if omitted. */
@@ -3468,7 +3509,9 @@ export interface PluginUpgradeRequest {
   xRegistryAuth?: Redacted.Redacted<string> | undefined;
   body?: PluginUpgradeRequestBodyList | undefined;
 }
-export interface PluginUpgradeResponse {}
+export interface PluginUpgradeResponse {
+  items: DockerProgressItems;
+}
 export interface PutContainerArchiveRequest {
   /** ID or name of the container */
   id: string;
@@ -3861,6 +3904,10 @@ export interface EventMessage {
   time?: number | undefined;
   /** Timestamp of event, with nanosecond accuracy */
   timeNano?: number | undefined;
+}
+export type DockerEventItems = Array<EventMessage>;
+export interface SystemEventsStreamResponse {
+  items: DockerEventItems;
 }
 export interface SystemInfo2Request {}
 export type SystemInfoDriverStatusItemList = Array<string>;
@@ -4608,8 +4655,8 @@ export const archiveContainer: API.OperationMethod<
   ArchiveContainerError,
   DockerOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2112, __c66, 0) as any as S.Schema<ArchiveContainerRequest>,
-  output: __S(2113, __c66, 1) as any as S.Schema<ArchiveContainerResponse>,
+  input: __S(2144, __c67, 0) as any as S.Schema<ArchiveContainerRequest>,
+  output: __S(2145, __c67, 1) as any as S.Schema<ArchiveContainerResponse>,
   errors: [BadRequest, NotFound],
   serviceErrors: DockerServiceErrors,
   protocol: DockerProtocol,
@@ -4626,8 +4673,8 @@ export const attachContainer: API.OperationMethod<
   AttachContainerError,
   DockerOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2464, __c77, 0) as any as S.Schema<AttachContainerRequest>,
-  output: __S(2496, __c78, 0) as any as S.Schema<AttachContainerResponse>,
+  input: __S(2496, __c78, 0) as any as S.Schema<AttachContainerRequest>,
+  output: __S(2528, __c79, 0) as any as S.Schema<AttachContainerResponse>,
   errors: [BadRequest, NotFound],
   serviceErrors: DockerServiceErrors,
   protocol: DockerProtocol,
@@ -4644,8 +4691,8 @@ export const buildPrune: API.OperationMethod<
   BuildPruneError,
   DockerOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2880, __c90, 0) as any as S.Schema<BuildPruneRequest>,
-  output: __S(2881, __c90, 1) as any as S.Schema<BuildPruneResponse>,
+  input: __S(2912, __c91, 0) as any as S.Schema<BuildPruneRequest>,
+  output: __S(2913, __c91, 1) as any as S.Schema<BuildPruneResponse>,
   errors: [],
   serviceErrors: DockerServiceErrors,
   protocol: DockerProtocol,
@@ -4662,8 +4709,8 @@ export const commitImage: API.OperationMethod<
   CommitImageError,
   DockerOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3488, __c109, 0) as any as S.Schema<CommitImageRequest>,
-  output: __S(3584, __c112, 0) as any as S.Schema<IDResponse>,
+  input: __S(3520, __c110, 0) as any as S.Schema<CommitImageRequest>,
+  output: __S(3616, __c113, 0) as any as S.Schema<IDResponse>,
   errors: [NotFound],
   serviceErrors: DockerServiceErrors,
   protocol: DockerProtocol,
@@ -4680,8 +4727,8 @@ export const configInspect: API.OperationMethod<
   ConfigInspectError,
   DockerOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4000, __c125, 0) as any as S.Schema<ConfigInspectRequest>,
-  output: __S(4097, __c128, 1) as any as S.Schema<Config>,
+  input: __S(4032, __c126, 0) as any as S.Schema<ConfigInspectRequest>,
+  output: __S(4129, __c129, 1) as any as S.Schema<Config>,
   errors: [NotFound],
   serviceErrors: DockerServiceErrors,
   protocol: DockerProtocol,
@@ -4698,8 +4745,8 @@ export const connectNetwork: API.OperationMethod<
   ConnectNetworkError,
   DockerOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4512, __c141, 0) as any as S.Schema<ConnectNetworkRequest>,
-  output: __S(2496, __c78, 0) as any as S.Schema<ConnectNetworkResponse>,
+  input: __S(4544, __c142, 0) as any as S.Schema<ConnectNetworkRequest>,
+  output: __S(2528, __c79, 0) as any as S.Schema<ConnectNetworkResponse>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: DockerServiceErrors,
   protocol: DockerProtocol,
@@ -4735,7 +4782,7 @@ export const containerAttachWebsocket: API.OperationMethod<
   DockerOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(416, __c13, 0) as any as S.Schema<ContainerAttachWebsocketRequest>,
-  output: __S(2496, __c78, 0) as any as S.Schema<ContainerAttachWebsocketResponse>,
+  output: __S(2528, __c79, 0) as any as S.Schema<ContainerAttachWebsocketResponse>,
   errors: [BadRequest, NotFound],
   serviceErrors: DockerServiceErrors,
   protocol: DockerProtocol,
@@ -4818,18 +4865,19 @@ export const containerPrune: API.OperationMethod<
 
 export type ContainerStatsError = NotFound | DockerOpError;
 /** Get container stats based on resource usage This endpoint returns a live stream of a container's resource usage statistics. The `precpu_stats` is the CPU statistic of the *previous* read, and is used to calculate the CPU usage percentage. It is not an exact copy of the `cpu_stats` field. If either `precpu_stats.online_cpus` or `cpu_stats.online_cpus` is nil then for compatibility with older daemons the length of the corresponding `cpu_usage.percpu_usage` array should be used. On a cgroup v2 host, the following fields are not set * `blkio_stats`: all fields other than `io_service_bytes_recursive` * `cpu_stats`: `cpu_usage.percpu_usage` * `memory_stats`: `max_usage` and `failcnt` Also, `memory_stats.stats` fields are incompatible with cgroup v1. To calculate the values shown by the `stats` command of the docker cli tool the following formulas can be used: * used_memory = `memory_stats.usage - memory_stats.stats.cache` (cgroups v1) * used_memory = `memory_stats.usage - memory_stats.stats.inactive_file` (cgroups v2) * available_memory = `memory_stats.limit` * Memory usage % = `(used_memory / available_memory) * 100.0` * cpu_delta = `cpu_stats.cpu_usage.total_usage - precpu_stats.cpu_usage.total_usage` * system_cpu_delta = `cpu_stats.system_cpu_usage - precpu_stats.system_cpu_usage` * number_cpus = `length(cpu_stats.cpu_usage.percpu_usage)` or `cpu_stats.online_cpus` * CPU usage % = `(cpu_delta / system_cpu_delta) * number_cpus * 100.0` */
-export const containerStats: API.OperationMethod<
+export const containerStats: API.StreamingOperationMethod<
   ContainerStatsRequest,
-  ContainerStatsResponse,
+  ContainerStatsStreamResponse,
   ContainerStatsError,
   DockerOpContext
-> = /*@__PURE__*/ API.make(() => ({
+> = /*@__PURE__*/ API.makeStreaming(() => ({
   input: __S(1024, __c32, 0) as any as S.Schema<ContainerStatsRequest>,
-  output: __S(1037, __c32, 13) as any as S.Schema<ContainerStatsResponse>,
+  output: __S(1039, __c32, 15) as any as S.Schema<ContainerStatsStreamResponse>,
   errors: [NotFound],
   serviceErrors: DockerServiceErrors,
   protocol: DockerProtocol,
   retry: Retry.Retry,
+  framing: T.ndjson,
   telemetry: TELEMETRY,
   span: "ContainerStats",
 }));
@@ -4861,7 +4909,7 @@ export const createConfig: API.OperationMethod<
   DockerOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(1088, __c34, 0) as any as S.Schema<CreateConfigRequest>,
-  output: __S(3584, __c112, 0) as any as S.Schema<IDResponse>,
+  output: __S(3616, __c113, 0) as any as S.Schema<IDResponse>,
   errors: [Conflict],
   serviceErrors: DockerServiceErrors,
   protocol: DockerProtocol,
@@ -4890,18 +4938,19 @@ export const createContainer: API.OperationMethod<
 
 export type CreateImageError = NotFound | DockerOpError;
 /** Create an image Pull or import an image. */
-export const createImage: API.OperationMethod<
+export const createImage: API.StreamingOperationMethod<
   CreateImageRequest,
   CreateImageResponse,
   CreateImageError,
   DockerOpContext
-> = /*@__PURE__*/ API.make(() => ({
+> = /*@__PURE__*/ API.makeStreaming(() => ({
   input: __S(1152, __c36, 0) as any as S.Schema<CreateImageRequest>,
-  output: __S(2496, __c78, 0) as any as S.Schema<CreateImageResponse>,
+  output: __S(1188, __c37, 4) as any as S.Schema<CreateImageResponse>,
   errors: [NotFound],
   serviceErrors: DockerServiceErrors,
   protocol: DockerProtocol,
   retry: Retry.Retry,
+  framing: T.progressFrames,
   telemetry: TELEMETRY,
   span: "CreateImage",
 }));
@@ -4914,8 +4963,8 @@ export const createNetwork: API.OperationMethod<
   CreateNetworkError,
   DockerOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1184, __c37, 0) as any as S.Schema<CreateNetworkRequest>,
-  output: __S(1185, __c37, 1) as any as S.Schema<NetworkCreateResponse>,
+  input: __S(1216, __c38, 0) as any as S.Schema<CreateNetworkRequest>,
+  output: __S(1217, __c38, 1) as any as S.Schema<NetworkCreateResponse>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: DockerServiceErrors,
   protocol: DockerProtocol,
@@ -4932,8 +4981,8 @@ export const createPlugin: API.OperationMethod<
   CreatePluginError,
   DockerOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1248, __c39, 0) as any as S.Schema<CreatePluginRequest>,
-  output: __S(2496, __c78, 0) as any as S.Schema<CreatePluginResponse>,
+  input: __S(1280, __c40, 0) as any as S.Schema<CreatePluginRequest>,
+  output: __S(2528, __c79, 0) as any as S.Schema<CreatePluginResponse>,
   errors: [],
   serviceErrors: DockerServiceErrors,
   protocol: DockerProtocol,
@@ -4950,8 +4999,8 @@ export const createSecret: API.OperationMethod<
   CreateSecretError,
   DockerOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1280, __c40, 0) as any as S.Schema<CreateSecretRequest>,
-  output: __S(3584, __c112, 0) as any as S.Schema<IDResponse>,
+  input: __S(1312, __c41, 0) as any as S.Schema<CreateSecretRequest>,
+  output: __S(3616, __c113, 0) as any as S.Schema<IDResponse>,
   errors: [Conflict],
   serviceErrors: DockerServiceErrors,
   protocol: DockerProtocol,
@@ -4968,8 +5017,8 @@ export const createService: API.OperationMethod<
   CreateServiceError,
   DockerOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1312, __c41, 0) as any as S.Schema<CreateServiceRequest>,
-  output: __S(1313, __c41, 1) as any as S.Schema<ServiceCreateResponse>,
+  input: __S(1344, __c42, 0) as any as S.Schema<CreateServiceRequest>,
+  output: __S(1345, __c42, 1) as any as S.Schema<ServiceCreateResponse>,
   errors: [BadRequest, Forbidden, Conflict],
   serviceErrors: DockerServiceErrors,
   protocol: DockerProtocol,
@@ -4986,8 +5035,8 @@ export const createVolume: API.OperationMethod<
   CreateVolumeError,
   DockerOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1504, __c47, 0) as any as S.Schema<CreateVolumeRequest>,
-  output: __S(1573, __c49, 5) as any as S.Schema<Volume>,
+  input: __S(1536, __c48, 0) as any as S.Schema<CreateVolumeRequest>,
+  output: __S(1605, __c50, 5) as any as S.Schema<Volume>,
   errors: [],
   serviceErrors: DockerServiceErrors,
   protocol: DockerProtocol,
@@ -5004,8 +5053,8 @@ export const deleteConfig: API.OperationMethod<
   DeleteConfigError,
   DockerOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1600, __c50, 0) as any as S.Schema<DeleteConfigRequest>,
-  output: __S(2496, __c78, 0) as any as S.Schema<DeleteConfigResponse>,
+  input: __S(1632, __c51, 0) as any as S.Schema<DeleteConfigRequest>,
+  output: __S(2528, __c79, 0) as any as S.Schema<DeleteConfigResponse>,
   errors: [NotFound],
   serviceErrors: DockerServiceErrors,
   protocol: DockerProtocol,
@@ -5022,8 +5071,8 @@ export const deleteContainer: API.OperationMethod<
   DeleteContainerError,
   DockerOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1632, __c51, 0) as any as S.Schema<DeleteContainerRequest>,
-  output: __S(2496, __c78, 0) as any as S.Schema<DeleteContainerResponse>,
+  input: __S(1664, __c52, 0) as any as S.Schema<DeleteContainerRequest>,
+  output: __S(2528, __c79, 0) as any as S.Schema<DeleteContainerResponse>,
   errors: [BadRequest, NotFound, Conflict],
   serviceErrors: DockerServiceErrors,
   protocol: DockerProtocol,
@@ -5040,8 +5089,8 @@ export const deleteImage: API.OperationMethod<
   DeleteImageError,
   DockerOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1664, __c52, 0) as any as S.Schema<DeleteImageRequest>,
-  output: __S(1665, __c52, 1) as any as S.Schema<DeleteImageResponse>,
+  input: __S(1696, __c53, 0) as any as S.Schema<DeleteImageRequest>,
+  output: __S(1697, __c53, 1) as any as S.Schema<DeleteImageResponse>,
   errors: [NotFound, Conflict],
   serviceErrors: DockerServiceErrors,
   protocol: DockerProtocol,
@@ -5058,8 +5107,8 @@ export const deleteNetwork: API.OperationMethod<
   DeleteNetworkError,
   DockerOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1728, __c54, 0) as any as S.Schema<DeleteNetworkRequest>,
-  output: __S(2496, __c78, 0) as any as S.Schema<DeleteNetworkResponse>,
+  input: __S(1760, __c55, 0) as any as S.Schema<DeleteNetworkRequest>,
+  output: __S(2528, __c79, 0) as any as S.Schema<DeleteNetworkResponse>,
   errors: [Forbidden, NotFound],
   serviceErrors: DockerServiceErrors,
   protocol: DockerProtocol,
@@ -5076,8 +5125,8 @@ export const deleteNode: API.OperationMethod<
   DeleteNodeError,
   DockerOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1760, __c55, 0) as any as S.Schema<DeleteNodeRequest>,
-  output: __S(2496, __c78, 0) as any as S.Schema<DeleteNodeResponse>,
+  input: __S(1792, __c56, 0) as any as S.Schema<DeleteNodeRequest>,
+  output: __S(2528, __c79, 0) as any as S.Schema<DeleteNodeResponse>,
   errors: [NotFound],
   serviceErrors: DockerServiceErrors,
   protocol: DockerProtocol,
@@ -5094,8 +5143,8 @@ export const deletePlugin: API.OperationMethod<
   DeletePluginError,
   DockerOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1792, __c56, 0) as any as S.Schema<DeletePluginRequest>,
-  output: __S(1838, __c57, 14) as any as S.Schema<Plugin>,
+  input: __S(1824, __c57, 0) as any as S.Schema<DeletePluginRequest>,
+  output: __S(1870, __c58, 14) as any as S.Schema<Plugin>,
   errors: [NotFound],
   serviceErrors: DockerServiceErrors,
   protocol: DockerProtocol,
@@ -5112,8 +5161,8 @@ export const deleteSecret: API.OperationMethod<
   DeleteSecretError,
   DockerOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1856, __c58, 0) as any as S.Schema<DeleteSecretRequest>,
-  output: __S(2496, __c78, 0) as any as S.Schema<DeleteSecretResponse>,
+  input: __S(1888, __c59, 0) as any as S.Schema<DeleteSecretRequest>,
+  output: __S(2528, __c79, 0) as any as S.Schema<DeleteSecretResponse>,
   errors: [NotFound],
   serviceErrors: DockerServiceErrors,
   protocol: DockerProtocol,
@@ -5130,8 +5179,8 @@ export const deleteService: API.OperationMethod<
   DeleteServiceError,
   DockerOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1888, __c59, 0) as any as S.Schema<DeleteServiceRequest>,
-  output: __S(2496, __c78, 0) as any as S.Schema<DeleteServiceResponse>,
+  input: __S(1920, __c60, 0) as any as S.Schema<DeleteServiceRequest>,
+  output: __S(2528, __c79, 0) as any as S.Schema<DeleteServiceResponse>,
   errors: [NotFound],
   serviceErrors: DockerServiceErrors,
   protocol: DockerProtocol,
@@ -5148,8 +5197,8 @@ export const deleteVolume: API.OperationMethod<
   DeleteVolumeError,
   DockerOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1920, __c60, 0) as any as S.Schema<DeleteVolumeRequest>,
-  output: __S(2496, __c78, 0) as any as S.Schema<DeleteVolumeResponse>,
+  input: __S(1952, __c61, 0) as any as S.Schema<DeleteVolumeRequest>,
+  output: __S(2528, __c79, 0) as any as S.Schema<DeleteVolumeResponse>,
   errors: [NotFound, Conflict],
   serviceErrors: DockerServiceErrors,
   protocol: DockerProtocol,
@@ -5166,8 +5215,8 @@ export const disablePlugin: API.OperationMethod<
   DisablePluginError,
   DockerOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1952, __c61, 0) as any as S.Schema<DisablePluginRequest>,
-  output: __S(2496, __c78, 0) as any as S.Schema<DisablePluginResponse>,
+  input: __S(1984, __c62, 0) as any as S.Schema<DisablePluginRequest>,
+  output: __S(2528, __c79, 0) as any as S.Schema<DisablePluginResponse>,
   errors: [NotFound],
   serviceErrors: DockerServiceErrors,
   protocol: DockerProtocol,
@@ -5184,8 +5233,8 @@ export const disconnectNetwork: API.OperationMethod<
   DisconnectNetworkError,
   DockerOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1984, __c62, 0) as any as S.Schema<DisconnectNetworkRequest>,
-  output: __S(2496, __c78, 0) as any as S.Schema<DisconnectNetworkResponse>,
+  input: __S(2016, __c63, 0) as any as S.Schema<DisconnectNetworkRequest>,
+  output: __S(2528, __c79, 0) as any as S.Schema<DisconnectNetworkResponse>,
   errors: [Forbidden, NotFound],
   serviceErrors: DockerServiceErrors,
   protocol: DockerProtocol,
@@ -5202,8 +5251,8 @@ export const distributionInspect2: API.OperationMethod<
   DistributionInspect2Error,
   DockerOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2016, __c63, 0) as any as S.Schema<DistributionInspectRequest>,
-  output: __S(2018, __c63, 2) as any as S.Schema<DistributionInspect>,
+  input: __S(2048, __c64, 0) as any as S.Schema<DistributionInspectRequest>,
+  output: __S(2050, __c64, 2) as any as S.Schema<DistributionInspect>,
   errors: [],
   serviceErrors: DockerServiceErrors,
   protocol: DockerProtocol,
@@ -5220,8 +5269,8 @@ export const enablePlugin: API.OperationMethod<
   EnablePluginError,
   DockerOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2048, __c64, 0) as any as S.Schema<EnablePluginRequest>,
-  output: __S(2496, __c78, 0) as any as S.Schema<EnablePluginResponse>,
+  input: __S(2080, __c65, 0) as any as S.Schema<EnablePluginRequest>,
+  output: __S(2528, __c79, 0) as any as S.Schema<EnablePluginResponse>,
   errors: [NotFound],
   serviceErrors: DockerServiceErrors,
   protocol: DockerProtocol,
@@ -5238,8 +5287,8 @@ export const execContainer: API.OperationMethod<
   ExecContainerError,
   DockerOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2080, __c65, 0) as any as S.Schema<ExecContainerRequest>,
-  output: __S(3584, __c112, 0) as any as S.Schema<IDResponse>,
+  input: __S(2112, __c66, 0) as any as S.Schema<ExecContainerRequest>,
+  output: __S(3616, __c113, 0) as any as S.Schema<IDResponse>,
   errors: [NotFound, Conflict],
   serviceErrors: DockerServiceErrors,
   protocol: DockerProtocol,
@@ -5256,8 +5305,8 @@ export const execInspect: API.OperationMethod<
   ExecInspectError,
   DockerOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2144, __c67, 0) as any as S.Schema<ExecInspectRequest>,
-  output: __S(2146, __c67, 2) as any as S.Schema<ExecInspectResponse>,
+  input: __S(2176, __c68, 0) as any as S.Schema<ExecInspectRequest>,
+  output: __S(2178, __c68, 2) as any as S.Schema<ExecInspectResponse>,
   errors: [NotFound],
   serviceErrors: DockerServiceErrors,
   protocol: DockerProtocol,
@@ -5274,8 +5323,8 @@ export const execResize: API.OperationMethod<
   ExecResizeError,
   DockerOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2176, __c68, 0) as any as S.Schema<ExecResizeRequest>,
-  output: __S(2496, __c78, 0) as any as S.Schema<ExecResizeResponse>,
+  input: __S(2208, __c69, 0) as any as S.Schema<ExecResizeRequest>,
+  output: __S(2528, __c79, 0) as any as S.Schema<ExecResizeResponse>,
   errors: [BadRequest, NotFound],
   serviceErrors: DockerServiceErrors,
   protocol: DockerProtocol,
@@ -5292,8 +5341,8 @@ export const execStart: API.OperationMethod<
   ExecStartError,
   DockerOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2208, __c69, 0) as any as S.Schema<ExecStartRequest>,
-  output: __S(2496, __c78, 0) as any as S.Schema<ExecStartResponse>,
+  input: __S(2240, __c70, 0) as any as S.Schema<ExecStartRequest>,
+  output: __S(2528, __c79, 0) as any as S.Schema<ExecStartResponse>,
   errors: [NotFound, Conflict],
   serviceErrors: DockerServiceErrors,
   protocol: DockerProtocol,
@@ -5310,7 +5359,7 @@ export const exportContainer: API.OperationMethod<
   ExportContainerError,
   DockerOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2240, __c70, 0) as any as S.Schema<ExportContainerRequest>,
+  input: __S(2272, __c71, 0) as any as S.Schema<ExportContainerRequest>,
   output: __S(960, __c30, 0) as any as S.Schema<ExportContainerResponse>,
   errors: [NotFound],
   serviceErrors: DockerServiceErrors,
@@ -5328,7 +5377,7 @@ export const getImage: API.OperationMethod<
   GetImageError,
   DockerOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2272, __c71, 0) as any as S.Schema<GetImageRequest>,
+  input: __S(2304, __c72, 0) as any as S.Schema<GetImageRequest>,
   output: __S(960, __c30, 0) as any as S.Schema<GetImageResponse>,
   errors: [],
   serviceErrors: DockerServiceErrors,
@@ -5346,8 +5395,8 @@ export const getPluginPrivileges: API.OperationMethod<
   GetPluginPrivilegesError,
   DockerOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2304, __c72, 0) as any as S.Schema<GetPluginPrivilegesRequest>,
-  output: __S(2305, __c72, 1) as any as S.Schema<GetPluginPrivilegesResponse>,
+  input: __S(2336, __c73, 0) as any as S.Schema<GetPluginPrivilegesRequest>,
+  output: __S(2337, __c73, 1) as any as S.Schema<GetPluginPrivilegesResponse>,
   errors: [],
   serviceErrors: DockerServiceErrors,
   protocol: DockerProtocol,
@@ -5364,8 +5413,8 @@ export const imageAttestations: API.OperationMethod<
   ImageAttestationsError,
   DockerOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2336, __c73, 0) as any as S.Schema<ImageAttestationsRequest>,
-  output: __S(2339, __c73, 3) as any as S.Schema<ImageAttestationsResponse>,
+  input: __S(2368, __c74, 0) as any as S.Schema<ImageAttestationsRequest>,
+  output: __S(2371, __c74, 3) as any as S.Schema<ImageAttestationsResponse>,
   errors: [BadRequest, NotFound],
   serviceErrors: DockerServiceErrors,
   protocol: DockerProtocol,
@@ -5376,18 +5425,19 @@ export const imageAttestations: API.OperationMethod<
 
 export type ImageBuildError = BadRequest | DockerOpError;
 /** Build an image Build an image from a tar archive with a `Dockerfile` in it. The `Dockerfile` specifies how the image is built from the tar archive. It is typically in the archive's root, but can be at a different path or have a different name by specifying the `dockerfile` parameter. [See the `Dockerfile` reference for more information](https://docs.docker.com/engine/reference/builder/). The Docker daemon performs a preliminary validation of the `Dockerfile` before starting the build, and returns an error if the syntax is incorrect. After that, each instruction is run one-by-one until the ID of the new image is output. The build is canceled if the client drops the connection by quitting or being killed. */
-export const imageBuild: API.OperationMethod<
+export const imageBuild: API.StreamingOperationMethod<
   ImageBuildRequest,
   ImageBuildResponse,
   ImageBuildError,
   DockerOpContext
-> = /*@__PURE__*/ API.make(() => ({
-  input: __S(2368, __c74, 0) as any as S.Schema<ImageBuildRequest>,
-  output: __S(2496, __c78, 0) as any as S.Schema<ImageBuildResponse>,
+> = /*@__PURE__*/ API.makeStreaming(() => ({
+  input: __S(2400, __c75, 0) as any as S.Schema<ImageBuildRequest>,
+  output: __S(1188, __c37, 4) as any as S.Schema<ImageBuildResponse>,
   errors: [BadRequest],
   serviceErrors: DockerServiceErrors,
   protocol: DockerProtocol,
   retry: Retry.Retry,
+  framing: T.progressFrames,
   telemetry: TELEMETRY,
   span: "ImageBuild",
 }));
@@ -5400,7 +5450,7 @@ export const imageGetAll: API.OperationMethod<
   ImageGetAllError,
   DockerOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2400, __c75, 0) as any as S.Schema<ImageGetAllRequest>,
+  input: __S(2432, __c76, 0) as any as S.Schema<ImageGetAllRequest>,
   output: __S(960, __c30, 0) as any as S.Schema<ImageGetAllResponse>,
   errors: [],
   serviceErrors: DockerServiceErrors,
@@ -5418,8 +5468,8 @@ export const imageHistory: API.OperationMethod<
   ImageHistoryError,
   DockerOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2432, __c76, 0) as any as S.Schema<ImageHistoryRequest>,
-  output: __S(2435, __c76, 3) as any as S.Schema<ImageHistoryResponse>,
+  input: __S(2464, __c77, 0) as any as S.Schema<ImageHistoryRequest>,
+  output: __S(2467, __c77, 3) as any as S.Schema<ImageHistoryResponse>,
   errors: [NotFound],
   serviceErrors: DockerServiceErrors,
   protocol: DockerProtocol,
@@ -5436,8 +5486,8 @@ export const imageInspect2: API.OperationMethod<
   ImageInspect2Error,
   DockerOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2528, __c79, 0) as any as S.Schema<ImageInspectRequest>,
-  output: __S(2532, __c79, 4) as any as S.Schema<ImageInspect>,
+  input: __S(2560, __c80, 0) as any as S.Schema<ImageInspectRequest>,
+  output: __S(2564, __c80, 4) as any as S.Schema<ImageInspect>,
   errors: [NotFound],
   serviceErrors: DockerServiceErrors,
   protocol: DockerProtocol,
@@ -5448,18 +5498,19 @@ export const imageInspect2: API.OperationMethod<
 
 export type ImageLoadError = DockerOpError;
 /** Import images Load a set of images and tags into a repository. For details on the format, see the [export image endpoint](#operation/ImageGet). */
-export const imageLoad: API.OperationMethod<
+export const imageLoad: API.StreamingOperationMethod<
   ImageLoadRequest,
   ImageLoadResponse,
   ImageLoadError,
   DockerOpContext
-> = /*@__PURE__*/ API.make(() => ({
-  input: __S(2592, __c81, 0) as any as S.Schema<ImageLoadRequest>,
-  output: __S(2496, __c78, 0) as any as S.Schema<ImageLoadResponse>,
+> = /*@__PURE__*/ API.makeStreaming(() => ({
+  input: __S(2624, __c82, 0) as any as S.Schema<ImageLoadRequest>,
+  output: __S(1188, __c37, 4) as any as S.Schema<ImageLoadResponse>,
   errors: [],
   serviceErrors: DockerServiceErrors,
   protocol: DockerProtocol,
   retry: Retry.Retry,
+  framing: T.progressFrames,
   telemetry: TELEMETRY,
   span: "ImageLoad",
 }));
@@ -5472,8 +5523,8 @@ export const imagePrune: API.OperationMethod<
   ImagePruneError,
   DockerOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2624, __c82, 0) as any as S.Schema<ImagePruneRequest>,
-  output: __S(2625, __c82, 1) as any as S.Schema<ImagePruneResponse>,
+  input: __S(2656, __c83, 0) as any as S.Schema<ImagePruneRequest>,
+  output: __S(2657, __c83, 1) as any as S.Schema<ImagePruneResponse>,
   errors: [],
   serviceErrors: DockerServiceErrors,
   protocol: DockerProtocol,
@@ -5484,18 +5535,19 @@ export const imagePrune: API.OperationMethod<
 
 export type ImagePushError = NotFound | DockerOpError;
 /** Push an image Push an image to a registry. If you wish to push an image on to a private registry, that image must already have a tag which references the registry. For example, `registry.example.com/myimage:latest`. The push is cancelled if the HTTP connection is closed. */
-export const imagePush: API.OperationMethod<
+export const imagePush: API.StreamingOperationMethod<
   ImagePushRequest,
   ImagePushResponse,
   ImagePushError,
   DockerOpContext
-> = /*@__PURE__*/ API.make(() => ({
-  input: __S(2656, __c83, 0) as any as S.Schema<ImagePushRequest>,
-  output: __S(2496, __c78, 0) as any as S.Schema<ImagePushResponse>,
+> = /*@__PURE__*/ API.makeStreaming(() => ({
+  input: __S(2688, __c84, 0) as any as S.Schema<ImagePushRequest>,
+  output: __S(1188, __c37, 4) as any as S.Schema<ImagePushResponse>,
   errors: [NotFound],
   serviceErrors: DockerServiceErrors,
   protocol: DockerProtocol,
   retry: Retry.Retry,
+  framing: T.progressFrames,
   telemetry: TELEMETRY,
   span: "ImagePush",
 }));
@@ -5508,8 +5560,8 @@ export const imageTag: API.OperationMethod<
   ImageTagError,
   DockerOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2688, __c84, 0) as any as S.Schema<ImageTagRequest>,
-  output: __S(2496, __c78, 0) as any as S.Schema<ImageTagResponse>,
+  input: __S(2720, __c85, 0) as any as S.Schema<ImageTagRequest>,
+  output: __S(2528, __c79, 0) as any as S.Schema<ImageTagResponse>,
   errors: [BadRequest, NotFound, Conflict],
   serviceErrors: DockerServiceErrors,
   protocol: DockerProtocol,
@@ -5526,8 +5578,8 @@ export const joinSwarm: API.OperationMethod<
   JoinSwarmError,
   DockerOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2720, __c85, 0) as any as S.Schema<JoinSwarmRequest>,
-  output: __S(2496, __c78, 0) as any as S.Schema<JoinSwarmResponse>,
+  input: __S(2752, __c86, 0) as any as S.Schema<JoinSwarmRequest>,
+  output: __S(2528, __c79, 0) as any as S.Schema<JoinSwarmResponse>,
   errors: [BadRequest],
   serviceErrors: DockerServiceErrors,
   protocol: DockerProtocol,
@@ -5544,8 +5596,8 @@ export const killContainer: API.OperationMethod<
   KillContainerError,
   DockerOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2752, __c86, 0) as any as S.Schema<KillContainerRequest>,
-  output: __S(2496, __c78, 0) as any as S.Schema<KillContainerResponse>,
+  input: __S(2784, __c87, 0) as any as S.Schema<KillContainerRequest>,
+  output: __S(2528, __c79, 0) as any as S.Schema<KillContainerResponse>,
   errors: [NotFound, Conflict],
   serviceErrors: DockerServiceErrors,
   protocol: DockerProtocol,
@@ -5562,8 +5614,8 @@ export const leaveSwarm: API.OperationMethod<
   LeaveSwarmError,
   DockerOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2784, __c87, 0) as any as S.Schema<LeaveSwarmRequest>,
-  output: __S(2496, __c78, 0) as any as S.Schema<LeaveSwarmResponse>,
+  input: __S(2816, __c88, 0) as any as S.Schema<LeaveSwarmRequest>,
+  output: __S(2528, __c79, 0) as any as S.Schema<LeaveSwarmResponse>,
   errors: [],
   serviceErrors: DockerServiceErrors,
   protocol: DockerProtocol,
@@ -5580,8 +5632,8 @@ export const listConfig: API.OperationMethod<
   ListConfigError,
   DockerOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2816, __c88, 0) as any as S.Schema<ListConfigRequest>,
-  output: __S(2818, __c88, 2) as any as S.Schema<ListConfigResponse>,
+  input: __S(2848, __c89, 0) as any as S.Schema<ListConfigRequest>,
+  output: __S(2850, __c89, 2) as any as S.Schema<ListConfigResponse>,
   errors: [],
   serviceErrors: DockerServiceErrors,
   protocol: DockerProtocol,
@@ -5598,8 +5650,8 @@ export const listContainer: API.OperationMethod<
   ListContainerError,
   DockerOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2848, __c89, 0) as any as S.Schema<ListContainerRequest>,
-  output: __S(2856, __c89, 8) as any as S.Schema<ListContainerResponse>,
+  input: __S(2880, __c90, 0) as any as S.Schema<ListContainerRequest>,
+  output: __S(2888, __c90, 8) as any as S.Schema<ListContainerResponse>,
   errors: [BadRequest],
   serviceErrors: DockerServiceErrors,
   protocol: DockerProtocol,
@@ -5616,8 +5668,8 @@ export const listImage: API.OperationMethod<
   ListImageError,
   DockerOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2944, __c92, 0) as any as S.Schema<ListImageRequest>,
-  output: __S(2947, __c92, 3) as any as S.Schema<ListImageResponse>,
+  input: __S(2976, __c93, 0) as any as S.Schema<ListImageRequest>,
+  output: __S(2979, __c93, 3) as any as S.Schema<ListImageResponse>,
   errors: [],
   serviceErrors: DockerServiceErrors,
   protocol: DockerProtocol,
@@ -5634,8 +5686,8 @@ export const listNetwork: API.OperationMethod<
   ListNetworkError,
   DockerOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2976, __c93, 0) as any as S.Schema<ListNetworkRequest>,
-  output: __S(2978, __c93, 2) as any as S.Schema<ListNetworkResponse>,
+  input: __S(3008, __c94, 0) as any as S.Schema<ListNetworkRequest>,
+  output: __S(3010, __c94, 2) as any as S.Schema<ListNetworkResponse>,
   errors: [],
   serviceErrors: DockerServiceErrors,
   protocol: DockerProtocol,
@@ -5652,8 +5704,8 @@ export const listNode: API.OperationMethod<
   ListNodeError,
   DockerOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3072, __c96, 0) as any as S.Schema<ListNodeRequest>,
-  output: __S(3074, __c96, 2) as any as S.Schema<ListNodeResponse>,
+  input: __S(3104, __c97, 0) as any as S.Schema<ListNodeRequest>,
+  output: __S(3106, __c97, 2) as any as S.Schema<ListNodeResponse>,
   errors: [],
   serviceErrors: DockerServiceErrors,
   protocol: DockerProtocol,
@@ -5670,8 +5722,8 @@ export const listPlugin: API.OperationMethod<
   ListPluginError,
   DockerOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3168, __c99, 0) as any as S.Schema<ListPluginRequest>,
-  output: __S(3170, __c99, 2) as any as S.Schema<ListPluginResponse>,
+  input: __S(3200, __c100, 0) as any as S.Schema<ListPluginRequest>,
+  output: __S(3202, __c100, 2) as any as S.Schema<ListPluginResponse>,
   errors: [],
   serviceErrors: DockerServiceErrors,
   protocol: DockerProtocol,
@@ -5688,8 +5740,8 @@ export const listSecret: API.OperationMethod<
   ListSecretError,
   DockerOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3200, __c100, 0) as any as S.Schema<ListSecretRequest>,
-  output: __S(3202, __c100, 2) as any as S.Schema<ListSecretResponse>,
+  input: __S(3232, __c101, 0) as any as S.Schema<ListSecretRequest>,
+  output: __S(3234, __c101, 2) as any as S.Schema<ListSecretResponse>,
   errors: [],
   serviceErrors: DockerServiceErrors,
   protocol: DockerProtocol,
@@ -5706,8 +5758,8 @@ export const listService: API.OperationMethod<
   ListServiceError,
   DockerOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3264, __c102, 0) as any as S.Schema<ListServiceRequest>,
-  output: __S(3266, __c102, 2) as any as S.Schema<ListServiceResponse>,
+  input: __S(3296, __c103, 0) as any as S.Schema<ListServiceRequest>,
+  output: __S(3298, __c103, 2) as any as S.Schema<ListServiceResponse>,
   errors: [],
   serviceErrors: DockerServiceErrors,
   protocol: DockerProtocol,
@@ -5724,8 +5776,8 @@ export const listTask: API.OperationMethod<
   ListTaskError,
   DockerOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3328, __c104, 0) as any as S.Schema<ListTaskRequest>,
-  output: __S(3330, __c104, 2) as any as S.Schema<ListTaskResponse>,
+  input: __S(3360, __c105, 0) as any as S.Schema<ListTaskRequest>,
+  output: __S(3362, __c105, 2) as any as S.Schema<ListTaskResponse>,
   errors: [],
   serviceErrors: DockerServiceErrors,
   protocol: DockerProtocol,
@@ -5742,8 +5794,8 @@ export const listVolume: API.OperationMethod<
   ListVolumeError,
   DockerOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3392, __c106, 0) as any as S.Schema<ListVolumeRequest>,
-  output: __S(3394, __c106, 2) as any as S.Schema<VolumeListResponse>,
+  input: __S(3424, __c107, 0) as any as S.Schema<ListVolumeRequest>,
+  output: __S(3426, __c107, 2) as any as S.Schema<VolumeListResponse>,
   errors: [],
   serviceErrors: DockerServiceErrors,
   protocol: DockerProtocol,
@@ -5760,8 +5812,8 @@ export const networkInspect: API.OperationMethod<
   NetworkInspectError,
   DockerOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3424, __c107, 0) as any as S.Schema<NetworkInspectRequest>,
-  output: __S(3431, __c107, 7) as any as S.Schema<NetworkInspectResponse>,
+  input: __S(3456, __c108, 0) as any as S.Schema<NetworkInspectRequest>,
+  output: __S(3463, __c108, 7) as any as S.Schema<NetworkInspectResponse>,
   errors: [NotFound],
   serviceErrors: DockerServiceErrors,
   protocol: DockerProtocol,
@@ -5778,8 +5830,8 @@ export const networkPrune: API.OperationMethod<
   NetworkPruneError,
   DockerOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3456, __c108, 0) as any as S.Schema<NetworkPruneRequest>,
-  output: __S(3457, __c108, 1) as any as S.Schema<NetworkPruneResponse>,
+  input: __S(3488, __c109, 0) as any as S.Schema<NetworkPruneRequest>,
+  output: __S(3489, __c109, 1) as any as S.Schema<NetworkPruneResponse>,
   errors: [],
   serviceErrors: DockerServiceErrors,
   protocol: DockerProtocol,
@@ -5796,8 +5848,8 @@ export const nodeInspect: API.OperationMethod<
   NodeInspectError,
   DockerOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3648, __c114, 0) as any as S.Schema<NodeInspectRequest>,
-  output: __S(3111, __c97, 7) as any as S.Schema<Node>,
+  input: __S(3680, __c115, 0) as any as S.Schema<NodeInspectRequest>,
+  output: __S(3143, __c98, 7) as any as S.Schema<Node>,
   errors: [NotFound],
   serviceErrors: DockerServiceErrors,
   protocol: DockerProtocol,
@@ -5814,8 +5866,8 @@ export const pauseContainer: API.OperationMethod<
   PauseContainerError,
   DockerOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3680, __c115, 0) as any as S.Schema<PauseContainerRequest>,
-  output: __S(2496, __c78, 0) as any as S.Schema<PauseContainerResponse>,
+  input: __S(3712, __c116, 0) as any as S.Schema<PauseContainerRequest>,
+  output: __S(2528, __c79, 0) as any as S.Schema<PauseContainerResponse>,
   errors: [NotFound],
   serviceErrors: DockerServiceErrors,
   protocol: DockerProtocol,
@@ -5832,8 +5884,8 @@ export const pingSystem: API.OperationMethod<
   PingSystemError,
   DockerOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3712, __c116, 0) as any as S.Schema<PingSystemRequest>,
-  output: __S(3744, __c117, 0) as any as S.Schema<PingSystemResponse>,
+  input: __S(3744, __c117, 0) as any as S.Schema<PingSystemRequest>,
+  output: __S(3776, __c118, 0) as any as S.Schema<PingSystemResponse>,
   errors: [],
   serviceErrors: DockerServiceErrors,
   protocol: DockerProtocol,
@@ -5850,8 +5902,8 @@ export const pluginInspect: API.OperationMethod<
   PluginInspectError,
   DockerOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3776, __c118, 0) as any as S.Schema<PluginInspectRequest>,
-  output: __S(1838, __c57, 14) as any as S.Schema<Plugin>,
+  input: __S(3808, __c119, 0) as any as S.Schema<PluginInspectRequest>,
+  output: __S(1870, __c58, 14) as any as S.Schema<Plugin>,
   errors: [NotFound],
   serviceErrors: DockerServiceErrors,
   protocol: DockerProtocol,
@@ -5862,54 +5914,57 @@ export const pluginInspect: API.OperationMethod<
 
 export type PluginPullError = DockerOpError;
 /** Install a plugin Pulls and installs a plugin. After the plugin is installed, it can be enabled using the [`POST /plugins/{name}/enable` endpoint](#operation/PostPluginsEnable). */
-export const pluginPull: API.OperationMethod<
+export const pluginPull: API.StreamingOperationMethod<
   PluginPullRequest,
   PluginPullResponse,
   PluginPullError,
   DockerOpContext
-> = /*@__PURE__*/ API.make(() => ({
-  input: __S(3808, __c119, 0) as any as S.Schema<PluginPullRequest>,
-  output: __S(2496, __c78, 0) as any as S.Schema<PluginPullResponse>,
+> = /*@__PURE__*/ API.makeStreaming(() => ({
+  input: __S(3840, __c120, 0) as any as S.Schema<PluginPullRequest>,
+  output: __S(1188, __c37, 4) as any as S.Schema<PluginPullResponse>,
   errors: [],
   serviceErrors: DockerServiceErrors,
   protocol: DockerProtocol,
   retry: Retry.Retry,
+  framing: T.progressFrames,
   telemetry: TELEMETRY,
   span: "PluginPull",
 }));
 
 export type PluginPushError = NotFound | DockerOpError;
 /** Push a plugin Push a plugin to the registry. */
-export const pluginPush: API.OperationMethod<
+export const pluginPush: API.StreamingOperationMethod<
   PluginPushRequest,
   PluginPushResponse,
   PluginPushError,
   DockerOpContext
-> = /*@__PURE__*/ API.make(() => ({
-  input: __S(3840, __c120, 0) as any as S.Schema<PluginPushRequest>,
-  output: __S(2496, __c78, 0) as any as S.Schema<PluginPushResponse>,
+> = /*@__PURE__*/ API.makeStreaming(() => ({
+  input: __S(3872, __c121, 0) as any as S.Schema<PluginPushRequest>,
+  output: __S(1188, __c37, 4) as any as S.Schema<PluginPushResponse>,
   errors: [NotFound],
   serviceErrors: DockerServiceErrors,
   protocol: DockerProtocol,
   retry: Retry.Retry,
+  framing: T.progressFrames,
   telemetry: TELEMETRY,
   span: "PluginPush",
 }));
 
 export type PluginUpgradeError = NotFound | DockerOpError;
 /** Upgrade a plugin */
-export const pluginUpgrade: API.OperationMethod<
+export const pluginUpgrade: API.StreamingOperationMethod<
   PluginUpgradeRequest,
   PluginUpgradeResponse,
   PluginUpgradeError,
   DockerOpContext
-> = /*@__PURE__*/ API.make(() => ({
-  input: __S(3872, __c121, 0) as any as S.Schema<PluginUpgradeRequest>,
-  output: __S(2496, __c78, 0) as any as S.Schema<PluginUpgradeResponse>,
+> = /*@__PURE__*/ API.makeStreaming(() => ({
+  input: __S(3904, __c122, 0) as any as S.Schema<PluginUpgradeRequest>,
+  output: __S(1188, __c37, 4) as any as S.Schema<PluginUpgradeResponse>,
   errors: [NotFound],
   serviceErrors: DockerServiceErrors,
   protocol: DockerProtocol,
   retry: Retry.Retry,
+  framing: T.progressFrames,
   telemetry: TELEMETRY,
   span: "PluginUpgrade",
 }));
@@ -5922,8 +5977,8 @@ export const putContainerArchive: API.OperationMethod<
   PutContainerArchiveError,
   DockerOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3904, __c122, 0) as any as S.Schema<PutContainerArchiveRequest>,
-  output: __S(2496, __c78, 0) as any as S.Schema<PutContainerArchiveResponse>,
+  input: __S(3936, __c123, 0) as any as S.Schema<PutContainerArchiveRequest>,
+  output: __S(2528, __c79, 0) as any as S.Schema<PutContainerArchiveResponse>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: DockerServiceErrors,
   protocol: DockerProtocol,
@@ -5940,8 +5995,8 @@ export const renameContainer: API.OperationMethod<
   RenameContainerError,
   DockerOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3936, __c123, 0) as any as S.Schema<RenameContainerRequest>,
-  output: __S(2496, __c78, 0) as any as S.Schema<RenameContainerResponse>,
+  input: __S(3968, __c124, 0) as any as S.Schema<RenameContainerRequest>,
+  output: __S(2528, __c79, 0) as any as S.Schema<RenameContainerResponse>,
   errors: [NotFound, Conflict],
   serviceErrors: DockerServiceErrors,
   protocol: DockerProtocol,
@@ -5958,8 +6013,8 @@ export const resizeContainer: API.OperationMethod<
   ResizeContainerError,
   DockerOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3968, __c124, 0) as any as S.Schema<ResizeContainerRequest>,
-  output: __S(2496, __c78, 0) as any as S.Schema<ResizeContainerResponse>,
+  input: __S(4000, __c125, 0) as any as S.Schema<ResizeContainerRequest>,
+  output: __S(2528, __c79, 0) as any as S.Schema<ResizeContainerResponse>,
   errors: [NotFound],
   serviceErrors: DockerServiceErrors,
   protocol: DockerProtocol,
@@ -5976,8 +6031,8 @@ export const restartContainer: API.OperationMethod<
   RestartContainerError,
   DockerOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4128, __c129, 0) as any as S.Schema<RestartContainerRequest>,
-  output: __S(2496, __c78, 0) as any as S.Schema<RestartContainerResponse>,
+  input: __S(4160, __c130, 0) as any as S.Schema<RestartContainerRequest>,
+  output: __S(2528, __c79, 0) as any as S.Schema<RestartContainerResponse>,
   errors: [NotFound],
   serviceErrors: DockerServiceErrors,
   protocol: DockerProtocol,
@@ -5994,8 +6049,8 @@ export const searchImage: API.OperationMethod<
   SearchImageError,
   DockerOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4160, __c130, 0) as any as S.Schema<SearchImageRequest>,
-  output: __S(4163, __c130, 3) as any as S.Schema<SearchImageResponse>,
+  input: __S(4192, __c131, 0) as any as S.Schema<SearchImageRequest>,
+  output: __S(4195, __c131, 3) as any as S.Schema<SearchImageResponse>,
   errors: [],
   serviceErrors: DockerServiceErrors,
   protocol: DockerProtocol,
@@ -6012,8 +6067,8 @@ export const secretInspect: API.OperationMethod<
   SecretInspectError,
   DockerOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4192, __c131, 0) as any as S.Schema<SecretInspectRequest>,
-  output: __S(3233, __c101, 1) as any as S.Schema<Secret>,
+  input: __S(4224, __c132, 0) as any as S.Schema<SecretInspectRequest>,
+  output: __S(3265, __c102, 1) as any as S.Schema<Secret>,
   errors: [NotFound],
   serviceErrors: DockerServiceErrors,
   protocol: DockerProtocol,
@@ -6030,8 +6085,8 @@ export const serviceInspect: API.OperationMethod<
   ServiceInspectError,
   DockerOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4224, __c132, 0) as any as S.Schema<ServiceInspectRequest>,
-  output: __S(3303, __c103, 7) as any as S.Schema<Service>,
+  input: __S(4256, __c133, 0) as any as S.Schema<ServiceInspectRequest>,
+  output: __S(3335, __c104, 7) as any as S.Schema<Service>,
   errors: [NotFound],
   serviceErrors: DockerServiceErrors,
   protocol: DockerProtocol,
@@ -6048,7 +6103,7 @@ export const serviceLogs: API.OperationMethod<
   ServiceLogsError,
   DockerOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4256, __c133, 0) as any as S.Schema<ServiceLogsRequest>,
+  input: __S(4288, __c134, 0) as any as S.Schema<ServiceLogsRequest>,
   output: __S(960, __c30, 0) as any as S.Schema<ServiceLogsResponse>,
   errors: [NotFound],
   serviceErrors: DockerServiceErrors,
@@ -6066,8 +6121,8 @@ export const session: API.OperationMethod<
   SessionError,
   DockerOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4288, __c134, 0) as any as S.Schema<SessionRequest>,
-  output: __S(2496, __c78, 0) as any as S.Schema<SessionResponse>,
+  input: __S(4320, __c135, 0) as any as S.Schema<SessionRequest>,
+  output: __S(2528, __c79, 0) as any as S.Schema<SessionResponse>,
   errors: [BadRequest],
   serviceErrors: DockerServiceErrors,
   protocol: DockerProtocol,
@@ -6084,8 +6139,8 @@ export const setPlugin: API.OperationMethod<
   SetPluginError,
   DockerOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4320, __c135, 0) as any as S.Schema<SetPluginRequest>,
-  output: __S(2496, __c78, 0) as any as S.Schema<SetPluginResponse>,
+  input: __S(4352, __c136, 0) as any as S.Schema<SetPluginRequest>,
+  output: __S(2528, __c79, 0) as any as S.Schema<SetPluginResponse>,
   errors: [NotFound],
   serviceErrors: DockerServiceErrors,
   protocol: DockerProtocol,
@@ -6102,8 +6157,8 @@ export const startContainer: API.OperationMethod<
   StartContainerError,
   DockerOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4352, __c136, 0) as any as S.Schema<StartContainerRequest>,
-  output: __S(2496, __c78, 0) as any as S.Schema<StartContainerResponse>,
+  input: __S(4384, __c137, 0) as any as S.Schema<StartContainerRequest>,
+  output: __S(2528, __c79, 0) as any as S.Schema<StartContainerResponse>,
   errors: [BadRequest, NotFound],
   serviceErrors: DockerServiceErrors,
   protocol: DockerProtocol,
@@ -6120,8 +6175,8 @@ export const stopContainer: API.OperationMethod<
   StopContainerError,
   DockerOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4384, __c137, 0) as any as S.Schema<StopContainerRequest>,
-  output: __S(2496, __c78, 0) as any as S.Schema<StopContainerResponse>,
+  input: __S(4416, __c138, 0) as any as S.Schema<StopContainerRequest>,
+  output: __S(2528, __c79, 0) as any as S.Schema<StopContainerResponse>,
   errors: [NotFound],
   serviceErrors: DockerServiceErrors,
   protocol: DockerProtocol,
@@ -6138,8 +6193,8 @@ export const swarmInit: API.OperationMethod<
   SwarmInitError,
   DockerOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4416, __c138, 0) as any as S.Schema<SwarmInitRequest>,
-  output: __S(3744, __c117, 0) as any as S.Schema<SwarmInitResponse>,
+  input: __S(4448, __c139, 0) as any as S.Schema<SwarmInitRequest>,
+  output: __S(3776, __c118, 0) as any as S.Schema<SwarmInitResponse>,
   errors: [BadRequest],
   serviceErrors: DockerServiceErrors,
   protocol: DockerProtocol,
@@ -6156,8 +6211,8 @@ export const swarmInspect: API.OperationMethod<
   SwarmInspectError,
   DockerOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4576, __c143, 0) as any as S.Schema<SwarmInspectRequest>,
-  output: __S(4578, __c143, 2) as any as S.Schema<SwarmInspectResponse>,
+  input: __S(4608, __c144, 0) as any as S.Schema<SwarmInspectRequest>,
+  output: __S(4610, __c144, 2) as any as S.Schema<SwarmInspectResponse>,
   errors: [NotFound],
   serviceErrors: DockerServiceErrors,
   protocol: DockerProtocol,
@@ -6174,8 +6229,8 @@ export const swarmUnlockkey: API.OperationMethod<
   SwarmUnlockkeyError,
   DockerOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4608, __c144, 0) as any as S.Schema<SwarmUnlockkeyRequest>,
-  output: __S(4609, __c144, 1) as any as S.Schema<SwarmUnlockkeyResponse>,
+  input: __S(4640, __c145, 0) as any as S.Schema<SwarmUnlockkeyRequest>,
+  output: __S(4641, __c145, 1) as any as S.Schema<SwarmUnlockkeyResponse>,
   errors: [],
   serviceErrors: DockerServiceErrors,
   protocol: DockerProtocol,
@@ -6192,8 +6247,8 @@ export const systemAuth: API.OperationMethod<
   SystemAuthError,
   DockerOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4640, __c145, 0) as any as S.Schema<SystemAuthRequest>,
-  output: __S(4641, __c145, 1) as any as S.Schema<AuthResponse>,
+  input: __S(4672, __c146, 0) as any as S.Schema<SystemAuthRequest>,
+  output: __S(4673, __c146, 1) as any as S.Schema<AuthResponse>,
   errors: [],
   serviceErrors: DockerServiceErrors,
   protocol: DockerProtocol,
@@ -6210,8 +6265,8 @@ export const systemDataUsage: API.OperationMethod<
   SystemDataUsageError,
   DockerOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4673, __c146, 1) as any as S.Schema<SystemDataUsageRequest>,
-  output: __S(4676, __c146, 4) as any as S.Schema<SystemDataUsageResponse>,
+  input: __S(4705, __c147, 1) as any as S.Schema<SystemDataUsageRequest>,
+  output: __S(4708, __c147, 4) as any as S.Schema<SystemDataUsageResponse>,
   errors: [],
   serviceErrors: DockerServiceErrors,
   protocol: DockerProtocol,
@@ -6222,18 +6277,19 @@ export const systemDataUsage: API.OperationMethod<
 
 export type SystemEventsError = BadRequest | DockerOpError;
 /** Monitor events Stream real-time events from the server. Various objects within Docker report events when something happens to them. Containers report these events: `attach`, `commit`, `copy`, `create`, `destroy`, `detach`, `die`, `exec_create`, `exec_detach`, `exec_start`, `exec_die`, `export`, `health_status`, `kill`, `oom`, `pause`, `rename`, `resize`, `restart`, `start`, `stop`, `top`, `unpause`, `update`, and `prune` Images report these events: `create`, `delete`, `import`, `load`, `pull`, `push`, `save`, `tag`, `untag`, and `prune` Volumes report these events: `create`, `mount`, `unmount`, `destroy`, and `prune` Networks report these events: `create`, `connect`, `disconnect`, `destroy`, `update`, `remove`, and `prune` The Docker daemon reports these events: `reload` Services report these events: `create`, `update`, and `remove` Nodes report these events: `create`, `update`, and `remove` Secrets report these events: `create`, `update`, and `remove` Configs report these events: `create`, `update`, and `remove` The Builder reports `prune` events */
-export const systemEvents: API.OperationMethod<
+export const systemEvents: API.StreamingOperationMethod<
   SystemEventsRequest,
-  EventMessage,
+  SystemEventsStreamResponse,
   SystemEventsError,
   DockerOpContext
-> = /*@__PURE__*/ API.make(() => ({
-  input: __S(4704, __c147, 0) as any as S.Schema<SystemEventsRequest>,
-  output: __S(4706, __c147, 2) as any as S.Schema<EventMessage>,
+> = /*@__PURE__*/ API.makeStreaming(() => ({
+  input: __S(4736, __c148, 0) as any as S.Schema<SystemEventsRequest>,
+  output: __S(4740, __c148, 4) as any as S.Schema<SystemEventsStreamResponse>,
   errors: [BadRequest],
   serviceErrors: DockerServiceErrors,
   protocol: DockerProtocol,
   retry: Retry.Retry,
+  framing: T.ndjson,
   telemetry: TELEMETRY,
   span: "SystemEvents",
 }));
@@ -6246,8 +6302,8 @@ export const systemInfo2: API.OperationMethod<
   SystemInfo2Error,
   DockerOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4736, __c148, 0) as any as S.Schema<SystemInfo2Request>,
-  output: __S(4756, __c148, 20) as any as S.Schema<SystemInfo>,
+  input: __S(4768, __c149, 0) as any as S.Schema<SystemInfo2Request>,
+  output: __S(4788, __c149, 20) as any as S.Schema<SystemInfo>,
   errors: [],
   serviceErrors: DockerServiceErrors,
   protocol: DockerProtocol,
@@ -6264,8 +6320,8 @@ export const systemPingHead: API.OperationMethod<
   SystemPingHeadError,
   DockerOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4768, __c149, 0) as any as S.Schema<SystemPingHeadRequest>,
-  output: __S(2496, __c78, 0) as any as S.Schema<SystemPingHeadResponse>,
+  input: __S(4800, __c150, 0) as any as S.Schema<SystemPingHeadRequest>,
+  output: __S(2528, __c79, 0) as any as S.Schema<SystemPingHeadResponse>,
   errors: [],
   serviceErrors: DockerServiceErrors,
   protocol: DockerProtocol,
@@ -6282,8 +6338,8 @@ export const systemVersion2: API.OperationMethod<
   SystemVersion2Error,
   DockerOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4800, __c150, 0) as any as S.Schema<SystemVersion2Request>,
-  output: __S(4804, __c150, 4) as any as S.Schema<SystemVersion>,
+  input: __S(4832, __c151, 0) as any as S.Schema<SystemVersion2Request>,
+  output: __S(4836, __c151, 4) as any as S.Schema<SystemVersion>,
   errors: [],
   serviceErrors: DockerServiceErrors,
   protocol: DockerProtocol,
@@ -6300,8 +6356,8 @@ export const taskInspect: API.OperationMethod<
   TaskInspectError,
   DockerOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4832, __c151, 0) as any as S.Schema<TaskInspectRequest>,
-  output: __S(3365, __c105, 5) as any as S.Schema<Task>,
+  input: __S(4864, __c152, 0) as any as S.Schema<TaskInspectRequest>,
+  output: __S(3397, __c106, 5) as any as S.Schema<Task>,
   errors: [NotFound],
   serviceErrors: DockerServiceErrors,
   protocol: DockerProtocol,
@@ -6318,7 +6374,7 @@ export const taskLogs: API.OperationMethod<
   TaskLogsError,
   DockerOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4864, __c152, 0) as any as S.Schema<TaskLogsRequest>,
+  input: __S(4896, __c153, 0) as any as S.Schema<TaskLogsRequest>,
   output: __S(960, __c30, 0) as any as S.Schema<TaskLogsResponse>,
   errors: [NotFound],
   serviceErrors: DockerServiceErrors,
@@ -6337,7 +6393,7 @@ export const unlockSwarm: API.OperationMethod<
   DockerOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(64, __c2, 0) as any as S.Schema<UnlockSwarmRequest>,
-  output: __S(2496, __c78, 0) as any as S.Schema<UnlockSwarmResponse>,
+  output: __S(2528, __c79, 0) as any as S.Schema<UnlockSwarmResponse>,
   errors: [],
   serviceErrors: DockerServiceErrors,
   protocol: DockerProtocol,
@@ -6355,7 +6411,7 @@ export const unpauseContainer: API.OperationMethod<
   DockerOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(96, __c3, 0) as any as S.Schema<UnpauseContainerRequest>,
-  output: __S(2496, __c78, 0) as any as S.Schema<UnpauseContainerResponse>,
+  output: __S(2528, __c79, 0) as any as S.Schema<UnpauseContainerResponse>,
   errors: [NotFound],
   serviceErrors: DockerServiceErrors,
   protocol: DockerProtocol,
@@ -6373,7 +6429,7 @@ export const updateConfig: API.OperationMethod<
   DockerOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(128, __c4, 0) as any as S.Schema<UpdateConfigRequest>,
-  output: __S(2496, __c78, 0) as any as S.Schema<UpdateConfigResponse>,
+  output: __S(2528, __c79, 0) as any as S.Schema<UpdateConfigResponse>,
   errors: [BadRequest, NotFound],
   serviceErrors: DockerServiceErrors,
   protocol: DockerProtocol,
@@ -6409,7 +6465,7 @@ export const updateNode: API.OperationMethod<
   DockerOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(224, __c7, 0) as any as S.Schema<UpdateNodeRequest>,
-  output: __S(2496, __c78, 0) as any as S.Schema<UpdateNodeResponse>,
+  output: __S(2528, __c79, 0) as any as S.Schema<UpdateNodeResponse>,
   errors: [BadRequest, NotFound],
   serviceErrors: DockerServiceErrors,
   protocol: DockerProtocol,
@@ -6427,7 +6483,7 @@ export const updateSecret: API.OperationMethod<
   DockerOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(256, __c8, 0) as any as S.Schema<UpdateSecretRequest>,
-  output: __S(2496, __c78, 0) as any as S.Schema<UpdateSecretResponse>,
+  output: __S(2528, __c79, 0) as any as S.Schema<UpdateSecretResponse>,
   errors: [BadRequest, NotFound],
   serviceErrors: DockerServiceErrors,
   protocol: DockerProtocol,
@@ -6463,7 +6519,7 @@ export const updateSwarm: API.OperationMethod<
   DockerOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(320, __c10, 0) as any as S.Schema<UpdateSwarmRequest>,
-  output: __S(2496, __c78, 0) as any as S.Schema<UpdateSwarmResponse>,
+  output: __S(2528, __c79, 0) as any as S.Schema<UpdateSwarmResponse>,
   errors: [BadRequest],
   serviceErrors: DockerServiceErrors,
   protocol: DockerProtocol,
@@ -6481,7 +6537,7 @@ export const updateVolume: API.OperationMethod<
   DockerOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(352, __c11, 0) as any as S.Schema<UpdateVolumeRequest>,
-  output: __S(2496, __c78, 0) as any as S.Schema<UpdateVolumeResponse>,
+  output: __S(2528, __c79, 0) as any as S.Schema<UpdateVolumeResponse>,
   errors: [BadRequest, NotFound],
   serviceErrors: DockerServiceErrors,
   protocol: DockerProtocol,
@@ -6499,7 +6555,7 @@ export const volumeInspect: API.OperationMethod<
   DockerOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(384, __c12, 0) as any as S.Schema<VolumeInspectRequest>,
-  output: __S(1573, __c49, 5) as any as S.Schema<Volume>,
+  output: __S(1605, __c50, 5) as any as S.Schema<Volume>,
   errors: [NotFound],
   serviceErrors: DockerServiceErrors,
   protocol: DockerProtocol,
@@ -6602,9 +6658,9 @@ function __c4(j: number): any {
           id: S.String.pipe(T.Label()),
           version: S.Number.pipe(T.Query()),
           Name: S.optional(S.String),
-          Labels: S.optional(__S(3616, __c113, 0)),
+          Labels: S.optional(__S(3648, __c114, 0)),
           Data: S.optional(S.String),
-          Templating: S.optional(__S(4032, __c126, 0)),
+          Templating: S.optional(__S(4064, __c127, 0)),
         }).pipe(T.Http({ method: "POST", uri: "/configs/{id}/update", code: 200 })),
       ).annotate({ identifier: "UpdateConfigRequest" });
   }
@@ -6631,7 +6687,7 @@ function __c5(j: number): any {
           CpusetCpus: S.optional(S.String),
           CpusetMems: S.optional(S.String),
           Devices: S.optional(__S(677, __c21, 5)),
-          DeviceCgroupRules: S.optional(__S(2912, __c91, 0)),
+          DeviceCgroupRules: S.optional(__S(2944, __c92, 0)),
           DeviceRequests: S.optional(__S(679, __c21, 7)),
           MemoryReservation: S.optional(S.Number),
           MemorySwap: S.optional(S.Number),
@@ -6655,7 +6711,7 @@ function __c6(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          Warnings: S.optional(__S(2912, __c91, 0)),
+          Warnings: S.optional(__S(2944, __c92, 0)),
         }),
       ).annotate({ identifier: "ContainerUpdateResponse" });
   }
@@ -6668,7 +6724,7 @@ function __c7(j: number): any {
           id: S.String.pipe(T.Label()),
           version: S.Number.pipe(T.Query()),
           Name: S.optional(S.String),
-          Labels: S.optional(__S(3616, __c113, 0)),
+          Labels: S.optional(__S(3648, __c114, 0)),
           Role: S.optional(S.String),
           Availability: S.optional(S.String),
         }).pipe(T.Http({ method: "POST", uri: "/nodes/{id}/update", code: 200 })),
@@ -6683,10 +6739,10 @@ function __c8(j: number): any {
           id: S.String.pipe(T.Label()),
           version: S.Number.pipe(T.Query()),
           Name: S.optional(S.String),
-          Labels: S.optional(__S(3616, __c113, 0)),
+          Labels: S.optional(__S(3648, __c114, 0)),
           Data: S.optional(S.String.pipe(T.SensitiveValue({}))),
-          Driver: S.optional(__S(4032, __c126, 0)),
-          Templating: S.optional(__S(4032, __c126, 0)),
+          Driver: S.optional(__S(4064, __c127, 0)),
+          Templating: S.optional(__S(4064, __c127, 0)),
         }).pipe(T.Http({ method: "POST", uri: "/secrets/{id}/update", code: 200 })),
       ).annotate({ identifier: "UpdateSecretRequest" });
   }
@@ -6704,13 +6760,13 @@ function __c9(j: number): any {
             S.String.pipe(T.Header("X-Registry-Auth"), T.SensitiveValue({})),
           ),
           Name: S.optional(S.String),
-          Labels: S.optional(__S(3616, __c113, 0)),
-          TaskTemplate: S.optional(__S(1464, __c45, 24)),
-          Mode: S.optional(__S(1474, __c46, 2)),
-          UpdateConfig: S.optional(__S(1475, __c46, 3)),
-          RollbackConfig: S.optional(__S(1475, __c46, 3)),
-          Networks: S.optional(__S(1463, __c45, 23)),
-          EndpointSpec: S.optional(__S(1476, __c46, 4)),
+          Labels: S.optional(__S(3648, __c114, 0)),
+          TaskTemplate: S.optional(__S(1496, __c46, 24)),
+          Mode: S.optional(__S(1506, __c47, 2)),
+          UpdateConfig: S.optional(__S(1507, __c47, 3)),
+          RollbackConfig: S.optional(__S(1507, __c47, 3)),
+          Networks: S.optional(__S(1495, __c46, 23)),
+          EndpointSpec: S.optional(__S(1508, __c47, 4)),
         }).pipe(T.Http({ method: "POST", uri: "/services/{id}/update", code: 200 })),
       ).annotate({ identifier: "UpdateServiceRequest" });
   }
@@ -6725,13 +6781,13 @@ function __c10(j: number): any {
           rotateManagerToken: S.optional(S.Boolean.pipe(T.Query())),
           rotateManagerUnlockKey: S.optional(S.Boolean.pipe(T.Query())),
           Name: S.optional(S.String),
-          Labels: S.optional(__S(3616, __c113, 0)),
-          Orchestration: S.optional(S.NullOr(__S(4480, __c140, 0))),
-          Raft: S.optional(__S(4481, __c140, 1)),
-          Dispatcher: S.optional(S.NullOr(__S(4482, __c140, 2))),
-          CAConfig: S.optional(S.NullOr(__S(4485, __c140, 5))),
-          EncryptionConfig: S.optional(__S(4486, __c140, 6)),
-          TaskDefaults: S.optional(__S(4487, __c140, 7)),
+          Labels: S.optional(__S(3648, __c114, 0)),
+          Orchestration: S.optional(S.NullOr(__S(4512, __c141, 0))),
+          Raft: S.optional(__S(4513, __c141, 1)),
+          Dispatcher: S.optional(S.NullOr(__S(4514, __c141, 2))),
+          CAConfig: S.optional(S.NullOr(__S(4517, __c141, 5))),
+          EncryptionConfig: S.optional(__S(4518, __c141, 6)),
+          TaskDefaults: S.optional(__S(4519, __c141, 7)),
         }).pipe(T.Http({ method: "POST", uri: "/swarm/update", code: 200 })),
       ).annotate({ identifier: "UpdateSwarmRequest" });
   }
@@ -6743,7 +6799,7 @@ function __c11(j: number): any {
         S.Struct({
           name: S.String.pipe(T.Label()),
           version: S.Number.pipe(T.Query()),
-          Spec: S.optional(__S(1543, __c48, 7)),
+          Spec: S.optional(__S(1575, __c49, 7)),
         }).pipe(T.Http({ method: "PUT", uri: "/volumes/{name}", code: 200 })),
       ).annotate({ identifier: "UpdateVolumeRequest" });
   }
@@ -6785,7 +6841,7 @@ function __c14(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          VolumesDeleted: S.optional(__S(2912, __c91, 0)),
+          VolumesDeleted: S.optional(__S(2944, __c92, 0)),
           SpaceReclaimed: S.optional(S.Number),
         }),
       ).annotate({ identifier: "VolumePruneResponse" });
@@ -6910,24 +6966,24 @@ function __c17(j: number): any {
           AttachStdin: S.optional(S.Boolean),
           AttachStdout: S.optional(S.Boolean),
           AttachStderr: S.optional(S.Boolean),
-          ExposedPorts: S.optional(S.NullOr(__S(3552, __c111, 0))),
+          ExposedPorts: S.optional(S.NullOr(__S(3584, __c112, 0))),
           Tty: S.optional(S.Boolean),
           OpenStdin: S.optional(S.Boolean),
           StdinOnce: S.optional(S.Boolean),
-          Env: S.optional(__S(2912, __c91, 0)),
-          Cmd: S.optional(__S(2912, __c91, 0)),
-          Healthcheck: S.optional(__S(3520, __c110, 0)),
+          Env: S.optional(__S(2944, __c92, 0)),
+          Cmd: S.optional(__S(2944, __c92, 0)),
+          Healthcheck: S.optional(__S(3552, __c111, 0)),
           ArgsEscaped: S.optional(S.NullOr(S.Boolean)),
           Image: S.optional(S.String),
-          Volumes: S.optional(__S(3552, __c111, 0)),
+          Volumes: S.optional(__S(3584, __c112, 0)),
           WorkingDir: S.optional(S.String),
-          Entrypoint: S.optional(__S(2912, __c91, 0)),
+          Entrypoint: S.optional(__S(2944, __c92, 0)),
           NetworkDisabled: S.optional(S.NullOr(S.Boolean)),
-          OnBuild: S.optional(S.NullOr(__S(2912, __c91, 0))),
-          Labels: S.optional(__S(3616, __c113, 0)),
+          OnBuild: S.optional(S.NullOr(__S(2944, __c92, 0))),
+          Labels: S.optional(__S(3648, __c114, 0)),
           StopSignal: S.optional(S.NullOr(S.String)),
           StopTimeout: S.optional(S.NullOr(S.Number)),
-          Shell: S.optional(S.NullOr(__S(2912, __c91, 0))),
+          Shell: S.optional(S.NullOr(__S(2944, __c92, 0))),
         }),
       ).annotate({ identifier: "ContainerConfig" });
     case 9:
@@ -6945,7 +7001,7 @@ function __c17(j: number): any {
           Id: S.optional(S.String),
           Created: S.optional(S.NullOr(S.String)),
           Path: S.optional(S.String),
-          Args: S.optional(__S(2912, __c91, 0)),
+          Args: S.optional(__S(2944, __c92, 0)),
           State: S.optional(S.NullOr(__S(548, __c17, 4))),
           Image: S.optional(S.String),
           ResolvConfPath: S.optional(S.String),
@@ -6960,7 +7016,7 @@ function __c17(j: number): any {
           MountLabel: S.optional(S.String),
           ProcessLabel: S.optional(S.String),
           AppArmorProfile: S.optional(S.String),
-          ExecIDs: S.optional(S.NullOr(__S(2912, __c91, 0))),
+          ExecIDs: S.optional(S.NullOr(__S(2944, __c92, 0))),
           HostConfig: S.optional(__S(644, __c20, 4)),
           GraphDriver: S.optional(S.NullOr(__S(864, __c27, 0))),
           Storage: S.optional(S.NullOr(__S(551, __c17, 7))),
@@ -6982,7 +7038,7 @@ function __c18(j: number): any {
 function __c19(j: number): any {
   switch (j) {
     case 0:
-      return S.Array(__S(2912, __c91, 0));
+      return S.Array(__S(2944, __c92, 0));
   }
 }
 function __c20(j: number): any {
@@ -6991,7 +7047,7 @@ function __c20(j: number): any {
       return S.suspend(() =>
         S.Struct({
           Type: S.optional(S.String),
-          Config: S.optional(__S(3616, __c113, 0)),
+          Config: S.optional(__S(3648, __c114, 0)),
         }),
       ).annotate({ identifier: "HostConfigLogConfig" });
     case 1:
@@ -7024,7 +7080,7 @@ function __c20(j: number): any {
           CpusetCpus: S.optional(S.String),
           CpusetMems: S.optional(S.String),
           Devices: S.optional(__S(677, __c21, 5)),
-          DeviceCgroupRules: S.optional(__S(2912, __c91, 0)),
+          DeviceCgroupRules: S.optional(__S(2944, __c92, 0)),
           DeviceRequests: S.optional(__S(679, __c21, 7)),
           MemoryReservation: S.optional(S.Number),
           MemorySwap: S.optional(S.Number),
@@ -7038,7 +7094,7 @@ function __c20(j: number): any {
           CpuPercent: S.optional(S.Number),
           IOMaximumIOps: S.optional(S.Number),
           IOMaximumBandwidth: S.optional(S.Number),
-          Binds: S.optional(__S(2912, __c91, 0)),
+          Binds: S.optional(__S(2944, __c92, 0)),
           ContainerIDFile: S.optional(S.String),
           LogConfig: S.optional(__S(640, __c20, 0)),
           NetworkMode: S.optional(S.String),
@@ -7046,38 +7102,38 @@ function __c20(j: number): any {
           RestartPolicy: S.optional(__S(680, __c21, 8)),
           AutoRemove: S.optional(S.Boolean),
           VolumeDriver: S.optional(S.String),
-          VolumesFrom: S.optional(__S(2912, __c91, 0)),
+          VolumesFrom: S.optional(__S(2944, __c92, 0)),
           Mounts: S.optional(__S(773, __c24, 5)),
           ConsoleSize: S.optional(S.NullOr(__S(576, __c18, 0))),
-          Annotations: S.optional(__S(3616, __c113, 0)),
-          CapAdd: S.optional(__S(2912, __c91, 0)),
-          CapDrop: S.optional(__S(2912, __c91, 0)),
+          Annotations: S.optional(__S(3648, __c114, 0)),
+          CapAdd: S.optional(__S(2944, __c92, 0)),
+          CapDrop: S.optional(__S(2944, __c92, 0)),
           CgroupnsMode: S.optional(S.String),
-          Dns: S.optional(__S(2912, __c91, 0)),
-          DnsOptions: S.optional(__S(2912, __c91, 0)),
-          DnsSearch: S.optional(__S(2912, __c91, 0)),
-          ExtraHosts: S.optional(__S(2912, __c91, 0)),
-          GroupAdd: S.optional(__S(2912, __c91, 0)),
+          Dns: S.optional(__S(2944, __c92, 0)),
+          DnsOptions: S.optional(__S(2944, __c92, 0)),
+          DnsSearch: S.optional(__S(2944, __c92, 0)),
+          ExtraHosts: S.optional(__S(2944, __c92, 0)),
+          GroupAdd: S.optional(__S(2944, __c92, 0)),
           IpcMode: S.optional(S.String),
           Cgroup: S.optional(S.String),
-          Links: S.optional(__S(2912, __c91, 0)),
+          Links: S.optional(__S(2944, __c92, 0)),
           OomScoreAdj: S.optional(S.Number),
           PidMode: S.optional(S.String),
           Privileged: S.optional(S.Boolean),
           PublishAllPorts: S.optional(S.Boolean),
           ReadonlyRootfs: S.optional(S.Boolean),
-          SecurityOpt: S.optional(__S(2912, __c91, 0)),
-          StorageOpt: S.optional(__S(3616, __c113, 0)),
-          Tmpfs: S.optional(__S(3616, __c113, 0)),
+          SecurityOpt: S.optional(__S(2944, __c92, 0)),
+          StorageOpt: S.optional(__S(3648, __c114, 0)),
+          Tmpfs: S.optional(__S(3648, __c114, 0)),
           UTSMode: S.optional(S.String),
           UsernsMode: S.optional(S.String),
           ShmSize: S.optional(S.Number),
-          Sysctls: S.optional(S.NullOr(__S(3616, __c113, 0))),
+          Sysctls: S.optional(S.NullOr(__S(3648, __c114, 0))),
           Runtime: S.optional(S.NullOr(S.String)),
           Umask: S.optional(S.NullOr(S.Number)),
           Isolation: S.optional(S.String),
-          MaskedPaths: S.optional(__S(2912, __c91, 0)),
-          ReadonlyPaths: S.optional(__S(2912, __c91, 0)),
+          MaskedPaths: S.optional(__S(2944, __c92, 0)),
+          ReadonlyPaths: S.optional(__S(2944, __c92, 0)),
         }),
       ).annotate({ identifier: "HostConfig" });
   }
@@ -7117,9 +7173,9 @@ function __c21(j: number): any {
         S.Struct({
           Driver: S.optional(S.String),
           Count: S.optional(S.Number),
-          DeviceIDs: S.optional(__S(2912, __c91, 0)),
+          DeviceIDs: S.optional(__S(2944, __c92, 0)),
           Capabilities: S.optional(__S(608, __c19, 0)),
-          Options: S.optional(__S(3616, __c113, 0)),
+          Options: S.optional(__S(3648, __c114, 0)),
         }),
       ).annotate({ identifier: "DeviceRequest" });
     case 7:
@@ -7139,7 +7195,7 @@ function __c22(j: number): any {
       return S.suspend(() =>
         S.Struct({
           Name: S.optional(S.String),
-          Options: S.optional(__S(3616, __c113, 0)),
+          Options: S.optional(__S(3648, __c114, 0)),
         }),
       ).annotate({ identifier: "MountVolumeOptionsDriverConfig" });
   }
@@ -7174,7 +7230,7 @@ function __c24(j: number): any {
       return S.suspend(() =>
         S.Struct({
           NoCopy: S.optional(S.Boolean),
-          Labels: S.optional(__S(3616, __c113, 0)),
+          Labels: S.optional(__S(3648, __c114, 0)),
           DriverConfig: S.optional(__S(704, __c22, 0)),
           Subpath: S.optional(S.String),
         }),
@@ -7214,7 +7270,7 @@ function __c24(j: number): any {
 function __c25(j: number): any {
   switch (j) {
     case 0:
-      return S.Record(S.String, __S(4545, __c142, 1));
+      return S.Record(S.String, __S(4577, __c143, 1));
   }
 }
 function __c26(j: number): any {
@@ -7225,7 +7281,7 @@ function __c26(j: number): any {
           architecture: S.optional(S.String),
           os: S.optional(S.String),
           os_version: S.optional(S.String.pipe(T.Body("os.version"))),
-          os_features: S.optional(__S(2912, __c91, 0).pipe(T.Body("os.features"))),
+          os_features: S.optional(__S(2944, __c92, 0).pipe(T.Body("os.features"))),
           variant: S.optional(S.String),
         }),
       ).annotate({ identifier: "OCIPlatform" });
@@ -7235,8 +7291,8 @@ function __c26(j: number): any {
           mediaType: S.optional(S.String),
           digest: S.optional(S.String),
           size: S.optional(S.Number),
-          urls: S.optional(S.NullOr(__S(2912, __c91, 0))),
-          annotations: S.optional(S.NullOr(__S(3616, __c113, 0))),
+          urls: S.optional(S.NullOr(__S(2944, __c92, 0))),
+          annotations: S.optional(S.NullOr(__S(3648, __c114, 0))),
           data: S.optional(S.NullOr(S.String)),
           platform: S.optional(S.NullOr(__S(832, __c26, 0))),
           artifactType: S.optional(S.NullOr(S.String)),
@@ -7250,7 +7306,7 @@ function __c27(j: number): any {
       return S.suspend(() =>
         S.Struct({
           Name: S.String,
-          Data: __S(3616, __c113, 0),
+          Data: __S(3648, __c114, 0),
         }),
       ).annotate({ identifier: "DriverData" });
   }
@@ -7313,7 +7369,7 @@ function __c31(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          ContainersDeleted: S.optional(__S(2912, __c91, 0)),
+          ContainersDeleted: S.optional(__S(2944, __c92, 0)),
           SpaceReclaimed: S.optional(S.Number),
         }),
       ).annotate({ identifier: "ContainerPruneResponse" });
@@ -7408,7 +7464,7 @@ function __c32(j: number): any {
     case 11:
       return S.suspend(() =>
         S.Struct({
-          io_service_bytes_recursive: S.optional(__S(1034, __c32, 10)),
+          io_service_bytes_recursive: S.optional(S.NullOr(__S(1034, __c32, 10))),
           io_serviced_recursive: S.optional(S.NullOr(__S(1034, __c32, 10))),
           io_queue_recursive: S.optional(S.NullOr(__S(1034, __c32, 10))),
           io_service_time_recursive: S.optional(S.NullOr(__S(1034, __c32, 10))),
@@ -7445,6 +7501,14 @@ function __c32(j: number): any {
           precpu_stats: S.optional(S.NullOr(__S(1027, __c32, 3))),
         }),
       ).annotate({ identifier: "ContainerStatsResponse" });
+    case 14:
+      return S.Array(__S(1037, __c32, 13));
+    case 15:
+      return S.suspend(() =>
+        S.Struct({
+          items: __S(1038, __c32, 14),
+        }),
+      ).annotate({ identifier: "ContainerStatsStreamResponse" });
   }
 }
 function __c33(j: number): any {
@@ -7459,7 +7523,7 @@ function __c33(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          Titles: S.optional(__S(2912, __c91, 0)),
+          Titles: S.optional(__S(2944, __c92, 0)),
           Processes: S.optional(__S(608, __c19, 0)),
         }),
       ).annotate({ identifier: "ContainerTopResponse" });
@@ -7471,9 +7535,9 @@ function __c34(j: number): any {
       return S.suspend(() =>
         S.Struct({
           Name: S.optional(S.String),
-          Labels: S.optional(__S(3616, __c113, 0)),
+          Labels: S.optional(__S(3648, __c114, 0)),
           Data: S.optional(S.String),
-          Templating: S.optional(__S(4032, __c126, 0)),
+          Templating: S.optional(__S(4064, __c127, 0)),
         }).pipe(T.Http({ method: "POST", uri: "/configs/create", code: 200 })),
       ).annotate({ identifier: "CreateConfigRequest" });
   }
@@ -7497,24 +7561,24 @@ function __c35(j: number): any {
           AttachStdin: S.optional(S.Boolean),
           AttachStdout: S.optional(S.Boolean),
           AttachStderr: S.optional(S.Boolean),
-          ExposedPorts: S.optional(S.NullOr(__S(3552, __c111, 0))),
+          ExposedPorts: S.optional(S.NullOr(__S(3584, __c112, 0))),
           Tty: S.optional(S.Boolean),
           OpenStdin: S.optional(S.Boolean),
           StdinOnce: S.optional(S.Boolean),
-          Env: S.optional(__S(2912, __c91, 0)),
-          Cmd: S.optional(__S(2912, __c91, 0)),
-          Healthcheck: S.optional(__S(3520, __c110, 0)),
+          Env: S.optional(__S(2944, __c92, 0)),
+          Cmd: S.optional(__S(2944, __c92, 0)),
+          Healthcheck: S.optional(__S(3552, __c111, 0)),
           ArgsEscaped: S.optional(S.NullOr(S.Boolean)),
           Image: S.optional(S.String),
-          Volumes: S.optional(__S(3552, __c111, 0)),
+          Volumes: S.optional(__S(3584, __c112, 0)),
           WorkingDir: S.optional(S.String),
-          Entrypoint: S.optional(__S(2912, __c91, 0)),
+          Entrypoint: S.optional(__S(2944, __c92, 0)),
           NetworkDisabled: S.optional(S.NullOr(S.Boolean)),
-          OnBuild: S.optional(S.NullOr(__S(2912, __c91, 0))),
-          Labels: S.optional(__S(3616, __c113, 0)),
+          OnBuild: S.optional(S.NullOr(__S(2944, __c92, 0))),
+          Labels: S.optional(__S(3648, __c114, 0)),
           StopSignal: S.optional(S.NullOr(S.String)),
           StopTimeout: S.optional(S.NullOr(S.Number)),
-          Shell: S.optional(S.NullOr(__S(2912, __c91, 0))),
+          Shell: S.optional(S.NullOr(__S(2944, __c92, 0))),
           HostConfig: S.optional(__S(644, __c20, 4)),
           NetworkingConfig: S.optional(__S(1120, __c35, 0)),
         }).pipe(T.Http({ method: "POST", uri: "/containers/create", code: 200 })),
@@ -7523,7 +7587,7 @@ function __c35(j: number): any {
       return S.suspend(() =>
         S.Struct({
           Id: S.String,
-          Warnings: __S(2912, __c91, 0),
+          Warnings: __S(2944, __c92, 0),
         }),
       ).annotate({ identifier: "ContainerCreateResponse" });
   }
@@ -7538,7 +7602,7 @@ function __c36(j: number): any {
           repo: S.optional(S.String.pipe(T.Query())),
           tag: S.optional(S.String.pipe(T.Query())),
           message: S.optional(S.String.pipe(T.Query())),
-          changes: S.optional(__S(2912, __c91, 0).pipe(T.Query())),
+          changes: S.optional(__S(2944, __c92, 0).pipe(T.Query())),
           platform: S.optional(S.String.pipe(T.Query())),
           xRegistryAuth: S.optional(
             S.String.pipe(T.Header("X-Registry-Auth"), T.SensitiveValue({})),
@@ -7560,6 +7624,51 @@ function __c37(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          current: S.optional(S.Number),
+          total: S.optional(S.Number),
+          start: S.optional(S.Number),
+          hidecounts: S.optional(S.Boolean),
+          units: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "DockerProgressDetail" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          code: S.optional(S.Number),
+          message: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "DockerProgressErrorDetail" });
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          id: S.optional(S.String),
+          stream: S.optional(S.String),
+          status: S.optional(S.String),
+          progress: S.optional(S.String),
+          error: S.optional(S.String),
+          from: S.optional(S.String),
+          progressDetail: S.optional(__S(1184, __c37, 0)),
+          errorDetail: S.optional(__S(1185, __c37, 1)),
+          aux: S.optional(S.Unknown),
+          time: S.optional(S.Number),
+          timeNano: S.optional(S.Number),
+        }),
+      ).annotate({ identifier: "DockerProgressEvent" });
+    case 3:
+      return S.Array(__S(1186, __c37, 2));
+    case 4:
+      return S.suspend(() =>
+        S.Struct({
+          items: __S(1187, __c37, 3),
+        }),
+      ).annotate({ identifier: "CreateImageResponse" });
+  }
+}
+function __c38(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
           Name: S.String,
           Driver: S.optional(S.String),
           Scope: S.optional(S.String),
@@ -7567,12 +7676,12 @@ function __c37(j: number): any {
           Attachable: S.optional(S.Boolean),
           Ingress: S.optional(S.Boolean),
           ConfigOnly: S.optional(S.Boolean),
-          ConfigFrom: S.optional(__S(1216, __c38, 0)),
-          IPAM: S.optional(__S(1219, __c38, 3)),
+          ConfigFrom: S.optional(__S(1248, __c39, 0)),
+          IPAM: S.optional(__S(1251, __c39, 3)),
           EnableIPv4: S.optional(S.Boolean),
           EnableIPv6: S.optional(S.Boolean),
-          Options: S.optional(__S(3616, __c113, 0)),
-          Labels: S.optional(__S(3616, __c113, 0)),
+          Options: S.optional(__S(3648, __c114, 0)),
+          Labels: S.optional(__S(3648, __c114, 0)),
         }).pipe(T.Http({ method: "POST", uri: "/networks/create", code: 200 })),
       ).annotate({ identifier: "CreateNetworkRequest" });
     case 1:
@@ -7584,7 +7693,7 @@ function __c37(j: number): any {
       ).annotate({ identifier: "NetworkCreateResponse" });
   }
 }
-function __c38(j: number): any {
+function __c39(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7598,22 +7707,22 @@ function __c38(j: number): any {
           Subnet: S.optional(S.String),
           IPRange: S.optional(S.String),
           Gateway: S.optional(S.String),
-          AuxiliaryAddresses: S.optional(__S(3616, __c113, 0)),
+          AuxiliaryAddresses: S.optional(__S(3648, __c114, 0)),
         }),
       ).annotate({ identifier: "IPAMConfig" });
     case 2:
-      return S.Array(__S(1217, __c38, 1));
+      return S.Array(__S(1249, __c39, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
           Driver: S.optional(S.String),
-          Config: S.optional(__S(1218, __c38, 2)),
-          Options: S.optional(__S(3616, __c113, 0)),
+          Config: S.optional(__S(1250, __c39, 2)),
+          Options: S.optional(__S(3648, __c114, 0)),
         }),
       ).annotate({ identifier: "IPAM" });
   }
 }
-function __c39(j: number): any {
+function __c40(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7631,21 +7740,21 @@ function __c39(j: number): any {
       ).annotate({ identifier: "CreatePluginRequest" });
   }
 }
-function __c40(j: number): any {
+function __c41(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           Name: S.optional(S.String),
-          Labels: S.optional(__S(3616, __c113, 0)),
+          Labels: S.optional(__S(3648, __c114, 0)),
           Data: S.optional(S.String.pipe(T.SensitiveValue({}))),
-          Driver: S.optional(__S(4032, __c126, 0)),
-          Templating: S.optional(__S(4032, __c126, 0)),
+          Driver: S.optional(__S(4064, __c127, 0)),
+          Templating: S.optional(__S(4064, __c127, 0)),
         }).pipe(T.Http({ method: "POST", uri: "/secrets/create", code: 200 })),
       ).annotate({ identifier: "CreateSecretRequest" });
   }
 }
-function __c41(j: number): any {
+function __c42(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7654,39 +7763,39 @@ function __c41(j: number): any {
             S.String.pipe(T.Header("X-Registry-Auth"), T.SensitiveValue({})),
           ),
           Name: S.optional(S.String),
-          Labels: S.optional(__S(3616, __c113, 0)),
-          TaskTemplate: S.optional(__S(1464, __c45, 24)),
-          Mode: S.optional(__S(1474, __c46, 2)),
-          UpdateConfig: S.optional(__S(1475, __c46, 3)),
-          RollbackConfig: S.optional(__S(1475, __c46, 3)),
-          Networks: S.optional(__S(1463, __c45, 23)),
-          EndpointSpec: S.optional(__S(1476, __c46, 4)),
+          Labels: S.optional(__S(3648, __c114, 0)),
+          TaskTemplate: S.optional(__S(1496, __c46, 24)),
+          Mode: S.optional(__S(1506, __c47, 2)),
+          UpdateConfig: S.optional(__S(1507, __c47, 3)),
+          RollbackConfig: S.optional(__S(1507, __c47, 3)),
+          Networks: S.optional(__S(1495, __c46, 23)),
+          EndpointSpec: S.optional(__S(1508, __c47, 4)),
         }).pipe(T.Http({ method: "POST", uri: "/services/create", code: 200 })),
       ).annotate({ identifier: "CreateServiceRequest" });
     case 1:
       return S.suspend(() =>
         S.Struct({
           ID: S.optional(S.String),
-          Warnings: S.optional(S.NullOr(__S(2912, __c91, 0))),
+          Warnings: S.optional(S.NullOr(__S(2944, __c92, 0))),
         }),
       ).annotate({ identifier: "ServiceCreateResponse" });
   }
 }
-function __c42(j: number): any {
+function __c43(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           Name: S.optional(S.String),
           Description: S.optional(S.String),
-          Value: S.optional(__S(2912, __c91, 0)),
+          Value: S.optional(__S(2944, __c92, 0)),
         }),
       ).annotate({ identifier: "PluginPrivilege" });
     case 1:
-      return S.Array(__S(1344, __c42, 0));
+      return S.Array(__S(1376, __c43, 0));
   }
 }
-function __c43(j: number): any {
+function __c44(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7705,22 +7814,22 @@ function __c43(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          NamedResourceSpec: S.optional(__S(1376, __c43, 0)),
-          DiscreteResourceSpec: S.optional(__S(1377, __c43, 1)),
+          NamedResourceSpec: S.optional(__S(1408, __c44, 0)),
+          DiscreteResourceSpec: S.optional(__S(1409, __c44, 1)),
         }),
       ).annotate({ identifier: "GenericResourcesItem" });
     case 3:
-      return S.Array(__S(1378, __c43, 2));
+      return S.Array(__S(1410, __c44, 2));
   }
 }
-function __c44(j: number): any {
+function __c45(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           NanoCPUs: S.optional(S.Number),
           MemoryBytes: S.optional(S.Number),
-          GenericResources: S.optional(__S(1379, __c43, 3)),
+          GenericResources: S.optional(__S(1411, __c44, 3)),
         }),
       ).annotate({ identifier: "ResourceObject" });
     case 1:
@@ -7732,7 +7841,7 @@ function __c44(j: number): any {
       ).annotate({ identifier: "Platform" });
   }
 }
-function __c45(j: number): any {
+function __c46(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7740,7 +7849,7 @@ function __c45(j: number): any {
           Name: S.optional(S.String),
           Remote: S.optional(S.String),
           Disabled: S.optional(S.Boolean),
-          PluginPrivilege: S.optional(__S(1345, __c42, 1)),
+          PluginPrivilege: S.optional(__S(1377, __c43, 1)),
         }),
       ).annotate({ identifier: "TaskSpecPluginSpec" });
     case 1:
@@ -7777,19 +7886,19 @@ function __c45(j: number): any {
     case 5:
       return S.suspend(() =>
         S.Struct({
-          CredentialSpec: S.optional(__S(1441, __c45, 1)),
-          SELinuxContext: S.optional(__S(1442, __c45, 2)),
-          Seccomp: S.optional(__S(1443, __c45, 3)),
-          AppArmor: S.optional(__S(1444, __c45, 4)),
+          CredentialSpec: S.optional(__S(1473, __c46, 1)),
+          SELinuxContext: S.optional(__S(1474, __c46, 2)),
+          Seccomp: S.optional(__S(1475, __c46, 3)),
+          AppArmor: S.optional(__S(1476, __c46, 4)),
           NoNewPrivileges: S.optional(S.Boolean),
         }),
       ).annotate({ identifier: "TaskSpecContainerSpecPrivileges" });
     case 6:
       return S.suspend(() =>
         S.Struct({
-          Nameservers: S.optional(__S(2912, __c91, 0)),
-          Search: S.optional(__S(2912, __c91, 0)),
-          Options: S.optional(__S(2912, __c91, 0)),
+          Nameservers: S.optional(__S(2944, __c92, 0)),
+          Search: S.optional(__S(2944, __c92, 0)),
+          Options: S.optional(__S(2944, __c92, 0)),
         }),
       ).annotate({ identifier: "TaskSpecContainerSpecDNSConfig" });
     case 7:
@@ -7804,54 +7913,54 @@ function __c45(j: number): any {
     case 8:
       return S.suspend(() =>
         S.Struct({
-          File: S.optional(__S(1447, __c45, 7)),
+          File: S.optional(__S(1479, __c46, 7)),
           SecretID: S.optional(S.String),
           SecretName: S.optional(S.String),
         }),
       ).annotate({ identifier: "TaskSpecContainerSpecSecretsItem" });
     case 9:
-      return S.Array(__S(1448, __c45, 8));
+      return S.Array(__S(1480, __c46, 8));
     case 10:
       return S.suspend(() =>
         S.Struct({
-          File: S.optional(__S(1447, __c45, 7)),
+          File: S.optional(__S(1479, __c46, 7)),
           Runtime: S.optional(S.Unknown),
           ConfigID: S.optional(S.String),
           ConfigName: S.optional(S.String),
         }),
       ).annotate({ identifier: "TaskSpecContainerSpecConfigsItem" });
     case 11:
-      return S.Array(__S(1450, __c45, 10));
+      return S.Array(__S(1482, __c46, 10));
     case 12:
       return S.suspend(() =>
         S.Struct({
           Image: S.optional(S.String),
-          Labels: S.optional(__S(3616, __c113, 0)),
-          Command: S.optional(__S(2912, __c91, 0)),
-          Args: S.optional(__S(2912, __c91, 0)),
+          Labels: S.optional(__S(3648, __c114, 0)),
+          Command: S.optional(__S(2944, __c92, 0)),
+          Args: S.optional(__S(2944, __c92, 0)),
           Hostname: S.optional(S.String),
-          Env: S.optional(__S(2912, __c91, 0)),
+          Env: S.optional(__S(2944, __c92, 0)),
           Dir: S.optional(S.String),
           User: S.optional(S.String),
-          Groups: S.optional(__S(2912, __c91, 0)),
-          Privileges: S.optional(__S(1445, __c45, 5)),
+          Groups: S.optional(__S(2944, __c92, 0)),
+          Privileges: S.optional(__S(1477, __c46, 5)),
           TTY: S.optional(S.Boolean),
           OpenStdin: S.optional(S.Boolean),
           ReadOnly: S.optional(S.Boolean),
           Mounts: S.optional(__S(773, __c24, 5)),
           StopSignal: S.optional(S.String),
           StopGracePeriod: S.optional(S.Number),
-          Healthcheck: S.optional(__S(3520, __c110, 0)),
-          Hosts: S.optional(__S(2912, __c91, 0)),
-          DNSConfig: S.optional(__S(1446, __c45, 6)),
-          Secrets: S.optional(__S(1449, __c45, 9)),
+          Healthcheck: S.optional(__S(3552, __c111, 0)),
+          Hosts: S.optional(__S(2944, __c92, 0)),
+          DNSConfig: S.optional(__S(1478, __c46, 6)),
+          Secrets: S.optional(__S(1481, __c46, 9)),
           OomScoreAdj: S.optional(S.Number),
-          Configs: S.optional(__S(1451, __c45, 11)),
+          Configs: S.optional(__S(1483, __c46, 11)),
           Isolation: S.optional(S.String),
           Init: S.optional(S.NullOr(S.Boolean)),
-          Sysctls: S.optional(__S(3616, __c113, 0)),
-          CapabilityAdd: S.optional(__S(2912, __c91, 0)),
-          CapabilityDrop: S.optional(__S(2912, __c91, 0)),
+          Sysctls: S.optional(__S(3648, __c114, 0)),
+          CapabilityAdd: S.optional(__S(2944, __c92, 0)),
+          CapabilityDrop: S.optional(__S(2944, __c92, 0)),
           Ulimits: S.optional(__S(737, __c23, 1)),
         }),
       ).annotate({ identifier: "TaskSpecContainerSpec" });
@@ -7872,8 +7981,8 @@ function __c45(j: number): any {
     case 15:
       return S.suspend(() =>
         S.Struct({
-          Limits: S.optional(__S(1454, __c45, 14)),
-          Reservations: S.optional(__S(1408, __c44, 0)),
+          Limits: S.optional(__S(1486, __c46, 14)),
+          Reservations: S.optional(__S(1440, __c45, 0)),
           SwapBytes: S.optional(S.NullOr(S.Number)),
           MemorySwappiness: S.optional(S.NullOr(S.Number)),
         }),
@@ -7896,44 +8005,44 @@ function __c45(j: number): any {
     case 18:
       return S.suspend(() =>
         S.Struct({
-          Spread: S.optional(__S(1457, __c45, 17)),
+          Spread: S.optional(__S(1489, __c46, 17)),
         }),
       ).annotate({ identifier: "TaskSpecPlacementPreferencesItem" });
     case 19:
-      return S.Array(__S(1458, __c45, 18));
+      return S.Array(__S(1490, __c46, 18));
     case 20:
-      return S.Array(__S(1409, __c44, 1));
+      return S.Array(__S(1441, __c45, 1));
     case 21:
       return S.suspend(() =>
         S.Struct({
-          Constraints: S.optional(__S(2912, __c91, 0)),
-          Preferences: S.optional(__S(1459, __c45, 19)),
+          Constraints: S.optional(__S(2944, __c92, 0)),
+          Preferences: S.optional(__S(1491, __c46, 19)),
           MaxReplicas: S.optional(S.Number),
-          Platforms: S.optional(__S(1460, __c45, 20)),
+          Platforms: S.optional(__S(1492, __c46, 20)),
         }),
       ).annotate({ identifier: "TaskSpecPlacement" });
     case 22:
       return S.suspend(() =>
         S.Struct({
           Target: S.optional(S.String),
-          Aliases: S.optional(__S(2912, __c91, 0)),
-          DriverOpts: S.optional(__S(3616, __c113, 0)),
+          Aliases: S.optional(__S(2944, __c92, 0)),
+          DriverOpts: S.optional(__S(3648, __c114, 0)),
         }),
       ).annotate({ identifier: "NetworkAttachmentConfig" });
     case 23:
-      return S.Array(__S(1462, __c45, 22));
+      return S.Array(__S(1494, __c46, 22));
     case 24:
       return S.suspend(() =>
         S.Struct({
-          PluginSpec: S.optional(__S(1440, __c45, 0)),
-          ContainerSpec: S.optional(__S(1452, __c45, 12)),
-          NetworkAttachmentSpec: S.optional(__S(1453, __c45, 13)),
-          Resources: S.optional(__S(1455, __c45, 15)),
-          RestartPolicy: S.optional(__S(1456, __c45, 16)),
-          Placement: S.optional(__S(1461, __c45, 21)),
+          PluginSpec: S.optional(__S(1472, __c46, 0)),
+          ContainerSpec: S.optional(__S(1484, __c46, 12)),
+          NetworkAttachmentSpec: S.optional(__S(1485, __c46, 13)),
+          Resources: S.optional(__S(1487, __c46, 15)),
+          RestartPolicy: S.optional(__S(1488, __c46, 16)),
+          Placement: S.optional(__S(1493, __c46, 21)),
           ForceUpdate: S.optional(S.Number),
           Runtime: S.optional(S.String),
-          Networks: S.optional(__S(1463, __c45, 23)),
+          Networks: S.optional(__S(1495, __c46, 23)),
           LogDriver: S.optional(__S(704, __c22, 0)),
         }),
       ).annotate({ identifier: "TaskSpec" });
@@ -7948,10 +8057,10 @@ function __c45(j: number): any {
         }),
       ).annotate({ identifier: "EndpointPortConfig" });
     case 26:
-      return S.Array(__S(1465, __c45, 25));
+      return S.Array(__S(1497, __c46, 25));
   }
 }
-function __c46(j: number): any {
+function __c47(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7969,9 +8078,9 @@ function __c46(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          Replicated: S.optional(__S(1472, __c46, 0)),
+          Replicated: S.optional(__S(1504, __c47, 0)),
           Global: S.optional(S.Unknown),
-          ReplicatedJob: S.optional(__S(1473, __c46, 1)),
+          ReplicatedJob: S.optional(__S(1505, __c47, 1)),
           GlobalJob: S.optional(S.Unknown),
         }),
       ).annotate({ identifier: "CreateServiceRequestMode" });
@@ -7990,26 +8099,26 @@ function __c46(j: number): any {
       return S.suspend(() =>
         S.Struct({
           Mode: S.optional(S.String),
-          Ports: S.optional(__S(1466, __c45, 26)),
+          Ports: S.optional(__S(1498, __c46, 26)),
         }),
       ).annotate({ identifier: "EndpointSpec" });
   }
 }
-function __c47(j: number): any {
+function __c48(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           Name: S.optional(S.String),
           Driver: S.optional(S.String),
-          DriverOpts: S.optional(__S(3616, __c113, 0)),
-          Labels: S.optional(__S(3616, __c113, 0)),
-          ClusterVolumeSpec: S.optional(__S(1543, __c48, 7)),
+          DriverOpts: S.optional(__S(3648, __c114, 0)),
+          Labels: S.optional(__S(3648, __c114, 0)),
+          ClusterVolumeSpec: S.optional(__S(1575, __c49, 7)),
         }).pipe(T.Http({ method: "POST", uri: "/volumes/create", code: 200 })),
       ).annotate({ identifier: "CreateVolumeRequest" });
   }
 }
-function __c48(j: number): any {
+function __c49(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -8019,20 +8128,20 @@ function __c48(j: number): any {
         }),
       ).annotate({ identifier: "ClusterVolumeSpecAccessModeSecretsItem" });
     case 1:
-      return S.Array(__S(1536, __c48, 0));
+      return S.Array(__S(1568, __c49, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          Segments: S.optional(__S(3616, __c113, 0)),
+          Segments: S.optional(__S(3648, __c114, 0)),
         }),
       ).annotate({ identifier: "Topology" });
     case 3:
-      return S.Array(__S(1538, __c48, 2));
+      return S.Array(__S(1570, __c49, 2));
     case 4:
       return S.suspend(() =>
         S.Struct({
-          Requisite: S.optional(__S(1539, __c48, 3)),
-          Preferred: S.optional(__S(1539, __c48, 3)),
+          Requisite: S.optional(__S(1571, __c49, 3)),
+          Preferred: S.optional(__S(1571, __c49, 3)),
         }),
       ).annotate({ identifier: "ClusterVolumeSpecAccessModeAccessibilityRequirements" });
     case 5:
@@ -8048,9 +8157,9 @@ function __c48(j: number): any {
           Scope: S.optional(S.String),
           Sharing: S.optional(S.String),
           MountVolume: S.optional(S.Unknown),
-          Secrets: S.optional(__S(1537, __c48, 1)),
-          AccessibilityRequirements: S.optional(__S(1540, __c48, 4)),
-          CapacityRange: S.optional(__S(1541, __c48, 5)),
+          Secrets: S.optional(__S(1569, __c49, 1)),
+          AccessibilityRequirements: S.optional(__S(1572, __c49, 4)),
+          CapacityRange: S.optional(__S(1573, __c49, 5)),
           Availability: S.optional(S.String),
         }),
       ).annotate({ identifier: "ClusterVolumeSpecAccessMode" });
@@ -8058,20 +8167,20 @@ function __c48(j: number): any {
       return S.suspend(() =>
         S.Struct({
           Group: S.optional(S.String),
-          AccessMode: S.optional(__S(1542, __c48, 6)),
+          AccessMode: S.optional(__S(1574, __c49, 6)),
         }),
       ).annotate({ identifier: "ClusterVolumeSpec" });
   }
 }
-function __c49(j: number): any {
+function __c50(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           CapacityBytes: S.optional(S.Number),
-          VolumeContext: S.optional(__S(3616, __c113, 0)),
+          VolumeContext: S.optional(__S(3648, __c114, 0)),
           VolumeID: S.optional(S.String),
-          AccessibleTopology: S.optional(__S(1539, __c48, 3)),
+          AccessibleTopology: S.optional(__S(1571, __c49, 3)),
         }),
       ).annotate({ identifier: "ClusterVolumeInfo" });
     case 1:
@@ -8079,21 +8188,21 @@ function __c49(j: number): any {
         S.Struct({
           NodeID: S.optional(S.String),
           State: S.optional(S.String),
-          PublishContext: S.optional(__S(3616, __c113, 0)),
+          PublishContext: S.optional(__S(3648, __c114, 0)),
         }),
       ).annotate({ identifier: "ClusterVolumePublishStatusItem" });
     case 2:
-      return S.Array(__S(1569, __c49, 1));
+      return S.Array(__S(1601, __c50, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
           ID: S.optional(S.String),
-          Version: S.optional(__S(4064, __c127, 0)),
+          Version: S.optional(__S(4096, __c128, 0)),
           CreatedAt: S.optional(S.String),
           UpdatedAt: S.optional(S.String),
-          Spec: S.optional(__S(1543, __c48, 7)),
-          Info: S.optional(__S(1568, __c49, 0)),
-          PublishStatus: S.optional(__S(1570, __c49, 2)),
+          Spec: S.optional(__S(1575, __c49, 7)),
+          Info: S.optional(__S(1600, __c50, 0)),
+          PublishStatus: S.optional(__S(1602, __c50, 2)),
         }),
       ).annotate({ identifier: "ClusterVolume" });
     case 4:
@@ -8110,17 +8219,17 @@ function __c49(j: number): any {
           Driver: S.String,
           Mountpoint: S.String,
           CreatedAt: S.optional(S.String),
-          Status: S.optional(__S(3552, __c111, 0)),
-          Labels: __S(3616, __c113, 0),
+          Status: S.optional(__S(3584, __c112, 0)),
+          Labels: __S(3648, __c114, 0),
           Scope: S.String,
-          ClusterVolume: S.optional(__S(1571, __c49, 3)),
-          Options: __S(3616, __c113, 0),
-          UsageData: S.optional(S.NullOr(__S(1572, __c49, 4))),
+          ClusterVolume: S.optional(__S(1603, __c50, 3)),
+          Options: __S(3648, __c114, 0),
+          UsageData: S.optional(S.NullOr(__S(1604, __c50, 4))),
         }),
       ).annotate({ identifier: "Volume" });
   }
 }
-function __c50(j: number): any {
+function __c51(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -8130,7 +8239,7 @@ function __c50(j: number): any {
       ).annotate({ identifier: "DeleteConfigRequest" });
   }
 }
-function __c51(j: number): any {
+function __c52(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -8143,7 +8252,7 @@ function __c51(j: number): any {
       ).annotate({ identifier: "DeleteContainerRequest" });
   }
 }
-function __c52(j: number): any {
+function __c53(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -8151,16 +8260,16 @@ function __c52(j: number): any {
           name: S.String.pipe(T.Label()),
           force: S.optional(S.Boolean.pipe(T.Query())),
           noprune: S.optional(S.Boolean.pipe(T.Query())),
-          platforms: S.optional(__S(2912, __c91, 0).pipe(T.Query())),
+          platforms: S.optional(__S(2944, __c92, 0).pipe(T.Query())),
         }).pipe(T.Http({ method: "DELETE", uri: "/images/{name}", code: 200 })),
       ).annotate({ identifier: "DeleteImageRequest" });
     case 1:
-      return S.suspend(() => __S(1697, __c53, 1).pipe(T.RawResponseRoot())).annotate({
+      return S.suspend(() => __S(1729, __c54, 1).pipe(T.RawResponseRoot())).annotate({
         identifier: "DeleteImageResponse",
       });
   }
 }
-function __c53(j: number): any {
+function __c54(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -8170,10 +8279,10 @@ function __c53(j: number): any {
         }),
       ).annotate({ identifier: "ImageDeleteResponseItem" });
     case 1:
-      return S.Array(__S(1696, __c53, 0));
+      return S.Array(__S(1728, __c54, 0));
   }
 }
-function __c54(j: number): any {
+function __c55(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -8183,7 +8292,7 @@ function __c54(j: number): any {
       ).annotate({ identifier: "DeleteNetworkRequest" });
   }
 }
-function __c55(j: number): any {
+function __c56(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -8194,7 +8303,7 @@ function __c55(j: number): any {
       ).annotate({ identifier: "DeleteNodeRequest" });
   }
 }
-function __c56(j: number): any {
+function __c57(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -8205,46 +8314,46 @@ function __c56(j: number): any {
       ).annotate({ identifier: "DeletePluginRequest" });
   }
 }
-function __c57(j: number): any {
+function __c58(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           Name: S.String,
           Description: S.String,
-          Settable: __S(2912, __c91, 0),
+          Settable: __S(2944, __c92, 0),
           Source: S.String,
           Destination: S.String,
           Type: S.String,
-          Options: __S(2912, __c91, 0),
+          Options: __S(2944, __c92, 0),
         }),
       ).annotate({ identifier: "PluginMount" });
     case 1:
-      return S.Array(__S(1824, __c57, 0));
+      return S.Array(__S(1856, __c58, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
           Name: S.String,
           Description: S.String,
-          Settable: __S(2912, __c91, 0),
+          Settable: __S(2944, __c92, 0),
           Path: S.String,
         }),
       ).annotate({ identifier: "PluginDevice" });
     case 3:
-      return S.Array(__S(1826, __c57, 2));
+      return S.Array(__S(1858, __c58, 2));
     case 4:
       return S.suspend(() =>
         S.Struct({
-          Mounts: __S(1825, __c57, 1),
-          Env: __S(2912, __c91, 0),
-          Args: __S(2912, __c91, 0),
-          Devices: __S(1827, __c57, 3),
+          Mounts: __S(1857, __c58, 1),
+          Env: __S(2944, __c92, 0),
+          Args: __S(2944, __c92, 0),
+          Devices: __S(1859, __c58, 3),
         }),
       ).annotate({ identifier: "PluginSettings" });
     case 5:
       return S.suspend(() =>
         S.Struct({
-          Types: __S(2912, __c91, 0),
+          Types: __S(2944, __c92, 0),
           Socket: S.String,
           ProtocolScheme: S.optional(S.String),
         }),
@@ -8265,9 +8374,9 @@ function __c57(j: number): any {
     case 8:
       return S.suspend(() =>
         S.Struct({
-          Capabilities: __S(2912, __c91, 0),
+          Capabilities: __S(2944, __c92, 0),
           AllowAllDevices: S.Boolean,
-          Devices: __S(1827, __c57, 3),
+          Devices: __S(1859, __c58, 3),
         }),
       ).annotate({ identifier: "PluginConfigLinux" });
     case 9:
@@ -8275,26 +8384,26 @@ function __c57(j: number): any {
         S.Struct({
           Name: S.String,
           Description: S.String,
-          Settable: __S(2912, __c91, 0),
+          Settable: __S(2944, __c92, 0),
           Value: S.String,
         }),
       ).annotate({ identifier: "PluginEnv" });
     case 10:
-      return S.Array(__S(1833, __c57, 9));
+      return S.Array(__S(1865, __c58, 9));
     case 11:
       return S.suspend(() =>
         S.Struct({
           Name: S.String,
           Description: S.String,
-          Settable: __S(2912, __c91, 0),
-          Value: __S(2912, __c91, 0),
+          Settable: __S(2944, __c92, 0),
+          Value: __S(2944, __c92, 0),
         }),
       ).annotate({ identifier: "PluginConfigArgs" });
     case 12:
       return S.suspend(() =>
         S.Struct({
           type: S.optional(S.String),
-          diff_ids: S.optional(__S(2912, __c91, 0)),
+          diff_ids: S.optional(__S(2944, __c92, 0)),
         }),
       ).annotate({ identifier: "PluginConfigRootfs" });
     case 13:
@@ -8302,19 +8411,19 @@ function __c57(j: number): any {
         S.Struct({
           Description: S.String,
           Documentation: S.String,
-          Interface: __S(1829, __c57, 5),
-          Entrypoint: __S(2912, __c91, 0),
+          Interface: __S(1861, __c58, 5),
+          Entrypoint: __S(2944, __c92, 0),
           WorkDir: S.String,
-          User: S.optional(__S(1830, __c57, 6)),
-          Network: __S(1831, __c57, 7),
-          Linux: __S(1832, __c57, 8),
+          User: S.optional(__S(1862, __c58, 6)),
+          Network: __S(1863, __c58, 7),
+          Linux: __S(1864, __c58, 8),
           PropagatedMount: S.String,
           IpcHost: S.Boolean,
           PidHost: S.Boolean,
-          Mounts: __S(1825, __c57, 1),
-          Env: __S(1834, __c57, 10),
-          Args: __S(1835, __c57, 11),
-          rootfs: S.optional(__S(1836, __c57, 12)),
+          Mounts: __S(1857, __c58, 1),
+          Env: __S(1866, __c58, 10),
+          Args: __S(1867, __c58, 11),
+          rootfs: S.optional(__S(1868, __c58, 12)),
         }),
       ).annotate({ identifier: "PluginConfig" });
     case 14:
@@ -8323,14 +8432,14 @@ function __c57(j: number): any {
           Id: S.optional(S.String),
           Name: S.String,
           Enabled: S.Boolean,
-          Settings: __S(1828, __c57, 4),
+          Settings: __S(1860, __c58, 4),
           PluginReference: S.optional(S.String),
-          Config: __S(1837, __c57, 13),
+          Config: __S(1869, __c58, 13),
         }),
       ).annotate({ identifier: "Plugin" });
   }
 }
-function __c58(j: number): any {
+function __c59(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -8340,7 +8449,7 @@ function __c58(j: number): any {
       ).annotate({ identifier: "DeleteSecretRequest" });
   }
 }
-function __c59(j: number): any {
+function __c60(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -8350,7 +8459,7 @@ function __c59(j: number): any {
       ).annotate({ identifier: "DeleteServiceRequest" });
   }
 }
-function __c60(j: number): any {
+function __c61(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -8361,7 +8470,7 @@ function __c60(j: number): any {
       ).annotate({ identifier: "DeleteVolumeRequest" });
   }
 }
-function __c61(j: number): any {
+function __c62(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -8372,7 +8481,7 @@ function __c61(j: number): any {
       ).annotate({ identifier: "DisablePluginRequest" });
   }
 }
-function __c62(j: number): any {
+function __c63(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -8384,7 +8493,7 @@ function __c62(j: number): any {
       ).annotate({ identifier: "DisconnectNetworkRequest" });
   }
 }
-function __c63(j: number): any {
+function __c64(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -8401,12 +8510,12 @@ function __c63(j: number): any {
       return S.suspend(() =>
         S.Struct({
           Descriptor: __S(833, __c26, 1),
-          Platforms: __S(2017, __c63, 1),
+          Platforms: __S(2049, __c64, 1),
         }),
       ).annotate({ identifier: "DistributionInspect" });
   }
 }
-function __c64(j: number): any {
+function __c65(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -8417,7 +8526,7 @@ function __c64(j: number): any {
       ).annotate({ identifier: "EnablePluginRequest" });
   }
 }
-function __c65(j: number): any {
+function __c66(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -8429,8 +8538,8 @@ function __c65(j: number): any {
           ConsoleSize: S.optional(S.NullOr(__S(576, __c18, 0))),
           DetachKeys: S.optional(S.String),
           Tty: S.optional(S.Boolean),
-          Env: S.optional(__S(2912, __c91, 0)),
-          Cmd: S.optional(__S(2912, __c91, 0)),
+          Env: S.optional(__S(2944, __c92, 0)),
+          Cmd: S.optional(__S(2944, __c92, 0)),
           Privileged: S.optional(S.Boolean),
           User: S.optional(S.String),
           WorkingDir: S.optional(S.String),
@@ -8438,7 +8547,7 @@ function __c65(j: number): any {
       ).annotate({ identifier: "ExecContainerRequest" });
   }
 }
-function __c66(j: number): any {
+function __c67(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -8459,7 +8568,7 @@ function __c66(j: number): any {
       ).annotate({ identifier: "ArchiveContainerResponse" });
   }
 }
-function __c67(j: number): any {
+function __c68(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -8474,7 +8583,7 @@ function __c67(j: number): any {
           user: S.optional(S.String),
           tty: S.optional(S.Boolean),
           entrypoint: S.optional(S.String),
-          arguments: S.optional(__S(2912, __c91, 0)),
+          arguments: S.optional(__S(2944, __c92, 0)),
         }),
       ).annotate({ identifier: "ProcessConfig" });
     case 2:
@@ -8485,7 +8594,7 @@ function __c67(j: number): any {
           ID: S.optional(S.String),
           Running: S.optional(S.Boolean),
           ExitCode: S.optional(S.Number),
-          ProcessConfig: S.optional(__S(2145, __c67, 1)),
+          ProcessConfig: S.optional(__S(2177, __c68, 1)),
           OpenStdin: S.optional(S.Boolean),
           OpenStderr: S.optional(S.Boolean),
           OpenStdout: S.optional(S.Boolean),
@@ -8495,7 +8604,7 @@ function __c67(j: number): any {
       ).annotate({ identifier: "ExecInspectResponse" });
   }
 }
-function __c68(j: number): any {
+function __c69(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -8507,7 +8616,7 @@ function __c68(j: number): any {
       ).annotate({ identifier: "ExecResizeRequest" });
   }
 }
-function __c69(j: number): any {
+function __c70(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -8520,7 +8629,7 @@ function __c69(j: number): any {
       ).annotate({ identifier: "ExecStartRequest" });
   }
 }
-function __c70(j: number): any {
+function __c71(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -8530,18 +8639,18 @@ function __c70(j: number): any {
       ).annotate({ identifier: "ExportContainerRequest" });
   }
 }
-function __c71(j: number): any {
+function __c72(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           name: S.String.pipe(T.Label()),
-          platform: S.optional(__S(2912, __c91, 0).pipe(T.Query())),
+          platform: S.optional(__S(2944, __c92, 0).pipe(T.Query())),
         }).pipe(T.Http({ method: "GET", uri: "/images/{name}/get", code: 200 })),
       ).annotate({ identifier: "GetImageRequest" });
   }
 }
-function __c72(j: number): any {
+function __c73(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -8553,19 +8662,19 @@ function __c72(j: number): any {
         }).pipe(T.Http({ method: "GET", uri: "/plugins/privileges", code: 200 })),
       ).annotate({ identifier: "GetPluginPrivilegesRequest" });
     case 1:
-      return S.suspend(() => __S(1345, __c42, 1).pipe(T.RawResponseRoot())).annotate({
+      return S.suspend(() => __S(1377, __c43, 1).pipe(T.RawResponseRoot())).annotate({
         identifier: "GetPluginPrivilegesResponse",
       });
   }
 }
-function __c73(j: number): any {
+function __c74(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           name: S.String.pipe(T.Label()),
-          platform: S.optional(__S(2912, __c91, 0).pipe(T.Query())),
-          type: S.optional(__S(2912, __c91, 0).pipe(T.Query())),
+          platform: S.optional(__S(2944, __c92, 0).pipe(T.Query())),
+          type: S.optional(__S(2944, __c92, 0).pipe(T.Query())),
           statement: S.optional(S.Boolean.pipe(T.Query())),
         }).pipe(T.Http({ method: "GET", uri: "/images/{name}/attestations", code: 200 })),
       ).annotate({ identifier: "ImageAttestationsRequest" });
@@ -8578,14 +8687,14 @@ function __c73(j: number): any {
         }),
       ).annotate({ identifier: "AttestationStatement" });
     case 2:
-      return S.Array(__S(2337, __c73, 1));
+      return S.Array(__S(2369, __c74, 1));
     case 3:
-      return S.suspend(() => __S(2338, __c73, 2).pipe(T.RawResponseRoot())).annotate({
+      return S.suspend(() => __S(2370, __c74, 2).pipe(T.RawResponseRoot())).annotate({
         identifier: "ImageAttestationsResponse",
       });
   }
 }
-function __c74(j: number): any {
+function __c75(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -8625,18 +8734,18 @@ function __c74(j: number): any {
       ).annotate({ identifier: "ImageBuildRequest" });
   }
 }
-function __c75(j: number): any {
+function __c76(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          names: S.optional(__S(2912, __c91, 0).pipe(T.Query())),
-          platform: S.optional(__S(2912, __c91, 0).pipe(T.Query())),
+          names: S.optional(__S(2944, __c92, 0).pipe(T.Query())),
+          platform: S.optional(__S(2944, __c92, 0).pipe(T.Query())),
         }).pipe(T.Http({ method: "GET", uri: "/images/get", code: 200 })),
       ).annotate({ identifier: "ImageGetAllRequest" });
   }
 }
-function __c76(j: number): any {
+function __c77(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -8651,20 +8760,20 @@ function __c76(j: number): any {
           Id: S.String,
           Created: S.Number,
           CreatedBy: S.String,
-          Tags: __S(2912, __c91, 0),
+          Tags: __S(2944, __c92, 0),
           Size: S.Number,
           Comment: S.String,
         }),
       ).annotate({ identifier: "ImageHistoryResponseItem" });
     case 2:
-      return S.Array(__S(2433, __c76, 1));
+      return S.Array(__S(2465, __c77, 1));
     case 3:
-      return S.suspend(() => __S(2434, __c76, 2).pipe(T.RawResponseRoot())).annotate({
+      return S.suspend(() => __S(2466, __c77, 2).pipe(T.RawResponseRoot())).annotate({
         identifier: "ImageHistoryResponse",
       });
   }
 }
-function __c77(j: number): any {
+function __c78(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -8680,13 +8789,13 @@ function __c77(j: number): any {
       ).annotate({ identifier: "AttachContainerRequest" });
   }
 }
-function __c78(j: number): any {
+function __c79(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() => S.Struct({})).annotate({ identifier: "AttachContainerResponse" });
   }
 }
-function __c79(j: number): any {
+function __c80(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -8700,25 +8809,25 @@ function __c79(j: number): any {
       return S.suspend(() =>
         S.Struct({
           User: S.optional(S.String),
-          ExposedPorts: S.optional(S.NullOr(__S(3552, __c111, 0))),
-          Env: S.optional(__S(2912, __c91, 0)),
-          Cmd: S.optional(__S(2912, __c91, 0)),
-          Healthcheck: S.optional(__S(3520, __c110, 0)),
+          ExposedPorts: S.optional(S.NullOr(__S(3584, __c112, 0))),
+          Env: S.optional(__S(2944, __c92, 0)),
+          Cmd: S.optional(__S(2944, __c92, 0)),
+          Healthcheck: S.optional(__S(3552, __c111, 0)),
           ArgsEscaped: S.optional(S.NullOr(S.Boolean)),
-          Volumes: S.optional(__S(3552, __c111, 0)),
+          Volumes: S.optional(__S(3584, __c112, 0)),
           WorkingDir: S.optional(S.String),
-          Entrypoint: S.optional(__S(2912, __c91, 0)),
-          OnBuild: S.optional(S.NullOr(__S(2912, __c91, 0))),
-          Labels: S.optional(__S(3616, __c113, 0)),
+          Entrypoint: S.optional(__S(2944, __c92, 0)),
+          OnBuild: S.optional(S.NullOr(__S(2944, __c92, 0))),
+          Labels: S.optional(__S(3648, __c114, 0)),
           StopSignal: S.optional(S.NullOr(S.String)),
-          Shell: S.optional(S.NullOr(__S(2912, __c91, 0))),
+          Shell: S.optional(S.NullOr(__S(2944, __c92, 0))),
         }),
       ).annotate({ identifier: "ImageConfig" });
     case 2:
       return S.suspend(() =>
         S.Struct({
           Type: S.String,
-          Layers: S.optional(__S(2912, __c91, 0)),
+          Layers: S.optional(__S(2944, __c92, 0)),
         }),
       ).annotate({ identifier: "ImageInspectRootFS" });
     case 3:
@@ -8732,27 +8841,27 @@ function __c79(j: number): any {
         S.Struct({
           Id: S.optional(S.String),
           Descriptor: S.optional(S.NullOr(__S(833, __c26, 1))),
-          Manifests: S.optional(S.NullOr(__S(2575, __c80, 15))),
-          Identity: S.optional(S.NullOr(__S(2570, __c80, 10))),
-          RepoTags: S.optional(__S(2912, __c91, 0)),
-          RepoDigests: S.optional(__S(2912, __c91, 0)),
+          Manifests: S.optional(S.NullOr(__S(2607, __c81, 15))),
+          Identity: S.optional(S.NullOr(__S(2602, __c81, 10))),
+          RepoTags: S.optional(__S(2944, __c92, 0)),
+          RepoDigests: S.optional(__S(2944, __c92, 0)),
           Comment: S.optional(S.NullOr(S.String)),
           Created: S.optional(S.NullOr(S.String)),
           Author: S.optional(S.NullOr(S.String)),
-          Config: S.optional(__S(2529, __c79, 1)),
+          Config: S.optional(__S(2561, __c80, 1)),
           Architecture: S.optional(S.String),
           Variant: S.optional(S.NullOr(S.String)),
           Os: S.optional(S.String),
           OsVersion: S.optional(S.NullOr(S.String)),
           Size: S.optional(S.Number),
           GraphDriver: S.optional(S.NullOr(__S(864, __c27, 0))),
-          RootFS: S.optional(__S(2530, __c79, 2)),
-          Metadata: S.optional(__S(2531, __c79, 3)),
+          RootFS: S.optional(__S(2562, __c80, 2)),
+          Metadata: S.optional(__S(2563, __c80, 3)),
         }),
       ).annotate({ identifier: "ImageInspect" });
   }
 }
-function __c80(j: number): any {
+function __c81(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -8770,7 +8879,7 @@ function __c80(j: number): any {
         }),
       ).annotate({ identifier: "SignatureTimestamp" });
     case 2:
-      return S.Array(__S(2561, __c80, 1));
+      return S.Array(__S(2593, __c81, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
@@ -8797,17 +8906,17 @@ function __c80(j: number): any {
       return S.suspend(() =>
         S.Struct({
           Name: S.optional(S.String),
-          Timestamps: S.optional(__S(2562, __c80, 2)),
+          Timestamps: S.optional(__S(2594, __c81, 2)),
           KnownSigner: S.optional(S.String),
           DockerReference: S.optional(S.String),
-          Signer: S.optional(__S(2563, __c80, 3)),
+          Signer: S.optional(__S(2595, __c81, 3)),
           SignatureType: S.optional(S.String),
           Error: S.optional(S.String),
-          Warnings: S.optional(__S(2912, __c91, 0)),
+          Warnings: S.optional(__S(2944, __c92, 0)),
         }),
       ).annotate({ identifier: "SignatureIdentity" });
     case 5:
-      return S.Array(__S(2564, __c80, 4));
+      return S.Array(__S(2596, __c81, 4));
     case 6:
       return S.suspend(() =>
         S.Struct({
@@ -8815,7 +8924,7 @@ function __c80(j: number): any {
         }),
       ).annotate({ identifier: "PullIdentity" });
     case 7:
-      return S.Array(__S(2566, __c80, 6));
+      return S.Array(__S(2598, __c81, 6));
     case 8:
       return S.suspend(() =>
         S.Struct({
@@ -8824,13 +8933,13 @@ function __c80(j: number): any {
         }),
       ).annotate({ identifier: "BuildIdentity" });
     case 9:
-      return S.Array(__S(2568, __c80, 8));
+      return S.Array(__S(2600, __c81, 8));
     case 10:
       return S.suspend(() =>
         S.Struct({
-          Signature: S.optional(__S(2565, __c80, 5)),
-          Pull: S.optional(__S(2567, __c80, 7)),
-          Build: S.optional(__S(2569, __c80, 9)),
+          Signature: S.optional(__S(2597, __c81, 5)),
+          Pull: S.optional(__S(2599, __c81, 7)),
+          Build: S.optional(__S(2601, __c81, 9)),
         }),
       ).annotate({ identifier: "Identity" });
     case 11:
@@ -8843,9 +8952,9 @@ function __c80(j: number): any {
       return S.suspend(() =>
         S.Struct({
           Platform: S.NullOr(__S(832, __c26, 0)),
-          Identity: S.optional(S.NullOr(__S(2570, __c80, 10))),
-          Containers: __S(2912, __c91, 0),
-          Size: __S(2571, __c80, 11),
+          Identity: S.optional(S.NullOr(__S(2602, __c81, 10))),
+          Containers: __S(2944, __c92, 0),
+          Size: __S(2603, __c81, 11),
         }),
       ).annotate({ identifier: "ImageManifestSummaryImageData" });
     case 13:
@@ -8860,23 +8969,23 @@ function __c80(j: number): any {
           ID: S.String,
           Descriptor: __S(833, __c26, 1),
           Available: S.Boolean,
-          Size: __S(2560, __c80, 0),
+          Size: __S(2592, __c81, 0),
           Kind: S.String,
-          ImageData: S.optional(S.NullOr(__S(2572, __c80, 12))),
-          AttestationData: S.optional(S.NullOr(__S(2573, __c80, 13))),
+          ImageData: S.optional(S.NullOr(__S(2604, __c81, 12))),
+          AttestationData: S.optional(S.NullOr(__S(2605, __c81, 13))),
         }),
       ).annotate({ identifier: "ImageManifestSummary" });
     case 15:
-      return S.Array(__S(2574, __c80, 14));
+      return S.Array(__S(2606, __c81, 14));
   }
 }
-function __c81(j: number): any {
+function __c82(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           quiet: S.optional(S.Boolean.pipe(T.Query())),
-          platform: S.optional(__S(2912, __c91, 0).pipe(T.Query())),
+          platform: S.optional(__S(2944, __c92, 0).pipe(T.Query())),
           body: S.optional(RawBody.pipe(T.HttpBody())),
         }).pipe(
           T.Http({
@@ -8889,7 +8998,7 @@ function __c81(j: number): any {
       ).annotate({ identifier: "ImageLoadRequest" });
   }
 }
-function __c82(j: number): any {
+function __c83(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -8900,13 +9009,13 @@ function __c82(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          ImagesDeleted: S.optional(__S(1697, __c53, 1)),
+          ImagesDeleted: S.optional(__S(1729, __c54, 1)),
           SpaceReclaimed: S.optional(S.Number),
         }),
       ).annotate({ identifier: "ImagePruneResponse" });
   }
 }
-function __c83(j: number): any {
+function __c84(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -8919,7 +9028,7 @@ function __c83(j: number): any {
       ).annotate({ identifier: "ImagePushRequest" });
   }
 }
-function __c84(j: number): any {
+function __c85(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -8931,7 +9040,7 @@ function __c84(j: number): any {
       ).annotate({ identifier: "ImageTagRequest" });
   }
 }
-function __c85(j: number): any {
+function __c86(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -8939,13 +9048,13 @@ function __c85(j: number): any {
           ListenAddr: S.String,
           AdvertiseAddr: S.optional(S.String),
           DataPathAddr: S.optional(S.String),
-          RemoteAddrs: __S(2912, __c91, 0),
+          RemoteAddrs: __S(2944, __c92, 0),
           JoinToken: S.String.pipe(T.SensitiveValue({})),
         }).pipe(T.Http({ method: "POST", uri: "/swarm/join", code: 200 })),
       ).annotate({ identifier: "JoinSwarmRequest" });
   }
 }
-function __c86(j: number): any {
+function __c87(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -8956,7 +9065,7 @@ function __c86(j: number): any {
       ).annotate({ identifier: "KillContainerRequest" });
   }
 }
-function __c87(j: number): any {
+function __c88(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -8966,7 +9075,7 @@ function __c87(j: number): any {
       ).annotate({ identifier: "LeaveSwarmRequest" });
   }
 }
-function __c88(j: number): any {
+function __c89(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -8975,14 +9084,14 @@ function __c88(j: number): any {
         }).pipe(T.Http({ method: "GET", uri: "/configs", code: 200 })),
       ).annotate({ identifier: "ListConfigRequest" });
     case 1:
-      return S.Array(__S(4097, __c128, 1));
+      return S.Array(__S(4129, __c129, 1));
     case 2:
-      return S.suspend(() => __S(2817, __c88, 1).pipe(T.RawResponseRoot())).annotate({
+      return S.suspend(() => __S(2849, __c89, 1).pipe(T.RawResponseRoot())).annotate({
         identifier: "ListConfigResponse",
       });
   }
 }
-function __c89(j: number): any {
+function __c90(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -9003,12 +9112,12 @@ function __c89(j: number): any {
         }),
       ).annotate({ identifier: "PortSummary" });
     case 2:
-      return S.Array(__S(2849, __c89, 1));
+      return S.Array(__S(2881, __c90, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
           NetworkMode: S.optional(S.String),
-          Annotations: S.optional(S.NullOr(__S(3616, __c113, 0))),
+          Annotations: S.optional(S.NullOr(__S(3648, __c114, 0))),
         }),
       ).annotate({ identifier: "ContainerSummaryHostConfig" });
     case 4:
@@ -9028,33 +9137,33 @@ function __c89(j: number): any {
       return S.suspend(() =>
         S.Struct({
           Id: S.optional(S.String),
-          Names: S.optional(__S(2912, __c91, 0)),
+          Names: S.optional(__S(2944, __c92, 0)),
           Image: S.optional(S.String),
           ImageID: S.optional(S.String),
           ImageManifestDescriptor: S.optional(S.NullOr(__S(833, __c26, 1))),
           Command: S.optional(S.String),
           Created: S.optional(S.Number),
-          Ports: S.optional(__S(2850, __c89, 2)),
+          Ports: S.optional(__S(2882, __c90, 2)),
           SizeRw: S.optional(S.NullOr(S.Number)),
           SizeRootFs: S.optional(S.NullOr(S.Number)),
-          Labels: S.optional(__S(3616, __c113, 0)),
+          Labels: S.optional(__S(3648, __c114, 0)),
           State: S.optional(S.String),
           Status: S.optional(S.String),
-          HostConfig: S.optional(__S(2851, __c89, 3)),
-          NetworkSettings: S.optional(__S(2852, __c89, 4)),
+          HostConfig: S.optional(__S(2883, __c90, 3)),
+          NetworkSettings: S.optional(__S(2884, __c90, 4)),
           Mounts: S.optional(__S(897, __c28, 1)),
-          Health: S.optional(__S(2853, __c89, 5)),
+          Health: S.optional(__S(2885, __c90, 5)),
         }),
       ).annotate({ identifier: "ContainerSummary" });
     case 7:
-      return S.Array(__S(2854, __c89, 6));
+      return S.Array(__S(2886, __c90, 6));
     case 8:
-      return S.suspend(() => __S(2855, __c89, 7).pipe(T.RawResponseRoot())).annotate({
+      return S.suspend(() => __S(2887, __c90, 7).pipe(T.RawResponseRoot())).annotate({
         identifier: "ListContainerResponse",
       });
   }
 }
-function __c90(j: number): any {
+function __c91(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -9069,19 +9178,19 @@ function __c90(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          CachesDeleted: S.optional(__S(2912, __c91, 0)),
+          CachesDeleted: S.optional(__S(2944, __c92, 0)),
           SpaceReclaimed: S.optional(S.Number),
         }),
       ).annotate({ identifier: "BuildPruneResponse" });
   }
 }
-function __c91(j: number): any {
+function __c92(j: number): any {
   switch (j) {
     case 0:
       return S.Array(S.String);
   }
 }
-function __c92(j: number): any {
+function __c93(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -9099,26 +9208,26 @@ function __c92(j: number): any {
         S.Struct({
           Id: S.String,
           ParentId: S.String,
-          RepoTags: __S(2912, __c91, 0),
-          RepoDigests: __S(2912, __c91, 0),
+          RepoTags: __S(2944, __c92, 0),
+          RepoDigests: __S(2944, __c92, 0),
           Created: S.Number,
           Size: S.Number,
           SharedSize: S.Number,
-          Labels: __S(3616, __c113, 0),
+          Labels: __S(3648, __c114, 0),
           Containers: S.Number,
-          Manifests: S.optional(__S(2575, __c80, 15)),
+          Manifests: S.optional(__S(2607, __c81, 15)),
           Descriptor: S.optional(S.NullOr(__S(833, __c26, 1))),
         }),
       ).annotate({ identifier: "ImageSummary" });
     case 2:
-      return S.Array(__S(2945, __c92, 1));
+      return S.Array(__S(2977, __c93, 1));
     case 3:
-      return S.suspend(() => __S(2946, __c92, 2).pipe(T.RawResponseRoot())).annotate({
+      return S.suspend(() => __S(2978, __c93, 2).pipe(T.RawResponseRoot())).annotate({
         identifier: "ListImageResponse",
       });
   }
 }
-function __c93(j: number): any {
+function __c94(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -9127,14 +9236,14 @@ function __c93(j: number): any {
         }).pipe(T.Http({ method: "GET", uri: "/networks", code: 200 })),
       ).annotate({ identifier: "ListNetworkRequest" });
     case 1:
-      return S.Array(__S(3040, __c95, 0));
+      return S.Array(__S(3072, __c96, 0));
     case 2:
-      return S.suspend(() => __S(2977, __c93, 1).pipe(T.RawResponseRoot())).annotate({
+      return S.suspend(() => __S(3009, __c94, 1).pipe(T.RawResponseRoot())).annotate({
         identifier: "ListNetworkResponse",
       });
   }
 }
-function __c94(j: number): any {
+function __c95(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -9144,10 +9253,10 @@ function __c94(j: number): any {
         }),
       ).annotate({ identifier: "PeerInfo" });
     case 1:
-      return S.Array(__S(3008, __c94, 0));
+      return S.Array(__S(3040, __c95, 0));
   }
 }
-function __c95(j: number): any {
+function __c96(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -9159,20 +9268,20 @@ function __c95(j: number): any {
           Driver: S.optional(S.String),
           EnableIPv4: S.optional(S.Boolean),
           EnableIPv6: S.optional(S.Boolean),
-          IPAM: S.optional(__S(1219, __c38, 3)),
+          IPAM: S.optional(__S(1251, __c39, 3)),
           Internal: S.optional(S.Boolean),
           Attachable: S.optional(S.Boolean),
           Ingress: S.optional(S.Boolean),
-          ConfigFrom: S.optional(__S(1216, __c38, 0)),
+          ConfigFrom: S.optional(__S(1248, __c39, 0)),
           ConfigOnly: S.optional(S.Boolean),
-          Options: S.optional(__S(3616, __c113, 0)),
-          Labels: S.optional(__S(3616, __c113, 0)),
-          Peers: S.optional(__S(3009, __c94, 1)),
+          Options: S.optional(__S(3648, __c114, 0)),
+          Labels: S.optional(__S(3648, __c114, 0)),
+          Peers: S.optional(__S(3041, __c95, 1)),
         }),
       ).annotate({ identifier: "Network" });
   }
 }
-function __c96(j: number): any {
+function __c97(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -9181,20 +9290,20 @@ function __c96(j: number): any {
         }).pipe(T.Http({ method: "GET", uri: "/nodes", code: 200 })),
       ).annotate({ identifier: "ListNodeRequest" });
     case 1:
-      return S.Array(__S(3111, __c97, 7));
+      return S.Array(__S(3143, __c98, 7));
     case 2:
-      return S.suspend(() => __S(3073, __c96, 1).pipe(T.RawResponseRoot())).annotate({
+      return S.suspend(() => __S(3105, __c97, 1).pipe(T.RawResponseRoot())).annotate({
         identifier: "ListNodeResponse",
       });
   }
 }
-function __c97(j: number): any {
+function __c98(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           Name: S.optional(S.String),
-          Labels: S.optional(__S(3616, __c113, 0)),
+          Labels: S.optional(__S(3648, __c114, 0)),
           Role: S.optional(S.String),
           Availability: S.optional(S.String),
         }),
@@ -9207,23 +9316,23 @@ function __c97(j: number): any {
         }),
       ).annotate({ identifier: "EngineDescriptionPluginsItem" });
     case 2:
-      return S.Array(__S(3105, __c97, 1));
+      return S.Array(__S(3137, __c98, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
           EngineVersion: S.optional(S.String),
-          Labels: S.optional(__S(3616, __c113, 0)),
-          Plugins: S.optional(__S(3106, __c97, 2)),
+          Labels: S.optional(__S(3648, __c114, 0)),
+          Plugins: S.optional(__S(3138, __c98, 2)),
         }),
       ).annotate({ identifier: "EngineDescription" });
     case 4:
       return S.suspend(() =>
         S.Struct({
           Hostname: S.optional(S.String),
-          Platform: S.optional(__S(1409, __c44, 1)),
-          Resources: S.optional(__S(1408, __c44, 0)),
-          Engine: S.optional(__S(3107, __c97, 3)),
-          TLSInfo: S.optional(__S(3136, __c98, 0)),
+          Platform: S.optional(__S(1441, __c45, 1)),
+          Resources: S.optional(__S(1440, __c45, 0)),
+          Engine: S.optional(__S(3139, __c98, 3)),
+          TLSInfo: S.optional(__S(3168, __c99, 0)),
         }),
       ).annotate({ identifier: "NodeDescription" });
     case 5:
@@ -9246,18 +9355,18 @@ function __c97(j: number): any {
       return S.suspend(() =>
         S.Struct({
           ID: S.optional(S.String),
-          Version: S.optional(__S(4064, __c127, 0)),
+          Version: S.optional(__S(4096, __c128, 0)),
           CreatedAt: S.optional(S.String),
           UpdatedAt: S.optional(S.String),
-          Spec: S.optional(__S(3104, __c97, 0)),
-          Description: S.optional(__S(3108, __c97, 4)),
-          Status: S.optional(__S(3109, __c97, 5)),
-          ManagerStatus: S.optional(S.NullOr(__S(3110, __c97, 6))),
+          Spec: S.optional(__S(3136, __c98, 0)),
+          Description: S.optional(__S(3140, __c98, 4)),
+          Status: S.optional(__S(3141, __c98, 5)),
+          ManagerStatus: S.optional(S.NullOr(__S(3142, __c98, 6))),
         }),
       ).annotate({ identifier: "Node" });
   }
 }
-function __c98(j: number): any {
+function __c99(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -9269,7 +9378,7 @@ function __c98(j: number): any {
       ).annotate({ identifier: "TLSInfo" });
   }
 }
-function __c99(j: number): any {
+function __c100(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -9278,26 +9387,10 @@ function __c99(j: number): any {
         }).pipe(T.Http({ method: "GET", uri: "/plugins", code: 200 })),
       ).annotate({ identifier: "ListPluginRequest" });
     case 1:
-      return S.Array(__S(1838, __c57, 14));
-    case 2:
-      return S.suspend(() => __S(3169, __c99, 1).pipe(T.RawResponseRoot())).annotate({
-        identifier: "ListPluginResponse",
-      });
-  }
-}
-function __c100(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          filters: S.optional(S.String.pipe(T.Query())),
-        }).pipe(T.Http({ method: "GET", uri: "/secrets", code: 200 })),
-      ).annotate({ identifier: "ListSecretRequest" });
-    case 1:
-      return S.Array(__S(3233, __c101, 1));
+      return S.Array(__S(1870, __c58, 14));
     case 2:
       return S.suspend(() => __S(3201, __c100, 1).pipe(T.RawResponseRoot())).annotate({
-        identifier: "ListSecretResponse",
+        identifier: "ListPluginResponse",
       });
   }
 }
@@ -9306,26 +9399,42 @@ function __c101(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          filters: S.optional(S.String.pipe(T.Query())),
+        }).pipe(T.Http({ method: "GET", uri: "/secrets", code: 200 })),
+      ).annotate({ identifier: "ListSecretRequest" });
+    case 1:
+      return S.Array(__S(3265, __c102, 1));
+    case 2:
+      return S.suspend(() => __S(3233, __c101, 1).pipe(T.RawResponseRoot())).annotate({
+        identifier: "ListSecretResponse",
+      });
+  }
+}
+function __c102(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
           Name: S.optional(S.String),
-          Labels: S.optional(__S(3616, __c113, 0)),
+          Labels: S.optional(__S(3648, __c114, 0)),
           Data: S.optional(S.String.pipe(T.SensitiveValue({}))),
-          Driver: S.optional(__S(4032, __c126, 0)),
-          Templating: S.optional(__S(4032, __c126, 0)),
+          Driver: S.optional(__S(4064, __c127, 0)),
+          Templating: S.optional(__S(4064, __c127, 0)),
         }),
       ).annotate({ identifier: "SecretSpec" });
     case 1:
       return S.suspend(() =>
         S.Struct({
           ID: S.optional(S.String),
-          Version: S.optional(__S(4064, __c127, 0)),
+          Version: S.optional(__S(4096, __c128, 0)),
           CreatedAt: S.optional(S.String),
           UpdatedAt: S.optional(S.String),
-          Spec: S.optional(__S(3232, __c101, 0)),
+          Spec: S.optional(__S(3264, __c102, 0)),
         }),
       ).annotate({ identifier: "Secret" });
   }
 }
-function __c102(j: number): any {
+function __c103(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -9335,26 +9444,26 @@ function __c102(j: number): any {
         }).pipe(T.Http({ method: "GET", uri: "/services", code: 200 })),
       ).annotate({ identifier: "ListServiceRequest" });
     case 1:
-      return S.Array(__S(3303, __c103, 7));
+      return S.Array(__S(3335, __c104, 7));
     case 2:
-      return S.suspend(() => __S(3265, __c102, 1).pipe(T.RawResponseRoot())).annotate({
+      return S.suspend(() => __S(3297, __c103, 1).pipe(T.RawResponseRoot())).annotate({
         identifier: "ListServiceResponse",
       });
   }
 }
-function __c103(j: number): any {
+function __c104(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           Name: S.optional(S.String),
-          Labels: S.optional(__S(3616, __c113, 0)),
-          TaskTemplate: S.optional(__S(1464, __c45, 24)),
-          Mode: S.optional(__S(1474, __c46, 2)),
-          UpdateConfig: S.optional(__S(1475, __c46, 3)),
-          RollbackConfig: S.optional(__S(1475, __c46, 3)),
-          Networks: S.optional(__S(1463, __c45, 23)),
-          EndpointSpec: S.optional(__S(1476, __c46, 4)),
+          Labels: S.optional(__S(3648, __c114, 0)),
+          TaskTemplate: S.optional(__S(1496, __c46, 24)),
+          Mode: S.optional(__S(1506, __c47, 2)),
+          UpdateConfig: S.optional(__S(1507, __c47, 3)),
+          RollbackConfig: S.optional(__S(1507, __c47, 3)),
+          Networks: S.optional(__S(1495, __c46, 23)),
+          EndpointSpec: S.optional(__S(1508, __c47, 4)),
         }),
       ).annotate({ identifier: "ServiceSpec" });
     case 1:
@@ -9365,13 +9474,13 @@ function __c103(j: number): any {
         }),
       ).annotate({ identifier: "ServiceEndpointVirtualIPsItem" });
     case 2:
-      return S.Array(__S(3297, __c103, 1));
+      return S.Array(__S(3329, __c104, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          Spec: S.optional(__S(1476, __c46, 4)),
-          Ports: S.optional(__S(1466, __c45, 26)),
-          VirtualIPs: S.optional(__S(3298, __c103, 2)),
+          Spec: S.optional(__S(1508, __c47, 4)),
+          Ports: S.optional(__S(1498, __c46, 26)),
+          VirtualIPs: S.optional(__S(3330, __c104, 2)),
         }),
       ).annotate({ identifier: "ServiceEndpoint" });
     case 4:
@@ -9394,7 +9503,7 @@ function __c103(j: number): any {
     case 6:
       return S.suspend(() =>
         S.Struct({
-          JobIteration: S.optional(__S(4064, __c127, 0)),
+          JobIteration: S.optional(__S(4096, __c128, 0)),
           LastExecution: S.optional(S.String),
         }),
       ).annotate({ identifier: "ServiceJobStatus" });
@@ -9402,20 +9511,20 @@ function __c103(j: number): any {
       return S.suspend(() =>
         S.Struct({
           ID: S.optional(S.String),
-          Version: S.optional(__S(4064, __c127, 0)),
+          Version: S.optional(__S(4096, __c128, 0)),
           CreatedAt: S.optional(S.String),
           UpdatedAt: S.optional(S.String),
-          Spec: S.optional(__S(3296, __c103, 0)),
-          PreviousSpec: S.optional(__S(3296, __c103, 0)),
-          Endpoint: S.optional(__S(3299, __c103, 3)),
-          UpdateStatus: S.optional(__S(3300, __c103, 4)),
-          ServiceStatus: S.optional(__S(3301, __c103, 5)),
-          JobStatus: S.optional(__S(3302, __c103, 6)),
+          Spec: S.optional(__S(3328, __c104, 0)),
+          PreviousSpec: S.optional(__S(3328, __c104, 0)),
+          Endpoint: S.optional(__S(3331, __c104, 3)),
+          UpdateStatus: S.optional(__S(3332, __c104, 4)),
+          ServiceStatus: S.optional(__S(3333, __c104, 5)),
+          JobStatus: S.optional(__S(3334, __c104, 6)),
         }),
       ).annotate({ identifier: "Service" });
   }
 }
-function __c104(j: number): any {
+function __c105(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -9424,14 +9533,14 @@ function __c104(j: number): any {
         }).pipe(T.Http({ method: "GET", uri: "/tasks", code: 200 })),
       ).annotate({ identifier: "ListTaskRequest" });
     case 1:
-      return S.Array(__S(3365, __c105, 5));
+      return S.Array(__S(3397, __c106, 5));
     case 2:
-      return S.suspend(() => __S(3329, __c104, 1).pipe(T.RawResponseRoot())).annotate({
+      return S.suspend(() => __S(3361, __c105, 1).pipe(T.RawResponseRoot())).annotate({
         identifier: "ListTaskResponse",
       });
   }
 }
-function __c105(j: number): any {
+function __c106(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -9444,7 +9553,7 @@ function __c105(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          Ports: S.optional(__S(1466, __c45, 26)),
+          Ports: S.optional(__S(1498, __c46, 26)),
         }),
       ).annotate({ identifier: "PortStatus" });
     case 2:
@@ -9454,42 +9563,42 @@ function __c105(j: number): any {
           State: S.optional(S.String),
           Message: S.optional(S.String),
           Err: S.optional(S.String),
-          ContainerStatus: S.optional(__S(3360, __c105, 0)),
-          PortStatus: S.optional(__S(3361, __c105, 1)),
+          ContainerStatus: S.optional(__S(3392, __c106, 0)),
+          PortStatus: S.optional(__S(3393, __c106, 1)),
         }),
       ).annotate({ identifier: "TaskStatus" });
     case 3:
       return S.suspend(() =>
         S.Struct({
-          Network: S.optional(__S(3040, __c95, 0)),
-          Addresses: S.optional(__S(2912, __c91, 0)),
+          Network: S.optional(__S(3072, __c96, 0)),
+          Addresses: S.optional(__S(2944, __c92, 0)),
         }),
       ).annotate({ identifier: "NetworkAttachment" });
     case 4:
-      return S.Array(__S(3363, __c105, 3));
+      return S.Array(__S(3395, __c106, 3));
     case 5:
       return S.suspend(() =>
         S.Struct({
           ID: S.optional(S.String),
-          Version: S.optional(__S(4064, __c127, 0)),
+          Version: S.optional(__S(4096, __c128, 0)),
           CreatedAt: S.optional(S.String),
           UpdatedAt: S.optional(S.String),
           Name: S.optional(S.String),
-          Labels: S.optional(__S(3616, __c113, 0)),
-          Spec: S.optional(__S(1464, __c45, 24)),
+          Labels: S.optional(__S(3648, __c114, 0)),
+          Spec: S.optional(__S(1496, __c46, 24)),
           ServiceID: S.optional(S.String),
           Slot: S.optional(S.Number),
           NodeID: S.optional(S.String),
-          AssignedGenericResources: S.optional(__S(1379, __c43, 3)),
-          Status: S.optional(__S(3362, __c105, 2)),
+          AssignedGenericResources: S.optional(__S(1411, __c44, 3)),
+          Status: S.optional(__S(3394, __c106, 2)),
           DesiredState: S.optional(S.String),
-          JobIteration: S.optional(__S(4064, __c127, 0)),
-          NetworksAttachments: S.optional(__S(3364, __c105, 4)),
+          JobIteration: S.optional(__S(4096, __c128, 0)),
+          NetworksAttachments: S.optional(__S(3396, __c106, 4)),
         }),
       ).annotate({ identifier: "Task" });
   }
 }
-function __c106(j: number): any {
+function __c107(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -9498,17 +9607,17 @@ function __c106(j: number): any {
         }).pipe(T.Http({ method: "GET", uri: "/volumes", code: 200 })),
       ).annotate({ identifier: "ListVolumeRequest" });
     case 1:
-      return S.Array(__S(1573, __c49, 5));
+      return S.Array(__S(1605, __c50, 5));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          Volumes: S.optional(__S(3393, __c106, 1)),
-          Warnings: S.optional(__S(2912, __c91, 0)),
+          Volumes: S.optional(__S(3425, __c107, 1)),
+          Warnings: S.optional(__S(2944, __c92, 0)),
         }),
       ).annotate({ identifier: "VolumeListResponse" });
   }
 }
-function __c107(j: number): any {
+function __c108(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -9529,7 +9638,7 @@ function __c107(j: number): any {
         }),
       ).annotate({ identifier: "EndpointResource" });
     case 2:
-      return S.Record(S.String, __S(3425, __c107, 1));
+      return S.Record(S.String, __S(3457, __c108, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
@@ -9538,17 +9647,17 @@ function __c107(j: number): any {
         }),
       ).annotate({ identifier: "SubnetStatus" });
     case 4:
-      return S.Record(S.String, __S(3427, __c107, 3));
+      return S.Record(S.String, __S(3459, __c108, 3));
     case 5:
       return S.suspend(() =>
         S.Struct({
-          Subnets: S.optional(__S(3428, __c107, 4)),
+          Subnets: S.optional(__S(3460, __c108, 4)),
         }),
       ).annotate({ identifier: "IPAMStatus" });
     case 6:
       return S.suspend(() =>
         S.Struct({
-          IPAM: S.optional(__S(3429, __c107, 5)),
+          IPAM: S.optional(__S(3461, __c108, 5)),
         }),
       ).annotate({ identifier: "NetworkStatus" });
     case 7:
@@ -9561,23 +9670,23 @@ function __c107(j: number): any {
           Driver: S.optional(S.String),
           EnableIPv4: S.optional(S.Boolean),
           EnableIPv6: S.optional(S.Boolean),
-          IPAM: S.optional(__S(1219, __c38, 3)),
+          IPAM: S.optional(__S(1251, __c39, 3)),
           Internal: S.optional(S.Boolean),
           Attachable: S.optional(S.Boolean),
           Ingress: S.optional(S.Boolean),
-          ConfigFrom: S.optional(__S(1216, __c38, 0)),
+          ConfigFrom: S.optional(__S(1248, __c39, 0)),
           ConfigOnly: S.optional(S.Boolean),
-          Options: S.optional(__S(3616, __c113, 0)),
-          Labels: S.optional(__S(3616, __c113, 0)),
-          Peers: S.optional(__S(3009, __c94, 1)),
-          Containers: S.optional(__S(3426, __c107, 2)),
-          Services: S.optional(__S(3552, __c111, 0)),
-          Status: S.optional(__S(3430, __c107, 6)),
+          Options: S.optional(__S(3648, __c114, 0)),
+          Labels: S.optional(__S(3648, __c114, 0)),
+          Peers: S.optional(__S(3041, __c95, 1)),
+          Containers: S.optional(__S(3458, __c108, 2)),
+          Services: S.optional(__S(3584, __c112, 0)),
+          Status: S.optional(__S(3462, __c108, 6)),
         }),
       ).annotate({ identifier: "NetworkInspectResponse" });
   }
 }
-function __c108(j: number): any {
+function __c109(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -9588,12 +9697,12 @@ function __c108(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          NetworksDeleted: S.optional(__S(2912, __c91, 0)),
+          NetworksDeleted: S.optional(__S(2944, __c92, 0)),
         }),
       ).annotate({ identifier: "NetworkPruneResponse" });
   }
 }
-function __c109(j: number): any {
+function __c110(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -9611,34 +9720,34 @@ function __c109(j: number): any {
           AttachStdin: S.optional(S.Boolean),
           AttachStdout: S.optional(S.Boolean),
           AttachStderr: S.optional(S.Boolean),
-          ExposedPorts: S.optional(S.NullOr(__S(3552, __c111, 0))),
+          ExposedPorts: S.optional(S.NullOr(__S(3584, __c112, 0))),
           Tty: S.optional(S.Boolean),
           OpenStdin: S.optional(S.Boolean),
           StdinOnce: S.optional(S.Boolean),
-          Env: S.optional(__S(2912, __c91, 0)),
-          Cmd: S.optional(__S(2912, __c91, 0)),
-          Healthcheck: S.optional(__S(3520, __c110, 0)),
+          Env: S.optional(__S(2944, __c92, 0)),
+          Cmd: S.optional(__S(2944, __c92, 0)),
+          Healthcheck: S.optional(__S(3552, __c111, 0)),
           ArgsEscaped: S.optional(S.NullOr(S.Boolean)),
           Image: S.optional(S.String),
-          Volumes: S.optional(__S(3552, __c111, 0)),
+          Volumes: S.optional(__S(3584, __c112, 0)),
           WorkingDir: S.optional(S.String),
-          Entrypoint: S.optional(__S(2912, __c91, 0)),
+          Entrypoint: S.optional(__S(2944, __c92, 0)),
           NetworkDisabled: S.optional(S.NullOr(S.Boolean)),
-          OnBuild: S.optional(S.NullOr(__S(2912, __c91, 0))),
-          Labels: S.optional(__S(3616, __c113, 0)),
+          OnBuild: S.optional(S.NullOr(__S(2944, __c92, 0))),
+          Labels: S.optional(__S(3648, __c114, 0)),
           StopSignal: S.optional(S.NullOr(S.String)),
           StopTimeout: S.optional(S.NullOr(S.Number)),
-          Shell: S.optional(S.NullOr(__S(2912, __c91, 0))),
+          Shell: S.optional(S.NullOr(__S(2944, __c92, 0))),
         }).pipe(T.Http({ method: "POST", uri: "/commit", code: 200 })),
       ).annotate({ identifier: "CommitImageRequest" });
   }
 }
-function __c110(j: number): any {
+function __c111(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          Test: S.optional(__S(2912, __c91, 0)),
+          Test: S.optional(__S(2944, __c92, 0)),
           Interval: S.optional(S.Number),
           Timeout: S.optional(S.Number),
           Retries: S.optional(S.Number),
@@ -9648,13 +9757,13 @@ function __c110(j: number): any {
       ).annotate({ identifier: "HealthConfig" });
   }
 }
-function __c111(j: number): any {
+function __c112(j: number): any {
   switch (j) {
     case 0:
       return S.Record(S.String, S.Unknown);
   }
 }
-function __c112(j: number): any {
+function __c113(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -9664,13 +9773,13 @@ function __c112(j: number): any {
       ).annotate({ identifier: "IDResponse" });
   }
 }
-function __c113(j: number): any {
+function __c114(j: number): any {
   switch (j) {
     case 0:
       return S.Record(S.String, S.String);
   }
 }
-function __c114(j: number): any {
+function __c115(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -9680,7 +9789,7 @@ function __c114(j: number): any {
       ).annotate({ identifier: "NodeInspectRequest" });
   }
 }
-function __c115(j: number): any {
+function __c116(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -9690,7 +9799,7 @@ function __c115(j: number): any {
       ).annotate({ identifier: "PauseContainerRequest" });
   }
 }
-function __c116(j: number): any {
+function __c117(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -9698,7 +9807,7 @@ function __c116(j: number): any {
       ).annotate({ identifier: "PingSystemRequest" });
   }
 }
-function __c117(j: number): any {
+function __c118(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() => S.String.pipe(T.RawResponseRoot())).annotate({
@@ -9706,7 +9815,7 @@ function __c117(j: number): any {
       });
   }
 }
-function __c118(j: number): any {
+function __c119(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -9716,7 +9825,7 @@ function __c118(j: number): any {
       ).annotate({ identifier: "PluginInspectRequest" });
   }
 }
-function __c119(j: number): any {
+function __c120(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -9726,12 +9835,12 @@ function __c119(j: number): any {
           xRegistryAuth: S.optional(
             S.String.pipe(T.Header("X-Registry-Auth"), T.SensitiveValue({})),
           ),
-          body: S.optional(__S(1345, __c42, 1).pipe(T.HttpBody())),
+          body: S.optional(__S(1377, __c43, 1).pipe(T.HttpBody())),
         }).pipe(T.Http({ method: "POST", uri: "/plugins/pull", code: 200 })),
       ).annotate({ identifier: "PluginPullRequest" });
   }
 }
-function __c120(j: number): any {
+function __c121(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -9744,7 +9853,7 @@ function __c120(j: number): any {
       ).annotate({ identifier: "PluginPushRequest" });
   }
 }
-function __c121(j: number): any {
+function __c122(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -9754,12 +9863,12 @@ function __c121(j: number): any {
           xRegistryAuth: S.optional(
             S.String.pipe(T.Header("X-Registry-Auth"), T.SensitiveValue({})),
           ),
-          body: S.optional(__S(1345, __c42, 1).pipe(T.HttpBody())),
+          body: S.optional(__S(1377, __c43, 1).pipe(T.HttpBody())),
         }).pipe(T.Http({ method: "POST", uri: "/plugins/{name}/upgrade", code: 200 })),
       ).annotate({ identifier: "PluginUpgradeRequest" });
   }
 }
-function __c122(j: number): any {
+function __c123(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -9780,7 +9889,7 @@ function __c122(j: number): any {
       ).annotate({ identifier: "PutContainerArchiveRequest" });
   }
 }
-function __c123(j: number): any {
+function __c124(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -9791,7 +9900,7 @@ function __c123(j: number): any {
       ).annotate({ identifier: "RenameContainerRequest" });
   }
 }
-function __c124(j: number): any {
+function __c125(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -9803,7 +9912,7 @@ function __c124(j: number): any {
       ).annotate({ identifier: "ResizeContainerRequest" });
   }
 }
-function __c125(j: number): any {
+function __c126(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -9813,18 +9922,18 @@ function __c125(j: number): any {
       ).annotate({ identifier: "ConfigInspectRequest" });
   }
 }
-function __c126(j: number): any {
+function __c127(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           Name: S.String,
-          Options: S.optional(__S(3616, __c113, 0)),
+          Options: S.optional(__S(3648, __c114, 0)),
         }),
       ).annotate({ identifier: "Driver" });
   }
 }
-function __c127(j: number): any {
+function __c128(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -9834,30 +9943,30 @@ function __c127(j: number): any {
       ).annotate({ identifier: "ObjectVersion" });
   }
 }
-function __c128(j: number): any {
+function __c129(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           Name: S.optional(S.String),
-          Labels: S.optional(__S(3616, __c113, 0)),
+          Labels: S.optional(__S(3648, __c114, 0)),
           Data: S.optional(S.String),
-          Templating: S.optional(__S(4032, __c126, 0)),
+          Templating: S.optional(__S(4064, __c127, 0)),
         }),
       ).annotate({ identifier: "ConfigSpec" });
     case 1:
       return S.suspend(() =>
         S.Struct({
           ID: S.optional(S.String),
-          Version: S.optional(__S(4064, __c127, 0)),
+          Version: S.optional(__S(4096, __c128, 0)),
           CreatedAt: S.optional(S.String),
           UpdatedAt: S.optional(S.String),
-          Spec: S.optional(__S(4096, __c128, 0)),
+          Spec: S.optional(__S(4128, __c129, 0)),
         }),
       ).annotate({ identifier: "Config" });
   }
 }
-function __c129(j: number): any {
+function __c130(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -9869,7 +9978,7 @@ function __c129(j: number): any {
       ).annotate({ identifier: "RestartContainerRequest" });
   }
 }
-function __c130(j: number): any {
+function __c131(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -9893,14 +10002,14 @@ function __c130(j: number): any {
         }),
       ).annotate({ identifier: "SearchImageResponseBodyItem" });
     case 2:
-      return S.Array(__S(4161, __c130, 1));
+      return S.Array(__S(4193, __c131, 1));
     case 3:
-      return S.suspend(() => __S(4162, __c130, 2).pipe(T.RawResponseRoot())).annotate({
+      return S.suspend(() => __S(4194, __c131, 2).pipe(T.RawResponseRoot())).annotate({
         identifier: "SearchImageResponse",
       });
   }
 }
-function __c131(j: number): any {
+function __c132(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -9910,7 +10019,7 @@ function __c131(j: number): any {
       ).annotate({ identifier: "SecretInspectRequest" });
   }
 }
-function __c132(j: number): any {
+function __c133(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -9921,7 +10030,7 @@ function __c132(j: number): any {
       ).annotate({ identifier: "ServiceInspectRequest" });
   }
 }
-function __c133(j: number): any {
+function __c134(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -9938,7 +10047,7 @@ function __c133(j: number): any {
       ).annotate({ identifier: "ServiceLogsRequest" });
   }
 }
-function __c134(j: number): any {
+function __c135(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -9946,18 +10055,18 @@ function __c134(j: number): any {
       ).annotate({ identifier: "SessionRequest" });
   }
 }
-function __c135(j: number): any {
+function __c136(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           name: S.String.pipe(T.Label()),
-          body: S.optional(__S(2912, __c91, 0).pipe(T.HttpBody())),
+          body: S.optional(__S(2944, __c92, 0).pipe(T.HttpBody())),
         }).pipe(T.Http({ method: "POST", uri: "/plugins/{name}/set", code: 200 })),
       ).annotate({ identifier: "SetPluginRequest" });
   }
 }
-function __c136(j: number): any {
+function __c137(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -9968,7 +10077,7 @@ function __c136(j: number): any {
       ).annotate({ identifier: "StartContainerRequest" });
   }
 }
-function __c137(j: number): any {
+function __c138(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -9980,7 +10089,7 @@ function __c137(j: number): any {
       ).annotate({ identifier: "StopContainerRequest" });
   }
 }
-function __c138(j: number): any {
+function __c139(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -9989,32 +10098,32 @@ function __c138(j: number): any {
           AdvertiseAddr: S.optional(S.String),
           DataPathAddr: S.optional(S.String),
           DataPathPort: S.optional(S.Number),
-          DefaultAddrPool: S.optional(__S(2912, __c91, 0)),
+          DefaultAddrPool: S.optional(__S(2944, __c92, 0)),
           ForceNewCluster: S.optional(S.Boolean),
           SubnetSize: S.optional(S.Number),
-          Spec: S.optional(__S(4448, __c139, 0)),
+          Spec: S.optional(__S(4480, __c140, 0)),
         }).pipe(T.Http({ method: "POST", uri: "/swarm/init", code: 200 })),
       ).annotate({ identifier: "SwarmInitRequest" });
   }
 }
-function __c139(j: number): any {
+function __c140(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           Name: S.optional(S.String),
-          Labels: S.optional(__S(3616, __c113, 0)),
-          Orchestration: S.optional(S.NullOr(__S(4480, __c140, 0))),
-          Raft: S.optional(__S(4481, __c140, 1)),
-          Dispatcher: S.optional(S.NullOr(__S(4482, __c140, 2))),
-          CAConfig: S.optional(S.NullOr(__S(4485, __c140, 5))),
-          EncryptionConfig: S.optional(__S(4486, __c140, 6)),
-          TaskDefaults: S.optional(__S(4487, __c140, 7)),
+          Labels: S.optional(__S(3648, __c114, 0)),
+          Orchestration: S.optional(S.NullOr(__S(4512, __c141, 0))),
+          Raft: S.optional(__S(4513, __c141, 1)),
+          Dispatcher: S.optional(S.NullOr(__S(4514, __c141, 2))),
+          CAConfig: S.optional(S.NullOr(__S(4517, __c141, 5))),
+          EncryptionConfig: S.optional(__S(4518, __c141, 6)),
+          TaskDefaults: S.optional(__S(4519, __c141, 7)),
         }),
       ).annotate({ identifier: "SwarmSpec" });
   }
 }
-function __c140(j: number): any {
+function __c141(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -10043,17 +10152,17 @@ function __c140(j: number): any {
         S.Struct({
           Protocol: S.optional(S.String),
           URL: S.optional(S.String),
-          Options: S.optional(__S(3616, __c113, 0)),
+          Options: S.optional(__S(3648, __c114, 0)),
           CACert: S.optional(S.String),
         }),
       ).annotate({ identifier: "SwarmSpecCAConfigExternalCAsItem" });
     case 4:
-      return S.Array(__S(4483, __c140, 3));
+      return S.Array(__S(4515, __c141, 3));
     case 5:
       return S.suspend(() =>
         S.Struct({
           NodeCertExpiry: S.optional(S.Number),
-          ExternalCAs: S.optional(__S(4484, __c140, 4)),
+          ExternalCAs: S.optional(__S(4516, __c141, 4)),
           SigningCACert: S.optional(S.String),
           SigningCAKey: S.optional(S.String.pipe(T.SensitiveValue({}))),
           ForceRotate: S.optional(S.Number),
@@ -10073,36 +10182,36 @@ function __c140(j: number): any {
       ).annotate({ identifier: "SwarmSpecTaskDefaults" });
   }
 }
-function __c141(j: number): any {
+function __c142(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           id: S.String.pipe(T.Label()),
           Container: S.String,
-          EndpointConfig: S.optional(S.NullOr(__S(4545, __c142, 1))),
+          EndpointConfig: S.optional(S.NullOr(__S(4577, __c143, 1))),
         }).pipe(T.Http({ method: "POST", uri: "/networks/{id}/connect", code: 200 })),
       ).annotate({ identifier: "ConnectNetworkRequest" });
   }
 }
-function __c142(j: number): any {
+function __c143(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           IPv4Address: S.optional(S.String),
           IPv6Address: S.optional(S.String),
-          LinkLocalIPs: S.optional(__S(2912, __c91, 0)),
+          LinkLocalIPs: S.optional(__S(2944, __c92, 0)),
         }),
       ).annotate({ identifier: "EndpointIPAMConfig" });
     case 1:
       return S.suspend(() =>
         S.Struct({
-          IPAMConfig: S.optional(S.NullOr(__S(4544, __c142, 0))),
-          Links: S.optional(__S(2912, __c91, 0)),
+          IPAMConfig: S.optional(S.NullOr(__S(4576, __c143, 0))),
+          Links: S.optional(__S(2944, __c92, 0)),
           MacAddress: S.optional(S.String),
-          Aliases: S.optional(__S(2912, __c91, 0)),
-          DriverOpts: S.optional(S.NullOr(__S(3616, __c113, 0))),
+          Aliases: S.optional(__S(2944, __c92, 0)),
+          DriverOpts: S.optional(S.NullOr(__S(3648, __c114, 0))),
           GwPriority: S.optional(S.Number),
           NetworkID: S.optional(S.String),
           EndpointID: S.optional(S.String),
@@ -10112,12 +10221,12 @@ function __c142(j: number): any {
           IPv6Gateway: S.optional(S.String),
           GlobalIPv6Address: S.optional(S.String),
           GlobalIPv6PrefixLen: S.optional(S.Number),
-          DNSNames: S.optional(__S(2912, __c91, 0)),
+          DNSNames: S.optional(__S(2944, __c92, 0)),
         }),
       ).annotate({ identifier: "EndpointSettings" });
   }
 }
-function __c143(j: number): any {
+function __c144(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -10134,21 +10243,21 @@ function __c143(j: number): any {
       return S.suspend(() =>
         S.Struct({
           ID: S.optional(S.String),
-          Version: S.optional(__S(4064, __c127, 0)),
+          Version: S.optional(__S(4096, __c128, 0)),
           CreatedAt: S.optional(S.String),
           UpdatedAt: S.optional(S.String),
-          Spec: S.optional(__S(4448, __c139, 0)),
-          TLSInfo: S.optional(__S(3136, __c98, 0)),
+          Spec: S.optional(__S(4480, __c140, 0)),
+          TLSInfo: S.optional(__S(3168, __c99, 0)),
           RootRotationInProgress: S.optional(S.Boolean),
           DataPathPort: S.optional(S.Number),
-          DefaultAddrPool: S.optional(__S(2912, __c91, 0)),
+          DefaultAddrPool: S.optional(__S(2944, __c92, 0)),
           SubnetSize: S.optional(S.Number),
-          JoinTokens: S.optional(__S(4577, __c143, 1)),
+          JoinTokens: S.optional(__S(4609, __c144, 1)),
         }),
       ).annotate({ identifier: "SwarmInspectResponse" });
   }
 }
-function __c144(j: number): any {
+function __c145(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -10162,7 +10271,7 @@ function __c144(j: number): any {
       ).annotate({ identifier: "SwarmUnlockkeyResponse" });
   }
 }
-function __c145(j: number): any {
+function __c146(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -10181,14 +10290,14 @@ function __c145(j: number): any {
       ).annotate({ identifier: "AuthResponse" });
   }
 }
-function __c146(j: number): any {
+function __c147(j: number): any {
   switch (j) {
     case 0:
       return S.Array(S.String);
     case 1:
       return S.suspend(() =>
         S.Struct({
-          type: S.optional(__S(4672, __c146, 0).pipe(T.Query())),
+          type: S.optional(__S(4704, __c147, 0).pipe(T.Query())),
           verbose: S.optional(S.Boolean.pipe(T.Query())),
         }).pipe(T.Http({ method: "GET", uri: "/system/df", code: 200 })),
       ).annotate({ identifier: "SystemDataUsageRequest" });
@@ -10201,21 +10310,21 @@ function __c146(j: number): any {
           TotalCount: S.optional(S.Number),
           Reclaimable: S.optional(S.Number),
           TotalSize: S.optional(S.Number),
-          Items: S.optional(__S(4674, __c146, 2)),
+          Items: S.optional(__S(4706, __c147, 2)),
         }),
       ).annotate({ identifier: "ImagesDiskUsage" });
     case 4:
       return S.suspend(() =>
         S.Struct({
-          ImageUsage: S.optional(__S(4675, __c146, 3)),
-          ContainerUsage: S.optional(__S(4675, __c146, 3)),
-          VolumeUsage: S.optional(__S(4675, __c146, 3)),
-          BuildCacheUsage: S.optional(__S(4675, __c146, 3)),
+          ImageUsage: S.optional(__S(4707, __c147, 3)),
+          ContainerUsage: S.optional(__S(4707, __c147, 3)),
+          VolumeUsage: S.optional(__S(4707, __c147, 3)),
+          BuildCacheUsage: S.optional(__S(4707, __c147, 3)),
         }),
       ).annotate({ identifier: "SystemDataUsageResponse" });
   }
 }
-function __c147(j: number): any {
+function __c148(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -10229,7 +10338,7 @@ function __c147(j: number): any {
       return S.suspend(() =>
         S.Struct({
           ID: S.optional(S.String),
-          Attributes: S.optional(__S(3616, __c113, 0)),
+          Attributes: S.optional(__S(3648, __c114, 0)),
         }),
       ).annotate({ identifier: "EventActor" });
     case 2:
@@ -10237,15 +10346,23 @@ function __c147(j: number): any {
         S.Struct({
           Type: S.optional(S.String),
           Action: S.optional(S.String),
-          Actor: S.optional(__S(4705, __c147, 1)),
+          Actor: S.optional(__S(4737, __c148, 1)),
           scope: S.optional(S.String),
           time: S.optional(S.Number),
           timeNano: S.optional(S.Number),
         }),
       ).annotate({ identifier: "EventMessage" });
+    case 3:
+      return S.Array(__S(4738, __c148, 2));
+    case 4:
+      return S.suspend(() =>
+        S.Struct({
+          items: __S(4739, __c148, 3),
+        }),
+      ).annotate({ identifier: "SystemEventsStreamResponse" });
   }
 }
-function __c148(j: number): any {
+function __c149(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -10254,41 +10371,41 @@ function __c148(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          Volume: S.optional(__S(2912, __c91, 0)),
-          Network: S.optional(__S(2912, __c91, 0)),
-          Authorization: S.optional(__S(2912, __c91, 0)),
-          Log: S.optional(__S(2912, __c91, 0)),
+          Volume: S.optional(__S(2944, __c92, 0)),
+          Network: S.optional(__S(2944, __c92, 0)),
+          Authorization: S.optional(__S(2944, __c92, 0)),
+          Log: S.optional(__S(2944, __c92, 0)),
         }),
       ).annotate({ identifier: "PluginsInfo" });
     case 2:
       return S.suspend(() =>
         S.Struct({
           Name: S.optional(S.String),
-          Mirrors: S.optional(__S(2912, __c91, 0)),
+          Mirrors: S.optional(__S(2944, __c92, 0)),
           Secure: S.optional(S.Boolean),
           Official: S.optional(S.Boolean),
         }),
       ).annotate({ identifier: "IndexInfo" });
     case 3:
-      return S.Record(S.String, /*@__PURE__*/ S.NullOr(__S(4738, __c148, 2)));
+      return S.Record(S.String, /*@__PURE__*/ S.NullOr(__S(4770, __c149, 2)));
     case 4:
       return S.suspend(() =>
         S.Struct({
-          InsecureRegistryCIDRs: S.optional(__S(2912, __c91, 0)),
-          IndexConfigs: S.optional(__S(4739, __c148, 3)),
-          Mirrors: S.optional(__S(2912, __c91, 0)),
+          InsecureRegistryCIDRs: S.optional(__S(2944, __c92, 0)),
+          IndexConfigs: S.optional(__S(4771, __c149, 3)),
+          Mirrors: S.optional(__S(2944, __c92, 0)),
         }),
       ).annotate({ identifier: "RegistryServiceConfig" });
     case 5:
       return S.suspend(() =>
         S.Struct({
           path: S.optional(S.String),
-          runtimeArgs: S.optional(S.NullOr(__S(2912, __c91, 0))),
-          status: S.optional(S.NullOr(__S(3616, __c113, 0))),
+          runtimeArgs: S.optional(S.NullOr(__S(2944, __c92, 0))),
+          status: S.optional(S.NullOr(__S(3648, __c114, 0))),
         }),
       ).annotate({ identifier: "Runtime" });
     case 6:
-      return S.Record(S.String, __S(4741, __c148, 5));
+      return S.Record(S.String, __S(4773, __c149, 5));
     case 7:
       return S.suspend(() =>
         S.Struct({
@@ -10297,19 +10414,19 @@ function __c148(j: number): any {
         }),
       ).annotate({ identifier: "PeerNode" });
     case 8:
-      return S.Array(__S(4743, __c148, 7));
+      return S.Array(__S(4775, __c149, 7));
     case 9:
       return S.suspend(() =>
         S.Struct({
           ID: S.optional(S.String),
-          Version: S.optional(__S(4064, __c127, 0)),
+          Version: S.optional(__S(4096, __c128, 0)),
           CreatedAt: S.optional(S.String),
           UpdatedAt: S.optional(S.String),
-          Spec: S.optional(__S(4448, __c139, 0)),
-          TLSInfo: S.optional(__S(3136, __c98, 0)),
+          Spec: S.optional(__S(4480, __c140, 0)),
+          TLSInfo: S.optional(__S(3168, __c99, 0)),
           RootRotationInProgress: S.optional(S.Boolean),
           DataPathPort: S.optional(S.Number),
-          DefaultAddrPool: S.optional(__S(2912, __c91, 0)),
+          DefaultAddrPool: S.optional(__S(2944, __c92, 0)),
           SubnetSize: S.optional(S.Number),
         }),
       ).annotate({ identifier: "ClusterInfo" });
@@ -10321,10 +10438,10 @@ function __c148(j: number): any {
           LocalNodeState: S.optional(S.String),
           ControlAvailable: S.optional(S.Boolean),
           Error: S.optional(S.String),
-          RemoteManagers: S.optional(S.NullOr(__S(4744, __c148, 8))),
+          RemoteManagers: S.optional(S.NullOr(__S(4776, __c149, 8))),
           Nodes: S.optional(S.NullOr(S.Number)),
           Managers: S.optional(S.NullOr(S.Number)),
-          Cluster: S.optional(S.NullOr(__S(4745, __c148, 9))),
+          Cluster: S.optional(S.NullOr(__S(4777, __c149, 9))),
         }),
       ).annotate({ identifier: "SwarmInfo" });
     case 11:
@@ -10341,7 +10458,7 @@ function __c148(j: number): any {
         }),
       ).annotate({ identifier: "SystemInfoDefaultAddressPoolsItem" });
     case 13:
-      return S.Array(__S(4748, __c148, 12));
+      return S.Array(__S(4780, __c149, 12));
     case 14:
       return S.suspend(() =>
         S.Struct({
@@ -10357,7 +10474,7 @@ function __c148(j: number): any {
         }),
       ).annotate({ identifier: "DeviceInfo" });
     case 16:
-      return S.Array(__S(4751, __c148, 15));
+      return S.Array(__S(4783, __c149, 15));
     case 17:
       return S.suspend(() =>
         S.Struct({
@@ -10375,7 +10492,7 @@ function __c148(j: number): any {
       return S.suspend(() =>
         S.Struct({
           Address: S.optional(S.String),
-          Namespaces: S.optional(__S(4754, __c148, 18)),
+          Namespaces: S.optional(__S(4786, __c149, 18)),
         }),
       ).annotate({ identifier: "ContainerdInfo" });
     case 20:
@@ -10390,7 +10507,7 @@ function __c148(j: number): any {
           Driver: S.optional(S.String),
           DriverStatus: S.optional(__S(608, __c19, 0)),
           DockerRootDir: S.optional(S.String),
-          Plugins: S.optional(__S(4737, __c148, 1)),
+          Plugins: S.optional(__S(4769, __c149, 1)),
           MemoryLimit: S.optional(S.Boolean),
           SwapLimit: S.optional(S.Boolean),
           CpuCfsPeriod: S.optional(S.Boolean),
@@ -10416,38 +10533,38 @@ function __c148(j: number): any {
           NCPU: S.optional(S.Number),
           MemTotal: S.optional(S.Number),
           IndexServerAddress: S.optional(S.String),
-          RegistryConfig: S.optional(S.NullOr(__S(4740, __c148, 4))),
-          GenericResources: S.optional(__S(1379, __c43, 3)),
+          RegistryConfig: S.optional(S.NullOr(__S(4772, __c149, 4))),
+          GenericResources: S.optional(__S(1411, __c44, 3)),
           HttpProxy: S.optional(S.String),
           HttpsProxy: S.optional(S.String),
           NoProxy: S.optional(S.String),
           Name: S.optional(S.String),
-          Labels: S.optional(__S(2912, __c91, 0)),
+          Labels: S.optional(__S(2944, __c92, 0)),
           ExperimentalBuild: S.optional(S.Boolean),
           ServerVersion: S.optional(S.String),
-          Runtimes: S.optional(__S(4742, __c148, 6)),
+          Runtimes: S.optional(__S(4774, __c149, 6)),
           DefaultRuntime: S.optional(S.String),
-          Swarm: S.optional(__S(4746, __c148, 10)),
+          Swarm: S.optional(__S(4778, __c149, 10)),
           LiveRestoreEnabled: S.optional(S.Boolean),
           Isolation: S.optional(S.String),
           InitBinary: S.optional(S.String),
-          ContainerdCommit: S.optional(__S(4747, __c148, 11)),
-          RuncCommit: S.optional(__S(4747, __c148, 11)),
-          InitCommit: S.optional(__S(4747, __c148, 11)),
-          SecurityOptions: S.optional(__S(2912, __c91, 0)),
+          ContainerdCommit: S.optional(__S(4779, __c149, 11)),
+          RuncCommit: S.optional(__S(4779, __c149, 11)),
+          InitCommit: S.optional(__S(4779, __c149, 11)),
+          SecurityOptions: S.optional(__S(2944, __c92, 0)),
           ProductLicense: S.optional(S.String),
-          DefaultAddressPools: S.optional(__S(4749, __c148, 13)),
-          FirewallBackend: S.optional(S.NullOr(__S(4750, __c148, 14))),
-          DiscoveredDevices: S.optional(__S(4752, __c148, 16)),
-          NRI: S.optional(S.NullOr(__S(4753, __c148, 17))),
-          Warnings: S.optional(__S(2912, __c91, 0)),
-          CDISpecDirs: S.optional(__S(2912, __c91, 0)),
-          Containerd: S.optional(S.NullOr(__S(4755, __c148, 19))),
+          DefaultAddressPools: S.optional(__S(4781, __c149, 13)),
+          FirewallBackend: S.optional(S.NullOr(__S(4782, __c149, 14))),
+          DiscoveredDevices: S.optional(__S(4784, __c149, 16)),
+          NRI: S.optional(S.NullOr(__S(4785, __c149, 17))),
+          Warnings: S.optional(__S(2944, __c92, 0)),
+          CDISpecDirs: S.optional(__S(2944, __c92, 0)),
+          Containerd: S.optional(S.NullOr(__S(4787, __c149, 19))),
         }),
       ).annotate({ identifier: "SystemInfo" });
   }
 }
-function __c149(j: number): any {
+function __c150(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -10455,7 +10572,7 @@ function __c149(j: number): any {
       ).annotate({ identifier: "SystemPingHeadRequest" });
   }
 }
-function __c150(j: number): any {
+function __c151(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -10476,12 +10593,12 @@ function __c150(j: number): any {
         }),
       ).annotate({ identifier: "SystemVersionComponentsItem" });
     case 3:
-      return S.Array(__S(4802, __c150, 2));
+      return S.Array(__S(4834, __c151, 2));
     case 4:
       return S.suspend(() =>
         S.Struct({
-          Platform: S.optional(__S(4801, __c150, 1)),
-          Components: S.optional(__S(4803, __c150, 3)),
+          Platform: S.optional(__S(4833, __c151, 1)),
+          Components: S.optional(__S(4835, __c151, 3)),
           Version: S.optional(S.String),
           ApiVersion: S.optional(S.String),
           MinAPIVersion: S.optional(S.String),
@@ -10496,7 +10613,7 @@ function __c150(j: number): any {
       ).annotate({ identifier: "SystemVersion" });
   }
 }
-function __c151(j: number): any {
+function __c152(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -10506,7 +10623,7 @@ function __c151(j: number): any {
       ).annotate({ identifier: "TaskInspectRequest" });
   }
 }
-function __c152(j: number): any {
+function __c153(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>

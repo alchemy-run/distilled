@@ -20,7 +20,12 @@ import * as Effect from "effect/Effect";
 import type * as HttpClient from "effect/http/HttpClient";
 import * as Redacted from "effect/Redacted";
 import { Credentials } from "./credentials.ts";
-import { UnknownDockerError, DockerParseError, type DockerServiceError } from "./errors.ts";
+import {
+  DockerParseError,
+  DockerProgressError,
+  type DockerServiceError,
+  UnknownDockerError,
+} from "./errors.ts";
 
 /**
  * What every generated Docker operation fails with besides its own errors: the
@@ -48,6 +53,13 @@ export const DockerProtocol = /*@__PURE__*/ restProtocol({
   },
   // Docker's error body is `{ message: string }` -- the factory's default
   // lenient envelope covers it.
-  unknownError: (info) => new UnknownDockerError(unknownErrorProps(info)),
+  unknownError: (info) =>
+    info.status >= 200 && info.status < 300
+      ? new DockerProgressError({
+          status: info.status,
+          code: typeof info.code === "number" ? info.code : undefined,
+          message: info.message,
+        })
+      : new UnknownDockerError(unknownErrorProps(info)),
   parseError: ({ body, cause }) => new DockerParseError({ body, cause }),
 });
