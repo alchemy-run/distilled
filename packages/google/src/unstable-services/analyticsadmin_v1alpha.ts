@@ -7209,12 +7209,13 @@ export type SearchChangeHistoryEventsAccountsError =
   | Conflict
   | GcpOpError;
 /** Searches through all changes to an account or its children given the specified set of filters. Only returns the subset of changes supported by the API. The UI may return additional changes. */
-export const searchChangeHistoryEventsAccounts: API.OperationMethod<
+export const searchChangeHistoryEventsAccounts: API.PaginatedOperationMethod<
   SearchChangeHistoryEventsAccountsRequest,
   GoogleAnalyticsAdminV1alphaSearchChangeHistoryEventsResponse,
   SearchChangeHistoryEventsAccountsError,
-  GcpOpContext
-> = /*@__PURE__*/ API.make(() => ({
+  GcpOpContext,
+  GoogleAnalyticsAdminV1alphaSearchChangeHistoryEventsResponse
+> = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(2433, __c76, 1) as any as S.Schema<SearchChangeHistoryEventsAccountsRequest>,
   output: __S(
     2439,
@@ -7227,7 +7228,8 @@ export const searchChangeHistoryEventsAccounts: API.OperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "SearchChangeHistoryEventsAccounts",
-}));
+  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+})) as any;
 
 export type SubmitUserDeletionPropertiesError =
   | NotFound

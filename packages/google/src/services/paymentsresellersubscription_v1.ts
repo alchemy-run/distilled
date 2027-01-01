@@ -897,12 +897,13 @@ export type FindEligiblePartnersPromotionsError =
   | Conflict
   | GcpOpError;
 /** Currently, it is only enabled for **YouTube**. Finds eligible promotions for the current user. The API requires user authorization via OAuth. The bare minimum oauth scope `openid` is sufficient, which will skip the consent screen. */
-export const findEligiblePartnersPromotions: API.OperationMethod<
+export const findEligiblePartnersPromotions: API.PaginatedOperationMethod<
   FindEligiblePartnersPromotionsRequest,
   FindEligiblePromotionsResponse,
   FindEligiblePartnersPromotionsError,
-  GcpOpContext
-> = /*@__PURE__*/ API.make(() => ({
+  GcpOpContext,
+  FindEligiblePromotionsResponse
+> = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(305, __c19, 1) as any as S.Schema<FindEligiblePartnersPromotionsRequest>,
   output: __S(338, __c21, 2) as any as S.Schema<FindEligiblePromotionsResponse>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
@@ -911,7 +912,8 @@ export const findEligiblePartnersPromotions: API.OperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "FindEligiblePartnersPromotions",
-}));
+  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+})) as any;
 
 export type GeneratePartnersUserSessionsError =
   | NotFound

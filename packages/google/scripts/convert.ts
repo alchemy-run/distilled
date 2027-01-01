@@ -742,13 +742,17 @@ const convertDoc = (
 
     // Pagination (v0 rules: a pageToken-ish input param + a literal
     // `nextPageToken` response property; `items` only when literally
-    // present). The generator validates the trait against the emitted
-    // members and degrades to a plain op when it can't work.
+    // present). A POST list or search method takes `pageToken` in its
+    // request body instead, which generate inlines into the input. The
+    // generator validates the trait against the emitted members and
+    // degrades to a plain op when it can't work.
     const hasPageTokenParam =
       opParams.some(([name]) => name === "pageToken") ||
       opParams.some(
         ([, p]) => (p.type ?? "string") === "string" && /pageToken/i.test(p.description ?? ""),
-      );
+      ) ||
+      (op.requestRef !== undefined &&
+        doc.schemas?.[op.requestRef]?.properties?.pageToken?.type === "string");
     const responseSchema = op.responseRef ? doc.schemas?.[op.responseRef] : undefined;
     const isPaginated =
       hasPageTokenParam && responseSchema?.properties?.nextPageToken !== undefined;

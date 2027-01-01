@@ -1896,12 +1896,13 @@ export type SearchProjectsRelatedaccountgroupmembershipsError =
   | Conflict
   | GcpOpError;
 /** Search group memberships related to a given account. */
-export const searchProjectsRelatedaccountgroupmemberships: API.OperationMethod<
+export const searchProjectsRelatedaccountgroupmemberships: API.PaginatedOperationMethod<
   SearchProjectsRelatedaccountgroupmembershipsRequest,
   GoogleCloudRecaptchaenterpriseV1SearchRelatedAccountGroupMembershipsResponse,
   SearchProjectsRelatedaccountgroupmembershipsError,
-  GcpOpContext
-> = /*@__PURE__*/ API.make(() => ({
+  GcpOpContext,
+  GoogleCloudRecaptchaenterpriseV1SearchRelatedAccountGroupMembershipsResponse
+> = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(673, __c21, 1) as any as S.Schema<SearchProjectsRelatedaccountgroupmembershipsRequest>,
   output: __S(
     674,
@@ -1914,7 +1915,8 @@ export const searchProjectsRelatedaccountgroupmemberships: API.OperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "SearchProjectsRelatedaccountgroupmemberships",
-}));
+  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+})) as any;
 
 export type UpdatePolicyProjectsKeysError =
   | NotFound

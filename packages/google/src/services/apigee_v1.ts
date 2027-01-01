@@ -8082,12 +8082,13 @@ export type BatchComputeOrganizationsSecurityAssessmentResultsError =
   | ApigeeResourceNotFound
   | GcpOpError;
 /** Compute RAV2 security scores for a set of resources. */
-export const batchComputeOrganizationsSecurityAssessmentResults: API.OperationMethod<
+export const batchComputeOrganizationsSecurityAssessmentResults: API.PaginatedOperationMethod<
   BatchComputeOrganizationsSecurityAssessmentResultsRequest,
   GoogleCloudApigeeV1BatchComputeSecurityAssessmentResultsResponse,
   BatchComputeOrganizationsSecurityAssessmentResultsError,
-  GcpOpContext
-> = /*@__PURE__*/ API.make(() => ({
+  GcpOpContext,
+  GoogleCloudApigeeV1BatchComputeSecurityAssessmentResultsResponse
+> = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(
     707,
     __c22,
@@ -8104,7 +8105,8 @@ export const batchComputeOrganizationsSecurityAssessmentResults: API.OperationMe
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "BatchComputeOrganizationsSecurityAssessmentResults",
-}));
+  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+})) as any;
 
 export type BatchUpdateOrganizationsEnvironmentsSecurityIncidentsError =
   | NotFound
@@ -8146,12 +8148,13 @@ export type ComputeEnvironmentScoresOrganizationsSecurityProfilesEnvironmentsErr
   | ApigeeResourceNotFound
   | GcpOpError;
 /** ComputeEnvironmentScores calculates scores for requested time range for the specified security profile and environment. */
-export const computeEnvironmentScoresOrganizationsSecurityProfilesEnvironments: API.OperationMethod<
+export const computeEnvironmentScoresOrganizationsSecurityProfilesEnvironments: API.PaginatedOperationMethod<
   ComputeEnvironmentScoresOrganizationsSecurityProfilesEnvironmentsRequest,
   GoogleCloudApigeeV1ComputeEnvironmentScoresResponse,
   ComputeEnvironmentScoresOrganizationsSecurityProfilesEnvironmentsError,
-  GcpOpContext
-> = /*@__PURE__*/ API.make(() => ({
+  GcpOpContext,
+  GoogleCloudApigeeV1ComputeEnvironmentScoresResponse
+> = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(
     1699,
     __c53,
@@ -8168,7 +8171,8 @@ export const computeEnvironmentScoresOrganizationsSecurityProfilesEnvironments: 
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ComputeEnvironmentScoresOrganizationsSecurityProfilesEnvironments",
-}));
+  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+})) as any;
 
 export type ComputeProjectsLocationsAuthProvidersError = NotFound | Forbidden | GcpOpError;
 /** Computes and returns a single data structure representing all AuthProviders in a project and location. Runtime PDPs poll this method. The result can lag recent writes by a few seconds; `read_time` in the response says how current it is. */
@@ -15742,12 +15746,13 @@ export type QueryTabularStatsOrganizationsEnvironmentsSecurityStatsError =
   | ApigeeResourceNotFound
   | GcpOpError;
 /** Retrieve security statistics as tabular rows. */
-export const queryTabularStatsOrganizationsEnvironmentsSecurityStats: API.OperationMethod<
+export const queryTabularStatsOrganizationsEnvironmentsSecurityStats: API.PaginatedOperationMethod<
   QueryTabularStatsOrganizationsEnvironmentsSecurityStatsRequest,
   GoogleCloudApigeeV1QueryTabularStatsResponse,
   QueryTabularStatsOrganizationsEnvironmentsSecurityStatsError,
-  GcpOpContext
-> = /*@__PURE__*/ API.make(() => ({
+  GcpOpContext,
+  GoogleCloudApigeeV1QueryTabularStatsResponse
+> = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(
     9921,
     __c310,
@@ -15760,7 +15765,8 @@ export const queryTabularStatsOrganizationsEnvironmentsSecurityStats: API.Operat
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "QueryTabularStatsOrganizationsEnvironmentsSecurityStats",
-}));
+  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+})) as any;
 
 export type QueryTimeSeriesStatsOrganizationsEnvironmentsSecurityStatsError =
   | NotFound
@@ -15770,12 +15776,13 @@ export type QueryTimeSeriesStatsOrganizationsEnvironmentsSecurityStatsError =
   | ApigeeResourceNotFound
   | GcpOpError;
 /** Retrieve security statistics as a collection of time series. */
-export const queryTimeSeriesStatsOrganizationsEnvironmentsSecurityStats: API.OperationMethod<
+export const queryTimeSeriesStatsOrganizationsEnvironmentsSecurityStats: API.PaginatedOperationMethod<
   QueryTimeSeriesStatsOrganizationsEnvironmentsSecurityStatsRequest,
   GoogleCloudApigeeV1QueryTimeSeriesStatsResponse,
   QueryTimeSeriesStatsOrganizationsEnvironmentsSecurityStatsError,
-  GcpOpContext
-> = /*@__PURE__*/ API.make(() => ({
+  GcpOpContext,
+  GoogleCloudApigeeV1QueryTimeSeriesStatsResponse
+> = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(
     9985,
     __c312,
@@ -15788,7 +15795,8 @@ export const queryTimeSeriesStatsOrganizationsEnvironmentsSecurityStats: API.Ope
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "QueryTimeSeriesStatsOrganizationsEnvironmentsSecurityStats",
-}));
+  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+})) as any;
 
 export type ReplaceDeveloperAppKeyOrganizationsDevelopersAppsKeysError =
   | NotFound

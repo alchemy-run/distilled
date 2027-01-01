@@ -4097,12 +4097,13 @@ export type EvaluateUserConsentsProjectsLocationsDatasetsConsentStoresError =
   | Conflict
   | GcpOpError;
 /** Evaluates the user's Consents for all matching User data mappings. Note: User data mappings are indexed asynchronously, which can cause a slight delay between the time mappings are created or updated and when they are included in EvaluateUserConsents results. */
-export const evaluateUserConsentsProjectsLocationsDatasetsConsentStores: API.OperationMethod<
+export const evaluateUserConsentsProjectsLocationsDatasetsConsentStores: API.PaginatedOperationMethod<
   EvaluateUserConsentsProjectsLocationsDatasetsConsentStoresRequest,
   EvaluateUserConsentsResponse,
   EvaluateUserConsentsProjectsLocationsDatasetsConsentStoresError,
-  GcpOpContext
-> = /*@__PURE__*/ API.make(() => ({
+  GcpOpContext,
+  EvaluateUserConsentsResponse
+> = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(
     4225,
     __c132,
@@ -4115,7 +4116,8 @@ export const evaluateUserConsentsProjectsLocationsDatasetsConsentStores: API.Ope
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "EvaluateUserConsentsProjectsLocationsDatasetsConsentStores",
-}));
+  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+})) as any;
 
 export type ExecuteBundleProjectsLocationsDatasetsFhirStoresFhirError =
   | NotFound

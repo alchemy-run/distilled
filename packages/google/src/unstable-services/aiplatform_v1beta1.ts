@@ -52958,12 +52958,13 @@ export type ExportTensorboardTimeSeriesProjectsLocationsTensorboardsExperimentsR
   | Conflict
   | GcpOpError;
 /** Exports a TensorboardTimeSeries' data. Data is returned in paginated responses. */
-export const exportTensorboardTimeSeriesProjectsLocationsTensorboardsExperimentsRunsTimeSeries: API.OperationMethod<
+export const exportTensorboardTimeSeriesProjectsLocationsTensorboardsExperimentsRunsTimeSeries: API.PaginatedOperationMethod<
   ExportTensorboardTimeSeriesProjectsLocationsTensorboardsExperimentsRunsTimeSeriesRequest,
   GoogleCloudAiplatformV1beta1ExportTensorboardTimeSeriesDataResponse,
   ExportTensorboardTimeSeriesProjectsLocationsTensorboardsExperimentsRunsTimeSeriesError,
-  GcpOpContext
-> = /*@__PURE__*/ API.make(() => ({
+  GcpOpContext,
+  GoogleCloudAiplatformV1beta1ExportTensorboardTimeSeriesDataResponse
+> = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(
     49153,
     __c1536,
@@ -52980,7 +52981,8 @@ export const exportTensorboardTimeSeriesProjectsLocationsTensorboardsExperiments
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ExportTensorboardTimeSeriesProjectsLocationsTensorboardsExperimentsRunsTimeSeries",
-}));
+  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+})) as any;
 
 export type ExtendedAgentCardProjectsLocationsReasoningEnginesA2aError =
   | NotFound
@@ -53230,12 +53232,13 @@ export type FetchExamplesProjectsLocationsExampleStoresError =
   | Conflict
   | GcpOpError;
 /** Get Examples from the Example Store. */
-export const fetchExamplesProjectsLocationsExampleStores: API.OperationMethod<
+export const fetchExamplesProjectsLocationsExampleStores: API.PaginatedOperationMethod<
   FetchExamplesProjectsLocationsExampleStoresRequest,
   GoogleCloudAiplatformV1beta1FetchExamplesResponse,
   FetchExamplesProjectsLocationsExampleStoresError,
-  GcpOpContext
-> = /*@__PURE__*/ API.make(() => ({
+  GcpOpContext,
+  GoogleCloudAiplatformV1beta1FetchExamplesResponse
+> = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(
     49505,
     __c1547,
@@ -53252,7 +53255,8 @@ export const fetchExamplesProjectsLocationsExampleStores: API.OperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "FetchExamplesProjectsLocationsExampleStores",
-}));
+  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+})) as any;
 
 export type FetchFeatureValuesProjectsLocationsFeatureOnlineStoresFeatureViewsError =
   | NotFound
@@ -70829,12 +70833,13 @@ export type SearchModelDeploymentMonitoringStatsAnomaliesProjectsLocationsModelD
   | Conflict
   | GcpOpError;
 /** Searches Model Monitoring Statistics generated within a given time window. */
-export const searchModelDeploymentMonitoringStatsAnomaliesProjectsLocationsModelDeploymentMonitoringJobs: API.OperationMethod<
+export const searchModelDeploymentMonitoringStatsAnomaliesProjectsLocationsModelDeploymentMonitoringJobs: API.PaginatedOperationMethod<
   SearchModelDeploymentMonitoringStatsAnomaliesProjectsLocationsModelDeploymentMonitoringJobsRequest,
   GoogleCloudAiplatformV1beta1SearchModelDeploymentMonitoringStatsAnomaliesResponse,
   SearchModelDeploymentMonitoringStatsAnomaliesProjectsLocationsModelDeploymentMonitoringJobsError,
-  GcpOpContext
-> = /*@__PURE__*/ API.make(() => ({
+  GcpOpContext,
+  GoogleCloudAiplatformV1beta1SearchModelDeploymentMonitoringStatsAnomaliesResponse
+> = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(
     15107,
     __c472,
@@ -70851,7 +70856,8 @@ export const searchModelDeploymentMonitoringStatsAnomaliesProjectsLocationsModel
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "SearchModelDeploymentMonitoringStatsAnomaliesProjectsLocationsModelDeploymentMonitoringJobs",
-}));
+  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+})) as any;
 
 export type SearchModelMonitoringAlertsProjectsLocationsModelMonitorsError =
   | NotFound
@@ -70860,12 +70866,13 @@ export type SearchModelMonitoringAlertsProjectsLocationsModelMonitorsError =
   | Conflict
   | GcpOpError;
 /** Returns the Model Monitoring alerts. */
-export const searchModelMonitoringAlertsProjectsLocationsModelMonitors: API.OperationMethod<
+export const searchModelMonitoringAlertsProjectsLocationsModelMonitors: API.PaginatedOperationMethod<
   SearchModelMonitoringAlertsProjectsLocationsModelMonitorsRequest,
   GoogleCloudAiplatformV1beta1SearchModelMonitoringAlertsResponse,
   SearchModelMonitoringAlertsProjectsLocationsModelMonitorsError,
-  GcpOpContext
-> = /*@__PURE__*/ API.make(() => ({
+  GcpOpContext,
+  GoogleCloudAiplatformV1beta1SearchModelMonitoringAlertsResponse
+> = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(
     15137,
     __c473,
@@ -70882,7 +70889,8 @@ export const searchModelMonitoringAlertsProjectsLocationsModelMonitors: API.Oper
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "SearchModelMonitoringAlertsProjectsLocationsModelMonitors",
-}));
+  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+})) as any;
 
 export type SearchModelMonitoringStatsProjectsLocationsModelMonitorsError =
   | NotFound
@@ -70891,12 +70899,13 @@ export type SearchModelMonitoringStatsProjectsLocationsModelMonitorsError =
   | Conflict
   | GcpOpError;
 /** Searches Model Monitoring Stats generated within a given time window. */
-export const searchModelMonitoringStatsProjectsLocationsModelMonitors: API.OperationMethod<
+export const searchModelMonitoringStatsProjectsLocationsModelMonitors: API.PaginatedOperationMethod<
   SearchModelMonitoringStatsProjectsLocationsModelMonitorsRequest,
   GoogleCloudAiplatformV1beta1SearchModelMonitoringStatsResponse,
   SearchModelMonitoringStatsProjectsLocationsModelMonitorsError,
-  GcpOpContext
-> = /*@__PURE__*/ API.make(() => ({
+  GcpOpContext,
+  GoogleCloudAiplatformV1beta1SearchModelMonitoringStatsResponse
+> = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(
     15171,
     __c474,
@@ -70913,7 +70922,8 @@ export const searchModelMonitoringStatsProjectsLocationsModelMonitors: API.Opera
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "SearchModelMonitoringStatsProjectsLocationsModelMonitors",
-}));
+  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+})) as any;
 
 export type SearchNearestEntitiesProjectsLocationsFeatureOnlineStoresFeatureViewsError =
   | NotFound
@@ -70977,12 +70987,13 @@ export type SearchProjectsLocationsMigratableResourcesError =
   | Conflict
   | GcpOpError;
 /** Searches all of the resources in automl.googleapis.com, datalabeling.googleapis.com and ml.googleapis.com that can be migrated to Vertex AI's given location. */
-export const searchProjectsLocationsMigratableResources: API.OperationMethod<
+export const searchProjectsLocationsMigratableResources: API.PaginatedOperationMethod<
   SearchProjectsLocationsMigratableResourcesRequest,
   GoogleCloudAiplatformV1beta1SearchMigratableResourcesResponse,
   SearchProjectsLocationsMigratableResourcesError,
-  GcpOpContext
-> = /*@__PURE__*/ API.make(() => ({
+  GcpOpContext,
+  GoogleCloudAiplatformV1beta1SearchMigratableResourcesResponse
+> = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(
     15265,
     __c477,
@@ -70999,7 +71010,8 @@ export const searchProjectsLocationsMigratableResources: API.OperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "SearchProjectsLocationsMigratableResources",
-}));
+  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+})) as any;
 
 export type SendEnvironmentIceCandidatesProjectsLocationsAgentsTasksError =
   | NotFound

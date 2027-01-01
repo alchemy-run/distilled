@@ -6242,12 +6242,13 @@ export const listBillingAccountsSinks: API.PaginatedOperationMethod<
 
 export type ListEntriesError = NotFound | Forbidden | BadRequest | Conflict | GcpOpError;
 /** Lists log entries. Use this method to retrieve log entries that originated from a project/folder/organization/billing account. For ways to export log entries, see Routing overview (https://docs.cloud.google.com/logging/docs/routing/overview). */
-export const listEntries: API.OperationMethod<
+export const listEntries: API.PaginatedOperationMethod<
   ListEntriesRequest,
   ListLogEntriesResponse,
   ListEntriesError,
-  GcpOpContext
-> = /*@__PURE__*/ API.make(() => ({
+  GcpOpContext,
+  ListLogEntriesResponse
+> = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(1233, __c77, 1) as any as S.Schema<ListEntriesRequest>,
   output: __S(1234, __c77, 2) as any as S.Schema<ListLogEntriesResponse>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
@@ -6256,7 +6257,8 @@ export const listEntries: API.OperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListEntries",
-}));
+  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+})) as any;
 
 export type ListExclusionsError = NotFound | Forbidden | GcpOpError;
 /** Lists all the exclusions on the _Default sink in a parent resource. */
