@@ -1,0 +1,30 @@
+{
+  "description": "The spec's x-ms-parameterized-host is `{endpoint}/avatar` with useSchemePrefix false, and its `endpoint` parameter is \"protocol and hostname, for example: https://eastus.api.cognitive.microsoft.com\", but it lacks x-ms-skip-url-encoding. So the host member was percent-encoded and every call failed with InvalidUrlError (`https%3A%2F%2F...`); a bare hostname fails too, since the template adds no scheme. Mark `endpoint` raw so the URL goes in verbatim, like cognitiveservices-openai-authoring.",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/shapes/com.azure.cognitiveservices_speech_batch_avatar#BatchSynthesesCreate/traits/smithy.api#http/hostRaw",
+      "value": ["endpoint"]
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.azure.cognitiveservices_speech_batch_avatar#BatchSynthesesDelete/traits/smithy.api#http/hostRaw",
+      "value": ["endpoint"]
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.azure.cognitiveservices_speech_batch_avatar#BatchSynthesesGet/traits/smithy.api#http/hostRaw",
+      "value": ["endpoint"]
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.azure.cognitiveservices_speech_batch_avatar#BatchSynthesesList/traits/smithy.api#http/hostRaw",
+      "value": ["endpoint"]
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.azure.cognitiveservices_speech_batch_avatar#OperationsGet/traits/smithy.api#http/hostRaw",
+      "value": ["endpoint"]
+    }
+  ]
+}
