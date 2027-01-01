@@ -538,6 +538,15 @@
       "path": "./packages/inngest/tsconfig.scripts.json"
     },
     {
+      "path": "./packages/instabox/tsconfig.json"
+    },
+    {
+      "path": "./packages/instabox/tsconfig.scripts.json"
+    },
+    {
+      "path": "./packages/instabox/tsconfig.test.json"
+    },
+    {
       "path": "./packages/intercom/tsconfig.json"
     },
     {

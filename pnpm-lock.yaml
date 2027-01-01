@@ -1700,6 +1700,22 @@ importers:
         specifier: 'catalog:'
         version: 26.6.12
 
+  packages/instabox:
+    dependencies:
+      '@distilled.cloud/core':
+        specifier: workspace:*
+        version: link:../core
+      effect:
+        specifier: 'catalog:'
+        version: 4.2.3
+    devDependencies:
+      '@distilled.cloud/dev':
+        specifier: workspace:*
+        version: link:../dev
+      '@types/node':
+        specifier: 'catalog:'
+        version: 26.6.12
+
   packages/intercom:
     dependencies:
       '@distilled.cloud/core':

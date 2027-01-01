@@ -1,0 +1,25 @@
+{
+  "description": "The machine and GPU queue lists return nextCursor and accept cursor and limit.",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/shapes/com.instabox.machines#ListGPUQueue/traits/smithy.api#paginated",
+      "value": {
+        "inputToken": "cursor",
+        "outputToken": "nextCursor",
+        "items": "entries",
+        "pageSize": "limit"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.instabox.machines#ListMachines/traits/smithy.api#paginated",
+      "value": {
+        "inputToken": "cursor",
+        "outputToken": "nextCursor",
+        "items": "machines",
+        "pageSize": "limit"
+      }
+    }
+  ]
+}

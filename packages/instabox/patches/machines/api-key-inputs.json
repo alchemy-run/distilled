@@ -1,0 +1,13 @@
+{
+  "description": "The signed upload token is an alternative to API-key credentials, not an additional query field of the API-key call. The official access ticket webUrl override is for administrator sign-in only.",
+  "patches": [
+    {
+      "op": "remove",
+      "path": "/shapes/com.instabox.machines#WriteMachineFileRequest/members/token"
+    },
+    {
+      "op": "remove",
+      "path": "/shapes/com.instabox.machines#CreateMachineAccessTicketRequest/members/webUrl"
+    }
+  ]
+}

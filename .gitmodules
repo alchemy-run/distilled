@@ -893,3 +893,8 @@ shallow = true
 	url = https://github.com/distilled-mirror/spec-mirror-codex.git
 	ignore = dirty
 	shallow = true
+[submodule "packages/instabox/specs/spec-mirror-instabox"]
+	path = packages/instabox/specs/spec-mirror-instabox
+	url = https://github.com/distilled-mirror/spec-mirror-instabox.git
+	ignore = dirty
+	shallow = true
