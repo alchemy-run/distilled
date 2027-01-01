@@ -1,5 +1,6 @@
 import * as API from "@distilled.cloud/core/api";
 import * as Category from "@distilled.cloud/core/category";
+import type { ConfigError } from "@distilled.cloud/core/errors";
 import * as ResponseValidation from "@distilled.cloud/core/response-validation";
 import * as S from "@distilled.cloud/core/schema-lite";
 import * as Duration from "effect/Duration";
@@ -96,11 +97,14 @@ const fakeHttp = (reply: Reply) => {
 const run = <A, E>(
   operation: Effect.Effect<A, E, CloudflareOpContext>,
   reply: Reply,
-  credentials: Layer.Layer<Credentials> = token,
+  credentials: Layer.Layer<Credentials, ConfigError> = token,
 ) => {
   const http = fakeHttp(reply);
   const promise = Effect.runPromise(
-    operation.pipe(Retry.none, Effect.provide(Layer.mergeAll(http.layer, credentials))),
+    operation.pipe(
+      Retry.none,
+      Effect.provide(Layer.mergeAll(http.layer, Layer.orDie(credentials))),
+    ),
   );
   return { requests: http.requests, promise };
 };

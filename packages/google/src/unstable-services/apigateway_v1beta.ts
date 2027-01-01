@@ -137,20 +137,20 @@ export type ApigatewayApiStateEnum =
 export type StringMap = { [key: string]: string | undefined };
 /** An API that can be served by one or more Gateways. */
 export interface ApigatewayApi {
-  /** Identifier. Resource name of the API. Format: projects/{project}/locations/global/apis/{api} */
-  name?: string | undefined;
-  /** Output only. State of the API. */
-  state?: ApigatewayApiStateEnum | (string & {}) | undefined;
   /** Output only. Updated time. */
   updateTime?: string | undefined;
   /** Output only. Created time. */
   createTime?: string | undefined;
-  /** Optional. Resource labels to represent user-provided metadata. Refer to cloud documentation on labels for more details. https://cloud.google.com/compute/docs/labeling-resources */
-  labels?: StringMap | undefined;
+  /** Output only. State of the API. */
+  state?: ApigatewayApiStateEnum | (string & {}) | undefined;
   /** Optional. Display name. */
   displayName?: string | undefined;
+  /** Identifier. Resource name of the API. Format: projects/{project}/locations/global/apis/{api} */
+  name?: string | undefined;
   /** Optional. Immutable. The name of a Google Managed Service ( https://cloud.google.com/service-infrastructure/docs/glossary#managed). If not specified, a new Service will automatically be created in the same project as this API. */
   managedService?: string | undefined;
+  /** Optional. Resource labels to represent user-provided metadata. Refer to cloud documentation on labels for more details. https://cloud.google.com/compute/docs/labeling-resources */
+  labels?: StringMap | undefined;
 }
 export interface CreateProjectsLocationsApisRequest extends ApigatewayApi {
   /** Selector specifying which fields to include in a partial response. */
@@ -164,34 +164,49 @@ export type DocumentMap = { [key: string]: unknown | undefined };
 export type DocumentMapList = Array<DocumentMap>;
 /** The `Status` type defines a logical error model that is suitable for different programming environments, including REST APIs and RPC APIs. It is used by [gRPC](https://github.com/grpc). Each `Status` message contains three pieces of data: error code, error message, and error details. You can find out more about this error model and how to work with it in the [API Design Guide](https://cloud.google.com/apis/design/errors). */
 export interface ApigatewayStatus {
-  /** The status code, which should be an enum value of google.rpc.Code. */
-  code?: number | undefined;
   /** A developer-facing error message, which should be in English. Any user-facing error message should be localized and sent in the google.rpc.Status.details field, or localized by the client. */
   message?: string | undefined;
   /** A list of messages that carry the error details. There is a common set of message types for APIs to use. */
   details?: DocumentMapList | undefined;
+  /** The status code, which should be an enum value of google.rpc.Code. */
+  code?: number | undefined;
 }
 /** This resource represents a long-running operation that is the result of a network API call. */
 export interface ApigatewayOperation {
+  /** Service-specific metadata associated with the operation. It typically contains progress information and common metadata such as create time. Some services might not provide such metadata. Any method that returns a long-running operation should document the metadata type, if any. */
+  metadata?: DocumentMap | undefined;
+  /** The normal, successful response of the operation. If the original method returns no data on success, such as `Delete`, the response is `google.protobuf.Empty`. If the original method is standard `Get`/`Create`/`Update`, the response should be the resource. For other methods, the response should have the type `XxxResponse`, where `Xxx` is the original method name. For example, if the original method name is `TakeSnapshot()`, the inferred response type is `TakeSnapshotResponse`. */
+  response?: DocumentMap | undefined;
+  /** If the value is `false`, it means the operation is still in progress. If `true`, the operation is completed, and either `error` or `response` is available. */
+  done?: boolean | undefined;
   /** The error result of the operation in case of failure or cancellation. */
   error?: ApigatewayStatus | undefined;
   /** The server-assigned name, which is only unique within the same service that originally returns it. If you use the default HTTP mapping, the `name` should be a resource name ending with `operations/{unique_id}`. */
   name?: string | undefined;
-  /** The normal, successful response of the operation. If the original method returns no data on success, such as `Delete`, the response is `google.protobuf.Empty`. If the original method is standard `Get`/`Create`/`Update`, the response should be the resource. For other methods, the response should have the type `XxxResponse`, where `Xxx` is the original method name. For example, if the original method name is `TakeSnapshot()`, the inferred response type is `TakeSnapshotResponse`. */
-  response?: DocumentMap | undefined;
-  /** Service-specific metadata associated with the operation. It typically contains progress information and common metadata such as create time. Some services might not provide such metadata. Any method that returns a long-running operation should document the metadata type, if any. */
-  metadata?: DocumentMap | undefined;
-  /** If the value is `false`, it means the operation is still in progress. If `true`, the operation is completed, and either `error` or `response` is available. */
-  done?: boolean | undefined;
 }
 /** A lightweight description of a file. */
 export interface ApigatewayApiConfigFile {
-  /** The bytes that constitute the file. */
-  contents?: string | undefined;
   /** The file path (full or relative path). This is typically the path of the file when it is uploaded. */
   path?: string | undefined;
+  /** The bytes that constitute the file. */
+  contents?: string | undefined;
 }
+/** An OpenAPI Specification Document describing an API. */
+export interface ApigatewayApiConfigOpenApiDocument {
+  /** The OpenAPI Specification document file. */
+  document?: ApigatewayApiConfigFile | undefined;
+}
+export type ApigatewayApiConfigOpenApiDocumentList = Array<ApigatewayApiConfigOpenApiDocument>;
 export type ApigatewayApiConfigFileList = Array<ApigatewayApiConfigFile>;
+/** A gRPC service definition. */
+export interface ApigatewayApiConfigGrpcServiceDefinition {
+  /** Input only. File descriptor set, generated by protoc. To generate, use protoc with imports and source info included. For an example test.proto file, the following command would put the value in a new file named out.pb. $ protoc --include_imports --include_source_info test.proto -o out.pb */
+  fileDescriptorSet?: ApigatewayApiConfigFile | undefined;
+  /** Optional. Uncompiled proto files associated with the descriptor set, used for display purposes (server-side compilation is not supported). These should match the inputs to 'protoc' command used to generate file_descriptor_set. */
+  source?: ApigatewayApiConfigFileList | undefined;
+}
+export type ApigatewayApiConfigGrpcServiceDefinitionList =
+  Array<ApigatewayApiConfigGrpcServiceDefinition>;
 export type ApigatewayApiConfigStateEnum =
   | "STATE_UNSPECIFIED"
   | "CREATING"
@@ -200,15 +215,6 @@ export type ApigatewayApiConfigStateEnum =
   | "DELETING"
   | "UPDATING"
   | "ACTIVATING";
-/** A gRPC service definition. */
-export interface ApigatewayApiConfigGrpcServiceDefinition {
-  /** Optional. Uncompiled proto files associated with the descriptor set, used for display purposes (server-side compilation is not supported). These should match the inputs to 'protoc' command used to generate file_descriptor_set. */
-  source?: ApigatewayApiConfigFileList | undefined;
-  /** Input only. File descriptor set, generated by protoc. To generate, use protoc with imports and source info included. For an example test.proto file, the following command would put the value in a new file named out.pb. $ protoc --include_imports --include_source_info test.proto -o out.pb */
-  fileDescriptorSet?: ApigatewayApiConfigFile | undefined;
-}
-export type ApigatewayApiConfigGrpcServiceDefinitionList =
-  Array<ApigatewayApiConfigGrpcServiceDefinition>;
 /** Configuration for all backends. */
 export interface ApigatewayBackendConfig {
   /** Google Cloud IAM service account used to sign OIDC tokens for backends that have authentication configured (https://cloud.google.com/service-infrastructure/docs/service-management/reference/rest/v1/services.configs#backend). This may either be the Service Account's email (i.e. "{ACCOUNT_ID}@{PROJECT}.iam.gserviceaccount.com") or its full resource name (i.e. "projects/{PROJECT}/accounts/{UNIQUE_ID}"). This is most often used when the backend is a GCP resource such as a Cloud Run Service or an IAP-secured service. Note that this token is always sent as an authorization header bearer token. The audience of the OIDC token is configured in the associated Service Config in the BackendRule option (https://github.com/googleapis/googleapis/blob/master/google/api/backend.proto#L125). */
@@ -219,38 +225,32 @@ export interface ApigatewayGatewayConfig {
   /** Required. Backend settings that are applied to all backends of the Gateway. */
   backendConfig?: ApigatewayBackendConfig | undefined;
 }
-/** An OpenAPI Specification Document describing an API. */
-export interface ApigatewayApiConfigOpenApiDocument {
-  /** The OpenAPI Specification document file. */
-  document?: ApigatewayApiConfigFile | undefined;
-}
-export type ApigatewayApiConfigOpenApiDocumentList = Array<ApigatewayApiConfigOpenApiDocument>;
 /** An API Configuration is a combination of settings for both the Managed Service and Gateways serving this API Config. */
 export interface ApigatewayApiConfig {
   /** Identifier. Resource name of the API Config. Format: projects/{project}/locations/global/apis/{api}/configs/{api_config} */
   name?: string | undefined;
-  /** Optional. Service Configuration files. At least one must be included when using gRPC service definitions. See https://cloud.google.com/endpoints/docs/grpc/grpc-service-config#service_configuration_overview for the expected file contents. If multiple files are specified, the files are merged with the following rules: * All singular scalar fields are merged using "last one wins" semantics in the order of the files uploaded. * Repeated fields are concatenated. * Singular embedded messages are merged using these rules for nested fields. */
-  managedServiceConfigs?: ApigatewayApiConfigFileList | undefined;
-  /** Optional. Display name. */
-  displayName?: string | undefined;
-  /** Output only. Updated time. */
-  updateTime?: string | undefined;
-  /** Output only. State of the API Config. */
-  state?: ApigatewayApiConfigStateEnum | (string & {}) | undefined;
-  /** Optional. gRPC service definition files. If specified, openapi_documents must not be included. */
-  grpcServices?: ApigatewayApiConfigGrpcServiceDefinitionList | undefined;
-  /** Output only. The ID of the associated Service Config ( https://cloud.google.com/service-infrastructure/docs/glossary#config). */
-  serviceConfigId?: string | undefined;
   /** Immutable. The Google Cloud IAM Service Account that Gateways serving this config should use to authenticate to other services. This may either be the Service Account's email (`{ACCOUNT_ID}@{PROJECT}.iam.gserviceaccount.com`) or its full resource name (`projects/{PROJECT}/accounts/{UNIQUE_ID}`). This is most often used when the service is a GCP resource such as a Cloud Run Service or an IAP-secured service. */
   gatewayServiceAccount?: string | undefined;
+  /** Optional. OpenAPI specification documents. If specified, grpc_services and managed_service_configs must not be included. */
+  openapiDocuments?: ApigatewayApiConfigOpenApiDocumentList | undefined;
+  /** Optional. gRPC service definition files. If specified, openapi_documents must not be included. */
+  grpcServices?: ApigatewayApiConfigGrpcServiceDefinitionList | undefined;
+  /** Optional. Resource labels to represent user-provided metadata. Refer to cloud documentation on labels for more details. https://cloud.google.com/compute/docs/labeling-resources */
+  labels?: StringMap | undefined;
+  /** Optional. Service Configuration files. At least one must be included when using gRPC service definitions. See https://cloud.google.com/endpoints/docs/grpc/grpc-service-config#service_configuration_overview for the expected file contents. If multiple files are specified, the files are merged with the following rules: * All singular scalar fields are merged using "last one wins" semantics in the order of the files uploaded. * Repeated fields are concatenated. * Singular embedded messages are merged using these rules for nested fields. */
+  managedServiceConfigs?: ApigatewayApiConfigFileList | undefined;
+  /** Output only. Updated time. */
+  updateTime?: string | undefined;
+  /** Output only. The ID of the associated Service Config ( https://cloud.google.com/service-infrastructure/docs/glossary#config). */
+  serviceConfigId?: string | undefined;
+  /** Optional. Display name. */
+  displayName?: string | undefined;
+  /** Output only. State of the API Config. */
+  state?: ApigatewayApiConfigStateEnum | (string & {}) | undefined;
   /** Immutable. Gateway specific configuration. */
   gatewayConfig?: ApigatewayGatewayConfig | undefined;
   /** Output only. Created time. */
   createTime?: string | undefined;
-  /** Optional. Resource labels to represent user-provided metadata. Refer to cloud documentation on labels for more details. https://cloud.google.com/compute/docs/labeling-resources */
-  labels?: StringMap | undefined;
-  /** Optional. OpenAPI specification documents. If specified, grpc_services and managed_service_configs must not be included. */
-  openapiDocuments?: ApigatewayApiConfigOpenApiDocumentList | undefined;
 }
 export interface CreateProjectsLocationsApisConfigsRequest extends ApigatewayApiConfig {
   /** Selector specifying which fields to include in a partial response. */
@@ -260,6 +260,13 @@ export interface CreateProjectsLocationsApisConfigsRequest extends ApigatewayApi
   /** Required. Identifier to assign to the API Config. Must be unique within scope of the parent resource. */
   apiConfigId?: string | undefined;
 }
+export type ApigatewayGatewayStreamingModeEnum =
+  | "STREAMING_MODE_UNSPECIFIED"
+  | "STREAMING_MODE_ENABLED";
+export type ApigatewayGatewayEffectiveStreamingModeEnum =
+  | "EFFECTIVE_STREAMING_MODE_UNSPECIFIED"
+  | "EFFECTIVE_STREAMING_MODE_DISABLED"
+  | "EFFECTIVE_STREAMING_MODE_ENABLED";
 export type ApigatewayGatewayStateEnum =
   | "STATE_UNSPECIFIED"
   | "CREATING"
@@ -267,43 +274,36 @@ export type ApigatewayGatewayStateEnum =
   | "FAILED"
   | "DELETING"
   | "UPDATING";
-export type ApigatewayGatewayEffectiveStreamingModeEnum =
-  | "EFFECTIVE_STREAMING_MODE_UNSPECIFIED"
-  | "EFFECTIVE_STREAMING_MODE_DISABLED"
-  | "EFFECTIVE_STREAMING_MODE_ENABLED";
-export type ApigatewayGatewayStreamingModeEnum =
-  | "STREAMING_MODE_UNSPECIFIED"
-  | "STREAMING_MODE_ENABLED";
 /** A Gateway is an API-aware HTTP proxy. It performs API-Method and/or API-Consumer specific actions based on an API Config such as authentication, policy enforcement, and backend selection. */
 export interface ApigatewayGateway {
-  /** Output only. Created time. */
-  createTime?: string | undefined;
-  /** Identifier. Resource name of the Gateway. Format: projects/{project}/locations/{location}/gateways/{gateway} */
-  name?: string | undefined;
-  /** Output only. The current state of the Gateway. */
-  state?: ApigatewayGatewayStateEnum | (string & {}) | undefined;
-  /** Optional. Resource labels to represent user-provided metadata. Refer to cloud documentation on labels for more details. https://cloud.google.com/compute/docs/labeling-resources */
-  labels?: StringMap | undefined;
-  /** Output only. The streaming mode this gateway is actually served with, which the service resolves at creation from `streaming_mode`, the referenced API Config, and the platform default at the time. Read this rather than `streaming_mode` to determine whether a gateway supports streaming. */
-  effectiveStreamingMode?: ApigatewayGatewayEffectiveStreamingModeEnum | (string & {}) | undefined;
-  /** Output only. The default hostname that serves traffic for this Gateway. */
-  defaultHostname?: string | undefined;
-  /** Optional. Display name. */
-  displayName?: string | undefined;
-  /** Required. Resource name of the API Config for this Gateway. Format: projects/{project}/locations/global/apis/{api}/configs/{apiConfig} */
-  apiConfig?: string | undefined;
   /** Optional. Immutable. Requests streaming for a new gateway. An attempt to change it on update is rejected. If unset, the service selects the mode. This field records only what was requested and is never modified by the service; read `effective_streaming_mode` for the mode the gateway is served with. */
   streamingMode?: ApigatewayGatewayStreamingModeEnum | (string & {}) | undefined;
   /** Output only. Updated time. */
   updateTime?: string | undefined;
+  /** Optional. Display name. */
+  displayName?: string | undefined;
+  /** Output only. The default hostname that serves traffic for this Gateway. */
+  defaultHostname?: string | undefined;
+  /** Optional. Resource labels to represent user-provided metadata. Refer to cloud documentation on labels for more details. https://cloud.google.com/compute/docs/labeling-resources */
+  labels?: StringMap | undefined;
+  /** Identifier. Resource name of the Gateway. Format: projects/{project}/locations/{location}/gateways/{gateway} */
+  name?: string | undefined;
+  /** Output only. Created time. */
+  createTime?: string | undefined;
+  /** Output only. The streaming mode this gateway is actually served with, which the service resolves at creation from `streaming_mode`, the referenced API Config, and the platform default at the time. Read this rather than `streaming_mode` to determine whether a gateway supports streaming. */
+  effectiveStreamingMode?: ApigatewayGatewayEffectiveStreamingModeEnum | (string & {}) | undefined;
+  /** Output only. The current state of the Gateway. */
+  state?: ApigatewayGatewayStateEnum | (string & {}) | undefined;
+  /** Required. Resource name of the API Config for this Gateway. Format: projects/{project}/locations/global/apis/{api}/configs/{apiConfig} */
+  apiConfig?: string | undefined;
 }
 export interface CreateProjectsLocationsGatewaysRequest extends ApigatewayGateway {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  /** Required. Identifier to assign to the Gateway. Must be unique within scope of the parent resource. */
-  gatewayId?: string | undefined;
   /** Required. Parent resource of the Gateway, of the form: `projects/*\/locations/*` */
   parent: string;
+  /** Required. Identifier to assign to the Gateway. Must be unique within scope of the parent resource. */
+  gatewayId?: string | undefined;
 }
 export interface DeleteProjectsLocationsApisRequest {
   /** Selector specifying which fields to include in a partial response. */
@@ -332,10 +332,10 @@ export interface DeleteProjectsLocationsOperationsRequest {
 export interface GetIamPolicyProjectsLocationsApisRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  /** REQUIRED: The resource for which the policy is being requested. See [Resource names](https://cloud.google.com/apis/design/resource_names) for the appropriate value for this field. */
-  resource: string;
   /** Optional. The maximum policy version that will be used to format the policy. Valid values are 0, 1, and 3. Requests specifying an invalid value will be rejected. Requests for policies with any conditional role bindings must specify version 3. Policies with no conditional role bindings may specify any valid value or leave the field unset. The policy in the response might use the policy version that you specified, or it might use a lower policy version. For example, if you specify version 3, but the policy has no conditional role bindings, the response uses version 1. To learn which resources support conditions in their IAM policies, see the [IAM documentation](https://cloud.google.com/iam/help/conditions/resource-policies). */
   "options.requestedPolicyVersion"?: number | undefined;
+  /** REQUIRED: The resource for which the policy is being requested. See [Resource names](https://cloud.google.com/apis/design/resource_names) for the appropriate value for this field. */
+  resource: string;
 }
 export type StringList = Array<string>;
 export type ApigatewayAuditLogConfigLogTypeEnum =
@@ -361,14 +361,14 @@ export interface ApigatewayAuditConfig {
 export type ApigatewayAuditConfigList = Array<ApigatewayAuditConfig>;
 /** Represents a textual expression in the Common Expression Language (CEL) syntax. CEL is a C-like expression language. The syntax and semantics of CEL are documented at https://github.com/google/cel-spec. Example (Comparison): title: "Summary size limit" description: "Determines if a summary is less than 100 chars" expression: "document.summary.size() < 100" Example (Equality): title: "Requestor is owner" description: "Determines if requestor is the document owner" expression: "document.owner == request.auth.claims.email" Example (Logic): title: "Public documents" description: "Determine whether the document should be publicly visible" expression: "document.type != 'private' && document.type != 'internal'" Example (Data Manipulation): title: "Notification string" description: "Create a notification string with a timestamp." expression: "'New message received at ' + string(document.create_time)" The exact variables and functions that may be referenced within an expression are determined by the service that evaluates it. See the service documentation for additional information. */
 export interface ApigatewayExpr {
-  /** Optional. Title for the expression, i.e. a short string describing its purpose. This can be used e.g. in UIs which allow to enter the expression. */
-  title?: string | undefined;
-  /** Optional. String indicating the location of the expression for error reporting, e.g. a file name and a position in the file. */
-  location?: string | undefined;
-  /** Optional. Description of the expression. This is a longer text which describes the expression, e.g. when hovered over it in a UI. */
-  description?: string | undefined;
   /** Textual representation of an expression in Common Expression Language syntax. */
   expression?: string | undefined;
+  /** Optional. Description of the expression. This is a longer text which describes the expression, e.g. when hovered over it in a UI. */
+  description?: string | undefined;
+  /** Optional. String indicating the location of the expression for error reporting, e.g. a file name and a position in the file. */
+  location?: string | undefined;
+  /** Optional. Title for the expression, i.e. a short string describing its purpose. This can be used e.g. in UIs which allow to enter the expression. */
+  title?: string | undefined;
 }
 /** Associates `members`, or principals, with a `role`. */
 export interface ApigatewayBinding {
@@ -382,14 +382,14 @@ export interface ApigatewayBinding {
 export type ApigatewayBindingList = Array<ApigatewayBinding>;
 /** An Identity and Access Management (IAM) policy, which specifies access controls for Google Cloud resources. A `Policy` is a collection of `bindings`. A `binding` binds one or more `members`, or principals, to a single `role`. Principals can be user accounts, service accounts, Google groups, and domains (such as G Suite). A `role` is a named list of permissions; each `role` can be an IAM predefined role or a user-created custom role. For some types of Google Cloud resources, a `binding` can also specify a `condition`, which is a logical expression that allows access to a resource only if the expression evaluates to `true`. A condition can add constraints based on attributes of the request, the resource, or both. To learn which resources support conditions in their IAM policies, see the [IAM documentation](https://cloud.google.com/iam/help/conditions/resource-policies). **JSON example:** ``` { "bindings": [ { "role": "roles/resourcemanager.organizationAdmin", "members": [ "user:mike@example.com", "group:admins@example.com", "domain:google.com", "serviceAccount:my-project-id@appspot.gserviceaccount.com" ] }, { "role": "roles/resourcemanager.organizationViewer", "members": [ "user:eve@example.com" ], "condition": { "title": "expirable access", "description": "Does not grant access after Sep 2020", "expression": "request.time < timestamp('2020-10-01T00:00:00.000Z')", } } ], "etag": "BwWWja0YfJA=", "version": 3 } ``` **YAML example:** ``` bindings: - members: - user:mike@example.com - group:admins@example.com - domain:google.com - serviceAccount:my-project-id@appspot.gserviceaccount.com role: roles/resourcemanager.organizationAdmin - members: - user:eve@example.com role: roles/resourcemanager.organizationViewer condition: title: expirable access description: Does not grant access after Sep 2020 expression: request.time < timestamp('2020-10-01T00:00:00.000Z') etag: BwWWja0YfJA= version: 3 ``` For a description of IAM and its features, see the [IAM documentation](https://cloud.google.com/iam/docs/). */
 export interface ApigatewayPolicy {
-  /** Specifies cloud audit logging configuration for this policy. */
-  auditConfigs?: ApigatewayAuditConfigList | undefined;
-  /** Associates a list of `members`, or principals, with a `role`. Optionally, may specify a `condition` that determines how and when the `bindings` are applied. Each of the `bindings` must contain at least one principal. The `bindings` in a `Policy` can refer to up to 1,500 principals; up to 250 of these principals can be Google groups. Each occurrence of a principal counts towards these limits. For example, if the `bindings` grant 50 different roles to `user:alice@example.com`, and not to any other principal, then you can add another 1,450 principals to the `bindings` in the `Policy`. */
-  bindings?: ApigatewayBindingList | undefined;
   /** Specifies the format of the policy. Valid values are `0`, `1`, and `3`. Requests that specify an invalid value are rejected. Any operation that affects conditional role bindings must specify version `3`. This requirement applies to the following operations: * Getting a policy that includes a conditional role binding * Adding a conditional role binding to a policy * Changing a conditional role binding in a policy * Removing any role binding, with or without a condition, from a policy that includes conditions **Important:** If you use IAM Conditions, you must include the `etag` field whenever you call `setIamPolicy`. If you omit this field, then IAM allows you to overwrite a version `3` policy with a version `1` policy, and all of the conditions in the version `3` policy are lost. If a policy does not include any conditions, operations on that policy may specify any valid version or leave the field unset. To learn which resources support conditions in their IAM policies, see the [IAM documentation](https://cloud.google.com/iam/help/conditions/resource-policies). */
   version?: number | undefined;
   /** `etag` is used for optimistic concurrency control as a way to help prevent simultaneous updates of a policy from overwriting each other. It is strongly suggested that systems make use of the `etag` in the read-modify-write cycle to perform policy updates in order to avoid race conditions: An `etag` is returned in the response to `getIamPolicy`, and systems are expected to put that etag in the request to `setIamPolicy` to ensure that their change will be applied to the same version of the policy. **Important:** If you use IAM Conditions, you must include the `etag` field whenever you call `setIamPolicy`. If you omit this field, then IAM allows you to overwrite a version `3` policy with a version `1` policy, and all of the conditions in the version `3` policy are lost. */
   etag?: string | undefined;
+  /** Specifies cloud audit logging configuration for this policy. */
+  auditConfigs?: ApigatewayAuditConfigList | undefined;
+  /** Associates a list of `members`, or principals, with a `role`. Optionally, may specify a `condition` that determines how and when the `bindings` are applied. Each of the `bindings` must contain at least one principal. The `bindings` in a `Policy` can refer to up to 1,500 principals; up to 250 of these principals can be Google groups. Each occurrence of a principal counts towards these limits. For example, if the `bindings` grant 50 different roles to `user:alice@example.com`, and not to any other principal, then you can add another 1,450 principals to the `bindings` in the `Policy`. */
+  bindings?: ApigatewayBindingList | undefined;
 }
 export interface GetIamPolicyProjectsLocationsApisConfigsRequest {
   /** Selector specifying which fields to include in a partial response. */
@@ -415,16 +415,16 @@ export interface GetProjectsLocationsRequest {
 }
 /** A resource that represents a Google Cloud location. */
 export interface ApigatewayLocation {
-  /** The friendly name for this location, typically a nearby city name. For example, "Tokyo". */
-  displayName?: string | undefined;
-  /** Cross-service attributes for the location. For example {"cloud.googleapis.com/region": "us-east1"} */
-  labels?: StringMap | undefined;
   /** Service-specific metadata. For example the available capacity at the given location. */
   metadata?: DocumentMap | undefined;
   /** Resource name for the location, which may vary between implementations. For example: `"projects/example-project/locations/us-east1"` */
   name?: string | undefined;
+  /** Cross-service attributes for the location. For example {"cloud.googleapis.com/region": "us-east1"} */
+  labels?: StringMap | undefined;
   /** The canonical id for this location. For example: `"us-east1"`. */
   locationId?: string | undefined;
+  /** The friendly name for this location, typically a nearby city name. For example, "Tokyo". */
+  displayName?: string | undefined;
 }
 export interface GetProjectsLocationsApisRequest {
   /** Selector specifying which fields to include in a partial response. */
@@ -458,14 +458,14 @@ export interface ListProjectsLocationsRequest {
   fields?: string | undefined;
   /** A filter to narrow down results to a preferred subset. The filtering language accepts strings like `"displayName=tokyo"`, and is documented in more detail in [AIP-160](https://google.aip.dev/160). */
   filter?: string | undefined;
+  /** Optional. Do not use this field unless explicitly documented otherwise. This is primarily for internal usage. */
+  extraLocationTypes?: StringList | undefined;
   /** The maximum number of results to return. If not set, the service selects a default. */
   pageSize?: number | undefined;
   /** A page token received from the `next_page_token` field in the response. Send that page token to receive the subsequent page. */
   pageToken?: string | undefined;
   /** The resource that owns the locations collection, if applicable. */
   name: string;
-  /** Optional. Do not use this field unless explicitly documented otherwise. This is primarily for internal usage. */
-  extraLocationTypes?: StringList | undefined;
 }
 export type ApigatewayLocationList = Array<ApigatewayLocation>;
 /** The response message for Locations.ListLocations. */
@@ -478,50 +478,50 @@ export interface ApigatewayListLocationsResponse {
 export interface ListProjectsLocationsApisRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  /** Optional. Page token. */
-  pageToken?: string | undefined;
-  /** Optional. Page size. */
-  pageSize?: number | undefined;
   /** Required. Parent resource of the API, of the form: `projects/*\/locations/global` */
   parent: string;
-  /** Optional. Filter. */
-  filter?: string | undefined;
+  /** Optional. Page token. */
+  pageToken?: string | undefined;
   /** Optional. Order by parameters. */
   orderBy?: string | undefined;
+  /** Optional. Filter. */
+  filter?: string | undefined;
+  /** Optional. Page size. */
+  pageSize?: number | undefined;
 }
 export type ApigatewayApiList = Array<ApigatewayApi>;
 /** Response message for ApiGatewayService.ListApis */
 export interface ApigatewayListApisResponse {
-  /** Next page token. */
-  nextPageToken?: string | undefined;
-  /** Locations that could not be reached. */
-  unreachableLocations?: StringList | undefined;
   /** APIs. */
   apis?: ApigatewayApiList | undefined;
+  /** Locations that could not be reached. */
+  unreachableLocations?: StringList | undefined;
+  /** Next page token. */
+  nextPageToken?: string | undefined;
 }
 export interface ListProjectsLocationsApisConfigsRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  /** Optional. Page size. */
-  pageSize?: number | undefined;
+  /** Optional. Filter. */
+  filter?: string | undefined;
   /** Optional. Page token. */
   pageToken?: string | undefined;
   /** Optional. Order by parameters. */
   orderBy?: string | undefined;
   /** Required. Parent resource of the API Config, of the form: `projects/*\/locations/global/apis/*` */
   parent: string;
-  /** Optional. Filter. */
-  filter?: string | undefined;
+  /** Optional. Page size. */
+  pageSize?: number | undefined;
 }
 export type ApigatewayApiConfigList = Array<ApigatewayApiConfig>;
 /** Response message for ApiGatewayService.ListApiConfigs */
 export interface ApigatewayListApiConfigsResponse {
-  /** Locations that could not be reached. */
-  unreachableLocations?: StringList | undefined;
-  /** Next page token. */
-  nextPageToken?: string | undefined;
   /** API Configs. */
   apiConfigs?: ApigatewayApiConfigList | undefined;
+  /** Next page token. */
+  nextPageToken?: string | undefined;
+  /** Locations that could not be reached. */
+  unreachableLocations?: StringList | undefined;
 }
 export interface ListProjectsLocationsGatewaysRequest {
   /** Selector specifying which fields to include in a partial response. */
@@ -530,12 +530,12 @@ export interface ListProjectsLocationsGatewaysRequest {
   filter?: string | undefined;
   /** Optional. Order by parameters. */
   orderBy?: string | undefined;
+  /** Required. Parent resource of the Gateway, of the form: `projects/*\/locations/*` */
+  parent: string;
   /** Optional. Page size. */
   pageSize?: number | undefined;
   /** Optional. Page token. */
   pageToken?: string | undefined;
-  /** Required. Parent resource of the Gateway, of the form: `projects/*\/locations/*` */
-  parent: string;
 }
 export type ApigatewayGatewayList = Array<ApigatewayGateway>;
 /** Response message for ApiGatewayService.ListGateways */
@@ -550,34 +550,34 @@ export interface ApigatewayListGatewaysResponse {
 export interface ListProjectsLocationsOperationsRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  /** The standard list filter. */
-  filter?: string | undefined;
-  /** The name of the operation's parent resource. */
-  name: string;
   /** When set to `true`, operations that are reachable are returned as normal, and those that are unreachable are returned in the ListOperationsResponse.unreachable field. This can only be `true` when reading across collections. For example, when `parent` is set to `"projects/example/locations/-"`. This field is not supported by default and will result in an `UNIMPLEMENTED` error if set unless explicitly documented otherwise in service or product specific documentation. */
   returnPartialSuccess?: boolean | undefined;
   /** The standard list page token. */
   pageToken?: string | undefined;
+  /** The name of the operation's parent resource. */
+  name: string;
+  /** The standard list filter. */
+  filter?: string | undefined;
   /** The standard list page size. */
   pageSize?: number | undefined;
 }
 export type ApigatewayOperationList = Array<ApigatewayOperation>;
 /** The response message for Operations.ListOperations. */
 export interface ApigatewayListOperationsResponse {
-  /** The standard List next-page token. */
-  nextPageToken?: string | undefined;
   /** A list of operations that matches the specified filter in the request. */
   operations?: ApigatewayOperationList | undefined;
   /** Unordered list. Unreachable resources. Populated when the request sets `ListOperationsRequest.return_partial_success` and reads across collections. For example, when attempting to list all resources across all supported locations. */
   unreachable?: StringList | undefined;
+  /** The standard List next-page token. */
+  nextPageToken?: string | undefined;
 }
 export interface PatchProjectsLocationsApisRequest extends Omit<ApigatewayApi, "name"> {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  /** Identifier. Resource name of the API. Format: projects/{project}/locations/global/apis/{api} */
-  name: string;
   /** Optional. Field mask is used to specify the fields to be overwritten in the Api resource by the update. The fields specified in the update_mask are relative to the resource, not the full request. A field will be overwritten if it is in the mask. The request fails if `update_mask` is missing or empty. */
   updateMask?: string | undefined;
+  /** Identifier. Resource name of the API. Format: projects/{project}/locations/global/apis/{api} */
+  name: string;
 }
 export interface PatchProjectsLocationsApisConfigsRequest extends Omit<
   ApigatewayApiConfig,
@@ -585,10 +585,10 @@ export interface PatchProjectsLocationsApisConfigsRequest extends Omit<
 > {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  /** Identifier. Resource name of the API Config. Format: projects/{project}/locations/global/apis/{api}/configs/{api_config} */
-  name: string;
   /** Optional. Field mask is used to specify the fields to be overwritten in the ApiConfig resource by the update. The fields specified in the update_mask are relative to the resource, not the full request. A field will be overwritten if it is in the mask. The request fails if `update_mask` is missing or empty. */
   updateMask?: string | undefined;
+  /** Identifier. Resource name of the API Config. Format: projects/{project}/locations/global/apis/{api}/configs/{api_config} */
+  name: string;
 }
 export interface PatchProjectsLocationsGatewaysRequest extends Omit<ApigatewayGateway, "name"> {
   /** Selector specifying which fields to include in a partial response. */
@@ -1331,8 +1331,8 @@ function __c2(j: number): any {
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
-          resource: S.String.pipe(T.Label()),
           "options.requestedPolicyVersion": S.optional(S.Number.pipe(T.Query())),
+          resource: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
             method: "GET",
@@ -1372,10 +1372,10 @@ function __c4(j: number): any {
     case 4:
       return S.suspend(() =>
         S.Struct({
-          title: S.optional(S.String),
-          location: S.optional(S.String),
-          description: S.optional(S.String),
           expression: S.optional(S.String),
+          description: S.optional(S.String),
+          location: S.optional(S.String),
+          title: S.optional(S.String),
         }),
       ).annotate({ identifier: "ApigatewayExpr" });
     case 5:
@@ -1391,10 +1391,10 @@ function __c4(j: number): any {
     case 7:
       return S.suspend(() =>
         S.Struct({
-          auditConfigs: S.optional(__S(67, __c4, 3)),
-          bindings: S.optional(__S(70, __c4, 6)),
           version: S.optional(S.Number),
           etag: S.optional(S.String),
+          auditConfigs: S.optional(__S(67, __c4, 3)),
+          bindings: S.optional(__S(70, __c4, 6)),
         }),
       ).annotate({ identifier: "ApigatewayPolicy" });
   }
@@ -1457,11 +1457,11 @@ function __c8(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          displayName: S.optional(S.String),
-          labels: S.optional(__S(528, __c33, 0)),
           metadata: S.optional(__S(544, __c34, 0)),
           name: S.optional(S.String),
+          labels: S.optional(__S(528, __c33, 0)),
           locationId: S.optional(S.String),
+          displayName: S.optional(S.String),
         }),
       ).annotate({ identifier: "ApigatewayLocation" });
   }
@@ -1542,10 +1542,10 @@ function __c13(j: number): any {
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
           filter: S.optional(S.String.pipe(T.Query())),
+          extraLocationTypes: S.optional(__S(48, __c3, 0).pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
-          extraLocationTypes: S.optional(__S(48, __c3, 0).pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -1571,11 +1571,11 @@ function __c14(j: number): any {
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
-          pageToken: S.optional(S.String.pipe(T.Query())),
-          pageSize: S.optional(S.Number.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
-          filter: S.optional(S.String.pipe(T.Query())),
+          pageToken: S.optional(S.String.pipe(T.Query())),
           orderBy: S.optional(S.String.pipe(T.Query())),
+          filter: S.optional(S.String.pipe(T.Query())),
+          pageSize: S.optional(S.Number.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -1589,9 +1589,9 @@ function __c14(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          nextPageToken: S.optional(S.String),
-          unreachableLocations: S.optional(__S(48, __c3, 0)),
           apis: S.optional(__S(225, __c14, 1)),
+          unreachableLocations: S.optional(__S(48, __c3, 0)),
+          nextPageToken: S.optional(S.String),
         }),
       ).annotate({ identifier: "ApigatewayListApisResponse" });
   }
@@ -1602,11 +1602,11 @@ function __c15(j: number): any {
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
-          pageSize: S.optional(S.Number.pipe(T.Query())),
+          filter: S.optional(S.String.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
           orderBy: S.optional(S.String.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
-          filter: S.optional(S.String.pipe(T.Query())),
+          pageSize: S.optional(S.Number.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -1620,9 +1620,9 @@ function __c15(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          unreachableLocations: S.optional(__S(48, __c3, 0)),
-          nextPageToken: S.optional(S.String),
           apiConfigs: S.optional(__S(241, __c15, 1)),
+          nextPageToken: S.optional(S.String),
+          unreachableLocations: S.optional(__S(48, __c3, 0)),
         }),
       ).annotate({ identifier: "ApigatewayListApiConfigsResponse" });
   }
@@ -1635,9 +1635,9 @@ function __c16(j: number): any {
           fields: S.optional(S.String.pipe(T.Query())),
           filter: S.optional(S.String.pipe(T.Query())),
           orderBy: S.optional(S.String.pipe(T.Query())),
+          parent: S.String.pipe(T.Label()),
           pageSize: S.optional(S.Number.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
-          parent: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
             method: "GET",
@@ -1664,10 +1664,10 @@ function __c17(j: number): any {
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
-          filter: S.optional(S.String.pipe(T.Query())),
-          name: S.String.pipe(T.Label()),
           returnPartialSuccess: S.optional(S.Boolean.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
+          name: S.String.pipe(T.Label()),
+          filter: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
         }).pipe(
           T.Http({
@@ -1682,9 +1682,9 @@ function __c17(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          nextPageToken: S.optional(S.String),
           operations: S.optional(__S(273, __c17, 1)),
           unreachable: S.optional(__S(48, __c3, 0)),
+          nextPageToken: S.optional(S.String),
         }),
       ).annotate({ identifier: "ApigatewayListOperationsResponse" });
   }
@@ -1697,8 +1697,8 @@ function __c18(j: number): any {
           __S(512, __c32, 0),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
-            name: S.String.pipe(T.Label()),
             updateMask: S.optional(S.String.pipe(T.Query())),
+            name: S.String.pipe(T.Label()),
           }),
         ).pipe(
           T.Http({
@@ -1718,8 +1718,8 @@ function __c19(j: number): any {
           __S(600, __c37, 8),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
-            name: S.String.pipe(T.Label()),
             updateMask: S.optional(S.String.pipe(T.Query())),
+            name: S.String.pipe(T.Label()),
           }),
         ).pipe(
           T.Http({
@@ -1945,13 +1945,13 @@ function __c32(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          name: S.optional(S.String),
-          state: S.optional(S.String),
           updateTime: S.optional(S.String),
           createTime: S.optional(S.String),
-          labels: S.optional(__S(528, __c33, 0)),
+          state: S.optional(S.String),
           displayName: S.optional(S.String),
+          name: S.optional(S.String),
           managedService: S.optional(S.String),
+          labels: S.optional(__S(528, __c33, 0)),
         }),
       ).annotate({ identifier: "ApigatewayApi" });
   }
@@ -1975,19 +1975,19 @@ function __c35(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          code: S.optional(S.Number),
           message: S.optional(S.String),
           details: S.optional(__S(560, __c35, 0)),
+          code: S.optional(S.Number),
         }),
       ).annotate({ identifier: "ApigatewayStatus" });
     case 2:
       return S.suspend(() =>
         S.Struct({
+          metadata: S.optional(__S(544, __c34, 0)),
+          response: S.optional(__S(544, __c34, 0)),
+          done: S.optional(S.Boolean),
           error: S.optional(__S(561, __c35, 1)),
           name: S.optional(S.String),
-          response: S.optional(__S(544, __c34, 0)),
-          metadata: S.optional(__S(544, __c34, 0)),
-          done: S.optional(S.Boolean),
         }),
       ).annotate({ identifier: "ApigatewayOperation" });
   }
@@ -2018,56 +2018,56 @@ function __c37(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          contents: S.optional(S.String),
           path: S.optional(S.String),
+          contents: S.optional(S.String),
         }),
       ).annotate({ identifier: "ApigatewayApiConfigFile" });
     case 1:
-      return S.Array(__S(592, __c37, 0));
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
-          source: S.optional(__S(593, __c37, 1)),
-          fileDescriptorSet: S.optional(__S(592, __c37, 0)),
-        }),
-      ).annotate({ identifier: "ApigatewayApiConfigGrpcServiceDefinition" });
-    case 3:
-      return S.Array(__S(594, __c37, 2));
-    case 4:
-      return S.suspend(() =>
-        S.Struct({
-          googleServiceAccount: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "ApigatewayBackendConfig" });
-    case 5:
-      return S.suspend(() =>
-        S.Struct({
-          backendConfig: S.optional(__S(596, __c37, 4)),
-        }),
-      ).annotate({ identifier: "ApigatewayGatewayConfig" });
-    case 6:
       return S.suspend(() =>
         S.Struct({
           document: S.optional(__S(592, __c37, 0)),
         }),
       ).annotate({ identifier: "ApigatewayApiConfigOpenApiDocument" });
+    case 2:
+      return S.Array(__S(593, __c37, 1));
+    case 3:
+      return S.Array(__S(592, __c37, 0));
+    case 4:
+      return S.suspend(() =>
+        S.Struct({
+          fileDescriptorSet: S.optional(__S(592, __c37, 0)),
+          source: S.optional(__S(595, __c37, 3)),
+        }),
+      ).annotate({ identifier: "ApigatewayApiConfigGrpcServiceDefinition" });
+    case 5:
+      return S.Array(__S(596, __c37, 4));
+    case 6:
+      return S.suspend(() =>
+        S.Struct({
+          googleServiceAccount: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "ApigatewayBackendConfig" });
     case 7:
-      return S.Array(__S(598, __c37, 6));
+      return S.suspend(() =>
+        S.Struct({
+          backendConfig: S.optional(__S(598, __c37, 6)),
+        }),
+      ).annotate({ identifier: "ApigatewayGatewayConfig" });
     case 8:
       return S.suspend(() =>
         S.Struct({
           name: S.optional(S.String),
-          managedServiceConfigs: S.optional(__S(593, __c37, 1)),
-          displayName: S.optional(S.String),
-          updateTime: S.optional(S.String),
-          state: S.optional(S.String),
-          grpcServices: S.optional(__S(595, __c37, 3)),
-          serviceConfigId: S.optional(S.String),
           gatewayServiceAccount: S.optional(S.String),
-          gatewayConfig: S.optional(__S(597, __c37, 5)),
-          createTime: S.optional(S.String),
+          openapiDocuments: S.optional(__S(594, __c37, 2)),
+          grpcServices: S.optional(__S(597, __c37, 5)),
           labels: S.optional(__S(528, __c33, 0)),
-          openapiDocuments: S.optional(__S(599, __c37, 7)),
+          managedServiceConfigs: S.optional(__S(595, __c37, 3)),
+          updateTime: S.optional(S.String),
+          serviceConfigId: S.optional(S.String),
+          displayName: S.optional(S.String),
+          state: S.optional(S.String),
+          gatewayConfig: S.optional(__S(599, __c37, 7)),
+          createTime: S.optional(S.String),
         }),
       ).annotate({ identifier: "ApigatewayApiConfig" });
   }
@@ -2080,8 +2080,8 @@ function __c38(j: number): any {
           __S(624, __c39, 0),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
-            gatewayId: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
+            gatewayId: S.optional(S.String.pipe(T.Query())),
           }),
         ).pipe(
           T.Http({
@@ -2098,16 +2098,16 @@ function __c39(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          createTime: S.optional(S.String),
-          name: S.optional(S.String),
-          state: S.optional(S.String),
-          labels: S.optional(__S(528, __c33, 0)),
-          effectiveStreamingMode: S.optional(S.String),
-          defaultHostname: S.optional(S.String),
-          displayName: S.optional(S.String),
-          apiConfig: S.optional(S.String),
           streamingMode: S.optional(S.String),
           updateTime: S.optional(S.String),
+          displayName: S.optional(S.String),
+          defaultHostname: S.optional(S.String),
+          labels: S.optional(__S(528, __c33, 0)),
+          name: S.optional(S.String),
+          createTime: S.optional(S.String),
+          effectiveStreamingMode: S.optional(S.String),
+          state: S.optional(S.String),
+          apiConfig: S.optional(S.String),
         }),
       ).annotate({ identifier: "ApigatewayGateway" });
   }

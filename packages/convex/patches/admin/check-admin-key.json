@@ -1,0 +1,40 @@
+{
+  "description": "The dashboard deployment spec leaves the body of GET /api/check_admin_key untyped. On 2026-12-30 a local backend returned success, allowedOps and isReadOnly. See https://github.com/convex/convex-backend/blob/498db5e0870533a655ac14645be910300c2ac72c/crates/local_backend/src/dashboard.rs#L249-L273 and crates/keybroker/src/operations.rs. DeploymentOp serializes to a string, and the list can be empty.",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/shapes/com.convex.admin#AllowedOperations",
+      "value": {
+        "type": "list",
+        "member": {
+          "target": "smithy.api#String"
+        }
+      }
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.convex.admin#CheckAdminKeyResponse/members",
+      "value": {
+        "success": {
+          "target": "smithy.api#Boolean",
+          "traits": {
+            "smithy.api#required": {}
+          }
+        },
+        "allowedOps": {
+          "target": "com.convex.admin#AllowedOperations",
+          "traits": {
+            "smithy.api#required": {},
+            "smithy.api#documentation": "Convex returns an empty list for an unrestricted set of operations. Check isReadOnly separately."
+          }
+        },
+        "isReadOnly": {
+          "target": "smithy.api#Boolean",
+          "traits": {
+            "smithy.api#required": {}
+          }
+        }
+      }
+    }
+  ]
+}

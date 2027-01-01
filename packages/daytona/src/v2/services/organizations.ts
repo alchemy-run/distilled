@@ -455,7 +455,7 @@ export interface MacosSettings {
   macos_auto_reserve_disabled_by?: string | null | undefined;
   /** The most live auto-created reservations the org may hold at once. */
   macos_auto_reserve_max_reservations: number;
-  /** Whether each Mac reservation runs only sandboxes of the project that bought it. A reservation whose project was deleted runs sandboxes of every project. Off by default: sandboxes of every project in the organization can run on every reservation. */
+  /** Whether each Mac reservation runs only sandboxes of its own project. A reservation whose project was deleted runs sandboxes of every project. Off by default: sandboxes of every project in the organization can run on every reservation. */
   macos_reservation_project_binding: boolean;
 }
 export interface GetMemberRemovalPreviewRequest {
@@ -897,7 +897,7 @@ export interface UpdateMacosSettingsRequest {
   macos_auto_reserve?: boolean | null | undefined;
   /** Maximum number of automatically created reservations. */
   macos_auto_reserve_max_reservations?: number | null | undefined;
-  /** Whether each Mac reservation runs only sandboxes of the project that bought it. A reservation whose project was deleted runs sandboxes of every project. */
+  /** Whether each Mac reservation runs only sandboxes of its own project. A reservation whose project was deleted runs sandboxes of every project. */
   macos_reservation_project_binding?: boolean | null | undefined;
 }
 /** The member's complete new role set. Required, with at least one role. */
@@ -987,6 +987,7 @@ export type ApiErrorCode =
   | "PLAN_CHANGE_PENDING"
   | "PLAN_MANAGED_BY_OPERATOR"
   | "PAYMENT_METHOD_REQUIRED"
+  | "UNPAID_INVOICES"
   | "BILLING_ACCOUNT_CONFLICT"
   | "UNKNOWN_PLAN"
   | "PLAN_REQUIRES_SALES"

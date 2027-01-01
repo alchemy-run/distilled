@@ -153,6 +153,7 @@ const results = yield* Toolbox.downloadFiles({ paths: ["/tmp/a.txt", "/tmp/missi
 
 // Sandbox state events over one WebSocket, stale versions dropped, pings answered.
 yield* Events.sandboxEvents().pipe(
+  Stream.mapEffect(Effect.fromResult), // or handle a malformed frame and go on
   Stream.takeUntil((f) => f.type === "event" && f.status === "running"),
   Stream.runDrain,
   Effect.provide(Events.connect({ initialSubscriptions: [{ id: sandbox.id }] })),

@@ -32,7 +32,7 @@ export class EnvironmentKeyRequired
     /*@__PURE__*/ S.TaggedError<EnvironmentKeyRequired>()("EnvironmentKeyRequired", {
       message: S.String,
       body: /*@__PURE__*/ S.optional(
-        /*@__PURE__*/ S.Union([/*@__PURE__*/ S.suspend(() => __S(0, __c0, 0)), S.String]),
+        /*@__PURE__*/ S.Union([/*@__PURE__*/ S.suspend(() => __S(2, __c0, 2)), S.String]),
       ),
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }).pipe(C.withAuthError),
@@ -49,7 +49,7 @@ export class WorkQueueNotEmpty
     /*@__PURE__*/ S.TaggedError<WorkQueueNotEmpty>()("WorkQueueNotEmpty", {
       message: S.String,
       body: /*@__PURE__*/ S.optional(
-        /*@__PURE__*/ S.Union([/*@__PURE__*/ S.suspend(() => __S(0, __c0, 0)), S.String]),
+        /*@__PURE__*/ S.Union([/*@__PURE__*/ S.suspend(() => __S(2, __c0, 2)), S.String]),
       ),
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }).pipe(C.withConflictError),
@@ -131,17 +131,21 @@ export interface AcknowledgeWorkRequest {
   anthropicVersion?: string | undefined;
   authorization?: Redacted.Redacted<string> | undefined;
 }
+/** Type of work data */
+export type BetaSessionWorkDataType = "session";
 /** Work data for session work items. This resource type is used when work represents a session that needs to be executed in a self-hosted environment. */
 export interface BetaSessionWorkData {
   /** Session identifier (e.g., 'session_...') */
   id: string;
   /** Type of work data */
-  type: string;
+  type: BetaSessionWorkDataType;
 }
 /** User-provided metadata key-value pairs associated with this work item */
 export type BetaSelfHostedWorkMetadataMap = { [key: string]: string | undefined };
 /** Current state of the work item */
 export type BetaSelfHostedWorkState = "queued" | "starting" | "active" | "stopping" | "stopped";
+/** The type of object (always 'work') */
+export type BetaSelfHostedWorkType = "work";
 /** Work resource representing a unit of work in a self-hosted environment. Work items are queued when sessions are created or when long-dormant sessions receive new messages. The environment worker polls for work to execute in a self-hosted sandbox. */
 export interface BetaSelfHostedWork {
   /** RFC 3339 timestamp when the work item was acknowledged and assigned to a self-hosted sandbox */
@@ -169,7 +173,7 @@ export interface BetaSelfHostedWork {
   /** RFC 3339 timestamp when work execution stopped */
   stopped_at: string | null;
   /** The type of object (always 'work') */
-  type: string;
+  type: BetaSelfHostedWorkType;
 }
 export type ArchiveEnvironmentRequestAnthropicBetaList = Array<AnthropicBeta>;
 export interface ArchiveEnvironmentRequest {
@@ -181,13 +185,17 @@ export interface ArchiveEnvironmentRequest {
   /** Optional header to select the Workspace for this request. The value is a Workspace ID (for example, `wrkspc_011CZkZaBF1tNoB5wlCeusgy`). Only needed for credentials that can act on more than one Workspace. A credential that belongs to a specific Workspace may omit it; if sent, it must match that Workspace. */
   anthropicWorkspaceId?: string | undefined;
 }
+/** Network policy type */
+export type BetaUnrestrictedNetworkType = "unrestricted";
 /** Unrestricted network access. */
 export interface BetaUnrestrictedNetwork {
   /** Network policy type */
-  type: string;
+  type: BetaUnrestrictedNetworkType;
 }
 /** Specifies domains the container can reach. */
 export type BetaLimitedNetworkAllowedHostsList = Array<string>;
+/** Network policy type */
+export type BetaLimitedNetworkType = "limited";
 /** Limited network access. */
 export interface BetaLimitedNetwork {
   /** Permits outbound access to MCP server endpoints configured on the agent, beyond those listed in the `allowed_hosts` array. */
@@ -197,7 +205,7 @@ export interface BetaLimitedNetwork {
   /** Specifies domains the container can reach. */
   allowed_hosts: BetaLimitedNetworkAllowedHostsList;
   /** Network policy type */
-  type: string;
+  type: BetaLimitedNetworkType;
 }
 /** Network configuration policy. */
 export type BetaCloudConfigNetworking = BetaUnrestrictedNetwork | BetaLimitedNetwork;
@@ -213,6 +221,8 @@ export type BetaPackagesGoList = Array<string>;
 export type BetaPackagesNpmList = Array<string>;
 /** Python packages to install */
 export type BetaPackagesPipList = Array<string>;
+/** Package configuration type */
+export type BetaPackagesType = "packages";
 /** Packages (and their versions) available in this environment. */
 export interface BetaPackages {
   /** Ubuntu/Debian packages to install */
@@ -228,8 +238,10 @@ export interface BetaPackages {
   /** Python packages to install */
   pip: BetaPackagesPipList;
   /** Package configuration type */
-  type?: string | undefined;
+  type?: BetaPackagesType | undefined;
 }
+/** Environment type */
+export type BetaCloudConfigType = "cloud";
 /** `cloud` environment configuration. */
 export interface BetaCloudConfig {
   /** Network configuration policy. */
@@ -237,12 +249,14 @@ export interface BetaCloudConfig {
   /** Package manager configuration. */
   packages: BetaPackages;
   /** Environment type */
-  type: string;
+  type: BetaCloudConfigType;
 }
+/** Environment type */
+export type BetaSelfHostedConfigType = "self_hosted";
 /** Configuration for self-hosted environments. */
 export interface BetaSelfHostedConfig {
   /** Environment type */
-  type: string;
+  type: BetaSelfHostedConfigType;
 }
 /** Environment configuration (either Anthropic Cloud or self-hosted) */
 export type BetaEnvironmentConfig = BetaCloudConfig | BetaSelfHostedConfig;
@@ -250,6 +264,8 @@ export type BetaEnvironmentConfig = BetaCloudConfig | BetaSelfHostedConfig;
 export type BetaEnvironmentMetadataMap = { [key: string]: string | undefined };
 /** The visibility scope for this environment. 'organization' means visible to all accounts. 'account' means visible only to the owning account. */
 export type BetaEnvironmentScope = "organization" | "account";
+/** The type of object (always 'environment') */
+export type BetaEnvironmentType = "environment";
 /** Unified Environment resource for both cloud and self-hosted environments. */
 export interface BetaEnvironment {
   /** RFC 3339 timestamp when environment was archived, or null if not archived */
@@ -269,12 +285,14 @@ export interface BetaEnvironment {
   /** The visibility scope for this environment. 'organization' means visible to all accounts. 'account' means visible only to the owning account. */
   scope?: BetaEnvironmentScope | undefined;
   /** The type of object (always 'environment') */
-  type: string;
+  type: BetaEnvironmentType;
   /** RFC 3339 timestamp when environment was last updated */
   updated_at: string;
 }
 export type CreateEnvironmentRequestAnthropicBetaList = Array<AnthropicBeta>;
 export type BetaLimitedNetworkParamsAllowedHostsList = Array<string>;
+/** Network policy type */
+export type BetaLimitedNetworkParamsType = "limited";
 /** Limited network request params. Fields default to null; on update, omitted fields preserve the existing value. */
 export interface BetaLimitedNetworkParams {
   /** Permits outbound access to MCP server endpoints configured on the agent, beyond those listed in the `allowed_hosts` array. Defaults to `false`. */
@@ -284,7 +302,7 @@ export interface BetaLimitedNetworkParams {
   /** Specifies domains the container can reach. */
   allowed_hosts?: BetaLimitedNetworkParamsAllowedHostsList | null | undefined;
   /** Network policy type */
-  type: string;
+  type: BetaLimitedNetworkParamsType;
 }
 export type BetaCloudConfigParamsNetworking = BetaUnrestrictedNetwork | BetaLimitedNetworkParams;
 export type BetaPackagesParamsAptList = Array<string>;
@@ -293,6 +311,8 @@ export type BetaPackagesParamsGemList = Array<string>;
 export type BetaPackagesParamsGoList = Array<string>;
 export type BetaPackagesParamsNpmList = Array<string>;
 export type BetaPackagesParamsPipList = Array<string>;
+/** Package configuration type */
+export type BetaPackagesParamsType = "packages";
 /** Specify packages (and optionally their versions) available in this environment. When versioning, use the version semantics relevant for the package manager, e.g. for `pip` use `package==1.0.0`. You are responsible for validating the package and version exist. Unversioned installs the latest. Under `limited` networking, requires `networking.allow_package_managers` to be `true`. */
 export interface BetaPackagesParams {
   /** Ubuntu/Debian packages to install */
@@ -308,8 +328,10 @@ export interface BetaPackagesParams {
   /** Python packages to install */
   pip?: BetaPackagesParamsPipList | null | undefined;
   /** Package configuration type */
-  type?: string | undefined;
+  type?: BetaPackagesParamsType | (string & {}) | undefined;
 }
+/** Environment type */
+export type BetaCloudConfigParamsType = "cloud";
 /** Request params for `cloud` environment configuration. Fields default to null; on update, omitted fields preserve the existing value. */
 export interface BetaCloudConfigParams {
   /** Network configuration policy. Omit on update to preserve the existing value. */
@@ -317,11 +339,16 @@ export interface BetaCloudConfigParams {
   /** Package manager configuration. Under `limited` networking, requires `networking.allow_package_managers` to be `true`. Omit on update to preserve the existing value. */
   packages?: BetaPackagesParams | null | undefined;
   /** Environment type */
-  type: string;
+  type: BetaCloudConfigParamsType;
 }
+/** Environment type */
+export type BetaSelfHostedConfigParamsType = "self_hosted";
 /** Request params for `self_hosted` environment configuration. */
-export type BetaSelfHostedConfigParams = BetaSelfHostedConfig;
-export type CreateEnvironmentRequestConfig = BetaCloudConfigParams | BetaSelfHostedConfig;
+export interface BetaSelfHostedConfigParams {
+  /** Environment type */
+  type: BetaSelfHostedConfigParamsType;
+}
+export type CreateEnvironmentRequestConfig = BetaCloudConfigParams | BetaSelfHostedConfigParams;
 /** User-provided metadata key-value pairs */
 export type CreateEnvironmentRequestMetadataMap = { [key: string]: string | undefined };
 export type CreateEnvironmentRequestScope = "organization" | "account";
@@ -355,6 +382,8 @@ export interface DeleteEnvironmentRequest {
   /** Delete a self-hosted environment whose work queue is not empty, discarding all of its work. */
   force?: boolean | undefined;
 }
+/** The type of response */
+export type BetaEnvironmentDeleteResponseType = "environment_deleted";
 /** Response after deleting an environment. */
 export interface BetaEnvironmentDeleteResponse {
   /** Environment identifier */
@@ -362,7 +391,7 @@ export interface BetaEnvironmentDeleteResponse {
   /** Environment identifier */
   id: string;
   /** The type of response */
-  type: string;
+  type: BetaEnvironmentDeleteResponseType;
 }
 export type GetEnvironmentRequestAnthropicBetaList = Array<AnthropicBeta>;
 export interface GetEnvironmentRequest {
@@ -385,6 +414,8 @@ export interface GetEnvironmentStatsRequest {
   /** Optional header to select the Workspace for this request. The value is a Workspace ID (for example, `wrkspc_011CZkZaBF1tNoB5wlCeusgy`). Only needed for credentials that can act on more than one Workspace. A credential that belongs to a specific Workspace may omit it; if sent, it must match that Workspace. */
   anthropicWorkspaceId?: string | undefined;
 }
+/** The type of object */
+export type BetaSelfHostedWorkQueueStatsType = "work_queue_stats";
 /** Statistics about the work queue for an environment. */
 export interface BetaSelfHostedWorkQueueStats {
   /** Number of work items waiting to be picked up */
@@ -394,7 +425,7 @@ export interface BetaSelfHostedWorkQueueStats {
   /** Number of work items being processed (polled but not acknowledged) */
   pending: number;
   /** The type of object */
-  type: string;
+  type: BetaSelfHostedWorkQueueStatsType;
   /** Number of workers that have polled for work in the last 30 seconds. Requires worker_id to be sent with poll requests. */
   workers_polling: number | null;
 }
@@ -492,6 +523,8 @@ export type BetaSelfHostedWorkHeartbeatResponseState =
   | "active"
   | "stopping"
   | "stopped";
+/** The type of response */
+export type BetaSelfHostedWorkHeartbeatResponseType = "work_heartbeat";
 /** Response after recording a heartbeat for a work item. */
 export interface BetaSelfHostedWorkHeartbeatResponse {
   /** RFC 3339 timestamp of the most recent heartbeat recorded for this work item, or an empty string if none has been recorded */
@@ -503,7 +536,7 @@ export interface BetaSelfHostedWorkHeartbeatResponse {
   /** Effective TTL applied to the lease */
   ttl_seconds: number;
   /** The type of response */
-  type: string;
+  type: BetaSelfHostedWorkHeartbeatResponseType;
 }
 export type StopWorkRequestAnthropicBetaList = Array<AnthropicBeta>;
 export interface StopWorkRequest {
@@ -520,7 +553,7 @@ export interface StopWorkRequest {
   force?: boolean | undefined;
 }
 export type UpdateEnvironmentRequestAnthropicBetaList = Array<AnthropicBeta>;
-export type UpdateEnvironmentRequestConfig = BetaCloudConfigParams | BetaSelfHostedConfig;
+export type UpdateEnvironmentRequestConfig = BetaCloudConfigParams | BetaSelfHostedConfigParams;
 /** User-provided metadata key-value pairs. Set a value to null or empty string to delete the key. */
 export type UpdateEnvironmentRequestMetadataMap = { [key: string]: string | null | undefined };
 export type UpdateEnvironmentRequestScope = "organization" | "account";
@@ -558,34 +591,93 @@ export interface UpdateWorkRequest {
   /** Metadata patch. Set a key to a string to upsert it, or to null to delete it. Omit the field to preserve existing metadata. */
   metadata: UpdateWorkRequestMetadataMap;
 }
+/** The broad category of the error. */
+export type BetaInvalidRequestErrorType = "invalid_request_error";
 export interface BetaInvalidRequestError {
   /** A human-readable explanation of the error. Its wording can change, so don't match on it. */
   message: string;
   /** The broad category of the error. */
-  type: string;
+  type: BetaInvalidRequestErrorType;
 }
-export type BetaAuthenticationError = BetaInvalidRequestError;
-export type BetaBillingError = BetaInvalidRequestError;
-export type BetaPermissionError = BetaInvalidRequestError;
-export type BetaNotFoundError = BetaInvalidRequestError;
-export type BetaRateLimitError = BetaInvalidRequestError;
-export type BetaGatewayTimeoutError = BetaInvalidRequestError;
-export type BetaAPIError = BetaInvalidRequestError;
-export type BetaOverloadedError = BetaInvalidRequestError;
+/** The broad category of the error. */
+export type BetaAuthenticationErrorType = "authentication_error";
+export interface BetaAuthenticationError {
+  /** A human-readable explanation of the error. Its wording can change, so don't match on it. */
+  message: string;
+  /** The broad category of the error. */
+  type: BetaAuthenticationErrorType;
+}
+/** The broad category of the error. */
+export type BetaBillingErrorType = "billing_error";
+export interface BetaBillingError {
+  /** A human-readable explanation of the error. Its wording can change, so don't match on it. */
+  message: string;
+  /** The broad category of the error. */
+  type: BetaBillingErrorType;
+}
+/** The broad category of the error. */
+export type BetaPermissionErrorType = "permission_error";
+export interface BetaPermissionError {
+  /** A human-readable explanation of the error. Its wording can change, so don't match on it. */
+  message: string;
+  /** The broad category of the error. */
+  type: BetaPermissionErrorType;
+}
+/** The broad category of the error. */
+export type BetaNotFoundErrorType = "not_found_error";
+export interface BetaNotFoundError {
+  /** A human-readable explanation of the error. Its wording can change, so don't match on it. */
+  message: string;
+  /** The broad category of the error. */
+  type: BetaNotFoundErrorType;
+}
+/** The broad category of the error. */
+export type BetaRateLimitErrorType = "rate_limit_error";
+export interface BetaRateLimitError {
+  /** A human-readable explanation of the error. Its wording can change, so don't match on it. */
+  message: string;
+  /** The broad category of the error. */
+  type: BetaRateLimitErrorType;
+}
+/** The broad category of the error. */
+export type BetaGatewayTimeoutErrorType = "timeout_error";
+export interface BetaGatewayTimeoutError {
+  /** A human-readable explanation of the error. Its wording can change, so don't match on it. */
+  message: string;
+  /** The broad category of the error. */
+  type: BetaGatewayTimeoutErrorType;
+}
+/** The broad category of the error. */
+export type BetaAPIErrorType = "api_error";
+export interface BetaAPIError {
+  /** A human-readable explanation of the error. Its wording can change, so don't match on it. */
+  message: string;
+  /** The broad category of the error. */
+  type: BetaAPIErrorType;
+}
+/** The broad category of the error. */
+export type BetaOverloadedErrorType = "overloaded_error";
+export interface BetaOverloadedError {
+  /** A human-readable explanation of the error. Its wording can change, so don't match on it. */
+  message: string;
+  /** The broad category of the error. */
+  type: BetaOverloadedErrorType;
+}
 export type BetaErrorResponseError =
   | BetaInvalidRequestError
-  | BetaInvalidRequestError
-  | BetaInvalidRequestError
-  | BetaInvalidRequestError
-  | BetaInvalidRequestError
-  | BetaInvalidRequestError
-  | BetaInvalidRequestError
-  | BetaInvalidRequestError
-  | BetaInvalidRequestError;
+  | BetaAuthenticationError
+  | BetaBillingError
+  | BetaPermissionError
+  | BetaNotFoundError
+  | BetaRateLimitError
+  | BetaGatewayTimeoutError
+  | BetaAPIError
+  | BetaOverloadedError;
+export type BetaErrorResponseType = "error";
 export interface BetaErrorResponse {
   error: BetaErrorResponseError;
   request_id: string | null;
-  type: string;
+  type: BetaErrorResponseType;
 }
 export type AcknowledgeWorkError = EnvironmentKeyRequired | AnthropicOpError;
 /** Acknowledge Work Note: these endpoints are called automatically by the pre-built environment worker provided in the SDKs and CLI, for orchestrating sessions with self-hosted sandbox environments. They are included here as a reference; you do not need to invoke them directly. Acknowledge receipt of a work item, transitioning it from 'queued' to 'starting' and removing it from the queue. */
@@ -595,8 +687,8 @@ export const acknowledgeWork: API.OperationMethod<
   AcknowledgeWorkError,
   AnthropicOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(32, __c8, 0) as any as S.Schema<AcknowledgeWorkRequest>,
-  output: __S(45, __c11, 1) as any as S.Schema<BetaSelfHostedWork>,
+  input: __S(64, __c8, 0) as any as S.Schema<AcknowledgeWorkRequest>,
+  output: __S(89, __c11, 1) as any as S.Schema<BetaSelfHostedWork>,
   errors: [EnvironmentKeyRequired],
   serviceErrors: AnthropicServiceErrors,
   protocol: AnthropicProtocol,
@@ -613,8 +705,8 @@ export const archiveEnvironment: API.OperationMethod<
   ArchiveEnvironmentError,
   AnthropicOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(48, __c12, 0) as any as S.Schema<ArchiveEnvironmentRequest>,
-  output: __S(52, __c13, 0) as any as S.Schema<BetaEnvironment>,
+  input: __S(96, __c12, 0) as any as S.Schema<ArchiveEnvironmentRequest>,
+  output: __S(111, __c13, 7) as any as S.Schema<BetaEnvironment>,
   errors: [],
   serviceErrors: AnthropicServiceErrors,
   protocol: AnthropicProtocol,
@@ -631,8 +723,8 @@ export const createEnvironment: API.OperationMethod<
   CreateEnvironmentError,
   AnthropicOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(56, __c14, 0) as any as S.Schema<CreateEnvironmentRequest>,
-  output: __S(52, __c13, 0) as any as S.Schema<BetaEnvironment>,
+  input: __S(112, __c14, 0) as any as S.Schema<CreateEnvironmentRequest>,
+  output: __S(111, __c13, 7) as any as S.Schema<BetaEnvironment>,
   errors: [],
   serviceErrors: AnthropicServiceErrors,
   protocol: AnthropicProtocol,
@@ -649,8 +741,8 @@ export const deleteEnvironment: API.OperationMethod<
   DeleteEnvironmentError,
   AnthropicOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(60, __c15, 0) as any as S.Schema<DeleteEnvironmentRequest>,
-  output: __S(61, __c15, 1) as any as S.Schema<BetaEnvironmentDeleteResponse>,
+  input: __S(128, __c16, 0) as any as S.Schema<DeleteEnvironmentRequest>,
+  output: __S(129, __c16, 1) as any as S.Schema<BetaEnvironmentDeleteResponse>,
   errors: [WorkQueueNotEmpty],
   serviceErrors: AnthropicServiceErrors,
   protocol: AnthropicProtocol,
@@ -667,8 +759,8 @@ export const getEnvironment: API.OperationMethod<
   GetEnvironmentError,
   AnthropicOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(64, __c16, 0) as any as S.Schema<GetEnvironmentRequest>,
-  output: __S(52, __c13, 0) as any as S.Schema<BetaEnvironment>,
+  input: __S(136, __c17, 0) as any as S.Schema<GetEnvironmentRequest>,
+  output: __S(111, __c13, 7) as any as S.Schema<BetaEnvironment>,
   errors: [],
   serviceErrors: AnthropicServiceErrors,
   protocol: AnthropicProtocol,
@@ -685,8 +777,8 @@ export const getEnvironmentStats: API.OperationMethod<
   GetEnvironmentStatsError,
   AnthropicOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(68, __c17, 0) as any as S.Schema<GetEnvironmentStatsRequest>,
-  output: __S(69, __c17, 1) as any as S.Schema<BetaSelfHostedWorkQueueStats>,
+  input: __S(144, __c18, 0) as any as S.Schema<GetEnvironmentStatsRequest>,
+  output: __S(145, __c18, 1) as any as S.Schema<BetaSelfHostedWorkQueueStats>,
   errors: [],
   serviceErrors: AnthropicServiceErrors,
   protocol: AnthropicProtocol,
@@ -703,8 +795,8 @@ export const getWork: API.OperationMethod<
   GetWorkError,
   AnthropicOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(72, __c18, 0) as any as S.Schema<GetWorkRequest>,
-  output: __S(45, __c11, 1) as any as S.Schema<BetaSelfHostedWork>,
+  input: __S(152, __c19, 0) as any as S.Schema<GetWorkRequest>,
+  output: __S(89, __c11, 1) as any as S.Schema<BetaSelfHostedWork>,
   errors: [],
   serviceErrors: AnthropicServiceErrors,
   protocol: AnthropicProtocol,
@@ -723,8 +815,8 @@ export const listEnvironments: API.PaginatedOperationMethod<
   BetaEnvironment
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(76, __c19, 0) as any as S.Schema<ListEnvironmentsRequest>,
-    output: __S(78, __c19, 2) as any as S.Schema<BetaEnvironmentListResponse>,
+    input: __S(160, __c20, 0) as any as S.Schema<ListEnvironmentsRequest>,
+    output: __S(162, __c20, 2) as any as S.Schema<BetaEnvironmentListResponse>,
     errors: [],
     serviceErrors: AnthropicServiceErrors,
     protocol: AnthropicProtocol,
@@ -752,8 +844,8 @@ export const listWork: API.PaginatedOperationMethod<
   BetaSelfHostedWork
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(4, __c1, 0) as any as S.Schema<ListWorkRequest>,
-    output: __S(6, __c1, 2) as any as S.Schema<BetaSelfHostedWorkListResponse>,
+    input: __S(8, __c1, 0) as any as S.Schema<ListWorkRequest>,
+    output: __S(10, __c1, 2) as any as S.Schema<BetaSelfHostedWorkListResponse>,
     errors: [EnvironmentKeyRequired],
     serviceErrors: AnthropicServiceErrors,
     protocol: AnthropicProtocol,
@@ -779,8 +871,8 @@ export const pollWork: API.OperationMethod<
   PollWorkError,
   AnthropicOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(8, __c2, 0) as any as S.Schema<PollWorkRequest>,
-  output: __S(9, __c2, 1) as any as S.Schema<PollWorkResponse>,
+  input: __S(16, __c2, 0) as any as S.Schema<PollWorkRequest>,
+  output: __S(17, __c2, 1) as any as S.Schema<PollWorkResponse>,
   errors: [EnvironmentKeyRequired],
   serviceErrors: AnthropicServiceErrors,
   protocol: AnthropicProtocol,
@@ -797,8 +889,8 @@ export const recordHeartbeat: API.OperationMethod<
   RecordHeartbeatError,
   AnthropicOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(12, __c3, 0) as any as S.Schema<RecordHeartbeatRequest>,
-  output: __S(13, __c3, 1) as any as S.Schema<BetaSelfHostedWorkHeartbeatResponse>,
+  input: __S(24, __c3, 0) as any as S.Schema<RecordHeartbeatRequest>,
+  output: __S(25, __c3, 1) as any as S.Schema<BetaSelfHostedWorkHeartbeatResponse>,
   errors: [EnvironmentKeyRequired],
   serviceErrors: AnthropicServiceErrors,
   protocol: AnthropicProtocol,
@@ -815,8 +907,8 @@ export const stopWork: API.OperationMethod<
   StopWorkError,
   AnthropicOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(16, __c4, 0) as any as S.Schema<StopWorkRequest>,
-  output: __S(45, __c11, 1) as any as S.Schema<BetaSelfHostedWork>,
+  input: __S(32, __c4, 0) as any as S.Schema<StopWorkRequest>,
+  output: __S(89, __c11, 1) as any as S.Schema<BetaSelfHostedWork>,
   errors: [],
   serviceErrors: AnthropicServiceErrors,
   protocol: AnthropicProtocol,
@@ -833,8 +925,8 @@ export const updateEnvironment: API.OperationMethod<
   UpdateEnvironmentError,
   AnthropicOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(20, __c5, 0) as any as S.Schema<UpdateEnvironmentRequest>,
-  output: __S(52, __c13, 0) as any as S.Schema<BetaEnvironment>,
+  input: __S(40, __c5, 0) as any as S.Schema<UpdateEnvironmentRequest>,
+  output: __S(111, __c13, 7) as any as S.Schema<BetaEnvironment>,
   errors: [],
   serviceErrors: AnthropicServiceErrors,
   protocol: AnthropicProtocol,
@@ -851,8 +943,8 @@ export const updateWork: API.OperationMethod<
   UpdateWorkError,
   AnthropicOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(28, __c7, 0) as any as S.Schema<UpdateWorkRequest>,
-  output: __S(45, __c11, 1) as any as S.Schema<BetaSelfHostedWork>,
+  input: __S(56, __c7, 0) as any as S.Schema<UpdateWorkRequest>,
+  output: __S(89, __c11, 1) as any as S.Schema<BetaSelfHostedWork>,
   errors: [],
   serviceErrors: AnthropicServiceErrors,
   protocol: AnthropicProtocol,
@@ -867,7 +959,26 @@ function __c0(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          error: S.Unknown,
+          message: S.String,
+          type: S.String,
+        }),
+      ).annotate({ identifier: "BetaInvalidRequestError" });
+    case 1:
+      return S.Union([
+        __S(0, __c0, 0),
+        __S(0, __c0, 0),
+        __S(0, __c0, 0),
+        __S(0, __c0, 0),
+        __S(0, __c0, 0),
+        __S(0, __c0, 0),
+        __S(0, __c0, 0),
+        __S(0, __c0, 0),
+        __S(0, __c0, 0),
+      ]);
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          error: __S(1, __c0, 1),
           request_id: S.NullOr(S.String),
           type: S.String,
         }),
@@ -882,7 +993,7 @@ function __c1(j: number): any {
           environment_id: S.String.pipe(T.Label()),
           limit: S.optional(S.Number.pipe(T.Query())),
           page: S.optional(S.String.pipe(T.Query())),
-          anthropicBeta: S.optional(__S(36, __c9, 0).pipe(T.Header("anthropic-beta"))),
+          anthropicBeta: S.optional(__S(72, __c9, 0).pipe(T.Header("anthropic-beta"))),
           anthropicVersion: S.optional(S.String.pipe(T.Header("anthropic-version"))),
           authorization: S.optional(S.String.pipe(T.Header(), T.SensitiveValue({}))),
         }).pipe(
@@ -890,11 +1001,11 @@ function __c1(j: number): any {
         ),
       ).annotate({ identifier: "ListWorkRequest" });
     case 1:
-      return S.Array(__S(45, __c11, 1));
+      return S.Array(__S(89, __c11, 1));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          data: __S(5, __c1, 1),
+          data: __S(9, __c1, 1),
           next_page: S.NullOr(S.String),
         }),
       ).annotate({ identifier: "BetaSelfHostedWorkListResponse" });
@@ -908,7 +1019,7 @@ function __c2(j: number): any {
           environment_id: S.String.pipe(T.Label()),
           block_ms: S.optional(S.Number.pipe(T.Query())),
           reclaim_older_than_ms: S.optional(S.Number.pipe(T.Query())),
-          anthropicBeta: S.optional(__S(36, __c9, 0).pipe(T.Header("anthropic-beta"))),
+          anthropicBeta: S.optional(__S(72, __c9, 0).pipe(T.Header("anthropic-beta"))),
           anthropicVersion: S.optional(S.String.pipe(T.Header("anthropic-version"))),
           anthropicWorkerID: S.optional(S.String.pipe(T.Header("Anthropic-Worker-ID"))),
           authorization: S.optional(S.String.pipe(T.Header(), T.SensitiveValue({}))),
@@ -917,7 +1028,7 @@ function __c2(j: number): any {
         ),
       ).annotate({ identifier: "PollWorkRequest" });
     case 1:
-      return S.suspend(() => S.NullOr(__S(45, __c11, 1)).pipe(T.RawResponseRoot())).annotate({
+      return S.suspend(() => S.NullOr(__S(89, __c11, 1)).pipe(T.RawResponseRoot())).annotate({
         identifier: "PollWorkResponse",
       });
   }
@@ -931,7 +1042,7 @@ function __c3(j: number): any {
           work_id: S.String.pipe(T.Label()),
           desired_ttl_seconds: S.optional(S.Number.pipe(T.Query())),
           expected_last_heartbeat: S.optional(S.String.pipe(T.Query())),
-          anthropicBeta: S.optional(__S(36, __c9, 0).pipe(T.Header("anthropic-beta"))),
+          anthropicBeta: S.optional(__S(72, __c9, 0).pipe(T.Header("anthropic-beta"))),
           anthropicVersion: S.optional(S.String.pipe(T.Header("anthropic-version"))),
           authorization: S.optional(S.String.pipe(T.Header(), T.SensitiveValue({}))),
         }).pipe(
@@ -961,7 +1072,7 @@ function __c4(j: number): any {
         S.Struct({
           environment_id: S.String.pipe(T.Label()),
           work_id: S.String.pipe(T.Label()),
-          anthropicBeta: S.optional(__S(36, __c9, 0).pipe(T.Header("anthropic-beta"))),
+          anthropicBeta: S.optional(__S(72, __c9, 0).pipe(T.Header("anthropic-beta"))),
           anthropicVersion: S.optional(S.String.pipe(T.Header("anthropic-version"))),
           authorization: S.optional(S.String.pipe(T.Header(), T.SensitiveValue({}))),
           anthropicWorkspaceId: S.optional(S.String.pipe(T.Header("anthropic-workspace-id"))),
@@ -982,12 +1093,12 @@ function __c5(j: number): any {
       return S.suspend(() =>
         S.Struct({
           environment_id: S.String.pipe(T.Label()),
-          anthropicBeta: S.optional(__S(36, __c9, 0).pipe(T.Header("anthropic-beta"))),
+          anthropicBeta: S.optional(__S(72, __c9, 0).pipe(T.Header("anthropic-beta"))),
           anthropicVersion: S.optional(S.String.pipe(T.Header("anthropic-version"))),
           anthropicWorkspaceId: S.optional(S.String.pipe(T.Header("anthropic-workspace-id"))),
-          config: S.optional(S.NullOr(S.Unknown)),
+          config: S.optional(S.NullOr(__S(124, __c15, 4))),
           description: S.optional(S.NullOr(S.String)),
-          metadata: S.optional(__S(24, __c6, 0)),
+          metadata: S.optional(__S(48, __c6, 0)),
           name: S.optional(S.NullOr(S.String)),
           scope: S.optional(S.NullOr(S.String)),
         }).pipe(T.Http({ method: "POST", uri: "/v1/environments/{environment_id}", code: 200 })),
@@ -1007,10 +1118,10 @@ function __c7(j: number): any {
         S.Struct({
           environment_id: S.String.pipe(T.Label()),
           work_id: S.String.pipe(T.Label()),
-          anthropicBeta: S.optional(__S(36, __c9, 0).pipe(T.Header("anthropic-beta"))),
+          anthropicBeta: S.optional(__S(72, __c9, 0).pipe(T.Header("anthropic-beta"))),
           anthropicVersion: S.optional(S.String.pipe(T.Header("anthropic-version"))),
           anthropicWorkspaceId: S.optional(S.String.pipe(T.Header("anthropic-workspace-id"))),
-          metadata: __S(24, __c6, 0),
+          metadata: __S(48, __c6, 0),
         }).pipe(
           T.Http({
             method: "POST",
@@ -1028,7 +1139,7 @@ function __c8(j: number): any {
         S.Struct({
           environment_id: S.String.pipe(T.Label()),
           work_id: S.String.pipe(T.Label()),
-          anthropicBeta: S.optional(__S(36, __c9, 0).pipe(T.Header("anthropic-beta"))),
+          anthropicBeta: S.optional(__S(72, __c9, 0).pipe(T.Header("anthropic-beta"))),
           anthropicVersion: S.optional(S.String.pipe(T.Header("anthropic-version"))),
           authorization: S.optional(S.String.pipe(T.Header(), T.SensitiveValue({}))),
         }).pipe(
@@ -1067,11 +1178,11 @@ function __c11(j: number): any {
         S.Struct({
           acknowledged_at: S.NullOr(S.String),
           created_at: S.String,
-          data: __S(44, __c11, 0),
+          data: __S(88, __c11, 0),
           environment_id: S.String,
           id: S.String,
           latest_heartbeat_at: S.NullOr(S.String),
-          metadata: __S(40, __c10, 0),
+          metadata: __S(80, __c10, 0),
           secret: S.NullOr(S.String).pipe(T.SensitiveValue({})),
           started_at: S.NullOr(S.String),
           state: S.String,
@@ -1088,7 +1199,7 @@ function __c12(j: number): any {
       return S.suspend(() =>
         S.Struct({
           environment_id: S.String.pipe(T.Label()),
-          anthropicBeta: S.optional(__S(36, __c9, 0).pipe(T.Header("anthropic-beta"))),
+          anthropicBeta: S.optional(__S(72, __c9, 0).pipe(T.Header("anthropic-beta"))),
           anthropicVersion: S.optional(S.String.pipe(T.Header("anthropic-version"))),
           anthropicWorkspaceId: S.optional(S.String.pipe(T.Header("anthropic-workspace-id"))),
         }).pipe(
@@ -1102,12 +1213,53 @@ function __c13(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          type: S.String,
+        }),
+      ).annotate({ identifier: "BetaUnrestrictedNetwork" });
+    case 1:
+      return S.Array(S.String);
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          allow_mcp_servers: S.Boolean,
+          allow_package_managers: S.Boolean,
+          allowed_hosts: __S(105, __c13, 1),
+          type: S.String,
+        }),
+      ).annotate({ identifier: "BetaLimitedNetwork" });
+    case 3:
+      return S.Union([__S(104, __c13, 0), __S(106, __c13, 2)]);
+    case 4:
+      return S.suspend(() =>
+        S.Struct({
+          apt: __S(105, __c13, 1),
+          cargo: __S(105, __c13, 1),
+          gem: __S(105, __c13, 1),
+          go: __S(105, __c13, 1),
+          npm: __S(105, __c13, 1),
+          pip: __S(105, __c13, 1),
+          type: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "BetaPackages" });
+    case 5:
+      return S.suspend(() =>
+        S.Struct({
+          networking: __S(107, __c13, 3),
+          packages: __S(108, __c13, 4),
+          type: S.String,
+        }),
+      ).annotate({ identifier: "BetaCloudConfig" });
+    case 6:
+      return S.Union([__S(109, __c13, 5), __S(104, __c13, 0)]);
+    case 7:
+      return S.suspend(() =>
+        S.Struct({
           archived_at: S.NullOr(S.String),
-          config: S.Unknown,
+          config: __S(110, __c13, 6),
           created_at: S.String,
           description: S.NullOr(S.String),
           id: S.String,
-          metadata: __S(40, __c10, 0),
+          metadata: __S(80, __c10, 0),
           name: S.String,
           scope: S.optional(S.String),
           type: S.String,
@@ -1121,12 +1273,12 @@ function __c14(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          anthropicBeta: S.optional(__S(36, __c9, 0).pipe(T.Header("anthropic-beta"))),
+          anthropicBeta: S.optional(__S(72, __c9, 0).pipe(T.Header("anthropic-beta"))),
           anthropicVersion: S.optional(S.String.pipe(T.Header("anthropic-version"))),
           anthropicWorkspaceId: S.optional(S.String.pipe(T.Header("anthropic-workspace-id"))),
-          config: S.optional(S.NullOr(S.Unknown)),
+          config: S.optional(S.NullOr(__S(124, __c15, 4))),
           description: S.optional(S.NullOr(S.String)),
-          metadata: S.optional(__S(40, __c10, 0)),
+          metadata: S.optional(__S(80, __c10, 0)),
           name: S.String,
           scope: S.optional(S.NullOr(S.String)),
         }).pipe(T.Http({ method: "POST", uri: "/v1/environments", code: 200 })),
@@ -1138,8 +1290,45 @@ function __c15(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          allow_mcp_servers: S.optional(S.NullOr(S.Boolean)),
+          allow_package_managers: S.optional(S.NullOr(S.Boolean)),
+          allowed_hosts: S.optional(S.NullOr(__S(105, __c13, 1))),
+          type: S.String,
+        }),
+      ).annotate({ identifier: "BetaLimitedNetworkParams" });
+    case 1:
+      return S.Union([__S(104, __c13, 0), __S(120, __c15, 0)]);
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          apt: S.optional(S.NullOr(__S(105, __c13, 1))),
+          cargo: S.optional(S.NullOr(__S(105, __c13, 1))),
+          gem: S.optional(S.NullOr(__S(105, __c13, 1))),
+          go: S.optional(S.NullOr(__S(105, __c13, 1))),
+          npm: S.optional(S.NullOr(__S(105, __c13, 1))),
+          pip: S.optional(S.NullOr(__S(105, __c13, 1))),
+          type: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "BetaPackagesParams" });
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          networking: S.optional(S.NullOr(__S(121, __c15, 1))),
+          packages: S.optional(S.NullOr(__S(122, __c15, 2))),
+          type: S.String,
+        }),
+      ).annotate({ identifier: "BetaCloudConfigParams" });
+    case 4:
+      return S.Union([__S(123, __c15, 3), __S(104, __c13, 0)]);
+  }
+}
+function __c16(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
           environment_id: S.String.pipe(T.Label()),
-          anthropicBeta: S.optional(__S(36, __c9, 0).pipe(T.Header("anthropic-beta"))),
+          anthropicBeta: S.optional(__S(72, __c9, 0).pipe(T.Header("anthropic-beta"))),
           anthropicVersion: S.optional(S.String.pipe(T.Header("anthropic-version"))),
           anthropicWorkspaceId: S.optional(S.String.pipe(T.Header("anthropic-workspace-id"))),
           force: S.optional(S.Boolean.pipe(T.Query())),
@@ -1155,26 +1344,26 @@ function __c15(j: number): any {
       ).annotate({ identifier: "BetaEnvironmentDeleteResponse" });
   }
 }
-function __c16(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          environment_id: S.String.pipe(T.Label()),
-          anthropicBeta: S.optional(__S(36, __c9, 0).pipe(T.Header("anthropic-beta"))),
-          anthropicVersion: S.optional(S.String.pipe(T.Header("anthropic-version"))),
-          anthropicWorkspaceId: S.optional(S.String.pipe(T.Header("anthropic-workspace-id"))),
-        }).pipe(T.Http({ method: "GET", uri: "/v1/environments/{environment_id}", code: 200 })),
-      ).annotate({ identifier: "GetEnvironmentRequest" });
-  }
-}
 function __c17(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           environment_id: S.String.pipe(T.Label()),
-          anthropicBeta: S.optional(__S(36, __c9, 0).pipe(T.Header("anthropic-beta"))),
+          anthropicBeta: S.optional(__S(72, __c9, 0).pipe(T.Header("anthropic-beta"))),
+          anthropicVersion: S.optional(S.String.pipe(T.Header("anthropic-version"))),
+          anthropicWorkspaceId: S.optional(S.String.pipe(T.Header("anthropic-workspace-id"))),
+        }).pipe(T.Http({ method: "GET", uri: "/v1/environments/{environment_id}", code: 200 })),
+      ).annotate({ identifier: "GetEnvironmentRequest" });
+  }
+}
+function __c18(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          environment_id: S.String.pipe(T.Label()),
+          anthropicBeta: S.optional(__S(72, __c9, 0).pipe(T.Header("anthropic-beta"))),
           anthropicVersion: S.optional(S.String.pipe(T.Header("anthropic-version"))),
           authorization: S.optional(S.String.pipe(T.Header(), T.SensitiveValue({}))),
           anthropicWorkspaceId: S.optional(S.String.pipe(T.Header("anthropic-workspace-id"))),
@@ -1194,14 +1383,14 @@ function __c17(j: number): any {
       ).annotate({ identifier: "BetaSelfHostedWorkQueueStats" });
   }
 }
-function __c18(j: number): any {
+function __c19(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           environment_id: S.String.pipe(T.Label()),
           work_id: S.String.pipe(T.Label()),
-          anthropicBeta: S.optional(__S(36, __c9, 0).pipe(T.Header("anthropic-beta"))),
+          anthropicBeta: S.optional(__S(72, __c9, 0).pipe(T.Header("anthropic-beta"))),
           anthropicVersion: S.optional(S.String.pipe(T.Header("anthropic-version"))),
           anthropicWorkspaceId: S.optional(S.String.pipe(T.Header("anthropic-workspace-id"))),
         }).pipe(
@@ -1214,7 +1403,7 @@ function __c18(j: number): any {
       ).annotate({ identifier: "GetWorkRequest" });
   }
 }
-function __c19(j: number): any {
+function __c20(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1222,17 +1411,17 @@ function __c19(j: number): any {
           limit: S.optional(S.Number.pipe(T.Query())),
           page: S.optional(S.String.pipe(T.Query())),
           include_archived: S.optional(S.Boolean.pipe(T.Query())),
-          anthropicBeta: S.optional(__S(36, __c9, 0).pipe(T.Header("anthropic-beta"))),
+          anthropicBeta: S.optional(__S(72, __c9, 0).pipe(T.Header("anthropic-beta"))),
           anthropicVersion: S.optional(S.String.pipe(T.Header("anthropic-version"))),
           anthropicWorkspaceId: S.optional(S.String.pipe(T.Header("anthropic-workspace-id"))),
         }).pipe(T.Http({ method: "GET", uri: "/v1/environments", code: 200 })),
       ).annotate({ identifier: "ListEnvironmentsRequest" });
     case 1:
-      return S.Array(__S(52, __c13, 0));
+      return S.Array(__S(111, __c13, 7));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          data: __S(77, __c19, 1),
+          data: __S(161, __c20, 1),
           next_page: S.NullOr(S.String),
         }),
       ).annotate({ identifier: "BetaEnvironmentListResponse" });

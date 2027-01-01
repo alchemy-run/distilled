@@ -1,5 +1,5 @@
 {
-  "description": "Instance updates return 412 when `If-Match` is stale, which the spec omits. On 2026-12-03, `PATCH /v1/android_instances/{id}` with the ETag from before an earlier update answered 412 `{\"message\":\"instance changed; GET its current state and retry\"}`. The Go SDK documents the same 412 for every instance kind (go-sdk macosinstance.go:97-100).",
+  "description": "Instance updates return 412 when `If-Match` is stale, which the spec omits. On 2026-12-03, `PATCH /v1/android_instances/{id}` with the ETag from before an earlier update answered 412 `{\"message\":\"instance changed; GET its current state and retry\"}`. The Go SDK documents the same 412 for every instance kind (go-sdk macosinstance.go:97-100; for Windows, go-sdk@61e3746 windowsinstance.go:495, \"a concurrent change returns HTTP 412\"). The spec's `If-Match` parameter now says it too, for Chrome instances as well: \"A stale version returns 412.\" (https://limrun.com/openapi.json, 2027-01-01), but no operation declares the response.",
   "patches": [
     {
       "op": "add",
@@ -24,7 +24,7 @@
     },
     {
       "op": "add",
-      "path": "/shapes/com.limrun#PatchV1AndroidInstancesId/errors",
+      "path": "/shapes/com.limrun#UpdateAndroidInstanceV1/errors",
       "before": "traits",
       "value": [
         {
@@ -34,7 +34,7 @@
     },
     {
       "op": "add",
-      "path": "/shapes/com.limrun#PatchV1IosInstancesId/errors",
+      "path": "/shapes/com.limrun#UpdateIOSInstance/errors",
       "before": "traits",
       "value": [
         {
@@ -44,7 +44,7 @@
     },
     {
       "op": "add",
-      "path": "/shapes/com.limrun#PatchV1XcodeInstancesId/errors",
+      "path": "/shapes/com.limrun#UpdateXcodeInstance/errors",
       "before": "traits",
       "value": [
         {
@@ -54,7 +54,7 @@
     },
     {
       "op": "add",
-      "path": "/shapes/com.limrun#PatchV1GradleInstancesId/errors",
+      "path": "/shapes/com.limrun#UpdateGradleInstance/errors",
       "before": "traits",
       "value": [
         {
@@ -64,7 +64,27 @@
     },
     {
       "op": "add",
-      "path": "/shapes/com.limrun#PatchV1MacosInstancesId/errors",
+      "path": "/shapes/com.limrun#UpdateMacOSInstance/errors",
+      "before": "traits",
+      "value": [
+        {
+          "target": "com.limrun#InstanceChanged"
+        }
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.limrun#UpdateWindowsInstance/errors",
+      "before": "traits",
+      "value": [
+        {
+          "target": "com.limrun#InstanceChanged"
+        }
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.limrun#UpdateChromeInstance/errors",
       "before": "traits",
       "value": [
         {

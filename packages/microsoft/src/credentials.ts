@@ -25,7 +25,7 @@
 
 import * as EffectConfig from "@distilled.cloud/core/config";
 import { ConfigError } from "@distilled.cloud/core/errors";
-import { encodeLabel } from "@distilled.cloud/core/protocol-http";
+import { baseUrlFromConfig, checkBaseUrl, encodeLabel } from "@distilled.cloud/core/protocol-http";
 import { responseStatusOf } from "@distilled.cloud/core/response-status";
 import { lenient } from "@distilled.cloud/core/response-validation";
 import { loadModule } from "@distilled.cloud/core/sdk-error";
@@ -33,6 +33,7 @@ import { refreshing } from "@distilled.cloud/core/token-cache";
 import * as Clock from "effect/Clock";
 import * as Context from "effect/Context";
 import * as Effect from "effect/Effect";
+import * as Equal from "effect/Equal";
 import * as HttpClient from "effect/http/HttpClient";
 import * as HttpClientError from "effect/http/HttpClientError";
 import * as Layer from "effect/Layer";
@@ -78,13 +79,13 @@ export class Credentials
 export const fromBearerToken = (config: {
   readonly bearerToken: Redacted.Redacted<string>;
   readonly apiBaseUrl?: string;
-}): Layer.Layer<Credentials> =>
-  Layer.succeed(
+}): Layer.Layer<Credentials, ConfigError> =>
+  Layer.effect(
     Credentials,
-    Effect.succeed({
-      bearerToken: config.bearerToken,
-      apiBaseUrl: config.apiBaseUrl ?? DEFAULT_API_BASE_URL,
-    }),
+    Effect.map(
+      checkBaseUrl("Microsoft Graph apiBaseUrl", config.apiBaseUrl ?? DEFAULT_API_BASE_URL),
+      (apiBaseUrl) => Effect.succeed({ bearerToken: config.bearerToken, apiBaseUrl }),
+    ),
   );
 
 export interface ClientSecretConfig {
@@ -111,8 +112,16 @@ export interface ClientSecretConfig {
 const clientSecretCredentials = (
   config: ClientSecretConfig,
 ): Effect.Effect<Effect.Effect<Config, CredentialsError, HttpClient.HttpClient>, ConfigError> => {
-  const apiBaseUrl = config.apiBaseUrl ?? DEFAULT_API_BASE_URL;
-  const authority = (config.authorityHost ?? DEFAULT_AUTHORITY_HOST).replace(/\/+$/, "");
+  const apiBaseUrl = baseUrlFromConfig(
+    "Microsoft Graph apiBaseUrl",
+    config.apiBaseUrl ?? DEFAULT_API_BASE_URL,
+  );
+  if (typeof apiBaseUrl !== "string") return Effect.fail(apiBaseUrl);
+  const authority = baseUrlFromConfig(
+    "Microsoft Graph authorityHost",
+    config.authorityHost ?? DEFAULT_AUTHORITY_HOST,
+  );
+  if (typeof authority !== "string") return Effect.fail(authority);
   const notASegment = `The configured tenantId ${JSON.stringify(String(config.tenantId))} cannot be a URL path segment`;
   const tenant = encodeLabel("tenantId", config.tenantId);
 
@@ -209,11 +218,16 @@ const envConfig = /*@__PURE__*/ EffectConfig.all({
  * - `MICROSOFT_GRAPH_API_BASE_URL` -- optional override of the API base URL.
  *
  * The bearer token wins when both are set. The environment is read, and the
- * tenant checked, once: when the layer is built.
+ * tenant checked, when the layer is built. Builds that read the same service
+ * principal share one token cache.
  */
 export const CredentialsFromEnv: Layer.Layer<Credentials, ConfigError> = /*@__PURE__*/ (() => {
-  // One token cache for the process: the environment names one identity.
-  let fromSecret: Effect.Effect<Config, CredentialsError, HttpClient.HttpClient> | undefined;
+  let kept:
+    | {
+        readonly config: ClientSecretConfig;
+        readonly resolve: Effect.Effect<Config, CredentialsError, HttpClient.HttpClient>;
+      }
+    | undefined;
   return Layer.effect(
     Credentials,
     Effect.gen(function* () {
@@ -225,7 +239,8 @@ export const CredentialsFromEnv: Layer.Layer<Credentials, ConfigError> = /*@__PU
         ),
       );
       if (Option.isSome(env.bearerToken)) {
-        return Effect.succeed({ bearerToken: env.bearerToken.value, apiBaseUrl: env.apiBaseUrl });
+        const apiBaseUrl = yield* checkBaseUrl("MICROSOFT_GRAPH_API_BASE_URL", env.apiBaseUrl);
+        return Effect.succeed({ bearerToken: env.bearerToken.value, apiBaseUrl });
       }
       if (
         Option.isNone(env.tenantId) ||
@@ -237,18 +252,26 @@ export const CredentialsFromEnv: Layer.Layer<Credentials, ConfigError> = /*@__PU
             "MICROSOFT_GRAPH_BEARER_TOKEN, or AZURE_TENANT_ID + AZURE_CLIENT_ID + AZURE_CLIENT_SECRET, environment variables are required",
         });
       }
-      if (fromSecret === undefined) {
-        const made = yield* clientSecretCredentials({
-          tenantId: env.tenantId.value,
-          clientId: env.clientId.value,
-          clientSecret: env.clientSecret.value,
-          authorityHost: Option.getOrUndefined(env.authorityHost),
-          apiBaseUrl: env.apiBaseUrl,
-        });
-        // A concurrent first build may have made one already; keep one.
-        fromSecret ??= made;
+      const config: ClientSecretConfig = {
+        tenantId: env.tenantId.value,
+        clientId: env.clientId.value,
+        clientSecret: env.clientSecret.value,
+        authorityHost: Option.getOrUndefined(env.authorityHost),
+        apiBaseUrl: env.apiBaseUrl,
+      };
+      if (
+        kept !== undefined &&
+        kept.config.tenantId === config.tenantId &&
+        kept.config.clientId === config.clientId &&
+        kept.config.authorityHost === config.authorityHost &&
+        kept.config.apiBaseUrl === config.apiBaseUrl &&
+        Equal.equals(kept.config.clientSecret, config.clientSecret)
+      ) {
+        return kept.resolve;
       }
-      return fromSecret;
+      const resolve = yield* clientSecretCredentials(config);
+      kept = { config, resolve };
+      return resolve;
     }),
   );
 })();

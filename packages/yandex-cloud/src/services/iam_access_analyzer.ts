@@ -34,7 +34,7 @@ export interface ListSubjectAccessBindingsRequest {
   /** OrganizationId to search access bindings in. */
   organizationId?: string | undefined;
   /** The maximum number of results per page to return. If the number of available results is larger than [page_size], the service returns a [ListSubjectAccessBindingsResponse.next_page_token] that can be used to get the next page of results in subsequent list requests. Default value: 100 */
-  pageSize?: string | undefined;
+  pageSize?: bigint | undefined;
   /** Page token. To get the next page of results, set [page_token] to the [ListSubjectAccessBindingsResponse.next_page_token] returned by a previous list request. */
   pageToken?: string | undefined;
 }
@@ -96,7 +96,7 @@ function __c0(j: number): any {
         S.Struct({
           subjectId: S.optional(S.String.pipe(T.Query())),
           organizationId: S.optional(S.String.pipe(T.Query())),
-          pageSize: S.optional(S.String.pipe(T.Query())),
+          pageSize: S.optional(S.BigInt.pipe(T.BigIntString()).pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({

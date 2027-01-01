@@ -102,7 +102,7 @@ export interface ErrorResponse {
   code: string;
   /** Human-readable error message. */
   message: string;
-  /** Extra details. Only present on some errors raised while authenticating or authorizing the request. */
+  /** Extra details on some errors, for example the retry hint of a refusal or the new actor of a pending fork. */
   metadata?: unknown | undefined;
 }
 export type ListDatacentersError =

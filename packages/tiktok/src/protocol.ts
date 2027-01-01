@@ -48,8 +48,10 @@ import {
   FileFormatCheckFailed,
   InvalidFileUpload,
   InvalidPublishId,
+  PermissionDenied,
   PhotoPullFailed,
   PictureSizeCheckFailed,
+  PostNotFound,
   PrivacyLevelOptionMismatch,
   PublishNotCancellable,
   ReachedActiveUserCap,
@@ -58,6 +60,7 @@ import {
   SpamRiskTooManyPendingShare,
   SpamRiskTooManyPosts,
   SpamRiskUserBannedFromPosting,
+  StateConflict,
   TiktokApiError,
   TiktokOAuthError,
   TiktokParseError,
@@ -170,6 +173,12 @@ const mapTiktokCode = (code: string, props: TiktokErrorProps, body: Record<strin
       return new VideoPullFailed(props);
     case "photo_pull_failed":
       return new PhotoPullFailed(props);
+    case "permission_denied":
+      return new PermissionDenied(props);
+    case "post_not_found":
+      return new PostNotFound(props);
+    case "state_conflict":
+      return new StateConflict(props);
     default:
       return new TiktokApiError(props);
   }

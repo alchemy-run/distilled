@@ -1,0 +1,389 @@
+{
+  "description": "Official Convex CLI 1.52.0 (https://unpkg.com/convex@1.52.0/src/cli/). lib/login.ts checks authorization with HEAD, handles opt-ins, and calls the Vercel team paths at the host root. lib/utils/utils.ts calls has_projects. No login files are read by the SDK. The CLI passes each opt-in back as an opaque Record<string, unknown>.",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/shapes/com.convex.cli#CheckAuthorization",
+      "value": {
+        "type": "operation",
+        "input": {
+          "target": "smithy.api#Unit"
+        },
+        "output": {
+          "target": "smithy.api#Unit"
+        },
+        "traits": {
+          "smithy.api#http": {
+            "method": "HEAD",
+            "uri": "/api/authorize",
+            "code": 200
+          },
+          "smithy.api#unstable": {},
+          "smithy.api#documentation": "Check whether the current credential is accepted."
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.convex.cli#ConvexCli/operations/-",
+      "value": {
+        "target": "com.convex.cli#CheckAuthorization"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.convex.cli#HasProjectsResponse",
+      "value": {
+        "type": "structure",
+        "members": {
+          "body": {
+            "target": "smithy.api#Boolean",
+            "traits": {
+              "smithy.api#required": {},
+              "com.distilled.openapi#rawResponse": {}
+            }
+          }
+        },
+        "traits": {
+          "smithy.api#output": {}
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.convex.cli#HasProjects",
+      "value": {
+        "type": "operation",
+        "input": {
+          "target": "smithy.api#Unit"
+        },
+        "output": {
+          "target": "com.convex.cli#HasProjectsResponse"
+        },
+        "traits": {
+          "smithy.api#http": {
+            "method": "GET",
+            "uri": "/api/has_projects",
+            "code": 200
+          },
+          "smithy.api#unstable": {}
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.convex.cli#ConvexCli/operations/-",
+      "value": {
+        "target": "com.convex.cli#HasProjects"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.convex.cli#OptIn",
+      "value": {
+        "type": "map",
+        "key": {
+          "target": "smithy.api#String"
+        },
+        "value": {
+          "target": "smithy.api#Document"
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.convex.cli#PendingOptIn",
+      "value": {
+        "type": "structure",
+        "members": {
+          "message": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#required": {}
+            }
+          },
+          "optIn": {
+            "target": "com.convex.cli#OptIn",
+            "traits": {
+              "smithy.api#required": {}
+            }
+          }
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.convex.cli#PendingOptIns",
+      "value": {
+        "type": "list",
+        "member": {
+          "target": "com.convex.cli#PendingOptIn"
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.convex.cli#AcceptedOptIns",
+      "value": {
+        "type": "list",
+        "member": {
+          "target": "com.convex.cli#OptIn"
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.convex.cli#CheckOptInsRequest",
+      "value": {
+        "type": "structure",
+        "members": {},
+        "traits": {
+          "smithy.api#input": {}
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.convex.cli#CheckOptInsResponse",
+      "value": {
+        "type": "structure",
+        "members": {
+          "optInsToAccept": {
+            "target": "com.convex.cli#PendingOptIns",
+            "traits": {
+              "smithy.api#required": {}
+            }
+          }
+        },
+        "traits": {
+          "smithy.api#output": {}
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.convex.cli#CheckOptIns",
+      "value": {
+        "type": "operation",
+        "input": {
+          "target": "com.convex.cli#CheckOptInsRequest"
+        },
+        "output": {
+          "target": "com.convex.cli#CheckOptInsResponse"
+        },
+        "traits": {
+          "smithy.api#http": {
+            "method": "POST",
+            "uri": "/api/check_opt_ins",
+            "code": 200
+          },
+          "smithy.api#unstable": {}
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.convex.cli#ConvexCli/operations/-",
+      "value": {
+        "target": "com.convex.cli#CheckOptIns"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.convex.cli#AcceptOptInsRequest",
+      "value": {
+        "type": "structure",
+        "members": {
+          "optInsAccepted": {
+            "target": "com.convex.cli#AcceptedOptIns",
+            "traits": {
+              "smithy.api#required": {}
+            }
+          }
+        },
+        "traits": {
+          "smithy.api#input": {}
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.convex.cli#AcceptOptIns",
+      "value": {
+        "type": "operation",
+        "input": {
+          "target": "com.convex.cli#AcceptOptInsRequest"
+        },
+        "output": {
+          "target": "smithy.api#Unit"
+        },
+        "traits": {
+          "smithy.api#http": {
+            "method": "POST",
+            "uri": "/api/accept_opt_ins",
+            "code": 200
+          },
+          "smithy.api#unstable": {},
+          "smithy.api#documentation": "Only submit agreements the user explicitly accepted."
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.convex.cli#ConvexCli/operations/-",
+      "value": {
+        "target": "com.convex.cli#AcceptOptIns"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.convex.cli#PotentialTeam",
+      "value": {
+        "type": "structure",
+        "members": {
+          "teamId": {
+            "target": "smithy.api#Integer",
+            "traits": {
+              "smithy.api#required": {}
+            }
+          },
+          "teamName": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#required": {}
+            }
+          },
+          "teamSlug": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#required": {}
+            }
+          },
+          "planId": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#required": {}
+            }
+          },
+          "planName": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#required": {}
+            }
+          },
+          "pricingNotice": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#required": {},
+              "com.distilled.openapi#nullable": {}
+            }
+          }
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.convex.cli#PotentialTeams",
+      "value": {
+        "type": "list",
+        "member": {
+          "target": "com.convex.cli#PotentialTeam"
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.convex.cli#ListPotentialVercelTeamsResponse",
+      "value": {
+        "type": "structure",
+        "members": {
+          "body": {
+            "target": "com.convex.cli#PotentialTeams",
+            "traits": {
+              "smithy.api#required": {},
+              "com.distilled.openapi#rawResponse": {}
+            }
+          }
+        },
+        "traits": {
+          "smithy.api#output": {}
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.convex.cli#ListPotentialVercelTeams",
+      "value": {
+        "type": "operation",
+        "input": {
+          "target": "smithy.api#Unit"
+        },
+        "output": {
+          "target": "com.convex.cli#ListPotentialVercelTeamsResponse"
+        },
+        "traits": {
+          "smithy.api#http": {
+            "method": "GET",
+            "uri": "/vercel/potential_teams",
+            "code": 200
+          },
+          "smithy.api#unstable": {}
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.convex.cli#ConvexCli/operations/-",
+      "value": {
+        "target": "com.convex.cli#ListPotentialVercelTeams"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.convex.cli#JoinPotentialVercelTeamRequest",
+      "value": {
+        "type": "structure",
+        "members": {
+          "teamId": {
+            "target": "smithy.api#Integer",
+            "traits": {
+              "smithy.api#required": {},
+              "smithy.api#httpLabel": {}
+            }
+          }
+        },
+        "traits": {
+          "smithy.api#input": {}
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.convex.cli#JoinPotentialVercelTeam",
+      "value": {
+        "type": "operation",
+        "input": {
+          "target": "com.convex.cli#JoinPotentialVercelTeamRequest"
+        },
+        "output": {
+          "target": "smithy.api#Unit"
+        },
+        "traits": {
+          "smithy.api#http": {
+            "method": "POST",
+            "uri": "/vercel/potential_teams/{teamId}/join",
+            "code": 200
+          },
+          "smithy.api#unstable": {}
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.convex.cli#ConvexCli/operations/-",
+      "value": {
+        "target": "com.convex.cli#JoinPotentialVercelTeam"
+      }
+    }
+  ]
+}

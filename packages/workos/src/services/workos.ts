@@ -4990,7 +4990,7 @@ export interface GetUserlandUserInvitesControllerRequest {
 }
 export interface GetUserlandUserInvitesControllerByTokenRequest {
   /** The token used to accept the invitation. */
-  token: string;
+  token: Redacted.Redacted<string>;
 }
 export interface GetUserlandUserOrganizationMembershipsControllerRequest {
   /** The unique ID of the organization membership. */
@@ -11027,6 +11027,7 @@ export type ErrorBodyCode =
   | "client_secret_not_accepted"
   | "client_secret_required"
   | "code_challenge_not_found"
+  | "compromised_password_remediation_required"
   | "concurrent_flag_target_update"
   | "concurrent_request"
   | "connected_account_limit_reached"
@@ -11423,6 +11424,17 @@ export interface EmailCompletionRequiredErrorBodyWithEmailCompletionToken {
 }
 export type EmailVerificationRequiredErrorBody = ErrorBodyWithCode;
 export type EmailPasswordAuthDisabledErrorBody = ErrorBodyWithCode;
+export interface CompromisedPasswordRemediationRequiredErrorBodyWithCanSetPasswordInlinePendingAuthenticationTokenUser {
+  /** The error code identifying the type of error. */
+  code: string;
+  /** A human-readable description of the error. */
+  message: string;
+  /** The token for this pending authentication. Direct API integrations must start a password reset with POST /user_management/password_reset instead of using this token to finish sign-in. */
+  pending_authentication_token: Redacted.Redacted<string>;
+  user: UserlandUser;
+  /** Whether Hosted AuthKit can use the pending authentication token to set a new password inline. */
+  can_set_password_inline?: boolean | undefined;
+}
 export type OrganizationSelectionRequiredErrorBody = ErrorBodyWithCode;
 export type PasskeyProgressiveEnrollmentErrorBody = ErrorBodyWithCode;
 export type RadarChallengeErrorBody = ErrorBodyWithCode;
@@ -11439,6 +11451,7 @@ export type Error403Body2 =
   | EmailCompletionRequiredErrorBodyWithEmailCompletionToken
   | ErrorBodyWithCode
   | ErrorBodyWithCode
+  | CompromisedPasswordRemediationRequiredErrorBodyWithCanSetPasswordInlinePendingAuthenticationTokenUser
   | ErrorBodyWithCode
   | ErrorBodyWithCode
   | ErrorBodyWithCode
@@ -14806,7 +14819,7 @@ export const GetUserlandUserInvitesControllerByToken: API.OperationMethod<
   protocol: WorkosProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
-  span: "GetUserlandUserInvitesControllerByToken",
+  span: { op: "GetUserlandUserInvitesControllerByToken", input: { token: [] } },
 }));
 
 export type GetUserlandUserOrganizationMembershipsControllerError = NotFound | WorkosOpError;
@@ -19797,7 +19810,7 @@ function __c90(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          token: S.String.pipe(T.Label()),
+          token: S.String.pipe(T.Label(), T.SensitiveValue({})),
         }).pipe(
           T.Http({
             method: "GET",

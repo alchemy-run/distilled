@@ -167,7 +167,7 @@ export interface DescribeReservationResponse {
   fulfillmentTime?: string | undefined;
   lastAttempt?: CreationAttempt | undefined;
   status: ReservationStatus;
-  priority: string;
+  priority: bigint;
 }
 export interface ListReservationsRequest {
   /** When filtering for a time range, we return all reservations which were/are active at any point in that time range, meaning at least one of (creation_time, reservation_end) is in the window [period_start, period_end] OR creation_time < period_start < period_end < reservation_end. We consider reservation_end to be the reservation_deadline for reservations that have not been fulfilled, and fulfillment_time for those that have, so a reservation with fulfillment_time < period_start <= reservation_deadline will not be included in the response. */
@@ -175,7 +175,7 @@ export interface ListReservationsRequest {
   /** default to now */
   periodEnd?: string | undefined;
   /** Maximum number of reservations to return. Capped at 50,000; default 100 */
-  maxEntries?: string | undefined;
+  maxEntries?: bigint | undefined;
   /** If true, no reservations that have been fulfilled (have an instance assigned) will be returned */
   excludeFulfilled?: boolean | undefined;
 }
@@ -187,7 +187,7 @@ export interface DescribeReservationResponse2 {
   fulfillmentTime?: string | undefined;
   lastAttempt?: CreationAttempt | undefined;
   status: ReservationStatus;
-  priority: string;
+  priority: bigint;
 }
 export type DescribeReservationResponse2List = Array<DescribeReservationResponse2>;
 export interface ListReservationsResponse {
@@ -301,7 +301,7 @@ export interface AWSCredentials {
   assumeRoleArn?: string | undefined;
 }
 export interface ContainerRequestExperimentalFeaturesImagePullCredentials {
-  /** Namespace will federate with AWS to obtain an [ECR authorization token](https://docs.aws.amazon.com/AmazonECR/latest/APIReference/API_GetAuthorizationToken.html). Make sure to grant the required `ecr:*` permissions to the federated IAM role. */
+  /** Unsupported. Configure ecr_token_from_aws_federation in additional_registries instead. */
   awsEcr?: AWSCredentials | undefined;
 }
 export interface ContainerRequestExperimentalFeaturesPushEphemeralDiskAsImage {
@@ -325,7 +325,7 @@ export interface ContainerRequestExperimentalFeatures {
   privileged?: boolean | undefined;
   /** Reach out to the Namespace team to learn more about this capability. */
   exportedUnixSockets?: StringMap | undefined;
-  /** Additional credentials that can be used to pull the image used to back this container. Prefer using `CreateInstanceRequest.additional_registries` to provide persistent pull credentials for the instance. */
+  /** Deprecated: use CreateInstanceRequest.additional_registries instead. */
   imagePullCredentials?: ContainerRequestExperimentalFeaturesImagePullCredentials | undefined;
   /** Store the contents of the run (and only the contents of the ephemeral disk) as a new container image. Can only push to `nscr.io`. */
   pushEphemeralDiskAsImage?:
@@ -357,7 +357,7 @@ export interface VolumeRequest {
   /** A logical identifier for volume reuse across instances. For CACHE volumes, the platform attempts to mount a recently used volume with the same tag. For PERSISTENT volumes, the tag maps to a named durable volume. */
   tag?: string | undefined;
   /** The requested size of the volume in megabytes. */
-  sizeMb?: string | undefined;
+  sizeMb?: bigint | undefined;
   /** The persistency kind of the volume. */
   persistencyKind?: VolumeRequestPersistencyKind | undefined;
   /** If set, initializes the volume from the specified snapshot. Only supported for PERSISTENT volumes. If set on a CACHE volume, the request will fail. For persistent volumes, a new snapshot is created starting from the specified snapshot ID. */
@@ -508,7 +508,7 @@ export interface CreateInstanceRequestExperimentalFeaturesContainerCache {
   /** Which cache volume to use to store container images. */
   cacheVolumeTag?: string | undefined;
   /** If this is a separate volume, the size of the volume is required. Must not be set if this is an existing tag. */
-  sizeMb?: string | undefined;
+  sizeMb?: bigint | undefined;
   /** If this is an existing volume (i.e. for which a volume request exists), the relative path within that volume to use. Optional. */
   relativePath?: string | undefined;
 }
@@ -695,7 +695,7 @@ export interface EgressPolicySpec {
   deepPacketInspection?: boolean | undefined;
   /** Rules applied in order to outbound connections. */
   rules?: EgressPolicySpecRuleList | undefined;
-  /** Tags of Namespace-managed egress rulesets appended to rules. */
+  /** Tags or aliases of Namespace-managed egress rulesets appended to rules. */
   additionalRulesets?: StringList | undefined;
   /** Deprecated. Only supported in inline egress policies during instance creation. Use `ALLOW` rules instead. */
   allowedEgressDomains?: StringList | undefined;
@@ -758,7 +758,7 @@ export interface ReserveInstanceRequest {
   /** Deadline by which the instance should be created. If the reservation has not been fulfilled by this time, the server will no longer attempt to create the instance. */
   reservationDeadline?: string | undefined;
   /** Priority amongst all reservations. Higher value = higher priority. Negative values are allowed. */
-  priority?: string | undefined;
+  priority?: bigint | undefined;
 }
 export interface ReserveInstanceResponse {
   reservationId: string;
@@ -1084,7 +1084,7 @@ function __c0(j: number): any {
         S.Struct({
           mountPoint: S.optional(S.String),
           tag: S.optional(S.String),
-          sizeMb: S.optional(S.String),
+          sizeMb: S.optional(S.BigInt.pipe(T.BigIntString())),
           persistencyKind: S.optional(S.String),
           fromSnapshotId: S.optional(S.String),
           filesystem: S.optional(S.String),
@@ -1210,7 +1210,7 @@ function __c1(j: number): any {
       return S.suspend(() =>
         S.Struct({
           cacheVolumeTag: S.optional(S.String),
-          sizeMb: S.optional(S.String),
+          sizeMb: S.optional(S.BigInt.pipe(T.BigIntString())),
           relativePath: S.optional(S.String),
         }),
       ).annotate({ identifier: "CreateInstanceRequestExperimentalFeaturesContainerCache" });
@@ -1439,7 +1439,7 @@ function __c2(j: number): any {
         S.Struct({
           createInstanceReq: S.optional(__S(70, __c2, 6)),
           reservationDeadline: S.optional(S.String),
-          priority: S.optional(S.String),
+          priority: S.optional(S.BigInt.pipe(T.BigIntString())),
         }).pipe(
           T.Http({
             method: "POST",
@@ -1535,7 +1535,7 @@ function __c7(j: number): any {
           fulfillmentTime: S.optional(S.String),
           lastAttempt: S.optional(__S(224, __c7, 0)),
           status: S.String.pipe(S.withDecodingDefaultKey("UNKNOWN")),
-          priority: S.String.pipe(S.withDecodingDefaultKey("0")),
+          priority: S.BigInt.pipe(T.BigIntString()).pipe(S.withDecodingDefaultKey("0")),
         }),
       ).annotate({ identifier: "DescribeReservationResponse" });
   }
@@ -1558,7 +1558,7 @@ function __c9(j: number): any {
         S.Struct({
           periodStart: S.optional(S.String),
           periodEnd: S.optional(S.String),
-          maxEntries: S.optional(S.String),
+          maxEntries: S.optional(S.BigInt.pipe(T.BigIntString())),
           excludeFulfilled: S.optional(S.Boolean),
         }).pipe(
           T.Http({

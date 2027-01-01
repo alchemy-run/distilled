@@ -30,105 +30,105 @@
     },
     {
       "op": "add",
-      "path": "/shapes/com.limrun#PatchV1AndroidInstancesId/errors/-",
+      "path": "/shapes/com.limrun#UpdateAndroidInstanceV1/errors/-",
       "value": {
         "target": "com.limrun#InstanceNotFound"
       }
     },
     {
       "op": "add",
-      "path": "/shapes/com.limrun#PatchV1AndroidInstancesId/errors/-",
+      "path": "/shapes/com.limrun#UpdateAndroidInstanceV1/errors/-",
       "value": {
         "target": "com.limrun#InvalidInstanceId"
       }
     },
     {
       "op": "add",
-      "path": "/shapes/com.limrun#PatchV1AndroidInstancesId/errors/-",
+      "path": "/shapes/com.limrun#UpdateAndroidInstanceV1/errors/-",
       "value": {
         "target": "com.limrun#InstanceTerminating"
       }
     },
     {
       "op": "add",
-      "path": "/shapes/com.limrun#PatchV1IosInstancesId/errors/-",
+      "path": "/shapes/com.limrun#UpdateIOSInstance/errors/-",
       "value": {
         "target": "com.limrun#InstanceNotFound"
       }
     },
     {
       "op": "add",
-      "path": "/shapes/com.limrun#PatchV1IosInstancesId/errors/-",
+      "path": "/shapes/com.limrun#UpdateIOSInstance/errors/-",
       "value": {
         "target": "com.limrun#InvalidInstanceId"
       }
     },
     {
       "op": "add",
-      "path": "/shapes/com.limrun#PatchV1IosInstancesId/errors/-",
+      "path": "/shapes/com.limrun#UpdateIOSInstance/errors/-",
       "value": {
         "target": "com.limrun#InstanceTerminating"
       }
     },
     {
       "op": "add",
-      "path": "/shapes/com.limrun#PatchV1XcodeInstancesId/errors/-",
+      "path": "/shapes/com.limrun#UpdateXcodeInstance/errors/-",
       "value": {
         "target": "com.limrun#InstanceNotFound"
       }
     },
     {
       "op": "add",
-      "path": "/shapes/com.limrun#PatchV1XcodeInstancesId/errors/-",
+      "path": "/shapes/com.limrun#UpdateXcodeInstance/errors/-",
       "value": {
         "target": "com.limrun#InvalidInstanceId"
       }
     },
     {
       "op": "add",
-      "path": "/shapes/com.limrun#PatchV1XcodeInstancesId/errors/-",
+      "path": "/shapes/com.limrun#UpdateXcodeInstance/errors/-",
       "value": {
         "target": "com.limrun#InstanceTerminating"
       }
     },
     {
       "op": "add",
-      "path": "/shapes/com.limrun#PatchV1GradleInstancesId/errors/-",
+      "path": "/shapes/com.limrun#UpdateGradleInstance/errors/-",
       "value": {
         "target": "com.limrun#InstanceNotFound"
       }
     },
     {
       "op": "add",
-      "path": "/shapes/com.limrun#PatchV1GradleInstancesId/errors/-",
+      "path": "/shapes/com.limrun#UpdateGradleInstance/errors/-",
       "value": {
         "target": "com.limrun#InvalidInstanceId"
       }
     },
     {
       "op": "add",
-      "path": "/shapes/com.limrun#PatchV1GradleInstancesId/errors/-",
+      "path": "/shapes/com.limrun#UpdateGradleInstance/errors/-",
       "value": {
         "target": "com.limrun#InstanceTerminating"
       }
     },
     {
       "op": "add",
-      "path": "/shapes/com.limrun#PatchV1MacosInstancesId/errors/-",
+      "path": "/shapes/com.limrun#UpdateMacOSInstance/errors/-",
       "value": {
         "target": "com.limrun#InstanceNotFound"
       }
     },
     {
       "op": "add",
-      "path": "/shapes/com.limrun#PatchV1MacosInstancesId/errors/-",
+      "path": "/shapes/com.limrun#UpdateMacOSInstance/errors/-",
       "value": {
         "target": "com.limrun#InvalidInstanceId"
       }
     },
     {
       "op": "add",
-      "path": "/shapes/com.limrun#PatchV1MacosInstancesId/errors/-",
+      "path": "/shapes/com.limrun#UpdateMacOSInstance/errors/-",
       "value": {
         "target": "com.limrun#InstanceTerminating"
       }

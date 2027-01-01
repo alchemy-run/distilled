@@ -172,7 +172,7 @@ export interface IncludedProperty {
 }
 export type IncludedPropertyList = IncludedProperty[];
 export interface SearchFilter {
-  FilterString: string;
+  FilterString: redacted.Redacted<string>;
 }
 export interface View {
   ViewArn?: string | undefined;
@@ -193,10 +193,10 @@ export interface BatchGetViewOutput {
   Views?: View[] | undefined;
   Errors?: BatchGetViewError_[] | undefined;
 }
-export type TagMap = { [key: string]: string | undefined };
+export type TagMap = { [key: string]: redacted.Redacted<string> | undefined };
 export interface CreateIndexInput {
   ClientToken?: string | undefined;
-  Tags?: { [key: string]: string | undefined } | undefined;
+  Tags?: { [key: string]: redacted.Redacted<string> | undefined } | undefined;
 }
 export type IndexState = string;
 export interface CreateIndexOutput {
@@ -219,7 +219,7 @@ export interface CreateViewInput {
   IncludedProperties?: IncludedProperty[] | undefined;
   Scope?: string | undefined;
   Filters?: SearchFilter | undefined;
-  Tags?: { [key: string]: string | undefined } | undefined;
+  Tags?: { [key: string]: redacted.Redacted<string> | undefined } | undefined;
 }
 export interface CreateViewOutput {
   View?: View | undefined;
@@ -270,7 +270,7 @@ export interface GetIndexOutput {
   ReplicatingTo?: string[] | undefined;
   CreatedAt?: Date | undefined;
   LastUpdatedAt?: Date | undefined;
-  Tags?: { [key: string]: string | undefined } | undefined;
+  Tags?: { [key: string]: redacted.Redacted<string> | undefined } | undefined;
 }
 export interface GetManagedViewInput {
   ManagedViewArn: string;
@@ -357,7 +357,7 @@ export interface GetViewInput {
 }
 export interface GetViewOutput {
   View?: View | undefined;
-  Tags?: { [key: string]: string | undefined } | undefined;
+  Tags?: { [key: string]: redacted.Redacted<string> | undefined } | undefined;
 }
 export interface ListIndexesInput {
   Type?: string | undefined;
@@ -476,7 +476,7 @@ export interface ListTagsForResourceInput {
   resourceArn: string;
 }
 export interface ListTagsForResourceOutput {
-  Tags?: { [key: string]: string | undefined } | undefined;
+  Tags?: { [key: string]: redacted.Redacted<string> | undefined } | undefined;
 }
 export interface ListViewsInput {
   NextToken?: string | undefined;
@@ -505,13 +505,13 @@ export interface SearchOutput {
 }
 export interface TagResourceInput {
   resourceArn: string;
-  Tags?: { [key: string]: string | undefined } | undefined;
+  Tags?: { [key: string]: redacted.Redacted<string> | undefined } | undefined;
 }
 export interface TagResourceOutput {}
-export type StringList = string[];
+export type StringList = redacted.Redacted<string>[];
 export interface UntagResourceInput {
   resourceArn: string;
-  tagKeys: string[];
+  tagKeys: redacted.Redacted<string>[];
 }
 export interface UntagResourceOutput {}
 export interface UpdateIndexTypeInput {
@@ -1622,7 +1622,7 @@ export const untagResource: API.OperationMethod<
   UntagResourceError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(272, __c34, 0) as any as S.Schema<UntagResourceInput>,
+  input: __S(273, __c34, 1) as any as S.Schema<UntagResourceInput>,
   output: __S(80, __c10, 0) as any as S.Schema<UntagResourceOutput>,
   errors: [
     AccessDeniedException,
@@ -1753,7 +1753,7 @@ function __c0(j: number): any {
 function __c1(j: number): any {
   switch (j) {
     case 0:
-      return S.Record(S.String, /*@__PURE__*/ S.String.pipe(S.optional));
+      return S.Record(S.String, /*@__PURE__*/ SensitiveString.pipe(S.optional));
   }
 }
 function __c2(j: number): any {
@@ -2416,10 +2416,12 @@ function __c33(j: number): any {
 function __c34(j: number): any {
   switch (j) {
     case 0:
+      return S.Array(SensitiveString);
+    case 1:
       return S.suspend(() =>
         S.Struct({
           resourceArn: S.String.pipe(T.HttpLabel("resourceArn")),
-          tagKeys: __S(328, __c41, 0).pipe(T.HttpQuery("tagKeys")),
+          tagKeys: __S(272, __c34, 0).pipe(T.HttpQuery("tagKeys")),
         }).pipe(
           T.all(
             T.Http({ method: "DELETE", uri: "/tags/{resourceArn}" }),
@@ -2532,7 +2534,7 @@ function __c41(j: number): any {
 function __c42(j: number): any {
   switch (j) {
     case 0:
-      return S.suspend(() => S.Struct({ FilterString: S.String })).annotate({
+      return S.suspend(() => S.Struct({ FilterString: SensitiveString })).annotate({
         identifier: "SearchFilter",
       });
   }

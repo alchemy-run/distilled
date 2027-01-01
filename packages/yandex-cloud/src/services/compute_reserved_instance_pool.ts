@@ -32,13 +32,13 @@ const TELEMETRY = {
 export type StringMap = { [key: string]: string | undefined };
 export interface ResourcesSpec {
   /** The amount of memory available to the instance, specified in bytes. The value must be less than or equal to 274877906944. This field is required. */
-  memory?: string | undefined;
+  memory?: bigint | undefined;
   /** The number of cores available to the instance. The value must satisfy: 2,4,6,8,10,12,14,16,18,20,22,24,26,28,30,32,34,36,40,44,48,52,56,60,64,68,72,76,80. This field is required. */
-  cores?: string | undefined;
+  cores?: bigint | undefined;
   /** Baseline level of CPU performance with the ability to burst performance above that baseline level. This field sets baseline performance for each core. For example, if you need only 5% of the CPU performance, you can set core_fraction=5. For more information, see [Levels of core performance](/docs/compute/concepts/performance-levels). The value must satisfy: 0,5,20,50,100. */
-  coreFraction?: string | undefined;
+  coreFraction?: bigint | undefined;
   /** The number of GPUs available to the instance. The value must satisfy: 0,1,2,4. */
-  gpus?: string | undefined;
+  gpus?: bigint | undefined;
 }
 export interface GpuSettings {
   /** Attach instance to specified GPU cluster. */
@@ -79,7 +79,7 @@ export interface PlacementPolicy {
   /** Placement group ID. */
   placementGroupId?: string | undefined;
   /** Placement group partition */
-  placementGroupPartition?: string | undefined;
+  placementGroupPartition?: bigint | undefined;
   /** List of affinity rules. Scheduler will attempt to allocate instances according to order of rules. */
   hostAffinityRules?: PlacementPolicyHostAffinityRuleList | undefined;
 }
@@ -117,7 +117,7 @@ export interface CreateReservedInstancePoolRequest {
   /** Network settings. */
   networkSettings?: NetworkSettings | undefined;
   /** Desired size of the pool (number of slots for instances in this pool). The value must be between 0 and 1048576. */
-  size?: string | undefined;
+  size?: bigint | undefined;
   /** Allows the pool to contain more linked instances than the number of available slots (size without pending or unavailable slots). While running instances are still limited by available slots, stopped instances can exceed this limit. Warning: When this option is enabled, attempting to start more instances than the number of available slots will result in a "Not Enough Resources" error. */
   allowOversubscription?: boolean | undefined;
 }
@@ -181,19 +181,21 @@ export interface GetReservedInstancePoolRequest {
 }
 export interface ReservedInstancePoolSlotStats {
   /** Equals to pool size (and equals to the sum of the following fields) */
-  total: string;
+  total: bigint;
   /** Number of slots used by running instances */
-  used: string;
-  /** Number of slots available for instances (but not currently used) */
-  available: string;
+  used: bigint;
+  /** Number of slots available for instances (but not currently used). When allow_oversubscription is false, slots reserved for non-running instances are counted as occupied and excluded from available slots. When allow_oversubscription is true, non-running instances do not affect the number of available slots. */
+  available: bigint;
   /** Number of slots unavailable for some reason (for example because of underlying host failure) */
-  unavailable: string;
+  unavailable: bigint;
   /** Number of slots requested for async update, but still waiting for resources and not yet available for usage */
-  pending: string;
+  pending: bigint;
+  /** Number of slots reserved for non-running instances of the pool. Used only when allow_oversubscription is false; otherwise, this value is zero. */
+  occupied: bigint;
 }
 export interface ReservedInstancePoolInstanceStats {
   /** Total number of instances linked to the pool */
-  total: string;
+  total: bigint;
 }
 export type ReservedInstancePoolStatus =
   | "STATUS_UNSPECIFIED"
@@ -231,9 +233,9 @@ export interface GetReservedInstancePoolResponse {
   /** Network Settings. */
   networkSettings?: NetworkSettings | undefined;
   /** Desired size of the pool (number of slots for instances in this pool). */
-  size: string;
+  size: bigint;
   /** Equals to the size field except when updates occur with allow_pending=true. In those cases, committed_size equals only the number of non-pending slots. */
-  committedSize: string;
+  committedSize: bigint;
   /** Allows the pool to contain more linked instances than the number of available slots (size without pending or unavailable slots). While running instances are still limited by available slots, stopped instances can exceed this limit. Warning: When this option is enabled, attempting to start more instances than the number of available slots will result in a "Not Enough Resources" error. */
   allowOversubscription: boolean;
   /** Statuses of the pool slots */
@@ -247,7 +249,7 @@ export interface ListAccessBindingsRequest {
   /** ID of the resource to list access bindings for. To get the resource ID, use a corresponding List request. For example, use the [yandex.cloud.resourcemanager.v1.CloudService.List] request to get the Cloud resource ID. */
   resourceId: string;
   /** The maximum number of results per page that should be returned. If the number of available results is larger than [page_size], the service returns a [ListAccessBindingsResponse.next_page_token] that can be used to get the next page of results in subsequent list requests. Default value: 100. */
-  pageSize?: string | undefined;
+  pageSize?: bigint | undefined;
   /** Page token. Set [page_token] to the [ListAccessBindingsResponse.next_page_token] returned by a previous list request to get the next page of results. */
   pageToken?: string | undefined;
 }
@@ -277,19 +279,19 @@ export interface ListInstancesRequest {
   /** ID of the reserved instance pool to list instances for. The length must be less than or equal to 50. This field is required. */
   reservedInstancePoolId: string;
   /** The maximum number of results per page to return. If the number of available results is larger than [page_size], the service returns a [ListReservedInstancePoolInstancesResponse.next_page_token] that can be used to get the next page of results in subsequent list requests. The value must be less than or equal to 1000. */
-  pageSize?: string | undefined;
+  pageSize?: bigint | undefined;
   /** Page token. To get the next page of results, set [page_token] to the [ListReservedInstancePoolInstancesResponse.next_page_token] returned by a previous list request. The length must be less than or equal to 100. */
   pageToken?: string | undefined;
 }
 export interface Resources {
   /** The amount of memory available to the instance, specified in bytes. */
-  memory: string;
+  memory: bigint;
   /** The number of cores available to the instance. */
-  cores: string;
+  cores: bigint;
   /** Baseline level of CPU performance with the ability to burst performance above that baseline level. This field sets baseline performance for each core. */
-  coreFraction: string;
+  coreFraction: bigint;
   /** The number of GPUs available to the instance. */
-  gpus: string;
+  gpus: bigint;
 }
 export type InstanceStatus =
   | "STATUS_UNSPECIFIED"
@@ -323,7 +325,7 @@ export interface DnsRecord {
   /** DNS zone id for the record (optional, if not set, some private zone is used). */
   dnsZoneId: string;
   /** DNS record ttl (optional, if not set, a reasonable default is used.) */
-  ttl: string;
+  ttl: bigint;
   /** When true, indicates there is a corresponding auto-created PTR DNS record. */
   ptr: boolean;
 }
@@ -336,6 +338,14 @@ export interface OneToOneNat {
   /** External DNS configuration */
   dnsRecords: DnsRecordList;
 }
+/** An IPAM CIDR delegated to the instance. */
+export interface IpamCidr {
+  /** ID of the delegated IPAM CIDR. */
+  ipamCidrId: string;
+  /** Delegated IP prefix in CIDR notation. */
+  prefix: string;
+}
+export type IpamCidrList = Array<IpamCidr>;
 export interface PrimaryAddress {
   /** An IPv4 internal network address that is assigned to the instance for this network interface. */
   address: string;
@@ -343,6 +353,8 @@ export interface PrimaryAddress {
   oneToOneNat?: OneToOneNat | undefined;
   /** Internal DNS configuration */
   dnsRecords: DnsRecordList;
+  /** IP prefixes delegated to the instance through this address. */
+  delegatedPrefixes: IpamCidrList;
 }
 export interface NetworkInterface {
   /** The index of the network interface, will be generated by the server, 0,1,2... etc if not specified. */
@@ -389,7 +401,7 @@ export interface PhysicalLocalDisk {
 }
 export interface AttachedLocalDisk {
   /** Size of the disk, specified in bytes. */
-  size: string;
+  size: bigint;
   /** Serial number that is reflected into the /dev/disk/by-id/ tree of a Linux operating system running within the instance. This value can be used to reference the device for mounting, resizing, and so on, from within the instance. */
   deviceName: string;
   /** Local disk configuration */
@@ -561,7 +573,7 @@ export interface ListOperationsRequest {
   /** ID of the reserved instance pool to list operations for. The length must be less than or equal to 50. This field is required. */
   reservedInstancePoolId: string;
   /** The maximum number of results per page to return. If the number of available results is larger than [page_size], the service returns a [ListReservedInstancePoolOperationsResponse.next_page_token] that can be used to get the next page of results in subsequent list requests. The value must be less than or equal to 1000. */
-  pageSize?: string | undefined;
+  pageSize?: bigint | undefined;
   /** Page token. To get the next page of results, set [page_token] to the [ListReservedInstancePoolOperationsResponse.next_page_token] returned by a previous list request. The length must be less than or equal to 100. */
   pageToken?: string | undefined;
 }
@@ -597,7 +609,7 @@ export interface ListReservedInstancePoolsRequest {
   /** ID of the Folder to list reserved instance pools in. To get the folder ID, use a [yandex.cloud.resourcemanager.v1.FolderService.List] request. The length must be less than or equal to 50. This field is required. */
   folderId?: string | undefined;
   /** The maximum number of results per page to return. If the number of available results is larger than [page_size], the service returns a [ListReservedInstancePoolsResponse.next_page_token] that can be used to get the next page of results in subsequent list requests. The value must be less than or equal to 1000. */
-  pageSize?: string | undefined;
+  pageSize?: bigint | undefined;
   /** Page token. To get the next page of results, set [page_token] to the [ListReservedInstancePoolsResponse.next_page_token] returned by a previous list request. The length must be less than or equal to 100. */
   pageToken?: string | undefined;
   /** A filter expression that filters resources listed in the response. The expression consists of one or more conditions united by `AND` operator: `<condition1> [AND <condition2> [<...> AND <conditionN>]]`. Each condition has the form `<field> <operator> <value>`, where: 1. `<field>` is the field name. Currently you can use filtering only on the limited number of fields. 2. `<operator>` is a logical operator, one of `=`, `!=`, `IN`, `NOT IN`. 3. `<value>` represents a value. String values should be written in double (`"`) or single (`'`) quotes. C-style escape sequences are supported (`\"` turns to `"`, `\'` to `'`, `\\` to backslash). The length must be less than or equal to 1000. */
@@ -635,9 +647,9 @@ export interface ReservedInstancePool {
   /** Network Settings. */
   networkSettings?: NetworkSettings | undefined;
   /** Desired size of the pool (number of slots for instances in this pool). */
-  size: string;
+  size: bigint;
   /** Equals to the size field except when updates occur with allow_pending=true. In those cases, committed_size equals only the number of non-pending slots. */
-  committedSize: string;
+  committedSize: bigint;
   /** Allows the pool to contain more linked instances than the number of available slots (size without pending or unavailable slots). While running instances are still limited by available slots, stopped instances can exceed this limit. Warning: When this option is enabled, attempting to start more instances than the number of available slots will result in a "Not Enough Resources" error. */
   allowOversubscription: boolean;
   /** Statuses of the pool slots */
@@ -730,7 +742,7 @@ export interface UpdateReservedInstancePoolRequest {
   /** Resource labels as `key:value` pairs. Existing set of `labels` is completely replaced by the provided set. Each map key must match the regular expression: `[a-z][-_./\\@0-9a-z]*`. Each map value must match the regular expression: `[-_./\\@0-9a-z]*`. The length of each map key must be between 1 and 63. The length of each map value must be less than or equal to 63. The number of elements must be less than or equal to 64. */
   labels?: StringMap | undefined;
   /** Desired size of the pool. The value must be between 0 and 1048576. */
-  size?: string | undefined;
+  size?: bigint | undefined;
   /** Allows the pool to contain more linked instances than the number of available slots (size without pending or unavailable slots). While running instances are still limited by available slots, stopped instances can exceed this limit. Warning: When this option is enabled, attempting to start more instances than the number of available slots will result in a "Not Enough Resources" error. */
   allowOversubscription?: boolean | undefined;
   /** This field affects only the current request and allows size-increasing operation to complete successfully even when there are not enough resources. In such cases, some of the new pool slots become "pending", meaning they cannot be used until resources become available. Pending slots automatically convert to normal slots when sufficient resources are available. */
@@ -849,7 +861,7 @@ export const listInstances: API.PaginatedOperationMethod<
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
     input: __S(352, __c11, 0) as any as S.Schema<ListInstancesRequest>,
-    output: __S(381, __c11, 29) as any as S.Schema<ListInstancesResponse>,
+    output: __S(383, __c11, 31) as any as S.Schema<ListInstancesResponse>,
     errors: [],
     serviceErrors: YandexCloudServiceErrors,
     protocol: YandexCloudProtocol,
@@ -1008,7 +1020,7 @@ function __c0(j: number): any {
           bootDiskSpec: S.optional(__S(1, __c0, 1)),
           placementPolicy: S.optional(__S(68, __c2, 4)),
           networkSettings: S.optional(__S(69, __c2, 5)),
-          size: S.optional(S.String),
+          size: S.optional(S.BigInt.pipe(T.BigIntString())),
           allowOversubscription: S.optional(S.Boolean),
         }).pipe(
           T.Http({
@@ -1073,7 +1085,9 @@ function __c2(j: number): any {
       return S.suspend(() =>
         S.Struct({
           placementGroupId: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
-          placementGroupPartition: S.optional(S.String).pipe(S.withDecodingDefaultKey("0")),
+          placementGroupPartition: S.optional(S.BigInt.pipe(T.BigIntString())).pipe(
+            S.withDecodingDefaultKey("0"),
+          ),
           hostAffinityRules: S.optional(__S(67, __c2, 3)).pipe(S.withDecodingDefaultKey([])),
         }),
       ).annotate({ identifier: "PlacementPolicy" });
@@ -1096,10 +1110,12 @@ function __c4(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          memory: S.optional(S.String).pipe(S.withDecodingDefaultKey("0")),
-          cores: S.optional(S.String).pipe(S.withDecodingDefaultKey("0")),
-          coreFraction: S.optional(S.String).pipe(S.withDecodingDefaultKey("0")),
-          gpus: S.optional(S.String).pipe(S.withDecodingDefaultKey("0")),
+          memory: S.optional(S.BigInt.pipe(T.BigIntString())).pipe(S.withDecodingDefaultKey("0")),
+          cores: S.optional(S.BigInt.pipe(T.BigIntString())).pipe(S.withDecodingDefaultKey("0")),
+          coreFraction: S.optional(S.BigInt.pipe(T.BigIntString())).pipe(
+            S.withDecodingDefaultKey("0"),
+          ),
+          gpus: S.optional(S.BigInt.pipe(T.BigIntString())).pipe(S.withDecodingDefaultKey("0")),
         }),
       ).annotate({ identifier: "ResourcesSpec" });
   }
@@ -1143,17 +1159,18 @@ function __c7(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          total: S.String.pipe(S.withDecodingDefaultKey("0")),
-          used: S.String.pipe(S.withDecodingDefaultKey("0")),
-          available: S.String.pipe(S.withDecodingDefaultKey("0")),
-          unavailable: S.String.pipe(S.withDecodingDefaultKey("0")),
-          pending: S.String.pipe(S.withDecodingDefaultKey("0")),
+          total: S.BigInt.pipe(T.BigIntString()).pipe(S.withDecodingDefaultKey("0")),
+          used: S.BigInt.pipe(T.BigIntString()).pipe(S.withDecodingDefaultKey("0")),
+          available: S.BigInt.pipe(T.BigIntString()).pipe(S.withDecodingDefaultKey("0")),
+          unavailable: S.BigInt.pipe(T.BigIntString()).pipe(S.withDecodingDefaultKey("0")),
+          pending: S.BigInt.pipe(T.BigIntString()).pipe(S.withDecodingDefaultKey("0")),
+          occupied: S.BigInt.pipe(T.BigIntString()).pipe(S.withDecodingDefaultKey("0")),
         }),
       ).annotate({ identifier: "ReservedInstancePoolSlotStats" });
     case 1:
       return S.suspend(() =>
         S.Struct({
-          total: S.String.pipe(S.withDecodingDefaultKey("0")),
+          total: S.BigInt.pipe(T.BigIntString()).pipe(S.withDecodingDefaultKey("0")),
         }),
       ).annotate({ identifier: "ReservedInstancePoolInstanceStats" });
     case 2:
@@ -1173,8 +1190,8 @@ function __c7(j: number): any {
           productIds: __S(65, __c2, 1).pipe(S.withDecodingDefaultKey([])),
           placementPolicy: S.optional(__S(68, __c2, 4)),
           networkSettings: S.optional(__S(69, __c2, 5)),
-          size: S.String.pipe(S.withDecodingDefaultKey("0")),
-          committedSize: S.String.pipe(S.withDecodingDefaultKey("0")),
+          size: S.BigInt.pipe(T.BigIntString()).pipe(S.withDecodingDefaultKey("0")),
+          committedSize: S.BigInt.pipe(T.BigIntString()).pipe(S.withDecodingDefaultKey("0")),
           allowOversubscription: S.Boolean.pipe(S.withDecodingDefaultKey(false)),
           slotStats: S.optional(__S(224, __c7, 0)),
           instanceStats: S.optional(__S(225, __c7, 1)),
@@ -1189,7 +1206,7 @@ function __c8(j: number): any {
       return S.suspend(() =>
         S.Struct({
           resourceId: S.String.pipe(T.Label()),
-          pageSize: S.optional(S.String.pipe(T.Query())),
+          pageSize: S.optional(S.BigInt.pipe(T.BigIntString()).pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
@@ -1240,7 +1257,7 @@ function __c11(j: number): any {
       return S.suspend(() =>
         S.Struct({
           reservedInstancePoolId: S.String.pipe(T.Label()),
-          pageSize: S.optional(S.String.pipe(T.Query())),
+          pageSize: S.optional(S.BigInt.pipe(T.BigIntString()).pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
@@ -1254,10 +1271,10 @@ function __c11(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          memory: S.String.pipe(S.withDecodingDefaultKey("0")),
-          cores: S.String.pipe(S.withDecodingDefaultKey("0")),
-          coreFraction: S.String.pipe(S.withDecodingDefaultKey("0")),
-          gpus: S.String.pipe(S.withDecodingDefaultKey("0")),
+          memory: S.BigInt.pipe(T.BigIntString()).pipe(S.withDecodingDefaultKey("0")),
+          cores: S.BigInt.pipe(T.BigIntString()).pipe(S.withDecodingDefaultKey("0")),
+          coreFraction: S.BigInt.pipe(T.BigIntString()).pipe(S.withDecodingDefaultKey("0")),
+          gpus: S.BigInt.pipe(T.BigIntString()).pipe(S.withDecodingDefaultKey("0")),
         }),
       ).annotate({ identifier: "Resources" });
     case 2:
@@ -1276,7 +1293,7 @@ function __c11(j: number): any {
         S.Struct({
           fqdn: S.String.pipe(S.withDecodingDefaultKey("")),
           dnsZoneId: S.String.pipe(S.withDecodingDefaultKey("")),
-          ttl: S.String.pipe(S.withDecodingDefaultKey("0")),
+          ttl: S.BigInt.pipe(T.BigIntString()).pipe(S.withDecodingDefaultKey("0")),
           ptr: S.Boolean.pipe(S.withDecodingDefaultKey(false)),
         }),
       ).annotate({ identifier: "DnsRecord" });
@@ -1293,31 +1310,41 @@ function __c11(j: number): any {
     case 7:
       return S.suspend(() =>
         S.Struct({
+          ipamCidrId: S.String.pipe(S.withDecodingDefaultKey("")),
+          prefix: S.String.pipe(S.withDecodingDefaultKey("")),
+        }),
+      ).annotate({ identifier: "IpamCidr" });
+    case 8:
+      return S.Array(__S(359, __c11, 7));
+    case 9:
+      return S.suspend(() =>
+        S.Struct({
           address: S.String.pipe(S.withDecodingDefaultKey("")),
           oneToOneNat: S.optional(__S(358, __c11, 6)),
           dnsRecords: __S(357, __c11, 5).pipe(S.withDecodingDefaultKey([])),
+          delegatedPrefixes: __S(360, __c11, 8).pipe(S.withDecodingDefaultKey([])),
         }),
       ).annotate({ identifier: "PrimaryAddress" });
-    case 8:
+    case 10:
       return S.suspend(() =>
         S.Struct({
           index: S.String.pipe(S.withDecodingDefaultKey("")),
           macAddress: S.String.pipe(S.withDecodingDefaultKey("")),
           subnetId: S.String.pipe(S.withDecodingDefaultKey("")),
-          primaryV4Address: S.optional(__S(359, __c11, 7)),
-          primaryV6Address: S.optional(__S(359, __c11, 7)),
+          primaryV4Address: S.optional(__S(361, __c11, 9)),
+          primaryV6Address: S.optional(__S(361, __c11, 9)),
           securityGroupIds: __S(65, __c2, 1).pipe(S.withDecodingDefaultKey([])),
         }),
       ).annotate({ identifier: "NetworkInterface" });
-    case 9:
-      return S.Array(__S(360, __c11, 8));
-    case 10:
+    case 11:
+      return S.Array(__S(362, __c11, 10));
+    case 12:
       return S.suspend(() =>
         S.Struct({
           preemptible: S.Boolean.pipe(S.withDecodingDefaultKey(false)),
         }),
       ).annotate({ identifier: "SchedulingPolicy" });
-    case 11:
+    case 13:
       return S.suspend(() =>
         S.Struct({
           mode: S.String.pipe(S.withDecodingDefaultKey("MODE_UNSPECIFIED")),
@@ -1325,32 +1352,32 @@ function __c11(j: number): any {
           filesystemId: S.String.pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "AttachedFilesystem" });
-    case 12:
-      return S.Array(__S(363, __c11, 11));
-    case 13:
+    case 14:
+      return S.Array(__S(365, __c11, 13));
+    case 15:
       return S.suspend(() =>
         S.Struct({
           keyId: S.String.pipe(S.withDecodingDefaultKey("")),
           versionId: S.String.pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "KMSKey" });
-    case 14:
+    case 16:
       return S.suspend(() =>
         S.Struct({
-          kmsKey: S.optional(__S(365, __c11, 13)),
+          kmsKey: S.optional(__S(367, __c11, 15)),
         }),
       ).annotate({ identifier: "PhysicalLocalDisk" });
-    case 15:
+    case 17:
       return S.suspend(() =>
         S.Struct({
-          size: S.String.pipe(S.withDecodingDefaultKey("0")),
+          size: S.BigInt.pipe(T.BigIntString()).pipe(S.withDecodingDefaultKey("0")),
           deviceName: S.String.pipe(S.withDecodingDefaultKey("")),
-          physicalLocalDisk: S.optional(__S(366, __c11, 14)),
+          physicalLocalDisk: S.optional(__S(368, __c11, 16)),
         }),
       ).annotate({ identifier: "AttachedLocalDisk" });
-    case 16:
-      return S.Array(__S(367, __c11, 15));
-    case 17:
+    case 18:
+      return S.Array(__S(369, __c11, 17));
+    case 19:
       return S.suspend(() =>
         S.Struct({
           gceHttpEndpoint: S.String.pipe(S.withDecodingDefaultKey("METADATA_OPTION_UNSPECIFIED")),
@@ -1361,7 +1388,7 @@ function __c11(j: number): any {
           awsV2HttpToken: S.String.pipe(S.withDecodingDefaultKey("METADATA_OPTION_UNSPECIFIED")),
         }),
       ).annotate({ identifier: "MetadataOptions" });
-    case 18:
+    case 20:
       return S.suspend(() =>
         S.Struct({
           sshAuthorization: S.String.pipe(
@@ -1369,27 +1396,27 @@ function __c11(j: number): any {
           ),
         }),
       ).annotate({ identifier: "SerialPortSettings" });
-    case 19:
+    case 21:
       return S.suspend(() =>
         S.Struct({
           pciTopology: S.String.pipe(S.withDecodingDefaultKey("PCI_TOPOLOGY_UNSPECIFIED")),
         }),
       ).annotate({ identifier: "LegacyHardwareFeatures" });
-    case 20:
+    case 22:
       return S.suspend(() =>
         S.Struct({
           secureBootTemplateId: S.String.pipe(S.withDecodingDefaultKey("")),
           vtpmEnabled: S.Boolean.pipe(S.withDecodingDefaultKey(false)),
         }),
       ).annotate({ identifier: "Generation2HardwareFeatures" });
-    case 21:
+    case 23:
       return S.suspend(() =>
         S.Struct({
-          legacyFeatures: S.optional(__S(371, __c11, 19)),
-          generation2Features: S.optional(__S(372, __c11, 20)),
+          legacyFeatures: S.optional(__S(373, __c11, 21)),
+          generation2Features: S.optional(__S(374, __c11, 22)),
         }),
       ).annotate({ identifier: "HardwareGeneration" });
-    case 22:
+    case 24:
       return S.suspend(() =>
         S.Struct({
           id: S.String.pipe(S.withDecodingDefaultKey("")),
@@ -1397,17 +1424,17 @@ function __c11(j: number): any {
           versionId: S.String.pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "Secret" });
-    case 23:
-      return S.Record(S.String, __S(374, __c11, 22));
-    case 24:
+    case 25:
+      return S.Record(S.String, __S(376, __c11, 24));
+    case 26:
       return S.suspend(() =>
         S.Struct({
           productId: S.String.pipe(S.withDecodingDefaultKey("")),
-          secrets: __S(375, __c11, 23).pipe(S.withDecodingDefaultKey({})),
+          secrets: __S(377, __c11, 25).pipe(S.withDecodingDefaultKey({})),
           environment: __S(96, __c3, 0).pipe(S.withDecodingDefaultKey({})),
         }),
       ).annotate({ identifier: "ContainerSolutionSpec" });
-    case 25:
+    case 27:
       return S.suspend(() =>
         S.Struct({
           enabled: S.Boolean.pipe(S.withDecodingDefaultKey(false)),
@@ -1417,14 +1444,14 @@ function __c11(j: number): any {
           instanceRegistrationId: S.String.pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "BackupSpec" });
-    case 26:
+    case 28:
       return S.suspend(() =>
         S.Struct({
-          containerSolution: S.optional(__S(376, __c11, 24)),
-          cloudbackup: S.optional(__S(377, __c11, 25)),
+          containerSolution: S.optional(__S(378, __c11, 26)),
+          cloudbackup: S.optional(__S(379, __c11, 27)),
         }),
       ).annotate({ identifier: "Application" });
-    case 27:
+    case 29:
       return S.suspend(() =>
         S.Struct({
           id: S.String.pipe(S.withDecodingDefaultKey("")),
@@ -1440,34 +1467,34 @@ function __c11(j: number): any {
           metadata: __S(96, __c3, 0).pipe(S.withDecodingDefaultKey({})),
           bootDisk: S.optional(__S(354, __c11, 2)),
           secondaryDisks: __S(355, __c11, 3).pipe(S.withDecodingDefaultKey([])),
-          networkInterfaces: __S(361, __c11, 9).pipe(S.withDecodingDefaultKey([])),
+          networkInterfaces: __S(363, __c11, 11).pipe(S.withDecodingDefaultKey([])),
           fqdn: S.String.pipe(S.withDecodingDefaultKey("")),
-          schedulingPolicy: S.optional(__S(362, __c11, 10)),
+          schedulingPolicy: S.optional(__S(364, __c11, 12)),
           serviceAccountId: S.String.pipe(S.withDecodingDefaultKey("")),
           networkSettings: S.optional(__S(69, __c2, 5)),
           placementPolicy: S.optional(__S(68, __c2, 4)),
           hostGroupId: S.String.pipe(S.withDecodingDefaultKey("")),
           hostId: S.String.pipe(S.withDecodingDefaultKey("")),
-          filesystems: __S(364, __c11, 12).pipe(S.withDecodingDefaultKey([])),
-          localDisks: __S(368, __c11, 16).pipe(S.withDecodingDefaultKey([])),
+          filesystems: __S(366, __c11, 14).pipe(S.withDecodingDefaultKey([])),
+          localDisks: __S(370, __c11, 18).pipe(S.withDecodingDefaultKey([])),
           gpuSettings: S.optional(__S(64, __c2, 0)),
           maintenancePolicy: S.String.pipe(
             S.withDecodingDefaultKey("MAINTENANCE_POLICY_UNSPECIFIED"),
           ),
           maintenanceGracePeriod: S.optional(S.String),
-          metadataOptions: S.optional(__S(369, __c11, 17)),
-          serialPortSettings: S.optional(__S(370, __c11, 18)),
-          hardwareGeneration: S.optional(__S(373, __c11, 21)),
-          application: S.optional(__S(378, __c11, 26)),
+          metadataOptions: S.optional(__S(371, __c11, 19)),
+          serialPortSettings: S.optional(__S(372, __c11, 20)),
+          hardwareGeneration: S.optional(__S(375, __c11, 23)),
+          application: S.optional(__S(380, __c11, 28)),
           reservedInstancePoolId: S.String.pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "Instance" });
-    case 28:
-      return S.Array(__S(379, __c11, 27));
-    case 29:
+    case 30:
+      return S.Array(__S(381, __c11, 29));
+    case 31:
       return S.suspend(() =>
         S.Struct({
-          instances: __S(380, __c11, 28).pipe(S.withDecodingDefaultKey([])),
+          instances: __S(382, __c11, 30).pipe(S.withDecodingDefaultKey([])),
           nextPageToken: S.String.pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "ListInstancesResponse" });
@@ -1479,7 +1506,7 @@ function __c12(j: number): any {
       return S.suspend(() =>
         S.Struct({
           reservedInstancePoolId: S.String.pipe(T.Label()),
-          pageSize: S.optional(S.String.pipe(T.Query())),
+          pageSize: S.optional(S.BigInt.pipe(T.BigIntString()).pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
@@ -1507,7 +1534,7 @@ function __c13(j: number): any {
       return S.suspend(() =>
         S.Struct({
           folderId: S.optional(S.String.pipe(T.Query())),
-          pageSize: S.optional(S.String.pipe(T.Query())),
+          pageSize: S.optional(S.BigInt.pipe(T.BigIntString()).pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
           filter: S.optional(S.String.pipe(T.Query())),
           orderBy: S.optional(S.String.pipe(T.Query())),
@@ -1586,7 +1613,7 @@ function __c16(j: number): any {
           name: S.optional(S.String),
           description: S.optional(S.String),
           labels: S.optional(__S(96, __c3, 0)),
-          size: S.optional(S.String),
+          size: S.optional(S.BigInt.pipe(T.BigIntString())),
           allowOversubscription: S.optional(S.Boolean),
           allowPendingSlots: S.optional(S.Boolean),
         }).pipe(

@@ -460,7 +460,7 @@ export type PostAccessUsersByUseridTokenByTokenidResultInfo =
 export interface PostAccessUsersByUseridTokenByTokenidResult {
   "full-tokenid": string;
   info: GetAccessUsersByUseridTokenByTokenidResult;
-  value: string;
+  value: Redacted.Redacted<string>;
 }
 export type PostAccessUsersByUseridTokenByTokenidResponse =
   PostAccessUsersByUseridTokenByTokenidResult;
@@ -582,7 +582,7 @@ export interface PutAccessUsersByUseridTokenByTokenidResult {
   expire?: number | undefined;
   "full-tokenid"?: string | undefined;
   privsep?: boolean | 0 | 1 | undefined;
-  value?: string | undefined;
+  value?: Redacted.Redacted<string> | undefined;
 }
 export type PutAccessUsersByUseridTokenByTokenidResponse =
   PutAccessUsersByUseridTokenByTokenidResult;
@@ -2029,7 +2029,7 @@ function __c36(j: number): any {
         S.Struct({
           "full-tokenid": S.String,
           info: __S(96, __c24, 0),
-          value: S.String,
+          value: S.String.pipe(T.SensitiveValue({})),
         }),
       ).annotate({ identifier: "PostAccessUsersByUseridTokenByTokenidResult" });
     case 2:
@@ -2221,7 +2221,7 @@ function __c46(j: number): any {
           expire: S.optional(S.Number),
           "full-tokenid": S.optional(S.String),
           privsep: S.optional(S.Union([S.Boolean, S.Literals([0, 1])])),
-          value: S.optional(S.String),
+          value: S.optional(S.String.pipe(T.SensitiveValue({}))),
         }),
       ).annotate({ identifier: "PutAccessUsersByUseridTokenByTokenidResult" });
     case 2:

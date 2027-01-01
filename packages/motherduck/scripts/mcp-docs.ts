@@ -68,6 +68,13 @@ const parseBlock = (block: string, where: string): JsonSchema => {
     return value;
   };
 
+  const orNull = (schema: JsonSchema): JsonSchema => {
+    const suffix = /^[ \t]*\|[ \t]*null\b/.exec(text.slice(i));
+    if (suffix === null) return schema;
+    i += suffix[0].length;
+    return { ...schema, nullable: true };
+  };
+
   const value = (): JsonSchema => {
     skip();
     if (text[i] === "{") {
@@ -93,9 +100,11 @@ const parseBlock = (block: string, where: string): JsonSchema => {
       }
       i++;
       // `{ "<key>": "<value>" }` is the docs' notation for a free-form map.
-      return Object.keys(properties).every((key) => key.startsWith("<"))
-        ? { type: "object", additionalProperties: true }
-        : { type: "object", properties };
+      return orNull(
+        Object.keys(properties).every((key) => key.startsWith("<"))
+          ? { type: "object", additionalProperties: true }
+          : { type: "object", properties },
+      );
     }
     if (text[i] === "[") {
       i++;
@@ -104,7 +113,7 @@ const parseBlock = (block: string, where: string): JsonSchema => {
       skip();
       if (text[i] !== "]") fail('"]"');
       i++;
-      return { type: "array", items };
+      return orNull({ type: "array", items });
     }
 
     // `string | null`, `"table" | "view"`, `string[]`, `any[][]`

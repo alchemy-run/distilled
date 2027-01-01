@@ -1,0 +1,146 @@
+{
+  "description": "Official Doppler Terraform provider at f42855182d0d695ffdd3011da7a8134d498239b1 (https://github.com/DopplerHQ/terraform-provider-doppler/blob/f42855182d0d695ffdd3011da7a8134d498239b1/doppler/api.go and doppler/models.go). GetGroupMembers sends page/per_page and reads {members:[{type,slug}]}; ReplaceGroupMembers sends PUT {members:[{type,slug}]}. Neither operation is in the pinned mirror. Reuse the group-member shape already generated for GroupsGet.",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/shapes/com.doppler.api#ListGroupMembersRequest",
+      "value": {
+        "type": "structure",
+        "members": {
+          "slug": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#required": {},
+              "smithy.api#httpLabel": {}
+            }
+          },
+          "page": {
+            "target": "smithy.api#Integer",
+            "traits": {
+              "smithy.api#httpQuery": "page"
+            }
+          },
+          "per_page": {
+            "target": "smithy.api#Integer",
+            "traits": {
+              "smithy.api#httpQuery": "per_page"
+            }
+          }
+        },
+        "traits": {
+          "smithy.api#input": {}
+        }
+      },
+      "before": "com.doppler.api#BadRequest"
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.doppler.api#ListGroupMembersResponse",
+      "value": {
+        "type": "structure",
+        "members": {
+          "members": {
+            "target": "com.doppler.api#GroupsGetResponseGroupMembersList",
+            "traits": {
+              "smithy.api#required": {}
+            }
+          }
+        },
+        "traits": {
+          "smithy.api#output": {}
+        }
+      },
+      "before": "com.doppler.api#BadRequest"
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.doppler.api#Doppler/operations/-",
+      "value": {
+        "target": "com.doppler.api#ListGroupMembers"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.doppler.api#ListGroupMembers",
+      "value": {
+        "type": "operation",
+        "input": {
+          "target": "com.doppler.api#ListGroupMembersRequest"
+        },
+        "output": {
+          "target": "com.doppler.api#ListGroupMembersResponse"
+        },
+        "traits": {
+          "smithy.api#http": {
+            "method": "GET",
+            "uri": "/v3/workplace/groups/group/{slug}/members",
+            "code": 200
+          },
+          "smithy.api#documentation": "List members of a workplace group.",
+          "smithy.api#paginated": {
+            "mode": "page",
+            "inputToken": "page",
+            "pageSize": "per_page",
+            "items": "members"
+          }
+        }
+      },
+      "before": "com.doppler.api#BadRequest"
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.doppler.api#ReplaceGroupMembersRequest",
+      "value": {
+        "type": "structure",
+        "members": {
+          "slug": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#required": {},
+              "smithy.api#httpLabel": {}
+            }
+          },
+          "members": {
+            "target": "com.doppler.api#GroupsGetResponseGroupMembersList",
+            "traits": {
+              "smithy.api#required": {}
+            }
+          }
+        },
+        "traits": {
+          "smithy.api#input": {}
+        }
+      },
+      "before": "com.doppler.api#BadRequest"
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.doppler.api#Doppler/operations/-",
+      "value": {
+        "target": "com.doppler.api#ReplaceGroupMembers"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.doppler.api#ReplaceGroupMembers",
+      "value": {
+        "type": "operation",
+        "input": {
+          "target": "com.doppler.api#ReplaceGroupMembersRequest"
+        },
+        "output": {
+          "target": "smithy.api#Unit"
+        },
+        "traits": {
+          "smithy.api#http": {
+            "method": "PUT",
+            "uri": "/v3/workplace/groups/group/{slug}/members",
+            "code": 200
+          },
+          "smithy.api#documentation": "Replace the entire group membership with the supplied list. Omitted members are removed."
+        }
+      },
+      "before": "com.doppler.api#BadRequest"
+    }
+  ]
+}

@@ -732,7 +732,9 @@ const remapTargets = (node: unknown, mapping: ReadonlyMap<string, string>): unkn
   if (node === null || typeof node !== "object") return node;
   const out: Record<string, unknown> = {};
   for (const [key, value] of Object.entries(node as Record<string, unknown>)) {
-    if (key === "target" && typeof value === "string") {
+    // `items` holds a shape id in the `streamWhen` trait; in `paginated` it is
+    // a member path, which no mapping key equals.
+    if ((key === "target" || key === "items") && typeof value === "string") {
       out[key] = mapping.get(value) ?? value;
     } else {
       out[key] = remapTargets(value, mapping);

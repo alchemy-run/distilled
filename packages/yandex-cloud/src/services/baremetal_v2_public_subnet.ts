@@ -34,7 +34,7 @@ export type StringList = Array<string>;
 export type PublicSubnetType = "TYPE_UNSPECIFIED" | "DEDICATED" | "EPHEMERAL" | (string & {});
 export interface PublicSubnetAutoAllocation {
   /** Prefix length of the public subnet CIDR block. */
-  prefixLength?: string | undefined;
+  prefixLength?: bigint | undefined;
 }
 export interface PublicSubnetManualAllocation {
   /** CIDR block of the public subnet. Must be within the public prefix pool CIDR block. */
@@ -88,7 +88,7 @@ export interface PublicSubnet {
   /** Manual CIDR allocation with explicit CIDR from user's own public prefix pool (BYOIP). */
   manualAllocation?: PublicSubnetManualAllocation | undefined;
   /** Prefix length of the public subnet CIDR block. */
-  prefixLength?: string | undefined;
+  prefixLength?: bigint | undefined;
   /** CIDR block for the public subnet. */
   cidr?: string | undefined;
   /** DHCP options for the public subnet. */
@@ -200,7 +200,7 @@ export interface GetPublicSubnetResponse {
   /** Manual CIDR allocation with explicit CIDR from user's own public prefix pool (BYOIP). */
   manualAllocation?: PublicSubnetManualAllocation | undefined;
   /** Prefix length of the public subnet CIDR block. */
-  prefixLength: string;
+  prefixLength: bigint;
   /** CIDR block for the public subnet. */
   cidr: string;
   /** DHCP options for the public subnet. */
@@ -226,7 +226,7 @@ export interface ListPublicSubnetOperationsRequest {
   /** ID of the public subnet to list operations for. To get the public subnet ID, use a [PublicSubnetService.List] request. */
   publicSubnetId: string;
   /** The maximum number of results per page to return. If the number of available results is greater than `page_size`, the service returns a [ListPublicSubnetOperationsResponse.next_page_token] that can be used to get the next page of results in subsequent list requests. Default value is 20. */
-  pageSize?: string | undefined;
+  pageSize?: bigint | undefined;
   /** Page token. To get the next page of results, set `page_token` to the [ListPublicSubnetOperationsResponse.next_page_token] returned by a previous list request. */
   pageToken?: string | undefined;
 }
@@ -264,7 +264,7 @@ export interface ListPublicSubnetsRequest {
   /** ID of the parent folder. To get the folder ID, use a [yandex.cloud.resourcemanager.v1.FolderService.List] request. */
   folderId: string;
   /** The maximum number of results per page to return. If the number of available results is greater than `page_size`, the service returns a [ListPublicSubnetsResponse.next_page_token] that can be used to get the next page of results in subsequent list requests. Default value is 20. */
-  pageSize?: string | undefined;
+  pageSize?: bigint | undefined;
   /** Page token. To get the next page of results, set `page_token` to the [ListPublicSubnetsResponse.next_page_token] returned by a previous list request. */
   pageToken?: string | undefined;
   /** Sorting order for the listing. Follows the [AIP-132](https://google.aip.dev/132) `order_by` format: `"field [asc|desc]"`, e.g. `"createTime desc"`. Supported fields: `publicSubnetId`, `createTime`, `updateTime`. Default order: `publicSubnetId asc`. */
@@ -444,7 +444,9 @@ function __c2(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          prefixLength: S.optional(S.String).pipe(S.withDecodingDefaultKey("0")),
+          prefixLength: S.optional(S.BigInt.pipe(T.BigIntString())).pipe(
+            S.withDecodingDefaultKey("0"),
+          ),
         }),
       ).annotate({ identifier: "PublicSubnetAutoAllocation" });
     case 2:
@@ -496,7 +498,9 @@ function __c3(j: number): any {
           type: S.optional(S.String).pipe(S.withDecodingDefaultKey("TYPE_UNSPECIFIED")),
           autoAllocation: S.optional(__S(17, __c2, 1)),
           manualAllocation: S.optional(__S(18, __c2, 2)),
-          prefixLength: S.optional(S.String).pipe(S.withDecodingDefaultKey("0")),
+          prefixLength: S.optional(S.BigInt.pipe(T.BigIntString())).pipe(
+            S.withDecodingDefaultKey("0"),
+          ),
           cidr: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
           dhcpOptions: S.optional(__S(22, __c2, 6)),
           gatewayIp: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
@@ -557,7 +561,7 @@ function __c5(j: number): any {
           type: S.String.pipe(S.withDecodingDefaultKey("TYPE_UNSPECIFIED")),
           autoAllocation: S.optional(__S(17, __c2, 1)),
           manualAllocation: S.optional(__S(18, __c2, 2)),
-          prefixLength: S.String.pipe(S.withDecodingDefaultKey("0")),
+          prefixLength: S.BigInt.pipe(T.BigIntString()).pipe(S.withDecodingDefaultKey("0")),
           cidr: S.String.pipe(S.withDecodingDefaultKey("")),
           dhcpOptions: S.optional(__S(22, __c2, 6)),
           gatewayIp: S.String.pipe(S.withDecodingDefaultKey("")),
@@ -578,7 +582,7 @@ function __c6(j: number): any {
           cloudId: S.String.pipe(T.Label()),
           folderId: S.String.pipe(T.Label()),
           publicSubnetId: S.String.pipe(T.Label()),
-          pageSize: S.optional(S.String.pipe(T.Query())),
+          pageSize: S.optional(S.BigInt.pipe(T.BigIntString()).pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
@@ -607,7 +611,7 @@ function __c7(j: number): any {
         S.Struct({
           cloudId: S.String.pipe(T.Label()),
           folderId: S.String.pipe(T.Label()),
-          pageSize: S.optional(S.String.pipe(T.Query())),
+          pageSize: S.optional(S.BigInt.pipe(T.BigIntString()).pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
           orderBy: S.optional(S.String.pipe(T.Query())),
           filter: S.optional(S.String.pipe(T.Query())),

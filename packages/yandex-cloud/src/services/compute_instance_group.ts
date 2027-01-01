@@ -68,13 +68,13 @@ export interface CreateFromYamlResponse {
 export type StringMap = { [key: string]: string | undefined };
 export interface ResourcesSpec {
   /** The amount of memory available to the instance, specified in bytes. The value must be less than or equal to 824633720832. */
-  memory?: string | undefined;
+  memory?: bigint | undefined;
   /** The number of cores available to the instance. The value must satisfy: 2,4,6,8,10,12,14,16,18,20,22,24,26,28,30,32,34,36,40,44,48,52,56,60,64,68,72,76,80. */
-  cores?: string | undefined;
+  cores?: bigint | undefined;
   /** Baseline level of CPU performance with the ability to burst performance above that baseline level. This field sets baseline performance for each core. The value must satisfy: 0,5,20,50,100. */
-  coreFraction?: string | undefined;
+  coreFraction?: bigint | undefined;
   /** The number of GPUs available to the instance. The value must satisfy: 0,1,2,4. */
-  gpus?: string | undefined;
+  gpus?: bigint | undefined;
 }
 export type AttachedDiskSpecMode = "MODE_UNSPECIFIED" | "READ_ONLY" | "READ_WRITE" | (string & {});
 export interface AttachedDiskSpecDiskSpec {
@@ -83,7 +83,7 @@ export interface AttachedDiskSpecDiskSpec {
   /** ID of the disk type. This field is required. */
   typeId?: string | undefined;
   /** Size of the disk, specified in bytes. The value must be between 4194304 and 28587302322176. */
-  size?: string | undefined;
+  size?: bigint | undefined;
   /** ID of the image that will be used for disk creation. The length must be less than or equal to 50. */
   imageId?: string | undefined;
   /** ID of the snapshot that will be used for disk creation. The length must be less than or equal to 50. */
@@ -112,7 +112,7 @@ export interface DnsRecordSpec {
   /** DNS zone id (optional, if not set, private zone used) */
   dnsZoneId?: string | undefined;
   /** DNS record ttl, values in 0-86400 (optional) The value must be between 0 and 86400. */
-  ttl?: string | undefined;
+  ttl?: bigint | undefined;
   /** When set to true, also create PTR DNS record (optional) */
   ptr?: boolean | undefined;
 }
@@ -248,7 +248,7 @@ export interface InstanceTemplate {
 }
 export interface ScalePolicyFixedScale {
   /** Number of instances in the instance group. The value must be between 1 and 100. */
-  size?: string | undefined;
+  size?: bigint | undefined;
 }
 export interface ScalePolicyCpuUtilizationRule {
   /** Target CPU utilization level. Instance Groups maintains this level for each availability zone. The value must be between 10 and 100. */
@@ -288,9 +288,9 @@ export type ScalePolicyAutoScaleAutoScaleType =
   | (string & {});
 export interface ScalePolicyAutoScale {
   /** Lower limit for instance count in each zone. The value must be between 0 and 100. */
-  minZoneSize?: string | undefined;
+  minZoneSize?: bigint | undefined;
   /** Upper limit for total instance count (across all zones). 0 means maximum limit = 100. The value must be between 0 and 100. */
-  maxSize?: string | undefined;
+  maxSize?: bigint | undefined;
   /** Time in seconds allotted for averaging metrics. 1 minute by default. The value must satisfy: 1m-10m. */
   measurementDuration?: string | undefined;
   /** The warmup time of the instance in seconds. During this time, traffic is sent to the instance, but instance metrics are not collected. The value must satisfy: <=10m. */
@@ -298,7 +298,7 @@ export interface ScalePolicyAutoScale {
   /** Minimum amount of time in seconds allotted for monitoring before Instance Groups can reduce the number of instances in the group. During this time, the group size doesn't decrease, even if the new metric values indicate that it should. The value must satisfy: 1m-30m. */
   stabilizationDuration?: string | undefined;
   /** Target group size. The value must be greater than or equal to 1. */
-  initialSize?: string | undefined;
+  initialSize?: bigint | undefined;
   /** Defines an autoscaling rule based on the average CPU utilization of the instance group. If more than one rule is specified, e.g. CPU utilization and one or more Monitoring metrics ([custom_rules]), the size of the instance group will be equal to the maximum of sizes calculated according to each metric. */
   cpuUtilizationRule?: ScalePolicyCpuUtilizationRule | undefined;
   /** Defines an autoscaling rule based on a [custom metric](/docs/monitoring/operations/metric/add) from Monitoring. If more than one rule is specified, e.g. CPU utilization ([cpu_utilization_rule]) and one or more Monitoring metrics, the size of the instance group will be equal to the maximum of sizes calculated according to each metric. The number of elements must be less than or equal to 3. */
@@ -327,13 +327,13 @@ export type DeployPolicyMinimalAction =
   | (string & {});
 export interface DeployPolicy {
   /** The maximum number of running instances that can be taken offline (i.e., stopped or deleted) at the same time during the update process. If [max_expansion] is not specified or set to zero, [max_unavailable] must be set to a non-zero value. The value must be between 0 and 100. */
-  maxUnavailable?: string | undefined;
+  maxUnavailable?: bigint | undefined;
   /** The maximum number of instances that can be deleted at the same time. The value 0 is any number of virtual machines within the allowed values. The value must be between 0 and 100. */
-  maxDeleting?: string | undefined;
+  maxDeleting?: bigint | undefined;
   /** The maximum number of instances that can be created at the same time. The value 0 is any number of virtual machines within the allowed values. The value must be between 0 and 100. */
-  maxCreating?: string | undefined;
+  maxCreating?: bigint | undefined;
   /** The maximum number of instances that can be temporarily allocated above the group's target size during the update process. If [max_unavailable] is not specified or set to zero, [max_expansion] must be set to a non-zero value. The value must be between 0 and 100. */
-  maxExpansion?: string | undefined;
+  maxExpansion?: bigint | undefined;
   /** Instance startup duration. Instance will be considered up and running (and start receiving traffic) only after startup_duration has elapsed and all health checks are passed. See [ManagedInstance.Status] for more information. The value must satisfy: 0m-1h. */
   startupDuration?: string | undefined;
   /** Affects the lifecycle of the instance during deployment. */
@@ -370,11 +370,11 @@ export interface LoadBalancerSpec {
 }
 export interface HealthCheckSpecTcpOptions {
   /** Port to use for TCP health checks. The value must be between 1 and 65535. */
-  port?: string | undefined;
+  port?: bigint | undefined;
 }
 export interface HealthCheckSpecHttpOptions {
   /** Port to use for HTTP health checks. The value must be between 1 and 65535. */
-  port?: string | undefined;
+  port?: bigint | undefined;
   /** URL path to set for health checking requests. */
   path?: string | undefined;
 }
@@ -384,9 +384,9 @@ export interface HealthCheckSpec {
   /** Timeout for the managed instance to return a response for the health check. The default is 1 second. The value must satisfy: 1s-60s. */
   timeout?: string | undefined;
   /** The number of failed health checks for the managed instance to be considered unhealthy. The default (0) is 2. The value must satisfy: 0,2,3,4,5,6,7,8,9,10. */
-  unhealthyThreshold?: string | undefined;
+  unhealthyThreshold?: bigint | undefined;
   /** The number of successful health checks required in order for the managed instance to be considered healthy. The default (0) is 2. The value must satisfy: 0,2,3,4,5,6,7,8,9,10. */
-  healthyThreshold?: string | undefined;
+  healthyThreshold?: bigint | undefined;
   /** Configuration options for a TCP health check. */
   tcpOptions?: HealthCheckSpecTcpOptions | undefined;
   /** Configuration options for an HTTP health check. */
@@ -550,13 +550,13 @@ export interface LoadBalancerState {
 }
 export interface ManagedInstancesState {
   /** Target number of instances for this instance group. */
-  targetSize: string;
+  targetSize: bigint;
   /** The number of running instances that match the current instance template. For more information, see [ManagedInstance.Status.RUNNING_ACTUAL]. */
-  runningActualCount: string;
+  runningActualCount: bigint;
   /** The number of running instances that does not match the current instance template. For more information, see [ManagedInstance.Status.RUNNING_OUTDATED]. */
-  runningOutdatedCount: string;
+  runningOutdatedCount: bigint;
   /** The number of instances in flight (for example, updating, starting, deleting). For more information, see [ManagedInstance.Status]. */
-  processingCount: string;
+  processingCount: bigint;
 }
 export type InstanceGroupStatus =
   | "STATUS_UNSPECIFIED"
@@ -631,7 +631,7 @@ export interface ListAccessBindingsRequest {
   /** ID of the resource to list access bindings for. To get the resource ID, use a corresponding List request. For example, use the [yandex.cloud.resourcemanager.v1.CloudService.List] request to get the Cloud resource ID. */
   resourceId: string;
   /** The maximum number of results per page that should be returned. If the number of available results is larger than [page_size], the service returns a [ListAccessBindingsResponse.next_page_token] that can be used to get the next page of results in subsequent list requests. Default value: 100. */
-  pageSize?: string | undefined;
+  pageSize?: bigint | undefined;
   /** Page token. Set [page_token] to the [ListAccessBindingsResponse.next_page_token] returned by a previous list request to get the next page of results. */
   pageToken?: string | undefined;
 }
@@ -661,7 +661,7 @@ export interface ListInstanceGroupsRequest {
   /** ID of the folder to list instance groups in. To get the folder ID, use a [yandex.cloud.resourcemanager.v1.FolderService.List] request. This field is required. */
   folderId?: string | undefined;
   /** The maximum number of results per page to return. If the number of available results is larger than [page_size], the service returns a [ListInstanceGroupsResponse.next_page_token] that can be used to get the next page of results in subsequent list requests. The value must be less than or equal to 1000. */
-  pageSize?: string | undefined;
+  pageSize?: bigint | undefined;
   /** Page token. To get the next page of results, set [page_token] to the [ListInstanceGroupsResponse.next_page_token] returned by a previous list request. The length must be less than or equal to 1000. */
   pageToken?: string | undefined;
   /** A filter expression that filters resources listed in the response. Currently you can use filtering only on the [InstanceGroup.name] field. The length must be less than or equal to 1000. */
@@ -726,7 +726,7 @@ export interface ListInstancesRequest {
   /** ID of the InstanceGroup resource to list instances for. To get the instance group ID, use a [InstanceGroupService.List] request. The length must be less than or equal to 50. This field is required. */
   instanceGroupId: string;
   /** The maximum number of results per page to return. If the number of available results is larger than [page_size], the service returns a [ListInstanceGroupInstancesResponse.next_page_token] that can be used to get the next page of results in subsequent list requests. The value must be less than or equal to 1000. */
-  pageSize?: string | undefined;
+  pageSize?: bigint | undefined;
   /** Page token. To get the next page of results, set [page_token] to the [ListInstanceGroupInstancesResponse.next_page_token] returned by a previous list request. The length must be less than or equal to 1000. */
   pageToken?: string | undefined;
   /** A filter expression that filters resources listed in the response. Currently you can use filtering only on the [ManagedInstance.name] field. The length must be less than or equal to 1000. */
@@ -756,7 +756,7 @@ export interface DnsRecord {
   /** DNS zone id (optional, if not set, some private zone is used). */
   dnsZoneId: string;
   /** DNS record ttl (optional, if 0, a reasonable default is used). The value must be between 0 and 86400. */
-  ttl: string;
+  ttl: bigint;
   /** When true, indicates there is a corresponding auto-created PTR DNS record. */
   ptr: boolean;
 }
@@ -824,7 +824,7 @@ export interface ListLogRecordsRequest {
   /** ID of the InstanceGroup resource to list logs for. To get the instance group ID, use a [InstanceGroupService.List] request. This field is required. */
   instanceGroupId: string;
   /** The maximum number of results per page to return. If the number of available results is larger than [page_size], the service returns a [ListInstanceGroupLogRecordsResponse.next_page_token] that can be used to get the next page of results in subsequent list requests. The value must be between 0 and 1000. */
-  pageSize?: string | undefined;
+  pageSize?: bigint | undefined;
   /** Page token. To get the next page of results, set [page_token] to the [ListInstanceGroupLogRecordsResponse.next_page_token] returned by a previous list request. The length must be less than or equal to 1000. */
   pageToken?: string | undefined;
   /** A filter expression that filters resources listed in the response. Currently you can use filtering only on the [InstanceGroup.name] field. The length must be less than or equal to 1000. */
@@ -847,7 +847,7 @@ export interface ListOperationsRequest {
   /** ID of the InstanceGroup resource to list operations for. To get the instance group ID, use a [InstanceGroupService.List] request. The length must be less than or equal to 50. This field is required. */
   instanceGroupId: string;
   /** The maximum number of results per page to return. If the number of available results is more than [page_size], the service returns a [ListInstanceGroupOperationsResponse.next_page_token] that can be used to get the next page of results in subsequent list requests. The value must be between 0 and 1000. */
-  pageSize?: string | undefined;
+  pageSize?: bigint | undefined;
   /** Page token. To get the next page of results, set [page_token] to the [ListInstanceGroupOperationsResponse.next_page_token] returned by a previous list request. The length must be less than or equal to 1000. */
   pageToken?: string | undefined;
   /** A filter expression that filters resources listed in the response. Currently you can use filtering only on the [InstanceGroup.name] field. The length must be less than or equal to 1000. */
@@ -1717,10 +1717,12 @@ function __c4(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          memory: S.optional(S.String).pipe(S.withDecodingDefaultKey("0")),
-          cores: S.optional(S.String).pipe(S.withDecodingDefaultKey("0")),
-          coreFraction: S.optional(S.String).pipe(S.withDecodingDefaultKey("0")),
-          gpus: S.optional(S.String).pipe(S.withDecodingDefaultKey("0")),
+          memory: S.optional(S.BigInt.pipe(T.BigIntString())).pipe(S.withDecodingDefaultKey("0")),
+          cores: S.optional(S.BigInt.pipe(T.BigIntString())).pipe(S.withDecodingDefaultKey("0")),
+          coreFraction: S.optional(S.BigInt.pipe(T.BigIntString())).pipe(
+            S.withDecodingDefaultKey("0"),
+          ),
+          gpus: S.optional(S.BigInt.pipe(T.BigIntString())).pipe(S.withDecodingDefaultKey("0")),
         }),
       ).annotate({ identifier: "ResourcesSpec" });
     case 2:
@@ -1728,7 +1730,7 @@ function __c4(j: number): any {
         S.Struct({
           description: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
           typeId: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
-          size: S.optional(S.String).pipe(S.withDecodingDefaultKey("0")),
+          size: S.optional(S.BigInt.pipe(T.BigIntString())).pipe(S.withDecodingDefaultKey("0")),
           imageId: S.optional(S.String),
           snapshotId: S.optional(S.String),
           preserveAfterInstanceDelete: S.optional(S.Boolean).pipe(S.withDecodingDefaultKey(false)),
@@ -1751,7 +1753,7 @@ function __c4(j: number): any {
         S.Struct({
           fqdn: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
           dnsZoneId: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
-          ttl: S.optional(S.String).pipe(S.withDecodingDefaultKey("0")),
+          ttl: S.optional(S.BigInt.pipe(T.BigIntString())).pipe(S.withDecodingDefaultKey("0")),
           ptr: S.optional(S.Boolean).pipe(S.withDecodingDefaultKey(false)),
         }),
       ).annotate({ identifier: "DnsRecordSpec" });
@@ -1872,7 +1874,7 @@ function __c4(j: number): any {
     case 20:
       return S.suspend(() =>
         S.Struct({
-          size: S.optional(S.String).pipe(S.withDecodingDefaultKey("0")),
+          size: S.optional(S.BigInt.pipe(T.BigIntString())).pipe(S.withDecodingDefaultKey("0")),
         }),
       ).annotate({ identifier: "ScalePolicyFixedScale" });
     case 21:
@@ -1900,12 +1902,16 @@ function __c4(j: number): any {
     case 24:
       return S.suspend(() =>
         S.Struct({
-          minZoneSize: S.optional(S.String).pipe(S.withDecodingDefaultKey("0")),
-          maxSize: S.optional(S.String).pipe(S.withDecodingDefaultKey("0")),
+          minZoneSize: S.optional(S.BigInt.pipe(T.BigIntString())).pipe(
+            S.withDecodingDefaultKey("0"),
+          ),
+          maxSize: S.optional(S.BigInt.pipe(T.BigIntString())).pipe(S.withDecodingDefaultKey("0")),
           measurementDuration: S.optional(S.String),
           warmupDuration: S.optional(S.String),
           stabilizationDuration: S.optional(S.String),
-          initialSize: S.optional(S.String).pipe(S.withDecodingDefaultKey("0")),
+          initialSize: S.optional(S.BigInt.pipe(T.BigIntString())).pipe(
+            S.withDecodingDefaultKey("0"),
+          ),
           cpuUtilizationRule: S.optional(__S(149, __c4, 21)),
           customRules: S.optional(__S(151, __c4, 23)).pipe(S.withDecodingDefaultKey([])),
           autoScaleType: S.optional(S.String).pipe(
@@ -1924,10 +1930,18 @@ function __c4(j: number): any {
     case 26:
       return S.suspend(() =>
         S.Struct({
-          maxUnavailable: S.optional(S.String).pipe(S.withDecodingDefaultKey("0")),
-          maxDeleting: S.optional(S.String).pipe(S.withDecodingDefaultKey("0")),
-          maxCreating: S.optional(S.String).pipe(S.withDecodingDefaultKey("0")),
-          maxExpansion: S.optional(S.String).pipe(S.withDecodingDefaultKey("0")),
+          maxUnavailable: S.optional(S.BigInt.pipe(T.BigIntString())).pipe(
+            S.withDecodingDefaultKey("0"),
+          ),
+          maxDeleting: S.optional(S.BigInt.pipe(T.BigIntString())).pipe(
+            S.withDecodingDefaultKey("0"),
+          ),
+          maxCreating: S.optional(S.BigInt.pipe(T.BigIntString())).pipe(
+            S.withDecodingDefaultKey("0"),
+          ),
+          maxExpansion: S.optional(S.BigInt.pipe(T.BigIntString())).pipe(
+            S.withDecodingDefaultKey("0"),
+          ),
           startupDuration: S.optional(S.String),
           strategy: S.optional(S.String).pipe(S.withDecodingDefaultKey("STRATEGY_UNSPECIFIED")),
           minimalAction: S.optional(S.String).pipe(
@@ -1973,13 +1987,13 @@ function __c5(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          port: S.optional(S.String).pipe(S.withDecodingDefaultKey("0")),
+          port: S.optional(S.BigInt.pipe(T.BigIntString())).pipe(S.withDecodingDefaultKey("0")),
         }),
       ).annotate({ identifier: "HealthCheckSpecTcpOptions" });
     case 1:
       return S.suspend(() =>
         S.Struct({
-          port: S.optional(S.String).pipe(S.withDecodingDefaultKey("0")),
+          port: S.optional(S.BigInt.pipe(T.BigIntString())).pipe(S.withDecodingDefaultKey("0")),
           path: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "HealthCheckSpecHttpOptions" });
@@ -1988,8 +2002,12 @@ function __c5(j: number): any {
         S.Struct({
           interval: S.optional(S.String),
           timeout: S.optional(S.String),
-          unhealthyThreshold: S.optional(S.String).pipe(S.withDecodingDefaultKey("0")),
-          healthyThreshold: S.optional(S.String).pipe(S.withDecodingDefaultKey("0")),
+          unhealthyThreshold: S.optional(S.BigInt.pipe(T.BigIntString())).pipe(
+            S.withDecodingDefaultKey("0"),
+          ),
+          healthyThreshold: S.optional(S.BigInt.pipe(T.BigIntString())).pipe(
+            S.withDecodingDefaultKey("0"),
+          ),
           tcpOptions: S.optional(__S(160, __c5, 0)),
           httpOptions: S.optional(__S(161, __c5, 1)),
         }),
@@ -2305,10 +2323,10 @@ function __c20(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          targetSize: S.String.pipe(S.withDecodingDefaultKey("0")),
-          runningActualCount: S.String.pipe(S.withDecodingDefaultKey("0")),
-          runningOutdatedCount: S.String.pipe(S.withDecodingDefaultKey("0")),
-          processingCount: S.String.pipe(S.withDecodingDefaultKey("0")),
+          targetSize: S.BigInt.pipe(T.BigIntString()).pipe(S.withDecodingDefaultKey("0")),
+          runningActualCount: S.BigInt.pipe(T.BigIntString()).pipe(S.withDecodingDefaultKey("0")),
+          runningOutdatedCount: S.BigInt.pipe(T.BigIntString()).pipe(S.withDecodingDefaultKey("0")),
+          processingCount: S.BigInt.pipe(T.BigIntString()).pipe(S.withDecodingDefaultKey("0")),
         }),
       ).annotate({ identifier: "ManagedInstancesState" });
     case 2:
@@ -2355,7 +2373,7 @@ function __c21(j: number): any {
       return S.suspend(() =>
         S.Struct({
           resourceId: S.String.pipe(T.Label()),
-          pageSize: S.optional(S.String.pipe(T.Query())),
+          pageSize: S.optional(S.BigInt.pipe(T.BigIntString()).pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
@@ -2406,7 +2424,7 @@ function __c24(j: number): any {
       return S.suspend(() =>
         S.Struct({
           folderId: S.optional(S.String.pipe(T.Query())),
-          pageSize: S.optional(S.String.pipe(T.Query())),
+          pageSize: S.optional(S.BigInt.pipe(T.BigIntString()).pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
           filter: S.optional(S.String.pipe(T.Query())),
           view: S.optional(S.String.pipe(T.Query())),
@@ -2436,7 +2454,7 @@ function __c25(j: number): any {
       return S.suspend(() =>
         S.Struct({
           instanceGroupId: S.String.pipe(T.Label()),
-          pageSize: S.optional(S.String.pipe(T.Query())),
+          pageSize: S.optional(S.BigInt.pipe(T.BigIntString()).pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
           filter: S.optional(S.String.pipe(T.Query())),
         }).pipe(
@@ -2453,7 +2471,7 @@ function __c25(j: number): any {
         S.Struct({
           fqdn: S.String.pipe(S.withDecodingDefaultKey("")),
           dnsZoneId: S.String.pipe(S.withDecodingDefaultKey("")),
-          ttl: S.String.pipe(S.withDecodingDefaultKey("0")),
+          ttl: S.BigInt.pipe(T.BigIntString()).pipe(S.withDecodingDefaultKey("0")),
           ptr: S.Boolean.pipe(S.withDecodingDefaultKey(false)),
         }),
       ).annotate({ identifier: "DnsRecord" });
@@ -2519,7 +2537,7 @@ function __c26(j: number): any {
       return S.suspend(() =>
         S.Struct({
           instanceGroupId: S.String.pipe(T.Label()),
-          pageSize: S.optional(S.String.pipe(T.Query())),
+          pageSize: S.optional(S.BigInt.pipe(T.BigIntString()).pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
           filter: S.optional(S.String.pipe(T.Query())),
         }).pipe(
@@ -2555,7 +2573,7 @@ function __c27(j: number): any {
       return S.suspend(() =>
         S.Struct({
           instanceGroupId: S.String.pipe(T.Label()),
-          pageSize: S.optional(S.String.pipe(T.Query())),
+          pageSize: S.optional(S.BigInt.pipe(T.BigIntString()).pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
           filter: S.optional(S.String.pipe(T.Query())),
         }).pipe(

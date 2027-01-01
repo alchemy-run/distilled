@@ -16173,7 +16173,7 @@ export interface PostRecoveryCodeRegenerationRequest {
 }
 export interface RegenerateUsersRecoveryCodeResponseContent {
   /** New account recovery code. */
-  recovery_code?: string | undefined;
+  recovery_code?: Redacted.Redacted<string> | undefined;
   [key: string]: unknown;
 }
 /** Filter by status */
@@ -33756,7 +33756,7 @@ function __c339(j: number): any {
       return S.suspend(() =>
         S.StructWithRest(
           S.Struct({
-            recovery_code: S.optional(S.String),
+            recovery_code: S.optional(S.String.pipe(T.SensitiveValue({}))),
           }),
           [S.Record(S.String, S.Unknown)],
         ),

@@ -41,7 +41,7 @@ export interface GetHardwarePoolResponse {
 }
 export interface ListHardwarePoolsRequest {
   /** The maximum number of results per page to return. If the number of available results is greater than `page_size`, the service returns a [ListHardwarePoolsResponse.next_page_token] that can be used to get the next page of results in subsequent list requests. Default value is 20. */
-  pageSize?: string | undefined;
+  pageSize?: bigint | undefined;
   /** Page token. To get the next page of results, set `page_token` to the [ListHardwarePoolsResponse.next_page_token] returned by a previous list request. */
   pageToken?: string | undefined;
 }
@@ -139,7 +139,7 @@ function __c2(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          pageSize: S.optional(S.String.pipe(T.Query())),
+          pageSize: S.optional(S.BigInt.pipe(T.BigIntString()).pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({

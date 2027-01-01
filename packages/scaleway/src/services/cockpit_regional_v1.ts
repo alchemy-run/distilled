@@ -51,16 +51,19 @@ export interface ContactPoint {
 export type CreateDataSourceRequestRegion = "fr-par" | "nl-ams" | "pl-waw" | "it-mil";
 export type DataSourceType = "unknown_type" | "metrics" | "logs" | "traces";
 export interface DataSourceMetricsLimits {
-  /** Maximum number of samples ingested per second. */
+  /** Ingestion rate limit in samples per second. Value must be between 10000 and 1000000. Defaults to 25000 at creation. */
   ingestion_rate_limit_samples_per_second?: number | null | undefined;
-  /** Maximum number of active series. */
+  /** Maximum number of active series. Value must be between 100000 and 10000000. Defaults to 1000000 at creation. */
   max_series?: number | null | undefined;
 }
 export interface DataSourceLogsLimits {
-  /** Maximum number of bytes ingested per second. */
+  /** Ingestion rate limit in bytes per second. Value must be between 1000000 (1 MB/s) and 64000000 (64 MB/s). Defaults to 4194304 (about 4.19 MB/s) at creation. */
   ingestion_rate_limit_bytes_per_second?: number | null | undefined;
 }
-export type DataSourceTracesLimits = DataSourceLogsLimits;
+export interface DataSourceTracesLimits {
+  /** Ingestion rate limit in bytes per second. Value must be between 1000000 (1 MB/s) and 64000000 (64 MB/s). Defaults to 15000000 (15 MB/s) at creation. */
+  ingestion_rate_limit_bytes_per_second?: number | null | undefined;
+}
 export interface CreateDataSourceRequest {
   /** The region you want to target */
   region?: CreateDataSourceRequestRegion | (string & {}) | undefined;
@@ -77,7 +80,7 @@ export interface CreateDataSourceRequest {
   /** Limits of the data source. Only allowed for a logs data source. A limit not set gets its default value (see GetConfig). Precisely one of metrics_limits, logs_limits, traces_limits can be set. */
   logs_limits?: DataSourceLogsLimits | null | undefined;
   /** Limits of the data source. Only allowed for a traces data source. A limit not set gets its default value (see GetConfig). Precisely one of metrics_limits, logs_limits, traces_limits can be set. */
-  traces_limits?: DataSourceLogsLimits | null | undefined;
+  traces_limits?: DataSourceTracesLimits | null | undefined;
 }
 export type DataSourceOrigin = "unknown_origin" | "scaleway" | "external" | "custom";
 export interface DataSource {
@@ -112,7 +115,7 @@ export interface DataSource {
   /** Limits applied to the logs data source, including the default values of the limits not set. Precisely one of metrics_limits, logs_limits, traces_limits can be set. */
   logs_limits?: DataSourceLogsLimits | null | undefined;
   /** Limits applied to the traces data source, including the default values of the limits not set. Precisely one of metrics_limits, logs_limits, traces_limits can be set. */
-  traces_limits?: DataSourceLogsLimits | null | undefined;
+  traces_limits?: DataSourceTracesLimits | null | undefined;
 }
 export type CreateExporterRequestRegion = "fr-par" | "nl-ams" | "pl-waw" | "it-mil";
 export interface ExporterDatadogDestination {
@@ -686,7 +689,7 @@ export interface UpdateDataSourceRequest {
   /** Updated limits of the data source. Only allowed on a logs data source. A limit not set keeps its current value. Precisely one of metrics_limits, logs_limits, traces_limits can be set. */
   logs_limits?: DataSourceLogsLimits | null | undefined;
   /** Updated limits of the data source. Only allowed on a traces data source. A limit not set keeps its current value. Precisely one of metrics_limits, logs_limits, traces_limits can be set. */
-  traces_limits?: DataSourceLogsLimits | null | undefined;
+  traces_limits?: DataSourceTracesLimits | null | undefined;
 }
 export type UpdateExporterRequestRegion = "fr-par" | "nl-ams" | "pl-waw" | "it-mil";
 /** Updated list of Scaleway products to export. To include all products in your data export, you can use an array containing "all" You can retrieve the complete list of product names using the `ListProducts` endpoint. */

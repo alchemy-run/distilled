@@ -400,9 +400,9 @@ export type ProvisioningState =
 /** Redis cache access keys. */
 export interface RedisAccessKeys {
   /** The current primary key that clients can use to authenticate with Redis cache. */
-  primaryKey?: string | undefined;
+  primaryKey?: Redacted.Redacted<string> | undefined;
   /** The current secondary key that clients can use to authenticate with Redis cache. */
-  secondaryKey?: string | undefined;
+  secondaryKey?: Redacted.Redacted<string> | undefined;
 }
 /** Linked server Id */
 export interface RedisLinkedServer {
@@ -3646,8 +3646,8 @@ function __c52(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          primaryKey: S.optional(S.String),
-          secondaryKey: S.optional(S.String),
+          primaryKey: S.optional(S.String.pipe(T.SensitiveValue({}))),
+          secondaryKey: S.optional(S.String.pipe(T.SensitiveValue({}))),
         }),
       ).annotate({ identifier: "RedisAccessKeys" });
   }

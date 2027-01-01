@@ -65,6 +65,15 @@ describe("verify", () => {
     ).toBe("No v1 signature matches the secret");
   });
 
+  test("refuses an empty key, also beside a valid one", async () => {
+    const empty = new Uint8Array(0);
+    for (const keys of [[empty], [key, empty]]) {
+      expect(await message(verify({ payload: PAYLOAD, headers, keys, toleranceSeconds: 0 }))).toBe(
+        "The secret has an empty signing key",
+      );
+    }
+  });
+
   test("refuses a stale delivery and missing headers", async () => {
     expect(await message(verify({ payload: PAYLOAD, headers, keys: [key] }))).toBe(
       "The delivery is more than 300 seconds off the current time",

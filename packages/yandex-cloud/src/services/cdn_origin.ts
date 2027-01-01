@@ -53,7 +53,7 @@ export interface CreateOriginRequest {
   /** ID of the folder that the origin belongs to. */
   folderId?: string | undefined;
   /** [origin_group_id] group ID to request origins from. */
-  originGroupId?: string | undefined;
+  originGroupId?: bigint | undefined;
   /** IP address or Domain name of your origin and the port (if custom). Used if [meta] variant is `common`. */
   source?: string | undefined;
   /** The setting allows to enable or disable an Origin source in the Origins group. It has two possible values: True - The origin is enabled and used as a source for the CDN. An origins group must contain at least one enabled origin. Default value. False - The origin is disabled and the CDN is not using it to pull content. */
@@ -99,7 +99,7 @@ export interface DeleteOriginRequest {
   /** ID of the folder that the origin belongs to. */
   folderId?: string | undefined;
   /** ID of the origin. */
-  originId: string;
+  originId: bigint;
 }
 export interface DeleteOriginResponse {
   /** ID of the operation. */
@@ -125,13 +125,13 @@ export interface GetOriginRequest {
   /** ID of the folder that the origin belongs to. */
   folderId?: string | undefined;
   /** [origin_id] group ID to request origin from. */
-  originId: string;
+  originId: bigint;
 }
 export interface GetOriginResponse {
   /** ID of the origin. */
-  id: string;
+  id: bigint;
   /** ID of the parent origin group. */
-  originGroupId: string;
+  originGroupId: bigint;
   /** IP address or Domain name of your origin and the port (if custom). Used if [meta] variant is `common`. */
   source: string;
   /** The setting allows to enable or disable an Origin source in the Origins group. It has two possible values: True - The origin is enabled and used as a source for the CDN. An origins group must contain at least one enabled origin. False - The origin is disabled and the CDN is not using it to pull content. */
@@ -147,14 +147,14 @@ export interface ListOriginsRequest {
   /** ID of the folder that the origin belongs to. */
   folderId?: string | undefined;
   /** ID of the group to request origins from. */
-  originGroupId?: string | undefined;
+  originGroupId?: bigint | undefined;
 }
 /** An origin. For details about the concept, see [documentation](/docs/cdn/concepts/origins). */
 export interface Origin {
   /** ID of the origin. */
-  id: string;
+  id: bigint;
   /** ID of the parent origin group. */
-  originGroupId: string;
+  originGroupId: bigint;
   /** IP address or Domain name of your origin and the port (if custom). Used if [meta] variant is `common`. */
   source: string;
   /** The setting allows to enable or disable an Origin source in the Origins group. It has two possible values: True - The origin is enabled and used as a source for the CDN. An origins group must contain at least one enabled origin. False - The origin is disabled and the CDN is not using it to pull content. */
@@ -175,7 +175,7 @@ export interface UpdateOriginRequest {
   /** ID of the folder that the origin belongs to. */
   folderId?: string | undefined;
   /** ID of the origin. */
-  originId: string;
+  originId: bigint;
   /** IP address or Domain name of your origin and the port (if custom). Used if [meta] variant is `common`. Required. */
   source?: string | undefined;
   /** The setting allows to enable or disable an Origin source in the Origins group. It has two possible values: True - The origin is enabled and used as a source for the CDN. An origins group must contain at least one enabled origin. Default value. False - The origin is disabled and the CDN is not using it to pull content. Required. */
@@ -302,7 +302,7 @@ function __c0(j: number): any {
       return S.suspend(() =>
         S.Struct({
           folderId: S.optional(S.String),
-          originGroupId: S.optional(S.String),
+          originGroupId: S.optional(S.BigInt.pipe(T.BigIntString())),
           source: S.optional(S.String),
           enabled: S.optional(S.Boolean),
           backup: S.optional(S.Boolean),
@@ -378,7 +378,7 @@ function __c3(j: number): any {
       return S.suspend(() =>
         S.Struct({
           folderId: S.optional(S.String.pipe(T.Query())),
-          originId: S.String.pipe(T.Label()),
+          originId: S.BigInt.pipe(T.BigIntString()).pipe(T.Label()),
         }).pipe(
           T.Http({
             method: "DELETE",
@@ -396,7 +396,7 @@ function __c4(j: number): any {
       return S.suspend(() =>
         S.Struct({
           folderId: S.optional(S.String.pipe(T.Query())),
-          originId: S.String.pipe(T.Label()),
+          originId: S.BigInt.pipe(T.BigIntString()).pipe(T.Label()),
         }).pipe(
           T.Http({
             method: "GET",
@@ -413,8 +413,8 @@ function __c5(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          id: S.String.pipe(S.withDecodingDefaultKey("0")),
-          originGroupId: S.String.pipe(S.withDecodingDefaultKey("0")),
+          id: S.BigInt.pipe(T.BigIntString()).pipe(S.withDecodingDefaultKey("0")),
+          originGroupId: S.BigInt.pipe(T.BigIntString()).pipe(S.withDecodingDefaultKey("0")),
           source: S.String.pipe(S.withDecodingDefaultKey("")),
           enabled: S.Boolean.pipe(S.withDecodingDefaultKey(false)),
           backup: S.Boolean.pipe(S.withDecodingDefaultKey(false)),
@@ -430,7 +430,7 @@ function __c6(j: number): any {
       return S.suspend(() =>
         S.Struct({
           folderId: S.optional(S.String.pipe(T.Query())),
-          originGroupId: S.optional(S.String.pipe(T.Query())),
+          originGroupId: S.optional(S.BigInt.pipe(T.BigIntString()).pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -456,7 +456,7 @@ function __c7(j: number): any {
       return S.suspend(() =>
         S.Struct({
           folderId: S.optional(S.String),
-          originId: S.String.pipe(T.Label()),
+          originId: S.BigInt.pipe(T.BigIntString()).pipe(T.Label()),
           source: S.optional(S.String),
           enabled: S.optional(S.Boolean),
           backup: S.optional(S.Boolean),

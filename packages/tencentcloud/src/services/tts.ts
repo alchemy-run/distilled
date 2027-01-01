@@ -43,6 +43,7 @@ export interface CreateTtsTaskRequest {
   VoiceoverDialogueSplit?: boolean | undefined;
   EmotionCategory?: string | undefined;
   EmotionIntensity?: number | undefined;
+  EnableLatex?: boolean | undefined;
   /** Region the call goes to (`X-TC-Region`), e.g. `ap-guangzhou`. Overrides the `Region` layer and the credentials' region. Leave it unset for a product that is not regional. */
   region?: string | undefined;
 }
@@ -176,6 +177,7 @@ function __c0(j: number): any {
           VoiceoverDialogueSplit: S.optional(S.Boolean),
           EmotionCategory: S.optional(S.String),
           EmotionIntensity: S.optional(S.Number),
+          EnableLatex: S.optional(S.Boolean),
           region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
         }).pipe(T.Action({ service: "tts", version: "2019-08-23", action: "CreateTtsTask" })),
       ).annotate({ identifier: "CreateTtsTaskRequest" });

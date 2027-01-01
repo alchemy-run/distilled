@@ -107,14 +107,14 @@ export interface BlobUploadResult {
   /** The blob id (from BlobCreateResponse) that this upload attempt targeted. */
   blobId?: string | undefined;
   outcome?: BlobUploadResultOutcome | undefined;
-  throughputBytesS?: string | undefined;
+  throughputBytesS?: bigint | undefined;
 }
 export type BlobUploadResultList = Array<BlobUploadResult>;
 export interface FunctionPutInputsItem {
   idx?: number | undefined;
   input?: FunctionInput | undefined;
   r2Failed?: boolean | undefined;
-  r2ThroughputBytesS?: string | undefined;
+  r2ThroughputBytesS?: bigint | undefined;
   blobUploadResults?: BlobUploadResultList | undefined;
 }
 export interface RetryAttemptRequest {
@@ -282,7 +282,7 @@ function __c2(j: number): any {
         S.Struct({
           blobId: S.optional(S.String),
           outcome: S.optional(S.String),
-          throughputBytesS: S.optional(S.String),
+          throughputBytesS: S.optional(S.BigInt.pipe(T.BigIntString())),
         }),
       ).annotate({ identifier: "BlobUploadResult" });
     case 2:
@@ -293,7 +293,7 @@ function __c2(j: number): any {
           idx: S.optional(S.Number),
           input: S.optional(__S(8, __c2, 0)),
           r2Failed: S.optional(S.Boolean),
-          r2ThroughputBytesS: S.optional(S.String),
+          r2ThroughputBytesS: S.optional(S.BigInt.pipe(T.BigIntString())),
           blobUploadResults: S.optional(__S(10, __c2, 2)),
         }),
       ).annotate({ identifier: "FunctionPutInputsItem" });

@@ -138,6 +138,8 @@ export type CreateGroupRequestAiSettingsAttributesMinimumAccessLevelEnableOnProj
 export interface CreateGroupRequestAiSettingsAttributes {
   /** Whether Duo Agent Platform features are enabled */
   duo_agent_platform_enabled?: boolean | null | undefined;
+  /** Allow project memory for this group. When off, project memory cannot be read, saved, or deleted. Off by default. */
+  duo_project_memory_enabled?: boolean | null | undefined;
   /** Enable MCP support for Duo Agent Platform */
   duo_workflow_mcp_enabled?: boolean | null | undefined;
   /** Enable AI usage data collection for this namespace. GitLab.com only. */
@@ -168,6 +170,8 @@ export interface CreateGroupRequestAiSettingsAttributes {
   require_sandbox?: boolean | null | undefined;
   /** Whether Auto model routing is turned on for Duo Developer. Can only be set on top-level groups. GitLab.com only. */
   auto_model_routing_enabled?: boolean | null | undefined;
+  /** Whether the auto mode tool-approval classifier is turned on. Can only be set on top-level groups. GitLab.com only. */
+  auto_mode_classifier_enabled?: boolean | null | undefined;
   /** The minimum access level required to execute Duo Agent Platform. Behind a feature flag named `dap_group_customizable_permissions`, disabled by default. */
   minimum_access_level_execute?:
     | CreateGroupRequestAiSettingsAttributesMinimumAccessLevelExecute
@@ -384,9 +388,9 @@ export interface APIEntitiesSamlGroupLink {
 export type APIEntitiesGroupDetailSamlGroupLinksList = Array<APIEntitiesSamlGroupLink>;
 export type APIEntitiesGroupDetailDuoNamespaceAccessRulesList = Array<unknown>;
 export type APIEntitiesGroupDetailSharedWithGroupsList = Array<unknown>;
-/** Deprecated. Use `topics` instead. List of tags for the project. */
+/** Deprecated. Use `topics` instead. List of tags for the project. Empty for unauthenticated users when the `project_topics_require_authentication` application setting is enabled. */
 export type APIEntitiesProjectTagListList = Array<string>;
-/** List of topics for the project. */
+/** List of topics for the project. Empty for unauthenticated users when the `project_topics_require_authentication` application setting is enabled. */
 export type APIEntitiesProjectTopicsList = Array<string>;
 export interface APIEntitiesLicenseBasic {
   /** Key of the license. */
@@ -419,9 +423,9 @@ export interface APIEntitiesNamespaceBasic {
   web_url?: string | undefined;
 }
 export type APIEntitiesProjectCustomAttributesList = Array<APIEntitiesCustomAttribute>;
-/** Deprecated. Use `topics` instead. List of tags for the project. */
+/** Deprecated. Use `topics` instead. List of tags for the project. Empty for unauthenticated users when the `project_topics_require_authentication` application setting is enabled. */
 export type APIEntitiesBasicProjectDetailsTagListList = Array<string>;
-/** List of topics for the project. */
+/** List of topics for the project. Empty for unauthenticated users when the `project_topics_require_authentication` application setting is enabled. */
 export type APIEntitiesBasicProjectDetailsTopicsList = Array<string>;
 export type APIEntitiesBasicProjectDetailsCustomAttributesList = Array<APIEntitiesCustomAttribute>;
 export interface APIEntitiesBasicProjectDetails {
@@ -441,9 +445,9 @@ export interface APIEntitiesBasicProjectDetails {
   created_at?: string | undefined;
   /** Default branch of the project. */
   default_branch?: string | undefined;
-  /** Deprecated. Use `topics` instead. List of tags for the project. */
+  /** Deprecated. Use `topics` instead. List of tags for the project. Empty for unauthenticated users when the `project_topics_require_authentication` application setting is enabled. */
   tag_list?: APIEntitiesBasicProjectDetailsTagListList | undefined;
-  /** List of topics for the project. */
+  /** List of topics for the project. Empty for unauthenticated users when the `project_topics_require_authentication` application setting is enabled. */
   topics?: APIEntitiesBasicProjectDetailsTopicsList | undefined;
   /** SSH URL to clone the repository. */
   ssh_url_to_repo?: string | undefined;
@@ -578,9 +582,9 @@ export interface APIEntitiesProject {
   created_at?: string | undefined;
   /** Default branch of the project. */
   default_branch?: string | undefined;
-  /** Deprecated. Use `topics` instead. List of tags for the project. */
+  /** Deprecated. Use `topics` instead. List of tags for the project. Empty for unauthenticated users when the `project_topics_require_authentication` application setting is enabled. */
   tag_list?: APIEntitiesProjectTagListList | undefined;
-  /** List of topics for the project. */
+  /** List of topics for the project. Empty for unauthenticated users when the `project_topics_require_authentication` application setting is enabled. */
   topics?: APIEntitiesProjectTopicsList | undefined;
   /** SSH URL to clone the repository. */
   ssh_url_to_repo?: string | undefined;
@@ -936,6 +940,8 @@ export interface APIEntitiesAiSettings {
     | undefined;
   /** If `true`, web search is enabled in GitLab Duo Chat for the group. */
   web_search_enabled?: boolean | undefined;
+  /** If `true`, project memory is allowed for the group. Returned only for top-level groups on GitLab.com. On GitLab Self-Managed and GitLab Dedicated, use the instance-level setting. */
+  duo_project_memory_enabled?: boolean | undefined;
   /** If `true`, file attachments are allowed in GitLab Duo Chat for the group. Returned only for top-level groups on GitLab.com. */
   duo_workflow_file_attachments_enabled?: boolean | undefined;
   /** If `true`, AI audit events from external agent sessions that `glab` uploads keep content such as prompts and tool arguments. If `false`, they keep metadata only. Returned for top-level groups only, and applies to all their subgroups and projects. */
@@ -1061,6 +1067,22 @@ export interface APIEntitiesGroupDetail {
   duo_remote_flows_enabled?: boolean | undefined;
   /** If `true`, the GitLab Duo remote flows setting is enforced by the group, a parent group, or the instance. Returned only to administrators and users with the Owner role for the group. Premium and Ultimate only. */
   lock_duo_remote_flows_enabled?: boolean | undefined;
+  /** If `true`, AI Governance is turned on for the group, its subgroups, and its projects. Returned only to administrators and users with the Owner role for the group. Premium and Ultimate only. */
+  ai_governance_enabled?: boolean | undefined;
+  /** If `true`, the AI Governance setting is enforced for all subgroups and projects by the group, a parent group, or the instance. Returned only to administrators and users with the Owner role for the group. Premium and Ultimate only. */
+  lock_ai_governance_enabled?: boolean | undefined;
+  /** If `true`, the AI Governance dashboard for GitLab Duo Agent Platform is turned on for the group, its subgroups, and its projects. Returned only to administrators and users with the Owner role for the group, when the `ai_governance_settings_page` feature flag is enabled. Premium and Ultimate only. */
+  ai_governance_dap_dashboard_enabled?: boolean | undefined;
+  /** If `true`, the `ai_governance_dap_dashboard_enabled` setting is enforced for all subgroups and projects by the group, a parent group, or the instance. Returned only to administrators and users with the Owner role for the group, when the `ai_governance_settings_page` feature flag is enabled. Premium and Ultimate only. */
+  lock_ai_governance_dap_dashboard_enabled?: boolean | undefined;
+  /** If `true`, the AI Governance dashboard for external agents is turned on for the group, its subgroups, and its projects. Returned only to administrators and users with the Owner role for the group, when the `ai_governance_settings_page` feature flag is enabled. Premium and Ultimate only. */
+  ai_governance_external_agents_dashboard_enabled?: boolean | undefined;
+  /** If `true`, the `ai_governance_external_agents_dashboard_enabled` setting is enforced for all subgroups and projects by the group, a parent group, or the instance. Returned only to administrators and users with the Owner role for the group, when the `ai_governance_settings_page` feature flag is enabled. Premium and Ultimate only. */
+  lock_ai_governance_external_agents_dashboard_enabled?: boolean | undefined;
+  /** If `true`, MCP auditing is turned on for the group, its subgroups, and its projects. Returned only to administrators and users with the Owner role for the group, when the `ai_governance_settings_page` feature flag is enabled. Premium and Ultimate only. */
+  ai_governance_mcp_auditing_enabled?: boolean | undefined;
+  /** If `true`, the `ai_governance_mcp_auditing_enabled` setting is enforced for all subgroups and projects by the group, a parent group, or the instance. Returned only to administrators and users with the Owner role for the group, when the `ai_governance_settings_page` feature flag is enabled. Premium and Ultimate only. */
+  lock_ai_governance_mcp_auditing_enabled?: boolean | undefined;
   membership_lock?: boolean | undefined;
   ip_restriction_ranges?: string | undefined;
   allowed_email_domains_list?: string | undefined;
@@ -1251,7 +1273,7 @@ export interface DeleteGroupUploadByFilenameRequest {
   /** ID or URL-encoded path of the group. */
   id: string;
   /** 32-character secret of the upload. */
-  secret: string;
+  secret: Redacted.Redacted<string>;
   /** Filename of the upload. */
   filename: string;
 }
@@ -1576,7 +1598,7 @@ export interface GetGroupIssuesRequest {
   epic_id?: GetGroupIssuesRequestEpicId | undefined;
   /** The health status of the issue. `none` returns issues with no health status assigned. `any` returns issues with a health status assigned. Ultimate only. */
   health_status?: GetGroupIssuesRequestHealthStatus | (string & {}) | undefined;
-  /** Return issues assigned to the iteration with the given ID. `None` returns issues that do not belong to an iteration. `Any` returns issues that belong to an iteration. Premium and Ultimate only. Mutually exclusive with `iteration_title`. */
+  /** Return issues assigned to the iteration with the given ID. `None` returns issues that do not belong to an iteration. `Any` returns issues that belong to an iteration. `Current` returns issues assigned to a current iteration of the group, or of the project's group, including ancestor groups. Without a group or project, `Current` returns no issues. Premium and Ultimate only. Mutually exclusive with `iteration_title`. */
   iteration_id?: GetGroupIssuesRequestIterationId | undefined;
   /** Return issues assigned to the iteration with the given title. Premium and Ultimate only. Mutually exclusive with `iteration_id`. */
   iteration_title?: string | undefined;
@@ -1871,7 +1893,7 @@ export interface GetGroupIssuesStatisticsRequest {
   epic_id?: GetGroupIssuesStatisticsRequestEpicId | undefined;
   /** The health status of the issue. `none` returns issues with no health status assigned. `any` returns issues with a health status assigned. Ultimate only. */
   health_status?: GetGroupIssuesStatisticsRequestHealthStatus | (string & {}) | undefined;
-  /** Return issues assigned to the iteration with the given ID. `None` returns issues that do not belong to an iteration. `Any` returns issues that belong to an iteration. Premium and Ultimate only. Mutually exclusive with `iteration_title`. */
+  /** Return issues assigned to the iteration with the given ID. `None` returns issues that do not belong to an iteration. `Any` returns issues that belong to an iteration. `Current` returns issues assigned to a current iteration of the group, or of the project's group, including ancestor groups. Without a group or project, `Current` returns no issues. Premium and Ultimate only. Mutually exclusive with `iteration_title`. */
   iteration_id?: GetGroupIssuesStatisticsRequestIterationId | undefined;
   /** Return issues assigned to the iteration with the given title. Premium and Ultimate only. Mutually exclusive with `iteration_id`. */
   iteration_title?: string | undefined;
@@ -2230,6 +2252,20 @@ export interface GetGroupSubgroupsRequest {
 }
 export type GetGroupSubgroupsResponseBodyList = Array<APIEntitiesGroup>;
 export type GetGroupSubgroupsResponse = GetGroupSubgroupsResponseBodyList;
+export interface GetGroupTransferRequest {
+  /** ID or URL-encoded path of the group. */
+  id: string;
+}
+/** Status of the latest transfer. `null` if no transfer was requested, or if the latest transfer succeeded. */
+export type APIEntitiesNamespaceTransferStatusStatus = "scheduled" | "in_progress" | "failed";
+export interface APIEntitiesNamespaceTransferStatus {
+  /** Status of the latest transfer. `null` if no transfer was requested, or if the latest transfer succeeded. */
+  status?: APIEntitiesNamespaceTransferStatusStatus | null | undefined;
+  /** When the current transfer was scheduled. `null` unless `status` is `scheduled` or `in_progress`. */
+  scheduled_at?: string | null | undefined;
+  /** Reason the last transfer failed. `null` unless `status` is `failed`. */
+  error?: string | null | undefined;
+}
 export interface GetGroupTransferLocationsRequest {
   /** ID or URL-encoded path of the group. */
   id: string;
@@ -2257,7 +2293,7 @@ export interface GetGroupUploadByFilenameRequest {
   /** ID or URL-encoded path of the group. */
   id: string;
   /** 32-character secret of the upload. */
-  secret: string;
+  secret: Redacted.Redacted<string>;
   /** Filename of the upload. */
   filename: string;
 }
@@ -2411,6 +2447,8 @@ export type PutGroupRequestAiSettingsAttributesMinimumAccessLevelEnableOnProject
 export interface PutGroupRequestAiSettingsAttributes {
   /** Whether Duo Agent Platform features are enabled */
   duo_agent_platform_enabled?: boolean | null | undefined;
+  /** Allow project memory for this group. When off, project memory cannot be read, saved, or deleted. Off by default. */
+  duo_project_memory_enabled?: boolean | null | undefined;
   /** Enable MCP support for Duo Agent Platform */
   duo_workflow_mcp_enabled?: boolean | null | undefined;
   /** Enable AI usage data collection for this namespace. GitLab.com only. */
@@ -2441,6 +2479,8 @@ export interface PutGroupRequestAiSettingsAttributes {
   require_sandbox?: boolean | null | undefined;
   /** Whether Auto model routing is turned on for Duo Developer. Can only be set on top-level groups. GitLab.com only. */
   auto_model_routing_enabled?: boolean | null | undefined;
+  /** Whether the auto mode tool-approval classifier is turned on. Can only be set on top-level groups. GitLab.com only. */
+  auto_mode_classifier_enabled?: boolean | null | undefined;
   /** The minimum access level required to execute Duo Agent Platform. Behind a feature flag named `dap_group_customizable_permissions`, disabled by default. */
   minimum_access_level_execute?:
     | PutGroupRequestAiSettingsAttributesMinimumAccessLevelExecute
@@ -2809,7 +2849,7 @@ export const createGroupRestore: API.OperationMethod<
   CreateGroupRestoreError,
   GitLabOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(752, __c47, 0) as any as S.Schema<CreateGroupRestoreRequest>,
+  input: __S(768, __c48, 0) as any as S.Schema<CreateGroupRestoreRequest>,
   output: __S(145, __c9, 1) as any as S.Schema<APIEntitiesGroupDetail>,
   errors: [],
   serviceErrors: GitLabServiceErrors,
@@ -2827,7 +2867,7 @@ export const createGroupShare: API.OperationMethod<
   CreateGroupShareError,
   GitLabOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(768, __c48, 0) as any as S.Schema<CreateGroupShareRequest>,
+  input: __S(784, __c49, 0) as any as S.Schema<CreateGroupShareRequest>,
   output: __S(145, __c9, 1) as any as S.Schema<APIEntitiesGroupDetail>,
   errors: [],
   serviceErrors: GitLabServiceErrors,
@@ -2838,14 +2878,14 @@ export const createGroupShare: API.OperationMethod<
 }));
 
 export type CreateGroupTransferError = GitLabOpError;
-/** Transfer a group Transfers a group to another parent group or transforms a subgroup into a top-level group. You must be an administrator or have the Owner role for the group. To transfer the group to a new parent group, you must be able to create subgroups in it. To make a subgroup a top-level group, you must be able to create top-level groups. The transfer runs asynchronously. To confirm it, retrieve the group until its `parent_id` matches the ID of the new parent group, or is `null` for a top-level group. If the transfer fails, the user who requested it gets a to-do item with the `transfer_failed` action. */
+/** Transfer a group Transfers a group to another parent group or transforms a subgroup into a top-level group. You must be an administrator or have the Owner role for the group. To transfer the group to a new parent group, you must be able to create subgroups in it. To make a subgroup a top-level group, you must be able to create top-level groups. The transfer runs asynchronously. To confirm it, retrieve the group until its `parent_id` matches the ID of the new parent group, or is `null` for a top-level group. If the transfer fails, the user who requested it gets a to-do item with the `transfer_failed` action. To check if the transfer is still running or why it failed, retrieve the transfer status. */
 export const createGroupTransfer: API.OperationMethod<
   CreateGroupTransferRequest,
   APIEntitiesGroupDetail,
   CreateGroupTransferError,
   GitLabOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(784, __c49, 0) as any as S.Schema<CreateGroupTransferRequest>,
+  input: __S(800, __c50, 0) as any as S.Schema<CreateGroupTransferRequest>,
   output: __S(145, __c9, 1) as any as S.Schema<APIEntitiesGroupDetail>,
   errors: [],
   serviceErrors: GitLabServiceErrors,
@@ -2863,7 +2903,7 @@ export const createGroupUnarchive: API.OperationMethod<
   CreateGroupUnarchiveError,
   GitLabOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(800, __c50, 0) as any as S.Schema<CreateGroupUnarchiveRequest>,
+  input: __S(816, __c51, 0) as any as S.Schema<CreateGroupUnarchiveRequest>,
   output: __S(176, __c11, 0) as any as S.Schema<APIEntitiesGroup>,
   errors: [],
   serviceErrors: GitLabServiceErrors,
@@ -2881,8 +2921,8 @@ export const createGroupUpload: API.OperationMethod<
   CreateGroupUploadError,
   GitLabOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(816, __c51, 0) as any as S.Schema<CreateGroupUploadRequest>,
-  output: __S(817, __c51, 1) as any as S.Schema<APIEntitiesGroupUpload>,
+  input: __S(832, __c52, 0) as any as S.Schema<CreateGroupUploadRequest>,
+  output: __S(833, __c52, 1) as any as S.Schema<APIEntitiesGroupUpload>,
   errors: [],
   serviceErrors: GitLabServiceErrors,
   protocol: GitLabProtocol,
@@ -2899,7 +2939,7 @@ export const createGroupUploadsAuthorize: API.OperationMethod<
   CreateGroupUploadsAuthorizeError,
   GitLabOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(832, __c52, 0) as any as S.Schema<CreateGroupUploadsAuthorizeRequest>,
+  input: __S(848, __c53, 0) as any as S.Schema<CreateGroupUploadsAuthorizeRequest>,
   output: __S(384, __c24, 0) as any as S.Schema<CreateGroupUploadsAuthorizeResponse>,
   errors: [],
   serviceErrors: GitLabServiceErrors,
@@ -2996,7 +3036,7 @@ export const deleteGroupUploadByFilename: API.OperationMethod<
   protocol: GitLabProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
-  span: "DeleteGroupUploadByFilename",
+  span: { op: "DeleteGroupUploadByFilename", input: { secret: [] } },
 }));
 
 export type GetGroupError = GitLabOpError;
@@ -3324,6 +3364,24 @@ export const getGroupSubgroups: API.PaginatedOperationMethod<
   paginateLink,
 ) as any;
 
+export type GetGroupTransferError = GitLabOpError;
+/** Retrieve the transfer status of a group Retrieves the status of the latest transfer of a group, and the reason if it failed. */
+export const getGroupTransfer: API.OperationMethod<
+  GetGroupTransferRequest,
+  APIEntitiesNamespaceTransferStatus,
+  GetGroupTransferError,
+  GitLabOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(608, __c38, 0) as any as S.Schema<GetGroupTransferRequest>,
+  output: __S(609, __c38, 1) as any as S.Schema<APIEntitiesNamespaceTransferStatus>,
+  errors: [],
+  serviceErrors: GitLabServiceErrors,
+  protocol: GitLabProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "GetGroupTransfer",
+}));
+
 export type GetGroupTransferLocationsError = GitLabOpError;
 /** List all transfer locations for a group Lists all groups that a specified source group can be transferred to. */
 export const getGroupTransferLocations: API.PaginatedOperationMethod<
@@ -3334,7 +3392,7 @@ export const getGroupTransferLocations: API.PaginatedOperationMethod<
   APIEntitiesGroup
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(608, __c38, 0) as any as S.Schema<GetGroupTransferLocationsRequest>,
+    input: __S(624, __c39, 0) as any as S.Schema<GetGroupTransferLocationsRequest>,
     output: __S(337, __c21, 1) as any as S.Schema<GetGroupTransferLocationsResponse>,
     errors: [],
     serviceErrors: GitLabServiceErrors,
@@ -3355,8 +3413,8 @@ export const getGroupUpload: API.OperationMethod<
   GetGroupUploadError,
   GitLabOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(624, __c39, 0) as any as S.Schema<GetGroupUploadRequest>,
-  output: __S(640, __c40, 0) as any as S.Schema<GetGroupUploadResponse>,
+  input: __S(640, __c40, 0) as any as S.Schema<GetGroupUploadRequest>,
+  output: __S(656, __c41, 0) as any as S.Schema<GetGroupUploadResponse>,
   errors: [],
   serviceErrors: GitLabServiceErrors,
   protocol: GitLabProtocol,
@@ -3373,14 +3431,14 @@ export const getGroupUploadByFilename: API.OperationMethod<
   GetGroupUploadByFilenameError,
   GitLabOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(656, __c41, 0) as any as S.Schema<GetGroupUploadByFilenameRequest>,
-  output: __S(640, __c40, 0) as any as S.Schema<GetGroupUploadByFilenameResponse>,
+  input: __S(672, __c42, 0) as any as S.Schema<GetGroupUploadByFilenameRequest>,
+  output: __S(656, __c41, 0) as any as S.Schema<GetGroupUploadByFilenameResponse>,
   errors: [],
   serviceErrors: GitLabServiceErrors,
   protocol: GitLabProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
-  span: "GetGroupUploadByFilename",
+  span: { op: "GetGroupUploadByFilename", input: { secret: [] } },
 }));
 
 export type GetGroupUploadsError = GitLabOpError;
@@ -3393,8 +3451,8 @@ export const getGroupUploads: API.PaginatedOperationMethod<
   APIEntitiesMarkdownUploadAdmin
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(672, __c42, 0) as any as S.Schema<GetGroupUploadsRequest>,
-    output: __S(676, __c42, 4) as any as S.Schema<GetGroupUploadsResponse>,
+    input: __S(688, __c43, 0) as any as S.Schema<GetGroupUploadsRequest>,
+    output: __S(692, __c43, 4) as any as S.Schema<GetGroupUploadsResponse>,
     errors: [],
     serviceErrors: GitLabServiceErrors,
     protocol: GitLabProtocol,
@@ -3414,7 +3472,7 @@ export const postApiV4GroupsIdTransferToOrganization: API.OperationMethod<
   PostApiV4GroupsIdTransferToOrganizationError,
   GitLabOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(688, __c43, 0) as any as S.Schema<PostApiV4GroupsIdTransferToOrganizationRequest>,
+  input: __S(704, __c44, 0) as any as S.Schema<PostApiV4GroupsIdTransferToOrganizationRequest>,
   output: __S(145, __c9, 1) as any as S.Schema<APIEntitiesGroupDetail>,
   errors: [],
   serviceErrors: GitLabServiceErrors,
@@ -3432,7 +3490,7 @@ export const putGroup: API.OperationMethod<
   PutGroupError,
   GitLabOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(707, __c44, 3) as any as S.Schema<PutGroupRequest>,
+  input: __S(723, __c45, 3) as any as S.Schema<PutGroupRequest>,
   output: __S(145, __c9, 1) as any as S.Schema<APIEntitiesGroupDetail>,
   errors: [],
   serviceErrors: GitLabServiceErrors,
@@ -3450,7 +3508,7 @@ export const putGroupSecuritySettings: API.OperationMethod<
   PutGroupSecuritySettingsError,
   GitLabOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(720, __c45, 0) as any as S.Schema<PutGroupSecuritySettingsRequest>,
+  input: __S(736, __c46, 0) as any as S.Schema<PutGroupSecuritySettingsRequest>,
   output: __S(384, __c24, 0) as any as S.Schema<PutGroupSecuritySettingsResponse>,
   errors: [],
   serviceErrors: GitLabServiceErrors,
@@ -3468,7 +3526,7 @@ export const updateGroupProject: API.OperationMethod<
   UpdateGroupProjectError,
   GitLabOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(736, __c46, 0) as any as S.Schema<UpdateGroupProjectRequest>,
+  input: __S(752, __c47, 0) as any as S.Schema<UpdateGroupProjectRequest>,
   output: __S(145, __c9, 1) as any as S.Schema<APIEntitiesGroupDetail>,
   errors: [],
   serviceErrors: GitLabServiceErrors,
@@ -3653,6 +3711,7 @@ function __c4(j: number): any {
       return S.suspend(() =>
         S.Struct({
           duo_agent_platform_enabled: S.optional(S.NullOr(S.Boolean)),
+          duo_project_memory_enabled: S.optional(S.NullOr(S.Boolean)),
           duo_workflow_mcp_enabled: S.optional(S.NullOr(S.Boolean)),
           ai_usage_data_collection_enabled: S.optional(S.NullOr(S.Boolean)),
           ai_catalog_restricted_to_group_hierarchy: S.optional(S.NullOr(S.Boolean)),
@@ -3666,6 +3725,7 @@ function __c4(j: number): any {
           allow_project_extension: S.optional(S.NullOr(S.Boolean)),
           require_sandbox: S.optional(S.NullOr(S.Boolean)),
           auto_model_routing_enabled: S.optional(S.NullOr(S.Boolean)),
+          auto_mode_classifier_enabled: S.optional(S.NullOr(S.Boolean)),
           minimum_access_level_execute: S.optional(S.NullOr(S.Number)),
           minimum_access_level_execute_async: S.optional(S.NullOr(S.Number)),
           minimum_access_level_manage: S.optional(S.NullOr(S.Number)),
@@ -3986,6 +4046,7 @@ function __c9(j: number): any {
           ai_usage_data_collection_enabled: S.optional(S.Boolean),
           prompt_injection_protection_level: S.optional(S.String),
           web_search_enabled: S.optional(S.Boolean),
+          duo_project_memory_enabled: S.optional(S.Boolean),
           duo_workflow_file_attachments_enabled: S.optional(S.Boolean),
           external_agent_audit_event_content_enabled: S.optional(S.Boolean),
           include_recommended_allowed: S.optional(S.Boolean),
@@ -4080,6 +4141,14 @@ function __c9(j: number): any {
           ai_settings: S.optional(__S(144, __c9, 0)),
           duo_remote_flows_enabled: S.optional(S.Boolean),
           lock_duo_remote_flows_enabled: S.optional(S.Boolean),
+          ai_governance_enabled: S.optional(S.Boolean),
+          lock_ai_governance_enabled: S.optional(S.Boolean),
+          ai_governance_dap_dashboard_enabled: S.optional(S.Boolean),
+          lock_ai_governance_dap_dashboard_enabled: S.optional(S.Boolean),
+          ai_governance_external_agents_dashboard_enabled: S.optional(S.Boolean),
+          lock_ai_governance_external_agents_dashboard_enabled: S.optional(S.Boolean),
+          ai_governance_mcp_auditing_enabled: S.optional(S.Boolean),
+          lock_ai_governance_mcp_auditing_enabled: S.optional(S.Boolean),
           membership_lock: S.optional(S.Boolean),
           ip_restriction_ranges: S.optional(S.String),
           allowed_email_domains_list: S.optional(S.String),
@@ -4233,7 +4302,7 @@ function __c16(j: number): any {
       return S.suspend(() =>
         S.Struct({
           id: S.String.pipe(T.Label()),
-          secret: S.String.pipe(T.Label()),
+          secret: S.String.pipe(T.Label(), T.SensitiveValue({})),
           filename: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -4952,6 +5021,24 @@ function __c38(j: number): any {
       return S.suspend(() =>
         S.Struct({
           id: S.String.pipe(T.Label()),
+        }).pipe(T.Http({ method: "GET", uri: "/api/v4/groups/{id}/transfer", code: 200 })),
+      ).annotate({ identifier: "GetGroupTransferRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          status: S.optional(S.NullOr(S.String)),
+          scheduled_at: S.optional(S.NullOr(S.String)),
+          error: S.optional(S.NullOr(S.String)),
+        }),
+      ).annotate({ identifier: "APIEntitiesNamespaceTransferStatus" });
+  }
+}
+function __c39(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          id: S.String.pipe(T.Label()),
           search: S.optional(S.String.pipe(T.Query())),
           page: S.optional(S.Number.pipe(T.Query())),
           per_page: S.optional(S.Number.pipe(T.Query())),
@@ -4961,7 +5048,7 @@ function __c38(j: number): any {
       ).annotate({ identifier: "GetGroupTransferLocationsRequest" });
   }
 }
-function __c39(j: number): any {
+function __c40(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4974,7 +5061,7 @@ function __c39(j: number): any {
       ).annotate({ identifier: "GetGroupUploadRequest" });
   }
 }
-function __c40(j: number): any {
+function __c41(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4985,13 +5072,13 @@ function __c40(j: number): any {
       ).annotate({ identifier: "GetGroupUploadResponse" });
   }
 }
-function __c41(j: number): any {
+function __c42(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           id: S.String.pipe(T.Label()),
-          secret: S.String.pipe(T.Label()),
+          secret: S.String.pipe(T.Label(), T.SensitiveValue({})),
           filename: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -5003,7 +5090,7 @@ function __c41(j: number): any {
       ).annotate({ identifier: "GetGroupUploadByFilenameRequest" });
   }
 }
-function __c42(j: number): any {
+function __c43(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5029,18 +5116,18 @@ function __c42(j: number): any {
           size: S.optional(S.Number),
           filename: S.optional(S.String),
           created_at: S.optional(S.String),
-          uploaded_by: S.optional(__S(673, __c42, 1)),
+          uploaded_by: S.optional(__S(689, __c43, 1)),
         }),
       ).annotate({ identifier: "APIEntitiesMarkdownUploadAdmin" });
     case 3:
-      return S.Array(__S(674, __c42, 2));
+      return S.Array(__S(690, __c43, 2));
     case 4:
-      return S.suspend(() => __S(675, __c42, 3).pipe(T.RawResponseRoot())).annotate({
+      return S.suspend(() => __S(691, __c43, 3).pipe(T.RawResponseRoot())).annotate({
         identifier: "GetGroupUploadsResponse",
       });
   }
 }
-function __c43(j: number): any {
+function __c44(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5057,7 +5144,7 @@ function __c43(j: number): any {
       ).annotate({ identifier: "PostApiV4GroupsIdTransferToOrganizationRequest" });
   }
 }
-function __c44(j: number): any {
+function __c45(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5070,12 +5157,12 @@ function __c44(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          through_namespace: S.optional(S.NullOr(__S(704, __c44, 0))),
+          through_namespace: S.optional(S.NullOr(__S(720, __c45, 0))),
           features: S.NullOr(__S(96, __c6, 0)),
         }),
       ).annotate({ identifier: "PutGroupRequestDuoNamespaceAccessRulesItem" });
     case 2:
-      return S.Array(__S(705, __c44, 1));
+      return S.Array(__S(721, __c45, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
@@ -5171,7 +5258,7 @@ function __c44(j: number): any {
           enabled_foundational_flows: S.optional(S.NullOr(__S(96, __c6, 0))),
           duo_template_project_id: S.optional(S.NullOr(S.Number)),
           allow_personal_snippets: S.optional(S.NullOr(S.Boolean)),
-          duo_namespace_access_rules: S.optional(S.NullOr(__S(706, __c44, 2))),
+          duo_namespace_access_rules: S.optional(S.NullOr(__S(722, __c45, 2))),
           built_in_project_templates_enabled: S.optional(S.NullOr(S.Boolean)),
           lock_built_in_project_templates_enabled: S.optional(S.NullOr(S.Boolean)),
           create_code_review_flow_consent: S.optional(S.NullOr(S.Boolean)),
@@ -5186,7 +5273,7 @@ function __c44(j: number): any {
       ).annotate({ identifier: "PutGroupRequest" });
   }
 }
-function __c45(j: number): any {
+function __c46(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5198,7 +5285,7 @@ function __c45(j: number): any {
       ).annotate({ identifier: "PutGroupSecuritySettingsRequest" });
   }
 }
-function __c46(j: number): any {
+function __c47(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5211,7 +5298,7 @@ function __c46(j: number): any {
       ).annotate({ identifier: "UpdateGroupProjectRequest" });
   }
 }
-function __c47(j: number): any {
+function __c48(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5221,7 +5308,7 @@ function __c47(j: number): any {
       ).annotate({ identifier: "CreateGroupRestoreRequest" });
   }
 }
-function __c48(j: number): any {
+function __c49(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5235,7 +5322,7 @@ function __c48(j: number): any {
       ).annotate({ identifier: "CreateGroupShareRequest" });
   }
 }
-function __c49(j: number): any {
+function __c50(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5246,7 +5333,7 @@ function __c49(j: number): any {
       ).annotate({ identifier: "CreateGroupTransferRequest" });
   }
 }
-function __c50(j: number): any {
+function __c51(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5256,7 +5343,7 @@ function __c50(j: number): any {
       ).annotate({ identifier: "CreateGroupUnarchiveRequest" });
   }
 }
-function __c51(j: number): any {
+function __c52(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5284,7 +5371,7 @@ function __c51(j: number): any {
       ).annotate({ identifier: "APIEntitiesGroupUpload" });
   }
 }
-function __c52(j: number): any {
+function __c53(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>

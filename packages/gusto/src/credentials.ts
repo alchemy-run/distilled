@@ -16,6 +16,7 @@
 
 import * as EffectConfig from "@distilled.cloud/core/config";
 import { ConfigError } from "@distilled.cloud/core/errors";
+import { checkBaseUrl } from "@distilled.cloud/core/protocol-http";
 import * as Context from "effect/Context";
 import * as Effect from "effect/Effect";
 import * as Layer from "effect/Layer";
@@ -42,12 +43,13 @@ export const ApiEndpoint = /*@__PURE__*/ Context.Reference<
     Effect.succeed({ apiBaseUrl: DEFAULT_API_BASE_URL, apiVersion: DEFAULT_API_VERSION }),
 });
 
-const layerOf = (config: Config): Layer.Layer<Credentials> =>
-  Layer.mergeAll(
-    Layer.succeed(Credentials, Effect.succeed(config)),
-    Layer.succeed(
-      ApiEndpoint,
-      Effect.succeed({ apiBaseUrl: config.apiBaseUrl, apiVersion: config.apiVersion }),
+const layerOf = (config: Config): Layer.Layer<Credentials, ConfigError> =>
+  Layer.unwrap(
+    Effect.map(checkBaseUrl("Gusto apiBaseUrl", config.apiBaseUrl), (apiBaseUrl) =>
+      Layer.mergeAll(
+        Layer.succeed(Credentials, Effect.succeed({ ...config, apiBaseUrl })),
+        Layer.succeed(ApiEndpoint, Effect.succeed({ apiBaseUrl, apiVersion: config.apiVersion })),
+      ),
     ),
   );
 
@@ -56,7 +58,7 @@ export const fromApiKey = (config: {
   readonly apiKey: Redacted.Redacted<string>;
   readonly apiBaseUrl?: string;
   readonly apiVersion?: string;
-}): Layer.Layer<Credentials> =>
+}): Layer.Layer<Credentials, ConfigError> =>
   layerOf({
     apiKey: config.apiKey,
     apiBaseUrl: config.apiBaseUrl ?? DEFAULT_API_BASE_URL,

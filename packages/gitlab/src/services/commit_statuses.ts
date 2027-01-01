@@ -134,7 +134,7 @@ export interface UpdateProjectStatusRequest {
   target_url?: string | null | undefined;
   /** Short description of the status. Must be 255 characters or fewer. */
   description?: string | null | undefined;
-  /** String label to differentiate this status from the status of other systems. Default is `default`. */
+  /** String label to differentiate this status from the status of other systems. If not set, the value of `context` is used, which defaults to `default`. */
   name?: string | null | undefined;
   /** String label to differentiate this status from the status of other systems. Default is `default`. */
   context?: string | null | undefined;

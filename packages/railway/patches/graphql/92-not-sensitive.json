@@ -1,0 +1,13 @@
+{
+  "description": "A domain verification token is public: the owner publishes it in a DNS TXT record at verificationDnsHost / dnsHost (https://docs.railway.com/networking/domains/working-with-domains).",
+  "patches": [
+    {
+      "op": "remove",
+      "path": "/types/CustomDomainStatus/fields/verificationToken/sensitive"
+    },
+    {
+      "op": "remove",
+      "path": "/types/TrustedDomainVerificationData/fields/token/sensitive"
+    }
+  ]
+}

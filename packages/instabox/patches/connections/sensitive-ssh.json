@@ -1,0 +1,25 @@
+{
+  "description": "The SSH and mosh commands embed the credential returned in token, for both token creation and list results.",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/shapes/com.instabox.connections#SSHToken/members/command/traits/smithy.api#sensitive",
+      "value": {}
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.instabox.connections#SSHToken/members/moshCommand/traits/smithy.api#sensitive",
+      "value": {}
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.instabox.connections#SSHTokenInfo/members/command/traits",
+      "value": { "smithy.api#sensitive": {} }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.instabox.connections#SSHTokenInfo/members/moshCommand/traits",
+      "value": { "smithy.api#sensitive": {} }
+    }
+  ]
+}

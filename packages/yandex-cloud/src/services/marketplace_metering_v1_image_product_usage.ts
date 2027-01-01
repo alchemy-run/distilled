@@ -33,7 +33,7 @@ export interface UsageRecord {
   /** Consumed Marketplace SKU ID, linked to `UsageRecord.product_id`. */
   skuId?: string | undefined;
   /** Quantity of SKU consumed, measured in `sku.usage_unit` units (e.g. bytes). */
-  quantity?: string | undefined;
+  quantity?: bigint | undefined;
   /** Timestamp in UTC for which the usage is being reported. */
   timestamp?: string | undefined;
 }
@@ -100,7 +100,7 @@ function __c0(j: number): any {
         S.Struct({
           uuid: S.optional(S.String),
           skuId: S.optional(S.String),
-          quantity: S.optional(S.String),
+          quantity: S.optional(S.BigInt.pipe(T.BigIntString())),
           timestamp: S.optional(S.String),
         }),
       ).annotate({ identifier: "UsageRecord" });

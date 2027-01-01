@@ -1,0 +1,26 @@
+{
+  "description": "Convex's cli-management-openapi.json describes these WorkOS POSTs as inviting a member, provisioning a team and creating a new project environment. As with their dashboard equivalents, no idempotency key is specified. Do not automatically send a second invitation or submit another creation request after a lost reply.",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/shapes/com.convex.cli#InviteWorkosTeamMember/traits/distilled.retry#policy",
+      "value": {
+        "maxAttempts": 1
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.convex.cli#ProvisionAssociatedWorkosTeam/traits/distilled.retry#policy",
+      "value": {
+        "maxAttempts": 1
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.convex.cli#ProvisionProjectWorkosEnvironment/traits/distilled.retry#policy",
+      "value": {
+        "maxAttempts": 1
+      }
+    }
+  ]
+}

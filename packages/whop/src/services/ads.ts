@@ -348,6 +348,8 @@ export interface Ad {
   click_through_rate: number;
   /** The number of clicks. */
   clicks: number;
+  /** Comments on the ad in this period, as reported. Zero when none were reported. */
+  comments: number;
   /** USD value attributed to complete-registration events. Sums the value sent with each event, normalized to USD; events without a value contribute 0. */
   completed_registration_value: number;
   /** Whop pixel-attributed complete-registration events, last-click. */
@@ -410,8 +412,12 @@ export interface Ad {
   lead_value: number;
   /** Whop pixel-attributed leads, last-click. */
   leads: number;
+  /** Likes on the ad in this period, as reported. Zero when none were reported. */
+  likes: number;
   /** Page views on your destination from people who clicked the ad, recorded by the Whop pixel. Counted the same way on every ad platform. */
   link_clicks: number;
+  /** An optional link to the live social post. Whop stores it and does not fetch the post. The ad still needs its uploaded creative. */
+  post_url: string | null;
   primary_texts: AdPrimaryTextsList;
   /** USD value of pixel-attributed purchases. */
   purchase_value: number;
@@ -432,6 +438,8 @@ export interface Ad {
   schedule_value: number;
   /** Whop pixel-attributed schedule events, last-click. */
   schedules: number;
+  /** Shares of the ad in this period, as reported. Zero when none were reported. */
+  shares: number;
   /** The amount charged, in spend_currency. */
   spend: number;
   /** The ISO 4217 currency code of all monetary metrics. */
@@ -544,6 +552,8 @@ export interface CreateAdRequest {
   descriptions?: CreateAdRequestDescriptionsList | undefined;
   /** The headline shown on the ad. */
   headlines?: CreateAdRequestHeadlinesList | undefined;
+  /** An optional link to the live social post. Whop stores it and does not fetch the post. Send an empty string to clear it. The ad still needs its uploaded creative. */
+  post_url?: string | null | undefined;
   /** The primary text shown in the ad body. Several entries make text variations. */
   primary_texts?: CreateAdRequestPrimaryTextsList | undefined;
   /** Files that give context for the ad, such as product photos, brand guidelines, or example ads. Each file is at most 10 MB. Send PNG, JPEG, WebP, or GIF images, MP4 or MOV videos, PDFs, or plain text or markdown files. They are never shown in the ad. */
@@ -584,14 +594,20 @@ export interface CreateAdStatsRequest {
   bid_cap?: unknown | null | undefined;
   /** The ad's hour split by audience or placement, such as by gender or age. Each entry is one value of one dimension, with its spend and impressions so far. A dimension sent replaces what the hour held for it, and a value left out of it drops to zero. A dimension not sent keeps what it held. A dimension's values can add up to less than the hour's totals, but not more. */
   breakdowns?: CreateAdStatsRequestBreakdownsList | undefined;
+  /** Comments on the ad in the hour so far. Zero when left out, which replaces comments already recorded for the hour. */
+  comments?: unknown | undefined;
   /** The cost cap the ad runs under on your network now, in USD to the cent. It's the average cost per result the network keeps the ad to. Omit or send `null` when it runs without one. */
   cost_cap?: unknown | null | undefined;
   /** Start of the hour, on the hour, for an hour that has already started. */
   hour_started_at: string;
   /** The ad's impressions in the hour so far. Zero when left out. */
   impressions?: unknown | undefined;
-  /** Total in USD for this ad so far this hour, to the cent, including your margin. For a 5% margin on a 100.00 daily budget, spend 95.00 on ads and report 100.00 across the day. */
-  spend: unknown;
+  /** Likes on the ad in the hour so far. Zero when left out, which replaces likes already recorded for the hour. */
+  likes?: unknown | undefined;
+  /** Shares of the ad in the hour so far. Zero when left out, which replaces shares already recorded for the hour. */
+  shares?: unknown | undefined;
+  /** Total in USD for this ad so far this hour, to the cent, including your margin. Required while the campaign is still running. For a 5% margin on a 100.00 daily budget, spend 95.00 on ads and report 100.00 across the day. After the campaign is completed, leave it out to keep the spend already recorded, or send that same spend. A higher spend is refused. */
+  spend?: unknown | undefined;
   /** A unique key that makes this request safe to retry. See [Idempotent requests](https://docs.whop.com/developer/api/idempotency). */
   idempotency_key?: string | undefined;
 }
@@ -636,12 +652,18 @@ export interface AdStat {
   breakdowns: AdStatBreakdownsList;
   /** Always 0. Whop stores no clicks for a runner's hour: an ad's clicks are its Whop pixel page views, counted when its stats are shown. */
   clicks: number;
+  /** Comments on the ad in the hour. Zero when left out, which replaces comments already recorded for the hour. */
+  comments: number;
   /** The cost cap the runner last reported for the ad. `null` when it reported none. */
   cost_cap: Money | null;
   /** Start of the hour, as an ISO 8601 timestamp. */
   hour_started_at: string;
   /** The ad's impressions in the hour. */
   impressions: number;
+  /** Likes on the ad in the hour. Zero when left out, which replaces likes already recorded for the hour. */
+  likes: number;
+  /** Shares of the ad in the hour. Zero when left out, which replaces shares already recorded for the hour. */
+  shares: number;
   /** The spend recorded for the ad in the hour, exactly as reported. */
   spend: Money;
 }
@@ -937,6 +959,8 @@ export interface UpdateAdRequest {
   descriptions?: UpdateAdRequestDescriptionsList | undefined;
   /** The headline shown on the ad. */
   headlines?: UpdateAdRequestHeadlinesList | undefined;
+  /** An optional link to the live social post. Whop stores it and does not fetch the post. Send an empty string to clear it. The ad still needs its uploaded creative. */
+  post_url?: string | null | undefined;
   /** The primary text shown in the ad body. Several entries make text variations. */
   primary_texts?: UpdateAdRequestPrimaryTextsList | undefined;
   /** Files that give context for the ad, such as product photos, brand guidelines, or example ads. Each file is at most 10 MB. Send PNG, JPEG, WebP, or GIF images, MP4 or MOV videos, PDFs, or plain text or markdown files. Replaces the ad's reference files. Send an empty list to remove them. */
@@ -1002,7 +1026,7 @@ export const createAd: API.OperationMethod<CreateAdRequest, Ad, CreateAdError, W
   }));
 
 export type CreateAdStatsError = Forbidden | NotFound | Conflict | WhopOpError;
-/** Create ad stats Records hourly stats for a claimed ad and credits the caller for the reported spend. Send the ad's totals so far for an hour that has started. They replace what the ad held for that hour. Its ad group's and campaign's hours are rebuilt from their ads. The spend can go up but never down. Hours before the caller's first report on the campaign can be reported too. Only an ad with its own image or video can be reported, except on a search campaign. An ad the caller added can be reported once the business approves it. `breakdowns` can split the hour by audience or placement. They show how the hour spent and are never credited on their own. Whop credits the spend you report. Reserve your margin within the budget before you spend on ads. The API allows up to 25% above the daily budget for unexpected overages. That budget is the ad group's daily budget, or the campaign's when the campaign sets it. On a split campaign, it is the caller's held daily share. A report that would go past it is refused, and the error names the most the ad's hour can hold. Requires a user API key or a user OAuth token with `ad_campaign:update`. A token without that scope gets a 403. Anyone not holding the ad's campaign gets a 404. */
+/** Create ad stats Records hourly stats for a claimed ad and credits the caller for the reported spend. Send the ad's totals so far for an hour that has started. They replace what the ad held for that hour. Its ad group's and campaign's hours are rebuilt from their ads. The spend can go up but never down. After the campaign is completed, send impressions, likes, comments, and shares without raising spend. Leave spend out then and Whop keeps the spend already recorded for the hour. A higher spend on a completed campaign is refused. Likes, comments, and shares are zero when left out, which replaces what the hour held. Hours before the caller's first report on the campaign can be reported too. Only an ad with its own image or video can be reported, except on a search campaign. An ad the caller added can be reported once the business approves it. `breakdowns` can split the hour by audience or placement. They show how the hour spent and are never credited on their own. Whop credits the spend you report. Reserve your margin within the budget before you spend on ads. The API allows up to 25% above the daily budget for unexpected overages. That budget is the ad group's daily budget, or the campaign's when the campaign sets it. On a split campaign, it is the caller's held daily share. A report that would go past it is refused, and the error names the most the ad's hour can hold. Requires a user API key or a user OAuth token with `ad_campaign:update`. A token without that scope gets a 403. Anyone not holding the ad's campaign gets a 404. */
 export const createAdStats: API.OperationMethod<
   CreateAdStatsRequest,
   AdStat,
@@ -1363,6 +1387,7 @@ function __c8(j: number): any {
           creatives: S.optional(__S(418, __c13, 2)),
           descriptions: S.optional(__S(420, __c13, 4)),
           headlines: S.optional(__S(420, __c13, 4)),
+          post_url: S.optional(S.NullOr(S.String)),
           primary_texts: S.optional(__S(420, __c13, 4)),
           reference_files: S.optional(__S(421, __c13, 5)),
           title: S.optional(S.String),
@@ -1508,6 +1533,7 @@ function __c10(j: number): any {
           call_to_action: S.NullOr(S.String),
           click_through_rate: S.Number,
           clicks: S.Number,
+          comments: S.Number,
           completed_registration_value: S.Number,
           completed_registrations: S.Number,
           contact_value: S.Number,
@@ -1541,7 +1567,9 @@ function __c10(j: number): any {
           issues: __S(331, __c10, 11),
           lead_value: S.Number,
           leads: S.Number,
+          likes: S.Number,
           link_clicks: S.Number,
+          post_url: S.NullOr(S.String),
           primary_texts: __S(329, __c10, 9),
           purchase_value: S.Number,
           purchases: S.Number,
@@ -1553,6 +1581,7 @@ function __c10(j: number): any {
           return_on_ad_spend: S.Number,
           schedule_value: S.Number,
           schedules: S.Number,
+          shares: S.Number,
           spend: S.Number,
           spend_currency: S.NullOr(S.String),
           status: S.String,
@@ -1595,6 +1624,7 @@ function __c12(j: number): any {
           creatives: S.optional(__S(418, __c13, 2)),
           descriptions: S.optional(__S(420, __c13, 4)),
           headlines: S.optional(__S(420, __c13, 4)),
+          post_url: S.optional(S.NullOr(S.String)),
           primary_texts: S.optional(__S(420, __c13, 4)),
           reference_files: S.optional(__S(421, __c13, 5)),
           title: S.optional(S.String),
@@ -1660,10 +1690,13 @@ function __c14(j: number): any {
           ad_id: S.String,
           bid_cap: S.optional(S.NullOr(S.Unknown)),
           breakdowns: S.optional(__S(449, __c14, 1)),
+          comments: S.optional(S.Unknown),
           cost_cap: S.optional(S.NullOr(S.Unknown)),
           hour_started_at: S.String,
           impressions: S.optional(S.Unknown),
-          spend: S.Unknown,
+          likes: S.optional(S.Unknown),
+          shares: S.optional(S.Unknown),
+          spend: S.optional(S.Unknown),
           idempotency_key: S.optional(
             S.String.pipe(T.Header("Idempotency-Key"), T.IdempotencyToken()),
           ),
@@ -1698,9 +1731,12 @@ function __c14(j: number): any {
           bid_cap: S.NullOr(__S(451, __c14, 3)),
           breakdowns: __S(453, __c14, 5),
           clicks: S.Number,
+          comments: S.Number,
           cost_cap: S.NullOr(__S(451, __c14, 3)),
           hour_started_at: S.String,
           impressions: S.Number,
+          likes: S.Number,
+          shares: S.Number,
           spend: __S(451, __c14, 3),
         }),
       ).annotate({ identifier: "AdStat" });

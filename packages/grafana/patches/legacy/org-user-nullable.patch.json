@@ -1,0 +1,12 @@
+{
+  "description": "`OrgUserDTO.authLabels` is `null` for a user no external auth module has labelled, but the spec types it as a list, so strict response validation refused every org user list. On Grafana 13.4.0 (2026-12-18, `grafana/grafana:13.4.0`, basic auth as the server admin), `GET /api/org/users?query=admin` and `GET /api/orgs/1/users` answered each user with `\"authLabels\": null` (e.g. `{\"orgId\":1,\"userId\":1,\"login\":\"admin\",\"role\":\"Admin\",…,\"authLabels\":null,\"isExternallySynced\":false,\"isProvisioned\":false}`). The member is nullable.",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/shapes/com.grafana.api#OrgUserDTO/members/authLabels/traits",
+      "value": {
+        "com.distilled.openapi#nullable": {}
+      }
+    }
+  ]
+}

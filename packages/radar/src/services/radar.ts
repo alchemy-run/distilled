@@ -420,6 +420,12 @@ export interface AutocompleteResponse {
   meta?: Meta | undefined;
   addresses?: AutocompleteResponseAddressesList | undefined;
 }
+/** Two-letter ISO country codes, for example `US`. The block applies only while the user's verified location is in one of these countries. At least 1 code and at most 100. */
+export type BlockUsersAndDevicesRequestItemsItemCountryCodesList = Array<string>;
+/** Two-letter US state codes, for example `NJ`. The block applies only while the user's verified location is in one of these states. At least 1 code and at most 100. */
+export type BlockUsersAndDevicesRequestItemsItemStateCodesList = Array<string>;
+/** State codes matched against the user's `expectedStateCode`, set with `Radar.setExpectedJurisdiction()`. Accepts US state codes and any additional expected state codes configured for your project. At least 1 code and at most 100. */
+export type BlockUsersAndDevicesRequestItemsItemExpectedStateCodesList = Array<string>;
 export interface BlockUsersAndDevicesRequestItemsItem {
   /** The `userId` of the user to block. Specify exactly one of `userId` or `deviceId`, as a non-empty string. */
   userId?: string | undefined;
@@ -431,6 +437,12 @@ export interface BlockUsersAndDevicesRequestItemsItem {
   durationMs?: number | undefined;
   /** A description of the block rule. */
   description?: string | undefined;
+  /** Two-letter ISO country codes, for example `US`. The block applies only while the user's verified location is in one of these countries. At least 1 code and at most 100. */
+  countryCodes?: BlockUsersAndDevicesRequestItemsItemCountryCodesList | undefined;
+  /** Two-letter US state codes, for example `NJ`. The block applies only while the user's verified location is in one of these states. At least 1 code and at most 100. */
+  stateCodes?: BlockUsersAndDevicesRequestItemsItemStateCodesList | undefined;
+  /** State codes matched against the user's `expectedStateCode`, set with `Radar.setExpectedJurisdiction()`. Accepts US state codes and any additional expected state codes configured for your project. At least 1 code and at most 100. */
+  expectedStateCodes?: BlockUsersAndDevicesRequestItemsItemExpectedStateCodesList | undefined;
   /** Either `fraud` or `not_fraud`. Allowed only on items that target a `userId`. Requires fraud labels to be enabled for your project. See the Labels API. */
   label?: string | undefined;
   /** A fraud category, up to 100 characters. Accepts alphanumeric characters, dashes, underscores, spaces, periods, and commas. Requires `label`. */
@@ -455,7 +467,7 @@ export interface BlockUsersAndDevicesResponseResponsesItemAction {
   affected?: unknown | undefined;
   /** Included when `includeAssociations` was `true` and association processing was accepted. The relative URL for checking the asynchronous action, for example `/v1/fraud/actions/act_0f1e2d3c4b5a69788796a5b4c3d2e1f0`. */
   statusUrl?: string | undefined;
-  /** Included when a rule is created. Contains `description` and `expiresAt`, an ISO 8601 datetime. Each is `null` when no description or expiration was specified. */
+  /** Included when a rule is created. Contains `description` and `expiresAt`, an ISO 8601 datetime. Each is `null` when no description or expiration was specified. Also contains `countryCodes`, `stateCodes`, and `expectedStateCodes` when they were specified. */
   configuration?: unknown | undefined;
 }
 export interface BlockUsersAndDevicesResponseResponsesItem {
@@ -2774,7 +2786,7 @@ function __c0(j: number): any {
           destinationGeofenceExternalId: S.optional(S.String),
           destinationGeofenceId: S.optional(S.String),
           address: S.optional(S.String),
-          coordinates: S.optional(__S(16, __c2, 0)),
+          coordinates: S.optional(__S(24, __c3, 0)),
           arrivalRadius: S.optional(S.Number),
         }),
       ).annotate({ identifier: "AddTripLegRequestDestination" });
@@ -2807,27 +2819,33 @@ function __c1(j: number): any {
 function __c2(j: number): any {
   switch (j) {
     case 0:
-      return S.Array(S.Number);
+      return S.Array(S.String);
   }
 }
 function __c3(j: number): any {
   switch (j) {
     case 0:
-      return S.Array(S.Unknown);
+      return S.Array(S.Number);
   }
 }
 function __c4(j: number): any {
   switch (j) {
     case 0:
+      return S.Array(S.Unknown);
+  }
+}
+function __c5(j: number): any {
+  switch (j) {
+    case 0:
       return S.suspend(() =>
         S.Struct({
           type: S.optional(S.String),
-          coordinates: S.optional(__S(24, __c3, 0)),
+          coordinates: S.optional(__S(32, __c4, 0)),
         }),
       ).annotate({ identifier: "GeoJsonGeometry" });
   }
 }
-function __c5(j: number): any {
+function __c6(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2845,17 +2863,11 @@ function __c5(j: number): any {
           minor: S.optional(S.String),
           uid: S.optional(S.String),
           instance: S.optional(S.String),
-          geometry: S.optional(__S(32, __c4, 0)),
+          geometry: S.optional(__S(40, __c5, 0)),
           enabled: S.optional(S.Boolean),
           metadata: S.optional(S.Unknown),
         }),
       ).annotate({ identifier: "Beacon" });
-  }
-}
-function __c6(j: number): any {
-  switch (j) {
-    case 0:
-      return S.Array(S.String);
   }
 }
 function __c7(j: number): any {
@@ -2871,13 +2883,13 @@ function __c7(j: number): any {
           externalId: S.optional(S.String),
           description: S.optional(S.String),
           type: S.optional(S.String),
-          geometry: S.optional(__S(32, __c4, 0)),
-          geometryCenter: S.optional(__S(32, __c4, 0)),
+          geometry: S.optional(__S(40, __c5, 0)),
+          geometryCenter: S.optional(__S(40, __c5, 0)),
           geometryRadius: S.optional(S.Number),
           mode: S.optional(S.String),
           metadata: S.optional(S.Unknown),
-          userIds: S.optional(__S(48, __c6, 0)),
-          ip: S.optional(__S(48, __c6, 0)),
+          userIds: S.optional(__S(16, __c2, 0)),
+          ip: S.optional(__S(16, __c2, 0)),
           tripApproachingThreshold: S.optional(S.Number),
           dwellThreshold: S.optional(S.Number),
           stopDetection: S.optional(S.Boolean),
@@ -2892,7 +2904,7 @@ function __c7(j: number): any {
 function __c8(j: number): any {
   switch (j) {
     case 0:
-      return S.Array(__S(40, __c5, 0));
+      return S.Array(__S(48, __c6, 0));
   }
 }
 function __c9(j: number): any {
@@ -2942,7 +2954,7 @@ function __c10(j: number): any {
           deviceId: S.optional(S.String),
           description: S.optional(S.String),
           metadata: S.optional(S.Unknown),
-          location: S.optional(__S(32, __c4, 0)),
+          location: S.optional(__S(40, __c5, 0)),
           locationAccuracy: S.optional(S.Number),
           foreground: S.optional(S.Boolean),
           stopped: S.optional(S.Boolean),
@@ -2979,7 +2991,7 @@ function __c10(j: number): any {
           mode: S.optional(S.String),
           destinationGeofenceTag: S.optional(S.String),
           destinationGeofenceExternalId: S.optional(S.String),
-          destinationLocation: S.optional(__S(32, __c4, 0)),
+          destinationLocation: S.optional(__S(40, __c5, 0)),
           eta: S.optional(S.Unknown),
           approachingThreshold: S.optional(S.Number),
           createdAt: S.optional(S.String),
@@ -2991,10 +3003,10 @@ function __c10(j: number): any {
           status: S.optional(S.String),
           user: S.optional(__S(82, __c10, 2)),
           userId: S.optional(S.String),
-          locations: S.optional(__S(24, __c3, 0)),
+          locations: S.optional(__S(32, __c4, 0)),
           delay: S.optional(S.Unknown),
           currentLegId: S.optional(S.String),
-          legs: S.optional(__S(24, __c3, 0)),
+          legs: S.optional(__S(32, __c4, 0)),
         }),
       ).annotate({ identifier: "Trip" });
   }
@@ -3192,7 +3204,7 @@ function __c20(j: number): any {
           distance: S.optional(S.Unknown),
           duration: S.optional(S.Unknown),
           geometry: S.optional(S.Unknown),
-          legs: S.optional(__S(24, __c3, 0)),
+          legs: S.optional(__S(32, __c4, 0)),
         }),
       ).annotate({ identifier: "GetDirectionsResponseRoutesItem" });
     case 2:
@@ -3205,7 +3217,7 @@ function __c20(j: number): any {
           distance: S.optional(S.Unknown),
           duration: S.optional(S.Unknown),
           geometry: S.optional(S.Unknown),
-          steps: S.optional(__S(24, __c3, 0)),
+          steps: S.optional(__S(32, __c4, 0)),
         }),
       ).annotate({ identifier: "GetDirectionsResponseLegsItem" });
     case 4:
@@ -3355,6 +3367,9 @@ function __c28(j: number): any {
           includeAssociations: S.optional(S.Boolean),
           durationMs: S.optional(S.Number),
           description: S.optional(S.String),
+          countryCodes: S.optional(__S(16, __c2, 0)),
+          stateCodes: S.optional(__S(16, __c2, 0)),
+          expectedStateCodes: S.optional(__S(16, __c2, 0)),
           label: S.optional(S.String),
           fraudType: S.optional(S.String),
           incidentTime: S.optional(S.String),
@@ -3436,8 +3451,8 @@ function __c30(j: number): any {
       return S.suspend(() =>
         S.Struct({
           meta: S.optional(__S(8, __c1, 0)),
-          origins: S.optional(__S(24, __c3, 0)),
-          destinations: S.optional(__S(24, __c3, 0)),
+          origins: S.optional(__S(32, __c4, 0)),
+          destinations: S.optional(__S(32, __c4, 0)),
           matrix: S.optional(__S(243, __c30, 3)),
         }),
       ).annotate({ identifier: "GetMatrixResponse" });
@@ -3612,7 +3627,7 @@ function __c43(j: number): any {
           minor: S.optional(S.String),
           uid: S.optional(S.String),
           instance: S.optional(S.String),
-          coordinates: __S(16, __c2, 0),
+          coordinates: __S(24, __c3, 0),
           enabled: S.optional(S.Boolean),
           metadata: S.optional(S.Unknown),
         }).pipe(T.Http({ method: "POST", uri: "/v1/beacons", code: 200 })),
@@ -3625,7 +3640,7 @@ function __c44(j: number): any {
       return S.suspend(() =>
         S.Struct({
           meta: S.optional(__S(8, __c1, 0)),
-          beacon: S.optional(__S(40, __c5, 0)),
+          beacon: S.optional(__S(48, __c6, 0)),
         }),
       ).annotate({ identifier: "CreateBeaconResponse" });
   }
@@ -3774,9 +3789,9 @@ function __c51(j: number): any {
           user: S.optional(__S(82, __c10, 2)),
           geofence: S.optional(S.Unknown),
           place: S.optional(S.Unknown),
-          alternatePlaces: S.optional(__S(24, __c3, 0)),
+          alternatePlaces: S.optional(__S(32, __c4, 0)),
           verifiedPlace: S.optional(S.Unknown),
-          location: S.optional(__S(32, __c4, 0)),
+          location: S.optional(__S(40, __c5, 0)),
           locationAccuracy: S.optional(S.Number),
           confidence: S.optional(S.Number),
           duration: S.optional(S.Number),
@@ -3821,7 +3836,7 @@ function __c53(j: number): any {
     case 3:
       return S.suspend(() =>
         S.Struct({
-          names: S.optional(__S(48, __c6, 0)),
+          names: S.optional(__S(16, __c2, 0)),
           speedLimit: S.optional(S.Unknown),
           roadClass: S.optional(S.String),
         }),
@@ -3832,7 +3847,7 @@ function __c53(j: number): any {
       return S.suspend(() =>
         S.Struct({
           meta: S.optional(__S(8, __c1, 0)),
-          matchedPath: S.optional(__S(24, __c3, 0)),
+          matchedPath: S.optional(__S(32, __c4, 0)),
           roadAttributes: S.optional(__S(428, __c53, 4)),
           geometry: S.optional(S.Unknown),
           distance: S.optional(S.Unknown),
@@ -3856,7 +3871,7 @@ function __c54(j: number): any {
         S.Struct({
           distance: S.optional(S.Unknown),
           duration: S.optional(S.Unknown),
-          legs: S.optional(__S(24, __c3, 0)),
+          legs: S.optional(__S(32, __c4, 0)),
         }),
       ).annotate({ identifier: "OptimizeRouteResponseRoute" });
     case 2:
@@ -3889,7 +3904,7 @@ function __c55(j: number): any {
       return S.suspend(() =>
         S.Struct({
           id: S.String.pipe(T.Label()),
-          legs: __S(48, __c6, 0),
+          legs: __S(16, __c2, 0),
         }).pipe(T.Http({ method: "PUT", uri: "/v1/trips/{id}/legs", code: 200 })),
       ).annotate({ identifier: "ReorderTripLegsRequest" });
   }
@@ -3996,7 +4011,7 @@ function __c60(j: number): any {
         S.Struct({
           name: S.optional(S.String),
           chain: S.optional(__S(481, __c60, 1)),
-          categories: S.optional(__S(48, __c6, 0)),
+          categories: S.optional(__S(16, __c2, 0)),
           location: S.optional(S.Unknown),
         }),
       ).annotate({ identifier: "SearchPlacesResponsePlacesItem" });
@@ -4023,7 +4038,7 @@ function __c61(j: number): any {
       return S.suspend(() =>
         S.Struct({
           name: S.optional(S.String),
-          categories: S.optional(__S(48, __c6, 0)),
+          categories: S.optional(__S(16, __c2, 0)),
         }),
       ).annotate({
         identifier: "SelectAutocompleteResultResponseAddressLocationDetailsPlacesItem",
@@ -4035,7 +4050,7 @@ function __c61(j: number): any {
         S.Struct({
           usage: S.optional(S.String),
           dwelling: S.optional(S.String),
-          grounds: S.optional(__S(24, __c3, 0)),
+          grounds: S.optional(__S(32, __c4, 0)),
           places: S.optional(__S(490, __c61, 2)),
         }),
       ).annotate({ identifier: "SelectAutocompleteResultResponseAddressLocationDetails" });
@@ -4060,7 +4075,7 @@ function __c62(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          userIds: __S(48, __c6, 0),
+          userIds: __S(16, __c2, 0),
           type: S.optional(S.String),
         }).pipe(T.Http({ method: "POST", uri: "/v1/users/refresh", code: 200 })),
       ).annotate({ identifier: "SendRemoteTrackRequestsRequest" });
@@ -4068,8 +4083,8 @@ function __c62(j: number): any {
       return S.suspend(() =>
         S.Struct({
           meta: S.optional(__S(8, __c1, 0)),
-          sent: S.optional(__S(24, __c3, 0)),
-          failed: S.optional(__S(24, __c3, 0)),
+          sent: S.optional(__S(32, __c4, 0)),
+          failed: S.optional(__S(32, __c4, 0)),
         }),
       ).annotate({ identifier: "SendRemoteTrackRequestsResponse" });
   }
@@ -4205,7 +4220,7 @@ function __c67(j: number): any {
           minor: S.optional(S.String),
           uid: S.optional(S.String),
           instance: S.optional(S.String),
-          coordinates: __S(16, __c2, 0),
+          coordinates: __S(24, __c3, 0),
           metadata: S.optional(S.Unknown),
           enabled: S.optional(S.Boolean),
         }).pipe(T.Http({ method: "PUT", uri: "/v1/beacons/{id}", code: 200 })),
@@ -4226,7 +4241,7 @@ function __c68(j: number): any {
           minor: S.optional(S.String),
           uid: S.optional(S.String),
           instance: S.optional(S.String),
-          coordinates: __S(16, __c2, 0),
+          coordinates: __S(24, __c3, 0),
           metadata: S.optional(S.Unknown),
           enabled: S.optional(S.Boolean),
         }).pipe(T.Http({ method: "PUT", uri: "/v1/beacons/{tag}/{externalId}", code: 200 })),
@@ -4247,7 +4262,7 @@ function __c69(j: number): any {
           approachingThreshold: S.optional(S.Number),
           scheduledArrivalAt: S.optional(S.String),
           metadata: S.optional(S.Unknown),
-          legs: S.optional(__S(24, __c3, 0)),
+          legs: S.optional(__S(32, __c4, 0)),
         }).pipe(T.Http({ method: "POST", uri: "/v1/trips", code: 200 })),
       ).annotate({ identifier: "CreateTripRequest" });
   }
@@ -4260,7 +4275,7 @@ function __c70(j: number): any {
           id: S.String.pipe(T.Label()),
           description: S.String,
           type: S.String,
-          coordinates: S.optional(__S(24, __c3, 0)),
+          coordinates: S.optional(__S(32, __c4, 0)),
           address: S.optional(S.String),
           placeId: S.optional(S.String),
           radius: S.optional(S.Number),
@@ -4289,7 +4304,7 @@ function __c71(j: number): any {
           externalId: S.String.pipe(T.Label()),
           description: S.String,
           type: S.String,
-          coordinates: S.optional(__S(24, __c3, 0)),
+          coordinates: S.optional(__S(32, __c4, 0)),
           address: S.optional(S.String),
           placeId: S.optional(S.String),
           radius: S.optional(S.Number),

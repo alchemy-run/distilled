@@ -3,6 +3,7 @@ import * as S from "@distilled.cloud/core/schema-lite";
 import * as __L from "@distilled.cloud/core/schema-lite";
 import * as TxXray from "@distilled.cloud/core/telemetry-xray";
 import type * as HttpClient from "effect/http/HttpClient";
+import type * as redacted from "effect/Redacted";
 import * as C from "../category.ts";
 import type { Credentials } from "../credentials.ts";
 import type { CommonErrors } from "../errors.ts";
@@ -10,6 +11,7 @@ import { AwsServiceErrors } from "../errors.ts";
 import { AwsProtocol } from "../protocol.ts";
 import type { RegionInput } from "../region.ts";
 import { Retry } from "../retry.ts";
+import { SensitiveString } from "../sensitive.ts";
 import * as T from "../traits.ts";
 // Schema table, filled on first reach (see __S at the end).
 const __s: any[] = [];
@@ -159,13 +161,13 @@ export interface ActiveDirectoryIdentityProvider {
   IsSharedActiveDirectory?: boolean | undefined;
 }
 export type IdentityProvider = { ActiveDirectoryIdentityProvider: ActiveDirectoryIdentityProvider };
-export type Tags = { [key: string]: string | undefined };
+export type Tags = { [key: string]: redacted.Redacted<string> | undefined };
 export interface AssociateUserRequest {
   Username: string;
   InstanceId: string;
   IdentityProvider: IdentityProvider;
   Domain?: string | undefined;
-  Tags?: { [key: string]: string | undefined } | undefined;
+  Tags?: { [key: string]: redacted.Redacted<string> | undefined } | undefined;
 }
 export type Arn = string;
 export interface InstanceUserSummary {
@@ -194,7 +196,7 @@ export interface LicenseServerSettings {
 export interface CreateLicenseServerEndpointRequest {
   IdentityProviderArn: string;
   LicenseServerSettings: LicenseServerSettings;
-  Tags?: { [key: string]: string | undefined } | undefined;
+  Tags?: { [key: string]: redacted.Redacted<string> | undefined } | undefined;
 }
 export interface CreateLicenseServerEndpointResponse {
   IdentityProviderArn?: string | undefined;
@@ -339,7 +341,7 @@ export interface ListTagsForResourceRequest {
   ResourceArn: string;
 }
 export interface ListTagsForResourceResponse {
-  Tags?: { [key: string]: string | undefined } | undefined;
+  Tags?: { [key: string]: redacted.Redacted<string> | undefined } | undefined;
 }
 export interface ListUserAssociationsRequest {
   InstanceId: string;
@@ -357,7 +359,7 @@ export interface RegisterIdentityProviderRequest {
   IdentityProvider: IdentityProvider;
   Product: string;
   Settings?: Settings | undefined;
-  Tags?: { [key: string]: string | undefined } | undefined;
+  Tags?: { [key: string]: redacted.Redacted<string> | undefined } | undefined;
 }
 export interface RegisterIdentityProviderResponse {
   IdentityProviderSummary: IdentityProviderSummary;
@@ -367,7 +369,7 @@ export interface StartProductSubscriptionRequest {
   IdentityProvider: IdentityProvider;
   Product: string;
   Domain?: string | undefined;
-  Tags?: { [key: string]: string | undefined } | undefined;
+  Tags?: { [key: string]: redacted.Redacted<string> | undefined } | undefined;
 }
 export interface StartProductSubscriptionResponse {
   ProductUserSummary: ProductUserSummary;
@@ -384,13 +386,13 @@ export interface StopProductSubscriptionResponse {
 }
 export interface TagResourceRequest {
   ResourceArn: string;
-  Tags: { [key: string]: string | undefined };
+  Tags: { [key: string]: redacted.Redacted<string> | undefined };
 }
 export interface TagResourceResponse {}
-export type TagKeyList = string[];
+export type TagKeyList = redacted.Redacted<string>[];
 export interface UntagResourceRequest {
   ResourceArn: string;
-  TagKeys: string[];
+  TagKeys: redacted.Redacted<string>[];
 }
 export interface UntagResourceResponse {}
 export interface UpdateSettings {
@@ -428,7 +430,7 @@ export const associateUser: API.OperationMethod<
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(160, __c20, 0) as any as S.Schema<AssociateUserRequest>,
-  output: __S(184, __c23, 0) as any as S.Schema<AssociateUserResponse>,
+  output: __S(176, __c22, 0) as any as S.Schema<AssociateUserResponse>,
   errors: [
     AccessDeniedException,
     ConflictException,
@@ -464,8 +466,8 @@ export const createLicenseServerEndpoint: API.OperationMethod<
   CreateLicenseServerEndpointError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(219, __c27, 3) as any as S.Schema<CreateLicenseServerEndpointRequest>,
-  output: __S(220, __c27, 4) as any as S.Schema<CreateLicenseServerEndpointResponse>,
+  input: __S(211, __c26, 3) as any as S.Schema<CreateLicenseServerEndpointRequest>,
+  output: __S(212, __c26, 4) as any as S.Schema<CreateLicenseServerEndpointResponse>,
   errors: [
     AccessDeniedException,
     ConflictException,
@@ -501,8 +503,8 @@ export const deleteLicenseServerEndpoint: API.OperationMethod<
   DeleteLicenseServerEndpointError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(224, __c28, 0) as any as S.Schema<DeleteLicenseServerEndpointRequest>,
-  output: __S(225, __c28, 1) as any as S.Schema<DeleteLicenseServerEndpointResponse>,
+  input: __S(216, __c27, 0) as any as S.Schema<DeleteLicenseServerEndpointRequest>,
+  output: __S(217, __c27, 1) as any as S.Schema<DeleteLicenseServerEndpointResponse>,
   errors: [
     AccessDeniedException,
     ConflictException,
@@ -576,7 +578,7 @@ export const disassociateUser: API.OperationMethod<
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(24, __c3, 0) as any as S.Schema<DisassociateUserRequest>,
-  output: __S(184, __c23, 0) as any as S.Schema<DisassociateUserResponse>,
+  output: __S(176, __c22, 0) as any as S.Schema<DisassociateUserResponse>,
   errors: [
     AccessDeniedException,
     ConflictException,
@@ -985,7 +987,7 @@ export const untagResource: API.OperationMethod<
   UntagResourceError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(144, __c18, 0) as any as S.Schema<UntagResourceRequest>,
+  input: __S(145, __c18, 1) as any as S.Schema<UntagResourceRequest>,
   output: __S(136, __c17, 0) as any as S.Schema<UntagResourceResponse>,
   errors: [InternalServerException, ResourceNotFoundException],
   serviceErrors: AwsServiceErrors,
@@ -1033,7 +1035,7 @@ function __c0(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          IdentityProvider: S.optional(__S(179, __c22, 3)),
+          IdentityProvider: S.optional(__S(172, __c21, 4)),
           Product: S.optional(S.String),
           IdentityProviderArn: S.optional(S.String),
         }).pipe(
@@ -1058,7 +1060,7 @@ function __c1(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          IdentityProvider: __S(179, __c22, 3),
+          IdentityProvider: __S(172, __c21, 4),
           Settings: __S(8, __c1, 0),
           Product: S.String,
           Status: S.String,
@@ -1084,7 +1086,7 @@ function __c3(j: number): any {
         S.Struct({
           Username: S.optional(S.String),
           InstanceId: S.optional(S.String),
-          IdentityProvider: S.optional(__S(179, __c22, 3)),
+          IdentityProvider: S.optional(__S(172, __c21, 4)),
           InstanceUserArn: S.optional(S.String),
           Domain: S.optional(S.String),
         }).pipe(
@@ -1169,7 +1171,7 @@ function __c6(j: number): any {
           LastStatusCheckDate: S.optional(S.String),
           StatusMessage: S.optional(S.String),
           OwnerAccountId: S.optional(S.String),
-          IdentityProvider: S.optional(__S(179, __c22, 3)),
+          IdentityProvider: S.optional(__S(172, __c21, 4)),
         }),
       ).annotate({ identifier: "InstanceSummary" });
     case 2:
@@ -1203,7 +1205,7 @@ function __c7(j: number): any {
         ),
       ).annotate({ identifier: "ListLicenseServerEndpointsRequest" });
     case 1:
-      return S.Array(__S(235, __c29, 3));
+      return S.Array(__S(227, __c28, 3));
     case 2:
       return S.suspend(() =>
         S.Struct({
@@ -1219,7 +1221,7 @@ function __c8(j: number): any {
       return S.suspend(() =>
         S.Struct({
           Product: S.optional(S.String),
-          IdentityProvider: __S(179, __c22, 3),
+          IdentityProvider: __S(172, __c21, 4),
           MaxResults: S.optional(S.Number),
           Filters: S.optional(__S(41, __c5, 1)),
           NextToken: S.optional(S.String),
@@ -1252,7 +1254,7 @@ function __c9(j: number): any {
         S.Struct({
           Username: S.String,
           Product: S.String,
-          IdentityProvider: __S(179, __c22, 3),
+          IdentityProvider: __S(172, __c21, 4),
           Status: S.String,
           ProductUserArn: S.optional(S.String),
           StatusMessage: S.optional(S.String),
@@ -1280,7 +1282,7 @@ function __c10(j: number): any {
         ),
       ).annotate({ identifier: "ListTagsForResourceRequest" });
     case 1:
-      return S.suspend(() => S.Struct({ Tags: S.optional(__S(208, __c26, 0)) })).annotate({
+      return S.suspend(() => S.Struct({ Tags: S.optional(__S(200, __c25, 0)) })).annotate({
         identifier: "ListTagsForResourceResponse",
       });
   }
@@ -1291,7 +1293,7 @@ function __c11(j: number): any {
       return S.suspend(() =>
         S.Struct({
           InstanceId: S.String,
-          IdentityProvider: __S(179, __c22, 3),
+          IdentityProvider: __S(172, __c21, 4),
           MaxResults: S.optional(S.Number),
           Filters: S.optional(__S(41, __c5, 1)),
           NextToken: S.optional(S.String),
@@ -1307,7 +1309,7 @@ function __c11(j: number): any {
         ),
       ).annotate({ identifier: "ListUserAssociationsRequest" });
     case 1:
-      return S.Array(__S(192, __c24, 0));
+      return S.Array(__S(184, __c23, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
@@ -1322,10 +1324,10 @@ function __c12(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          IdentityProvider: __S(179, __c22, 3),
+          IdentityProvider: __S(172, __c21, 4),
           Product: S.String,
           Settings: S.optional(__S(8, __c1, 0)),
-          Tags: S.optional(__S(208, __c26, 0)),
+          Tags: S.optional(__S(200, __c25, 0)),
         }).pipe(
           T.all(
             T.Http({ method: "POST", uri: "/identity-provider/RegisterIdentityProvider" }),
@@ -1345,10 +1347,10 @@ function __c13(j: number): any {
       return S.suspend(() =>
         S.Struct({
           Username: S.String,
-          IdentityProvider: __S(179, __c22, 3),
+          IdentityProvider: __S(172, __c21, 4),
           Product: S.String,
           Domain: S.optional(S.String),
-          Tags: S.optional(__S(208, __c26, 0)),
+          Tags: S.optional(__S(200, __c25, 0)),
         }).pipe(
           T.all(
             T.Http({ method: "POST", uri: "/user/StartProductSubscription" }),
@@ -1376,7 +1378,7 @@ function __c15(j: number): any {
       return S.suspend(() =>
         S.Struct({
           Username: S.optional(S.String),
-          IdentityProvider: S.optional(__S(179, __c22, 3)),
+          IdentityProvider: S.optional(__S(172, __c21, 4)),
           Product: S.optional(S.String),
           ProductUserArn: S.optional(S.String),
           Domain: S.optional(S.String),
@@ -1399,7 +1401,7 @@ function __c16(j: number): any {
       return S.suspend(() =>
         S.Struct({
           ResourceArn: S.String.pipe(T.HttpLabel("ResourceArn")),
-          Tags: __S(208, __c26, 0),
+          Tags: __S(200, __c25, 0),
         }).pipe(
           T.all(
             T.Http({ method: "PUT", uri: "/tags/{ResourceArn}" }),
@@ -1422,10 +1424,12 @@ function __c17(j: number): any {
 function __c18(j: number): any {
   switch (j) {
     case 0:
+      return S.Array(SensitiveString);
+    case 1:
       return S.suspend(() =>
         S.Struct({
           ResourceArn: S.String.pipe(T.HttpLabel("ResourceArn")),
-          TagKeys: __S(168, __c21, 0).pipe(T.HttpQuery("tagKeys")),
+          TagKeys: __S(144, __c18, 0).pipe(T.HttpQuery("tagKeys")),
         }).pipe(
           T.all(
             T.Http({ method: "DELETE", uri: "/tags/{ResourceArn}" }),
@@ -1452,7 +1456,7 @@ function __c19(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          IdentityProvider: S.optional(__S(179, __c22, 3)),
+          IdentityProvider: S.optional(__S(172, __c21, 4)),
           Product: S.optional(S.String),
           IdentityProviderArn: S.optional(S.String),
           UpdateSettings: __S(152, __c19, 0),
@@ -1476,9 +1480,9 @@ function __c20(j: number): any {
         S.Struct({
           Username: S.String,
           InstanceId: S.String,
-          IdentityProvider: __S(179, __c22, 3),
+          IdentityProvider: __S(172, __c21, 4),
           Domain: S.optional(S.String),
-          Tags: S.optional(__S(208, __c26, 0)),
+          Tags: S.optional(__S(200, __c25, 0)),
         }).pipe(
           T.all(
             T.Http({ method: "POST", uri: "/user/AssociateUser" }),
@@ -1496,55 +1500,51 @@ function __c21(j: number): any {
   switch (j) {
     case 0:
       return S.Array(S.String);
-  }
-}
-function __c22(j: number): any {
-  switch (j) {
-    case 0:
+    case 1:
       return S.suspend(() => S.Struct({ Subnets: __S(168, __c21, 0) })).annotate({
         identifier: "DomainNetworkSettings",
       });
-    case 1:
+    case 2:
       return S.suspend(() =>
         S.Struct({
           DomainName: S.optional(S.String),
           DomainIpv4List: S.optional(__S(168, __c21, 0)),
           DomainIpv6List: S.optional(__S(168, __c21, 0)),
-          DomainCredentialsProvider: S.optional(__S(201, __c25, 1)),
-          DomainNetworkSettings: S.optional(__S(176, __c22, 0)),
+          DomainCredentialsProvider: S.optional(__S(193, __c24, 1)),
+          DomainNetworkSettings: S.optional(__S(169, __c21, 1)),
         }),
       ).annotate({ identifier: "ActiveDirectorySettings" });
-    case 2:
+    case 3:
       return S.suspend(() =>
         S.Struct({
           DirectoryId: S.optional(S.String),
-          ActiveDirectorySettings: S.optional(__S(177, __c22, 1)),
+          ActiveDirectorySettings: S.optional(__S(170, __c21, 2)),
           ActiveDirectoryType: S.optional(S.String),
           IsSharedActiveDirectory: S.optional(S.Boolean),
         }),
       ).annotate({ identifier: "ActiveDirectoryIdentityProvider" });
-    case 3:
+    case 4:
       return S.Union([
-        /*@__PURE__*/ S.Struct({ ActiveDirectoryIdentityProvider: __S(178, __c22, 2) }),
+        /*@__PURE__*/ S.Struct({ ActiveDirectoryIdentityProvider: __S(171, __c21, 3) }),
       ]);
   }
 }
-function __c23(j: number): any {
+function __c22(j: number): any {
   switch (j) {
     case 0:
-      return S.suspend(() => S.Struct({ InstanceUserSummary: __S(192, __c24, 0) })).annotate({
+      return S.suspend(() => S.Struct({ InstanceUserSummary: __S(184, __c23, 0) })).annotate({
         identifier: "AssociateUserResponse",
       });
   }
 }
-function __c24(j: number): any {
+function __c23(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           Username: S.String,
           InstanceId: S.String,
-          IdentityProvider: __S(179, __c22, 3),
+          IdentityProvider: __S(172, __c21, 4),
           Status: S.String,
           InstanceUserArn: S.optional(S.String),
           StatusMessage: S.optional(S.String),
@@ -1555,7 +1555,7 @@ function __c24(j: number): any {
       ).annotate({ identifier: "InstanceUserSummary" });
   }
 }
-function __c25(j: number): any {
+function __c24(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() => S.Struct({ SecretId: S.optional(S.String) })).annotate({
@@ -1563,34 +1563,34 @@ function __c25(j: number): any {
       });
     case 1:
       return S.Union([
-        /*@__PURE__*/ S.Struct({ SecretsManagerCredentialsProvider: __S(200, __c25, 0) }),
+        /*@__PURE__*/ S.Struct({ SecretsManagerCredentialsProvider: __S(192, __c24, 0) }),
       ]);
+  }
+}
+function __c25(j: number): any {
+  switch (j) {
+    case 0:
+      return S.Record(S.String, /*@__PURE__*/ SensitiveString.pipe(S.optional));
   }
 }
 function __c26(j: number): any {
   switch (j) {
     case 0:
-      return S.Record(S.String, /*@__PURE__*/ S.String.pipe(S.optional));
-  }
-}
-function __c27(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() => S.Struct({ RdsSalCredentialsProvider: __S(201, __c25, 1) })).annotate({
+      return S.suspend(() => S.Struct({ RdsSalCredentialsProvider: __S(193, __c24, 1) })).annotate({
         identifier: "RdsSalSettings",
       });
     case 1:
-      return S.Union([/*@__PURE__*/ S.Struct({ RdsSalSettings: __S(216, __c27, 0) })]);
+      return S.Union([/*@__PURE__*/ S.Struct({ RdsSalSettings: __S(208, __c26, 0) })]);
     case 2:
       return S.suspend(() =>
-        S.Struct({ ServerType: S.String, ServerSettings: __S(217, __c27, 1) }),
+        S.Struct({ ServerType: S.String, ServerSettings: __S(209, __c26, 1) }),
       ).annotate({ identifier: "LicenseServerSettings" });
     case 3:
       return S.suspend(() =>
         S.Struct({
           IdentityProviderArn: S.String,
-          LicenseServerSettings: __S(218, __c27, 2),
-          Tags: S.optional(__S(208, __c26, 0)),
+          LicenseServerSettings: __S(210, __c26, 2),
+          Tags: S.optional(__S(200, __c25, 0)),
         }).pipe(
           T.all(
             T.Http({ method: "POST", uri: "/license-server/CreateLicenseServerEndpoint" }),
@@ -1611,7 +1611,7 @@ function __c27(j: number): any {
       ).annotate({ identifier: "CreateLicenseServerEndpointResponse" });
   }
 }
-function __c28(j: number): any {
+function __c27(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1628,11 +1628,11 @@ function __c28(j: number): any {
       ).annotate({ identifier: "DeleteLicenseServerEndpointRequest" });
     case 1:
       return S.suspend(() =>
-        S.Struct({ LicenseServerEndpoint: S.optional(__S(235, __c29, 3)) }),
+        S.Struct({ LicenseServerEndpoint: S.optional(__S(227, __c28, 3)) }),
       ).annotate({ identifier: "DeleteLicenseServerEndpointResponse" });
   }
 }
-function __c29(j: number): any {
+function __c28(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() => S.Struct({ Endpoint: S.optional(S.String) })).annotate({
@@ -1648,18 +1648,18 @@ function __c29(j: number): any {
         }),
       ).annotate({ identifier: "LicenseServer" });
     case 2:
-      return S.Array(__S(233, __c29, 1));
+      return S.Array(__S(225, __c28, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
           IdentityProviderArn: S.optional(S.String),
           ServerType: S.optional(S.String),
-          ServerEndpoint: S.optional(__S(232, __c29, 0)),
+          ServerEndpoint: S.optional(__S(224, __c28, 0)),
           StatusMessage: S.optional(S.String),
           LicenseServerEndpointId: S.optional(S.String),
           LicenseServerEndpointArn: S.optional(S.String),
           LicenseServerEndpointProvisioningStatus: S.optional(S.String),
-          LicenseServers: S.optional(__S(234, __c29, 2)),
+          LicenseServers: S.optional(__S(226, __c28, 2)),
           CreationTime: S.optional(S.Date.pipe(T.TimestampFormat("epoch-seconds"))),
         }),
       ).annotate({ identifier: "LicenseServerEndpoint" });

@@ -84,7 +84,7 @@ export interface ListSearchIndexFilesRequest {
   /** ID of the search index whose files will be listed. */
   searchIndexId: string;
   /** Maximum number of files to return per page. */
-  pageSize?: string | undefined;
+  pageSize?: bigint | undefined;
   /** Token to retrieve the next page of results. */
   pageToken?: string | undefined;
 }
@@ -252,7 +252,7 @@ function __c3(j: number): any {
       return S.suspend(() =>
         S.Struct({
           searchIndexId: S.String.pipe(T.Label()),
-          pageSize: S.optional(S.String.pipe(T.Query())),
+          pageSize: S.optional(S.BigInt.pipe(T.BigIntString()).pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({

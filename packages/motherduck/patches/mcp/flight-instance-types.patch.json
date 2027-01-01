@@ -1,0 +1,65 @@
+{
+  "description": "`tools/list` names only the runner sizes that the plan of the calling organization accepts. The spec mirror's organization is on the Lite plan, so its list has `F4` alone; the same organization on a trial listed `F4`, `F16` and `F32` (mirror commit 2661adb). The documentation gives all three for create_flight (https://motherduck.com/docs/sql-reference/mcp/flights/create-flight) and update_flight (https://motherduck.com/docs/sql-reference/mcp/flights/update-flight): \"`F4`, `F16`, or `F32`. A size above your plan's cap is rejected.\"",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/shapes/com.motherduck.mcp#CreateFlightRequestInstanceType/members/F16",
+      "value": {
+        "target": "smithy.api#Unit",
+        "traits": {
+          "smithy.api#enumValue": "F16"
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.motherduck.mcp#CreateFlightRequestInstanceType/members/F32",
+      "value": {
+        "target": "smithy.api#Unit",
+        "traits": {
+          "smithy.api#enumValue": "F32"
+        }
+      }
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.motherduck.mcp#CreateFlightRequestInstanceType/traits/smithy.api#documentation",
+      "value": "Optional runner size, named after its memory in GB: F4, F16 or F32. Omit to use your plan's default. A size above your plan's cap is rejected."
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.motherduck.mcp#CreateFlightRequest/members/instance_type/traits/smithy.api#documentation",
+      "value": "Optional runner size, named after its memory in GB: F4, F16 or F32. Omit to use your plan's default. A size above your plan's cap is rejected."
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.motherduck.mcp#UpdateFlightRequestInstanceType/members/F16",
+      "value": {
+        "target": "smithy.api#Unit",
+        "traits": {
+          "smithy.api#enumValue": "F16"
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.motherduck.mcp#UpdateFlightRequestInstanceType/members/F32",
+      "value": {
+        "target": "smithy.api#Unit",
+        "traits": {
+          "smithy.api#enumValue": "F32"
+        }
+      }
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.motherduck.mcp#UpdateFlightRequestInstanceType/traits/smithy.api#documentation",
+      "value": "Optional runner size, named after its memory in GB: F4, F16 or F32. Omit to leave it unchanged. A size above your plan's cap is rejected."
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.motherduck.mcp#UpdateFlightRequest/members/instance_type/traits/smithy.api#documentation",
+      "value": "Optional runner size, named after its memory in GB: F4, F16 or F32. Omit to leave it unchanged. A size above your plan's cap is rejected."
+    }
+  ]
+}

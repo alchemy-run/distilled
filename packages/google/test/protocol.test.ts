@@ -2,10 +2,12 @@ import { isTransientError } from "@distilled.cloud/core/category";
 import * as ResponseValidation from "@distilled.cloud/core/response-validation";
 import * as Effect from "effect/Effect";
 import * as HttpClient from "effect/http/HttpClient";
+import * as HttpClientRequest from "effect/http/HttpClientRequest";
 import * as HttpClientResponse from "effect/http/HttpClientResponse";
 import * as Layer from "effect/Layer";
 import * as Option from "effect/Option";
 import * as Redacted from "effect/Redacted";
+import * as Stream from "effect/Stream";
 import { describe, expect, test } from "vitest";
 import { fromAccessToken } from "../src/credential-providers/from-access-token.ts";
 import { Credentials } from "../src/credentials-service.ts";
@@ -23,6 +25,7 @@ import * as Region from "../src/region.ts";
 import * as Retry from "../src/retry.ts";
 import { getZoneOperations } from "../src/services/compute_v1.ts";
 import { allocateIdsProjects } from "../src/services/datastore_v1.ts";
+import { runQueryProjectsDatabasesDocuments } from "../src/services/firestore_v1.ts";
 import {
   getProjectsLocationsOperations,
   getProjectsLocationsServices,
@@ -36,7 +39,12 @@ import {
   NotFound,
   SecretVersionNotEnabled,
 } from "../src/services/secretmanager_v1.ts";
-import { getObjects, testIamPermissionsBuckets } from "../src/services/storage_v1.ts";
+import {
+  getObjects,
+  getObjectsMetadata,
+  insertBuckets,
+  testIamPermissionsBuckets,
+} from "../src/services/storage_v1.ts";
 
 interface Captured {
   readonly method: string;
@@ -133,7 +141,7 @@ describe("request encoding", () => {
 
   test("prefixes the per-service base URL including its service path", async () => {
     const { calls, layer } = fakeGoogle();
-    await run(getObjects({ bucket: "my-bucket", object: "file.txt" }), layer);
+    await run(getObjectsMetadata({ bucket: "my-bucket", object: "file.txt" }), layer);
     expect(calls[0].method).toBe("GET");
     expect(calls[0].url.href).toBe(
       "https://storage.googleapis.com/storage/v1/b/my-bucket/o/file.txt?alt=json",
@@ -166,7 +174,7 @@ describe("request encoding", () => {
 
   test("plain {param} labels are fully percent-encoded, including '/'", async () => {
     const { calls, layer } = fakeGoogle();
-    await run(getObjects({ bucket: "b", object: "dir/sub file.txt" }), layer);
+    await run(getObjectsMetadata({ bucket: "b", object: "dir/sub file.txt" }), layer);
     expect(calls[0].url.pathname).toBe("/storage/v1/b/b/o/dir%2Fsub%20file.txt");
   });
 
@@ -309,7 +317,7 @@ describe("endpoint selection", () => {
   test("an Endpoint override replaces the origin and keeps the service path", async () => {
     const { calls, layer } = fakeGoogle();
     await run(
-      getObjects({ bucket: "b", object: "o" }).pipe(
+      getObjectsMetadata({ bucket: "b", object: "o" }).pipe(
         Effect.provide(Endpoint.of("http://localhost:4443/proxy/")),
       ),
       layer,
@@ -331,7 +339,7 @@ describe("endpoint selection", () => {
   test("an Endpoint override resolving undefined is ignored", async () => {
     const { calls, layer } = fakeGoogle();
     await run(
-      getObjects({ bucket: "b", object: "o" }).pipe(
+      getObjectsMetadata({ bucket: "b", object: "o" }).pipe(
         Effect.provide(Layer.succeed(Endpoint.Endpoint, Option.none())),
       ),
       layer,
@@ -505,5 +513,156 @@ describe("success decoding", () => {
     expect(
       (await run(getProjectsLocationsSecrets({ name: "projects/p/secrets/s" }), layer)) as unknown,
     ).toBe("plain");
+  });
+});
+
+describe("media download", () => {
+  const bytes = new Uint8Array([0xff, 0xd8, 0xff, 0x00, 0x01]);
+  const input = { bucket: "my-bucket", object: "photo.jpg" };
+
+  test("streams the bytes unchanged, also through a wrapped client", async () => {
+    const urls: string[] = [];
+    const client = HttpClient.make((request, url) => {
+      urls.push(url.href);
+      return Effect.succeed(
+        HttpClientResponse.fromWeb(
+          request,
+          new Response(bytes, { headers: { "content-type": "image/jpeg" } }),
+        ),
+      );
+    }).pipe(HttpClient.mapRequest(HttpClientRequest.setHeader("x-test", "1")));
+    const out = await run(getObjects(input), Layer.succeed(HttpClient.HttpClient, client));
+    expect(out.contentType).toBe("image/jpeg");
+    expect(await Effect.runPromise(Stream.mkUint8Array(out.body))).toEqual(bytes);
+    expect(urls).toEqual([
+      "https://storage.googleapis.com/storage/v1/b/my-bucket/o/photo.jpg?alt=media",
+    ]);
+  });
+
+  test("a failed download is the operation's typed error", async () => {
+    const { layer } = fakeGoogle(404, envelope(404, "NOT_FOUND", "No such object"));
+    expect(await runFlip(getObjects(input), layer)).toMatchObject({
+      _tag: "NotFound",
+      message: "No such object",
+    });
+  });
+});
+
+describe("64-bit integers", () => {
+  const generation = 1777031138824767043n;
+
+  test("go out as strings of digits, in the URL and in the body", async () => {
+    const { calls, layer } = fakeGoogle();
+    await run(getObjectsMetadata({ bucket: "b", object: "o", generation }), layer);
+    await run(
+      insertBuckets({ project: "p", retentionPolicy: { retentionPeriod: generation } }),
+      layer,
+    );
+    expect(calls[0]!.url.searchParams.get("generation")).toBe(String(generation));
+    expect(JSON.parse(calls[1]!.body!)).toEqual({
+      retentionPolicy: { retentionPeriod: String(generation) },
+    });
+  });
+
+  test("come back as bigint, in every validation mode", async () => {
+    const { layer } = fakeGoogle(200, JSON.stringify({ name: "o", generation: `${generation}` }));
+    const call = getObjectsMetadata({ bucket: "b", object: "o" });
+    expect(await run(call, layer)).toEqual({ name: "o", generation });
+    expect(await run(Effect.provide(call, ResponseValidation.strict), layer)).toEqual({
+      name: "o",
+      generation,
+    });
+  });
+});
+
+describe("server streaming", () => {
+  const parent = "projects/p/databases/(default)/documents";
+  const input = { parent, structuredQuery: { from: [{ collectionId: "users" }] } };
+  const doc = (n: number) => ({ document: { name: `${parent}/users/u${n}` }, readTime: "t" });
+
+  /** A 200 whose body is `chunks`, left open after them when `open` is set. */
+  const chunked = (chunks: ReadonlyArray<string>, open = false) => {
+    const calls: URL[] = [];
+    const layer = Layer.succeed(
+      HttpClient.HttpClient,
+      HttpClient.make((request, url) =>
+        Effect.sync(() => {
+          calls.push(url);
+          const body = new ReadableStream<Uint8Array>({
+            start(controller) {
+              for (const chunk of chunks) controller.enqueue(new TextEncoder().encode(chunk));
+              if (!open) controller.close();
+            },
+          });
+          return HttpClientResponse.fromWeb(request, new Response(body, { status: 200 }));
+        }),
+      ),
+    );
+    return { calls, layer };
+  };
+
+  test("a plain call returns the whole array, also in strict mode", async () => {
+    const { layer } = fakeGoogle(200, JSON.stringify([doc(1), doc(2)]));
+    const call = runQueryProjectsDatabasesDocuments(input);
+    expect(await run(call, layer)).toEqual([doc(1), doc(2)]);
+    expect(await run(Effect.provide(call, ResponseValidation.strict), layer)).toEqual([
+      doc(1),
+      doc(2),
+    ]);
+  });
+
+  test("a plain call of an empty body returns []", async () => {
+    const { layer } = fakeGoogle(200, "");
+    expect(await run(runQueryProjectsDatabasesDocuments(input), layer)).toEqual([]);
+  });
+
+  test(".stream() sends the plain call's request and emits each message", async () => {
+    const { calls, layer } = chunked([`[${JSON.stringify(doc(1))},`, `${JSON.stringify(doc(2))}]`]);
+    const items = await run(
+      Stream.runCollect(runQueryProjectsDatabasesDocuments.stream(input)),
+      layer,
+    );
+    expect(items).toEqual([doc(1), doc(2)]);
+    expect(calls[0]!.pathname).toBe(`/v1/${parent}:runQuery`);
+    expect(calls[0]!.searchParams.get("alt")).toBe("json");
+  });
+
+  test(".stream() emits a message before the array closes", async () => {
+    const { layer } = chunked([`[${JSON.stringify(doc(1))},{"document":`], true);
+    const items = await run(
+      Stream.runCollect(Stream.take(runQueryProjectsDatabasesDocuments.stream(input), 1)),
+      layer,
+    );
+    expect(items).toEqual([doc(1)]);
+  });
+
+  test(".stream() checks each message in strict mode", async () => {
+    const { layer } = chunked([`[{"document":{"name":42}}]`]);
+    const error = await runFlip(
+      Effect.provide(
+        Stream.runCollect(runQueryProjectsDatabasesDocuments.stream(input)),
+        ResponseValidation.strict,
+      ),
+      layer,
+    );
+    expect(error).toBeInstanceOf(GCPParseError);
+  });
+
+  test(".stream() fails a body cut off mid-array with GCPParseError", async () => {
+    const { layer } = chunked([`[${JSON.stringify(doc(1))},{"docu`]);
+    const error = await runFlip(
+      Stream.runCollect(runQueryProjectsDatabasesDocuments.stream(input)),
+      layer,
+    );
+    expect(error).toBeInstanceOf(GCPParseError);
+  });
+
+  test(".stream() fails a failed status with the operation's error", async () => {
+    const { layer } = fakeGoogle(404, envelope(404, "NOT_FOUND", "no database"));
+    const error = await runFlip(
+      Stream.runCollect(runQueryProjectsDatabasesDocuments.stream(input)),
+      layer,
+    );
+    expect(error._tag).toBe("NotFound");
   });
 });

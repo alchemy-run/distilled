@@ -669,7 +669,7 @@ export interface GetOrganizationOtelConfigRequest {
 }
 export interface GetOrganizationOtelConfigBySandboxAuthTokenRequest {
   /** Sandbox Auth Token */
-  authToken: string;
+  authToken: Redacted.Redacted<string>;
 }
 export interface GetOrganizationUsageOverviewRequest {
   /** Organization ID */
@@ -746,7 +746,7 @@ export interface Region {
 }
 export interface GetSandboxIdentityBySandboxAuthTokenRequest {
   /** Sandbox Auth Token */
-  authToken: string;
+  authToken: Redacted.Redacted<string>;
 }
 export interface SandboxIdentity {
   /** Sandbox ID */
@@ -1458,7 +1458,7 @@ export const getOrganizationOtelConfigBySandboxAuthToken: API.OperationMethod<
   protocol: DaytonaProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
-  span: "GetOrganizationOtelConfigBySandboxAuthToken",
+  span: { op: "GetOrganizationOtelConfigBySandboxAuthToken", input: { authToken: [] } },
 }));
 
 export type GetOrganizationUsageOverviewError = OrganizationNotFound | DaytonaOpError;
@@ -1512,7 +1512,7 @@ export const getSandboxIdentityBySandboxAuthToken: API.OperationMethod<
   protocol: DaytonaProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
-  span: "GetSandboxIdentityBySandboxAuthToken",
+  span: { op: "GetSandboxIdentityBySandboxAuthToken", input: { authToken: [] } },
 }));
 
 export type GetTelemetryDisabledOrganizationIdsError = DaytonaOpError;
@@ -2484,7 +2484,7 @@ function __c30(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          authToken: S.String.pipe(T.Label()),
+          authToken: S.String.pipe(T.Label(), T.SensitiveValue({})),
         }).pipe(
           T.Http({
             method: "GET",
@@ -2578,7 +2578,7 @@ function __c34(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          authToken: S.String.pipe(T.Label()),
+          authToken: S.String.pipe(T.Label(), T.SensitiveValue({})),
         }).pipe(
           T.Http({
             method: "GET",

@@ -250,7 +250,7 @@ export interface ParticipatingServer {
 export type ParticipatingServers = ParticipatingServer[];
 export type TagKey = string;
 export type TagValue = string;
-export type TagsMap = { [key: string]: string | undefined };
+export type TagsMap = { [key: string]: redacted.Redacted<string> | undefined };
 export type ParticipatingResourceID = { sourceNetworkID: string };
 export interface ParticipatingResource {
   participatingResourceID?: ParticipatingResourceID | undefined;
@@ -266,7 +266,7 @@ export interface Job {
   endDateTime?: string | undefined;
   status?: string | undefined;
   participatingServers?: ParticipatingServer[] | undefined;
-  tags?: { [key: string]: string | undefined } | undefined;
+  tags?: { [key: string]: redacted.Redacted<string> | undefined } | undefined;
   participatingResources?: ParticipatingResource[] | undefined;
 }
 export interface AssociateSourceNetworkStackResponse {
@@ -290,7 +290,7 @@ export interface RecoveryPlanExecution {
   startedAt: string;
   completedAt?: string | undefined;
   errorDetail?: ErrorDetail | undefined;
-  tags?: { [key: string]: string | undefined } | undefined;
+  tags?: { [key: string]: redacted.Redacted<string> | undefined } | undefined;
 }
 export interface CancelRecoveryPlanExecutionResponse {
   recoveryPlanExecution: RecoveryPlanExecution;
@@ -298,7 +298,7 @@ export interface CancelRecoveryPlanExecutionResponse {
 export type SourceServerARN = string;
 export interface CreateExtendedSourceServerRequest {
   sourceServerArn: string;
-  tags?: { [key: string]: string | undefined } | undefined;
+  tags?: { [key: string]: redacted.Redacted<string> | undefined } | undefined;
 }
 export type LastLaunchResult = string;
 export type ISO8601DurationString = string;
@@ -424,7 +424,7 @@ export type MultiAzEnabledType = string;
 export interface SourceServer {
   sourceServerID?: string | undefined;
   arn?: string | undefined;
-  tags?: { [key: string]: string | undefined } | undefined;
+  tags?: { [key: string]: redacted.Redacted<string> | undefined } | undefined;
   recoveryInstanceId?: string | undefined;
   lastLaunchResult?: string | undefined;
   dataReplicationInfo?: DataReplicationInfo | undefined;
@@ -448,7 +448,7 @@ export interface Licensing {
 }
 export type RecoveryMode = string;
 export interface CreateLaunchConfigurationTemplateRequest {
-  tags?: { [key: string]: string | undefined } | undefined;
+  tags?: { [key: string]: redacted.Redacted<string> | undefined } | undefined;
   launchDisposition?: string | undefined;
   targetInstanceTypeRightSizingMethod?: string | undefined;
   copyPrivateIp?: boolean | undefined;
@@ -463,7 +463,7 @@ export type LaunchConfigurationTemplateID = string;
 export interface LaunchConfigurationTemplate {
   launchConfigurationTemplateID?: string | undefined;
   arn?: string | undefined;
-  tags?: { [key: string]: string | undefined } | undefined;
+  tags?: { [key: string]: redacted.Redacted<string> | undefined } | undefined;
   launchDisposition?: string | undefined;
   targetInstanceTypeRightSizingMethod?: string | undefined;
   copyPrivateIp?: boolean | undefined;
@@ -484,7 +484,7 @@ export interface CreateRecoveryPlanRequest {
   name: string;
   description?: string | undefined;
   clientToken?: string | undefined;
-  tags?: { [key: string]: string | undefined } | undefined;
+  tags?: { [key: string]: redacted.Redacted<string> | undefined } | undefined;
 }
 export type RecoveryPlanStatus = string;
 export interface RecoveryPlan {
@@ -494,7 +494,7 @@ export interface RecoveryPlan {
   status: string;
   createdAt: string;
   updatedAt: string;
-  tags?: { [key: string]: string | undefined } | undefined;
+  tags?: { [key: string]: redacted.Redacted<string> | undefined } | undefined;
 }
 export interface CreateRecoveryPlanResponse {
   recoveryPlan: RecoveryPlan;
@@ -564,9 +564,9 @@ export interface CreateReplicationConfigurationTemplateRequest {
   bandwidthThrottling: number;
   dataPlaneRouting?: string | undefined;
   createPublicIP?: boolean | undefined;
-  stagingAreaTags: { [key: string]: string | undefined };
+  stagingAreaTags: { [key: string]: redacted.Redacted<string> | undefined };
   pitPolicy: PITPolicyRule[];
-  tags?: { [key: string]: string | undefined } | undefined;
+  tags?: { [key: string]: redacted.Redacted<string> | undefined } | undefined;
   autoReplicateNewDisks?: boolean | undefined;
   internetProtocol?: string | undefined;
 }
@@ -585,8 +585,8 @@ export interface ReplicationConfigurationTemplate {
   bandwidthThrottling?: number | undefined;
   dataPlaneRouting?: string | undefined;
   createPublicIP?: boolean | undefined;
-  stagingAreaTags?: { [key: string]: string | undefined } | undefined;
-  tags?: { [key: string]: string | undefined } | undefined;
+  stagingAreaTags?: { [key: string]: redacted.Redacted<string> | undefined } | undefined;
+  tags?: { [key: string]: redacted.Redacted<string> | undefined } | undefined;
   pitPolicy?: PITPolicyRule[] | undefined;
   autoReplicateNewDisks?: boolean | undefined;
   internetProtocol?: string | undefined;
@@ -596,7 +596,7 @@ export interface CreateSourceNetworkRequest {
   vpcID: string;
   originAccountID: string;
   originRegion: string;
-  tags?: { [key: string]: string | undefined } | undefined;
+  tags?: { [key: string]: redacted.Redacted<string> | undefined } | undefined;
 }
 export interface CreateSourceNetworkResponse {
   sourceNetworkID?: string | undefined;
@@ -823,7 +823,7 @@ export interface RecoveryInstance {
   recoveryInstanceID?: string | undefined;
   sourceServerID?: string | undefined;
   arn?: string | undefined;
-  tags?: { [key: string]: string | undefined } | undefined;
+  tags?: { [key: string]: redacted.Redacted<string> | undefined } | undefined;
   failback?: RecoveryInstanceFailback | undefined;
   dataReplicationInfo?: RecoveryInstanceDataReplicationInfo | undefined;
   recoveryInstanceProperties?: RecoveryInstanceProperties | undefined;
@@ -899,7 +899,7 @@ export interface SourceNetwork {
   sourceNetworkID?: string | undefined;
   sourceVpcID?: string | undefined;
   arn?: string | undefined;
-  tags?: { [key: string]: string | undefined } | undefined;
+  tags?: { [key: string]: redacted.Redacted<string> | undefined } | undefined;
   replicationStatus?: string | undefined;
   replicationStatusDetails?: redacted.Redacted<string> | undefined;
   cfnStackName?: redacted.Redacted<string> | undefined;
@@ -1052,7 +1052,7 @@ export interface ReplicationConfiguration {
   bandwidthThrottling?: number | undefined;
   dataPlaneRouting?: string | undefined;
   createPublicIP?: boolean | undefined;
-  stagingAreaTags?: { [key: string]: string | undefined } | undefined;
+  stagingAreaTags?: { [key: string]: redacted.Redacted<string> | undefined } | undefined;
   pitPolicy?: PITPolicyRule[] | undefined;
   autoReplicateNewDisks?: boolean | undefined;
   internetProtocol?: string | undefined;
@@ -1068,7 +1068,7 @@ export interface ListExtensibleSourceServersRequest {
 export interface StagingSourceServer {
   hostname?: string | undefined;
   arn?: string | undefined;
-  tags?: { [key: string]: string | undefined } | undefined;
+  tags?: { [key: string]: redacted.Redacted<string> | undefined } | undefined;
 }
 export type StagingSourceServersList = StagingSourceServer[];
 export interface ListExtensibleSourceServersResponse {
@@ -1173,7 +1173,7 @@ export interface ListTagsForResourceRequest {
   resourceArn: string;
 }
 export interface ListTagsForResourceResponse {
-  tags?: { [key: string]: string | undefined } | undefined;
+  tags?: { [key: string]: redacted.Redacted<string> | undefined } | undefined;
 }
 export interface PutLaunchActionRequest {
   resourceId: string;
@@ -1228,7 +1228,7 @@ export interface ReverseReplicationResponse {
 export type StartFailbackRequestRecoveryInstanceIDs = string[];
 export interface StartFailbackLaunchRequest {
   recoveryInstanceIDs: string[];
-  tags?: { [key: string]: string | undefined } | undefined;
+  tags?: { [key: string]: redacted.Redacted<string> | undefined } | undefined;
 }
 export interface StartFailbackLaunchResponse {
   job?: Job | undefined;
@@ -1241,7 +1241,7 @@ export type StartRecoveryRequestSourceServers = StartRecoveryRequestSourceServer
 export interface StartRecoveryRequest {
   sourceServers: StartRecoveryRequestSourceServer[];
   isDrill?: boolean | undefined;
-  tags?: { [key: string]: string | undefined } | undefined;
+  tags?: { [key: string]: redacted.Redacted<string> | undefined } | undefined;
 }
 export interface StartRecoveryResponse {
   job?: Job | undefined;
@@ -1256,7 +1256,7 @@ export interface StartRecoveryPlanExecutionRequest {
   mode: string;
   clientToken?: string | undefined;
   sourceServers?: RecoveryPlanExecutionSourceServer[] | undefined;
-  tags?: { [key: string]: string | undefined } | undefined;
+  tags?: { [key: string]: redacted.Redacted<string> | undefined } | undefined;
 }
 export interface StartRecoveryPlanExecutionResponse {
   recoveryPlanExecution: RecoveryPlanExecution;
@@ -1276,7 +1276,7 @@ export type StartSourceNetworkRecoveryRequestNetworkEntries =
 export interface StartSourceNetworkRecoveryRequest {
   sourceNetworks: StartSourceNetworkRecoveryRequestNetworkEntry[];
   deployAsNew?: boolean | undefined;
-  tags?: { [key: string]: string | undefined } | undefined;
+  tags?: { [key: string]: redacted.Redacted<string> | undefined } | undefined;
 }
 export interface StartSourceNetworkRecoveryResponse {
   job?: Job | undefined;
@@ -1305,7 +1305,7 @@ export interface StopSourceNetworkReplicationResponse {
 }
 export interface TagResourceRequest {
   resourceArn: string;
-  tags: { [key: string]: string | undefined };
+  tags: { [key: string]: redacted.Redacted<string> | undefined };
 }
 export interface TagResourceResponse {}
 export type RecoveryInstancesForTerminationRequest = string[];
@@ -1315,10 +1315,10 @@ export interface TerminateRecoveryInstancesRequest {
 export interface TerminateRecoveryInstancesResponse {
   job?: Job | undefined;
 }
-export type TagKeys = string[];
+export type TagKeys = redacted.Redacted<string>[];
 export interface UntagResourceRequest {
   resourceArn: string;
-  tagKeys: string[];
+  tagKeys: redacted.Redacted<string>[];
 }
 export interface UntagResourceResponse {}
 export interface UpdateFailbackReplicationConfigurationRequest {
@@ -1396,7 +1396,7 @@ export interface UpdateReplicationConfigurationRequest {
   bandwidthThrottling?: number | undefined;
   dataPlaneRouting?: string | undefined;
   createPublicIP?: boolean | undefined;
-  stagingAreaTags?: { [key: string]: string | undefined } | undefined;
+  stagingAreaTags?: { [key: string]: redacted.Redacted<string> | undefined } | undefined;
   pitPolicy?: PITPolicyRule[] | undefined;
   autoReplicateNewDisks?: boolean | undefined;
   internetProtocol?: string | undefined;
@@ -1415,7 +1415,7 @@ export interface UpdateReplicationConfigurationTemplateRequest {
   bandwidthThrottling?: number | undefined;
   dataPlaneRouting?: string | undefined;
   createPublicIP?: boolean | undefined;
-  stagingAreaTags?: { [key: string]: string | undefined } | undefined;
+  stagingAreaTags?: { [key: string]: redacted.Redacted<string> | undefined } | undefined;
   pitPolicy?: PITPolicyRule[] | undefined;
   autoReplicateNewDisks?: boolean | undefined;
   internetProtocol?: string | undefined;
@@ -2079,7 +2079,7 @@ export const describeJobLogItems: API.PaginatedOperationMethod<
   JobLog
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(496, __c31, 0) as any as S.Schema<DescribeJobLogItemsRequest>,
-  output: __S(508, __c31, 12) as any as S.Schema<DescribeJobLogItemsResponse>,
+  output: __S(509, __c31, 13) as any as S.Schema<DescribeJobLogItemsResponse>,
   errors: [
     InternalServerException,
     ThrottlingException,
@@ -3626,7 +3626,7 @@ export const untagResource: API.OperationMethod<
   UntagResourceError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1296, __c81, 0) as any as S.Schema<UntagResourceRequest>,
+  input: __S(1297, __c81, 1) as any as S.Schema<UntagResourceRequest>,
   output: __S(336, __c21, 0) as any as S.Schema<UntagResourceResponse>,
   errors: [
     AccessDeniedException,
@@ -4607,29 +4607,31 @@ function __c31(j: number): any {
         ),
       ).annotate({ identifier: "DescribeJobLogItemsRequest" });
     case 1:
-      return S.Record(S.String, /*@__PURE__*/ __S(1536, __c96, 0).pipe(S.optional));
+      return S.Record(S.String, /*@__PURE__*/ S.String.pipe(S.optional));
     case 2:
-      return S.Record(S.String, /*@__PURE__*/ S.Number.pipe(S.optional));
+      return S.Record(S.String, /*@__PURE__*/ __S(497, __c31, 1).pipe(S.optional));
     case 3:
+      return S.Record(S.String, /*@__PURE__*/ S.Number.pipe(S.optional));
+    case 4:
       return S.suspend(() =>
         S.Struct({ productCodeId: S.optional(S.String), productCodeMode: S.optional(S.String) }),
       ).annotate({ identifier: "ProductCode" });
-    case 4:
-      return S.Array(__S(499, __c31, 3));
     case 5:
-      return S.Record(S.String, /*@__PURE__*/ __S(500, __c31, 4).pipe(S.optional));
+      return S.Array(__S(500, __c31, 4));
     case 6:
+      return S.Record(S.String, /*@__PURE__*/ __S(501, __c31, 5).pipe(S.optional));
+    case 7:
       return S.suspend(() =>
         S.Struct({
-          volumeToConversionMap: S.optional(__S(497, __c31, 1)),
+          volumeToConversionMap: S.optional(__S(498, __c31, 2)),
           rootVolumeName: S.optional(S.String),
           forceUefi: S.optional(S.Boolean),
           dataTimestamp: S.optional(S.String),
-          volumeToVolumeSize: S.optional(__S(498, __c31, 2)),
-          volumeToProductCodes: S.optional(__S(501, __c31, 5)),
+          volumeToVolumeSize: S.optional(__S(499, __c31, 3)),
+          volumeToProductCodes: S.optional(__S(502, __c31, 6)),
         }),
       ).annotate({ identifier: "ConversionProperties" });
-    case 7:
+    case 8:
       return S.suspend(() =>
         S.Struct({
           sourceNetworkID: S.optional(S.String),
@@ -4638,34 +4640,34 @@ function __c31(j: number): any {
           stackName: S.optional(S.String),
         }),
       ).annotate({ identifier: "SourceNetworkData" });
-    case 8:
-      return S.Union([/*@__PURE__*/ S.Struct({ sourceNetworkData: __S(503, __c31, 7) })]);
     case 9:
+      return S.Union([/*@__PURE__*/ S.Struct({ sourceNetworkData: __S(504, __c31, 8) })]);
+    case 10:
       return S.suspend(() =>
         S.Struct({
           sourceServerID: S.optional(S.String),
           conversionServerID: S.optional(S.String),
           targetInstanceID: S.optional(S.String),
           rawError: S.optional(S.String),
-          conversionProperties: S.optional(__S(502, __c31, 6)),
-          eventResourceData: S.optional(__S(504, __c31, 8)),
+          conversionProperties: S.optional(__S(503, __c31, 7)),
+          eventResourceData: S.optional(__S(505, __c31, 9)),
           attemptCount: S.optional(S.Number),
           maxAttemptsCount: S.optional(S.Number),
         }),
       ).annotate({ identifier: "JobLogEventData" });
-    case 10:
+    case 11:
       return S.suspend(() =>
         S.Struct({
           logDateTime: S.optional(S.String),
           event: S.optional(S.String),
-          eventData: S.optional(__S(505, __c31, 9)),
+          eventData: S.optional(__S(506, __c31, 10)),
         }),
       ).annotate({ identifier: "JobLog" });
-    case 11:
-      return S.Array(__S(506, __c31, 10));
     case 12:
+      return S.Array(__S(507, __c31, 11));
+    case 13:
       return S.suspend(() =>
-        S.Struct({ items: S.optional(__S(507, __c31, 11)), nextToken: S.optional(S.String) }),
+        S.Struct({ items: S.optional(__S(508, __c31, 12)), nextToken: S.optional(S.String) }),
       ).annotate({ identifier: "DescribeJobLogItemsResponse" });
   }
 }
@@ -5906,10 +5908,12 @@ function __c80(j: number): any {
 function __c81(j: number): any {
   switch (j) {
     case 0:
+      return S.Array(SensitiveString);
+    case 1:
       return S.suspend(() =>
         S.Struct({
           resourceArn: S.String.pipe(T.HttpLabel("resourceArn")),
-          tagKeys: __S(16, __c1, 0).pipe(T.HttpQuery("tagKeys")),
+          tagKeys: __S(1296, __c81, 0).pipe(T.HttpQuery("tagKeys")),
         }).pipe(
           T.all(
             T.Http({ method: "DELETE", uri: "/tags/{resourceArn}" }),
@@ -6264,7 +6268,7 @@ function __c95(j: number): any {
 function __c96(j: number): any {
   switch (j) {
     case 0:
-      return S.Record(S.String, /*@__PURE__*/ S.String.pipe(S.optional));
+      return S.Record(S.String, /*@__PURE__*/ SensitiveString.pipe(S.optional));
   }
 }
 function __c97(j: number): any {

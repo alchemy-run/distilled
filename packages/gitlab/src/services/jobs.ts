@@ -176,11 +176,29 @@ export interface CreateJobsRequestRequest {
   session?: CreateJobsRequestRequestSession | null | undefined;
 }
 export type APIEntitiesCiJobRequestJobInfoTagListList = Array<string>;
+/** Failure reasons of `retry:when`, including legacy aliases. `always` matches every failure reason that GitLab can retry. Applies only when `max` is greater than `0`. */
+export type APIEntitiesCiJobRequestRetryWhenList = Array<string>;
+/** Exit codes of `retry:exit_codes`. */
+export type APIEntitiesCiJobRequestRetryExitCodesList = Array<number>;
+export interface APIEntitiesCiJobRequestRetry {
+  /** Number of times the job has been retried in the pipeline, automatically or by a user. Same value as `CI_JOB_RETRY_COUNT`. */
+  count?: number | undefined;
+  /** Value of `retry:max`, or `0` if it is not set. */
+  max?: number | undefined;
+  /** Failure reasons of `retry:when`, including legacy aliases. `always` matches every failure reason that GitLab can retry. Applies only when `max` is greater than `0`. */
+  when?: APIEntitiesCiJobRequestRetryWhenList | undefined;
+  /** Exit codes of `retry:exit_codes`. */
+  exit_codes?: APIEntitiesCiJobRequestRetryExitCodesList | undefined;
+}
 export interface APIEntitiesCiJobRequestJobInfo {
   id?: number | undefined;
   name?: string | undefined;
   stage?: string | undefined;
   tag_list?: APIEntitiesCiJobRequestJobInfoTagListList | undefined;
+  retry?: APIEntitiesCiJobRequestRetry | undefined;
+  interruptible?: boolean | undefined;
+  /** Value of `allow_failure`. `false` when the job uses `allow_failure:exit_codes`, unless it is a retry of a job that failed with one of those exit codes. */
+  allow_failure?: boolean | undefined;
   pipeline_id?: number | undefined;
   project_id?: number | undefined;
   project_name?: string | undefined;
@@ -312,7 +330,7 @@ export type APIEntitiesCiJobRequestResponseDependenciesList =
 export interface APIEntitiesCiJobRequestResponse {
   id?: number | undefined;
   token?: Redacted.Redacted<string> | undefined;
-  /** Token the runner sends in the `Job-Scoped-Runner-Token` header to update the job and its trace. Absent unless the runner supports `job_scoped_runner_token` and the `ci_job_scoped_runner_token` feature flag is enabled for the runner. */
+  /** Token the runner sends in the `Job-Scoped-Runner-Token` header to update the job and its trace. Absent unless the runner supports `job_scoped_runner_token`. */
   job_scoped_runner_token?: Redacted.Redacted<string> | undefined;
   allow_git_fetch?: boolean | undefined;
   job_info?: APIEntitiesCiJobRequestJobInfo | undefined;
@@ -439,7 +457,7 @@ export const createJobsRequest: API.OperationMethod<
   GitLabOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(99, __c3, 3) as any as S.Schema<CreateJobsRequestRequest>,
-  output: __S(123, __c3, 27) as any as S.Schema<APIEntitiesCiJobRequestResponse>,
+  output: __S(125, __c3, 29) as any as S.Schema<APIEntitiesCiJobRequestResponse>,
   errors: [],
   serviceErrors: GitLabServiceErrors,
   protocol: GitLabProtocol,
@@ -615,12 +633,26 @@ function __c3(j: number): any {
     case 4:
       return S.Array(S.String);
     case 5:
+      return S.Array(S.Number);
+    case 6:
+      return S.suspend(() =>
+        S.Struct({
+          count: S.optional(S.Number),
+          max: S.optional(S.Number),
+          when: S.optional(__S(100, __c3, 4)),
+          exit_codes: S.optional(__S(101, __c3, 5)),
+        }),
+      ).annotate({ identifier: "APIEntitiesCiJobRequestRetry" });
+    case 7:
       return S.suspend(() =>
         S.Struct({
           id: S.optional(S.Number),
           name: S.optional(S.String),
           stage: S.optional(S.String),
           tag_list: S.optional(__S(100, __c3, 4)),
+          retry: S.optional(__S(102, __c3, 6)),
+          interruptible: S.optional(S.Boolean),
+          allow_failure: S.optional(S.Boolean),
           pipeline_id: S.optional(S.Number),
           project_id: S.optional(S.Number),
           project_name: S.optional(S.String),
@@ -638,7 +670,7 @@ function __c3(j: number): any {
           queue_depth: S.optional(S.Number),
         }),
       ).annotate({ identifier: "APIEntitiesCiJobRequestJobInfo" });
-    case 6:
+    case 8:
       return S.suspend(() =>
         S.Struct({
           repo_url: S.optional(S.String),
@@ -652,7 +684,7 @@ function __c3(j: number): any {
           protected: S.optional(S.Boolean),
         }),
       ).annotate({ identifier: "APIEntitiesCiJobRequestGitInfo" });
-    case 7:
+    case 9:
       return S.suspend(() =>
         S.Struct({
           uuid: S.optional(S.String),
@@ -660,9 +692,9 @@ function __c3(j: number): any {
           runner_session_url: S.optional(S.String),
         }),
       ).annotate({ identifier: "APIEntitiesCiJobRequestRunnerInfo" });
-    case 8:
+    case 10:
       return S.Array(S.Unknown);
-    case 9:
+    case 11:
       return S.suspend(() =>
         S.Struct({
           name: S.optional(S.String),
@@ -672,18 +704,18 @@ function __c3(j: number): any {
           allow_failure: S.optional(S.Boolean),
         }),
       ).annotate({ identifier: "APIEntitiesCiJobRequestStep" });
-    case 10:
-      return S.Array(__S(105, __c3, 9));
-    case 11:
+    case 12:
+      return S.Array(__S(107, __c3, 11));
+    case 13:
       return S.suspend(() =>
         S.Struct({
           name: S.optional(S.String),
           script: S.optional(__S(100, __c3, 4)),
         }),
       ).annotate({ identifier: "APIEntitiesCiJobRequestHook" });
-    case 12:
-      return S.Array(__S(107, __c3, 11));
-    case 13:
+    case 14:
+      return S.Array(__S(109, __c3, 13));
+    case 15:
       return S.suspend(() =>
         S.Struct({
           number: S.optional(S.Number),
@@ -691,34 +723,34 @@ function __c3(j: number): any {
           name: S.optional(S.String),
         }),
       ).annotate({ identifier: "APIEntitiesCiJobRequestPort" });
-    case 14:
-      return S.Array(__S(109, __c3, 13));
-    case 15:
+    case 16:
+      return S.Array(__S(111, __c3, 15));
+    case 17:
       return S.suspend(() =>
         S.Struct({
           name: S.optional(S.String),
           entrypoint: S.optional(S.NullOr(__S(100, __c3, 4))),
-          ports: S.optional(__S(110, __c3, 14)),
+          ports: S.optional(__S(112, __c3, 16)),
           executor_opts: S.optional(S.String),
           pull_policy: S.optional(S.NullOr(__S(100, __c3, 4))),
         }),
       ).annotate({ identifier: "APIEntitiesCiJobRequestImage" });
-    case 16:
+    case 18:
       return S.suspend(() =>
         S.Struct({
           name: S.optional(S.String),
           entrypoint: S.optional(S.NullOr(__S(100, __c3, 4))),
-          ports: S.optional(__S(110, __c3, 14)),
+          ports: S.optional(__S(112, __c3, 16)),
           executor_opts: S.optional(S.String),
           pull_policy: S.optional(S.NullOr(__S(100, __c3, 4))),
           alias: S.optional(S.String),
           command: S.optional(S.NullOr(__S(100, __c3, 4))),
-          variables: S.optional(S.NullOr(__S(104, __c3, 8))),
+          variables: S.optional(S.NullOr(__S(106, __c3, 10))),
         }),
       ).annotate({ identifier: "APIEntitiesCiJobRequestService" });
-    case 17:
-      return S.Array(__S(112, __c3, 16));
-    case 18:
+    case 19:
+      return S.Array(__S(114, __c3, 18));
+    case 20:
       return S.suspend(() =>
         S.Struct({
           name: S.optional(S.String),
@@ -731,9 +763,9 @@ function __c3(j: number): any {
           artifact_format: S.optional(S.String),
         }),
       ).annotate({ identifier: "APIEntitiesCiJobRequestArtifacts" });
-    case 19:
-      return S.Array(__S(114, __c3, 18));
-    case 20:
+    case 21:
+      return S.Array(__S(116, __c3, 20));
+    case 22:
       return S.suspend(() =>
         S.Struct({
           key: S.optional(S.String),
@@ -744,9 +776,9 @@ function __c3(j: number): any {
           fallback_keys: S.optional(__S(100, __c3, 4)),
         }),
       ).annotate({ identifier: "APIEntitiesCiJobRequestCache" });
-    case 21:
-      return S.Array(__S(116, __c3, 20));
-    case 22:
+    case 23:
+      return S.Array(__S(118, __c3, 22));
+    case 24:
       return S.suspend(() =>
         S.Struct({
           type: S.optional(S.String),
@@ -755,47 +787,47 @@ function __c3(j: number): any {
           password: S.optional(S.String.pipe(T.SensitiveValue({}))),
         }),
       ).annotate({ identifier: "APIEntitiesCiJobRequestCredentials" });
-    case 23:
-      return S.Array(__S(118, __c3, 22));
-    case 24:
+    case 25:
+      return S.Array(__S(120, __c3, 24));
+    case 26:
       return S.suspend(() =>
         S.Struct({
           filename: S.optional(S.String),
           size: S.optional(S.Number),
         }),
       ).annotate({ identifier: "APIEntitiesCiJobArtifactFile" });
-    case 25:
+    case 27:
       return S.suspend(() =>
         S.Struct({
           id: S.optional(S.Number),
           name: S.optional(S.String),
           token: S.optional(S.String.pipe(T.SensitiveValue({}))),
-          artifacts_file: S.optional(__S(120, __c3, 24)),
+          artifacts_file: S.optional(__S(122, __c3, 26)),
         }),
       ).annotate({ identifier: "APIEntitiesCiJobRequestDependency" });
-    case 26:
-      return S.Array(__S(121, __c3, 25));
-    case 27:
+    case 28:
+      return S.Array(__S(123, __c3, 27));
+    case 29:
       return S.suspend(() =>
         S.Struct({
           id: S.optional(S.Number),
           token: S.optional(S.String.pipe(T.SensitiveValue({}))),
           job_scoped_runner_token: S.optional(S.String.pipe(T.SensitiveValue({}))),
           allow_git_fetch: S.optional(S.Boolean),
-          job_info: S.optional(__S(101, __c3, 5)),
-          git_info: S.optional(__S(102, __c3, 6)),
-          runner_info: S.optional(__S(103, __c3, 7)),
-          inputs: S.optional(__S(104, __c3, 8)),
-          variables: S.optional(__S(104, __c3, 8)),
-          steps: S.optional(__S(106, __c3, 10)),
-          hooks: S.optional(__S(108, __c3, 12)),
-          image: S.optional(__S(111, __c3, 15)),
-          services: S.optional(__S(113, __c3, 17)),
-          artifacts: S.optional(__S(115, __c3, 19)),
-          cache: S.optional(__S(117, __c3, 21)),
-          credentials: S.optional(__S(119, __c3, 23)),
+          job_info: S.optional(__S(103, __c3, 7)),
+          git_info: S.optional(__S(104, __c3, 8)),
+          runner_info: S.optional(__S(105, __c3, 9)),
+          inputs: S.optional(__S(106, __c3, 10)),
+          variables: S.optional(__S(106, __c3, 10)),
+          steps: S.optional(__S(108, __c3, 12)),
+          hooks: S.optional(__S(110, __c3, 14)),
+          image: S.optional(__S(113, __c3, 17)),
+          services: S.optional(__S(115, __c3, 19)),
+          artifacts: S.optional(__S(117, __c3, 21)),
+          cache: S.optional(__S(119, __c3, 23)),
+          credentials: S.optional(__S(121, __c3, 25)),
           features: S.optional(S.String),
-          dependencies: S.optional(__S(122, __c3, 26)),
+          dependencies: S.optional(__S(124, __c3, 28)),
           run: S.optional(S.String),
           suspend_options: S.optional(S.String),
           secrets: S.optional(S.String),

@@ -116,7 +116,7 @@ export interface CreateInstanceRequest {
   resources?: InstanceResourcesRequest | undefined;
   /** `default` is used when you omit `type`. It is the cheapest, and for light use, such as a harness that chats, runs small scripts, or does light computer use, it is all you need. `vm` is a whole virtual machine with its own kernel, for heavier computer use, Docker, Kubernetes, databases, and Android emulators, at 2.5x the default compute rate. See VM instances. `performance` is a VM built for builds, compiles, and other sustained heavy CPU work, at 4x the default compute rate. `vm` and `performance` need a funded workspace and take longer to create, since they boot a kernel. See Default and Performance instances. */
   type?: string | undefined;
-  /** Where the instance runs. The price is the same everywhere. * `us`: either US coast, whichever has room. This is the one least likely to be full. * `us-east`: Virginia only. * `us-west`: Oregon only. * `eu`: France or the UK. * `ap-south`: India or Singapore. The instance object returns the `region` you asked for, plus `subregion`, the US coast the instance is on now. Every later operation keeps the instance in its region: a stop and start, a wake, a resize that has to move it to another host, and a restore. An instance created in `us-east` or `us-west` never moves to the other coast by itself. The one change you can make is from a US coast to `us`, with `PATCH`, which lets its next start use either coast. For any other move, create a new instance there and copy the files over. A `resize` body carrying `region` returns `400 invalid_request`. There is no fallback. If the region you asked for has no room for the shape you asked for, the create returns `503 no_capacity` rather than placing the instance somewhere else. `eu` and `ap-south` run the instance, its disk, and everything your code writes to that disk in that region. Backups of an `eu` instance are stored in the EU. Backups of an `ap-south` instance, and every instance's own control-plane record (its id, shape, and status), are stored in the US; if that matters for your use case, email support@agent37.com before you build on it. **`us` is the only region that runs every instance type.** `us-east`, `us-west`, `eu` and `ap-south` run VM and Performance instances, so a create in any of them should also send `"type": "vm"` or `"type": "performance"`. A `default` create there returns `400 invalid_request`, and the message says so. `default` instances are coming soon to `eu` and `ap-south`. */
+  /** Where the instance runs. The price is the same everywhere. * `us`: either US coast, whichever has room. This is the one least likely to be full. * `us-east`: Virginia only. * `us-west`: Oregon only. * `eu`: France or the UK. * `ap-south`: India or Singapore. The instance object returns the `region` you asked for, plus `subregion`, the US coast the instance is on now. Every later operation keeps the instance in its region: a stop and start, a wake, a resize that has to move it to another host, and a restore. An instance created in `us-east` or `us-west` never moves to the other coast by itself. The one change you can make is from a US coast to `us`, with `PATCH`, which lets its next start use either coast. For any other move, create a new instance there and copy the files over. A `resize` body carrying `region` returns `400 invalid_request`. There is no fallback. If the region you asked for has no room for the shape you asked for, the create returns `503 no_capacity` rather than placing the instance somewhere else. `eu` and `ap-south` run the instance, its disk, and everything your code writes to that disk in that region. Backups of an `eu` instance are stored in the EU. Backups of an `ap-south` instance, and every instance's own control-plane record (its id, shape, and status), are stored in the US; if that matters for your use case, email support@agent37.com before you build on it. **`us` and `ap-south` run every instance type.** `us-east`, `us-west` and `eu` run VM and Performance instances only, so a create in any of them should also send `"type": "vm"` or `"type": "performance"`. A `default` create there returns `400 invalid_request`, and the message says so. `default` instances are coming soon to `eu`. */
   region?: string | undefined;
   /** A label for the instance, up to 200 characters. */
   name?: string | undefined;
@@ -897,11 +897,11 @@ export type CronRunStatus = "triggered" | "skipped";
 export interface CronRun {
   id: string;
   ran_at: number;
-  /** The session the firing ran on. Read what the agent actually did with `GET /v1/sessions/{session_id}` on the instance URL, adding `?profile=` when the cron names one. When the firing goes to `hermes`, `openclaw` or `claude-code` (the cron's `agent`, or else the template's own), it is set when the run is recorded, so the `202` from running it now already carries it. For `codex`, `grok`, `opencode` and `pi`, whose harnesses issue their own session ids, and on a workspace template when the cron sets no `agent`, it is `null` at first and filled in once the turn finishes. It stays `null` on a turn still running about 13 minutes after the firing (the turn itself carries on). On a skip it is `null`, except a `wake_failed` run that was already given an id: that session never started. */
+  /** The session the firing ran on. Read what the agent actually did with `GET /v1/sessions/{session_id}` on the instance URL, adding `?profile=` when the cron names one. When the firing goes to `hermes`, `openclaw` or `claude-code` (the cron's `agent`, or else the template's own), it is set when the run is recorded, so the `202` from running it now already carries it. For `codex`, `grok`, `opencode` and `pi`, whose harnesses issue their own session ids, and on a workspace template when the cron sets no `agent`, it is `null` at first and filled in once the turn finishes. It stays `null` on a turn still running about 13 minutes after the firing (the turn itself carries on). On a skip it is `null`, except an `instance_limit_reached` or `wake_failed` run that was already given an id: that session never started. */
   session_id: string | null;
   /** `triggered` (the turn was started) or `skipped` (nothing was sent). */
   status: CronRunStatus;
-  /** Why it was skipped: `instance_stopped`, `past_due`, `free_hours_exhausted`, or `wake_failed`. */
+  /** Why it was skipped: `instance_stopped`, `past_due`, `free_hours_exhausted`, `instance_limit_reached` (waking the instance would have taken the workspace past its memory limit), or `wake_failed`. */
   reason: string | null;
 }
 export type ListInstanceCronRunsResponseDataList = Array<CronRun>;
@@ -1074,6 +1074,14 @@ export interface RestoreInstanceRequest {
   id: string;
   /** A backup id from List backups. Restore replaces the current data in place; back up first if you need to keep it. */
   backup: string;
+}
+export interface RevokeInstanceSignedUrlRequest {
+  id: string;
+  /** The signed URL to stop, default or embed. Send either `url` or any entry of `domain_urls`: they are the same link, and revoking one stops them all. */
+  url: Redacted.Redacted<string>;
+}
+export interface RevokeInstanceSignedUrlResponse {
+  revoked: boolean;
 }
 export interface RunInstanceCronRequest {
   id: string;
@@ -1361,8 +1369,8 @@ export const createInstanceSignedUrl: API.OperationMethod<
   CreateInstanceSignedUrlError,
   Agent37OpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1312, __c82, 0) as any as S.Schema<CreateInstanceSignedUrlRequest>,
-  output: __S(1314, __c82, 2) as any as S.Schema<CreateInstanceSignedUrlResponse>,
+  input: __S(1328, __c83, 0) as any as S.Schema<CreateInstanceSignedUrlRequest>,
+  output: __S(1330, __c83, 2) as any as S.Schema<CreateInstanceSignedUrlResponse>,
   errors: [],
   serviceErrors: Agent37ServiceErrors,
   protocol: Agent37Protocol,
@@ -1379,8 +1387,8 @@ export const createSshKey: API.OperationMethod<
   CreateSshKeyError,
   Agent37OpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1328, __c83, 0) as any as S.Schema<CreateSshKeyRequest>,
-  output: __S(1344, __c84, 0) as any as S.Schema<SshKey>,
+  input: __S(1344, __c84, 0) as any as S.Schema<CreateSshKeyRequest>,
+  output: __S(1360, __c85, 0) as any as S.Schema<SshKey>,
   errors: [],
   serviceErrors: Agent37ServiceErrors,
   protocol: Agent37Protocol,
@@ -1397,8 +1405,8 @@ export const createTemplate: API.OperationMethod<
   CreateTemplateError,
   Agent37OpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1360, __c85, 0) as any as S.Schema<CreateTemplateRequest>,
-  output: __S(1378, __c86, 2) as any as S.Schema<Template>,
+  input: __S(1376, __c86, 0) as any as S.Schema<CreateTemplateRequest>,
+  output: __S(1394, __c87, 2) as any as S.Schema<Template>,
   errors: [],
   serviceErrors: Agent37ServiceErrors,
   protocol: Agent37Protocol,
@@ -1810,7 +1818,7 @@ export const getTemplate: API.OperationMethod<
   Agent37OpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(624, __c39, 0) as any as S.Schema<GetTemplateRequest>,
-  output: __S(1378, __c86, 2) as any as S.Schema<Template>,
+  output: __S(1394, __c87, 2) as any as S.Schema<Template>,
   errors: [],
   serviceErrors: Agent37ServiceErrors,
   protocol: Agent37Protocol,
@@ -2208,15 +2216,33 @@ export const restoreInstance: API.OperationMethod<
   span: "RestoreInstance",
 }));
 
+export type RevokeInstanceSignedUrlError = Agent37OpError;
+/** Revoke a signed URL Stop a link before it expires by sending it back: */
+export const revokeInstanceSignedUrl: API.OperationMethod<
+  RevokeInstanceSignedUrlRequest,
+  RevokeInstanceSignedUrlResponse,
+  RevokeInstanceSignedUrlError,
+  Agent37OpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(1088, __c68, 0) as any as S.Schema<RevokeInstanceSignedUrlRequest>,
+  output: __S(1089, __c68, 1) as any as S.Schema<RevokeInstanceSignedUrlResponse>,
+  errors: [],
+  serviceErrors: Agent37ServiceErrors,
+  protocol: Agent37Protocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "RevokeInstanceSignedUrl",
+}));
+
 export type RunInstanceCronError = Agent37OpError;
-/** Run one now `POST /v1/instances/{id}/crons/{cronId}/run` fires the cron immediately, whether or not it is enabled, without touching its schedule. It answers `202` with the run record as soon as the run is recorded, before the turn is sent, so a run that reads `triggered` here can still end up `skipped` with `wake_failed`. */
+/** Run one now `POST /v1/instances/{id}/crons/{cronId}/run` fires the cron immediately, whether or not it is enabled, without touching its schedule. It answers `202` with the run record as soon as the run is recorded, before the turn is sent, so a run that reads `triggered` here can still end up `skipped` with `instance_limit_reached` or `wake_failed`. */
 export const runInstanceCron: API.OperationMethod<
   RunInstanceCronRequest,
   CronRun,
   RunInstanceCronError,
   Agent37OpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1088, __c68, 0) as any as S.Schema<RunInstanceCronRequest>,
+  input: __S(1104, __c69, 0) as any as S.Schema<RunInstanceCronRequest>,
   output: __S(768, __c48, 0) as any as S.Schema<CronRun>,
   errors: [],
   serviceErrors: Agent37ServiceErrors,
@@ -2234,8 +2260,8 @@ export const sendFeedback: API.OperationMethod<
   SendFeedbackError,
   Agent37OpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1104, __c69, 0) as any as S.Schema<SendFeedbackRequest>,
-  output: __S(1105, __c69, 1) as any as S.Schema<SendFeedbackResponse>,
+  input: __S(1120, __c70, 0) as any as S.Schema<SendFeedbackRequest>,
+  output: __S(1121, __c70, 1) as any as S.Schema<SendFeedbackResponse>,
   errors: [],
   serviceErrors: Agent37ServiceErrors,
   protocol: Agent37Protocol,
@@ -2252,7 +2278,7 @@ export const setInstanceBudget: API.OperationMethod<
   SetInstanceBudgetError,
   Agent37OpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1120, __c70, 0) as any as S.Schema<SetInstanceBudgetRequest>,
+  input: __S(1136, __c71, 0) as any as S.Schema<SetInstanceBudgetRequest>,
   output: __S(400, __c25, 0) as any as S.Schema<InstanceBudget>,
   errors: [],
   serviceErrors: Agent37ServiceErrors,
@@ -2270,8 +2296,8 @@ export const signup: API.OperationMethod<
   SignupError,
   Agent37PublicOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1136, __c71, 0) as any as S.Schema<SignupRequest>,
-  output: __S(1137, __c71, 1) as any as S.Schema<SignupResponse>,
+  input: __S(1152, __c72, 0) as any as S.Schema<SignupRequest>,
+  output: __S(1153, __c72, 1) as any as S.Schema<SignupResponse>,
   errors: [],
   serviceErrors: Agent37ServiceErrors,
   protocol: Agent37PublicProtocol,
@@ -2288,8 +2314,8 @@ export const sleepInstance: API.OperationMethod<
   SleepInstanceError,
   Agent37OpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1152, __c72, 0) as any as S.Schema<SleepInstanceRequest>,
-  output: __S(1153, __c72, 1) as any as S.Schema<SleepInstanceResponse>,
+  input: __S(1168, __c73, 0) as any as S.Schema<SleepInstanceRequest>,
+  output: __S(1169, __c73, 1) as any as S.Schema<SleepInstanceResponse>,
   errors: [],
   serviceErrors: Agent37ServiceErrors,
   protocol: Agent37Protocol,
@@ -2306,8 +2332,8 @@ export const snapshotInstance: API.OperationMethod<
   SnapshotInstanceError,
   Agent37OpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1168, __c73, 0) as any as S.Schema<SnapshotInstanceRequest>,
-  output: __S(1378, __c86, 2) as any as S.Schema<Template>,
+  input: __S(1200, __c75, 0) as any as S.Schema<SnapshotInstanceRequest>,
+  output: __S(1394, __c87, 2) as any as S.Schema<Template>,
   errors: [],
   serviceErrors: Agent37ServiceErrors,
   protocol: Agent37Protocol,
@@ -2324,7 +2350,7 @@ export const startInstance: API.OperationMethod<
   StartInstanceError,
   Agent37OpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1200, __c75, 0) as any as S.Schema<StartInstanceRequest>,
+  input: __S(1216, __c76, 0) as any as S.Schema<StartInstanceRequest>,
   output: __S(1056, __c66, 0) as any as S.Schema<InstanceAck>,
   errors: [],
   serviceErrors: Agent37ServiceErrors,
@@ -2342,7 +2368,7 @@ export const startTemplateBuild: API.OperationMethod<
   StartTemplateBuildError,
   Agent37OpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1217, __c76, 1) as any as S.Schema<StartTemplateBuildRequest>,
+  input: __S(1233, __c77, 1) as any as S.Schema<StartTemplateBuildRequest>,
   output: __S(1056, __c66, 0) as any as S.Schema<StartTemplateBuildResponse>,
   errors: [],
   serviceErrors: Agent37ServiceErrors,
@@ -2360,7 +2386,7 @@ export const stopInstance: API.OperationMethod<
   StopInstanceError,
   Agent37OpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1232, __c77, 0) as any as S.Schema<StopInstanceRequest>,
+  input: __S(1248, __c78, 0) as any as S.Schema<StopInstanceRequest>,
   output: __S(1056, __c66, 0) as any as S.Schema<InstanceAck>,
   errors: [],
   serviceErrors: Agent37ServiceErrors,
@@ -2378,7 +2404,7 @@ export const topUpInstanceBudget: API.OperationMethod<
   TopUpInstanceBudgetError,
   Agent37OpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1248, __c78, 0) as any as S.Schema<TopUpInstanceBudgetRequest>,
+  input: __S(1264, __c79, 0) as any as S.Schema<TopUpInstanceBudgetRequest>,
   output: __S(400, __c25, 0) as any as S.Schema<InstanceBudget>,
   errors: [],
   serviceErrors: Agent37ServiceErrors,
@@ -2396,8 +2422,8 @@ export const updateInstance: API.OperationMethod<
   UpdateInstanceError,
   Agent37OpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1264, __c79, 0) as any as S.Schema<UpdateInstanceRequest>,
-  output: __S(1265, __c79, 1) as any as S.Schema<UpdateInstanceResponse>,
+  input: __S(1280, __c80, 0) as any as S.Schema<UpdateInstanceRequest>,
+  output: __S(1281, __c80, 1) as any as S.Schema<UpdateInstanceResponse>,
   errors: [],
   serviceErrors: Agent37ServiceErrors,
   protocol: Agent37Protocol,
@@ -2414,8 +2440,8 @@ export const updateTemplate: API.OperationMethod<
   UpdateTemplateError,
   Agent37OpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1280, __c80, 0) as any as S.Schema<UpdateTemplateRequest>,
-  output: __S(1378, __c86, 2) as any as S.Schema<Template>,
+  input: __S(1296, __c81, 0) as any as S.Schema<UpdateTemplateRequest>,
+  output: __S(1394, __c87, 2) as any as S.Schema<Template>,
   errors: [],
   serviceErrors: Agent37ServiceErrors,
   protocol: Agent37Protocol,
@@ -2432,8 +2458,8 @@ export const verifyDomain: API.OperationMethod<
   VerifyDomainError,
   Agent37OpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1296, __c81, 0) as any as S.Schema<VerifyDomainRequest>,
-  output: __S(1297, __c81, 1) as any as S.Schema<VerifyDomainResponse>,
+  input: __S(1312, __c82, 0) as any as S.Schema<VerifyDomainRequest>,
+  output: __S(1313, __c82, 1) as any as S.Schema<VerifyDomainResponse>,
   errors: [],
   serviceErrors: Agent37ServiceErrors,
   protocol: Agent37Protocol,
@@ -3626,7 +3652,7 @@ function __c58(j: number): any {
         S.Struct({}).pipe(T.Http({ method: "GET", uri: "/v1/ssh-keys", code: 200 })),
       ).annotate({ identifier: "ListSshKeysRequest" });
     case 1:
-      return S.Array(__S(1344, __c84, 0));
+      return S.Array(__S(1360, __c85, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
@@ -3642,7 +3668,7 @@ function __c59(j: number): any {
         S.Struct({}).pipe(T.Http({ method: "GET", uri: "/v1/templates", code: 200 })),
       ).annotate({ identifier: "ListTemplatesRequest" });
     case 1:
-      return S.Array(__S(1378, __c86, 2));
+      return S.Array(__S(1394, __c87, 2));
     case 2:
       return S.suspend(() =>
         S.Struct({
@@ -3782,6 +3808,23 @@ function __c68(j: number): any {
       return S.suspend(() =>
         S.Struct({
           id: S.String.pipe(T.Label()),
+          url: S.String.pipe(T.SensitiveValue({})),
+        }).pipe(T.Http({ method: "POST", uri: "/v1/instances/{id}/signed-url/revoke", code: 200 })),
+      ).annotate({ identifier: "RevokeInstanceSignedUrlRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          revoked: S.Boolean,
+        }),
+      ).annotate({ identifier: "RevokeInstanceSignedUrlResponse" });
+  }
+}
+function __c69(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          id: S.String.pipe(T.Label()),
           cronId: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({ method: "POST", uri: "/v1/instances/{id}/crons/{cronId}/run", code: 200 }),
@@ -3789,7 +3832,7 @@ function __c68(j: number): any {
       ).annotate({ identifier: "RunInstanceCronRequest" });
   }
 }
-function __c69(j: number): any {
+function __c70(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3807,7 +3850,7 @@ function __c69(j: number): any {
       ).annotate({ identifier: "SendFeedbackResponse" });
   }
 }
-function __c70(j: number): any {
+function __c71(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3818,7 +3861,7 @@ function __c70(j: number): any {
       ).annotate({ identifier: "SetInstanceBudgetRequest" });
   }
 }
-function __c71(j: number): any {
+function __c72(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3842,7 +3885,7 @@ function __c71(j: number): any {
       ).annotate({ identifier: "SignupResponse" });
   }
 }
-function __c72(j: number): any {
+function __c73(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3858,19 +3901,6 @@ function __c72(j: number): any {
           status_reason: S.optional(S.NullOr(__S(512, __c32, 0))),
         }),
       ).annotate({ identifier: "SleepInstanceResponse" });
-  }
-}
-function __c73(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          id: S.String.pipe(T.Label()),
-          name: S.String,
-          description: S.optional(S.String),
-          mode: S.optional(S.String),
-        }).pipe(T.Http({ method: "POST", uri: "/v1/instances/{id}/snapshot", code: 200 })),
-      ).annotate({ identifier: "SnapshotInstanceRequest" });
   }
 }
 function __c74(j: number): any {
@@ -3892,25 +3922,38 @@ function __c75(j: number): any {
       return S.suspend(() =>
         S.Struct({
           id: S.String.pipe(T.Label()),
-        }).pipe(T.Http({ method: "POST", uri: "/v1/instances/{id}/start", code: 200 })),
-      ).annotate({ identifier: "StartInstanceRequest" });
+          name: S.String,
+          description: S.optional(S.String),
+          mode: S.optional(S.String),
+        }).pipe(T.Http({ method: "POST", uri: "/v1/instances/{id}/snapshot", code: 200 })),
+      ).annotate({ identifier: "SnapshotInstanceRequest" });
   }
 }
 function __c76(j: number): any {
   switch (j) {
     case 0:
-      return S.Record(S.String, __S(1392, __c87, 0));
+      return S.suspend(() =>
+        S.Struct({
+          id: S.String.pipe(T.Label()),
+        }).pipe(T.Http({ method: "POST", uri: "/v1/instances/{id}/start", code: 200 })),
+      ).annotate({ identifier: "StartInstanceRequest" });
+  }
+}
+function __c77(j: number): any {
+  switch (j) {
+    case 0:
+      return S.Record(S.String, __S(1408, __c88, 0));
     case 1:
       return S.suspend(() =>
         S.Struct({
           id: S.String.pipe(T.Label()),
           secrets: S.optional(__S(560, __c35, 0)),
-          registry_auth: S.optional(__S(1216, __c76, 0)),
+          registry_auth: S.optional(__S(1232, __c77, 0)),
         }).pipe(T.Http({ method: "POST", uri: "/v1/template-builds/{id}/start", code: 200 })),
       ).annotate({ identifier: "StartTemplateBuildRequest" });
   }
 }
-function __c77(j: number): any {
+function __c78(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3920,7 +3963,7 @@ function __c77(j: number): any {
       ).annotate({ identifier: "StopInstanceRequest" });
   }
 }
-function __c78(j: number): any {
+function __c79(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3932,7 +3975,7 @@ function __c78(j: number): any {
       ).annotate({ identifier: "TopUpInstanceBudgetRequest" });
   }
 }
-function __c79(j: number): any {
+function __c80(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3954,14 +3997,14 @@ function __c79(j: number): any {
       ).annotate({ identifier: "UpdateInstanceResponse" });
   }
 }
-function __c80(j: number): any {
+function __c81(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           name: S.String.pipe(T.Label()),
           image_ref: S.optional(S.String),
-          registry_auth: S.optional(__S(1392, __c87, 0)),
+          registry_auth: S.optional(__S(1408, __c88, 0)),
           description: S.optional(S.String),
           default_port: S.optional(S.NullOr(S.Number)),
           entrypoint: S.optional(S.NullOr(__S(256, __c16, 0))),
@@ -3970,7 +4013,7 @@ function __c80(j: number): any {
       ).annotate({ identifier: "UpdateTemplateRequest" });
   }
 }
-function __c81(j: number): any {
+function __c82(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3987,7 +4030,7 @@ function __c81(j: number): any {
       ).annotate({ identifier: "VerifyDomainResponse" });
   }
 }
-function __c82(j: number): any {
+function __c83(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4004,14 +4047,14 @@ function __c82(j: number): any {
       return S.suspend(() =>
         S.Struct({
           url: S.String.pipe(T.SensitiveValue({})),
-          domain_urls: __S(1313, __c82, 1),
+          domain_urls: __S(1329, __c83, 1),
           port: S.Number,
           expires_at: S.Number,
         }),
       ).annotate({ identifier: "CreateInstanceSignedUrlResponse" });
   }
 }
-function __c83(j: number): any {
+function __c84(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4022,7 +4065,7 @@ function __c83(j: number): any {
       ).annotate({ identifier: "CreateSshKeyRequest" });
   }
 }
-function __c84(j: number): any {
+function __c85(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4036,14 +4079,14 @@ function __c84(j: number): any {
       ).annotate({ identifier: "SshKey" });
   }
 }
-function __c85(j: number): any {
+function __c86(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           name: S.String,
           image_ref: S.String,
-          registry_auth: S.optional(__S(1392, __c87, 0)),
+          registry_auth: S.optional(__S(1408, __c88, 0)),
           description: S.optional(S.String),
           default_port: S.optional(S.Number),
           entrypoint: S.optional(__S(256, __c16, 0)),
@@ -4052,7 +4095,7 @@ function __c85(j: number): any {
       ).annotate({ identifier: "CreateTemplateRequest" });
   }
 }
-function __c86(j: number): any {
+function __c87(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4066,7 +4109,7 @@ function __c86(j: number): any {
         }),
       ).annotate({ identifier: "TemplateRevision" });
     case 1:
-      return S.Array(__S(1376, __c86, 0));
+      return S.Array(__S(1392, __c87, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
@@ -4083,13 +4126,13 @@ function __c86(j: number): any {
           status: S.optional(S.String),
           image_digest: S.optional(S.String),
           public: S.optional(S.Boolean),
-          revisions: S.optional(__S(1377, __c86, 1)),
+          revisions: S.optional(__S(1393, __c87, 1)),
           mode: S.optional(S.String),
         }),
       ).annotate({ identifier: "Template" });
   }
 }
-function __c87(j: number): any {
+function __c88(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>

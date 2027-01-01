@@ -1,54 +1,83 @@
 import * as Cause from "effect/Cause";
+import * as Context from "effect/Context";
 import * as Deferred from "effect/Deferred";
 import * as Effect from "effect/Effect";
 import * as Fiber from "effect/Fiber";
 import * as Logger from "effect/Logger";
 import * as Queue from "effect/Queue";
-import * as Rpc from "effect/rpc/Rpc";
-import * as RpcGroup from "effect/rpc/RpcGroup";
+import * as Redacted from "effect/Redacted";
+import * as Result from "effect/Result";
 import * as Schema from "effect/Schema";
 import * as Stream from "effect/Stream";
 import { describe, expect, test } from "vitest";
 import * as Duplex from "../src/duplex.ts";
+import { SensitiveValue } from "../src/protocol-rest.ts";
+import * as ResponseValidation from "../src/response-validation.ts";
+import { SchemaMismatch } from "../src/response-validation.ts";
+import * as S from "../src/schema-lite.ts";
+import * as T from "../src/trait.ts";
+import { applyErrorMatchers } from "../src/trait.ts";
 
 class PeerError extends Schema.TaggedError<PeerError>()("PeerError", {
   reason: Schema.String,
 }) {}
 
-const Refusal = Schema.Struct({ code: Schema.Number, message: Schema.String });
+class LoginRequired extends applyErrorMatchers(
+  Schema.TaggedError<LoginRequired>()("LoginRequired", { message: Schema.String }),
+  [{ code: -32000 }],
+) {}
 
-const protocol = {
-  requests: RpcGroup.make(
-    Rpc.make("session/new", {
-      payload: { cwd: Schema.String, name: Schema.optional(Schema.String) },
-      success: Schema.Struct({ sessionId: Schema.String }),
-    }),
-    Rpc.make("session/prompt", {
-      payload: { text: Schema.String },
-      success: Schema.Struct({ stopReason: Schema.String }),
-      error: Refusal,
-    }),
-    Rpc.make("session/close"),
-    Rpc.make("not/json", { payload: { bytes: Schema.Uint8Array } }),
-  ),
-  notifications: RpcGroup.make(
-    Rpc.make("session/cancel", { payload: { sessionId: Schema.String } }),
-  ),
-  events: RpcGroup.make(Rpc.make("session/update", { payload: { text: Schema.String } })),
-  asks: RpcGroup.make(
-    Rpc.make("session/request_permission", {
-      payload: { tool: Schema.String },
-      success: Schema.Struct({ optionId: Schema.String }),
-      error: Refusal,
-    }),
-    Rpc.make("fs/read", { payload: { path: Schema.String }, success: Schema.String }),
-  ),
+class Peer extends Context.Service<Peer, Duplex.Connection<PeerError>>()("DuplexTest/Peer") {}
+
+const protocol: Duplex.Protocol<Peer, PeerError> = {
+  connection: Peer,
+  refused: ({ code, message }) => new PeerError({ reason: `refused ${code} ${message}` }),
+  timedOut: (type) => new PeerError({ reason: `timed out ${type}` }),
 };
+
+const newSession = Duplex.request(() => ({
+  protocol,
+  type: "session/new",
+  input: S.Struct({ cwd: S.String, name: S.optional(S.String) }),
+  output: S.Struct({ sessionId: S.String }),
+  errors: [],
+}));
+const prompt = Duplex.request(() => ({
+  protocol,
+  type: "session/prompt",
+  input: S.Struct({ text: S.String, apiKey: S.optional(S.String.pipe(SensitiveValue())) }),
+  output: S.Struct({ stopReason: S.String.pipe(T.Body("stop_reason")) }),
+  errors: [LoginRequired],
+}));
+const closeSession = Duplex.request(() => ({
+  protocol,
+  type: "session/close",
+  input: S.Struct({}),
+  output: S.Struct({}),
+  errors: [],
+  timeout: "20 millis",
+}));
+const cancel = Duplex.notify(() => ({
+  protocol,
+  type: "session/cancel",
+  input: S.Struct({ sessionId: S.String }),
+}));
+const Update = S.Struct({ text: S.String });
+const updates = Duplex.events(() => ({ protocol, type: "session/update", input: Update }));
+interface Tree {
+  readonly name?: string | undefined;
+  readonly child?: Tree | undefined;
+}
+const Tree: S.Schema<Tree> = S.Struct({
+  name: S.optional(S.String.pipe(T.Body("tree_name"))),
+  child: S.optional(S.suspend((): S.Schema<Tree> => Tree)),
+});
+const trees = Duplex.events(() => ({ protocol, type: "session/tree", input: Tree }));
 
 /** The other side: plain JSON in and out. */
 const connectPeer = Effect.fn(function* (
   options: {
-    readonly handlers?: Duplex.Handlers<RpcGroup.Rpcs<typeof protocol.asks>>;
+    readonly handlers?: Duplex.Handlers;
     readonly eventBuffer?: number;
     readonly closeOnOverflow?: boolean;
   } = {},
@@ -57,7 +86,24 @@ const connectPeer = Effect.fn(function* (
   const inbox = yield* Queue.unbounded<string, PeerError | Cause.Done>();
   let closes = 0;
   const connection = yield* Duplex.open({
-    protocol,
+    events: [
+      { type: "session/update", input: Update },
+      { type: "session/tree", input: Tree },
+    ],
+    asks: [
+      {
+        key: "onRequestPermission",
+        type: "session/request_permission",
+        input: S.Struct({ tool: S.String }),
+        output: S.Struct({ optionId: S.String }),
+      },
+      {
+        key: "onReadFile",
+        type: "fs/read",
+        input: S.Struct({ path: S.String }),
+        output: S.Struct({ text: S.String }),
+      },
+    ],
     wire: Duplex.jsonRpc({ onUnreadable: () => new PeerError({ reason: "unreadable" }) }),
     transport: {
       pull: Effect.map(Queue.take(inbox), (frame) => [frame]),
@@ -66,13 +112,15 @@ const connectPeer = Effect.fn(function* (
         closes += 1;
       }),
     },
-    onInvalid: ({ method }) => new PeerError({ reason: `invalid ${method}` }),
+    onInvalid: ({ type }) => new PeerError({ reason: `invalid ${type}` }),
     onClosed: () => new PeerError({ reason: "closed" }),
-    onOverflow: (method) => new PeerError({ reason: `overflow ${method}` }),
+    onOverflow: (type) => new PeerError({ reason: `overflow ${type}` }),
     ...options,
   });
+  const on = <A, E>(call: Effect.Effect<A, E, Peer>) =>
+    Effect.provideService(call, Peer, connection);
   return {
-    connection,
+    on,
     /** The next message we sent. */
     next: Effect.map(Queue.take(sent), (text) => JSON.parse(text)),
     say: (message: object) =>
@@ -80,12 +128,16 @@ const connectPeer = Effect.fn(function* (
     sayText: (text: string) => Effect.asVoid(Queue.offer(inbox, text)),
     hangUp: Effect.asVoid(Queue.end(inbox)),
     drop: (reason: string) => Effect.asVoid(Queue.fail(inbox, new PeerError({ reason }))),
+    crash: (defect: unknown) => Effect.asVoid(Queue.failCause(inbox, Cause.die(defect))),
     closes: () => closes,
   };
 });
 
 const run = <A, E>(effect: Effect.Effect<A, E, never>) =>
   Effect.runPromise(effect.pipe(Effect.timeout("5 seconds")));
+
+const strict = <A, E, R>(effect: Effect.Effect<A, E, R>) =>
+  scoped(Effect.provide(effect, ResponseValidation.strict));
 
 const scoped = <A, E, R>(effect: Effect.Effect<A, E, R>) =>
   run(Effect.scoped(effect) as Effect.Effect<A, E, never>);
@@ -94,12 +146,10 @@ describe("messages", () => {
   test("a request gets the reply with its id, in any order", () =>
     scoped(
       Effect.gen(function* () {
-        const { connection, next, say } = yield* connectPeer();
-        const first = yield* Effect.forkChild(
-          connection.request("session/new", { cwd: "/a", name: undefined }),
-        );
+        const { on, next, say } = yield* connectPeer();
+        const first = yield* Effect.forkChild(on(newSession({ cwd: "/a", name: undefined })));
         const one = yield* next;
-        const second = yield* Effect.forkChild(connection.request("session/new", { cwd: "/b" }));
+        const second = yield* Effect.forkChild(on(newSession({ cwd: "/b" })));
         const two = yield* next;
         expect([one, two]).toEqual([
           { jsonrpc: "2.0", id: 1, method: "session/new", params: { cwd: "/a" } },
@@ -115,35 +165,50 @@ describe("messages", () => {
   test("a request with no result accepts any result", () =>
     scoped(
       Effect.gen(function* () {
-        const { connection, next, say } = yield* connectPeer();
-        const fiber = yield* Effect.forkChild(connection.request("session/close", undefined));
+        const { on, next, say } = yield* connectPeer();
+        const fiber = yield* Effect.forkChild(on(closeSession()));
         const sent = yield* next;
         expect(sent).toEqual({ jsonrpc: "2.0", id: 1, method: "session/close" });
         yield* say({ id: sent.id, result: { ignored: true } });
-        expect(yield* Fiber.join(fiber)).toBeUndefined();
+        yield* Fiber.join(fiber);
+      }),
+    ));
+
+  test("wire names, secrets and a missing reply follow the operation", () =>
+    scoped(
+      Effect.gen(function* () {
+        const { on, next, say } = yield* connectPeer();
+        const fiber = yield* Effect.forkChild(
+          on(prompt({ text: "hi", apiKey: Redacted.make("k") })),
+        );
+        const sent = yield* next;
+        expect(sent.params).toEqual({ text: "hi", apiKey: "k" });
+        yield* say({ id: sent.id, result: { stop_reason: "end" } });
+        expect(yield* Fiber.join(fiber)).toEqual({ stopReason: "end" });
+        expect(yield* Effect.flip(on(closeSession()))).toEqual(
+          new PeerError({ reason: "timed out session/close" }),
+        );
       }),
     ));
 
   test("a refusal is the request's typed error", () =>
     scoped(
       Effect.gen(function* () {
-        const { connection, next, say } = yield* connectPeer();
-        const fiber = yield* Effect.forkChild(
-          Effect.flip(connection.request("session/prompt", { text: "hi" })),
-        );
+        const { on, next, say } = yield* connectPeer();
+        const fiber = yield* Effect.forkChild(Effect.flip(on(prompt({ text: "hi" }))));
         yield* say({ id: (yield* next).id, error: { code: -32000, message: "log in" } });
-        expect(yield* Fiber.join(fiber)).toEqual({
-          code: -32000,
-          message: "log in",
-        });
+        expect(yield* Fiber.join(fiber)).toEqual(new LoginRequired({ message: "log in" }));
+        const other = yield* Effect.forkChild(Effect.flip(on(prompt({ text: "hi" }))));
+        yield* say({ id: (yield* next).id, error: { code: 7, message: "busy" } });
+        expect(yield* Fiber.join(other)).toEqual(new PeerError({ reason: "refused 7 busy" }));
       }),
     ));
 
   test("a notification carries no id and waits for nothing", () =>
     scoped(
       Effect.gen(function* () {
-        const { connection, next } = yield* connectPeer();
-        yield* connection.notify("session/cancel", { sessionId: "s1" });
+        const { on, next } = yield* connectPeer();
+        yield* on(cancel({ sessionId: "s1" }));
         expect(yield* next).toEqual({
           jsonrpc: "2.0",
           method: "session/cancel",
@@ -155,15 +220,15 @@ describe("messages", () => {
   test("events that arrive before anyone reads are kept, in order", () =>
     scoped(
       Effect.gen(function* () {
-        const { connection, say, hangUp } = yield* connectPeer();
+        const { on, say, hangUp } = yield* connectPeer();
         yield* say({ method: "session/update", params: { text: "one" } });
         yield* say({ method: "not/ours", params: {} });
         yield* say({ method: "session/update", params: { text: "two" } });
         yield* hangUp;
         yield* Effect.sleep(20);
-        expect(yield* Stream.runCollect(connection.events("session/update"))).toEqual([
-          { text: "one" },
-          { text: "two" },
+        expect(yield* on(Stream.runCollect(updates()))).toEqual([
+          Result.succeed({ text: "one" }),
+          Result.succeed({ text: "two" }),
         ]);
       }),
     ));
@@ -175,9 +240,9 @@ describe("asks", () => {
       Effect.gen(function* () {
         const { next, say } = yield* connectPeer({
           handlers: {
-            "session/request_permission": ({ tool }) =>
+            onRequestPermission: ({ tool }) =>
               tool === "rm"
-                ? Effect.fail({ code: -32001, message: "denied" })
+                ? Effect.fail(new Duplex.AskRefused({ code: -32001, message: "denied" }))
                 : Effect.succeed({ optionId: `allow-${tool}` }),
           },
         });
@@ -192,48 +257,69 @@ describe("asks", () => {
       }),
     ));
 
+  test("a refusal without a code keeps its message", () =>
+    scoped(
+      Effect.gen(function* () {
+        const { next, say } = yield* connectPeer({
+          handlers: {
+            onRequestPermission: () => Effect.fail(new Duplex.AskRefused({ message: "not now" })),
+          },
+        });
+        yield* say({ id: 1, method: "session/request_permission", params: { tool: "ls" } });
+        expect(yield* next).toEqual({
+          jsonrpc: "2.0",
+          id: 1,
+          error: { code: -32603, message: "not now" },
+        });
+      }),
+    ));
+
   test("no handler, a bad payload and a crash each get their JSON-RPC code", async () => {
     const logged: unknown[] = [];
     const logger = Logger.make(({ message }) => logged.push(message));
-    await scoped(
+    await strict(
       Effect.gen(function* () {
-        const { connection, next, say } = yield* connectPeer({
+        const { on, next, say } = yield* connectPeer({
           handlers: {
-            "session/request_permission": () => {
+            onRequestPermission: () => {
               throw new Error("secret detail");
             },
           },
         });
         yield* say({ id: 1, method: "fs/read", params: { path: "/a" } });
         expect((yield* next).error).toEqual({ code: -32601, message: "Method not found" });
-        yield* say({ id: 2, method: "session/request_permission", params: { tool: 1 } });
+        yield* say({ id: 2, method: "session/request_permission", params: { tool: 987654 } });
         expect((yield* next).error.code).toBe(-32602);
         yield* say({ id: 3, method: "session/request_permission", params: { tool: "ls" } });
         expect((yield* next).error).toEqual({ code: -32603, message: "Internal error" });
-        yield* connection.notify("session/cancel", { sessionId: "still open" });
+        yield* on(cancel({ sessionId: "still open" }));
         expect((yield* next).method).toBe("session/cancel");
       }).pipe(Effect.provide(Logger.layer([logger]))),
     );
     expect(logged).toEqual([
+      [
+        "Refused a session/request_permission request that can't be read",
+        expect.any(SchemaMismatch),
+      ],
       ["The handler of session/request_permission crashed", new Error("secret detail")],
     ]);
+    expect(String((logged[0] as unknown[])[1])).not.toContain("987654");
   });
 
   test("a slow handler holds up nothing else", () =>
     scoped(
       Effect.gen(function* () {
         const gate = yield* Deferred.make<void>();
-        const { connection, next, say } = yield* connectPeer({
+        const { on, next, say } = yield* connectPeer({
           handlers: {
-            "session/request_permission": () =>
-              Effect.as(Deferred.await(gate), { optionId: "late" }),
-            "fs/read": ({ path }) => Effect.succeed(path),
+            onRequestPermission: () => Effect.as(Deferred.await(gate), { optionId: "late" }),
+            onReadFile: ({ path }) => Effect.succeed({ text: path }),
           },
         });
         yield* say({ id: "slow", method: "session/request_permission", params: { tool: "ls" } });
         yield* say({ id: "fast", method: "fs/read", params: { path: "/a" } });
-        expect(yield* next).toEqual({ jsonrpc: "2.0", id: "fast", result: "/a" });
-        const fiber = yield* Effect.forkChild(connection.request("session/new", { cwd: "/" }));
+        expect(yield* next).toEqual({ jsonrpc: "2.0", id: "fast", result: { text: "/a" } });
+        const fiber = yield* Effect.forkChild(on(newSession({ cwd: "/" })));
         yield* say({ id: (yield* next).id, result: { sessionId: "s" } });
         expect(yield* Fiber.join(fiber)).toEqual({ sessionId: "s" });
         yield* Deferred.succeed(gate, undefined);
@@ -248,7 +334,7 @@ describe("asks", () => {
         const stopped = yield* Deferred.make<void>();
         const { say, hangUp } = yield* connectPeer({
           handlers: {
-            "session/request_permission": () =>
+            onRequestPermission: () =>
               Deferred.succeed(started, undefined).pipe(
                 Effect.andThen(Effect.never),
                 Effect.onInterrupt(() => Deferred.succeed(stopped, undefined)),
@@ -265,52 +351,71 @@ describe("asks", () => {
 
 describe("failures are typed", () => {
   test("a reply that does not match its schema", () =>
-    scoped(
+    strict(
       Effect.gen(function* () {
-        const { connection, next, say } = yield* connectPeer();
-        const fiber = yield* Effect.forkChild(
-          Effect.flip(connection.request("session/new", { cwd: "/" })),
-        );
+        const { on, next, say } = yield* connectPeer();
+        const fiber = yield* Effect.forkChild(Effect.flip(on(newSession({ cwd: "/" }))));
         yield* say({ id: (yield* next).id, result: { sessionId: 1 } });
         expect(yield* Fiber.join(fiber)).toEqual(new PeerError({ reason: "invalid session/new" }));
       }),
     ));
 
-  test("a payload that does not match its schema is not sent", () =>
+  test("an input that can't be sent", () =>
     scoped(
       Effect.gen(function* () {
-        const { connection } = yield* connectPeer();
-        const error = yield* Effect.flip(connection.request("session/new", { cwd: 1 as never }));
-        expect(error).toEqual(new PeerError({ reason: "invalid session/new" }));
-        expect(
-          yield* Effect.flip(connection.request("not/json", { bytes: new Uint8Array([1]) })),
-        ).toEqual(new PeerError({ reason: "invalid not/json" }));
+        const { on } = yield* connectPeer();
+        const cyclic: Record<string, unknown> = { cwd: "/" };
+        cyclic.self = cyclic;
+        expect(yield* Effect.flip(on(newSession(cyclic)))).toEqual(
+          new PeerError({ reason: "invalid session/new" }),
+        );
       }),
     ));
 
-  test("an event that does not match its schema fails its stream only", () =>
+  test("an event that does not match its schema is a failed item, and its stream goes on", () =>
+    strict(
+      Effect.gen(function* () {
+        const { on, say, hangUp } = yield* connectPeer();
+        yield* say({ method: "session/update", params: { text: "one" } });
+        yield* say({ method: "session/update", params: { text: 1 } });
+        yield* say({ method: "session/update", params: { text: "two" } });
+        yield* hangUp;
+        expect(yield* on(Stream.runCollect(updates()))).toEqual([
+          Result.succeed({ text: "one" }),
+          Result.fail(new PeerError({ reason: "invalid session/update" })),
+          Result.succeed({ text: "two" }),
+        ]);
+      }),
+    ));
+
+  test("an event nested too deep to read is a failed item, and the connection goes on", () =>
     scoped(
       Effect.gen(function* () {
-        const { connection, next, say } = yield* connectPeer();
-        yield* say({ method: "session/update", params: { text: 1 } });
-        const error = yield* Effect.flip(Stream.runDrain(connection.events("session/update")));
-        expect(error).toEqual(new PeerError({ reason: "invalid session/update" }));
-        yield* connection.notify("session/cancel", { sessionId: "still open" });
-        expect((yield* next).method).toBe("session/cancel");
+        const { on, next, say, sayText, hangUp } = yield* connectPeer();
+        const depth = 200_000;
+        const params = `${'{"child":'.repeat(depth)}{}${"}".repeat(depth)}`;
+        yield* sayText(`{"jsonrpc":"2.0","method":"session/tree","params":${params}}`);
+        yield* say({ method: "session/tree", params: { tree_name: "next" } });
+        const fiber = yield* Effect.forkChild(on(newSession({ cwd: "/" })));
+        yield* say({ id: (yield* next).id, result: { sessionId: "s" } });
+        expect(yield* Fiber.join(fiber)).toEqual({ sessionId: "s" });
+        yield* hangUp;
+        expect(yield* on(Stream.runCollect(trees()))).toEqual([
+          Result.fail(new PeerError({ reason: "invalid session/tree" })),
+          Result.succeed({ name: "next" }),
+        ]);
       }),
     ));
 
   test("an unreadable frame fails the waiting requests and keeps the connection", () =>
     scoped(
       Effect.gen(function* () {
-        const { connection, next, say, sayText } = yield* connectPeer();
-        const fiber = yield* Effect.forkChild(
-          Effect.flip(connection.request("session/new", { cwd: "/" })),
-        );
+        const { on, next, say, sayText } = yield* connectPeer();
+        const fiber = yield* Effect.forkChild(Effect.flip(on(newSession({ cwd: "/" }))));
         yield* next;
         yield* sayText("{oops");
         expect(yield* Fiber.join(fiber)).toEqual(new PeerError({ reason: "unreadable" }));
-        const again = yield* Effect.forkChild(connection.request("session/new", { cwd: "/" }));
+        const again = yield* Effect.forkChild(on(newSession({ cwd: "/" })));
         yield* say({ id: (yield* next).id, result: { sessionId: "s" } });
         expect(yield* Fiber.join(again)).toEqual({ sessionId: "s" });
       }),
@@ -319,46 +424,57 @@ describe("failures are typed", () => {
   test("a dropped connection fails waiting requests, event streams and later calls", () =>
     scoped(
       Effect.gen(function* () {
-        const { connection, next, drop, closes } = yield* connectPeer();
-        const fiber = yield* Effect.forkChild(
-          Effect.flip(connection.request("session/new", { cwd: "/" })),
-        );
+        const { on, next, drop, closes } = yield* connectPeer();
+        const fiber = yield* Effect.forkChild(Effect.flip(on(newSession({ cwd: "/" }))));
         yield* next;
         yield* drop("network");
         const dropped = new PeerError({ reason: "network" });
         expect(yield* Fiber.join(fiber)).toEqual(dropped);
-        expect(yield* Effect.flip(Stream.runDrain(connection.events("session/update")))).toEqual(
-          dropped,
-        );
-        expect(yield* Effect.flip(connection.request("session/new", { cwd: "/" }))).toEqual(
-          dropped,
-        );
-        expect(yield* Effect.flip(connection.notify("session/cancel", { sessionId: "s" }))).toEqual(
-          dropped,
-        );
+        expect(yield* Effect.flip(on(Stream.runDrain(updates())))).toEqual(dropped);
+        expect(yield* Effect.flip(on(newSession({ cwd: "/" })))).toEqual(dropped);
+        expect(yield* Effect.flip(on(cancel({ sessionId: "s" })))).toEqual(dropped);
         expect(closes()).toBe(1);
       }),
     ));
 
+  test("a defect while reading ends the connection, with a warning", async () => {
+    const logged: unknown[] = [];
+    const logger = Logger.make(({ logLevel, message }) => logged.push([logLevel, message]));
+    await scoped(
+      Effect.gen(function* () {
+        const { on, next, crash, closes } = yield* connectPeer();
+        const fiber = yield* Effect.forkChild(Effect.flip(on(newSession({ cwd: "/" }))));
+        yield* next;
+        yield* crash(new Error("bug"));
+        const crashed = new PeerError({ reason: "invalid incoming" });
+        expect(yield* Fiber.join(fiber)).toEqual(crashed);
+        expect(yield* Effect.flip(on(Stream.runDrain(updates())))).toEqual(crashed);
+        expect(yield* Effect.flip(on(newSession({ cwd: "/" })))).toEqual(crashed);
+        expect(closes()).toBe(1);
+      }).pipe(Effect.provide(Logger.layer([logger]))),
+    );
+    expect(logged).toEqual([
+      ["Warn", ["Closed the connection: reading a message crashed", new Error("bug")]],
+    ]);
+  });
+
   test("a clean close ends event streams and fails waiting requests", () =>
     scoped(
       Effect.gen(function* () {
-        const { connection, next, hangUp } = yield* connectPeer();
-        const fiber = yield* Effect.forkChild(
-          Effect.flip(connection.request("session/new", { cwd: "/" })),
-        );
+        const { on, next, hangUp } = yield* connectPeer();
+        const fiber = yield* Effect.forkChild(Effect.flip(on(newSession({ cwd: "/" }))));
         yield* next;
         yield* hangUp;
         expect(yield* Fiber.join(fiber)).toEqual(new PeerError({ reason: "closed" }));
-        yield* Stream.runDrain(connection.events("session/update"));
+        yield* on(Stream.runDrain(updates()));
       }),
     ));
 
   test("a call after the scope closed fails", () =>
     run(
       Effect.gen(function* () {
-        const { connection, closes } = yield* Effect.scoped(connectPeer());
-        const error = yield* Effect.flip(connection.request("session/new", { cwd: "/" }));
+        const { on, closes } = yield* Effect.scoped(connectPeer());
+        const error = yield* Effect.flip(on(newSession({ cwd: "/" })));
         expect(error).toEqual(new PeerError({ reason: "closed" }));
         expect(closes()).toBe(1);
       }) as Effect.Effect<void>,
@@ -368,14 +484,14 @@ describe("failures are typed", () => {
     scoped(
       Effect.gen(function* () {
         for (const closeOnOverflow of [false, true]) {
-          const { connection, say, closes } = yield* connectPeer({
+          const { on, say, closes } = yield* connectPeer({
             eventBuffer: 2,
             closeOnOverflow,
           });
           for (const text of ["1", "2", "3"])
             yield* say({ method: "session/update", params: { text } });
           yield* Effect.sleep(20);
-          const error = yield* Effect.flip(Stream.runDrain(connection.events("session/update")));
+          const error = yield* Effect.flip(on(Stream.runDrain(updates())));
           expect(error).toEqual(new PeerError({ reason: "overflow session/update" }));
           expect(closes()).toBe(closeOnOverflow ? 1 : 0);
         }
@@ -385,13 +501,13 @@ describe("failures are typed", () => {
   test("an interrupted request ignores its late reply", () =>
     scoped(
       Effect.gen(function* () {
-        const { connection, next, say } = yield* connectPeer();
-        const timedOut = yield* connection
-          .request("session/new", { cwd: "/" })
-          .pipe(Effect.timeoutOption("20 millis"));
+        const { on, next, say } = yield* connectPeer();
+        const timedOut = yield* on(newSession({ cwd: "/" })).pipe(
+          Effect.timeoutOption("20 millis"),
+        );
         expect(timedOut._tag).toBe("None");
         yield* say({ id: (yield* next).id, result: { sessionId: "late" } });
-        const fiber = yield* Effect.forkChild(connection.request("session/new", { cwd: "/" }));
+        const fiber = yield* Effect.forkChild(on(newSession({ cwd: "/" })));
         yield* say({ id: (yield* next).id, result: { sessionId: "s" } });
         expect(yield* Fiber.join(fiber)).toEqual({ sessionId: "s" });
       }),

@@ -2749,6 +2749,8 @@ export interface IsolateDBInstanceResponse {
   RequestId?: string | undefined;
 }
 export interface LockAccountRequest {
+  InstanceId: string;
+  Accounts: AccountList;
   /** Region the call goes to (`X-TC-Region`), e.g. `ap-guangzhou`. Overrides the `Region` layer and the credentials' region. Leave it unset for a product that is not regional. */
   region?: string | undefined;
 }
@@ -3435,6 +3437,8 @@ export interface SwitchForUpgradeResponse {
   RequestId?: string | undefined;
 }
 export interface UnlockAccountRequest {
+  InstanceId: string;
+  Accounts: AccountList;
   /** Region the call goes to (`X-TC-Region`), e.g. `ap-guangzhou`. Overrides the `Region` layer and the credentials' region. Leave it unset for a product that is not regional. */
   region?: string | undefined;
 }
@@ -7212,6 +7216,8 @@ function __c25(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          InstanceId: S.String,
+          Accounts: __S(993, __c31, 1),
           region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
         }).pipe(T.Action({ service: "cdb", version: "2017-03-20", action: "LockAccount" })),
       ).annotate({ identifier: "LockAccountRequest" });
@@ -8443,6 +8449,8 @@ function __c96(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          InstanceId: S.String,
+          Accounts: __S(993, __c31, 1),
           region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
         }).pipe(T.Action({ service: "cdb", version: "2017-03-20", action: "UnlockAccount" })),
       ).annotate({ identifier: "UnlockAccountRequest" });

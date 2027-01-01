@@ -133,25 +133,25 @@ export interface GoogleFirestoreAdminV1beta2IndexField {
 }
 export type GoogleFirestoreAdminV1beta2IndexFieldList =
   Array<GoogleFirestoreAdminV1beta2IndexField>;
+export type GoogleFirestoreAdminV1beta2IndexQueryScopeEnum =
+  | "QUERY_SCOPE_UNSPECIFIED"
+  | "COLLECTION"
+  | "COLLECTION_GROUP";
 export type GoogleFirestoreAdminV1beta2IndexStateEnum =
   | "STATE_UNSPECIFIED"
   | "CREATING"
   | "READY"
   | "NEEDS_REPAIR";
-export type GoogleFirestoreAdminV1beta2IndexQueryScopeEnum =
-  | "QUERY_SCOPE_UNSPECIFIED"
-  | "COLLECTION"
-  | "COLLECTION_GROUP";
 /** Cloud Firestore indexes enable simple and complex queries against documents in a database. */
 export interface GoogleFirestoreAdminV1beta2Index {
-  /** Output only. A server defined name for this index. The form of this name for composite indexes will be: `projects/{project_id}/databases/{database_id}/collectionGroups/{collection_id}/indexes/{composite_index_id}` For single field indexes, this field will be empty. */
-  name?: string | undefined;
   /** The fields supported by this index. For composite indexes, this is always 2 or more fields. The last field entry is always for the field path `__name__`. If, on creation, `__name__` was not specified as the last field, it will be added automatically with the same direction as that of the last field defined. If the final field in a composite index is not directional, the `__name__` will be ordered ASCENDING (unless explicitly specified). For single field indexes, this will always be exactly one entry with a field path equal to the field path of the associated field. */
   fields?: GoogleFirestoreAdminV1beta2IndexFieldList | undefined;
-  /** Output only. The serving state of the index. */
-  state?: GoogleFirestoreAdminV1beta2IndexStateEnum | (string & {}) | undefined;
   /** Indexes with a collection query scope specified allow queries against a collection that is the child of a specific document, specified at query time, and that has the same collection id. Indexes with a collection group query scope specified allow queries against all collections descended from a specific document, specified at query time, and that have the same collection id as this index. */
   queryScope?: GoogleFirestoreAdminV1beta2IndexQueryScopeEnum | (string & {}) | undefined;
+  /** Output only. The serving state of the index. */
+  state?: GoogleFirestoreAdminV1beta2IndexStateEnum | (string & {}) | undefined;
+  /** Output only. A server defined name for this index. The form of this name for composite indexes will be: `projects/{project_id}/databases/{database_id}/collectionGroups/{collection_id}/indexes/{composite_index_id}` For single field indexes, this field will be empty. */
+  name?: string | undefined;
 }
 export interface CreateProjectsDatabasesCollectionGroupsIndexesRequest extends GoogleFirestoreAdminV1beta2Index {
   /** A parent name of the form `projects/{project_id}/databases/{database_id}/collectionGroups/{collection_id}` */
@@ -170,16 +170,16 @@ export interface Status {
 }
 /** This resource represents a long-running operation that is the result of a network API call. */
 export interface GoogleLongrunningOperation {
-  /** The normal, successful response of the operation. If the original method returns no data on success, such as `Delete`, the response is `google.protobuf.Empty`. If the original method is standard `Get`/`Create`/`Update`, the response should be the resource. For other methods, the response should have the type `XxxResponse`, where `Xxx` is the original method name. For example, if the original method name is `TakeSnapshot()`, the inferred response type is `TakeSnapshotResponse`. */
-  response?: DocumentMap | undefined;
-  /** Service-specific metadata associated with the operation. It typically contains progress information and common metadata such as create time. Some services might not provide such metadata. Any method that returns a long-running operation should document the metadata type, if any. */
-  metadata?: DocumentMap | undefined;
   /** The server-assigned name, which is only unique within the same service that originally returns it. If you use the default HTTP mapping, the `name` should be a resource name ending with `operations/{unique_id}`. */
   name?: string | undefined;
-  /** If the value is `false`, it means the operation is still in progress. If `true`, the operation is completed, and either `error` or `response` is available. */
-  done?: boolean | undefined;
   /** The error result of the operation in case of failure or cancellation. */
   error?: Status | undefined;
+  /** If the value is `false`, it means the operation is still in progress. If `true`, the operation is completed, and either `error` or `response` is available. */
+  done?: boolean | undefined;
+  /** Service-specific metadata associated with the operation. It typically contains progress information and common metadata such as create time. Some services might not provide such metadata. Any method that returns a long-running operation should document the metadata type, if any. */
+  metadata?: DocumentMap | undefined;
+  /** The normal, successful response of the operation. If the original method returns no data on success, such as `Delete`, the response is `google.protobuf.Empty`. If the original method is standard `Get`/`Create`/`Update`, the response should be the resource. For other methods, the response should have the type `XxxResponse`, where `Xxx` is the original method name. For example, if the original method name is `TakeSnapshot()`, the inferred response type is `TakeSnapshotResponse`. */
+  response?: DocumentMap | undefined;
 }
 export interface DeleteProjectsDatabasesCollectionGroupsIndexesRequest {
   /** Selector specifying which fields to include in a partial response. */
@@ -192,10 +192,10 @@ export interface Empty {}
 export type StringList = Array<string>;
 /** The request for FirestoreAdmin.ExportDocuments. */
 export interface GoogleFirestoreAdminV1beta2ExportDocumentsRequest {
-  /** The output URI. Currently only supports Google Cloud Storage URIs of the form: `gs://BUCKET_NAME[/NAMESPACE_PATH]`, where `BUCKET_NAME` is the name of the Google Cloud Storage bucket and `NAMESPACE_PATH` is an optional Google Cloud Storage namespace path. When choosing a name, be sure to consider Google Cloud Storage naming guidelines: https://cloud.google.com/storage/docs/naming. If the URI is a bucket (without a namespace path), a prefix will be generated based on the start time. */
-  outputUriPrefix?: string | undefined;
   /** Which collection ids to export. Unspecified means all collections. */
   collectionIds?: StringList | undefined;
+  /** The output URI. Currently only supports Google Cloud Storage URIs of the form: `gs://BUCKET_NAME[/NAMESPACE_PATH]`, where `BUCKET_NAME` is the name of the Google Cloud Storage bucket and `NAMESPACE_PATH` is an optional Google Cloud Storage namespace path. When choosing a name, be sure to consider Google Cloud Storage naming guidelines: https://cloud.google.com/storage/docs/naming. If the URI is a bucket (without a namespace path), a prefix will be generated based on the start time. */
+  outputUriPrefix?: string | undefined;
 }
 export interface ExportDocumentsProjectsDatabasesRequest extends GoogleFirestoreAdminV1beta2ExportDocumentsRequest {
   /** Selector specifying which fields to include in a partial response. */
@@ -236,10 +236,10 @@ export interface GetProjectsDatabasesCollectionGroupsIndexesRequest {
 }
 /** The request for FirestoreAdmin.ImportDocuments. */
 export interface GoogleFirestoreAdminV1beta2ImportDocumentsRequest {
-  /** Location of the exported files. This must match the output_uri_prefix of an ExportDocumentsResponse from an export that has completed successfully. See: google.firestore.admin.v1beta2.ExportDocumentsResponse.output_uri_prefix. */
-  inputUriPrefix?: string | undefined;
   /** Which collection ids to import. Unspecified means all collections included in the import. */
   collectionIds?: StringList | undefined;
+  /** Location of the exported files. This must match the output_uri_prefix of an ExportDocumentsResponse from an export that has completed successfully. See: google.firestore.admin.v1beta2.ExportDocumentsResponse.output_uri_prefix. */
+  inputUriPrefix?: string | undefined;
 }
 export interface ImportDocumentsProjectsDatabasesRequest extends GoogleFirestoreAdminV1beta2ImportDocumentsRequest {
   /** Selector specifying which fields to include in a partial response. */
@@ -262,29 +262,29 @@ export interface ListProjectsDatabasesCollectionGroupsFieldsRequest {
 export type GoogleFirestoreAdminV1beta2FieldList = Array<GoogleFirestoreAdminV1beta2Field>;
 /** The response for FirestoreAdmin.ListFields. */
 export interface GoogleFirestoreAdminV1beta2ListFieldsResponse {
-  /** A page token that may be used to request another page of results. If blank, this is the last page. */
-  nextPageToken?: string | undefined;
   /** The requested fields. */
   fields?: GoogleFirestoreAdminV1beta2FieldList | undefined;
+  /** A page token that may be used to request another page of results. If blank, this is the last page. */
+  nextPageToken?: string | undefined;
 }
 export interface ListProjectsDatabasesCollectionGroupsIndexesRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  /** The number of results to return. */
-  pageSize?: number | undefined;
-  /** The filter to apply to list results. */
-  filter?: string | undefined;
   /** A parent name of the form `projects/{project_id}/databases/{database_id}/collectionGroups/{collection_id}` */
   parent: string;
   /** A page token, returned from a previous call to FirestoreAdmin.ListIndexes, that may be used to get the next page of results. */
   pageToken?: string | undefined;
+  /** The number of results to return. */
+  pageSize?: number | undefined;
+  /** The filter to apply to list results. */
+  filter?: string | undefined;
 }
 /** The response for FirestoreAdmin.ListIndexes. */
 export interface GoogleFirestoreAdminV1beta2ListIndexesResponse {
-  /** A page token that may be used to request another page of results. If blank, this is the last page. */
-  nextPageToken?: string | undefined;
   /** The requested indexes. */
   indexes?: GoogleFirestoreAdminV1beta2IndexList | undefined;
+  /** A page token that may be used to request another page of results. If blank, this is the last page. */
+  nextPageToken?: string | undefined;
 }
 export interface PatchProjectsDatabasesCollectionGroupsFieldsRequest extends Omit<
   GoogleFirestoreAdminV1beta2Field,
@@ -512,8 +512,8 @@ function __c0(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          nextPageToken: S.optional(S.String),
           fields: S.optional(__S(1, __c0, 1)),
+          nextPageToken: S.optional(S.String),
         }),
       ).annotate({ identifier: "GoogleFirestoreAdminV1beta2ListFieldsResponse" });
   }
@@ -524,10 +524,10 @@ function __c1(j: number): any {
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
-          pageSize: S.optional(S.Number.pipe(T.Query())),
-          filter: S.optional(S.String.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
           pageToken: S.optional(S.String.pipe(T.Query())),
+          pageSize: S.optional(S.Number.pipe(T.Query())),
+          filter: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -539,8 +539,8 @@ function __c1(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          nextPageToken: S.optional(S.String),
           indexes: S.optional(__S(40, __c10, 0)),
+          nextPageToken: S.optional(S.String),
         }),
       ).annotate({ identifier: "GoogleFirestoreAdminV1beta2ListIndexesResponse" });
   }
@@ -602,11 +602,11 @@ function __c4(j: number): any {
     case 3:
       return S.suspend(() =>
         S.Struct({
-          response: S.optional(__S(16, __c4, 0)),
-          metadata: S.optional(__S(16, __c4, 0)),
           name: S.optional(S.String),
-          done: S.optional(S.Boolean),
           error: S.optional(__S(18, __c4, 2)),
+          done: S.optional(S.Boolean),
+          metadata: S.optional(__S(16, __c4, 0)),
+          response: S.optional(__S(16, __c4, 0)),
         }),
       ).annotate({ identifier: "GoogleLongrunningOperation" });
   }
@@ -626,10 +626,10 @@ function __c5(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          name: S.optional(S.String),
           fields: S.optional(__S(21, __c5, 1)),
-          state: S.optional(S.String),
           queryScope: S.optional(S.String),
+          state: S.optional(S.String),
+          name: S.optional(S.String),
         }),
       ).annotate({ identifier: "GoogleFirestoreAdminV1beta2Index" });
   }
@@ -658,8 +658,8 @@ function __c7(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          outputUriPrefix: S.optional(S.String),
           collectionIds: S.optional(__S(32, __c8, 0)),
+          outputUriPrefix: S.optional(S.String),
         }),
       ).annotate({ identifier: "GoogleFirestoreAdminV1beta2ExportDocumentsRequest" });
     case 1:
@@ -751,8 +751,8 @@ function __c13(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          inputUriPrefix: S.optional(S.String),
           collectionIds: S.optional(__S(32, __c8, 0)),
+          inputUriPrefix: S.optional(S.String),
         }),
       ).annotate({ identifier: "GoogleFirestoreAdminV1beta2ImportDocumentsRequest" });
     case 1:

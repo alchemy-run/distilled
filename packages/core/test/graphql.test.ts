@@ -25,6 +25,7 @@ import {
   rootLeaf,
   rootList,
   scalarField,
+  type CompiledOperation,
   type FieldWithArgs,
   type GraphQLResponse,
   type OpaqueScalar,
@@ -1116,5 +1117,190 @@ describe("caller callbacks and response shape", () => {
       program().pipe(Effect.provide(respond({ owner: { toString: "field" } }))),
     );
     expect(result).toBe("field");
+  });
+});
+
+describe("idempotency keys and pagination safety", () => {
+  const ItemMeta: TypeMeta = {
+    name: "Item",
+    fields: { id: scalarField("id") },
+  };
+  const OrderMeta: TypeMeta = {
+    name: "Order",
+    fields: {
+      id: scalarField("id"),
+      lines: connectionField("lines", ItemMeta, {
+        first: "Int",
+        after: "String",
+        last: "Int",
+        before: "String",
+      }),
+    },
+  };
+  const CreateOrderPayloadMeta: TypeMeta = {
+    name: "CreateOrderPayload",
+    fields: {
+      order: objectField("order", OrderMeta),
+    },
+  };
+
+  test("sends an idempotency key in a directive or an input, and fills a missing one per run", async () => {
+    const seen: CompiledOperation[] = [];
+    const transport = Layer.succeed(GqlTransport, {
+      execute: (req) => {
+        seen.push(req);
+        return Effect.succeed({ data: { adjust: { order: { id: "o1" } } } });
+      },
+    });
+    const adjust = (args?: { readonly qty?: number; readonly idempotencyKey?: string }) =>
+      root<{ order: { id: string } }>(
+        "mutation",
+        "adjust",
+        CreateOrderPayloadMeta,
+        args,
+        { qty: "Int" },
+        [],
+        {
+          argOptions: {
+            directiveArgs: {
+              idempotencyKey: { directive: "idempotent", arg: "key", type: "String!" },
+            },
+            idempotencyTokens: [["idempotencyKey"]],
+          },
+        },
+      );
+    const run = <A, E>(effect: Effect.Effect<A, E, GqlTransport>) =>
+      Effect.runPromise(effect.pipe(Effect.provide(transport)));
+
+    await run(Query.fn(() => adjust({ qty: 1, idempotencyKey: "k-1" }).order.id)());
+    expect(seen[0]!.document).toContain("adjust(qty: $v0) @idempotent(key: $v1)");
+    expect(seen[0]!.variables).toEqual({ v0: 1, v1: "k-1" });
+
+    const uuid = /^[0-9a-f]{8}(-[0-9a-f]{4}){3}-[0-9a-f]{12}$/;
+    const call = Query.fn(() => {
+      const payload = adjust();
+      return { a: payload.order.id, b: payload.order.id };
+    })();
+    await run(call);
+    await run(call);
+    const [, first, second] = seen;
+    expect(first!.document).toContain("adjust @idempotent(key: $v0)");
+    expect(first!.variables).toEqual({ v0: expect.stringMatching(uuid) });
+    expect(second!.variables.v0).toMatch(uuid);
+    expect(second!.variables.v0).not.toBe(first!.variables.v0);
+
+    const charge = (input: { readonly amount: number; readonly idempotencyKey?: string }) =>
+      root<{ order: { id: string } }>(
+        "mutation",
+        "adjust",
+        CreateOrderPayloadMeta,
+        { input },
+        { input: "ChargeInput!" },
+        [],
+        { argOptions: { idempotencyTokens: [["input", "idempotencyKey"]] } },
+      );
+    const input = { amount: 5 };
+    await run(Query.fn(() => charge(input).order.id)());
+    expect(seen[3]!.variables).toEqual({
+      v0: { amount: 5, idempotencyKey: expect.stringMatching(uuid) },
+    });
+    expect(input).toEqual({ amount: 5 });
+    await run(Query.fn(() => charge({ amount: 5, idempotencyKey: "k-2" }).order.id)());
+    expect(seen[4]!.variables).toEqual({ v0: { amount: 5, idempotencyKey: "k-2" } });
+  });
+
+  test("Query.pages rejects mutation-rooted selections and backward pagination before sending any request", async () => {
+    let calls = 0;
+    const transport = Layer.succeed(GqlTransport, {
+      execute: () => {
+        calls++;
+        return Effect.succeed({ data: {} });
+      },
+    });
+    const createOrder = () =>
+      root<{ order: { id: string; lines: ReadonlyArray<{ id: string }> } }>(
+        "mutation",
+        "createOrder",
+        CreateOrderPayloadMeta,
+      );
+    const mutErr = await Effect.runPromise(
+      Effect.flip(
+        Stream.runCollect(
+          Query.items(
+            createOrder()
+              .order.lines({ first: 1 })
+              .pipe(Query.map((line) => line.id)),
+          ),
+        ).pipe(Effect.provide(transport)),
+      ),
+    );
+    expect(mutErr).toMatchObject({ _tag: "GqlError" });
+    expect(calls).toBe(0);
+
+    const items = (args?: { first?: number; after?: string; last?: number; before?: string }) =>
+      rootConnection<{ id: string }>("query", "items", ItemMeta, args, {
+        first: "Int",
+        after: "String",
+        last: "Int",
+        before: "String",
+      });
+    const backErr = await Effect.runPromise(
+      Effect.flip(
+        Stream.runCollect(Query.pages(items({ last: 5 }).pipe(Query.map((item) => item.id)))).pipe(
+          Effect.provide(transport),
+        ),
+      ),
+    );
+    expect(backErr).toMatchObject({ _tag: "GqlError" });
+    expect(calls).toBe(0);
+  });
+
+  test("Query.pages fails on malformed pageInfo and repeated initial cursor", async () => {
+    const items = (args?: { first?: number; after?: string }) =>
+      rootConnection<{ id: string }>("query", "items", ItemMeta, args, {
+        first: "Int",
+        after: "String",
+      });
+
+    for (const badPageInfo of [null, { hasNextPage: "true", endCursor: "c1" }, {}]) {
+      const transport = Layer.succeed(GqlTransport, {
+        execute: () =>
+          Effect.succeed({
+            data: { items: { edges: [{ node: { id: "1" } }], pageInfo: badPageInfo } },
+          }),
+      });
+      const err = await Effect.runPromise(
+        Effect.flip(
+          Stream.runCollect(Query.pages(items({ first: 1 }).pipe(Query.map((i) => i.id)))).pipe(
+            Effect.provide(transport),
+          ),
+        ),
+      );
+      expect(err).toMatchObject({ _tag: "GraphQLPaginationError" });
+    }
+
+    // Starting cursor is seeded in `seen`, so returning it after page 2 fails instead of looping.
+    let step = 0;
+    const loopTransport = Layer.succeed(GqlTransport, {
+      execute: () => {
+        step++;
+        return Effect.succeed({
+          data: {
+            items: {
+              edges: [{ node: { id: String(step) } }],
+              pageInfo: { hasNextPage: true, endCursor: step === 1 ? "c2" : "c0" },
+            },
+          },
+        });
+      },
+    });
+    const loopErr = await Effect.runPromise(
+      Effect.flip(
+        Stream.runCollect(
+          Query.pages(items({ first: 1, after: "c0" }).pipe(Query.map((i) => i.id))),
+        ).pipe(Effect.provide(loopTransport)),
+      ),
+    );
+    expect(loopErr).toMatchObject({ _tag: "GraphQLPaginationError", cursor: "c0" });
   });
 });

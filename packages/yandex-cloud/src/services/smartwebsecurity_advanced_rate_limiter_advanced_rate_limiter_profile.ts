@@ -119,10 +119,11 @@ export interface ConditionGeoIpMatcher {
   /** ISO 3166-1 alpha 2. OR semantics implied. */
   locations?: StringList | undefined;
 }
+export type LongList = Array<bigint>;
 /** AsnRangesMatcher object. */
 export interface ConditionAsnRangesMatcher {
   /** List of ASN values to match against. OR semantics implied. */
-  asnRanges?: StringList | undefined;
+  asnRanges?: LongList | undefined;
 }
 /** IpMatcher object. AND semantics implied. */
 export interface ConditionIpMatcher {
@@ -177,22 +178,22 @@ export interface ConditionBotNameMatcher {
 /** IntLEMatcher object. */
 export interface ConditionIntLEMatcher {
   /** Upper bound value (inclusive). */
-  value?: string | undefined;
+  value?: bigint | undefined;
 }
 /** IntGEMatcher object. */
 export interface ConditionIntGEMatcher {
   /** Lower bound value (inclusive). */
-  value?: string | undefined;
+  value?: bigint | undefined;
 }
 /** IntEQMatcher object. */
 export interface ConditionIntEQMatcher {
   /** Value to match against. */
-  value?: string | undefined;
+  value?: bigint | undefined;
 }
 /** IntNEMatcher object. */
 export interface ConditionIntNEMatcher {
   /** Value to not match against. */
-  value?: string | undefined;
+  value?: bigint | undefined;
 }
 /** IntMatcher object. */
 export interface ConditionIntMatcher {
@@ -266,9 +267,9 @@ export interface AdvancedRateLimiterRuleStaticQuota {
   /** The condition for matching the quota. */
   condition?: Condition | undefined;
   /** Desired maximum number of requests per period. Enter an integer within the range of 1 and 9999999999999. */
-  limit?: string | undefined;
+  limit?: bigint | undefined;
   /** Period of time in seconds. */
-  period?: string | undefined;
+  period?: bigint | undefined;
 }
 /** Type of simple characteristic. */
 export type AdvancedRateLimiterRuleDynamicQuotaCharacteristicSimpleCharacteristicType =
@@ -317,13 +318,13 @@ export interface AdvancedRateLimiterRuleDynamicQuota {
   /** The condition for matching the quota. */
   condition?: Condition | undefined;
   /** Desired maximum number of requests per period. Enter an integer within the range of 1 and 9999999999999. */
-  limit?: string | undefined;
+  limit?: bigint | undefined;
   /** Period of time in seconds. */
-  period?: string | undefined;
+  period?: bigint | undefined;
   /** List of characteristics. */
   characteristics?: AdvancedRateLimiterRuleDynamicQuotaCharacteristicList | undefined;
   /** Duration of the temporary ban, in seconds. */
-  banPeriod?: string | undefined;
+  banPeriod?: bigint | undefined;
 }
 /** A AdvancedRateLimiterRule object, see [Rules](/docs/smartwebsecurity/concepts/arl#traffic-conditions). */
 export interface AdvancedRateLimiterRule {
@@ -334,7 +335,7 @@ export interface AdvancedRateLimiterRule {
   /** Name of the rule. The name is unique within the ARL profile. 1-50 characters long. */
   name?: string | undefined;
   /** Determines the priority in case there are several matched rules. Enter an integer within the range of 1 and 999999. The rule priority must be unique within the entire ARL profile. A lower numeric value means a higher priority. */
-  priority?: string | undefined;
+  priority?: bigint | undefined;
   /** Optional description of the rule. 0-512 characters long. */
   description?: string | undefined;
   /** This allows you to evaluate backend capabilities and find the optimum limit values. Requests will not be blocked in this mode. */
@@ -595,7 +596,7 @@ function __c0(j: number): any {
           labels: S.optional(__S(64, __c2, 0)),
           name: S.optional(S.String),
           description: S.optional(S.String),
-          advancedRateLimiterRules: S.optional(__S(99, __c3, 3)),
+          advancedRateLimiterRules: S.optional(__S(100, __c3, 4)),
         }).pipe(
           T.Http({
             method: "POST",
@@ -723,12 +724,14 @@ function __c2(j: number): any {
         }),
       ).annotate({ identifier: "ConditionGeoIpMatcher" });
     case 15:
+      return S.Array(/*@__PURE__*/ S.BigInt.pipe(/*@__PURE__*/ T.BigIntString()));
+    case 16:
       return S.suspend(() =>
         S.Struct({
-          asnRanges: S.optional(__S(65, __c2, 1)).pipe(S.withDecodingDefaultKey([])),
+          asnRanges: S.optional(__S(79, __c2, 15)).pipe(S.withDecodingDefaultKey([])),
         }),
       ).annotate({ identifier: "ConditionAsnRangesMatcher" });
-    case 16:
+    case 17:
       return S.suspend(() =>
         S.Struct({
           ipRangesMatch: S.optional(__S(77, __c2, 13)),
@@ -737,68 +740,68 @@ function __c2(j: number): any {
           geoIpNotMatch: S.optional(__S(78, __c2, 14)),
           ipListsMatch: S.optional(__S(66, __c2, 2)),
           ipListsNotMatch: S.optional(__S(66, __c2, 2)),
-          asnRangesMatch: S.optional(__S(79, __c2, 15)),
-          asnRangesNotMatch: S.optional(__S(79, __c2, 15)),
+          asnRangesMatch: S.optional(__S(80, __c2, 16)),
+          asnRangesNotMatch: S.optional(__S(80, __c2, 16)),
           asnListsMatch: S.optional(__S(66, __c2, 2)),
           asnListsNotMatch: S.optional(__S(66, __c2, 2)),
         }),
       ).annotate({ identifier: "ConditionIpMatcher" });
-    case 17:
+    case 18:
       return S.suspend(() =>
         S.Struct({
           bodyMatcher: S.optional(__S(68, __c2, 4)),
         }),
       ).annotate({ identifier: "ConditionBodyMatcher" });
-    case 18:
+    case 19:
       return S.suspend(() =>
         S.Struct({
           botCategoryListsMatch: S.optional(__S(66, __c2, 2)),
           botCategoryListsNotMatch: S.optional(__S(66, __c2, 2)),
         }),
       ).annotate({ identifier: "ConditionBotCategoryMatcher" });
-    case 19:
+    case 20:
       return S.suspend(() =>
         S.Struct({
           botNameListsMatch: S.optional(__S(66, __c2, 2)),
           botNameListsNotMatch: S.optional(__S(66, __c2, 2)),
         }),
       ).annotate({ identifier: "ConditionBotNameMatcher" });
-    case 20:
-      return S.suspend(() =>
-        S.Struct({
-          value: S.optional(S.String).pipe(S.withDecodingDefaultKey("0")),
-        }),
-      ).annotate({ identifier: "ConditionIntLEMatcher" });
     case 21:
       return S.suspend(() =>
         S.Struct({
-          leMatch: S.optional(__S(84, __c2, 20)),
-          geMatch: S.optional(__S(84, __c2, 20)),
-          eqMatch: S.optional(__S(84, __c2, 20)),
-          neMatch: S.optional(__S(84, __c2, 20)),
+          value: S.optional(S.BigInt.pipe(T.BigIntString())).pipe(S.withDecodingDefaultKey("0")),
         }),
-      ).annotate({ identifier: "ConditionIntMatcher" });
+      ).annotate({ identifier: "ConditionIntLEMatcher" });
     case 22:
-      return S.Array(__S(85, __c2, 21));
-    case 23:
       return S.suspend(() =>
         S.Struct({
-          value: S.optional(__S(86, __c2, 22)).pipe(S.withDecodingDefaultKey([])),
+          leMatch: S.optional(__S(85, __c2, 21)),
+          geMatch: S.optional(__S(85, __c2, 21)),
+          eqMatch: S.optional(__S(85, __c2, 21)),
+          neMatch: S.optional(__S(85, __c2, 21)),
+        }),
+      ).annotate({ identifier: "ConditionIntMatcher" });
+    case 23:
+      return S.Array(__S(86, __c2, 22));
+    case 24:
+      return S.suspend(() =>
+        S.Struct({
+          value: S.optional(__S(87, __c2, 23)).pipe(S.withDecodingDefaultKey([])),
         }),
       ).annotate({ identifier: "ConditionBotScoreMatcher" });
-    case 24:
+    case 25:
       return S.suspend(() =>
         S.Struct({
           match: S.optional(S.Boolean).pipe(S.withDecodingDefaultKey(false)),
         }),
       ).annotate({ identifier: "ConditionBoolMatcher" });
-    case 25:
+    case 26:
       return S.suspend(() =>
         S.Struct({
-          verified: S.optional(__S(88, __c2, 24)),
+          verified: S.optional(__S(89, __c2, 25)),
         }),
       ).annotate({ identifier: "ConditionVerifiedBotMatcher" });
-    case 26:
+    case 27:
       return S.suspend(() =>
         S.Struct({
           ja3Ranges: S.optional(__S(69, __c2, 5)).pipe(S.withDecodingDefaultKey([])),
@@ -807,33 +810,33 @@ function __c2(j: number): any {
           ja4Matcher: S.optional(__S(68, __c2, 4)),
         }),
       ).annotate({ identifier: "ConditionFingerPrintMatcher" });
-    case 27:
+    case 28:
       return S.suspend(() =>
         S.Struct({
           authority: S.optional(__S(70, __c2, 6)),
           httpMethod: S.optional(__S(71, __c2, 7)),
           requestUri: S.optional(__S(74, __c2, 10)),
           headers: S.optional(__S(76, __c2, 12)).pipe(S.withDecodingDefaultKey([])),
-          sourceIp: S.optional(__S(80, __c2, 16)),
-          body: S.optional(__S(81, __c2, 17)),
+          sourceIp: S.optional(__S(81, __c2, 17)),
+          body: S.optional(__S(82, __c2, 18)),
           cookies: S.optional(__S(76, __c2, 12)).pipe(S.withDecodingDefaultKey([])),
-          botCategory: S.optional(__S(82, __c2, 18)),
-          botName: S.optional(__S(83, __c2, 19)),
-          botScore: S.optional(__S(87, __c2, 23)),
-          verifiedBot: S.optional(__S(89, __c2, 25)),
-          fingerPrint: S.optional(__S(90, __c2, 26)),
+          botCategory: S.optional(__S(83, __c2, 19)),
+          botName: S.optional(__S(84, __c2, 20)),
+          botScore: S.optional(__S(88, __c2, 24)),
+          verifiedBot: S.optional(__S(90, __c2, 26)),
+          fingerPrint: S.optional(__S(91, __c2, 27)),
         }),
       ).annotate({ identifier: "Condition" });
-    case 28:
+    case 29:
       return S.suspend(() =>
         S.Struct({
           action: S.optional(S.String).pipe(S.withDecodingDefaultKey("ACTION_UNSPECIFIED")),
-          condition: S.optional(__S(91, __c2, 27)),
-          limit: S.optional(S.String).pipe(S.withDecodingDefaultKey("0")),
-          period: S.optional(S.String).pipe(S.withDecodingDefaultKey("0")),
+          condition: S.optional(__S(92, __c2, 28)),
+          limit: S.optional(S.BigInt.pipe(T.BigIntString())).pipe(S.withDecodingDefaultKey("0")),
+          period: S.optional(S.BigInt.pipe(T.BigIntString())).pipe(S.withDecodingDefaultKey("0")),
         }),
       ).annotate({ identifier: "AdvancedRateLimiterRuleStaticQuota" });
-    case 29:
+    case 30:
       return S.suspend(() =>
         S.Struct({
           type: S.optional(S.String).pipe(S.withDecodingDefaultKey("TYPE_UNSPECIFIED")),
@@ -841,7 +844,7 @@ function __c2(j: number): any {
       ).annotate({
         identifier: "AdvancedRateLimiterRuleDynamicQuotaCharacteristicSimpleCharacteristic",
       });
-    case 30:
+    case 31:
       return S.suspend(() =>
         S.Struct({
           type: S.optional(S.String).pipe(S.withDecodingDefaultKey("TYPE_UNSPECIFIED")),
@@ -850,44 +853,46 @@ function __c2(j: number): any {
       ).annotate({
         identifier: "AdvancedRateLimiterRuleDynamicQuotaCharacteristicKeyCharacteristic",
       });
-    case 31:
-      return S.suspend(() =>
-        S.Struct({
-          simpleCharacteristic: S.optional(__S(93, __c2, 29)),
-          keyCharacteristic: S.optional(__S(94, __c2, 30)),
-          caseInsensitive: S.optional(S.Boolean).pipe(S.withDecodingDefaultKey(false)),
-        }),
-      ).annotate({ identifier: "AdvancedRateLimiterRuleDynamicQuotaCharacteristic" });
   }
 }
 function __c3(j: number): any {
   switch (j) {
     case 0:
-      return S.Array(__S(95, __c2, 31));
-    case 1:
       return S.suspend(() =>
         S.Struct({
-          action: S.optional(S.String).pipe(S.withDecodingDefaultKey("ACTION_UNSPECIFIED")),
-          condition: S.optional(__S(91, __c2, 27)),
-          limit: S.optional(S.String).pipe(S.withDecodingDefaultKey("0")),
-          period: S.optional(S.String).pipe(S.withDecodingDefaultKey("0")),
-          characteristics: S.optional(__S(96, __c3, 0)).pipe(S.withDecodingDefaultKey([])),
-          banPeriod: S.optional(S.String).pipe(S.withDecodingDefaultKey("0")),
+          simpleCharacteristic: S.optional(__S(94, __c2, 30)),
+          keyCharacteristic: S.optional(__S(95, __c2, 31)),
+          caseInsensitive: S.optional(S.Boolean).pipe(S.withDecodingDefaultKey(false)),
         }),
-      ).annotate({ identifier: "AdvancedRateLimiterRuleDynamicQuota" });
+      ).annotate({ identifier: "AdvancedRateLimiterRuleDynamicQuotaCharacteristic" });
+    case 1:
+      return S.Array(__S(96, __c3, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          staticQuota: S.optional(__S(92, __c2, 28)),
-          dynamicQuota: S.optional(__S(97, __c3, 1)),
+          action: S.optional(S.String).pipe(S.withDecodingDefaultKey("ACTION_UNSPECIFIED")),
+          condition: S.optional(__S(92, __c2, 28)),
+          limit: S.optional(S.BigInt.pipe(T.BigIntString())).pipe(S.withDecodingDefaultKey("0")),
+          period: S.optional(S.BigInt.pipe(T.BigIntString())).pipe(S.withDecodingDefaultKey("0")),
+          characteristics: S.optional(__S(97, __c3, 1)).pipe(S.withDecodingDefaultKey([])),
+          banPeriod: S.optional(S.BigInt.pipe(T.BigIntString())).pipe(
+            S.withDecodingDefaultKey("0"),
+          ),
+        }),
+      ).annotate({ identifier: "AdvancedRateLimiterRuleDynamicQuota" });
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          staticQuota: S.optional(__S(93, __c2, 29)),
+          dynamicQuota: S.optional(__S(98, __c3, 2)),
           name: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
-          priority: S.optional(S.String).pipe(S.withDecodingDefaultKey("0")),
+          priority: S.optional(S.BigInt.pipe(T.BigIntString())).pipe(S.withDecodingDefaultKey("0")),
           description: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
           dryRun: S.optional(S.Boolean).pipe(S.withDecodingDefaultKey(false)),
         }),
       ).annotate({ identifier: "AdvancedRateLimiterRule" });
-    case 3:
-      return S.Array(__S(98, __c3, 2));
+    case 4:
+      return S.Array(__S(99, __c3, 3));
   }
 }
 function __c4(j: number): any {
@@ -934,7 +939,7 @@ function __c6(j: number): any {
           labels: __S(64, __c2, 0).pipe(S.withDecodingDefaultKey({})),
           name: S.String.pipe(S.withDecodingDefaultKey("")),
           description: S.String.pipe(S.withDecodingDefaultKey("")),
-          advancedRateLimiterRules: __S(99, __c3, 3).pipe(S.withDecodingDefaultKey([])),
+          advancedRateLimiterRules: __S(100, __c3, 4).pipe(S.withDecodingDefaultKey([])),
           createdAt: S.optional(S.String),
           updatedAt: S.optional(S.String),
           cloudId: S.String.pipe(S.withDecodingDefaultKey("")),
@@ -977,7 +982,7 @@ function __c8(j: number): any {
           labels: S.optional(__S(64, __c2, 0)),
           name: S.optional(S.String),
           description: S.optional(S.String),
-          advancedRateLimiterRules: S.optional(__S(99, __c3, 3)),
+          advancedRateLimiterRules: S.optional(__S(100, __c3, 4)),
         }).pipe(
           T.Http({
             method: "PATCH",

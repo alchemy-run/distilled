@@ -2283,6 +2283,8 @@ export interface CampaignFieldPreference {
 export type MarketingAnalyticsCampaignFieldPreferences = {
   [key: string]: CampaignFieldPreference | undefined;
 };
+/** Brand names that marketing recommendations treat as brand searches, replacing the brand read from the Search Console domain. Null or an empty list uses the domain. Save each name the way people search it, such as "Acme" and not "acme.com". Matched as whole words, joined or not, ignoring case, accents and punctuation. Each name needs at least 2 letters or numbers. */
+export type TeamMarketingAnalyticsConfigBrandNamesList = Array<string>;
 export interface TeamMarketingAnalyticsConfig {
   /** Column mapping per external data source, keyed by source id. Tells marketing analytics which column holds campaign, source, cost, clicks and impressions for that source. */
   sources_map?: MarketingAnalyticsSourceMapping | undefined;
@@ -2300,6 +2302,8 @@ export interface TeamMarketingAnalyticsConfig {
   custom_source_mappings?: MarketingAnalyticsCustomSourceMappings | undefined;
   /** Which field to match campaigns on per integration type, campaign_name or campaign_id. Manual mappings in campaign_name_mappings still take precedence. */
   campaign_field_preferences?: MarketingAnalyticsCampaignFieldPreferences | undefined;
+  /** Brand names that marketing recommendations treat as brand searches, replacing the brand read from the Search Console domain. Null or an empty list uses the domain. Save each name the way people search it, such as "Acme" and not "acme.com". Matched as whole words, joined or not, ignoring case, accents and punctuation. Each name needs at least 2 letters or numbers. */
+  brand_names?: TeamMarketingAnalyticsConfigBrandNamesList | null | undefined;
 }
 /** * `custom_property` - Custom property * `relationship` - Relationship * `account_field` - Account field */
 export type AccountPropertyPinKindEnum = "custom_property" | "relationship" | "account_field";
@@ -3152,10 +3156,14 @@ export interface OrganizationAIAccessRequestResponse {
   /** Whether the access request was accepted and the organization admins were notified. */
   success: boolean;
 }
+/** * `8` - administrator */
+export type RoleOrganizationAccessLevelEnum = 8;
 export interface CreateRoleRequest {
   /** ID of the organization you're trying to access. To find the ID of the organization, make a call to /api/organizations/. */
   organization_id: string;
   name?: string | undefined;
+  /** Set to 8 to grant organization admin access to role members, or null to remove the grant. * `8` - administrator */
+  organization_access_level?: RoleOrganizationAccessLevelEnum | (number & {}) | null | undefined;
 }
 export type RoleMembersItemMap = { [key: string]: unknown | undefined };
 /** Members assigned to this role */
@@ -3168,6 +3176,8 @@ export interface Role {
   /** Members assigned to this role */
   members?: RoleMembersList | undefined;
   is_default?: boolean | undefined;
+  /** Set to 8 to grant organization admin access to role members, or null to remove the grant. * `8` - administrator */
+  organization_access_level?: RoleOrganizationAccessLevelEnum | null | undefined;
 }
 export interface CreateRoleExternalReferenceRequest {
   /** ID of the organization you're trying to access. To find the ID of the organization, make a call to /api/organizations/. */
@@ -3296,7 +3306,7 @@ export interface ServiceAccountAPIKeyCreated {
   /** When the key expires. Null means it never expires. */
   expires_at: string | null;
   /** Secret key value, returned only when the key is created or rolled. */
-  value: string;
+  value: Redacted.Redacted<string>;
 }
 export interface CrossProjectDashboardsDestroyRequest {
   /** ID of the organization you're trying to access. To find the ID of the organization, make a call to /api/organizations/. */
@@ -7070,6 +7080,8 @@ export interface UpdateRoleRequest {
   /** A UUID string identifying this role. */
   id: string;
   name?: string | undefined;
+  /** Set to 8 to grant organization admin access to role members, or null to remove the grant. * `8` - administrator */
+  organization_access_level?: RoleOrganizationAccessLevelEnum | (number & {}) | null | undefined;
 }
 export interface UpdateRolesPartialRequest {
   /** ID of the organization you're trying to access. To find the ID of the organization, make a call to /api/organizations/. */
@@ -7077,6 +7089,8 @@ export interface UpdateRolesPartialRequest {
   /** A UUID string identifying this role. */
   id: string;
   name?: string | undefined;
+  /** Set to 8 to grant organization admin access to role members, or null to remove the grant. * `8` - administrator */
+  organization_access_level?: RoleOrganizationAccessLevelEnum | (number & {}) | null | undefined;
 }
 /** API scopes granted to the key. Use '*' for all scopes. */
 export type UpdateServiceAccountsApiKeysPartialRequestScopesList = Array<string>;
@@ -11903,6 +11917,7 @@ function __c60(j: number): any {
           organization_id: S.String.pipe(T.Label()),
           id: S.String.pipe(T.Label()),
           name: S.optional(S.String),
+          organization_access_level: S.optional(S.NullOr(S.Number)),
         }).pipe(
           T.Http({
             method: "PUT",
@@ -11921,6 +11936,7 @@ function __c61(j: number): any {
           organization_id: S.String.pipe(T.Label()),
           id: S.String.pipe(T.Label()),
           name: S.optional(S.String),
+          organization_access_level: S.optional(S.NullOr(S.Number)),
         }).pipe(
           T.Http({
             method: "PATCH",
@@ -12243,6 +12259,7 @@ function __c70(j: number): any {
           campaign_name_mappings: S.optional(__S(2246, __c70, 6)),
           custom_source_mappings: S.optional(__S(2245, __c70, 5)),
           campaign_field_preferences: S.optional(__S(2248, __c70, 8)),
+          brand_names: S.optional(S.NullOr(__S(4288, __c134, 0))),
         }),
       ).annotate({ identifier: "TeamMarketingAnalyticsConfig" });
     case 10:
@@ -12667,6 +12684,7 @@ function __c76(j: number): any {
         S.Struct({
           organization_id: S.String.pipe(T.Label()),
           name: S.optional(S.String),
+          organization_access_level: S.optional(S.NullOr(S.Number)),
         }).pipe(
           T.Http({ method: "POST", uri: "/api/organizations/{organization_id}/roles/", code: 200 }),
         ),
@@ -12684,6 +12702,7 @@ function __c77(j: number): any {
           created_by: S.optional(S.NullOr(__S(5312, __c166, 0))),
           members: S.optional(__S(4160, __c130, 0)),
           is_default: S.optional(S.Boolean),
+          organization_access_level: S.optional(S.NullOr(S.Number)),
         }),
       ).annotate({ identifier: "Role" });
   }
@@ -12848,7 +12867,7 @@ function __c86(j: number): any {
           created_at: S.String,
           last_used_at: S.NullOr(S.String),
           expires_at: S.NullOr(S.String),
-          value: S.String,
+          value: S.String.pipe(T.SensitiveValue({})),
         }),
       ).annotate({ identifier: "ServiceAccountAPIKeyCreated" });
   }

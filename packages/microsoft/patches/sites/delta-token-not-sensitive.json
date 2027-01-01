@@ -1,0 +1,9 @@
+{
+  "description": "The `{token}` in `delta(token='{token}')` is a delta link cursor: the opaque position that the last delta call returned, which the next call sends back to get only the changes since then (https://learn.microsoft.com/en-us/graph/api/driveitem-delta: \"token: Optional. If unspecified, enumerates the hierarchy's current state. If `latest`, returns an empty response with the latest delta token. If a previous delta token, returns new state since that token.\"). It is not a credential, and callers pass the literal `latest`. The shared name rule marks a path label whose name ends in `token` sensitive; this removes the mark.",
+  "patches": [
+    {
+      "op": "remove",
+      "path": "/shapes/com.microsoft.graph.sites#ListItemsDeltaRequest/members/token/traits/smithy.api#sensitive"
+    }
+  ]
+}

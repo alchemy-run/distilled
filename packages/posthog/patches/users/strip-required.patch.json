@@ -295,7 +295,7 @@
     },
     {
       "op": "remove",
-      "path": "/shapes/com.posthog.users#PendingInvite/members/id/traits"
+      "path": "/shapes/com.posthog.users#PendingInvite/members/id/traits/smithy.api#required"
     },
     {
       "op": "remove",

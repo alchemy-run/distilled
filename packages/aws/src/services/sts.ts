@@ -435,7 +435,7 @@ export type SourceIdentityType = string;
 export type ContextAssertionType = string;
 export interface ProvidedContext {
   ProviderArn?: string | undefined;
-  ContextAssertion?: string | undefined;
+  ContextAssertion?: redacted.Redacted<string> | undefined;
 }
 export type ProvidedContextsListType = ProvidedContext[];
 export type MinimumSessionTokenSizeType = number;
@@ -449,7 +449,7 @@ export interface AssumeRoleRequest {
   TransitiveTagKeys?: string[] | undefined;
   ExternalId?: string | undefined;
   SerialNumber?: string | undefined;
-  TokenCode?: string | undefined;
+  TokenCode?: redacted.Redacted<string> | undefined;
   SourceIdentity?: string | undefined;
   ProvidedContexts?: ProvidedContext[] | undefined;
   MinimumSessionTokenSize?: number | undefined;
@@ -662,7 +662,7 @@ export interface GetScopedCredentialsResponse {
 export interface GetSessionTokenRequest {
   DurationSeconds?: number | undefined;
   SerialNumber?: string | undefined;
-  TokenCode?: string | undefined;
+  TokenCode?: redacted.Redacted<string> | undefined;
   MinimumSessionTokenSize?: number | undefined;
 }
 export interface GetSessionTokenResponse {
@@ -1869,7 +1869,7 @@ function __c0(j: number): any {
           TransitiveTagKeys: S.optional(__S(0, __c0, 0)),
           ExternalId: S.optional(S.String),
           SerialNumber: S.optional(S.String),
-          TokenCode: S.optional(S.String),
+          TokenCode: S.optional(SensitiveString),
           SourceIdentity: S.optional(S.String),
           ProvidedContexts: S.optional(__S(1, __c0, 1)),
           MinimumSessionTokenSize: S.optional(S.Number),
@@ -1937,7 +1937,10 @@ function __c6(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
-        S.Struct({ ProviderArn: S.optional(S.String), ContextAssertion: S.optional(S.String) }),
+        S.Struct({
+          ProviderArn: S.optional(S.String),
+          ContextAssertion: S.optional(SensitiveString),
+        }),
       ).annotate({ identifier: "ProvidedContext" });
   }
 }
@@ -2207,7 +2210,7 @@ function __c18(j: number): any {
         S.Struct({
           DurationSeconds: S.optional(S.Number),
           SerialNumber: S.optional(S.String),
-          TokenCode: S.optional(S.String),
+          TokenCode: S.optional(SensitiveString),
           MinimumSessionTokenSize: S.optional(S.Number),
         }).pipe(T.all(ns, T.Http({ method: "POST", uri: "/" }), svc, auth, proto, ver, rules)),
       ).annotate({ identifier: "GetSessionTokenRequest" });

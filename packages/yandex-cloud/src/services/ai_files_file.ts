@@ -37,7 +37,7 @@ export type ExpirationConfigExpirationPolicy =
   | (string & {});
 export interface ExpirationConfig {
   expirationPolicy?: ExpirationConfigExpirationPolicy | undefined;
-  ttlDays?: string | undefined;
+  ttlDays?: bigint | undefined;
 }
 export interface CreateFileRequest {
   folderId?: string | undefined;
@@ -127,7 +127,7 @@ export interface ListFilesRequest {
   /** Folder ID from which to list files. */
   folderId?: string | undefined;
   /** Maximum number of files to return per page. */
-  pageSize?: string | undefined;
+  pageSize?: bigint | undefined;
   /** Token to retrieve the next page of results. */
   pageToken?: string | undefined;
 }
@@ -356,7 +356,7 @@ function __c1(j: number): any {
           expirationPolicy: S.optional(S.String).pipe(
             S.withDecodingDefaultKey("EXPIRATION_POLICY_UNSPECIFIED"),
           ),
-          ttlDays: S.optional(S.String).pipe(S.withDecodingDefaultKey("0")),
+          ttlDays: S.optional(S.BigInt.pipe(T.BigIntString())).pipe(S.withDecodingDefaultKey("0")),
         }),
       ).annotate({ identifier: "ExpirationConfig" });
     case 2:
@@ -443,7 +443,7 @@ function __c5(j: number): any {
       return S.suspend(() =>
         S.Struct({
           folderId: S.optional(S.String.pipe(T.Query())),
-          pageSize: S.optional(S.String.pipe(T.Query())),
+          pageSize: S.optional(S.BigInt.pipe(T.BigIntString()).pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({

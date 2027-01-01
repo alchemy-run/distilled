@@ -17,7 +17,7 @@
 
 import * as Redacted from "effect/Redacted";
 import type * as AST from "effect/SchemaAST";
-import { getAnn, getProps, resolveNode } from "./annotations.ts";
+import { getAnn, getProps, resolveNode, someBelow } from "./annotations.ts";
 import { isOpaqueValue } from "./plain-values.ts";
 
 export const sensitiveValueSymbol = /*@__PURE__*/ Symbol.for(
@@ -40,26 +40,7 @@ const holds = /*@__PURE__*/ new WeakMap<AST.AST, boolean>();
 export const holdsSensitive = (ast: AST.AST): boolean => {
   const cached = holds.get(ast);
   if (cached !== undefined) return cached;
-  const seen = new Set<AST.AST>();
-  const visit = (n: AST.AST): boolean => {
-    if (isSensitive(n)) return true;
-    const node = resolveNode(n);
-    if (seen.has(node)) return false;
-    seen.add(node);
-    switch (node._tag) {
-      case "Union":
-        return node.types.some(visit);
-      case "Arrays":
-        return [...(node.elements ?? []), ...(node.rest ?? [])].some(visit);
-      case "Objects":
-        return [...(node.propertySignatures ?? []), ...(node.indexSignatures ?? [])].some((m) =>
-          visit(m.type),
-        );
-      default:
-        return false;
-    }
-  };
-  const result = visit(ast);
+  const result = someBelow(ast, isSensitive);
   holds.set(ast, result);
   return result;
 };
@@ -133,10 +114,13 @@ const wrap = (
   // The value's own type is sensitive: a response whose whole body is the
   // secret (a bare-payload root).
   if (isSensitive(ast) && isSecretValue(ast, value, whole)) return Redacted.make(value);
-  if (value === null || typeof value !== "object" || isOpaqueValue(value)) {
-    return value;
-  }
   const node = resolveNode(ast);
+  if (value === null || typeof value !== "object" || isOpaqueValue(value)) {
+    return node._tag === "Union" &&
+      node.types.some((arm) => isSensitive(arm) && isSecretValue(arm, value, whole))
+      ? Redacted.make(value)
+      : value;
+  }
   if (node._tag === "Union") {
     // Redact every possible sensitive member, including in partial responses.
     let named = armNames.get(node);

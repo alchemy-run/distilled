@@ -97,37 +97,45 @@ export interface ArchiveDeploymentRequest {
   /** Optional header to select the Workspace for this request. The value is a Workspace ID (for example, `wrkspc_011CZkZaBF1tNoB5wlCeusgy`). Only needed for credentials that can act on more than one Workspace. A credential that belongs to a specific Workspace may omit it; if sent, it must match that Workspace. */
   anthropicWorkspaceId?: string | undefined;
 }
+export type BetaManagedAgentsDeploymentType = "deployment";
+export type BetaManagedAgentsAgentReferenceType = "agent";
 /** A resolved agent reference with a concrete version. */
 export interface BetaManagedAgentsAgentReference {
-  type: string;
+  type: BetaManagedAgentsAgentReferenceType;
   id: string;
   version: number;
 }
 /** Vault IDs supplying stored credentials for sessions created from this deployment. */
 export type BetaManagedAgentsDeploymentVaultIdsList = Array<string>;
+export type BetaManagedAgentsDeploymentUserMessageEventType = "user.message";
+export type BetaManagedAgentsTextBlockType = "text";
 /** Regular text content. */
 export interface BetaManagedAgentsTextBlock {
-  type: string;
+  type: BetaManagedAgentsTextBlockType;
   /** The text content. */
   text: string;
 }
+export type BetaManagedAgentsImageBlockType = "image";
+export type BetaManagedAgentsBase64ImageSourceType = "base64";
 /** Base64-encoded image data. */
 export interface BetaManagedAgentsBase64ImageSource {
-  type: string;
+  type: BetaManagedAgentsBase64ImageSourceType;
   /** MIME type of the image (e.g., "image/png", "image/jpeg", "image/gif", "image/webp"). */
   media_type: string;
   /** Base64-encoded image data. */
   data: string;
 }
+export type BetaManagedAgentsURLImageSourceType = "url";
 /** Image referenced by URL. */
 export interface BetaManagedAgentsURLImageSource {
-  type: string;
+  type: BetaManagedAgentsURLImageSourceType;
   /** URL of the image to fetch. */
   url: string;
 }
+export type BetaManagedAgentsFileImageSourceType = "file";
 /** Image referenced by file ID. */
 export interface BetaManagedAgentsFileImageSource {
-  type: string;
+  type: BetaManagedAgentsFileImageSourceType;
   /** ID of a previously uploaded file. */
   file_id: string;
 }
@@ -138,43 +146,54 @@ export type BetaManagedAgentsImageSource =
   | BetaManagedAgentsFileImageSource;
 /** Image content specified directly as base64 data or as a reference via a URL. */
 export interface BetaManagedAgentsImageBlock {
-  type: string;
+  type: BetaManagedAgentsImageBlockType;
   /** The source of the image data. */
   source: BetaManagedAgentsImageSource;
 }
+export type BetaManagedAgentsDocumentBlockType = "document";
+export type BetaManagedAgentsBase64DocumentSourceType = "base64";
 /** Base64-encoded document data. */
 export interface BetaManagedAgentsBase64DocumentSource {
-  type: string;
+  type: BetaManagedAgentsBase64DocumentSourceType;
   /** MIME type of the document (e.g., "application/pdf"). */
   media_type: string;
   /** Base64-encoded document data. */
   data: string;
 }
+export type BetaManagedAgentsPlainTextDocumentSourceType = "text";
+/** MIME type of the text content. Must be "text/plain". */
+export type BetaManagedAgentsPlainTextDocumentSourceMediaType = "text/plain";
 /** Plain text document content. */
 export interface BetaManagedAgentsPlainTextDocumentSource {
-  type: string;
+  type: BetaManagedAgentsPlainTextDocumentSourceType;
   /** MIME type of the text content. Must be "text/plain". */
-  media_type: string;
+  media_type: BetaManagedAgentsPlainTextDocumentSourceMediaType;
   /** The plain text content. */
   data: string;
 }
+export type BetaManagedAgentsURLDocumentSourceType = "url";
 /** Document referenced by URL. */
 export interface BetaManagedAgentsURLDocumentSource {
-  type: string;
+  type: BetaManagedAgentsURLDocumentSourceType;
   /** URL of the document to fetch. */
   url: string;
 }
+export type BetaManagedAgentsFileDocumentSourceType = "file";
 /** Document referenced by file ID. */
-export type BetaManagedAgentsFileDocumentSource = BetaManagedAgentsFileImageSource;
+export interface BetaManagedAgentsFileDocumentSource {
+  type: BetaManagedAgentsFileDocumentSourceType;
+  /** ID of a previously uploaded file. */
+  file_id: string;
+}
 /** Union type for document source variants. */
 export type BetaManagedAgentsDocumentSource =
   | BetaManagedAgentsBase64DocumentSource
   | BetaManagedAgentsPlainTextDocumentSource
   | BetaManagedAgentsURLDocumentSource
-  | BetaManagedAgentsFileImageSource;
+  | BetaManagedAgentsFileDocumentSource;
 /** Document content, either specified directly as base64 data, as text, or as a reference via a URL. */
 export interface BetaManagedAgentsDocumentBlock {
-  type: string;
+  type: BetaManagedAgentsDocumentBlockType;
   /** The source of the document data. */
   source: BetaManagedAgentsDocumentSource;
   /** The title of the document. */
@@ -182,9 +201,10 @@ export interface BetaManagedAgentsDocumentBlock {
   /** Additional context about the document for the model. */
   context?: string | null | undefined;
 }
+export type BetaManagedAgentsRedactedBlockType = "redacted";
 /** Placeholder for content withheld by Anthropic model policy. */
 export interface BetaManagedAgentsRedactedBlock {
-  type: string;
+  type: BetaManagedAgentsRedactedBlockType;
 }
 /** Content block in a user message. Can be `text`, `image`, or `document`. */
 export type BetaManagedAgentsUserContentBlock =
@@ -197,19 +217,22 @@ export type BetaManagedAgentsDeploymentUserMessageEventContentList =
   Array<BetaManagedAgentsUserContentBlock>;
 /** A user message sent to the session. */
 export interface BetaManagedAgentsDeploymentUserMessageEvent {
-  type: string;
+  type: BetaManagedAgentsDeploymentUserMessageEventType;
   /** Array of content blocks for the user message. */
   content: BetaManagedAgentsDeploymentUserMessageEventContentList;
 }
+export type BetaManagedAgentsDeploymentUserDefineOutcomeEventType = "user.define_outcome";
+export type BetaManagedAgentsFileRubricType = "file";
 /** Rubric referenced by a file uploaded via the Files API. */
 export interface BetaManagedAgentsFileRubric {
-  type: string;
+  type: BetaManagedAgentsFileRubricType;
   /** ID of the rubric file. */
   file_id: string;
 }
+export type BetaManagedAgentsTextRubricType = "text";
 /** Rubric content provided inline as text. */
 export interface BetaManagedAgentsTextRubric {
-  type: string;
+  type: BetaManagedAgentsTextRubricType;
   /** Rubric content. Plain text or markdown -- the grader treats it as freeform text. */
   content: string;
 }
@@ -217,7 +240,7 @@ export interface BetaManagedAgentsTextRubric {
 export type BetaManagedAgentsRubric = BetaManagedAgentsFileRubric | BetaManagedAgentsTextRubric;
 /** An outcome the agent should work toward. The agent begins work on receipt. */
 export interface BetaManagedAgentsDeploymentUserDefineOutcomeEvent {
-  type: string;
+  type: BetaManagedAgentsDeploymentUserDefineOutcomeEventType;
   /** What the agent should produce. This is the task specification. */
   description: string;
   /** How to grade the outcome. Text or file reference. */
@@ -225,12 +248,13 @@ export interface BetaManagedAgentsDeploymentUserDefineOutcomeEvent {
   /** Eval->revision cycles before giving up. Default 3, max 20. */
   max_iterations?: number | null | undefined;
 }
+export type BetaManagedAgentsDeploymentSystemMessageEventType = "system.message";
 /** System content blocks to append. Text-only. */
 export type BetaManagedAgentsDeploymentSystemMessageEventContentList =
   Array<BetaManagedAgentsTextBlock>;
 /** Privileged context for the accompanying turn and all subsequent turns, appended to the session's system context as a `role: "system"` turn rather than replacing the top-level system prompt. */
 export interface BetaManagedAgentsDeploymentSystemMessageEvent {
-  type: string;
+  type: BetaManagedAgentsDeploymentSystemMessageEventType;
   /** System content blocks to append. Text-only. */
   content: BetaManagedAgentsDeploymentSystemMessageEventContentList;
 }
@@ -242,13 +266,16 @@ export type BetaManagedAgentsDeploymentInitialEvent =
 /** Events sent to each session immediately after creation. */
 export type BetaManagedAgentsDeploymentInitialEventsList =
   Array<BetaManagedAgentsDeploymentInitialEvent>;
+export type BetaManagedAgentsGitHubRepositoryResourceConfigType = "github_repository";
+export type BetaManagedAgentsBranchCheckoutType = "branch";
 export interface BetaManagedAgentsBranchCheckout {
-  type: string;
+  type: BetaManagedAgentsBranchCheckoutType;
   /** Branch name to check out. */
   name: string;
 }
+export type BetaManagedAgentsCommitCheckoutType = "commit";
 export interface BetaManagedAgentsCommitCheckout {
-  type: string;
+  type: BetaManagedAgentsCommitCheckoutType;
   /** Full commit SHA to check out. */
   sha: string;
 }
@@ -257,7 +284,7 @@ export type BetaManagedAgentsRepositoryCheckout =
   | BetaManagedAgentsCommitCheckout;
 /** A GitHub repository mounted into each session's container. The authorization token is write-only and never returned. */
 export interface BetaManagedAgentsGitHubRepositoryResourceConfig {
-  type: string;
+  type: BetaManagedAgentsGitHubRepositoryResourceConfigType;
   /** Github URL of the repository */
   url: string;
   /** Mount path in the container. Defaults to `/workspace/<repo-name>`. */
@@ -265,19 +292,21 @@ export interface BetaManagedAgentsGitHubRepositoryResourceConfig {
   /** Branch or commit to check out. Defaults to the repository's default branch. */
   checkout?: BetaManagedAgentsRepositoryCheckout | null | undefined;
 }
+export type BetaManagedAgentsFileResourceConfigType = "file";
 /** A file mounted into each session's container. */
 export interface BetaManagedAgentsFileResourceConfig {
-  type: string;
+  type: BetaManagedAgentsFileResourceConfigType;
   /** ID of a previously uploaded file. */
   file_id: string;
   /** Mount path in the container. Defaults to `/mnt/session/uploads/<file_id>`. */
   mount_path?: string | null | undefined;
 }
+export type BetaManagedAgentsMemoryStoreResourceConfigType = "memory_store";
 /** Access mode for an attached memory store. */
 export type BetaManagedAgentsMountMode = "read_write" | "read_only";
 /** A memory store attached to each session created from this deployment. */
 export interface BetaManagedAgentsMemoryStoreResourceConfig {
-  type: string;
+  type: BetaManagedAgentsMemoryStoreResourceConfigType;
   /** The memory store ID (memstore_...). Must belong to the caller's organization and workspace. */
   memory_store_id: string;
   /** Access mode for the mounted store. Defaults to `read_write`. `read_only` mounts the store as a read-only filesystem. */
@@ -295,11 +324,12 @@ export type BetaManagedAgentsDeploymentResourcesList =
   Array<BetaManagedAgentsSessionResourceConfig>;
 /** Arbitrary key-value metadata. Maximum 16 pairs. */
 export type BetaManagedAgentsDeploymentMetadataMap = { [key: string]: string | undefined };
+export type BetaManagedAgentsCronScheduleType = "cron";
 /** Up to 5 timestamps of upcoming cron occurrences. Non-empty for active and paused deployments (reflects what the schedule would do if unpaused); empty once the deployment is archived (`archived_at` set). Each fire is offset by a small per-schedule jitter, so a run will actually start at or shortly after its listed time. */
 export type BetaManagedAgentsCronScheduleUpcomingRunsAtList = Array<string>;
 /** 5-field POSIX cron schedule with computed runtime timestamps. */
 export interface BetaManagedAgentsCronSchedule {
-  type: string;
+  type: BetaManagedAgentsCronScheduleType;
   /** 5-field POSIX cron expression: minute hour day-of-month month day-of-week (e.g., "0 9 * * 1-5" for weekdays at 9am). Day-of-week is 0-7 where 0 and 7 both mean Sunday. Extended cron syntax - seconds or year fields, and the special characters L, W, #, and ? - is not supported, nor are predefined shortcuts (@daily). */
   expression: string;
   /** IANA timezone identifier (e.g., "America/Los_Angeles", "UTC"). */
@@ -311,75 +341,117 @@ export interface BetaManagedAgentsCronSchedule {
 }
 /** Lifecycle status of a deployment. */
 export type BetaManagedAgentsDeploymentStatus = "active" | "paused";
+export type BetaManagedAgentsManualDeploymentPausedReasonType = "manual";
 /** The caller invoked the pause endpoint on the deployment. */
-export type BetaManagedAgentsManualDeploymentPausedReason = BetaManagedAgentsRedactedBlock;
+export interface BetaManagedAgentsManualDeploymentPausedReason {
+  type: BetaManagedAgentsManualDeploymentPausedReasonType;
+}
+export type BetaManagedAgentsErrorDeploymentPausedReasonType = "error";
+export type BetaManagedAgentsEnvironmentArchivedDeploymentPausedReasonErrorType =
+  "environment_archived_error";
 /** The deployment's environment was archived. */
-export type BetaManagedAgentsEnvironmentArchivedDeploymentPausedReasonError =
-  BetaManagedAgentsRedactedBlock;
+export interface BetaManagedAgentsEnvironmentArchivedDeploymentPausedReasonError {
+  type: BetaManagedAgentsEnvironmentArchivedDeploymentPausedReasonErrorType;
+}
+export type BetaManagedAgentsAgentArchivedDeploymentPausedReasonErrorType = "agent_archived_error";
 /** The deployment's agent was archived. */
-export type BetaManagedAgentsAgentArchivedDeploymentPausedReasonError =
-  BetaManagedAgentsRedactedBlock;
+export interface BetaManagedAgentsAgentArchivedDeploymentPausedReasonError {
+  type: BetaManagedAgentsAgentArchivedDeploymentPausedReasonErrorType;
+}
+export type BetaManagedAgentsEnvironmentNotFoundDeploymentPausedReasonErrorType =
+  "environment_not_found_error";
 /** The deployment's environment no longer exists. */
-export type BetaManagedAgentsEnvironmentNotFoundDeploymentPausedReasonError =
-  BetaManagedAgentsRedactedBlock;
+export interface BetaManagedAgentsEnvironmentNotFoundDeploymentPausedReasonError {
+  type: BetaManagedAgentsEnvironmentNotFoundDeploymentPausedReasonErrorType;
+}
+export type BetaManagedAgentsVaultNotFoundDeploymentPausedReasonErrorType = "vault_not_found_error";
 /** A vault referenced by the deployment no longer exists. */
-export type BetaManagedAgentsVaultNotFoundDeploymentPausedReasonError =
-  BetaManagedAgentsRedactedBlock;
+export interface BetaManagedAgentsVaultNotFoundDeploymentPausedReasonError {
+  type: BetaManagedAgentsVaultNotFoundDeploymentPausedReasonErrorType;
+}
+export type BetaManagedAgentsFileNotFoundDeploymentPausedReasonErrorType = "file_not_found_error";
 /** A file resource referenced by the deployment no longer exists. */
-export type BetaManagedAgentsFileNotFoundDeploymentPausedReasonError =
-  BetaManagedAgentsRedactedBlock;
+export interface BetaManagedAgentsFileNotFoundDeploymentPausedReasonError {
+  type: BetaManagedAgentsFileNotFoundDeploymentPausedReasonErrorType;
+}
+export type BetaManagedAgentsSessionResourceNotFoundDeploymentPausedReasonErrorType =
+  "session_resource_not_found_error";
 /** A referenced resource no longer exists and its kind was not reported. */
-export type BetaManagedAgentsSessionResourceNotFoundDeploymentPausedReasonError =
-  BetaManagedAgentsRedactedBlock;
+export interface BetaManagedAgentsSessionResourceNotFoundDeploymentPausedReasonError {
+  type: BetaManagedAgentsSessionResourceNotFoundDeploymentPausedReasonErrorType;
+}
+export type BetaManagedAgentsWorkspaceArchivedDeploymentPausedReasonErrorType =
+  "workspace_archived_error";
 /** The deployment's workspace was archived. */
-export type BetaManagedAgentsWorkspaceArchivedDeploymentPausedReasonError =
-  BetaManagedAgentsRedactedBlock;
+export interface BetaManagedAgentsWorkspaceArchivedDeploymentPausedReasonError {
+  type: BetaManagedAgentsWorkspaceArchivedDeploymentPausedReasonErrorType;
+}
+export type BetaManagedAgentsOrganizationDisabledDeploymentPausedReasonErrorType =
+  "organization_disabled_error";
 /** The deployment's organization is disabled. */
-export type BetaManagedAgentsOrganizationDisabledDeploymentPausedReasonError =
-  BetaManagedAgentsRedactedBlock;
+export interface BetaManagedAgentsOrganizationDisabledDeploymentPausedReasonError {
+  type: BetaManagedAgentsOrganizationDisabledDeploymentPausedReasonErrorType;
+}
+export type BetaManagedAgentsMemoryStoreArchivedDeploymentPausedReasonErrorType =
+  "memory_store_archived_error";
 /** A memory store referenced by the deployment is archived. */
-export type BetaManagedAgentsMemoryStoreArchivedDeploymentPausedReasonError =
-  BetaManagedAgentsRedactedBlock;
+export interface BetaManagedAgentsMemoryStoreArchivedDeploymentPausedReasonError {
+  type: BetaManagedAgentsMemoryStoreArchivedDeploymentPausedReasonErrorType;
+}
+export type BetaManagedAgentsSkillNotFoundDeploymentPausedReasonErrorType = "skill_not_found_error";
 /** A skill referenced by the deployment's agent no longer exists. */
-export type BetaManagedAgentsSkillNotFoundDeploymentPausedReasonError =
-  BetaManagedAgentsRedactedBlock;
+export interface BetaManagedAgentsSkillNotFoundDeploymentPausedReasonError {
+  type: BetaManagedAgentsSkillNotFoundDeploymentPausedReasonErrorType;
+}
+export type BetaManagedAgentsVaultArchivedDeploymentPausedReasonErrorType = "vault_archived_error";
 /** A vault referenced by the deployment is archived. */
-export type BetaManagedAgentsVaultArchivedDeploymentPausedReasonError =
-  BetaManagedAgentsRedactedBlock;
+export interface BetaManagedAgentsVaultArchivedDeploymentPausedReasonError {
+  type: BetaManagedAgentsVaultArchivedDeploymentPausedReasonErrorType;
+}
+export type BetaManagedAgentsUnknownDeploymentPausedReasonErrorType = "unknown_error";
 /** An unrecognized error auto-paused the deployment. A fallback variant; matches a run whose `error.type` is `unknown_error`. */
-export type BetaManagedAgentsUnknownDeploymentPausedReasonError = BetaManagedAgentsRedactedBlock;
+export interface BetaManagedAgentsUnknownDeploymentPausedReasonError {
+  type: BetaManagedAgentsUnknownDeploymentPausedReasonErrorType;
+}
+export type BetaManagedAgentsSelfHostedResourcesUnsupportedDeploymentPausedReasonErrorType =
+  "self_hosted_resources_unsupported_error";
 /** The deployment configures resources, but its environment is self-hosted and cannot mount them. */
-export type BetaManagedAgentsSelfHostedResourcesUnsupportedDeploymentPausedReasonError =
-  BetaManagedAgentsRedactedBlock;
+export interface BetaManagedAgentsSelfHostedResourcesUnsupportedDeploymentPausedReasonError {
+  type: BetaManagedAgentsSelfHostedResourcesUnsupportedDeploymentPausedReasonErrorType;
+}
+export type BetaManagedAgentsMcpEgressBlockedDeploymentPausedReasonErrorType =
+  "mcp_egress_blocked_error";
 /** An MCP server host used by the deployment's agent is blocked by the environment's network policy. */
-export type BetaManagedAgentsMcpEgressBlockedDeploymentPausedReasonError =
-  BetaManagedAgentsRedactedBlock;
+export interface BetaManagedAgentsMcpEgressBlockedDeploymentPausedReasonError {
+  type: BetaManagedAgentsMcpEgressBlockedDeploymentPausedReasonErrorType;
+}
 /** The error that triggered an auto-pause. Matches the failed run's `error.type`. */
 export type BetaManagedAgentsDeploymentPausedReasonError =
-  | BetaManagedAgentsRedactedBlock
-  | BetaManagedAgentsRedactedBlock
-  | BetaManagedAgentsRedactedBlock
-  | BetaManagedAgentsRedactedBlock
-  | BetaManagedAgentsRedactedBlock
-  | BetaManagedAgentsRedactedBlock
-  | BetaManagedAgentsRedactedBlock
-  | BetaManagedAgentsRedactedBlock
-  | BetaManagedAgentsRedactedBlock
-  | BetaManagedAgentsRedactedBlock
-  | BetaManagedAgentsRedactedBlock
-  | BetaManagedAgentsRedactedBlock
-  | BetaManagedAgentsRedactedBlock
-  | BetaManagedAgentsRedactedBlock;
+  | BetaManagedAgentsEnvironmentArchivedDeploymentPausedReasonError
+  | BetaManagedAgentsAgentArchivedDeploymentPausedReasonError
+  | BetaManagedAgentsEnvironmentNotFoundDeploymentPausedReasonError
+  | BetaManagedAgentsVaultNotFoundDeploymentPausedReasonError
+  | BetaManagedAgentsFileNotFoundDeploymentPausedReasonError
+  | BetaManagedAgentsSessionResourceNotFoundDeploymentPausedReasonError
+  | BetaManagedAgentsWorkspaceArchivedDeploymentPausedReasonError
+  | BetaManagedAgentsOrganizationDisabledDeploymentPausedReasonError
+  | BetaManagedAgentsMemoryStoreArchivedDeploymentPausedReasonError
+  | BetaManagedAgentsSkillNotFoundDeploymentPausedReasonError
+  | BetaManagedAgentsVaultArchivedDeploymentPausedReasonError
+  | BetaManagedAgentsUnknownDeploymentPausedReasonError
+  | BetaManagedAgentsSelfHostedResourcesUnsupportedDeploymentPausedReasonError
+  | BetaManagedAgentsMcpEgressBlockedDeploymentPausedReasonError;
 /** A scheduled fire recorded a failed run whose error auto-pauses the deployment. */
 export interface BetaManagedAgentsErrorDeploymentPausedReason {
-  type: string;
+  type: BetaManagedAgentsErrorDeploymentPausedReasonType;
   /** The failed run's error. */
   error: BetaManagedAgentsDeploymentPausedReasonError;
 }
 /** Why a deployment is paused. Non-null exactly when `status` is `paused`. */
 export type BetaManagedAgentsDeploymentPausedReason =
-  | BetaManagedAgentsRedactedBlock
+  | BetaManagedAgentsManualDeploymentPausedReason
   | BetaManagedAgentsErrorDeploymentPausedReason;
+export type BetaManagedAgentsBudgetLimitType = "limit";
 export type BetaCurrency = "USD";
 /** A monetary amount in a specific currency. */
 export interface BetaMonetaryAmount {
@@ -390,21 +462,27 @@ export interface BetaMonetaryAmount {
 }
 /** A hard spend ceiling. The session stops issuing new model requests once the tracked list cost reaches `max_list_cost`. */
 export interface BetaManagedAgentsBudgetLimit {
-  type: string;
+  type: BetaManagedAgentsBudgetLimitType | (string & {});
   /** Maximum list cost the session may accrue. List price is used regardless of any negotiated discount, so the cap fires at or before the actual charge. */
   max_list_cost: BetaMonetaryAmount;
 }
+export type BetaManagedAgentsSessionAsyncToolsEnabledType = "enabled";
 /** The agent can keep working while its tool calls run. */
-export type BetaManagedAgentsSessionAsyncToolsEnabled = BetaManagedAgentsRedactedBlock;
+export interface BetaManagedAgentsSessionAsyncToolsEnabled {
+  type: BetaManagedAgentsSessionAsyncToolsEnabledType;
+}
+export type BetaManagedAgentsSessionAsyncToolsDisabledType = "disabled";
 /** The agent waits for the results of its tool calls before resuming work. */
-export type BetaManagedAgentsSessionAsyncToolsDisabled = BetaManagedAgentsRedactedBlock;
+export interface BetaManagedAgentsSessionAsyncToolsDisabled {
+  type: BetaManagedAgentsSessionAsyncToolsDisabledType;
+}
 /** Whether the agent can keep working and respond to messages while its tool calls run. Open union: clients must tolerate unknown variants. */
 export type BetaManagedAgentsSessionAsyncTools =
-  | BetaManagedAgentsRedactedBlock
-  | BetaManagedAgentsRedactedBlock;
+  | BetaManagedAgentsSessionAsyncToolsEnabled
+  | BetaManagedAgentsSessionAsyncToolsDisabled;
 /** A deployment is a configured instance of an agent -- it binds the agent to everything needed to run it autonomously: an environment, credentials, initial events, and an optional schedule. */
 export interface BetaManagedAgentsDeployment {
-  type: string;
+  type: BetaManagedAgentsDeploymentType;
   /** Unique identifier for this deployment. */
   id: string;
   /** Human-readable name. */
@@ -441,9 +519,10 @@ export interface BetaManagedAgentsDeployment {
   archived_at: string | null;
 }
 export type CreateDeploymentRequestAnthropicBetaList = Array<AnthropicBeta>;
+export type BetaManagedAgentsAgentParamsType = "agent";
 /** Specification for an Agent. Provide a specific `version` or use the short-form `agent="agent_id"` for the most recent version */
 export interface BetaManagedAgentsAgentParams {
-  type: string;
+  type: BetaManagedAgentsAgentParamsType;
   /** The `agent` ID. */
   id: string;
   /** The specific `agent` version to use. Omit to use the latest version. Must be at least 1 if specified. */
@@ -452,30 +531,38 @@ export interface BetaManagedAgentsAgentParams {
 export type BetaManagedAgentsAgentUnionParams = string | BetaManagedAgentsAgentParams;
 /** Vault IDs for stored credentials the agent can use during sessions created from this deployment. Maximum 50. */
 export type CreateDeploymentRequestVaultIdsList = Array<string>;
+export type BetaManagedAgentsUserMessageEventParamsType = "user.message";
 /** Array of content blocks for the user message. */
 export type BetaManagedAgentsUserMessageEventParamsContentList =
   Array<BetaManagedAgentsUserContentBlock>;
 /** Parameters for sending a user message to the session. */
 export interface BetaManagedAgentsUserMessageEventParams {
-  type: string;
+  type: BetaManagedAgentsUserMessageEventParamsType;
   /** Array of content blocks for the user message. */
   content: BetaManagedAgentsUserMessageEventParamsContentList;
 }
+export type BetaManagedAgentsUserDefineOutcomeEventParamsType = "user.define_outcome";
+export type BetaManagedAgentsFileRubricParamsType = "file";
 /** Rubric referenced by a file uploaded via the Files API. */
-export type BetaManagedAgentsFileRubricParams = BetaManagedAgentsFileRubric;
+export interface BetaManagedAgentsFileRubricParams {
+  type: BetaManagedAgentsFileRubricParamsType;
+  /** ID of the rubric file. */
+  file_id: string;
+}
+export type BetaManagedAgentsTextRubricParamsType = "text";
 /** Rubric content provided inline as text. */
 export interface BetaManagedAgentsTextRubricParams {
-  type: string;
+  type: BetaManagedAgentsTextRubricParamsType;
   /** Rubric content. Plain text or markdown -- the grader treats it as freeform text. Maximum 262144 characters. */
   content: string;
 }
 /** Rubric for grading the quality of an outcome. */
 export type BetaManagedAgentsRubricParams =
-  | BetaManagedAgentsFileRubric
+  | BetaManagedAgentsFileRubricParams
   | BetaManagedAgentsTextRubricParams;
 /** Parameters for defining an outcome the agent should work toward. The agent begins work on receipt. */
 export interface BetaManagedAgentsUserDefineOutcomeEventParams {
-  type: string;
+  type: BetaManagedAgentsUserDefineOutcomeEventParamsType;
   /** What the agent should produce. This is the task specification. */
   description: string;
   /** How to grade the outcome. Text or file reference. */
@@ -483,12 +570,13 @@ export interface BetaManagedAgentsUserDefineOutcomeEventParams {
   /** Eval->revision cycles before giving up. Default 3, max 20. */
   max_iterations?: number | null | undefined;
 }
+export type BetaManagedAgentsSystemMessageEventParamsType = "system.message";
 /** System content blocks to append. Text-only. */
 export type BetaManagedAgentsSystemMessageEventParamsContentList =
   Array<BetaManagedAgentsTextBlock>;
 /** Privileged context for the accompanying turn and all subsequent turns, appended to the session's system context as a `role: "system"` turn rather than replacing the top-level system prompt. At most one per request: it must be the final event and immediately follow the `user.message`, `user.tool_result`, or `user.custom_tool_result` it accompanies. Only supported on models that accept mid-conversation system messages. */
 export interface BetaManagedAgentsSystemMessageEventParams {
-  type: string;
+  type: BetaManagedAgentsSystemMessageEventParamsType;
   /** System content blocks to append. Text-only. */
   content: BetaManagedAgentsSystemMessageEventParamsContentList;
 }
@@ -500,9 +588,10 @@ export type BetaManagedAgentsDeploymentInitialEventParams =
 /** Events to send to each session immediately after creation. At least 1, maximum 50. */
 export type CreateDeploymentRequestInitialEventsList =
   Array<BetaManagedAgentsDeploymentInitialEventParams>;
+export type BetaManagedAgentsGitHubRepositoryResourceParamsType = "github_repository";
 /** Mount a GitHub repository into the session's container. */
 export interface BetaManagedAgentsGitHubRepositoryResourceParams {
-  type: string;
+  type: BetaManagedAgentsGitHubRepositoryResourceParamsType;
   /** Github URL of the repository */
   url: string;
   /** GitHub authorization token used to clone the repository. Required for private repositories; optional for public ones. */
@@ -512,11 +601,19 @@ export interface BetaManagedAgentsGitHubRepositoryResourceParams {
   /** Branch or commit to check out. Defaults to the repository's default branch. */
   checkout?: BetaManagedAgentsRepositoryCheckout | null | undefined;
 }
+export type BetaManagedAgentsFileResourceParamsType = "file";
 /** Mount a file uploaded via the Files API into the session. */
-export type BetaManagedAgentsFileResourceParams = BetaManagedAgentsFileResourceConfig;
+export interface BetaManagedAgentsFileResourceParams {
+  type: BetaManagedAgentsFileResourceParamsType;
+  /** ID of a previously uploaded file. */
+  file_id: string;
+  /** Mount path in the container. Defaults to `/mnt/session/uploads/<file_id>`. */
+  mount_path?: string | null | undefined;
+}
+export type BetaManagedAgentsMemoryStoreResourceParamType = "memory_store";
 /** Parameters for attaching a memory store to an agent session. */
 export interface BetaManagedAgentsMemoryStoreResourceParam {
-  type: string;
+  type: BetaManagedAgentsMemoryStoreResourceParamType;
   /** The memory store ID (memstore_...). Must belong to the caller's organization and workspace. */
   memory_store_id: string;
   /** Access mode for the mounted store. Defaults to read_write. read_only mounts the store as a read-only filesystem. */
@@ -527,28 +624,35 @@ export interface BetaManagedAgentsMemoryStoreResourceParam {
 /** Union of resources that can be mounted into a session. */
 export type BetaManagedAgentsSessionResourceParams =
   | BetaManagedAgentsGitHubRepositoryResourceParams
-  | BetaManagedAgentsFileResourceConfig
+  | BetaManagedAgentsFileResourceParams
   | BetaManagedAgentsMemoryStoreResourceParam;
 /** Resources (e.g. repositories, files) to mount into each session's container. Maximum 500. */
 export type CreateDeploymentRequestResourcesList = Array<BetaManagedAgentsSessionResourceParams>;
 /** Arbitrary key-value metadata. Maximum 16 pairs, keys up to 64 chars, values up to 512 chars. */
 export type CreateDeploymentRequestMetadataMap = { [key: string]: string | undefined };
+export type BetaManagedAgentsCronScheduleParamsType = "cron";
 /** 5-field POSIX cron schedule. Literal wall-clock matching in the configured timezone. */
 export interface BetaManagedAgentsCronScheduleParams {
-  type: string;
+  type: BetaManagedAgentsCronScheduleParamsType | (string & {});
   /** 5-field POSIX cron expression: minute hour day-of-month month day-of-week (e.g., "0 9 * * 1-5" for weekdays at 9am). Day-of-week is 0-7 where 0 and 7 both mean Sunday. Extended cron syntax - seconds or year fields, and the special characters L, W, #, and ? - is not supported, nor are predefined shortcuts (@daily). */
   expression: string;
   /** Required. IANA timezone identifier (e.g., "America/Los_Angeles", "UTC"). Validated against the IANA timezone database. */
   timezone: string;
 }
+export type BetaManagedAgentsSessionAsyncToolsEnabledParamsType = "enabled";
 /** The agent can keep working while its tool calls run. */
-export type BetaManagedAgentsSessionAsyncToolsEnabledParams = BetaManagedAgentsRedactedBlock;
+export interface BetaManagedAgentsSessionAsyncToolsEnabledParams {
+  type: BetaManagedAgentsSessionAsyncToolsEnabledParamsType;
+}
+export type BetaManagedAgentsSessionAsyncToolsDisabledParamsType = "disabled";
 /** The agent waits for the results of its tool calls before resuming work. */
-export type BetaManagedAgentsSessionAsyncToolsDisabledParams = BetaManagedAgentsRedactedBlock;
+export interface BetaManagedAgentsSessionAsyncToolsDisabledParams {
+  type: BetaManagedAgentsSessionAsyncToolsDisabledParamsType;
+}
 /** Whether the agent can keep working and respond to messages while its tool calls run. */
 export type BetaManagedAgentsSessionAsyncToolsParams =
-  | BetaManagedAgentsRedactedBlock
-  | BetaManagedAgentsRedactedBlock;
+  | BetaManagedAgentsSessionAsyncToolsEnabledParams
+  | BetaManagedAgentsSessionAsyncToolsDisabledParams;
 export interface CreateDeploymentRequest {
   /** The version of the Claude API you want to use. Read more about versioning and our version history [here](https://platform.claude.com/docs/en/api/versioning). */
   anthropicVersion?: string | undefined;
@@ -644,84 +748,159 @@ export interface RunDeploymentNowRequest {
   /** Optional header to select the Workspace for this request. The value is a Workspace ID (for example, `wrkspc_011CZkZaBF1tNoB5wlCeusgy`). Only needed for credentials that can act on more than one Workspace. A credential that belongs to a specific Workspace may omit it; if sent, it must match that Workspace. */
   anthropicWorkspaceId?: string | undefined;
 }
+export type BetaManagedAgentsDeploymentRunType = "deployment_run";
+export type BetaManagedAgentsScheduleTriggerContextType = "schedule";
 /** The run was fired by the deployment's cron schedule. */
 export interface BetaManagedAgentsScheduleTriggerContext {
-  type: string;
+  type: BetaManagedAgentsScheduleTriggerContextType;
   /** The UTC instant at which the cron expression matched in the configured timezone, before jitter is applied. At most one run is recorded per (`deployment_id`, `scheduled_at`) pair. */
   scheduled_at: string;
 }
+export type BetaManagedAgentsManualTriggerContextType = "manual";
 /** The run was started manually by creating a session directly against the deployment. */
-export type BetaManagedAgentsManualTriggerContext = BetaManagedAgentsRedactedBlock;
+export interface BetaManagedAgentsManualTriggerContext {
+  type: BetaManagedAgentsManualTriggerContextType;
+}
 /** Describes what triggered a deployment run, with trigger-specific metadata. */
 export type BetaManagedAgentsTriggerContext =
   | BetaManagedAgentsScheduleTriggerContext
-  | BetaManagedAgentsRedactedBlock;
+  | BetaManagedAgentsManualTriggerContext;
+export type BetaManagedAgentsEnvironmentArchivedRunErrorType = "environment_archived_error";
 /** The deployment's environment was archived. */
 export interface BetaManagedAgentsEnvironmentArchivedRunError {
-  type: string;
+  type: BetaManagedAgentsEnvironmentArchivedRunErrorType;
   /** Human-readable error description. */
   message: string;
 }
+export type BetaManagedAgentsAgentArchivedRunErrorType = "agent_archived_error";
 /** The deployment's agent was archived. */
-export type BetaManagedAgentsAgentArchivedRunError = BetaManagedAgentsEnvironmentArchivedRunError;
+export interface BetaManagedAgentsAgentArchivedRunError {
+  type: BetaManagedAgentsAgentArchivedRunErrorType;
+  /** Human-readable error description. */
+  message: string;
+}
+export type BetaManagedAgentsEnvironmentNotFoundRunErrorType = "environment_not_found_error";
 /** The deployment's environment no longer exists. */
-export type BetaManagedAgentsEnvironmentNotFoundRunError =
-  BetaManagedAgentsEnvironmentArchivedRunError;
+export interface BetaManagedAgentsEnvironmentNotFoundRunError {
+  type: BetaManagedAgentsEnvironmentNotFoundRunErrorType;
+  /** Human-readable error description. */
+  message: string;
+}
+export type BetaManagedAgentsVaultNotFoundRunErrorType = "vault_not_found_error";
 /** A vault referenced by the deployment no longer exists. */
-export type BetaManagedAgentsVaultNotFoundRunError = BetaManagedAgentsEnvironmentArchivedRunError;
+export interface BetaManagedAgentsVaultNotFoundRunError {
+  type: BetaManagedAgentsVaultNotFoundRunErrorType;
+  /** Human-readable error description. */
+  message: string;
+}
+export type BetaManagedAgentsVaultArchivedRunErrorType = "vault_archived_error";
 /** A vault referenced by the deployment is archived. */
-export type BetaManagedAgentsVaultArchivedRunError = BetaManagedAgentsEnvironmentArchivedRunError;
+export interface BetaManagedAgentsVaultArchivedRunError {
+  type: BetaManagedAgentsVaultArchivedRunErrorType;
+  /** Human-readable error description. */
+  message: string;
+}
+export type BetaManagedAgentsFileNotFoundRunErrorType = "file_not_found_error";
 /** A file resource referenced by the deployment no longer exists. */
-export type BetaManagedAgentsFileNotFoundRunError = BetaManagedAgentsEnvironmentArchivedRunError;
+export interface BetaManagedAgentsFileNotFoundRunError {
+  type: BetaManagedAgentsFileNotFoundRunErrorType;
+  /** Human-readable error description. */
+  message: string;
+}
+export type BetaManagedAgentsMemoryStoreArchivedRunErrorType = "memory_store_archived_error";
 /** A memory store referenced by the deployment is archived. */
-export type BetaManagedAgentsMemoryStoreArchivedRunError =
-  BetaManagedAgentsEnvironmentArchivedRunError;
+export interface BetaManagedAgentsMemoryStoreArchivedRunError {
+  type: BetaManagedAgentsMemoryStoreArchivedRunErrorType;
+  /** Human-readable error description. */
+  message: string;
+}
+export type BetaManagedAgentsSkillNotFoundRunErrorType = "skill_not_found_error";
 /** A skill referenced by the deployment's agent no longer exists. */
-export type BetaManagedAgentsSkillNotFoundRunError = BetaManagedAgentsEnvironmentArchivedRunError;
+export interface BetaManagedAgentsSkillNotFoundRunError {
+  type: BetaManagedAgentsSkillNotFoundRunErrorType;
+  /** Human-readable error description. */
+  message: string;
+}
+export type BetaManagedAgentsSessionResourceNotFoundRunErrorType =
+  "session_resource_not_found_error";
 /** A referenced resource no longer exists and its kind was not reported. */
-export type BetaManagedAgentsSessionResourceNotFoundRunError =
-  BetaManagedAgentsEnvironmentArchivedRunError;
+export interface BetaManagedAgentsSessionResourceNotFoundRunError {
+  type: BetaManagedAgentsSessionResourceNotFoundRunErrorType;
+  /** Human-readable error description. */
+  message: string;
+}
+export type BetaManagedAgentsWorkspaceArchivedRunErrorType = "workspace_archived_error";
 /** The deployment's workspace was archived. */
-export type BetaManagedAgentsWorkspaceArchivedRunError =
-  BetaManagedAgentsEnvironmentArchivedRunError;
+export interface BetaManagedAgentsWorkspaceArchivedRunError {
+  type: BetaManagedAgentsWorkspaceArchivedRunErrorType;
+  /** Human-readable error description. */
+  message: string;
+}
+export type BetaManagedAgentsOrganizationDisabledRunErrorType = "organization_disabled_error";
 /** The deployment's organization is disabled. */
-export type BetaManagedAgentsOrganizationDisabledRunError =
-  BetaManagedAgentsEnvironmentArchivedRunError;
+export interface BetaManagedAgentsOrganizationDisabledRunError {
+  type: BetaManagedAgentsOrganizationDisabledRunErrorType;
+  /** Human-readable error description. */
+  message: string;
+}
+export type BetaManagedAgentsSessionRateLimitedRunErrorType = "session_rate_limited_error";
 /** Session creation was rejected due to rate limiting. The schedule keeps firing; subsequent runs may succeed. */
-export type BetaManagedAgentsSessionRateLimitedRunError =
-  BetaManagedAgentsEnvironmentArchivedRunError;
+export interface BetaManagedAgentsSessionRateLimitedRunError {
+  type: BetaManagedAgentsSessionRateLimitedRunErrorType;
+  /** Human-readable error description. */
+  message: string;
+}
+export type BetaManagedAgentsSessionCreationRejectedRunErrorType =
+  "session_creation_rejected_error";
 /** The session create request was rejected with a non-retryable validation error. */
-export type BetaManagedAgentsSessionCreationRejectedRunError =
-  BetaManagedAgentsEnvironmentArchivedRunError;
+export interface BetaManagedAgentsSessionCreationRejectedRunError {
+  type: BetaManagedAgentsSessionCreationRejectedRunErrorType;
+  /** Human-readable error description. */
+  message: string;
+}
+export type BetaManagedAgentsUnknownRunErrorType = "unknown_error";
 /** An unknown or unexpected error caused the run to fail. A fallback variant; clients that do not recognize a new error type can match on message alone. */
-export type BetaManagedAgentsUnknownRunError = BetaManagedAgentsEnvironmentArchivedRunError;
+export interface BetaManagedAgentsUnknownRunError {
+  type: BetaManagedAgentsUnknownRunErrorType;
+  /** Human-readable error description. */
+  message: string;
+}
+export type BetaManagedAgentsSelfHostedResourcesUnsupportedRunErrorType =
+  "self_hosted_resources_unsupported_error";
 /** The deployment configures resources, but its environment is self-hosted and cannot mount them. */
-export type BetaManagedAgentsSelfHostedResourcesUnsupportedRunError =
-  BetaManagedAgentsEnvironmentArchivedRunError;
+export interface BetaManagedAgentsSelfHostedResourcesUnsupportedRunError {
+  type: BetaManagedAgentsSelfHostedResourcesUnsupportedRunErrorType;
+  /** Human-readable error description. */
+  message: string;
+}
+export type BetaManagedAgentsMcpEgressBlockedRunErrorType = "mcp_egress_blocked_error";
 /** An MCP server host used by the deployment's agent is blocked by the environment's network policy. */
-export type BetaManagedAgentsMcpEgressBlockedRunError =
-  BetaManagedAgentsEnvironmentArchivedRunError;
+export interface BetaManagedAgentsMcpEgressBlockedRunError {
+  type: BetaManagedAgentsMcpEgressBlockedRunErrorType;
+  /** Human-readable error description. */
+  message: string;
+}
 /** Why the run failed to create a session. The type identifies the failure; message is human-readable detail. */
 export type BetaManagedAgentsRunError =
   | BetaManagedAgentsEnvironmentArchivedRunError
-  | BetaManagedAgentsEnvironmentArchivedRunError
-  | BetaManagedAgentsEnvironmentArchivedRunError
-  | BetaManagedAgentsEnvironmentArchivedRunError
-  | BetaManagedAgentsEnvironmentArchivedRunError
-  | BetaManagedAgentsEnvironmentArchivedRunError
-  | BetaManagedAgentsEnvironmentArchivedRunError
-  | BetaManagedAgentsEnvironmentArchivedRunError
-  | BetaManagedAgentsEnvironmentArchivedRunError
-  | BetaManagedAgentsEnvironmentArchivedRunError
-  | BetaManagedAgentsEnvironmentArchivedRunError
-  | BetaManagedAgentsEnvironmentArchivedRunError
-  | BetaManagedAgentsEnvironmentArchivedRunError
-  | BetaManagedAgentsEnvironmentArchivedRunError
-  | BetaManagedAgentsEnvironmentArchivedRunError
-  | BetaManagedAgentsEnvironmentArchivedRunError;
+  | BetaManagedAgentsAgentArchivedRunError
+  | BetaManagedAgentsEnvironmentNotFoundRunError
+  | BetaManagedAgentsVaultNotFoundRunError
+  | BetaManagedAgentsVaultArchivedRunError
+  | BetaManagedAgentsFileNotFoundRunError
+  | BetaManagedAgentsMemoryStoreArchivedRunError
+  | BetaManagedAgentsSkillNotFoundRunError
+  | BetaManagedAgentsSessionResourceNotFoundRunError
+  | BetaManagedAgentsWorkspaceArchivedRunError
+  | BetaManagedAgentsOrganizationDisabledRunError
+  | BetaManagedAgentsSessionRateLimitedRunError
+  | BetaManagedAgentsSessionCreationRejectedRunError
+  | BetaManagedAgentsUnknownRunError
+  | BetaManagedAgentsSelfHostedResourcesUnsupportedRunError
+  | BetaManagedAgentsMcpEgressBlockedRunError;
 /** A persistent, append-only record of a single deployment execution. Records session creation success or failure -- no session lifecycle tracking. */
 export interface BetaManagedAgentsDeploymentRun {
-  type: string;
+  type: BetaManagedAgentsDeploymentRunType;
   /** Unique identifier for this run (`drun_...`). */
   id: string;
   /** ID of the deployment that produced this run. */
@@ -796,7 +975,7 @@ export const archiveDeployment: API.OperationMethod<
   AnthropicOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(0, __c0, 0) as any as S.Schema<ArchiveDeploymentRequest>,
-  output: __S(23, __c2, 7) as any as S.Schema<BetaManagedAgentsDeployment>,
+  output: __S(100, __c3, 4) as any as S.Schema<BetaManagedAgentsDeployment>,
   errors: [],
   serviceErrors: AnthropicServiceErrors,
   protocol: AnthropicProtocol,
@@ -813,8 +992,8 @@ export const createDeployment: API.OperationMethod<
   CreateDeploymentError,
   AnthropicOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(24, __c3, 0) as any as S.Schema<CreateDeploymentRequest>,
-  output: __S(23, __c2, 7) as any as S.Schema<BetaManagedAgentsDeployment>,
+  input: __S(128, __c4, 0) as any as S.Schema<CreateDeploymentRequest>,
+  output: __S(100, __c3, 4) as any as S.Schema<BetaManagedAgentsDeployment>,
   errors: [],
   serviceErrors: AnthropicServiceErrors,
   protocol: AnthropicProtocol,
@@ -831,8 +1010,8 @@ export const getDeployment: API.OperationMethod<
   GetDeploymentError,
   AnthropicOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(40, __c5, 0) as any as S.Schema<GetDeploymentRequest>,
-  output: __S(23, __c2, 7) as any as S.Schema<BetaManagedAgentsDeployment>,
+  input: __S(192, __c6, 0) as any as S.Schema<GetDeploymentRequest>,
+  output: __S(100, __c3, 4) as any as S.Schema<BetaManagedAgentsDeployment>,
   errors: [],
   serviceErrors: AnthropicServiceErrors,
   protocol: AnthropicProtocol,
@@ -851,8 +1030,8 @@ export const listDeployments: API.PaginatedOperationMethod<
   BetaManagedAgentsDeployment
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(48, __c6, 0) as any as S.Schema<ListDeploymentsRequest>,
-    output: __S(50, __c6, 2) as any as S.Schema<BetaManagedAgentsListDeploymentsData>,
+    input: __S(224, __c7, 0) as any as S.Schema<ListDeploymentsRequest>,
+    output: __S(226, __c7, 2) as any as S.Schema<BetaManagedAgentsListDeploymentsData>,
     errors: [],
     serviceErrors: AnthropicServiceErrors,
     protocol: AnthropicProtocol,
@@ -878,8 +1057,8 @@ export const pauseDeployment: API.OperationMethod<
   PauseDeploymentError,
   AnthropicOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(56, __c7, 0) as any as S.Schema<PauseDeploymentRequest>,
-  output: __S(23, __c2, 7) as any as S.Schema<BetaManagedAgentsDeployment>,
+  input: __S(256, __c8, 0) as any as S.Schema<PauseDeploymentRequest>,
+  output: __S(100, __c3, 4) as any as S.Schema<BetaManagedAgentsDeployment>,
   errors: [],
   serviceErrors: AnthropicServiceErrors,
   protocol: AnthropicProtocol,
@@ -896,8 +1075,8 @@ export const runDeploymentNow: API.OperationMethod<
   RunDeploymentNowError,
   AnthropicOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(64, __c8, 0) as any as S.Schema<RunDeploymentNowRequest>,
-  output: __S(65, __c8, 1) as any as S.Schema<BetaManagedAgentsDeploymentRun>,
+  input: __S(288, __c9, 0) as any as S.Schema<RunDeploymentNowRequest>,
+  output: __S(293, __c9, 5) as any as S.Schema<BetaManagedAgentsDeploymentRun>,
   errors: [],
   serviceErrors: AnthropicServiceErrors,
   protocol: AnthropicProtocol,
@@ -914,8 +1093,8 @@ export const unpauseDeployment: API.OperationMethod<
   UnpauseDeploymentError,
   AnthropicOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(72, __c9, 0) as any as S.Schema<UnpauseDeploymentRequest>,
-  output: __S(23, __c2, 7) as any as S.Schema<BetaManagedAgentsDeployment>,
+  input: __S(320, __c10, 0) as any as S.Schema<UnpauseDeploymentRequest>,
+  output: __S(100, __c3, 4) as any as S.Schema<BetaManagedAgentsDeployment>,
   errors: [],
   serviceErrors: AnthropicServiceErrors,
   protocol: AnthropicProtocol,
@@ -932,8 +1111,8 @@ export const updateDeployment: API.OperationMethod<
   UpdateDeploymentError,
   AnthropicOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(81, __c10, 1) as any as S.Schema<UpdateDeploymentRequest>,
-  output: __S(23, __c2, 7) as any as S.Schema<BetaManagedAgentsDeployment>,
+  input: __S(353, __c11, 1) as any as S.Schema<UpdateDeploymentRequest>,
+  output: __S(100, __c3, 4) as any as S.Schema<BetaManagedAgentsDeployment>,
   errors: [],
   serviceErrors: AnthropicServiceErrors,
   protocol: AnthropicProtocol,
@@ -950,7 +1129,7 @@ function __c0(j: number): any {
         S.Struct({
           deployment_id: S.String.pipe(T.Label()),
           anthropicVersion: S.optional(S.String.pipe(T.Header("anthropic-version"))),
-          anthropicBeta: S.optional(__S(8, __c1, 0).pipe(T.Header("anthropic-beta"))),
+          anthropicBeta: S.optional(__S(32, __c1, 0).pipe(T.Header("anthropic-beta"))),
           anthropicWorkspaceId: S.optional(S.String.pipe(T.Header("anthropic-workspace-id"))),
         }).pipe(
           T.Http({ method: "POST", uri: "/v1/deployments/{deployment_id}/archive", code: 200 }),
@@ -970,6 +1149,12 @@ function __c1(j: number): any {
           version: S.Number,
         }),
       ).annotate({ identifier: "BetaManagedAgentsAgentReference" });
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          type: S.String,
+        }),
+      ).annotate({ identifier: "BetaManagedAgentsRedactedBlock" });
   }
 }
 function __c2(j: number): any {
@@ -977,53 +1162,226 @@ function __c2(j: number): any {
     case 0:
       return S.Array(S.String);
     case 1:
-      return S.Array(S.Unknown);
+      return S.suspend(() =>
+        S.Struct({
+          type: S.String,
+          text: S.String,
+        }),
+      ).annotate({ identifier: "BetaManagedAgentsTextBlock" });
     case 2:
-      return S.Array(S.Unknown);
+      return S.suspend(() =>
+        S.Struct({
+          type: S.String,
+          media_type: S.String,
+          data: S.String,
+        }),
+      ).annotate({ identifier: "BetaManagedAgentsBase64ImageSource" });
     case 3:
-      return S.Record(S.String, S.String);
+      return S.suspend(() =>
+        S.Struct({
+          type: S.String,
+          url: S.String,
+        }),
+      ).annotate({ identifier: "BetaManagedAgentsURLImageSource" });
     case 4:
+      return S.suspend(() =>
+        S.Struct({
+          type: S.String,
+          file_id: S.String,
+        }),
+      ).annotate({ identifier: "BetaManagedAgentsFileImageSource" });
+    case 5:
+      return S.Union([__S(66, __c2, 2), __S(67, __c2, 3), __S(68, __c2, 4)]);
+    case 6:
+      return S.suspend(() =>
+        S.Struct({
+          type: S.String,
+          source: __S(69, __c2, 5),
+        }),
+      ).annotate({ identifier: "BetaManagedAgentsImageBlock" });
+    case 7:
+      return S.suspend(() =>
+        S.Struct({
+          type: S.String,
+          media_type: S.String,
+          data: S.String,
+        }),
+      ).annotate({ identifier: "BetaManagedAgentsPlainTextDocumentSource" });
+    case 8:
+      return S.Union([__S(66, __c2, 2), __S(71, __c2, 7), __S(67, __c2, 3), __S(68, __c2, 4)]);
+    case 9:
+      return S.suspend(() =>
+        S.Struct({
+          type: S.String,
+          source: __S(72, __c2, 8),
+          title: S.optional(S.NullOr(S.String)),
+          context: S.optional(S.NullOr(S.String)),
+        }),
+      ).annotate({ identifier: "BetaManagedAgentsDocumentBlock" });
+    case 10:
+      return S.Union([__S(65, __c2, 1), __S(70, __c2, 6), __S(73, __c2, 9), __S(34, __c1, 2)]);
+    case 11:
+      return S.Array(__S(74, __c2, 10));
+    case 12:
+      return S.suspend(() =>
+        S.Struct({
+          type: S.String,
+          content: __S(75, __c2, 11),
+        }),
+      ).annotate({ identifier: "BetaManagedAgentsDeploymentUserMessageEvent" });
+    case 13:
+      return S.suspend(() =>
+        S.Struct({
+          type: S.String,
+          content: S.String,
+        }),
+      ).annotate({ identifier: "BetaManagedAgentsTextRubric" });
+    case 14:
+      return S.Union([__S(68, __c2, 4), __S(77, __c2, 13)]);
+    case 15:
+      return S.suspend(() =>
+        S.Struct({
+          type: S.String,
+          description: S.String,
+          rubric: __S(78, __c2, 14),
+          max_iterations: S.optional(S.NullOr(S.Number)),
+        }),
+      ).annotate({ identifier: "BetaManagedAgentsDeploymentUserDefineOutcomeEvent" });
+    case 16:
+      return S.Array(__S(65, __c2, 1));
+    case 17:
+      return S.suspend(() =>
+        S.Struct({
+          type: S.String,
+          content: __S(80, __c2, 16),
+        }),
+      ).annotate({ identifier: "BetaManagedAgentsDeploymentSystemMessageEvent" });
+    case 18:
+      return S.Union([__S(76, __c2, 12), __S(79, __c2, 15), __S(81, __c2, 17)]);
+    case 19:
+      return S.Array(__S(82, __c2, 18));
+    case 20:
+      return S.suspend(() =>
+        S.Struct({
+          type: S.String,
+          name: S.String,
+        }),
+      ).annotate({ identifier: "BetaManagedAgentsBranchCheckout" });
+    case 21:
+      return S.suspend(() =>
+        S.Struct({
+          type: S.String,
+          sha: S.String,
+        }),
+      ).annotate({ identifier: "BetaManagedAgentsCommitCheckout" });
+    case 22:
+      return S.Union([__S(84, __c2, 20), __S(85, __c2, 21)]);
+    case 23:
+      return S.suspend(() =>
+        S.Struct({
+          type: S.String,
+          url: S.String,
+          mount_path: S.optional(S.NullOr(S.String)),
+          checkout: S.optional(S.NullOr(__S(86, __c2, 22))),
+        }),
+      ).annotate({ identifier: "BetaManagedAgentsGitHubRepositoryResourceConfig" });
+    case 24:
+      return S.suspend(() =>
+        S.Struct({
+          type: S.String,
+          file_id: S.String,
+          mount_path: S.optional(S.NullOr(S.String)),
+        }),
+      ).annotate({ identifier: "BetaManagedAgentsFileResourceConfig" });
+    case 25:
+      return S.suspend(() =>
+        S.Struct({
+          type: S.String,
+          memory_store_id: S.String,
+          access: S.optional(S.NullOr(S.String)),
+          instructions: S.optional(S.NullOr(S.String)),
+        }),
+      ).annotate({ identifier: "BetaManagedAgentsMemoryStoreResourceConfig" });
+    case 26:
+      return S.Union([__S(87, __c2, 23), __S(88, __c2, 24), __S(89, __c2, 25)]);
+    case 27:
+      return S.Array(__S(90, __c2, 26));
+    case 28:
+      return S.Record(S.String, S.String);
+    case 29:
       return S.suspend(() =>
         S.Struct({
           type: S.String,
           expression: S.String,
           timezone: S.String,
           last_run_at: S.optional(S.NullOr(S.String)),
-          upcoming_runs_at: S.optional(__S(16, __c2, 0)),
+          upcoming_runs_at: S.optional(__S(64, __c2, 0)),
         }),
       ).annotate({ identifier: "BetaManagedAgentsCronSchedule" });
-    case 5:
+    case 30:
+      return S.Union([
+        __S(34, __c1, 2),
+        __S(34, __c1, 2),
+        __S(34, __c1, 2),
+        __S(34, __c1, 2),
+        __S(34, __c1, 2),
+        __S(34, __c1, 2),
+        __S(34, __c1, 2),
+        __S(34, __c1, 2),
+        __S(34, __c1, 2),
+        __S(34, __c1, 2),
+        __S(34, __c1, 2),
+        __S(34, __c1, 2),
+        __S(34, __c1, 2),
+        __S(34, __c1, 2),
+      ]);
+    case 31:
+      return S.suspend(() =>
+        S.Struct({
+          type: S.String,
+          error: __S(94, __c2, 30),
+        }),
+      ).annotate({ identifier: "BetaManagedAgentsErrorDeploymentPausedReason" });
+  }
+}
+function __c3(j: number): any {
+  switch (j) {
+    case 0:
+      return S.Union([__S(34, __c1, 2), __S(95, __c2, 31)]);
+    case 1:
       return S.suspend(() =>
         S.Struct({
           currency: S.String,
           amount: S.String,
         }),
       ).annotate({ identifier: "BetaMonetaryAmount" });
-    case 6:
+    case 2:
       return S.suspend(() =>
         S.Struct({
           type: S.String,
-          max_list_cost: __S(21, __c2, 5),
+          max_list_cost: __S(97, __c3, 1),
         }),
       ).annotate({ identifier: "BetaManagedAgentsBudgetLimit" });
-    case 7:
+    case 3:
+      return S.Union([__S(34, __c1, 2), __S(34, __c1, 2)]);
+    case 4:
       return S.suspend(() =>
         S.Struct({
           type: S.String,
           id: S.String,
           name: S.String,
           description: S.NullOr(S.String),
-          agent: __S(9, __c1, 1),
+          agent: __S(33, __c1, 1),
           environment_id: S.String,
-          vault_ids: __S(16, __c2, 0),
-          initial_events: __S(17, __c2, 1),
-          resources: __S(18, __c2, 2),
-          metadata: __S(19, __c2, 3),
-          schedule: S.NullOr(__S(20, __c2, 4)),
+          vault_ids: __S(64, __c2, 0),
+          initial_events: __S(83, __c2, 19),
+          resources: __S(91, __c2, 27),
+          metadata: __S(92, __c2, 28),
+          schedule: S.NullOr(__S(93, __c2, 29)),
           status: S.String,
-          paused_reason: S.NullOr(S.Unknown),
-          budget: S.optional(S.NullOr(__S(22, __c2, 6))),
-          async_tools: S.Unknown,
+          paused_reason: S.NullOr(__S(96, __c3, 0)),
+          budget: S.optional(S.NullOr(__S(98, __c3, 2))),
+          async_tools: __S(99, __c3, 3),
           created_at: S.String,
           updated_at: S.String,
           archived_at: S.NullOr(S.String),
@@ -1031,36 +1389,56 @@ function __c2(j: number): any {
       ).annotate({ identifier: "BetaManagedAgentsDeployment" });
   }
 }
-function __c3(j: number): any {
+function __c4(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           anthropicVersion: S.optional(S.String.pipe(T.Header("anthropic-version"))),
-          anthropicBeta: S.optional(__S(8, __c1, 0).pipe(T.Header("anthropic-beta"))),
+          anthropicBeta: S.optional(__S(32, __c1, 0).pipe(T.Header("anthropic-beta"))),
           anthropicWorkspaceId: S.optional(S.String.pipe(T.Header("anthropic-workspace-id"))),
           name: S.String,
           description: S.optional(S.NullOr(S.String)),
-          agent: S.Unknown,
+          agent: __S(161, __c5, 1),
           environment_id: S.String,
-          vault_ids: S.optional(__S(16, __c2, 0)),
-          initial_events: __S(32, __c4, 0),
-          resources: S.optional(__S(33, __c4, 1)),
-          metadata: S.optional(__S(19, __c2, 3)),
-          schedule: S.optional(S.NullOr(__S(34, __c4, 2))),
-          budget: S.optional(S.NullOr(__S(22, __c2, 6))),
-          async_tools: S.optional(S.Unknown),
+          vault_ids: S.optional(__S(64, __c2, 0)),
+          initial_events: __S(83, __c2, 19),
+          resources: S.optional(__S(164, __c5, 4)),
+          metadata: S.optional(__S(92, __c2, 28)),
+          schedule: S.optional(S.NullOr(__S(165, __c5, 5))),
+          budget: S.optional(S.NullOr(__S(98, __c3, 2))),
+          async_tools: S.optional(__S(99, __c3, 3)),
         }).pipe(T.Http({ method: "POST", uri: "/v1/deployments", code: 200 })),
       ).annotate({ identifier: "CreateDeploymentRequest" });
   }
 }
-function __c4(j: number): any {
+function __c5(j: number): any {
   switch (j) {
     case 0:
-      return S.Array(S.Unknown);
+      return S.suspend(() =>
+        S.Struct({
+          type: S.String,
+          id: S.String,
+          version: S.optional(S.Number),
+        }),
+      ).annotate({ identifier: "BetaManagedAgentsAgentParams" });
     case 1:
-      return S.Array(S.Unknown);
+      return S.Union([S.String, __S(160, __c5, 0)]);
     case 2:
+      return S.suspend(() =>
+        S.Struct({
+          type: S.String,
+          url: S.String,
+          authorization_token: S.optional(S.String.pipe(T.SensitiveValue({}))),
+          mount_path: S.optional(S.NullOr(S.String)),
+          checkout: S.optional(S.NullOr(__S(86, __c2, 22))),
+        }),
+      ).annotate({ identifier: "BetaManagedAgentsGitHubRepositoryResourceParams" });
+    case 3:
+      return S.Union([__S(162, __c5, 2), __S(88, __c2, 24), __S(89, __c2, 25)]);
+    case 4:
+      return S.Array(__S(163, __c5, 3));
+    case 5:
       return S.suspend(() =>
         S.Struct({
           type: S.String,
@@ -1070,20 +1448,20 @@ function __c4(j: number): any {
       ).annotate({ identifier: "BetaManagedAgentsCronScheduleParams" });
   }
 }
-function __c5(j: number): any {
+function __c6(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           deployment_id: S.String.pipe(T.Label()),
           anthropicVersion: S.optional(S.String.pipe(T.Header("anthropic-version"))),
-          anthropicBeta: S.optional(__S(8, __c1, 0).pipe(T.Header("anthropic-beta"))),
+          anthropicBeta: S.optional(__S(32, __c1, 0).pipe(T.Header("anthropic-beta"))),
           anthropicWorkspaceId: S.optional(S.String.pipe(T.Header("anthropic-workspace-id"))),
         }).pipe(T.Http({ method: "GET", uri: "/v1/deployments/{deployment_id}", code: 200 })),
       ).annotate({ identifier: "GetDeploymentRequest" });
   }
 }
-function __c6(j: number): any {
+function __c7(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1096,34 +1474,19 @@ function __c6(j: number): any {
           created_at_lte_: S.optional(S.String.pipe(T.Query("created_at[lte]"))),
           include_archived: S.optional(S.Boolean.pipe(T.Query())),
           anthropicVersion: S.optional(S.String.pipe(T.Header("anthropic-version"))),
-          anthropicBeta: S.optional(__S(8, __c1, 0).pipe(T.Header("anthropic-beta"))),
+          anthropicBeta: S.optional(__S(32, __c1, 0).pipe(T.Header("anthropic-beta"))),
           anthropicWorkspaceId: S.optional(S.String.pipe(T.Header("anthropic-workspace-id"))),
         }).pipe(T.Http({ method: "GET", uri: "/v1/deployments", code: 200 })),
       ).annotate({ identifier: "ListDeploymentsRequest" });
     case 1:
-      return S.Array(__S(23, __c2, 7));
+      return S.Array(__S(100, __c3, 4));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          data: __S(49, __c6, 1),
+          data: __S(225, __c7, 1),
           next_page: S.optional(S.NullOr(S.String)),
         }),
       ).annotate({ identifier: "BetaManagedAgentsListDeploymentsData" });
-  }
-}
-function __c7(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          deployment_id: S.String.pipe(T.Label()),
-          anthropicVersion: S.optional(S.String.pipe(T.Header("anthropic-version"))),
-          anthropicBeta: S.optional(__S(8, __c1, 0).pipe(T.Header("anthropic-beta"))),
-          anthropicWorkspaceId: S.optional(S.String.pipe(T.Header("anthropic-workspace-id"))),
-        }).pipe(
-          T.Http({ method: "POST", uri: "/v1/deployments/{deployment_id}/pause", code: 200 }),
-        ),
-      ).annotate({ identifier: "PauseDeploymentRequest" });
   }
 }
 function __c8(j: number): any {
@@ -1133,23 +1496,12 @@ function __c8(j: number): any {
         S.Struct({
           deployment_id: S.String.pipe(T.Label()),
           anthropicVersion: S.optional(S.String.pipe(T.Header("anthropic-version"))),
-          anthropicBeta: S.optional(__S(8, __c1, 0).pipe(T.Header("anthropic-beta"))),
+          anthropicBeta: S.optional(__S(32, __c1, 0).pipe(T.Header("anthropic-beta"))),
           anthropicWorkspaceId: S.optional(S.String.pipe(T.Header("anthropic-workspace-id"))),
-        }).pipe(T.Http({ method: "POST", uri: "/v1/deployments/{deployment_id}/run", code: 200 })),
-      ).annotate({ identifier: "RunDeploymentNowRequest" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          type: S.String,
-          id: S.String,
-          deployment_id: S.String,
-          trigger_context: S.Unknown,
-          session_id: S.NullOr(S.String),
-          error: S.NullOr(S.Unknown),
-          agent: __S(9, __c1, 1),
-          created_at: S.String,
-        }),
-      ).annotate({ identifier: "BetaManagedAgentsDeploymentRun" });
+        }).pipe(
+          T.Http({ method: "POST", uri: "/v1/deployments/{deployment_id}/pause", code: 200 }),
+        ),
+      ).annotate({ identifier: "PauseDeploymentRequest" });
   }
 }
 function __c9(j: number): any {
@@ -1159,7 +1511,68 @@ function __c9(j: number): any {
         S.Struct({
           deployment_id: S.String.pipe(T.Label()),
           anthropicVersion: S.optional(S.String.pipe(T.Header("anthropic-version"))),
-          anthropicBeta: S.optional(__S(8, __c1, 0).pipe(T.Header("anthropic-beta"))),
+          anthropicBeta: S.optional(__S(32, __c1, 0).pipe(T.Header("anthropic-beta"))),
+          anthropicWorkspaceId: S.optional(S.String.pipe(T.Header("anthropic-workspace-id"))),
+        }).pipe(T.Http({ method: "POST", uri: "/v1/deployments/{deployment_id}/run", code: 200 })),
+      ).annotate({ identifier: "RunDeploymentNowRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          type: S.String,
+          scheduled_at: S.String,
+        }),
+      ).annotate({ identifier: "BetaManagedAgentsScheduleTriggerContext" });
+    case 2:
+      return S.Union([__S(289, __c9, 1), __S(34, __c1, 2)]);
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          type: S.String,
+          message: S.String,
+        }),
+      ).annotate({ identifier: "BetaManagedAgentsEnvironmentArchivedRunError" });
+    case 4:
+      return S.Union([
+        __S(291, __c9, 3),
+        __S(291, __c9, 3),
+        __S(291, __c9, 3),
+        __S(291, __c9, 3),
+        __S(291, __c9, 3),
+        __S(291, __c9, 3),
+        __S(291, __c9, 3),
+        __S(291, __c9, 3),
+        __S(291, __c9, 3),
+        __S(291, __c9, 3),
+        __S(291, __c9, 3),
+        __S(291, __c9, 3),
+        __S(291, __c9, 3),
+        __S(291, __c9, 3),
+        __S(291, __c9, 3),
+        __S(291, __c9, 3),
+      ]);
+    case 5:
+      return S.suspend(() =>
+        S.Struct({
+          type: S.String,
+          id: S.String,
+          deployment_id: S.String,
+          trigger_context: __S(290, __c9, 2),
+          session_id: S.NullOr(S.String),
+          error: S.NullOr(__S(292, __c9, 4)),
+          agent: __S(33, __c1, 1),
+          created_at: S.String,
+        }),
+      ).annotate({ identifier: "BetaManagedAgentsDeploymentRun" });
+  }
+}
+function __c10(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          deployment_id: S.String.pipe(T.Label()),
+          anthropicVersion: S.optional(S.String.pipe(T.Header("anthropic-version"))),
+          anthropicBeta: S.optional(__S(32, __c1, 0).pipe(T.Header("anthropic-beta"))),
           anthropicWorkspaceId: S.optional(S.String.pipe(T.Header("anthropic-workspace-id"))),
         }).pipe(
           T.Http({ method: "POST", uri: "/v1/deployments/{deployment_id}/unpause", code: 200 }),
@@ -1167,7 +1580,7 @@ function __c9(j: number): any {
       ).annotate({ identifier: "UnpauseDeploymentRequest" });
   }
 }
-function __c10(j: number): any {
+function __c11(j: number): any {
   switch (j) {
     case 0:
       return S.Record(S.String, /*@__PURE__*/ S.NullOr(S.String));
@@ -1176,19 +1589,19 @@ function __c10(j: number): any {
         S.Struct({
           deployment_id: S.String.pipe(T.Label()),
           anthropicVersion: S.optional(S.String.pipe(T.Header("anthropic-version"))),
-          anthropicBeta: S.optional(__S(8, __c1, 0).pipe(T.Header("anthropic-beta"))),
+          anthropicBeta: S.optional(__S(32, __c1, 0).pipe(T.Header("anthropic-beta"))),
           anthropicWorkspaceId: S.optional(S.String.pipe(T.Header("anthropic-workspace-id"))),
           name: S.optional(S.String),
           description: S.optional(S.NullOr(S.String)),
-          agent: S.optional(S.Unknown),
+          agent: S.optional(__S(161, __c5, 1)),
           environment_id: S.optional(S.String),
-          vault_ids: S.optional(S.NullOr(__S(16, __c2, 0))),
-          initial_events: S.optional(__S(32, __c4, 0)),
-          resources: S.optional(S.NullOr(__S(33, __c4, 1))),
-          metadata: S.optional(S.NullOr(__S(80, __c10, 0))),
-          schedule: S.optional(S.NullOr(__S(34, __c4, 2))),
-          budget: S.optional(S.NullOr(__S(22, __c2, 6))),
-          async_tools: S.optional(S.Unknown),
+          vault_ids: S.optional(S.NullOr(__S(64, __c2, 0))),
+          initial_events: S.optional(__S(83, __c2, 19)),
+          resources: S.optional(S.NullOr(__S(164, __c5, 4))),
+          metadata: S.optional(S.NullOr(__S(352, __c11, 0))),
+          schedule: S.optional(S.NullOr(__S(165, __c5, 5))),
+          budget: S.optional(S.NullOr(__S(98, __c3, 2))),
+          async_tools: S.optional(__S(99, __c3, 3)),
         }).pipe(T.Http({ method: "POST", uri: "/v1/deployments/{deployment_id}", code: 200 })),
       ).annotate({ identifier: "UpdateDeploymentRequest" });
   }

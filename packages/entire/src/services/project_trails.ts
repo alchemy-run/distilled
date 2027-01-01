@@ -352,7 +352,7 @@ export interface CreateProjectTrailRequest {
   project: string;
   /** Known target project ULID; verified against the canonical project reference */
   project_id?: string | undefined;
-  /** Required when changes is non-empty; reuse for retries (24-hour retention) */
+  /** Required for initial Changes; optional for a private report. Retry with the same credential, key and body within 24 hours. */
   idempotencyKey?: string | undefined;
   /** Actor references: ulid:ACCOUNT_ID or @username. A bare string is a GitHub login (legacy). Left out, a person's Trail is assigned to them; send [] to leave it unassigned. Automation-created Trails start unassigned. */
   assignees?: CreateProjectTrailRequestAssigneesList | null | undefined;
@@ -480,6 +480,8 @@ export type TrailResponsePhase = "planning" | "building" | "complete" | "closed"
 export type TrailResponsePriority = "urgent" | "high" | "medium" | "low" | "none";
 export interface GlobalTrailProjectCapabilitiesResponse {
   canManageTrails: boolean;
+  /** The public repository accepts a security report from this caller. Writers create ordinary writer-managed Security Trails. Present, and true, only on GET /trails with repoId; when absent, assume false. */
+  canReportSecurity?: boolean | undefined;
 }
 export type GlobalTrailProjectResponseProvider = "github" | "entire";
 export type GlobalTrailProjectReferenceResponseForge = "gh" | "et";
@@ -1726,7 +1728,7 @@ export interface ProjectMythosSettingsRequest {
   /** An ETag of these settings. A match returns 304 without a body. */
   ifNoneMatch?: string | undefined;
 }
-/** Whether the Project has Deep reports: locked until an organization admin requests them, requested until they are approved and available, then enabled. Accepting report terms alone is no request. */
+/** Whether the Project has Deep reports: locked until an organization admin requests them, requested until they are approved and available, then enabled. Accepting report terms alone is no request. Absent if the caller cannot use Deep reports from their location or region. */
 export type MythosSettingsDeepAccess = "locked" | "requested" | "enabled";
 export interface MythosEvent {
   action: string;
@@ -1755,12 +1757,12 @@ export interface MythosSchedule {
   run_count: number;
 }
 export interface MythosRepository {
-  /** Security Trails in this repository's effective scope in the closed phase; omitted when unavailable. */
+  /** Security Trails in this repository's effective scope that the caller may read in the closed phase; omitted when unavailable. */
   dismissed_trails?: number | undefined;
   id: string;
   in_progress?: number | undefined;
   ineligible?: boolean | undefined;
-  /** Security Trails in this repository's effective scope in the complete phase; omitted when unavailable. */
+  /** Security Trails in this repository's effective scope that the caller may read in the complete phase; omitted when unavailable. */
   merged_trails?: number | undefined;
   name: string;
   open_trails?: MythosSettingsOpenTrails | undefined;
@@ -1804,16 +1806,16 @@ export interface MythosSettings {
   accepted_by?: string | undefined;
   /** The caller can request Deep reports for the Project. */
   can_enable: boolean;
-  /** Whether the Project has Deep reports: locked until an organization admin requests them, requested until they are approved and available, then enabled. Accepting report terms alone is no request. */
+  /** Whether the Project has Deep reports: locked until an organization admin requests them, requested until they are approved and available, then enabled. Accepting report terms alone is no request. Absent if the caller cannot use Deep reports from their location or region. */
   deep_access?: MythosSettingsDeepAccess | undefined;
-  /** Security Trails of the Project in the closed phase; absent until reports are enabled. */
+  /** Security Trails of the Project that the caller may read in the closed phase; absent until reports are enabled. */
   dismissed_trails?: number | undefined;
   /** Normal reports are available. They need no acceptance of terms. */
   enabled: boolean;
   events: MythosSettingsEventsList | null;
-  /** Security Trails of the Project in the building phase; absent until reports are enabled. */
+  /** Security Trails of the Project that the caller may read in the building phase; absent until reports are enabled. */
   in_progress?: number | undefined;
-  /** Security Trails of the Project in the complete phase; absent until reports are enabled. */
+  /** Security Trails of the Project that the caller may read in the complete phase; absent until reports are enabled. */
   merged_trails?: number | undefined;
   /** Opaque cursor for the next repository page, omitted on the last page. */
   next_cursor?: string | undefined;
@@ -1995,7 +1997,7 @@ export const createProjectDiscussionMessage: API.OperationMethod<
 }));
 
 export type CreateProjectTrailError = EntireOpError;
-/** Create a project trail Repo writers need push (an automation: push or write_trails) on every repository in a nonempty project scope. Automations cannot set assignees. Unscoped creation and initial Changes require project management. Initial Changes require Idempotency-Key; database writes are atomic, Git refs are not. */
+/** Create a project trail Repo writers need push (an automation: push or write_trails) on every repository in a nonempty project scope. Automations cannot set assignees. Unscoped creation and initial Changes require project management. Initial Changes require Idempotency-Key; database writes are atomic, Git refs are not. A security Trail needs push on every repository in a nonempty scope, also from project managers and automations. Without push, a signed-in person may submit one to a single public repository, with only a title and an intent. It starts unassigned and gives no edit access. For these reports Idempotency-Key is optional, scoped to the credential and project for 24 hours. Retrying the same report returns the original creation with Idempotency-Replayed: true; different content returns 409 idempotency_conflict. */
 export const createProjectTrail: API.OperationMethod<
   CreateProjectTrailRequest,
   TrailResponse,
@@ -2049,7 +2051,7 @@ export const deleteProjectDiscussionMessage: API.OperationMethod<
 }));
 
 export type EnableProjectMythosError = EntireOpError;
-/** Accept report terms as an organization admin for all private repositories Requires a project administrator and the project security reports feature. A report is a read-only review of a repository's default branch. It opens one Trail per problem it finds. 403 reports_suspended means that reports are suspended for the organization, the Project or the caller. Location verification requires a signed request with exactly one project_id matching the Project. 403 reports_location_restricted means the request did not pass location verification. 403 reports_region_ineligible means that reports are not available in the organization's or the caller's region. This is no request for Deep reports, and normal ones do not need it. */
+/** Accept report terms as an organization admin for all repositories Requires a project administrator and the project security reports feature. The reviewer reads a repository's default branch. Each reported problem opens a Security Trail, which only the reporter and repository writers can read. In a private repository, when the run owner has Push, an applicable fix can also open a linked Change visible to repository readers. A public repository never gets one. 403 reports_suspended means that reports are suspended for the organization, the Project or the caller. Only Deep reports and their terms depend on location, which takes a signed request with exactly one project_id matching the Project: 403 reports_location_restricted means the request did not pass location verification, and 403 reports_region_ineligible that Deep reports are not available in the organization's or the caller's region. Viewing settings, normal reports, and pausing or removing any schedule do not. This is no request for Deep reports, and normal ones do not need it. */
 export const enableProjectMythos: API.OperationMethod<
   EnableProjectMythosRequest,
   EnableProjectMythosResponse,
@@ -2259,7 +2261,7 @@ export const listProjectTrails: API.PaginatedOperationMethod<
 ) as any;
 
 export type PauseProjectMythosScheduleError = EntireOpError;
-/** Pause future scheduled reports without changing selection or active reviews Requires a project administrator and the project security reports feature. A report is a read-only review of a repository's default branch. It opens one Trail per problem it finds. 403 reports_suspended means that reports are suspended for the organization, the Project or the caller. Location verification requires a signed request with exactly one project_id matching the Project. 403 reports_location_restricted means the request did not pass location verification. 403 reports_region_ineligible means that reports are not available in the organization's or the caller's region. */
+/** Pause future scheduled reports without changing selection or active reviews Requires a project administrator and the project security reports feature. The reviewer reads a repository's default branch. Each reported problem opens a Security Trail, which only the reporter and repository writers can read. In a private repository, when the run owner has Push, an applicable fix can also open a linked Change visible to repository readers. A public repository never gets one. 403 reports_suspended means that reports are suspended for the organization, the Project or the caller. Only Deep reports and their terms depend on location, which takes a signed request with exactly one project_id matching the Project: 403 reports_location_restricted means the request did not pass location verification, and 403 reports_region_ineligible that Deep reports are not available in the organization's or the caller's region. Viewing settings, normal reports, and pausing or removing any schedule do not. */
 export const pauseProjectMythosSchedule: API.OperationMethod<
   PauseProjectMythosScheduleRequest,
   PauseProjectMythosScheduleResponse,
@@ -2277,7 +2279,7 @@ export const pauseProjectMythosSchedule: API.OperationMethod<
 }));
 
 export type ProjectMythosRemoveScheduleError = EntireOpError;
-/** Remove a security report schedule Requires a project administrator and the project security reports feature. A report is a read-only review of a repository's default branch. It opens one Trail per problem it finds. 403 reports_suspended means that reports are suspended for the organization, the Project or the caller. Location verification requires a signed request with exactly one project_id matching the Project. 403 reports_location_restricted means the request did not pass location verification. 403 reports_region_ineligible means that reports are not available in the organization's or the caller's region. */
+/** Remove a security report schedule Requires a project administrator and the project security reports feature. The reviewer reads a repository's default branch. Each reported problem opens a Security Trail, which only the reporter and repository writers can read. In a private repository, when the run owner has Push, an applicable fix can also open a linked Change visible to repository readers. A public repository never gets one. 403 reports_suspended means that reports are suspended for the organization, the Project or the caller. Only Deep reports and their terms depend on location, which takes a signed request with exactly one project_id matching the Project: 403 reports_location_restricted means the request did not pass location verification, and 403 reports_region_ineligible that Deep reports are not available in the organization's or the caller's region. Viewing settings, normal reports, and pausing or removing any schedule do not. */
 export const projectMythosRemoveSchedule: API.OperationMethod<
   ProjectMythosRemoveScheduleRequest,
   ProjectMythosRemoveScheduleResponse,
@@ -2295,7 +2297,7 @@ export const projectMythosRemoveSchedule: API.OperationMethod<
 }));
 
 export type ProjectMythosScheduleError = EntireOpError;
-/** Set or resume a UTC schedule owned by the caller Requires a project administrator and the project security reports feature. A report is a read-only review of a repository's default branch. It opens one Trail per problem it finds. 403 reports_suspended means that reports are suspended for the organization, the Project or the caller. Location verification requires a signed request with exactly one project_id matching the Project. 403 reports_location_restricted means the request did not pass location verification. 403 reports_region_ineligible means that reports are not available in the organization's or the caller's region. 403 report_deep_unavailable if mode is deep and deep_access is not enabled. It is never saved as a normal schedule instead. */
+/** Set or resume a UTC schedule owned by the caller Requires a project administrator and the project security reports feature. The reviewer reads a repository's default branch. Each reported problem opens a Security Trail, which only the reporter and repository writers can read. In a private repository, when the run owner has Push, an applicable fix can also open a linked Change visible to repository readers. A public repository never gets one. 403 reports_suspended means that reports are suspended for the organization, the Project or the caller. Only Deep reports and their terms depend on location, which takes a signed request with exactly one project_id matching the Project: 403 reports_location_restricted means the request did not pass location verification, and 403 reports_region_ineligible that Deep reports are not available in the organization's or the caller's region. Viewing settings, normal reports, and pausing or removing any schedule do not. 403 report_deep_unavailable if mode is deep and deep_access is not enabled. It is never saved as a normal schedule instead. */
 export const projectMythosSchedule: API.OperationMethod<
   ProjectMythosScheduleRequest,
   ProjectMythosScheduleResponse,
@@ -2313,7 +2315,7 @@ export const projectMythosSchedule: API.OperationMethod<
 }));
 
 export type ProjectMythosSelectError = EntireOpError;
-/** Include or exclude a private repository Requires a project administrator and the project security reports feature. A report is a read-only review of a repository's default branch. It opens one Trail per problem it finds. 403 reports_suspended means that reports are suspended for the organization, the Project or the caller. Location verification requires a signed request with exactly one project_id matching the Project. 403 reports_location_restricted means the request did not pass location verification. 403 reports_region_ineligible means that reports are not available in the organization's or the caller's region. */
+/** Include or exclude a repository Requires a project administrator and the project security reports feature. The reviewer reads a repository's default branch. Each reported problem opens a Security Trail, which only the reporter and repository writers can read. In a private repository, when the run owner has Push, an applicable fix can also open a linked Change visible to repository readers. A public repository never gets one. 403 reports_suspended means that reports are suspended for the organization, the Project or the caller. Only Deep reports and their terms depend on location, which takes a signed request with exactly one project_id matching the Project: 403 reports_location_restricted means the request did not pass location verification, and 403 reports_region_ineligible that Deep reports are not available in the organization's or the caller's region. Viewing settings, normal reports, and pausing or removing any schedule do not. */
 export const projectMythosSelect: API.OperationMethod<
   ProjectMythosSelectRequest,
   ProjectMythosSelectResponse,
@@ -2331,7 +2333,7 @@ export const projectMythosSelect: API.OperationMethod<
 }));
 
 export type ProjectMythosSettingsError = EntireOpError;
-/** Get security report settings and recent activity Requires a project administrator and the project security reports feature. A report is a read-only review of a repository's default branch. It opens one Trail per problem it finds. 403 reports_suspended means that reports are suspended for the organization, the Project or the caller. Location verification requires a signed request with exactly one project_id matching the Project. 403 reports_location_restricted means the request did not pass location verification. 403 reports_region_ineligible means that reports are not available in the organization's or the caller's region. Repositories are ordered by public repository ID ascending. No filters or custom sorting are supported. Runs include active ones. Runs and events are limited to the latest 50 each for the Project, then restricted to repositories on this page. Project-wide events appear on the first page. */
+/** Get security report settings and recent activity Requires a project administrator and the project security reports feature. The reviewer reads a repository's default branch. Each reported problem opens a Security Trail, which only the reporter and repository writers can read. In a private repository, when the run owner has Push, an applicable fix can also open a linked Change visible to repository readers. A public repository never gets one. 403 reports_suspended means that reports are suspended for the organization, the Project or the caller. Only Deep reports and their terms depend on location, which takes a signed request with exactly one project_id matching the Project: 403 reports_location_restricted means the request did not pass location verification, and 403 reports_region_ineligible that Deep reports are not available in the organization's or the caller's region. Viewing settings, normal reports, and pausing or removing any schedule do not. Repositories are ordered by public repository ID ascending. No filters or custom sorting are supported. Runs include active ones. Runs and events are limited to the latest 50 each for the Project, then restricted to repositories on this page. Project-wide events appear on the first page. */
 export const projectMythosSettings: API.OperationMethod<
   ProjectMythosSettingsRequest,
   MythosSettings,
@@ -2367,7 +2369,7 @@ export const projectTrailIntentDocumentEnsure: API.OperationMethod<
 }));
 
 export type RequestProjectMythosDeepAccessError = EntireOpError;
-/** Request Deep reports for the Project as an organization admin Requires a project administrator and the project security reports feature. A report is a read-only review of a repository's default branch. It opens one Trail per problem it finds. 403 reports_suspended means that reports are suspended for the organization, the Project or the caller. Location verification requires a signed request with exactly one project_id matching the Project. 403 reports_location_restricted means the request did not pass location verification. 403 reports_region_ineligible means that reports are not available in the organization's or the caller's region. Accepts the terms in terms_version and acceptance_epoch from settings and records the request. Deep reports stay unavailable until an operator approves the Project; see deep_access. Repeating a request changes nothing. 409 means that the terms or the owner changed: refresh settings. */
+/** Request Deep reports for the Project as an organization admin Requires a project administrator and the project security reports feature. The reviewer reads a repository's default branch. Each reported problem opens a Security Trail, which only the reporter and repository writers can read. In a private repository, when the run owner has Push, an applicable fix can also open a linked Change visible to repository readers. A public repository never gets one. 403 reports_suspended means that reports are suspended for the organization, the Project or the caller. Only Deep reports and their terms depend on location, which takes a signed request with exactly one project_id matching the Project: 403 reports_location_restricted means the request did not pass location verification, and 403 reports_region_ineligible that Deep reports are not available in the organization's or the caller's region. Viewing settings, normal reports, and pausing or removing any schedule do not. Accepts the terms in terms_version and acceptance_epoch from settings and records the request. Deep reports stay unavailable until an operator approves the Project; see deep_access. Repeating a request changes nothing. 409 means that the terms or the owner changed: refresh settings. */
 export const requestProjectMythosDeepAccess: API.OperationMethod<
   RequestProjectMythosDeepAccessRequest,
   RequestProjectMythosDeepAccessResponse,
@@ -2385,7 +2387,7 @@ export const requestProjectMythosDeepAccess: API.OperationMethod<
 }));
 
 export type RunProjectMythosError = EntireOpError;
-/** Queue a security review of the default branch Requires a project administrator and the project security reports feature. A report is a read-only review of a repository's default branch. It opens one Trail per problem it finds. 403 reports_suspended means that reports are suspended for the organization, the Project or the caller. Location verification requires a signed request with exactly one project_id matching the Project. 403 reports_location_restricted means the request did not pass location verification. 403 reports_region_ineligible means that reports are not available in the organization's or the caller's region. The run is returned as queued; poll the settings for its result. 409 report_run_active means the repository already has a queued or running report. 429 report_daily_limit means the Project or organization has no reports left for this UTC day. */
+/** Queue a security review of the default branch Requires a project administrator and the project security reports feature. The reviewer reads a repository's default branch. Each reported problem opens a Security Trail, which only the reporter and repository writers can read. In a private repository, when the run owner has Push, an applicable fix can also open a linked Change visible to repository readers. A public repository never gets one. 403 reports_suspended means that reports are suspended for the organization, the Project or the caller. Only Deep reports and their terms depend on location, which takes a signed request with exactly one project_id matching the Project: 403 reports_location_restricted means the request did not pass location verification, and 403 reports_region_ineligible that Deep reports are not available in the organization's or the caller's region. Viewing settings, normal reports, and pausing or removing any schedule do not. The run is returned as queued; poll the settings for its result. 409 report_run_active means the repository already has a queued or running report. 429 report_daily_limit means the Project or organization has no reports left for this UTC day. */
 export const runProjectMythos: API.OperationMethod<
   RunProjectMythosRequest,
   MythosRun,
@@ -2403,7 +2405,7 @@ export const runProjectMythos: API.OperationMethod<
 }));
 
 export type RunProjectMythosDeepError = EntireOpError;
-/** Queue a Deep security review of the default branch Requires a project administrator and the project security reports feature. A report is a read-only review of a repository's default branch. It opens one Trail per problem it finds. 403 reports_suspended means that reports are suspended for the organization, the Project or the caller. Location verification requires a signed request with exactly one project_id matching the Project. 403 reports_location_restricted means the request did not pass location verification. 403 reports_region_ineligible means that reports are not available in the organization's or the caller's region. 403 report_deep_unavailable unless deep_access is enabled. It is never queued as a normal report instead. The run is returned as queued; poll the settings for its result. 409 report_run_active means the repository already has a queued or running report. 429 report_daily_limit means the Project or organization has no reports left for this UTC day. */
+/** Queue a Deep security review of the default branch Requires a project administrator and the project security reports feature. The reviewer reads a repository's default branch. Each reported problem opens a Security Trail, which only the reporter and repository writers can read. In a private repository, when the run owner has Push, an applicable fix can also open a linked Change visible to repository readers. A public repository never gets one. 403 reports_suspended means that reports are suspended for the organization, the Project or the caller. Only Deep reports and their terms depend on location, which takes a signed request with exactly one project_id matching the Project: 403 reports_location_restricted means the request did not pass location verification, and 403 reports_region_ineligible that Deep reports are not available in the organization's or the caller's region. Viewing settings, normal reports, and pausing or removing any schedule do not. 403 report_deep_unavailable unless deep_access is enabled. It is never queued as a normal report instead. The run is returned as queued; poll the settings for its result. 409 report_run_active means the repository already has a queued or running report. 429 report_daily_limit means the Project or organization has no reports left for this UTC day. */
 export const runProjectMythosDeep: API.OperationMethod<
   RunProjectMythosDeepRequest,
   MythosRun,
@@ -4086,6 +4088,7 @@ function __c32(j: number): any {
       return S.suspend(() =>
         S.Struct({
           canManageTrails: S.Boolean,
+          canReportSecurity: S.optional(S.Boolean),
         }),
       ).annotate({ identifier: "GlobalTrailProjectCapabilitiesResponse" });
     case 8:

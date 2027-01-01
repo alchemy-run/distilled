@@ -37,9 +37,9 @@ export interface Permission {
 export type PermissionList = Array<Permission>;
 export interface UserSettings {
   /** The maximum number of connections allowed to the backend. */
-  connectionLimit?: string | undefined;
+  connectionLimit?: bigint | undefined;
   /** The number of retries for a failed connection attempt. */
-  connectionRetries?: string | undefined;
+  connectionRetries?: bigint | undefined;
 }
 export type StringList = Array<string>;
 export interface UserSpec {
@@ -142,7 +142,7 @@ export interface ListUsersRequest {
   /** ID of the cluster to list SPQR users in. To get the cluster ID, use a [ClusterService.List] request. */
   clusterId: string;
   /** The maximum number of results per page to return. If the number of available results is larger than [page_size], the service returns a [ListUsersResponse.next_page_token] that can be used to get the next page of results in subsequent list requests. */
-  pageSize?: string | undefined;
+  pageSize?: bigint | undefined;
   /** Page token. To get the next page of results, set [page_token] to the [ListUsersResponse.next_page_token] returned by the previous list request. */
   pageToken?: string | undefined;
 }
@@ -377,8 +377,8 @@ function __c2(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          connectionLimit: S.optional(S.String),
-          connectionRetries: S.optional(S.String),
+          connectionLimit: S.optional(S.BigInt.pipe(T.BigIntString())),
+          connectionRetries: S.optional(S.BigInt.pipe(T.BigIntString())),
         }),
       ).annotate({ identifier: "UserSettings" });
     case 3:
@@ -442,7 +442,7 @@ function __c6(j: number): any {
       return S.suspend(() =>
         S.Struct({
           clusterId: S.String.pipe(T.Label()),
-          pageSize: S.optional(S.String.pipe(T.Query())),
+          pageSize: S.optional(S.BigInt.pipe(T.BigIntString()).pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({

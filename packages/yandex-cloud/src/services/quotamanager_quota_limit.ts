@@ -55,7 +55,7 @@ export interface ListQuotaLimitsRequest {
   /** The service for which quota limits are being requested. */
   service?: string | undefined;
   /** The maximum number of quota limits to return per response. */
-  pageSize?: string | undefined;
+  pageSize?: bigint | undefined;
   /** Token to retrieve the next page of results. Omitted on the first request. */
   pageToken?: string | undefined;
 }
@@ -80,7 +80,7 @@ export interface ListServicesRequest {
   /** The type of resources for which services are being requested. */
   resourceType?: string | undefined;
   /** The maximum number of services to return per response. */
-  pageSize?: string | undefined;
+  pageSize?: bigint | undefined;
   /** Token to retrieve the next page of results. Omitted on the first request. */
   pageToken?: string | undefined;
 }
@@ -216,7 +216,7 @@ function __c2(j: number): any {
         S.Struct({
           resource: S.optional(__S(4, __c1, 0).pipe(T.Query())),
           service: S.optional(S.String.pipe(T.Query())),
-          pageSize: S.optional(S.String.pipe(T.Query())),
+          pageSize: S.optional(S.BigInt.pipe(T.BigIntString()).pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
@@ -245,7 +245,7 @@ function __c3(j: number): any {
       return S.suspend(() =>
         S.Struct({
           resourceType: S.optional(S.String.pipe(T.Query())),
-          pageSize: S.optional(S.String.pipe(T.Query())),
+          pageSize: S.optional(S.BigInt.pipe(T.BigIntString()).pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({

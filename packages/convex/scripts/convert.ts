@@ -2,10 +2,9 @@
 /**
  * convert — turn Convex's OpenAPI specs into Smithy JSON models.
  *
- * Input:  specs/spec-mirror-convex/specs/{management,deployment,public-deployment}-openapi.json
- * Output: .generated-specs/{management,deployment,functions}.json
+ * Uses the platform, CLI and dashboard documents in the Convex mirror.
  *
- * Each document becomes one service, because each API has its own base URL and
+ * Each API becomes one service, because each has its own base URL and
  * auth scheme (see src/protocol.ts). Patches live in `patches/<model>/` and
  * apply to the Smithy models here, in `finalizeConvert`.
  *
@@ -19,15 +18,55 @@
  * writes it to the model's module under `unstable/`.
  */
 
+import { readFileSync } from "node:fs";
+import { clearModels, readModel, writeModel } from "@distilled.cloud/dev/codegen/models";
+import { convertOpenApiToSmithy } from "@distilled.cloud/dev/codegen/openapi";
 import { runOpenApiConvert } from "@distilled.cloud/dev/codegen/openapi-cli";
+import { finalizeConvert } from "@distilled.cloud/dev/codegen/patches";
+import { resolveSpecPath } from "@distilled.cloud/dev/codegen/spec-path";
 
 /** Convex's `beta` tag on an operation. */
 const isBeta = (op: Record<string, any>): boolean =>
   Array.isArray(op.tags) && op.tags.includes("beta");
 
+// The CLI and dashboard use separate API roots. Keep their routes out of the stable API.
+const internal = (
+  name: string,
+  file: string,
+  serviceName: string,
+  prefix: string,
+  operationNames?: Record<string, string>,
+) => ({
+  name,
+  specPath: `specs/spec-mirror-convex/specs/${file}-openapi.json`,
+  options: {
+    namespace: "com.convex." + name,
+    serviceName,
+    operationNames,
+    unstableOperation: () => true,
+  },
+  preprocess(spec: { paths: Record<string, unknown> }) {
+    spec.paths = Object.fromEntries(
+      Object.entries(spec.paths).map(([path, item]) => [prefix + path, item]),
+    );
+  },
+});
+
+const root = `${import.meta.dirname}/..`;
+clearModels(root + "/.generated-specs");
 await runOpenApiConvert({
-  root: `${import.meta.dirname}/..`,
+  root,
+  finalize: false,
   specs: [
+    internal("cli", "cli-management", "ConvexCli", "/api"),
+    internal("dashboard", "dashboard-management", "ConvexDashboard", "/api/dashboard", {
+      "POST /api/dashboard/teams/{team_id}/unschedule_cancel_orb_subscription":
+        "resumeOrbSubscription",
+      "POST /api/dashboard/teams/{team_id}/agents/link_claim": "linkAgentClaim",
+    }),
+    internal("admin", "dashboard-deployment", "ConvexAdmin", "/api", {
+      "GET /api/shapes2": "getTableShapes",
+    }),
     {
       name: "management",
       specPath: "specs/spec-mirror-convex/specs/management-openapi.json",
@@ -82,6 +121,7 @@ await runOpenApiConvert({
           "POST /query_batch": "queryBatch",
           "POST /mutation": "mutation",
           "POST /action": "action",
+          "POST /function": "runFunction",
           "POST /run/{*functionIdentifier}": "runFunctionByPath",
         },
       },
@@ -96,3 +136,30 @@ await runOpenApiConvert({
     unstableOperation: isBeta,
   },
 });
+
+// Convex publishes function log schemas without paths. The converter follows
+// references from operations, so make one temporary response reference them all.
+// Only the schemas enter the admin model. The patch supplies the real route.
+const file = resolveSpecPath(root, "specs/spec-mirror-convex/specs/function-logs-openapi.json");
+const logs = JSON.parse(readFileSync(file, "utf8"));
+const properties = Object.fromEntries(
+  Object.keys(logs.components.schemas).map((name) => [
+    name,
+    { $ref: "#/components/schemas/" + name },
+  ]),
+);
+const content = { "application/json": { schema: { type: "object", properties } } };
+const types = convertOpenApiToSmithy(
+  { ...logs, paths: { "/": { get: { responses: { "200": { content } } } } } },
+  { namespace: "com.convex.admin", serviceName: "LogSchemas", statusToErrorClass: {} },
+);
+const adminPath = root + "/.generated-specs/admin.json";
+const admin = readModel(adminPath);
+for (const [id, shape] of Object.entries(types.shapes)) {
+  if (shape.type === "service" || shape.type === "operation" || shape.traits?.["smithy.api#output"])
+    continue;
+  if (id in admin.shapes) throw new Error(`Duplicate Convex admin shape ${id}`);
+  admin.shapes[id] = shape;
+}
+writeModel(adminPath, admin);
+await finalizeConvert({ root, operationNaming: "as-is" });

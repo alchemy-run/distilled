@@ -114,7 +114,6 @@ export class NotFound
   declare readonly headers?: { readonly [key: string]: string };
 }
 
-export type AnalyzeEntitiesRequestEncodingTypeEnum = "NONE" | "UTF8" | "UTF16" | "UTF32";
 export type DocumentBoilerplateHandlingEnum =
   | "BOILERPLATE_HANDLING_UNSPECIFIED"
   | "SKIP_BOILERPLATE"
@@ -122,30 +121,32 @@ export type DocumentBoilerplateHandlingEnum =
 export type DocumentTypeEnum = "TYPE_UNSPECIFIED" | "PLAIN_TEXT" | "HTML";
 /** Represents the input to API methods. */
 export interface Document {
-  /** The language of the document (if not specified, the language is automatically detected). Both ISO and BCP-47 language codes are accepted. [Language Support](https://cloud.google.com/natural-language/docs/languages) lists currently supported languages for each API method. If the language (either specified by the caller or automatically detected) is not supported by the called API method, an `INVALID_ARGUMENT` error is returned. */
-  language?: string | undefined;
   /** Indicates how detected boilerplate(e.g. advertisements, copyright declarations, banners) should be handled for this document. If not specified, boilerplate will be treated the same as content. */
   boilerplateHandling?: DocumentBoilerplateHandlingEnum | (string & {}) | undefined;
-  /** Required. If the type is not set or is `TYPE_UNSPECIFIED`, returns an `INVALID_ARGUMENT` error. */
-  type?: DocumentTypeEnum | (string & {}) | undefined;
-  /** The web URI where the document comes from. This URI is not used for fetching the content, but as a hint for analyzing the document. */
-  referenceWebUri?: string | undefined;
-  /** The content of the input in string format. Cloud audit logging exempt since it is based on user data. */
-  content?: string | undefined;
   /** The Google Cloud Storage URI where the file content is located. This URI must be of the form: gs://bucket_name/object_name. For more details, see https://cloud.google.com/storage/docs/reference-uris. NOTE: Cloud Storage object versioning is not supported. */
   gcsContentUri?: string | undefined;
+  /** The content of the input in string format. Cloud audit logging exempt since it is based on user data. */
+  content?: string | undefined;
+  /** The web URI where the document comes from. This URI is not used for fetching the content, but as a hint for analyzing the document. */
+  referenceWebUri?: string | undefined;
+  /** The language of the document (if not specified, the language is automatically detected). Both ISO and BCP-47 language codes are accepted. [Language Support](https://cloud.google.com/natural-language/docs/languages) lists currently supported languages for each API method. If the language (either specified by the caller or automatically detected) is not supported by the called API method, an `INVALID_ARGUMENT` error is returned. */
+  language?: string | undefined;
+  /** Required. If the type is not set or is `TYPE_UNSPECIFIED`, returns an `INVALID_ARGUMENT` error. */
+  type?: DocumentTypeEnum | (string & {}) | undefined;
 }
+export type AnalyzeEntitiesRequestEncodingTypeEnum = "NONE" | "UTF8" | "UTF16" | "UTF32";
 /** The entity analysis request message. */
 export interface AnalyzeEntitiesRequest {
-  /** The encoding type used by the API to calculate offsets. */
-  encodingType?: AnalyzeEntitiesRequestEncodingTypeEnum | (string & {}) | undefined;
   /** Required. Input document. */
   document?: Document | undefined;
+  /** The encoding type used by the API to calculate offsets. */
+  encodingType?: AnalyzeEntitiesRequestEncodingTypeEnum | (string & {}) | undefined;
 }
 export interface AnalyzeEntitiesDocumentsRequest extends AnalyzeEntitiesRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
 }
+export type StringMap = { [key: string]: string | undefined };
 /** Represents the feeling associated with the entire text or entities in the text. */
 export interface Sentiment {
   /** Sentiment score between -1.0 (negative sentiment) and 1.0 (positive sentiment). */
@@ -185,29 +186,28 @@ export type EntityTypeEnum =
   | "DATE"
   | "NUMBER"
   | "PRICE";
-export type StringMap = { [key: string]: string | undefined };
 /** Represents a phrase in the text that is a known entity, such as a person, an organization, or location. The API associates information, such as salience and mentions, with entities. */
 export interface Entity {
-  /** For calls to AnalyzeEntitySentiment or if AnnotateTextRequest.Features.extract_entity_sentiment is set to true, this field will contain the aggregate sentiment expressed for this entity in the provided document. */
-  sentiment?: Sentiment | undefined;
-  /** The representative name for the entity. */
-  name?: string | undefined;
-  /** The mentions of this entity in the input document. The API currently supports proper noun mentions. */
-  mentions?: EntityMentionList | undefined;
-  /** The entity type. */
-  type?: EntityTypeEnum | undefined;
   /** Metadata associated with the entity. For most entity types, the metadata is a Wikipedia URL (`wikipedia_url`) and Knowledge Graph MID (`mid`), if they are available. For the metadata associated with other entity types, see the Type table below. */
   metadata?: StringMap | undefined;
+  /** The mentions of this entity in the input document. The API currently supports proper noun mentions. */
+  mentions?: EntityMentionList | undefined;
+  /** The representative name for the entity. */
+  name?: string | undefined;
   /** The salience score associated with the entity in the [0, 1.0] range. The salience score for an entity provides information about the importance or centrality of that entity to the entire document text. Scores closer to 0 are less salient, while scores closer to 1.0 are highly salient. */
   salience?: number | undefined;
+  /** The entity type. */
+  type?: EntityTypeEnum | undefined;
+  /** For calls to AnalyzeEntitySentiment or if AnnotateTextRequest.Features.extract_entity_sentiment is set to true, this field will contain the aggregate sentiment expressed for this entity in the provided document. */
+  sentiment?: Sentiment | undefined;
 }
 export type EntityList = Array<Entity>;
 /** The entity analysis response message. */
 export interface AnalyzeEntitiesResponse {
-  /** The recognized entities in the input document. */
-  entities?: EntityList | undefined;
   /** The language of the text, which will be the same as the language specified in the request or, if not specified, the automatically-detected language. See Document.language field for more details. */
   language?: string | undefined;
+  /** The recognized entities in the input document. */
+  entities?: EntityList | undefined;
 }
 export type AnalyzeEntitySentimentRequestEncodingTypeEnum = "NONE" | "UTF8" | "UTF16" | "UTF32";
 /** The entity-level sentiment analysis request message. */
@@ -223,18 +223,18 @@ export interface AnalyzeEntitySentimentDocumentsRequest extends AnalyzeEntitySen
 }
 /** The entity-level sentiment analysis response message. */
 export interface AnalyzeEntitySentimentResponse {
-  /** The recognized entities in the input document with associated sentiments. */
-  entities?: EntityList | undefined;
   /** The language of the text, which will be the same as the language specified in the request or, if not specified, the automatically-detected language. See Document.language field for more details. */
   language?: string | undefined;
+  /** The recognized entities in the input document with associated sentiments. */
+  entities?: EntityList | undefined;
 }
 export type AnalyzeSentimentRequestEncodingTypeEnum = "NONE" | "UTF8" | "UTF16" | "UTF32";
 /** The sentiment analysis request message. */
 export interface AnalyzeSentimentRequest {
-  /** Required. Input document. */
-  document?: Document | undefined;
   /** The encoding type used by the API to calculate sentence offsets for the sentence sentiment. */
   encodingType?: AnalyzeSentimentRequestEncodingTypeEnum | (string & {}) | undefined;
+  /** Required. Input document. */
+  document?: Document | undefined;
 }
 export interface AnalyzeSentimentDocumentsRequest extends AnalyzeSentimentRequest {
   /** Selector specifying which fields to include in a partial response. */
@@ -242,20 +242,20 @@ export interface AnalyzeSentimentDocumentsRequest extends AnalyzeSentimentReques
 }
 /** Represents a sentence in the input document. */
 export interface Sentence {
-  /** The sentence text. */
-  text?: TextSpan | undefined;
   /** For calls to AnalyzeSentiment or if AnnotateTextRequest.Features.extract_document_sentiment is set to true, this field will contain the sentiment for the sentence. */
   sentiment?: Sentiment | undefined;
+  /** The sentence text. */
+  text?: TextSpan | undefined;
 }
 export type SentenceList = Array<Sentence>;
 /** The sentiment analysis response message. */
 export interface AnalyzeSentimentResponse {
+  /** The sentiment for all the sentences in the document. */
+  sentences?: SentenceList | undefined;
   /** The language of the text, which will be the same as the language specified in the request or, if not specified, the automatically-detected language. See Document.language field for more details. */
   language?: string | undefined;
   /** The overall sentiment of the input document. */
   documentSentiment?: Sentiment | undefined;
-  /** The sentiment for all the sentences in the document. */
-  sentences?: SentenceList | undefined;
 }
 export type AnalyzeSyntaxRequestEncodingTypeEnum = "NONE" | "UTF8" | "UTF16" | "UTF32";
 /** The syntax analysis request message. */
@@ -269,57 +269,7 @@ export interface AnalyzeSyntaxDocumentsRequest extends AnalyzeSyntaxRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
 }
-export type PartOfSpeechFormEnum =
-  | "FORM_UNKNOWN"
-  | "ADNOMIAL"
-  | "AUXILIARY"
-  | "COMPLEMENTIZER"
-  | "FINAL_ENDING"
-  | "GERUND"
-  | "REALIS"
-  | "IRREALIS"
-  | "SHORT"
-  | "LONG"
-  | "ORDER"
-  | "SPECIFIC";
 export type PartOfSpeechNumberEnum = "NUMBER_UNKNOWN" | "SINGULAR" | "PLURAL" | "DUAL";
-export type PartOfSpeechPersonEnum =
-  | "PERSON_UNKNOWN"
-  | "FIRST"
-  | "SECOND"
-  | "THIRD"
-  | "REFLEXIVE_PERSON";
-export type PartOfSpeechReciprocityEnum = "RECIPROCITY_UNKNOWN" | "RECIPROCAL" | "NON_RECIPROCAL";
-export type PartOfSpeechVoiceEnum = "VOICE_UNKNOWN" | "ACTIVE" | "CAUSATIVE" | "PASSIVE";
-export type PartOfSpeechAspectEnum =
-  | "ASPECT_UNKNOWN"
-  | "PERFECTIVE"
-  | "IMPERFECTIVE"
-  | "PROGRESSIVE";
-export type PartOfSpeechTenseEnum =
-  | "TENSE_UNKNOWN"
-  | "CONDITIONAL_TENSE"
-  | "FUTURE"
-  | "PAST"
-  | "PRESENT"
-  | "IMPERFECT"
-  | "PLUPERFECT";
-export type PartOfSpeechTagEnum =
-  | "UNKNOWN"
-  | "ADJ"
-  | "ADP"
-  | "ADV"
-  | "CONJ"
-  | "DET"
-  | "NOUN"
-  | "NUM"
-  | "PRON"
-  | "PRT"
-  | "PUNCT"
-  | "VERB"
-  | "X"
-  | "AFFIX";
-export type PartOfSpeechProperEnum = "PROPER_UNKNOWN" | "PROPER" | "NOT_PROPER";
 export type PartOfSpeechCaseEnum =
   | "CASE_UNKNOWN"
   | "ACCUSATIVE"
@@ -336,7 +286,19 @@ export type PartOfSpeechCaseEnum =
   | "REFLEXIVE_CASE"
   | "RELATIVE_CASE"
   | "VOCATIVE";
-export type PartOfSpeechGenderEnum = "GENDER_UNKNOWN" | "FEMININE" | "MASCULINE" | "NEUTER";
+export type PartOfSpeechFormEnum =
+  | "FORM_UNKNOWN"
+  | "ADNOMIAL"
+  | "AUXILIARY"
+  | "COMPLEMENTIZER"
+  | "FINAL_ENDING"
+  | "GERUND"
+  | "REALIS"
+  | "IRREALIS"
+  | "SHORT"
+  | "LONG"
+  | "ORDER"
+  | "SPECIFIC";
 export type PartOfSpeechMoodEnum =
   | "MOOD_UNKNOWN"
   | "CONDITIONAL_MOOD"
@@ -345,32 +307,70 @@ export type PartOfSpeechMoodEnum =
   | "INTERROGATIVE"
   | "JUSSIVE"
   | "SUBJUNCTIVE";
+export type PartOfSpeechAspectEnum =
+  | "ASPECT_UNKNOWN"
+  | "PERFECTIVE"
+  | "IMPERFECTIVE"
+  | "PROGRESSIVE";
+export type PartOfSpeechGenderEnum = "GENDER_UNKNOWN" | "FEMININE" | "MASCULINE" | "NEUTER";
+export type PartOfSpeechTagEnum =
+  | "UNKNOWN"
+  | "ADJ"
+  | "ADP"
+  | "ADV"
+  | "CONJ"
+  | "DET"
+  | "NOUN"
+  | "NUM"
+  | "PRON"
+  | "PRT"
+  | "PUNCT"
+  | "VERB"
+  | "X"
+  | "AFFIX";
+export type PartOfSpeechTenseEnum =
+  | "TENSE_UNKNOWN"
+  | "CONDITIONAL_TENSE"
+  | "FUTURE"
+  | "PAST"
+  | "PRESENT"
+  | "IMPERFECT"
+  | "PLUPERFECT";
+export type PartOfSpeechVoiceEnum = "VOICE_UNKNOWN" | "ACTIVE" | "CAUSATIVE" | "PASSIVE";
+export type PartOfSpeechProperEnum = "PROPER_UNKNOWN" | "PROPER" | "NOT_PROPER";
+export type PartOfSpeechReciprocityEnum = "RECIPROCITY_UNKNOWN" | "RECIPROCAL" | "NON_RECIPROCAL";
+export type PartOfSpeechPersonEnum =
+  | "PERSON_UNKNOWN"
+  | "FIRST"
+  | "SECOND"
+  | "THIRD"
+  | "REFLEXIVE_PERSON";
 /** Represents part of speech information for a token. */
 export interface PartOfSpeech {
-  /** The grammatical form. */
-  form?: PartOfSpeechFormEnum | undefined;
   /** The grammatical number. */
   number?: PartOfSpeechNumberEnum | undefined;
-  /** The grammatical person. */
-  person?: PartOfSpeechPersonEnum | undefined;
-  /** The grammatical reciprocity. */
-  reciprocity?: PartOfSpeechReciprocityEnum | undefined;
-  /** The grammatical voice. */
-  voice?: PartOfSpeechVoiceEnum | undefined;
-  /** The grammatical aspect. */
-  aspect?: PartOfSpeechAspectEnum | undefined;
-  /** The grammatical tense. */
-  tense?: PartOfSpeechTenseEnum | undefined;
-  /** The part of speech tag. */
-  tag?: PartOfSpeechTagEnum | undefined;
-  /** The grammatical properness. */
-  proper?: PartOfSpeechProperEnum | undefined;
   /** The grammatical case. */
   case?: PartOfSpeechCaseEnum | undefined;
-  /** The grammatical gender. */
-  gender?: PartOfSpeechGenderEnum | undefined;
+  /** The grammatical form. */
+  form?: PartOfSpeechFormEnum | undefined;
   /** The grammatical mood. */
   mood?: PartOfSpeechMoodEnum | undefined;
+  /** The grammatical aspect. */
+  aspect?: PartOfSpeechAspectEnum | undefined;
+  /** The grammatical gender. */
+  gender?: PartOfSpeechGenderEnum | undefined;
+  /** The part of speech tag. */
+  tag?: PartOfSpeechTagEnum | undefined;
+  /** The grammatical tense. */
+  tense?: PartOfSpeechTenseEnum | undefined;
+  /** The grammatical voice. */
+  voice?: PartOfSpeechVoiceEnum | undefined;
+  /** The grammatical properness. */
+  proper?: PartOfSpeechProperEnum | undefined;
+  /** The grammatical reciprocity. */
+  reciprocity?: PartOfSpeechReciprocityEnum | undefined;
+  /** The grammatical person. */
+  person?: PartOfSpeechPersonEnum | undefined;
 }
 export type DependencyEdgeLabelEnum =
   | "UNKNOWN"
@@ -458,32 +458,33 @@ export type DependencyEdgeLabelEnum =
   | "NCOMP";
 /** Represents dependency parse tree information for a token. */
 export interface DependencyEdge {
-  /** Represents the head of this token in the dependency tree. This is the index of the token which has an arc going to this token. The index is the position of the token in the array of tokens returned by the API method. If this token is a root token, then the `head_token_index` is its own index. */
-  headTokenIndex?: number | undefined;
   /** The parse label for the token. */
   label?: DependencyEdgeLabelEnum | undefined;
+  /** Represents the head of this token in the dependency tree. This is the index of the token which has an arc going to this token. The index is the position of the token in the array of tokens returned by the API method. If this token is a root token, then the `head_token_index` is its own index. */
+  headTokenIndex?: number | undefined;
 }
 /** Represents the smallest syntactic building block of the text. */
 export interface Token {
   /** Parts of speech tag for this token. */
   partOfSpeech?: PartOfSpeech | undefined;
-  /** The token text. */
-  text?: TextSpan | undefined;
   /** [Lemma](https://en.wikipedia.org/wiki/Lemma_%28morphology%29) of the token. */
   lemma?: string | undefined;
+  /** The token text. */
+  text?: TextSpan | undefined;
   /** Dependency tree parse for this token. */
   dependencyEdge?: DependencyEdge | undefined;
 }
 export type TokenList = Array<Token>;
 /** The syntax analysis response message. */
 export interface AnalyzeSyntaxResponse {
+  /** Tokens, along with their syntactic information, in the input document. */
+  tokens?: TokenList | undefined;
   /** The language of the text, which will be the same as the language specified in the request or, if not specified, the automatically-detected language. See Document.language field for more details. */
   language?: string | undefined;
   /** Sentences in the input document. */
   sentences?: SentenceList | undefined;
-  /** Tokens, along with their syntactic information, in the input document. */
-  tokens?: TokenList | undefined;
 }
+export type AnnotateTextRequestEncodingTypeEnum = "NONE" | "UTF8" | "UTF16" | "UTF32";
 export type ClassificationModelOptionsV2ModelContentCategoriesVersionEnum =
   | "CONTENT_CATEGORIES_VERSION_UNSPECIFIED"
   | "V1"
@@ -507,30 +508,29 @@ export interface ClassificationModelOptions {
 }
 /** All available features for sentiment, syntax, and semantic analysis. Setting each one to true will enable that specific analysis for the input. */
 export interface AnnotateTextRequestFeatures {
-  /** Extract entities and their associated sentiment. */
-  extractEntitySentiment?: boolean | undefined;
-  /** Moderate the document for harmful and sensitive categories. */
-  moderateText?: boolean | undefined;
-  /** Optional. The model options to use for classification. Defaults to v1 options if not specified. Only used if `classify_text` is set to true. */
-  classificationModelOptions?: ClassificationModelOptions | undefined;
   /** Extract document-level sentiment. */
   extractDocumentSentiment?: boolean | undefined;
-  /** Extract syntax information. */
-  extractSyntax?: boolean | undefined;
+  /** Extract entities and their associated sentiment. */
+  extractEntitySentiment?: boolean | undefined;
   /** Extract entities. */
   extractEntities?: boolean | undefined;
+  /** Extract syntax information. */
+  extractSyntax?: boolean | undefined;
+  /** Optional. The model options to use for classification. Defaults to v1 options if not specified. Only used if `classify_text` is set to true. */
+  classificationModelOptions?: ClassificationModelOptions | undefined;
+  /** Moderate the document for harmful and sensitive categories. */
+  moderateText?: boolean | undefined;
   /** Classify the full document into categories. If this is true, the API will use the default model which classifies into a [predefined taxonomy](https://cloud.google.com/natural-language/docs/categories). */
   classifyText?: boolean | undefined;
 }
-export type AnnotateTextRequestEncodingTypeEnum = "NONE" | "UTF8" | "UTF16" | "UTF32";
 /** The request message for the text annotation API, which can perform multiple analysis types (sentiment, entities, and syntax) in one call. */
 export interface AnnotateTextRequest {
-  /** Required. Input document. */
-  document?: Document | undefined;
-  /** Required. The enabled features. */
-  features?: AnnotateTextRequestFeatures | undefined;
   /** The encoding type used by the API to calculate offsets. */
   encodingType?: AnnotateTextRequestEncodingTypeEnum | (string & {}) | undefined;
+  /** Required. The enabled features. */
+  features?: AnnotateTextRequestFeatures | undefined;
+  /** Required. Input document. */
+  document?: Document | undefined;
 }
 export interface AnnotateTextDocumentsRequest extends AnnotateTextRequest {
   /** Selector specifying which fields to include in a partial response. */
@@ -546,20 +546,20 @@ export interface ClassificationCategory {
 export type ClassificationCategoryList = Array<ClassificationCategory>;
 /** The text annotations response message. */
 export interface AnnotateTextResponse {
-  /** Harmful and sensitive categories identified in the input document. */
-  moderationCategories?: ClassificationCategoryList | undefined;
   /** The language of the text, which will be the same as the language specified in the request or, if not specified, the automatically-detected language. See Document.language field for more details. */
   language?: string | undefined;
-  /** The overall sentiment for the document. Populated if the user enables AnnotateTextRequest.Features.extract_document_sentiment. */
-  documentSentiment?: Sentiment | undefined;
+  /** Entities, along with their semantic information, in the input document. Populated if the user enables AnnotateTextRequest.Features.extract_entities. */
+  entities?: EntityList | undefined;
+  /** Harmful and sensitive categories identified in the input document. */
+  moderationCategories?: ClassificationCategoryList | undefined;
   /** Sentences in the input document. Populated if the user enables AnnotateTextRequest.Features.extract_syntax. */
   sentences?: SentenceList | undefined;
   /** Tokens, along with their syntactic information, in the input document. Populated if the user enables AnnotateTextRequest.Features.extract_syntax. */
   tokens?: TokenList | undefined;
+  /** The overall sentiment for the document. Populated if the user enables AnnotateTextRequest.Features.extract_document_sentiment. */
+  documentSentiment?: Sentiment | undefined;
   /** Categories identified in the input document. */
   categories?: ClassificationCategoryList | undefined;
-  /** Entities, along with their semantic information, in the input document. Populated if the user enables AnnotateTextRequest.Features.extract_entities. */
-  entities?: EntityList | undefined;
 }
 /** The document classification request message. */
 export interface ClassifyTextRequest {
@@ -605,7 +605,7 @@ export const analyzeEntitiesDocuments: API.OperationMethod<
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(8, __c1, 0) as any as S.Schema<AnalyzeEntitiesDocumentsRequest>,
-  output: __S(16, __c2, 0) as any as S.Schema<AnalyzeEntitiesResponse>,
+  output: __S(17, __c2, 1) as any as S.Schema<AnalyzeEntitiesResponse>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -627,8 +627,8 @@ export const analyzeEntitySentimentDocuments: API.OperationMethod<
   AnalyzeEntitySentimentDocumentsError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(56, __c7, 0) as any as S.Schema<AnalyzeEntitySentimentDocumentsRequest>,
-  output: __S(16, __c2, 0) as any as S.Schema<AnalyzeEntitySentimentResponse>,
+  input: __S(48, __c6, 0) as any as S.Schema<AnalyzeEntitySentimentDocumentsRequest>,
+  output: __S(17, __c2, 1) as any as S.Schema<AnalyzeEntitySentimentResponse>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -650,8 +650,8 @@ export const analyzeSentimentDocuments: API.OperationMethod<
   AnalyzeSentimentDocumentsError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(72, __c9, 0) as any as S.Schema<AnalyzeSentimentDocumentsRequest>,
-  output: __S(73, __c9, 1) as any as S.Schema<AnalyzeSentimentResponse>,
+  input: __S(56, __c7, 0) as any as S.Schema<AnalyzeSentimentDocumentsRequest>,
+  output: __S(57, __c7, 1) as any as S.Schema<AnalyzeSentimentResponse>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -668,8 +668,8 @@ export const analyzeSyntaxDocuments: API.OperationMethod<
   AnalyzeSyntaxDocumentsError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(88, __c11, 0) as any as S.Schema<AnalyzeSyntaxDocumentsRequest>,
-  output: __S(89, __c11, 1) as any as S.Schema<AnalyzeSyntaxResponse>,
+  input: __S(80, __c10, 0) as any as S.Schema<AnalyzeSyntaxDocumentsRequest>,
+  output: __S(81, __c10, 1) as any as S.Schema<AnalyzeSyntaxResponse>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -686,8 +686,8 @@ export const annotateTextDocuments: API.OperationMethod<
   AnnotateTextDocumentsError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(106, __c13, 2) as any as S.Schema<AnnotateTextDocumentsRequest>,
-  output: __S(107, __c13, 3) as any as S.Schema<AnnotateTextResponse>,
+  input: __S(98, __c12, 2) as any as S.Schema<AnnotateTextDocumentsRequest>,
+  output: __S(99, __c12, 3) as any as S.Schema<AnnotateTextResponse>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -704,8 +704,8 @@ export const classifyTextDocuments: API.OperationMethod<
   ClassifyTextDocumentsError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(129, __c16, 1) as any as S.Schema<ClassifyTextDocumentsRequest>,
-  output: __S(130, __c16, 2) as any as S.Schema<ClassifyTextResponse>,
+  input: __S(121, __c15, 1) as any as S.Schema<ClassifyTextDocumentsRequest>,
+  output: __S(122, __c15, 2) as any as S.Schema<ClassifyTextResponse>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -759,7 +759,7 @@ function __c0(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          moderationCategories: S.optional(__S(121, __c15, 1)),
+          moderationCategories: S.optional(__S(113, __c14, 1)),
         }),
       ).annotate({ identifier: "ModerateTextResponse" });
   }
@@ -769,7 +769,7 @@ function __c1(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(48, __c6, 0),
+          __S(16, __c2, 0),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
           }),
@@ -788,8 +788,15 @@ function __c2(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          entities: S.optional(__S(44, __c5, 4)),
+          document: S.optional(__S(32, __c4, 0)),
+          encodingType: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "AnalyzeEntitiesRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
           language: S.optional(S.String),
+          entities: S.optional(__S(44, __c5, 4)),
         }),
       ).annotate({ identifier: "AnalyzeEntitiesResponse" });
   }
@@ -817,12 +824,12 @@ function __c4(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          language: S.optional(S.String),
           boilerplateHandling: S.optional(S.String),
-          type: S.optional(S.String),
-          referenceWebUri: S.optional(S.String),
-          content: S.optional(S.String),
           gcsContentUri: S.optional(S.String),
+          content: S.optional(S.String),
+          referenceWebUri: S.optional(S.String),
+          language: S.optional(S.String),
+          type: S.optional(S.String),
         }),
       ).annotate({ identifier: "Document" });
   }
@@ -830,6 +837,8 @@ function __c4(j: number): any {
 function __c5(j: number): any {
   switch (j) {
     case 0:
+      return S.Record(S.String, S.String);
+    case 1:
       return S.suspend(() =>
         S.Struct({
           sentiment: S.optional(__S(24, __c3, 0)),
@@ -837,19 +846,17 @@ function __c5(j: number): any {
           text: S.optional(__S(25, __c3, 1)),
         }),
       ).annotate({ identifier: "EntityMention" });
-    case 1:
-      return S.Array(__S(40, __c5, 0));
     case 2:
-      return S.Record(S.String, S.String);
+      return S.Array(__S(41, __c5, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          sentiment: S.optional(__S(24, __c3, 0)),
+          metadata: S.optional(__S(40, __c5, 0)),
+          mentions: S.optional(__S(42, __c5, 2)),
           name: S.optional(S.String),
-          mentions: S.optional(__S(41, __c5, 1)),
-          type: S.optional(S.String),
-          metadata: S.optional(__S(42, __c5, 2)),
           salience: S.optional(S.Number),
+          type: S.optional(S.String),
+          sentiment: S.optional(__S(24, __c3, 0)),
         }),
       ).annotate({ identifier: "Entity" });
     case 4:
@@ -860,19 +867,8 @@ function __c6(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
-        S.Struct({
-          encodingType: S.optional(S.String),
-          document: S.optional(__S(32, __c4, 0)),
-        }),
-      ).annotate({ identifier: "AnalyzeEntitiesRequest" });
-  }
-}
-function __c7(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
         S.Extend(
-          __S(64, __c8, 0),
+          __S(16, __c2, 0),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
           }),
@@ -886,18 +882,7 @@ function __c7(j: number): any {
       ).annotate({ identifier: "AnalyzeEntitySentimentDocumentsRequest" });
   }
 }
-function __c8(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          document: S.optional(__S(32, __c4, 0)),
-          encodingType: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "AnalyzeEntitySentimentRequest" });
-  }
-}
-function __c9(j: number): any {
+function __c7(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -917,32 +902,43 @@ function __c9(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
+          sentences: S.optional(__S(73, __c9, 1)),
           language: S.optional(S.String),
           documentSentiment: S.optional(__S(24, __c3, 0)),
-          sentences: S.optional(__S(81, __c10, 1)),
         }),
       ).annotate({ identifier: "AnalyzeSentimentResponse" });
+  }
+}
+function __c8(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          encodingType: S.optional(S.String),
+          document: S.optional(__S(32, __c4, 0)),
+        }),
+      ).annotate({ identifier: "AnalyzeSentimentRequest" });
+  }
+}
+function __c9(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          sentiment: S.optional(__S(24, __c3, 0)),
+          text: S.optional(__S(25, __c3, 1)),
+        }),
+      ).annotate({ identifier: "Sentence" });
+    case 1:
+      return S.Array(__S(72, __c9, 0));
   }
 }
 function __c10(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
-        S.Struct({
-          text: S.optional(__S(25, __c3, 1)),
-          sentiment: S.optional(__S(24, __c3, 0)),
-        }),
-      ).annotate({ identifier: "Sentence" });
-    case 1:
-      return S.Array(__S(80, __c10, 0));
-  }
-}
-function __c11(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
         S.Extend(
-          __S(48, __c6, 0),
+          __S(64, __c8, 0),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
           }),
@@ -957,11 +953,50 @@ function __c11(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
+          tokens: S.optional(__S(91, __c11, 3)),
           language: S.optional(S.String),
-          sentences: S.optional(__S(81, __c10, 1)),
-          tokens: S.optional(__S(99, __c12, 3)),
+          sentences: S.optional(__S(73, __c9, 1)),
         }),
       ).annotate({ identifier: "AnalyzeSyntaxResponse" });
+  }
+}
+function __c11(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          number: S.optional(S.String),
+          case: S.optional(S.String),
+          form: S.optional(S.String),
+          mood: S.optional(S.String),
+          aspect: S.optional(S.String),
+          gender: S.optional(S.String),
+          tag: S.optional(S.String),
+          tense: S.optional(S.String),
+          voice: S.optional(S.String),
+          proper: S.optional(S.String),
+          reciprocity: S.optional(S.String),
+          person: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "PartOfSpeech" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          label: S.optional(S.String),
+          headTokenIndex: S.optional(S.Number),
+        }),
+      ).annotate({ identifier: "DependencyEdge" });
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          partOfSpeech: S.optional(__S(88, __c11, 0)),
+          lemma: S.optional(S.String),
+          text: S.optional(__S(25, __c3, 1)),
+          dependencyEdge: S.optional(__S(89, __c11, 1)),
+        }),
+      ).annotate({ identifier: "Token" });
+    case 3:
+      return S.Array(__S(90, __c11, 2));
   }
 }
 function __c12(j: number): any {
@@ -969,66 +1004,27 @@ function __c12(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          form: S.optional(S.String),
-          number: S.optional(S.String),
-          person: S.optional(S.String),
-          reciprocity: S.optional(S.String),
-          voice: S.optional(S.String),
-          aspect: S.optional(S.String),
-          tense: S.optional(S.String),
-          tag: S.optional(S.String),
-          proper: S.optional(S.String),
-          case: S.optional(S.String),
-          gender: S.optional(S.String),
-          mood: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "PartOfSpeech" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          headTokenIndex: S.optional(S.Number),
-          label: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "DependencyEdge" });
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
-          partOfSpeech: S.optional(__S(96, __c12, 0)),
-          text: S.optional(__S(25, __c3, 1)),
-          lemma: S.optional(S.String),
-          dependencyEdge: S.optional(__S(97, __c12, 1)),
-        }),
-      ).annotate({ identifier: "Token" });
-    case 3:
-      return S.Array(__S(98, __c12, 2));
-  }
-}
-function __c13(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          extractEntitySentiment: S.optional(S.Boolean),
-          moderateText: S.optional(S.Boolean),
-          classificationModelOptions: S.optional(__S(114, __c14, 2)),
           extractDocumentSentiment: S.optional(S.Boolean),
-          extractSyntax: S.optional(S.Boolean),
+          extractEntitySentiment: S.optional(S.Boolean),
           extractEntities: S.optional(S.Boolean),
+          extractSyntax: S.optional(S.Boolean),
+          classificationModelOptions: S.optional(__S(106, __c13, 2)),
+          moderateText: S.optional(S.Boolean),
           classifyText: S.optional(S.Boolean),
         }),
       ).annotate({ identifier: "AnnotateTextRequestFeatures" });
     case 1:
       return S.suspend(() =>
         S.Struct({
-          document: S.optional(__S(32, __c4, 0)),
-          features: S.optional(__S(104, __c13, 0)),
           encodingType: S.optional(S.String),
+          features: S.optional(__S(96, __c12, 0)),
+          document: S.optional(__S(32, __c4, 0)),
         }),
       ).annotate({ identifier: "AnnotateTextRequest" });
     case 2:
       return S.suspend(() =>
         S.Extend(
-          __S(105, __c13, 1),
+          __S(97, __c12, 1),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
           }),
@@ -1043,18 +1039,18 @@ function __c13(j: number): any {
     case 3:
       return S.suspend(() =>
         S.Struct({
-          moderationCategories: S.optional(__S(121, __c15, 1)),
           language: S.optional(S.String),
-          documentSentiment: S.optional(__S(24, __c3, 0)),
-          sentences: S.optional(__S(81, __c10, 1)),
-          tokens: S.optional(__S(99, __c12, 3)),
-          categories: S.optional(__S(121, __c15, 1)),
           entities: S.optional(__S(44, __c5, 4)),
+          moderationCategories: S.optional(__S(113, __c14, 1)),
+          sentences: S.optional(__S(73, __c9, 1)),
+          tokens: S.optional(__S(91, __c11, 3)),
+          documentSentiment: S.optional(__S(24, __c3, 0)),
+          categories: S.optional(__S(113, __c14, 1)),
         }),
       ).annotate({ identifier: "AnnotateTextResponse" });
   }
 }
-function __c14(j: number): any {
+function __c13(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1069,13 +1065,13 @@ function __c14(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          v2Model: S.optional(__S(112, __c14, 0)),
-          v1Model: S.optional(__S(113, __c14, 1)),
+          v2Model: S.optional(__S(104, __c13, 0)),
+          v1Model: S.optional(__S(105, __c13, 1)),
         }),
       ).annotate({ identifier: "ClassificationModelOptions" });
   }
 }
-function __c15(j: number): any {
+function __c14(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1085,22 +1081,22 @@ function __c15(j: number): any {
         }),
       ).annotate({ identifier: "ClassificationCategory" });
     case 1:
-      return S.Array(__S(120, __c15, 0));
+      return S.Array(__S(112, __c14, 0));
   }
 }
-function __c16(j: number): any {
+function __c15(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           document: S.optional(__S(32, __c4, 0)),
-          classificationModelOptions: S.optional(__S(114, __c14, 2)),
+          classificationModelOptions: S.optional(__S(106, __c13, 2)),
         }),
       ).annotate({ identifier: "ClassifyTextRequest" });
     case 1:
       return S.suspend(() =>
         S.Extend(
-          __S(128, __c16, 0),
+          __S(120, __c15, 0),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
           }),
@@ -1115,7 +1111,7 @@ function __c16(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          categories: S.optional(__S(121, __c15, 1)),
+          categories: S.optional(__S(113, __c14, 1)),
         }),
       ).annotate({ identifier: "ClassifyTextResponse" });
   }

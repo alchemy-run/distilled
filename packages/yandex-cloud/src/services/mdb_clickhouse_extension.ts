@@ -52,7 +52,7 @@ export interface GetExtensionResponse {
 }
 export interface ListExtensionsRequest {
   /** Maximum number of extensions to return per response. */
-  pageSize?: string | undefined;
+  pageSize?: bigint | undefined;
   /** Token for fetching the next page of results. */
   pageToken?: string | undefined;
   /** ID of the folder. */
@@ -162,7 +162,7 @@ function __c2(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          pageSize: S.optional(S.String.pipe(T.Query())),
+          pageSize: S.optional(S.BigInt.pipe(T.BigIntString()).pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
           folderId: S.optional(S.String.pipe(T.Query())),
         }).pipe(

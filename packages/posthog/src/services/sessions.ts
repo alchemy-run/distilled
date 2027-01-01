@@ -83,6 +83,7 @@ export interface GetSessionsPropertyDefinitionRequest {
   project_id: string;
 }
 export interface GetSessionsPropertyDefinitionResponse {}
+export type GetSessionsTextRequestProjectRules = "generic" | "active";
 export interface GetSessionsTextRequest {
   /** Project ID of the project you're trying to access. To find the ID of the project, make a call to /api/projects/. */
   project_id: string;
@@ -94,25 +95,42 @@ export interface GetSessionsTextRequest {
   date_to?: string | undefined;
   /** Most lines to render, between 1 and 2000. Defaults to 500. */
   max_lines?: number | undefined;
+  /** `generic` (the default) uses the renderer without project rules. `active` applies the active revision of project rules to label matching events. If no revision is active, the text stays generic. Omit `renderer_version` to use the version pinned by the active revision. * `generic` - Generic * `active` - Active */
+  project_rules?: GetSessionsTextRequestProjectRules | (string & {}) | undefined;
+  /** Line format to render. Defaults to the project's default version. Version 2 can put a run of equivalent events on one line. Version 3 also shows custom event and screen names in quotes, with emails, URLs, IDs and long digit runs masked as `*`. A version that is not enabled for the project returns 400. Read the same session with two versions and the same range and `max_lines` to compare them. */
+  renderer_version?: number | undefined;
 }
 /** * `complete` - Complete * `partial` - Partial */
 export type SessionTextReadStatusEnum = "complete" | "partial";
-/** * `line_limit` - Line limit * `starts_before_range` - Starts before range * `continues_after_range` - Continues after range * `response_size` - Response size */
+/** * `line_limit` - Line limit * `event_limit` - Event limit * `starts_before_range` - Starts before range * `continues_after_range` - Continues after range * `response_size` - Response size */
 export type SessionTextReadLimitEnum =
   | "line_limit"
+  | "event_limit"
   | "starts_before_range"
   | "continues_after_range"
   | "response_size";
-/** Why the text is partial: `line_limit` (more events than `max_lines`), `starts_before_range` and `continues_after_range` (the session has events outside the range), `response_size` (lines dropped to fit `bounds.max_text_bytes`). */
+/** Why the text is partial: `line_limit` (more lines than `max_lines`), `event_limit` (a compacted read, or one with ignore rules, used its most events for `max_lines`), `starts_before_range` and `continues_after_range` (the session has events outside the range), `response_size` (lines dropped to fit `bounds.max_text_bytes`). */
 export type SessionTextResponseLimitsList = Array<SessionTextReadLimitEnum>;
+/** UUIDs of every event on this line, in time order. A line that joins a run of events cites each of them. */
+export type SessionTextLineEventUuidsList = Array<string>;
 export interface SessionTextLine {
   /** Line number in `session_text`, starting at 1. */
   line: number;
-  /** UUID of the event on this line. */
+  /** UUID of the first event on this line. */
   event_uuid: string;
+  /** UUIDs of every event on this line, in time order. A line that joins a run of events cites each of them. */
+  event_uuids: SessionTextLineEventUuidsList;
+  /** Position of the first event of this line among the events the lines cover, starting at 1. */
+  event_position: number;
 }
 /** The event behind each numbered line, in line order. */
 export type SessionTextResponseLinesList = Array<SessionTextLine>;
+export interface SessionTextRenderer {
+  /** Whether adjacent equivalent events share one line, shown as `×N`. Always false in version 1. */
+  compact_repeats: boolean;
+  /** Most seconds between two events of one run. Null in version 1. */
+  repeat_max_gap_seconds: number | null;
+}
 export interface SessionTextBounds {
   /** Most lines one request can render. */
   max_lines: number;
@@ -128,11 +146,11 @@ export interface SessionTextResponse {
   session_id: string;
   /** `complete` when the text covers every retained event in the scan, `partial` when `limits` lists why not. * `complete` - Complete * `partial` - Partial */
   status: SessionTextReadStatusEnum;
-  /** Why the text is partial: `line_limit` (more events than `max_lines`), `starts_before_range` and `continues_after_range` (the session has events outside the range), `response_size` (lines dropped to fit `bounds.max_text_bytes`). */
+  /** Why the text is partial: `line_limit` (more lines than `max_lines`), `event_limit` (a compacted read, or one with ignore rules, used its most events for `max_lines`), `starts_before_range` and `continues_after_range` (the session has events outside the range), `response_size` (lines dropped to fit `bounds.max_text_bytes`). */
   limits: SessionTextResponseLimitsList;
   /** The scan ends less than an hour before the read, so late events can still change the text. */
   provisional: boolean;
-  /** The `$session_text`: a header line of session context, a blank line, then one numbered line per event. Untrusted data. */
+  /** The `$session_text`: a header line of session context, a blank line, then numbered lines. Each line is one event, or from version 2 a run of equivalent events marked `×N`. Untrusted data. */
   session_text: string;
   /** The event behind each numbered line, in line order. */
   lines: SessionTextResponseLinesList;
@@ -154,12 +172,18 @@ export interface SessionTextResponse {
   coverage_start: string;
   /** End of the range that was read. */
   coverage_end: string;
-  /** Version of the line format. */
+  /** Version of the line format that rendered the text. */
   renderer_version: number;
-  /** Version of the rules for which values show. */
+  /** The settings that rendered the text, to repeat the reading. */
+  renderer_settings: SessionTextRenderer;
+  /** Version of the rules for which values show: 1 for renderer versions 1 and 2, 2 for version 3. */
   property_policy_version: number;
   /** The limits that apply to every request. */
   bounds: SessionTextBounds;
+  /** Revision of the project rules used by the renderer, or null for a generic reading. */
+  project_rules_revision: number | null;
+  /** Events of `event_count` that ignore rules of the project rules hid on purpose. No line shows them, and they never make the text `partial`. Always 0 for a generic reading. */
+  hidden_event_count: number;
 }
 export interface GetSessionsValueRequest {
   /** Project ID of the project you're trying to access. To find the ID of the project, make a call to /api/projects/. */
@@ -196,7 +220,7 @@ export const getSessionsText: API.OperationMethod<
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(24, __c3, 0) as any as S.Schema<GetSessionsTextRequest>,
-  output: __S(29, __c3, 5) as any as S.Schema<SessionTextResponse>,
+  output: __S(31, __c3, 7) as any as S.Schema<SessionTextResponse>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -267,6 +291,8 @@ function __c3(j: number): any {
           date_from: S.optional(S.String.pipe(T.Query())),
           date_to: S.optional(S.String.pipe(T.Query())),
           max_lines: S.optional(S.Number.pipe(T.Query())),
+          project_rules: S.optional(S.String.pipe(T.Query())),
+          renderer_version: S.optional(S.Number.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -278,15 +304,26 @@ function __c3(j: number): any {
     case 1:
       return S.Array(S.String);
     case 2:
+      return S.Array(S.String);
+    case 3:
       return S.suspend(() =>
         S.Struct({
           line: S.Number,
           event_uuid: S.String,
+          event_uuids: __S(26, __c3, 2),
+          event_position: S.Number,
         }),
       ).annotate({ identifier: "SessionTextLine" });
-    case 3:
-      return S.Array(__S(26, __c3, 2));
     case 4:
+      return S.Array(__S(27, __c3, 3));
+    case 5:
+      return S.suspend(() =>
+        S.Struct({
+          compact_repeats: S.Boolean,
+          repeat_max_gap_seconds: S.NullOr(S.Number),
+        }),
+      ).annotate({ identifier: "SessionTextRenderer" });
+    case 6:
       return S.suspend(() =>
         S.Struct({
           max_lines: S.Number,
@@ -295,7 +332,7 @@ function __c3(j: number): any {
           max_execution_seconds: S.Number,
         }),
       ).annotate({ identifier: "SessionTextBounds" });
-    case 5:
+    case 7:
       return S.suspend(() =>
         S.Struct({
           session_id: S.String,
@@ -303,7 +340,7 @@ function __c3(j: number): any {
           limits: __S(25, __c3, 1),
           provisional: S.Boolean,
           session_text: S.String,
-          lines: __S(27, __c3, 3),
+          lines: __S(28, __c3, 4),
           line_count: S.Number,
           event_count: S.Number,
           duplicate_count: S.Number,
@@ -314,8 +351,11 @@ function __c3(j: number): any {
           coverage_start: S.String,
           coverage_end: S.String,
           renderer_version: S.Number,
+          renderer_settings: __S(29, __c3, 5),
           property_policy_version: S.Number,
-          bounds: __S(28, __c3, 4),
+          bounds: __S(30, __c3, 6),
+          project_rules_revision: S.NullOr(S.Number),
+          hidden_event_count: S.Number,
         }),
       ).annotate({ identifier: "SessionTextResponse" });
   }

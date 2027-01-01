@@ -371,10 +371,30 @@ const fieldsOf = (typeRef: TypeRef): Record<string, FieldMeta> => {
 const isScalarTypeRef = (type: TypeRef): boolean =>
   type.tag === "scalar" || (type.tag === "list" && isScalarTypeRef(type.of));
 
+/** An argument GraphQL takes in a field directive: `@<directive>(<arg>: ...)`. */
+export interface DirectiveArg {
+  readonly directive: string;
+  readonly arg: string;
+  readonly type: string;
+}
+
+/** How a root field sends its arguments, beyond their GraphQL types. */
+export interface RootArgOptions {
+  /** Arguments sent in a directive on the field, by the name the caller uses. */
+  readonly directiveArgs?: Readonly<Record<string, DirectiveArg>>;
+  /**
+   * Paths of the idempotency keys in the arguments. A key the caller leaves
+   * out is a new UUID each time the document runs.
+   */
+  readonly idempotencyTokens?: ReadonlyArray<ReadonlyArray<string>>;
+}
+
 export interface SelNode {
   field: string;
   alias: string | undefined;
   args: Record<string, string> | undefined;
+  /** Directive name -> its arguments' variables. */
+  directives?: Record<string, Record<string, string>>;
   children: Map<string, SelNode>;
   isScalar: boolean;
   isList: boolean;
@@ -589,6 +609,7 @@ type RootExpr = {
   /** The root field's GraphQL type, for example `[Project!]!`. */
   readonly wireType?: string;
   readonly check?: ScalarCheck;
+  readonly argOptions?: RootArgOptions;
 };
 
 type PropExpr = {
@@ -802,6 +823,7 @@ export interface RootOptions {
   /** The root field's GraphQL type, for example `[Project!]!`. */
   readonly type?: string;
   readonly check?: ScalarCheck;
+  readonly argOptions?: RootArgOptions;
 }
 
 const rootExpr = (
@@ -825,6 +847,7 @@ const rootExpr = (
   ...(options.sensitive ? { sensitive: true } : {}),
   ...(options.type ? { wireType: options.type } : {}),
   ...(options.check ? { check: options.check } : {}),
+  ...(options.argOptions ? { argOptions: options.argOptions } : {}),
 });
 
 export const root = <Value, Error = never>(
@@ -936,25 +959,48 @@ interface RootErrors {
   readonly errors: ReadonlyArray<ErrorSpec>;
 }
 
+const bindVar = (forest: Forest, type: string, value: unknown): string => {
+  const name = `v${forest.varI++}`;
+  forest.vars.set(name, { type, value });
+  return name;
+};
+
 const bindArgsOrThrow = (
   forest: Forest,
   field: string,
   args: Record<string, unknown> | undefined,
   argTypes: ArgMeta | undefined,
-): Record<string, string> | undefined => {
-  if (args === undefined) return undefined;
-  const bound: Record<string, string> = {};
-  let hasArgs = false;
-  for (const [name, value] of Object.entries(args)) {
+  directiveArgs: RootArgOptions["directiveArgs"],
+): Pick<SelNode, "args" | "directives"> => {
+  let bound: Record<string, string> | undefined;
+  let directives: Record<string, Record<string, string>> | undefined;
+  for (const [name, value] of Object.entries(args ?? {})) {
     if (value === undefined) continue;
+    if (directiveArgs !== undefined && Object.hasOwn(directiveArgs, name)) {
+      const { directive, arg, type } = directiveArgs[name]!;
+      directives ??= {};
+      (directives[directive] ??= {})[arg] = bindVar(forest, type, value);
+      continue;
+    }
     const type =
       argTypes !== undefined && Object.hasOwn(argTypes, name) ? argTypes[name] : undefined;
     if (type === undefined) throw new GqlError(`${field} takes no argument "${name}"`);
-    forest.vars.set(`v${forest.varI}`, { type, value });
-    bound[name] = `v${forest.varI++}`;
-    hasArgs = true;
+    (bound ??= {})[name] = bindVar(forest, type, value);
   }
-  return hasArgs ? bound : undefined;
+  return { args: bound, ...(directives !== undefined ? { directives } : {}) };
+};
+
+/** `args` with a new UUID at `path` when the caller left it out. */
+const withIdempotencyToken = (
+  args: Record<string, unknown> | undefined,
+  [name, ...rest]: ReadonlyArray<string>,
+): Record<string, unknown> | undefined => {
+  if (name === undefined) return args;
+  const value = args?.[name];
+  if (rest.length > 0) {
+    return isRecord(value) ? { ...args, [name]: withIdempotencyToken(value, rest) } : args;
+  }
+  return value === undefined ? { ...args, [name]: globalThis.crypto.randomUUID() } : args;
 };
 
 const ensureChildOrThrow = (
@@ -964,6 +1010,7 @@ const ensureChildOrThrow = (
   options: {
     args?: Record<string, unknown>;
     argTypes?: ArgMeta;
+    argOptions?: RootArgOptions;
     isScalar?: boolean;
     isList?: boolean;
     sensitive?: boolean;
@@ -982,10 +1029,17 @@ const ensureChildOrThrow = (
       alias = `${field}_${forest.aliasI++}`;
     } while (taken.has(alias));
   }
+  const sentArgs = (options.argOptions?.idempotencyTokens ?? []).reduce(withIdempotencyToken, args);
   const sel: SelNode = {
     field,
     alias,
-    args: bindArgsOrThrow(forest, field, args, options.argTypes),
+    ...bindArgsOrThrow(
+      forest,
+      field,
+      sentArgs,
+      options.argTypes,
+      options.argOptions?.directiveArgs,
+    ),
     children: new Map(),
     isScalar: options.isScalar ?? false,
     isList: options.isList ?? false,
@@ -1025,6 +1079,7 @@ const paintAbsOrThrow = (forest: Forest, expr: Expr): Path => {
       const node = ensureChildOrThrow(forest, forest.roots, expr.field, {
         args: expr.args,
         argTypes: expr.argTypes,
+        argOptions: expr.argOptions,
         // Leaf roots (`projectDelete: Boolean!`) take no sub-selection.
         isScalar: isScalarTypeRef(expr.type),
         isList: expr.type.tag === "list" && !expr.connection,
@@ -1239,6 +1294,12 @@ const printChildren = (node: SelNode, indent: number): string => {
         .map(([argName, varName]) => `${argName}: $${varName}`)
         .join(", ");
       head += `(${printed})`;
+    }
+    for (const [directive, args] of Object.entries(child.directives ?? {})) {
+      const printed = Object.entries(args)
+        .map(([argName, varName]) => `${argName}: $${varName}`)
+        .join(", ");
+      head += ` @${directive}(${printed})`;
     }
     if (child.isScalar) lines.push(`${pad}${head}`);
     else {
@@ -2041,9 +2102,29 @@ export const queryFn =
 // `pageInfo { hasNextPage endCursor }` next to `edges`, and stops when
 // `hasNextPage` is false.
 
+const rootOf = (expr: Expr): RootExpr | undefined => {
+  switch (expr._tag) {
+    case "Root":
+      return expr;
+    case "Prop":
+    case "MapValue":
+    case "MapItems":
+    case "Filter":
+    case "FlatMap":
+      return rootOf(expr.parent);
+    case "Item":
+      return rootOf(expr.list);
+    case "Literal":
+      return undefined;
+  }
+};
+
 /** The connection a paged query reads, below any list-level Map/Filter. */
 const connectionOfOrThrow = (expr: Expr): RootExpr | PropExpr => {
   const base = graphqlBaseOrThrow(expr);
+  if (rootOf(base)?.op === "mutation") {
+    throw new GqlError(`Query.pages cannot paginate a mutation (${printExpr(base)})`);
+  }
   const isConnection =
     (base._tag === "Root" && base.connection === true) ||
     (base._tag === "Prop" && base.field.kind === "connection");
@@ -2053,6 +2134,11 @@ const connectionOfOrThrow = (expr: Expr): RootExpr | PropExpr => {
   const argTypes = base._tag === "Root" ? base.argTypes : base.field.argTypes;
   if (!argTypes || !("after" in argTypes)) {
     throw new GqlError(`${printExpr(base)} takes no "after" cursor`);
+  }
+  if (base.args?.last !== undefined || base.args?.before !== undefined) {
+    throw new GqlError(
+      `Query.pages paginates forward via "after" and cannot be combined with "last" or "before"`,
+    );
   }
   return base as RootExpr | PropExpr;
 };
@@ -2125,18 +2211,28 @@ const fetchPage = <Item>(
       | ReadonlyArray<UnwrapOpaqueScalar<Item>>
       | null
       | undefined;
-    const info = readPath(data, [...connectionPath, "pageInfo"]) as
-      | { hasNextPage?: boolean; endCursor?: string | null }
-      | null
-      | undefined;
-    const cursor = info?.endCursor ?? null;
-    if (info?.hasNextPage !== true) {
-      // A path that crosses a list: `readPath` returned its `GqlError`,
-      // which has no `hasNextPage`.
-      if (info instanceof GqlError) return yield* info;
+    const connectionValue = readPath(data, connectionPath);
+    if (connectionValue instanceof GqlError) return yield* connectionValue;
+    if (connectionValue == null) {
       return [items ?? [], Option.none<PageState>()] as const;
     }
-    if (cursor === null || cursor === state.after || state.seen.has(cursor)) {
+    const info = isRecord(connectionValue) ? connectionValue.pageInfo : undefined;
+    if (!isRecord(info) || typeof info.hasNextPage !== "boolean") {
+      return yield* new GraphQLPaginationError({
+        message: `${printExpr(connection)} returned missing or invalid pageInfo`,
+        cursor: null,
+      });
+    }
+    if (info.hasNextPage !== true) {
+      return [items ?? [], Option.none<PageState>()] as const;
+    }
+    const cursor = typeof info.endCursor === "string" ? info.endCursor : null;
+    if (
+      cursor === null ||
+      cursor.length === 0 ||
+      cursor === state.after ||
+      state.seen.has(cursor)
+    ) {
       return yield* new GraphQLPaginationError({
         message: `${printExpr(connection)} returned a non-advancing cursor`,
         cursor,
@@ -2174,7 +2270,7 @@ export const pagesQuery = <Item, Error>(
         >(
           {
             after: typeof after === "string" ? after : undefined,
-            seen: new Set(),
+            seen: new Set(typeof after === "string" && after.length > 0 ? [after] : []),
           },
           (state) =>
             fetchPage(query, connection, state).pipe(

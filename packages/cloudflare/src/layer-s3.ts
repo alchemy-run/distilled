@@ -29,6 +29,7 @@
  */
 
 import * as CoreCrypto from "@distilled.cloud/core/crypto";
+import { invalidHostLabelConfig } from "@distilled.cloud/core/protocol-http";
 import { loadModule, type SdkError } from "@distilled.cloud/core/sdk-error";
 import { refreshing } from "@distilled.cloud/core/token-cache";
 import type * as S3Credentials from "@distilled.cloud/s3/Credentials";
@@ -116,6 +117,10 @@ export const layerS3 = (): Layer.Layer<
           () => import("./layer-s3-operations.ts"),
         ).pipe(Effect.mapError(loadFailure));
         const accountId = credentials.accountId ?? (yield* onlyAccount(listAccounts({})));
+        const host = yield* endpoint(
+          accountId,
+          Context.getOrUndefined(context, Jurisdiction) ?? "default",
+        );
         const token = yield* verifyApiToken(Redacted.value(credentials.apiToken), {
           user: verifyUserToken({}),
           account: verifyAccountToken({ accountId }),
@@ -129,7 +134,7 @@ export const layerS3 = (): Layer.Layer<
             sessionToken: undefined,
             region: "auto",
           },
-          endpoint: endpoint(accountId, Context.getOrUndefined(context, Jurisdiction) ?? "default"),
+          endpoint: host,
         } satisfies Resolved;
       }).pipe(
         Effect.provideContext(context),
@@ -164,8 +169,16 @@ export const layerS3 = (): Layer.Layer<
   );
 
 /** An account's R2 S3 endpoint in a jurisdiction. */
-const endpoint = (accountId: string, jurisdiction: string) =>
-  `https://${accountId}${jurisdiction === "default" ? "" : `.${jurisdiction}`}.r2.cloudflarestorage.com`;
+const endpoint = (accountId: string, jurisdiction: string) => {
+  const invalid =
+    invalidHostLabelConfig("Cloudflare accountId", accountId) ??
+    invalidHostLabelConfig("R2 jurisdiction", jurisdiction);
+  return invalid === undefined
+    ? Effect.succeed(
+        `https://${accountId}${jurisdiction === "default" ? "" : `.${jurisdiction}`}.r2.cloudflarestorage.com`,
+      )
+    : Effect.fail(new S3CredentialsError({ message: invalid.message, cause: invalid }));
+};
 
 /** The id of the one account `accounts` lists, or why there is no single one. */
 const onlyAccount = <E, R>(

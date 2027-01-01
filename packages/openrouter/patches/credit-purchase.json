@@ -1,0 +1,17 @@
+{
+  "description": "`createCreditPurchase` answers an unpaid request 402 with the ways to pay in `WWW-Authenticate`; \"pay one of them and retry the same request, same `Idempotency-Key`, with the signed credential in `Payment-Authorization: Payment ...`\" (https://openrouter.ai/openapi.json). The header is only in that text, so a caller could not pay.",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/shapes/com.openrouter.api#CreateCreditsPurchasesRequest/members/paymentAuthorization",
+      "value": {
+        "target": "smithy.api#String",
+        "traits": {
+          "smithy.api#httpHeader": "Payment-Authorization",
+          "smithy.api#sensitive": {},
+          "smithy.api#documentation": "The signed payment credential, `Payment ...`. Leave it out to get the ways to pay: the call fails with `PaymentRequired`, whose `headers[\"www-authenticate\"]` lists them. Pay one and call again with the same `idempotencyKey`."
+        }
+      }
+    }
+  ]
+}

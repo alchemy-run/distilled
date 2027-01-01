@@ -654,8 +654,11 @@ export interface BackupCase2 {
   sizeBytes: number;
   state: BackupCase2State;
 }
+export interface BackupError {
+  message: string;
+}
 export type BackupCase3State = "failed";
-/** Backup failed and stays visible for 30 days after `failedTime`. */
+/** Visible for 30 days after `failedTime`, with optional `error.message`. */
 export interface BackupCase3 {
   id: string;
   sourceDeploymentName: string;
@@ -663,6 +666,7 @@ export interface BackupCase3 {
   requestedTime: number;
   startTime: number;
   failedTime: number;
+  error?: BackupError | undefined;
   state: BackupCase3State;
 }
 export type BackupCase4State = "canceled";
@@ -758,15 +762,13 @@ export interface ImportProgress {
 export interface ImportResult {
   documentsWritten: number;
 }
-export interface ImportError {
-  message: string;
-}
+export type ImportError = BackupError;
 export interface GetImportResponse {
   state?: GetImportResponseState | undefined;
   plan?: ImportPlan | undefined;
   progress?: ImportProgress | undefined;
   result?: ImportResult | undefined;
-  error?: ImportError | undefined;
+  error?: BackupError | undefined;
   /** Import job ID. */
   importId: string;
   createdAt: string;
@@ -1750,7 +1752,7 @@ export const getImport: API.OperationMethod<
   GetImportError,
   ConvexOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(192, __c24, 0) as any as S.Schema<GetImportRequest>,
+  input: __S(193, __c24, 1) as any as S.Schema<GetImportRequest>,
   output: __S(198, __c24, 6) as any as S.Schema<GetImportResponse>,
   errors: [],
   serviceErrors: ConvexServiceErrors,
@@ -2533,10 +2535,16 @@ function __c24(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          message: S.String,
+        }),
+      ).annotate({ identifier: "BackupError" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
           id: S.String.pipe(T.Label()),
         }).pipe(T.Http({ method: "GET", uri: "/imports/{id}", code: 200 })),
       ).annotate({ identifier: "GetImportRequest" });
-    case 1:
+    case 2:
       return S.suspend(() =>
         S.Struct({
           componentPath: S.NullOr(S.String),
@@ -2546,20 +2554,14 @@ function __c24(j: number): any {
           documentsToDelete: S.Number,
         }),
       ).annotate({ identifier: "ImportPlanTable" });
-    case 2:
-      return S.Array(__S(193, __c24, 1));
     case 3:
-      return S.suspend(() =>
-        S.Struct({
-          tables: __S(194, __c24, 2),
-        }),
-      ).annotate({ identifier: "ImportPlan" });
+      return S.Array(__S(194, __c24, 2));
     case 4:
       return S.suspend(() =>
         S.Struct({
-          message: S.String,
+          tables: __S(195, __c24, 3),
         }),
-      ).annotate({ identifier: "ImportProgress" });
+      ).annotate({ identifier: "ImportPlan" });
     case 5:
       return S.suspend(() =>
         S.Struct({
@@ -2570,10 +2572,10 @@ function __c24(j: number): any {
       return S.suspend(() =>
         S.Struct({
           state: S.optional(S.String),
-          plan: S.optional(__S(195, __c24, 3)),
-          progress: S.optional(__S(196, __c24, 4)),
+          plan: S.optional(__S(196, __c24, 4)),
+          progress: S.optional(__S(192, __c24, 0)),
           result: S.optional(__S(197, __c24, 5)),
-          error: S.optional(__S(196, __c24, 4)),
+          error: S.optional(__S(192, __c24, 0)),
           importId: S.String,
           createdAt: S.String,
         }),
@@ -2634,7 +2636,7 @@ function __c28(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          items: __S(233, __c29, 1),
+          items: __S(233, __c29, 1).pipe(T.SensitiveValue({})),
         }),
       ).annotate({ identifier: "ListAllEnvVarsResponse" });
   }
@@ -2718,7 +2720,7 @@ function __c32(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          environmentVariables: __S(256, __c32, 0),
+          environmentVariables: __S(256, __c32, 0).pipe(T.SensitiveValue({})),
         }),
       ).annotate({ identifier: "ListEnvVarsResponse" });
   }
@@ -2758,7 +2760,7 @@ function __c35(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          changes: __S(233, __c29, 1),
+          changes: __S(233, __c29, 1).pipe(T.SensitiveValue({})),
           dryRun: S.optional(S.Boolean),
         }).pipe(T.Http({ method: "PATCH", uri: "/environment_variables", code: 200 })),
       ).annotate({ identifier: "PatchEnvironmentVariablesRequest" });
@@ -2946,7 +2948,7 @@ function __c44(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          changes: __S(353, __c44, 1),
+          changes: __S(353, __c44, 1).pipe(T.SensitiveValue({})),
         }).pipe(T.Http({ method: "POST", uri: "/update_environment_variables", code: 200 })),
       ).annotate({ identifier: "UpdateEnvironmentVariablesRequest" });
   }

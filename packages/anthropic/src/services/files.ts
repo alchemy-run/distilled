@@ -34,11 +34,13 @@ export interface DeleteFileRequest {
   /** Optional header to select the Workspace for this request. The value is a Workspace ID (for example, `wrkspc_011CZkZaBF1tNoB5wlCeusgy`). Only needed for credentials that can act on more than one Workspace. A credential that belongs to a specific Workspace may omit it; if sent, it must match that Workspace. */
   anthropicWorkspaceId?: string | undefined;
 }
+/** Deleted object type. For file deletion, this is always `"file_deleted"`. */
+export type FileDeleteResponseType = "file_deleted";
 export interface FileDeleteResponse {
   /** ID of the deleted file. */
   id: string;
   /** Deleted object type. For file deletion, this is always `"file_deleted"`. */
-  type?: string | undefined;
+  type?: FileDeleteResponseType | undefined;
 }
 export interface DownloadFileRequest {
   /** ID of the File. */
@@ -61,6 +63,8 @@ export interface GetFileMetadataRequest {
   /** Optional header to select the Workspace for this request. The value is a Workspace ID (for example, `wrkspc_011CZkZaBF1tNoB5wlCeusgy`). Only needed for credentials that can act on more than one Workspace. A credential that belongs to a specific Workspace may omit it; if sent, it must match that Workspace. */
   anthropicWorkspaceId?: string | undefined;
 }
+/** Object type. For files, this is always `"file"`. */
+export type FileMetadataSchemaType = "file";
 export interface FileMetadataSchema {
   /** RFC 3339 datetime string representing when the file was created. */
   created_at: string;
@@ -77,7 +81,7 @@ export interface FileMetadataSchema {
   /** Size of the file in bytes. */
   size_bytes: number;
   /** Object type. For files, this is always `"file"`. */
-  type: string;
+  type: FileMetadataSchemaType;
 }
 export type ListFilesRequestIdsList = Array<string>;
 export interface ListFilesRequest {

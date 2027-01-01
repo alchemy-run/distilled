@@ -219,7 +219,11 @@ export type DomainPixelAuditFixKindsItem =
   | "goal"
   | "landing_page"
   | "budget"
+  | "offer"
   | "settings"
+  | "cost_target"
+  | "network_copy"
+  | "copy_delivery"
   | "delivery"
   | "creative"
   | "other";

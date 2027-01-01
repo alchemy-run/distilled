@@ -2035,7 +2035,7 @@ export interface GetUploadTokenRequest {
   projectName: string;
 }
 export interface GetUploadTokenResponse {
-  /** Short-lived JWT used to authenticate Pages Direct Upload asset operations. */
+  /** Short-lived token used to authenticate Pages Direct Upload asset operations. */
   jwt: Redacted.Redacted<string>;
 }
 /** Deployment environment to return. Valid values are `production` and `preview`. */
@@ -2581,7 +2581,7 @@ export interface RollbackDeploymentResponse {
 }
 export interface TriggerDeployHookRequest {
   /** Identifier of the deploy hook, taken from its URL. */
-  deployHookId: string;
+  deployHookId: Redacted.Redacted<string>;
 }
 export interface TriggerDeployHookResponse {
   /** Identifier of the deployment started by the deploy hook. */
@@ -2932,7 +2932,7 @@ export const getPage: API.OperationMethod<
 }));
 
 export type GetUploadTokenError = CloudflareOpError;
-/** Get upload token Get a short-lived JWT for Pages Direct Upload asset operations. Use it to authenticate `POST /pages/assets/check-missing`, `POST /pages/assets/upload`, and `POST /pages/assets/upsert-hashes`. Use the same asset IDs in these requests and in the deployment `manifest`. */
+/** Get upload token Get a short-lived token for Pages Direct Upload asset operations. Use it to authenticate `POST /pages/assets/check-missing`, `POST /pages/assets/upload`, and `POST /pages/assets/upsert-hashes`. Use the same asset IDs in these requests and in the deployment `manifest`. */
 export const getUploadToken: API.OperationMethod<
   GetUploadTokenRequest,
   GetUploadTokenResponse,
@@ -3121,7 +3121,7 @@ export const triggerDeployHook: API.OperationMethod<
   protocol: CloudflarePublicProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
-  span: "TriggerDeployHook",
+  span: { op: "TriggerDeployHook", input: { deployHookId: [] } },
 }));
 
 export type UploadAssetError = CloudflareOpError;
@@ -3891,7 +3891,7 @@ function __c27(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          deployHookId: S.String.pipe(T.Label("deploy_hook_id")),
+          deployHookId: S.String.pipe(T.Label("deploy_hook_id"), T.SensitiveValue({})),
         })
           .pipe(
             T.Http({

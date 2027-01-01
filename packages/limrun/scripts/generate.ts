@@ -3,7 +3,7 @@
  * generate — compile the Limrun Smithy model (converted in-process by
  * scripts/convert.ts) into the Limrun Effect SDK.
  *
- * Output: src/services/{limrun,macos,sts}.ts  +  src/services/index.ts
+ * Output: src/services/{limrun,macos,signaling,sts,tunnel}.ts  +  src/services/index.ts
  *
  * `limrun` is the control plane (LimrunProtocol, the API key). `macos` is the
  * guest API inside one macOS instance (GuestProtocol, the instance's
@@ -18,6 +18,7 @@
 
 import { runGeneratorCli } from "@distilled.cloud/dev/codegen/cli";
 import { type SdkSpec } from "@distilled.cloud/dev/codegen/generator";
+import { messageEmission } from "@distilled.cloud/dev/codegen/messages";
 import {
   ERROR_MATCHERS_TRAIT,
   NULLABLE_TRAIT,
@@ -73,7 +74,7 @@ const spec: SdkSpec = {
   // `mode: "cursor"` on snapshot lists.
   paginationProfileFor: (trait) => (trait.mode === "keyset" ? "keyset" : "cursor"),
 
-  sourceNote: ".generated-specs (specs/spec-mirror-limrun/specs/openapi.yaml)",
+  sourceNote: ".generated-specs (specs/spec-mirror-limrun/specs/openapi.json)",
 
   operationDecl: {
     contextType: "LimrunOpContext",
@@ -135,7 +136,37 @@ const stsSpec: SdkSpec = {
   },
 };
 
+const SIGNALING_NAMESPACE = "com.limrun.signaling";
+
+const signalingSpec: SdkSpec = {
+  ...spec,
+  ...messageEmission({
+    protocol: "SignalingProtocol",
+    connection: "SignalingSession",
+    commonErrorType: "SignalingOpError",
+    from: "../signaling-protocol.ts",
+    sourceNote: ".generated-specs (manual-specs/signaling.messages.json)",
+  }),
+};
+
+const TUNNEL_NAMESPACE = "com.limrun.tunnel";
+
+const tunnelSpec: SdkSpec = {
+  ...spec,
+  prelude: { ...JSON_PRELUDE, Blob: "S.Unknown" },
+  tsPrelude: { ...TS_JSON_PRELUDE, Blob: "Uint8Array" },
+  ...messageEmission({
+    protocol: "TunnelProtocol",
+    connection: "TunnelConnection",
+    commonErrorType: "DestinationTunnelError",
+    from: "../tunnel-protocol.ts",
+    sourceNote: ".generated-specs (manual-specs/tunnel.messages.json)",
+  }),
+};
+
 const specFor: Record<string, SdkSpec> = {
+  [TUNNEL_NAMESPACE]: tunnelSpec,
+  [SIGNALING_NAMESPACE]: signalingSpec,
   [GUEST_NAMESPACE]: guestSpec,
   [STS_NAMESPACE]: stsSpec,
 };

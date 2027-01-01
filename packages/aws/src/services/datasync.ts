@@ -173,7 +173,7 @@ export type PLSubnetArnList = string[];
 export type Ec2SecurityGroupArn = string;
 export type PLSecurityGroupArnList = string[];
 export interface CreateAgentRequest {
-  ActivationKey: string;
+  ActivationKey: redacted.Redacted<string>;
   AgentName?: string | undefined;
   Tags?: TagListEntry[] | undefined;
   VpcEndpointId?: string | undefined;
@@ -3921,7 +3921,7 @@ function __c64(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          ActivationKey: S.String,
+          ActivationKey: SensitiveString,
           AgentName: S.optional(S.String),
           Tags: S.optional(__S(1041, __c65, 1)),
           VpcEndpointId: S.optional(S.String),

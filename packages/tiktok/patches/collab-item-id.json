@@ -1,0 +1,57 @@
+{
+  "description": "Collab post IDs such as 7710653620466781441 exceed JavaScript's safe integers. TikTok's docs say a request may send \"a JSON integer or its exact decimal string\", and their curl examples send the string, so request item_id is a string. Responses send a bare JSON number, which JSON.parse rounds to a wrong ID, so response item_id is removed; the exact ID is the last path segment of collab_video_link (https://developers.tiktok.com/docs/en/content-posting-api-reference-respond-to-collab-invitation, https://developers.tiktok.com/docs/en/content-posting-api-reference-list-collab-posts).",
+  "patches": [
+    {
+      "op": "replace",
+      "path": "/shapes/com.tiktok#GetCollabInvitationStatusRequest/members/item_id/target",
+      "value": "smithy.api#String"
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.tiktok#GetCollabInvitationStatusRequest/members/item_id/traits/smithy.api#documentation",
+      "value": "Positive ID of a video owned by the authorized creator, as a decimal string. Post IDs exceed JavaScript's safe integers. The ID is the last path segment of the post's public URL."
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.tiktok#LeaveCollaborationRequest/members/item_id/target",
+      "value": "smithy.api#String"
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.tiktok#LeaveCollaborationRequest/members/item_id/traits/smithy.api#documentation",
+      "value": "Positive post ID of a collab the authorized creator joined, as a decimal string. Post IDs exceed JavaScript's safe integers. The ID is the last path segment of the post's collab_video_link."
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.tiktok#RespondToCollabInvitationRequest/members/item_id/target",
+      "value": "smithy.api#String"
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.tiktok#RespondToCollabInvitationRequest/members/item_id/traits/smithy.api#documentation",
+      "value": "Positive post ID from the selected invitation, as a decimal string. Post IDs exceed JavaScript's safe integers. The ID is the last path segment of the invitation's collab_video_link."
+    },
+    {
+      "op": "remove",
+      "path": "/shapes/com.tiktok#GetCollabInvitationStatusResponseData/members/item_id"
+    },
+    {
+      "op": "remove",
+      "path": "/shapes/com.tiktok#ListCollabPostsResponseDataPostsItem/members/item_id"
+    },
+    {
+      "op": "remove",
+      "path": "/shapes/com.tiktok#ListPendingCollabInvitationsResponseDataInvitationsItem/members/item_id"
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.tiktok#ListCollabPostsResponseDataPostsItem/members/collab_video_link/traits/smithy.api#documentation",
+      "value": "Public TikTok URL for the video. Its last path segment is the post ID."
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.tiktok#ListPendingCollabInvitationsResponseDataInvitationsItem/members/collab_video_link/traits/smithy.api#documentation",
+      "value": "Public TikTok URL for the video. Its last path segment is the post ID."
+    }
+  ]
+}

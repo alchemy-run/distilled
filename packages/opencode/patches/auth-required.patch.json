@@ -147,7 +147,55 @@
     },
     {
       "op": "remove",
+      "path": "/shapes/com.opencode.api#ExperimentalBrowserTunnelGrant/traits/smithy.api#auth"
+    },
+    {
+      "op": "remove",
+      "path": "/shapes/com.opencode.api#ExperimentalBrowserTunnelToken/traits/smithy.api#auth"
+    },
+    {
+      "op": "remove",
       "path": "/shapes/com.opencode.api#ExperimentalConfigUpdate/traits/smithy.api#auth"
+    },
+    {
+      "op": "remove",
+      "path": "/shapes/com.opencode.api#ExperimentalDeviceAdd/traits/smithy.api#auth"
+    },
+    {
+      "op": "remove",
+      "path": "/shapes/com.opencode.api#ExperimentalDeviceFileList/traits/smithy.api#auth"
+    },
+    {
+      "op": "remove",
+      "path": "/shapes/com.opencode.api#ExperimentalDeviceFileRead/traits/smithy.api#auth"
+    },
+    {
+      "op": "remove",
+      "path": "/shapes/com.opencode.api#ExperimentalDeviceFileTicket/traits/smithy.api#auth"
+    },
+    {
+      "op": "remove",
+      "path": "/shapes/com.opencode.api#ExperimentalDeviceLink/traits/smithy.api#auth"
+    },
+    {
+      "op": "remove",
+      "path": "/shapes/com.opencode.api#ExperimentalDeviceList/traits/smithy.api#auth"
+    },
+    {
+      "op": "remove",
+      "path": "/shapes/com.opencode.api#ExperimentalDeviceRemove/traits/smithy.api#auth"
+    },
+    {
+      "op": "remove",
+      "path": "/shapes/com.opencode.api#ExperimentalDeviceSelfWorkerRegister/traits/smithy.api#auth"
+    },
+    {
+      "op": "remove",
+      "path": "/shapes/com.opencode.api#ExperimentalDeviceSelfWorkerRemove/traits/smithy.api#auth"
+    },
+    {
+      "op": "remove",
+      "path": "/shapes/com.opencode.api#ExperimentalDeviceUpdate/traits/smithy.api#auth"
     },
     {
       "op": "remove",
@@ -207,38 +255,6 @@
     },
     {
       "op": "remove",
-      "path": "/shapes/com.opencode.api#ExperimentalMachineAdd/traits/smithy.api#auth"
-    },
-    {
-      "op": "remove",
-      "path": "/shapes/com.opencode.api#ExperimentalMachineFileList/traits/smithy.api#auth"
-    },
-    {
-      "op": "remove",
-      "path": "/shapes/com.opencode.api#ExperimentalMachineFileRead/traits/smithy.api#auth"
-    },
-    {
-      "op": "remove",
-      "path": "/shapes/com.opencode.api#ExperimentalMachineFileTicket/traits/smithy.api#auth"
-    },
-    {
-      "op": "remove",
-      "path": "/shapes/com.opencode.api#ExperimentalMachineLink/traits/smithy.api#auth"
-    },
-    {
-      "op": "remove",
-      "path": "/shapes/com.opencode.api#ExperimentalMachineList/traits/smithy.api#auth"
-    },
-    {
-      "op": "remove",
-      "path": "/shapes/com.opencode.api#ExperimentalMachineRemove/traits/smithy.api#auth"
-    },
-    {
-      "op": "remove",
-      "path": "/shapes/com.opencode.api#ExperimentalMachineUpdate/traits/smithy.api#auth"
-    },
-    {
-      "op": "remove",
       "path": "/shapes/com.opencode.api#ExperimentalMcpAdd/traits/smithy.api#auth"
     },
     {
@@ -276,6 +292,14 @@
     {
       "op": "remove",
       "path": "/shapes/com.opencode.api#ExperimentalMigrationV1Status/traits/smithy.api#auth"
+    },
+    {
+      "op": "remove",
+      "path": "/shapes/com.opencode.api#ExperimentalPairCancel/traits/smithy.api#auth"
+    },
+    {
+      "op": "remove",
+      "path": "/shapes/com.opencode.api#ExperimentalPairStatus/traits/smithy.api#auth"
     },
     {
       "op": "remove",
@@ -320,6 +344,10 @@
     {
       "op": "remove",
       "path": "/shapes/com.opencode.api#ExperimentalPersistentPtyUpdate/traits/smithy.api#auth"
+    },
+    {
+      "op": "remove",
+      "path": "/shapes/com.opencode.api#ExperimentalPluginGuiBundle/traits/smithy.api#auth"
     },
     {
       "op": "remove",

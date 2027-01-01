@@ -28,6 +28,9 @@ description: Build or update a distilled SDK for an API provider — sourcing it
   packages/<pkg>/src/services/*.ts                                   (committed)
 ```
 
+An SDK supports only the latest version of its provider's API (`AGENTS.md`
+rule 21). Do not build version negotiation or fallbacks for older ones.
+
 Two facts follow from this and shape everything below:
 
 - **The generated output is committed.** PR CI fetches no spec. The merge
@@ -627,7 +630,3 @@ does not have, and `resolveSpecPath` says so rather than failing later.
 applies `patches/<sdkId>/` like every other package's patches. `cloudflare`
 takes its spec root as a `--specs` flag whose default is the mirror path, and
 resolves it through `resolveSpecPath` like everything else.
-
-`fly-io` is the one package that reads more than its mirror: `specs/sprites`,
-`specs/mpg` and `specs/addons` are small hand-maintained documents committed
-next to the submodule, because Fly publishes nothing to mirror for them.

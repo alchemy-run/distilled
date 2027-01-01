@@ -3,6 +3,7 @@ import * as S from "@distilled.cloud/core/schema-lite";
 import * as __L from "@distilled.cloud/core/schema-lite";
 import * as TxXray from "@distilled.cloud/core/telemetry-xray";
 import type * as HttpClient from "effect/http/HttpClient";
+import type * as redacted from "effect/Redacted";
 import * as C from "../category.ts";
 import type { Credentials } from "../credentials.ts";
 import type { CommonErrors } from "../errors.ts";
@@ -10,6 +11,7 @@ import { AwsServiceErrors } from "../errors.ts";
 import { AwsProtocol } from "../protocol.ts";
 import type { RegionInput } from "../region.ts";
 import { Retry } from "../retry.ts";
+import { SensitiveString } from "../sensitive.ts";
 import * as T from "../traits.ts";
 // Schema table, filled on first reach (see __S at the end).
 const __s: any[] = [];
@@ -906,7 +908,7 @@ export interface Certificate {
 }
 export interface ConnectorConfigResponse {
   activationId?: string | undefined;
-  activationCode?: string | undefined;
+  activationCode?: redacted.Redacted<string> | undefined;
   activationExpiry?: Date | undefined;
   provider?: string | undefined;
   roleArn?: string | undefined;
@@ -1050,7 +1052,7 @@ export interface CreateEksAnywhereSubscriptionRequest {
 }
 export interface License {
   id?: string | undefined;
-  token?: string | undefined;
+  token?: redacted.Redacted<string> | undefined;
 }
 export type LicenseList = License[];
 export interface EksAnywhereSubscription {
@@ -5626,7 +5628,7 @@ function __c28(j: number): any {
       return S.suspend(() =>
         S.Struct({
           activationId: S.optional(S.String),
-          activationCode: S.optional(S.String),
+          activationCode: S.optional(SensitiveString),
           activationExpiry: S.optional(S.Date.pipe(T.TimestampFormat("epoch-seconds"))),
           provider: S.optional(S.String),
           roleArn: S.optional(S.String),
@@ -5823,7 +5825,7 @@ function __c32(j: number): any {
       ).annotate({ identifier: "EksAnywhereSubscriptionTerm" });
     case 1:
       return S.suspend(() =>
-        S.Struct({ id: S.optional(S.String), token: S.optional(S.String) }),
+        S.Struct({ id: S.optional(S.String), token: S.optional(SensitiveString) }),
       ).annotate({ identifier: "License" });
     case 2:
       return S.Array(__S(1025, __c32, 1));

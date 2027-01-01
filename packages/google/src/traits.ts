@@ -11,6 +11,7 @@
 import { httpSymbol, makeAnnotation, type HttpTrait } from "@distilled.cloud/core/trait";
 
 export {
+  BigIntString,
   Body,
   Header,
   Query,
@@ -29,7 +30,14 @@ export {
   httpBodySymbol,
   errorMatchersSymbol,
 } from "@distilled.cloud/core/trait";
-export { SensitiveValue, sensitiveValueSymbol } from "@distilled.cloud/core/protocol-rest";
+export {
+  BinaryResponse,
+  RawResponse,
+  RawResponseRoot,
+  SensitiveValue,
+  sensitiveValueSymbol,
+} from "@distilled.cloud/core/protocol-rest";
+export { jsonArray } from "@distilled.cloud/core/json-array";
 
 /**
  * Core `HttpTrait` plus the service base URL from the discovery document.
@@ -43,6 +51,8 @@ export interface GcpHttpTrait extends HttpTrait {
   readonly baseUrl: string;
   /** Where a method that takes a file sends it (its discovery `mediaUpload`). */
   readonly media?: GcpMediaUpload;
+  /** The operation returns the resource's bytes (`alt=media`). */
+  readonly download?: boolean;
 }
 
 /**

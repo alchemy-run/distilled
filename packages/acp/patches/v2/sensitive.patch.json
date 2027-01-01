@@ -1,0 +1,15 @@
+{
+  "description": "`EnvVariable.value` and `HttpHeader.value` carry credentials but are not marked sensitive, so they are plain strings. The ACP v2 session setup docs say \"MCP server configurations can launch processes, and their `env` and `headers` values are credentials\", and their examples send an `API_KEY` variable and an `Authorization: Bearer` header. Evidence: agentclientprotocol/agent-client-protocol @ schema-v2.0.0-beta.9, docs/protocol/v2/session-setup.mdx, Security.",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/shapes/com.agentclientprotocol.v2#EnvVariable/members/value/traits/smithy.api#sensitive",
+      "value": {}
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.agentclientprotocol.v2#HttpHeader/members/value/traits/smithy.api#sensitive",
+      "value": {}
+    }
+  ]
+}

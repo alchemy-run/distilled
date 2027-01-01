@@ -827,6 +827,8 @@ export interface Image {
 export type ListImagesResponseImages = Array<Image>;
 export interface ListImagesResponse {
   images?: ListImagesResponseImages | null | undefined;
+  /** Continuation token to fetch next page. Passed as a query param when requesting List V2 api endpoint. */
+  continuationToken?: string | null | undefined;
 }
 export interface ListImportRequest {
   /** Account identifier tag. */
@@ -1681,7 +1683,7 @@ export const listImages: API.OperationMethod<
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(593, __c37, 1) as any as S.Schema<ListImagesRequest>,
-  output: __S(610, __c38, 2) as any as S.Schema<ListImagesResponse>,
+  output: __S(594, __c37, 2) as any as S.Schema<ListImagesResponse>,
   errors: [ImagesAccessNotEnabled],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -1771,7 +1773,7 @@ export const listV1: API.OperationMethod<
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(688, __c43, 0) as any as S.Schema<ListV1Request>,
-  output: __S(610, __c38, 2) as any as S.Schema<ListV1Response>,
+  output: __S(689, __c43, 1) as any as S.Schema<ListV1Response>,
   errors: [ImagesAccessNotEnabled],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -2663,6 +2665,13 @@ function __c37(j: number): any {
           .pipe(T.Http({ method: "GET", uri: "/accounts/{account_id}/images/v2", code: 200 }))
           .pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "ListImagesRequest" });
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          images: S.optional(S.NullOr(__S(609, __c38, 1))),
+          continuationToken: S.optional(S.NullOr(S.String).pipe(T.Body("continuation_token"))),
+        }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "ListImagesResponse" });
   }
 }
 function __c38(j: number): any {
@@ -2681,12 +2690,6 @@ function __c38(j: number): any {
       ).annotate({ identifier: "Image" });
     case 1:
       return S.Array(__S(608, __c38, 0));
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
-          images: S.optional(S.NullOr(__S(609, __c38, 1))),
-        }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "ListImagesResponse" });
   }
 }
 function __c39(j: number): any {
@@ -2825,6 +2828,12 @@ function __c43(j: number): any {
           .pipe(T.Http({ method: "GET", uri: "/accounts/{account_id}/images/v1", code: 200 }))
           .pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "ListV1Request" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          images: S.optional(S.NullOr(__S(609, __c38, 1))),
+        }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "ListV1Response" });
   }
 }
 function __c44(j: number): any {

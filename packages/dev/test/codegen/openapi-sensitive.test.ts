@@ -1,6 +1,7 @@
 import { describe, expect, test } from "vitest";
 import {
   convertOpenApiToSmithy,
+  isKeyParentName,
   isSecretName,
   isSecretParentName,
   isSensitiveMemberName,
@@ -20,6 +21,14 @@ describe("isSecretName", () => {
     "aws_secret_access_key",
     "sshPrivateKey",
     "npm-otp",
+    "cepJwt",
+    "cvc",
+    "privateKeyPem",
+    "privatePem",
+    "privateSshKey",
+    "recovery_code",
+    "plaintextBackupCodes",
+    "tokenContent",
   ])("%s is a secret", (name) => expect(isSecretName(name)).toBe(true));
 
   test.each([
@@ -37,6 +46,12 @@ describe("isSecretName", () => {
     "ScrollToken",
     "ContinueToken",
     "MaxOutputToken",
+    "pem",
+    "certificatePem",
+    "publicKeyPem",
+    "sshKey",
+    "content",
+    "key",
   ])("%s is not a secret", (name) => expect(isSecretName(name)).toBe(false));
 
   test("headers also match auth, authorization and cookie", () => {
@@ -51,12 +66,26 @@ describe("isSecretName", () => {
 });
 
 describe("isSecretParentName", () => {
-  test.each(["Secret", "StorageAccountKey", "CreateSecretRequest", "IoK8sApiCoreV1Secret"])(
-    "%s holds a secret",
-    (name) => expect(isSecretParentName(name)).toBe(true),
-  );
+  test.each([
+    "Secret",
+    "StorageAccountKey",
+    "CreateSecretRequest",
+    "IoK8sApiCoreV1Secret",
+    "TokenCreated",
+    "FullPersonalAccessTokenAttributes",
+  ])("%s holds a secret", (name) => expect(isSecretParentName(name)).toBe(true));
   test.each(["EnvVar", "Label", "SecretMetadata"])("%s does not", (name) =>
     expect(isSecretParentName(name)).toBe(false),
+  );
+});
+
+describe("isKeyParentName", () => {
+  test.each(["ApiKey", "CreatedSecretApiKey", "FullPersonalAccessTokenAttributes"])(
+    "%s holds its key",
+    (name) => expect(isKeyParentName(name)).toBe(true),
+  );
+  test.each(["Secret", "PublicApiKey", "ApiKeyTag", "EnvVar"])("%s does not", (name) =>
+    expect(isKeyParentName(name)).toBe(false),
   );
 });
 
@@ -67,6 +96,10 @@ describe("isSensitiveMemberName", () => {
     expect(isSensitiveMemberName("Value", { parent: "BuildSecret" })).toBe(true);
     expect(isSensitiveMemberName("Value", { parent: "Tag" })).toBe(false);
     expect(isSensitiveMemberName("Value")).toBe(false);
+    expect(isSensitiveMemberName("content", { parent: "TokenCreated" })).toBe(true);
+    expect(isSensitiveMemberName("key", { parent: "ApiKey" })).toBe(true);
+    expect(isSensitiveMemberName("key", { parent: "Secret" })).toBe(false);
+    expect(isSensitiveMemberName("pem", { parent: "PublicKeyCredential" })).toBe(false);
   });
 });
 
@@ -75,6 +108,23 @@ describe("convertOpenApiToSmithy sensitive marks", () => {
     openapi: "3.0.0",
     info: { title: "Example", version: "1" },
     paths: {
+      "/hooks/{token}/{name}": {
+        get: {
+          operationId: "hooks-get",
+          parameters: [
+            { name: "token", in: "path", required: true, schema: { type: "string" } },
+            { name: "name", in: "path", required: true, schema: { type: "string" } },
+          ],
+          responses: { "204": { description: "ok" } },
+        },
+      },
+      "/tokens/{token}": {
+        get: {
+          operationId: "tokens-get",
+          parameters: [{ name: "token", in: "path", required: true, schema: { type: "string" } }],
+          responses: { "204": { description: "ok" } },
+        },
+      },
       "/secrets": {
         post: {
           operationId: "secrets-create",
@@ -107,12 +157,18 @@ describe("convertOpenApiToSmithy sensitive marks", () => {
             password: { allOf: [{ $ref: "#/components/schemas/Password" }] },
             adminLogin: { type: "string", "x-ms-secret": true },
             pin: { type: "string", format: "password" },
+            pins: { type: "array", items: { type: "string", format: "password" } },
+            recovery_codes: { type: "array", items: { type: "string" } },
+            names: { type: "array", items: { type: "string" } },
+            api_token: { oneOf: [{ type: "string" }, { $ref: "#/components/schemas/Reference" }] },
+            owner: { oneOf: [{ type: "string" }, { $ref: "#/components/schemas/Reference" }] },
             name: { type: "string" },
             value: { type: "string" },
             secret: { $ref: "#/components/schemas/Secret" },
           },
         },
         Password: { type: "string" },
+        Reference: { type: "object", properties: { arn: { type: "string" } } },
       },
     },
   };
@@ -143,6 +199,33 @@ describe("convertOpenApiToSmithy sensitive marks", () => {
   test("a map of strings is marked on its value", () => {
     const map = shapes[shapes[`${ns}#Secret`].members.data.target];
     expect(SENSITIVE in (map.value.traits ?? {})).toBe(true);
+  });
+
+  test("a list of strings is marked on its member", () => {
+    const member = (name: string) => shapes[shapes[`${ns}#Holder`].members[name].target].member;
+    expect(SENSITIVE in (member("pins").traits ?? {})).toBe(true);
+    expect(SENSITIVE in (member("recovery_codes").traits ?? {})).toBe(true);
+    expect(SENSITIVE in (member("names").traits ?? {})).toBe(false);
+  });
+
+  test("a union is marked on its string arms", () => {
+    const arms = (name: string) =>
+      Object.values<any>(shapes[shapes[`${ns}#Holder`].members[name].target].members).map(
+        (arm) => SENSITIVE in (arm.traits ?? {}),
+      );
+    expect(arms("api_token")).toEqual([true, false]);
+    expect(arms("owner")).toEqual([false, false]);
+    expect(marked("Holder", "api_token")).toBe(false);
+  });
+
+  test("path labels are marked", () => {
+    const input = shapes[`${ns}#HooksGetRequest`];
+    expect(SENSITIVE in input.members.token.traits).toBe(true);
+    expect(SENSITIVE in input.members.name.traits).toBe(false);
+  });
+
+  test("a path label named after its collection is an id", () => {
+    expect(SENSITIVE in shapes[`${ns}#TokensGetRequest`].members.token.traits).toBe(false);
   });
 
   test("query and header parameters are marked", () => {

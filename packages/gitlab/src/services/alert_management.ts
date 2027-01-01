@@ -59,6 +59,7 @@ export interface DeleteProjectAlertManagementAlertMetricImageRequest {
   /** ID of the metric image. */
   metric_image_id: number;
 }
+export interface DeleteProjectAlertManagementAlertMetricImageResponse {}
 export interface GetProjectAlertManagementAlertMetricImagesRequest {
   /** ID or URL-encoded path of the project. */
   id: string;
@@ -113,9 +114,9 @@ export const createProjectAlertManagementAlertMetricImagesAuthorize: API.Operati
     0,
   ) as any as S.Schema<CreateProjectAlertManagementAlertMetricImagesAuthorizeRequest>,
   output: __S(
-    9,
-    __c2,
-    1,
+    12,
+    __c3,
+    0,
   ) as any as S.Schema<CreateProjectAlertManagementAlertMetricImagesAuthorizeResponse>,
   errors: [],
   serviceErrors: GitLabServiceErrors,
@@ -129,12 +130,12 @@ export type DeleteProjectAlertManagementAlertMetricImageError = GitLabOpError;
 /** Delete a metric image Deletes a specified metric image for an alert. */
 export const deleteProjectAlertManagementAlertMetricImage: API.OperationMethod<
   DeleteProjectAlertManagementAlertMetricImageRequest,
-  APIEntitiesMetricImage,
+  DeleteProjectAlertManagementAlertMetricImageResponse,
   DeleteProjectAlertManagementAlertMetricImageError,
   GitLabOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(12, __c3, 0) as any as S.Schema<DeleteProjectAlertManagementAlertMetricImageRequest>,
-  output: __S(4, __c1, 0) as any as S.Schema<APIEntitiesMetricImage>,
+  input: __S(16, __c4, 0) as any as S.Schema<DeleteProjectAlertManagementAlertMetricImageRequest>,
+  output: __S(12, __c3, 0) as any as S.Schema<DeleteProjectAlertManagementAlertMetricImageResponse>,
   errors: [],
   serviceErrors: GitLabServiceErrors,
   protocol: GitLabProtocol,
@@ -151,8 +152,8 @@ export const getProjectAlertManagementAlertMetricImages: API.OperationMethod<
   GetProjectAlertManagementAlertMetricImagesError,
   GitLabOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(16, __c4, 0) as any as S.Schema<GetProjectAlertManagementAlertMetricImagesRequest>,
-  output: __S(18, __c4, 2) as any as S.Schema<GetProjectAlertManagementAlertMetricImagesResponse>,
+  input: __S(20, __c5, 0) as any as S.Schema<GetProjectAlertManagementAlertMetricImagesRequest>,
+  output: __S(22, __c5, 2) as any as S.Schema<GetProjectAlertManagementAlertMetricImagesResponse>,
   errors: [],
   serviceErrors: GitLabServiceErrors,
   protocol: GitLabProtocol,
@@ -169,7 +170,7 @@ export const putProjectAlertManagementAlertMetricImage: API.OperationMethod<
   PutProjectAlertManagementAlertMetricImageError,
   GitLabOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(20, __c5, 0) as any as S.Schema<PutProjectAlertManagementAlertMetricImageRequest>,
+  input: __S(24, __c6, 0) as any as S.Schema<PutProjectAlertManagementAlertMetricImageRequest>,
   output: __S(4, __c1, 0) as any as S.Schema<APIEntitiesMetricImage>,
   errors: [],
   serviceErrors: GitLabServiceErrors,
@@ -233,13 +234,17 @@ function __c2(j: number): any {
           }),
         ),
       ).annotate({ identifier: "CreateProjectAlertManagementAlertMetricImagesAuthorizeRequest" });
-    case 1:
+  }
+}
+function __c3(j: number): any {
+  switch (j) {
+    case 0:
       return S.suspend(() => S.Struct({})).annotate({
         identifier: "CreateProjectAlertManagementAlertMetricImagesAuthorizeResponse",
       });
   }
 }
-function __c3(j: number): any {
+function __c4(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -257,7 +262,7 @@ function __c3(j: number): any {
       ).annotate({ identifier: "DeleteProjectAlertManagementAlertMetricImageRequest" });
   }
 }
-function __c4(j: number): any {
+function __c5(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -275,12 +280,12 @@ function __c4(j: number): any {
     case 1:
       return S.Array(__S(4, __c1, 0));
     case 2:
-      return S.suspend(() => __S(17, __c4, 1).pipe(T.RawResponseRoot())).annotate({
+      return S.suspend(() => __S(21, __c5, 1).pipe(T.RawResponseRoot())).annotate({
         identifier: "GetProjectAlertManagementAlertMetricImagesResponse",
       });
   }
 }
-function __c5(j: number): any {
+function __c6(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>

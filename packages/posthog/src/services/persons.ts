@@ -1668,6 +1668,8 @@ export type TrendsQuerySeriesItem = EventsNode | ActionsNode | DataWarehouseNode
 /** Events and actions to include */
 export type TrendsQuerySeriesList = Array<TrendsQuerySeriesItem>;
 export interface QueryLogTags {
+  /** `<canvas id>:<source version id>` of the canvas that runs this query, if any. */
+  canvasRef?: string | null | undefined;
   /** Name of the query, preferably unique. For example web_analytics_vitals */
   name?: string | null | undefined;
   /** Short id of the saved Web analytics filter preset this query was run under, if any. */
@@ -3912,7 +3914,7 @@ export interface PersonsBulkDeleteCreateRequest {
   distinct_ids?: PersonsBulkDeleteCreateRequestDistinctIdsList | undefined;
   /** If true, queue deletion of all events associated with these persons. */
   delete_events?: boolean | undefined;
-  /** If true, queue deletion of all recordings associated with these persons. */
+  /** If true, queue deletion of all recordings associated with these persons. Requires editor access to session replay, and the session_recording:write scope when using an API key. */
   delete_recordings?: boolean | undefined;
   /** If true, keep the person records but delete their events and recordings. */
   keep_person?: boolean | undefined;
@@ -4995,6 +4997,7 @@ function __c15(j: number): any {
     case 28:
       return S.suspend(() =>
         S.Struct({
+          canvasRef: S.optional(S.NullOr(S.String)),
           name: S.optional(S.NullOr(S.String)),
           presetId: S.optional(S.NullOr(S.String)),
           productKey: S.optional(S.NullOr(S.String)),

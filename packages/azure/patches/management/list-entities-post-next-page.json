@@ -1,0 +1,10 @@
+{
+  "description": "Fetch List Entities' next page with POST. A GET of the `nextLink` answers 403 AuthorizationFailed (`Microsoft.Management/getEntities/read`) even for a principal with the Reader role, while a POST of the same URL returns the next page (live, service principal with Reader on a subscription, 2026-12-31: page 1 POST 200, page 2 GET 403, page 2 POST 200). Azure's JS client `@azure/arm-managementgroups` 3.0.0 sends GET and fails the same way on page 2.",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/shapes/com.azure.management#EntitiesList/traits/smithy.api#http/nextLinkMethod",
+      "value": "POST"
+    }
+  ]
+}

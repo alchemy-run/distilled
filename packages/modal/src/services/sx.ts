@@ -171,7 +171,7 @@ export interface CloudBucketMount {
   oidcAuthRoleArn?: string | undefined;
   forcePathStyle?: boolean | undefined;
   metadataTtlType?: CloudBucketMountMetadataTTLType | undefined;
-  metadataTtlSeconds?: string | undefined;
+  metadataTtlSeconds?: bigint | undefined;
 }
 export type CloudBucketMountList = Array<CloudBucketMount>;
 export interface VolumeMount {
@@ -479,22 +479,22 @@ export interface SxSandboxInfo {
   /** Empty if the SX Sandbox has no name. */
   name: string;
   /** Monotonically increasing session generation (1 on first create, incremented on each resume). */
-  generation: string;
+  generation: bigint;
 }
 export interface CommandRouterAccess {
-  jwt: string;
+  jwt: Redacted.Redacted<string>;
   url: string;
 }
 export interface SxSandboxSessionAccess {
   /** Session generation that is running. */
-  generation: string;
+  generation: bigint;
   sbId: string;
   taskId: string;
   commandRouterAccess?: CommandRouterAccess | undefined;
 }
 export interface SxSandboxSessionWait {
   /** Session generation to pass to SxSandboxSessionWaitStart, SxSandboxSessionWaitStop, or SxSandboxResume. */
-  generation: string;
+  generation: bigint;
   /** Suggested delay before issuing the next call (unset or 0 = call immediately). */
   pollAfterMs?: number | undefined;
 }
@@ -545,7 +545,7 @@ export interface PauseSxSandboxRequest {
 }
 export interface SxSandboxSessionStopped {
   /** Session generation that finished stopping. */
-  generation: string;
+  generation: bigint;
   /** Exit snapshot image ID saved by the sandbox's final session (or the most recent prior session if the final generation never started), set only when the sandbox has terminated or failed and a snapshot is available. May be set alongside error. */
   exitSnapshotImageId?: string | undefined;
   /** Failure or terminal reason if the session failed to start or stop cleanly, or if the sandbox reached a terminal state with an error (for example, retention expiry). May be set alongside exit_snapshot_image_id. */
@@ -564,7 +564,7 @@ export interface PauseSxSandboxResponse {
 export interface ResumeSxSandboxRequest {
   sxId?: string | undefined;
   /** Do not return a session whose generation is <= after_generation. Unset means 0, which any session satisfies. */
-  afterGeneration?: string | undefined;
+  afterGeneration?: bigint | undefined;
 }
 export interface ResumeSxSandboxResponse {
   /** Legacy: the Sandbox running/starting the session (empty when outcome is wait_resume). */
@@ -581,7 +581,7 @@ export interface ResumeSxSandboxResponse {
 export interface StartSxSandboxSessionWaitRequest {
   sxId?: string | undefined;
   /** Session generation to wait for. 0 targets the sandbox's current generation. */
-  generation?: string | undefined;
+  generation?: bigint | undefined;
   /** When true, wait until the session has also passed its readiness probe before returning access. */
   waitUntilReady?: boolean | undefined;
 }
@@ -600,7 +600,7 @@ export interface StartSxSandboxSessionWaitResponse {
 export interface StopSxSandboxSessionWaitRequest {
   sxId?: string | undefined;
   /** Session generation to wait for. Must be >= 1. */
-  generation?: string | undefined;
+  generation?: bigint | undefined;
 }
 export interface StopSxSandboxSessionWaitResponse {
   /** The SX Sandbox as SxSandboxGet reports it when this call returns. */
@@ -808,7 +808,7 @@ function __c0(j: number): any {
       return S.suspend(() =>
         S.Struct({
           sxId: S.optional(S.String),
-          generation: S.optional(S.String),
+          generation: S.optional(S.BigInt.pipe(T.BigIntString())),
           waitUntilReady: S.optional(S.Boolean),
         }).pipe(
           T.Http({
@@ -836,7 +836,7 @@ function __c1(j: number): any {
       return S.suspend(() =>
         S.Struct({
           sxId: S.optional(S.String),
-          generation: S.optional(S.String),
+          generation: S.optional(S.BigInt.pipe(T.BigIntString())),
         }).pipe(
           T.Http({
             method: "POST",
@@ -961,7 +961,7 @@ function __c4(j: number): any {
           oidcAuthRoleArn: S.optional(S.String),
           forcePathStyle: S.optional(S.Boolean),
           metadataTtlType: S.optional(S.String),
-          metadataTtlSeconds: S.optional(S.String),
+          metadataTtlSeconds: S.optional(S.BigInt.pipe(T.BigIntString())),
         }),
       ).annotate({ identifier: "CloudBucketMount" });
     case 7:
@@ -1294,7 +1294,7 @@ function __c7(j: number): any {
           tags: __S(193, __c6, 1),
           createdAt: S.optional(S.String),
           name: S.String,
-          generation: S.String,
+          generation: S.BigInt.pipe(T.BigIntString()),
         }),
       ).annotate({ identifier: "SxSandboxInfo" });
   }
@@ -1304,7 +1304,7 @@ function __c8(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          generation: S.String,
+          generation: S.BigInt.pipe(T.BigIntString()),
           pollAfterMs: S.optional(S.Number),
         }),
       ).annotate({ identifier: "SxSandboxSessionWait" });
@@ -1315,14 +1315,14 @@ function __c9(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          jwt: S.String,
+          jwt: S.String.pipe(T.SensitiveValue({})),
           url: S.String,
         }),
       ).annotate({ identifier: "CommandRouterAccess" });
     case 1:
       return S.suspend(() =>
         S.Struct({
-          generation: S.String,
+          generation: S.BigInt.pipe(T.BigIntString()),
           sbId: S.String,
           taskId: S.String,
           commandRouterAccess: S.optional(__S(288, __c9, 0)),
@@ -1429,7 +1429,7 @@ function __c14(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          generation: S.String,
+          generation: S.BigInt.pipe(T.BigIntString()),
           exitSnapshotImageId: S.optional(S.String),
           error: S.optional(S.String),
         }),
@@ -1442,7 +1442,7 @@ function __c15(j: number): any {
       return S.suspend(() =>
         S.Struct({
           sxId: S.optional(S.String),
-          afterGeneration: S.optional(S.String),
+          afterGeneration: S.optional(S.BigInt.pipe(T.BigIntString())),
         }).pipe(
           T.Http({ method: "POST", uri: "/modal.client.ModalClient/SxSandboxResume", code: 200 }),
         ),

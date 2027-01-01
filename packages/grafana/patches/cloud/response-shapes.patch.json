@@ -1,0 +1,125 @@
+{
+  "description": "Type the response members the spec leaves as untyped documents. The spec types the `items` of `GET /v1/accesspolicies` (`MarkedAccessPolicyListResponse`) as open objects that name only `partnerConnection`, gives `GET /v1/tokens` the response `AccessPolicyListResponse`, whose `items` are documents, and types an instance's `labels` as a document. Live responses on 2026-12-18 (`GET /v1/accesspolicies?region=<region>`, `GET /v1/tokens?region=<region>`, `GET /instances/{slug}`, `GET /instances?orgSlug=…&includeLabels=true`) answered: access policy items with exactly the members of `AuthAccessPolicy` (`id`, `name`, `displayName`, `orgId`, `realms`, `scopes`, `createdAt`, `source`, `status`), the shape `GET /v1/accesspolicies/{id}` answers; token items with exactly the members of `AuthToken` (`id`, `name`, `displayName`, `accessPolicyId`, `orgId`, `expiresAt`, `firstUsedAt`, `lastUsedAt`, `createdAt`), the shape `GET /v1/tokens/{id}` answers; and instance `labels` as an object of strings, as `StackV1.labels` is typed. `MarkedAccessPolicyListResponse` items get the members of `AuthAccessPolicy` next to `partnerConnection`, `GET /v1/tokens` gets its own response, `TokenListResponse`, with `AuthToken` items, and `labels` becomes a string map.",
+  "patches": [
+    {
+      "op": "replace",
+      "path": "/shapes/com.grafana.cloud#MarkedAccessPolicyListResponseItemsItem",
+      "value": {
+        "type": "structure",
+        "members": {
+          "id": {
+            "target": "smithy.api#String"
+          },
+          "orgId": {
+            "target": "smithy.api#String"
+          },
+          "name": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#required": {}
+            }
+          },
+          "displayName": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#documentation": "Will be set to `name` if not provided."
+            }
+          },
+          "source": {
+            "target": "com.grafana.cloud#AuthAccessPolicySource",
+            "traits": {
+              "smithy.api#documentation": "Source of the Access Policy (requires system token)."
+            }
+          },
+          "scopes": {
+            "target": "com.grafana.cloud#AuthAccessPolicyScopesList",
+            "traits": {
+              "smithy.api#required": {}
+            }
+          },
+          "realms": {
+            "target": "com.grafana.cloud#AuthAccessPolicyRealmsList",
+            "traits": {
+              "smithy.api#required": {}
+            }
+          },
+          "createdAt": {
+            "target": "smithy.api#String"
+          },
+          "updatedAt": {
+            "target": "smithy.api#String"
+          },
+          "conditions": {
+            "target": "com.grafana.cloud#AuthAccessPolicyConditions",
+            "traits": {
+              "smithy.api#documentation": "A set of criteria that is used to restrict access of the Access Policy and Tokens. Providing an empty object (\"{}\") results in the complete removal of the `conditions` object.\n"
+            }
+          },
+          "attributes": {
+            "target": "com.grafana.cloud#AuthAccessPolicyAttributes",
+            "traits": {
+              "smithy.api#documentation": "A set of criteria that can be to the backend service via headers through the gateway, or used to make authentication decisions.\n"
+            }
+          },
+          "status": {
+            "target": "com.grafana.cloud#AuthAccessPolicyStatus",
+            "traits": {
+              "smithy.api#documentation": "The status of the access policy."
+            }
+          },
+          "partnerConnection": {
+            "target": "com.grafana.cloud#MarkedAccessPolicyListResponseItemsItemPartnerConnection"
+          }
+        },
+        "traits": {}
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.grafana.cloud#TokenListResponseItemsList",
+      "value": {
+        "type": "list",
+        "member": { "target": "com.grafana.cloud#AuthToken" },
+        "traits": {}
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.grafana.cloud#TokenListResponse",
+      "value": {
+        "type": "structure",
+        "members": {
+          "items": {
+            "target": "com.grafana.cloud#TokenListResponseItemsList",
+            "traits": { "smithy.api#required": {} }
+          },
+          "metadata": {
+            "target": "com.grafana.cloud#AccessPolicyListResponseMetadata",
+            "traits": { "smithy.api#required": {} }
+          }
+        },
+        "traits": {}
+      }
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.grafana.cloud#GetTokens/output/target",
+      "value": "com.grafana.cloud#TokenListResponse"
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.grafana.cloud#FormattedApiInstanceLabelsMap",
+      "value": {
+        "type": "map",
+        "key": { "target": "smithy.api#String" },
+        "value": { "target": "smithy.api#String" },
+        "traits": {}
+      }
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.grafana.cloud#FormattedApiInstance/members/labels/target",
+      "value": "com.grafana.cloud#FormattedApiInstanceLabelsMap"
+    }
+  ]
+}

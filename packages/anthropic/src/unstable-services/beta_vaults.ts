@@ -32,7 +32,7 @@ export class CredentialNotValidatable
     /*@__PURE__*/ S.TaggedError<CredentialNotValidatable>()("CredentialNotValidatable", {
       message: S.String,
       body: /*@__PURE__*/ S.optional(
-        /*@__PURE__*/ S.Union([/*@__PURE__*/ S.suspend(() => __S(0, __c0, 0)), S.String]),
+        /*@__PURE__*/ S.Union([/*@__PURE__*/ S.suspend(() => __S(2, __c0, 2)), S.String]),
       ),
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }).pipe(C.withBadRequestError),
@@ -117,6 +117,7 @@ export interface ArchiveCredentialRequest {
   /** Optional header to select the Workspace for this request. The value is a Workspace ID (for example, `wrkspc_011CZkZaBF1tNoB5wlCeusgy`). Only needed for credentials that can act on more than one Workspace. A credential that belongs to a specific Workspace may omit it; if sent, it must match that Workspace. */
   anthropicWorkspaceId?: string | undefined;
 }
+export type BetaManagedAgentsCredentialType = "vault_credential";
 /** Arbitrary key-value metadata attached to the credential. */
 export type BetaManagedAgentsCredentialMetadataMap = { [key: string]: string | undefined };
 /** Workload authorization grant credential details for an MCP server. */
@@ -131,20 +132,26 @@ export interface BetaManagedAgentsWagAuthResponse {
   /** The identifier of your account on the authorization server. */
   aud_tenant?: string | null | undefined;
 }
+export type BetaManagedAgentsMcpOauthAuthResponseType = "mcp_oauth";
+export type BetaManagedAgentsTokenEndpointAuthNoneResponseType = "none";
 /** Token endpoint requires no client authentication. */
 export interface BetaManagedAgentsTokenEndpointAuthNoneResponse {
-  type: string;
+  type: BetaManagedAgentsTokenEndpointAuthNoneResponseType;
 }
+export type BetaManagedAgentsTokenEndpointAuthBasicResponseType = "client_secret_basic";
 /** Token endpoint uses HTTP Basic authentication with client credentials. */
-export type BetaManagedAgentsTokenEndpointAuthBasicResponse =
-  BetaManagedAgentsTokenEndpointAuthNoneResponse;
+export interface BetaManagedAgentsTokenEndpointAuthBasicResponse {
+  type: BetaManagedAgentsTokenEndpointAuthBasicResponseType;
+}
+export type BetaManagedAgentsTokenEndpointAuthPostResponseType = "client_secret_post";
 /** Token endpoint uses POST body authentication with client credentials. */
-export type BetaManagedAgentsTokenEndpointAuthPostResponse =
-  BetaManagedAgentsTokenEndpointAuthNoneResponse;
+export interface BetaManagedAgentsTokenEndpointAuthPostResponse {
+  type: BetaManagedAgentsTokenEndpointAuthPostResponseType;
+}
 export type BetaManagedAgentsMcpOauthRefreshResponseTokenEndpointAuth =
   | BetaManagedAgentsTokenEndpointAuthNoneResponse
-  | BetaManagedAgentsTokenEndpointAuthNoneResponse
-  | BetaManagedAgentsTokenEndpointAuthNoneResponse;
+  | BetaManagedAgentsTokenEndpointAuthBasicResponse
+  | BetaManagedAgentsTokenEndpointAuthPostResponse;
 /** OAuth refresh token configuration returned in credential responses. */
 export interface BetaManagedAgentsMcpOauthRefreshResponse {
   /** Token endpoint URL used to refresh the access token. */
@@ -159,7 +166,7 @@ export interface BetaManagedAgentsMcpOauthRefreshResponse {
 }
 /** OAuth credential details for an MCP server. */
 export interface BetaManagedAgentsMcpOauthAuthResponse {
-  type: string;
+  type: BetaManagedAgentsMcpOauthAuthResponseType;
   /** URL of the MCP server this credential authenticates against. */
   mcp_server_url: string;
   /** When the credential's access token expires, in RFC 3339. Absent if the expiry isn't known. */
@@ -167,25 +174,30 @@ export interface BetaManagedAgentsMcpOauthAuthResponse {
   /** Refresh token configuration, if the credential supports token refresh. */
   refresh?: BetaManagedAgentsMcpOauthRefreshResponse | null | undefined;
 }
+export type BetaManagedAgentsStaticBearerAuthResponseType = "static_bearer";
 /** Static bearer token credential details for an MCP server. */
 export interface BetaManagedAgentsStaticBearerAuthResponse {
-  type: string;
+  type: BetaManagedAgentsStaticBearerAuthResponseType;
   /** URL of the MCP server this credential authenticates against. */
   mcp_server_url: string;
 }
+export type BetaManagedAgentsEnvironmentVariableAuthResponseType = "environment_variable";
+export type BetaManagedAgentsUnrestrictedCredentialNetworkingResponseType = "unrestricted";
 /** The secret is substituted on any host the session's Environment network policy permits egress to. */
-export type BetaManagedAgentsUnrestrictedCredentialNetworkingResponse =
-  BetaManagedAgentsTokenEndpointAuthNoneResponse;
+export interface BetaManagedAgentsUnrestrictedCredentialNetworkingResponse {
+  type: BetaManagedAgentsUnrestrictedCredentialNetworkingResponseType;
+}
+export type BetaManagedAgentsLimitedCredentialNetworkingResponseType = "limited";
 /** The destination hosts of the outbound requests that the credential's secret is substituted into. An entry matches the request host exactly. An entry such as `*.example.com` matches any subdomain of `example.com` but not `example.com` itself. */
 export type BetaManagedAgentsLimitedCredentialNetworkingResponseAllowedHostsList = Array<string>;
 /** The secret is substituted only on requests to the listed hosts. */
 export interface BetaManagedAgentsLimitedCredentialNetworkingResponse {
-  type: string;
+  type: BetaManagedAgentsLimitedCredentialNetworkingResponseType;
   /** The destination hosts of the outbound requests that the credential's secret is substituted into. An entry matches the request host exactly. An entry such as `*.example.com` matches any subdomain of `example.com` but not `example.com` itself. */
   allowed_hosts: BetaManagedAgentsLimitedCredentialNetworkingResponseAllowedHostsList;
 }
 export type BetaManagedAgentsCredentialNetworkingResponse =
-  | BetaManagedAgentsTokenEndpointAuthNoneResponse
+  | BetaManagedAgentsUnrestrictedCredentialNetworkingResponse
   | BetaManagedAgentsLimitedCredentialNetworkingResponse;
 /** Where in the outbound request the secret value is substituted. */
 export interface BetaManagedAgentsInjectionLocationResponse {
@@ -196,7 +208,7 @@ export interface BetaManagedAgentsInjectionLocationResponse {
 }
 /** Environment variable credential details. The secret value is never returned. */
 export interface BetaManagedAgentsEnvironmentVariableAuthResponse {
-  type: string;
+  type: BetaManagedAgentsEnvironmentVariableAuthResponseType;
   /** Name of the environment variable. */
   secret_name: string;
   /** Outbound hosts the secret value is substituted on. */
@@ -212,7 +224,7 @@ export type BetaManagedAgentsCredentialAuth =
   | BetaManagedAgentsEnvironmentVariableAuthResponse;
 /** A credential stored in a vault. Sensitive fields are never returned in responses. */
 export interface BetaManagedAgentsCredential {
-  type: string;
+  type: BetaManagedAgentsCredentialType;
   /** The unique ID of the credential (`vcrd_...`). */
   id: string;
   /** Identifier of the vault this credential belongs to. */
@@ -239,11 +251,12 @@ export interface ArchiveVaultRequest {
   /** Optional header to select the Workspace for this request. The value is a Workspace ID (for example, `wrkspc_011CZkZaBF1tNoB5wlCeusgy`). Only needed for credentials that can act on more than one Workspace. A credential that belongs to a specific Workspace may omit it; if sent, it must match that Workspace. */
   anthropicWorkspaceId?: string | undefined;
 }
+export type BetaManagedAgentsVaultType = "vault";
 /** Arbitrary key-value metadata attached to the vault. */
 export type BetaManagedAgentsVaultMetadataMap = { [key: string]: string | undefined };
 /** A vault that stores credentials for use by agents during sessions. */
 export interface BetaManagedAgentsVault {
-  type: string;
+  type: BetaManagedAgentsVaultType;
   /** The unique ID of the vault (`vlt_...`). */
   id: string;
   /** Human-readable name for the vault. */
@@ -256,23 +269,28 @@ export interface BetaManagedAgentsVault {
   archived_at: string | null;
 }
 export type CreateCredentialRequestAnthropicBetaList = Array<AnthropicBeta>;
+export type BetaManagedAgentsMcpOauthCreateParamsType = "mcp_oauth";
+export type BetaManagedAgentsTokenEndpointAuthNoneParamType = "none";
 /** Token endpoint requires no client authentication. */
-export type BetaManagedAgentsTokenEndpointAuthNoneParam =
-  BetaManagedAgentsTokenEndpointAuthNoneResponse;
+export interface BetaManagedAgentsTokenEndpointAuthNoneParam {
+  type: BetaManagedAgentsTokenEndpointAuthNoneParamType;
+}
+export type BetaManagedAgentsTokenEndpointAuthBasicParamType = "client_secret_basic";
 /** Token endpoint uses HTTP Basic authentication with client credentials. */
 export interface BetaManagedAgentsTokenEndpointAuthBasicParam {
-  type: string;
+  type: BetaManagedAgentsTokenEndpointAuthBasicParamType;
   /** The OAuth client secret, sent to `token_endpoint` with HTTP Basic authentication. */
   client_secret: Redacted.Redacted<string>;
 }
+export type BetaManagedAgentsTokenEndpointAuthPostParamType = "client_secret_post";
 /** Token endpoint uses POST body authentication with client credentials. */
 export interface BetaManagedAgentsTokenEndpointAuthPostParam {
-  type: string;
+  type: BetaManagedAgentsTokenEndpointAuthPostParamType;
   /** The OAuth client secret, sent to `token_endpoint` in the POST body. */
   client_secret: Redacted.Redacted<string>;
 }
 export type BetaManagedAgentsMcpOauthRefreshParamsTokenEndpointAuth =
-  | BetaManagedAgentsTokenEndpointAuthNoneResponse
+  | BetaManagedAgentsTokenEndpointAuthNoneParam
   | BetaManagedAgentsTokenEndpointAuthBasicParam
   | BetaManagedAgentsTokenEndpointAuthPostParam;
 /** OAuth refresh token parameters for creating a credential with refresh support. */
@@ -291,7 +309,7 @@ export interface BetaManagedAgentsMcpOauthRefreshParams {
 }
 /** Parameters for creating an MCP OAuth credential. */
 export interface BetaManagedAgentsMcpOauthCreateParams {
-  type: string;
+  type: BetaManagedAgentsMcpOauthCreateParamsType;
   /** URL of the MCP server this credential authenticates against. */
   mcp_server_url: string;
   /** The OAuth access token to send to the MCP server. */
@@ -301,27 +319,32 @@ export interface BetaManagedAgentsMcpOauthCreateParams {
   /** Refresh token configuration, if the credential supports token refresh. */
   refresh?: BetaManagedAgentsMcpOauthRefreshParams | null | undefined;
 }
+export type BetaManagedAgentsStaticBearerCreateParamsType = "static_bearer";
 /** Parameters for creating a static bearer token credential. */
 export interface BetaManagedAgentsStaticBearerCreateParams {
-  type: string;
+  type: BetaManagedAgentsStaticBearerCreateParamsType;
   /** The static bearer token to send to the MCP server, such as an API key or personal access token. */
   token: Redacted.Redacted<string>;
   /** URL of the MCP server this credential authenticates against. */
   mcp_server_url: string;
 }
+export type BetaManagedAgentsEnvironmentVariableCreateParamsType = "environment_variable";
+export type BetaManagedAgentsUnrestrictedCredentialNetworkingParamsType = "unrestricted";
 /** Substitute the secret on any host the session's Environment network policy permits egress to. The Environment's network policy is the only boundary on where the secret can reach. */
-export type BetaManagedAgentsUnrestrictedCredentialNetworkingParams =
-  BetaManagedAgentsTokenEndpointAuthNoneResponse;
+export interface BetaManagedAgentsUnrestrictedCredentialNetworkingParams {
+  type: BetaManagedAgentsUnrestrictedCredentialNetworkingParamsType;
+}
+export type BetaManagedAgentsLimitedCredentialNetworkingParamsType = "limited";
 /** The destination hosts of the outbound requests that the credential's secret is substituted into. Each entry is a bare hostname (`api.example.com`), an IPv4 address (`192.0.2.1`), or a `*.` wildcard (`*.example.com`). URLs, ports, paths, and IPv6 addresses aren't accepted. The list can have up to 16 entries. */
 export type BetaManagedAgentsLimitedCredentialNetworkingParamsAllowedHostsList = Array<string>;
 /** Substitute the secret only on requests to the listed hosts. */
 export interface BetaManagedAgentsLimitedCredentialNetworkingParams {
-  type: string;
+  type: BetaManagedAgentsLimitedCredentialNetworkingParamsType;
   /** The destination hosts of the outbound requests that the credential's secret is substituted into. Each entry is a bare hostname (`api.example.com`), an IPv4 address (`192.0.2.1`), or a `*.` wildcard (`*.example.com`). URLs, ports, paths, and IPv6 addresses aren't accepted. The list can have up to 16 entries. */
   allowed_hosts: BetaManagedAgentsLimitedCredentialNetworkingParamsAllowedHostsList;
 }
 export type BetaManagedAgentsCredentialNetworkingParams =
-  | BetaManagedAgentsTokenEndpointAuthNoneResponse
+  | BetaManagedAgentsUnrestrictedCredentialNetworkingParams
   | BetaManagedAgentsLimitedCredentialNetworkingParams;
 /** Where in the outbound request the secret value may be substituted. */
 export interface BetaManagedAgentsInjectionLocationParams {
@@ -332,7 +355,7 @@ export interface BetaManagedAgentsInjectionLocationParams {
 }
 /** Parameters for creating an environment variable credential. */
 export interface BetaManagedAgentsEnvironmentVariableCreateParams {
-  type: string;
+  type: BetaManagedAgentsEnvironmentVariableCreateParamsType;
   /** Name of the environment variable. Immutable after create. */
   secret_name: string;
   /** The secret to substitute into the agent's outbound requests. It's write-only and never returned in responses. */
@@ -404,9 +427,10 @@ export interface DeleteCredentialRequest {
   /** Optional header to select the Workspace for this request. The value is a Workspace ID (for example, `wrkspc_011CZkZaBF1tNoB5wlCeusgy`). Only needed for credentials that can act on more than one Workspace. A credential that belongs to a specific Workspace may omit it; if sent, it must match that Workspace. */
   anthropicWorkspaceId?: string | undefined;
 }
+export type BetaManagedAgentsDeletedCredentialType = "vault_credential_deleted";
 /** Confirmation of a deleted credential. */
 export interface BetaManagedAgentsDeletedCredential {
-  type: string;
+  type: BetaManagedAgentsDeletedCredentialType;
   /** The unique ID of the deleted credential (`vcrd_...`). */
   vault_credential_id: string;
   /** The unique ID of the deleted credential (`vcrd_...`). */
@@ -423,9 +447,10 @@ export interface DeleteVaultRequest {
   /** Optional header to select the Workspace for this request. The value is a Workspace ID (for example, `wrkspc_011CZkZaBF1tNoB5wlCeusgy`). Only needed for credentials that can act on more than one Workspace. A credential that belongs to a specific Workspace may omit it; if sent, it must match that Workspace. */
   anthropicWorkspaceId?: string | undefined;
 }
+export type BetaManagedAgentsDeletedVaultType = "vault_deleted";
 /** Confirmation of a deleted vault. */
 export interface BetaManagedAgentsDeletedVault {
-  type: string;
+  type: BetaManagedAgentsDeletedVaultType;
   /** The unique ID of the deleted vault (`vlt_...`). */
   vault_id: string;
   /** The unique ID of the deleted vault (`vlt_...`). */
@@ -507,18 +532,24 @@ export interface BetaManagedAgentsListVaultsResponse {
 }
 export type UpdateCredentialRequestAnthropicBetaList = Array<AnthropicBeta>;
 export type UpdateCredentialRequestMetadataMap = { [key: string]: string | null | undefined };
+export type BetaManagedAgentsMcpOauthUpdateParamsType = "mcp_oauth";
+export type BetaManagedAgentsTokenEndpointAuthBasicUpdateParamType = "client_secret_basic";
 /** Updated HTTP Basic authentication parameters for the token endpoint. */
 export interface BetaManagedAgentsTokenEndpointAuthBasicUpdateParam {
-  type: string;
+  type: BetaManagedAgentsTokenEndpointAuthBasicUpdateParamType;
   /** A new OAuth client secret to replace the stored one. The credential must already use `client_secret_basic` or `client_secret_post`. It keeps its current `token_endpoint_auth` type, even if the `type` sent with this secret is the other one. */
   client_secret?: Redacted.Redacted<string> | null | undefined;
 }
+export type BetaManagedAgentsTokenEndpointAuthPostUpdateParamType = "client_secret_post";
 /** Updated POST body authentication parameters for the token endpoint. */
-export type BetaManagedAgentsTokenEndpointAuthPostUpdateParam =
-  BetaManagedAgentsTokenEndpointAuthBasicUpdateParam;
+export interface BetaManagedAgentsTokenEndpointAuthPostUpdateParam {
+  type: BetaManagedAgentsTokenEndpointAuthPostUpdateParamType;
+  /** A new OAuth client secret to replace the stored one. The credential must already use `client_secret_basic` or `client_secret_post`. It keeps its current `token_endpoint_auth` type, even if the `type` sent with this secret is the other one. */
+  client_secret?: Redacted.Redacted<string> | null | undefined;
+}
 export type BetaManagedAgentsMcpOauthRefreshUpdateParamsTokenEndpointAuth =
   | BetaManagedAgentsTokenEndpointAuthBasicUpdateParam
-  | BetaManagedAgentsTokenEndpointAuthBasicUpdateParam;
+  | BetaManagedAgentsTokenEndpointAuthPostUpdateParam;
 /** Parameters for updating OAuth refresh token configuration. */
 export interface BetaManagedAgentsMcpOauthRefreshUpdateParams {
   /** The new OAuth refresh token to replace the stored one. */
@@ -529,7 +560,7 @@ export interface BetaManagedAgentsMcpOauthRefreshUpdateParams {
 }
 /** Parameters for updating an MCP OAuth credential. The `mcp_server_url` is immutable. */
 export interface BetaManagedAgentsMcpOauthUpdateParams {
-  type: string;
+  type: BetaManagedAgentsMcpOauthUpdateParamsType;
   /** The new OAuth access token to replace the stored one. */
   access_token?: Redacted.Redacted<string> | null | undefined;
   /** When the credential's access token expires, in RFC 3339. Leave it out to keep the stored expiry. If you send a new `access_token`, send its `expires_at` too, or the new token keeps the old expiry. Must be in the future. */
@@ -537,18 +568,20 @@ export interface BetaManagedAgentsMcpOauthUpdateParams {
   /** Updated refresh token configuration. */
   refresh?: BetaManagedAgentsMcpOauthRefreshUpdateParams | null | undefined;
 }
+export type BetaManagedAgentsStaticBearerUpdateParamsType = "static_bearer";
 /** Parameters for updating a static bearer token credential. The `mcp_server_url` is immutable. */
 export interface BetaManagedAgentsStaticBearerUpdateParams {
-  type: string;
+  type: BetaManagedAgentsStaticBearerUpdateParamsType;
   /** The new static bearer token to replace the stored one. */
   token?: Redacted.Redacted<string> | null | undefined;
 }
+export type BetaManagedAgentsEnvironmentVariableUpdateParamsType = "environment_variable";
 /** Changes which parts of an outbound request the secret is substituted into. A location you leave out keeps its current setting. After the change, at least one location must be enabled. See [Authenticate with vaults](https://platform.claude.com/docs/en/managed-agents/vaults#add-a-credential) to learn more about injection locations. */
 export type BetaManagedAgentsInjectionLocationUpdateParams =
   BetaManagedAgentsInjectionLocationParams;
 /** Parameters for updating an environment variable credential. `secret_name` is immutable. */
 export interface BetaManagedAgentsEnvironmentVariableUpdateParams {
-  type: string;
+  type: BetaManagedAgentsEnvironmentVariableUpdateParamsType;
   /** The new secret value to replace the stored one. */
   secret_value?: Redacted.Redacted<string> | null | undefined;
   /** The new networking scope, which replaces the stored one as a whole. */
@@ -608,6 +641,7 @@ export interface ValidateCredentialRequest {
   /** Optional header to select the Workspace for this request. The value is a Workspace ID (for example, `wrkspc_011CZkZaBF1tNoB5wlCeusgy`). Only needed for credentials that can act on more than one Workspace. A credential that belongs to a specific Workspace may omit it; if sent, it must match that Workspace. */
   anthropicWorkspaceId?: string | undefined;
 }
+export type BetaManagedAgentsCredentialValidationType = "vault_credential_validation";
 /** Overall verdict of a credential validation probe. */
 export type BetaManagedAgentsCredentialValidationStatus = "valid" | "invalid" | "unknown";
 /** An HTTP response captured during a credential validation probe. */
@@ -643,7 +677,7 @@ export interface BetaManagedAgentsRefreshObject {
 }
 /** Result of live-probing a credential against its configured MCP server. */
 export interface BetaManagedAgentsCredentialValidation {
-  type: string;
+  type: BetaManagedAgentsCredentialValidationType;
   /** Unique identifier of the credential that was validated. */
   credential_id: string;
   /** Identifier of the vault containing the credential. */
@@ -659,34 +693,93 @@ export interface BetaManagedAgentsCredentialValidation {
   /** Details of the refresh-token exchange attempted on a 401. Null when no refresh was attempted. */
   refresh: BetaManagedAgentsRefreshObject | null;
 }
+/** The broad category of the error. */
+export type BetaInvalidRequestErrorType = "invalid_request_error";
 export interface BetaInvalidRequestError {
   /** A human-readable explanation of the error. Its wording can change, so don't match on it. */
   message: string;
   /** The broad category of the error. */
-  type: string;
+  type: BetaInvalidRequestErrorType;
 }
-export type BetaAuthenticationError = BetaInvalidRequestError;
-export type BetaBillingError = BetaInvalidRequestError;
-export type BetaPermissionError = BetaInvalidRequestError;
-export type BetaNotFoundError = BetaInvalidRequestError;
-export type BetaRateLimitError = BetaInvalidRequestError;
-export type BetaGatewayTimeoutError = BetaInvalidRequestError;
-export type BetaAPIError = BetaInvalidRequestError;
-export type BetaOverloadedError = BetaInvalidRequestError;
+/** The broad category of the error. */
+export type BetaAuthenticationErrorType = "authentication_error";
+export interface BetaAuthenticationError {
+  /** A human-readable explanation of the error. Its wording can change, so don't match on it. */
+  message: string;
+  /** The broad category of the error. */
+  type: BetaAuthenticationErrorType;
+}
+/** The broad category of the error. */
+export type BetaBillingErrorType = "billing_error";
+export interface BetaBillingError {
+  /** A human-readable explanation of the error. Its wording can change, so don't match on it. */
+  message: string;
+  /** The broad category of the error. */
+  type: BetaBillingErrorType;
+}
+/** The broad category of the error. */
+export type BetaPermissionErrorType = "permission_error";
+export interface BetaPermissionError {
+  /** A human-readable explanation of the error. Its wording can change, so don't match on it. */
+  message: string;
+  /** The broad category of the error. */
+  type: BetaPermissionErrorType;
+}
+/** The broad category of the error. */
+export type BetaNotFoundErrorType = "not_found_error";
+export interface BetaNotFoundError {
+  /** A human-readable explanation of the error. Its wording can change, so don't match on it. */
+  message: string;
+  /** The broad category of the error. */
+  type: BetaNotFoundErrorType;
+}
+/** The broad category of the error. */
+export type BetaRateLimitErrorType = "rate_limit_error";
+export interface BetaRateLimitError {
+  /** A human-readable explanation of the error. Its wording can change, so don't match on it. */
+  message: string;
+  /** The broad category of the error. */
+  type: BetaRateLimitErrorType;
+}
+/** The broad category of the error. */
+export type BetaGatewayTimeoutErrorType = "timeout_error";
+export interface BetaGatewayTimeoutError {
+  /** A human-readable explanation of the error. Its wording can change, so don't match on it. */
+  message: string;
+  /** The broad category of the error. */
+  type: BetaGatewayTimeoutErrorType;
+}
+/** The broad category of the error. */
+export type BetaAPIErrorType = "api_error";
+export interface BetaAPIError {
+  /** A human-readable explanation of the error. Its wording can change, so don't match on it. */
+  message: string;
+  /** The broad category of the error. */
+  type: BetaAPIErrorType;
+}
+/** The broad category of the error. */
+export type BetaOverloadedErrorType = "overloaded_error";
+export interface BetaOverloadedError {
+  /** A human-readable explanation of the error. Its wording can change, so don't match on it. */
+  message: string;
+  /** The broad category of the error. */
+  type: BetaOverloadedErrorType;
+}
 export type BetaErrorResponseError =
   | BetaInvalidRequestError
-  | BetaInvalidRequestError
-  | BetaInvalidRequestError
-  | BetaInvalidRequestError
-  | BetaInvalidRequestError
-  | BetaInvalidRequestError
-  | BetaInvalidRequestError
-  | BetaInvalidRequestError
-  | BetaInvalidRequestError;
+  | BetaAuthenticationError
+  | BetaBillingError
+  | BetaPermissionError
+  | BetaNotFoundError
+  | BetaRateLimitError
+  | BetaGatewayTimeoutError
+  | BetaAPIError
+  | BetaOverloadedError;
+export type BetaErrorResponseType = "error";
 export interface BetaErrorResponse {
   error: BetaErrorResponseError;
   request_id: string | null;
-  type: string;
+  type: BetaErrorResponseType;
 }
 export type ArchiveCredentialError = AnthropicOpError;
 /** Archive a Credential */
@@ -696,8 +789,8 @@ export const archiveCredential: API.OperationMethod<
   ArchiveCredentialError,
   AnthropicOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(8, __c1, 0) as any as S.Schema<ArchiveCredentialRequest>,
-  output: __S(32, __c4, 0) as any as S.Schema<BetaManagedAgentsCredential>,
+  input: __S(16, __c1, 0) as any as S.Schema<ArchiveCredentialRequest>,
+  output: __S(76, __c4, 12) as any as S.Schema<BetaManagedAgentsCredential>,
   errors: [],
   serviceErrors: AnthropicServiceErrors,
   protocol: AnthropicProtocol,
@@ -714,8 +807,8 @@ export const archiveVault: API.OperationMethod<
   ArchiveVaultError,
   AnthropicOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(80, __c10, 0) as any as S.Schema<ArchiveVaultRequest>,
-  output: __S(88, __c11, 0) as any as S.Schema<BetaManagedAgentsVault>,
+  input: __S(160, __c10, 0) as any as S.Schema<ArchiveVaultRequest>,
+  output: __S(176, __c11, 0) as any as S.Schema<BetaManagedAgentsVault>,
   errors: [],
   serviceErrors: AnthropicServiceErrors,
   protocol: AnthropicProtocol,
@@ -732,8 +825,8 @@ export const createCredential: API.OperationMethod<
   CreateCredentialError,
   AnthropicOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(96, __c12, 0) as any as S.Schema<CreateCredentialRequest>,
-  output: __S(32, __c4, 0) as any as S.Schema<BetaManagedAgentsCredential>,
+  input: __S(200, __c12, 8) as any as S.Schema<CreateCredentialRequest>,
+  output: __S(76, __c4, 12) as any as S.Schema<BetaManagedAgentsCredential>,
   errors: [],
   serviceErrors: AnthropicServiceErrors,
   protocol: AnthropicProtocol,
@@ -750,8 +843,8 @@ export const createVault: API.OperationMethod<
   CreateVaultError,
   AnthropicOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(104, __c13, 0) as any as S.Schema<CreateVaultRequest>,
-  output: __S(88, __c11, 0) as any as S.Schema<BetaManagedAgentsVault>,
+  input: __S(224, __c14, 0) as any as S.Schema<CreateVaultRequest>,
+  output: __S(176, __c11, 0) as any as S.Schema<BetaManagedAgentsVault>,
   errors: [],
   serviceErrors: AnthropicServiceErrors,
   protocol: AnthropicProtocol,
@@ -768,8 +861,8 @@ export const deleteCredential: API.OperationMethod<
   DeleteCredentialError,
   AnthropicOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(112, __c14, 0) as any as S.Schema<DeleteCredentialRequest>,
-  output: __S(113, __c14, 1) as any as S.Schema<BetaManagedAgentsDeletedCredential>,
+  input: __S(240, __c15, 0) as any as S.Schema<DeleteCredentialRequest>,
+  output: __S(241, __c15, 1) as any as S.Schema<BetaManagedAgentsDeletedCredential>,
   errors: [],
   serviceErrors: AnthropicServiceErrors,
   protocol: AnthropicProtocol,
@@ -786,8 +879,8 @@ export const deleteVault: API.OperationMethod<
   DeleteVaultError,
   AnthropicOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(120, __c15, 0) as any as S.Schema<DeleteVaultRequest>,
-  output: __S(121, __c15, 1) as any as S.Schema<BetaManagedAgentsDeletedVault>,
+  input: __S(256, __c16, 0) as any as S.Schema<DeleteVaultRequest>,
+  output: __S(257, __c16, 1) as any as S.Schema<BetaManagedAgentsDeletedVault>,
   errors: [],
   serviceErrors: AnthropicServiceErrors,
   protocol: AnthropicProtocol,
@@ -804,8 +897,8 @@ export const getCredential: API.OperationMethod<
   GetCredentialError,
   AnthropicOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(128, __c16, 0) as any as S.Schema<GetCredentialRequest>,
-  output: __S(32, __c4, 0) as any as S.Schema<BetaManagedAgentsCredential>,
+  input: __S(272, __c17, 0) as any as S.Schema<GetCredentialRequest>,
+  output: __S(76, __c4, 12) as any as S.Schema<BetaManagedAgentsCredential>,
   errors: [],
   serviceErrors: AnthropicServiceErrors,
   protocol: AnthropicProtocol,
@@ -822,8 +915,8 @@ export const getVault: API.OperationMethod<
   GetVaultError,
   AnthropicOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(136, __c17, 0) as any as S.Schema<GetVaultRequest>,
-  output: __S(88, __c11, 0) as any as S.Schema<BetaManagedAgentsVault>,
+  input: __S(288, __c18, 0) as any as S.Schema<GetVaultRequest>,
+  output: __S(176, __c11, 0) as any as S.Schema<BetaManagedAgentsVault>,
   errors: [],
   serviceErrors: AnthropicServiceErrors,
   protocol: AnthropicProtocol,
@@ -842,8 +935,8 @@ export const listCredentials: API.PaginatedOperationMethod<
   BetaManagedAgentsCredential
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(144, __c18, 0) as any as S.Schema<ListCredentialsRequest>,
-    output: __S(146, __c18, 2) as any as S.Schema<BetaManagedAgentsListCredentialsResponse>,
+    input: __S(304, __c19, 0) as any as S.Schema<ListCredentialsRequest>,
+    output: __S(306, __c19, 2) as any as S.Schema<BetaManagedAgentsListCredentialsResponse>,
     errors: [],
     serviceErrors: AnthropicServiceErrors,
     protocol: AnthropicProtocol,
@@ -871,8 +964,8 @@ export const listVaults: API.PaginatedOperationMethod<
   BetaManagedAgentsVault
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(40, __c5, 0) as any as S.Schema<ListVaultsRequest>,
-    output: __S(42, __c5, 2) as any as S.Schema<BetaManagedAgentsListVaultsResponse>,
+    input: __S(80, __c5, 0) as any as S.Schema<ListVaultsRequest>,
+    output: __S(82, __c5, 2) as any as S.Schema<BetaManagedAgentsListVaultsResponse>,
     errors: [],
     serviceErrors: AnthropicServiceErrors,
     protocol: AnthropicProtocol,
@@ -898,8 +991,8 @@ export const updateCredential: API.OperationMethod<
   UpdateCredentialError,
   AnthropicOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(48, __c6, 0) as any as S.Schema<UpdateCredentialRequest>,
-  output: __S(32, __c4, 0) as any as S.Schema<BetaManagedAgentsCredential>,
+  input: __S(103, __c6, 7) as any as S.Schema<UpdateCredentialRequest>,
+  output: __S(76, __c4, 12) as any as S.Schema<BetaManagedAgentsCredential>,
   errors: [],
   serviceErrors: AnthropicServiceErrors,
   protocol: AnthropicProtocol,
@@ -916,8 +1009,8 @@ export const updateVault: API.OperationMethod<
   UpdateVaultError,
   AnthropicOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(64, __c8, 0) as any as S.Schema<UpdateVaultRequest>,
-  output: __S(88, __c11, 0) as any as S.Schema<BetaManagedAgentsVault>,
+  input: __S(128, __c8, 0) as any as S.Schema<UpdateVaultRequest>,
+  output: __S(176, __c11, 0) as any as S.Schema<BetaManagedAgentsVault>,
   errors: [],
   serviceErrors: AnthropicServiceErrors,
   protocol: AnthropicProtocol,
@@ -934,8 +1027,8 @@ export const validateCredential: API.OperationMethod<
   ValidateCredentialError,
   AnthropicOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(72, __c9, 0) as any as S.Schema<ValidateCredentialRequest>,
-  output: __S(76, __c9, 4) as any as S.Schema<BetaManagedAgentsCredentialValidation>,
+  input: __S(144, __c9, 0) as any as S.Schema<ValidateCredentialRequest>,
+  output: __S(148, __c9, 4) as any as S.Schema<BetaManagedAgentsCredentialValidation>,
   errors: [CredentialNotValidatable],
   serviceErrors: AnthropicServiceErrors,
   protocol: AnthropicProtocol,
@@ -950,7 +1043,26 @@ function __c0(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          error: S.Unknown,
+          message: S.String,
+          type: S.String,
+        }),
+      ).annotate({ identifier: "BetaInvalidRequestError" });
+    case 1:
+      return S.Union([
+        __S(0, __c0, 0),
+        __S(0, __c0, 0),
+        __S(0, __c0, 0),
+        __S(0, __c0, 0),
+        __S(0, __c0, 0),
+        __S(0, __c0, 0),
+        __S(0, __c0, 0),
+        __S(0, __c0, 0),
+        __S(0, __c0, 0),
+      ]);
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          error: __S(1, __c0, 1),
           request_id: S.NullOr(S.String),
           type: S.String,
         }),
@@ -965,7 +1077,7 @@ function __c1(j: number): any {
           vault_id: S.String.pipe(T.Label()),
           credential_id: S.String.pipe(T.Label()),
           anthropicVersion: S.optional(S.String.pipe(T.Header("anthropic-version"))),
-          anthropicBeta: S.optional(__S(16, __c2, 0).pipe(T.Header("anthropic-beta"))),
+          anthropicBeta: S.optional(__S(32, __c2, 0).pipe(T.Header("anthropic-beta"))),
           anthropicWorkspaceId: S.optional(S.String.pipe(T.Header("anthropic-workspace-id"))),
         }).pipe(
           T.Http({
@@ -995,14 +1107,87 @@ function __c4(j: number): any {
       return S.suspend(() =>
         S.Struct({
           type: S.String,
+          mcp_server_url: S.String,
+          issuer: S.String,
+          scope: S.optional(S.NullOr(S.String)),
+          aud_tenant: S.optional(S.NullOr(S.String)),
+        }),
+      ).annotate({ identifier: "BetaManagedAgentsWagAuthResponse" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          type: S.String,
+        }),
+      ).annotate({ identifier: "BetaManagedAgentsTokenEndpointAuthNoneResponse" });
+    case 2:
+      return S.Union([__S(65, __c4, 1), __S(65, __c4, 1), __S(65, __c4, 1)]);
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          token_endpoint: S.String,
+          client_id: S.String,
+          resource: S.optional(S.NullOr(S.String)),
+          scope: S.optional(S.NullOr(S.String)),
+          token_endpoint_auth: __S(66, __c4, 2),
+        }),
+      ).annotate({ identifier: "BetaManagedAgentsMcpOauthRefreshResponse" });
+    case 4:
+      return S.suspend(() =>
+        S.Struct({
+          type: S.String,
+          mcp_server_url: S.String,
+          expires_at: S.optional(S.NullOr(S.String)),
+          refresh: S.optional(S.NullOr(__S(67, __c4, 3))),
+        }),
+      ).annotate({ identifier: "BetaManagedAgentsMcpOauthAuthResponse" });
+    case 5:
+      return S.suspend(() =>
+        S.Struct({
+          type: S.String,
+          mcp_server_url: S.String,
+        }),
+      ).annotate({ identifier: "BetaManagedAgentsStaticBearerAuthResponse" });
+    case 6:
+      return S.Array(S.String);
+    case 7:
+      return S.suspend(() =>
+        S.Struct({
+          type: S.String,
+          allowed_hosts: __S(70, __c4, 6),
+        }),
+      ).annotate({ identifier: "BetaManagedAgentsLimitedCredentialNetworkingResponse" });
+    case 8:
+      return S.Union([__S(65, __c4, 1), __S(71, __c4, 7)]);
+    case 9:
+      return S.suspend(() =>
+        S.Struct({
+          header: S.Boolean,
+          body: S.Boolean,
+        }),
+      ).annotate({ identifier: "BetaManagedAgentsInjectionLocationResponse" });
+    case 10:
+      return S.suspend(() =>
+        S.Struct({
+          type: S.String,
+          secret_name: S.String,
+          networking: __S(72, __c4, 8),
+          injection_location: __S(73, __c4, 9),
+        }),
+      ).annotate({ identifier: "BetaManagedAgentsEnvironmentVariableAuthResponse" });
+    case 11:
+      return S.Union([__S(64, __c4, 0), __S(68, __c4, 4), __S(69, __c4, 5), __S(74, __c4, 10)]);
+    case 12:
+      return S.suspend(() =>
+        S.Struct({
+          type: S.String,
           id: S.String,
           vault_id: S.String,
           display_name: S.optional(S.NullOr(S.String)),
-          metadata: __S(24, __c3, 0),
+          metadata: __S(48, __c3, 0),
           created_at: S.String,
           updated_at: S.String,
           archived_at: S.NullOr(S.String),
-          auth: S.Unknown,
+          auth: __S(75, __c4, 11),
         }),
       ).annotate({ identifier: "BetaManagedAgentsCredential" });
   }
@@ -1016,16 +1201,16 @@ function __c5(j: number): any {
           page: S.optional(S.String.pipe(T.Query())),
           include_archived: S.optional(S.Boolean.pipe(T.Query())),
           anthropicVersion: S.optional(S.String.pipe(T.Header("anthropic-version"))),
-          anthropicBeta: S.optional(__S(16, __c2, 0).pipe(T.Header("anthropic-beta"))),
+          anthropicBeta: S.optional(__S(32, __c2, 0).pipe(T.Header("anthropic-beta"))),
           anthropicWorkspaceId: S.optional(S.String.pipe(T.Header("anthropic-workspace-id"))),
         }).pipe(T.Http({ method: "GET", uri: "/v1/vaults", code: 200 })),
       ).annotate({ identifier: "ListVaultsRequest" });
     case 1:
-      return S.Array(__S(88, __c11, 0));
+      return S.Array(__S(176, __c11, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          data: __S(41, __c5, 1),
+          data: __S(81, __c5, 1),
           next_page: S.optional(S.NullOr(S.String)),
         }),
       ).annotate({ identifier: "BetaManagedAgentsListVaultsResponse" });
@@ -1036,14 +1221,58 @@ function __c6(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          type: S.String,
+          client_secret: S.optional(S.NullOr(S.String).pipe(T.SensitiveValue({}))),
+        }),
+      ).annotate({ identifier: "BetaManagedAgentsTokenEndpointAuthBasicUpdateParam" });
+    case 1:
+      return S.Union([__S(96, __c6, 0), __S(96, __c6, 0)]);
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          refresh_token: S.optional(S.NullOr(S.String).pipe(T.SensitiveValue({}))),
+          scope: S.optional(S.NullOr(S.String)),
+          token_endpoint_auth: S.optional(__S(97, __c6, 1)),
+        }),
+      ).annotate({ identifier: "BetaManagedAgentsMcpOauthRefreshUpdateParams" });
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          type: S.String,
+          access_token: S.optional(S.NullOr(S.String).pipe(T.SensitiveValue({}))),
+          expires_at: S.optional(S.NullOr(S.String)),
+          refresh: S.optional(S.NullOr(__S(98, __c6, 2))),
+        }),
+      ).annotate({ identifier: "BetaManagedAgentsMcpOauthUpdateParams" });
+    case 4:
+      return S.suspend(() =>
+        S.Struct({
+          type: S.String,
+          token: S.optional(S.NullOr(S.String).pipe(T.SensitiveValue({}))),
+        }),
+      ).annotate({ identifier: "BetaManagedAgentsStaticBearerUpdateParams" });
+    case 5:
+      return S.suspend(() =>
+        S.Struct({
+          type: S.String,
+          secret_value: S.optional(S.NullOr(S.String).pipe(T.SensitiveValue({}))),
+          networking: S.optional(S.NullOr(__S(72, __c4, 8))),
+          injection_location: S.optional(__S(208, __c13, 0)),
+        }),
+      ).annotate({ identifier: "BetaManagedAgentsEnvironmentVariableUpdateParams" });
+    case 6:
+      return S.Union([__S(99, __c6, 3), __S(100, __c6, 4), __S(101, __c6, 5)]);
+    case 7:
+      return S.suspend(() =>
+        S.Struct({
           vault_id: S.String.pipe(T.Label()),
           credential_id: S.String.pipe(T.Label()),
           anthropicVersion: S.optional(S.String.pipe(T.Header("anthropic-version"))),
-          anthropicBeta: S.optional(__S(16, __c2, 0).pipe(T.Header("anthropic-beta"))),
+          anthropicBeta: S.optional(__S(32, __c2, 0).pipe(T.Header("anthropic-beta"))),
           anthropicWorkspaceId: S.optional(S.String.pipe(T.Header("anthropic-workspace-id"))),
           display_name: S.optional(S.NullOr(S.String)),
-          metadata: S.optional(S.NullOr(__S(56, __c7, 0))),
-          auth: S.optional(S.Unknown),
+          metadata: S.optional(S.NullOr(__S(112, __c7, 0))),
+          auth: S.optional(__S(102, __c6, 6)),
         }).pipe(
           T.Http({
             method: "POST",
@@ -1067,10 +1296,10 @@ function __c8(j: number): any {
         S.Struct({
           vault_id: S.String.pipe(T.Label()),
           anthropicVersion: S.optional(S.String.pipe(T.Header("anthropic-version"))),
-          anthropicBeta: S.optional(__S(16, __c2, 0).pipe(T.Header("anthropic-beta"))),
+          anthropicBeta: S.optional(__S(32, __c2, 0).pipe(T.Header("anthropic-beta"))),
           anthropicWorkspaceId: S.optional(S.String.pipe(T.Header("anthropic-workspace-id"))),
           display_name: S.optional(S.NullOr(S.String)),
-          metadata: S.optional(S.NullOr(__S(56, __c7, 0))),
+          metadata: S.optional(S.NullOr(__S(112, __c7, 0))),
         }).pipe(T.Http({ method: "POST", uri: "/v1/vaults/{vault_id}", code: 200 })),
       ).annotate({ identifier: "UpdateVaultRequest" });
   }
@@ -1083,7 +1312,7 @@ function __c9(j: number): any {
           vault_id: S.String.pipe(T.Label()),
           credential_id: S.String.pipe(T.Label()),
           anthropicVersion: S.optional(S.String.pipe(T.Header("anthropic-version"))),
-          anthropicBeta: S.optional(__S(16, __c2, 0).pipe(T.Header("anthropic-beta"))),
+          anthropicBeta: S.optional(__S(32, __c2, 0).pipe(T.Header("anthropic-beta"))),
           anthropicWorkspaceId: S.optional(S.String.pipe(T.Header("anthropic-workspace-id"))),
         }).pipe(
           T.Http({
@@ -1106,14 +1335,14 @@ function __c9(j: number): any {
       return S.suspend(() =>
         S.Struct({
           method: S.String,
-          http_response: S.NullOr(__S(73, __c9, 1)),
+          http_response: S.NullOr(__S(145, __c9, 1)),
         }),
       ).annotate({ identifier: "BetaManagedAgentsMcpProbe" });
     case 3:
       return S.suspend(() =>
         S.Struct({
           status: S.String,
-          http_response: S.NullOr(__S(73, __c9, 1)),
+          http_response: S.NullOr(__S(145, __c9, 1)),
         }),
       ).annotate({ identifier: "BetaManagedAgentsRefreshObject" });
     case 4:
@@ -1125,8 +1354,8 @@ function __c9(j: number): any {
           status: S.String,
           validated_at: S.String,
           has_refresh_token: S.Boolean,
-          mcp_probe: S.NullOr(__S(74, __c9, 2)),
-          refresh: S.NullOr(__S(75, __c9, 3)),
+          mcp_probe: S.NullOr(__S(146, __c9, 2)),
+          refresh: S.NullOr(__S(147, __c9, 3)),
         }),
       ).annotate({ identifier: "BetaManagedAgentsCredentialValidation" });
   }
@@ -1138,7 +1367,7 @@ function __c10(j: number): any {
         S.Struct({
           vault_id: S.String.pipe(T.Label()),
           anthropicVersion: S.optional(S.String.pipe(T.Header("anthropic-version"))),
-          anthropicBeta: S.optional(__S(16, __c2, 0).pipe(T.Header("anthropic-beta"))),
+          anthropicBeta: S.optional(__S(32, __c2, 0).pipe(T.Header("anthropic-beta"))),
           anthropicWorkspaceId: S.optional(S.String.pipe(T.Header("anthropic-workspace-id"))),
         }).pipe(T.Http({ method: "POST", uri: "/v1/vaults/{vault_id}/archive", code: 200 })),
       ).annotate({ identifier: "ArchiveVaultRequest" });
@@ -1152,7 +1381,7 @@ function __c11(j: number): any {
           type: S.String,
           id: S.String,
           display_name: S.String,
-          metadata: __S(24, __c3, 0),
+          metadata: __S(48, __c3, 0),
           created_at: S.String,
           updated_at: S.String,
           archived_at: S.NullOr(S.String),
@@ -1165,13 +1394,77 @@ function __c12(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          type: S.String,
+          client_secret: S.String.pipe(T.SensitiveValue({})),
+        }),
+      ).annotate({ identifier: "BetaManagedAgentsTokenEndpointAuthBasicParam" });
+    case 1:
+      return S.Union([__S(65, __c4, 1), __S(192, __c12, 0), __S(192, __c12, 0)]);
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          refresh_token: S.String.pipe(T.SensitiveValue({})),
+          token_endpoint: S.String,
+          client_id: S.String,
+          scope: S.optional(S.NullOr(S.String)),
+          resource: S.optional(S.NullOr(S.String)),
+          token_endpoint_auth: __S(193, __c12, 1),
+        }),
+      ).annotate({ identifier: "BetaManagedAgentsMcpOauthRefreshParams" });
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          type: S.String,
+          mcp_server_url: S.String,
+          access_token: S.String.pipe(T.SensitiveValue({})),
+          expires_at: S.optional(S.NullOr(S.String)),
+          refresh: S.optional(S.NullOr(__S(194, __c12, 2))),
+        }),
+      ).annotate({ identifier: "BetaManagedAgentsMcpOauthCreateParams" });
+    case 4:
+      return S.suspend(() =>
+        S.Struct({
+          type: S.String,
+          token: S.String.pipe(T.SensitiveValue({})),
+          mcp_server_url: S.String,
+        }),
+      ).annotate({ identifier: "BetaManagedAgentsStaticBearerCreateParams" });
+    case 5:
+      return S.suspend(() =>
+        S.Struct({
+          type: S.String,
+          secret_name: S.String,
+          secret_value: S.String.pipe(T.SensitiveValue({})),
+          networking: __S(72, __c4, 8),
+          injection_location: S.optional(__S(208, __c13, 0)),
+        }),
+      ).annotate({ identifier: "BetaManagedAgentsEnvironmentVariableCreateParams" });
+    case 6:
+      return S.suspend(() =>
+        S.Struct({
+          type: S.String,
+          mcp_server_url: S.String,
+          scope: S.optional(S.NullOr(S.String)),
+          aud_tenant: S.optional(S.NullOr(S.String)),
+        }),
+      ).annotate({ identifier: "BetaManagedAgentsWagCreateParams" });
+    case 7:
+      return S.Union([
+        __S(195, __c12, 3),
+        __S(196, __c12, 4),
+        __S(197, __c12, 5),
+        __S(198, __c12, 6),
+      ]);
+    case 8:
+      return S.suspend(() =>
+        S.Struct({
           vault_id: S.String.pipe(T.Label()),
           anthropicVersion: S.optional(S.String.pipe(T.Header("anthropic-version"))),
-          anthropicBeta: S.optional(__S(16, __c2, 0).pipe(T.Header("anthropic-beta"))),
+          anthropicBeta: S.optional(__S(32, __c2, 0).pipe(T.Header("anthropic-beta"))),
           anthropicWorkspaceId: S.optional(S.String.pipe(T.Header("anthropic-workspace-id"))),
-          auth: S.Unknown,
+          auth: __S(199, __c12, 7),
           display_name: S.optional(S.NullOr(S.String)),
-          metadata: S.optional(__S(24, __c3, 0)),
+          metadata: S.optional(__S(48, __c3, 0)),
         }).pipe(T.Http({ method: "POST", uri: "/v1/vaults/{vault_id}/credentials", code: 200 })),
       ).annotate({ identifier: "CreateCredentialRequest" });
   }
@@ -1181,13 +1474,10 @@ function __c13(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          anthropicVersion: S.optional(S.String.pipe(T.Header("anthropic-version"))),
-          anthropicBeta: S.optional(__S(16, __c2, 0).pipe(T.Header("anthropic-beta"))),
-          anthropicWorkspaceId: S.optional(S.String.pipe(T.Header("anthropic-workspace-id"))),
-          display_name: S.String,
-          metadata: S.optional(__S(24, __c3, 0)),
-        }).pipe(T.Http({ method: "POST", uri: "/v1/vaults", code: 200 })),
-      ).annotate({ identifier: "CreateVaultRequest" });
+          header: S.optional(S.Boolean),
+          body: S.optional(S.Boolean),
+        }),
+      ).annotate({ identifier: "BetaManagedAgentsInjectionLocationParams" });
   }
 }
 function __c14(j: number): any {
@@ -1195,10 +1485,24 @@ function __c14(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          anthropicVersion: S.optional(S.String.pipe(T.Header("anthropic-version"))),
+          anthropicBeta: S.optional(__S(32, __c2, 0).pipe(T.Header("anthropic-beta"))),
+          anthropicWorkspaceId: S.optional(S.String.pipe(T.Header("anthropic-workspace-id"))),
+          display_name: S.String,
+          metadata: S.optional(__S(48, __c3, 0)),
+        }).pipe(T.Http({ method: "POST", uri: "/v1/vaults", code: 200 })),
+      ).annotate({ identifier: "CreateVaultRequest" });
+  }
+}
+function __c15(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
           vault_id: S.String.pipe(T.Label()),
           credential_id: S.String.pipe(T.Label()),
           anthropicVersion: S.optional(S.String.pipe(T.Header("anthropic-version"))),
-          anthropicBeta: S.optional(__S(16, __c2, 0).pipe(T.Header("anthropic-beta"))),
+          anthropicBeta: S.optional(__S(32, __c2, 0).pipe(T.Header("anthropic-beta"))),
           anthropicWorkspaceId: S.optional(S.String.pipe(T.Header("anthropic-workspace-id"))),
         }).pipe(
           T.Http({
@@ -1218,14 +1522,14 @@ function __c14(j: number): any {
       ).annotate({ identifier: "BetaManagedAgentsDeletedCredential" });
   }
 }
-function __c15(j: number): any {
+function __c16(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           vault_id: S.String.pipe(T.Label()),
           anthropicVersion: S.optional(S.String.pipe(T.Header("anthropic-version"))),
-          anthropicBeta: S.optional(__S(16, __c2, 0).pipe(T.Header("anthropic-beta"))),
+          anthropicBeta: S.optional(__S(32, __c2, 0).pipe(T.Header("anthropic-beta"))),
           anthropicWorkspaceId: S.optional(S.String.pipe(T.Header("anthropic-workspace-id"))),
         }).pipe(T.Http({ method: "DELETE", uri: "/v1/vaults/{vault_id}", code: 200 })),
       ).annotate({ identifier: "DeleteVaultRequest" });
@@ -1239,7 +1543,7 @@ function __c15(j: number): any {
       ).annotate({ identifier: "BetaManagedAgentsDeletedVault" });
   }
 }
-function __c16(j: number): any {
+function __c17(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1247,7 +1551,7 @@ function __c16(j: number): any {
           vault_id: S.String.pipe(T.Label()),
           credential_id: S.String.pipe(T.Label()),
           anthropicVersion: S.optional(S.String.pipe(T.Header("anthropic-version"))),
-          anthropicBeta: S.optional(__S(16, __c2, 0).pipe(T.Header("anthropic-beta"))),
+          anthropicBeta: S.optional(__S(32, __c2, 0).pipe(T.Header("anthropic-beta"))),
           anthropicWorkspaceId: S.optional(S.String.pipe(T.Header("anthropic-workspace-id"))),
         }).pipe(
           T.Http({
@@ -1259,20 +1563,20 @@ function __c16(j: number): any {
       ).annotate({ identifier: "GetCredentialRequest" });
   }
 }
-function __c17(j: number): any {
+function __c18(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           vault_id: S.String.pipe(T.Label()),
           anthropicVersion: S.optional(S.String.pipe(T.Header("anthropic-version"))),
-          anthropicBeta: S.optional(__S(16, __c2, 0).pipe(T.Header("anthropic-beta"))),
+          anthropicBeta: S.optional(__S(32, __c2, 0).pipe(T.Header("anthropic-beta"))),
           anthropicWorkspaceId: S.optional(S.String.pipe(T.Header("anthropic-workspace-id"))),
         }).pipe(T.Http({ method: "GET", uri: "/v1/vaults/{vault_id}", code: 200 })),
       ).annotate({ identifier: "GetVaultRequest" });
   }
 }
-function __c18(j: number): any {
+function __c19(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1282,16 +1586,16 @@ function __c18(j: number): any {
           page: S.optional(S.String.pipe(T.Query())),
           include_archived: S.optional(S.Boolean.pipe(T.Query())),
           anthropicVersion: S.optional(S.String.pipe(T.Header("anthropic-version"))),
-          anthropicBeta: S.optional(__S(16, __c2, 0).pipe(T.Header("anthropic-beta"))),
+          anthropicBeta: S.optional(__S(32, __c2, 0).pipe(T.Header("anthropic-beta"))),
           anthropicWorkspaceId: S.optional(S.String.pipe(T.Header("anthropic-workspace-id"))),
         }).pipe(T.Http({ method: "GET", uri: "/v1/vaults/{vault_id}/credentials", code: 200 })),
       ).annotate({ identifier: "ListCredentialsRequest" });
     case 1:
-      return S.Array(__S(32, __c4, 0));
+      return S.Array(__S(76, __c4, 12));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          data: __S(145, __c18, 1),
+          data: __S(305, __c19, 1),
           next_page: S.optional(S.NullOr(S.String)),
         }),
       ).annotate({ identifier: "BetaManagedAgentsListCredentialsResponse" });

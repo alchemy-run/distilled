@@ -1,0 +1,51 @@
+{
+  "description": "Microsoft.ApiManagement answers a missing service (e.g. a soft-deleted service under `locations/{location}/deletedservices`) with `ServiceNotFound`. Type it on this service only: `ServiceNotFound` is a generic code other resource providers return too, so it cannot stay in the client-level `AZURE_ERROR_CODE_MAP`. Evidence: the wire response recorded on the class in #687 and the collision table in #2986.",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/shapes/com.azure.apimanagement#ApiManagementServiceNotFound",
+      "value": {
+        "type": "structure",
+        "members": {
+          "message": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#documentation": "The service's error message."
+            }
+          }
+        },
+        "traits": {
+          "smithy.api#error": "client",
+          "smithy.api#httpError": 404,
+          "smithy.api#documentation": "Microsoft.ApiManagement: the API Management service (e.g. a soft-deleted service under `locations/{location}/deletedservices`) does not exist (code `ServiceNotFound`).",
+          "com.distilled.openapi#errorMatchers": [
+            {
+              "body": {
+                "/error/code": "ServiceNotFound"
+              }
+            },
+            {
+              "body": {
+                "/code": "ServiceNotFound"
+              }
+            },
+            {
+              "body": {
+                "/error/details/0/code": "ServiceNotFound"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.azure.apimanagement#Apimanagement/errors",
+      "value": [
+        {
+          "target": "com.azure.apimanagement#ApiManagementServiceNotFound"
+        }
+      ]
+    }
+  ]
+}

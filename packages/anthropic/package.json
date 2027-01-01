@@ -57,6 +57,12 @@
       "worker": "./src/traits.ts",
       "default": "./lib/traits.js"
     },
+    "./unstable/artifacts": {
+      "types": "./lib/artifacts.d.ts",
+      "bun": "./src/artifacts.ts",
+      "worker": "./src/artifacts.ts",
+      "default": "./lib/artifacts.js"
+    },
     "./unstable/*": {
       "types": "./lib/unstable-services/*.d.ts",
       "bun": "./src/unstable-services/*.ts",
@@ -91,7 +97,7 @@
     "effect": "catalog:"
   },
   "distilled": {
-    "generatedAt": "2026-12-23",
+    "generatedAt": "2027-01-01",
     "specUpdatedAt": "2026-12-23"
   }
 }

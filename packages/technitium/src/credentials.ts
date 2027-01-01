@@ -15,6 +15,7 @@
 
 import * as EffectConfig from "@distilled.cloud/core/config";
 import { ConfigError } from "@distilled.cloud/core/errors";
+import { baseUrlFromConfig } from "@distilled.cloud/core/protocol-http";
 import * as Context from "effect/Context";
 import * as Effect from "effect/Effect";
 import * as Layer from "effect/Layer";
@@ -32,7 +33,7 @@ export class Credentials
     "TechnitiumCredentials",
   ) {}
 
-const LOOPBACK = new Set(["127.0.0.1", "localhost", "[::1]"]);
+const LOOPBACK = /^http:\/\/(127\.0\.0\.1|localhost|\[::1\])(:\d+)?$/;
 
 /**
  * Checks a web service address and returns its origin. It must be HTTPS and have no path, query
@@ -42,17 +43,13 @@ const LOOPBACK = new Set(["127.0.0.1", "localhost", "[::1]"]);
 export function normalizeApiUrl(value: string): Effect.Effect<string, ConfigError> {
   const invalid = (reason: string) =>
     Effect.fail(new ConfigError({ message: `Technitium API URL ${reason}` }));
-  let url: URL;
-  try {
-    url = new URL(value);
-  } catch {
-    return invalid("is not a URL");
-  }
-  if (url.username || url.password || url.search || url.hash || url.pathname !== "/")
+  const url = baseUrlFromConfig("Technitium API URL", value);
+  if (typeof url !== "string") return Effect.fail(url);
+  if (/[^/]\/[^/]/.test(url))
     return invalid("must be an origin such as https://dns.example.com:53443, without a path");
-  if (url.protocol !== "https:" && !(url.protocol === "http:" && LOOPBACK.has(url.hostname)))
+  if (!url.startsWith("https://") && !LOOPBACK.test(url))
     return invalid("must use HTTPS unless it is a loopback address");
-  return Effect.succeed(url.origin);
+  return Effect.succeed(url);
 }
 
 /** A layer that resolves and checks `config` once, when it is built. */
