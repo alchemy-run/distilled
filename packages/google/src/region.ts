@@ -17,7 +17,8 @@
  *
  * - `"required"` (default): send a request to the regional host of the
  *   location in its resource name only where the global host rejects
- *   regional resources (Vertex AI, Secret Manager, Parameter Manager).
+ *   regional resources (Vertex AI, Apigee, Dialogflow, Discovery Engine,
+ *   Parameter Manager, Secret Manager).
  * - `"prefer"`: send every request whose resource name has a location
  *   to that location's regional host whenever Google publishes one -- the
  *   data-residency mode (TLS terminates in the region).
@@ -81,8 +82,11 @@ export const regionalEndpoints = (mode: RegionalEndpointMode) =>
  */
 const REGION_REQUIRED = /*@__PURE__*/ new Set([
   "https://aiplatform.googleapis.com/",
-  "https://secretmanager.googleapis.com/",
+  "https://apigee.googleapis.com/",
+  "https://dialogflow.googleapis.com/",
+  "https://discoveryengine.googleapis.com/",
   "https://parametermanager.googleapis.com/",
+  "https://secretmanager.googleapis.com/",
 ]);
 
 const LOCATION = /(?:^|\/)locations\/([a-z0-9-]+)(?:\/|$)/;
