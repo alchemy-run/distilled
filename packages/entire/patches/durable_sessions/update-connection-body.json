@@ -13,6 +13,16 @@
     },
     {
       "op": "add",
+      "path": "/shapes/com.entire.cell.durable_sessions#UpdateDurableConnectionRequest/members/on_by_default",
+      "value": {
+        "target": "smithy.api#Boolean",
+        "traits": {
+          "smithy.api#documentation": "Whether sessions you create from now on start with it on. Omitted keeps it; null is refused. It changes no existing session and checks nothing."
+        }
+      }
+    },
+    {
+      "op": "add",
       "path": "/shapes/com.entire.cell.durable_sessions#UpdateDurableConnectionRequest/members/token",
       "value": {
         "target": "smithy.api#String",
