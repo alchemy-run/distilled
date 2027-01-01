@@ -147,7 +147,7 @@ export interface GrpcProtocolOptions<
   /**
    * The largest message the server may send, when neither the call's
    * `maxMessageBytes` nor the `MaxMessageBytes` layer sets one. Default
-   * `DEFAULT_MAX_MESSAGE_BYTES` (16 MiB). See `max-message-bytes.ts`.
+   * `DEFAULT_MAX_MESSAGE_BYTES` (100 MiB). See `max-message-bytes.ts`.
    */
   readonly maxMessageBytes?: number;
 }
