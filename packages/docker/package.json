@@ -57,6 +57,12 @@
       "worker": "./src/retry.ts",
       "default": "./lib/retry.js"
     },
+    "./Session": {
+      "types": "./lib/session.d.ts",
+      "bun": "./src/session.ts",
+      "worker": "./src/session.ts",
+      "default": "./lib/session.js"
+    },
     "./*": {
       "types": "./lib/services/*.d.ts",
       "bun": "./src/services/*.ts",
