@@ -574,7 +574,7 @@ export const listProjectsAttestors: API.PaginatedOperationMethod<
   ListAttestorsResponse,
   ListProjectsAttestorsError,
   GcpOpContext,
-  ListAttestorsResponse
+  Attestor
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(8, __c1, 0) as any as S.Schema<ListProjectsAttestorsRequest>,
   output: __S(10, __c1, 2) as any as S.Schema<ListAttestorsResponse>,
@@ -584,7 +584,11 @@ export const listProjectsAttestors: API.PaginatedOperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListProjectsAttestors",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: {
+    inputToken: "pageToken",
+    outputToken: "nextPageToken",
+    items: "attestors",
+  } as const,
 })) as any;
 
 export type SetIamPolicyProjectsAttestorsError =

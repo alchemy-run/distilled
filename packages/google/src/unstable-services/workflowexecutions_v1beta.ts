@@ -319,7 +319,7 @@ export const listProjectsLocationsWorkflowsExecutions: API.PaginatedOperationMet
   ListExecutionsResponse,
   ListProjectsLocationsWorkflowsExecutionsError,
   GcpOpContext,
-  ListExecutionsResponse
+  Execution
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(64, __c4, 0) as any as S.Schema<ListProjectsLocationsWorkflowsExecutionsRequest>,
   output: __S(66, __c4, 2) as any as S.Schema<ListExecutionsResponse>,
@@ -329,7 +329,11 @@ export const listProjectsLocationsWorkflowsExecutions: API.PaginatedOperationMet
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListProjectsLocationsWorkflowsExecutions",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: {
+    inputToken: "pageToken",
+    outputToken: "nextPageToken",
+    items: "executions",
+  } as const,
 })) as any;
 
 // Schema builders: each runs one schema initializer, on that schema's first use.

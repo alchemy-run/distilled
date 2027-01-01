@@ -1838,7 +1838,7 @@ export const listOperations: API.PaginatedOperationMethod<
   ListOperationsResponse,
   ListOperationsError,
   GcpOpContext,
-  ListOperationsResponse
+  Operation
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(352, __c11, 0) as any as S.Schema<ListOperationsRequest>,
   output: __S(354, __c11, 2) as any as S.Schema<ListOperationsResponse>,
@@ -1848,7 +1848,11 @@ export const listOperations: API.PaginatedOperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListOperations",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: {
+    inputToken: "pageToken",
+    outputToken: "nextPageToken",
+    items: "operations",
+  } as const,
 })) as any;
 
 export type ListServicesError = NotFound | Forbidden | GcpOpError;
@@ -1858,7 +1862,7 @@ export const listServices: API.PaginatedOperationMethod<
   ListServicesResponse,
   ListServicesError,
   GcpOpContext,
-  ListServicesResponse
+  ManagedService
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(384, __c12, 0) as any as S.Schema<ListServicesRequest>,
   output: __S(386, __c12, 2) as any as S.Schema<ListServicesResponse>,
@@ -1868,7 +1872,7 @@ export const listServices: API.PaginatedOperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListServices",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: { inputToken: "pageToken", outputToken: "nextPageToken", items: "services" } as const,
 })) as any;
 
 export type ListServicesConfigsError = NotFound | Forbidden | ServiceNotFound | GcpOpError;
@@ -1878,7 +1882,7 @@ export const listServicesConfigs: API.PaginatedOperationMethod<
   ListServiceConfigsResponse,
   ListServicesConfigsError,
   GcpOpContext,
-  ListServiceConfigsResponse
+  Service
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(416, __c13, 0) as any as S.Schema<ListServicesConfigsRequest>,
   output: __S(418, __c13, 2) as any as S.Schema<ListServiceConfigsResponse>,
@@ -1888,7 +1892,11 @@ export const listServicesConfigs: API.PaginatedOperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListServicesConfigs",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: {
+    inputToken: "pageToken",
+    outputToken: "nextPageToken",
+    items: "serviceConfigs",
+  } as const,
 })) as any;
 
 export type ListServicesRolloutsError = NotFound | Forbidden | GcpOpError;
@@ -1898,7 +1906,7 @@ export const listServicesRollouts: API.PaginatedOperationMethod<
   ListServiceRolloutsResponse,
   ListServicesRolloutsError,
   GcpOpContext,
-  ListServiceRolloutsResponse
+  Rollout
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(448, __c14, 0) as any as S.Schema<ListServicesRolloutsRequest>,
   output: __S(450, __c14, 2) as any as S.Schema<ListServiceRolloutsResponse>,
@@ -1908,7 +1916,7 @@ export const listServicesRollouts: API.PaginatedOperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListServicesRollouts",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: { inputToken: "pageToken", outputToken: "nextPageToken", items: "rollouts" } as const,
 })) as any;
 
 export type SetIamPolicyServicesError = NotFound | Forbidden | BadRequest | Conflict | GcpOpError;

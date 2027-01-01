@@ -1827,7 +1827,7 @@ export const listCompositeTypes: API.PaginatedOperationMethod<
   CompositeTypesListResponse,
   ListCompositeTypesError,
   GcpOpContext,
-  CompositeTypesListResponse
+  CompositeType
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(480, __c15, 0) as any as S.Schema<ListCompositeTypesRequest>,
   output: __S(482, __c15, 2) as any as S.Schema<CompositeTypesListResponse>,
@@ -1837,7 +1837,11 @@ export const listCompositeTypes: API.PaginatedOperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListCompositeTypes",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: {
+    inputToken: "pageToken",
+    outputToken: "nextPageToken",
+    items: "compositeTypes",
+  } as const,
 })) as any;
 
 export type ListDeploymentsError = NotFound | Forbidden | GcpOpError;
@@ -1847,7 +1851,7 @@ export const listDeployments: API.PaginatedOperationMethod<
   DeploymentsListResponse,
   ListDeploymentsError,
   GcpOpContext,
-  DeploymentsListResponse
+  Deployment
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(512, __c16, 0) as any as S.Schema<ListDeploymentsRequest>,
   output: __S(514, __c16, 2) as any as S.Schema<DeploymentsListResponse>,
@@ -1857,7 +1861,11 @@ export const listDeployments: API.PaginatedOperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListDeployments",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: {
+    inputToken: "pageToken",
+    outputToken: "nextPageToken",
+    items: "deployments",
+  } as const,
 })) as any;
 
 export type ListManifestsError = NotFound | Forbidden | GcpOpError;
@@ -1867,7 +1875,7 @@ export const listManifests: API.PaginatedOperationMethod<
   ManifestsListResponse,
   ListManifestsError,
   GcpOpContext,
-  ManifestsListResponse
+  Manifest
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(544, __c17, 0) as any as S.Schema<ListManifestsRequest>,
   output: __S(546, __c17, 2) as any as S.Schema<ManifestsListResponse>,
@@ -1877,7 +1885,11 @@ export const listManifests: API.PaginatedOperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListManifests",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: {
+    inputToken: "pageToken",
+    outputToken: "nextPageToken",
+    items: "manifests",
+  } as const,
 })) as any;
 
 export type ListOperationsError = NotFound | Forbidden | GcpOpError;
@@ -1887,7 +1899,7 @@ export const listOperations: API.PaginatedOperationMethod<
   OperationsListResponse,
   ListOperationsError,
   GcpOpContext,
-  OperationsListResponse
+  Operation
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(576, __c18, 0) as any as S.Schema<ListOperationsRequest>,
   output: __S(578, __c18, 2) as any as S.Schema<OperationsListResponse>,
@@ -1897,7 +1909,11 @@ export const listOperations: API.PaginatedOperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListOperations",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: {
+    inputToken: "pageToken",
+    outputToken: "nextPageToken",
+    items: "operations",
+  } as const,
 })) as any;
 
 export type ListResourcesError = NotFound | Forbidden | GcpOpError;
@@ -1907,7 +1923,7 @@ export const listResources: API.PaginatedOperationMethod<
   ResourcesListResponse,
   ListResourcesError,
   GcpOpContext,
-  ResourcesListResponse
+  Resource
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(608, __c19, 0) as any as S.Schema<ListResourcesRequest>,
   output: __S(610, __c19, 2) as any as S.Schema<ResourcesListResponse>,
@@ -1917,7 +1933,11 @@ export const listResources: API.PaginatedOperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListResources",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: {
+    inputToken: "pageToken",
+    outputToken: "nextPageToken",
+    items: "resources",
+  } as const,
 })) as any;
 
 export type ListTypeProvidersError = NotFound | Forbidden | GcpOpError;
@@ -1927,7 +1947,7 @@ export const listTypeProviders: API.PaginatedOperationMethod<
   TypeProvidersListResponse,
   ListTypeProvidersError,
   GcpOpContext,
-  TypeProvidersListResponse
+  TypeProvider
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(640, __c20, 0) as any as S.Schema<ListTypeProvidersRequest>,
   output: __S(642, __c20, 2) as any as S.Schema<TypeProvidersListResponse>,
@@ -1937,7 +1957,11 @@ export const listTypeProviders: API.PaginatedOperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListTypeProviders",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: {
+    inputToken: "pageToken",
+    outputToken: "nextPageToken",
+    items: "typeProviders",
+  } as const,
 })) as any;
 
 export type ListTypesError = NotFound | Forbidden | GcpOpError;
@@ -1947,7 +1971,7 @@ export const listTypes: API.PaginatedOperationMethod<
   TypesListResponse,
   ListTypesError,
   GcpOpContext,
-  TypesListResponse
+  Type
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(672, __c21, 0) as any as S.Schema<ListTypesRequest>,
   output: __S(676, __c21, 4) as any as S.Schema<TypesListResponse>,
@@ -1957,7 +1981,7 @@ export const listTypes: API.PaginatedOperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListTypes",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: { inputToken: "pageToken", outputToken: "nextPageToken", items: "types" } as const,
 })) as any;
 
 export type ListTypesTypeProvidersError = NotFound | Forbidden | GcpOpError;
@@ -1967,7 +1991,7 @@ export const listTypesTypeProviders: API.PaginatedOperationMethod<
   TypeProvidersListTypesResponse,
   ListTypesTypeProvidersError,
   GcpOpContext,
-  TypeProvidersListTypesResponse
+  TypeInfo
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(704, __c22, 0) as any as S.Schema<ListTypesTypeProvidersRequest>,
   output: __S(706, __c22, 2) as any as S.Schema<TypeProvidersListTypesResponse>,
@@ -1977,7 +2001,7 @@ export const listTypesTypeProviders: API.PaginatedOperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListTypesTypeProviders",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: { inputToken: "pageToken", outputToken: "nextPageToken", items: "types" } as const,
 })) as any;
 
 export type PatchCompositeTypesError = NotFound | Forbidden | BadRequest | Conflict | GcpOpError;

@@ -2217,7 +2217,7 @@ export const listDefaultSupportedIdps: API.PaginatedOperationMethod<
   GoogleCloudIdentitytoolkitAdminV2ListDefaultSupportedIdpsResponse,
   ListDefaultSupportedIdpsError,
   GcpOpContext,
-  GoogleCloudIdentitytoolkitAdminV2ListDefaultSupportedIdpsResponse
+  GoogleCloudIdentitytoolkitAdminV2DefaultSupportedIdp
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(832, __c26, 0) as any as S.Schema<ListDefaultSupportedIdpsRequest>,
   output: __S(
@@ -2231,7 +2231,11 @@ export const listDefaultSupportedIdps: API.PaginatedOperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListDefaultSupportedIdps",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: {
+    inputToken: "pageToken",
+    outputToken: "nextPageToken",
+    items: "defaultSupportedIdps",
+  } as const,
 })) as any;
 
 export type ListProjectsDefaultSupportedIdpConfigsError = NotFound | Forbidden | GcpOpError;
@@ -2241,7 +2245,7 @@ export const listProjectsDefaultSupportedIdpConfigs: API.PaginatedOperationMetho
   GoogleCloudIdentitytoolkitAdminV2ListDefaultSupportedIdpConfigsResponse,
   ListProjectsDefaultSupportedIdpConfigsError,
   GcpOpContext,
-  GoogleCloudIdentitytoolkitAdminV2ListDefaultSupportedIdpConfigsResponse
+  GoogleCloudIdentitytoolkitAdminV2DefaultSupportedIdpConfig
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(864, __c27, 0) as any as S.Schema<ListProjectsDefaultSupportedIdpConfigsRequest>,
   output: __S(
@@ -2255,7 +2259,11 @@ export const listProjectsDefaultSupportedIdpConfigs: API.PaginatedOperationMetho
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListProjectsDefaultSupportedIdpConfigs",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: {
+    inputToken: "pageToken",
+    outputToken: "nextPageToken",
+    items: "defaultSupportedIdpConfigs",
+  } as const,
 })) as any;
 
 export type ListProjectsInboundSamlConfigsError = NotFound | Forbidden | GcpOpError;
@@ -2265,7 +2273,7 @@ export const listProjectsInboundSamlConfigs: API.PaginatedOperationMethod<
   GoogleCloudIdentitytoolkitAdminV2ListInboundSamlConfigsResponse,
   ListProjectsInboundSamlConfigsError,
   GcpOpContext,
-  GoogleCloudIdentitytoolkitAdminV2ListInboundSamlConfigsResponse
+  GoogleCloudIdentitytoolkitAdminV2InboundSamlConfig
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(928, __c29, 0) as any as S.Schema<ListProjectsInboundSamlConfigsRequest>,
   output: __S(
@@ -2279,7 +2287,11 @@ export const listProjectsInboundSamlConfigs: API.PaginatedOperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListProjectsInboundSamlConfigs",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: {
+    inputToken: "pageToken",
+    outputToken: "nextPageToken",
+    items: "inboundSamlConfigs",
+  } as const,
 })) as any;
 
 export type ListProjectsOauthIdpConfigsError = NotFound | Forbidden | GcpOpError;
@@ -2289,7 +2301,7 @@ export const listProjectsOauthIdpConfigs: API.PaginatedOperationMethod<
   GoogleCloudIdentitytoolkitAdminV2ListOAuthIdpConfigsResponse,
   ListProjectsOauthIdpConfigsError,
   GcpOpContext,
-  GoogleCloudIdentitytoolkitAdminV2ListOAuthIdpConfigsResponse
+  GoogleCloudIdentitytoolkitAdminV2OAuthIdpConfig
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(992, __c31, 0) as any as S.Schema<ListProjectsOauthIdpConfigsRequest>,
   output: __S(
@@ -2303,7 +2315,11 @@ export const listProjectsOauthIdpConfigs: API.PaginatedOperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListProjectsOauthIdpConfigs",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: {
+    inputToken: "pageToken",
+    outputToken: "nextPageToken",
+    items: "oauthIdpConfigs",
+  } as const,
 })) as any;
 
 export type ListProjectsTenantsError = NotFound | Forbidden | GcpOpError;
@@ -2313,7 +2329,7 @@ export const listProjectsTenants: API.PaginatedOperationMethod<
   GoogleCloudIdentitytoolkitAdminV2ListTenantsResponse,
   ListProjectsTenantsError,
   GcpOpContext,
-  GoogleCloudIdentitytoolkitAdminV2ListTenantsResponse
+  GoogleCloudIdentitytoolkitAdminV2Tenant
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(1056, __c33, 0) as any as S.Schema<ListProjectsTenantsRequest>,
   output: __S(
@@ -2327,7 +2343,7 @@ export const listProjectsTenants: API.PaginatedOperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListProjectsTenants",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: { inputToken: "pageToken", outputToken: "nextPageToken", items: "tenants" } as const,
 })) as any;
 
 export type ListProjectsTenantsDefaultSupportedIdpConfigsError = NotFound | Forbidden | GcpOpError;
@@ -2337,7 +2353,7 @@ export const listProjectsTenantsDefaultSupportedIdpConfigs: API.PaginatedOperati
   GoogleCloudIdentitytoolkitAdminV2ListDefaultSupportedIdpConfigsResponse,
   ListProjectsTenantsDefaultSupportedIdpConfigsError,
   GcpOpContext,
-  GoogleCloudIdentitytoolkitAdminV2ListDefaultSupportedIdpConfigsResponse
+  GoogleCloudIdentitytoolkitAdminV2DefaultSupportedIdpConfig
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(
     1088,
@@ -2355,7 +2371,11 @@ export const listProjectsTenantsDefaultSupportedIdpConfigs: API.PaginatedOperati
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListProjectsTenantsDefaultSupportedIdpConfigs",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: {
+    inputToken: "pageToken",
+    outputToken: "nextPageToken",
+    items: "defaultSupportedIdpConfigs",
+  } as const,
 })) as any;
 
 export type ListProjectsTenantsInboundSamlConfigsError = NotFound | Forbidden | GcpOpError;
@@ -2365,7 +2385,7 @@ export const listProjectsTenantsInboundSamlConfigs: API.PaginatedOperationMethod
   GoogleCloudIdentitytoolkitAdminV2ListInboundSamlConfigsResponse,
   ListProjectsTenantsInboundSamlConfigsError,
   GcpOpContext,
-  GoogleCloudIdentitytoolkitAdminV2ListInboundSamlConfigsResponse
+  GoogleCloudIdentitytoolkitAdminV2InboundSamlConfig
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(1120, __c35, 0) as any as S.Schema<ListProjectsTenantsInboundSamlConfigsRequest>,
   output: __S(
@@ -2379,7 +2399,11 @@ export const listProjectsTenantsInboundSamlConfigs: API.PaginatedOperationMethod
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListProjectsTenantsInboundSamlConfigs",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: {
+    inputToken: "pageToken",
+    outputToken: "nextPageToken",
+    items: "inboundSamlConfigs",
+  } as const,
 })) as any;
 
 export type ListProjectsTenantsOauthIdpConfigsError = NotFound | Forbidden | GcpOpError;
@@ -2389,7 +2413,7 @@ export const listProjectsTenantsOauthIdpConfigs: API.PaginatedOperationMethod<
   GoogleCloudIdentitytoolkitAdminV2ListOAuthIdpConfigsResponse,
   ListProjectsTenantsOauthIdpConfigsError,
   GcpOpContext,
-  GoogleCloudIdentitytoolkitAdminV2ListOAuthIdpConfigsResponse
+  GoogleCloudIdentitytoolkitAdminV2OAuthIdpConfig
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(1152, __c36, 0) as any as S.Schema<ListProjectsTenantsOauthIdpConfigsRequest>,
   output: __S(
@@ -2403,7 +2427,11 @@ export const listProjectsTenantsOauthIdpConfigs: API.PaginatedOperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListProjectsTenantsOauthIdpConfigs",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: {
+    inputToken: "pageToken",
+    outputToken: "nextPageToken",
+    items: "oauthIdpConfigs",
+  } as const,
 })) as any;
 
 export type PatchProjectsDefaultSupportedIdpConfigsError =

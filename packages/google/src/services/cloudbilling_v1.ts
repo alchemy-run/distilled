@@ -637,7 +637,7 @@ export const listBillingAccounts: API.PaginatedOperationMethod<
   ListBillingAccountsResponse,
   ListBillingAccountsError,
   GcpOpContext,
-  ListBillingAccountsResponse
+  BillingAccount
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(0, __c0, 0) as any as S.Schema<ListBillingAccountsRequest>,
   output: __S(17, __c1, 1) as any as S.Schema<ListBillingAccountsResponse>,
@@ -647,7 +647,11 @@ export const listBillingAccounts: API.PaginatedOperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListBillingAccounts",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: {
+    inputToken: "pageToken",
+    outputToken: "nextPageToken",
+    items: "billingAccounts",
+  } as const,
 })) as any;
 
 export type ListBillingAccountsProjectsError = NotFound | Forbidden | GcpOpError;
@@ -657,7 +661,7 @@ export const listBillingAccountsProjects: API.PaginatedOperationMethod<
   ListProjectBillingInfoResponse,
   ListBillingAccountsProjectsError,
   GcpOpContext,
-  ListProjectBillingInfoResponse
+  ProjectBillingInfo
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(32, __c2, 0) as any as S.Schema<ListBillingAccountsProjectsRequest>,
   output: __S(34, __c2, 2) as any as S.Schema<ListProjectBillingInfoResponse>,
@@ -667,7 +671,11 @@ export const listBillingAccountsProjects: API.PaginatedOperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListBillingAccountsProjects",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: {
+    inputToken: "pageToken",
+    outputToken: "nextPageToken",
+    items: "projectBillingInfo",
+  } as const,
 })) as any;
 
 export type ListBillingAccountsSubAccountsError = NotFound | Forbidden | GcpOpError;
@@ -677,7 +685,7 @@ export const listBillingAccountsSubAccounts: API.PaginatedOperationMethod<
   ListBillingAccountsResponse,
   ListBillingAccountsSubAccountsError,
   GcpOpContext,
-  ListBillingAccountsResponse
+  BillingAccount
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(48, __c3, 0) as any as S.Schema<ListBillingAccountsSubAccountsRequest>,
   output: __S(17, __c1, 1) as any as S.Schema<ListBillingAccountsResponse>,
@@ -687,7 +695,11 @@ export const listBillingAccountsSubAccounts: API.PaginatedOperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListBillingAccountsSubAccounts",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: {
+    inputToken: "pageToken",
+    outputToken: "nextPageToken",
+    items: "billingAccounts",
+  } as const,
 })) as any;
 
 export type ListOrganizationsBillingAccountsError = NotFound | Forbidden | GcpOpError;
@@ -697,7 +709,7 @@ export const listOrganizationsBillingAccounts: API.PaginatedOperationMethod<
   ListBillingAccountsResponse,
   ListOrganizationsBillingAccountsError,
   GcpOpContext,
-  ListBillingAccountsResponse
+  BillingAccount
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(64, __c4, 0) as any as S.Schema<ListOrganizationsBillingAccountsRequest>,
   output: __S(17, __c1, 1) as any as S.Schema<ListBillingAccountsResponse>,
@@ -707,7 +719,11 @@ export const listOrganizationsBillingAccounts: API.PaginatedOperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListOrganizationsBillingAccounts",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: {
+    inputToken: "pageToken",
+    outputToken: "nextPageToken",
+    items: "billingAccounts",
+  } as const,
 })) as any;
 
 export type ListServicesError = NotFound | Forbidden | GcpOpError;
@@ -717,7 +733,7 @@ export const listServices: API.PaginatedOperationMethod<
   ListServicesResponse,
   ListServicesError,
   GcpOpContext,
-  ListServicesResponse
+  Service
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(80, __c5, 0) as any as S.Schema<ListServicesRequest>,
   output: __S(83, __c5, 3) as any as S.Schema<ListServicesResponse>,
@@ -727,7 +743,7 @@ export const listServices: API.PaginatedOperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListServices",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: { inputToken: "pageToken", outputToken: "nextPageToken", items: "services" } as const,
 })) as any;
 
 export type ListServicesSkusError = NotFound | Forbidden | GcpOpError;
@@ -737,7 +753,7 @@ export const listServicesSkus: API.PaginatedOperationMethod<
   ListSkusResponse,
   ListServicesSkusError,
   GcpOpContext,
-  ListSkusResponse
+  Sku
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(96, __c6, 0) as any as S.Schema<ListServicesSkusRequest>,
   output: __S(108, __c6, 12) as any as S.Schema<ListSkusResponse>,
@@ -747,7 +763,7 @@ export const listServicesSkus: API.PaginatedOperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListServicesSkus",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: { inputToken: "pageToken", outputToken: "nextPageToken", items: "skus" } as const,
 })) as any;
 
 export type MoveBillingAccountsError = NotFound | Forbidden | BadRequest | Conflict | GcpOpError;

@@ -1412,7 +1412,7 @@ export const listProjectsDeviceSessions: API.PaginatedOperationMethod<
   ListDeviceSessionsResponse,
   ListProjectsDeviceSessionsError,
   GcpOpContext,
-  ListDeviceSessionsResponse
+  DeviceSession
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(96, __c3, 0) as any as S.Schema<ListProjectsDeviceSessionsRequest>,
   output: __S(98, __c3, 2) as any as S.Schema<ListDeviceSessionsResponse>,
@@ -1422,7 +1422,11 @@ export const listProjectsDeviceSessions: API.PaginatedOperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListProjectsDeviceSessions",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: {
+    inputToken: "pageToken",
+    outputToken: "nextPageToken",
+    items: "deviceSessions",
+  } as const,
 })) as any;
 
 export type PatchProjectsDeviceSessionsError =

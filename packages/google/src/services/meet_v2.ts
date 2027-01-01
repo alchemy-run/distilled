@@ -947,7 +947,7 @@ export const listConferenceRecords: API.PaginatedOperationMethod<
   ListConferenceRecordsResponse,
   ListConferenceRecordsError,
   GcpOpContext,
-  ListConferenceRecordsResponse
+  ConferenceRecord
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(240, __c15, 0) as any as S.Schema<ListConferenceRecordsRequest>,
   output: __S(242, __c15, 2) as any as S.Schema<ListConferenceRecordsResponse>,
@@ -957,7 +957,11 @@ export const listConferenceRecords: API.PaginatedOperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListConferenceRecords",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: {
+    inputToken: "pageToken",
+    outputToken: "nextPageToken",
+    items: "conferenceRecords",
+  } as const,
 })) as any;
 
 export type ListConferenceRecordsParticipantsError = NotFound | Forbidden | GcpOpError;
@@ -967,7 +971,7 @@ export const listConferenceRecordsParticipants: API.PaginatedOperationMethod<
   ListParticipantsResponse,
   ListConferenceRecordsParticipantsError,
   GcpOpContext,
-  ListParticipantsResponse
+  Participant
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(256, __c16, 0) as any as S.Schema<ListConferenceRecordsParticipantsRequest>,
   output: __S(258, __c16, 2) as any as S.Schema<ListParticipantsResponse>,
@@ -977,7 +981,11 @@ export const listConferenceRecordsParticipants: API.PaginatedOperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListConferenceRecordsParticipants",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: {
+    inputToken: "pageToken",
+    outputToken: "nextPageToken",
+    items: "participants",
+  } as const,
 })) as any;
 
 export type ListConferenceRecordsParticipantsParticipantSessionsError =
@@ -990,7 +998,7 @@ export const listConferenceRecordsParticipantsParticipantSessions: API.Paginated
   ListParticipantSessionsResponse,
   ListConferenceRecordsParticipantsParticipantSessionsError,
   GcpOpContext,
-  ListParticipantSessionsResponse
+  ParticipantSession
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(
     272,
@@ -1004,7 +1012,11 @@ export const listConferenceRecordsParticipantsParticipantSessions: API.Paginated
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListConferenceRecordsParticipantsParticipantSessions",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: {
+    inputToken: "pageToken",
+    outputToken: "nextPageToken",
+    items: "participantSessions",
+  } as const,
 })) as any;
 
 export type ListConferenceRecordsRecordingsError = NotFound | Forbidden | GcpOpError;
@@ -1014,7 +1026,7 @@ export const listConferenceRecordsRecordings: API.PaginatedOperationMethod<
   ListRecordingsResponse,
   ListConferenceRecordsRecordingsError,
   GcpOpContext,
-  ListRecordingsResponse
+  Recording
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(288, __c18, 0) as any as S.Schema<ListConferenceRecordsRecordingsRequest>,
   output: __S(290, __c18, 2) as any as S.Schema<ListRecordingsResponse>,
@@ -1024,7 +1036,11 @@ export const listConferenceRecordsRecordings: API.PaginatedOperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListConferenceRecordsRecordings",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: {
+    inputToken: "pageToken",
+    outputToken: "nextPageToken",
+    items: "recordings",
+  } as const,
 })) as any;
 
 export type ListConferenceRecordsSmartNotesError = NotFound | Forbidden | GcpOpError;
@@ -1034,7 +1050,7 @@ export const listConferenceRecordsSmartNotes: API.PaginatedOperationMethod<
   ListSmartNotesResponse,
   ListConferenceRecordsSmartNotesError,
   GcpOpContext,
-  ListSmartNotesResponse
+  SmartNote
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(304, __c19, 0) as any as S.Schema<ListConferenceRecordsSmartNotesRequest>,
   output: __S(306, __c19, 2) as any as S.Schema<ListSmartNotesResponse>,
@@ -1044,7 +1060,11 @@ export const listConferenceRecordsSmartNotes: API.PaginatedOperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListConferenceRecordsSmartNotes",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: {
+    inputToken: "pageToken",
+    outputToken: "nextPageToken",
+    items: "smartNotes",
+  } as const,
 })) as any;
 
 export type ListConferenceRecordsTranscriptsError = NotFound | Forbidden | GcpOpError;
@@ -1054,7 +1074,7 @@ export const listConferenceRecordsTranscripts: API.PaginatedOperationMethod<
   ListTranscriptsResponse,
   ListConferenceRecordsTranscriptsError,
   GcpOpContext,
-  ListTranscriptsResponse
+  Transcript
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(320, __c20, 0) as any as S.Schema<ListConferenceRecordsTranscriptsRequest>,
   output: __S(322, __c20, 2) as any as S.Schema<ListTranscriptsResponse>,
@@ -1064,7 +1084,11 @@ export const listConferenceRecordsTranscripts: API.PaginatedOperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListConferenceRecordsTranscripts",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: {
+    inputToken: "pageToken",
+    outputToken: "nextPageToken",
+    items: "transcripts",
+  } as const,
 })) as any;
 
 export type ListConferenceRecordsTranscriptsEntriesError = NotFound | Forbidden | GcpOpError;
@@ -1074,7 +1098,7 @@ export const listConferenceRecordsTranscriptsEntries: API.PaginatedOperationMeth
   ListTranscriptEntriesResponse,
   ListConferenceRecordsTranscriptsEntriesError,
   GcpOpContext,
-  ListTranscriptEntriesResponse
+  TranscriptEntry
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(336, __c21, 0) as any as S.Schema<ListConferenceRecordsTranscriptsEntriesRequest>,
   output: __S(338, __c21, 2) as any as S.Schema<ListTranscriptEntriesResponse>,
@@ -1084,7 +1108,11 @@ export const listConferenceRecordsTranscriptsEntries: API.PaginatedOperationMeth
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListConferenceRecordsTranscriptsEntries",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: {
+    inputToken: "pageToken",
+    outputToken: "nextPageToken",
+    items: "transcriptEntries",
+  } as const,
 })) as any;
 
 export type ListSpacesMembersError = NotFound | Forbidden | GcpOpError;
@@ -1094,7 +1122,7 @@ export const listSpacesMembers: API.PaginatedOperationMethod<
   ListMembersResponse,
   ListSpacesMembersError,
   GcpOpContext,
-  ListMembersResponse
+  Member
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(352, __c22, 0) as any as S.Schema<ListSpacesMembersRequest>,
   output: __S(353, __c22, 1) as any as S.Schema<ListMembersResponse>,
@@ -1104,7 +1132,7 @@ export const listSpacesMembers: API.PaginatedOperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListSpacesMembers",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: { inputToken: "pageToken", outputToken: "nextPageToken", items: "members" } as const,
 })) as any;
 
 export type PatchSpacesError = NotFound | Forbidden | BadRequest | Conflict | GcpOpError;

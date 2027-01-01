@@ -451,7 +451,7 @@ export const lookupForecast: API.PaginatedOperationMethod<
   LookupForecastResponse,
   LookupForecastError,
   GcpOpContext,
-  LookupForecastResponse
+  HourlyForecast
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(33, __c2, 1) as any as S.Schema<LookupForecastRequest_>,
   output: __S(36, __c2, 4) as any as S.Schema<LookupForecastResponse>,
@@ -461,7 +461,11 @@ export const lookupForecast: API.PaginatedOperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "LookupForecast",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: {
+    inputToken: "pageToken",
+    outputToken: "nextPageToken",
+    items: "hourlyForecasts",
+  } as const,
 })) as any;
 
 export type LookupHeatmapTileMapTypesHeatmapTilesError = NotFound | Forbidden | GcpOpError;
@@ -489,7 +493,7 @@ export const lookupHistory: API.PaginatedOperationMethod<
   LookupHistoryResponse,
   LookupHistoryError,
   GcpOpContext,
-  LookupHistoryResponse
+  HourInfo
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(81, __c5, 1) as any as S.Schema<LookupHistoryRequest_>,
   output: __S(84, __c5, 4) as any as S.Schema<LookupHistoryResponse>,
@@ -499,7 +503,11 @@ export const lookupHistory: API.PaginatedOperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "LookupHistory",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: {
+    inputToken: "pageToken",
+    outputToken: "nextPageToken",
+    items: "hoursInfo",
+  } as const,
 })) as any;
 
 // Schema builders: each runs one schema initializer, on that schema's first use.

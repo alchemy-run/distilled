@@ -473,7 +473,7 @@ export const listAlerts: API.PaginatedOperationMethod<
   ListAlertsResponse,
   ListAlertsError,
   GcpOpContext,
-  ListAlertsResponse
+  Alert
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(16, __c2, 0) as any as S.Schema<ListAlertsRequest>,
   output: __S(18, __c2, 2) as any as S.Schema<ListAlertsResponse>,
@@ -483,7 +483,7 @@ export const listAlerts: API.PaginatedOperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListAlerts",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: { inputToken: "pageToken", outputToken: "nextPageToken", items: "alerts" } as const,
 })) as any;
 
 export type ListAlertsFeedbackError = NotFound | Forbidden | GcpOpError;

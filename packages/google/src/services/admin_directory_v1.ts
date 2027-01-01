@@ -2316,7 +2316,7 @@ export interface CalendarResources {
   /** ETag of the resource. */
   etag?: string | undefined;
   /** The CalendarResources in this page of results. */
-  items: CalendarResourceList;
+  items?: CalendarResourceList | undefined;
 }
 export interface ListResourcesFeaturesRequest {
   /** Selector specifying which fields to include in a partial response. */
@@ -2360,7 +2360,7 @@ export type RoleAssignmentList = Array<RoleAssignment>;
 export interface RoleAssignments {
   nextPageToken?: string | undefined;
   /** A list of RoleAssignment resources. */
-  items: RoleAssignmentList;
+  items?: RoleAssignmentList | undefined;
   /** The type of the API resource. This is always `admin#directory#roleAssignments`. */
   kind?: string | undefined;
   /** ETag of the resource. */
@@ -2384,7 +2384,7 @@ export interface Roles {
   etag?: string | undefined;
   nextPageToken?: string | undefined;
   /** A list of Role resources. */
-  items: RoleList;
+  items?: RoleList | undefined;
 }
 export interface ListSchemasRequest {
   /** Selector specifying which fields to include in a partial response. */
@@ -4206,7 +4206,7 @@ export const listChromeosdevices: API.PaginatedOperationMethod<
   ChromeOsDevices,
   ListChromeosdevicesError,
   GcpOpContext,
-  ChromeOsDevices
+  ChromeOsDevice
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(4064, __c127, 0) as any as S.Schema<ListChromeosdevicesRequest>,
   output: __S(4066, __c127, 2) as any as S.Schema<ChromeOsDevices>,
@@ -4216,7 +4216,11 @@ export const listChromeosdevices: API.PaginatedOperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListChromeosdevices",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: {
+    inputToken: "pageToken",
+    outputToken: "nextPageToken",
+    items: "chromeosdevices",
+  } as const,
 })) as any;
 
 export type ListCustomersChromePrintersError = NotFound | Forbidden | GcpOpError;
@@ -4226,7 +4230,7 @@ export const listCustomersChromePrinters: API.PaginatedOperationMethod<
   ListPrintersResponse,
   ListCustomersChromePrintersError,
   GcpOpContext,
-  ListPrintersResponse
+  Printer
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(4096, __c128, 0) as any as S.Schema<ListCustomersChromePrintersRequest>,
   output: __S(4097, __c128, 1) as any as S.Schema<ListPrintersResponse>,
@@ -4236,7 +4240,7 @@ export const listCustomersChromePrinters: API.PaginatedOperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListCustomersChromePrinters",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: { inputToken: "pageToken", outputToken: "nextPageToken", items: "printers" } as const,
 })) as any;
 
 export type ListCustomersChromePrintServersError = NotFound | Forbidden | GcpOpError;
@@ -4246,7 +4250,7 @@ export const listCustomersChromePrintServers: API.PaginatedOperationMethod<
   ListPrintServersResponse,
   ListCustomersChromePrintServersError,
   GcpOpContext,
-  ListPrintServersResponse
+  PrintServer
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(4128, __c129, 0) as any as S.Schema<ListCustomersChromePrintServersRequest>,
   output: __S(4129, __c129, 1) as any as S.Schema<ListPrintServersResponse>,
@@ -4256,7 +4260,11 @@ export const listCustomersChromePrintServers: API.PaginatedOperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListCustomersChromePrintServers",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: {
+    inputToken: "pageToken",
+    outputToken: "nextPageToken",
+    items: "printServers",
+  } as const,
 })) as any;
 
 export type ListDomainAliasesError = NotFound | Forbidden | GcpOpError;
@@ -4302,7 +4310,7 @@ export const listGroups: API.PaginatedOperationMethod<
   Groups,
   ListGroupsError,
   GcpOpContext,
-  Groups
+  Group
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(4352, __c136, 0) as any as S.Schema<ListGroupsRequest>,
   output: __S(4354, __c136, 2) as any as S.Schema<Groups>,
@@ -4312,7 +4320,7 @@ export const listGroups: API.PaginatedOperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListGroups",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: { inputToken: "pageToken", outputToken: "nextPageToken", items: "groups" } as const,
 })) as any;
 
 export type ListGroupsAliasesError = NotFound | Forbidden | GcpOpError;
@@ -4340,7 +4348,7 @@ export const listMembers: API.PaginatedOperationMethod<
   Members,
   ListMembersError,
   GcpOpContext,
-  Members
+  Member
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(4448, __c139, 0) as any as S.Schema<ListMembersRequest>,
   output: __S(4450, __c139, 2) as any as S.Schema<Members>,
@@ -4350,7 +4358,7 @@ export const listMembers: API.PaginatedOperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListMembers",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: { inputToken: "pageToken", outputToken: "nextPageToken", items: "members" } as const,
 })) as any;
 
 export type ListMobiledevicesError = NotFound | Forbidden | GcpOpError;
@@ -4360,7 +4368,7 @@ export const listMobiledevices: API.PaginatedOperationMethod<
   MobileDevices,
   ListMobiledevicesError,
   GcpOpContext,
-  MobileDevices
+  MobileDevice
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(4480, __c140, 0) as any as S.Schema<ListMobiledevicesRequest>,
   output: __S(4482, __c140, 2) as any as S.Schema<MobileDevices>,
@@ -4370,7 +4378,11 @@ export const listMobiledevices: API.PaginatedOperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListMobiledevices",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: {
+    inputToken: "pageToken",
+    outputToken: "nextPageToken",
+    items: "mobiledevices",
+  } as const,
 })) as any;
 
 export type ListOrgunitsError = NotFound | Forbidden | GcpOpError;
@@ -4398,7 +4410,7 @@ export const listPrinterModelsCustomersChromePrinters: API.PaginatedOperationMet
   ListPrinterModelsResponse,
   ListPrinterModelsCustomersChromePrintersError,
   GcpOpContext,
-  ListPrinterModelsResponse
+  PrinterModel
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(4544, __c142, 0) as any as S.Schema<ListPrinterModelsCustomersChromePrintersRequest>,
   output: __S(4547, __c142, 3) as any as S.Schema<ListPrinterModelsResponse>,
@@ -4408,7 +4420,11 @@ export const listPrinterModelsCustomersChromePrinters: API.PaginatedOperationMet
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListPrinterModelsCustomersChromePrinters",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: {
+    inputToken: "pageToken",
+    outputToken: "nextPageToken",
+    items: "printerModels",
+  } as const,
 })) as any;
 
 export type ListPrivilegesError = NotFound | Forbidden | GcpOpError;
@@ -4436,7 +4452,7 @@ export const listResourcesBuildings: API.PaginatedOperationMethod<
   Buildings,
   ListResourcesBuildingsError,
   GcpOpContext,
-  Buildings
+  Building
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(4608, __c144, 0) as any as S.Schema<ListResourcesBuildingsRequest>,
   output: __S(4610, __c144, 2) as any as S.Schema<Buildings>,
@@ -4446,7 +4462,11 @@ export const listResourcesBuildings: API.PaginatedOperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListResourcesBuildings",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: {
+    inputToken: "pageToken",
+    outputToken: "nextPageToken",
+    items: "buildings",
+  } as const,
 })) as any;
 
 export type ListResourcesCalendarsError = NotFound | Forbidden | GcpOpError;
@@ -4476,7 +4496,7 @@ export const listResourcesFeatures: API.PaginatedOperationMethod<
   Features,
   ListResourcesFeaturesError,
   GcpOpContext,
-  Features
+  Feature
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(4800, __c150, 0) as any as S.Schema<ListResourcesFeaturesRequest>,
   output: __S(4802, __c150, 2) as any as S.Schema<Features>,
@@ -4486,7 +4506,7 @@ export const listResourcesFeatures: API.PaginatedOperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListResourcesFeatures",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: { inputToken: "pageToken", outputToken: "nextPageToken", items: "features" } as const,
 })) as any;
 
 export type ListRoleAssignmentsError = NotFound | Forbidden | GcpOpError;
@@ -4572,7 +4592,7 @@ export const listUsers: API.PaginatedOperationMethod<
   Users,
   ListUsersError,
   GcpOpContext,
-  Users
+  User
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(4960, __c155, 0) as any as S.Schema<ListUsersRequest>,
   output: __S(4962, __c155, 2) as any as S.Schema<Users>,
@@ -4582,7 +4602,7 @@ export const listUsers: API.PaginatedOperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListUsers",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: { inputToken: "pageToken", outputToken: "nextPageToken", items: "users" } as const,
 })) as any;
 
 export type ListUsersAliasesError = NotFound | Forbidden | GcpOpError;
@@ -8761,7 +8781,7 @@ function __c145(j: number): any {
           nextPageToken: S.optional(S.String),
           kind: S.optional(S.String),
           etag: S.optional(S.String),
-          items: __S(4641, __c145, 1),
+          items: S.optional(__S(4641, __c145, 1)),
         }),
       ).annotate({ identifier: "CalendarResources" });
   }
@@ -8901,7 +8921,7 @@ function __c151(j: number): any {
       return S.suspend(() =>
         S.Struct({
           nextPageToken: S.optional(S.String),
-          items: __S(4833, __c151, 1),
+          items: S.optional(__S(4833, __c151, 1)),
           kind: S.optional(S.String),
           etag: S.optional(S.String),
         }),
@@ -8933,7 +8953,7 @@ function __c152(j: number): any {
           kind: S.optional(S.String),
           etag: S.optional(S.String),
           nextPageToken: S.optional(S.String),
-          items: __S(4865, __c152, 1),
+          items: S.optional(__S(4865, __c152, 1)),
         }),
       ).annotate({ identifier: "Roles" });
   }

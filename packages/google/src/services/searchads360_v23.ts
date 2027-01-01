@@ -21196,7 +21196,7 @@ export const listAsyncErrorsCustomersCampaignDrafts: API.PaginatedOperationMetho
   GoogleAdsSearchads360V23Services__ListCampaignDraftAsyncErrorsResponse,
   ListAsyncErrorsCustomersCampaignDraftsError,
   GcpOpContext,
-  GoogleAdsSearchads360V23Services__ListCampaignDraftAsyncErrorsResponse
+  GoogleRpc__Status
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(512, __c16, 0) as any as S.Schema<ListAsyncErrorsCustomersCampaignDraftsRequest>,
   output: __S(
@@ -21210,7 +21210,7 @@ export const listAsyncErrorsCustomersCampaignDrafts: API.PaginatedOperationMetho
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListAsyncErrorsCustomersCampaignDrafts",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: { inputToken: "pageToken", outputToken: "nextPageToken", items: "errors" } as const,
 })) as any;
 
 export type ListCustomersCustomColumnsError = NotFound | Forbidden | GcpOpError;
@@ -21242,7 +21242,7 @@ export const listExperimentAsyncErrorsCustomersExperiments: API.PaginatedOperati
   GoogleAdsSearchads360V23Services__ListExperimentAsyncErrorsResponse,
   ListExperimentAsyncErrorsCustomersExperimentsError,
   GcpOpContext,
-  GoogleAdsSearchads360V23Services__ListExperimentAsyncErrorsResponse
+  GoogleRpc__Status
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(
     608,
@@ -21260,7 +21260,7 @@ export const listExperimentAsyncErrorsCustomersExperiments: API.PaginatedOperati
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListExperimentAsyncErrorsCustomersExperiments",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: { inputToken: "pageToken", outputToken: "nextPageToken", items: "errors" } as const,
 })) as any;
 
 export type ListResultsCustomersBatchJobsError = NotFound | Forbidden | GcpOpError;
@@ -21270,7 +21270,7 @@ export const listResultsCustomersBatchJobs: API.PaginatedOperationMethod<
   GoogleAdsSearchads360V23Services__ListBatchJobResultsResponse,
   ListResultsCustomersBatchJobsError,
   GcpOpContext,
-  GoogleAdsSearchads360V23Services__ListBatchJobResultsResponse
+  GoogleAdsSearchads360V23Services__BatchJobResult
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(640, __c20, 0) as any as S.Schema<ListResultsCustomersBatchJobsRequest>,
   output: __S(
@@ -21284,7 +21284,7 @@ export const listResultsCustomersBatchJobs: API.PaginatedOperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListResultsCustomersBatchJobs",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: { inputToken: "pageToken", outputToken: "nextPageToken", items: "results" } as const,
 })) as any;
 
 export type MoveManagerLinkCustomersCustomerManagerLinksError =
@@ -23393,7 +23393,7 @@ export const searchSearchAds360Fields: API.PaginatedOperationMethod<
   GoogleAdsSearchads360V23Services__SearchSearchAds360FieldsResponse,
   SearchSearchAds360FieldsError,
   GcpOpContext,
-  GoogleAdsSearchads360V23Services__SearchSearchAds360FieldsResponse
+  GoogleAdsSearchads360V23Resources__SearchAds360Field
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(10529, __c329, 1) as any as S.Schema<SearchSearchAds360FieldsRequest>,
   output: __S(
@@ -23407,7 +23407,7 @@ export const searchSearchAds360Fields: API.PaginatedOperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "SearchSearchAds360Fields",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: { inputToken: "pageToken", outputToken: "nextPageToken", items: "results" } as const,
 })) as any;
 
 export type SuggestGeoTargetConstantsError =

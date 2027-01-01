@@ -342,7 +342,7 @@ export const listLocationsSearchkeywordsImpressionsMonthly: API.PaginatedOperati
   ListSearchKeywordImpressionsMonthlyResponse,
   ListLocationsSearchkeywordsImpressionsMonthlyError,
   GcpOpContext,
-  ListSearchKeywordImpressionsMonthlyResponse
+  SearchKeywordCount
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(48, __c3, 0) as any as S.Schema<ListLocationsSearchkeywordsImpressionsMonthlyRequest>,
   output: __S(52, __c3, 4) as any as S.Schema<ListSearchKeywordImpressionsMonthlyResponse>,
@@ -352,7 +352,11 @@ export const listLocationsSearchkeywordsImpressionsMonthly: API.PaginatedOperati
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListLocationsSearchkeywordsImpressionsMonthly",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: {
+    inputToken: "pageToken",
+    outputToken: "nextPageToken",
+    items: "searchKeywordsCounts",
+  } as const,
 })) as any;
 
 // Schema builders: each runs one schema initializer, on that schema's first use.

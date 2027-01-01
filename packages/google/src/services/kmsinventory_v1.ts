@@ -494,7 +494,7 @@ export const listProjectsCryptoKeys: API.PaginatedOperationMethod<
   GoogleCloudKmsInventoryV1ListCryptoKeysResponse,
   ListProjectsCryptoKeysError,
   GcpOpContext,
-  GoogleCloudKmsInventoryV1ListCryptoKeysResponse
+  GoogleCloudKmsV1CryptoKey
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(16, __c1, 0) as any as S.Schema<ListProjectsCryptoKeysRequest>,
   output: __S(26, __c1, 10) as any as S.Schema<GoogleCloudKmsInventoryV1ListCryptoKeysResponse>,
@@ -504,7 +504,11 @@ export const listProjectsCryptoKeys: API.PaginatedOperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListProjectsCryptoKeys",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: {
+    inputToken: "pageToken",
+    outputToken: "nextPageToken",
+    items: "cryptoKeys",
+  } as const,
 })) as any;
 
 export type SearchOrganizationsProtectedResourcesError = NotFound | Forbidden | GcpOpError;
@@ -514,7 +518,7 @@ export const searchOrganizationsProtectedResources: API.PaginatedOperationMethod
   GoogleCloudKmsInventoryV1SearchProtectedResourcesResponse,
   SearchOrganizationsProtectedResourcesError,
   GcpOpContext,
-  GoogleCloudKmsInventoryV1SearchProtectedResourcesResponse
+  GoogleCloudKmsInventoryV1ProtectedResource
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(48, __c3, 0) as any as S.Schema<SearchOrganizationsProtectedResourcesRequest>,
   output: __S(
@@ -528,7 +532,11 @@ export const searchOrganizationsProtectedResources: API.PaginatedOperationMethod
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "SearchOrganizationsProtectedResources",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: {
+    inputToken: "pageToken",
+    outputToken: "nextPageToken",
+    items: "protectedResources",
+  } as const,
 })) as any;
 
 export type SearchProjectsProtectedResourcesError = NotFound | Forbidden | GcpOpError;
@@ -538,7 +546,7 @@ export const searchProjectsProtectedResources: API.PaginatedOperationMethod<
   GoogleCloudKmsInventoryV1SearchProtectedResourcesResponse,
   SearchProjectsProtectedResourcesError,
   GcpOpContext,
-  GoogleCloudKmsInventoryV1SearchProtectedResourcesResponse
+  GoogleCloudKmsInventoryV1ProtectedResource
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(80, __c5, 0) as any as S.Schema<SearchProjectsProtectedResourcesRequest>,
   output: __S(
@@ -552,7 +560,11 @@ export const searchProjectsProtectedResources: API.PaginatedOperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "SearchProjectsProtectedResources",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: {
+    inputToken: "pageToken",
+    outputToken: "nextPageToken",
+    items: "protectedResources",
+  } as const,
 })) as any;
 
 // Schema builders: each runs one schema initializer, on that schema's first use.

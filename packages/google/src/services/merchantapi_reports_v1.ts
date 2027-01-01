@@ -1061,7 +1061,7 @@ export const searchAccountsReports: API.PaginatedOperationMethod<
   SearchResponse,
   SearchAccountsReportsError,
   GcpOpContext,
-  SearchResponse
+  ReportRow
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(1, __c0, 1) as any as S.Schema<SearchAccountsReportsRequest>,
   output: __S(33, __c1, 1) as any as S.Schema<SearchResponse>,
@@ -1071,7 +1071,7 @@ export const searchAccountsReports: API.PaginatedOperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "SearchAccountsReports",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: { inputToken: "pageToken", outputToken: "nextPageToken", items: "results" } as const,
 })) as any;
 
 // Schema builders: each runs one schema initializer, on that schema's first use.

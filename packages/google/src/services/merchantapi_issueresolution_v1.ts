@@ -520,7 +520,7 @@ export const listAccountsAggregateProductStatuses: API.PaginatedOperationMethod<
   ListAggregateProductStatusesResponse,
   ListAccountsAggregateProductStatusesError,
   GcpOpContext,
-  ListAggregateProductStatusesResponse
+  AggregateProductStatus
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(0, __c0, 0) as any as S.Schema<ListAccountsAggregateProductStatusesRequest>,
   output: __S(6, __c0, 6) as any as S.Schema<ListAggregateProductStatusesResponse>,
@@ -530,7 +530,11 @@ export const listAccountsAggregateProductStatuses: API.PaginatedOperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListAccountsAggregateProductStatuses",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: {
+    inputToken: "pageToken",
+    outputToken: "nextPageToken",
+    items: "aggregateProductStatuses",
+  } as const,
 })) as any;
 
 export type RenderaccountissuesIssueresolutionError =

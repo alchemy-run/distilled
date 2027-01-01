@@ -1292,7 +1292,7 @@ export interface Volume2 {
   /** Resource type. */
   kind?: string | undefined;
   /** A list of volumes. */
-  items: VolumeList;
+  items?: VolumeList | undefined;
 }
 export interface ListLayersRequest {
   /** Selector specifying which fields to include in a partial response. */
@@ -1414,7 +1414,7 @@ export interface GeoAnnotationdata {
 export type GeoAnnotationdataList = Array<GeoAnnotationdata>;
 export interface Annotationsdata {
   /** A list of Annotation Data. */
-  items: GeoAnnotationdataList;
+  items?: GeoAnnotationdataList | undefined;
   /** The total number of volume annotations found. */
   totalItems?: number | undefined;
   /** Resource type */
@@ -1459,7 +1459,7 @@ export interface ListLayersVolumeAnnotationsRequest {
 export type VolumeannotationList = Array<Volumeannotation>;
 export interface Volumeannotations {
   /** A list of volume annotations. */
-  items: VolumeannotationList;
+  items?: VolumeannotationList | undefined;
   /** The version string for all of the volume annotations in this layer (not just the ones in this response). Note: the version string doesn't apply to the annotation data, just the information in this response (e.g. the location of annotations in the book). */
   version?: string | undefined;
   /** Token to pass in for pagination for the next page. This will not be present if this request does not have more results. */
@@ -1498,7 +1498,7 @@ export interface Annotations {
   /** Token to pass in for pagination for the next page. This will not be present if this request does not have more results. */
   nextPageToken?: string | undefined;
   /** A list of annotations. */
-  items: AnnotationList;
+  items?: AnnotationList | undefined;
   /** Total number of annotations found. This may be greater than the number of notes returned in this response if results have been paginated. */
   totalItems?: number | undefined;
   /** Resource type. */
@@ -4189,7 +4189,7 @@ function __c33(j: number): any {
         S.Struct({
           nextPageToken: S.optional(S.String),
           kind: S.optional(S.String),
-          items: __S(608, __c19, 0),
+          items: S.optional(__S(608, __c19, 0)),
         }),
       ).annotate({ identifier: "Volume2" });
   }
@@ -4316,7 +4316,7 @@ function __c35(j: number): any {
     case 8:
       return S.suspend(() =>
         S.Struct({
-          items: __S(1127, __c35, 7),
+          items: S.optional(__S(1127, __c35, 7)),
           totalItems: S.optional(S.Number),
           kind: S.optional(S.String),
           nextPageToken: S.optional(S.String),
@@ -4358,7 +4358,7 @@ function __c36(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          items: __S(1153, __c36, 1),
+          items: S.optional(__S(1153, __c36, 1)),
           version: S.optional(S.String),
           nextPageToken: S.optional(S.String),
           kind: S.optional(S.String),
@@ -4397,7 +4397,7 @@ function __c37(j: number): any {
       return S.suspend(() =>
         S.Struct({
           nextPageToken: S.optional(S.String),
-          items: __S(1185, __c37, 1),
+          items: S.optional(__S(1185, __c37, 1)),
           totalItems: S.optional(S.Number),
           kind: S.optional(S.String),
         }),

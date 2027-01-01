@@ -409,7 +409,7 @@ export const listAccountsProductsLocalInventories: API.PaginatedOperationMethod<
   ListLocalInventoriesResponse,
   ListAccountsProductsLocalInventoriesError,
   GcpOpContext,
-  ListLocalInventoriesResponse
+  LocalInventory
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(32, __c8, 0) as any as S.Schema<ListAccountsProductsLocalInventoriesRequest>,
   output: __S(34, __c8, 2) as any as S.Schema<ListLocalInventoriesResponse>,
@@ -419,7 +419,11 @@ export const listAccountsProductsLocalInventories: API.PaginatedOperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListAccountsProductsLocalInventories",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: {
+    inputToken: "pageToken",
+    outputToken: "nextPageToken",
+    items: "localInventories",
+  } as const,
 })) as any;
 
 export type ListAccountsProductsRegionalInventoriesError = NotFound | Forbidden | GcpOpError;
@@ -429,7 +433,7 @@ export const listAccountsProductsRegionalInventories: API.PaginatedOperationMeth
   ListRegionalInventoriesResponse,
   ListAccountsProductsRegionalInventoriesError,
   GcpOpContext,
-  ListRegionalInventoriesResponse
+  RegionalInventory
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(36, __c9, 0) as any as S.Schema<ListAccountsProductsRegionalInventoriesRequest>,
   output: __S(38, __c9, 2) as any as S.Schema<ListRegionalInventoriesResponse>,
@@ -439,7 +443,11 @@ export const listAccountsProductsRegionalInventories: API.PaginatedOperationMeth
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListAccountsProductsRegionalInventories",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: {
+    inputToken: "pageToken",
+    outputToken: "nextPageToken",
+    items: "regionalInventories",
+  } as const,
 })) as any;
 
 // Schema builders: each runs one schema initializer, on that schema's first use.

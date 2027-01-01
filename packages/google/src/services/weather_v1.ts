@@ -1020,7 +1020,7 @@ export const lookupForecastDays: API.PaginatedOperationMethod<
   LookupForecastDaysResponse,
   LookupForecastDaysError,
   GcpOpContext,
-  LookupForecastDaysResponse
+  ForecastDay
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(40, __c5, 0) as any as S.Schema<LookupForecastDaysRequest>,
   output: __S(47, __c5, 7) as any as S.Schema<LookupForecastDaysResponse>,
@@ -1030,7 +1030,11 @@ export const lookupForecastDays: API.PaginatedOperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "LookupForecastDays",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: {
+    inputToken: "pageToken",
+    outputToken: "nextPageToken",
+    items: "forecastDays",
+  } as const,
 })) as any;
 
 export type LookupForecastHoursError = NotFound | Forbidden | GcpOpError;
@@ -1040,7 +1044,7 @@ export const lookupForecastHours: API.PaginatedOperationMethod<
   LookupForecastHoursResponse,
   LookupForecastHoursError,
   GcpOpContext,
-  LookupForecastHoursResponse
+  ForecastHour
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(72, __c9, 0) as any as S.Schema<LookupForecastHoursRequest>,
   output: __S(75, __c9, 3) as any as S.Schema<LookupForecastHoursResponse>,
@@ -1050,7 +1054,11 @@ export const lookupForecastHours: API.PaginatedOperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "LookupForecastHours",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: {
+    inputToken: "pageToken",
+    outputToken: "nextPageToken",
+    items: "forecastHours",
+  } as const,
 })) as any;
 
 export type LookupForecastMinutesError = NotFound | Forbidden | GcpOpError;
@@ -1060,7 +1068,7 @@ export const lookupForecastMinutes: API.PaginatedOperationMethod<
   LookupForecastMinutesResponse,
   LookupForecastMinutesError,
   GcpOpContext,
-  LookupForecastMinutesResponse
+  PrecipitationSegment
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(88, __c11, 0) as any as S.Schema<LookupForecastMinutesRequest>,
   output: __S(91, __c11, 3) as any as S.Schema<LookupForecastMinutesResponse>,
@@ -1070,7 +1078,7 @@ export const lookupForecastMinutes: API.PaginatedOperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "LookupForecastMinutes",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: { inputToken: "pageToken", outputToken: "nextPageToken", items: "segments" } as const,
 })) as any;
 
 export type LookupHistoryHoursError = NotFound | Forbidden | GcpOpError;
@@ -1080,7 +1088,7 @@ export const lookupHistoryHours: API.PaginatedOperationMethod<
   LookupHistoryHoursResponse,
   LookupHistoryHoursError,
   GcpOpContext,
-  LookupHistoryHoursResponse
+  HistoryHour
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(96, __c12, 0) as any as S.Schema<LookupHistoryHoursRequest>,
   output: __S(99, __c12, 3) as any as S.Schema<LookupHistoryHoursResponse>,
@@ -1090,7 +1098,11 @@ export const lookupHistoryHours: API.PaginatedOperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "LookupHistoryHours",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: {
+    inputToken: "pageToken",
+    outputToken: "nextPageToken",
+    items: "historyHours",
+  } as const,
 })) as any;
 
 export type LookupMapTileMapTypesMapTilesError = NotFound | Forbidden | GcpOpError;
@@ -1118,7 +1130,7 @@ export const lookupPublicAlerts: API.PaginatedOperationMethod<
   LookupPublicAlertsResponse,
   LookupPublicAlertsError,
   GcpOpContext,
-  LookupPublicAlertsResponse
+  PublicAlerts
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(112, __c14, 0) as any as S.Schema<LookupPublicAlertsRequest>,
   output: __S(118, __c14, 6) as any as S.Schema<LookupPublicAlertsResponse>,
@@ -1128,7 +1140,11 @@ export const lookupPublicAlerts: API.PaginatedOperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "LookupPublicAlerts",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: {
+    inputToken: "pageToken",
+    outputToken: "nextPageToken",
+    items: "weatherAlerts",
+  } as const,
 })) as any;
 
 // Schema builders: each runs one schema initializer, on that schema's first use.

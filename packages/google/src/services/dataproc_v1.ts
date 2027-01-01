@@ -6138,7 +6138,7 @@ export const listProjectsLocationsAutoscalingPolicies: API.PaginatedOperationMet
   ListAutoscalingPoliciesResponse,
   ListProjectsLocationsAutoscalingPoliciesError,
   GcpOpContext,
-  ListAutoscalingPoliciesResponse
+  AutoscalingPolicy
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(5280, __c165, 0) as any as S.Schema<ListProjectsLocationsAutoscalingPoliciesRequest>,
   output: __S(5313, __c166, 1) as any as S.Schema<ListAutoscalingPoliciesResponse>,
@@ -6148,7 +6148,7 @@ export const listProjectsLocationsAutoscalingPolicies: API.PaginatedOperationMet
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListProjectsLocationsAutoscalingPolicies",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: { inputToken: "pageToken", outputToken: "nextPageToken", items: "policies" } as const,
 })) as any;
 
 export type ListProjectsLocationsBatchesError = NotFound | Forbidden | GcpOpError;
@@ -6158,7 +6158,7 @@ export const listProjectsLocationsBatches: API.PaginatedOperationMethod<
   ListBatchesResponse,
   ListProjectsLocationsBatchesError,
   GcpOpContext,
-  ListBatchesResponse
+  Batch
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(5344, __c167, 0) as any as S.Schema<ListProjectsLocationsBatchesRequest>,
   output: __S(5346, __c167, 2) as any as S.Schema<ListBatchesResponse>,
@@ -6168,7 +6168,7 @@ export const listProjectsLocationsBatches: API.PaginatedOperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListProjectsLocationsBatches",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: { inputToken: "pageToken", outputToken: "nextPageToken", items: "batches" } as const,
 })) as any;
 
 export type ListProjectsLocationsOperationsError = NotFound | Forbidden | GcpOpError;
@@ -6178,7 +6178,7 @@ export const listProjectsLocationsOperations: API.PaginatedOperationMethod<
   ListOperationsResponse,
   ListProjectsLocationsOperationsError,
   GcpOpContext,
-  ListOperationsResponse
+  Operation
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(5376, __c168, 0) as any as S.Schema<ListProjectsLocationsOperationsRequest>,
   output: __S(5409, __c169, 1) as any as S.Schema<ListOperationsResponse>,
@@ -6188,7 +6188,11 @@ export const listProjectsLocationsOperations: API.PaginatedOperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListProjectsLocationsOperations",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: {
+    inputToken: "pageToken",
+    outputToken: "nextPageToken",
+    items: "operations",
+  } as const,
 })) as any;
 
 export type ListProjectsLocationsSessionsError = NotFound | Forbidden | GcpOpError;
@@ -6198,7 +6202,7 @@ export const listProjectsLocationsSessions: API.PaginatedOperationMethod<
   ListSessionsResponse,
   ListProjectsLocationsSessionsError,
   GcpOpContext,
-  ListSessionsResponse
+  Session
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(5440, __c170, 0) as any as S.Schema<ListProjectsLocationsSessionsRequest>,
   output: __S(5442, __c170, 2) as any as S.Schema<ListSessionsResponse>,
@@ -6208,7 +6212,7 @@ export const listProjectsLocationsSessions: API.PaginatedOperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListProjectsLocationsSessions",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: { inputToken: "pageToken", outputToken: "nextPageToken", items: "sessions" } as const,
 })) as any;
 
 export type ListProjectsLocationsSessionTemplatesError = NotFound | Forbidden | GcpOpError;
@@ -6218,7 +6222,7 @@ export const listProjectsLocationsSessionTemplates: API.PaginatedOperationMethod
   ListSessionTemplatesResponse,
   ListProjectsLocationsSessionTemplatesError,
   GcpOpContext,
-  ListSessionTemplatesResponse
+  SessionTemplate
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(5472, __c171, 0) as any as S.Schema<ListProjectsLocationsSessionTemplatesRequest>,
   output: __S(5474, __c171, 2) as any as S.Schema<ListSessionTemplatesResponse>,
@@ -6228,7 +6232,11 @@ export const listProjectsLocationsSessionTemplates: API.PaginatedOperationMethod
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListProjectsLocationsSessionTemplates",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: {
+    inputToken: "pageToken",
+    outputToken: "nextPageToken",
+    items: "sessionTemplates",
+  } as const,
 })) as any;
 
 export type ListProjectsLocationsWorkflowTemplatesError = NotFound | Forbidden | GcpOpError;
@@ -6238,7 +6246,7 @@ export const listProjectsLocationsWorkflowTemplates: API.PaginatedOperationMetho
   ListWorkflowTemplatesResponse,
   ListProjectsLocationsWorkflowTemplatesError,
   GcpOpContext,
-  ListWorkflowTemplatesResponse
+  WorkflowTemplate
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(5504, __c172, 0) as any as S.Schema<ListProjectsLocationsWorkflowTemplatesRequest>,
   output: __S(5537, __c173, 1) as any as S.Schema<ListWorkflowTemplatesResponse>,
@@ -6248,7 +6256,11 @@ export const listProjectsLocationsWorkflowTemplates: API.PaginatedOperationMetho
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListProjectsLocationsWorkflowTemplates",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: {
+    inputToken: "pageToken",
+    outputToken: "nextPageToken",
+    items: "templates",
+  } as const,
 })) as any;
 
 export type ListProjectsRegionsAutoscalingPoliciesError = NotFound | Forbidden | GcpOpError;
@@ -6258,7 +6270,7 @@ export const listProjectsRegionsAutoscalingPolicies: API.PaginatedOperationMetho
   ListAutoscalingPoliciesResponse,
   ListProjectsRegionsAutoscalingPoliciesError,
   GcpOpContext,
-  ListAutoscalingPoliciesResponse
+  AutoscalingPolicy
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(5568, __c174, 0) as any as S.Schema<ListProjectsRegionsAutoscalingPoliciesRequest>,
   output: __S(5313, __c166, 1) as any as S.Schema<ListAutoscalingPoliciesResponse>,
@@ -6268,7 +6280,7 @@ export const listProjectsRegionsAutoscalingPolicies: API.PaginatedOperationMetho
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListProjectsRegionsAutoscalingPolicies",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: { inputToken: "pageToken", outputToken: "nextPageToken", items: "policies" } as const,
 })) as any;
 
 export type ListProjectsRegionsClustersError = NotFound | Forbidden | GcpOpError;
@@ -6278,7 +6290,7 @@ export const listProjectsRegionsClusters: API.PaginatedOperationMethod<
   ListClustersResponse,
   ListProjectsRegionsClustersError,
   GcpOpContext,
-  ListClustersResponse
+  Cluster
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(5600, __c175, 0) as any as S.Schema<ListProjectsRegionsClustersRequest>,
   output: __S(5602, __c175, 2) as any as S.Schema<ListClustersResponse>,
@@ -6288,7 +6300,7 @@ export const listProjectsRegionsClusters: API.PaginatedOperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListProjectsRegionsClusters",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: { inputToken: "pageToken", outputToken: "nextPageToken", items: "clusters" } as const,
 })) as any;
 
 export type ListProjectsRegionsJobsError = NotFound | Forbidden | GcpOpError;
@@ -6298,7 +6310,7 @@ export const listProjectsRegionsJobs: API.PaginatedOperationMethod<
   ListJobsResponse,
   ListProjectsRegionsJobsError,
   GcpOpContext,
-  ListJobsResponse
+  Job
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(5696, __c178, 0) as any as S.Schema<ListProjectsRegionsJobsRequest>,
   output: __S(5698, __c178, 2) as any as S.Schema<ListJobsResponse>,
@@ -6308,7 +6320,7 @@ export const listProjectsRegionsJobs: API.PaginatedOperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListProjectsRegionsJobs",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: { inputToken: "pageToken", outputToken: "nextPageToken", items: "jobs" } as const,
 })) as any;
 
 export type ListProjectsRegionsOperationsError = NotFound | Forbidden | GcpOpError;
@@ -6318,7 +6330,7 @@ export const listProjectsRegionsOperations: API.PaginatedOperationMethod<
   ListOperationsResponse,
   ListProjectsRegionsOperationsError,
   GcpOpContext,
-  ListOperationsResponse
+  Operation
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(5728, __c179, 0) as any as S.Schema<ListProjectsRegionsOperationsRequest>,
   output: __S(5409, __c169, 1) as any as S.Schema<ListOperationsResponse>,
@@ -6328,7 +6340,11 @@ export const listProjectsRegionsOperations: API.PaginatedOperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListProjectsRegionsOperations",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: {
+    inputToken: "pageToken",
+    outputToken: "nextPageToken",
+    items: "operations",
+  } as const,
 })) as any;
 
 export type ListProjectsRegionsWorkflowTemplatesError = NotFound | Forbidden | GcpOpError;
@@ -6338,7 +6354,7 @@ export const listProjectsRegionsWorkflowTemplates: API.PaginatedOperationMethod<
   ListWorkflowTemplatesResponse,
   ListProjectsRegionsWorkflowTemplatesError,
   GcpOpContext,
-  ListWorkflowTemplatesResponse
+  WorkflowTemplate
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(5760, __c180, 0) as any as S.Schema<ListProjectsRegionsWorkflowTemplatesRequest>,
   output: __S(5537, __c173, 1) as any as S.Schema<ListWorkflowTemplatesResponse>,
@@ -6348,7 +6364,11 @@ export const listProjectsRegionsWorkflowTemplates: API.PaginatedOperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListProjectsRegionsWorkflowTemplates",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: {
+    inputToken: "pageToken",
+    outputToken: "nextPageToken",
+    items: "templates",
+  } as const,
 })) as any;
 
 export type PatchProjectsLocationsSessionTemplatesError =
@@ -6499,7 +6519,7 @@ export const searchExecutorsProjectsLocationsBatchesSparkApplications: API.Pagin
   SearchSparkApplicationExecutorsResponse,
   SearchExecutorsProjectsLocationsBatchesSparkApplicationsError,
   GcpOpContext,
-  SearchSparkApplicationExecutorsResponse
+  ExecutorSummary
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(
     5984,
@@ -6513,7 +6533,11 @@ export const searchExecutorsProjectsLocationsBatchesSparkApplications: API.Pagin
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "SearchExecutorsProjectsLocationsBatchesSparkApplications",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: {
+    inputToken: "pageToken",
+    outputToken: "nextPageToken",
+    items: "sparkApplicationExecutors",
+  } as const,
 })) as any;
 
 export type SearchExecutorsProjectsLocationsSessionsSparkApplicationsError =
@@ -6526,7 +6550,7 @@ export const searchExecutorsProjectsLocationsSessionsSparkApplications: API.Pagi
   SearchSessionSparkApplicationExecutorsResponse,
   SearchExecutorsProjectsLocationsSessionsSparkApplicationsError,
   GcpOpContext,
-  SearchSessionSparkApplicationExecutorsResponse
+  ExecutorSummary
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(
     6144,
@@ -6540,7 +6564,11 @@ export const searchExecutorsProjectsLocationsSessionsSparkApplications: API.Pagi
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "SearchExecutorsProjectsLocationsSessionsSparkApplications",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: {
+    inputToken: "pageToken",
+    outputToken: "nextPageToken",
+    items: "sparkApplicationExecutors",
+  } as const,
 })) as any;
 
 export type SearchExecutorStageSummaryProjectsLocationsBatchesSparkApplicationsError =
@@ -6553,7 +6581,7 @@ export const searchExecutorStageSummaryProjectsLocationsBatchesSparkApplications
   SearchSparkApplicationExecutorStageSummaryResponse,
   SearchExecutorStageSummaryProjectsLocationsBatchesSparkApplicationsError,
   GcpOpContext,
-  SearchSparkApplicationExecutorStageSummaryResponse
+  ExecutorStageSummary
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(
     6176,
@@ -6571,7 +6599,11 @@ export const searchExecutorStageSummaryProjectsLocationsBatchesSparkApplications
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "SearchExecutorStageSummaryProjectsLocationsBatchesSparkApplications",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: {
+    inputToken: "pageToken",
+    outputToken: "nextPageToken",
+    items: "sparkApplicationStageExecutors",
+  } as const,
 })) as any;
 
 export type SearchExecutorStageSummaryProjectsLocationsSessionsSparkApplicationsError =
@@ -6584,7 +6616,7 @@ export const searchExecutorStageSummaryProjectsLocationsSessionsSparkApplication
   SearchSessionSparkApplicationExecutorStageSummaryResponse,
   SearchExecutorStageSummaryProjectsLocationsSessionsSparkApplicationsError,
   GcpOpContext,
-  SearchSessionSparkApplicationExecutorStageSummaryResponse
+  ExecutorStageSummary
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(
     6240,
@@ -6602,7 +6634,11 @@ export const searchExecutorStageSummaryProjectsLocationsSessionsSparkApplication
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "SearchExecutorStageSummaryProjectsLocationsSessionsSparkApplications",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: {
+    inputToken: "pageToken",
+    outputToken: "nextPageToken",
+    items: "sparkApplicationStageExecutors",
+  } as const,
 })) as any;
 
 export type SearchJobsProjectsLocationsBatchesSparkApplicationsError =
@@ -6615,7 +6651,7 @@ export const searchJobsProjectsLocationsBatchesSparkApplications: API.PaginatedO
   SearchSparkApplicationJobsResponse,
   SearchJobsProjectsLocationsBatchesSparkApplicationsError,
   GcpOpContext,
-  SearchSparkApplicationJobsResponse
+  JobData
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(
     6272,
@@ -6629,7 +6665,11 @@ export const searchJobsProjectsLocationsBatchesSparkApplications: API.PaginatedO
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "SearchJobsProjectsLocationsBatchesSparkApplications",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: {
+    inputToken: "pageToken",
+    outputToken: "nextPageToken",
+    items: "sparkApplicationJobs",
+  } as const,
 })) as any;
 
 export type SearchJobsProjectsLocationsSessionsSparkApplicationsError =
@@ -6642,7 +6682,7 @@ export const searchJobsProjectsLocationsSessionsSparkApplications: API.Paginated
   SearchSessionSparkApplicationJobsResponse,
   SearchJobsProjectsLocationsSessionsSparkApplicationsError,
   GcpOpContext,
-  SearchSessionSparkApplicationJobsResponse
+  JobData
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(
     6336,
@@ -6656,7 +6696,11 @@ export const searchJobsProjectsLocationsSessionsSparkApplications: API.Paginated
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "SearchJobsProjectsLocationsSessionsSparkApplications",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: {
+    inputToken: "pageToken",
+    outputToken: "nextPageToken",
+    items: "sparkApplicationJobs",
+  } as const,
 })) as any;
 
 export type SearchNativeSqlQueriesProjectsLocationsBatchesSparkApplicationsError =
@@ -6669,7 +6713,7 @@ export const searchNativeSqlQueriesProjectsLocationsBatchesSparkApplications: AP
   SearchSparkApplicationNativeSqlQueriesResponse,
   SearchNativeSqlQueriesProjectsLocationsBatchesSparkApplicationsError,
   GcpOpContext,
-  SearchSparkApplicationNativeSqlQueriesResponse
+  NativeSqlExecutionUiData
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(
     6368,
@@ -6683,7 +6727,11 @@ export const searchNativeSqlQueriesProjectsLocationsBatchesSparkApplications: AP
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "SearchNativeSqlQueriesProjectsLocationsBatchesSparkApplications",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: {
+    inputToken: "pageToken",
+    outputToken: "nextPageToken",
+    items: "sparkApplicationNativeSqlQueries",
+  } as const,
 })) as any;
 
 export type SearchNativeSqlQueriesProjectsLocationsSessionsSparkApplicationsError =
@@ -6696,7 +6744,7 @@ export const searchNativeSqlQueriesProjectsLocationsSessionsSparkApplications: A
   SearchSessionSparkApplicationNativeSqlQueriesResponse,
   SearchNativeSqlQueriesProjectsLocationsSessionsSparkApplicationsError,
   GcpOpContext,
-  SearchSessionSparkApplicationNativeSqlQueriesResponse
+  NativeSqlExecutionUiData
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(
     6432,
@@ -6714,7 +6762,11 @@ export const searchNativeSqlQueriesProjectsLocationsSessionsSparkApplications: A
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "SearchNativeSqlQueriesProjectsLocationsSessionsSparkApplications",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: {
+    inputToken: "pageToken",
+    outputToken: "nextPageToken",
+    items: "sparkApplicationNativeSqlQueries",
+  } as const,
 })) as any;
 
 export type SearchProjectsLocationsBatchesSparkApplicationsError =
@@ -6727,7 +6779,7 @@ export const searchProjectsLocationsBatchesSparkApplications: API.PaginatedOpera
   SearchSparkApplicationsResponse,
   SearchProjectsLocationsBatchesSparkApplicationsError,
   GcpOpContext,
-  SearchSparkApplicationsResponse
+  SparkApplication
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(
     6464,
@@ -6741,7 +6793,11 @@ export const searchProjectsLocationsBatchesSparkApplications: API.PaginatedOpera
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "SearchProjectsLocationsBatchesSparkApplications",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: {
+    inputToken: "pageToken",
+    outputToken: "nextPageToken",
+    items: "sparkApplications",
+  } as const,
 })) as any;
 
 export type SearchProjectsLocationsSessionsSparkApplicationsError =
@@ -6754,7 +6810,7 @@ export const searchProjectsLocationsSessionsSparkApplications: API.PaginatedOper
   SearchSessionSparkApplicationsResponse,
   SearchProjectsLocationsSessionsSparkApplicationsError,
   GcpOpContext,
-  SearchSessionSparkApplicationsResponse
+  SparkApplication
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(
     6528,
@@ -6768,7 +6824,11 @@ export const searchProjectsLocationsSessionsSparkApplications: API.PaginatedOper
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "SearchProjectsLocationsSessionsSparkApplications",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: {
+    inputToken: "pageToken",
+    outputToken: "nextPageToken",
+    items: "sparkApplications",
+  } as const,
 })) as any;
 
 export type SearchSqlQueriesProjectsLocationsBatchesSparkApplicationsError =
@@ -6781,7 +6841,7 @@ export const searchSqlQueriesProjectsLocationsBatchesSparkApplications: API.Pagi
   SearchSparkApplicationSqlQueriesResponse,
   SearchSqlQueriesProjectsLocationsBatchesSparkApplicationsError,
   GcpOpContext,
-  SearchSparkApplicationSqlQueriesResponse
+  SqlExecutionUiData
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(
     6560,
@@ -6795,7 +6855,11 @@ export const searchSqlQueriesProjectsLocationsBatchesSparkApplications: API.Pagi
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "SearchSqlQueriesProjectsLocationsBatchesSparkApplications",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: {
+    inputToken: "pageToken",
+    outputToken: "nextPageToken",
+    items: "sparkApplicationSqlQueries",
+  } as const,
 })) as any;
 
 export type SearchSqlQueriesProjectsLocationsSessionsSparkApplicationsError =
@@ -6808,7 +6872,7 @@ export const searchSqlQueriesProjectsLocationsSessionsSparkApplications: API.Pag
   SearchSessionSparkApplicationSqlQueriesResponse,
   SearchSqlQueriesProjectsLocationsSessionsSparkApplicationsError,
   GcpOpContext,
-  SearchSessionSparkApplicationSqlQueriesResponse
+  SqlExecutionUiData
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(
     96,
@@ -6822,7 +6886,11 @@ export const searchSqlQueriesProjectsLocationsSessionsSparkApplications: API.Pag
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "SearchSqlQueriesProjectsLocationsSessionsSparkApplications",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: {
+    inputToken: "pageToken",
+    outputToken: "nextPageToken",
+    items: "sparkApplicationSqlQueries",
+  } as const,
 })) as any;
 
 export type SearchStageAttemptsProjectsLocationsBatchesSparkApplicationsError =
@@ -6835,7 +6903,7 @@ export const searchStageAttemptsProjectsLocationsBatchesSparkApplications: API.P
   SearchSparkApplicationStageAttemptsResponse,
   SearchStageAttemptsProjectsLocationsBatchesSparkApplicationsError,
   GcpOpContext,
-  SearchSparkApplicationStageAttemptsResponse
+  StageData
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(
     128,
@@ -6849,7 +6917,11 @@ export const searchStageAttemptsProjectsLocationsBatchesSparkApplications: API.P
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "SearchStageAttemptsProjectsLocationsBatchesSparkApplications",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: {
+    inputToken: "pageToken",
+    outputToken: "nextPageToken",
+    items: "sparkApplicationStageAttempts",
+  } as const,
 })) as any;
 
 export type SearchStageAttemptsProjectsLocationsSessionsSparkApplicationsError =
@@ -6862,7 +6934,7 @@ export const searchStageAttemptsProjectsLocationsSessionsSparkApplications: API.
   SearchSessionSparkApplicationStageAttemptsResponse,
   SearchStageAttemptsProjectsLocationsSessionsSparkApplicationsError,
   GcpOpContext,
-  SearchSessionSparkApplicationStageAttemptsResponse
+  StageData
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(
     192,
@@ -6876,7 +6948,11 @@ export const searchStageAttemptsProjectsLocationsSessionsSparkApplications: API.
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "SearchStageAttemptsProjectsLocationsSessionsSparkApplications",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: {
+    inputToken: "pageToken",
+    outputToken: "nextPageToken",
+    items: "sparkApplicationStageAttempts",
+  } as const,
 })) as any;
 
 export type SearchStageAttemptTasksProjectsLocationsBatchesSparkApplicationsError =
@@ -6889,7 +6965,7 @@ export const searchStageAttemptTasksProjectsLocationsBatchesSparkApplications: A
   SearchSparkApplicationStageAttemptTasksResponse,
   SearchStageAttemptTasksProjectsLocationsBatchesSparkApplicationsError,
   GcpOpContext,
-  SearchSparkApplicationStageAttemptTasksResponse
+  TaskData
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(
     224,
@@ -6903,7 +6979,11 @@ export const searchStageAttemptTasksProjectsLocationsBatchesSparkApplications: A
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "SearchStageAttemptTasksProjectsLocationsBatchesSparkApplications",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: {
+    inputToken: "pageToken",
+    outputToken: "nextPageToken",
+    items: "sparkApplicationStageAttemptTasks",
+  } as const,
 })) as any;
 
 export type SearchStageAttemptTasksProjectsLocationsSessionsSparkApplicationsError =
@@ -6916,7 +6996,7 @@ export const searchStageAttemptTasksProjectsLocationsSessionsSparkApplications: 
   SearchSessionSparkApplicationStageAttemptTasksResponse,
   SearchStageAttemptTasksProjectsLocationsSessionsSparkApplicationsError,
   GcpOpContext,
-  SearchSessionSparkApplicationStageAttemptTasksResponse
+  TaskData
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(
     288,
@@ -6934,7 +7014,11 @@ export const searchStageAttemptTasksProjectsLocationsSessionsSparkApplications: 
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "SearchStageAttemptTasksProjectsLocationsSessionsSparkApplications",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: {
+    inputToken: "pageToken",
+    outputToken: "nextPageToken",
+    items: "sparkApplicationStageAttemptTasks",
+  } as const,
 })) as any;
 
 export type SearchStagesProjectsLocationsBatchesSparkApplicationsError =
@@ -6947,7 +7031,7 @@ export const searchStagesProjectsLocationsBatchesSparkApplications: API.Paginate
   SearchSparkApplicationStagesResponse,
   SearchStagesProjectsLocationsBatchesSparkApplicationsError,
   GcpOpContext,
-  SearchSparkApplicationStagesResponse
+  StageData
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(
     320,
@@ -6961,7 +7045,11 @@ export const searchStagesProjectsLocationsBatchesSparkApplications: API.Paginate
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "SearchStagesProjectsLocationsBatchesSparkApplications",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: {
+    inputToken: "pageToken",
+    outputToken: "nextPageToken",
+    items: "sparkApplicationStages",
+  } as const,
 })) as any;
 
 export type SearchStagesProjectsLocationsSessionsSparkApplicationsError =
@@ -6974,7 +7062,7 @@ export const searchStagesProjectsLocationsSessionsSparkApplications: API.Paginat
   SearchSessionSparkApplicationStagesResponse,
   SearchStagesProjectsLocationsSessionsSparkApplicationsError,
   GcpOpContext,
-  SearchSessionSparkApplicationStagesResponse
+  StageData
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(
     352,
@@ -6988,7 +7076,11 @@ export const searchStagesProjectsLocationsSessionsSparkApplications: API.Paginat
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "SearchStagesProjectsLocationsSessionsSparkApplications",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: {
+    inputToken: "pageToken",
+    outputToken: "nextPageToken",
+    items: "sparkApplicationStages",
+  } as const,
 })) as any;
 
 export type SetIamPolicyProjectsLocationsAutoscalingPoliciesError =

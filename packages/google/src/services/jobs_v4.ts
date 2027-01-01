@@ -1518,7 +1518,7 @@ export const listProjectsTenants: API.PaginatedOperationMethod<
   ListTenantsResponse,
   ListProjectsTenantsError,
   GcpOpContext,
-  ListTenantsResponse
+  Tenant
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(384, __c12, 0) as any as S.Schema<ListProjectsTenantsRequest>,
   output: __S(386, __c12, 2) as any as S.Schema<ListTenantsResponse>,
@@ -1528,7 +1528,7 @@ export const listProjectsTenants: API.PaginatedOperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListProjectsTenants",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: { inputToken: "pageToken", outputToken: "nextPageToken", items: "tenants" } as const,
 })) as any;
 
 export type ListProjectsTenantsCompaniesError =
@@ -1542,7 +1542,7 @@ export const listProjectsTenantsCompanies: API.PaginatedOperationMethod<
   ListCompaniesResponse,
   ListProjectsTenantsCompaniesError,
   GcpOpContext,
-  ListCompaniesResponse
+  Company
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(416, __c13, 0) as any as S.Schema<ListProjectsTenantsCompaniesRequest>,
   output: __S(418, __c13, 2) as any as S.Schema<ListCompaniesResponse>,
@@ -1552,7 +1552,11 @@ export const listProjectsTenantsCompanies: API.PaginatedOperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListProjectsTenantsCompanies",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: {
+    inputToken: "pageToken",
+    outputToken: "nextPageToken",
+    items: "companies",
+  } as const,
 })) as any;
 
 export type ListProjectsTenantsJobsError =
@@ -1566,7 +1570,7 @@ export const listProjectsTenantsJobs: API.PaginatedOperationMethod<
   ListJobsResponse,
   ListProjectsTenantsJobsError,
   GcpOpContext,
-  ListJobsResponse
+  Job
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(448, __c14, 0) as any as S.Schema<ListProjectsTenantsJobsRequest>,
   output: __S(449, __c14, 1) as any as S.Schema<ListJobsResponse>,
@@ -1576,7 +1580,7 @@ export const listProjectsTenantsJobs: API.PaginatedOperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListProjectsTenantsJobs",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: { inputToken: "pageToken", outputToken: "nextPageToken", items: "jobs" } as const,
 })) as any;
 
 export type PatchProjectsTenantsError =

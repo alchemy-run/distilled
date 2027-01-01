@@ -1018,7 +1018,7 @@ export const listProjectsLocationsJobs: API.PaginatedOperationMethod<
   ListJobsResponse,
   ListProjectsLocationsJobsError,
   GcpOpContext,
-  ListJobsResponse
+  Job
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(0, __c0, 0) as any as S.Schema<ListProjectsLocationsJobsRequest>,
   output: __S(2, __c0, 2) as any as S.Schema<ListJobsResponse>,
@@ -1028,7 +1028,7 @@ export const listProjectsLocationsJobs: API.PaginatedOperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListProjectsLocationsJobs",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: { inputToken: "pageToken", outputToken: "nextPageToken", items: "jobs" } as const,
 })) as any;
 
 export type ListProjectsLocationsJobTemplatesError = NotFound | Forbidden | GcpOpError;
@@ -1038,7 +1038,7 @@ export const listProjectsLocationsJobTemplates: API.PaginatedOperationMethod<
   ListJobTemplatesResponse,
   ListProjectsLocationsJobTemplatesError,
   GcpOpContext,
-  ListJobTemplatesResponse
+  JobTemplate
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(32, __c1, 0) as any as S.Schema<ListProjectsLocationsJobTemplatesRequest>,
   output: __S(34, __c1, 2) as any as S.Schema<ListJobTemplatesResponse>,
@@ -1048,7 +1048,11 @@ export const listProjectsLocationsJobTemplates: API.PaginatedOperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListProjectsLocationsJobTemplates",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: {
+    inputToken: "pageToken",
+    outputToken: "nextPageToken",
+    items: "jobTemplates",
+  } as const,
 })) as any;
 
 // Schema builders: each runs one schema initializer, on that schema's first use.

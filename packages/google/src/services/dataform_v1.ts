@@ -2892,7 +2892,7 @@ export const fetchHistoryProjectsLocationsRepositories: API.PaginatedOperationMe
   FetchRepositoryHistoryResponse,
   FetchHistoryProjectsLocationsRepositoriesError,
   GcpOpContext,
-  FetchRepositoryHistoryResponse
+  CommitLogEntry
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(1088, __c34, 0) as any as S.Schema<FetchHistoryProjectsLocationsRepositoriesRequest>,
   output: __S(1091, __c34, 3) as any as S.Schema<FetchRepositoryHistoryResponse>,
@@ -2902,7 +2902,7 @@ export const fetchHistoryProjectsLocationsRepositories: API.PaginatedOperationMe
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "FetchHistoryProjectsLocationsRepositories",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: { inputToken: "pageToken", outputToken: "nextPageToken", items: "commits" } as const,
 })) as any;
 
 export type FetchRemoteBranchesProjectsLocationsRepositoriesError =
@@ -3266,7 +3266,7 @@ export const listProjectsLocations: API.PaginatedOperationMethod<
   ListLocationsResponse,
   ListProjectsLocationsError,
   GcpOpContext,
-  ListLocationsResponse
+  Location
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(1856, __c58, 0) as any as S.Schema<ListProjectsLocationsRequest>,
   output: __S(1858, __c58, 2) as any as S.Schema<ListLocationsResponse>,
@@ -3276,7 +3276,11 @@ export const listProjectsLocations: API.PaginatedOperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListProjectsLocations",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: {
+    inputToken: "pageToken",
+    outputToken: "nextPageToken",
+    items: "locations",
+  } as const,
 })) as any;
 
 export type ListProjectsLocationsOperationsError = NotFound | Forbidden | GcpOpError;
@@ -3286,7 +3290,7 @@ export const listProjectsLocationsOperations: API.PaginatedOperationMethod<
   ListOperationsResponse,
   ListProjectsLocationsOperationsError,
   GcpOpContext,
-  ListOperationsResponse
+  Operation
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(1888, __c59, 0) as any as S.Schema<ListProjectsLocationsOperationsRequest>,
   output: __S(1890, __c59, 2) as any as S.Schema<ListOperationsResponse>,
@@ -3296,7 +3300,11 @@ export const listProjectsLocationsOperations: API.PaginatedOperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListProjectsLocationsOperations",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: {
+    inputToken: "pageToken",
+    outputToken: "nextPageToken",
+    items: "operations",
+  } as const,
 })) as any;
 
 export type ListProjectsLocationsRepositoriesError = NotFound | Forbidden | GcpOpError;
@@ -3306,7 +3314,7 @@ export const listProjectsLocationsRepositories: API.PaginatedOperationMethod<
   ListRepositoriesResponse,
   ListProjectsLocationsRepositoriesError,
   GcpOpContext,
-  ListRepositoriesResponse
+  Repository
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(1920, __c60, 0) as any as S.Schema<ListProjectsLocationsRepositoriesRequest>,
   output: __S(1922, __c60, 2) as any as S.Schema<ListRepositoriesResponse>,
@@ -3316,7 +3324,11 @@ export const listProjectsLocationsRepositories: API.PaginatedOperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListProjectsLocationsRepositories",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: {
+    inputToken: "pageToken",
+    outputToken: "nextPageToken",
+    items: "repositories",
+  } as const,
 })) as any;
 
 export type ListProjectsLocationsRepositoriesCompilationResultsError =
@@ -3329,7 +3341,7 @@ export const listProjectsLocationsRepositoriesCompilationResults: API.PaginatedO
   ListCompilationResultsResponse,
   ListProjectsLocationsRepositoriesCompilationResultsError,
   GcpOpContext,
-  ListCompilationResultsResponse
+  CompilationResult
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(
     1952,
@@ -3343,7 +3355,11 @@ export const listProjectsLocationsRepositoriesCompilationResults: API.PaginatedO
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListProjectsLocationsRepositoriesCompilationResults",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: {
+    inputToken: "pageToken",
+    outputToken: "nextPageToken",
+    items: "compilationResults",
+  } as const,
 })) as any;
 
 export type ListProjectsLocationsRepositoriesReleaseConfigsError =
@@ -3356,7 +3372,7 @@ export const listProjectsLocationsRepositoriesReleaseConfigs: API.PaginatedOpera
   ListReleaseConfigsResponse,
   ListProjectsLocationsRepositoriesReleaseConfigsError,
   GcpOpContext,
-  ListReleaseConfigsResponse
+  ReleaseConfig
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(
     1984,
@@ -3370,7 +3386,11 @@ export const listProjectsLocationsRepositoriesReleaseConfigs: API.PaginatedOpera
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListProjectsLocationsRepositoriesReleaseConfigs",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: {
+    inputToken: "pageToken",
+    outputToken: "nextPageToken",
+    items: "releaseConfigs",
+  } as const,
 })) as any;
 
 export type ListProjectsLocationsRepositoriesWorkflowConfigsError =
@@ -3383,7 +3403,7 @@ export const listProjectsLocationsRepositoriesWorkflowConfigs: API.PaginatedOper
   ListWorkflowConfigsResponse,
   ListProjectsLocationsRepositoriesWorkflowConfigsError,
   GcpOpContext,
-  ListWorkflowConfigsResponse
+  WorkflowConfig
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(
     2016,
@@ -3397,7 +3417,11 @@ export const listProjectsLocationsRepositoriesWorkflowConfigs: API.PaginatedOper
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListProjectsLocationsRepositoriesWorkflowConfigs",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: {
+    inputToken: "pageToken",
+    outputToken: "nextPageToken",
+    items: "workflowConfigs",
+  } as const,
 })) as any;
 
 export type ListProjectsLocationsRepositoriesWorkflowInvocationsError =
@@ -3410,7 +3434,7 @@ export const listProjectsLocationsRepositoriesWorkflowInvocations: API.Paginated
   ListWorkflowInvocationsResponse,
   ListProjectsLocationsRepositoriesWorkflowInvocationsError,
   GcpOpContext,
-  ListWorkflowInvocationsResponse
+  WorkflowInvocation
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(
     2048,
@@ -3424,7 +3448,11 @@ export const listProjectsLocationsRepositoriesWorkflowInvocations: API.Paginated
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListProjectsLocationsRepositoriesWorkflowInvocations",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: {
+    inputToken: "pageToken",
+    outputToken: "nextPageToken",
+    items: "workflowInvocations",
+  } as const,
 })) as any;
 
 export type ListProjectsLocationsRepositoriesWorkspacesError = NotFound | Forbidden | GcpOpError;
@@ -3434,7 +3462,7 @@ export const listProjectsLocationsRepositoriesWorkspaces: API.PaginatedOperation
   ListWorkspacesResponse,
   ListProjectsLocationsRepositoriesWorkspacesError,
   GcpOpContext,
-  ListWorkspacesResponse
+  Workspace
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(2080, __c65, 0) as any as S.Schema<ListProjectsLocationsRepositoriesWorkspacesRequest>,
   output: __S(2082, __c65, 2) as any as S.Schema<ListWorkspacesResponse>,
@@ -3444,7 +3472,11 @@ export const listProjectsLocationsRepositoriesWorkspaces: API.PaginatedOperation
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListProjectsLocationsRepositoriesWorkspaces",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: {
+    inputToken: "pageToken",
+    outputToken: "nextPageToken",
+    items: "workspaces",
+  } as const,
 })) as any;
 
 export type MakeDirectoryProjectsLocationsRepositoriesWorkspacesError =
@@ -3750,7 +3782,7 @@ export const queryContentsProjectsLocationsTeamFolders: API.PaginatedOperationMe
   QueryTeamFolderContentsResponse,
   QueryContentsProjectsLocationsTeamFoldersError,
   GcpOpContext,
-  QueryTeamFolderContentsResponse
+  TeamFolderContentsEntry
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(2752, __c86, 0) as any as S.Schema<QueryContentsProjectsLocationsTeamFoldersRequest>,
   output: __S(2755, __c86, 3) as any as S.Schema<QueryTeamFolderContentsResponse>,
@@ -3760,7 +3792,7 @@ export const queryContentsProjectsLocationsTeamFolders: API.PaginatedOperationMe
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "QueryContentsProjectsLocationsTeamFolders",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: { inputToken: "pageToken", outputToken: "nextPageToken", items: "entries" } as const,
 })) as any;
 
 export type QueryDirectoryContentsProjectsLocationsRepositoriesError =
@@ -3773,7 +3805,7 @@ export const queryDirectoryContentsProjectsLocationsRepositories: API.PaginatedO
   QueryRepositoryDirectoryContentsResponse,
   QueryDirectoryContentsProjectsLocationsRepositoriesError,
   GcpOpContext,
-  QueryRepositoryDirectoryContentsResponse
+  DirectoryEntry
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(
     2784,
@@ -3787,7 +3819,11 @@ export const queryDirectoryContentsProjectsLocationsRepositories: API.PaginatedO
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "QueryDirectoryContentsProjectsLocationsRepositories",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: {
+    inputToken: "pageToken",
+    outputToken: "nextPageToken",
+    items: "directoryEntries",
+  } as const,
 })) as any;
 
 export type QueryDirectoryContentsProjectsLocationsRepositoriesWorkspacesError =
@@ -3800,7 +3836,7 @@ export const queryDirectoryContentsProjectsLocationsRepositoriesWorkspaces: API.
   QueryDirectoryContentsResponse,
   QueryDirectoryContentsProjectsLocationsRepositoriesWorkspacesError,
   GcpOpContext,
-  QueryDirectoryContentsResponse
+  DirectoryEntry
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(
     2848,
@@ -3814,7 +3850,11 @@ export const queryDirectoryContentsProjectsLocationsRepositoriesWorkspaces: API.
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "QueryDirectoryContentsProjectsLocationsRepositoriesWorkspaces",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: {
+    inputToken: "pageToken",
+    outputToken: "nextPageToken",
+    items: "directoryEntries",
+  } as const,
 })) as any;
 
 export type QueryFolderContentsProjectsLocationsFoldersError = NotFound | Forbidden | GcpOpError;
@@ -3824,7 +3864,7 @@ export const queryFolderContentsProjectsLocationsFolders: API.PaginatedOperation
   QueryFolderContentsResponse,
   QueryFolderContentsProjectsLocationsFoldersError,
   GcpOpContext,
-  QueryFolderContentsResponse
+  FolderContentsEntry
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(2880, __c90, 0) as any as S.Schema<QueryFolderContentsProjectsLocationsFoldersRequest>,
   output: __S(2914, __c91, 2) as any as S.Schema<QueryFolderContentsResponse>,
@@ -3834,7 +3874,7 @@ export const queryFolderContentsProjectsLocationsFolders: API.PaginatedOperation
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "QueryFolderContentsProjectsLocationsFolders",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: { inputToken: "pageToken", outputToken: "nextPageToken", items: "entries" } as const,
 })) as any;
 
 export type QueryProjectsLocationsRepositoriesCompilationResultsError =
@@ -3847,7 +3887,7 @@ export const queryProjectsLocationsRepositoriesCompilationResults: API.Paginated
   QueryCompilationResultActionsResponse,
   QueryProjectsLocationsRepositoriesCompilationResultsError,
   GcpOpContext,
-  QueryCompilationResultActionsResponse
+  CompilationResultAction
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(
     2944,
@@ -3861,7 +3901,11 @@ export const queryProjectsLocationsRepositoriesCompilationResults: API.Paginated
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "QueryProjectsLocationsRepositoriesCompilationResults",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: {
+    inputToken: "pageToken",
+    outputToken: "nextPageToken",
+    items: "compilationResultActions",
+  } as const,
 })) as any;
 
 export type QueryProjectsLocationsRepositoriesWorkflowInvocationsError =
@@ -3874,7 +3918,7 @@ export const queryProjectsLocationsRepositoriesWorkflowInvocations: API.Paginate
   QueryWorkflowInvocationActionsResponse,
   QueryProjectsLocationsRepositoriesWorkflowInvocationsError,
   GcpOpContext,
-  QueryWorkflowInvocationActionsResponse
+  WorkflowInvocationAction
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(
     3008,
@@ -3888,7 +3932,11 @@ export const queryProjectsLocationsRepositoriesWorkflowInvocations: API.Paginate
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "QueryProjectsLocationsRepositoriesWorkflowInvocations",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: {
+    inputToken: "pageToken",
+    outputToken: "nextPageToken",
+    items: "workflowInvocationActions",
+  } as const,
 })) as any;
 
 export type QueryUserRootContentsProjectsLocationsError = NotFound | Forbidden | GcpOpError;
@@ -3898,7 +3946,7 @@ export const queryUserRootContentsProjectsLocations: API.PaginatedOperationMetho
   QueryUserRootContentsResponse,
   QueryUserRootContentsProjectsLocationsError,
   GcpOpContext,
-  QueryUserRootContentsResponse
+  FolderContentsEntry
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(3040, __c95, 0) as any as S.Schema<QueryUserRootContentsProjectsLocationsRequest>,
   output: __S(2914, __c91, 2) as any as S.Schema<QueryUserRootContentsResponse>,
@@ -3908,7 +3956,7 @@ export const queryUserRootContentsProjectsLocations: API.PaginatedOperationMetho
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "QueryUserRootContentsProjectsLocations",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: { inputToken: "pageToken", outputToken: "nextPageToken", items: "entries" } as const,
 })) as any;
 
 export type ReadFileProjectsLocationsRepositoriesError = NotFound | Forbidden | GcpOpError;
@@ -4045,7 +4093,7 @@ export const searchFilesProjectsLocationsRepositoriesWorkspaces: API.PaginatedOp
   SearchFilesResponse,
   SearchFilesProjectsLocationsRepositoriesWorkspacesError,
   GcpOpContext,
-  SearchFilesResponse
+  SearchResult
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(
     3264,
@@ -4059,7 +4107,11 @@ export const searchFilesProjectsLocationsRepositoriesWorkspaces: API.PaginatedOp
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "SearchFilesProjectsLocationsRepositoriesWorkspaces",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: {
+    inputToken: "pageToken",
+    outputToken: "nextPageToken",
+    items: "searchResults",
+  } as const,
 })) as any;
 
 export type SearchProjectsLocationsTeamFoldersError = NotFound | Forbidden | GcpOpError;
@@ -4069,7 +4121,7 @@ export const searchProjectsLocationsTeamFolders: API.PaginatedOperationMethod<
   SearchTeamFoldersResponse,
   SearchProjectsLocationsTeamFoldersError,
   GcpOpContext,
-  SearchTeamFoldersResponse
+  TeamFolderSearchResult
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(3296, __c103, 0) as any as S.Schema<SearchProjectsLocationsTeamFoldersRequest>,
   output: __S(3299, __c103, 3) as any as S.Schema<SearchTeamFoldersResponse>,
@@ -4079,7 +4131,7 @@ export const searchProjectsLocationsTeamFolders: API.PaginatedOperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "SearchProjectsLocationsTeamFolders",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: { inputToken: "pageToken", outputToken: "nextPageToken", items: "results" } as const,
 })) as any;
 
 export type SetIamPolicyProjectsLocationsFoldersError =

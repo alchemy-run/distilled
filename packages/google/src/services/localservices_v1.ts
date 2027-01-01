@@ -269,7 +269,7 @@ export const searchAccountReports: API.PaginatedOperationMethod<
   GoogleAdsHomeservicesLocalservicesV1SearchAccountReportsResponse,
   SearchAccountReportsError,
   GcpOpContext,
-  GoogleAdsHomeservicesLocalservicesV1SearchAccountReportsResponse
+  GoogleAdsHomeservicesLocalservicesV1AccountReport
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(0, __c0, 0) as any as S.Schema<SearchAccountReportsRequest>,
   output: __S(
@@ -283,7 +283,11 @@ export const searchAccountReports: API.PaginatedOperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "SearchAccountReports",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: {
+    inputToken: "pageToken",
+    outputToken: "nextPageToken",
+    items: "accountReports",
+  } as const,
 })) as any;
 
 export type SearchDetailedLeadReportsError = NotFound | Forbidden | GcpOpError;
@@ -293,7 +297,7 @@ export const searchDetailedLeadReports: API.PaginatedOperationMethod<
   GoogleAdsHomeservicesLocalservicesV1SearchDetailedLeadReportsResponse,
   SearchDetailedLeadReportsError,
   GcpOpContext,
-  GoogleAdsHomeservicesLocalservicesV1SearchDetailedLeadReportsResponse
+  GoogleAdsHomeservicesLocalservicesV1DetailedLeadReport
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(16, __c2, 0) as any as S.Schema<SearchDetailedLeadReportsRequest>,
   output: __S(
@@ -307,7 +311,11 @@ export const searchDetailedLeadReports: API.PaginatedOperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "SearchDetailedLeadReports",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: {
+    inputToken: "pageToken",
+    outputToken: "nextPageToken",
+    items: "detailedLeadReports",
+  } as const,
 })) as any;
 
 // Schema builders: each runs one schema initializer, on that schema's first use.

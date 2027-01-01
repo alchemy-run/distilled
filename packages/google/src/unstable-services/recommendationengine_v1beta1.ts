@@ -1059,7 +1059,7 @@ export const listProjectsLocationsCatalogs: API.PaginatedOperationMethod<
   GoogleCloudRecommendationengineV1beta1ListCatalogsResponse,
   ListProjectsLocationsCatalogsError,
   GcpOpContext,
-  GoogleCloudRecommendationengineV1beta1ListCatalogsResponse
+  GoogleCloudRecommendationengineV1beta1Catalog
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(160, __c10, 0) as any as S.Schema<ListProjectsLocationsCatalogsRequest>,
   output: __S(
@@ -1073,7 +1073,7 @@ export const listProjectsLocationsCatalogs: API.PaginatedOperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListProjectsLocationsCatalogs",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: { inputToken: "pageToken", outputToken: "nextPageToken", items: "catalogs" } as const,
 })) as any;
 
 export type ListProjectsLocationsCatalogsCatalogItemsError =
@@ -1087,7 +1087,7 @@ export const listProjectsLocationsCatalogsCatalogItems: API.PaginatedOperationMe
   GoogleCloudRecommendationengineV1beta1ListCatalogItemsResponse,
   ListProjectsLocationsCatalogsCatalogItemsError,
   GcpOpContext,
-  GoogleCloudRecommendationengineV1beta1ListCatalogItemsResponse
+  GoogleCloudRecommendationengineV1beta1CatalogItem
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(192, __c12, 0) as any as S.Schema<ListProjectsLocationsCatalogsCatalogItemsRequest>,
   output: __S(
@@ -1101,7 +1101,11 @@ export const listProjectsLocationsCatalogsCatalogItems: API.PaginatedOperationMe
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListProjectsLocationsCatalogsCatalogItems",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: {
+    inputToken: "pageToken",
+    outputToken: "nextPageToken",
+    items: "catalogItems",
+  } as const,
 })) as any;
 
 export type ListProjectsLocationsCatalogsEventStoresOperationsError =
@@ -1115,7 +1119,7 @@ export const listProjectsLocationsCatalogsEventStoresOperations: API.PaginatedOp
   GoogleLongrunningListOperationsResponse,
   ListProjectsLocationsCatalogsEventStoresOperationsError,
   GcpOpContext,
-  GoogleLongrunningListOperationsResponse
+  GoogleLongrunningOperation
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(
     208,
@@ -1129,7 +1133,11 @@ export const listProjectsLocationsCatalogsEventStoresOperations: API.PaginatedOp
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListProjectsLocationsCatalogsEventStoresOperations",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: {
+    inputToken: "pageToken",
+    outputToken: "nextPageToken",
+    items: "operations",
+  } as const,
 })) as any;
 
 export type ListProjectsLocationsCatalogsEventStoresPredictionApiKeyRegistrationsError =
@@ -1143,7 +1151,7 @@ export const listProjectsLocationsCatalogsEventStoresPredictionApiKeyRegistratio
   GoogleCloudRecommendationengineV1beta1ListPredictionApiKeyRegistrationsResponse,
   ListProjectsLocationsCatalogsEventStoresPredictionApiKeyRegistrationsError,
   GcpOpContext,
-  GoogleCloudRecommendationengineV1beta1ListPredictionApiKeyRegistrationsResponse
+  GoogleCloudRecommendationengineV1beta1PredictionApiKeyRegistration
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(
     240,
@@ -1161,7 +1169,11 @@ export const listProjectsLocationsCatalogsEventStoresPredictionApiKeyRegistratio
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListProjectsLocationsCatalogsEventStoresPredictionApiKeyRegistrations",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: {
+    inputToken: "pageToken",
+    outputToken: "nextPageToken",
+    items: "predictionApiKeyRegistrations",
+  } as const,
 })) as any;
 
 export type ListProjectsLocationsCatalogsEventStoresUserEventsError =
@@ -1175,7 +1187,7 @@ export const listProjectsLocationsCatalogsEventStoresUserEvents: API.PaginatedOp
   GoogleCloudRecommendationengineV1beta1ListUserEventsResponse,
   ListProjectsLocationsCatalogsEventStoresUserEventsError,
   GcpOpContext,
-  GoogleCloudRecommendationengineV1beta1ListUserEventsResponse
+  GoogleCloudRecommendationengineV1beta1UserEvent
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(
     256,
@@ -1193,7 +1205,11 @@ export const listProjectsLocationsCatalogsEventStoresUserEvents: API.PaginatedOp
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListProjectsLocationsCatalogsEventStoresUserEvents",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: {
+    inputToken: "pageToken",
+    outputToken: "nextPageToken",
+    items: "userEvents",
+  } as const,
 })) as any;
 
 export type ListProjectsLocationsCatalogsOperationsError =
@@ -1207,7 +1223,7 @@ export const listProjectsLocationsCatalogsOperations: API.PaginatedOperationMeth
   GoogleLongrunningListOperationsResponse,
   ListProjectsLocationsCatalogsOperationsError,
   GcpOpContext,
-  GoogleLongrunningListOperationsResponse
+  GoogleLongrunningOperation
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(272, __c17, 0) as any as S.Schema<ListProjectsLocationsCatalogsOperationsRequest>,
   output: __S(225, __c14, 1) as any as S.Schema<GoogleLongrunningListOperationsResponse>,
@@ -1217,7 +1233,11 @@ export const listProjectsLocationsCatalogsOperations: API.PaginatedOperationMeth
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListProjectsLocationsCatalogsOperations",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: {
+    inputToken: "pageToken",
+    outputToken: "nextPageToken",
+    items: "operations",
+  } as const,
 })) as any;
 
 export type PatchProjectsLocationsCatalogsError =
@@ -1281,7 +1301,7 @@ export const predictProjectsLocationsCatalogsEventStoresPlacements: API.Paginate
   GoogleCloudRecommendationengineV1beta1PredictResponse,
   PredictProjectsLocationsCatalogsEventStoresPlacementsError,
   GcpOpContext,
-  GoogleCloudRecommendationengineV1beta1PredictResponse
+  GoogleCloudRecommendationengineV1beta1PredictResponsePredictionResult
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(
     322,
@@ -1299,7 +1319,7 @@ export const predictProjectsLocationsCatalogsEventStoresPlacements: API.Paginate
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "PredictProjectsLocationsCatalogsEventStoresPlacements",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: { inputToken: "pageToken", outputToken: "nextPageToken", items: "results" } as const,
 })) as any;
 
 export type PurgeProjectsLocationsCatalogsEventStoresUserEventsError =

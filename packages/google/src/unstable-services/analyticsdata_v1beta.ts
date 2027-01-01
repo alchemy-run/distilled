@@ -1152,7 +1152,7 @@ export const listPropertiesAudienceExports: API.PaginatedOperationMethod<
   ListAudienceExportsResponse,
   ListPropertiesAudienceExportsError,
   GcpOpContext,
-  ListAudienceExportsResponse
+  AudienceExport
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(0, __c0, 0) as any as S.Schema<ListPropertiesAudienceExportsRequest>,
   output: __S(2, __c0, 2) as any as S.Schema<ListAudienceExportsResponse>,
@@ -1162,7 +1162,11 @@ export const listPropertiesAudienceExports: API.PaginatedOperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListPropertiesAudienceExports",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: {
+    inputToken: "pageToken",
+    outputToken: "nextPageToken",
+    items: "audienceExports",
+  } as const,
 })) as any;
 
 export type QueryPropertiesAudienceExportsError =

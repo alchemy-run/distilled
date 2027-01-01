@@ -858,7 +858,7 @@ export const listProcesses: API.PaginatedOperationMethod<
   ListUserProcessesResponse,
   ListProcessesError,
   GcpOpContext,
-  ListUserProcessesResponse
+  GoogleAppsScriptTypeProcess
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(48, __c3, 0) as any as S.Schema<ListProcessesRequest>,
   output: __S(67, __c4, 3) as any as S.Schema<ListUserProcessesResponse>,
@@ -868,7 +868,11 @@ export const listProcesses: API.PaginatedOperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListProcesses",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: {
+    inputToken: "pageToken",
+    outputToken: "nextPageToken",
+    items: "processes",
+  } as const,
 })) as any;
 
 export type ListProjectsDeploymentsError = NotFound | Forbidden | GcpOpError;
@@ -878,7 +882,7 @@ export const listProjectsDeployments: API.PaginatedOperationMethod<
   ListDeploymentsResponse,
   ListProjectsDeploymentsError,
   GcpOpContext,
-  ListDeploymentsResponse
+  Deployment
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(80, __c5, 0) as any as S.Schema<ListProjectsDeploymentsRequest>,
   output: __S(82, __c5, 2) as any as S.Schema<ListDeploymentsResponse>,
@@ -888,7 +892,11 @@ export const listProjectsDeployments: API.PaginatedOperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListProjectsDeployments",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: {
+    inputToken: "pageToken",
+    outputToken: "nextPageToken",
+    items: "deployments",
+  } as const,
 })) as any;
 
 export type ListProjectsVersionsError = NotFound | Forbidden | GcpOpError;
@@ -898,7 +906,7 @@ export const listProjectsVersions: API.PaginatedOperationMethod<
   ListVersionsResponse,
   ListProjectsVersionsError,
   GcpOpContext,
-  ListVersionsResponse
+  Version
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(96, __c6, 0) as any as S.Schema<ListProjectsVersionsRequest>,
   output: __S(98, __c6, 2) as any as S.Schema<ListVersionsResponse>,
@@ -908,7 +916,7 @@ export const listProjectsVersions: API.PaginatedOperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListProjectsVersions",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: { inputToken: "pageToken", outputToken: "nextPageToken", items: "versions" } as const,
 })) as any;
 
 export type ListScriptProcessesProcessesError = NotFound | Forbidden | GcpOpError;
@@ -918,7 +926,7 @@ export const listScriptProcessesProcesses: API.PaginatedOperationMethod<
   ListScriptProcessesResponse,
   ListScriptProcessesProcessesError,
   GcpOpContext,
-  ListScriptProcessesResponse
+  GoogleAppsScriptTypeProcess
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(112, __c7, 0) as any as S.Schema<ListScriptProcessesProcessesRequest>,
   output: __S(67, __c4, 3) as any as S.Schema<ListScriptProcessesResponse>,
@@ -928,7 +936,11 @@ export const listScriptProcessesProcesses: API.PaginatedOperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListScriptProcessesProcesses",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: {
+    inputToken: "pageToken",
+    outputToken: "nextPageToken",
+    items: "processes",
+  } as const,
 })) as any;
 
 export type RunScriptsError = NotFound | Forbidden | BadRequest | Conflict | GcpOpError;

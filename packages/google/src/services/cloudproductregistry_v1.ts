@@ -287,7 +287,7 @@ export const listLogicalProducts: API.PaginatedOperationMethod<
   ListLogicalProductsResponse,
   ListLogicalProductsError,
   GcpOpContext,
-  ListLogicalProductsResponse
+  LogicalProduct
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(32, __c8, 0) as any as S.Schema<ListLogicalProductsRequest>,
   output: __S(34, __c8, 2) as any as S.Schema<ListLogicalProductsResponse>,
@@ -297,7 +297,11 @@ export const listLogicalProducts: API.PaginatedOperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListLogicalProducts",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: {
+    inputToken: "pageToken",
+    outputToken: "nextPageToken",
+    items: "logicalProducts",
+  } as const,
 })) as any;
 
 export type ListLogicalProductsVariantsError = NotFound | Forbidden | GcpOpError;
@@ -307,7 +311,7 @@ export const listLogicalProductsVariants: API.PaginatedOperationMethod<
   ListLogicalProductVariantsResponse,
   ListLogicalProductsVariantsError,
   GcpOpContext,
-  ListLogicalProductVariantsResponse
+  LogicalProductVariant
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(36, __c9, 0) as any as S.Schema<ListLogicalProductsVariantsRequest>,
   output: __S(38, __c9, 2) as any as S.Schema<ListLogicalProductVariantsResponse>,
@@ -317,7 +321,11 @@ export const listLogicalProductsVariants: API.PaginatedOperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListLogicalProductsVariants",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: {
+    inputToken: "pageToken",
+    outputToken: "nextPageToken",
+    items: "logicalProductVariants",
+  } as const,
 })) as any;
 
 export type ListProductSuitesError = NotFound | Forbidden | GcpOpError;
@@ -327,7 +335,7 @@ export const listProductSuites: API.PaginatedOperationMethod<
   ListProductSuitesResponse,
   ListProductSuitesError,
   GcpOpContext,
-  ListProductSuitesResponse
+  ProductSuite
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(40, __c10, 0) as any as S.Schema<ListProductSuitesRequest>,
   output: __S(42, __c10, 2) as any as S.Schema<ListProductSuitesResponse>,
@@ -337,7 +345,11 @@ export const listProductSuites: API.PaginatedOperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListProductSuites",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: {
+    inputToken: "pageToken",
+    outputToken: "nextPageToken",
+    items: "productSuites",
+  } as const,
 })) as any;
 
 export type LookupEntityLogicalProductsError = NotFound | Forbidden | GcpOpError;

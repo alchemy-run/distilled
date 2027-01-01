@@ -252,7 +252,7 @@ export const listAccountsNotificationsubscriptions: API.PaginatedOperationMethod
   ListNotificationSubscriptionsResponse,
   ListAccountsNotificationsubscriptionsError,
   GcpOpContext,
-  ListNotificationSubscriptionsResponse
+  NotificationSubscription
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(16, __c4, 0) as any as S.Schema<ListAccountsNotificationsubscriptionsRequest>,
   output: __S(18, __c4, 2) as any as S.Schema<ListNotificationSubscriptionsResponse>,
@@ -262,7 +262,11 @@ export const listAccountsNotificationsubscriptions: API.PaginatedOperationMethod
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListAccountsNotificationsubscriptions",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: {
+    inputToken: "pageToken",
+    outputToken: "nextPageToken",
+    items: "notificationSubscriptions",
+  } as const,
 })) as any;
 
 export type PatchAccountsNotificationsubscriptionsError =

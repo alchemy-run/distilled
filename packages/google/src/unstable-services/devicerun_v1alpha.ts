@@ -1234,7 +1234,7 @@ export const listProjectsLocations: API.PaginatedOperationMethod<
   ListLocationsResponse,
   ListProjectsLocationsError,
   GcpOpContext,
-  ListLocationsResponse
+  Location
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(288, __c9, 0) as any as S.Schema<ListProjectsLocationsRequest>,
   output: __S(290, __c9, 2) as any as S.Schema<ListLocationsResponse>,
@@ -1244,7 +1244,11 @@ export const listProjectsLocations: API.PaginatedOperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListProjectsLocations",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: {
+    inputToken: "pageToken",
+    outputToken: "nextPageToken",
+    items: "locations",
+  } as const,
 })) as any;
 
 export type ListProjectsLocationsDevicesError = NotFound | Forbidden | GcpOpError;
@@ -1254,7 +1258,7 @@ export const listProjectsLocationsDevices: API.PaginatedOperationMethod<
   CatalogListDevicesResponse,
   ListProjectsLocationsDevicesError,
   GcpOpContext,
-  CatalogListDevicesResponse
+  CatalogDevice
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(320, __c10, 0) as any as S.Schema<ListProjectsLocationsDevicesRequest>,
   output: __S(322, __c10, 2) as any as S.Schema<CatalogListDevicesResponse>,
@@ -1264,7 +1268,7 @@ export const listProjectsLocationsDevices: API.PaginatedOperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListProjectsLocationsDevices",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: { inputToken: "pageToken", outputToken: "nextPageToken", items: "devices" } as const,
 })) as any;
 
 export type ListProjectsLocationsOperationsError = NotFound | Forbidden | GcpOpError;
@@ -1274,7 +1278,7 @@ export const listProjectsLocationsOperations: API.PaginatedOperationMethod<
   GoogleLongrunningListOperationsResponse,
   ListProjectsLocationsOperationsError,
   GcpOpContext,
-  GoogleLongrunningListOperationsResponse
+  GoogleLongrunningOperation
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(352, __c11, 0) as any as S.Schema<ListProjectsLocationsOperationsRequest>,
   output: __S(354, __c11, 2) as any as S.Schema<GoogleLongrunningListOperationsResponse>,
@@ -1284,7 +1288,11 @@ export const listProjectsLocationsOperations: API.PaginatedOperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListProjectsLocationsOperations",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: {
+    inputToken: "pageToken",
+    outputToken: "nextPageToken",
+    items: "operations",
+  } as const,
 })) as any;
 
 export type ListProjectsLocationsSessionsError = NotFound | Forbidden | GcpOpError;
@@ -1294,7 +1302,7 @@ export const listProjectsLocationsSessions: API.PaginatedOperationMethod<
   ListSessionsResponse,
   ListProjectsLocationsSessionsError,
   GcpOpContext,
-  ListSessionsResponse
+  Session
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(384, __c12, 0) as any as S.Schema<ListProjectsLocationsSessionsRequest>,
   output: __S(385, __c12, 1) as any as S.Schema<ListSessionsResponse>,
@@ -1304,7 +1312,7 @@ export const listProjectsLocationsSessions: API.PaginatedOperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListProjectsLocationsSessions",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: { inputToken: "pageToken", outputToken: "nextPageToken", items: "sessions" } as const,
 })) as any;
 
 export type ListProjectsLocationsSoftwareVersionsError = NotFound | Forbidden | GcpOpError;
@@ -1314,7 +1322,7 @@ export const listProjectsLocationsSoftwareVersions: API.PaginatedOperationMethod
   CatalogListSoftwareVersionsResponse,
   ListProjectsLocationsSoftwareVersionsError,
   GcpOpContext,
-  CatalogListSoftwareVersionsResponse
+  CatalogSoftwareVersion
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(416, __c13, 0) as any as S.Schema<ListProjectsLocationsSoftwareVersionsRequest>,
   output: __S(418, __c13, 2) as any as S.Schema<CatalogListSoftwareVersionsResponse>,
@@ -1324,7 +1332,11 @@ export const listProjectsLocationsSoftwareVersions: API.PaginatedOperationMethod
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListProjectsLocationsSoftwareVersions",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: {
+    inputToken: "pageToken",
+    outputToken: "nextPageToken",
+    items: "softwareVersions",
+  } as const,
 })) as any;
 
 // Schema builders: each runs one schema initializer, on that schema's first use.

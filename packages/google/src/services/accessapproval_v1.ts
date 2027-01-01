@@ -1085,7 +1085,7 @@ export const listFoldersApprovalRequests: API.PaginatedOperationMethod<
   ListApprovalRequestsResponse,
   ListFoldersApprovalRequestsError,
   GcpOpContext,
-  ListApprovalRequestsResponse
+  ApprovalRequest
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(272, __c17, 0) as any as S.Schema<ListFoldersApprovalRequestsRequest>,
   output: __S(289, __c18, 1) as any as S.Schema<ListApprovalRequestsResponse>,
@@ -1095,7 +1095,11 @@ export const listFoldersApprovalRequests: API.PaginatedOperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListFoldersApprovalRequests",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: {
+    inputToken: "pageToken",
+    outputToken: "nextPageToken",
+    items: "approvalRequests",
+  } as const,
 })) as any;
 
 export type ListOrganizationsApprovalRequestsError = NotFound | Forbidden | GcpOpError;
@@ -1105,7 +1109,7 @@ export const listOrganizationsApprovalRequests: API.PaginatedOperationMethod<
   ListApprovalRequestsResponse,
   ListOrganizationsApprovalRequestsError,
   GcpOpContext,
-  ListApprovalRequestsResponse
+  ApprovalRequest
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(304, __c19, 0) as any as S.Schema<ListOrganizationsApprovalRequestsRequest>,
   output: __S(289, __c18, 1) as any as S.Schema<ListApprovalRequestsResponse>,
@@ -1115,7 +1119,11 @@ export const listOrganizationsApprovalRequests: API.PaginatedOperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListOrganizationsApprovalRequests",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: {
+    inputToken: "pageToken",
+    outputToken: "nextPageToken",
+    items: "approvalRequests",
+  } as const,
 })) as any;
 
 export type ListProjectsApprovalRequestsError = NotFound | Forbidden | GcpOpError;
@@ -1125,7 +1133,7 @@ export const listProjectsApprovalRequests: API.PaginatedOperationMethod<
   ListApprovalRequestsResponse,
   ListProjectsApprovalRequestsError,
   GcpOpContext,
-  ListApprovalRequestsResponse
+  ApprovalRequest
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(320, __c20, 0) as any as S.Schema<ListProjectsApprovalRequestsRequest>,
   output: __S(289, __c18, 1) as any as S.Schema<ListApprovalRequestsResponse>,
@@ -1135,7 +1143,11 @@ export const listProjectsApprovalRequests: API.PaginatedOperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListProjectsApprovalRequests",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: {
+    inputToken: "pageToken",
+    outputToken: "nextPageToken",
+    items: "approvalRequests",
+  } as const,
 })) as any;
 
 export type UpdateAccessApprovalSettingsFoldersError =

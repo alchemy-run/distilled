@@ -718,7 +718,7 @@ export const listPhotos: API.PaginatedOperationMethod<
   ListPhotosResponse,
   ListPhotosError,
   GcpOpContext,
-  ListPhotosResponse
+  Photo
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(48, __c3, 0) as any as S.Schema<ListPhotosRequest>,
   output: __S(49, __c3, 1) as any as S.Schema<ListPhotosResponse>,
@@ -728,7 +728,7 @@ export const listPhotos: API.PaginatedOperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListPhotos",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: { inputToken: "pageToken", outputToken: "nextPageToken", items: "photos" } as const,
 })) as any;
 
 export type ListPhotoSequencesError = NotFound | Forbidden | GcpOpError;
@@ -738,7 +738,7 @@ export const listPhotoSequences: API.PaginatedOperationMethod<
   ListPhotoSequencesResponse,
   ListPhotoSequencesError,
   GcpOpContext,
-  ListPhotoSequencesResponse
+  Operation
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(64, __c4, 0) as any as S.Schema<ListPhotoSequencesRequest>,
   output: __S(66, __c4, 2) as any as S.Schema<ListPhotoSequencesResponse>,
@@ -748,7 +748,11 @@ export const listPhotoSequences: API.PaginatedOperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListPhotoSequences",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: {
+    inputToken: "pageToken",
+    outputToken: "nextPageToken",
+    items: "photoSequences",
+  } as const,
 })) as any;
 
 export type StartUploadPhotoError = NotFound | Forbidden | BadRequest | Conflict | GcpOpError;

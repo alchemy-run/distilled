@@ -738,7 +738,7 @@ export const listProjectsScanConfigs: API.PaginatedOperationMethod<
   ListScanConfigsResponse,
   ListProjectsScanConfigsError,
   GcpOpContext,
-  ListScanConfigsResponse
+  ScanConfig
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(0, __c0, 0) as any as S.Schema<ListProjectsScanConfigsRequest>,
   output: __S(2, __c0, 2) as any as S.Schema<ListScanConfigsResponse>,
@@ -748,7 +748,11 @@ export const listProjectsScanConfigs: API.PaginatedOperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListProjectsScanConfigs",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: {
+    inputToken: "pageToken",
+    outputToken: "nextPageToken",
+    items: "scanConfigs",
+  } as const,
 })) as any;
 
 export type ListProjectsScanConfigsScanRunsError = NotFound | Forbidden | GcpOpError;
@@ -758,7 +762,7 @@ export const listProjectsScanConfigsScanRuns: API.PaginatedOperationMethod<
   ListScanRunsResponse,
   ListProjectsScanConfigsScanRunsError,
   GcpOpContext,
-  ListScanRunsResponse
+  ScanRun
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(16, __c1, 0) as any as S.Schema<ListProjectsScanConfigsScanRunsRequest>,
   output: __S(18, __c1, 2) as any as S.Schema<ListScanRunsResponse>,
@@ -768,7 +772,7 @@ export const listProjectsScanConfigsScanRuns: API.PaginatedOperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListProjectsScanConfigsScanRuns",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: { inputToken: "pageToken", outputToken: "nextPageToken", items: "scanRuns" } as const,
 })) as any;
 
 export type ListProjectsScanConfigsScanRunsCrawledUrlsError = NotFound | Forbidden | GcpOpError;
@@ -778,7 +782,7 @@ export const listProjectsScanConfigsScanRunsCrawledUrls: API.PaginatedOperationM
   ListCrawledUrlsResponse,
   ListProjectsScanConfigsScanRunsCrawledUrlsError,
   GcpOpContext,
-  ListCrawledUrlsResponse
+  CrawledUrl
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(32, __c2, 0) as any as S.Schema<ListProjectsScanConfigsScanRunsCrawledUrlsRequest>,
   output: __S(35, __c2, 3) as any as S.Schema<ListCrawledUrlsResponse>,
@@ -788,7 +792,11 @@ export const listProjectsScanConfigsScanRunsCrawledUrls: API.PaginatedOperationM
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListProjectsScanConfigsScanRunsCrawledUrls",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: {
+    inputToken: "pageToken",
+    outputToken: "nextPageToken",
+    items: "crawledUrls",
+  } as const,
 })) as any;
 
 export type ListProjectsScanConfigsScanRunsFindingsError = NotFound | Forbidden | GcpOpError;
@@ -798,7 +806,7 @@ export const listProjectsScanConfigsScanRunsFindings: API.PaginatedOperationMeth
   ListFindingsResponse,
   ListProjectsScanConfigsScanRunsFindingsError,
   GcpOpContext,
-  ListFindingsResponse
+  Finding
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(48, __c3, 0) as any as S.Schema<ListProjectsScanConfigsScanRunsFindingsRequest>,
   output: __S(50, __c3, 2) as any as S.Schema<ListFindingsResponse>,
@@ -808,7 +816,7 @@ export const listProjectsScanConfigsScanRunsFindings: API.PaginatedOperationMeth
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListProjectsScanConfigsScanRunsFindings",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: { inputToken: "pageToken", outputToken: "nextPageToken", items: "findings" } as const,
 })) as any;
 
 export type ListProjectsScanConfigsScanRunsFindingTypeStatsError =

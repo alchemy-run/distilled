@@ -1704,7 +1704,7 @@ export const listProjectsAppsDebugTokens: API.PaginatedOperationMethod<
   GoogleFirebaseAppcheckV1ListDebugTokensResponse,
   ListProjectsAppsDebugTokensError,
   GcpOpContext,
-  GoogleFirebaseAppcheckV1ListDebugTokensResponse
+  GoogleFirebaseAppcheckV1DebugToken
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(320, __c40, 0) as any as S.Schema<ListProjectsAppsDebugTokensRequest>,
   output: __S(322, __c40, 2) as any as S.Schema<GoogleFirebaseAppcheckV1ListDebugTokensResponse>,
@@ -1714,7 +1714,11 @@ export const listProjectsAppsDebugTokens: API.PaginatedOperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListProjectsAppsDebugTokens",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: {
+    inputToken: "pageToken",
+    outputToken: "nextPageToken",
+    items: "debugTokens",
+  } as const,
 })) as any;
 
 export type ListProjectsServicesError = NotFound | Forbidden | ServiceDisabled | GcpOpError;
@@ -1724,7 +1728,7 @@ export const listProjectsServices: API.PaginatedOperationMethod<
   GoogleFirebaseAppcheckV1ListServicesResponse,
   ListProjectsServicesError,
   GcpOpContext,
-  GoogleFirebaseAppcheckV1ListServicesResponse
+  GoogleFirebaseAppcheckV1Service
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(328, __c41, 0) as any as S.Schema<ListProjectsServicesRequest>,
   output: __S(329, __c41, 1) as any as S.Schema<GoogleFirebaseAppcheckV1ListServicesResponse>,
@@ -1734,7 +1738,7 @@ export const listProjectsServices: API.PaginatedOperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListProjectsServices",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: { inputToken: "pageToken", outputToken: "nextPageToken", items: "services" } as const,
 })) as any;
 
 export type ListProjectsServicesResourcePoliciesError =
@@ -1748,7 +1752,7 @@ export const listProjectsServicesResourcePolicies: API.PaginatedOperationMethod<
   GoogleFirebaseAppcheckV1ListResourcePoliciesResponse,
   ListProjectsServicesResourcePoliciesError,
   GcpOpContext,
-  GoogleFirebaseAppcheckV1ListResourcePoliciesResponse
+  GoogleFirebaseAppcheckV1ResourcePolicy
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(336, __c42, 0) as any as S.Schema<ListProjectsServicesResourcePoliciesRequest>,
   output: __S(
@@ -1762,7 +1766,11 @@ export const listProjectsServicesResourcePolicies: API.PaginatedOperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListProjectsServicesResourcePolicies",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: {
+    inputToken: "pageToken",
+    outputToken: "nextPageToken",
+    items: "resourcePolicies",
+  } as const,
 })) as any;
 
 export type MintAppCheckTokenProjectsAppsError =

@@ -292,7 +292,7 @@ export type AchievementConfigurationList = Array<AchievementConfiguration>;
 /** A ListConfigurations response. */
 export interface AchievementConfigurationListResponse {
   /** The achievement configurations. */
-  items: AchievementConfigurationList;
+  items?: AchievementConfigurationList | undefined;
   /** Uniquely identifies the type of this resource. Value is always the fixed string `gamesConfiguration#achievementConfigurationListResponse`. */
   kind?: string | undefined;
   /** The pagination token for the next page of results. */
@@ -312,7 +312,7 @@ export type LeaderboardConfigurationList = Array<LeaderboardConfiguration>;
 /** A ListConfigurations response. */
 export interface LeaderboardConfigurationListResponse {
   /** The leaderboard configurations. */
-  items: LeaderboardConfigurationList;
+  items?: LeaderboardConfigurationList | undefined;
   /** Uniquely identifies the type of this resource. Value is always the fixed string `gamesConfiguration#leaderboardConfigurationListResponse`. */
   kind?: string | undefined;
   /** The pagination token for the next page of results. */
@@ -567,7 +567,7 @@ function __c0(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          items: __S(1, __c0, 1),
+          items: S.optional(__S(1, __c0, 1)),
           kind: S.optional(S.String),
           nextPageToken: S.optional(S.String),
         }),
@@ -596,7 +596,7 @@ function __c1(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          items: __S(5, __c1, 1),
+          items: S.optional(__S(5, __c1, 1)),
           kind: S.optional(S.String),
           nextPageToken: S.optional(S.String),
         }),

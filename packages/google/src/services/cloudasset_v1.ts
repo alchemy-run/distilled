@@ -2045,7 +2045,7 @@ export const analyzeOrgPoliciesV1: API.PaginatedOperationMethod<
   AnalyzeOrgPoliciesResponse,
   AnalyzeOrgPoliciesV1Error,
   GcpOpContext,
-  AnalyzeOrgPoliciesResponse
+  OrgPolicyResult
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(1152, __c36, 0) as any as S.Schema<AnalyzeOrgPoliciesV1Request>,
   output: __S(1155, __c36, 3) as any as S.Schema<AnalyzeOrgPoliciesResponse>,
@@ -2055,7 +2055,11 @@ export const analyzeOrgPoliciesV1: API.PaginatedOperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "AnalyzeOrgPoliciesV1",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: {
+    inputToken: "pageToken",
+    outputToken: "nextPageToken",
+    items: "orgPolicyResults",
+  } as const,
 })) as any;
 
 export type AnalyzeOrgPolicyGovernedAssetsV1Error = NotFound | Forbidden | GcpOpError;
@@ -2065,7 +2069,7 @@ export const analyzeOrgPolicyGovernedAssetsV1: API.PaginatedOperationMethod<
   AnalyzeOrgPolicyGovernedAssetsResponse,
   AnalyzeOrgPolicyGovernedAssetsV1Error,
   GcpOpContext,
-  AnalyzeOrgPolicyGovernedAssetsResponse
+  GoogleCloudAssetV1AnalyzeOrgPolicyGovernedAssetsResponseGovernedAsset
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(1280, __c40, 0) as any as S.Schema<AnalyzeOrgPolicyGovernedAssetsV1Request>,
   output: __S(1285, __c40, 5) as any as S.Schema<AnalyzeOrgPolicyGovernedAssetsResponse>,
@@ -2075,7 +2079,11 @@ export const analyzeOrgPolicyGovernedAssetsV1: API.PaginatedOperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "AnalyzeOrgPolicyGovernedAssetsV1",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: {
+    inputToken: "pageToken",
+    outputToken: "nextPageToken",
+    items: "governedAssets",
+  } as const,
 })) as any;
 
 export type AnalyzeOrgPolicyGovernedContainersV1Error = NotFound | Forbidden | GcpOpError;
@@ -2085,7 +2093,7 @@ export const analyzeOrgPolicyGovernedContainersV1: API.PaginatedOperationMethod<
   AnalyzeOrgPolicyGovernedContainersResponse,
   AnalyzeOrgPolicyGovernedContainersV1Error,
   GcpOpContext,
-  AnalyzeOrgPolicyGovernedContainersResponse
+  GoogleCloudAssetV1GovernedContainer
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(1376, __c43, 0) as any as S.Schema<AnalyzeOrgPolicyGovernedContainersV1Request>,
   output: __S(1379, __c43, 3) as any as S.Schema<AnalyzeOrgPolicyGovernedContainersResponse>,
@@ -2095,7 +2103,11 @@ export const analyzeOrgPolicyGovernedContainersV1: API.PaginatedOperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "AnalyzeOrgPolicyGovernedContainersV1",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: {
+    inputToken: "pageToken",
+    outputToken: "nextPageToken",
+    items: "governedContainers",
+  } as const,
 })) as any;
 
 export type BatchGetAssetsHistoryV1Error = NotFound | Forbidden | GcpOpError;
@@ -2284,7 +2296,7 @@ export const listAssets: API.PaginatedOperationMethod<
   ListAssetsResponse,
   ListAssetsError,
   GcpOpContext,
-  ListAssetsResponse
+  Asset
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(544, __c17, 0) as any as S.Schema<ListAssetsRequest>,
   output: __S(546, __c17, 2) as any as S.Schema<ListAssetsResponse>,
@@ -2294,7 +2306,7 @@ export const listAssets: API.PaginatedOperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListAssets",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: { inputToken: "pageToken", outputToken: "nextPageToken", items: "assets" } as const,
 })) as any;
 
 export type ListFeedsError = NotFound | Forbidden | GcpOpError;
@@ -2322,7 +2334,7 @@ export const listSavedQueries: API.PaginatedOperationMethod<
   ListSavedQueriesResponse,
   ListSavedQueriesError,
   GcpOpContext,
-  ListSavedQueriesResponse
+  SavedQuery
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(608, __c19, 0) as any as S.Schema<ListSavedQueriesRequest>,
   output: __S(610, __c19, 2) as any as S.Schema<ListSavedQueriesResponse>,
@@ -2332,7 +2344,11 @@ export const listSavedQueries: API.PaginatedOperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListSavedQueries",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: {
+    inputToken: "pageToken",
+    outputToken: "nextPageToken",
+    items: "savedQueries",
+  } as const,
 })) as any;
 
 export type PatchFeedsError = NotFound | Forbidden | BadRequest | Conflict | GcpOpError;
@@ -2398,7 +2414,7 @@ export const searchAllIamPoliciesV1: API.PaginatedOperationMethod<
   SearchAllIamPoliciesResponse,
   SearchAllIamPoliciesV1Error,
   GcpOpContext,
-  SearchAllIamPoliciesResponse
+  IamPolicySearchResult
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(736, __c23, 0) as any as S.Schema<SearchAllIamPoliciesV1Request>,
   output: __S(742, __c23, 6) as any as S.Schema<SearchAllIamPoliciesResponse>,
@@ -2408,7 +2424,7 @@ export const searchAllIamPoliciesV1: API.PaginatedOperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "SearchAllIamPoliciesV1",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: { inputToken: "pageToken", outputToken: "nextPageToken", items: "results" } as const,
 })) as any;
 
 export type SearchAllResourcesV1Error = NotFound | Forbidden | GcpOpError;
@@ -2418,7 +2434,7 @@ export const searchAllResourcesV1: API.PaginatedOperationMethod<
   SearchAllResourcesResponse,
   SearchAllResourcesV1Error,
   GcpOpContext,
-  SearchAllResourcesResponse
+  ResourceSearchResult
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(768, __c24, 0) as any as S.Schema<SearchAllResourcesV1Request>,
   output: __S(782, __c24, 14) as any as S.Schema<SearchAllResourcesResponse>,
@@ -2428,7 +2444,7 @@ export const searchAllResourcesV1: API.PaginatedOperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "SearchAllResourcesV1",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: { inputToken: "pageToken", outputToken: "nextPageToken", items: "results" } as const,
 })) as any;
 
 // Schema builders: each runs one schema initializer, on that schema's first use.

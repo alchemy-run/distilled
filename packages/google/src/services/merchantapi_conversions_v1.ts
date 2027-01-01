@@ -310,7 +310,7 @@ export const listAccountsConversionSources: API.PaginatedOperationMethod<
   ListConversionSourcesResponse,
   ListAccountsConversionSourcesError,
   GcpOpContext,
-  ListConversionSourcesResponse
+  ConversionSource
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(40, __c5, 0) as any as S.Schema<ListAccountsConversionSourcesRequest>,
   output: __S(42, __c5, 2) as any as S.Schema<ListConversionSourcesResponse>,
@@ -320,7 +320,11 @@ export const listAccountsConversionSources: API.PaginatedOperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListAccountsConversionSources",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: {
+    inputToken: "pageToken",
+    outputToken: "nextPageToken",
+    items: "conversionSources",
+  } as const,
 })) as any;
 
 export type PatchAccountsConversionSourcesError =

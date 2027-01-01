@@ -956,7 +956,7 @@ export const listCases: API.PaginatedOperationMethod<
   ListCasesResponse,
   ListCasesError,
   GcpOpContext,
-  ListCasesResponse
+  Case
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(128, __c8, 0) as any as S.Schema<ListCasesRequest>,
   output: __S(129, __c8, 1) as any as S.Schema<ListCasesResponse>,
@@ -966,7 +966,7 @@ export const listCases: API.PaginatedOperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListCases",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: { inputToken: "pageToken", outputToken: "nextPageToken", items: "cases" } as const,
 })) as any;
 
 export type ListCasesAttachmentsError = NotFound | Forbidden | GcpOpError;
@@ -976,7 +976,7 @@ export const listCasesAttachments: API.PaginatedOperationMethod<
   ListAttachmentsResponse,
   ListCasesAttachmentsError,
   GcpOpContext,
-  ListAttachmentsResponse
+  Attachment
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(160, __c10, 0) as any as S.Schema<ListCasesAttachmentsRequest>,
   output: __S(162, __c10, 2) as any as S.Schema<ListAttachmentsResponse>,
@@ -986,7 +986,11 @@ export const listCasesAttachments: API.PaginatedOperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListCasesAttachments",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: {
+    inputToken: "pageToken",
+    outputToken: "nextPageToken",
+    items: "attachments",
+  } as const,
 })) as any;
 
 export type ListCasesCommentsError = NotFound | Forbidden | GcpOpError;
@@ -996,7 +1000,7 @@ export const listCasesComments: API.PaginatedOperationMethod<
   ListCommentsResponse,
   ListCasesCommentsError,
   GcpOpContext,
-  ListCommentsResponse
+  Comment
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(176, __c11, 0) as any as S.Schema<ListCasesCommentsRequest>,
   output: __S(178, __c11, 2) as any as S.Schema<ListCommentsResponse>,
@@ -1006,7 +1010,7 @@ export const listCasesComments: API.PaginatedOperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListCasesComments",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: { inputToken: "pageToken", outputToken: "nextPageToken", items: "comments" } as const,
 })) as any;
 
 export type ListOrganizationsSupportEventSubscriptionsError = NotFound | Forbidden | GcpOpError;
@@ -1016,7 +1020,7 @@ export const listOrganizationsSupportEventSubscriptions: API.PaginatedOperationM
   ListSupportEventSubscriptionsResponse,
   ListOrganizationsSupportEventSubscriptionsError,
   GcpOpContext,
-  ListSupportEventSubscriptionsResponse
+  SupportEventSubscription
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(192, __c12, 0) as any as S.Schema<ListOrganizationsSupportEventSubscriptionsRequest>,
   output: __S(194, __c12, 2) as any as S.Schema<ListSupportEventSubscriptionsResponse>,
@@ -1026,7 +1030,11 @@ export const listOrganizationsSupportEventSubscriptions: API.PaginatedOperationM
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListOrganizationsSupportEventSubscriptions",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: {
+    inputToken: "pageToken",
+    outputToken: "nextPageToken",
+    items: "supportEventSubscriptions",
+  } as const,
 })) as any;
 
 export type PatchCasesError = NotFound | Forbidden | BadRequest | Conflict | GcpOpError;
@@ -1077,7 +1085,7 @@ export const searchCaseClassifications: API.PaginatedOperationMethod<
   SearchCaseClassificationsResponse,
   SearchCaseClassificationsError,
   GcpOpContext,
-  SearchCaseClassificationsResponse
+  CaseClassification
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(240, __c15, 0) as any as S.Schema<SearchCaseClassificationsRequest>,
   output: __S(242, __c15, 2) as any as S.Schema<SearchCaseClassificationsResponse>,
@@ -1087,7 +1095,11 @@ export const searchCaseClassifications: API.PaginatedOperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "SearchCaseClassifications",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: {
+    inputToken: "pageToken",
+    outputToken: "nextPageToken",
+    items: "caseClassifications",
+  } as const,
 })) as any;
 
 export type SearchCasesError = NotFound | Forbidden | GcpOpError;
@@ -1097,7 +1109,7 @@ export const searchCases: API.PaginatedOperationMethod<
   SearchCasesResponse,
   SearchCasesError,
   GcpOpContext,
-  SearchCasesResponse
+  Case
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(256, __c16, 0) as any as S.Schema<SearchCasesRequest>,
   output: __S(257, __c16, 1) as any as S.Schema<SearchCasesResponse>,
@@ -1107,7 +1119,7 @@ export const searchCases: API.PaginatedOperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "SearchCases",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: { inputToken: "pageToken", outputToken: "nextPageToken", items: "cases" } as const,
 })) as any;
 
 export type UndeleteOrganizationsSupportEventSubscriptionsError =

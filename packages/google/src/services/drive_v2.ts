@@ -1763,7 +1763,7 @@ export interface ChangeList {
   /** A link back to this list. */
   selfLink?: string | undefined;
   /** The list of changes. If nextPageToken is populated, then this list may be incomplete and an additional page of results should be fetched. */
-  items: ChangeList_;
+  items?: ChangeList_ | undefined;
   /** The ETag of the list. */
   etag?: string | undefined;
   /** The current largest change ID. */
@@ -1791,7 +1791,7 @@ export interface ChildList {
   /** A link back to this list. */
   selfLink?: string | undefined;
   /** The list of children. If nextPageToken is populated, then this list may be incomplete and an additional page of results should be fetched. */
-  items: ChildReferenceList;
+  items?: ChildReferenceList | undefined;
   /** This is always `drive#childList`. */
   kind?: string | undefined;
   /** The page token for the next page of children. This will be absent if the end of the children list has been reached. If the token is rejected for any reason, it should be discarded, and pagination should be restarted from the first page of results. */
@@ -1821,7 +1821,7 @@ export interface CommentList {
   /** A link to the next page of comments. */
   nextLink?: string | undefined;
   /** The list of comments. If nextPageToken is populated, then this list may be incomplete and an additional page of results should be fetched. */
-  items: CommentList_;
+  items?: CommentList_ | undefined;
   /** This is always drive#commentList. */
   kind?: string | undefined;
   /** A link back to this list. */
@@ -1847,7 +1847,7 @@ export interface DriveList {
   /** Identifies what kind of resource this is. Value: the fixed string `"drive#driveList"`. */
   kind?: string | undefined;
   /** The list of shared drives. If nextPageToken is populated, then this list may be incomplete and an additional page of results should be fetched. */
-  items: DriveList_;
+  items?: DriveList_ | undefined;
   /** The page token for the next page of shared drives. This will be absent if the end of the list has been reached. If the token is rejected for any reason, it should be discarded, and pagination should be restarted from the first page of results. The page token is typically valid for several hours. However, if new items are added or removed, your expected results might differ. */
   nextPageToken?: string | undefined;
 }
@@ -1897,7 +1897,7 @@ export interface FileList {
   /** The ETag of the list. */
   etag?: string | undefined;
   /** The list of files. If nextPageToken is populated, then this list may be incomplete and an additional page of results should be fetched. */
-  items: FileList_;
+  items?: FileList_ | undefined;
   /** A link to the next page of files. */
   nextLink?: string | undefined;
   /** A link back to this list. */
@@ -1920,7 +1920,7 @@ export interface ListLabelsFilesRequest {
 /** A list of labels applied to a file. */
 export interface LabelList {
   /** The list of labels. */
-  items: LabelList_;
+  items?: LabelList_ | undefined;
   /** This is always `drive#labelList` */
   kind?: string | undefined;
   /** The page token for the next page of labels. This field will be absent if the end of the list has been reached. If the token is rejected for any reason, it should be discarded, and pagination should be restarted from the first page of results. */
@@ -1968,7 +1968,7 @@ export interface PermissionList {
   /** This is always `drive#permissionList`. */
   kind?: string | undefined;
   /** The list of permissions. */
-  items: PermissionList_;
+  items?: PermissionList_ | undefined;
   /** A link back to this list. */
   selfLink?: string | undefined;
   /** The ETag of the list. */
@@ -2014,7 +2014,7 @@ export interface CommentReplyList {
   /** This is always `drive#commentReplyList`. */
   kind?: string | undefined;
   /** The list of replies. If nextPageToken is populated, then this list may be incomplete and an additional page of results should be fetched. */
-  items: CommentReplyList_;
+  items?: CommentReplyList_ | undefined;
   /** A link back to this list. */
   selfLink?: string | undefined;
 }
@@ -2040,7 +2040,7 @@ export interface RevisionList {
   /** This is always `drive#revisionList`. */
   kind?: string | undefined;
   /** The list of revisions. If nextPageToken is populated, then this list may be incomplete and an additional page of results should be fetched. */
-  items: RevisionList_;
+  items?: RevisionList_ | undefined;
 }
 export interface ListTeamdrivesRequest {
   /** Selector specifying which fields to include in a partial response. */
@@ -2060,7 +2060,7 @@ export interface TeamDriveList {
   /** The page token for the next page of Team Drives. */
   nextPageToken?: string | undefined;
   /** The list of Team Drives. */
-  items: TeamDriveList_;
+  items?: TeamDriveList_ | undefined;
   /** This is always `drive#teamDriveList` */
   kind?: string | undefined;
 }
@@ -5518,7 +5518,7 @@ function __c58(j: number): any {
           nextPageToken: S.optional(S.String),
           nextLink: S.optional(S.String),
           selfLink: S.optional(S.String),
-          items: __S(1857, __c58, 1),
+          items: S.optional(__S(1857, __c58, 1)),
           etag: S.optional(S.String),
           largestChangeId: S.optional(S.BigInt.pipe(T.BigIntString())),
           newStartPageToken: S.optional(S.String),
@@ -5551,7 +5551,7 @@ function __c59(j: number): any {
       return S.suspend(() =>
         S.Struct({
           selfLink: S.optional(S.String),
-          items: __S(1889, __c59, 1),
+          items: S.optional(__S(1889, __c59, 1)),
           kind: S.optional(S.String),
           nextPageToken: S.optional(S.String),
           etag: S.optional(S.String),
@@ -5585,7 +5585,7 @@ function __c60(j: number): any {
       return S.suspend(() =>
         S.Struct({
           nextLink: S.optional(S.String),
-          items: __S(1921, __c60, 1),
+          items: S.optional(__S(1921, __c60, 1)),
           kind: S.optional(S.String),
           selfLink: S.optional(S.String),
           nextPageToken: S.optional(S.String),
@@ -5613,7 +5613,7 @@ function __c61(j: number): any {
       return S.suspend(() =>
         S.Struct({
           kind: S.optional(S.String),
-          items: __S(1953, __c61, 1),
+          items: S.optional(__S(1953, __c61, 1)),
           nextPageToken: S.optional(S.String),
         }),
       ).annotate({ identifier: "DriveList" });
@@ -5677,7 +5677,7 @@ function __c64(j: number): any {
         S.Struct({
           incompleteSearch: S.optional(S.Boolean),
           etag: S.optional(S.String),
-          items: __S(2049, __c64, 1),
+          items: S.optional(__S(2049, __c64, 1)),
           nextLink: S.optional(S.String),
           selfLink: S.optional(S.String),
           kind: S.optional(S.String),
@@ -5706,7 +5706,7 @@ function __c65(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          items: __S(1509, __c47, 5),
+          items: S.optional(__S(1509, __c47, 5)),
           kind: S.optional(S.String),
           nextPageToken: S.optional(S.String),
         }),
@@ -5765,7 +5765,7 @@ function __c67(j: number): any {
         S.Struct({
           nextPageToken: S.optional(S.String),
           kind: S.optional(S.String),
-          items: __S(1568, __c49, 0),
+          items: S.optional(__S(1568, __c49, 0)),
           selfLink: S.optional(S.String),
           etag: S.optional(S.String),
         }),
@@ -5823,7 +5823,7 @@ function __c69(j: number): any {
           nextLink: S.optional(S.String),
           nextPageToken: S.optional(S.String),
           kind: S.optional(S.String),
-          items: __S(672, __c21, 0),
+          items: S.optional(__S(672, __c21, 0)),
           selfLink: S.optional(S.String),
         }),
       ).annotate({ identifier: "CommentReplyList" });
@@ -5855,7 +5855,7 @@ function __c70(j: number): any {
           etag: S.optional(S.String),
           selfLink: S.optional(S.String),
           kind: S.optional(S.String),
-          items: __S(2241, __c70, 1),
+          items: S.optional(__S(2241, __c70, 1)),
         }),
       ).annotate({ identifier: "RevisionList" });
   }
@@ -5884,7 +5884,7 @@ function __c71(j: number): any {
       return S.suspend(() =>
         S.Struct({
           nextPageToken: S.optional(S.String),
-          items: __S(2273, __c71, 1),
+          items: S.optional(__S(2273, __c71, 1)),
           kind: S.optional(S.String),
         }),
       ).annotate({ identifier: "TeamDriveList" });

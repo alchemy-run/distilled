@@ -1632,7 +1632,7 @@ export const listContactGroups: API.PaginatedOperationMethod<
   ListContactGroupsResponse,
   ListContactGroupsError,
   GcpOpContext,
-  ListContactGroupsResponse
+  ContactGroup
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(256, __c8, 0) as any as S.Schema<ListContactGroupsRequest>,
   output: __S(258, __c8, 2) as any as S.Schema<ListContactGroupsResponse>,
@@ -1642,7 +1642,11 @@ export const listContactGroups: API.PaginatedOperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListContactGroups",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: {
+    inputToken: "pageToken",
+    outputToken: "nextPageToken",
+    items: "contactGroups",
+  } as const,
 })) as any;
 
 export type ListDirectoryPeoplePeopleError = NotFound | Forbidden | GcpOpError;
@@ -1652,7 +1656,7 @@ export const listDirectoryPeoplePeople: API.PaginatedOperationMethod<
   ListDirectoryPeopleResponse,
   ListDirectoryPeoplePeopleError,
   GcpOpContext,
-  ListDirectoryPeopleResponse
+  Person
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(288, __c9, 0) as any as S.Schema<ListDirectoryPeoplePeopleRequest>,
   output: __S(289, __c9, 1) as any as S.Schema<ListDirectoryPeopleResponse>,
@@ -1662,7 +1666,7 @@ export const listDirectoryPeoplePeople: API.PaginatedOperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListDirectoryPeoplePeople",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: { inputToken: "pageToken", outputToken: "nextPageToken", items: "people" } as const,
 })) as any;
 
 export type ListOtherContactsError = NotFound | Forbidden | GcpOpError;
@@ -1672,7 +1676,7 @@ export const listOtherContacts: API.PaginatedOperationMethod<
   ListOtherContactsResponse,
   ListOtherContactsError,
   GcpOpContext,
-  ListOtherContactsResponse
+  Person
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(352, __c11, 0) as any as S.Schema<ListOtherContactsRequest>,
   output: __S(353, __c11, 1) as any as S.Schema<ListOtherContactsResponse>,
@@ -1682,7 +1686,11 @@ export const listOtherContacts: API.PaginatedOperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListOtherContacts",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: {
+    inputToken: "pageToken",
+    outputToken: "nextPageToken",
+    items: "otherContacts",
+  } as const,
 })) as any;
 
 export type ListPeopleConnectionsError = NotFound | Forbidden | GcpOpError;
@@ -1692,7 +1700,7 @@ export const listPeopleConnections: API.PaginatedOperationMethod<
   ListConnectionsResponse,
   ListPeopleConnectionsError,
   GcpOpContext,
-  ListConnectionsResponse
+  Person
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(384, __c12, 0) as any as S.Schema<ListPeopleConnectionsRequest>,
   output: __S(385, __c12, 1) as any as S.Schema<ListConnectionsResponse>,
@@ -1702,7 +1710,11 @@ export const listPeopleConnections: API.PaginatedOperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListPeopleConnections",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: {
+    inputToken: "pageToken",
+    outputToken: "nextPageToken",
+    items: "connections",
+  } as const,
 })) as any;
 
 export type ModifyContactGroupsMembersError =
@@ -1753,7 +1765,7 @@ export const searchDirectoryPeoplePeople: API.PaginatedOperationMethod<
   SearchDirectoryPeopleResponse,
   SearchDirectoryPeoplePeopleError,
   GcpOpContext,
-  SearchDirectoryPeopleResponse
+  Person
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(512, __c16, 0) as any as S.Schema<SearchDirectoryPeoplePeopleRequest>,
   output: __S(513, __c16, 1) as any as S.Schema<SearchDirectoryPeopleResponse>,
@@ -1763,7 +1775,7 @@ export const searchDirectoryPeoplePeople: API.PaginatedOperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "SearchDirectoryPeoplePeople",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: { inputToken: "pageToken", outputToken: "nextPageToken", items: "people" } as const,
 })) as any;
 
 export type SearchOtherContactsError = NotFound | Forbidden | GcpOpError;

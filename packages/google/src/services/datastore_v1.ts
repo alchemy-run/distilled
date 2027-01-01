@@ -1182,7 +1182,7 @@ export const listProjectsIndexes: API.PaginatedOperationMethod<
   GoogleDatastoreAdminV1ListIndexesResponse,
   ListProjectsIndexesError,
   GcpOpContext,
-  GoogleDatastoreAdminV1ListIndexesResponse
+  GoogleDatastoreAdminV1Index
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(192, __c6, 0) as any as S.Schema<ListProjectsIndexesRequest>,
   output: __S(194, __c6, 2) as any as S.Schema<GoogleDatastoreAdminV1ListIndexesResponse>,
@@ -1192,7 +1192,7 @@ export const listProjectsIndexes: API.PaginatedOperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListProjectsIndexes",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: { inputToken: "pageToken", outputToken: "nextPageToken", items: "indexes" } as const,
 })) as any;
 
 export type ListProjectsOperationsError = NotFound | Forbidden | GcpOpError;
@@ -1202,7 +1202,7 @@ export const listProjectsOperations: API.PaginatedOperationMethod<
   GoogleLongrunningListOperationsResponse,
   ListProjectsOperationsError,
   GcpOpContext,
-  GoogleLongrunningListOperationsResponse
+  GoogleLongrunningOperation
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(224, __c7, 0) as any as S.Schema<ListProjectsOperationsRequest>,
   output: __S(226, __c7, 2) as any as S.Schema<GoogleLongrunningListOperationsResponse>,
@@ -1212,7 +1212,11 @@ export const listProjectsOperations: API.PaginatedOperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListProjectsOperations",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: {
+    inputToken: "pageToken",
+    outputToken: "nextPageToken",
+    items: "operations",
+  } as const,
 })) as any;
 
 export type LookupProjectsError = NotFound | Forbidden | BadRequest | Conflict | GcpOpError;

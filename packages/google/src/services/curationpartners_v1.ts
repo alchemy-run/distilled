@@ -1278,7 +1278,7 @@ export const listCuratorsCuratedPackages: API.PaginatedOperationMethod<
   ListCuratedPackagesResponse,
   ListCuratorsCuratedPackagesError,
   GcpOpContext,
-  ListCuratedPackagesResponse
+  CuratedPackage
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(128, __c8, 0) as any as S.Schema<ListCuratorsCuratedPackagesRequest>,
   output: __S(130, __c8, 2) as any as S.Schema<ListCuratedPackagesResponse>,
@@ -1288,7 +1288,11 @@ export const listCuratorsCuratedPackages: API.PaginatedOperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListCuratorsCuratedPackages",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: {
+    inputToken: "pageToken",
+    outputToken: "nextPageToken",
+    items: "curatedPackages",
+  } as const,
 })) as any;
 
 export type ListCuratorsDataSegmentsError = NotFound | Forbidden | GcpOpError;
@@ -1298,7 +1302,7 @@ export const listCuratorsDataSegments: API.PaginatedOperationMethod<
   ListDataSegmentsResponse,
   ListCuratorsDataSegmentsError,
   GcpOpContext,
-  ListDataSegmentsResponse
+  DataSegment
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(144, __c9, 0) as any as S.Schema<ListCuratorsDataSegmentsRequest>,
   output: __S(146, __c9, 2) as any as S.Schema<ListDataSegmentsResponse>,
@@ -1308,7 +1312,11 @@ export const listCuratorsDataSegments: API.PaginatedOperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListCuratorsDataSegments",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: {
+    inputToken: "pageToken",
+    outputToken: "nextPageToken",
+    items: "dataSegments",
+  } as const,
 })) as any;
 
 export type ListCuratorsReportsError = NotFound | Forbidden | GcpOpError;
@@ -1318,7 +1326,7 @@ export const listCuratorsReports: API.PaginatedOperationMethod<
   ListReportsResponse,
   ListCuratorsReportsError,
   GcpOpContext,
-  ListReportsResponse
+  Report
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(160, __c10, 0) as any as S.Schema<ListCuratorsReportsRequest>,
   output: __S(162, __c10, 2) as any as S.Schema<ListReportsResponse>,
@@ -1328,7 +1336,7 @@ export const listCuratorsReports: API.PaginatedOperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListCuratorsReports",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: { inputToken: "pageToken", outputToken: "nextPageToken", items: "reports" } as const,
 })) as any;
 
 export type ListMediaPlannersError = NotFound | Forbidden | GcpOpError;
@@ -1338,7 +1346,7 @@ export const listMediaPlanners: API.PaginatedOperationMethod<
   ListMediaPlannersResponse,
   ListMediaPlannersError,
   GcpOpContext,
-  ListMediaPlannersResponse
+  MediaPlanner
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(176, __c11, 0) as any as S.Schema<ListMediaPlannersRequest>,
   output: __S(177, __c11, 1) as any as S.Schema<ListMediaPlannersResponse>,
@@ -1348,7 +1356,11 @@ export const listMediaPlanners: API.PaginatedOperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListMediaPlanners",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: {
+    inputToken: "pageToken",
+    outputToken: "nextPageToken",
+    items: "mediaPlanners",
+  } as const,
 })) as any;
 
 export type PatchCuratorsCuratedPackagesError =
@@ -1440,7 +1452,7 @@ export const searchMediaPlanners: API.PaginatedOperationMethod<
   SearchMediaPlannersResponse,
   SearchMediaPlannersError,
   GcpOpContext,
-  SearchMediaPlannersResponse
+  MediaPlanner
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(272, __c17, 0) as any as S.Schema<SearchMediaPlannersRequest>,
   output: __S(273, __c17, 1) as any as S.Schema<SearchMediaPlannersResponse>,
@@ -1450,7 +1462,11 @@ export const searchMediaPlanners: API.PaginatedOperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "SearchMediaPlanners",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: {
+    inputToken: "pageToken",
+    outputToken: "nextPageToken",
+    items: "mediaPlanners",
+  } as const,
 })) as any;
 
 // Schema builders: each runs one schema initializer, on that schema's first use.

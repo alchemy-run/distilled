@@ -1315,7 +1315,7 @@ export const listProjectsAppsReleasesTests: API.PaginatedOperationMethod<
   GoogleFirebaseAppdistroV1alphaListReleaseTestsResponse,
   ListProjectsAppsReleasesTestsError,
   GcpOpContext,
-  GoogleFirebaseAppdistroV1alphaListReleaseTestsResponse
+  GoogleFirebaseAppdistroV1alphaReleaseTest
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(512, __c16, 0) as any as S.Schema<ListProjectsAppsReleasesTestsRequest>,
   output: __S(
@@ -1329,7 +1329,11 @@ export const listProjectsAppsReleasesTests: API.PaginatedOperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListProjectsAppsReleasesTests",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: {
+    inputToken: "pageToken",
+    outputToken: "nextPageToken",
+    items: "releaseTests",
+  } as const,
 })) as any;
 
 export type ListProjectsAppsTestCasesError = NotFound | Forbidden | GcpOpError;
@@ -1339,7 +1343,7 @@ export const listProjectsAppsTestCases: API.PaginatedOperationMethod<
   GoogleFirebaseAppdistroV1alphaListTestCasesResponse,
   ListProjectsAppsTestCasesError,
   GcpOpContext,
-  GoogleFirebaseAppdistroV1alphaListTestCasesResponse
+  GoogleFirebaseAppdistroV1alphaTestCase
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(544, __c17, 0) as any as S.Schema<ListProjectsAppsTestCasesRequest>,
   output: __S(
@@ -1353,7 +1357,11 @@ export const listProjectsAppsTestCases: API.PaginatedOperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListProjectsAppsTestCases",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: {
+    inputToken: "pageToken",
+    outputToken: "nextPageToken",
+    items: "testCases",
+  } as const,
 })) as any;
 
 export type PatchProjectsAppsTestCasesError =

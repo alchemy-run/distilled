@@ -1626,7 +1626,7 @@ export const getPartnerMatchReportAccountTypesAccountsReports: API.PaginatedOper
   RetrievePartnerMatchReportResponse,
   GetPartnerMatchReportAccountTypesAccountsReportsError,
   GcpOpContext,
-  RetrievePartnerMatchReportResponse
+  PartnerMatchReportEntry
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(
     192,
@@ -1640,7 +1640,11 @@ export const getPartnerMatchReportAccountTypesAccountsReports: API.PaginatedOper
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "GetPartnerMatchReportAccountTypesAccountsReports",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: {
+    inputToken: "pageToken",
+    outputToken: "nextPageToken",
+    items: "partnerMatchReportEntries",
+  } as const,
 })) as any;
 
 export type GetRequestStatusError = NotFound | Forbidden | GcpOpError;
@@ -1738,7 +1742,7 @@ export const listAccountTypesAccountsUserListDirectLicenses: API.PaginatedOperat
   ListUserListDirectLicensesResponse,
   ListAccountTypesAccountsUserListDirectLicensesError,
   GcpOpContext,
-  ListUserListDirectLicensesResponse
+  UserListDirectLicense
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(
     672,
@@ -1752,7 +1756,11 @@ export const listAccountTypesAccountsUserListDirectLicenses: API.PaginatedOperat
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListAccountTypesAccountsUserListDirectLicenses",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: {
+    inputToken: "pageToken",
+    outputToken: "nextPageToken",
+    items: "userListDirectLicenses",
+  } as const,
 })) as any;
 
 export type ListAccountTypesAccountsUserListGlobalLicensesError = NotFound | Forbidden | GcpOpError;
@@ -1761,7 +1769,7 @@ export const listAccountTypesAccountsUserListGlobalLicenses: API.PaginatedOperat
   ListUserListGlobalLicensesResponse,
   ListAccountTypesAccountsUserListGlobalLicensesError,
   GcpOpContext,
-  ListUserListGlobalLicensesResponse
+  UserListGlobalLicense
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(
     704,
@@ -1775,7 +1783,11 @@ export const listAccountTypesAccountsUserListGlobalLicenses: API.PaginatedOperat
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListAccountTypesAccountsUserListGlobalLicenses",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: {
+    inputToken: "pageToken",
+    outputToken: "nextPageToken",
+    items: "userListGlobalLicenses",
+  } as const,
 })) as any;
 
 export type ListAccountTypesAccountsUserListGlobalLicensesUserListGlobalLicenseCustomerInfosError =
@@ -1787,7 +1799,7 @@ export const listAccountTypesAccountsUserListGlobalLicensesUserListGlobalLicense
   ListUserListGlobalLicenseCustomerInfosResponse,
   ListAccountTypesAccountsUserListGlobalLicensesUserListGlobalLicenseCustomerInfosError,
   GcpOpContext,
-  ListUserListGlobalLicenseCustomerInfosResponse
+  UserListGlobalLicenseCustomerInfo
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(
     736,
@@ -1801,7 +1813,11 @@ export const listAccountTypesAccountsUserListGlobalLicensesUserListGlobalLicense
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListAccountTypesAccountsUserListGlobalLicensesUserListGlobalLicenseCustomerInfos",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: {
+    inputToken: "pageToken",
+    outputToken: "nextPageToken",
+    items: "userListGlobalLicenseCustomerInfos",
+  } as const,
 })) as any;
 
 export type ListAccountTypesAccountsUserListsError =
@@ -1814,7 +1830,7 @@ export const listAccountTypesAccountsUserLists: API.PaginatedOperationMethod<
   ListUserListsResponse,
   ListAccountTypesAccountsUserListsError,
   GcpOpContext,
-  ListUserListsResponse
+  UserList
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(768, __c24, 0) as any as S.Schema<ListAccountTypesAccountsUserListsRequest>,
   output: __S(770, __c24, 2) as any as S.Schema<ListUserListsResponse>,
@@ -1824,7 +1840,11 @@ export const listAccountTypesAccountsUserLists: API.PaginatedOperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListAccountTypesAccountsUserLists",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: {
+    inputToken: "pageToken",
+    outputToken: "nextPageToken",
+    items: "userLists",
+  } as const,
 })) as any;
 
 export type PatchAccountTypesAccountsUserListDirectLicensesError =
@@ -1966,7 +1986,7 @@ export const searchAccountTypesAccountsPartnerLinks: API.PaginatedOperationMetho
   SearchPartnerLinksResponse,
   SearchAccountTypesAccountsPartnerLinksError,
   GcpOpContext,
-  SearchPartnerLinksResponse
+  PartnerLink
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(992, __c31, 0) as any as S.Schema<SearchAccountTypesAccountsPartnerLinksRequest>,
   output: __S(994, __c31, 2) as any as S.Schema<SearchPartnerLinksResponse>,
@@ -1976,7 +1996,11 @@ export const searchAccountTypesAccountsPartnerLinks: API.PaginatedOperationMetho
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "SearchAccountTypesAccountsPartnerLinks",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: {
+    inputToken: "pageToken",
+    outputToken: "nextPageToken",
+    items: "partnerLinks",
+  } as const,
 })) as any;
 
 // Schema builders: each runs one schema initializer, on that schema's first use.

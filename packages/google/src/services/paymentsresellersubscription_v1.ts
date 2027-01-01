@@ -902,7 +902,7 @@ export const findEligiblePartnersPromotions: API.PaginatedOperationMethod<
   FindEligiblePromotionsResponse,
   FindEligiblePartnersPromotionsError,
   GcpOpContext,
-  FindEligiblePromotionsResponse
+  Promotion
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(305, __c19, 1) as any as S.Schema<FindEligiblePartnersPromotionsRequest>,
   output: __S(338, __c21, 2) as any as S.Schema<FindEligiblePromotionsResponse>,
@@ -912,7 +912,11 @@ export const findEligiblePartnersPromotions: API.PaginatedOperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "FindEligiblePartnersPromotions",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: {
+    inputToken: "pageToken",
+    outputToken: "nextPageToken",
+    items: "promotions",
+  } as const,
 })) as any;
 
 export type GeneratePartnersUserSessionsError =
@@ -963,7 +967,7 @@ export const listPartnersProducts: API.PaginatedOperationMethod<
   ListProductsResponse,
   ListPartnersProductsError,
   GcpOpContext,
-  ListProductsResponse
+  Product
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(16, __c1, 0) as any as S.Schema<ListPartnersProductsRequest>,
   output: __S(24, __c1, 8) as any as S.Schema<ListProductsResponse>,
@@ -973,7 +977,7 @@ export const listPartnersProducts: API.PaginatedOperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListPartnersProducts",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: { inputToken: "pageToken", outputToken: "nextPageToken", items: "products" } as const,
 })) as any;
 
 export type ListPartnersPromotionsError = NotFound | Forbidden | GcpOpError;
@@ -983,7 +987,7 @@ export const listPartnersPromotions: API.PaginatedOperationMethod<
   ListPromotionsResponse,
   ListPartnersPromotionsError,
   GcpOpContext,
-  ListPromotionsResponse
+  Promotion
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(32, __c2, 0) as any as S.Schema<ListPartnersPromotionsRequest>,
   output: __S(338, __c21, 2) as any as S.Schema<ListPromotionsResponse>,
@@ -993,7 +997,11 @@ export const listPartnersPromotions: API.PaginatedOperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListPartnersPromotions",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: {
+    inputToken: "pageToken",
+    outputToken: "nextPageToken",
+    items: "promotions",
+  } as const,
 })) as any;
 
 export type PatchPartnersSubscriptionsLineItemsError =

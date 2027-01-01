@@ -8087,7 +8087,7 @@ export const batchComputeOrganizationsSecurityAssessmentResults: API.PaginatedOp
   GoogleCloudApigeeV1BatchComputeSecurityAssessmentResultsResponse,
   BatchComputeOrganizationsSecurityAssessmentResultsError,
   GcpOpContext,
-  GoogleCloudApigeeV1BatchComputeSecurityAssessmentResultsResponse
+  GoogleCloudApigeeV1SecurityAssessmentResult
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(
     707,
@@ -8105,7 +8105,11 @@ export const batchComputeOrganizationsSecurityAssessmentResults: API.PaginatedOp
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "BatchComputeOrganizationsSecurityAssessmentResults",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: {
+    inputToken: "pageToken",
+    outputToken: "nextPageToken",
+    items: "securityAssessmentResults",
+  } as const,
 })) as any;
 
 export type BatchUpdateOrganizationsEnvironmentsSecurityIncidentsError =
@@ -8153,7 +8157,7 @@ export const computeEnvironmentScoresOrganizationsSecurityProfilesEnvironments: 
   GoogleCloudApigeeV1ComputeEnvironmentScoresResponse,
   ComputeEnvironmentScoresOrganizationsSecurityProfilesEnvironmentsError,
   GcpOpContext,
-  GoogleCloudApigeeV1ComputeEnvironmentScoresResponse
+  GoogleCloudApigeeV1Score
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(
     1699,
@@ -8171,7 +8175,7 @@ export const computeEnvironmentScoresOrganizationsSecurityProfilesEnvironments: 
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ComputeEnvironmentScoresOrganizationsSecurityProfilesEnvironments",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: { inputToken: "pageToken", outputToken: "nextPageToken", items: "scores" } as const,
 })) as any;
 
 export type ComputeProjectsLocationsAuthProvidersError = NotFound | Forbidden | GcpOpError;
@@ -13822,7 +13826,7 @@ export const listOrganizationsApimServiceExtensions: API.PaginatedOperationMetho
   GoogleCloudApigeeV1ListApimServiceExtensionsResponse,
   ListOrganizationsApimServiceExtensionsError,
   GcpOpContext,
-  GoogleCloudApigeeV1ListApimServiceExtensionsResponse
+  GoogleCloudApigeeV1ApimServiceExtension
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(6688, __c209, 0) as any as S.Schema<ListOrganizationsApimServiceExtensionsRequest>,
   output: __S(
@@ -13836,7 +13840,11 @@ export const listOrganizationsApimServiceExtensions: API.PaginatedOperationMetho
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListOrganizationsApimServiceExtensions",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: {
+    inputToken: "pageToken",
+    outputToken: "nextPageToken",
+    items: "apimServiceExtensions",
+  } as const,
 })) as any;
 
 export type ListOrganizationsApiproductsError =
@@ -13934,7 +13942,7 @@ export const listOrganizationsApisDebugsessions: API.PaginatedOperationMethod<
   GoogleCloudApigeeV1ListApiDebugSessionsResponse,
   ListOrganizationsApisDebugsessionsError,
   GcpOpContext,
-  GoogleCloudApigeeV1ListApiDebugSessionsResponse
+  GoogleCloudApigeeV1ApiDebugSession
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(6944, __c217, 0) as any as S.Schema<ListOrganizationsApisDebugsessionsRequest>,
   output: __S(6947, __c217, 3) as any as S.Schema<GoogleCloudApigeeV1ListApiDebugSessionsResponse>,
@@ -13944,7 +13952,7 @@ export const listOrganizationsApisDebugsessions: API.PaginatedOperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListOrganizationsApisDebugsessions",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: { inputToken: "pageToken", outputToken: "nextPageToken", items: "sessions" } as const,
 })) as any;
 
 export type ListOrganizationsApisDeploymentsError =
@@ -13980,7 +13988,7 @@ export const listOrganizationsApisKeyvaluemapsEntries: API.PaginatedOperationMet
   GoogleCloudApigeeV1ListKeyValueEntriesResponse,
   ListOrganizationsApisKeyvaluemapsEntriesError,
   GcpOpContext,
-  GoogleCloudApigeeV1ListKeyValueEntriesResponse
+  GoogleCloudApigeeV1KeyValueEntry
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(7040, __c220, 0) as any as S.Schema<ListOrganizationsApisKeyvaluemapsEntriesRequest>,
   output: __S(7072, __c221, 0) as any as S.Schema<GoogleCloudApigeeV1ListKeyValueEntriesResponse>,
@@ -13990,7 +13998,11 @@ export const listOrganizationsApisKeyvaluemapsEntries: API.PaginatedOperationMet
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListOrganizationsApisKeyvaluemapsEntries",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: {
+    inputToken: "pageToken",
+    outputToken: "nextPageToken",
+    items: "keyValueEntries",
+  } as const,
 })) as any;
 
 export type ListOrganizationsApisRevisionsDeploymentsError =
@@ -14026,7 +14038,7 @@ export const listOrganizationsAppgroups: API.PaginatedOperationMethod<
   GoogleCloudApigeeV1ListAppGroupsResponse,
   ListOrganizationsAppgroupsError,
   GcpOpContext,
-  GoogleCloudApigeeV1ListAppGroupsResponse
+  GoogleCloudApigeeV1AppGroup
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(7136, __c223, 0) as any as S.Schema<ListOrganizationsAppgroupsRequest>,
   output: __S(7138, __c223, 2) as any as S.Schema<GoogleCloudApigeeV1ListAppGroupsResponse>,
@@ -14036,7 +14048,11 @@ export const listOrganizationsAppgroups: API.PaginatedOperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListOrganizationsAppgroups",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: {
+    inputToken: "pageToken",
+    outputToken: "nextPageToken",
+    items: "appGroups",
+  } as const,
 })) as any;
 
 export type ListOrganizationsAppgroupsAppsError =
@@ -14050,7 +14066,7 @@ export const listOrganizationsAppgroupsApps: API.PaginatedOperationMethod<
   GoogleCloudApigeeV1ListAppGroupAppsResponse,
   ListOrganizationsAppgroupsAppsError,
   GcpOpContext,
-  GoogleCloudApigeeV1ListAppGroupAppsResponse
+  GoogleCloudApigeeV1AppGroupApp
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(7168, __c224, 0) as any as S.Schema<ListOrganizationsAppgroupsAppsRequest>,
   output: __S(7170, __c224, 2) as any as S.Schema<GoogleCloudApigeeV1ListAppGroupAppsResponse>,
@@ -14060,7 +14076,11 @@ export const listOrganizationsAppgroupsApps: API.PaginatedOperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListOrganizationsAppgroupsApps",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: {
+    inputToken: "pageToken",
+    outputToken: "nextPageToken",
+    items: "appGroupApps",
+  } as const,
 })) as any;
 
 export type ListOrganizationsAppgroupsSubscriptionsError =
@@ -14074,7 +14094,7 @@ export const listOrganizationsAppgroupsSubscriptions: API.PaginatedOperationMeth
   GoogleCloudApigeeV1ListAppGroupSubscriptionsResponse,
   ListOrganizationsAppgroupsSubscriptionsError,
   GcpOpContext,
-  GoogleCloudApigeeV1ListAppGroupSubscriptionsResponse
+  GoogleCloudApigeeV1AppGroupSubscription
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(7264, __c227, 0) as any as S.Schema<ListOrganizationsAppgroupsSubscriptionsRequest>,
   output: __S(
@@ -14088,7 +14108,11 @@ export const listOrganizationsAppgroupsSubscriptions: API.PaginatedOperationMeth
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListOrganizationsAppgroupsSubscriptions",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: {
+    inputToken: "pageToken",
+    outputToken: "nextPageToken",
+    items: "appGroupSubscriptions",
+  } as const,
 })) as any;
 
 export type ListOrganizationsAppsError = NotFound | Forbidden | ApigeeResourceNotFound | GcpOpError;
@@ -14098,7 +14122,7 @@ export const listOrganizationsApps: API.PaginatedOperationMethod<
   GoogleCloudApigeeV1ListAppsResponse,
   ListOrganizationsAppsError,
   GcpOpContext,
-  GoogleCloudApigeeV1ListAppsResponse
+  GoogleCloudApigeeV1App
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(7296, __c228, 0) as any as S.Schema<ListOrganizationsAppsRequest>,
   output: __S(7298, __c228, 2) as any as S.Schema<GoogleCloudApigeeV1ListAppsResponse>,
@@ -14108,7 +14132,7 @@ export const listOrganizationsApps: API.PaginatedOperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListOrganizationsApps",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: { inputToken: "pageToken", outputToken: "nextPageToken", items: "app" } as const,
 })) as any;
 
 export type ListOrganizationsDatacollectorsError =
@@ -14122,7 +14146,7 @@ export const listOrganizationsDatacollectors: API.PaginatedOperationMethod<
   GoogleCloudApigeeV1ListDataCollectorsResponse,
   ListOrganizationsDatacollectorsError,
   GcpOpContext,
-  GoogleCloudApigeeV1ListDataCollectorsResponse
+  GoogleCloudApigeeV1DataCollector
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(7328, __c229, 0) as any as S.Schema<ListOrganizationsDatacollectorsRequest>,
   output: __S(7330, __c229, 2) as any as S.Schema<GoogleCloudApigeeV1ListDataCollectorsResponse>,
@@ -14132,7 +14156,11 @@ export const listOrganizationsDatacollectors: API.PaginatedOperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListOrganizationsDatacollectors",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: {
+    inputToken: "pageToken",
+    outputToken: "nextPageToken",
+    items: "dataCollectors",
+  } as const,
 })) as any;
 
 export type ListOrganizationsDeploymentsError =
@@ -14282,7 +14310,7 @@ export const listOrganizationsDnsZones: API.PaginatedOperationMethod<
   GoogleCloudApigeeV1ListDnsZonesResponse,
   ListOrganizationsDnsZonesError,
   GcpOpContext,
-  GoogleCloudApigeeV1ListDnsZonesResponse
+  GoogleCloudApigeeV1DnsZone
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(7552, __c236, 0) as any as S.Schema<ListOrganizationsDnsZonesRequest>,
   output: __S(7554, __c236, 2) as any as S.Schema<GoogleCloudApigeeV1ListDnsZonesResponse>,
@@ -14292,7 +14320,7 @@ export const listOrganizationsDnsZones: API.PaginatedOperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListOrganizationsDnsZones",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: { inputToken: "pageToken", outputToken: "nextPageToken", items: "dnsZones" } as const,
 })) as any;
 
 export type ListOrganizationsEndpointAttachmentsError =
@@ -14306,7 +14334,7 @@ export const listOrganizationsEndpointAttachments: API.PaginatedOperationMethod<
   GoogleCloudApigeeV1ListEndpointAttachmentsResponse,
   ListOrganizationsEndpointAttachmentsError,
   GcpOpContext,
-  GoogleCloudApigeeV1ListEndpointAttachmentsResponse
+  GoogleCloudApigeeV1EndpointAttachment
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(7648, __c239, 0) as any as S.Schema<ListOrganizationsEndpointAttachmentsRequest>,
   output: __S(
@@ -14320,7 +14348,11 @@ export const listOrganizationsEndpointAttachments: API.PaginatedOperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListOrganizationsEndpointAttachments",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: {
+    inputToken: "pageToken",
+    outputToken: "nextPageToken",
+    items: "endpointAttachments",
+  } as const,
 })) as any;
 
 export type ListOrganizationsEnvgroupsError =
@@ -14334,7 +14366,7 @@ export const listOrganizationsEnvgroups: API.PaginatedOperationMethod<
   GoogleCloudApigeeV1ListEnvironmentGroupsResponse,
   ListOrganizationsEnvgroupsError,
   GcpOpContext,
-  GoogleCloudApigeeV1ListEnvironmentGroupsResponse
+  GoogleCloudApigeeV1EnvironmentGroup
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(7680, __c240, 0) as any as S.Schema<ListOrganizationsEnvgroupsRequest>,
   output: __S(7682, __c240, 2) as any as S.Schema<GoogleCloudApigeeV1ListEnvironmentGroupsResponse>,
@@ -14344,7 +14376,11 @@ export const listOrganizationsEnvgroups: API.PaginatedOperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListOrganizationsEnvgroups",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: {
+    inputToken: "pageToken",
+    outputToken: "nextPageToken",
+    items: "environmentGroups",
+  } as const,
 })) as any;
 
 export type ListOrganizationsEnvgroupsAttachmentsError =
@@ -14358,7 +14394,7 @@ export const listOrganizationsEnvgroupsAttachments: API.PaginatedOperationMethod
   GoogleCloudApigeeV1ListEnvironmentGroupAttachmentsResponse,
   ListOrganizationsEnvgroupsAttachmentsError,
   GcpOpContext,
-  GoogleCloudApigeeV1ListEnvironmentGroupAttachmentsResponse
+  GoogleCloudApigeeV1EnvironmentGroupAttachment
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(7712, __c241, 0) as any as S.Schema<ListOrganizationsEnvgroupsAttachmentsRequest>,
   output: __S(
@@ -14372,7 +14408,11 @@ export const listOrganizationsEnvgroupsAttachments: API.PaginatedOperationMethod
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListOrganizationsEnvgroupsAttachments",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: {
+    inputToken: "pageToken",
+    outputToken: "nextPageToken",
+    items: "environmentGroupAttachments",
+  } as const,
 })) as any;
 
 export type ListOrganizationsEnvironmentsAnalyticsExportsError =
@@ -14438,7 +14478,7 @@ export const listOrganizationsEnvironmentsApisRevisionsDebugsessions: API.Pagina
   GoogleCloudApigeeV1ListDebugSessionsResponse,
   ListOrganizationsEnvironmentsApisRevisionsDebugsessionsError,
   GcpOpContext,
-  GoogleCloudApigeeV1ListDebugSessionsResponse
+  GoogleCloudApigeeV1Session
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(
     7808,
@@ -14452,7 +14492,7 @@ export const listOrganizationsEnvironmentsApisRevisionsDebugsessions: API.Pagina
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListOrganizationsEnvironmentsApisRevisionsDebugsessions",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: { inputToken: "pageToken", outputToken: "nextPageToken", items: "sessions" } as const,
 })) as any;
 
 export type ListOrganizationsEnvironmentsArchiveDeploymentsError =
@@ -14466,7 +14506,7 @@ export const listOrganizationsEnvironmentsArchiveDeployments: API.PaginatedOpera
   GoogleCloudApigeeV1ListArchiveDeploymentsResponse,
   ListOrganizationsEnvironmentsArchiveDeploymentsError,
   GcpOpContext,
-  GoogleCloudApigeeV1ListArchiveDeploymentsResponse
+  GoogleCloudApigeeV1ArchiveDeployment
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(
     7840,
@@ -14484,7 +14524,11 @@ export const listOrganizationsEnvironmentsArchiveDeployments: API.PaginatedOpera
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListOrganizationsEnvironmentsArchiveDeployments",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: {
+    inputToken: "pageToken",
+    outputToken: "nextPageToken",
+    items: "archiveDeployments",
+  } as const,
 })) as any;
 
 export type ListOrganizationsEnvironmentsDeploymentsError =
@@ -14520,7 +14564,7 @@ export const listOrganizationsEnvironmentsKeyvaluemapsEntries: API.PaginatedOper
   GoogleCloudApigeeV1ListKeyValueEntriesResponse,
   ListOrganizationsEnvironmentsKeyvaluemapsEntriesError,
   GcpOpContext,
-  GoogleCloudApigeeV1ListKeyValueEntriesResponse
+  GoogleCloudApigeeV1KeyValueEntry
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(
     7904,
@@ -14534,7 +14578,11 @@ export const listOrganizationsEnvironmentsKeyvaluemapsEntries: API.PaginatedOper
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListOrganizationsEnvironmentsKeyvaluemapsEntries",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: {
+    inputToken: "pageToken",
+    outputToken: "nextPageToken",
+    items: "keyValueEntries",
+  } as const,
 })) as any;
 
 export type ListOrganizationsEnvironmentsQueriesError =
@@ -14596,7 +14644,7 @@ export const listOrganizationsEnvironmentsSecurityActions: API.PaginatedOperatio
   GoogleCloudApigeeV1ListSecurityActionsResponse,
   ListOrganizationsEnvironmentsSecurityActionsError,
   GcpOpContext,
-  GoogleCloudApigeeV1ListSecurityActionsResponse
+  GoogleCloudApigeeV1SecurityAction
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(
     8096,
@@ -14610,7 +14658,11 @@ export const listOrganizationsEnvironmentsSecurityActions: API.PaginatedOperatio
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListOrganizationsEnvironmentsSecurityActions",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: {
+    inputToken: "pageToken",
+    outputToken: "nextPageToken",
+    items: "securityActions",
+  } as const,
 })) as any;
 
 export type ListOrganizationsEnvironmentsSecurityIncidentsError =
@@ -14624,7 +14676,7 @@ export const listOrganizationsEnvironmentsSecurityIncidents: API.PaginatedOperat
   GoogleCloudApigeeV1ListSecurityIncidentsResponse,
   ListOrganizationsEnvironmentsSecurityIncidentsError,
   GcpOpContext,
-  GoogleCloudApigeeV1ListSecurityIncidentsResponse
+  GoogleCloudApigeeV1SecurityIncident
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(
     8128,
@@ -14638,7 +14690,11 @@ export const listOrganizationsEnvironmentsSecurityIncidents: API.PaginatedOperat
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListOrganizationsEnvironmentsSecurityIncidents",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: {
+    inputToken: "pageToken",
+    outputToken: "nextPageToken",
+    items: "securityIncidents",
+  } as const,
 })) as any;
 
 export type ListOrganizationsEnvironmentsSecurityReportsError =
@@ -14652,7 +14708,7 @@ export const listOrganizationsEnvironmentsSecurityReports: API.PaginatedOperatio
   GoogleCloudApigeeV1ListSecurityReportsResponse,
   ListOrganizationsEnvironmentsSecurityReportsError,
   GcpOpContext,
-  GoogleCloudApigeeV1ListSecurityReportsResponse
+  GoogleCloudApigeeV1SecurityReport
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(
     8160,
@@ -14666,7 +14722,11 @@ export const listOrganizationsEnvironmentsSecurityReports: API.PaginatedOperatio
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListOrganizationsEnvironmentsSecurityReports",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: {
+    inputToken: "pageToken",
+    outputToken: "nextPageToken",
+    items: "securityReports",
+  } as const,
 })) as any;
 
 export type ListOrganizationsEnvironmentsSharedflowsDeploymentsError =
@@ -14706,7 +14766,7 @@ export const listOrganizationsEnvironmentsTraceConfigOverrides: API.PaginatedOpe
   GoogleCloudApigeeV1ListTraceConfigOverridesResponse,
   ListOrganizationsEnvironmentsTraceConfigOverridesError,
   GcpOpContext,
-  GoogleCloudApigeeV1ListTraceConfigOverridesResponse
+  GoogleCloudApigeeV1TraceConfigOverride
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(
     8256,
@@ -14724,7 +14784,11 @@ export const listOrganizationsEnvironmentsTraceConfigOverrides: API.PaginatedOpe
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListOrganizationsEnvironmentsTraceConfigOverrides",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: {
+    inputToken: "pageToken",
+    outputToken: "nextPageToken",
+    items: "traceConfigOverrides",
+  } as const,
 })) as any;
 
 export type ListOrganizationsHostQueriesError =
@@ -14760,7 +14824,7 @@ export const listOrganizationsHostSecurityReports: API.PaginatedOperationMethod<
   GoogleCloudApigeeV1ListSecurityReportsResponse,
   ListOrganizationsHostSecurityReportsError,
   GcpOpContext,
-  GoogleCloudApigeeV1ListSecurityReportsResponse
+  GoogleCloudApigeeV1SecurityReport
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(8320, __c260, 0) as any as S.Schema<ListOrganizationsHostSecurityReportsRequest>,
   output: __S(8193, __c256, 1) as any as S.Schema<GoogleCloudApigeeV1ListSecurityReportsResponse>,
@@ -14770,7 +14834,11 @@ export const listOrganizationsHostSecurityReports: API.PaginatedOperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListOrganizationsHostSecurityReports",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: {
+    inputToken: "pageToken",
+    outputToken: "nextPageToken",
+    items: "securityReports",
+  } as const,
 })) as any;
 
 export type ListOrganizationsInstancesError =
@@ -14784,7 +14852,7 @@ export const listOrganizationsInstances: API.PaginatedOperationMethod<
   GoogleCloudApigeeV1ListInstancesResponse,
   ListOrganizationsInstancesError,
   GcpOpContext,
-  GoogleCloudApigeeV1ListInstancesResponse
+  GoogleCloudApigeeV1Instance
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(8352, __c261, 0) as any as S.Schema<ListOrganizationsInstancesRequest>,
   output: __S(8354, __c261, 2) as any as S.Schema<GoogleCloudApigeeV1ListInstancesResponse>,
@@ -14794,7 +14862,11 @@ export const listOrganizationsInstances: API.PaginatedOperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListOrganizationsInstances",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: {
+    inputToken: "pageToken",
+    outputToken: "nextPageToken",
+    items: "instances",
+  } as const,
 })) as any;
 
 export type ListOrganizationsInstancesAttachmentsError =
@@ -14808,7 +14880,7 @@ export const listOrganizationsInstancesAttachments: API.PaginatedOperationMethod
   GoogleCloudApigeeV1ListInstanceAttachmentsResponse,
   ListOrganizationsInstancesAttachmentsError,
   GcpOpContext,
-  GoogleCloudApigeeV1ListInstanceAttachmentsResponse
+  GoogleCloudApigeeV1InstanceAttachment
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(8384, __c262, 0) as any as S.Schema<ListOrganizationsInstancesAttachmentsRequest>,
   output: __S(
@@ -14822,7 +14894,11 @@ export const listOrganizationsInstancesAttachments: API.PaginatedOperationMethod
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListOrganizationsInstancesAttachments",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: {
+    inputToken: "pageToken",
+    outputToken: "nextPageToken",
+    items: "attachments",
+  } as const,
 })) as any;
 
 export type ListOrganizationsInstancesNatAddressesError =
@@ -14836,7 +14912,7 @@ export const listOrganizationsInstancesNatAddresses: API.PaginatedOperationMetho
   GoogleCloudApigeeV1ListNatAddressesResponse,
   ListOrganizationsInstancesNatAddressesError,
   GcpOpContext,
-  GoogleCloudApigeeV1ListNatAddressesResponse
+  GoogleCloudApigeeV1NatAddress
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(8480, __c265, 0) as any as S.Schema<ListOrganizationsInstancesNatAddressesRequest>,
   output: __S(8482, __c265, 2) as any as S.Schema<GoogleCloudApigeeV1ListNatAddressesResponse>,
@@ -14846,7 +14922,11 @@ export const listOrganizationsInstancesNatAddresses: API.PaginatedOperationMetho
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListOrganizationsInstancesNatAddresses",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: {
+    inputToken: "pageToken",
+    outputToken: "nextPageToken",
+    items: "natAddresses",
+  } as const,
 })) as any;
 
 export type ListOrganizationsKeyvaluemapsEntriesError =
@@ -14860,7 +14940,7 @@ export const listOrganizationsKeyvaluemapsEntries: API.PaginatedOperationMethod<
   GoogleCloudApigeeV1ListKeyValueEntriesResponse,
   ListOrganizationsKeyvaluemapsEntriesError,
   GcpOpContext,
-  GoogleCloudApigeeV1ListKeyValueEntriesResponse
+  GoogleCloudApigeeV1KeyValueEntry
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(8512, __c266, 0) as any as S.Schema<ListOrganizationsKeyvaluemapsEntriesRequest>,
   output: __S(7072, __c221, 0) as any as S.Schema<GoogleCloudApigeeV1ListKeyValueEntriesResponse>,
@@ -14870,7 +14950,11 @@ export const listOrganizationsKeyvaluemapsEntries: API.PaginatedOperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListOrganizationsKeyvaluemapsEntries",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: {
+    inputToken: "pageToken",
+    outputToken: "nextPageToken",
+    items: "keyValueEntries",
+  } as const,
 })) as any;
 
 export type ListOrganizationsOperationsError =
@@ -14884,7 +14968,7 @@ export const listOrganizationsOperations: API.PaginatedOperationMethod<
   GoogleLongrunningListOperationsResponse,
   ListOrganizationsOperationsError,
   GcpOpContext,
-  GoogleLongrunningListOperationsResponse
+  GoogleLongrunningOperation
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(8544, __c267, 0) as any as S.Schema<ListOrganizationsOperationsRequest>,
   output: __S(8546, __c267, 2) as any as S.Schema<GoogleLongrunningListOperationsResponse>,
@@ -14894,7 +14978,11 @@ export const listOrganizationsOperations: API.PaginatedOperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListOrganizationsOperations",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: {
+    inputToken: "pageToken",
+    outputToken: "nextPageToken",
+    items: "operations",
+  } as const,
 })) as any;
 
 export type ListOrganizationsReportsError =
@@ -14930,7 +15018,7 @@ export const listOrganizationsSecurityFeedback: API.PaginatedOperationMethod<
   GoogleCloudApigeeV1ListSecurityFeedbackResponse,
   ListOrganizationsSecurityFeedbackError,
   GcpOpContext,
-  GoogleCloudApigeeV1ListSecurityFeedbackResponse
+  GoogleCloudApigeeV1SecurityFeedback
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(8608, __c269, 0) as any as S.Schema<ListOrganizationsSecurityFeedbackRequest>,
   output: __S(8610, __c269, 2) as any as S.Schema<GoogleCloudApigeeV1ListSecurityFeedbackResponse>,
@@ -14940,7 +15028,11 @@ export const listOrganizationsSecurityFeedback: API.PaginatedOperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListOrganizationsSecurityFeedback",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: {
+    inputToken: "pageToken",
+    outputToken: "nextPageToken",
+    items: "securityFeedback",
+  } as const,
 })) as any;
 
 export type ListOrganizationsSecurityMonitoringConditionsError =
@@ -14954,7 +15046,7 @@ export const listOrganizationsSecurityMonitoringConditions: API.PaginatedOperati
   GoogleCloudApigeeV1ListSecurityMonitoringConditionsResponse,
   ListOrganizationsSecurityMonitoringConditionsError,
   GcpOpContext,
-  GoogleCloudApigeeV1ListSecurityMonitoringConditionsResponse
+  GoogleCloudApigeeV1SecurityMonitoringCondition
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(
     8640,
@@ -14972,7 +15064,11 @@ export const listOrganizationsSecurityMonitoringConditions: API.PaginatedOperati
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListOrganizationsSecurityMonitoringConditions",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: {
+    inputToken: "pageToken",
+    outputToken: "nextPageToken",
+    items: "securityMonitoringConditions",
+  } as const,
 })) as any;
 
 export type ListOrganizationsSecurityProfilesError =
@@ -14986,7 +15082,7 @@ export const listOrganizationsSecurityProfiles: API.PaginatedOperationMethod<
   GoogleCloudApigeeV1ListSecurityProfilesResponse,
   ListOrganizationsSecurityProfilesError,
   GcpOpContext,
-  GoogleCloudApigeeV1ListSecurityProfilesResponse
+  GoogleCloudApigeeV1SecurityProfile
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(8672, __c271, 0) as any as S.Schema<ListOrganizationsSecurityProfilesRequest>,
   output: __S(8673, __c271, 1) as any as S.Schema<GoogleCloudApigeeV1ListSecurityProfilesResponse>,
@@ -14996,7 +15092,11 @@ export const listOrganizationsSecurityProfiles: API.PaginatedOperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListOrganizationsSecurityProfiles",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: {
+    inputToken: "pageToken",
+    outputToken: "nextPageToken",
+    items: "securityProfiles",
+  } as const,
 })) as any;
 
 export type ListOrganizationsSecurityProfilesV2Error =
@@ -15010,7 +15110,7 @@ export const listOrganizationsSecurityProfilesV2: API.PaginatedOperationMethod<
   GoogleCloudApigeeV1ListSecurityProfilesV2Response,
   ListOrganizationsSecurityProfilesV2Error,
   GcpOpContext,
-  GoogleCloudApigeeV1ListSecurityProfilesV2Response
+  GoogleCloudApigeeV1SecurityProfileV2
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(8736, __c273, 0) as any as S.Schema<ListOrganizationsSecurityProfilesV2Request>,
   output: __S(
@@ -15024,7 +15124,11 @@ export const listOrganizationsSecurityProfilesV2: API.PaginatedOperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListOrganizationsSecurityProfilesV2",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: {
+    inputToken: "pageToken",
+    outputToken: "nextPageToken",
+    items: "securityProfilesV2",
+  } as const,
 })) as any;
 
 export type ListOrganizationsSharedflowsError =
@@ -15130,7 +15234,7 @@ export const listOrganizationsSitesApidocs: API.PaginatedOperationMethod<
   GoogleCloudApigeeV1ListApiDocsResponse,
   ListOrganizationsSitesApidocsError,
   GcpOpContext,
-  GoogleCloudApigeeV1ListApiDocsResponse
+  GoogleCloudApigeeV1ApiDoc
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(8960, __c280, 0) as any as S.Schema<ListOrganizationsSitesApidocsRequest>,
   output: __S(8962, __c280, 2) as any as S.Schema<GoogleCloudApigeeV1ListApiDocsResponse>,
@@ -15140,7 +15244,7 @@ export const listOrganizationsSitesApidocs: API.PaginatedOperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListOrganizationsSitesApidocs",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: { inputToken: "pageToken", outputToken: "nextPageToken", items: "data" } as const,
 })) as any;
 
 export type ListOrganizationsSpacesError =
@@ -15154,7 +15258,7 @@ export const listOrganizationsSpaces: API.PaginatedOperationMethod<
   GoogleCloudApigeeV1ListSpacesResponse,
   ListOrganizationsSpacesError,
   GcpOpContext,
-  GoogleCloudApigeeV1ListSpacesResponse
+  GoogleCloudApigeeV1Space
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(8992, __c281, 0) as any as S.Schema<ListOrganizationsSpacesRequest>,
   output: __S(8994, __c281, 2) as any as S.Schema<GoogleCloudApigeeV1ListSpacesResponse>,
@@ -15164,7 +15268,7 @@ export const listOrganizationsSpaces: API.PaginatedOperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListOrganizationsSpaces",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: { inputToken: "pageToken", outputToken: "nextPageToken", items: "spaces" } as const,
 })) as any;
 
 export type ListProjectsLocationsAuthProvidersError = NotFound | Forbidden | GcpOpError;
@@ -15174,7 +15278,7 @@ export const listProjectsLocationsAuthProviders: API.PaginatedOperationMethod<
   GoogleCloudApigeeV1ListAuthProvidersResponse,
   ListProjectsLocationsAuthProvidersError,
   GcpOpContext,
-  GoogleCloudApigeeV1ListAuthProvidersResponse
+  GoogleCloudApigeeV1AuthProvider
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(9024, __c282, 0) as any as S.Schema<ListProjectsLocationsAuthProvidersRequest>,
   output: __S(9026, __c282, 2) as any as S.Schema<GoogleCloudApigeeV1ListAuthProvidersResponse>,
@@ -15184,7 +15288,11 @@ export const listProjectsLocationsAuthProviders: API.PaginatedOperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListProjectsLocationsAuthProviders",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: {
+    inputToken: "pageToken",
+    outputToken: "nextPageToken",
+    items: "authProviders",
+  } as const,
 })) as any;
 
 export type ListRevisionsOrganizationsSecurityProfilesError =
@@ -15198,7 +15306,7 @@ export const listRevisionsOrganizationsSecurityProfiles: API.PaginatedOperationM
   GoogleCloudApigeeV1ListSecurityProfileRevisionsResponse,
   ListRevisionsOrganizationsSecurityProfilesError,
   GcpOpContext,
-  GoogleCloudApigeeV1ListSecurityProfileRevisionsResponse
+  GoogleCloudApigeeV1SecurityProfile
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(9056, __c283, 0) as any as S.Schema<ListRevisionsOrganizationsSecurityProfilesRequest>,
   output: __S(
@@ -15212,7 +15320,11 @@ export const listRevisionsOrganizationsSecurityProfiles: API.PaginatedOperationM
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListRevisionsOrganizationsSecurityProfiles",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: {
+    inputToken: "pageToken",
+    outputToken: "nextPageToken",
+    items: "securityProfiles",
+  } as const,
 })) as any;
 
 export type ModifyEnvironmentOrganizationsEnvironmentsError =
@@ -15781,7 +15893,7 @@ export const queryTimeSeriesStatsOrganizationsEnvironmentsSecurityStats: API.Pag
   GoogleCloudApigeeV1QueryTimeSeriesStatsResponse,
   QueryTimeSeriesStatsOrganizationsEnvironmentsSecurityStatsError,
   GcpOpContext,
-  GoogleCloudApigeeV1QueryTimeSeriesStatsResponse
+  GoogleCloudApigeeV1QueryTimeSeriesStatsResponseSequence
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(
     9985,
@@ -15795,7 +15907,7 @@ export const queryTimeSeriesStatsOrganizationsEnvironmentsSecurityStats: API.Pag
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "QueryTimeSeriesStatsOrganizationsEnvironmentsSecurityStats",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: { inputToken: "pageToken", outputToken: "nextPageToken", items: "values" } as const,
 })) as any;
 
 export type ReplaceDeveloperAppKeyOrganizationsDevelopersAppsKeysError =

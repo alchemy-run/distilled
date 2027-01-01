@@ -493,7 +493,7 @@ export const listAccountsPromotions: API.PaginatedOperationMethod<
   ListPromotionsResponse,
   ListAccountsPromotionsError,
   GcpOpContext,
-  ListPromotionsResponse
+  Promotion
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(48, __c3, 0) as any as S.Schema<ListAccountsPromotionsRequest>,
   output: __S(50, __c3, 2) as any as S.Schema<ListPromotionsResponse>,
@@ -503,7 +503,11 @@ export const listAccountsPromotions: API.PaginatedOperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListAccountsPromotions",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: {
+    inputToken: "pageToken",
+    outputToken: "nextPageToken",
+    items: "promotions",
+  } as const,
 })) as any;
 
 // Schema builders: each runs one schema initializer, on that schema's first use.

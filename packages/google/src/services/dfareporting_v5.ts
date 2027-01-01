@@ -6612,7 +6612,7 @@ export interface FileList {
   /** Identifies what kind of resource this is. Value: the fixed string "dfareporting#fileList". */
   kind?: string | undefined;
   /** The files returned in this response. */
-  items: FileList_;
+  items?: FileList_ | undefined;
   /** Etag of this resource. */
   etag?: string | undefined;
 }
@@ -7119,7 +7119,7 @@ export interface ReportList {
   /** Continuation token used to page through reports. To retrieve the next page of results, set the next request's "pageToken" to the value of this field. The page token is only valid for a limited amount of time and should not be persisted. */
   nextPageToken?: string | undefined;
   /** The reports returned in this response. */
-  items: ReportList_;
+  items?: ReportList_ | undefined;
   /** The kind of list this is, in this case dfareporting#reportList. */
   kind?: string | undefined;
   /** The eTag of this response for caching purposes. */
@@ -7709,7 +7709,7 @@ export interface DimensionValueList {
   /** Continuation token used to page through dimension values. To retrieve the next page of results, set the next request's "pageToken" to the value of this field. The page token is only valid for a limited amount of time and should not be persisted. */
   nextPageToken?: string | undefined;
   /** The dimension values returned in this response. */
-  items: DimensionValueList_;
+  items?: DimensionValueList_ | undefined;
   /** The kind of list this is, in this case dfareporting#dimensionValueList. */
   kind?: string | undefined;
   /** The eTag of this response for caching purposes. */
@@ -10259,7 +10259,7 @@ export const listAccounts: API.PaginatedOperationMethod<
   AccountsListResponse,
   ListAccountsError,
   GcpOpContext,
-  AccountsListResponse
+  Account
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(320, __c10, 0) as any as S.Schema<ListAccountsRequest>,
   output: __S(322, __c10, 2) as any as S.Schema<AccountsListResponse>,
@@ -10269,7 +10269,7 @@ export const listAccounts: API.PaginatedOperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListAccounts",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: { inputToken: "pageToken", outputToken: "nextPageToken", items: "accounts" } as const,
 })) as any;
 
 export type ListAccountUserProfilesError = NotFound | Forbidden | InsufficientScopes | GcpOpError;
@@ -10279,7 +10279,7 @@ export const listAccountUserProfiles: API.PaginatedOperationMethod<
   AccountUserProfilesListResponse,
   ListAccountUserProfilesError,
   GcpOpContext,
-  AccountUserProfilesListResponse
+  AccountUserProfile
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(384, __c12, 0) as any as S.Schema<ListAccountUserProfilesRequest>,
   output: __S(386, __c12, 2) as any as S.Schema<AccountUserProfilesListResponse>,
@@ -10289,7 +10289,11 @@ export const listAccountUserProfiles: API.PaginatedOperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListAccountUserProfiles",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: {
+    inputToken: "pageToken",
+    outputToken: "nextPageToken",
+    items: "accountUserProfiles",
+  } as const,
 })) as any;
 
 export type ListAdsError = NotFound | Forbidden | InsufficientScopes | GcpOpError;
@@ -10299,7 +10303,7 @@ export const listAds: API.PaginatedOperationMethod<
   AdsListResponse,
   ListAdsError,
   GcpOpContext,
-  AdsListResponse
+  Ad
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(416, __c13, 0) as any as S.Schema<ListAdsRequest>,
   output: __S(418, __c13, 2) as any as S.Schema<AdsListResponse>,
@@ -10309,7 +10313,7 @@ export const listAds: API.PaginatedOperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListAds",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: { inputToken: "pageToken", outputToken: "nextPageToken", items: "ads" } as const,
 })) as any;
 
 export type ListAdvertiserGroupsError = NotFound | Forbidden | InsufficientScopes | GcpOpError;
@@ -10319,7 +10323,7 @@ export const listAdvertiserGroups: API.PaginatedOperationMethod<
   AdvertiserGroupsListResponse,
   ListAdvertiserGroupsError,
   GcpOpContext,
-  AdvertiserGroupsListResponse
+  AdvertiserGroup
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(448, __c14, 0) as any as S.Schema<ListAdvertiserGroupsRequest>,
   output: __S(450, __c14, 2) as any as S.Schema<AdvertiserGroupsListResponse>,
@@ -10329,7 +10333,11 @@ export const listAdvertiserGroups: API.PaginatedOperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListAdvertiserGroups",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: {
+    inputToken: "pageToken",
+    outputToken: "nextPageToken",
+    items: "advertiserGroups",
+  } as const,
 })) as any;
 
 export type ListAdvertiserInvoicesError = NotFound | Forbidden | InsufficientScopes | GcpOpError;
@@ -10339,7 +10347,7 @@ export const listAdvertiserInvoices: API.PaginatedOperationMethod<
   AdvertiserInvoicesListResponse,
   ListAdvertiserInvoicesError,
   GcpOpContext,
-  AdvertiserInvoicesListResponse
+  Invoice
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(480, __c15, 0) as any as S.Schema<ListAdvertiserInvoicesRequest>,
   output: __S(485, __c15, 5) as any as S.Schema<AdvertiserInvoicesListResponse>,
@@ -10349,7 +10357,7 @@ export const listAdvertiserInvoices: API.PaginatedOperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListAdvertiserInvoices",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: { inputToken: "pageToken", outputToken: "nextPageToken", items: "invoices" } as const,
 })) as any;
 
 export type ListAdvertiserLandingPagesError =
@@ -10363,7 +10371,7 @@ export const listAdvertiserLandingPages: API.PaginatedOperationMethod<
   AdvertiserLandingPagesListResponse,
   ListAdvertiserLandingPagesError,
   GcpOpContext,
-  AdvertiserLandingPagesListResponse
+  LandingPage
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(512, __c16, 0) as any as S.Schema<ListAdvertiserLandingPagesRequest>,
   output: __S(514, __c16, 2) as any as S.Schema<AdvertiserLandingPagesListResponse>,
@@ -10373,7 +10381,11 @@ export const listAdvertiserLandingPages: API.PaginatedOperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListAdvertiserLandingPages",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: {
+    inputToken: "pageToken",
+    outputToken: "nextPageToken",
+    items: "landingPages",
+  } as const,
 })) as any;
 
 export type ListAdvertisersError = NotFound | Forbidden | InsufficientScopes | GcpOpError;
@@ -10383,7 +10395,7 @@ export const listAdvertisers: API.PaginatedOperationMethod<
   AdvertisersListResponse,
   ListAdvertisersError,
   GcpOpContext,
-  AdvertisersListResponse
+  Advertiser
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(544, __c17, 0) as any as S.Schema<ListAdvertisersRequest>,
   output: __S(546, __c17, 2) as any as S.Schema<AdvertisersListResponse>,
@@ -10393,7 +10405,11 @@ export const listAdvertisers: API.PaginatedOperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListAdvertisers",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: {
+    inputToken: "pageToken",
+    outputToken: "nextPageToken",
+    items: "advertisers",
+  } as const,
 })) as any;
 
 export type ListBillingAssignmentsError = NotFound | Forbidden | InsufficientScopes | GcpOpError;
@@ -10421,7 +10437,7 @@ export const listBillingProfiles: API.PaginatedOperationMethod<
   BillingProfilesListResponse,
   ListBillingProfilesError,
   GcpOpContext,
-  BillingProfilesListResponse
+  BillingProfile
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(608, __c19, 0) as any as S.Schema<ListBillingProfilesRequest>,
   output: __S(610, __c19, 2) as any as S.Schema<BillingProfilesListResponse>,
@@ -10431,7 +10447,11 @@ export const listBillingProfiles: API.PaginatedOperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListBillingProfiles",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: {
+    inputToken: "pageToken",
+    outputToken: "nextPageToken",
+    items: "billingProfiles",
+  } as const,
 })) as any;
 
 export type ListBillingRatesError = NotFound | Forbidden | InsufficientScopes | GcpOpError;
@@ -10481,7 +10501,7 @@ export const listCampaignCreativeAssociations: API.PaginatedOperationMethod<
   CampaignCreativeAssociationsListResponse,
   ListCampaignCreativeAssociationsError,
   GcpOpContext,
-  CampaignCreativeAssociationsListResponse
+  CampaignCreativeAssociation
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(736, __c23, 0) as any as S.Schema<ListCampaignCreativeAssociationsRequest>,
   output: __S(738, __c23, 2) as any as S.Schema<CampaignCreativeAssociationsListResponse>,
@@ -10491,7 +10511,11 @@ export const listCampaignCreativeAssociations: API.PaginatedOperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListCampaignCreativeAssociations",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: {
+    inputToken: "pageToken",
+    outputToken: "nextPageToken",
+    items: "campaignCreativeAssociations",
+  } as const,
 })) as any;
 
 export type ListCampaignsError = NotFound | Forbidden | InsufficientScopes | GcpOpError;
@@ -10501,7 +10525,7 @@ export const listCampaigns: API.PaginatedOperationMethod<
   CampaignsListResponse,
   ListCampaignsError,
   GcpOpContext,
-  CampaignsListResponse
+  Campaign
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(768, __c24, 0) as any as S.Schema<ListCampaignsRequest>,
   output: __S(770, __c24, 2) as any as S.Schema<CampaignsListResponse>,
@@ -10511,7 +10535,11 @@ export const listCampaigns: API.PaginatedOperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListCampaigns",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: {
+    inputToken: "pageToken",
+    outputToken: "nextPageToken",
+    items: "campaigns",
+  } as const,
 })) as any;
 
 export type ListChangeLogsError = NotFound | Forbidden | InsufficientScopes | GcpOpError;
@@ -10521,7 +10549,7 @@ export const listChangeLogs: API.PaginatedOperationMethod<
   ChangeLogsListResponse,
   ListChangeLogsError,
   GcpOpContext,
-  ChangeLogsListResponse
+  ChangeLog
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(800, __c25, 0) as any as S.Schema<ListChangeLogsRequest>,
   output: __S(802, __c25, 2) as any as S.Schema<ChangeLogsListResponse>,
@@ -10531,7 +10559,11 @@ export const listChangeLogs: API.PaginatedOperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListChangeLogs",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: {
+    inputToken: "pageToken",
+    outputToken: "nextPageToken",
+    items: "changeLogs",
+  } as const,
 })) as any;
 
 export type ListCitiesError = NotFound | Forbidden | InsufficientScopes | GcpOpError;
@@ -10577,7 +10609,7 @@ export const listContentCategories: API.PaginatedOperationMethod<
   ContentCategoriesListResponse,
   ListContentCategoriesError,
   GcpOpContext,
-  ContentCategoriesListResponse
+  ContentCategory
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(896, __c28, 0) as any as S.Schema<ListContentCategoriesRequest>,
   output: __S(898, __c28, 2) as any as S.Schema<ContentCategoriesListResponse>,
@@ -10587,7 +10619,11 @@ export const listContentCategories: API.PaginatedOperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListContentCategories",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: {
+    inputToken: "pageToken",
+    outputToken: "nextPageToken",
+    items: "contentCategories",
+  } as const,
 })) as any;
 
 export type ListCountriesError = NotFound | Forbidden | InsufficientScopes | GcpOpError;
@@ -10615,7 +10651,7 @@ export const listCreativeFields: API.PaginatedOperationMethod<
   CreativeFieldsListResponse,
   ListCreativeFieldsError,
   GcpOpContext,
-  CreativeFieldsListResponse
+  CreativeField
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(960, __c30, 0) as any as S.Schema<ListCreativeFieldsRequest>,
   output: __S(962, __c30, 2) as any as S.Schema<CreativeFieldsListResponse>,
@@ -10625,7 +10661,11 @@ export const listCreativeFields: API.PaginatedOperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListCreativeFields",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: {
+    inputToken: "pageToken",
+    outputToken: "nextPageToken",
+    items: "creativeFields",
+  } as const,
 })) as any;
 
 export type ListCreativeFieldValuesError = NotFound | Forbidden | InsufficientScopes | GcpOpError;
@@ -10635,7 +10675,7 @@ export const listCreativeFieldValues: API.PaginatedOperationMethod<
   CreativeFieldValuesListResponse,
   ListCreativeFieldValuesError,
   GcpOpContext,
-  CreativeFieldValuesListResponse
+  CreativeFieldValue
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(992, __c31, 0) as any as S.Schema<ListCreativeFieldValuesRequest>,
   output: __S(994, __c31, 2) as any as S.Schema<CreativeFieldValuesListResponse>,
@@ -10645,7 +10685,11 @@ export const listCreativeFieldValues: API.PaginatedOperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListCreativeFieldValues",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: {
+    inputToken: "pageToken",
+    outputToken: "nextPageToken",
+    items: "creativeFieldValues",
+  } as const,
 })) as any;
 
 export type ListCreativeGroupsError = NotFound | Forbidden | InsufficientScopes | GcpOpError;
@@ -10655,7 +10699,7 @@ export const listCreativeGroups: API.PaginatedOperationMethod<
   CreativeGroupsListResponse,
   ListCreativeGroupsError,
   GcpOpContext,
-  CreativeGroupsListResponse
+  CreativeGroup
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(1024, __c32, 0) as any as S.Schema<ListCreativeGroupsRequest>,
   output: __S(1026, __c32, 2) as any as S.Schema<CreativeGroupsListResponse>,
@@ -10665,7 +10709,11 @@ export const listCreativeGroups: API.PaginatedOperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListCreativeGroups",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: {
+    inputToken: "pageToken",
+    outputToken: "nextPageToken",
+    items: "creativeGroups",
+  } as const,
 })) as any;
 
 export type ListCreativesError = NotFound | Forbidden | InsufficientScopes | GcpOpError;
@@ -10675,7 +10723,7 @@ export const listCreatives: API.PaginatedOperationMethod<
   CreativesListResponse,
   ListCreativesError,
   GcpOpContext,
-  CreativesListResponse
+  Creative
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(1088, __c34, 0) as any as S.Schema<ListCreativesRequest>,
   output: __S(1090, __c34, 2) as any as S.Schema<CreativesListResponse>,
@@ -10685,7 +10733,11 @@ export const listCreatives: API.PaginatedOperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListCreatives",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: {
+    inputToken: "pageToken",
+    outputToken: "nextPageToken",
+    items: "creatives",
+  } as const,
 })) as any;
 
 export type ListDirectorySitesError = NotFound | Forbidden | InsufficientScopes | GcpOpError;
@@ -10695,7 +10747,7 @@ export const listDirectorySites: API.PaginatedOperationMethod<
   DirectorySitesListResponse,
   ListDirectorySitesError,
   GcpOpContext,
-  DirectorySitesListResponse
+  DirectorySite
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(1120, __c35, 0) as any as S.Schema<ListDirectorySitesRequest>,
   output: __S(1122, __c35, 2) as any as S.Schema<DirectorySitesListResponse>,
@@ -10705,7 +10757,11 @@ export const listDirectorySites: API.PaginatedOperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListDirectorySites",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: {
+    inputToken: "pageToken",
+    outputToken: "nextPageToken",
+    items: "directorySites",
+  } as const,
 })) as any;
 
 export type ListDynamicTargetingKeysError = NotFound | Forbidden | InsufficientScopes | GcpOpError;
@@ -10771,7 +10827,7 @@ export const listFloodlightActivities: API.PaginatedOperationMethod<
   FloodlightActivitiesListResponse,
   ListFloodlightActivitiesError,
   GcpOpContext,
-  FloodlightActivitiesListResponse
+  FloodlightActivity
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(1280, __c40, 0) as any as S.Schema<ListFloodlightActivitiesRequest>,
   output: __S(1282, __c40, 2) as any as S.Schema<FloodlightActivitiesListResponse>,
@@ -10781,7 +10837,11 @@ export const listFloodlightActivities: API.PaginatedOperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListFloodlightActivities",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: {
+    inputToken: "pageToken",
+    outputToken: "nextPageToken",
+    items: "floodlightActivities",
+  } as const,
 })) as any;
 
 export type ListFloodlightActivityGroupsError =
@@ -10795,7 +10855,7 @@ export const listFloodlightActivityGroups: API.PaginatedOperationMethod<
   FloodlightActivityGroupsListResponse,
   ListFloodlightActivityGroupsError,
   GcpOpContext,
-  FloodlightActivityGroupsListResponse
+  FloodlightActivityGroup
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(1312, __c41, 0) as any as S.Schema<ListFloodlightActivityGroupsRequest>,
   output: __S(1314, __c41, 2) as any as S.Schema<FloodlightActivityGroupsListResponse>,
@@ -10805,7 +10865,11 @@ export const listFloodlightActivityGroups: API.PaginatedOperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListFloodlightActivityGroups",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: {
+    inputToken: "pageToken",
+    outputToken: "nextPageToken",
+    items: "floodlightActivityGroups",
+  } as const,
 })) as any;
 
 export type ListFloodlightConfigurationsError =
@@ -10873,7 +10937,7 @@ export const listMobileApps: API.PaginatedOperationMethod<
   MobileAppsListResponse,
   ListMobileAppsError,
   GcpOpContext,
-  MobileAppsListResponse
+  MobileApp
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(1472, __c46, 0) as any as S.Schema<ListMobileAppsRequest>,
   output: __S(1474, __c46, 2) as any as S.Schema<MobileAppsListResponse>,
@@ -10883,7 +10947,11 @@ export const listMobileApps: API.PaginatedOperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListMobileApps",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: {
+    inputToken: "pageToken",
+    outputToken: "nextPageToken",
+    items: "mobileApps",
+  } as const,
 })) as any;
 
 export type ListMobileCarriersError = NotFound | Forbidden | InsufficientScopes | GcpOpError;
@@ -10951,7 +11019,7 @@ export const listPlacementGroups: API.PaginatedOperationMethod<
   PlacementGroupsListResponse,
   ListPlacementGroupsError,
   GcpOpContext,
-  PlacementGroupsListResponse
+  PlacementGroup
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(1600, __c50, 0) as any as S.Schema<ListPlacementGroupsRequest>,
   output: __S(1602, __c50, 2) as any as S.Schema<PlacementGroupsListResponse>,
@@ -10961,7 +11029,11 @@ export const listPlacementGroups: API.PaginatedOperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListPlacementGroups",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: {
+    inputToken: "pageToken",
+    outputToken: "nextPageToken",
+    items: "placementGroups",
+  } as const,
 })) as any;
 
 export type ListPlacementsError = NotFound | Forbidden | InsufficientScopes | GcpOpError;
@@ -10971,7 +11043,7 @@ export const listPlacements: API.PaginatedOperationMethod<
   PlacementsListResponse,
   ListPlacementsError,
   GcpOpContext,
-  PlacementsListResponse
+  Placement
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(1632, __c51, 0) as any as S.Schema<ListPlacementsRequest>,
   output: __S(1634, __c51, 2) as any as S.Schema<PlacementsListResponse>,
@@ -10981,7 +11053,11 @@ export const listPlacements: API.PaginatedOperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListPlacements",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: {
+    inputToken: "pageToken",
+    outputToken: "nextPageToken",
+    items: "placements",
+  } as const,
 })) as any;
 
 export type ListPlacementStrategiesError = NotFound | Forbidden | InsufficientScopes | GcpOpError;
@@ -10991,7 +11067,7 @@ export const listPlacementStrategies: API.PaginatedOperationMethod<
   PlacementStrategiesListResponse,
   ListPlacementStrategiesError,
   GcpOpContext,
-  PlacementStrategiesListResponse
+  PlacementStrategy
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(1664, __c52, 0) as any as S.Schema<ListPlacementStrategiesRequest>,
   output: __S(1666, __c52, 2) as any as S.Schema<PlacementStrategiesListResponse>,
@@ -11001,7 +11077,11 @@ export const listPlacementStrategies: API.PaginatedOperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListPlacementStrategies",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: {
+    inputToken: "pageToken",
+    outputToken: "nextPageToken",
+    items: "placementStrategies",
+  } as const,
 })) as any;
 
 export type ListPlatformTypesError = NotFound | Forbidden | InsufficientScopes | GcpOpError;
@@ -11065,7 +11145,7 @@ export const listRemarketingLists: API.PaginatedOperationMethod<
   RemarketingListsListResponse,
   ListRemarketingListsError,
   GcpOpContext,
-  RemarketingListsListResponse
+  RemarketingList
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(1824, __c57, 0) as any as S.Schema<ListRemarketingListsRequest>,
   output: __S(1826, __c57, 2) as any as S.Schema<RemarketingListsListResponse>,
@@ -11075,7 +11155,11 @@ export const listRemarketingLists: API.PaginatedOperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListRemarketingLists",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: {
+    inputToken: "pageToken",
+    outputToken: "nextPageToken",
+    items: "remarketingLists",
+  } as const,
 })) as any;
 
 export type ListReportsError = NotFound | Forbidden | InsufficientScopes | GcpOpError;
@@ -11125,7 +11209,7 @@ export const listSites: API.PaginatedOperationMethod<
   SitesListResponse,
   ListSitesError,
   GcpOpContext,
-  SitesListResponse
+  Site
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(1920, __c60, 0) as any as S.Schema<ListSitesRequest>,
   output: __S(1922, __c60, 2) as any as S.Schema<SitesListResponse>,
@@ -11135,7 +11219,7 @@ export const listSites: API.PaginatedOperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListSites",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: { inputToken: "pageToken", outputToken: "nextPageToken", items: "sites" } as const,
 })) as any;
 
 export type ListSizesError = NotFound | Forbidden | InsufficientScopes | GcpOpError;
@@ -11163,7 +11247,7 @@ export const listSubaccounts: API.PaginatedOperationMethod<
   SubaccountsListResponse,
   ListSubaccountsError,
   GcpOpContext,
-  SubaccountsListResponse
+  Subaccount
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(1984, __c62, 0) as any as S.Schema<ListSubaccountsRequest>,
   output: __S(1986, __c62, 2) as any as S.Schema<SubaccountsListResponse>,
@@ -11173,7 +11257,11 @@ export const listSubaccounts: API.PaginatedOperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListSubaccounts",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: {
+    inputToken: "pageToken",
+    outputToken: "nextPageToken",
+    items: "subaccounts",
+  } as const,
 })) as any;
 
 export type ListTargetableRemarketingListsError =
@@ -11187,7 +11275,7 @@ export const listTargetableRemarketingLists: API.PaginatedOperationMethod<
   TargetableRemarketingListsListResponse,
   ListTargetableRemarketingListsError,
   GcpOpContext,
-  TargetableRemarketingListsListResponse
+  TargetableRemarketingList
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(2016, __c63, 0) as any as S.Schema<ListTargetableRemarketingListsRequest>,
   output: __S(2018, __c63, 2) as any as S.Schema<TargetableRemarketingListsListResponse>,
@@ -11197,7 +11285,11 @@ export const listTargetableRemarketingLists: API.PaginatedOperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListTargetableRemarketingLists",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: {
+    inputToken: "pageToken",
+    outputToken: "nextPageToken",
+    items: "targetableRemarketingLists",
+  } as const,
 })) as any;
 
 export type ListTargetingTemplatesError = NotFound | Forbidden | InsufficientScopes | GcpOpError;
@@ -11207,7 +11299,7 @@ export const listTargetingTemplates: API.PaginatedOperationMethod<
   TargetingTemplatesListResponse,
   ListTargetingTemplatesError,
   GcpOpContext,
-  TargetingTemplatesListResponse
+  TargetingTemplate
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(2048, __c64, 0) as any as S.Schema<ListTargetingTemplatesRequest>,
   output: __S(2050, __c64, 2) as any as S.Schema<TargetingTemplatesListResponse>,
@@ -11217,7 +11309,11 @@ export const listTargetingTemplates: API.PaginatedOperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListTargetingTemplates",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: {
+    inputToken: "pageToken",
+    outputToken: "nextPageToken",
+    items: "targetingTemplates",
+  } as const,
 })) as any;
 
 export type ListTvCampaignSummariesError = NotFound | Forbidden | InsufficientScopes | GcpOpError;
@@ -11303,7 +11399,7 @@ export const listUserRoles: API.PaginatedOperationMethod<
   UserRolesListResponse,
   ListUserRolesError,
   GcpOpContext,
-  UserRolesListResponse
+  UserRole
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(2240, __c70, 0) as any as S.Schema<ListUserRolesRequest>,
   output: __S(2242, __c70, 2) as any as S.Schema<UserRolesListResponse>,
@@ -11313,7 +11409,11 @@ export const listUserRoles: API.PaginatedOperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListUserRoles",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: {
+    inputToken: "pageToken",
+    outputToken: "nextPageToken",
+    items: "userRoles",
+  } as const,
 })) as any;
 
 export type ListVideoFormatsError = NotFound | Forbidden | InsufficientScopes | GcpOpError;
@@ -14038,7 +14138,7 @@ function __c39(j: number): any {
         S.Struct({
           nextPageToken: S.optional(S.String),
           kind: S.optional(S.String),
-          items: __S(1248, __c39, 0),
+          items: S.optional(__S(1248, __c39, 0)),
           etag: S.optional(S.String),
         }),
       ).annotate({ identifier: "FileList" });
@@ -14596,7 +14696,7 @@ function __c58(j: number): any {
       return S.suspend(() =>
         S.Struct({
           nextPageToken: S.optional(S.String),
-          items: __S(1857, __c58, 1),
+          items: S.optional(__S(1857, __c58, 1)),
           kind: S.optional(S.String),
           etag: S.optional(S.String),
         }),
@@ -15712,7 +15812,7 @@ function __c104(j: number): any {
       return S.suspend(() =>
         S.Struct({
           nextPageToken: S.optional(S.String),
-          items: __S(7744, __c242, 0),
+          items: S.optional(__S(7744, __c242, 0)),
           kind: S.optional(S.String),
           etag: S.optional(S.String),
         }),

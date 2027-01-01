@@ -434,7 +434,7 @@ export const listNotes: API.PaginatedOperationMethod<
   ListNotesResponse,
   ListNotesError,
   GcpOpContext,
-  ListNotesResponse
+  Note
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(8, __c1, 0) as any as S.Schema<ListNotesRequest>,
   output: __S(10, __c1, 2) as any as S.Schema<ListNotesResponse>,
@@ -444,7 +444,7 @@ export const listNotes: API.PaginatedOperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListNotes",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: { inputToken: "pageToken", outputToken: "nextPageToken", items: "notes" } as const,
 })) as any;
 
 // Schema builders: each runs one schema initializer, on that schema's first use.

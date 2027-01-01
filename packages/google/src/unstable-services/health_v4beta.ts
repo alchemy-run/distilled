@@ -3191,7 +3191,7 @@ export const dailyRollUpUsersDataTypesDataPoints: API.PaginatedOperationMethod<
   DailyRollUpDataPointsResponse,
   DailyRollUpUsersDataTypesDataPointsError,
   GcpOpContext,
-  DailyRollUpDataPointsResponse
+  DailyRollupDataPoint
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(1378, __c43, 2) as any as S.Schema<DailyRollUpUsersDataTypesDataPointsRequest>,
   output: __S(1383, __c43, 7) as any as S.Schema<DailyRollUpDataPointsResponse>,
@@ -3201,7 +3201,11 @@ export const dailyRollUpUsersDataTypesDataPoints: API.PaginatedOperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "DailyRollUpUsersDataTypesDataPoints",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: {
+    inputToken: "pageToken",
+    outputToken: "nextPageToken",
+    items: "rollupDataPoints",
+  } as const,
 })) as any;
 
 export type DeleteProjectsSubscribersError =
@@ -3440,7 +3444,7 @@ export const listProjectsSubscribers: API.PaginatedOperationMethod<
   ListSubscribersResponse,
   ListProjectsSubscribersError,
   GcpOpContext,
-  ListSubscribersResponse
+  Subscriber
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(480, __c15, 0) as any as S.Schema<ListProjectsSubscribersRequest>,
   output: __S(482, __c15, 2) as any as S.Schema<ListSubscribersResponse>,
@@ -3450,7 +3454,11 @@ export const listProjectsSubscribers: API.PaginatedOperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListProjectsSubscribers",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: {
+    inputToken: "pageToken",
+    outputToken: "nextPageToken",
+    items: "subscribers",
+  } as const,
 })) as any;
 
 export type ListProjectsSubscribersSubscriptionsError = NotFound | Forbidden | GcpOpError;
@@ -3460,7 +3468,7 @@ export const listProjectsSubscribersSubscriptions: API.PaginatedOperationMethod<
   ListSubscriptionsResponse,
   ListProjectsSubscribersSubscriptionsError,
   GcpOpContext,
-  ListSubscriptionsResponse
+  Subscription
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(544, __c17, 0) as any as S.Schema<ListProjectsSubscribersSubscriptionsRequest>,
   output: __S(546, __c17, 2) as any as S.Schema<ListSubscriptionsResponse>,
@@ -3470,7 +3478,11 @@ export const listProjectsSubscribersSubscriptions: API.PaginatedOperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListProjectsSubscribersSubscriptions",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: {
+    inputToken: "pageToken",
+    outputToken: "nextPageToken",
+    items: "subscriptions",
+  } as const,
 })) as any;
 
 export type ListUsersDataTypesDataPointsError = NotFound | Forbidden | GcpOpError;
@@ -3480,7 +3492,7 @@ export const listUsersDataTypesDataPoints: API.PaginatedOperationMethod<
   ListDataPointsResponse,
   ListUsersDataTypesDataPointsError,
   GcpOpContext,
-  ListDataPointsResponse
+  DataPoint
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(576, __c18, 0) as any as S.Schema<ListUsersDataTypesDataPointsRequest>,
   output: __S(578, __c18, 2) as any as S.Schema<ListDataPointsResponse>,
@@ -3490,7 +3502,11 @@ export const listUsersDataTypesDataPoints: API.PaginatedOperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListUsersDataTypesDataPoints",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: {
+    inputToken: "pageToken",
+    outputToken: "nextPageToken",
+    items: "dataPoints",
+  } as const,
 })) as any;
 
 export type ListUsersPairedDevicesError = NotFound | Forbidden | GcpOpError;
@@ -3500,7 +3516,7 @@ export const listUsersPairedDevices: API.PaginatedOperationMethod<
   ListPairedDevicesResponse,
   ListUsersPairedDevicesError,
   GcpOpContext,
-  ListPairedDevicesResponse
+  PairedDevice
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(608, __c19, 0) as any as S.Schema<ListUsersPairedDevicesRequest>,
   output: __S(610, __c19, 2) as any as S.Schema<ListPairedDevicesResponse>,
@@ -3510,7 +3526,11 @@ export const listUsersPairedDevices: API.PaginatedOperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListUsersPairedDevices",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: {
+    inputToken: "pageToken",
+    outputToken: "nextPageToken",
+    items: "pairedDevices",
+  } as const,
 })) as any;
 
 export type PatchProjectsSubscribersError =
@@ -3592,7 +3612,7 @@ export const reconcileUsersDataTypesDataPoints: API.PaginatedOperationMethod<
   ReconcileDataPointsResponse,
   ReconcileUsersDataTypesDataPointsError,
   GcpOpContext,
-  ReconcileDataPointsResponse
+  ReconciledDataPoint
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(736, __c23, 0) as any as S.Schema<ReconcileUsersDataTypesDataPointsRequest>,
   output: __S(739, __c23, 3) as any as S.Schema<ReconcileDataPointsResponse>,
@@ -3602,7 +3622,11 @@ export const reconcileUsersDataTypesDataPoints: API.PaginatedOperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ReconcileUsersDataTypesDataPoints",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: {
+    inputToken: "pageToken",
+    outputToken: "nextPageToken",
+    items: "dataPoints",
+  } as const,
 })) as any;
 
 export type RollUpUsersDataTypesDataPointsError =
@@ -3617,7 +3641,7 @@ export const rollUpUsersDataTypesDataPoints: API.PaginatedOperationMethod<
   RollUpDataPointsResponse,
   RollUpUsersDataTypesDataPointsError,
   GcpOpContext,
-  RollUpDataPointsResponse
+  RollupDataPoint
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(769, __c24, 1) as any as S.Schema<RollUpUsersDataTypesDataPointsRequest>,
   output: __S(772, __c24, 4) as any as S.Schema<RollUpDataPointsResponse>,
@@ -3627,7 +3651,11 @@ export const rollUpUsersDataTypesDataPoints: API.PaginatedOperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "RollUpUsersDataTypesDataPoints",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: {
+    inputToken: "pageToken",
+    outputToken: "nextPageToken",
+    items: "rollupDataPoints",
+  } as const,
 })) as any;
 
 export type UpdateProfileUsersError = NotFound | Forbidden | BadRequest | Conflict | GcpOpError;

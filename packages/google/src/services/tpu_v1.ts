@@ -661,7 +661,7 @@ export const listProjectsLocations: API.PaginatedOperationMethod<
   ListLocationsResponse,
   ListProjectsLocationsError,
   GcpOpContext,
-  ListLocationsResponse
+  Location
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(32, __c4, 0) as any as S.Schema<ListProjectsLocationsRequest>,
   output: __S(34, __c4, 2) as any as S.Schema<ListLocationsResponse>,
@@ -671,7 +671,11 @@ export const listProjectsLocations: API.PaginatedOperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListProjectsLocations",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: {
+    inputToken: "pageToken",
+    outputToken: "nextPageToken",
+    items: "locations",
+  } as const,
 })) as any;
 
 export type ListProjectsLocationsAcceleratorTypesError = NotFound | Forbidden | GcpOpError;
@@ -681,7 +685,7 @@ export const listProjectsLocationsAcceleratorTypes: API.PaginatedOperationMethod
   ListAcceleratorTypesResponse,
   ListProjectsLocationsAcceleratorTypesError,
   GcpOpContext,
-  ListAcceleratorTypesResponse
+  AcceleratorType
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(48, __c6, 0) as any as S.Schema<ListProjectsLocationsAcceleratorTypesRequest>,
   output: __S(50, __c6, 2) as any as S.Schema<ListAcceleratorTypesResponse>,
@@ -691,7 +695,11 @@ export const listProjectsLocationsAcceleratorTypes: API.PaginatedOperationMethod
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListProjectsLocationsAcceleratorTypes",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: {
+    inputToken: "pageToken",
+    outputToken: "nextPageToken",
+    items: "acceleratorTypes",
+  } as const,
 })) as any;
 
 export type ListProjectsLocationsNodesError = NotFound | Forbidden | GcpOpError;
@@ -701,7 +709,7 @@ export const listProjectsLocationsNodes: API.PaginatedOperationMethod<
   ListNodesResponse,
   ListProjectsLocationsNodesError,
   GcpOpContext,
-  ListNodesResponse
+  Node
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(56, __c7, 0) as any as S.Schema<ListProjectsLocationsNodesRequest>,
   output: __S(58, __c7, 2) as any as S.Schema<ListNodesResponse>,
@@ -711,7 +719,7 @@ export const listProjectsLocationsNodes: API.PaginatedOperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListProjectsLocationsNodes",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: { inputToken: "pageToken", outputToken: "nextPageToken", items: "nodes" } as const,
 })) as any;
 
 export type ListProjectsLocationsOperationsError = NotFound | Forbidden | GcpOpError;
@@ -721,7 +729,7 @@ export const listProjectsLocationsOperations: API.PaginatedOperationMethod<
   ListOperationsResponse,
   ListProjectsLocationsOperationsError,
   GcpOpContext,
-  ListOperationsResponse
+  Operation
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(64, __c8, 0) as any as S.Schema<ListProjectsLocationsOperationsRequest>,
   output: __S(66, __c8, 2) as any as S.Schema<ListOperationsResponse>,
@@ -731,7 +739,11 @@ export const listProjectsLocationsOperations: API.PaginatedOperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListProjectsLocationsOperations",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: {
+    inputToken: "pageToken",
+    outputToken: "nextPageToken",
+    items: "operations",
+  } as const,
 })) as any;
 
 export type ListProjectsLocationsTensorflowVersionsError = NotFound | Forbidden | GcpOpError;
@@ -741,7 +753,7 @@ export const listProjectsLocationsTensorflowVersions: API.PaginatedOperationMeth
   ListTensorFlowVersionsResponse,
   ListProjectsLocationsTensorflowVersionsError,
   GcpOpContext,
-  ListTensorFlowVersionsResponse
+  TensorFlowVersion
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(72, __c9, 0) as any as S.Schema<ListProjectsLocationsTensorflowVersionsRequest>,
   output: __S(74, __c9, 2) as any as S.Schema<ListTensorFlowVersionsResponse>,
@@ -751,7 +763,11 @@ export const listProjectsLocationsTensorflowVersions: API.PaginatedOperationMeth
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListProjectsLocationsTensorflowVersions",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: {
+    inputToken: "pageToken",
+    outputToken: "nextPageToken",
+    items: "tensorflowVersions",
+  } as const,
 })) as any;
 
 export type ReimageProjectsLocationsNodesError =

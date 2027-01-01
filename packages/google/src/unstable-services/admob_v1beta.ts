@@ -1223,7 +1223,7 @@ export const listAccounts: API.PaginatedOperationMethod<
   ListPublisherAccountsResponse,
   ListAccountsError,
   GcpOpContext,
-  ListPublisherAccountsResponse
+  PublisherAccount
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(56, __c7, 0) as any as S.Schema<ListAccountsRequest>,
   output: __S(58, __c7, 2) as any as S.Schema<ListPublisherAccountsResponse>,
@@ -1233,7 +1233,7 @@ export const listAccounts: API.PaginatedOperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListAccounts",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: { inputToken: "pageToken", outputToken: "nextPageToken", items: "account" } as const,
 })) as any;
 
 export type ListAccountsAdSourcesError = NotFound | Forbidden | GcpOpError;
@@ -1243,7 +1243,7 @@ export const listAccountsAdSources: API.PaginatedOperationMethod<
   ListAdSourcesResponse,
   ListAccountsAdSourcesError,
   GcpOpContext,
-  ListAdSourcesResponse
+  AdSource
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(64, __c8, 0) as any as S.Schema<ListAccountsAdSourcesRequest>,
   output: __S(67, __c8, 3) as any as S.Schema<ListAdSourcesResponse>,
@@ -1253,7 +1253,11 @@ export const listAccountsAdSources: API.PaginatedOperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListAccountsAdSources",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: {
+    inputToken: "pageToken",
+    outputToken: "nextPageToken",
+    items: "adSources",
+  } as const,
 })) as any;
 
 export type ListAccountsAdSourcesAdaptersError = NotFound | Forbidden | GcpOpError;
@@ -1263,7 +1267,7 @@ export const listAccountsAdSourcesAdapters: API.PaginatedOperationMethod<
   ListAdaptersResponse,
   ListAccountsAdSourcesAdaptersError,
   GcpOpContext,
-  ListAdaptersResponse
+  Adapter
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(72, __c9, 0) as any as S.Schema<ListAccountsAdSourcesAdaptersRequest>,
   output: __S(77, __c9, 5) as any as S.Schema<ListAdaptersResponse>,
@@ -1273,7 +1277,7 @@ export const listAccountsAdSourcesAdapters: API.PaginatedOperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListAccountsAdSourcesAdapters",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: { inputToken: "pageToken", outputToken: "nextPageToken", items: "adapters" } as const,
 })) as any;
 
 export type ListAccountsAdUnitsError = NotFound | Forbidden | GcpOpError;
@@ -1283,7 +1287,7 @@ export const listAccountsAdUnits: API.PaginatedOperationMethod<
   ListAdUnitsResponse,
   ListAccountsAdUnitsError,
   GcpOpContext,
-  ListAdUnitsResponse
+  AdUnit
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(80, __c10, 0) as any as S.Schema<ListAccountsAdUnitsRequest>,
   output: __S(82, __c10, 2) as any as S.Schema<ListAdUnitsResponse>,
@@ -1293,7 +1297,7 @@ export const listAccountsAdUnits: API.PaginatedOperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListAccountsAdUnits",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: { inputToken: "pageToken", outputToken: "nextPageToken", items: "adUnits" } as const,
 })) as any;
 
 export type ListAccountsAdUnitsAdUnitMappingsError = NotFound | Forbidden | GcpOpError;
@@ -1303,7 +1307,7 @@ export const listAccountsAdUnitsAdUnitMappings: API.PaginatedOperationMethod<
   ListAdUnitMappingsResponse,
   ListAccountsAdUnitsAdUnitMappingsError,
   GcpOpContext,
-  ListAdUnitMappingsResponse
+  AdUnitMapping
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(88, __c11, 0) as any as S.Schema<ListAccountsAdUnitsAdUnitMappingsRequest>,
   output: __S(89, __c11, 1) as any as S.Schema<ListAdUnitMappingsResponse>,
@@ -1313,7 +1317,11 @@ export const listAccountsAdUnitsAdUnitMappings: API.PaginatedOperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListAccountsAdUnitsAdUnitMappings",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: {
+    inputToken: "pageToken",
+    outputToken: "nextPageToken",
+    items: "adUnitMappings",
+  } as const,
 })) as any;
 
 export type ListAccountsAppsError = NotFound | Forbidden | GcpOpError;
@@ -1323,7 +1331,7 @@ export const listAccountsApps: API.PaginatedOperationMethod<
   ListAppsResponse,
   ListAccountsAppsError,
   GcpOpContext,
-  ListAppsResponse
+  App
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(96, __c12, 0) as any as S.Schema<ListAccountsAppsRequest>,
   output: __S(98, __c12, 2) as any as S.Schema<ListAppsResponse>,
@@ -1333,7 +1341,7 @@ export const listAccountsApps: API.PaginatedOperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListAccountsApps",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: { inputToken: "pageToken", outputToken: "nextPageToken", items: "apps" } as const,
 })) as any;
 
 export type ListAccountsMediationGroupsError = NotFound | Forbidden | GcpOpError;
@@ -1343,7 +1351,7 @@ export const listAccountsMediationGroups: API.PaginatedOperationMethod<
   ListMediationGroupsResponse,
   ListAccountsMediationGroupsError,
   GcpOpContext,
-  ListMediationGroupsResponse
+  MediationGroup
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(104, __c13, 0) as any as S.Schema<ListAccountsMediationGroupsRequest>,
   output: __S(106, __c13, 2) as any as S.Schema<ListMediationGroupsResponse>,
@@ -1353,7 +1361,11 @@ export const listAccountsMediationGroups: API.PaginatedOperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListAccountsMediationGroups",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: {
+    inputToken: "pageToken",
+    outputToken: "nextPageToken",
+    items: "mediationGroups",
+  } as const,
 })) as any;
 
 export type PatchAccountsMediationGroupsError =

@@ -2406,7 +2406,7 @@ export const fetchReportResultsAccountsReportJobs: API.PaginatedOperationMethod<
   GoogleCloudChannelV1FetchReportResultsResponse,
   FetchReportResultsAccountsReportJobsError,
   GcpOpContext,
-  GoogleCloudChannelV1FetchReportResultsResponse
+  GoogleCloudChannelV1Row
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(385, __c24, 1) as any as S.Schema<FetchReportResultsAccountsReportJobsRequest>,
   output: __S(391, __c24, 7) as any as S.Schema<GoogleCloudChannelV1FetchReportResultsResponse>,
@@ -2416,7 +2416,7 @@ export const fetchReportResultsAccountsReportJobs: API.PaginatedOperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "FetchReportResultsAccountsReportJobs",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: { inputToken: "pageToken", outputToken: "nextPageToken", items: "rows" } as const,
 })) as any;
 
 export type GetAccountsChannelPartnerLinksError = NotFound | Forbidden | GcpOpError;
@@ -2605,7 +2605,7 @@ export const listAccountsChannelPartnerLinks: API.PaginatedOperationMethod<
   GoogleCloudChannelV1ListChannelPartnerLinksResponse,
   ListAccountsChannelPartnerLinksError,
   GcpOpContext,
-  GoogleCloudChannelV1ListChannelPartnerLinksResponse
+  GoogleCloudChannelV1ChannelPartnerLink
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(608, __c38, 0) as any as S.Schema<ListAccountsChannelPartnerLinksRequest>,
   output: __S(
@@ -2619,7 +2619,11 @@ export const listAccountsChannelPartnerLinks: API.PaginatedOperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListAccountsChannelPartnerLinks",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: {
+    inputToken: "pageToken",
+    outputToken: "nextPageToken",
+    items: "channelPartnerLinks",
+  } as const,
 })) as any;
 
 export type ListAccountsChannelPartnerLinksChannelPartnerRepricingConfigsError =
@@ -2632,7 +2636,7 @@ export const listAccountsChannelPartnerLinksChannelPartnerRepricingConfigs: API.
   GoogleCloudChannelV1ListChannelPartnerRepricingConfigsResponse,
   ListAccountsChannelPartnerLinksChannelPartnerRepricingConfigsError,
   GcpOpContext,
-  GoogleCloudChannelV1ListChannelPartnerRepricingConfigsResponse
+  GoogleCloudChannelV1ChannelPartnerRepricingConfig
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(
     624,
@@ -2650,7 +2654,11 @@ export const listAccountsChannelPartnerLinksChannelPartnerRepricingConfigs: API.
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListAccountsChannelPartnerLinksChannelPartnerRepricingConfigs",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: {
+    inputToken: "pageToken",
+    outputToken: "nextPageToken",
+    items: "channelPartnerRepricingConfigs",
+  } as const,
 })) as any;
 
 export type ListAccountsChannelPartnerLinksCustomersError = NotFound | Forbidden | GcpOpError;
@@ -2660,7 +2668,7 @@ export const listAccountsChannelPartnerLinksCustomers: API.PaginatedOperationMet
   GoogleCloudChannelV1ListCustomersResponse,
   ListAccountsChannelPartnerLinksCustomersError,
   GcpOpContext,
-  GoogleCloudChannelV1ListCustomersResponse
+  GoogleCloudChannelV1Customer
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(640, __c40, 0) as any as S.Schema<ListAccountsChannelPartnerLinksCustomersRequest>,
   output: __S(657, __c41, 1) as any as S.Schema<GoogleCloudChannelV1ListCustomersResponse>,
@@ -2670,7 +2678,11 @@ export const listAccountsChannelPartnerLinksCustomers: API.PaginatedOperationMet
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListAccountsChannelPartnerLinksCustomers",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: {
+    inputToken: "pageToken",
+    outputToken: "nextPageToken",
+    items: "customers",
+  } as const,
 })) as any;
 
 export type ListAccountsCustomersError = NotFound | Forbidden | GcpOpError;
@@ -2680,7 +2692,7 @@ export const listAccountsCustomers: API.PaginatedOperationMethod<
   GoogleCloudChannelV1ListCustomersResponse,
   ListAccountsCustomersError,
   GcpOpContext,
-  GoogleCloudChannelV1ListCustomersResponse
+  GoogleCloudChannelV1Customer
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(672, __c42, 0) as any as S.Schema<ListAccountsCustomersRequest>,
   output: __S(657, __c41, 1) as any as S.Schema<GoogleCloudChannelV1ListCustomersResponse>,
@@ -2690,7 +2702,11 @@ export const listAccountsCustomers: API.PaginatedOperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListAccountsCustomers",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: {
+    inputToken: "pageToken",
+    outputToken: "nextPageToken",
+    items: "customers",
+  } as const,
 })) as any;
 
 export type ListAccountsCustomersCustomerRepricingConfigsError = NotFound | Forbidden | GcpOpError;
@@ -2700,7 +2716,7 @@ export const listAccountsCustomersCustomerRepricingConfigs: API.PaginatedOperati
   GoogleCloudChannelV1ListCustomerRepricingConfigsResponse,
   ListAccountsCustomersCustomerRepricingConfigsError,
   GcpOpContext,
-  GoogleCloudChannelV1ListCustomerRepricingConfigsResponse
+  GoogleCloudChannelV1CustomerRepricingConfig
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(
     688,
@@ -2718,7 +2734,11 @@ export const listAccountsCustomersCustomerRepricingConfigs: API.PaginatedOperati
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListAccountsCustomersCustomerRepricingConfigs",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: {
+    inputToken: "pageToken",
+    outputToken: "nextPageToken",
+    items: "customerRepricingConfigs",
+  } as const,
 })) as any;
 
 export type ListAccountsCustomersEntitlementsError = NotFound | Forbidden | GcpOpError;
@@ -2728,7 +2748,7 @@ export const listAccountsCustomersEntitlements: API.PaginatedOperationMethod<
   GoogleCloudChannelV1ListEntitlementsResponse,
   ListAccountsCustomersEntitlementsError,
   GcpOpContext,
-  GoogleCloudChannelV1ListEntitlementsResponse
+  GoogleCloudChannelV1Entitlement
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(704, __c44, 0) as any as S.Schema<ListAccountsCustomersEntitlementsRequest>,
   output: __S(705, __c44, 1) as any as S.Schema<GoogleCloudChannelV1ListEntitlementsResponse>,
@@ -2738,7 +2758,11 @@ export const listAccountsCustomersEntitlements: API.PaginatedOperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListAccountsCustomersEntitlements",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: {
+    inputToken: "pageToken",
+    outputToken: "nextPageToken",
+    items: "entitlements",
+  } as const,
 })) as any;
 
 export type ListAccountsOffersError = NotFound | Forbidden | GcpOpError;
@@ -2748,7 +2772,7 @@ export const listAccountsOffers: API.PaginatedOperationMethod<
   GoogleCloudChannelV1ListOffersResponse,
   ListAccountsOffersError,
   GcpOpContext,
-  GoogleCloudChannelV1ListOffersResponse
+  GoogleCloudChannelV1Offer
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(736, __c46, 0) as any as S.Schema<ListAccountsOffersRequest>,
   output: __S(738, __c46, 2) as any as S.Schema<GoogleCloudChannelV1ListOffersResponse>,
@@ -2758,7 +2782,7 @@ export const listAccountsOffers: API.PaginatedOperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListAccountsOffers",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: { inputToken: "pageToken", outputToken: "nextPageToken", items: "offers" } as const,
 })) as any;
 
 export type ListAccountsReportsError = NotFound | Forbidden | GcpOpError;
@@ -2768,7 +2792,7 @@ export const listAccountsReports: API.PaginatedOperationMethod<
   GoogleCloudChannelV1ListReportsResponse,
   ListAccountsReportsError,
   GcpOpContext,
-  GoogleCloudChannelV1ListReportsResponse
+  GoogleCloudChannelV1Report
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(800, __c50, 0) as any as S.Schema<ListAccountsReportsRequest>,
   output: __S(802, __c50, 2) as any as S.Schema<GoogleCloudChannelV1ListReportsResponse>,
@@ -2778,7 +2802,7 @@ export const listAccountsReports: API.PaginatedOperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListAccountsReports",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: { inputToken: "pageToken", outputToken: "nextPageToken", items: "reports" } as const,
 })) as any;
 
 export type ListAccountsSkuGroupsError = NotFound | Forbidden | GcpOpError;
@@ -2788,7 +2812,7 @@ export const listAccountsSkuGroups: API.PaginatedOperationMethod<
   GoogleCloudChannelV1ListSkuGroupsResponse,
   ListAccountsSkuGroupsError,
   GcpOpContext,
-  GoogleCloudChannelV1ListSkuGroupsResponse
+  GoogleCloudChannelV1SkuGroup
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(880, __c55, 0) as any as S.Schema<ListAccountsSkuGroupsRequest>,
   output: __S(883, __c55, 3) as any as S.Schema<GoogleCloudChannelV1ListSkuGroupsResponse>,
@@ -2798,7 +2822,11 @@ export const listAccountsSkuGroups: API.PaginatedOperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListAccountsSkuGroups",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: {
+    inputToken: "pageToken",
+    outputToken: "nextPageToken",
+    items: "skuGroups",
+  } as const,
 })) as any;
 
 export type ListAccountsSkuGroupsBillableSkusError = NotFound | Forbidden | GcpOpError;
@@ -2808,7 +2836,7 @@ export const listAccountsSkuGroupsBillableSkus: API.PaginatedOperationMethod<
   GoogleCloudChannelV1ListSkuGroupBillableSkusResponse,
   ListAccountsSkuGroupsBillableSkusError,
   GcpOpContext,
-  GoogleCloudChannelV1ListSkuGroupBillableSkusResponse
+  GoogleCloudChannelV1BillableSku
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(896, __c56, 0) as any as S.Schema<ListAccountsSkuGroupsBillableSkusRequest>,
   output: __S(
@@ -2822,7 +2850,11 @@ export const listAccountsSkuGroupsBillableSkus: API.PaginatedOperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListAccountsSkuGroupsBillableSkus",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: {
+    inputToken: "pageToken",
+    outputToken: "nextPageToken",
+    items: "billableSkus",
+  } as const,
 })) as any;
 
 export type ListEntitlementChangesAccountsCustomersEntitlementsError =
@@ -2835,7 +2867,7 @@ export const listEntitlementChangesAccountsCustomersEntitlements: API.PaginatedO
   GoogleCloudChannelV1ListEntitlementChangesResponse,
   ListEntitlementChangesAccountsCustomersEntitlementsError,
   GcpOpContext,
-  GoogleCloudChannelV1ListEntitlementChangesResponse
+  GoogleCloudChannelV1EntitlementChange
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(
     912,
@@ -2849,7 +2881,11 @@ export const listEntitlementChangesAccountsCustomersEntitlements: API.PaginatedO
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListEntitlementChangesAccountsCustomersEntitlements",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: {
+    inputToken: "pageToken",
+    outputToken: "nextPageToken",
+    items: "entitlementChanges",
+  } as const,
 })) as any;
 
 export type ListOperationsError = NotFound | Forbidden | GcpOpError;
@@ -2859,7 +2895,7 @@ export const listOperations: API.PaginatedOperationMethod<
   GoogleLongrunningListOperationsResponse,
   ListOperationsError,
   GcpOpContext,
-  GoogleLongrunningListOperationsResponse
+  GoogleLongrunningOperation
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(928, __c58, 0) as any as S.Schema<ListOperationsRequest>,
   output: __S(930, __c58, 2) as any as S.Schema<GoogleLongrunningListOperationsResponse>,
@@ -2869,7 +2905,11 @@ export const listOperations: API.PaginatedOperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListOperations",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: {
+    inputToken: "pageToken",
+    outputToken: "nextPageToken",
+    items: "operations",
+  } as const,
 })) as any;
 
 export type ListProductsError = NotFound | Forbidden | GcpOpError;
@@ -2879,7 +2919,7 @@ export const listProducts: API.PaginatedOperationMethod<
   GoogleCloudChannelV1ListProductsResponse,
   ListProductsError,
   GcpOpContext,
-  GoogleCloudChannelV1ListProductsResponse
+  GoogleCloudChannelV1Product
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(944, __c59, 0) as any as S.Schema<ListProductsRequest>,
   output: __S(946, __c59, 2) as any as S.Schema<GoogleCloudChannelV1ListProductsResponse>,
@@ -2889,7 +2929,7 @@ export const listProducts: API.PaginatedOperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListProducts",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: { inputToken: "pageToken", outputToken: "nextPageToken", items: "products" } as const,
 })) as any;
 
 export type ListProductsSkusError = NotFound | Forbidden | GcpOpError;
@@ -2899,7 +2939,7 @@ export const listProductsSkus: API.PaginatedOperationMethod<
   GoogleCloudChannelV1ListSkusResponse,
   ListProductsSkusError,
   GcpOpContext,
-  GoogleCloudChannelV1ListSkusResponse
+  GoogleCloudChannelV1Sku
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(960, __c60, 0) as any as S.Schema<ListProductsSkusRequest>,
   output: __S(962, __c60, 2) as any as S.Schema<GoogleCloudChannelV1ListSkusResponse>,
@@ -2909,7 +2949,7 @@ export const listProductsSkus: API.PaginatedOperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListProductsSkus",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: { inputToken: "pageToken", outputToken: "nextPageToken", items: "skus" } as const,
 })) as any;
 
 export type ListPurchasableOffersAccountsCustomersError = NotFound | Forbidden | GcpOpError;
@@ -2919,7 +2959,7 @@ export const listPurchasableOffersAccountsCustomers: API.PaginatedOperationMetho
   GoogleCloudChannelV1ListPurchasableOffersResponse,
   ListPurchasableOffersAccountsCustomersError,
   GcpOpContext,
-  GoogleCloudChannelV1ListPurchasableOffersResponse
+  GoogleCloudChannelV1PurchasableOffer
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(976, __c61, 0) as any as S.Schema<ListPurchasableOffersAccountsCustomersRequest>,
   output: __S(979, __c61, 3) as any as S.Schema<GoogleCloudChannelV1ListPurchasableOffersResponse>,
@@ -2929,7 +2969,11 @@ export const listPurchasableOffersAccountsCustomers: API.PaginatedOperationMetho
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListPurchasableOffersAccountsCustomers",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: {
+    inputToken: "pageToken",
+    outputToken: "nextPageToken",
+    items: "purchasableOffers",
+  } as const,
 })) as any;
 
 export type ListPurchasableSkusAccountsCustomersError = NotFound | Forbidden | GcpOpError;
@@ -2939,7 +2983,7 @@ export const listPurchasableSkusAccountsCustomers: API.PaginatedOperationMethod<
   GoogleCloudChannelV1ListPurchasableSkusResponse,
   ListPurchasableSkusAccountsCustomersError,
   GcpOpContext,
-  GoogleCloudChannelV1ListPurchasableSkusResponse
+  GoogleCloudChannelV1PurchasableSku
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(992, __c62, 0) as any as S.Schema<ListPurchasableSkusAccountsCustomersRequest>,
   output: __S(995, __c62, 3) as any as S.Schema<GoogleCloudChannelV1ListPurchasableSkusResponse>,
@@ -2949,7 +2993,11 @@ export const listPurchasableSkusAccountsCustomers: API.PaginatedOperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListPurchasableSkusAccountsCustomers",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: {
+    inputToken: "pageToken",
+    outputToken: "nextPageToken",
+    items: "purchasableSkus",
+  } as const,
 })) as any;
 
 export type ListSubscribersAccountsError = NotFound | Forbidden | GcpOpError;
@@ -2959,7 +3007,7 @@ export const listSubscribersAccounts: API.PaginatedOperationMethod<
   GoogleCloudChannelV1ListSubscribersResponse,
   ListSubscribersAccountsError,
   GcpOpContext,
-  GoogleCloudChannelV1ListSubscribersResponse
+  string
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(1008, __c63, 0) as any as S.Schema<ListSubscribersAccountsRequest>,
   output: __S(1024, __c64, 0) as any as S.Schema<GoogleCloudChannelV1ListSubscribersResponse>,
@@ -2969,7 +3017,11 @@ export const listSubscribersAccounts: API.PaginatedOperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListSubscribersAccounts",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: {
+    inputToken: "pageToken",
+    outputToken: "nextPageToken",
+    items: "serviceAccounts",
+  } as const,
 })) as any;
 
 export type ListSubscribersIntegratorsError = NotFound | Forbidden | GcpOpError;
@@ -2979,7 +3031,7 @@ export const listSubscribersIntegrators: API.PaginatedOperationMethod<
   GoogleCloudChannelV1ListSubscribersResponse,
   ListSubscribersIntegratorsError,
   GcpOpContext,
-  GoogleCloudChannelV1ListSubscribersResponse
+  string
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(1040, __c65, 0) as any as S.Schema<ListSubscribersIntegratorsRequest>,
   output: __S(1024, __c64, 0) as any as S.Schema<GoogleCloudChannelV1ListSubscribersResponse>,
@@ -2989,7 +3041,11 @@ export const listSubscribersIntegrators: API.PaginatedOperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListSubscribersIntegrators",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: {
+    inputToken: "pageToken",
+    outputToken: "nextPageToken",
+    items: "serviceAccounts",
+  } as const,
 })) as any;
 
 export type ListTransferableOffersAccountsError =
@@ -3004,7 +3060,7 @@ export const listTransferableOffersAccounts: API.PaginatedOperationMethod<
   GoogleCloudChannelV1ListTransferableOffersResponse,
   ListTransferableOffersAccountsError,
   GcpOpContext,
-  GoogleCloudChannelV1ListTransferableOffersResponse
+  GoogleCloudChannelV1TransferableOffer
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(1073, __c67, 1) as any as S.Schema<ListTransferableOffersAccountsRequest>,
   output: __S(
@@ -3018,7 +3074,11 @@ export const listTransferableOffersAccounts: API.PaginatedOperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListTransferableOffersAccounts",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: {
+    inputToken: "pageToken",
+    outputToken: "nextPageToken",
+    items: "transferableOffers",
+  } as const,
 })) as any;
 
 export type ListTransferableSkusAccountsError =
@@ -3033,7 +3093,7 @@ export const listTransferableSkusAccounts: API.PaginatedOperationMethod<
   GoogleCloudChannelV1ListTransferableSkusResponse,
   ListTransferableSkusAccountsError,
   GcpOpContext,
-  GoogleCloudChannelV1ListTransferableSkusResponse
+  GoogleCloudChannelV1TransferableSku
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(1089, __c68, 1) as any as S.Schema<ListTransferableSkusAccountsRequest>,
   output: __S(1093, __c68, 5) as any as S.Schema<GoogleCloudChannelV1ListTransferableSkusResponse>,
@@ -3043,7 +3103,11 @@ export const listTransferableSkusAccounts: API.PaginatedOperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListTransferableSkusAccounts",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: {
+    inputToken: "pageToken",
+    outputToken: "nextPageToken",
+    items: "transferableSkus",
+  } as const,
 })) as any;
 
 export type LookupOfferAccountsCustomersEntitlementsError = NotFound | Forbidden | GcpOpError;

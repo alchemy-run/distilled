@@ -586,7 +586,7 @@ export const listOperations: API.PaginatedOperationMethod<
   ListOperationsResponse,
   ListOperationsError,
   GcpOpContext,
-  ListOperationsResponse
+  Operation
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(32, __c4, 0) as any as S.Schema<ListOperationsRequest>,
   output: __S(34, __c4, 2) as any as S.Schema<ListOperationsResponse>,
@@ -596,7 +596,11 @@ export const listOperations: API.PaginatedOperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListOperations",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: {
+    inputToken: "pageToken",
+    outputToken: "nextPageToken",
+    items: "operations",
+  } as const,
 })) as any;
 
 export type ListServicesTenancyUnitsError = NotFound | Forbidden | GcpOpError;
@@ -606,7 +610,7 @@ export const listServicesTenancyUnits: API.PaginatedOperationMethod<
   ListTenancyUnitsResponse,
   ListServicesTenancyUnitsError,
   GcpOpContext,
-  ListTenancyUnitsResponse
+  TenancyUnit
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(40, __c5, 0) as any as S.Schema<ListServicesTenancyUnitsRequest>,
   output: __S(49, __c6, 1) as any as S.Schema<ListTenancyUnitsResponse>,
@@ -616,7 +620,11 @@ export const listServicesTenancyUnits: API.PaginatedOperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListServicesTenancyUnits",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: {
+    inputToken: "pageToken",
+    outputToken: "nextPageToken",
+    items: "tenancyUnits",
+  } as const,
 })) as any;
 
 export type RemoveProjectServicesTenancyUnitsError =
@@ -649,7 +657,7 @@ export const searchServices: API.PaginatedOperationMethod<
   SearchTenancyUnitsResponse,
   SearchServicesError,
   GcpOpContext,
-  SearchTenancyUnitsResponse
+  TenancyUnit
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(64, __c8, 0) as any as S.Schema<SearchServicesRequest>,
   output: __S(49, __c6, 1) as any as S.Schema<SearchTenancyUnitsResponse>,
@@ -659,7 +667,11 @@ export const searchServices: API.PaginatedOperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "SearchServices",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: {
+    inputToken: "pageToken",
+    outputToken: "nextPageToken",
+    items: "tenancyUnits",
+  } as const,
 })) as any;
 
 export type UndeleteProjectServicesTenancyUnitsError =

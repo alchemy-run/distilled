@@ -1213,7 +1213,7 @@ export const listOperations: API.PaginatedOperationMethod<
   ListOperationsResponse,
   ListOperationsError,
   GcpOpContext,
-  ListOperationsResponse
+  Operation
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(448, __c14, 0) as any as S.Schema<ListOperationsRequest>,
   output: __S(450, __c14, 2) as any as S.Schema<ListOperationsResponse>,
@@ -1223,7 +1223,11 @@ export const listOperations: API.PaginatedOperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListOperations",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: {
+    inputToken: "pageToken",
+    outputToken: "nextPageToken",
+    items: "operations",
+  } as const,
 })) as any;
 
 export type ListServicesError = NotFound | Forbidden | GcpOpError;
@@ -1233,7 +1237,7 @@ export const listServices: API.PaginatedOperationMethod<
   ListServicesResponse,
   ListServicesError,
   GcpOpContext,
-  ListServicesResponse
+  Service
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(480, __c15, 0) as any as S.Schema<ListServicesRequest>,
   output: __S(482, __c15, 2) as any as S.Schema<ListServicesResponse>,
@@ -1243,7 +1247,7 @@ export const listServices: API.PaginatedOperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListServices",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: { inputToken: "pageToken", outputToken: "nextPageToken", items: "services" } as const,
 })) as any;
 
 export type ListServicesConsumerQuotaMetricsError = NotFound | Forbidden | GcpOpError;
@@ -1253,7 +1257,7 @@ export const listServicesConsumerQuotaMetrics: API.PaginatedOperationMethod<
   ListConsumerQuotaMetricsResponse,
   ListServicesConsumerQuotaMetricsError,
   GcpOpContext,
-  ListConsumerQuotaMetricsResponse
+  ConsumerQuotaMetric
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(512, __c16, 0) as any as S.Schema<ListServicesConsumerQuotaMetricsRequest>,
   output: __S(514, __c16, 2) as any as S.Schema<ListConsumerQuotaMetricsResponse>,
@@ -1263,7 +1267,7 @@ export const listServicesConsumerQuotaMetrics: API.PaginatedOperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListServicesConsumerQuotaMetrics",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: { inputToken: "pageToken", outputToken: "nextPageToken", items: "metrics" } as const,
 })) as any;
 
 export type ListServicesConsumerQuotaMetricsLimitsAdminOverridesError =
@@ -1276,7 +1280,7 @@ export const listServicesConsumerQuotaMetricsLimitsAdminOverrides: API.Paginated
   ListAdminOverridesResponse,
   ListServicesConsumerQuotaMetricsLimitsAdminOverridesError,
   GcpOpContext,
-  ListAdminOverridesResponse
+  QuotaOverride
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(
     544,
@@ -1290,7 +1294,11 @@ export const listServicesConsumerQuotaMetricsLimitsAdminOverrides: API.Paginated
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListServicesConsumerQuotaMetricsLimitsAdminOverrides",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: {
+    inputToken: "pageToken",
+    outputToken: "nextPageToken",
+    items: "overrides",
+  } as const,
 })) as any;
 
 export type ListServicesConsumerQuotaMetricsLimitsConsumerOverridesError =
@@ -1303,7 +1311,7 @@ export const listServicesConsumerQuotaMetricsLimitsConsumerOverrides: API.Pagina
   ListConsumerOverridesResponse,
   ListServicesConsumerQuotaMetricsLimitsConsumerOverridesError,
   GcpOpContext,
-  ListConsumerOverridesResponse
+  QuotaOverride
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(
     608,
@@ -1317,7 +1325,11 @@ export const listServicesConsumerQuotaMetricsLimitsConsumerOverrides: API.Pagina
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListServicesConsumerQuotaMetricsLimitsConsumerOverrides",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: {
+    inputToken: "pageToken",
+    outputToken: "nextPageToken",
+    items: "overrides",
+  } as const,
 })) as any;
 
 export type PatchServicesConsumerQuotaMetricsLimitsAdminOverridesError =

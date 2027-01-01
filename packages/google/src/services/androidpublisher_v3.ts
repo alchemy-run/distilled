@@ -7824,7 +7824,7 @@ export const listApplicationsDeviceTierConfigs: API.PaginatedOperationMethod<
   ListDeviceTierConfigsResponse,
   ListApplicationsDeviceTierConfigsError,
   GcpOpContext,
-  ListDeviceTierConfigsResponse
+  DeviceTierConfig
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(6656, __c208, 0) as any as S.Schema<ListApplicationsDeviceTierConfigsRequest>,
   output: __S(6658, __c208, 2) as any as S.Schema<ListDeviceTierConfigsResponse>,
@@ -7834,7 +7834,11 @@ export const listApplicationsDeviceTierConfigs: API.PaginatedOperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListApplicationsDeviceTierConfigs",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: {
+    inputToken: "pageToken",
+    outputToken: "nextPageToken",
+    items: "deviceTierConfigs",
+  } as const,
 })) as any;
 
 export type ListApplicationsTracksReleasesError = NotFound | Forbidden | GcpOpError;
@@ -7880,7 +7884,7 @@ export const listAppstorecatalogRecentupdateevents: API.PaginatedOperationMethod
   ListRecentUpdateEventsResponse,
   ListAppstorecatalogRecentupdateeventsError,
   GcpOpContext,
-  ListRecentUpdateEventsResponse
+  RecentUpdateEvent
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(6752, __c211, 0) as any as S.Schema<ListAppstorecatalogRecentupdateeventsRequest>,
   output: __S(6755, __c211, 3) as any as S.Schema<ListRecentUpdateEventsResponse>,
@@ -7890,7 +7894,11 @@ export const listAppstorecatalogRecentupdateevents: API.PaginatedOperationMethod
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListAppstorecatalogRecentupdateevents",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: {
+    inputToken: "pageToken",
+    outputToken: "nextPageToken",
+    items: "recentUpdateEvents",
+  } as const,
 })) as any;
 
 export type ListEditsApksError = NotFound | Forbidden | GcpOpError;
@@ -8026,7 +8034,7 @@ export const listMonetizationOnetimeproducts: API.PaginatedOperationMethod<
   ListOneTimeProductsResponse,
   ListMonetizationOnetimeproductsError,
   GcpOpContext,
-  ListOneTimeProductsResponse
+  OneTimeProduct
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(416, __c13, 0) as any as S.Schema<ListMonetizationOnetimeproductsRequest>,
   output: __S(417, __c13, 1) as any as S.Schema<ListOneTimeProductsResponse>,
@@ -8036,7 +8044,11 @@ export const listMonetizationOnetimeproducts: API.PaginatedOperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListMonetizationOnetimeproducts",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: {
+    inputToken: "pageToken",
+    outputToken: "nextPageToken",
+    items: "oneTimeProducts",
+  } as const,
 })) as any;
 
 export type ListMonetizationOnetimeproductsPurchaseOptionsOffersError =
@@ -8049,7 +8061,7 @@ export const listMonetizationOnetimeproductsPurchaseOptionsOffers: API.Paginated
   ListOneTimeProductOffersResponse,
   ListMonetizationOnetimeproductsPurchaseOptionsOffersError,
   GcpOpContext,
-  ListOneTimeProductOffersResponse
+  OneTimeProductOffer
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(
     448,
@@ -8063,7 +8075,11 @@ export const listMonetizationOnetimeproductsPurchaseOptionsOffers: API.Paginated
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListMonetizationOnetimeproductsPurchaseOptionsOffers",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: {
+    inputToken: "pageToken",
+    outputToken: "nextPageToken",
+    items: "oneTimeProductOffers",
+  } as const,
 })) as any;
 
 export type ListMonetizationSubscriptionsError = NotFound | Forbidden | GcpOpError;
@@ -8073,7 +8089,7 @@ export const listMonetizationSubscriptions: API.PaginatedOperationMethod<
   ListSubscriptionsResponse,
   ListMonetizationSubscriptionsError,
   GcpOpContext,
-  ListSubscriptionsResponse
+  Subscription
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(480, __c15, 0) as any as S.Schema<ListMonetizationSubscriptionsRequest>,
   output: __S(481, __c15, 1) as any as S.Schema<ListSubscriptionsResponse>,
@@ -8083,7 +8099,11 @@ export const listMonetizationSubscriptions: API.PaginatedOperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListMonetizationSubscriptions",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: {
+    inputToken: "pageToken",
+    outputToken: "nextPageToken",
+    items: "subscriptions",
+  } as const,
 })) as any;
 
 export type ListMonetizationSubscriptionsBasePlansOffersError = NotFound | Forbidden | GcpOpError;
@@ -8093,7 +8113,7 @@ export const listMonetizationSubscriptionsBasePlansOffers: API.PaginatedOperatio
   ListSubscriptionOffersResponse,
   ListMonetizationSubscriptionsBasePlansOffersError,
   GcpOpContext,
-  ListSubscriptionOffersResponse
+  SubscriptionOffer
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(608, __c19, 0) as any as S.Schema<ListMonetizationSubscriptionsBasePlansOffersRequest>,
   output: __S(609, __c19, 1) as any as S.Schema<ListSubscriptionOffersResponse>,
@@ -8103,7 +8123,11 @@ export const listMonetizationSubscriptionsBasePlansOffers: API.PaginatedOperatio
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListMonetizationSubscriptionsBasePlansOffers",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: {
+    inputToken: "pageToken",
+    outputToken: "nextPageToken",
+    items: "subscriptionOffers",
+  } as const,
 })) as any;
 
 export type ListPurchasesVoidedpurchasesError = NotFound | Forbidden | GcpOpError;
@@ -8167,7 +8191,7 @@ export const listUsers: API.PaginatedOperationMethod<
   ListUsersResponse,
   ListUsersError,
   GcpOpContext,
-  ListUsersResponse
+  User
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(736, __c23, 0) as any as S.Schema<ListUsersRequest>,
   output: __S(738, __c23, 2) as any as S.Schema<ListUsersResponse>,
@@ -8177,7 +8201,7 @@ export const listUsers: API.PaginatedOperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListUsers",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: { inputToken: "pageToken", outputToken: "nextPageToken", items: "users" } as const,
 })) as any;
 
 export type MigratePricesMonetizationSubscriptionsBasePlansError =

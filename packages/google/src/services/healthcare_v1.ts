@@ -4102,7 +4102,7 @@ export const evaluateUserConsentsProjectsLocationsDatasetsConsentStores: API.Pag
   EvaluateUserConsentsResponse,
   EvaluateUserConsentsProjectsLocationsDatasetsConsentStoresError,
   GcpOpContext,
-  EvaluateUserConsentsResponse
+  Result
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(
     4225,
@@ -4116,7 +4116,7 @@ export const evaluateUserConsentsProjectsLocationsDatasetsConsentStores: API.Pag
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "EvaluateUserConsentsProjectsLocationsDatasetsConsentStores",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: { inputToken: "pageToken", outputToken: "nextPageToken", items: "results" } as const,
 })) as any;
 
 export type ExecuteBundleProjectsLocationsDatasetsFhirStoresFhirError =
@@ -5184,7 +5184,7 @@ export const listProjectsLocations: API.PaginatedOperationMethod<
   ListLocationsResponse,
   ListProjectsLocationsError,
   GcpOpContext,
-  ListLocationsResponse
+  Location
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(6080, __c190, 0) as any as S.Schema<ListProjectsLocationsRequest>,
   output: __S(6082, __c190, 2) as any as S.Schema<ListLocationsResponse>,
@@ -5194,7 +5194,11 @@ export const listProjectsLocations: API.PaginatedOperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListProjectsLocations",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: {
+    inputToken: "pageToken",
+    outputToken: "nextPageToken",
+    items: "locations",
+  } as const,
 })) as any;
 
 export type ListProjectsLocationsDatasetsError = NotFound | Forbidden | GcpOpError;
@@ -5204,7 +5208,7 @@ export const listProjectsLocationsDatasets: API.PaginatedOperationMethod<
   ListDatasetsResponse,
   ListProjectsLocationsDatasetsError,
   GcpOpContext,
-  ListDatasetsResponse
+  Dataset
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(6112, __c191, 0) as any as S.Schema<ListProjectsLocationsDatasetsRequest>,
   output: __S(6114, __c191, 2) as any as S.Schema<ListDatasetsResponse>,
@@ -5214,7 +5218,7 @@ export const listProjectsLocationsDatasets: API.PaginatedOperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListProjectsLocationsDatasets",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: { inputToken: "pageToken", outputToken: "nextPageToken", items: "datasets" } as const,
 })) as any;
 
 export type ListProjectsLocationsDatasetsConsentStoresError = NotFound | Forbidden | GcpOpError;
@@ -5224,7 +5228,7 @@ export const listProjectsLocationsDatasetsConsentStores: API.PaginatedOperationM
   ListConsentStoresResponse,
   ListProjectsLocationsDatasetsConsentStoresError,
   GcpOpContext,
-  ListConsentStoresResponse
+  ConsentStore
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(6144, __c192, 0) as any as S.Schema<ListProjectsLocationsDatasetsConsentStoresRequest>,
   output: __S(6146, __c192, 2) as any as S.Schema<ListConsentStoresResponse>,
@@ -5234,7 +5238,11 @@ export const listProjectsLocationsDatasetsConsentStores: API.PaginatedOperationM
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListProjectsLocationsDatasetsConsentStores",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: {
+    inputToken: "pageToken",
+    outputToken: "nextPageToken",
+    items: "consentStores",
+  } as const,
 })) as any;
 
 export type ListProjectsLocationsDatasetsConsentStoresAttributeDefinitionsError =
@@ -5247,7 +5255,7 @@ export const listProjectsLocationsDatasetsConsentStoresAttributeDefinitions: API
   ListAttributeDefinitionsResponse,
   ListProjectsLocationsDatasetsConsentStoresAttributeDefinitionsError,
   GcpOpContext,
-  ListAttributeDefinitionsResponse
+  AttributeDefinition
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(
     96,
@@ -5261,7 +5269,11 @@ export const listProjectsLocationsDatasetsConsentStoresAttributeDefinitions: API
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListProjectsLocationsDatasetsConsentStoresAttributeDefinitions",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: {
+    inputToken: "pageToken",
+    outputToken: "nextPageToken",
+    items: "attributeDefinitions",
+  } as const,
 })) as any;
 
 export type ListProjectsLocationsDatasetsConsentStoresConsentArtifactsError =
@@ -5274,7 +5286,7 @@ export const listProjectsLocationsDatasetsConsentStoresConsentArtifacts: API.Pag
   ListConsentArtifactsResponse,
   ListProjectsLocationsDatasetsConsentStoresConsentArtifactsError,
   GcpOpContext,
-  ListConsentArtifactsResponse
+  ConsentArtifact
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(
     128,
@@ -5288,7 +5300,11 @@ export const listProjectsLocationsDatasetsConsentStoresConsentArtifacts: API.Pag
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListProjectsLocationsDatasetsConsentStoresConsentArtifacts",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: {
+    inputToken: "pageToken",
+    outputToken: "nextPageToken",
+    items: "consentArtifacts",
+  } as const,
 })) as any;
 
 export type ListProjectsLocationsDatasetsConsentStoresConsentsError =
@@ -5301,7 +5317,7 @@ export const listProjectsLocationsDatasetsConsentStoresConsents: API.PaginatedOp
   ListConsentsResponse,
   ListProjectsLocationsDatasetsConsentStoresConsentsError,
   GcpOpContext,
-  ListConsentsResponse
+  Consent
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(
     160,
@@ -5315,7 +5331,7 @@ export const listProjectsLocationsDatasetsConsentStoresConsents: API.PaginatedOp
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListProjectsLocationsDatasetsConsentStoresConsents",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: { inputToken: "pageToken", outputToken: "nextPageToken", items: "consents" } as const,
 })) as any;
 
 export type ListProjectsLocationsDatasetsConsentStoresUserDataMappingsError =
@@ -5328,7 +5344,7 @@ export const listProjectsLocationsDatasetsConsentStoresUserDataMappings: API.Pag
   ListUserDataMappingsResponse,
   ListProjectsLocationsDatasetsConsentStoresUserDataMappingsError,
   GcpOpContext,
-  ListUserDataMappingsResponse
+  UserDataMapping
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(
     224,
@@ -5342,7 +5358,11 @@ export const listProjectsLocationsDatasetsConsentStoresUserDataMappings: API.Pag
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListProjectsLocationsDatasetsConsentStoresUserDataMappings",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: {
+    inputToken: "pageToken",
+    outputToken: "nextPageToken",
+    items: "userDataMappings",
+  } as const,
 })) as any;
 
 export type ListProjectsLocationsDatasetsDicomStoresError = NotFound | Forbidden | GcpOpError;
@@ -5352,7 +5372,7 @@ export const listProjectsLocationsDatasetsDicomStores: API.PaginatedOperationMet
   ListDicomStoresResponse,
   ListProjectsLocationsDatasetsDicomStoresError,
   GcpOpContext,
-  ListDicomStoresResponse
+  DicomStore
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(256, __c8, 0) as any as S.Schema<ListProjectsLocationsDatasetsDicomStoresRequest>,
   output: __S(258, __c8, 2) as any as S.Schema<ListDicomStoresResponse>,
@@ -5362,7 +5382,11 @@ export const listProjectsLocationsDatasetsDicomStores: API.PaginatedOperationMet
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListProjectsLocationsDatasetsDicomStores",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: {
+    inputToken: "pageToken",
+    outputToken: "nextPageToken",
+    items: "dicomStores",
+  } as const,
 })) as any;
 
 export type ListProjectsLocationsDatasetsFhirStoresError = NotFound | Forbidden | GcpOpError;
@@ -5372,7 +5396,7 @@ export const listProjectsLocationsDatasetsFhirStores: API.PaginatedOperationMeth
   ListFhirStoresResponse,
   ListProjectsLocationsDatasetsFhirStoresError,
   GcpOpContext,
-  ListFhirStoresResponse
+  FhirStore
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(288, __c9, 0) as any as S.Schema<ListProjectsLocationsDatasetsFhirStoresRequest>,
   output: __S(290, __c9, 2) as any as S.Schema<ListFhirStoresResponse>,
@@ -5382,7 +5406,11 @@ export const listProjectsLocationsDatasetsFhirStores: API.PaginatedOperationMeth
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListProjectsLocationsDatasetsFhirStores",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: {
+    inputToken: "pageToken",
+    outputToken: "nextPageToken",
+    items: "fhirStores",
+  } as const,
 })) as any;
 
 export type ListProjectsLocationsDatasetsHl7V2StoresError = NotFound | Forbidden | GcpOpError;
@@ -5392,7 +5420,7 @@ export const listProjectsLocationsDatasetsHl7V2Stores: API.PaginatedOperationMet
   ListHl7V2StoresResponse,
   ListProjectsLocationsDatasetsHl7V2StoresError,
   GcpOpContext,
-  ListHl7V2StoresResponse
+  Hl7V2Store
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(320, __c10, 0) as any as S.Schema<ListProjectsLocationsDatasetsHl7V2StoresRequest>,
   output: __S(322, __c10, 2) as any as S.Schema<ListHl7V2StoresResponse>,
@@ -5402,7 +5430,11 @@ export const listProjectsLocationsDatasetsHl7V2Stores: API.PaginatedOperationMet
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListProjectsLocationsDatasetsHl7V2Stores",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: {
+    inputToken: "pageToken",
+    outputToken: "nextPageToken",
+    items: "hl7V2Stores",
+  } as const,
 })) as any;
 
 export type ListProjectsLocationsDatasetsHl7V2StoresMessagesError =
@@ -5415,7 +5447,7 @@ export const listProjectsLocationsDatasetsHl7V2StoresMessages: API.PaginatedOper
   ListMessagesResponse,
   ListProjectsLocationsDatasetsHl7V2StoresMessagesError,
   GcpOpContext,
-  ListMessagesResponse
+  Message
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(
     352,
@@ -5429,7 +5461,11 @@ export const listProjectsLocationsDatasetsHl7V2StoresMessages: API.PaginatedOper
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListProjectsLocationsDatasetsHl7V2StoresMessages",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: {
+    inputToken: "pageToken",
+    outputToken: "nextPageToken",
+    items: "hl7V2Messages",
+  } as const,
 })) as any;
 
 export type ListProjectsLocationsDatasetsOperationsError = NotFound | Forbidden | GcpOpError;
@@ -5439,7 +5475,7 @@ export const listProjectsLocationsDatasetsOperations: API.PaginatedOperationMeth
   ListOperationsResponse,
   ListProjectsLocationsDatasetsOperationsError,
   GcpOpContext,
-  ListOperationsResponse
+  Operation
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(384, __c12, 0) as any as S.Schema<ListProjectsLocationsDatasetsOperationsRequest>,
   output: __S(386, __c12, 2) as any as S.Schema<ListOperationsResponse>,
@@ -5449,7 +5485,11 @@ export const listProjectsLocationsDatasetsOperations: API.PaginatedOperationMeth
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListProjectsLocationsDatasetsOperations",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: {
+    inputToken: "pageToken",
+    outputToken: "nextPageToken",
+    items: "operations",
+  } as const,
 })) as any;
 
 export type ListRevisionsProjectsLocationsDatasetsConsentStoresConsentsError =
@@ -5462,7 +5502,7 @@ export const listRevisionsProjectsLocationsDatasetsConsentStoresConsents: API.Pa
   ListConsentRevisionsResponse,
   ListRevisionsProjectsLocationsDatasetsConsentStoresConsentsError,
   GcpOpContext,
-  ListConsentRevisionsResponse
+  Consent
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(
     416,
@@ -5476,7 +5516,7 @@ export const listRevisionsProjectsLocationsDatasetsConsentStoresConsents: API.Pa
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListRevisionsProjectsLocationsDatasetsConsentStoresConsents",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: { inputToken: "pageToken", outputToken: "nextPageToken", items: "consents" } as const,
 })) as any;
 
 export type PatchProjectsLocationsDatasetsError =

@@ -1715,7 +1715,7 @@ export const listProjectsHistories: API.PaginatedOperationMethod<
   ListHistoriesResponse,
   ListProjectsHistoriesError,
   GcpOpContext,
-  ListHistoriesResponse
+  History
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(256, __c16, 0) as any as S.Schema<ListProjectsHistoriesRequest>,
   output: __S(258, __c16, 2) as any as S.Schema<ListHistoriesResponse>,
@@ -1725,7 +1725,11 @@ export const listProjectsHistories: API.PaginatedOperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListProjectsHistories",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: {
+    inputToken: "pageToken",
+    outputToken: "nextPageToken",
+    items: "histories",
+  } as const,
 })) as any;
 
 export type ListProjectsHistoriesExecutionsError = NotFound | Forbidden | GcpOpError;
@@ -1735,7 +1739,7 @@ export const listProjectsHistoriesExecutions: API.PaginatedOperationMethod<
   ListExecutionsResponse,
   ListProjectsHistoriesExecutionsError,
   GcpOpContext,
-  ListExecutionsResponse
+  Execution
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(272, __c17, 0) as any as S.Schema<ListProjectsHistoriesExecutionsRequest>,
   output: __S(274, __c17, 2) as any as S.Schema<ListExecutionsResponse>,
@@ -1745,7 +1749,11 @@ export const listProjectsHistoriesExecutions: API.PaginatedOperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListProjectsHistoriesExecutions",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: {
+    inputToken: "pageToken",
+    outputToken: "nextPageToken",
+    items: "executions",
+  } as const,
 })) as any;
 
 export type ListProjectsHistoriesExecutionsClustersError = NotFound | Forbidden | GcpOpError;
@@ -1773,7 +1781,7 @@ export const listProjectsHistoriesExecutionsEnvironments: API.PaginatedOperation
   ListEnvironmentsResponse,
   ListProjectsHistoriesExecutionsEnvironmentsError,
   GcpOpContext,
-  ListEnvironmentsResponse
+  Environment
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(304, __c19, 0) as any as S.Schema<ListProjectsHistoriesExecutionsEnvironmentsRequest>,
   output: __S(306, __c19, 2) as any as S.Schema<ListEnvironmentsResponse>,
@@ -1783,7 +1791,11 @@ export const listProjectsHistoriesExecutionsEnvironments: API.PaginatedOperation
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListProjectsHistoriesExecutionsEnvironments",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: {
+    inputToken: "pageToken",
+    outputToken: "nextPageToken",
+    items: "environments",
+  } as const,
 })) as any;
 
 export type ListProjectsHistoriesExecutionsStepsError = NotFound | Forbidden | GcpOpError;
@@ -1793,7 +1805,7 @@ export const listProjectsHistoriesExecutionsSteps: API.PaginatedOperationMethod<
   ListStepsResponse,
   ListProjectsHistoriesExecutionsStepsError,
   GcpOpContext,
-  ListStepsResponse
+  Step
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(320, __c20, 0) as any as S.Schema<ListProjectsHistoriesExecutionsStepsRequest>,
   output: __S(322, __c20, 2) as any as S.Schema<ListStepsResponse>,
@@ -1803,7 +1815,7 @@ export const listProjectsHistoriesExecutionsSteps: API.PaginatedOperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListProjectsHistoriesExecutionsSteps",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: { inputToken: "pageToken", outputToken: "nextPageToken", items: "steps" } as const,
 })) as any;
 
 export type ListProjectsHistoriesExecutionsStepsPerfSampleSeriesError =
@@ -1841,7 +1853,7 @@ export const listProjectsHistoriesExecutionsStepsPerfSampleSeriesSamples: API.Pa
   ListPerfSamplesResponse,
   ListProjectsHistoriesExecutionsStepsPerfSampleSeriesSamplesError,
   GcpOpContext,
-  ListPerfSamplesResponse
+  PerfSample
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(
     352,
@@ -1855,7 +1867,11 @@ export const listProjectsHistoriesExecutionsStepsPerfSampleSeriesSamples: API.Pa
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListProjectsHistoriesExecutionsStepsPerfSampleSeriesSamples",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: {
+    inputToken: "pageToken",
+    outputToken: "nextPageToken",
+    items: "perfSamples",
+  } as const,
 })) as any;
 
 export type ListProjectsHistoriesExecutionsStepsTestCasesError = NotFound | Forbidden | GcpOpError;
@@ -1865,7 +1881,7 @@ export const listProjectsHistoriesExecutionsStepsTestCases: API.PaginatedOperati
   ListTestCasesResponse,
   ListProjectsHistoriesExecutionsStepsTestCasesError,
   GcpOpContext,
-  ListTestCasesResponse
+  TestCase
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(
     368,
@@ -1879,7 +1895,11 @@ export const listProjectsHistoriesExecutionsStepsTestCases: API.PaginatedOperati
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListProjectsHistoriesExecutionsStepsTestCases",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: {
+    inputToken: "pageToken",
+    outputToken: "nextPageToken",
+    items: "testCases",
+  } as const,
 })) as any;
 
 export type ListProjectsHistoriesExecutionsStepsThumbnailsError = NotFound | Forbidden | GcpOpError;
@@ -1889,7 +1909,7 @@ export const listProjectsHistoriesExecutionsStepsThumbnails: API.PaginatedOperat
   ListStepThumbnailsResponse,
   ListProjectsHistoriesExecutionsStepsThumbnailsError,
   GcpOpContext,
-  ListStepThumbnailsResponse
+  Image
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(
     384,
@@ -1903,7 +1923,11 @@ export const listProjectsHistoriesExecutionsStepsThumbnails: API.PaginatedOperat
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListProjectsHistoriesExecutionsStepsThumbnails",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: {
+    inputToken: "pageToken",
+    outputToken: "nextPageToken",
+    items: "thumbnails",
+  } as const,
 })) as any;
 
 export type PatchProjectsHistoriesExecutionsError =

@@ -1698,7 +1698,7 @@ export const aggregateFleetV1beta: API.PaginatedOperationMethod<
   AggregateFleetResponse,
   AggregateFleetV1betaError,
   GcpOpContext,
-  AggregateFleetResponse
+  AggregateFleetRow
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(64, __c2, 0) as any as S.Schema<AggregateFleetV1betaRequest>,
   output: __S(69, __c2, 5) as any as S.Schema<AggregateFleetResponse>,
@@ -1708,7 +1708,7 @@ export const aggregateFleetV1beta: API.PaginatedOperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "AggregateFleetV1beta",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: { inputToken: "pageToken", outputToken: "nextPageToken", items: "rows" } as const,
 })) as any;
 
 export type AggregateIssueStatsV1betaError =
@@ -1746,7 +1746,7 @@ export const aggregateQueryStatsFolders: API.PaginatedOperationMethod<
   AggregateQueryStatsResponse,
   AggregateQueryStatsFoldersError,
   GcpOpContext,
-  AggregateQueryStatsResponse
+  QueryStatsInfo
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(256, __c8, 0) as any as S.Schema<AggregateQueryStatsFoldersRequest>,
   output: __S(296, __c9, 8) as any as S.Schema<AggregateQueryStatsResponse>,
@@ -1756,7 +1756,11 @@ export const aggregateQueryStatsFolders: API.PaginatedOperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "AggregateQueryStatsFolders",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: {
+    inputToken: "pageToken",
+    outputToken: "nextPageToken",
+    items: "queryStats",
+  } as const,
 })) as any;
 
 export type AggregateQueryStatsOrganizationsError =
@@ -1771,7 +1775,7 @@ export const aggregateQueryStatsOrganizations: API.PaginatedOperationMethod<
   AggregateQueryStatsResponse,
   AggregateQueryStatsOrganizationsError,
   GcpOpContext,
-  AggregateQueryStatsResponse
+  QueryStatsInfo
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(352, __c11, 0) as any as S.Schema<AggregateQueryStatsOrganizationsRequest>,
   output: __S(296, __c9, 8) as any as S.Schema<AggregateQueryStatsResponse>,
@@ -1781,7 +1785,11 @@ export const aggregateQueryStatsOrganizations: API.PaginatedOperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "AggregateQueryStatsOrganizations",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: {
+    inputToken: "pageToken",
+    outputToken: "nextPageToken",
+    items: "queryStats",
+  } as const,
 })) as any;
 
 export type AggregateQueryStatsProjectsError =
@@ -1796,7 +1804,7 @@ export const aggregateQueryStatsProjects: API.PaginatedOperationMethod<
   AggregateQueryStatsResponse,
   AggregateQueryStatsProjectsError,
   GcpOpContext,
-  AggregateQueryStatsResponse
+  QueryStatsInfo
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(384, __c12, 0) as any as S.Schema<AggregateQueryStatsProjectsRequest>,
   output: __S(296, __c9, 8) as any as S.Schema<AggregateQueryStatsResponse>,
@@ -1806,7 +1814,11 @@ export const aggregateQueryStatsProjects: API.PaginatedOperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "AggregateQueryStatsProjects",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: {
+    inputToken: "pageToken",
+    outputToken: "nextPageToken",
+    items: "queryStats",
+  } as const,
 })) as any;
 
 export type QueryDatabaseResourceGroupsV1betaError =
@@ -1821,7 +1833,7 @@ export const queryDatabaseResourceGroupsV1beta: API.PaginatedOperationMethod<
   QueryDatabaseResourceGroupsResponse,
   QueryDatabaseResourceGroupsV1betaError,
   GcpOpContext,
-  QueryDatabaseResourceGroupsResponse
+  DatabaseResourceGroup
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(419, __c13, 3) as any as S.Schema<QueryDatabaseResourceGroupsV1betaRequest>,
   output: __S(424, __c13, 8) as any as S.Schema<QueryDatabaseResourceGroupsResponse>,
@@ -1831,7 +1843,11 @@ export const queryDatabaseResourceGroupsV1beta: API.PaginatedOperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "QueryDatabaseResourceGroupsV1beta",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: {
+    inputToken: "pageToken",
+    outputToken: "nextPageToken",
+    items: "resourceGroups",
+  } as const,
 })) as any;
 
 export type QueryIssuesV1betaError = NotFound | Forbidden | BadRequest | Conflict | GcpOpError;
@@ -1841,7 +1857,7 @@ export const queryIssuesV1beta: API.PaginatedOperationMethod<
   QueryIssuesResponse,
   QueryIssuesV1betaError,
   GcpOpContext,
-  QueryIssuesResponse
+  DatabaseResourceIssue
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(1, __c0, 1) as any as S.Schema<QueryIssuesV1betaRequest>,
   output: __S(4, __c0, 4) as any as S.Schema<QueryIssuesResponse>,
@@ -1851,7 +1867,11 @@ export const queryIssuesV1beta: API.PaginatedOperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "QueryIssuesV1beta",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: {
+    inputToken: "pageToken",
+    outputToken: "nextPageToken",
+    items: "resourceIssues",
+  } as const,
 })) as any;
 
 export type QueryProductsV1betaError = NotFound | Forbidden | GcpOpError;
@@ -1861,7 +1881,7 @@ export const queryProductsV1beta: API.PaginatedOperationMethod<
   QueryProductsResponse,
   QueryProductsV1betaError,
   GcpOpContext,
-  QueryProductsResponse
+  Product
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(32, __c1, 0) as any as S.Schema<QueryProductsV1betaRequest>,
   output: __S(33, __c1, 1) as any as S.Schema<QueryProductsResponse>,
@@ -1871,7 +1891,7 @@ export const queryProductsV1beta: API.PaginatedOperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "QueryProductsV1beta",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: { inputToken: "pageToken", outputToken: "nextPageToken", items: "products" } as const,
 })) as any;
 
 // Schema builders: each runs one schema initializer, on that schema's first use.

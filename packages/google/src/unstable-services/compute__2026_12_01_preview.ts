@@ -1514,7 +1514,7 @@ export interface AcceleratorTypeAggregatedListWarning {
 }
 export interface AcceleratorTypeAggregatedList {
   /** A list of AcceleratorTypesScopedList resources. */
-  items: AcceleratorTypesScopedListMap;
+  items?: AcceleratorTypesScopedListMap | undefined;
   /** Output only. [Output Only] Server-defined URL for this resource. */
   selfLink?: string | undefined;
   /** [Output Only] This token allows you to get the next page of results for list requests. If the number of results is larger thanmaxResults, use the nextPageToken as a value for the query parameter pageToken in the next list request. Subsequent list requests will have their own nextPageToken to continue paging through the results. */
@@ -1708,7 +1708,7 @@ export interface AddressAggregatedList {
   /** Output only. [Output Only] Unreachable resources. */
   unreachables?: StringList | undefined;
   /** A list of AddressesScopedList resources. */
-  items: AddressesScopedListMap;
+  items?: AddressesScopedListMap | undefined;
   /** [Output Only] Informational warning message. */
   warning?: AddressAggregatedListWarning | undefined;
   /** Output only. [Output Only] Type of resource. Alwayscompute#addressAggregatedList for aggregated lists of addresses. */
@@ -2043,7 +2043,7 @@ export interface AutoscalerAggregatedList {
   /** [Output Only] Informational warning message. */
   warning?: AutoscalerAggregatedListWarning | undefined;
   /** A list of AutoscalersScopedList resources. */
-  items: AutoscalersScopedListMap;
+  items?: AutoscalersScopedListMap | undefined;
   /** Output only. [Output Only] Server-defined URL for this resource. */
   selfLink?: string | undefined;
   /** Output only. [Output Only] Type of resource. Alwayscompute#autoscalerAggregatedList for aggregated lists of autoscalers. */
@@ -2262,7 +2262,7 @@ export interface BackendBucketAggregatedList {
   /** [Output Only] Unique identifier for the resource; defined by the server. */
   id?: string | undefined;
   /** A list of BackendBucketsScopedList resources. */
-  items: BackendBucketsScopedListMap;
+  items?: BackendBucketsScopedListMap | undefined;
   /** Output only. Type of resource. */
   kind?: string | undefined;
   /** [Output Only] This token allows you to get the next page of results for list requests. If the number of results is larger thanmaxResults, use the nextPageToken as a value for the query parameter pageToken in the next list request. Subsequent list requests will have their own nextPageToken to continue paging through the results. */
@@ -2978,7 +2978,7 @@ export interface BackendServiceAggregatedList {
   /** Output only. Type of resource. */
   kind?: string | undefined;
   /** A list of BackendServicesScopedList resources. */
-  items: BackendServicesScopedListMap;
+  items?: BackendServicesScopedListMap | undefined;
   /** Output only. [Output Only] Server-defined URL for this resource. */
   selfLink?: string | undefined;
 }
@@ -3297,7 +3297,7 @@ export interface DiskAggregatedList {
   /** Output only. [Output Only] Unreachable resources. */
   unreachables?: StringList | undefined;
   /** A list of DisksScopedList resources. */
-  items: DisksScopedListMap;
+  items?: DisksScopedListMap | undefined;
 }
 export interface AggregatedListDiskTypesRequest {
   /** Selector specifying which fields to include in a partial response. */
@@ -3444,7 +3444,7 @@ export interface DiskTypeAggregatedList {
   /** [Output Only] Informational warning message. */
   warning?: DiskTypeAggregatedListWarning | undefined;
   /** A list of DiskTypesScopedList resources. */
-  items: DiskTypesScopedListMap;
+  items?: DiskTypesScopedListMap | undefined;
 }
 export interface AggregatedListFolderGlobalVmExtensionPoliciesRequest {
   /** Selector specifying which fields to include in a partial response. */
@@ -3621,7 +3621,7 @@ export interface FolderVmExtensionPolicyAggregatedListResponse {
   /** [Output Only] Informational warning message. */
   warning?: FolderVmExtensionPolicyAggregatedListResponseWarning | undefined;
   /** A list of VmExtensionPoliciesScopedList resources. */
-  items: VmExtensionPoliciesScopedListMap;
+  items?: VmExtensionPoliciesScopedListMap | undefined;
   /** [Output Only] This token allows you to get the next page of results for list requests. If the number of results is larger thanmaxResults, use the nextPageToken as a value for the query parameter pageToken in the next list request. Subsequent list requests will have their own nextPageToken to continue paging through the results. */
   nextPageToken?: string | undefined;
   /** Output only. [Output Only] Server-defined URL for this resource. */
@@ -3914,7 +3914,7 @@ export interface ForwardingRuleAggregatedList {
   /** [Output Only] This token allows you to get the next page of results for list requests. If the number of results is larger thanmaxResults, use the nextPageToken as a value for the query parameter pageToken in the next list request. Subsequent list requests will have their own nextPageToken to continue paging through the results. */
   nextPageToken?: string | undefined;
   /** A list of ForwardingRulesScopedList resources. */
-  items: ForwardingRulesScopedListMap;
+  items?: ForwardingRulesScopedListMap | undefined;
 }
 export interface AggregatedListFutureReservationsRequest {
   /** Selector specifying which fields to include in a partial response. */
@@ -4377,7 +4377,7 @@ export interface FutureReservationsAggregatedListResponse {
   /** Output only. [Output Only] Unreachable resources. */
   unreachables?: StringList | undefined;
   /** A list of Future reservation resources. */
-  items: FutureReservationsScopedListMap;
+  items?: FutureReservationsScopedListMap | undefined;
   /** Output only. [Output Only] Type of resource. Alwayscompute#futureReservationsAggregatedListResponse for future resevation aggregated list response. */
   kind?: string | undefined;
   etag?: string | undefined;
@@ -4493,7 +4493,7 @@ export interface OperationAggregatedListWarning {
 }
 export interface OperationAggregatedList {
   /** [Output Only] A map of scoped operation lists. */
-  items: OperationsScopedListMap;
+  items?: OperationsScopedListMap | undefined;
   /** [Output Only] This token allows you to get the next page of results for list requests. If the number of results is larger than `maxResults`, use the `nextPageToken` as a value for the query parameter `pageToken` in the next list request. Subsequent list requests will have their own `nextPageToken` to continue paging through the results. */
   nextPageToken?: string | undefined;
   /** Output only. [Output Only] Type of resource. Always `compute#operationAggregatedList` for aggregated lists of operations. */
@@ -4571,7 +4571,7 @@ export interface VmExtensionPolicyAggregatedListResponse {
   /** Output only. [Output Only] Server-defined URL for this resource. */
   selfLink?: string | undefined;
   /** A list of VmExtensionPoliciesScopedList resources. */
-  items: VmExtensionPoliciesScopedListMap;
+  items?: VmExtensionPoliciesScopedListMap | undefined;
   /** [Output Only] Informational warning message. */
   warning?: VmExtensionPolicyAggregatedListResponseWarning | undefined;
   /** [Output Only] Unique identifier for the resource; defined by the server. */
@@ -4952,7 +4952,7 @@ export interface HaControllersAggregatedList {
   /** Output only. [Output Only] Unreachable resources. */
   unreachables?: StringList | undefined;
   /** A list of HaControllersScopedList resources. */
-  items: HaControllersScopedListMap;
+  items?: HaControllersScopedListMap | undefined;
   /** [Output Only] Informational warning message. */
   warning?: HaControllersAggregatedListWarning | undefined;
   /** Output only. [Output Only] Type of resource. Alwayscompute#haControllersAggregatedList for lists of HaControllers. */
@@ -5254,7 +5254,7 @@ export interface HealthChecksAggregatedList {
   /** [Output Only] Informational warning message. */
   warning?: HealthChecksAggregatedListWarning | undefined;
   /** A list of HealthChecksScopedList resources. */
-  items: HealthChecksScopedListMap;
+  items?: HealthChecksScopedListMap | undefined;
   /** Output only. Type of resource. */
   kind?: string | undefined;
   /** Output only. [Output Only] Unreachable resources. */
@@ -5980,7 +5980,7 @@ export interface InstanceGroupManagerAggregatedList {
   /** Output only. Server-defined URL for this resource. */
   selfLink?: string | undefined;
   /** A list of InstanceGroupManagersScopedList resources. */
-  items: InstanceGroupManagersScopedListMap;
+  items?: InstanceGroupManagersScopedListMap | undefined;
   /** Output only. Unreachable resources. */
   unreachables?: StringList | undefined;
   /** Output only. Informational warning message. */
@@ -6138,7 +6138,7 @@ export interface InstanceGroupAggregatedList {
   /** Output only. [Output Only] Informational warning message. */
   warning?: InstanceGroupAggregatedListWarning | undefined;
   /** A list of InstanceGroupsScopedList resources. */
-  items: InstanceGroupsScopedListMap;
+  items?: InstanceGroupsScopedListMap | undefined;
   /** Output only. [Output Only] Server-defined URL for this resource. */
   selfLink?: string | undefined;
   /** Output only. [Output Only] Unreachable resources. */
@@ -6776,7 +6776,7 @@ export interface InstanceAggregatedList {
   /** [Output Only] Unique identifier for the resource; defined by the server. */
   id?: string | undefined;
   /** An object that contains a list of instances scoped by zone. */
-  items: InstancesScopedListMap;
+  items?: InstancesScopedListMap | undefined;
   /** Output only. [Output Only] Server-defined URL for this resource. */
   selfLink?: string | undefined;
 }
@@ -7020,7 +7020,7 @@ export interface InstanceTemplateAggregatedList {
   /** [Output Only] This token allows you to get the next page of results for list requests. If the number of results is larger thanmaxResults, use the nextPageToken as a value for the query parameter pageToken in the next list request. Subsequent list requests will have their own nextPageToken to continue paging through the results. */
   nextPageToken?: string | undefined;
   /** A list of InstanceTemplatesScopedList resources. */
-  items: InstanceTemplatesScopedListMap;
+  items?: InstanceTemplatesScopedListMap | undefined;
 }
 export interface AggregatedListInstantSnapshotsRequest {
   /** Selector specifying which fields to include in a partial response. */
@@ -7207,7 +7207,7 @@ export interface InstantSnapshotAggregatedList {
   /** [Output Only] This token allows you to get the next page of results for list requests. If the number of results is larger thanmaxResults, use the nextPageToken as a value for the query parameter pageToken in the next list request. Subsequent list requests will have their own nextPageToken to continue paging through the results. */
   nextPageToken?: string | undefined;
   /** A list of InstantSnapshotsScopedList resources. */
-  items: InstantSnapshotsScopedListMap;
+  items?: InstantSnapshotsScopedListMap | undefined;
 }
 export interface AggregatedListInterconnectAttachmentsRequest {
   /** Selector specifying which fields to include in a partial response. */
@@ -7532,7 +7532,7 @@ export interface InterconnectAttachmentAggregatedListWarning {
 }
 export interface InterconnectAttachmentAggregatedList {
   /** A list of InterconnectAttachmentsScopedList resources. */
-  items: InterconnectAttachmentsScopedListMap;
+  items?: InterconnectAttachmentsScopedListMap | undefined;
   /** [Output Only] This token allows you to get the next page of results for list requests. If the number of results is larger thanmaxResults, use the nextPageToken as a value for the query parameter pageToken in the next list request. Subsequent list requests will have their own nextPageToken to continue paging through the results. */
   nextPageToken?: string | undefined;
   /** [Output Only] Unique identifier for the resource; defined by the server. */
@@ -7708,7 +7708,7 @@ export interface MachineTypeAggregatedList {
   /** Output only. [Output Only] Server-defined URL for this resource. */
   selfLink?: string | undefined;
   /** A list of MachineTypesScopedList resources. */
-  items: MachineTypesScopedListMap;
+  items?: MachineTypesScopedListMap | undefined;
   /** [Output Only] Unique identifier for the resource; defined by the server. */
   id?: string | undefined;
   /** Output only. [Output Only] Type of resource. Alwayscompute#machineTypeAggregatedList for aggregated lists of machine types. */
@@ -7902,7 +7902,7 @@ export interface NetworkAttachmentAggregatedList {
   /** [Output Only] Informational warning message. */
   warning?: NetworkAttachmentAggregatedListWarning | undefined;
   /** A list of NetworkAttachmentsScopedList resources. */
-  items: NetworkAttachmentsScopedListMap;
+  items?: NetworkAttachmentsScopedListMap | undefined;
   /** [Output Only] This token allows you to get the next page of results for list requests. If the number of results is larger thanmaxResults, use the nextPageToken as a value for the query parameter pageToken in the next list request. Subsequent list requests will have their own nextPageToken to continue paging through the results. */
   nextPageToken?: string | undefined;
   kind?: string | undefined;
@@ -8061,7 +8061,7 @@ export interface NetworkEdgeSecurityServiceAggregatedList {
   /** Output only. [Output Only] Unreachable resources. */
   unreachables?: StringList | undefined;
   /** A list of NetworkEdgeSecurityServicesScopedList resources. */
-  items: NetworkEdgeSecurityServicesScopedListMap;
+  items?: NetworkEdgeSecurityServicesScopedListMap | undefined;
 }
 export interface AggregatedListNetworkEndpointGroupsRequest {
   /** Selector specifying which fields to include in a partial response. */
@@ -8284,7 +8284,7 @@ export interface NetworkEndpointGroupAggregatedList {
   /** [Output Only] This token allows you to get the next page of results for list requests. If the number of results is larger thanmaxResults, use the nextPageToken as a value for the query parameter pageToken in the next list request. Subsequent list requests will have their own nextPageToken to continue paging through the results. */
   nextPageToken?: string | undefined;
   /** A list of NetworkEndpointGroupsScopedList resources. */
-  items: NetworkEndpointGroupsScopedListMap;
+  items?: NetworkEndpointGroupsScopedListMap | undefined;
   /** Output only. [Output Only] The resource type, which is alwayscompute#networkEndpointGroupAggregatedList for aggregated lists of network endpoint groups. */
   kind?: string | undefined;
   /** [Output Only] Unique identifier for the resource; defined by the server. */
@@ -8456,7 +8456,7 @@ export interface NetworkFirewallPolicyAggregatedList {
   /** [Output Only] Unique identifier for the resource; defined by the server. */
   id?: string | undefined;
   /** A list of FirewallPoliciesScopedList resources. */
-  items: FirewallPoliciesScopedListMap;
+  items?: FirewallPoliciesScopedListMap | undefined;
   /** Output only. [Output Only] Server-defined URL for this resource. */
   selfLink?: string | undefined;
   /** [Output Only] This token allows you to get the next page of results for list requests. If the number of results is larger thanmaxResults, use the nextPageToken as a value for the query parameter pageToken in the next list request. Subsequent list requests will have their own nextPageToken to continue paging through the results. */
@@ -8635,7 +8635,7 @@ export interface NetworkLocationBindingAggregatedList {
   /** Server-defined ETag for optimistic concurrency control. */
   etag?: string | undefined;
   /** A list of NetworkLocationBindingsScopedList resources. */
-  items: NetworkLocationBindingsScopedListMap;
+  items?: NetworkLocationBindingsScopedListMap | undefined;
 }
 export interface AggregatedListNodeGroupsRequest {
   /** Selector specifying which fields to include in a partial response. */
@@ -8813,7 +8813,7 @@ export interface NodeGroupAggregatedList {
   /** Output only. [Output Only] Type of resource.Alwayscompute#nodeGroupAggregatedList for aggregated lists of node groups. */
   kind?: string | undefined;
   /** A list of NodeGroupsScopedList resources. */
-  items: NodeGroupsScopedListMap;
+  items?: NodeGroupsScopedListMap | undefined;
   /** [Output Only] Unique identifier for the resource; defined by the server. */
   id?: string | undefined;
   /** Output only. [Output Only] Server-defined URL for this resource. */
@@ -8996,7 +8996,7 @@ export interface NodeTemplateAggregatedList {
   /** [Output Only] This token allows you to get the next page of results for list requests. If the number of results is larger thanmaxResults, use the nextPageToken as a value for the query parameter pageToken in the next list request. Subsequent list requests will have their own nextPageToken to continue paging through the results. */
   nextPageToken?: string | undefined;
   /** A list of NodeTemplatesScopedList resources. */
-  items: NodeTemplatesScopedListMap;
+  items?: NodeTemplatesScopedListMap | undefined;
   /** [Output Only] Informational warning message. */
   warning?: NodeTemplateAggregatedListWarning | undefined;
   /** Output only. [Output Only] Unreachable resources. */
@@ -9143,7 +9143,7 @@ export interface NodeTypeAggregatedList {
   /** Output only. [Output Only] Server-defined URL for this resource. */
   selfLink?: string | undefined;
   /** A list of NodeTypesScopedList resources. */
-  items: NodeTypesScopedListMap;
+  items?: NodeTypesScopedListMap | undefined;
   /** Output only. [Output Only] Unreachable resources. */
   unreachables?: StringList | undefined;
   /** [Output Only] This token allows you to get the next page of results for list requests. If the number of results is larger thanmaxResults, use the nextPageToken as a value for the query parameter pageToken in the next list request. Subsequent list requests will have their own nextPageToken to continue paging through the results. */
@@ -9230,7 +9230,7 @@ export interface OrganizationVmExtensionPolicyAggregatedListResponse {
   /** [Output Only] Unique identifier for the resource; defined by the server. */
   id?: string | undefined;
   /** A list of VmExtensionPoliciesScopedList resources. */
-  items: VmExtensionPoliciesScopedListMap;
+  items?: VmExtensionPoliciesScopedListMap | undefined;
 }
 export interface AggregatedListPacketMirroringsRequest {
   /** Selector specifying which fields to include in a partial response. */
@@ -9432,7 +9432,7 @@ export interface PacketMirroringAggregatedList {
   /** [Output Only] This token allows you to get the next page of results for list requests. If the number of results is larger thanmaxResults, use the nextPageToken as a value for the query parameter pageToken in the next list request. Subsequent list requests will have their own nextPageToken to continue paging through the results. */
   nextPageToken?: string | undefined;
   /** A list of PacketMirroring resources. */
-  items: PacketMirroringsScopedListMap;
+  items?: PacketMirroringsScopedListMap | undefined;
 }
 export interface AggregatedListPublicDelegatedPrefixesRequest {
   /** Selector specifying which fields to include in a partial response. */
@@ -9651,7 +9651,7 @@ export interface PublicDelegatedPrefixAggregatedListWarning {
 }
 export interface PublicDelegatedPrefixAggregatedList {
   /** A list of PublicDelegatedPrefixesScopedList resources. */
-  items: PublicDelegatedPrefixesScopedListMap;
+  items?: PublicDelegatedPrefixesScopedListMap | undefined;
   /** [Output Only] Server-defined URL for this resource. */
   selfLink?: string | undefined;
   /** [Output Only] This token allows you to get the next page of results for list requests. If the number of results is larger thanmaxResults, use the nextPageToken as a value for the query parameter pageToken in the next list request. Subsequent list requests will have their own nextPageToken to continue paging through the results. */
@@ -10120,7 +10120,7 @@ export interface CommitmentAggregatedListWarning {
 }
 export interface CommitmentAggregatedList {
   /** A list of CommitmentsScopedList resources. */
-  items: CommitmentsScopedListMap;
+  items?: CommitmentsScopedListMap | undefined;
   /** [Output Only] Informational warning message. */
   warning?: CommitmentAggregatedListWarning | undefined;
   /** [Output Only] Unique identifier for the resource; defined by the server. */
@@ -10284,7 +10284,7 @@ export interface CompositeHealthCheckAggregatedList {
   /** [Output Only] Informational warning message. */
   warning?: CompositeHealthCheckAggregatedListWarning | undefined;
   /** A list of CompositeHealthChecksScopedList resources. */
-  items: CompositeHealthChecksScopedListMap;
+  items?: CompositeHealthChecksScopedListMap | undefined;
 }
 export interface AggregatedListRegionHealthAggregationPoliciesRequest {
   /** Selector specifying which fields to include in a partial response. */
@@ -10436,7 +10436,7 @@ export interface HealthAggregationPolicyAggregatedList {
   /** [Output Only] This token allows you to get the next page of results for list requests. If the number of results is larger thanmaxResults, use the nextPageToken as a value for the query parameter pageToken in the next list request. Subsequent list requests will have their own nextPageToken to continue paging through the results. */
   nextPageToken?: string | undefined;
   /** A list of HealthAggregationPoliciesScopedList resources. */
-  items: HealthAggregationPoliciesScopedListMap;
+  items?: HealthAggregationPoliciesScopedListMap | undefined;
   /** [Output Only] Informational warning message. */
   warning?: HealthAggregationPolicyAggregatedListWarning | undefined;
   /** [Output Only] Unique identifier for the resource; defined by the server. */
@@ -10598,7 +10598,7 @@ export interface HealthCheckServiceAggregatedList {
   /** [Output Only] This token allows you to get the next page of results for list requests. If the number of results is larger thanmaxResults, use the nextPageToken as a value for the query parameter pageToken in the next list request. Subsequent list requests will have their own nextPageToken to continue paging through the results. */
   nextPageToken?: string | undefined;
   /** A list of HealthCheckServicesScopedList resources. */
-  items: HealthCheckServicesScopedListMap;
+  items?: HealthCheckServicesScopedListMap | undefined;
   /** Output only. [Output Only] Unreachable resources. */
   unreachables?: StringList | undefined;
 }
@@ -10751,7 +10751,7 @@ export interface HealthSourceAggregatedList {
   /** [Output Only] This token allows you to get the next page of results for list requests. If the number of results is larger thanmaxResults, use the nextPageToken as a value for the query parameter pageToken in the next list request. Subsequent list requests will have their own nextPageToken to continue paging through the results. */
   nextPageToken?: string | undefined;
   /** A list of HealthSourcesScopedList resources. */
-  items: HealthSourcesScopedListMap;
+  items?: HealthSourcesScopedListMap | undefined;
   /** [Output Only] Unique identifier for the resource; defined by the server. */
   id?: string | undefined;
 }
@@ -10909,7 +10909,7 @@ export interface NotificationEndpointAggregatedList {
   /** [Output Only] This token allows you to get the next page of results for list requests. If the number of results is larger thanmaxResults, use the nextPageToken as a value for the query parameter pageToken in the next list request. Subsequent list requests will have their own nextPageToken to continue paging through the results. */
   nextPageToken?: string | undefined;
   /** A list of NotificationEndpointsScopedList resources. */
-  items: NotificationEndpointsScopedListMap;
+  items?: NotificationEndpointsScopedListMap | undefined;
   /** Output only. Type of resource. */
   kind?: string | undefined;
   /** Output only. [Output Only] Server-defined URL for this resource. */
@@ -11023,7 +11023,7 @@ export interface ReservationAggregatedListWarning {
 /** Contains a list of reservations. */
 export interface ReservationAggregatedList {
   /** A list of Allocation resources. */
-  items: ReservationsScopedListMap;
+  items?: ReservationsScopedListMap | undefined;
   /** [Output Only] This token allows you to get the next page of results for list requests. If the number of results is larger thanmaxResults, use the nextPageToken as a value for the query parameter pageToken in the next list request. Subsequent list requests will have their own nextPageToken to continue paging through the results. */
   nextPageToken?: string | undefined;
   /** [Output Only] Unique identifier for the resource; defined by the server. */
@@ -11345,7 +11345,7 @@ export interface ResourcePolicyAggregatedList {
   /** Output only. [Output Only] Server-defined URL for this resource. */
   selfLink?: string | undefined;
   /** A list of ResourcePolicy resources. */
-  items: ResourcePoliciesScopedListMap;
+  items?: ResourcePoliciesScopedListMap | undefined;
   /** [Output Only] This token allows you to get the next page of results for list requests. If the number of results is larger thanmaxResults, use the nextPageToken as a value for the query parameter pageToken in the next list request. Subsequent list requests will have their own nextPageToken to continue paging through the results. */
   nextPageToken?: string | undefined;
   /** [Output Only] Unique identifier for the resource; defined by the server. */
@@ -11768,7 +11768,7 @@ export interface RouterAggregatedList {
   /** Output only. [Output Only] Server-defined URL for this resource. */
   selfLink?: string | undefined;
   /** A list of Router resources. */
-  items: RoutersScopedListMap;
+  items?: RoutersScopedListMap | undefined;
   /** [Output Only] Unique identifier for the resource; defined by the server. */
   id?: string | undefined;
   /** [Output Only] Informational warning message. */
@@ -12056,7 +12056,7 @@ export interface SecurityPoliciesAggregatedList {
   /** [Output Only] Informational warning message. */
   warning?: SecurityPoliciesAggregatedListWarning | undefined;
   /** A list of SecurityPoliciesScopedList resources. */
-  items: SecurityPoliciesScopedListMap;
+  items?: SecurityPoliciesScopedListMap | undefined;
   /** Output only. [Output Only] Server-defined URL for this resource. */
   selfLink?: string | undefined;
   /** Output only. [Output Only] Type of resource. Alwayscompute#securityPolicyAggregatedList for lists of Security Policies. */
@@ -12282,7 +12282,7 @@ export interface ServiceAttachmentAggregatedList {
   /** Output only. Type of resource. */
   kind?: string | undefined;
   /** A list of ServiceAttachmentsScopedList resources. */
-  items: ServiceAttachmentsScopedListMap;
+  items?: ServiceAttachmentsScopedListMap | undefined;
   /** [Output Only] Unique identifier for the resource; defined by the server. */
   id?: string | undefined;
 }
@@ -12465,7 +12465,7 @@ export interface SslCertificateAggregatedListWarning {
 }
 export interface SslCertificateAggregatedList {
   /** A list of SslCertificatesScopedList resources. */
-  items: SslCertificatesScopedListMap;
+  items?: SslCertificatesScopedListMap | undefined;
   /** [Output Only] Unique identifier for the resource; defined by the server. */
   id?: string | undefined;
   /** [Output Only] Informational warning message. */
@@ -12674,7 +12674,7 @@ export interface SslPoliciesAggregatedList {
   /** Output only. [Output Only] Server-defined URL for this resource. */
   selfLink?: string | undefined;
   /** A list of SslPoliciesScopedList resources. */
-  items: SslPoliciesScopedListMap;
+  items?: SslPoliciesScopedListMap | undefined;
   /** Output only. [Output Only] Type of resource. Alwayscompute#sslPolicyAggregatedList for lists of SSL Policies. */
   kind?: string | undefined;
   etag?: string | undefined;
@@ -12901,7 +12901,7 @@ export interface StoragePoolAggregatedList {
   /** [Output Only] This token allows you to get the next page of results for list requests. If the number of results is larger thanmaxResults, use the nextPageToken as a value for the query parameter pageToken in the next list request. Subsequent list requests will have their own nextPageToken to continue paging through the results. */
   nextPageToken?: string | undefined;
   /** A list of StoragePoolsScopedList resources. */
-  items: StoragePoolsScopedListMap;
+  items?: StoragePoolsScopedListMap | undefined;
   /** [Output Only] Informational warning message. */
   warning?: StoragePoolAggregatedListWarning | undefined;
   /** Output only. [Output Only] Unreachable resources. */
@@ -13059,7 +13059,7 @@ export interface StoragePoolTypeAggregatedList {
   /** Output only. [Output Only] Server-defined URL for this resource. */
   selfLink?: string | undefined;
   /** A list of StoragePoolTypesScopedList resources. */
-  items: StoragePoolTypesScopedListMap;
+  items?: StoragePoolTypesScopedListMap | undefined;
   /** [Output Only] Unique identifier for the resource; defined by the server. */
   id?: string | undefined;
   /** [Output Only] This token allows you to get the next page of results for list requests. If the number of results is larger thanmaxResults, use the nextPageToken as a value for the query parameter pageToken in the next list request. Subsequent list requests will have their own nextPageToken to continue paging through the results. */
@@ -13351,7 +13351,7 @@ export interface SubnetworkAggregatedListWarning {
 }
 export interface SubnetworkAggregatedList {
   /** A list of SubnetworksScopedList resources. */
-  items: SubnetworksScopedListMap;
+  items?: SubnetworksScopedListMap | undefined;
   /** Output only. [Output Only] Type of resource. Alwayscompute#subnetworkAggregatedList for aggregated lists of subnetworks. */
   kind?: string | undefined;
   /** [Output Only] Unique identifier for the resource; defined by the server. */
@@ -13466,7 +13466,7 @@ export interface TargetHttpProxyAggregatedList {
   /** [Output Only] Unique identifier for the resource; defined by the server. */
   id?: string | undefined;
   /** A list of TargetHttpProxiesScopedList resources. */
-  items: TargetHttpProxiesScopedListMap;
+  items?: TargetHttpProxiesScopedListMap | undefined;
   /** Output only. [Output Only] Type of resource. Alwayscompute#targetHttpProxyAggregatedList for lists of Target HTTP Proxies. */
   kind?: string | undefined;
   /** Output only. [Output Only] Unreachable resources. */
@@ -13629,7 +13629,7 @@ export interface TargetHttpsProxyAggregatedListWarning {
 }
 export interface TargetHttpsProxyAggregatedList {
   /** A list of TargetHttpsProxiesScopedList resources. */
-  items: TargetHttpsProxiesScopedListMap;
+  items?: TargetHttpsProxiesScopedListMap | undefined;
   /** [Output Only] Informational warning message. */
   warning?: TargetHttpsProxyAggregatedListWarning | undefined;
   /** Output only. [Output Only] Unreachable resources. */
@@ -13786,7 +13786,7 @@ export interface TargetInstanceAggregatedListWarning {
 }
 export interface TargetInstanceAggregatedList {
   /** A list of TargetInstance resources. */
-  items: TargetInstancesScopedListMap;
+  items?: TargetInstancesScopedListMap | undefined;
   /** Output only. Type of resource. */
   kind?: string | undefined;
   /** [Output Only] Unique identifier for the resource; defined by the server. */
@@ -13952,7 +13952,7 @@ export interface TargetPoolAggregatedListWarning {
 }
 export interface TargetPoolAggregatedList {
   /** A list of TargetPool resources. */
-  items: TargetPoolsScopedListMap;
+  items?: TargetPoolsScopedListMap | undefined;
   /** Output only. [Output Only] Server-defined URL for this resource. */
   selfLink?: string | undefined;
   /** Output only. [Output Only] Type of resource. Alwayscompute#targetPoolAggregatedList for aggregated lists of target pools. */
@@ -14114,7 +14114,7 @@ export interface TargetTcpProxyAggregatedList {
   /** [Output Only] This token allows you to get the next page of results for list requests. If the number of results is larger thanmaxResults, use the nextPageToken as a value for the query parameter pageToken in the next list request. Subsequent list requests will have their own nextPageToken to continue paging through the results. */
   nextPageToken?: string | undefined;
   /** A list of TargetTcpProxiesScopedList resources. */
-  items: TargetTcpProxiesScopedListMap;
+  items?: TargetTcpProxiesScopedListMap | undefined;
   /** Output only. [Output Only] Server-defined URL for this resource. */
   selfLink?: string | undefined;
   /** Output only. [Output Only] Unreachable resources. */
@@ -14278,7 +14278,7 @@ export interface TargetVpnGatewayAggregatedList {
   /** [Output Only] This token allows you to get the next page of results for list requests. If the number of results is larger thanmaxResults, use the nextPageToken as a value for the query parameter pageToken in the next list request. Subsequent list requests will have their own nextPageToken to continue paging through the results. */
   nextPageToken?: string | undefined;
   /** A list of TargetVpnGateway resources. */
-  items: TargetVpnGatewaysScopedListMap;
+  items?: TargetVpnGatewaysScopedListMap | undefined;
 }
 export interface AggregatedListUrlMapsRequest {
   /** Selector specifying which fields to include in a partial response. */
@@ -14835,7 +14835,7 @@ export interface UrlMapsAggregatedList {
   /** Output only. [Output Only] Unreachable resources. */
   unreachables?: StringList | undefined;
   /** A list of UrlMapsScopedList resources. */
-  items: UrlMapsScopedListMap;
+  items?: UrlMapsScopedListMap | undefined;
   /** [Output Only] Unique identifier for the resource; defined by the server. */
   id?: string | undefined;
   /** [Output Only] This token allows you to get the next page of results for list requests. If the number of results is larger thanmaxResults, use the nextPageToken as a value for the query parameter pageToken in the next list request. Subsequent list requests will have their own nextPageToken to continue paging through the results. */
@@ -15000,7 +15000,7 @@ export interface VpnGatewayAggregatedList {
   /** [Output Only] This token allows you to get the next page of results for list requests. If the number of results is larger thanmaxResults, use the nextPageToken as a value for the query parameter pageToken in the next list request. Subsequent list requests will have their own nextPageToken to continue paging through the results. */
   nextPageToken?: string | undefined;
   /** A list of VpnGateway resources. */
-  items: VpnGatewaysScopedListMap;
+  items?: VpnGatewaysScopedListMap | undefined;
   /** [Output Only] Unique identifier for the resource; defined by the server. */
   id?: string | undefined;
   /** [Output Only] Informational warning message. */
@@ -15297,7 +15297,7 @@ export interface VpnTunnelAggregatedList {
   /** Output only. [Output Only] Server-defined URL for this resource. */
   selfLink?: string | undefined;
   /** A list of VpnTunnelsScopedList resources. */
-  items: VpnTunnelsScopedListMap;
+  items?: VpnTunnelsScopedListMap | undefined;
   /** [Output Only] Informational warning message. */
   warning?: VpnTunnelAggregatedListWarning | undefined;
 }
@@ -25808,7 +25808,7 @@ export interface AcceleratorInterconnectMemberInstancesListResponse {
   /** Token to retrieve the next page of results. */
   nextPageToken?: string | undefined;
   /** The list of AcceleratorInterconnectMemberInstances. */
-  items: AcceleratorInterconnectMemberInstanceList;
+  items?: AcceleratorInterconnectMemberInstanceList | undefined;
 }
 export interface ListAcceleratorInterconnectsRequest {
   /** Selector specifying which fields to include in a partial response. */
@@ -25832,7 +25832,7 @@ export interface AcceleratorInterconnectsList {
   /** This token allows you to get the next page of results for list requests. If the number of results is larger thanmaxResults, use the nextPageToken as a value for the query parameter pageToken in the next list request. Subsequent list requests will have their own nextPageToken to continue paging through the results. */
   nextPageToken?: string | undefined;
   /** A list of AcceleratorInterconnect resources. */
-  items: AcceleratorInterconnectList;
+  items?: AcceleratorInterconnectList | undefined;
 }
 export interface ListAcceleratorPodControllersRequest {
   /** Selector specifying which fields to include in a partial response. */
@@ -25894,7 +25894,7 @@ export type AcceleratorPodControllerList = Array<AcceleratorPodController>;
 export interface AcceleratorPodControllersListResponse {
   selfLink?: string | undefined;
   warning?: AcceleratorPodControllersListResponseWarning | undefined;
-  items: AcceleratorPodControllerList;
+  items?: AcceleratorPodControllerList | undefined;
   nextPageToken?: string | undefined;
   kind?: string | undefined;
 }
@@ -25963,7 +25963,7 @@ export interface AcceleratorTypeList {
   /** [Output Only] This token allows you to get the next page of results for list requests. If the number of results is larger thanmaxResults, use the nextPageToken as a value for the query parameter pageToken in the next list request. Subsequent list requests will have their own nextPageToken to continue paging through the results. */
   nextPageToken?: string | undefined;
   /** A list of AcceleratorType resources. */
-  items: AcceleratorTypeList_;
+  items?: AcceleratorTypeList_ | undefined;
   /** [Output Only] Unique identifier for the resource; defined by the server. */
   id?: string | undefined;
   /** Output only. [Output Only] Type of resource. Alwayscompute#acceleratorTypeList for lists of accelerator types. */
@@ -26028,7 +26028,7 @@ export interface AddressListWarning {
 /** Contains a list of addresses. */
 export interface AddressList {
   /** A list of Address resources. */
-  items: AddressList_;
+  items?: AddressList_ | undefined;
   /** Output only. [Output Only] Server-defined URL for this resource. */
   selfLink?: string | undefined;
   /** [Output Only] Unique identifier for the resource; defined by the server. */
@@ -26110,7 +26110,7 @@ export interface AliasNetworkEndpointList {
   /** Output only. [Output Only] Unreachable resources. */
   unreachables?: StringList | undefined;
   /** A list of AliasNetworkEndpoint resources. */
-  items: AliasNetworkEndpointList_;
+  items?: AliasNetworkEndpointList_ | undefined;
   /** ETag of the resource list. */
   etag?: string | undefined;
 }
@@ -26201,7 +26201,7 @@ export interface AutoscalerList {
   /** [Output Only] This token allows you to get the next page of results for list requests. If the number of results is larger thanmaxResults, use the nextPageToken as a value for the query parameter pageToken in the next list request. Subsequent list requests will have their own nextPageToken to continue paging through the results. */
   nextPageToken?: string | undefined;
   /** A list of Autoscaler resources. */
-  items: AutoscalerList_;
+  items?: AutoscalerList_ | undefined;
   /** Output only. [Output Only] Server-defined URL for this resource. */
   selfLink?: string | undefined;
   /** Output only. [Output Only] Type of resource. Always compute#autoscalerList for lists of autoscalers. */
@@ -26307,7 +26307,7 @@ export interface BackendBucketList {
   /** [Output Only] This token allows you to get the next page of results for list requests. If the number of results is larger thanmaxResults, use the nextPageToken as a value for the query parameter pageToken in the next list request. Subsequent list requests will have their own nextPageToken to continue paging through the results. */
   nextPageToken?: string | undefined;
   /** A list of BackendBucket resources. */
-  items: BackendBucketList_;
+  items?: BackendBucketList_ | undefined;
   /** [Output Only] Informational warning message. */
   warning?: BackendBucketListWarning | undefined;
   /** Output only. [Output Only] Server-defined URL for this resource. */
@@ -26380,7 +26380,7 @@ export interface BackendServiceList {
   /** Output only. [Output Only] Type of resource. Alwayscompute#backendServiceList for lists of backend services. */
   kind?: string | undefined;
   /** A list of BackendService resources. */
-  items: BackendServiceList_;
+  items?: BackendServiceList_ | undefined;
 }
 export type ListBgpRoutesRoutersAddressFamilyEnum = "IPV4" | "IPV6" | "UNSPECIFIED_IP_VERSION";
 export type ListBgpRoutesRoutersRouteTypeEnum = "ADVERTISED" | "LEARNED" | "UNSPECIFIED_ROUTE_TYPE";
@@ -26571,7 +26571,7 @@ export interface CrossSiteNetworkList {
   kind?: string | undefined;
   etag?: string | undefined;
   /** A list of CrossSiteNetwork resources. */
-  items: CrossSiteNetworkList_;
+  items?: CrossSiteNetworkList_ | undefined;
 }
 export interface ListDisksRequest {
   /** Selector specifying which fields to include in a partial response. */
@@ -26632,7 +26632,7 @@ export interface DiskListWarning {
 /** A list of Disk resources. */
 export interface DiskList {
   /** A list of Disk resources. */
-  items: DiskList_;
+  items?: DiskList_ | undefined;
   /** [Output Only] Unique identifier for the resource; defined by the server. */
   id?: string | undefined;
   /** Output only. [Output Only] Type of resource. Always compute#diskList for lists of disks. */
@@ -26740,7 +26740,7 @@ export interface StoragePoolListDisks {
   /** Output only. [Output Only] Informational warning message. */
   warning?: StoragePoolListDisksWarning | undefined;
   /** A list of StoragePoolDisk resources. */
-  items: StoragePoolDiskList;
+  items?: StoragePoolDiskList | undefined;
   /** Output only. [Output Only] Type of resource. Alwayscompute#storagePoolListDisks for lists of disks in a storagePool. */
   kind?: string | undefined;
   etag?: string | undefined;
@@ -26816,7 +26816,7 @@ export interface DiskTypeList {
   /** Output only. [Output Only] Server-defined URL for this resource. */
   selfLink?: string | undefined;
   /** A list of DiskType resources. */
-  items: DiskTypeList_;
+  items?: DiskTypeList_ | undefined;
   /** Output only. [Output Only] Type of resource. Always compute#diskTypeList for disk types. */
   kind?: string | undefined;
   /** [Output Only] Informational warning message. */
@@ -26887,7 +26887,7 @@ export interface InstanceGroupManagersListErrorsResponse {
   /** Output only. This token allows you to get the next page of results for list requests. If the number of results is larger than maxResults , then use the nextPageToken as a value for the query parameter pageToken in the next list request. Subsequent list requests will have their own nextPageToken to continue paging through the results. */
   nextPageToken?: string | undefined;
   /** Output only. The list of errors of the managed instance group. */
-  items: InstanceManagedByIgmErrorList;
+  items?: InstanceManagedByIgmErrorList | undefined;
 }
 export interface ListErrorsRegionInstanceGroupManagersRequest {
   /** Selector specifying which fields to include in a partial response. */
@@ -26909,7 +26909,7 @@ export interface ListErrorsRegionInstanceGroupManagersRequest {
 }
 export interface RegionInstanceGroupManagersListErrorsResponse {
   /** [Output Only] The list of errors of the managed instance group. */
-  items: InstanceManagedByIgmErrorList;
+  items?: InstanceManagedByIgmErrorList | undefined;
   /** Output only. [Output Only] This token allows you to get the next page of results for list requests. If the number of results is larger thanmaxResults, use the nextPageToken as a value for the query parameter pageToken in the next list request. Subsequent list requests will have their own nextPageToken to continue paging through the results. */
   nextPageToken?: string | undefined;
 }
@@ -26982,7 +26982,7 @@ export interface ExternalVpnGatewayList {
   /** Output only. [Output Only] Server-defined URL for this resource. */
   selfLink?: string | undefined;
   /** A list of ExternalVpnGateway resources. */
-  items: ExternalVpnGatewayList_;
+  items?: ExternalVpnGatewayList_ | undefined;
 }
 export interface ListFirewallPoliciesRequest {
   /** Selector specifying which fields to include in a partial response. */
@@ -27044,7 +27044,7 @@ export interface FirewallPolicyList {
   /** [Output Only] This token allows you to get the next page of results for list requests. If the number of results is larger thanmaxResults, use the nextPageToken as a value for the query parameter pageToken in the next list request. Subsequent list requests will have their own nextPageToken to continue paging through the results. */
   nextPageToken?: string | undefined;
   /** A list of FirewallPolicy resources. */
-  items: FirewallPolicyList_;
+  items?: FirewallPolicyList_ | undefined;
   /** [Output Only] Informational warning message. */
   warning?: FirewallPolicyListWarning | undefined;
   /** [Output Only] Unique identifier for the resource; defined by the server. */
@@ -27109,7 +27109,7 @@ export interface FirewallList {
   /** Output only. [Output Only] Server-defined URL for this resource. */
   selfLink?: string | undefined;
   /** A list of Firewall resources. */
-  items: FirewallList_;
+  items?: FirewallList_ | undefined;
   /** Output only. [Output Only] Type of resource. Always compute#firewallList for lists of firewalls. */
   kind?: string | undefined;
   /** [Output Only] Informational warning message. */
@@ -27181,7 +27181,7 @@ export interface GlobalVmExtensionPolicyList {
   /** Output only. [Output Only] Server-defined URL for this resource. */
   selfLink?: string | undefined;
   /** A list of GlobalVmExtensionPolicy resources. */
-  items: GlobalVmExtensionPolicyList_;
+  items?: GlobalVmExtensionPolicyList_ | undefined;
   /** [Output Only] This token allows you to get the next page of results for list requests. If the number of results is larger thanmaxResults, use the nextPageToken as a value for the query parameter pageToken in the next list request. Subsequent list requests will have their own nextPageToken to continue paging through the results. */
   nextPageToken?: string | undefined;
   /** [Output Only] Unique identifier for the resource; defined by the server. */
@@ -27254,7 +27254,7 @@ export interface RolloutPlansListResponse {
   /** Output only. [Output Only] Unreachable resources. */
   unreachables?: StringList | undefined;
   /** A list of RolloutPlan resources. */
-  items: RolloutPlanList;
+  items?: RolloutPlanList | undefined;
   /** [Output Only] Unique identifier for the resource; defined by the server. */
   id?: string | undefined;
   etag?: string | undefined;
@@ -27322,7 +27322,7 @@ export interface FolderRolloutsListResponse {
   /** Output only. [Output Only] Unreachable resources. */
   unreachables?: StringList | undefined;
   /** A list of Rollout resources. */
-  items: RolloutList;
+  items?: RolloutList | undefined;
   etag?: string | undefined;
   /** Output only. [Output Only] Server-defined URL for this resource. */
   selfLink?: string | undefined;
@@ -27403,7 +27403,7 @@ export interface VmExtensionPolicyList {
   /** Output only. [Output Only] Unique identifier for the resource; defined by the server. */
   id?: string | undefined;
   /** Output only. [Output Only] A list of VM extension policy resources. */
-  items: VmExtensionPolicyList_;
+  items?: VmExtensionPolicyList_ | undefined;
   /** Output only. [Output Only] This token allows you to get the next page of results for list requests. If the number of results is larger thanmaxResults, use the nextPageToken as a value for the query parameter pageToken in the next list request. Subsequent list requests will have their own nextPageToken to continue paging through the results. */
   nextPageToken?: string | undefined;
 }
@@ -27468,7 +27468,7 @@ export interface ForwardingRuleList {
   /** [Output Only] Informational warning message. */
   warning?: ForwardingRuleListWarning | undefined;
   /** A list of ForwardingRule resources. */
-  items: ForwardingRuleList_;
+  items?: ForwardingRuleList_ | undefined;
   /** [Output Only] Unique identifier for the resource; defined by the server. */
   id?: string | undefined;
   /** Output only. Type of resource. */
@@ -27546,7 +27546,7 @@ export interface FutureReservationsListResponse {
   /** [Output Only] Informational warning message. */
   warning?: FutureReservationsListResponseWarning | undefined;
   /** [Output Only] A list of future reservation resources. */
-  items: FutureReservationList;
+  items?: FutureReservationList | undefined;
   /** Output only. [Output Only] Unreachable resources. */
   unreachables?: StringList | undefined;
   /** [Output Only] The unique identifier for the resource. This identifier is defined by the server. */
@@ -27631,7 +27631,7 @@ export interface OperationList {
   /** Output only. [Output Only] Type of resource. Always `compute#operations` for Operations resource. */
   kind?: string | undefined;
   /** [Output Only] A list of Operation resources. */
-  items: OperationList_;
+  items?: OperationList_ | undefined;
   /** [Output Only] The unique identifier for the resource. This identifier is defined by the server. */
   id?: string | undefined;
 }
@@ -27709,7 +27709,7 @@ export interface NetworkEndpointGroupList {
   /** [Output Only] Unique identifier for the resource; defined by the server. */
   id?: string | undefined;
   /** A list of NetworkEndpointGroup resources. */
-  items: NetworkEndpointGroupList_;
+  items?: NetworkEndpointGroupList_ | undefined;
   /** [Output Only] This token allows you to get the next page of results for list requests. If the number of results is larger thanmaxResults, use the nextPageToken as a value for the query parameter pageToken in the next list request. Subsequent list requests will have their own nextPageToken to continue paging through the results. */
   nextPageToken?: string | undefined;
   /** [Output Only] Informational warning message. */
@@ -27807,7 +27807,7 @@ export interface PublicDelegatedPrefixList {
   /** [Output Only] Unique identifier for the resource; defined by the server. */
   id?: string | undefined;
   /** A list of PublicDelegatedPrefix resources. */
-  items: PublicDelegatedPrefixList_;
+  items?: PublicDelegatedPrefixList_ | undefined;
   /** [Output Only] Informational warning message. */
   warning?: PublicDelegatedPrefixListWarning | undefined;
   /** [Output Only] Server-defined URL for this resource. */
@@ -27894,7 +27894,7 @@ export interface HaControllersList {
   /** This token allows you to get the next page of results formaxResults, use the nextPageToken as a value for the query parameter pageToken in the next list request. Subsequent list requests will have their own nextPageToken to continue paging through the results. */
   nextPageToken?: string | undefined;
   /** A list of HaControllers in the specified project and region. */
-  items: HaControllerList;
+  items?: HaControllerList | undefined;
   /** Unique identifier for the resource; defined by the server. */
   id?: string | undefined;
 }
@@ -27961,7 +27961,7 @@ export interface HealthCheckList {
   /** Output only. [Output Only] Server-defined URL for this resource. */
   selfLink?: string | undefined;
   /** A list of HealthCheck resources. */
-  items: HealthCheckList_;
+  items?: HealthCheckList_ | undefined;
   /** [Output Only] Informational warning message. */
   warning?: HealthCheckListWarning | undefined;
   /** [Output Only] Unique identifier for the resource; defined by the server. */
@@ -28028,7 +28028,7 @@ export interface HostsListResponseWarning {
 }
 export interface HostsListResponse {
   /** A list of host resources. */
-  items: HostList;
+  items?: HostList | undefined;
   /** Unreachable resources. */
   unreachables?: StringList | undefined;
   /** The unique identifier for the resource; defined by the server. */
@@ -28107,7 +28107,7 @@ export interface HttpHealthCheckList {
   /** [Output Only] Informational warning message. */
   warning?: HttpHealthCheckListWarning | undefined;
   /** A list of HttpHealthCheck resources. */
-  items: HttpHealthCheckList_;
+  items?: HttpHealthCheckList_ | undefined;
   /** Output only. [Output Only] Server-defined URL for this resource. */
   selfLink?: string | undefined;
   /** Output only. Type of resource. */
@@ -28171,7 +28171,7 @@ export interface HttpsHealthCheckListWarning {
 /** Contains a list of HttpsHealthCheck resources. */
 export interface HttpsHealthCheckList {
   /** A list of HttpsHealthCheck resources. */
-  items: HttpsHealthCheckList_;
+  items?: HttpsHealthCheckList_ | undefined;
   /** [Output Only] Unique identifier for the resource; defined by the server. */
   id?: string | undefined;
   /** Output only. Type of resource. */
@@ -28243,7 +28243,7 @@ export interface ImageList {
   /** Output only. [Output Only] Server-defined URL for this resource. */
   selfLink?: string | undefined;
   /** A list of Image resources. */
-  items: ImageList_;
+  items?: ImageList_ | undefined;
   /** Output only. Type of resource. */
   kind?: string | undefined;
   /** [Output Only] Informational warning message. */
@@ -28322,7 +28322,7 @@ export interface ImageViewsListResponse {
   /** [Output Only] Informational warning message. */
   warning?: ImageViewsListResponseWarning | undefined;
   /** A list of Image resources. */
-  items: ImageViewList;
+  items?: ImageViewList | undefined;
   /** Output only. [Output Only] Server-defined URL for this resource. */
   selfLink?: string | undefined;
   nextPageToken?: string | undefined;
@@ -28393,7 +28393,7 @@ export interface InstanceGroupManagerResizeRequestsListResponse {
   /** Output only. Type of the resource. Alwayscompute#instanceGroupManagerResizeRequestList for a list of resize requests. */
   kind?: string | undefined;
   /** A list of resize request resources. */
-  items: InstanceGroupManagerResizeRequestList;
+  items?: InstanceGroupManagerResizeRequestList | undefined;
   /** Output only. Server-defined URL for this resource. */
   selfLink?: string | undefined;
   /** Output only. This token allows you to get the next page of results for list requests. If the number of results is larger than maxResults, use thenextPageToken as a value for the query parameterpageToken in the next list request. Subsequent list requests will have their own nextPageToken to continue paging through the results. */
@@ -28462,7 +28462,7 @@ export interface InstanceGroupManagerListWarning {
 /** [Output Only] A list of managed instance groups. */
 export interface InstanceGroupManagerList {
   /** A list of InstanceGroupManager resources. */
-  items: InstanceGroupManagerList_;
+  items?: InstanceGroupManagerList_ | undefined;
   /** Output only. Server-defined URL for this resource. */
   selfLink?: string | undefined;
   /** Output only. Unique identifier for the resource; defined by the server. */
@@ -28543,7 +28543,7 @@ export interface InstanceGroupList {
   /** Output only. [Output Only] Server-defined URL for this resource. */
   selfLink?: string | undefined;
   /** A list of InstanceGroup resources. */
-  items: InstanceGroupList_;
+  items?: InstanceGroupList_ | undefined;
 }
 export interface ListInstancesRequest {
   /** Selector specifying which fields to include in a partial response. */
@@ -28606,7 +28606,7 @@ export interface InstanceList {
   /** [Output Only] Unique identifier for the resource; defined by the server. */
   id?: string | undefined;
   /** A list of Instance resources. */
-  items: InstanceList_;
+  items?: InstanceList_ | undefined;
   /** [Output Only] This token allows you to get the next page of results for list requests. If the number of results is larger thanmaxResults, use the nextPageToken as a value for the query parameter pageToken in the next list request. Subsequent list requests will have their own nextPageToken to continue paging through the results. */
   nextPageToken?: string | undefined;
   /** [Output Only] Informational warning message. */
@@ -28708,7 +28708,7 @@ export interface InstanceGroupsListInstances {
   /** Output only. [Output Only] Server-defined URL for this resource. */
   selfLink?: string | undefined;
   /** A list of InstanceWithNamedPorts resources. */
-  items: InstanceWithNamedPortsList;
+  items?: InstanceWithNamedPortsList | undefined;
   /** Output only. [Output Only] Informational warning message. */
   warning?: InstanceGroupsListInstancesWarning | undefined;
   /** Output only. [Output Only] The resource type, which is alwayscompute#instanceGroupsListInstances for the list of instances in the specified instance group. */
@@ -28793,7 +28793,7 @@ export interface RegionInstanceGroupsListInstances {
   /** Output only. The resource type. */
   kind?: string | undefined;
   /** A list of InstanceWithNamedPorts resources. */
-  items: InstanceWithNamedPortsList;
+  items?: InstanceWithNamedPortsList | undefined;
   /** Output only. [Output Only] Server-defined URL for this resource. */
   selfLink?: string | undefined;
   /** Output only. [Output Only] Unique identifier for the resource; defined by the server. */
@@ -28858,7 +28858,7 @@ export interface InstanceTemplateList {
   /** [Output Only] Unique identifier for the resource; defined by the server. */
   id?: string | undefined;
   /** A list of InstanceTemplate resources. */
-  items: InstanceTemplateList_;
+  items?: InstanceTemplateList_ | undefined;
   /** Output only. [Output Only] Server-defined URL for this resource. */
   selfLink?: string | undefined;
   /** [Output Only] This token allows you to get the next page of results for list requests. If the number of results is larger thanmaxResults, use the nextPageToken as a value for the query parameter pageToken in the next list request. Subsequent list requests will have their own nextPageToken to continue paging through the results. */
@@ -28935,7 +28935,7 @@ export interface ListInstantSnapshotGroups {
   /** [Output Only] Unique identifier for the resource; defined by the server. */
   id?: string | undefined;
   /** A list of InstantSnapshotGroup resources. */
-  items: InstantSnapshotGroupList;
+  items?: InstantSnapshotGroupList | undefined;
   /** [Output Only] Informational warning message. */
   warning?: ListInstantSnapshotGroupsWarning | undefined;
   /** Output only. Type of resource. */
@@ -29005,7 +29005,7 @@ export interface InstantSnapshotList {
   /** Output only. Type of resource. */
   kind?: string | undefined;
   /** A list of InstantSnapshot resources. */
-  items: InstantSnapshotList_;
+  items?: InstantSnapshotList_ | undefined;
   /** Output only. [Output Only] Server-defined URL for this resource. */
   selfLink?: string | undefined;
   /** [Output Only] This token allows you to get the next page of results for list requests. If the number of results is larger thanmaxResults, use the nextPageToken as a value for the query parameter pageToken in the next list request. Subsequent list requests will have their own nextPageToken to continue paging through the results. */
@@ -29083,7 +29083,7 @@ export interface InterconnectAttachmentGroupsListResponse {
   /** [Output Only] Unique identifier for the resource; defined by the server. */
   id?: string | undefined;
   /** A list of InterconnectAttachmentGroup resources. */
-  items: InterconnectAttachmentGroupList;
+  items?: InterconnectAttachmentGroupList | undefined;
   kind?: string | undefined;
   etag?: string | undefined;
 }
@@ -29157,7 +29157,7 @@ export interface InterconnectAttachmentList {
   /** Output only. [Output Only] Server-defined URL for this resource. */
   selfLink?: string | undefined;
   /** A list of InterconnectAttachment resources. */
-  items: InterconnectAttachmentList_;
+  items?: InterconnectAttachmentList_ | undefined;
 }
 export interface ListInterconnectGroupsRequest {
   /** Selector specifying which fields to include in a partial response. */
@@ -29219,7 +29219,7 @@ export interface InterconnectGroupsListResponse {
   /** Output only. [Output Only] Unreachable resources. */
   unreachables?: StringList | undefined;
   /** A list of InterconnectGroup resources. */
-  items: InterconnectGroupList;
+  items?: InterconnectGroupList | undefined;
   /** [Output Only] Server-defined URL for this resource. */
   selfLink?: string | undefined;
   /** [Output Only] Unique identifier for the resource; defined by the server. */
@@ -29290,7 +29290,7 @@ export interface InterconnectLocationListWarning {
 /** Response to the list request, and contains a list of interconnect locations. */
 export interface InterconnectLocationList {
   /** A list of InterconnectLocation resources. */
-  items: InterconnectLocationList_;
+  items?: InterconnectLocationList_ | undefined;
   /** [Output Only] This token allows you to get the next page of results for list requests. If the number of results is larger thanmaxResults, use the nextPageToken as a value for the query parameter pageToken in the next list request. Subsequent list requests will have their own nextPageToken to continue paging through the results. */
   nextPageToken?: string | undefined;
   /** Output only. [Output Only] Type of resource. Alwayscompute#interconnectLocationList for lists of interconnect locations. */
@@ -29361,7 +29361,7 @@ export interface InterconnectRemoteLocationListWarning {
 /** Response to the list request, and contains a list of interconnect remote locations. */
 export interface InterconnectRemoteLocationList {
   /** A list of InterconnectRemoteLocation resources. */
-  items: InterconnectRemoteLocationList_;
+  items?: InterconnectRemoteLocationList_ | undefined;
   /** [Output Only] Unique identifier for the resource; defined by the server. */
   id?: string | undefined;
   /** Output only. [Output Only] Server-defined URL for this resource. */
@@ -29439,7 +29439,7 @@ export interface InterconnectList {
   /** [Output Only] Informational warning message. */
   warning?: InterconnectListWarning | undefined;
   /** A list of Interconnect resources. */
-  items: InterconnectList_;
+  items?: InterconnectList_ | undefined;
   /** [Output Only] Unique identifier for the resource; defined by the server. */
   id?: string | undefined;
 }
@@ -29508,7 +29508,7 @@ export interface LicensesListResponse {
   /** Output only. [Output Only] Server-defined URL for this resource. */
   selfLink?: string | undefined;
   /** A list of License resources. */
-  items: LicenseList;
+  items?: LicenseList | undefined;
 }
 export interface ListMachineImagesRequest {
   /** Selector specifying which fields to include in a partial response. */
@@ -29574,7 +29574,7 @@ export interface MachineImageList {
   /** Output only. [Output Only] The resource type, which is alwayscompute#machineImagesListResponse for machine image lists. */
   kind?: string | undefined;
   /** A list of MachineImage resources. */
-  items: MachineImageList_;
+  items?: MachineImageList_ | undefined;
   /** [Output Only] Informational warning message. */
   warning?: MachineImageListWarning | undefined;
   /** Output only. [Output Only] Server-defined URL for this resource. */
@@ -29647,7 +29647,7 @@ export interface MachineTypeList {
   /** [Output Only] This token allows you to get the next page of results for list requests. If the number of results is larger thanmaxResults, use the nextPageToken as a value for the query parameter pageToken in the next list request. Subsequent list requests will have their own nextPageToken to continue paging through the results. */
   nextPageToken?: string | undefined;
   /** A list of MachineType resources. */
-  items: MachineTypeList_;
+  items?: MachineTypeList_ | undefined;
   /** [Output Only] Unique identifier for the resource; defined by the server. */
   id?: string | undefined;
 }
@@ -29889,7 +29889,7 @@ export interface ManagedRulesetListWarning {
 }
 export interface ManagedRulesetList {
   /** The list of managed rulesets. */
-  items: ManagedRulesetList_;
+  items?: ManagedRulesetList_ | undefined;
   id?: string | undefined;
   warning?: ManagedRulesetListWarning | undefined;
   nextPageToken?: string | undefined;
@@ -30030,7 +30030,7 @@ export interface NetworkAttachmentList {
   /** [Output Only] Server-defined URL for this resource. */
   selfLink?: string | undefined;
   /** A list of NetworkAttachment resources. */
-  items: NetworkAttachmentList_;
+  items?: NetworkAttachmentList_ | undefined;
   /** [Output Only] Informational warning message. */
   warning?: NetworkAttachmentListWarning | undefined;
   /** [Output Only] Unique identifier for the resource; defined by the server. */
@@ -30159,7 +30159,7 @@ export interface NetworkEndpointGroupsListNetworkEndpoints {
   /** [Output Only] Unique identifier for the resource; defined by the server. */
   id?: string | undefined;
   /** A list of NetworkEndpointWithHealthStatus resources. */
-  items: NetworkEndpointWithHealthStatusList;
+  items?: NetworkEndpointWithHealthStatusList | undefined;
   /** [Output Only] This token allows you to get the next page of results for list requests. If the number of results is larger thanmaxResults, use the nextPageToken as a value for the query parameter pageToken in the next list request. Subsequent list requests will have their own nextPageToken to continue paging through the results. */
   nextPageToken?: string | undefined;
   /** Output only. [Output Only] The resource type, which is alwayscompute#networkEndpointGroupsListNetworkEndpoints for the list of network endpoints in the specified network endpoint group. */
@@ -30286,7 +30286,7 @@ export interface NetworkLocationBindingList {
   /** Output only. [Output Only] Unreachable resources. */
   unreachables?: StringList | undefined;
   /** A list of NetworkLocationBinding resources. */
-  items: NetworkLocationBindingList_;
+  items?: NetworkLocationBindingList_ | undefined;
   /** Output only. [Output Only] Type of the resource. Alwayscompute#networkLocationBindingList for a list of network location bindings. */
   kind?: string | undefined;
   /** Server-defined ETag for optimistic concurrency control. */
@@ -30367,7 +30367,7 @@ export interface NetworkProfilesListResponse {
   /** [Output Only] Informational warning message. */
   warning?: NetworkProfilesListResponseWarning | undefined;
   /** A list of NetworkProfile resources. */
-  items: NetworkProfileList;
+  items?: NetworkProfileList | undefined;
   /** Output only. [Output Only] Type of resource. Alwayscompute#networkProfileList for network profiles. */
   kind?: string | undefined;
   etag?: string | undefined;
@@ -30434,7 +30434,7 @@ export interface NetworkList {
   /** Output only. [Output Only] Server-defined URL for this resource. */
   selfLink?: string | undefined;
   /** A list of Network resources. */
-  items: NetworkList_;
+  items?: NetworkList_ | undefined;
   /** Output only. [Output Only] Type of resource. Always compute#networkList for lists of networks. */
   kind?: string | undefined;
   /** [Output Only] Unique identifier for the resource; defined by the server. */
@@ -30509,7 +30509,7 @@ export interface NodeGroupList {
   /** [Output Only] This token allows you to get the next page of results for list requests. If the number of results is larger thanmaxResults, use the nextPageToken as a value for the query parameter pageToken in the next list request. Subsequent list requests will have their own nextPageToken to continue paging through the results. */
   nextPageToken?: string | undefined;
   /** A list of NodeGroup resources. */
-  items: NodeGroupList_;
+  items?: NodeGroupList_ | undefined;
   /** [Output Only] Informational warning message. */
   warning?: NodeGroupListWarning | undefined;
   /** Output only. [Output Only] Server-defined URL for this resource. */
@@ -30629,7 +30629,7 @@ export interface NodeGroupsListNodes {
   /** Output only. [Output Only] The resource type, which is alwayscompute.nodeGroupsListNodes for the list of nodes in the specified node group. */
   kind?: string | undefined;
   /** A list of Node resources. */
-  items: NodeGroupNodeList;
+  items?: NodeGroupNodeList | undefined;
   /** Output only. [Output Only] Server-defined URL for this resource. */
   selfLink?: string | undefined;
   /** Output only. [Output Only] Unique identifier for the resource; defined by the server. */
@@ -30706,7 +30706,7 @@ export interface NodeTemplateList {
   /** Output only. [Output Only] Server-defined URL for this resource. */
   selfLink?: string | undefined;
   /** A list of NodeTemplate resources. */
-  items: NodeTemplateList_;
+  items?: NodeTemplateList_ | undefined;
   /** Output only. [Output Only] Type of resource.Always compute#nodeTemplateList for lists of node templates. */
   kind?: string | undefined;
 }
@@ -30777,7 +30777,7 @@ export interface NodeTypeList {
   /** [Output Only] This token allows you to get the next page of results for list requests. If the number of results is larger thanmaxResults, use the nextPageToken as a value for the query parameter pageToken in the next list request. Subsequent list requests will have their own nextPageToken to continue paging through the results. */
   nextPageToken?: string | undefined;
   /** A list of NodeType resources. */
-  items: NodeTypeList_;
+  items?: NodeTypeList_ | undefined;
   /** Output only. [Output Only] Type of resource.Always compute#nodeTypeList for lists of node types. */
   kind?: string | undefined;
 }
@@ -30853,7 +30853,7 @@ export interface SecurityPolicyList {
   /** [Output Only] This token allows you to get the next page of results for list requests. If the number of results is larger thanmaxResults, use the nextPageToken as a value for the query parameter pageToken in the next list request. Subsequent list requests will have their own nextPageToken to continue paging through the results. */
   nextPageToken?: string | undefined;
   /** A list of SecurityPolicy resources. */
-  items: SecurityPolicyList_;
+  items?: SecurityPolicyList_ | undefined;
   /** Output only. [Output Only] Type of resource. Alwayscompute#securityPolicyList for listsof securityPolicies */
   kind?: string | undefined;
   /** [Output Only] Informational warning message. */
@@ -30942,7 +30942,7 @@ export interface PacketMirroringList {
   /** [Output Only] This token allows you to get the next page of results for list requests. If the number of results is larger thanmaxResults, use the nextPageToken as a value for the query parameter pageToken in the next list request. Subsequent list requests will have their own nextPageToken to continue paging through the results. */
   nextPageToken?: string | undefined;
   /** A list of PacketMirroring resources. */
-  items: PacketMirroringList_;
+  items?: PacketMirroringList_ | undefined;
   /** Output only. [Output Only] Server-defined URL for this resource. */
   selfLink?: string | undefined;
   /** [Output Only] Informational warning message. */
@@ -31034,7 +31034,7 @@ export interface ExchangedPeeringRoutesList {
   /** [Output Only] Informational warning message. */
   warning?: ExchangedPeeringRoutesListWarning | undefined;
   /** A list of ExchangedPeeringRoute resources. */
-  items: ExchangedPeeringRouteList;
+  items?: ExchangedPeeringRouteList | undefined;
   /** Output only. [Output Only] Server-defined URL for this resource. */
   selfLink?: string | undefined;
   /** [Output Only] This token allows you to get the next page of results for list requests. If the number of results is larger thanmaxResults, use the nextPageToken as a value for the query parameter pageToken in the next list request. Subsequent list requests will have their own nextPageToken to continue paging through the results. */
@@ -31108,7 +31108,7 @@ export interface InstanceGroupManagersListPerInstanceConfigsResp {
   /** Output only. [Output Only] Informational warning message. */
   warning?: InstanceGroupManagersListPerInstanceConfigsRespWarning | undefined;
   /** Output only. [Output Only] The list of PerInstanceConfig. */
-  items: PerInstanceConfigList;
+  items?: PerInstanceConfigList | undefined;
 }
 export interface ListPerInstanceConfigsRegionInstanceGroupManagersRequest {
   /** Selector specifying which fields to include in a partial response. */
@@ -31174,7 +31174,7 @@ export interface RegionInstanceGroupManagersListInstanceConfigsResp {
   /** Output only. [Output Only] Informational warning message. */
   warning?: RegionInstanceGroupManagersListInstanceConfigsRespWarning | undefined;
   /** Output only. [Output Only] The list of PerInstanceConfig. */
-  items: PerInstanceConfigList;
+  items?: PerInstanceConfigList | undefined;
   /** Output only. [Output Only] This token allows you to get the next page of results for list requests. If the number of results is larger thanmaxResults, use the nextPageToken as a value for the query parameter pageToken in the next list request. Subsequent list requests will have their own nextPageToken to continue paging through the results. */
   nextPageToken?: string | undefined;
 }
@@ -31298,7 +31298,7 @@ export interface PreviewFeatureList {
   /** [Output Only] Unique identifier for the resource; defined by the server. */
   id?: string | undefined;
   /** A list of PreviewFeature resources. */
-  items: PreviewFeatureList_;
+  items?: PreviewFeatureList_ | undefined;
   /** Output only. [Output Only] Server-defined URL for this resource. */
   selfLink?: string | undefined;
 }
@@ -31359,7 +31359,7 @@ export interface PublicAdvertisedPrefixListWarning {
 }
 export interface PublicAdvertisedPrefixList {
   /** A list of PublicAdvertisedPrefix resources. */
-  items: PublicAdvertisedPrefixList_;
+  items?: PublicAdvertisedPrefixList_ | undefined;
   /** Output only. [Output Only] Type of the resource. Alwayscompute#publicAdvertisedPrefix for public advertised prefixes. */
   kind?: string | undefined;
   /** [Output Only] This token allows you to get the next page of results for list requests. If the number of results is larger thanmaxResults, use the nextPageToken as a value for the query parameter pageToken in the next list request. Subsequent list requests will have their own nextPageToken to continue paging through the results. */
@@ -31452,7 +31452,7 @@ export interface RecoverableSnapshotList {
   /** [Output Only] Unique identifier for the resource; defined by the server. */
   id?: string | undefined;
   /** A list of RecoverableSnapshots resources. */
-  items: RecoverableSnapshotList_;
+  items?: RecoverableSnapshotList_ | undefined;
   /** Output only. [Output Only] Unreachable resources. */
   unreachables?: StringList | undefined;
   /** Output only. [Output Only] Server-defined URL for this resource. */
@@ -31537,7 +31537,7 @@ export interface InstanceListReferrers {
   /** [Output Only] Unique identifier for the resource; defined by the server. */
   id?: string | undefined;
   /** A list of Reference resources. */
-  items: ReferenceList;
+  items?: ReferenceList | undefined;
   /** Output only. [Output Only] Type of resource. Alwayscompute#instanceListReferrers for lists of Instance referrers. */
   kind?: string | undefined;
   /** Output only. [Output Only] Server-defined URL for this resource. */
@@ -31610,7 +31610,7 @@ export interface RegionAutoscalerList {
   /** [Output Only] Unique identifier for the resource; defined by the server. */
   id?: string | undefined;
   /** A list of Autoscaler resources. */
-  items: AutoscalerList_;
+  items?: AutoscalerList_ | undefined;
   /** [Output Only] Informational warning message. */
   warning?: RegionAutoscalerListWarning | undefined;
   /** Output only. [Output Only] Server-defined URL for this resource. */
@@ -31717,7 +31717,7 @@ export interface CommitmentList {
   /** Output only. [Output Only] Server-defined URL for this resource. */
   selfLink?: string | undefined;
   /** A list of Commitment resources. */
-  items: CommitmentList_;
+  items?: CommitmentList_ | undefined;
 }
 export interface ListRegionCompositeHealthChecksRequest {
   /** Selector specifying which fields to include in a partial response. */
@@ -31785,7 +31785,7 @@ export interface CompositeHealthCheckList {
   /** [Output Only] Unique identifier for the resource; defined by the server. */
   id?: string | undefined;
   /** A list of CompositeHealthCheck resources. */
-  items: CompositeHealthCheckList_;
+  items?: CompositeHealthCheckList_ | undefined;
   /** [Output Only] Server-defined URL for this resource. */
   selfLink?: string | undefined;
 }
@@ -31871,7 +31871,7 @@ export interface RegionDiskTypeList {
   /** Output only. [Output Only] Type of resource. Alwayscompute#regionDiskTypeList for region disk types. */
   kind?: string | undefined;
   /** A list of DiskType resources. */
-  items: DiskTypeList_;
+  items?: DiskTypeList_ | undefined;
   /** [Output Only] Unique identifier for the resource; defined by the server. */
   id?: string | undefined;
 }
@@ -31942,7 +31942,7 @@ export interface HealthAggregationPolicyList {
   /** [Output Only] Server-defined URL for this resource. */
   selfLink?: string | undefined;
   /** A list of HealthAggregationPolicy resources. */
-  items: HealthAggregationPolicyList_;
+  items?: HealthAggregationPolicyList_ | undefined;
   /** [Output Only] Informational warning message. */
   warning?: HealthAggregationPolicyListWarning | undefined;
 }
@@ -32023,7 +32023,7 @@ export interface HealthCheckServicesList {
   /** Output only. [Output Only] Type of the resource. Alwayscompute#healthCheckServicesList for lists of HealthCheckServices. */
   kind?: string | undefined;
   /** Output only. A list of HealthCheckService resources. */
-  items: HealthCheckServiceList;
+  items?: HealthCheckServiceList | undefined;
   /** Output only. [Output Only] Server-defined URL for this resource. */
   selfLink?: string | undefined;
   /** Output only. [Output Only] Unique identifier for the resource; defined by the server. */
@@ -32095,7 +32095,7 @@ export interface HealthSourceList {
   /** [Output Only] Informational warning message. */
   warning?: HealthSourceListWarning | undefined;
   /** A list of HealthSource resources. */
-  items: HealthSourceList_;
+  items?: HealthSourceList_ | undefined;
   /** [Output Only] This token allows you to get the next page of results for list requests. If the number of results is larger thanmaxResults, use the nextPageToken as a value for the query parameter pageToken in the next list request. Subsequent list requests will have their own nextPageToken to continue paging through the results. */
   nextPageToken?: string | undefined;
   /** Output only. [Output Only] Type of the resource. Alwayscompute#healthSource for health sources. */
@@ -32174,7 +32174,7 @@ export interface RegionInstanceGroupManagerResizeRequestsListResponse {
   kind?: string | undefined;
   etag?: string | undefined;
   /** A list of Resize Request resources. */
-  items: InstanceGroupManagerResizeRequestList;
+  items?: InstanceGroupManagerResizeRequestList | undefined;
   /** Output only. Server-defined URL for this resource. */
   selfLink?: string | undefined;
   /** Output only. Unreachable resources. */
@@ -32248,7 +32248,7 @@ export interface RegionInstanceGroupManagerList {
   /** Output only. This token allows you to get the next page of results for list requests. If the number of results is larger thanmaxResults, use the nextPageToken as a value for the query parameter pageToken in the next list request. Subsequent list requests will have their own nextPageToken to continue paging through the results. */
   nextPageToken?: string | undefined;
   /** A list of InstanceGroupManager resources. */
-  items: InstanceGroupManagerList_;
+  items?: InstanceGroupManagerList_ | undefined;
   /** Output only. Informational warning message. */
   warning?: RegionInstanceGroupManagerListWarning | undefined;
 }
@@ -32321,7 +32321,7 @@ export interface RegionInstanceGroupList {
   /** Output only. [Output Only] Informational warning message. */
   warning?: RegionInstanceGroupListWarning | undefined;
   /** A list of InstanceGroup resources. */
-  items: InstanceGroupList_;
+  items?: InstanceGroupList_ | undefined;
 }
 export interface ListRegionInstanceTemplatesRequest {
   /** Selector specifying which fields to include in a partial response. */
@@ -32466,7 +32466,7 @@ export interface NotificationEndpointList {
   /** [Output Only] Unique identifier for the resource; defined by the server. */
   id?: string | undefined;
   /** A list of NotificationEndpoint resources. */
-  items: NotificationEndpointList_;
+  items?: NotificationEndpointList_ | undefined;
   /** Output only. [Output Only] Type of the resource. Alwayscompute#notificationEndpoint for notification endpoints. */
   kind?: string | undefined;
   /** [Output Only] Server-defined URL for this resource. */
@@ -32554,7 +32554,7 @@ export interface RegionList {
   /** [Output Only] Informational warning message. */
   warning?: RegionListWarning | undefined;
   /** A list of Region resources. */
-  items: RegionList_;
+  items?: RegionList_ | undefined;
   /** [Output Only] Unique identifier for the resource; defined by the server. */
   id?: string | undefined;
   /** Output only. [Output Only] Type of resource. Always compute#regionList for lists of regions. */
@@ -32646,7 +32646,7 @@ export interface SnapshotList {
   /** [Output Only] Unique identifier for the resource; defined by the server. */
   id?: string | undefined;
   /** A list of Snapshot resources. */
-  items: SnapshotList_;
+  items?: SnapshotList_ | undefined;
 }
 export interface ListRegionSslCertificatesRequest {
   /** Selector specifying which fields to include in a partial response. */
@@ -32707,7 +32707,7 @@ export interface SslCertificateListWarning {
 /** Contains a list of SslCertificate resources. */
 export interface SslCertificateList {
   /** A list of SslCertificate resources. */
-  items: SslCertificateList_;
+  items?: SslCertificateList_ | undefined;
   /** Output only. Type of resource. */
   kind?: string | undefined;
   /** [Output Only] This token allows you to get the next page of results for list requests. If the number of results is larger thanmaxResults, use the nextPageToken as a value for the query parameter pageToken in the next list request. Subsequent list requests will have their own nextPageToken to continue paging through the results. */
@@ -32779,7 +32779,7 @@ export interface SslPoliciesList {
   /** Output only. [Output Only] This token allows you to get the next page of results for list requests. If the number of results is larger thanmaxResults, use the nextPageToken as a value for the query parameter pageToken in the next list request. Subsequent list requests will have their own nextPageToken to continue paging through the results. */
   nextPageToken?: string | undefined;
   /** Output only. A list of SslPolicy resources. */
-  items: SslPolicyList;
+  items?: SslPolicyList | undefined;
   /** [Output Only] Informational warning message. */
   warning?: SslPoliciesListWarning | undefined;
   /** Output only. [Output Only] Type of the resource. Alwayscompute#sslPoliciesList for lists of sslPolicies. */
@@ -32850,7 +32850,7 @@ export interface TargetHttpProxyList {
   /** Output only. Type of resource. Always compute#targetHttpProxyList for lists of target HTTP proxies. */
   kind?: string | undefined;
   /** A list of TargetHttpProxy resources. */
-  items: TargetHttpProxyList_;
+  items?: TargetHttpProxyList_ | undefined;
   /** [Output Only] This token allows you to get the next page of results for list requests. If the number of results is larger thanmaxResults, use the nextPageToken as a value for the query parameter pageToken in the next list request. Subsequent list requests will have their own nextPageToken to continue paging through the results. */
   nextPageToken?: string | undefined;
   /** Output only. [Output Only] Server-defined URL for this resource. */
@@ -32923,7 +32923,7 @@ export interface TargetHttpsProxyList {
   /** [Output Only] This token allows you to get the next page of results for list requests. If the number of results is larger thanmaxResults, use the nextPageToken as a value for the query parameter pageToken in the next list request. Subsequent list requests will have their own nextPageToken to continue paging through the results. */
   nextPageToken?: string | undefined;
   /** A list of TargetHttpsProxy resources. */
-  items: TargetHttpsProxyList_;
+  items?: TargetHttpsProxyList_ | undefined;
   /** [Output Only] Unique identifier for the resource; defined by the server. */
   id?: string | undefined;
   /** [Output Only] Informational warning message. */
@@ -32992,7 +32992,7 @@ export interface TargetTcpProxyList {
   /** Output only. Type of resource. */
   kind?: string | undefined;
   /** A list of TargetTcpProxy resources. */
-  items: TargetTcpProxyList_;
+  items?: TargetTcpProxyList_ | undefined;
   /** [Output Only] This token allows you to get the next page of results for list requests. If the number of results is larger thanmaxResults, use the nextPageToken as a value for the query parameter pageToken in the next list request. Subsequent list requests will have their own nextPageToken to continue paging through the results. */
   nextPageToken?: string | undefined;
   /** [Output Only] Informational warning message. */
@@ -33061,7 +33061,7 @@ export interface UrlMapListWarning {
 /** Contains a list of UrlMap resources. */
 export interface UrlMapList {
   /** A list of UrlMap resources. */
-  items: UrlMapList_;
+  items?: UrlMapList_ | undefined;
   /** Output only. [Output Only] Server-defined URL for this resource. */
   selfLink?: string | undefined;
   /** Output only. Type of resource. */
@@ -33143,7 +33143,7 @@ export interface ZoneList {
   /** Output only. Type of resource. */
   kind?: string | undefined;
   /** A list of Zone resources. */
-  items: ZoneList_;
+  items?: ZoneList_ | undefined;
 }
 export interface ListReliabilityRisksRequest {
   /** Selector specifying which fields to include in a partial response. */
@@ -33216,7 +33216,7 @@ export interface ReliabilityRisksListResponse {
   /** Output only. [Output Only] Server-defined URL for this resource. */
   selfLink?: string | undefined;
   /** A list of ReliabilityRisk resources. */
-  items: ReliabilityRiskList;
+  items?: ReliabilityRiskList | undefined;
 }
 export interface ListReservationBlocksRequest {
   /** Selector specifying which fields to include in a partial response. */
@@ -33286,7 +33286,7 @@ export interface ReservationBlocksListResponse {
   /** Unique identifier for the resource; defined by the server. */
   id?: string | undefined;
   /** A list of reservation block resources. */
-  items: ReservationBlockList;
+  items?: ReservationBlockList | undefined;
   /** Type of the resource. Alwayscompute#reservationBlock for a list of reservation blocks. */
   kind?: string | undefined;
   /** Informational warning message. */
@@ -33354,7 +33354,7 @@ export interface ReservationList {
   /** [Output Only] Informational warning message. */
   warning?: ReservationListWarning | undefined;
   /** [Output Only] A list of Allocation resources. */
-  items: ReservationList_;
+  items?: ReservationList_ | undefined;
   /** Output only. [Output Only] Type of resource.Always compute#reservationsList for listsof reservations */
   kind?: string | undefined;
   /** [Output Only] This token allows you to get the next page of results for list requests. If the number of results is larger thanmaxResults, use the nextPageToken as a value for the query parameter pageToken in the next list request. Subsequent list requests will have their own nextPageToken to continue paging through the results. */
@@ -33427,7 +33427,7 @@ export interface ReservationSlotsListResponse {
   /** The unique identifier for the resource; defined by the server. */
   id?: string | undefined;
   /** A list of reservation slot resources. */
-  items: ReservationSlotList;
+  items?: ReservationSlotList | undefined;
   /** An informational warning message. */
   warning?: ReservationSlotsListResponseWarning | undefined;
   /** The server-defined URL for this resource. */
@@ -33500,7 +33500,7 @@ export interface ReservationSubBlocksListResponseWarning {
 /** A list of reservation subBlocks under a single reservation. */
 export interface ReservationSubBlocksListResponse {
   /** A list of reservation subBlock resources. */
-  items: ReservationSubBlockList;
+  items?: ReservationSubBlockList | undefined;
   /** Server-defined URL for this resource. */
   selfLink?: string | undefined;
   /** Unique identifier for the resource; defined by the server. */
@@ -33570,7 +33570,7 @@ export interface ResourcePolicyListWarning {
 }
 export interface ResourcePolicyList {
   /** [Output Only] A list of ResourcePolicy resources. */
-  items: ResourcePolicyList_;
+  items?: ResourcePolicyList_ | undefined;
   /** [Output Only] Informational warning message. */
   warning?: ResourcePolicyListWarning | undefined;
   /** [Output Only] The unique identifier for the resource. This identifier is defined by the server. */
@@ -33654,7 +33654,7 @@ export interface RolloutsListResponseWarning {
 export interface RolloutsListResponse {
   etag?: string | undefined;
   /** A list of Rollout resources. */
-  items: RolloutList;
+  items?: RolloutList | undefined;
   /** [Output Only] This token allows you to get the next page of results for list requests. If the number of results is larger thanmaxResults, use the nextPageToken as a value for the query parameter pageToken in the next list request. Subsequent list requests will have their own nextPageToken to continue paging through the results. */
   nextPageToken?: string | undefined;
   /** [Output Only] Informational warning message. */
@@ -33802,7 +33802,7 @@ export interface RouterListWarning {
 /** Contains a list of Router resources. */
 export interface RouterList {
   /** A list of Router resources. */
-  items: RouterList_;
+  items?: RouterList_ | undefined;
   /** [Output Only] This token allows you to get the next page of results for list requests. If the number of results is larger thanmaxResults, use the nextPageToken as a value for the query parameter pageToken in the next list request. Subsequent list requests will have their own nextPageToken to continue paging through the results. */
   nextPageToken?: string | undefined;
   /** [Output Only] Informational warning message. */
@@ -33879,7 +33879,7 @@ export interface RouteList {
   /** [Output Only] Unique identifier for the resource; defined by the server. */
   id?: string | undefined;
   /** A list of Route resources. */
-  items: RouteList_;
+  items?: RouteList_ | undefined;
   /** [Output Only] This token allows you to get the next page of results for list requests. If the number of results is larger thanmaxResults, use the nextPageToken as a value for the query parameter pageToken in the next list request. Subsequent list requests will have their own nextPageToken to continue paging through the results. */
   nextPageToken?: string | undefined;
 }
@@ -33963,7 +33963,7 @@ export interface ServiceAttachmentList {
   /** [Output Only] Server-defined URL for this resource. */
   selfLink?: string | undefined;
   /** A list of ServiceAttachment resources. */
-  items: ServiceAttachmentList_;
+  items?: ServiceAttachmentList_ | undefined;
   /** [Output Only] Unique identifier for the resource; defined by the server. */
   id?: string | undefined;
 }
@@ -34077,7 +34077,7 @@ export interface StoragePoolList {
   /** Output only. [Output Only] Server-defined URL for this resource. */
   selfLink?: string | undefined;
   /** A list of StoragePool resources. */
-  items: StoragePoolList_;
+  items?: StoragePoolList_ | undefined;
   /** [Output Only] Unique identifier for the resource; defined by the server. */
   id?: string | undefined;
   /** Output only. [Output Only] Unreachable resources. */
@@ -34148,7 +34148,7 @@ export interface StoragePoolTypeList {
   /** Output only. [Output Only] Server-defined URL for this resource. */
   selfLink?: string | undefined;
   /** A list of StoragePoolType resources. */
-  items: StoragePoolTypeList_;
+  items?: StoragePoolTypeList_ | undefined;
   /** [Output Only] Informational warning message. */
   warning?: StoragePoolTypeListWarning | undefined;
   /** [Output Only] This token allows you to get the next page of results for list requests. If the number of results is larger thanmaxResults, use the nextPageToken as a value for the query parameter pageToken in the next list request. Subsequent list requests will have their own nextPageToken to continue paging through the results. */
@@ -34217,7 +34217,7 @@ export interface SubnetworkListWarning {
 /** Contains a list of Subnetwork resources. */
 export interface SubnetworkList {
   /** A list of Subnetwork resources. */
-  items: SubnetworkList_;
+  items?: SubnetworkList_ | undefined;
   /** [Output Only] Unique identifier for the resource; defined by the server. */
   id?: string | undefined;
   /** [Output Only] This token allows you to get the next page of results for list requests. If the number of results is larger thanmaxResults, use the nextPageToken as a value for the query parameter pageToken in the next list request. Subsequent list requests will have their own nextPageToken to continue paging through the results. */
@@ -34296,7 +34296,7 @@ export interface TargetGrpcProxyList {
   /** [Output Only] Server-defined URL for this resource. */
   selfLink?: string | undefined;
   /** A list of TargetGrpcProxy resources. */
-  items: TargetGrpcProxyList_;
+  items?: TargetGrpcProxyList_ | undefined;
 }
 export interface ListTargetHttpProxiesRequest {
   /** Selector specifying which fields to include in a partial response. */
@@ -34389,7 +34389,7 @@ export interface TargetInstanceList {
   /** [Output Only] This token allows you to get the next page of results for list requests. If the number of results is larger thanmaxResults, use the nextPageToken as a value for the query parameter pageToken in the next list request. Subsequent list requests will have their own nextPageToken to continue paging through the results. */
   nextPageToken?: string | undefined;
   /** A list of TargetInstance resources. */
-  items: TargetInstanceList_;
+  items?: TargetInstanceList_ | undefined;
   /** [Output Only] Informational warning message. */
   warning?: TargetInstanceListWarning | undefined;
   /** [Output Only] Unique identifier for the resource; defined by the server. */
@@ -34462,7 +34462,7 @@ export interface TargetPoolList {
   /** [Output Only] Informational warning message. */
   warning?: TargetPoolListWarning | undefined;
   /** A list of TargetPool resources. */
-  items: TargetPoolList_;
+  items?: TargetPoolList_ | undefined;
   /** Output only. [Output Only] Server-defined URL for this resource. */
   selfLink?: string | undefined;
   /** Output only. [Output Only] Type of resource. Always compute#targetPoolList for lists of target pools. */
@@ -34532,7 +34532,7 @@ export interface TargetSslProxyList {
   /** [Output Only] This token allows you to get the next page of results for list requests. If the number of results is larger thanmaxResults, use the nextPageToken as a value for the query parameter pageToken in the next list request. Subsequent list requests will have their own nextPageToken to continue paging through the results. */
   nextPageToken?: string | undefined;
   /** A list of TargetSslProxy resources. */
-  items: TargetSslProxyList_;
+  items?: TargetSslProxyList_ | undefined;
   /** [Output Only] Unique identifier for the resource; defined by the server. */
   id?: string | undefined;
   /** [Output Only] Informational warning message. */
@@ -34619,7 +34619,7 @@ export interface TargetVpnGatewayList {
   /** Output only. [Output Only] Type of resource. Alwayscompute#targetVpnGateway for target VPN gateways. */
   kind?: string | undefined;
   /** A list of TargetVpnGateway resources. */
-  items: TargetVpnGatewayList_;
+  items?: TargetVpnGatewayList_ | undefined;
   /** [Output Only] This token allows you to get the next page of results for list requests. If the number of results is larger thanmaxResults, use the nextPageToken as a value for the query parameter pageToken in the next list request. Subsequent list requests will have their own nextPageToken to continue paging through the results. */
   nextPageToken?: string | undefined;
 }
@@ -34702,7 +34702,7 @@ export interface BackendBucketListUsable {
   /** [Output Only] Unique identifier for the resource; defined by the server. */
   id?: string | undefined;
   /** A list of BackendBucket resources. */
-  items: BackendBucketList_;
+  items?: BackendBucketList_ | undefined;
   /** Output only. [Output Only] Type of resource. Alwayscompute#usableBackendBucketList for lists of usable backend buckets. */
   kind?: string | undefined;
 }
@@ -34766,7 +34766,7 @@ export interface BackendServiceListUsable {
   /** Output only. [Output Only] Type of resource. Alwayscompute#usableBackendServiceList for lists of usable backend services. */
   kind?: string | undefined;
   /** A list of BackendService resources. */
-  items: BackendServiceList_;
+  items?: BackendServiceList_ | undefined;
   /** [Output Only] This token allows you to get the next page of results for list requests. If the number of results is larger thanmaxResults, use the nextPageToken as a value for the query parameter pageToken in the next list request. Subsequent list requests will have their own nextPageToken to continue paging through the results. */
   nextPageToken?: string | undefined;
   /** Output only. [Output Only] Server-defined URL for this resource. */
@@ -34974,7 +34974,7 @@ export interface UsableSubnetworksAggregatedList {
   /** Output only. [Output Only] Server-defined URL for this resource. */
   selfLink?: string | undefined;
   /** [Output] A list of usable subnetwork URLs. */
-  items: UsableSubnetworkList;
+  items?: UsableSubnetworkList | undefined;
   /** Output only. [Output Only] Unreachable resources. */
   unreachables?: StringList | undefined;
   /** Output only. [Output Only] Type of resource. Alwayscompute#usableSubnetworksAggregatedList for aggregated lists of usable subnetworks. */
@@ -35044,7 +35044,7 @@ export interface GlobalListVmExtensionsResponse {
   /** Output only. Informational warning message. */
   warning?: GlobalListVmExtensionsResponseWarning | undefined;
   /** Output only. A list of VM extensions. */
-  items: GlobalVmExtensionList;
+  items?: GlobalVmExtensionList | undefined;
   /** Output only. Unique identifier for the resource; defined by the server. */
   id?: string | undefined;
   /** Output only. Type of resource. */
@@ -35120,7 +35120,7 @@ export interface ListVmExtensionsResponse {
   /** Output only. Server-defined URL for this resource. */
   selfLink?: string | undefined;
   /** Output only. A list of VM extensions. */
-  items: VmExtensionList;
+  items?: VmExtensionList | undefined;
   /** Output only. Informational warning message. */
   warning?: ListVmExtensionsResponseWarning | undefined;
   /** Output only. Unique identifier for the resource; defined by the server. */
@@ -35263,7 +35263,7 @@ export interface VpnGatewayList {
   /** Output only. [Output Only] Type of resource. Always compute#vpnGateway for VPN gateways. */
   kind?: string | undefined;
   /** A list of VpnGateway resources. */
-  items: VpnGatewayList_;
+  items?: VpnGatewayList_ | undefined;
 }
 export interface ListVpnTunnelsRequest {
   /** Selector specifying which fields to include in a partial response. */
@@ -35330,7 +35330,7 @@ export interface VpnTunnelList {
   /** Output only. [Output Only] Type of resource. Always compute#vpnTunnel for VPN tunnels. */
   kind?: string | undefined;
   /** A list of VpnTunnel resources. */
-  items: VpnTunnelList_;
+  items?: VpnTunnelList_ | undefined;
   /** [Output Only] This token allows you to get the next page of results for list requests. If the number of results is larger thanmaxResults, use the nextPageToken as a value for the query parameter pageToken in the next list request. Subsequent list requests will have their own nextPageToken to continue paging through the results. */
   nextPageToken?: string | undefined;
   /** [Output Only] Informational warning message. */
@@ -35397,7 +35397,7 @@ export interface WireGroupList {
   /** [Output Only] Informational warning message. */
   warning?: WireGroupListWarning | undefined;
   /** A list of wire group resources. */
-  items: WireGroupList_;
+  items?: WireGroupList_ | undefined;
   /** [Output Only] This token allows you to get the next page of results for list requests. If the number of results is larger thanmaxResults, use the nextPageToken as a value for the query parameter pageToken in the next list request. Subsequent list requests will have their own nextPageToken to continue paging through the results. */
   nextPageToken?: string | undefined;
   /** Output only. [Output Only] Unreachable resources. */
@@ -35475,7 +35475,7 @@ export interface XpnHostList {
   /** [Output Only] Unique identifier for the resource; defined by the server. */
   id?: string | undefined;
   /** [Output Only] A list of shared VPC host project URLs. */
-  items: ProjectList;
+  items?: ProjectList | undefined;
   /** Output only. [Output Only] Server-defined URL for this resource. */
   selfLink?: string | undefined;
   /** Output only. [Output Only] Type of resource. Always compute#xpnHostList for lists of shared VPC hosts. */
@@ -36755,7 +36755,7 @@ export interface QueryFormabilityResponse {
   /** This token allows you to get the next page of results for list requests. If the number of results is larger thanmaxResults, use the nextPageToken as a value for the query parameter pageToken in the next list request. Subsequent list requests will have their own nextPageToken to continue paging through the results. */
   nextPageToken?: string | undefined;
   /** Flattened collection of hierarchical partitions and their formability across all requested subblocks. */
-  items: PartitionFormabilityList;
+  items?: PartitionFormabilityList | undefined;
 }
 export interface RecoverRecoverableSnapshotsRequest {
   /** Selector specifying which fields to include in a partial response. */
@@ -47516,7 +47516,7 @@ export const getNatMappingInfoRouters: API.PaginatedOperationMethod<
   VmEndpointNatMappingsList,
   GetNatMappingInfoRoutersError,
   GcpOpContext,
-  VmEndpointNatMappingsList
+  VmEndpointNatMappings
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(16320, __c510, 0) as any as S.Schema<GetNatMappingInfoRoutersRequest>,
   output: __S(16327, __c510, 7) as any as S.Schema<VmEndpointNatMappingsList>,
@@ -47526,7 +47526,7 @@ export const getNatMappingInfoRouters: API.PaginatedOperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "GetNatMappingInfoRouters",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: { inputToken: "pageToken", outputToken: "nextPageToken", items: "result" } as const,
 })) as any;
 
 export type GetNetworkAttachmentsError = NotFound | Forbidden | GcpOpError;
@@ -49545,7 +49545,7 @@ export const getXpnResourcesProjects: API.PaginatedOperationMethod<
   ProjectsGetXpnResources,
   GetXpnResourcesProjectsError,
   GcpOpContext,
-  ProjectsGetXpnResources
+  XpnResourceId
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(22656, __c708, 0) as any as S.Schema<GetXpnResourcesProjectsRequest>,
   output: __S(22658, __c708, 2) as any as S.Schema<ProjectsGetXpnResources>,
@@ -49555,7 +49555,11 @@ export const getXpnResourcesProjects: API.PaginatedOperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "GetXpnResourcesProjects",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: {
+    inputToken: "pageToken",
+    outputToken: "nextPageToken",
+    items: "resources",
+  } as const,
 })) as any;
 
 export type GetZoneFolderOperationsError = NotFound | Forbidden | GcpOpError;
@@ -52112,7 +52116,7 @@ export const listBgpRoutesRouters: API.PaginatedOperationMethod<
   RoutersListBgpRoutes,
   ListBgpRoutesRoutersError,
   GcpOpContext,
-  RoutersListBgpRoutes
+  BgpRoute
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(28192, __c881, 0) as any as S.Schema<ListBgpRoutesRoutersRequest>,
   output: __S(28198, __c881, 6) as any as S.Schema<RoutersListBgpRoutes>,
@@ -52122,7 +52126,7 @@ export const listBgpRoutesRouters: API.PaginatedOperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListBgpRoutesRouters",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: { inputToken: "pageToken", outputToken: "nextPageToken", items: "result" } as const,
 })) as any;
 
 export type ListCrossSiteNetworksError = NotFound | Forbidden | GcpOpError;
@@ -53107,7 +53111,7 @@ export const listManagedInstancesInstanceGroupManagers: API.PaginatedOperationMe
   InstanceGroupManagersListManagedInstancesResponse,
   ListManagedInstancesInstanceGroupManagersError,
   GcpOpContext,
-  InstanceGroupManagersListManagedInstancesResponse
+  ManagedInstance
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(30816, __c963, 0) as any as S.Schema<ListManagedInstancesInstanceGroupManagersRequest>,
   output: __S(
@@ -53121,7 +53125,11 @@ export const listManagedInstancesInstanceGroupManagers: API.PaginatedOperationMe
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListManagedInstancesInstanceGroupManagers",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: {
+    inputToken: "pageToken",
+    outputToken: "nextPageToken",
+    items: "managedInstances",
+  } as const,
 })) as any;
 
 export type ListManagedInstancesRegionInstanceGroupManagersError =
@@ -53136,7 +53144,7 @@ export const listManagedInstancesRegionInstanceGroupManagers: API.PaginatedOpera
   RegionInstanceGroupManagersListInstancesResponse,
   ListManagedInstancesRegionInstanceGroupManagersError,
   GcpOpContext,
-  RegionInstanceGroupManagersListInstancesResponse
+  ManagedInstance
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(
     30976,
@@ -53154,7 +53162,11 @@ export const listManagedInstancesRegionInstanceGroupManagers: API.PaginatedOpera
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListManagedInstancesRegionInstanceGroupManagers",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: {
+    inputToken: "pageToken",
+    outputToken: "nextPageToken",
+    items: "managedInstances",
+  } as const,
 })) as any;
 
 export type ListManagedRulesetsError = NotFound | Forbidden | GcpOpError;
@@ -53184,7 +53196,7 @@ export const listNamedSetsRouters: API.PaginatedOperationMethod<
   RoutersListNamedSets,
   ListNamedSetsRoutersError,
   GcpOpContext,
-  RoutersListNamedSets
+  NamedSet
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(31040, __c970, 0) as any as S.Schema<ListNamedSetsRoutersRequest>,
   output: __S(31042, __c970, 2) as any as S.Schema<RoutersListNamedSets>,
@@ -53194,7 +53206,7 @@ export const listNamedSetsRouters: API.PaginatedOperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListNamedSetsRouters",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: { inputToken: "pageToken", outputToken: "nextPageToken", items: "result" } as const,
 })) as any;
 
 export type ListNetworkAttachmentsError = NotFound | Forbidden | GcpOpError;
@@ -54595,7 +54607,7 @@ export const listRoutePoliciesRouters: API.PaginatedOperationMethod<
   RoutersListRoutePolicies,
   ListRoutePoliciesRoutersError,
   GcpOpContext,
-  RoutersListRoutePolicies
+  RoutePolicy
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(34176, __c1068, 0) as any as S.Schema<ListRoutePoliciesRoutersRequest>,
   output: __S(34178, __c1068, 2) as any as S.Schema<RoutersListRoutePolicies>,
@@ -54605,7 +54617,7 @@ export const listRoutePoliciesRouters: API.PaginatedOperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListRoutePoliciesRouters",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: { inputToken: "pageToken", outputToken: "nextPageToken", items: "result" } as const,
 })) as any;
 
 export type ListRoutersError = NotFound | Forbidden | GcpOpError;
@@ -72679,7 +72691,7 @@ function __c402(j: number): any {
     case 3:
       return S.suspend(() =>
         S.Struct({
-          items: __S(12866, __c402, 2),
+          items: S.optional(__S(12866, __c402, 2)),
           selfLink: S.optional(S.String),
           nextPageToken: S.optional(S.String),
           kind: S.optional(S.String),
@@ -72980,7 +72992,7 @@ function __c418(j: number): any {
       return S.suspend(() =>
         S.Struct({
           unreachables: S.optional(__S(18080, __c565, 0)),
-          items: __S(13378, __c418, 2),
+          items: S.optional(__S(13378, __c418, 2)),
           warning: S.optional(__S(12928, __c404, 0)),
           kind: S.optional(S.String),
           nextPageToken: S.optional(S.String),
@@ -73263,7 +73275,7 @@ function __c431(j: number): any {
           nextPageToken: S.optional(S.String),
           unreachables: S.optional(__S(18080, __c565, 0)),
           warning: S.optional(__S(12928, __c404, 0)),
-          items: __S(13794, __c431, 2),
+          items: S.optional(__S(13794, __c431, 2)),
           selfLink: S.optional(S.String),
           kind: S.optional(S.String),
         }),
@@ -73668,7 +73680,7 @@ function __c447(j: number): any {
       return S.suspend(() =>
         S.Struct({
           id: S.optional(S.String),
-          items: __S(14306, __c447, 2),
+          items: S.optional(__S(14306, __c447, 2)),
           kind: S.optional(S.String),
           nextPageToken: S.optional(S.String),
           warning: S.optional(__S(12928, __c404, 0)),
@@ -74143,7 +74155,7 @@ function __c467(j: number): any {
           unreachables: S.optional(__S(18080, __c565, 0)),
           nextPageToken: S.optional(S.String),
           kind: S.optional(S.String),
-          items: __S(14946, __c467, 2),
+          items: S.optional(__S(14946, __c467, 2)),
           selfLink: S.optional(S.String),
         }),
       ).annotate({ identifier: "BackendServiceAggregatedList" });
@@ -75295,7 +75307,7 @@ function __c492(j: number): any {
           kind: S.optional(S.String),
           nextPageToken: S.optional(S.String),
           unreachables: S.optional(__S(18080, __c565, 0)),
-          items: __S(15746, __c492, 2),
+          items: S.optional(__S(15746, __c492, 2)),
         }),
       ).annotate({ identifier: "DiskAggregatedList" });
   }
@@ -75915,7 +75927,7 @@ function __c514(j: number): any {
           selfLink: S.optional(S.String),
           kind: S.optional(S.String),
           warning: S.optional(__S(12928, __c404, 0)),
-          items: __S(16450, __c514, 2),
+          items: S.optional(__S(16450, __c514, 2)),
         }),
       ).annotate({ identifier: "DiskTypeAggregatedList" });
   }
@@ -76347,7 +76359,7 @@ function __c529(j: number): any {
           kind: S.optional(S.String),
           etag: S.optional(S.String),
           warning: S.optional(__S(18144, __c567, 0)),
-          items: __S(16961, __c530, 1),
+          items: S.optional(__S(16961, __c530, 1)),
           nextPageToken: S.optional(S.String),
           selfLink: S.optional(S.String),
         }),
@@ -76792,7 +76804,7 @@ function __c549(j: number): any {
           kind: S.optional(S.String),
           unreachables: S.optional(__S(18080, __c565, 0)),
           nextPageToken: S.optional(S.String),
-          items: __S(17570, __c549, 2),
+          items: S.optional(__S(17570, __c549, 2)),
         }),
       ).annotate({ identifier: "ForwardingRuleAggregatedList" });
   }
@@ -77472,7 +77484,7 @@ function __c573(j: number): any {
           id: S.optional(S.String),
           warning: S.optional(__S(13888, __c434, 0)),
           unreachables: S.optional(__S(18080, __c565, 0)),
-          items: __S(18338, __c573, 2),
+          items: S.optional(__S(18338, __c573, 2)),
           kind: S.optional(S.String),
           etag: S.optional(S.String),
           nextPageToken: S.optional(S.String),
@@ -77934,7 +77946,7 @@ function __c591(j: number): any {
     case 3:
       return S.suspend(() =>
         S.Struct({
-          items: __S(18914, __c591, 2),
+          items: S.optional(__S(18914, __c591, 2)),
           nextPageToken: S.optional(S.String),
           kind: S.optional(S.String),
           unreachables: S.optional(__S(18080, __c565, 0)),
@@ -78219,7 +78231,7 @@ function __c605(j: number): any {
       return S.suspend(() =>
         S.Struct({
           selfLink: S.optional(S.String),
-          items: __S(16961, __c530, 1),
+          items: S.optional(__S(16961, __c530, 1)),
           warning: S.optional(__S(18144, __c567, 0)),
           id: S.optional(S.String),
           kind: S.optional(S.String),
@@ -78726,7 +78738,7 @@ function __c620(j: number): any {
       return S.suspend(() =>
         S.Struct({
           unreachables: S.optional(__S(18080, __c565, 0)),
-          items: __S(19842, __c620, 2),
+          items: S.optional(__S(19842, __c620, 2)),
           warning: S.optional(__S(14464, __c452, 0)),
           kind: S.optional(S.String),
           etag: S.optional(S.String),
@@ -79375,7 +79387,7 @@ function __c637(j: number): any {
       return S.suspend(() =>
         S.Struct({
           warning: S.optional(__S(12928, __c404, 0)),
-          items: __S(20386, __c637, 2),
+          items: S.optional(__S(20386, __c637, 2)),
           kind: S.optional(S.String),
           unreachables: S.optional(__S(18080, __c565, 0)),
           id: S.optional(S.String),
@@ -79755,7 +79767,7 @@ function __c650(j: number): any {
       return S.suspend(() =>
         S.Struct({
           selfLink: S.optional(S.String),
-          items: __S(20802, __c650, 2),
+          items: S.optional(__S(20802, __c650, 2)),
           unreachables: S.optional(__S(18080, __c565, 0)),
           warning: S.optional(__S(18144, __c567, 0)),
           id: S.optional(S.String),
@@ -80544,7 +80556,7 @@ function __c673(j: number): any {
           kind: S.optional(S.String),
           id: S.optional(S.String),
           warning: S.optional(__S(12928, __c404, 0)),
-          items: __S(21538, __c673, 2),
+          items: S.optional(__S(21538, __c673, 2)),
           selfLink: S.optional(S.String),
           unreachables: S.optional(__S(18080, __c565, 0)),
         }),
@@ -80861,7 +80873,7 @@ function __c689(j: number): any {
           kind: S.optional(S.String),
           nextPageToken: S.optional(S.String),
           id: S.optional(S.String),
-          items: __S(22050, __c689, 2),
+          items: S.optional(__S(22050, __c689, 2)),
           selfLink: S.optional(S.String),
         }),
       ).annotate({ identifier: "InstanceAggregatedList" });
@@ -81529,7 +81541,7 @@ function __c712(j: number): any {
           warning: S.optional(__S(13888, __c434, 0)),
           kind: S.optional(S.String),
           nextPageToken: S.optional(S.String),
-          items: __S(22786, __c712, 2),
+          items: S.optional(__S(22786, __c712, 2)),
         }),
       ).annotate({ identifier: "InstanceTemplateAggregatedList" });
   }
@@ -81926,7 +81938,7 @@ function __c727(j: number): any {
           id: S.optional(S.String),
           unreachables: S.optional(__S(18080, __c565, 0)),
           nextPageToken: S.optional(S.String),
-          items: __S(23266, __c727, 2),
+          items: S.optional(__S(23266, __c727, 2)),
         }),
       ).annotate({ identifier: "InstantSnapshotAggregatedList" });
   }
@@ -82245,7 +82257,7 @@ function __c741(j: number): any {
     case 3:
       return S.suspend(() =>
         S.Struct({
-          items: __S(23714, __c741, 2),
+          items: S.optional(__S(23714, __c741, 2)),
           nextPageToken: S.optional(S.String),
           id: S.optional(S.String),
           unreachables: S.optional(__S(18080, __c565, 0)),
@@ -82637,7 +82649,7 @@ function __c755(j: number): any {
       return S.suspend(() =>
         S.Struct({
           selfLink: S.optional(S.String),
-          items: __S(24162, __c755, 2),
+          items: S.optional(__S(24162, __c755, 2)),
           id: S.optional(S.String),
           kind: S.optional(S.String),
           warning: S.optional(__S(13888, __c434, 0)),
@@ -82951,7 +82963,7 @@ function __c768(j: number): any {
           id: S.optional(S.String),
           selfLink: S.optional(S.String),
           warning: S.optional(__S(12928, __c404, 0)),
-          items: __S(24578, __c768, 2),
+          items: S.optional(__S(24578, __c768, 2)),
           nextPageToken: S.optional(S.String),
           kind: S.optional(S.String),
         }),
@@ -83263,7 +83275,7 @@ function __c781(j: number): any {
           warning: S.optional(__S(13888, __c434, 0)),
           nextPageToken: S.optional(S.String),
           unreachables: S.optional(__S(18080, __c565, 0)),
-          items: __S(24995, __c781, 3),
+          items: S.optional(__S(24995, __c781, 3)),
         }),
       ).annotate({ identifier: "NetworkEdgeSecurityServiceAggregatedList" });
   }
@@ -83543,7 +83555,7 @@ function __c793(j: number): any {
           unreachables: S.optional(__S(18080, __c565, 0)),
           warning: S.optional(__S(12928, __c404, 0)),
           nextPageToken: S.optional(S.String),
-          items: __S(25378, __c793, 2),
+          items: S.optional(__S(25378, __c793, 2)),
           kind: S.optional(S.String),
           id: S.optional(S.String),
         }),
@@ -83878,7 +83890,7 @@ function __c806(j: number): any {
           kind: S.optional(S.String),
           warning: S.optional(__S(12928, __c404, 0)),
           id: S.optional(S.String),
-          items: __S(25794, __c806, 2),
+          items: S.optional(__S(25794, __c806, 2)),
           selfLink: S.optional(S.String),
           nextPageToken: S.optional(S.String),
         }),
@@ -84191,7 +84203,7 @@ function __c821(j: number): any {
           warning: S.optional(__S(18144, __c567, 0)),
           kind: S.optional(S.String),
           etag: S.optional(S.String),
-          items: __S(26274, __c821, 2),
+          items: S.optional(__S(26274, __c821, 2)),
         }),
       ).annotate({ identifier: "NetworkLocationBindingAggregatedList" });
   }
@@ -84489,7 +84501,7 @@ function __c834(j: number): any {
           nextPageToken: S.optional(S.String),
           unreachables: S.optional(__S(18080, __c565, 0)),
           kind: S.optional(S.String),
-          items: __S(26690, __c834, 2),
+          items: S.optional(__S(26690, __c834, 2)),
           id: S.optional(S.String),
           selfLink: S.optional(S.String),
           warning: S.optional(__S(14464, __c452, 0)),
@@ -84794,7 +84806,7 @@ function __c847(j: number): any {
           id: S.optional(S.String),
           kind: S.optional(S.String),
           nextPageToken: S.optional(S.String),
-          items: __S(27106, __c847, 2),
+          items: S.optional(__S(27106, __c847, 2)),
           warning: S.optional(__S(14464, __c452, 0)),
           unreachables: S.optional(__S(18080, __c565, 0)),
           selfLink: S.optional(S.String),
@@ -85054,7 +85066,7 @@ function __c858(j: number): any {
       return S.suspend(() =>
         S.Struct({
           nextPageToken: S.optional(S.String),
-          items: __S(27458, __c858, 2),
+          items: S.optional(__S(27458, __c858, 2)),
         }),
       ).annotate({ identifier: "AcceleratorInterconnectMemberInstancesListResponse" });
   }
@@ -85085,7 +85097,7 @@ function __c859(j: number): any {
       return S.suspend(() =>
         S.Struct({
           nextPageToken: S.optional(S.String),
-          items: __S(27489, __c859, 1),
+          items: S.optional(__S(27489, __c859, 1)),
         }),
       ).annotate({ identifier: "AcceleratorInterconnectsList" });
   }
@@ -85117,7 +85129,7 @@ function __c860(j: number): any {
         S.Struct({
           selfLink: S.optional(S.String),
           warning: S.optional(__S(14464, __c452, 0)),
-          items: __S(27521, __c860, 1),
+          items: S.optional(__S(27521, __c860, 1)),
           nextPageToken: S.optional(S.String),
           kind: S.optional(S.String),
         }),
@@ -85158,7 +85170,7 @@ function __c861(j: number): any {
       return S.suspend(() =>
         S.Struct({
           selfLink: S.optional(S.String),
-          items: __S(27554, __c861, 2),
+          items: S.optional(__S(27554, __c861, 2)),
           unreachables: S.optional(__S(18080, __c565, 0)),
           nextPageToken: S.optional(S.String),
           warning: S.optional(__S(12928, __c404, 0)),
@@ -85222,7 +85234,7 @@ function __c864(j: number): any {
           selfLink: S.optional(S.String),
           warning: S.optional(__S(18144, __c567, 0)),
           nextPageToken: S.optional(S.String),
-          items: __S(13024, __c407, 0),
+          items: S.optional(__S(13024, __c407, 0)),
           id: S.optional(S.String),
           kind: S.optional(S.String),
         }),
@@ -85256,7 +85268,7 @@ function __c866(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          items: __S(13440, __c420, 0),
+          items: S.optional(__S(13440, __c420, 0)),
           selfLink: S.optional(S.String),
           id: S.optional(S.String),
           warning: S.optional(__S(18144, __c567, 0)),
@@ -85296,7 +85308,7 @@ function __c867(j: number): any {
           nextPageToken: S.optional(S.String),
           selfLink: S.optional(S.String),
           unreachables: S.optional(__S(18080, __c565, 0)),
-          items: __S(27745, __c867, 1),
+          items: S.optional(__S(27745, __c867, 1)),
           etag: S.optional(S.String),
         }),
       ).annotate({ identifier: "AliasNetworkEndpointList" });
@@ -85375,7 +85387,7 @@ function __c870(j: number): any {
       return S.suspend(() =>
         S.Struct({
           nextPageToken: S.optional(S.String),
-          items: __S(13952, __c436, 0),
+          items: S.optional(__S(13952, __c436, 0)),
           selfLink: S.optional(S.String),
           kind: S.optional(S.String),
           id: S.optional(S.String),
@@ -85466,7 +85478,7 @@ function __c875(j: number): any {
           kind: S.optional(S.String),
           id: S.optional(S.String),
           nextPageToken: S.optional(S.String),
-          items: __S(14496, __c453, 0),
+          items: S.optional(__S(14496, __c453, 0)),
           warning: S.optional(__S(12928, __c404, 0)),
           selfLink: S.optional(S.String),
         }),
@@ -85504,7 +85516,7 @@ function __c877(j: number): any {
           selfLink: S.optional(S.String),
           warning: S.optional(__S(13888, __c434, 0)),
           kind: S.optional(S.String),
-          items: __S(15072, __c471, 0),
+          items: S.optional(__S(15072, __c471, 0)),
         }),
       ).annotate({ identifier: "BackendServiceList" });
   }
@@ -85584,7 +85596,7 @@ function __c880(j: number): any {
           unreachables: S.optional(__S(18080, __c565, 0)),
           warning: S.optional(__S(18144, __c567, 0)),
           id: S.optional(S.String),
-          items: __S(16961, __c530, 1),
+          items: S.optional(__S(16961, __c530, 1)),
         }),
       ).annotate({ identifier: "OrganizationVmExtensionPolicyAggregatedListResponse" });
   }
@@ -85690,7 +85702,7 @@ function __c882(j: number): any {
           selfLink: S.optional(S.String),
           kind: S.optional(S.String),
           etag: S.optional(S.String),
-          items: __S(28225, __c882, 1),
+          items: S.optional(__S(28225, __c882, 1)),
         }),
       ).annotate({ identifier: "CrossSiteNetworkList" });
   }
@@ -85722,7 +85734,7 @@ function __c884(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          items: __S(15968, __c499, 0),
+          items: S.optional(__S(15968, __c499, 0)),
           id: S.optional(S.String),
           kind: S.optional(S.String),
           nextPageToken: S.optional(S.String),
@@ -85776,7 +85788,7 @@ function __c885(j: number): any {
         S.Struct({
           selfLink: S.optional(S.String),
           warning: S.optional(__S(13888, __c434, 0)),
-          items: __S(28322, __c885, 2),
+          items: S.optional(__S(28322, __c885, 2)),
           kind: S.optional(S.String),
           etag: S.optional(S.String),
           id: S.optional(S.String),
@@ -85812,7 +85824,7 @@ function __c886(j: number): any {
           id: S.optional(S.String),
           nextPageToken: S.optional(S.String),
           selfLink: S.optional(S.String),
-          items: __S(16512, __c516, 0),
+          items: S.optional(__S(16512, __c516, 0)),
           kind: S.optional(S.String),
           warning: S.optional(__S(14464, __c452, 0)),
         }),
@@ -85844,7 +85856,7 @@ function __c887(j: number): any {
       return S.suspend(() =>
         S.Struct({
           nextPageToken: S.optional(S.String),
-          items: __S(28419, __c888, 3),
+          items: S.optional(__S(28419, __c888, 3)),
         }),
       ).annotate({ identifier: "InstanceGroupManagersListErrorsResponse" });
   }
@@ -85913,7 +85925,7 @@ function __c890(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          items: __S(28419, __c888, 3),
+          items: S.optional(__S(28419, __c888, 3)),
           nextPageToken: S.optional(S.String),
         }),
       ).annotate({ identifier: "RegionInstanceGroupManagersListErrorsResponse" });
@@ -85949,7 +85961,7 @@ function __c891(j: number): any {
           id: S.optional(S.String),
           nextPageToken: S.optional(S.String),
           selfLink: S.optional(S.String),
-          items: __S(28513, __c891, 1),
+          items: S.optional(__S(28513, __c891, 1)),
         }),
       ).annotate({ identifier: "ExternalVpnGatewayList" });
   }
@@ -85982,7 +85994,7 @@ function __c893(j: number): any {
         S.Struct({
           kind: S.optional(S.String),
           nextPageToken: S.optional(S.String),
-          items: __S(25920, __c810, 0),
+          items: S.optional(__S(25920, __c810, 0)),
           warning: S.optional(__S(18144, __c567, 0)),
           id: S.optional(S.String),
         }),
@@ -86012,7 +86024,7 @@ function __c894(j: number): any {
       return S.suspend(() =>
         S.Struct({
           selfLink: S.optional(S.String),
-          items: __S(10944, __c342, 0),
+          items: S.optional(__S(10944, __c342, 0)),
           kind: S.optional(S.String),
           warning: S.optional(__S(13888, __c434, 0)),
           id: S.optional(S.String),
@@ -86060,7 +86072,7 @@ function __c895(j: number): any {
           id: S.optional(S.String),
           warning: S.optional(__S(14464, __c452, 0)),
           nextPageToken: S.optional(S.String),
-          items: __S(28642, __c895, 2),
+          items: S.optional(__S(28642, __c895, 2)),
         }),
       ).annotate({ identifier: "PacketMirroringAggregatedList" });
   }
@@ -86155,7 +86167,7 @@ function __c899(j: number): any {
         S.Struct({
           unreachables: S.optional(__S(18080, __c565, 0)),
           selfLink: S.optional(S.String),
-          items: __S(28768, __c899, 0),
+          items: S.optional(__S(28768, __c899, 0)),
           nextPageToken: S.optional(S.String),
           id: S.optional(S.String),
           kind: S.optional(S.String),
@@ -86195,7 +86207,7 @@ function __c901(j: number): any {
         S.Struct({
           nextPageToken: S.optional(S.String),
           unreachables: S.optional(__S(18080, __c565, 0)),
-          items: __S(28832, __c901, 0),
+          items: S.optional(__S(28832, __c901, 0)),
           id: S.optional(S.String),
           etag: S.optional(S.String),
           selfLink: S.optional(S.String),
@@ -86227,7 +86239,7 @@ function __c902(j: number): any {
       return S.suspend(() =>
         S.Struct({
           unreachables: S.optional(__S(18080, __c565, 0)),
-          items: __S(28896, __c903, 0),
+          items: S.optional(__S(28896, __c903, 0)),
           etag: S.optional(S.String),
           selfLink: S.optional(S.String),
           nextPageToken: S.optional(S.String),
@@ -86276,7 +86288,7 @@ function __c905(j: number): any {
           selfLink: S.optional(S.String),
           warning: S.optional(__S(13888, __c434, 0)),
           id: S.optional(S.String),
-          items: __S(17056, __c533, 0),
+          items: S.optional(__S(17056, __c533, 0)),
           nextPageToken: S.optional(S.String),
         }),
       ).annotate({ identifier: "VmExtensionPolicyList" });
@@ -86310,7 +86322,7 @@ function __c907(j: number): any {
       return S.suspend(() =>
         S.Struct({
           warning: S.optional(__S(14464, __c452, 0)),
-          items: __S(17632, __c551, 0),
+          items: S.optional(__S(17632, __c551, 0)),
           id: S.optional(S.String),
           kind: S.optional(S.String),
           selfLink: S.optional(S.String),
@@ -86347,7 +86359,7 @@ function __c908(j: number): any {
           etag: S.optional(S.String),
           nextPageToken: S.optional(S.String),
           warning: S.optional(__S(14464, __c452, 0)),
-          items: __S(18496, __c578, 0),
+          items: S.optional(__S(18496, __c578, 0)),
           unreachables: S.optional(__S(18080, __c565, 0)),
           id: S.optional(S.String),
         }),
@@ -86405,7 +86417,7 @@ function __c911(j: number): any {
           warning: S.optional(__S(14464, __c452, 0)),
           selfLink: S.optional(S.String),
           kind: S.optional(S.String),
-          items: __S(18944, __c592, 0),
+          items: S.optional(__S(18944, __c592, 0)),
           id: S.optional(S.String),
         }),
       ).annotate({ identifier: "OperationList" });
@@ -86460,7 +86472,7 @@ function __c914(j: number): any {
         S.Struct({
           kind: S.optional(S.String),
           id: S.optional(S.String),
-          items: __S(25440, __c795, 0),
+          items: S.optional(__S(25440, __c795, 0)),
           nextPageToken: S.optional(S.String),
           warning: S.optional(__S(12928, __c404, 0)),
           selfLink: S.optional(S.String),
@@ -86501,7 +86513,7 @@ function __c915(j: number): any {
     case 3:
       return S.suspend(() =>
         S.Struct({
-          items: __S(29282, __c915, 2),
+          items: S.optional(__S(29282, __c915, 2)),
           selfLink: S.optional(S.String),
           nextPageToken: S.optional(S.String),
           unreachables: S.optional(__S(18080, __c565, 0)),
@@ -86636,7 +86648,7 @@ function __c921(j: number): any {
           nextPageToken: S.optional(S.String),
           kind: S.optional(S.String),
           id: S.optional(S.String),
-          items: __S(29344, __c917, 0),
+          items: S.optional(__S(29344, __c917, 0)),
           warning: S.optional(__S(12928, __c404, 0)),
           selfLink: S.optional(S.String),
         }),
@@ -86692,7 +86704,7 @@ function __c923(j: number): any {
           unreachables: S.optional(__S(18080, __c565, 0)),
           warning: S.optional(__S(12928, __c404, 0)),
           nextPageToken: S.optional(S.String),
-          items: __S(19936, __c623, 0),
+          items: S.optional(__S(19936, __c623, 0)),
           id: S.optional(S.String),
         }),
       ).annotate({ identifier: "HaControllersList" });
@@ -86727,7 +86739,7 @@ function __c925(j: number): any {
           kind: S.optional(S.String),
           nextPageToken: S.optional(S.String),
           selfLink: S.optional(S.String),
-          items: __S(20448, __c639, 0),
+          items: S.optional(__S(20448, __c639, 0)),
           warning: S.optional(__S(18144, __c567, 0)),
           id: S.optional(S.String),
         }),
@@ -86760,7 +86772,7 @@ function __c926(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          items: __S(29633, __c926, 1),
+          items: S.optional(__S(29633, __c926, 1)),
           unreachables: S.optional(__S(18080, __c565, 0)),
           id: S.optional(S.String),
           warning: S.optional(__S(18144, __c567, 0)),
@@ -86799,7 +86811,7 @@ function __c927(j: number): any {
           nextPageToken: S.optional(S.String),
           id: S.optional(S.String),
           warning: S.optional(__S(18144, __c567, 0)),
-          items: __S(29665, __c927, 1),
+          items: S.optional(__S(29665, __c927, 1)),
           selfLink: S.optional(S.String),
           kind: S.optional(S.String),
         }),
@@ -86830,7 +86842,7 @@ function __c928(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          items: __S(29697, __c928, 1),
+          items: S.optional(__S(29697, __c928, 1)),
           id: S.optional(S.String),
           kind: S.optional(S.String),
           warning: S.optional(__S(12928, __c404, 0)),
@@ -86865,7 +86877,7 @@ function __c929(j: number): any {
       return S.suspend(() =>
         S.Struct({
           selfLink: S.optional(S.String),
-          items: __S(29729, __c929, 1),
+          items: S.optional(__S(29729, __c929, 1)),
           kind: S.optional(S.String),
           warning: S.optional(__S(18144, __c567, 0)),
           nextPageToken: S.optional(S.String),
@@ -86907,7 +86919,7 @@ function __c930(j: number): any {
     case 3:
       return S.suspend(() =>
         S.Struct({
-          items: __S(29762, __c930, 2),
+          items: S.optional(__S(29762, __c930, 2)),
           warning: S.optional(__S(13888, __c434, 0)),
           id: S.optional(S.String),
           unreachables: S.optional(__S(18080, __c565, 0)),
@@ -87138,7 +87150,7 @@ function __c936(j: number): any {
           kind: S.optional(S.String),
           etag: S.optional(S.String),
           warning: S.optional(__S(13888, __c434, 0)),
-          items: __S(29953, __c936, 1),
+          items: S.optional(__S(29953, __c936, 1)),
           selfLink: S.optional(S.String),
           nextPageToken: S.optional(S.String),
         }),
@@ -87170,7 +87182,7 @@ function __c937(j: number): any {
       return S.suspend(() =>
         S.Struct({
           kind: S.optional(S.String),
-          items: __S(30016, __c938, 0),
+          items: S.optional(__S(30016, __c938, 0)),
           selfLink: S.optional(S.String),
           nextPageToken: S.optional(S.String),
           warning: S.optional(__S(12928, __c404, 0)),
@@ -87208,7 +87220,7 @@ function __c939(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          items: __S(21088, __c659, 0),
+          items: S.optional(__S(21088, __c659, 0)),
           selfLink: S.optional(S.String),
           id: S.optional(S.String),
           warning: S.optional(__S(12928, __c404, 0)),
@@ -87246,7 +87258,7 @@ function __c940(j: number): any {
           kind: S.optional(S.String),
           id: S.optional(S.String),
           selfLink: S.optional(S.String),
-          items: __S(21600, __c675, 0),
+          items: S.optional(__S(21600, __c675, 0)),
         }),
       ).annotate({ identifier: "InstanceGroupList" });
   }
@@ -87275,7 +87287,7 @@ function __c941(j: number): any {
       return S.suspend(() =>
         S.Struct({
           id: S.optional(S.String),
-          items: __S(22400, __c700, 0),
+          items: S.optional(__S(22400, __c700, 0)),
           nextPageToken: S.optional(S.String),
           warning: S.optional(__S(14464, __c452, 0)),
           selfLink: S.optional(S.String),
@@ -87319,7 +87331,7 @@ function __c942(j: number): any {
         S.Struct({
           nextPageToken: S.optional(S.String),
           selfLink: S.optional(S.String),
-          items: __S(30177, __c943, 1),
+          items: S.optional(__S(30177, __c943, 1)),
           warning: S.optional(__S(13888, __c434, 0)),
           kind: S.optional(S.String),
           id: S.optional(S.String),
@@ -87378,7 +87390,7 @@ function __c944(j: number): any {
           nextPageToken: S.optional(S.String),
           warning: S.optional(__S(14464, __c452, 0)),
           kind: S.optional(S.String),
-          items: __S(30177, __c943, 1),
+          items: S.optional(__S(30177, __c943, 1)),
           selfLink: S.optional(S.String),
           id: S.optional(S.String),
         }),
@@ -87412,7 +87424,7 @@ function __c946(j: number): any {
       return S.suspend(() =>
         S.Struct({
           id: S.optional(S.String),
-          items: __S(22848, __c714, 0),
+          items: S.optional(__S(22848, __c714, 0)),
           selfLink: S.optional(S.String),
           nextPageToken: S.optional(S.String),
           kind: S.optional(S.String),
@@ -87453,7 +87465,7 @@ function __c948(j: number): any {
           unreachables: S.optional(__S(18080, __c565, 0)),
           nextPageToken: S.optional(S.String),
           id: S.optional(S.String),
-          items: __S(30336, __c948, 0),
+          items: S.optional(__S(30336, __c948, 0)),
           warning: S.optional(__S(14464, __c452, 0)),
           kind: S.optional(S.String),
           etag: S.optional(S.String),
@@ -87490,7 +87502,7 @@ function __c950(j: number): any {
       return S.suspend(() =>
         S.Struct({
           kind: S.optional(S.String),
-          items: __S(23328, __c729, 0),
+          items: S.optional(__S(23328, __c729, 0)),
           selfLink: S.optional(S.String),
           nextPageToken: S.optional(S.String),
           id: S.optional(S.String),
@@ -87538,7 +87550,7 @@ function __c951(j: number): any {
           unreachables: S.optional(__S(18080, __c565, 0)),
           kind: S.optional(S.String),
           warning: S.optional(__S(12928, __c404, 0)),
-          items: __S(30434, __c951, 2),
+          items: S.optional(__S(30434, __c951, 2)),
         }),
       ).annotate({ identifier: "CompositeHealthCheckAggregatedList" });
   }
@@ -87598,7 +87610,7 @@ function __c954(j: number): any {
           unreachables: S.optional(__S(18080, __c565, 0)),
           selfLink: S.optional(S.String),
           id: S.optional(S.String),
-          items: __S(30529, __c954, 1),
+          items: S.optional(__S(30529, __c954, 1)),
           kind: S.optional(S.String),
           etag: S.optional(S.String),
         }),
@@ -87633,7 +87645,7 @@ function __c955(j: number): any {
           nextPageToken: S.optional(S.String),
           id: S.optional(S.String),
           selfLink: S.optional(S.String),
-          items: __S(23808, __c744, 0),
+          items: S.optional(__S(23808, __c744, 0)),
         }),
       ).annotate({ identifier: "InterconnectAttachmentList" });
   }
@@ -87663,7 +87675,7 @@ function __c956(j: number): any {
       return S.suspend(() =>
         S.Struct({
           unreachables: S.optional(__S(18080, __c565, 0)),
-          items: __S(30593, __c956, 1),
+          items: S.optional(__S(30593, __c956, 1)),
           selfLink: S.optional(S.String),
           id: S.optional(S.String),
           warning: S.optional(__S(13888, __c434, 0)),
@@ -87698,7 +87710,7 @@ function __c957(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          items: __S(30625, __c957, 1),
+          items: S.optional(__S(30625, __c957, 1)),
           nextPageToken: S.optional(S.String),
           kind: S.optional(S.String),
           warning: S.optional(__S(14464, __c452, 0)),
@@ -87732,7 +87744,7 @@ function __c958(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          items: __S(30657, __c958, 1),
+          items: S.optional(__S(30657, __c958, 1)),
           id: S.optional(S.String),
           selfLink: S.optional(S.String),
           kind: S.optional(S.String),
@@ -87770,7 +87782,7 @@ function __c959(j: number): any {
           selfLink: S.optional(S.String),
           kind: S.optional(S.String),
           warning: S.optional(__S(13888, __c434, 0)),
-          items: __S(30689, __c959, 1),
+          items: S.optional(__S(30689, __c959, 1)),
           id: S.optional(S.String),
         }),
       ).annotate({ identifier: "InterconnectList" });
@@ -87804,7 +87816,7 @@ function __c960(j: number): any {
           id: S.optional(S.String),
           nextPageToken: S.optional(S.String),
           selfLink: S.optional(S.String),
-          items: __S(30721, __c960, 1),
+          items: S.optional(__S(30721, __c960, 1)),
         }),
       ).annotate({ identifier: "LicensesListResponse" });
   }
@@ -87836,7 +87848,7 @@ function __c961(j: number): any {
           id: S.optional(S.String),
           nextPageToken: S.optional(S.String),
           kind: S.optional(S.String),
-          items: __S(30753, __c961, 1),
+          items: S.optional(__S(30753, __c961, 1)),
           warning: S.optional(__S(18144, __c567, 0)),
           selfLink: S.optional(S.String),
         }),
@@ -87870,7 +87882,7 @@ function __c962(j: number): any {
           kind: S.optional(S.String),
           warning: S.optional(__S(13888, __c434, 0)),
           nextPageToken: S.optional(S.String),
-          items: __S(24224, __c757, 0),
+          items: S.optional(__S(24224, __c757, 0)),
           id: S.optional(S.String),
         }),
       ).annotate({ identifier: "MachineTypeList" });
@@ -88033,7 +88045,7 @@ function __c965(j: number): any {
           unreachables: S.optional(__S(18080, __c565, 0)),
           kind: S.optional(S.String),
           nextPageToken: S.optional(S.String),
-          items: __S(30882, __c965, 2),
+          items: S.optional(__S(30882, __c965, 2)),
           warning: S.optional(__S(12928, __c404, 0)),
           id: S.optional(S.String),
           selfLink: S.optional(S.String),
@@ -88122,7 +88134,7 @@ function __c969(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          items: __S(31009, __c969, 1),
+          items: S.optional(__S(31009, __c969, 1)),
           id: S.optional(S.String),
           warning: S.optional(__S(12928, __c404, 0)),
           nextPageToken: S.optional(S.String),
@@ -88192,7 +88204,7 @@ function __c971(j: number): any {
       return S.suspend(() =>
         S.Struct({
           selfLink: S.optional(S.String),
-          items: __S(24640, __c770, 0),
+          items: S.optional(__S(24640, __c770, 0)),
           warning: S.optional(__S(18144, __c567, 0)),
           id: S.optional(S.String),
           nextPageToken: S.optional(S.String),
@@ -88291,7 +88303,7 @@ function __c974(j: number): any {
       return S.suspend(() =>
         S.Struct({
           id: S.optional(S.String),
-          items: __S(31174, __c974, 6),
+          items: S.optional(__S(31174, __c974, 6)),
           nextPageToken: S.optional(S.String),
           kind: S.optional(S.String),
           warning: S.optional(__S(12928, __c404, 0)),
@@ -88399,7 +88411,7 @@ function __c978(j: number): any {
       return S.suspend(() =>
         S.Struct({
           unreachables: S.optional(__S(18080, __c565, 0)),
-          items: __S(26336, __c823, 0),
+          items: S.optional(__S(26336, __c823, 0)),
           kind: S.optional(S.String),
           etag: S.optional(S.String),
           selfLink: S.optional(S.String),
@@ -88448,7 +88460,7 @@ function __c979(j: number): any {
           id: S.optional(S.String),
           warning: S.optional(__S(18144, __c567, 0)),
           nextPageToken: S.optional(S.String),
-          items: __S(31330, __c979, 2),
+          items: S.optional(__S(31330, __c979, 2)),
           unreachables: S.optional(__S(18080, __c565, 0)),
         }),
       ).annotate({ identifier: "HealthCheckServiceAggregatedList" });
@@ -88509,7 +88521,7 @@ function __c982(j: number): any {
           selfLink: S.optional(S.String),
           nextPageToken: S.optional(S.String),
           warning: S.optional(__S(13888, __c434, 0)),
-          items: __S(31425, __c982, 1),
+          items: S.optional(__S(31425, __c982, 1)),
           kind: S.optional(S.String),
           etag: S.optional(S.String),
           id: S.optional(S.String),
@@ -88542,7 +88554,7 @@ function __c983(j: number): any {
       return S.suspend(() =>
         S.Struct({
           selfLink: S.optional(S.String),
-          items: __S(31457, __c983, 1),
+          items: S.optional(__S(31457, __c983, 1)),
           kind: S.optional(S.String),
           id: S.optional(S.String),
           warning: S.optional(__S(12928, __c404, 0)),
@@ -88577,7 +88589,7 @@ function __c984(j: number): any {
           kind: S.optional(S.String),
           id: S.optional(S.String),
           nextPageToken: S.optional(S.String),
-          items: __S(26752, __c836, 0),
+          items: S.optional(__S(26752, __c836, 0)),
           warning: S.optional(__S(18144, __c567, 0)),
           selfLink: S.optional(S.String),
         }),
@@ -88648,7 +88660,7 @@ function __c985(j: number): any {
       return S.suspend(() =>
         S.Struct({
           kind: S.optional(S.String),
-          items: __S(31525, __c985, 5),
+          items: S.optional(__S(31525, __c985, 5)),
           selfLink: S.optional(S.String),
           id: S.optional(S.String),
           warning: S.optional(__S(18144, __c567, 0)),
@@ -88684,7 +88696,7 @@ function __c986(j: number): any {
           nextPageToken: S.optional(S.String),
           warning: S.optional(__S(12928, __c404, 0)),
           selfLink: S.optional(S.String),
-          items: __S(27200, __c850, 0),
+          items: S.optional(__S(27200, __c850, 0)),
           kind: S.optional(S.String),
         }),
       ).annotate({ identifier: "NodeTemplateList" });
@@ -88717,7 +88729,7 @@ function __c987(j: number): any {
           id: S.optional(S.String),
           selfLink: S.optional(S.String),
           nextPageToken: S.optional(S.String),
-          items: __S(27616, __c863, 0),
+          items: S.optional(__S(27616, __c863, 0)),
           kind: S.optional(S.String),
         }),
       ).annotate({ identifier: "NodeTypeList" });
@@ -88771,7 +88783,7 @@ function __c990(j: number): any {
       return S.suspend(() =>
         S.Struct({
           nextPageToken: S.optional(S.String),
-          items: __S(34304, __c1072, 0),
+          items: S.optional(__S(34304, __c1072, 0)),
           kind: S.optional(S.String),
           warning: S.optional(__S(14464, __c452, 0)),
           id: S.optional(S.String),
@@ -88827,7 +88839,7 @@ function __c992(j: number): any {
           id: S.optional(S.String),
           kind: S.optional(S.String),
           nextPageToken: S.optional(S.String),
-          items: __S(28704, __c897, 0),
+          items: S.optional(__S(28704, __c897, 0)),
           selfLink: S.optional(S.String),
           warning: S.optional(__S(12928, __c404, 0)),
         }),
@@ -88872,7 +88884,7 @@ function __c993(j: number): any {
           unreachables: S.optional(__S(18080, __c565, 0)),
           kind: S.optional(S.String),
           nextPageToken: S.optional(S.String),
-          items: __S(31778, __c993, 2),
+          items: S.optional(__S(31778, __c993, 2)),
           id: S.optional(S.String),
         }),
       ).annotate({ identifier: "HealthSourceAggregatedList" });
@@ -88945,7 +88957,7 @@ function __c996(j: number): any {
         S.Struct({
           kind: S.optional(S.String),
           warning: S.optional(__S(12928, __c404, 0)),
-          items: __S(31874, __c996, 2),
+          items: S.optional(__S(31874, __c996, 2)),
           selfLink: S.optional(S.String),
           nextPageToken: S.optional(S.String),
           id: S.optional(S.String),
@@ -88979,7 +88991,7 @@ function __c997(j: number): any {
         S.Struct({
           nextPageToken: S.optional(S.String),
           warning: S.optional(__S(13888, __c434, 0)),
-          items: __S(4769, __c149, 1),
+          items: S.optional(__S(4769, __c149, 1)),
         }),
       ).annotate({ identifier: "InstanceGroupManagersListPerInstanceConfigsResp" });
   }
@@ -89009,7 +89021,7 @@ function __c998(j: number): any {
       return S.suspend(() =>
         S.Struct({
           warning: S.optional(__S(14464, __c452, 0)),
-          items: __S(4769, __c149, 1),
+          items: S.optional(__S(4769, __c149, 1)),
           nextPageToken: S.optional(S.String),
         }),
       ).annotate({ identifier: "RegionInstanceGroupManagersListInstanceConfigsResp" });
@@ -89129,7 +89141,7 @@ function __c1002(j: number): any {
           etag: S.optional(S.String),
           unreachables: S.optional(__S(18080, __c565, 0)),
           id: S.optional(S.String),
-          items: __S(32065, __c1002, 1),
+          items: S.optional(__S(32065, __c1002, 1)),
           selfLink: S.optional(S.String),
         }),
       ).annotate({ identifier: "PreviewFeatureList" });
@@ -89159,7 +89171,7 @@ function __c1003(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          items: __S(32097, __c1003, 1),
+          items: S.optional(__S(32097, __c1003, 1)),
           kind: S.optional(S.String),
           nextPageToken: S.optional(S.String),
           id: S.optional(S.String),
@@ -89219,7 +89231,7 @@ function __c1005(j: number): any {
           etag: S.optional(S.String),
           warning: S.optional(__S(14464, __c452, 0)),
           id: S.optional(S.String),
-          items: __S(32161, __c1005, 1),
+          items: S.optional(__S(32161, __c1005, 1)),
           unreachables: S.optional(__S(18080, __c565, 0)),
           selfLink: S.optional(S.String),
           nextPageToken: S.optional(S.String),
@@ -89264,7 +89276,7 @@ function __c1006(j: number): any {
         S.Struct({
           nextPageToken: S.optional(S.String),
           id: S.optional(S.String),
-          items: __S(32194, __c1006, 2),
+          items: S.optional(__S(32194, __c1006, 2)),
           kind: S.optional(S.String),
           selfLink: S.optional(S.String),
           warning: S.optional(__S(14464, __c452, 0)),
@@ -89309,7 +89321,7 @@ function __c1007(j: number): any {
           unreachables: S.optional(__S(18080, __c565, 0)),
           id: S.optional(S.String),
           nextPageToken: S.optional(S.String),
-          items: __S(32226, __c1007, 2),
+          items: S.optional(__S(32226, __c1007, 2)),
           kind: S.optional(S.String),
           selfLink: S.optional(S.String),
         }),
@@ -89375,7 +89387,7 @@ function __c1010(j: number): any {
           kind: S.optional(S.String),
           nextPageToken: S.optional(S.String),
           id: S.optional(S.String),
-          items: __S(13952, __c436, 0),
+          items: S.optional(__S(13952, __c436, 0)),
           warning: S.optional(__S(18144, __c567, 0)),
           selfLink: S.optional(S.String),
         }),
@@ -89454,7 +89466,7 @@ function __c1013(j: number): any {
           kind: S.optional(S.String),
           warning: S.optional(__S(12928, __c404, 0)),
           selfLink: S.optional(S.String),
-          items: __S(29824, __c932, 0),
+          items: S.optional(__S(29824, __c932, 0)),
         }),
       ).annotate({ identifier: "CommitmentList" });
   }
@@ -89486,7 +89498,7 @@ function __c1014(j: number): any {
           nextPageToken: S.optional(S.String),
           warning: S.optional(__S(12928, __c404, 0)),
           id: S.optional(S.String),
-          items: __S(30496, __c953, 0),
+          items: S.optional(__S(30496, __c953, 0)),
           selfLink: S.optional(S.String),
         }),
       ).annotate({ identifier: "CompositeHealthCheckList" });
@@ -89541,7 +89553,7 @@ function __c1016(j: number): any {
           selfLink: S.optional(S.String),
           warning: S.optional(__S(18144, __c567, 0)),
           kind: S.optional(S.String),
-          items: __S(16512, __c516, 0),
+          items: S.optional(__S(16512, __c516, 0)),
           id: S.optional(S.String),
         }),
       ).annotate({ identifier: "RegionDiskTypeList" });
@@ -89574,7 +89586,7 @@ function __c1017(j: number): any {
           kind: S.optional(S.String),
           id: S.optional(S.String),
           selfLink: S.optional(S.String),
-          items: __S(30944, __c967, 0),
+          items: S.optional(__S(30944, __c967, 0)),
           warning: S.optional(__S(15104, __c472, 0)),
         }),
       ).annotate({ identifier: "HealthAggregationPolicyList" });
@@ -89626,7 +89638,7 @@ function __c1019(j: number): any {
       return S.suspend(() =>
         S.Struct({
           kind: S.optional(S.String),
-          items: __S(31392, __c981, 0),
+          items: S.optional(__S(31392, __c981, 0)),
           selfLink: S.optional(S.String),
           id: S.optional(S.String),
           nextPageToken: S.optional(S.String),
@@ -89668,7 +89680,7 @@ function __c1020(j: number): any {
     case 3:
       return S.suspend(() =>
         S.Struct({
-          items: __S(32642, __c1020, 2),
+          items: S.optional(__S(32642, __c1020, 2)),
           nextPageToken: S.optional(S.String),
           id: S.optional(S.String),
           kind: S.optional(S.String),
@@ -89704,7 +89716,7 @@ function __c1021(j: number): any {
         S.Struct({
           selfLink: S.optional(S.String),
           warning: S.optional(__S(14464, __c452, 0)),
-          items: __S(31840, __c995, 0),
+          items: S.optional(__S(31840, __c995, 0)),
           nextPageToken: S.optional(S.String),
           kind: S.optional(S.String),
           id: S.optional(S.String),
@@ -89741,7 +89753,7 @@ function __c1022(j: number): any {
           warning: S.optional(__S(13888, __c434, 0)),
           kind: S.optional(S.String),
           etag: S.optional(S.String),
-          items: __S(30016, __c938, 0),
+          items: S.optional(__S(30016, __c938, 0)),
           selfLink: S.optional(S.String),
           unreachables: S.optional(__S(18080, __c565, 0)),
         }),
@@ -89775,7 +89787,7 @@ function __c1023(j: number): any {
           kind: S.optional(S.String),
           selfLink: S.optional(S.String),
           nextPageToken: S.optional(S.String),
-          items: __S(21088, __c659, 0),
+          items: S.optional(__S(21088, __c659, 0)),
           warning: S.optional(__S(15104, __c472, 0)),
         }),
       ).annotate({ identifier: "RegionInstanceGroupManagerList" });
@@ -89809,7 +89821,7 @@ function __c1024(j: number): any {
           kind: S.optional(S.String),
           nextPageToken: S.optional(S.String),
           warning: S.optional(__S(18144, __c567, 0)),
-          items: __S(21600, __c675, 0),
+          items: S.optional(__S(21600, __c675, 0)),
         }),
       ).annotate({ identifier: "RegionInstanceGroupList" });
   }
@@ -89949,7 +89961,7 @@ function __c1030(j: number): any {
         S.Struct({
           warning: S.optional(__S(14464, __c452, 0)),
           id: S.optional(S.String),
-          items: __S(32288, __c1009, 0),
+          items: S.optional(__S(32288, __c1009, 0)),
           kind: S.optional(S.String),
           selfLink: S.optional(S.String),
           nextPageToken: S.optional(S.String),
@@ -90032,7 +90044,7 @@ function __c1033(j: number): any {
           kind: S.optional(S.String),
           etag: S.optional(S.String),
           selfLink: S.optional(S.String),
-          items: __S(33058, __c1033, 2),
+          items: S.optional(__S(33058, __c1033, 2)),
           nextPageToken: S.optional(S.String),
           id: S.optional(S.String),
         }),
@@ -90237,7 +90249,7 @@ function __c1038(j: number): any {
           nextPageToken: S.optional(S.String),
           selfLink: S.optional(S.String),
           warning: S.optional(__S(14464, __c452, 0)),
-          items: __S(33217, __c1038, 1),
+          items: S.optional(__S(33217, __c1038, 1)),
           id: S.optional(S.String),
           kind: S.optional(S.String),
         }),
@@ -90300,7 +90312,7 @@ function __c1041(j: number): any {
           nextPageToken: S.optional(S.String),
           warning: S.optional(__S(14464, __c452, 0)),
           id: S.optional(S.String),
-          items: __S(33312, __c1041, 0),
+          items: S.optional(__S(33312, __c1041, 0)),
         }),
       ).annotate({ identifier: "SnapshotList" });
   }
@@ -90332,7 +90344,7 @@ function __c1043(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          items: __S(35200, __c1100, 0),
+          items: S.optional(__S(35200, __c1100, 0)),
           kind: S.optional(S.String),
           nextPageToken: S.optional(S.String),
           warning: S.optional(__S(12928, __c404, 0)),
@@ -90370,7 +90382,7 @@ function __c1045(j: number): any {
       return S.suspend(() =>
         S.Struct({
           nextPageToken: S.optional(S.String),
-          items: __S(35712, __c1116, 0),
+          items: S.optional(__S(35712, __c1116, 0)),
           warning: S.optional(__S(13888, __c434, 0)),
           kind: S.optional(S.String),
           id: S.optional(S.String),
@@ -90407,7 +90419,7 @@ function __c1047(j: number): any {
       return S.suspend(() =>
         S.Struct({
           kind: S.optional(S.String),
-          items: __S(37376, __c1168, 0),
+          items: S.optional(__S(37376, __c1168, 0)),
           nextPageToken: S.optional(S.String),
           selfLink: S.optional(S.String),
           warning: S.optional(__S(15104, __c472, 0)),
@@ -90445,7 +90457,7 @@ function __c1049(j: number): any {
         S.Struct({
           kind: S.optional(S.String),
           nextPageToken: S.optional(S.String),
-          items: __S(37856, __c1183, 0),
+          items: S.optional(__S(37856, __c1183, 0)),
           id: S.optional(S.String),
           warning: S.optional(__S(14464, __c452, 0)),
           selfLink: S.optional(S.String),
@@ -90481,7 +90493,7 @@ function __c1051(j: number): any {
       return S.suspend(() =>
         S.Struct({
           kind: S.optional(S.String),
-          items: __S(39104, __c1222, 0),
+          items: S.optional(__S(39104, __c1222, 0)),
           nextPageToken: S.optional(S.String),
           warning: S.optional(__S(18144, __c567, 0)),
           id: S.optional(S.String),
@@ -90517,7 +90529,7 @@ function __c1053(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          items: __S(39968, __c1249, 0),
+          items: S.optional(__S(39968, __c1249, 0)),
           selfLink: S.optional(S.String),
           kind: S.optional(S.String),
           warning: S.optional(__S(12928, __c404, 0)),
@@ -90562,7 +90574,7 @@ function __c1054(j: number): any {
         S.Struct({
           nextPageToken: S.optional(S.String),
           selfLink: S.optional(S.String),
-          items: __S(33730, __c1054, 2),
+          items: S.optional(__S(33730, __c1054, 2)),
           id: S.optional(S.String),
           warning: S.optional(__S(13888, __c434, 0)),
           unreachables: S.optional(__S(18080, __c565, 0)),
@@ -90809,7 +90821,7 @@ function __c1059(j: number): any {
           id: S.optional(S.String),
           selfLink: S.optional(S.String),
           kind: S.optional(S.String),
-          items: __S(33888, __c1059, 0),
+          items: S.optional(__S(33888, __c1059, 0)),
         }),
       ).annotate({ identifier: "ZoneList" });
   }
@@ -90844,7 +90856,7 @@ function __c1060(j: number): any {
           id: S.optional(S.String),
           warning: S.optional(__S(14464, __c452, 0)),
           selfLink: S.optional(S.String),
-          items: __S(33921, __c1060, 1),
+          items: S.optional(__S(33921, __c1060, 1)),
         }),
       ).annotate({ identifier: "ReliabilityRisksListResponse" });
   }
@@ -90878,7 +90890,7 @@ function __c1061(j: number): any {
           nextPageToken: S.optional(S.String),
           selfLink: S.optional(S.String),
           id: S.optional(S.String),
-          items: __S(33953, __c1061, 1),
+          items: S.optional(__S(33953, __c1061, 1)),
           kind: S.optional(S.String),
           warning: S.optional(__S(12928, __c404, 0)),
         }),
@@ -90910,7 +90922,7 @@ function __c1062(j: number): any {
         S.Struct({
           selfLink: S.optional(S.String),
           warning: S.optional(__S(12928, __c404, 0)),
-          items: __S(29920, __c935, 0),
+          items: S.optional(__S(29920, __c935, 0)),
           kind: S.optional(S.String),
           nextPageToken: S.optional(S.String),
           id: S.optional(S.String),
@@ -90945,7 +90957,7 @@ function __c1063(j: number): any {
       return S.suspend(() =>
         S.Struct({
           id: S.optional(S.String),
-          items: __S(34017, __c1063, 1),
+          items: S.optional(__S(34017, __c1063, 1)),
           warning: S.optional(__S(14464, __c452, 0)),
           selfLink: S.optional(S.String),
           nextPageToken: S.optional(S.String),
@@ -90980,7 +90992,7 @@ function __c1064(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          items: __S(34049, __c1064, 1),
+          items: S.optional(__S(34049, __c1064, 1)),
           selfLink: S.optional(S.String),
           id: S.optional(S.String),
           nextPageToken: S.optional(S.String),
@@ -91013,7 +91025,7 @@ function __c1065(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          items: __S(33152, __c1036, 0),
+          items: S.optional(__S(33152, __c1036, 0)),
           warning: S.optional(__S(13888, __c434, 0)),
           id: S.optional(S.String),
           nextPageToken: S.optional(S.String),
@@ -91068,7 +91080,7 @@ function __c1067(j: number): any {
       return S.suspend(() =>
         S.Struct({
           etag: S.optional(S.String),
-          items: __S(28896, __c903, 0),
+          items: S.optional(__S(28896, __c903, 0)),
           nextPageToken: S.optional(S.String),
           warning: S.optional(__S(12928, __c404, 0)),
           selfLink: S.optional(S.String),
@@ -91152,7 +91164,7 @@ function __c1069(j: number): any {
           id: S.optional(S.String),
           nextPageToken: S.optional(S.String),
           warning: S.optional(__S(12928, __c404, 0)),
-          items: __S(34210, __c1069, 2),
+          items: S.optional(__S(34210, __c1069, 2)),
           selfLink: S.optional(S.String),
           kind: S.optional(S.String),
           etag: S.optional(S.String),
@@ -91315,7 +91327,7 @@ function __c1073(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          items: __S(33824, __c1057, 0),
+          items: S.optional(__S(33824, __c1057, 0)),
           nextPageToken: S.optional(S.String),
           warning: S.optional(__S(18144, __c567, 0)),
           kind: S.optional(S.String),
@@ -91351,7 +91363,7 @@ function __c1074(j: number): any {
           kind: S.optional(S.String),
           selfLink: S.optional(S.String),
           id: S.optional(S.String),
-          items: __S(20128, __c629, 0),
+          items: S.optional(__S(20128, __c629, 0)),
           nextPageToken: S.optional(S.String),
         }),
       ).annotate({ identifier: "RouteList" });
@@ -91405,7 +91417,7 @@ function __c1076(j: number): any {
           kind: S.optional(S.String),
           nextPageToken: S.optional(S.String),
           selfLink: S.optional(S.String),
-          items: __S(34720, __c1085, 0),
+          items: S.optional(__S(34720, __c1085, 0)),
           id: S.optional(S.String),
         }),
       ).annotate({ identifier: "ServiceAttachmentList" });
@@ -91502,7 +91514,7 @@ function __c1080(j: number): any {
           warning: S.optional(__S(14464, __c452, 0)),
           nextPageToken: S.optional(S.String),
           selfLink: S.optional(S.String),
-          items: __S(36128, __c1129, 0),
+          items: S.optional(__S(36128, __c1129, 0)),
           id: S.optional(S.String),
           unreachables: S.optional(__S(18080, __c565, 0)),
         }),
@@ -91535,7 +91547,7 @@ function __c1081(j: number): any {
           id: S.optional(S.String),
           kind: S.optional(S.String),
           selfLink: S.optional(S.String),
-          items: __S(36544, __c1142, 0),
+          items: S.optional(__S(36544, __c1142, 0)),
           warning: S.optional(__S(18144, __c567, 0)),
           nextPageToken: S.optional(S.String),
         }),
@@ -91566,7 +91578,7 @@ function __c1082(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          items: __S(36960, __c1155, 0),
+          items: S.optional(__S(36960, __c1155, 0)),
           id: S.optional(S.String),
           nextPageToken: S.optional(S.String),
           selfLink: S.optional(S.String),
@@ -91614,7 +91626,7 @@ function __c1083(j: number): any {
           unreachables: S.optional(__S(18080, __c565, 0)),
           selfLink: S.optional(S.String),
           kind: S.optional(S.String),
-          items: __S(34658, __c1083, 2),
+          items: S.optional(__S(34658, __c1083, 2)),
           id: S.optional(S.String),
         }),
       ).annotate({ identifier: "ServiceAttachmentAggregatedList" });
@@ -91723,7 +91735,7 @@ function __c1087(j: number): any {
           warning: S.optional(__S(13888, __c434, 0)),
           kind: S.optional(S.String),
           selfLink: S.optional(S.String),
-          items: __S(34785, __c1087, 1),
+          items: S.optional(__S(34785, __c1087, 1)),
         }),
       ).annotate({ identifier: "TargetGrpcProxyList" });
   }
@@ -91795,7 +91807,7 @@ function __c1090(j: number): any {
         S.Struct({
           kind: S.optional(S.String),
           nextPageToken: S.optional(S.String),
-          items: __S(38272, __c1196, 0),
+          items: S.optional(__S(38272, __c1196, 0)),
           warning: S.optional(__S(12928, __c404, 0)),
           id: S.optional(S.String),
           selfLink: S.optional(S.String),
@@ -91829,7 +91841,7 @@ function __c1091(j: number): any {
           nextPageToken: S.optional(S.String),
           id: S.optional(S.String),
           warning: S.optional(__S(13888, __c434, 0)),
-          items: __S(38688, __c1209, 0),
+          items: S.optional(__S(38688, __c1209, 0)),
           selfLink: S.optional(S.String),
           kind: S.optional(S.String),
         }),
@@ -91863,7 +91875,7 @@ function __c1092(j: number): any {
           kind: S.optional(S.String),
           selfLink: S.optional(S.String),
           nextPageToken: S.optional(S.String),
-          items: __S(34945, __c1092, 1),
+          items: S.optional(__S(34945, __c1092, 1)),
           id: S.optional(S.String),
           warning: S.optional(__S(18144, __c567, 0)),
         }),
@@ -91918,7 +91930,7 @@ function __c1094(j: number): any {
           selfLink: S.optional(S.String),
           warning: S.optional(__S(14464, __c452, 0)),
           kind: S.optional(S.String),
-          items: __S(39520, __c1235, 0),
+          items: S.optional(__S(39520, __c1235, 0)),
           nextPageToken: S.optional(S.String),
         }),
       ).annotate({ identifier: "TargetVpnGatewayList" });
@@ -91975,7 +91987,7 @@ function __c1097(j: number): any {
           nextPageToken: S.optional(S.String),
           warning: S.optional(__S(14464, __c452, 0)),
           id: S.optional(S.String),
-          items: __S(14496, __c453, 0),
+          items: S.optional(__S(14496, __c453, 0)),
           kind: S.optional(S.String),
         }),
       ).annotate({ identifier: "BackendBucketListUsable" });
@@ -92014,7 +92026,7 @@ function __c1098(j: number): any {
     case 3:
       return S.suspend(() =>
         S.Struct({
-          items: __S(35138, __c1098, 2),
+          items: S.optional(__S(35138, __c1098, 2)),
           id: S.optional(S.String),
           warning: S.optional(__S(18144, __c567, 0)),
           unreachables: S.optional(__S(18080, __c565, 0)),
@@ -92099,7 +92111,7 @@ function __c1102(j: number): any {
       return S.suspend(() =>
         S.Struct({
           kind: S.optional(S.String),
-          items: __S(15072, __c471, 0),
+          items: S.optional(__S(15072, __c471, 0)),
           nextPageToken: S.optional(S.String),
           selfLink: S.optional(S.String),
           id: S.optional(S.String),
@@ -92214,7 +92226,7 @@ function __c1105(j: number): any {
           id: S.optional(S.String),
           scopedWarnings: S.optional(__S(35362, __c1105, 2)),
           selfLink: S.optional(S.String),
-          items: __S(35366, __c1105, 6),
+          items: S.optional(__S(35366, __c1105, 6)),
           unreachables: S.optional(__S(18080, __c565, 0)),
           kind: S.optional(S.String),
           nextPageToken: S.optional(S.String),
@@ -92252,7 +92264,7 @@ function __c1107(j: number): any {
       return S.suspend(() =>
         S.Struct({
           warning: S.optional(__S(13888, __c434, 0)),
-          items: __S(35424, __c1107, 0),
+          items: S.optional(__S(35424, __c1107, 0)),
           id: S.optional(S.String),
           kind: S.optional(S.String),
           etag: S.optional(S.String),
@@ -92293,7 +92305,7 @@ function __c1109(j: number): any {
       return S.suspend(() =>
         S.Struct({
           selfLink: S.optional(S.String),
-          items: __S(35488, __c1109, 0),
+          items: S.optional(__S(35488, __c1109, 0)),
           warning: S.optional(__S(13888, __c434, 0)),
           id: S.optional(S.String),
           unreachables: S.optional(__S(18080, __c565, 0)),
@@ -92425,7 +92437,7 @@ function __c1114(j: number): any {
         S.Struct({
           nextPageToken: S.optional(S.String),
           selfLink: S.optional(S.String),
-          items: __S(35650, __c1114, 2),
+          items: S.optional(__S(35650, __c1114, 2)),
           kind: S.optional(S.String),
           etag: S.optional(S.String),
           unreachables: S.optional(__S(18080, __c565, 0)),
@@ -92494,7 +92506,7 @@ function __c1117(j: number): any {
           id: S.optional(S.String),
           nextPageToken: S.optional(S.String),
           kind: S.optional(S.String),
-          items: __S(40384, __c1262, 0),
+          items: S.optional(__S(40384, __c1262, 0)),
         }),
       ).annotate({ identifier: "VpnGatewayList" });
   }
@@ -92525,7 +92537,7 @@ function __c1118(j: number): any {
           id: S.optional(S.String),
           selfLink: S.optional(S.String),
           kind: S.optional(S.String),
-          items: __S(40800, __c1275, 0),
+          items: S.optional(__S(40800, __c1275, 0)),
           nextPageToken: S.optional(S.String),
           warning: S.optional(__S(12928, __c404, 0)),
         }),
@@ -92558,7 +92570,7 @@ function __c1119(j: number): any {
       return S.suspend(() =>
         S.Struct({
           warning: S.optional(__S(18144, __c567, 0)),
-          items: __S(35809, __c1119, 1),
+          items: S.optional(__S(35809, __c1119, 1)),
           nextPageToken: S.optional(S.String),
           unreachables: S.optional(__S(18080, __c565, 0)),
           id: S.optional(S.String),
@@ -92604,7 +92616,7 @@ function __c1120(j: number): any {
         S.Struct({
           nextPageToken: S.optional(S.String),
           id: S.optional(S.String),
-          items: __S(35842, __c1120, 2),
+          items: S.optional(__S(35842, __c1120, 2)),
           selfLink: S.optional(S.String),
           kind: S.optional(S.String),
           warning: S.optional(__S(12928, __c404, 0)),
@@ -92789,7 +92801,7 @@ function __c1127(j: number): any {
           etag: S.optional(S.String),
           id: S.optional(S.String),
           nextPageToken: S.optional(S.String),
-          items: __S(36066, __c1127, 2),
+          items: S.optional(__S(36066, __c1127, 2)),
           warning: S.optional(__S(18144, __c567, 0)),
           unreachables: S.optional(__S(18080, __c565, 0)),
         }),
@@ -93130,7 +93142,7 @@ function __c1140(j: number): any {
         S.Struct({
           kind: S.optional(S.String),
           selfLink: S.optional(S.String),
-          items: __S(36482, __c1140, 2),
+          items: S.optional(__S(36482, __c1140, 2)),
           id: S.optional(S.String),
           nextPageToken: S.optional(S.String),
           warning: S.optional(__S(14464, __c452, 0)),
@@ -93434,7 +93446,7 @@ function __c1153(j: number): any {
     case 3:
       return S.suspend(() =>
         S.Struct({
-          items: __S(36898, __c1153, 2),
+          items: S.optional(__S(36898, __c1153, 2)),
           kind: S.optional(S.String),
           id: S.optional(S.String),
           nextPageToken: S.optional(S.String),
@@ -93807,7 +93819,7 @@ function __c1166(j: number): any {
           selfLink: S.optional(S.String),
           nextPageToken: S.optional(S.String),
           id: S.optional(S.String),
-          items: __S(37314, __c1166, 2),
+          items: S.optional(__S(37314, __c1166, 2)),
           kind: S.optional(S.String),
           unreachables: S.optional(__S(18080, __c565, 0)),
         }),
@@ -94132,7 +94144,7 @@ function __c1181(j: number): any {
     case 3:
       return S.suspend(() =>
         S.Struct({
-          items: __S(37794, __c1181, 2),
+          items: S.optional(__S(37794, __c1181, 2)),
           warning: S.optional(__S(13888, __c434, 0)),
           unreachables: S.optional(__S(18080, __c565, 0)),
           selfLink: S.optional(S.String),
@@ -94438,7 +94450,7 @@ function __c1194(j: number): any {
     case 3:
       return S.suspend(() =>
         S.Struct({
-          items: __S(38210, __c1194, 2),
+          items: S.optional(__S(38210, __c1194, 2)),
           kind: S.optional(S.String),
           id: S.optional(S.String),
           unreachables: S.optional(__S(18080, __c565, 0)),
@@ -94741,7 +94753,7 @@ function __c1207(j: number): any {
     case 3:
       return S.suspend(() =>
         S.Struct({
-          items: __S(38626, __c1207, 2),
+          items: S.optional(__S(38626, __c1207, 2)),
           selfLink: S.optional(S.String),
           kind: S.optional(S.String),
           warning: S.optional(__S(14464, __c452, 0)),
@@ -95046,7 +95058,7 @@ function __c1220(j: number): any {
           id: S.optional(S.String),
           warning: S.optional(__S(12928, __c404, 0)),
           nextPageToken: S.optional(S.String),
-          items: __S(39042, __c1220, 2),
+          items: S.optional(__S(39042, __c1220, 2)),
           selfLink: S.optional(S.String),
           unreachables: S.optional(__S(18080, __c565, 0)),
           kind: S.optional(S.String),
@@ -95338,7 +95350,7 @@ function __c1233(j: number): any {
           id: S.optional(S.String),
           unreachables: S.optional(__S(18080, __c565, 0)),
           nextPageToken: S.optional(S.String),
-          items: __S(39458, __c1233, 2),
+          items: S.optional(__S(39458, __c1233, 2)),
         }),
       ).annotate({ identifier: "TargetVpnGatewayAggregatedList" });
   }
@@ -95595,7 +95607,7 @@ function __c1241(j: number): any {
       return S.suspend(() =>
         S.Struct({
           nextPageToken: S.optional(S.String),
-          items: __S(39719, __c1241, 7),
+          items: S.optional(__S(39719, __c1241, 7)),
         }),
       ).annotate({ identifier: "QueryFormabilityResponse" });
   }
@@ -95724,7 +95736,7 @@ function __c1246(j: number): any {
           warning: S.optional(__S(12928, __c404, 0)),
           kind: S.optional(S.String),
           unreachables: S.optional(__S(18080, __c565, 0)),
-          items: __S(39874, __c1246, 2),
+          items: S.optional(__S(39874, __c1246, 2)),
           id: S.optional(S.String),
           nextPageToken: S.optional(S.String),
         }),
@@ -96333,7 +96345,7 @@ function __c1260(j: number): any {
         S.Struct({
           unreachables: S.optional(__S(18080, __c565, 0)),
           nextPageToken: S.optional(S.String),
-          items: __S(40322, __c1260, 2),
+          items: S.optional(__S(40322, __c1260, 2)),
           id: S.optional(S.String),
           warning: S.optional(__S(14464, __c452, 0)),
           selfLink: S.optional(S.String),
@@ -96683,7 +96695,7 @@ function __c1273(j: number): any {
           id: S.optional(S.String),
           nextPageToken: S.optional(S.String),
           selfLink: S.optional(S.String),
-          items: __S(40738, __c1273, 2),
+          items: S.optional(__S(40738, __c1273, 2)),
           warning: S.optional(__S(12928, __c404, 0)),
         }),
       ).annotate({ identifier: "VpnTunnelAggregatedList" });

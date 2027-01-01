@@ -3626,7 +3626,7 @@ export const listProjectsLocationsCatalogs: API.PaginatedOperationMethod<
   GoogleCloudRetailV2betaListCatalogsResponse,
   ListProjectsLocationsCatalogsError,
   GcpOpContext,
-  GoogleCloudRetailV2betaListCatalogsResponse
+  GoogleCloudRetailV2betaCatalog
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(1760, __c55, 0) as any as S.Schema<ListProjectsLocationsCatalogsRequest>,
   output: __S(1762, __c55, 2) as any as S.Schema<GoogleCloudRetailV2betaListCatalogsResponse>,
@@ -3637,7 +3637,7 @@ export const listProjectsLocationsCatalogs: API.PaginatedOperationMethod<
   telemetry: TELEMETRY,
   span: "ListProjectsLocationsCatalogs",
   retryPolicy: { baseMs: 100, capMs: 5000, factor: 1.3 },
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: { inputToken: "pageToken", outputToken: "nextPageToken", items: "catalogs" } as const,
 })) as any;
 
 export type ListProjectsLocationsCatalogsBranchesProductsError = NotFound | Forbidden | GcpOpError;
@@ -3647,7 +3647,7 @@ export const listProjectsLocationsCatalogsBranchesProducts: API.PaginatedOperati
   GoogleCloudRetailV2betaListProductsResponse,
   ListProjectsLocationsCatalogsBranchesProductsError,
   GcpOpContext,
-  GoogleCloudRetailV2betaListProductsResponse
+  GoogleCloudRetailV2betaProduct
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(
     1824,
@@ -3662,7 +3662,7 @@ export const listProjectsLocationsCatalogsBranchesProducts: API.PaginatedOperati
   telemetry: TELEMETRY,
   span: "ListProjectsLocationsCatalogsBranchesProducts",
   retryPolicy: { baseMs: 100, capMs: 30000, factor: 1.3 },
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: { inputToken: "pageToken", outputToken: "nextPageToken", items: "products" } as const,
 })) as any;
 
 export type ListProjectsLocationsCatalogsControlsError = NotFound | Forbidden | GcpOpError;
@@ -3672,7 +3672,7 @@ export const listProjectsLocationsCatalogsControls: API.PaginatedOperationMethod
   GoogleCloudRetailV2betaListControlsResponse,
   ListProjectsLocationsCatalogsControlsError,
   GcpOpContext,
-  GoogleCloudRetailV2betaListControlsResponse
+  GoogleCloudRetailV2betaControl
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(1856, __c58, 0) as any as S.Schema<ListProjectsLocationsCatalogsControlsRequest>,
   output: __S(1858, __c58, 2) as any as S.Schema<GoogleCloudRetailV2betaListControlsResponse>,
@@ -3682,7 +3682,7 @@ export const listProjectsLocationsCatalogsControls: API.PaginatedOperationMethod
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListProjectsLocationsCatalogsControls",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: { inputToken: "pageToken", outputToken: "nextPageToken", items: "controls" } as const,
 })) as any;
 
 export type ListProjectsLocationsCatalogsGenerativeQuestionsError =
@@ -3721,7 +3721,7 @@ export const listProjectsLocationsCatalogsModels: API.PaginatedOperationMethod<
   GoogleCloudRetailV2betaListModelsResponse,
   ListProjectsLocationsCatalogsModelsError,
   GcpOpContext,
-  GoogleCloudRetailV2betaListModelsResponse
+  GoogleCloudRetailV2betaModel
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(1920, __c60, 0) as any as S.Schema<ListProjectsLocationsCatalogsModelsRequest>,
   output: __S(1922, __c60, 2) as any as S.Schema<GoogleCloudRetailV2betaListModelsResponse>,
@@ -3731,7 +3731,7 @@ export const listProjectsLocationsCatalogsModels: API.PaginatedOperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListProjectsLocationsCatalogsModels",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: { inputToken: "pageToken", outputToken: "nextPageToken", items: "models" } as const,
 })) as any;
 
 export type ListProjectsLocationsCatalogsOperationsError = NotFound | Forbidden | GcpOpError;
@@ -3741,7 +3741,7 @@ export const listProjectsLocationsCatalogsOperations: API.PaginatedOperationMeth
   GoogleLongrunningListOperationsResponse,
   ListProjectsLocationsCatalogsOperationsError,
   GcpOpContext,
-  GoogleLongrunningListOperationsResponse
+  GoogleLongrunningOperation
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(1952, __c61, 0) as any as S.Schema<ListProjectsLocationsCatalogsOperationsRequest>,
   output: __S(1985, __c62, 1) as any as S.Schema<GoogleLongrunningListOperationsResponse>,
@@ -3751,7 +3751,11 @@ export const listProjectsLocationsCatalogsOperations: API.PaginatedOperationMeth
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListProjectsLocationsCatalogsOperations",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: {
+    inputToken: "pageToken",
+    outputToken: "nextPageToken",
+    items: "operations",
+  } as const,
 })) as any;
 
 export type ListProjectsLocationsCatalogsServingConfigsError = NotFound | Forbidden | GcpOpError;
@@ -3761,7 +3765,7 @@ export const listProjectsLocationsCatalogsServingConfigs: API.PaginatedOperation
   GoogleCloudRetailV2betaListServingConfigsResponse,
   ListProjectsLocationsCatalogsServingConfigsError,
   GcpOpContext,
-  GoogleCloudRetailV2betaListServingConfigsResponse
+  GoogleCloudRetailV2betaServingConfig
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(2016, __c63, 0) as any as S.Schema<ListProjectsLocationsCatalogsServingConfigsRequest>,
   output: __S(2018, __c63, 2) as any as S.Schema<GoogleCloudRetailV2betaListServingConfigsResponse>,
@@ -3771,7 +3775,11 @@ export const listProjectsLocationsCatalogsServingConfigs: API.PaginatedOperation
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListProjectsLocationsCatalogsServingConfigs",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: {
+    inputToken: "pageToken",
+    outputToken: "nextPageToken",
+    items: "servingConfigs",
+  } as const,
 })) as any;
 
 export type ListProjectsLocationsOperationsError = NotFound | Forbidden | GcpOpError;
@@ -3781,7 +3789,7 @@ export const listProjectsLocationsOperations: API.PaginatedOperationMethod<
   GoogleLongrunningListOperationsResponse,
   ListProjectsLocationsOperationsError,
   GcpOpContext,
-  GoogleLongrunningListOperationsResponse
+  GoogleLongrunningOperation
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(2048, __c64, 0) as any as S.Schema<ListProjectsLocationsOperationsRequest>,
   output: __S(1985, __c62, 1) as any as S.Schema<GoogleLongrunningListOperationsResponse>,
@@ -3791,7 +3799,11 @@ export const listProjectsLocationsOperations: API.PaginatedOperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListProjectsLocationsOperations",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: {
+    inputToken: "pageToken",
+    outputToken: "nextPageToken",
+    items: "operations",
+  } as const,
 })) as any;
 
 export type ListProjectsOperationsError = NotFound | Forbidden | GcpOpError;
@@ -3801,7 +3813,7 @@ export const listProjectsOperations: API.PaginatedOperationMethod<
   GoogleLongrunningListOperationsResponse,
   ListProjectsOperationsError,
   GcpOpContext,
-  GoogleLongrunningListOperationsResponse
+  GoogleLongrunningOperation
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(2240, __c70, 0) as any as S.Schema<ListProjectsOperationsRequest>,
   output: __S(1985, __c62, 1) as any as S.Schema<GoogleLongrunningListOperationsResponse>,
@@ -3811,7 +3823,11 @@ export const listProjectsOperations: API.PaginatedOperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListProjectsOperations",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: {
+    inputToken: "pageToken",
+    outputToken: "nextPageToken",
+    items: "operations",
+  } as const,
 })) as any;
 
 export type PatchProjectsLocationsCatalogsError =

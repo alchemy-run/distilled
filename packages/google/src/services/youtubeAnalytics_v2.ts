@@ -272,7 +272,7 @@ export interface ListGroupsResponse {
   /** The token that can be used as the value of the `pageToken` parameter to retrieve the next page in the result set. */
   nextPageToken?: string | undefined;
   /** A list of groups that match the API request parameters. Each item in the list represents a `group` resource. */
-  items: GroupList;
+  items?: GroupList | undefined;
   /** Apiary error details */
   errors?: Errors | undefined;
   /** Identifies the API resource's type. The value will be `youtube#groupListResponse`. */
@@ -770,7 +770,7 @@ function __c11(j: number): any {
       return S.suspend(() =>
         S.Struct({
           nextPageToken: S.optional(S.String),
-          items: __S(89, __c11, 1),
+          items: S.optional(__S(89, __c11, 1)),
           errors: S.optional(__S(35, __c4, 3)),
           kind: S.optional(S.String),
           etag: S.optional(S.String),

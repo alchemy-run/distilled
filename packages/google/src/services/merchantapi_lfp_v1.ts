@@ -474,7 +474,7 @@ export const listAccountsLfpStores: API.PaginatedOperationMethod<
   ListLfpStoresResponse,
   ListAccountsLfpStoresError,
   GcpOpContext,
-  ListLfpStoresResponse
+  LfpStore
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(0, __c0, 0) as any as S.Schema<ListAccountsLfpStoresRequest>,
   output: __S(2, __c0, 2) as any as S.Schema<ListLfpStoresResponse>,
@@ -484,7 +484,11 @@ export const listAccountsLfpStores: API.PaginatedOperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListAccountsLfpStores",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: {
+    inputToken: "pageToken",
+    outputToken: "nextPageToken",
+    items: "lfpStores",
+  } as const,
 })) as any;
 
 // Schema builders: each runs one schema initializer, on that schema's first use.
