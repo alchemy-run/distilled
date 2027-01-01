@@ -38,13 +38,12 @@ export class UnknownDockerError
     UnknownErrorFields,
   ) {}
 
-/** A terminal failure reported inside an image or plugin progress stream, not an HTTP error. */
+/** Docker answered 200 and then reported that the build, load, pull or push failed. */
 export class DockerProgressError
   extends /*@__PURE__*/ Schema.TaggedError<DockerProgressError>()("DockerProgressError", {
     status: Schema.Number,
-    code: Schema.optional(Schema.Int),
+    code: Schema.optional(Schema.Number),
     message: Schema.String,
-    detail: Schema.optional(Schema.Redacted(Schema.String)),
   }) {}
 
 /** Schema parse error wrapper. */

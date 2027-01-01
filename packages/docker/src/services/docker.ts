@@ -1175,7 +1175,7 @@ export type ContainerBlkioStatsIoTimeRecursiveList = Array<ContainerBlkioStatEnt
 export type ContainerBlkioStatsSectorsRecursiveList = Array<ContainerBlkioStatEntry | null>;
 /** BlkioStats stores all IO service stats for data read and write. This type is Linux-specific and holds many fields that are specific to cgroups v1. On a cgroup v2 host, all fields other than `io_service_bytes_recursive` are omitted or `null`. This type is only populated on Linux and omitted for Windows containers. */
 export interface ContainerBlkioStats {
-  io_service_bytes_recursive?: ContainerBlkioStatsIoServiceBytesRecursiveList | undefined;
+  io_service_bytes_recursive?: ContainerBlkioStatsIoServiceBytesRecursiveList | null | undefined;
   /** This field is only available when using Linux containers with cgroups v1. It is omitted or `null` when using cgroups v2. */
   io_serviced_recursive?: ContainerBlkioStatsIoServicedRecursiveList | null | undefined;
   /** This field is only available when using Linux containers with cgroups v1. It is omitted or `null` when using cgroups v2. */
@@ -4877,7 +4877,7 @@ export const containerStats: API.StreamingOperationMethod<
   serviceErrors: DockerServiceErrors,
   protocol: DockerProtocol,
   retry: Retry.Retry,
-  framing: T.statsFrames,
+  framing: T.ndjson,
   telemetry: TELEMETRY,
   span: "ContainerStats",
 }));
@@ -6289,7 +6289,7 @@ export const systemEvents: API.StreamingOperationMethod<
   serviceErrors: DockerServiceErrors,
   protocol: DockerProtocol,
   retry: Retry.Retry,
-  framing: T.eventsFrames,
+  framing: T.ndjson,
   telemetry: TELEMETRY,
   span: "SystemEvents",
 }));
@@ -7464,7 +7464,7 @@ function __c32(j: number): any {
     case 11:
       return S.suspend(() =>
         S.Struct({
-          io_service_bytes_recursive: S.optional(__S(1034, __c32, 10)),
+          io_service_bytes_recursive: S.optional(S.NullOr(__S(1034, __c32, 10))),
           io_serviced_recursive: S.optional(S.NullOr(__S(1034, __c32, 10))),
           io_queue_recursive: S.optional(S.NullOr(__S(1034, __c32, 10))),
           io_service_time_recursive: S.optional(S.NullOr(__S(1034, __c32, 10))),

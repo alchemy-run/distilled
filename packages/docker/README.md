@@ -59,87 +59,21 @@ Streaming uploads are one-shot: core does not replay them on a retry or
 a body-preserving redirect. The existing REST status handling can return
 a successful empty result when such a redirect is not followed; a
 non-replayed redirect does not establish that the upload completed.
-Retry policies for repeatable bodies have not changed. Progress events
-from image build/import/load are separate from these binary contracts.
+Retry policies for repeatable bodies have not changed.
 
-## Incremental JSON streams
+## Streams
 
-The Engine's newline-delimited JSON responses are consumed incrementally,
-with a 16 MiB limit per record. They produce an Effect `Stream`, not a
-buffered response. The normal response-validation policy applies to each
-record.
+Docker sends one JSON object per line for these operations, and each returns a `Stream` of them:
 
-### Image and plugin progress
+- `createImage`, `imageBuild`, `imageLoad`, `imagePush`, `pluginPull`, `pluginPush` and `pluginUpgrade` stream `DockerProgressEvent`.
+- `systemEvents` streams `EventMessage`.
+- `containerStats` streams `ContainerStatsResponse`. With `stream: false` it ends after one.
 
-`createImage` (pull/import), `imagePush`, `imageBuild`, `imageLoad`,
-`pluginPull`, `pluginPush`, and `pluginUpgrade` return an Effect `Stream`
-of `DockerProgressEvent` records, rather than a single buffered response.
-Consume the stream to completion to observe the outcome:
+Docker answers HTTP 200 before the work is done. When a build, load, pull or push then fails, the stream fails with `DockerProgressError`, and its `message` is Docker's reason. Run the stream to its end to know the outcome:
 
 ```ts
-import { Effect, Stream } from "effect";
-import * as FetchHttpClient from "effect/http/FetchHttpClient";
-import * as Docker from "@distilled.cloud/docker";
-
-const pull = Docker.createImage({ fromImage: "alpine:3.22" }).pipe(
-  Stream.runForEach((event) => Effect.log(event.status ?? "Docker progress")),
-  Effect.provideService(FetchHttpClient.RequestInit, { redirect: "error" }),
+const pull = Docker.createImage({ fromImage: "alpine", tag: "3.22" }).pipe(
+  Stream.runForEach((event) => Effect.log(event.status)),
+  Effect.catchTag("DockerProgressError", (error) => Effect.logError(error.message)),
 );
 ```
-
-Use the credentials and HTTP client layers from the quick start to run it.
-`Stream.runDrain` discards progress; `Stream.runCollect` retains every record.
-Cancelling consumption closes the response; it is not a guarantee that the
-daemon has rolled back any work.
-
-An empty plugin response (including HTTP 204) produces no progress records.
-`createPlugin` remains a non-streaming raw tar upload. Plugin progress events
-do not expose the `Docker-Plugin-Name` response header; that header is not
-represented in the existing generated contract.
-
-Docker can return HTTP 200 and then report a failure in a progress record.
-The stream fails with `DockerProgressError`: `status` is the actual HTTP
-status, `code` is the optional number from `errorDetail`, and `detail` is
-the optional daemon message as `Redacted<string>`. Its public message is
-constant; malformed records fail with `DockerParseError` without the raw
-record. Ordinary HTTP errors remain distinct. Do not blindly retry a build,
-pull, import, push, load or plugin upgrade after it has started.
-
-The shared REST protocol may follow a 307/308 with a repeatable request
-body, or return an unfollowed redirect as a completed stream. Neither
-proves the original operation finished. Reject redirects at the HTTP client
-when supported, as in the Fetch example above. Successful completion also
-requires consuming the whole stream.
-
-### Events and container statistics
-
-`systemEvents` returns a `Stream<EventMessage>`. It requests
-`application/x-ndjson` and also decodes newline-delimited JSON sent as
-`application/json` by older daemons. JSON text sequences (record separators,
-`application/json-seq`) are not supported.
-Numeric fields retain the existing `number` types; values beyond
-`Number.MAX_SAFE_INTEGER`, including nanosecond timestamps, can lose precision.
-
-`containerStats` returns a `Stream<ContainerStatsResponse>`. Omitting
-`stream` or setting it to `true` leaves the daemon's continuous mode intact.
-Setting `stream: false` returns a finite stream; add `one_shot: true`
-to ask the daemon for one sample without waiting for a second collection
-cycle. Both query flags are passed through without rewriting them.
-
-```ts
-const events = Docker.systemEvents({}).pipe(
-  Stream.take(10),
-  Stream.runForEach((event) => Effect.log(event)),
-);
-const sample = Docker.containerStats({
-  id: "my-container",
-  stream: false,
-  one_shot: true,
-}).pipe(Stream.runHead);
-```
-
-`Stream.runHead` returns an Option for the first statistics sample. Event
-and statistics objects are not interpreted as progress errors.
-Use `Stream.take` for a bounded prefix or `Stream.runForEach` to handle
-records as they arrive, and interrupt consumption to close the connection.
-No reconnect or automatic SDK retry is performed by these streams.
