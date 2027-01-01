@@ -49,6 +49,12 @@ key's workspace or user scope still apply.
   Explicit deletion confirmation is a caller-supplied `xConfirmDelete` value.
   On routes with an idempotency key, supply the same `idempotencyKey` for
   an intentional repeat of the same logical request.
+- `getMachineApp` returns a preparation-status object or `null` when there
+  is no app. The upstream API does not specify the complete object's fields,
+  so its properties have type `unknown`. Narrow them before use.
+  Use Core's strict response validation to reject malformed or non-object
+  preparation responses.
+  `openMachineApp` returns a redacted private preview URL.
 - `execCommand` returns the JSON result, while `execCommand.stream` emits
   typed stdout, stderr and exit events. An error event fails the stream.
   EOF alone does not prove that the command exited, and the SDK does not reconnect.

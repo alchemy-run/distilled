@@ -890,7 +890,9 @@ export interface GetMachineAppRequest {
   /** Sandbox ID (`m_` + 26 lowercase base32 characters). */
   id: string;
 }
-export interface GetMachineAppResponse {}
+/** App preparation status. Portable releases include the selected services; the published spec does not define the full response schema. */
+export type MachineAppPreparation = { [key: string]: unknown | undefined };
+export type GetMachineAppResponse = MachineAppPreparation | null;
 export interface GetMachineDiskRequest {
   /** Sandbox ID (`m_` + 26 lowercase base32 characters). */
   id: string;
@@ -1310,7 +1312,10 @@ export interface OpenMachineAppRequest {
   /** Name of a selected service. The primary service opens by default. */
   service?: string | undefined;
 }
-export interface OpenMachineAppResponse {}
+export interface OpenMachineAppResponse {
+  /** Private preview URL. */
+  url: Redacted.Redacted<string>;
+}
 /** Omitted: the current access, or public for a new port. Changing it ends the old publication's connections. `private` is for `http` ports only. */
 export type PublishPortRequestAccess = "public" | "private";
 /** Omitted: the current protocol, or `http` for a new port. `tcp` publishes a raw TCP service behind TLS when the server enables it (403 otherwise; admins only while in preview); paid plans only, at most 5 per org by default (429). A port already published with the other protocol answers 409 until it is unpublished. A `tcp` port cannot be private (400). */
@@ -1501,8 +1506,8 @@ export const cancelGPUQueueEntry: API.OperationMethod<
   CancelGPUQueueEntryError,
   InstaboxOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(528, __c33, 0) as any as S.Schema<CancelGPUQueueEntryRequest>,
-  output: __S(544, __c34, 0) as any as S.Schema<GPUQueueEntry>,
+  input: __S(544, __c34, 0) as any as S.Schema<CancelGPUQueueEntryRequest>,
+  output: __S(560, __c35, 0) as any as S.Schema<GPUQueueEntry>,
   errors: [Forbidden, NotFound, Conflict],
   serviceErrors: InstaboxServiceErrors,
   protocol: InstaboxProtocol,
@@ -1519,8 +1524,8 @@ export const cancelMacQueueEntry: API.OperationMethod<
   CancelMacQueueEntryError,
   InstaboxOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(576, __c36, 0) as any as S.Schema<CancelMacQueueEntryRequest>,
-  output: __S(592, __c37, 0) as any as S.Schema<CancelMacQueueEntryResponse>,
+  input: __S(592, __c37, 0) as any as S.Schema<CancelMacQueueEntryRequest>,
+  output: __S(608, __c38, 0) as any as S.Schema<CancelMacQueueEntryResponse>,
   errors: [Forbidden, NotFound, Conflict],
   serviceErrors: InstaboxServiceErrors,
   protocol: InstaboxProtocol,
@@ -1537,8 +1542,8 @@ export const createMachine: API.OperationMethod<
   CreateMachineError,
   InstaboxOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(608, __c38, 0) as any as S.Schema<CreateMachineRequest>,
-  output: __S(657, __c41, 1) as any as S.Schema<Operation>,
+  input: __S(624, __c39, 0) as any as S.Schema<CreateMachineRequest>,
+  output: __S(673, __c42, 1) as any as S.Schema<Operation>,
   errors: [BadRequest, Forbidden, Conflict],
   serviceErrors: InstaboxServiceErrors,
   protocol: InstaboxProtocol,
@@ -1555,8 +1560,8 @@ export const createMachineAccessTicket: API.OperationMethod<
   CreateMachineAccessTicketError,
   InstaboxOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(704, __c44, 0) as any as S.Schema<CreateMachineAccessTicketRequest>,
-  output: __S(705, __c44, 1) as any as S.Schema<CreateMachineAccessTicketResponse>,
+  input: __S(720, __c45, 0) as any as S.Schema<CreateMachineAccessTicketRequest>,
+  output: __S(721, __c45, 1) as any as S.Schema<CreateMachineAccessTicketResponse>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: InstaboxServiceErrors,
   protocol: InstaboxProtocol,
@@ -1573,8 +1578,8 @@ export const createMachineDesktopLink: API.OperationMethod<
   CreateMachineDesktopLinkError,
   InstaboxOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(720, __c45, 0) as any as S.Schema<CreateMachineDesktopLinkRequest>,
-  output: __S(721, __c45, 1) as any as S.Schema<DesktopStream>,
+  input: __S(736, __c46, 0) as any as S.Schema<CreateMachineDesktopLinkRequest>,
+  output: __S(737, __c46, 1) as any as S.Schema<DesktopStream>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: InstaboxServiceErrors,
   protocol: InstaboxProtocol,
@@ -1591,8 +1596,8 @@ export const createMachineFileUploadURL: API.OperationMethod<
   CreateMachineFileUploadURLError,
   InstaboxOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(736, __c46, 0) as any as S.Schema<CreateMachineFileUploadURLRequest>,
-  output: __S(737, __c46, 1) as any as S.Schema<UploadURL>,
+  input: __S(752, __c47, 0) as any as S.Schema<CreateMachineFileUploadURLRequest>,
+  output: __S(753, __c47, 1) as any as S.Schema<UploadURL>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: InstaboxServiceErrors,
   protocol: InstaboxProtocol,
@@ -1610,7 +1615,7 @@ export const deleteActivityLease: API.OperationMethod<
   InstaboxOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(16, __c1, 0) as any as S.Schema<DeleteActivityLeaseRequest>,
-  output: __S(592, __c37, 0) as any as S.Schema<DeleteActivityLeaseResponse>,
+  output: __S(608, __c38, 0) as any as S.Schema<DeleteActivityLeaseResponse>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: InstaboxServiceErrors,
   protocol: InstaboxProtocol,
@@ -1628,7 +1633,7 @@ export const deleteMachine: API.OperationMethod<
   InstaboxOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(32, __c2, 0) as any as S.Schema<DeleteMachineRequest>,
-  output: __S(657, __c41, 1) as any as S.Schema<Operation>,
+  output: __S(673, __c42, 1) as any as S.Schema<Operation>,
   errors: [BadRequest, Forbidden, NotFound, Conflict],
   serviceErrors: InstaboxServiceErrors,
   protocol: InstaboxProtocol,
@@ -1669,7 +1674,7 @@ export const forkMachine: API.OperationMethod<
   InstaboxOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(64, __c4, 0) as any as S.Schema<ForkMachineRequest>,
-  output: __S(657, __c41, 1) as any as S.Schema<Operation>,
+  output: __S(673, __c42, 1) as any as S.Schema<Operation>,
   errors: [BadRequest, Forbidden, NotFound, Conflict],
   serviceErrors: InstaboxServiceErrors,
   protocol: InstaboxProtocol,
@@ -1687,7 +1692,7 @@ export const getMachine: API.OperationMethod<
   InstaboxOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(80, __c5, 0) as any as S.Schema<GetMachineRequest>,
-  output: __S(651, __c40, 11) as any as S.Schema<Machine>,
+  output: __S(667, __c41, 11) as any as S.Schema<Machine>,
   errors: [Forbidden, NotFound],
   serviceErrors: InstaboxServiceErrors,
   protocol: InstaboxProtocol,
@@ -1705,7 +1710,7 @@ export const getMachineApp: API.OperationMethod<
   InstaboxOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(96, __c6, 0) as any as S.Schema<GetMachineAppRequest>,
-  output: __S(592, __c37, 0) as any as S.Schema<GetMachineAppResponse>,
+  output: __S(97, __c6, 1) as any as S.Schema<GetMachineAppResponse>,
   errors: [Forbidden, NotFound],
   serviceErrors: InstaboxServiceErrors,
   protocol: InstaboxProtocol,
@@ -1722,8 +1727,8 @@ export const getMachineDisk: API.OperationMethod<
   GetMachineDiskError,
   InstaboxOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(112, __c7, 0) as any as S.Schema<GetMachineDiskRequest>,
-  output: __S(116, __c7, 4) as any as S.Schema<MachineDisk>,
+  input: __S(128, __c8, 0) as any as S.Schema<GetMachineDiskRequest>,
+  output: __S(132, __c8, 4) as any as S.Schema<MachineDisk>,
   errors: [Forbidden, NotFound, Conflict],
   serviceErrors: InstaboxServiceErrors,
   protocol: InstaboxProtocol,
@@ -1740,8 +1745,8 @@ export const getMachineFiles: API.OperationMethod<
   GetMachineFilesError,
   InstaboxOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(128, __c8, 0) as any as S.Schema<GetMachineFilesRequest>,
-  output: __S(131, __c8, 3) as any as S.Schema<Files>,
+  input: __S(144, __c9, 0) as any as S.Schema<GetMachineFilesRequest>,
+  output: __S(147, __c9, 3) as any as S.Schema<Files>,
   errors: [BadRequest, Forbidden, NotFound, Conflict],
   serviceErrors: InstaboxServiceErrors,
   protocol: InstaboxProtocol,
@@ -1758,8 +1763,8 @@ export const getMachineLogs: API.OperationMethod<
   GetMachineLogsError,
   InstaboxOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(144, __c9, 0) as any as S.Schema<GetMachineLogsRequest>,
-  output: __S(146, __c9, 2) as any as S.Schema<MachineLogs>,
+  input: __S(160, __c10, 0) as any as S.Schema<GetMachineLogsRequest>,
+  output: __S(162, __c10, 2) as any as S.Schema<MachineLogs>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: InstaboxServiceErrors,
   protocol: InstaboxProtocol,
@@ -1776,8 +1781,8 @@ export const installPortAgent: API.OperationMethod<
   InstallPortAgentError,
   InstaboxOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(160, __c10, 0) as any as S.Schema<InstallPortAgentRequest>,
-  output: __S(592, __c37, 0) as any as S.Schema<InstallPortAgentResponse>,
+  input: __S(176, __c11, 0) as any as S.Schema<InstallPortAgentRequest>,
+  output: __S(608, __c38, 0) as any as S.Schema<InstallPortAgentResponse>,
   errors: [Conflict],
   serviceErrors: InstaboxServiceErrors,
   protocol: InstaboxProtocol,
@@ -1794,8 +1799,8 @@ export const listAllPublicPorts: API.OperationMethod<
   ListAllPublicPortsError,
   InstaboxOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(176, __c11, 0) as any as S.Schema<ListAllPublicPortsRequest>,
-  output: __S(193, __c12, 1) as any as S.Schema<PublicPortList>,
+  input: __S(192, __c12, 0) as any as S.Schema<ListAllPublicPortsRequest>,
+  output: __S(209, __c13, 1) as any as S.Schema<PublicPortList>,
   errors: [],
   serviceErrors: InstaboxServiceErrors,
   protocol: InstaboxProtocol,
@@ -1812,8 +1817,8 @@ export const listAppTemplates: API.OperationMethod<
   ListAppTemplatesError,
   InstaboxOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(224, __c14, 0) as any as S.Schema<ListAppTemplatesRequest>,
-  output: __S(231, __c14, 7) as any as S.Schema<ListAppTemplatesResponse>,
+  input: __S(240, __c15, 0) as any as S.Schema<ListAppTemplatesRequest>,
+  output: __S(247, __c15, 7) as any as S.Schema<ListAppTemplatesResponse>,
   errors: [Forbidden, NotFound],
   serviceErrors: InstaboxServiceErrors,
   protocol: InstaboxProtocol,
@@ -1832,8 +1837,8 @@ export const listGPUQueue: API.PaginatedOperationMethod<
   GPUQueueEntry
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(240, __c15, 0) as any as S.Schema<ListGPUQueueRequest>,
-    output: __S(242, __c15, 2) as any as S.Schema<GPUQueueList>,
+    input: __S(256, __c16, 0) as any as S.Schema<ListGPUQueueRequest>,
+    output: __S(258, __c16, 2) as any as S.Schema<GPUQueueList>,
     errors: [BadRequest, Forbidden, NotFound],
     serviceErrors: InstaboxServiceErrors,
     protocol: InstaboxProtocol,
@@ -1860,8 +1865,8 @@ export const listMachines: API.PaginatedOperationMethod<
   Machine
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(256, __c16, 0) as any as S.Schema<ListMachinesRequest>,
-    output: __S(258, __c16, 2) as any as S.Schema<MachineList>,
+    input: __S(272, __c17, 0) as any as S.Schema<ListMachinesRequest>,
+    output: __S(274, __c17, 2) as any as S.Schema<MachineList>,
     errors: [BadRequest, Forbidden],
     serviceErrors: InstaboxServiceErrors,
     protocol: InstaboxProtocol,
@@ -1886,8 +1891,8 @@ export const listPublicPorts: API.OperationMethod<
   ListPublicPortsError,
   InstaboxOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(272, __c17, 0) as any as S.Schema<ListPublicPortsRequest>,
-  output: __S(193, __c12, 1) as any as S.Schema<PublicPortList>,
+  input: __S(288, __c18, 0) as any as S.Schema<ListPublicPortsRequest>,
+  output: __S(209, __c13, 1) as any as S.Schema<PublicPortList>,
   errors: [],
   serviceErrors: InstaboxServiceErrors,
   protocol: InstaboxProtocol,
@@ -1904,8 +1909,8 @@ export const listTemplates: API.OperationMethod<
   ListTemplatesError,
   InstaboxOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(288, __c18, 0) as any as S.Schema<ListTemplatesRequest>,
-  output: __S(297, __c18, 9) as any as S.Schema<TemplateList>,
+  input: __S(304, __c19, 0) as any as S.Schema<ListTemplatesRequest>,
+  output: __S(313, __c19, 9) as any as S.Schema<TemplateList>,
   errors: [Forbidden],
   serviceErrors: InstaboxServiceErrors,
   protocol: InstaboxProtocol,
@@ -1922,8 +1927,8 @@ export const machineDesktop: API.OperationMethod<
   MachineDesktopError,
   InstaboxOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(304, __c19, 0) as any as S.Schema<MachineDesktopRequest>,
-  output: __S(308, __c19, 4) as any as S.Schema<Desktop>,
+  input: __S(320, __c20, 0) as any as S.Schema<MachineDesktopRequest>,
+  output: __S(323, __c20, 3) as any as S.Schema<Desktop>,
   errors: [BadRequest, Forbidden, NotFound, Conflict],
   serviceErrors: InstaboxServiceErrors,
   protocol: InstaboxProtocol,
@@ -1940,8 +1945,8 @@ export const openMachineApp: API.OperationMethod<
   OpenMachineAppError,
   InstaboxOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(320, __c20, 0) as any as S.Schema<OpenMachineAppRequest>,
-  output: __S(592, __c37, 0) as any as S.Schema<OpenMachineAppResponse>,
+  input: __S(336, __c21, 0) as any as S.Schema<OpenMachineAppRequest>,
+  output: __S(337, __c21, 1) as any as S.Schema<OpenMachineAppResponse>,
   errors: [Forbidden, NotFound],
   serviceErrors: InstaboxServiceErrors,
   protocol: InstaboxProtocol,
@@ -1958,8 +1963,8 @@ export const publishPort: API.OperationMethod<
   PublishPortError,
   InstaboxOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(336, __c21, 0) as any as S.Schema<PublishPortRequest>,
-  output: __S(208, __c13, 0) as any as S.Schema<PublicPort>,
+  input: __S(352, __c22, 0) as any as S.Schema<PublishPortRequest>,
+  output: __S(224, __c14, 0) as any as S.Schema<PublicPort>,
   errors: [BadRequest, NotFound],
   serviceErrors: InstaboxServiceErrors,
   protocol: InstaboxProtocol,
@@ -1976,8 +1981,8 @@ export const putActivityLease: API.OperationMethod<
   PutActivityLeaseError,
   InstaboxOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(352, __c22, 0) as any as S.Schema<PutActivityLeaseRequest>,
-  output: __S(353, __c22, 1) as any as S.Schema<ActivityLease>,
+  input: __S(368, __c23, 0) as any as S.Schema<PutActivityLeaseRequest>,
+  output: __S(369, __c23, 1) as any as S.Schema<ActivityLease>,
   errors: [BadRequest, Forbidden, NotFound, Conflict],
   serviceErrors: InstaboxServiceErrors,
   protocol: InstaboxProtocol,
@@ -1994,8 +1999,8 @@ export const restoreMachine: API.OperationMethod<
   RestoreMachineError,
   InstaboxOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(368, __c23, 0) as any as S.Schema<RestoreMachineRequest>,
-  output: __S(657, __c41, 1) as any as S.Schema<Operation>,
+  input: __S(384, __c24, 0) as any as S.Schema<RestoreMachineRequest>,
+  output: __S(673, __c42, 1) as any as S.Schema<Operation>,
   errors: [BadRequest, Forbidden, NotFound, Conflict],
   serviceErrors: InstaboxServiceErrors,
   protocol: InstaboxProtocol,
@@ -2012,8 +2017,8 @@ export const resumeMachine: API.OperationMethod<
   ResumeMachineError,
   InstaboxOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(384, __c24, 0) as any as S.Schema<ResumeMachineRequest>,
-  output: __S(657, __c41, 1) as any as S.Schema<Operation>,
+  input: __S(400, __c25, 0) as any as S.Schema<ResumeMachineRequest>,
+  output: __S(673, __c42, 1) as any as S.Schema<Operation>,
   errors: [BadRequest, Forbidden, NotFound, Conflict],
   serviceErrors: InstaboxServiceErrors,
   protocol: InstaboxProtocol,
@@ -2030,8 +2035,8 @@ export const retryMachineApp: API.OperationMethod<
   RetryMachineAppError,
   InstaboxOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(400, __c25, 0) as any as S.Schema<RetryMachineAppRequest>,
-  output: __S(592, __c37, 0) as any as S.Schema<RetryMachineAppResponse>,
+  input: __S(416, __c26, 0) as any as S.Schema<RetryMachineAppRequest>,
+  output: __S(608, __c38, 0) as any as S.Schema<RetryMachineAppResponse>,
   errors: [Forbidden, NotFound],
   serviceErrors: InstaboxServiceErrors,
   protocol: InstaboxProtocol,
@@ -2048,8 +2053,8 @@ export const revokeMachineDesktopLinks: API.OperationMethod<
   RevokeMachineDesktopLinksError,
   InstaboxOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(416, __c26, 0) as any as S.Schema<RevokeMachineDesktopLinksRequest>,
-  output: __S(592, __c37, 0) as any as S.Schema<RevokeMachineDesktopLinksResponse>,
+  input: __S(432, __c27, 0) as any as S.Schema<RevokeMachineDesktopLinksRequest>,
+  output: __S(608, __c38, 0) as any as S.Schema<RevokeMachineDesktopLinksResponse>,
   errors: [Forbidden, NotFound],
   serviceErrors: InstaboxServiceErrors,
   protocol: InstaboxProtocol,
@@ -2066,8 +2071,8 @@ export const startMachine: API.OperationMethod<
   StartMachineError,
   InstaboxOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(432, __c27, 0) as any as S.Schema<StartMachineRequest>,
-  output: __S(657, __c41, 1) as any as S.Schema<Operation>,
+  input: __S(448, __c28, 0) as any as S.Schema<StartMachineRequest>,
+  output: __S(673, __c42, 1) as any as S.Schema<Operation>,
   errors: [BadRequest, Forbidden, NotFound, Conflict],
   serviceErrors: InstaboxServiceErrors,
   protocol: InstaboxProtocol,
@@ -2084,8 +2089,8 @@ export const stopMachine: API.OperationMethod<
   StopMachineError,
   InstaboxOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(448, __c28, 0) as any as S.Schema<StopMachineRequest>,
-  output: __S(657, __c41, 1) as any as S.Schema<Operation>,
+  input: __S(464, __c29, 0) as any as S.Schema<StopMachineRequest>,
+  output: __S(673, __c42, 1) as any as S.Schema<Operation>,
   errors: [BadRequest, Forbidden, NotFound, Conflict],
   serviceErrors: InstaboxServiceErrors,
   protocol: InstaboxProtocol,
@@ -2102,8 +2107,8 @@ export const suspendMachine: API.OperationMethod<
   SuspendMachineError,
   InstaboxOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(464, __c29, 0) as any as S.Schema<SuspendMachineRequest2>,
-  output: __S(657, __c41, 1) as any as S.Schema<Operation>,
+  input: __S(480, __c30, 0) as any as S.Schema<SuspendMachineRequest2>,
+  output: __S(673, __c42, 1) as any as S.Schema<Operation>,
   errors: [BadRequest, Forbidden, NotFound, Conflict],
   serviceErrors: InstaboxServiceErrors,
   protocol: InstaboxProtocol,
@@ -2120,8 +2125,8 @@ export const unpublishPort: API.OperationMethod<
   UnpublishPortError,
   InstaboxOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(480, __c30, 0) as any as S.Schema<UnpublishPortRequest>,
-  output: __S(592, __c37, 0) as any as S.Schema<UnpublishPortResponse>,
+  input: __S(496, __c31, 0) as any as S.Schema<UnpublishPortRequest>,
+  output: __S(608, __c38, 0) as any as S.Schema<UnpublishPortResponse>,
   errors: [NotFound],
   serviceErrors: InstaboxServiceErrors,
   protocol: InstaboxProtocol,
@@ -2138,8 +2143,8 @@ export const updateMachine: API.OperationMethod<
   UpdateMachineError,
   InstaboxOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(496, __c31, 0) as any as S.Schema<UpdateMachineRequest>,
-  output: __S(497, __c31, 1) as any as S.Schema<UpdateMachineResponse>,
+  input: __S(512, __c32, 0) as any as S.Schema<UpdateMachineRequest>,
+  output: __S(513, __c32, 1) as any as S.Schema<UpdateMachineResponse>,
   errors: [BadRequest, NotFound, Conflict],
   serviceErrors: InstaboxServiceErrors,
   protocol: InstaboxProtocol,
@@ -2156,8 +2161,8 @@ export const wakeMachine: API.OperationMethod<
   WakeMachineError,
   InstaboxOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(512, __c32, 0) as any as S.Schema<WakeMachineRequest2>,
-  output: __S(651, __c40, 11) as any as S.Schema<Machine>,
+  input: __S(528, __c33, 0) as any as S.Schema<WakeMachineRequest2>,
+  output: __S(667, __c41, 11) as any as S.Schema<Machine>,
   errors: [BadRequest, Forbidden, NotFound, Conflict],
   serviceErrors: InstaboxServiceErrors,
   protocol: InstaboxProtocol,
@@ -2174,8 +2179,8 @@ export const writeMachineFile: API.OperationMethod<
   WriteMachineFileError,
   InstaboxOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(560, __c35, 0) as any as S.Schema<WriteMachineFileRequest>,
-  output: __S(561, __c35, 1) as any as S.Schema<FileWritten>,
+  input: __S(576, __c36, 0) as any as S.Schema<WriteMachineFileRequest>,
+  output: __S(577, __c36, 1) as any as S.Schema<FileWritten>,
   errors: [BadRequest, Forbidden, NotFound, Conflict],
   serviceErrors: InstaboxServiceErrors,
   protocol: InstaboxProtocol,
@@ -2286,16 +2291,16 @@ function __c4(j: number): any {
           acceptMinimumLease: S.optional(S.Boolean),
           autoSuspendAfterSeconds: S.optional(S.Number),
           deleteAfterSeconds: S.optional(S.Number),
-          directSecrets: S.optional(__S(673, __c42, 1)),
+          directSecrets: S.optional(__S(689, __c43, 1)),
           elsewhere: S.optional(S.String),
           envSecrets: S.optional(__S(0, __c0, 0)),
           macPerMinute: S.optional(S.Boolean),
           maxRunMinutes: S.optional(S.Number),
           memMiB: S.optional(S.Number),
-          metadata: S.optional(__S(624, __c39, 0)),
+          metadata: S.optional(__S(640, __c40, 0)),
           name: S.optional(S.String),
-          networkPolicy: S.optional(__S(640, __c40, 0)),
-          secrets: S.optional(__S(674, __c42, 2)),
+          networkPolicy: S.optional(__S(656, __c41, 0)),
+          secrets: S.optional(__S(690, __c43, 2)),
           vcpus: S.optional(S.Number),
         }).pipe(T.Http({ method: "POST", uri: "/v1/machines/{id}/fork", code: 200 })),
       ).annotate({ identifier: "ForkMachineRequest" });
@@ -2319,9 +2324,19 @@ function __c6(j: number): any {
           id: S.String.pipe(T.Label()),
         }).pipe(T.Http({ method: "GET", uri: "/v1/machines/{id}/app", code: 200 })),
       ).annotate({ identifier: "GetMachineAppRequest" });
+    case 1:
+      return S.suspend(() => S.NullOr(__S(112, __c7, 0)).pipe(T.RawResponseRoot())).annotate({
+        identifier: "GetMachineAppResponse",
+      });
   }
 }
 function __c7(j: number): any {
+  switch (j) {
+    case 0:
+      return S.Record(S.String, S.Unknown);
+  }
+}
+function __c8(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2342,7 +2357,7 @@ function __c7(j: number): any {
         }),
       ).annotate({ identifier: "MachineFilesystem" });
     case 2:
-      return S.Array(__S(113, __c7, 1));
+      return S.Array(__S(129, __c8, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
@@ -2356,14 +2371,14 @@ function __c7(j: number): any {
     case 4:
       return S.suspend(() =>
         S.Struct({
-          filesystems: __S(114, __c7, 2),
+          filesystems: __S(130, __c8, 2),
           measuredAt: S.String,
-          warning: S.optional(__S(115, __c7, 3)),
+          warning: S.optional(__S(131, __c8, 3)),
         }),
       ).annotate({ identifier: "MachineDisk" });
   }
 }
-function __c8(j: number): any {
+function __c9(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2384,13 +2399,13 @@ function __c8(j: number): any {
         }),
       ).annotate({ identifier: "FileEntry" });
     case 2:
-      return S.Array(__S(129, __c8, 1));
+      return S.Array(__S(145, __c9, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
           binary: S.optional(S.Boolean),
           content: S.optional(S.String),
-          entries: S.optional(__S(130, __c8, 2)),
+          entries: S.optional(__S(146, __c9, 2)),
           modTime: S.String,
           mode: S.String,
           path: S.String,
@@ -2401,7 +2416,7 @@ function __c8(j: number): any {
       ).annotate({ identifier: "Files" });
   }
 }
-function __c9(j: number): any {
+function __c10(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2412,7 +2427,7 @@ function __c9(j: number): any {
         }).pipe(T.Http({ method: "GET", uri: "/v1/machines/{id}/logs", code: 200 })),
       ).annotate({ identifier: "GetMachineLogsRequest" });
     case 1:
-      return S.Array(__S(657, __c41, 1));
+      return S.Array(__S(673, __c42, 1));
     case 2:
       return S.suspend(() =>
         S.Struct({
@@ -2422,13 +2437,13 @@ function __c9(j: number): any {
           consoleUnavailable: S.optional(S.String),
           cursor: S.Number,
           machineId: S.String,
-          operations: __S(145, __c9, 1),
+          operations: __S(161, __c10, 1),
           state: S.String,
         }),
       ).annotate({ identifier: "MachineLogs" });
   }
 }
-function __c10(j: number): any {
+function __c11(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2438,7 +2453,7 @@ function __c10(j: number): any {
       ).annotate({ identifier: "InstallPortAgentRequest" });
   }
 }
-function __c11(j: number): any {
+function __c12(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2446,20 +2461,20 @@ function __c11(j: number): any {
       ).annotate({ identifier: "ListAllPublicPortsRequest" });
   }
 }
-function __c12(j: number): any {
+function __c13(j: number): any {
   switch (j) {
     case 0:
-      return S.Array(__S(208, __c13, 0));
+      return S.Array(__S(224, __c14, 0));
     case 1:
       return S.suspend(() =>
         S.Struct({
           enabled: S.Boolean,
-          ports: __S(192, __c12, 0),
+          ports: __S(208, __c13, 0),
         }),
       ).annotate({ identifier: "PublicPortList" });
   }
 }
-function __c13(j: number): any {
+function __c14(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2482,7 +2497,7 @@ function __c13(j: number): any {
       ).annotate({ identifier: "PublicPort" });
   }
 }
-function __c14(j: number): any {
+function __c15(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2499,7 +2514,7 @@ function __c14(j: number): any {
         }),
       ).annotate({ identifier: "ListAppTemplatesResponseBodyItemExtrasItem" });
     case 2:
-      return S.Array(__S(225, __c14, 1));
+      return S.Array(__S(241, __c15, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
@@ -2512,7 +2527,7 @@ function __c14(j: number): any {
         }),
       ).annotate({ identifier: "ListAppTemplatesResponseBodyItemModelsItem" });
     case 4:
-      return S.Array(__S(227, __c14, 3));
+      return S.Array(__S(243, __c15, 3));
     case 5:
       return S.suspend(() =>
         S.Struct({
@@ -2520,7 +2535,7 @@ function __c14(j: number): any {
           authors: S.optional(__S(0, __c0, 0)),
           availableGpu: S.optional(S.String),
           description: S.optional(S.String),
-          extras: S.optional(__S(226, __c14, 2)),
+          extras: S.optional(__S(242, __c15, 2)),
           gpus: __S(0, __c0, 0),
           iconUrl: S.optional(S.String),
           id: S.String,
@@ -2529,21 +2544,21 @@ function __c14(j: number): any {
           kind: S.optional(S.String),
           maxGpuCount: S.optional(S.Number),
           minGpuCount: S.Number,
-          models: S.optional(__S(228, __c14, 4)),
+          models: S.optional(__S(244, __c15, 4)),
           readmeUrl: S.optional(S.String),
           recipeUrl: S.optional(S.String),
           title: S.String,
         }),
       ).annotate({ identifier: "ListAppTemplatesResponseBodyItem" });
     case 6:
-      return S.Array(__S(229, __c14, 5));
+      return S.Array(__S(245, __c15, 5));
     case 7:
-      return S.suspend(() => __S(230, __c14, 6).pipe(T.RawResponseRoot())).annotate({
+      return S.suspend(() => __S(246, __c15, 6).pipe(T.RawResponseRoot())).annotate({
         identifier: "ListAppTemplatesResponse",
       });
   }
 }
-function __c15(j: number): any {
+function __c16(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2555,17 +2570,17 @@ function __c15(j: number): any {
         }).pipe(T.Http({ method: "GET", uri: "/v1/gpu-queue", code: 200 })),
       ).annotate({ identifier: "ListGPUQueueRequest" });
     case 1:
-      return S.Array(__S(544, __c34, 0));
+      return S.Array(__S(560, __c35, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          entries: __S(241, __c15, 1),
+          entries: __S(257, __c16, 1),
           nextCursor: S.optional(S.String),
         }),
       ).annotate({ identifier: "GPUQueueList" });
   }
 }
-function __c16(j: number): any {
+function __c17(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2576,17 +2591,17 @@ function __c16(j: number): any {
         }).pipe(T.Http({ method: "GET", uri: "/v1/machines", code: 200 })),
       ).annotate({ identifier: "ListMachinesRequest" });
     case 1:
-      return S.Array(__S(651, __c40, 11));
+      return S.Array(__S(667, __c41, 11));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          machines: __S(257, __c16, 1),
+          machines: __S(273, __c17, 1),
           nextCursor: S.NullOr(S.String),
         }),
       ).annotate({ identifier: "MachineList" });
   }
 }
-function __c17(j: number): any {
+function __c18(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2596,7 +2611,7 @@ function __c17(j: number): any {
       ).annotate({ identifier: "ListPublicPortsRequest" });
   }
 }
-function __c18(j: number): any {
+function __c19(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2609,23 +2624,23 @@ function __c18(j: number): any {
     case 2:
       return S.Array(S.Number);
     case 3:
-      return S.Array(__S(625, __c39, 1));
+      return S.Array(__S(641, __c40, 1));
     case 4:
       return S.suspend(() =>
         S.Struct({
-          counts: S.optional(__S(290, __c18, 2)),
+          counts: S.optional(__S(306, __c19, 2)),
           default: S.optional(S.Boolean),
           hourUSD: S.optional(S.Number),
           maxPerMachine: S.Number,
           memGiB: S.Number,
           model: S.String,
           queued: S.optional(S.Number),
-          sizes: __S(291, __c18, 3),
+          sizes: __S(307, __c19, 3),
           type: S.String,
         }),
       ).annotate({ identifier: "TemplateGPUType" });
     case 5:
-      return S.Array(__S(292, __c18, 4));
+      return S.Array(__S(308, __c19, 4));
     case 6:
       return S.suspend(() =>
         S.Struct({
@@ -2640,45 +2655,45 @@ function __c18(j: number): any {
       return S.suspend(() =>
         S.Struct({
           arch: S.String,
-          capabilities: S.optional(__S(289, __c18, 1)),
+          capabilities: S.optional(__S(305, __c19, 1)),
           creatable: S.optional(S.Boolean),
           default: S.optional(S.Boolean),
-          defaultSpec: __S(625, __c39, 1),
+          defaultSpec: __S(641, __c40, 1),
           description: S.optional(S.String),
           digest: S.String,
           gpu: S.optional(S.Boolean),
           gpuMode: S.optional(S.String),
-          gpuTypes: S.optional(__S(293, __c18, 5)),
-          halfLease: S.optional(__S(294, __c18, 6)),
+          gpuTypes: S.optional(__S(309, __c19, 5)),
+          halfLease: S.optional(__S(310, __c19, 6)),
           hidden: S.optional(S.Boolean),
           id: S.String,
           kernel: S.optional(S.String),
           latest: S.optional(S.Boolean),
           licenseVCPUHourUSD: S.optional(S.Number),
-          minimumLease: S.optional(__S(294, __c18, 6)),
+          minimumLease: S.optional(__S(310, __c19, 6)),
           os: S.optional(S.String),
           ownSize: S.optional(S.Boolean),
           pool: S.optional(S.String),
           preboot: S.optional(S.Boolean),
-          prebootSpecs: S.optional(__S(291, __c18, 3)),
+          prebootSpecs: S.optional(__S(307, __c19, 3)),
           restricted: S.optional(S.Boolean),
-          runtime: S.optional(__S(624, __c39, 0)),
-          sizes: S.optional(__S(291, __c18, 3)),
+          runtime: S.optional(__S(640, __c40, 0)),
+          sizes: S.optional(__S(307, __c19, 3)),
           staged: S.optional(S.Boolean),
           version: S.String,
         }),
       ).annotate({ identifier: "Template" });
     case 8:
-      return S.Array(__S(295, __c18, 7));
+      return S.Array(__S(311, __c19, 7));
     case 9:
       return S.suspend(() =>
         S.Struct({
-          templates: __S(296, __c18, 8),
+          templates: __S(312, __c19, 8),
         }),
       ).annotate({ identifier: "TemplateList" });
   }
 }
-function __c19(j: number): any {
+function __c20(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2690,22 +2705,20 @@ function __c19(j: number): any {
         }).pipe(T.Http({ method: "POST", uri: "/v1/machines/{id}/desktop", code: 200 })),
       ).annotate({ identifier: "MachineDesktopRequest" });
     case 1:
-      return S.Record(S.String, S.Unknown);
-    case 2:
       return S.suspend(() =>
         S.Struct({
-          args: S.optional(__S(305, __c19, 1)),
+          args: S.optional(__S(112, __c7, 0)),
           refused: S.optional(S.Boolean),
           time: S.String,
           tool: S.String,
         }),
       ).annotate({ identifier: "DesktopAction" });
+    case 2:
+      return S.Array(__S(321, __c20, 1));
     case 3:
-      return S.Array(__S(306, __c19, 2));
-    case 4:
       return S.suspend(() =>
         S.Struct({
-          actions: S.optional(__S(307, __c19, 3)),
+          actions: S.optional(__S(322, __c20, 2)),
           agentPausable: S.Boolean,
           controlError: S.optional(S.String),
           controller: S.optional(S.String),
@@ -2722,7 +2735,7 @@ function __c19(j: number): any {
       ).annotate({ identifier: "Desktop" });
   }
 }
-function __c20(j: number): any {
+function __c21(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2731,9 +2744,15 @@ function __c20(j: number): any {
           service: S.optional(S.String),
         }).pipe(T.Http({ method: "POST", uri: "/v1/machines/{id}/app/open", code: 200 })),
       ).annotate({ identifier: "OpenMachineAppRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          url: S.String.pipe(T.SensitiveValue({})),
+        }),
+      ).annotate({ identifier: "OpenMachineAppResponse" });
   }
 }
-function __c21(j: number): any {
+function __c22(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2748,7 +2767,7 @@ function __c21(j: number): any {
       ).annotate({ identifier: "PublishPortRequest" });
   }
 }
-function __c22(j: number): any {
+function __c23(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2770,7 +2789,7 @@ function __c22(j: number): any {
       ).annotate({ identifier: "ActivityLease" });
   }
 }
-function __c23(j: number): any {
+function __c24(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2788,7 +2807,7 @@ function __c23(j: number): any {
       ).annotate({ identifier: "RestoreMachineRequest" });
   }
 }
-function __c24(j: number): any {
+function __c25(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2802,7 +2821,7 @@ function __c24(j: number): any {
       ).annotate({ identifier: "ResumeMachineRequest" });
   }
 }
-function __c25(j: number): any {
+function __c26(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2812,7 +2831,7 @@ function __c25(j: number): any {
       ).annotate({ identifier: "RetryMachineAppRequest" });
   }
 }
-function __c26(j: number): any {
+function __c27(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2822,7 +2841,7 @@ function __c26(j: number): any {
       ).annotate({ identifier: "RevokeMachineDesktopLinksRequest" });
   }
 }
-function __c27(j: number): any {
+function __c28(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2835,7 +2854,7 @@ function __c27(j: number): any {
           host: S.optional(S.String),
           macPerMinute: S.optional(S.Boolean),
           memMiB: S.optional(S.Number),
-          queue: S.optional(__S(688, __c43, 0)),
+          queue: S.optional(__S(704, __c44, 0)),
           rescue: S.optional(S.Boolean),
           vault: S.optional(S.Boolean),
           vcpus: S.optional(S.Number),
@@ -2843,7 +2862,7 @@ function __c27(j: number): any {
       ).annotate({ identifier: "StartMachineRequest" });
   }
 }
-function __c28(j: number): any {
+function __c29(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2859,7 +2878,7 @@ function __c28(j: number): any {
       ).annotate({ identifier: "StopMachineRequest" });
   }
 }
-function __c29(j: number): any {
+function __c30(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2872,7 +2891,7 @@ function __c29(j: number): any {
       ).annotate({ identifier: "SuspendMachineRequest2" });
   }
 }
-function __c30(j: number): any {
+function __c31(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2883,7 +2902,7 @@ function __c30(j: number): any {
       ).annotate({ identifier: "UnpublishPortRequest" });
   }
 }
-function __c31(j: number): any {
+function __c32(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2899,9 +2918,9 @@ function __c31(j: number): any {
           deleteAfterSeconds: S.optional(S.Unknown),
           maxRunMinutes: S.optional(S.Number),
           memMiB: S.optional(S.Number),
-          metadata: S.optional(S.NullOr(__S(624, __c39, 0))),
+          metadata: S.optional(S.NullOr(__S(640, __c40, 0))),
           name: S.optional(S.String),
-          networkPolicy: S.optional(__S(640, __c40, 0)),
+          networkPolicy: S.optional(__S(656, __c41, 0)),
           persistentDiskGiB: S.optional(S.Number),
           rootDiskGiB: S.optional(S.Number),
           vault: S.optional(S.Boolean),
@@ -2909,10 +2928,10 @@ function __c31(j: number): any {
         }).pipe(T.Http({ method: "PATCH", uri: "/v1/machines/{id}", code: 200 })),
       ).annotate({ identifier: "UpdateMachineRequest" });
     case 1:
-      return S.Union([__S(651, __c40, 11), __S(657, __c41, 1)]);
+      return S.Union([__S(667, __c41, 11), __S(673, __c42, 1)]);
   }
 }
-function __c32(j: number): any {
+function __c33(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2922,7 +2941,7 @@ function __c32(j: number): any {
       ).annotate({ identifier: "WakeMachineRequest2" });
   }
 }
-function __c33(j: number): any {
+function __c34(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2935,7 +2954,7 @@ function __c33(j: number): any {
       ).annotate({ identifier: "CancelGPUQueueEntryRequest" });
   }
 }
-function __c34(j: number): any {
+function __c35(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2959,7 +2978,7 @@ function __c34(j: number): any {
       ).annotate({ identifier: "GPUQueueEntry" });
   }
 }
-function __c35(j: number): any {
+function __c36(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2990,7 +3009,7 @@ function __c35(j: number): any {
       ).annotate({ identifier: "FileWritten" });
   }
 }
-function __c36(j: number): any {
+function __c37(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3003,13 +3022,13 @@ function __c36(j: number): any {
       ).annotate({ identifier: "CancelMacQueueEntryRequest" });
   }
 }
-function __c37(j: number): any {
+function __c38(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() => S.Struct({})).annotate({ identifier: "CancelMacQueueEntryResponse" });
   }
 }
-function __c38(j: number): any {
+function __c39(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3018,7 +3037,7 @@ function __c38(j: number): any {
             S.String.pipe(T.Header("Idempotency-Key"), T.IdempotencyToken()),
           ),
           acceptMinimumLease: S.optional(S.Boolean),
-          agentAccounts: S.optional(__S(624, __c39, 0)),
+          agentAccounts: S.optional(__S(640, __c40, 0)),
           agentLogins: S.optional(__S(0, __c0, 0)),
           appModel: S.optional(S.String),
           appServices: S.optional(__S(0, __c0, 0)),
@@ -3027,8 +3046,8 @@ function __c38(j: number): any {
           autoSuspendAfterSeconds: S.optional(S.Number),
           deleteAfterSeconds: S.optional(S.Number),
           desiredState: S.optional(S.String),
-          directSecrets: S.optional(__S(673, __c42, 1)),
-          env: S.optional(__S(624, __c39, 0)),
+          directSecrets: S.optional(__S(689, __c43, 1)),
+          env: S.optional(__S(640, __c40, 0)),
           envSecrets: S.optional(__S(0, __c0, 0)),
           failFast: S.optional(S.Boolean),
           gpu: S.optional(S.String),
@@ -3038,16 +3057,16 @@ function __c38(j: number): any {
           macPerMinute: S.optional(S.Boolean),
           maxRunMinutes: S.optional(S.Number),
           memMiB: S.optional(S.Number),
-          metadata: S.optional(__S(624, __c39, 0)),
+          metadata: S.optional(__S(640, __c40, 0)),
           model: S.optional(S.String),
           name: S.optional(S.String),
-          networkPolicy: S.optional(__S(640, __c40, 0)),
+          networkPolicy: S.optional(__S(656, __c41, 0)),
           orgId: S.optional(S.String),
           persistentDiskGiB: S.optional(S.Number),
           pool: S.optional(S.String),
-          queue: S.optional(__S(688, __c43, 0)),
+          queue: S.optional(__S(704, __c44, 0)),
           rootDiskGiB: S.optional(S.Number),
-          secrets: S.optional(__S(674, __c42, 2)),
+          secrets: S.optional(__S(690, __c43, 2)),
           snapshotId: S.optional(S.String),
           templateId: S.optional(S.String),
           templateVersion: S.optional(S.String),
@@ -3057,7 +3076,7 @@ function __c38(j: number): any {
       ).annotate({ identifier: "CreateMachineRequest" });
   }
 }
-function __c39(j: number): any {
+function __c40(j: number): any {
   switch (j) {
     case 0:
       return S.Record(S.String, S.String);
@@ -3074,7 +3093,7 @@ function __c39(j: number): any {
       ).annotate({ identifier: "MachineSpec" });
   }
 }
-function __c40(j: number): any {
+function __c41(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3196,15 +3215,15 @@ function __c40(j: number): any {
     case 11:
       return S.suspend(() =>
         S.Struct({
-          abuseLock: S.optional(__S(641, __c40, 1)),
+          abuseLock: S.optional(__S(657, __c41, 1)),
           archiveAt: S.optional(S.NullOr(S.String)),
           autoSuspendAfterSeconds: S.NullOr(S.Number),
           autoSuspendedAt: S.optional(S.String),
-          ciJob: S.optional(__S(642, __c40, 2)),
+          ciJob: S.optional(__S(658, __c41, 2)),
           cooldownReason: S.optional(S.String),
           cooldownUntil: S.NullOr(S.String),
           createdAt: S.String,
-          createdByApp: S.optional(__S(643, __c40, 3)),
+          createdByApp: S.optional(__S(659, __c41, 3)),
           deleteAt: S.optional(S.NullOr(S.String)),
           desiredState: S.String,
           earlyAllowanceEnded: S.optional(S.Boolean),
@@ -3214,36 +3233,36 @@ function __c40(j: number): any {
           gpuRuntimeExpiredMinutes: S.optional(S.Number),
           guestUser: S.String,
           id: S.String,
-          image: S.optional(__S(644, __c40, 4)),
+          image: S.optional(__S(660, __c41, 4)),
           lastError: S.optional(__S(1, __c0, 1)),
-          lastOom: S.optional(__S(645, __c40, 5)),
-          lease: S.optional(__S(646, __c40, 6)),
+          lastOom: S.optional(__S(661, __c41, 5)),
+          lease: S.optional(__S(662, __c41, 6)),
           macPerMinute: S.optional(S.Boolean),
           maxRunMinutes: S.Number,
-          metadata: __S(624, __c39, 0),
+          metadata: __S(640, __c40, 0),
           name: S.String,
-          networkPolicy: S.optional(__S(640, __c40, 0)),
+          networkPolicy: S.optional(__S(656, __c41, 0)),
           oomKills: S.optional(S.Number),
           operationId: S.NullOr(S.String),
           orgId: S.String,
-          queue: S.optional(__S(647, __c40, 7)),
+          queue: S.optional(__S(663, __c41, 7)),
           readyAt: S.optional(S.String),
           revision: S.Number,
           runStartedAt: S.NullOr(S.String),
-          runtime: __S(648, __c40, 8),
-          snapshot: S.optional(__S(644, __c40, 4)),
-          spec: __S(625, __c39, 1),
+          runtime: __S(664, __c41, 8),
+          snapshot: S.optional(__S(660, __c41, 4)),
+          spec: __S(641, __c40, 1),
           state: S.String,
-          storage: __S(649, __c40, 9),
+          storage: __S(665, __c41, 9),
           suspendable: S.optional(S.Boolean),
-          template: __S(650, __c40, 10),
+          template: __S(666, __c41, 10),
           updatedAt: S.String,
           vault: S.Boolean,
         }),
       ).annotate({ identifier: "Machine" });
   }
 }
-function __c41(j: number): any {
+function __c42(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3261,13 +3280,13 @@ function __c41(j: number): any {
           forkInherited: S.optional(S.Boolean),
           forkMade: S.optional(S.String),
           id: S.String,
-          machine: S.optional(__S(651, __c40, 11)),
+          machine: S.optional(__S(667, __c41, 11)),
           machineId: S.String,
           phase: S.optional(S.String),
           scheduledAt: S.optional(S.String),
           state: S.String,
           trigger: S.optional(S.String),
-          twin: S.optional(__S(656, __c41, 0)),
+          twin: S.optional(__S(672, __c42, 0)),
           type: S.String,
           updatedAt: S.String,
           warnings: S.optional(__S(0, __c0, 0)),
@@ -3275,7 +3294,7 @@ function __c41(j: number): any {
       ).annotate({ identifier: "Operation" });
   }
 }
-function __c42(j: number): any {
+function __c43(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3286,12 +3305,12 @@ function __c42(j: number): any {
         }),
       ).annotate({ identifier: "DirectSecret" });
     case 1:
-      return S.Array(__S(672, __c42, 0));
+      return S.Array(__S(688, __c43, 0));
     case 2:
       return S.Union([S.String, __S(0, __c0, 0)]);
   }
 }
-function __c43(j: number): any {
+function __c44(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3303,7 +3322,7 @@ function __c43(j: number): any {
       ).annotate({ identifier: "QueueRequest" });
   }
 }
-function __c44(j: number): any {
+function __c45(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3325,7 +3344,7 @@ function __c44(j: number): any {
       ).annotate({ identifier: "CreateMachineAccessTicketResponse" });
   }
 }
-function __c45(j: number): any {
+function __c46(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3344,7 +3363,7 @@ function __c45(j: number): any {
       ).annotate({ identifier: "DesktopStream" });
   }
 }
-function __c46(j: number): any {
+function __c47(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
