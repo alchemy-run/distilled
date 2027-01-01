@@ -36,6 +36,16 @@
     },
     {
       "op": "add",
+      "path": "/shapes/com.convex.admin#StreamFunctionLogsRequest/members/sessionId/traits/smithy.api#documentation",
+      "value": "Filters by request only together with `clientRequestCounter`. With one of the two, Convex returns every log."
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.convex.admin#StreamFunctionLogsRequest/members/clientRequestCounter/traits/smithy.api#documentation",
+      "value": "Filters by request only together with `sessionId`. With one of the two, Convex returns every log."
+    },
+    {
+      "op": "add",
       "path": "/shapes/com.convex.admin#StreamFunctionLogsRequest/members/convexClient",
       "value": {
         "target": "smithy.api#String",

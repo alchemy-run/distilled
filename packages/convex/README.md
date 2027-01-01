@@ -182,7 +182,7 @@ also support both helpers.
 Allow a longer timeout. Pass `newCursor` to the next call even if `entries` is
 empty. A filter can exclude every entry while the cursor advances.
 To filter by request, supply both `sessionId` and `clientRequestCounter`.
-A partial filter or a null value fails locally with `InvalidInput`.
+With only one of them, Convex returns every log.
 
 `entry.logLines` contains text by default. Set `convexClient` to a supported
 CLI or dashboard version for [structured logs](https://github.com/convex/convex-backend/blob/main/npm-packages/convex/function-logs-openapi.json).

@@ -230,7 +230,9 @@ export interface StartImportUploadResponse {
 }
 export interface StreamFunctionLogsRequest {
   cursor: number;
+  /** Filters by request only together with `clientRequestCounter`. With one of the two, Convex returns every log. */
   sessionId?: string | undefined;
+  /** Filters by request only together with `sessionId`. With one of the two, Convex returns every log. */
   clientRequestCounter?: number | undefined;
   /** Convex returns structured log lines for supported CLI and dashboard versions. Omit for text lines. */
   convexClient?: string | undefined;

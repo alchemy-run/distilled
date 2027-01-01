@@ -24,7 +24,6 @@
 
 import { ConfigError } from "@distilled.cloud/core/errors";
 import type { ErrorOf } from "@distilled.cloud/core/protocol";
-import { InvalidInput, uriTemplate } from "@distilled.cloud/core/protocol-http";
 import {
   restProtocol,
   type RestErrorInfo,
@@ -34,7 +33,6 @@ import {
 import * as Effect from "effect/Effect";
 import type * as HttpClient from "effect/http/HttpClient";
 import * as Option from "effect/Option";
-import * as Predicate from "effect/Predicate";
 import * as Redacted from "effect/Redacted";
 import { Credentials, DEFAULT_API_BASE_URL, type Config } from "./credentials.ts";
 import { ConvexParseError, UnknownConvexError, type ConvexServiceError } from "./errors.ts";
@@ -146,36 +144,12 @@ export const ConvexPublicCliProtocol = /*@__PURE__*/ restProtocol({
 });
 
 /** Component administration, logs, and snapshots on a deployment. */
-const adminRest = /*@__PURE__*/ restProtocol({
+export const ConvexAdminProtocol = /*@__PURE__*/ restProtocol({
   credentials: withToken,
   baseUrl: (creds) => deploymentBaseUrl(creds, ""),
   headers: (creds) => ({ Authorization: `Convex ${Redacted.value(creds.token)}` }),
   ...shared,
 });
-
-export const ConvexAdminProtocol: typeof adminRest = {
-  // Use core's encode/send/decode path so calls and API.encodeRequest validate alike.
-  decode: (args) => adminRest.decode(args),
-  encode(args) {
-    const { input, inputAst } = args;
-    // Convex silently returns all logs if it receives only half a request ID.
-    if (uriTemplate(inputAst) === "/api/stream_function_logs" && Predicate.isObject(input)) {
-      const { sessionId, clientRequestCounter } = input;
-      if (
-        (sessionId !== undefined || clientRequestCounter !== undefined) &&
-        (typeof sessionId !== "string" || typeof clientRequestCounter !== "number")
-      )
-        return Effect.fail(
-          new InvalidInput({
-            member: typeof sessionId !== "string" ? "sessionId" : "clientRequestCounter",
-            message:
-              "Pass both sessionId and clientRequestCounter to filter function logs, or omit both.",
-          }),
-        );
-    }
-    return adminRest.encode(args);
-  },
-};
 
 /** Network checks use the deployment URL without sending credentials. */
 export type DiagnosticContext = ConvexOpContext;
