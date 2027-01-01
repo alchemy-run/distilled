@@ -11563,12 +11563,20 @@ export interface UserEventPayloadCase591 {
   /** Caller-reported surface, not proof of a browser interaction or consent. */
   source?: string | undefined;
 }
-export type UserEventPayloadCase592NextRepositoryScope = "all" | "none" | "selected";
+export type UserEventPayloadCase592NextRepositoryScope =
+  | "all"
+  | "none"
+  | "project-linked"
+  | "selected";
 /** Mirrors the `code-review` setting value in `@api/api-settings`. */
 export interface UserEventPayloadCase592Next {
   repositoryScope?: UserEventPayloadCase592NextRepositoryScope | undefined;
 }
-export type UserEventPayloadCase592PreviousRepositoryScope = "all" | "none" | "selected";
+export type UserEventPayloadCase592PreviousRepositoryScope =
+  | "all"
+  | "none"
+  | "project-linked"
+  | "selected";
 /** Mirrors the `code-review` setting value in `@api/api-settings`. */
 export interface UserEventPayloadCase592Previous {
   repositoryScope?: UserEventPayloadCase592PreviousRepositoryScope | undefined;
@@ -11582,7 +11590,11 @@ export interface UserEventPayloadCase592 {
 }
 export type UserEventPayloadCase593NextProjectIdsList = Array<string>;
 export type UserEventPayloadCase593NextProjectScope = "all" | "none" | "selected";
-export type UserEventPayloadCase593NextRepositoryScope = "all" | "none" | "selected";
+export type UserEventPayloadCase593NextRepositoryScope =
+  | "all"
+  | "none"
+  | "project-linked"
+  | "selected";
 /** Mirrors the `security-review` setting value in `@api/api-settings`. */
 export interface UserEventPayloadCase593Next {
   enabled: boolean;
@@ -11592,7 +11604,11 @@ export interface UserEventPayloadCase593Next {
 }
 export type UserEventPayloadCase593PreviousProjectIdsList = Array<string>;
 export type UserEventPayloadCase593PreviousProjectScope = "all" | "none" | "selected";
-export type UserEventPayloadCase593PreviousRepositoryScope = "all" | "none" | "selected";
+export type UserEventPayloadCase593PreviousRepositoryScope =
+  | "all"
+  | "none"
+  | "project-linked"
+  | "selected";
 /** Mirrors the `security-review` setting value in `@api/api-settings`. */
 export interface UserEventPayloadCase593Previous {
   enabled: boolean;
@@ -11607,7 +11623,11 @@ export interface UserEventPayloadCase593 {
   /** Mirrors the `security-review` setting value in `@api/api-settings`. */
   previous: UserEventPayloadCase593Previous;
 }
-export type UserEventPayloadCase594NextRepositoryScope = "all" | "none" | "selected";
+export type UserEventPayloadCase594NextRepositoryScope =
+  | "all"
+  | "none"
+  | "project-linked"
+  | "selected";
 export interface UserEventPayloadCase594Next {
   enabled: boolean;
   repositoryScope?: UserEventPayloadCase594NextRepositoryScope | undefined;
@@ -11618,7 +11638,11 @@ export interface UserEventPayloadCase594Next {
   repositoriesWithoutAttachScreenshots?: number | undefined;
   repositoriesWithoutAutofix?: number | undefined;
 }
-export type UserEventPayloadCase594PreviousRepositoryScope = "all" | "none" | "selected";
+export type UserEventPayloadCase594PreviousRepositoryScope =
+  | "all"
+  | "none"
+  | "project-linked"
+  | "selected";
 export interface UserEventPayloadCase594Previous {
   enabled: boolean;
   repositoryScope?: UserEventPayloadCase594PreviousRepositoryScope | undefined;
