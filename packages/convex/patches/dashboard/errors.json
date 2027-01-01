@@ -1,0 +1,730 @@
+{
+  "description": "Convex Cloud, 2026-12-30. Looking up a deleted project by slug returned 404 ProjectNotFound. WorkOS health returned 400 WorkOSEnvironmentNotProvisioned without an integration and 404 DeploymentNotFound after deletion. Listing staged members on a team without directory sync returned 404 DirectoryNotConfigured. On 2026-12-31, a team token returned 400 UsageAccessDenied for usage and 403 ServiceAccountCannotManageTeam or NotAllowed for restricted team settings. Session-only calls returned 403 WorkOSSessionRequired. Free-team tests returned 403 TooManyTeams and AuditLogsDisabled, 400 CannotMoveProjectAcrossFreeTeams, InvalidUsageStateChange, NoSubscriptionForTeam and ScheduledBackupsDisabled. Missing coupons, integrations and WorkOS environments returned 404 CouponNotFound, UnknownIntegration and EnvironmentNotFound.",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/shapes/com.convex.dashboard#AuditLogsDisabled",
+      "value": {
+        "type": "structure",
+        "members": {
+          "message": {
+            "target": "smithy.api#String"
+          }
+        },
+        "traits": {
+          "smithy.api#error": "client",
+          "smithy.api#httpError": 403,
+          "com.distilled.openapi#errorMatchers": [
+            {
+              "status": 403,
+              "body": {
+                "/code": "AuditLogsDisabled"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.convex.dashboard#CannotMoveProjectAcrossFreeTeams",
+      "value": {
+        "type": "structure",
+        "members": {
+          "message": {
+            "target": "smithy.api#String"
+          }
+        },
+        "traits": {
+          "smithy.api#error": "client",
+          "smithy.api#httpError": 400,
+          "com.distilled.openapi#errorMatchers": [
+            {
+              "status": 400,
+              "body": {
+                "/code": "CannotMoveProjectAcrossFreeTeams"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.convex.dashboard#CouponNotFound",
+      "value": {
+        "type": "structure",
+        "members": {
+          "message": {
+            "target": "smithy.api#String"
+          }
+        },
+        "traits": {
+          "smithy.api#error": "client",
+          "smithy.api#httpError": 404,
+          "com.distilled.openapi#errorMatchers": [
+            {
+              "status": 404,
+              "body": {
+                "/code": "CouponNotFound"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.convex.dashboard#DeploymentNotFound",
+      "value": {
+        "type": "structure",
+        "members": {
+          "message": {
+            "target": "smithy.api#String"
+          }
+        },
+        "traits": {
+          "smithy.api#error": "client",
+          "smithy.api#httpError": 404,
+          "com.distilled.openapi#errorMatchers": [
+            {
+              "body": {
+                "/code": "DeploymentNotFound"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.convex.dashboard#DirectoryNotConfigured",
+      "value": {
+        "type": "structure",
+        "members": {
+          "message": {
+            "target": "smithy.api#String"
+          }
+        },
+        "traits": {
+          "smithy.api#error": "client",
+          "smithy.api#httpError": 404,
+          "com.distilled.openapi#errorMatchers": [
+            {
+              "body": {
+                "/code": "DirectoryNotConfigured"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.convex.dashboard#EnvironmentNotFound",
+      "value": {
+        "type": "structure",
+        "members": {
+          "message": {
+            "target": "smithy.api#String"
+          }
+        },
+        "traits": {
+          "smithy.api#error": "client",
+          "smithy.api#httpError": 404,
+          "com.distilled.openapi#errorMatchers": [
+            {
+              "status": 404,
+              "body": {
+                "/code": "EnvironmentNotFound"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.convex.dashboard#InvalidUsageStateChange",
+      "value": {
+        "type": "structure",
+        "members": {
+          "message": {
+            "target": "smithy.api#String"
+          }
+        },
+        "traits": {
+          "smithy.api#error": "client",
+          "smithy.api#httpError": 400,
+          "com.distilled.openapi#errorMatchers": [
+            {
+              "status": 400,
+              "body": {
+                "/code": "InvalidUsageStateChange"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.convex.dashboard#NoSubscriptionForTeam",
+      "value": {
+        "type": "structure",
+        "members": {
+          "message": {
+            "target": "smithy.api#String"
+          }
+        },
+        "traits": {
+          "smithy.api#error": "client",
+          "smithy.api#httpError": 400,
+          "com.distilled.openapi#errorMatchers": [
+            {
+              "status": 400,
+              "body": {
+                "/code": "NoSubscriptionForTeam"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.convex.dashboard#NotAllowed",
+      "value": {
+        "type": "structure",
+        "members": {
+          "message": {
+            "target": "smithy.api#String"
+          }
+        },
+        "traits": {
+          "smithy.api#error": "client",
+          "smithy.api#httpError": 403,
+          "com.distilled.openapi#errorMatchers": [
+            {
+              "status": 403,
+              "body": {
+                "/code": "NotAllowed"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.convex.dashboard#ProjectNotFound",
+      "value": {
+        "type": "structure",
+        "members": {
+          "message": {
+            "target": "smithy.api#String"
+          }
+        },
+        "traits": {
+          "smithy.api#error": "client",
+          "smithy.api#httpError": 404,
+          "com.distilled.openapi#errorMatchers": [
+            {
+              "body": {
+                "/code": "ProjectNotFound"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.convex.dashboard#ScheduledBackupsDisabled",
+      "value": {
+        "type": "structure",
+        "members": {
+          "message": {
+            "target": "smithy.api#String"
+          }
+        },
+        "traits": {
+          "smithy.api#error": "client",
+          "smithy.api#httpError": 400,
+          "com.distilled.openapi#errorMatchers": [
+            {
+              "status": 400,
+              "body": {
+                "/code": "ScheduledBackupsDisabled"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.convex.dashboard#ServiceAccountCannotManageTeam",
+      "value": {
+        "type": "structure",
+        "members": {
+          "message": {
+            "target": "smithy.api#String"
+          }
+        },
+        "traits": {
+          "smithy.api#error": "client",
+          "smithy.api#httpError": 403,
+          "com.distilled.openapi#errorMatchers": [
+            {
+              "status": 403,
+              "body": {
+                "/code": "ServiceAccountCannotManageTeam"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.convex.dashboard#TooManyTeams",
+      "value": {
+        "type": "structure",
+        "members": {
+          "message": {
+            "target": "smithy.api#String"
+          }
+        },
+        "traits": {
+          "smithy.api#error": "client",
+          "smithy.api#httpError": 403,
+          "com.distilled.openapi#errorMatchers": [
+            {
+              "status": 403,
+              "body": {
+                "/code": "TooManyTeams"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.convex.dashboard#UnknownIntegration",
+      "value": {
+        "type": "structure",
+        "members": {
+          "message": {
+            "target": "smithy.api#String"
+          }
+        },
+        "traits": {
+          "smithy.api#error": "client",
+          "smithy.api#httpError": 404,
+          "com.distilled.openapi#errorMatchers": [
+            {
+              "status": 404,
+              "body": {
+                "/code": "UnknownIntegration"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.convex.dashboard#UsageAccessDenied",
+      "value": {
+        "type": "structure",
+        "members": {
+          "message": {
+            "target": "smithy.api#String"
+          }
+        },
+        "traits": {
+          "smithy.api#error": "client",
+          "smithy.api#httpError": 400,
+          "com.distilled.openapi#errorMatchers": [
+            {
+              "status": 400,
+              "body": {
+                "/code": "UsageAccessDenied"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.convex.dashboard#WorkOSEnvironmentNotProvisioned",
+      "value": {
+        "type": "structure",
+        "members": {
+          "message": {
+            "target": "smithy.api#String"
+          }
+        },
+        "traits": {
+          "smithy.api#error": "client",
+          "smithy.api#httpError": 400,
+          "com.distilled.openapi#errorMatchers": [
+            {
+              "body": {
+                "/code": "WorkOSEnvironmentNotProvisioned"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.convex.dashboard#WorkOSSessionRequired",
+      "value": {
+        "type": "structure",
+        "members": {
+          "message": {
+            "target": "smithy.api#String"
+          }
+        },
+        "traits": {
+          "smithy.api#error": "client",
+          "smithy.api#httpError": 403,
+          "com.distilled.openapi#errorMatchers": [
+            {
+              "status": 403,
+              "body": {
+                "/code": "WorkOSSessionRequired"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.convex.dashboard#CheckProjectEnvironmentHealth/errors",
+      "value": [
+        {
+          "target": "com.convex.dashboard#EnvironmentNotFound"
+        }
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.convex.dashboard#ConfigurePeriodicBackup/errors",
+      "value": [
+        {
+          "target": "com.convex.dashboard#ScheduledBackupsDisabled"
+        }
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.convex.dashboard#CreateTeam/errors",
+      "value": [
+        {
+          "target": "com.convex.dashboard#TooManyTeams"
+        }
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.convex.dashboard#DisablePeriodicBackup/errors",
+      "value": [
+        {
+          "target": "com.convex.dashboard#ScheduledBackupsDisabled"
+        }
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.convex.dashboard#GetAuditLogEvents/errors",
+      "value": [
+        {
+          "target": "com.convex.dashboard#AuditLogsDisabled"
+        }
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.convex.dashboard#GetCurrentSpend/errors",
+      "value": [
+        {
+          "target": "com.convex.dashboard#NoSubscriptionForTeam"
+        }
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.convex.dashboard#DashboardGetOptIns/errors",
+      "value": [
+        {
+          "target": "com.convex.dashboard#WorkOSSessionRequired"
+        }
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.convex.dashboard#GetDirectorySync/errors",
+      "value": [
+        {
+          "target": "com.convex.dashboard#NotAllowed"
+        }
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.convex.dashboard#GetDiscordAccounts/errors",
+      "value": [
+        {
+          "target": "com.convex.dashboard#WorkOSSessionRequired"
+        }
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.convex.dashboard#GetDiscordLoginUrl/errors",
+      "value": [
+        {
+          "target": "com.convex.dashboard#WorkOSSessionRequired"
+        }
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.convex.dashboard#GetDiscountedPlan/errors",
+      "value": [
+        {
+          "target": "com.convex.dashboard#CouponNotFound"
+        }
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.convex.dashboard#GetMemberData/errors",
+      "value": [
+        {
+          "target": "com.convex.dashboard#WorkOSSessionRequired"
+        }
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.convex.dashboard#GetMfaStatus/errors",
+      "value": [
+        {
+          "target": "com.convex.dashboard#WorkOSSessionRequired"
+        }
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.convex.dashboard#GetPreferences/errors",
+      "value": [
+        {
+          "target": "com.convex.dashboard#WorkOSSessionRequired"
+        }
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.convex.dashboard#GetProfile/errors",
+      "value": [
+        {
+          "target": "com.convex.dashboard#WorkOSSessionRequired"
+        }
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.convex.dashboard#GetProjectBySlug/errors",
+      "value": [
+        {
+          "target": "com.convex.dashboard#ProjectNotFound"
+        }
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.convex.dashboard#GetProjectWorkosEnvironment/errors",
+      "value": [
+        {
+          "target": "com.convex.dashboard#EnvironmentNotFound"
+        }
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.convex.dashboard#GetSso/errors",
+      "value": [
+        {
+          "target": "com.convex.dashboard#NotAllowed"
+        }
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.convex.dashboard#GetTeamCurrentBillingPeriod/errors",
+      "value": [
+        {
+          "target": "com.convex.dashboard#ServiceAccountCannotManageTeam"
+        }
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.convex.dashboard#GetTeamEntitlements/errors",
+      "value": [
+        {
+          "target": "com.convex.dashboard#ServiceAccountCannotManageTeam"
+        }
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.convex.dashboard#GetTeamIntegrationHealth/errors",
+      "value": [
+        {
+          "target": "com.convex.dashboard#UnknownIntegration"
+        }
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.convex.dashboard#GetTeamUsageState/errors",
+      "value": [
+        {
+          "target": "com.convex.dashboard#UsageAccessDenied"
+        }
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.convex.dashboard#GetTeamWorkosIntegration/errors",
+      "value": [
+        {
+          "target": "com.convex.dashboard#NotAllowed"
+        }
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.convex.dashboard#GetWorkosEnvironmentHealth/errors",
+      "value": [
+        {
+          "target": "com.convex.dashboard#DeploymentNotFound"
+        },
+        {
+          "target": "com.convex.dashboard#WorkOSEnvironmentNotProvisioned"
+        }
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.convex.dashboard#GetWorkosTeamHealth/errors",
+      "value": [
+        {
+          "target": "com.convex.dashboard#NotAllowed"
+        }
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.convex.dashboard#ListActivePlans/errors",
+      "value": [
+        {
+          "target": "com.convex.dashboard#ServiceAccountCannotManageTeam"
+        }
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.convex.dashboard#ListAgents/errors",
+      "value": [
+        {
+          "target": "com.convex.dashboard#WorkOSSessionRequired"
+        }
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.convex.dashboard#ListDirectorySyncGroups/errors",
+      "value": [
+        {
+          "target": "com.convex.dashboard#NotAllowed"
+        }
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.convex.dashboard#ListPotentialVercelTeamsDashboard/errors",
+      "value": [
+        {
+          "target": "com.convex.dashboard#WorkOSSessionRequired"
+        }
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.convex.dashboard#ListProfileEmails/errors",
+      "value": [
+        {
+          "target": "com.convex.dashboard#WorkOSSessionRequired"
+        }
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.convex.dashboard#ListStagedDirectoryMembers/errors",
+      "value": [
+        {
+          "target": "com.convex.dashboard#DirectoryNotConfigured"
+        },
+        {
+          "target": "com.convex.dashboard#NotAllowed"
+        }
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.convex.dashboard#ListTeamDomains/errors",
+      "value": [
+        {
+          "target": "com.convex.dashboard#NotAllowed"
+        }
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.convex.dashboard#ListTeamIntegrations/errors",
+      "value": [
+        {
+          "target": "com.convex.dashboard#NotAllowed"
+        }
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.convex.dashboard#TransferProject/errors",
+      "value": [
+        {
+          "target": "com.convex.dashboard#CannotMoveProjectAcrossFreeTeams"
+        }
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.convex.dashboard#UnpauseDeployments/errors",
+      "value": [
+        {
+          "target": "com.convex.dashboard#InvalidUsageStateChange"
+        }
+      ]
+    }
+  ]
+}

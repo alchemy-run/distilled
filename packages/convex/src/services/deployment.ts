@@ -2636,7 +2636,7 @@ function __c28(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          items: __S(233, __c29, 1),
+          items: __S(233, __c29, 1).pipe(T.SensitiveValue({})),
         }),
       ).annotate({ identifier: "ListAllEnvVarsResponse" });
   }
@@ -2720,7 +2720,7 @@ function __c32(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          environmentVariables: __S(256, __c32, 0),
+          environmentVariables: __S(256, __c32, 0).pipe(T.SensitiveValue({})),
         }),
       ).annotate({ identifier: "ListEnvVarsResponse" });
   }
@@ -2760,7 +2760,7 @@ function __c35(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          changes: __S(233, __c29, 1),
+          changes: __S(233, __c29, 1).pipe(T.SensitiveValue({})),
           dryRun: S.optional(S.Boolean),
         }).pipe(T.Http({ method: "PATCH", uri: "/environment_variables", code: 200 })),
       ).annotate({ identifier: "PatchEnvironmentVariablesRequest" });
@@ -2948,7 +2948,7 @@ function __c44(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          changes: __S(353, __c44, 1),
+          changes: __S(353, __c44, 1).pipe(T.SensitiveValue({})),
         }).pipe(T.Http({ method: "POST", uri: "/update_environment_variables", code: 200 })),
       ).annotate({ identifier: "UpdateEnvironmentVariablesRequest" });
   }

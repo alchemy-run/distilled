@@ -1,0 +1,411 @@
+{
+  "description": "Convex CLI 1.52.0 (https://unpkg.com/convex@1.52.0/src/cli/lib/login.ts) uses Issuer.discover, deviceAuthorization and handle.poll with public client authentication. Its bundled openid-client submits form-encoded client_id and scope=openid, then client_id, device_code and the RFC 8628 grant type. On 2026-12-30 GET https://auth.convex.dev/.well-known/openid-configuration advertised the two endpoints. POST /oauth2/device_authorization returned 200 with device_code, user_code, verification_uri, verification_uri_complete, expires_in and interval. The first poll after the interval returned HTTP 400 with error authorization_pending. Success fields follow RFC 8628 section 3.5, RFC 6749 section 5.1 and the CLI token reader. Keep codes, the complete verification URL and tokens sensitive. As in login.ts, start one device flow per sign-in and leave each poll to the caller. RFC 8628 sections 3.2 and 3.5 describe code issuance and require clients to respect the polling interval, including backoff on timeouts.",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/shapes/com.convex.cli#OpenIdValues",
+      "value": {
+        "type": "list",
+        "member": {
+          "target": "smithy.api#String"
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.convex.cli#GetOpenIdConfigurationRequest",
+      "value": {
+        "type": "structure",
+        "members": {},
+        "traits": {
+          "smithy.api#input": {}
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.convex.cli#GetOpenIdConfigurationResponse",
+      "value": {
+        "type": "structure",
+        "members": {
+          "issuer": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#required": {}
+            }
+          },
+          "authorization_endpoint": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#required": {}
+            }
+          },
+          "device_authorization_endpoint": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#required": {}
+            }
+          },
+          "token_endpoint": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#required": {}
+            }
+          },
+          "jwks_uri": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#required": {}
+            }
+          },
+          "userinfo_endpoint": {
+            "target": "smithy.api#String",
+            "traits": {}
+          },
+          "introspection_endpoint": {
+            "target": "smithy.api#String",
+            "traits": {}
+          },
+          "revocation_endpoint": {
+            "target": "smithy.api#String",
+            "traits": {}
+          },
+          "grant_types_supported": {
+            "target": "com.convex.cli#OpenIdValues",
+            "traits": {}
+          },
+          "scopes_supported": {
+            "target": "com.convex.cli#OpenIdValues",
+            "traits": {}
+          },
+          "response_types_supported": {
+            "target": "com.convex.cli#OpenIdValues",
+            "traits": {}
+          },
+          "subject_types_supported": {
+            "target": "com.convex.cli#OpenIdValues",
+            "traits": {}
+          },
+          "id_token_signing_alg_values_supported": {
+            "target": "com.convex.cli#OpenIdValues",
+            "traits": {}
+          },
+          "code_challenge_methods_supported": {
+            "target": "com.convex.cli#OpenIdValues",
+            "traits": {}
+          },
+          "token_endpoint_auth_methods_supported": {
+            "target": "com.convex.cli#OpenIdValues",
+            "traits": {}
+          },
+          "revocation_endpoint_auth_methods_supported": {
+            "target": "com.convex.cli#OpenIdValues",
+            "traits": {}
+          },
+          "authorization_response_iss_parameter_supported": {
+            "target": "smithy.api#Boolean",
+            "traits": {}
+          }
+        },
+        "traits": {
+          "smithy.api#output": {}
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.convex.cli#GetOpenIdConfiguration",
+      "value": {
+        "type": "operation",
+        "input": {
+          "target": "com.convex.cli#GetOpenIdConfigurationRequest"
+        },
+        "output": {
+          "target": "com.convex.cli#GetOpenIdConfigurationResponse"
+        },
+        "traits": {
+          "smithy.api#unstable": {},
+          "smithy.api#auth": [],
+          "smithy.api#http": {
+            "method": "GET",
+            "uri": "/.well-known/openid-configuration",
+            "server": "auth.convex.dev",
+            "code": 200
+          },
+          "smithy.api#documentation": "Read the Convex issuer's discovery metadata. The device operations use the fixed Convex issuer."
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.convex.cli#ConvexCli/operations/-",
+      "value": {
+        "target": "com.convex.cli#GetOpenIdConfiguration"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.convex.cli#StartDeviceAuthorizationRequest",
+      "value": {
+        "type": "structure",
+        "members": {
+          "client_id": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#required": {}
+            }
+          },
+          "scope": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#required": {}
+            }
+          }
+        },
+        "traits": {
+          "smithy.api#input": {}
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.convex.cli#StartDeviceAuthorizationResponse",
+      "value": {
+        "type": "structure",
+        "members": {
+          "device_code": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#required": {},
+              "smithy.api#sensitive": {}
+            }
+          },
+          "user_code": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#required": {},
+              "smithy.api#sensitive": {}
+            }
+          },
+          "verification_uri": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#required": {}
+            }
+          },
+          "verification_uri_complete": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#sensitive": {}
+            }
+          },
+          "expires_in": {
+            "target": "smithy.api#Integer",
+            "traits": {
+              "smithy.api#required": {}
+            }
+          },
+          "interval": {
+            "target": "smithy.api#Integer",
+            "traits": {}
+          }
+        },
+        "traits": {
+          "smithy.api#output": {}
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.convex.cli#StartDeviceAuthorization",
+      "value": {
+        "type": "operation",
+        "input": {
+          "target": "com.convex.cli#StartDeviceAuthorizationRequest"
+        },
+        "output": {
+          "target": "com.convex.cli#StartDeviceAuthorizationResponse"
+        },
+        "traits": {
+          "smithy.api#unstable": {},
+          "smithy.api#auth": [],
+          "smithy.api#http": {
+            "method": "POST",
+            "uri": "/oauth2/device_authorization",
+            "server": "auth.convex.dev",
+            "code": 200,
+            "contentType": "form-urlencoded"
+          },
+          "smithy.api#documentation": "Request a device code. The CLI sends scope openid. Show the user the verification URL and user code, and keep the device code private.",
+          "distilled.retry#policy": {
+            "maxAttempts": 1
+          }
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.convex.cli#ConvexCli/operations/-",
+      "value": {
+        "target": "com.convex.cli#StartDeviceAuthorization"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.convex.cli#DeviceCodeGrant",
+      "value": {
+        "type": "enum",
+        "members": {
+          "DEVICE_CODE": {
+            "target": "smithy.api#Unit",
+            "traits": {
+              "smithy.api#enumValue": "urn:ietf:params:oauth:grant-type:device_code"
+            }
+          }
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.convex.cli#AuthorizationPending",
+      "value": {
+        "type": "structure",
+        "members": {
+          "message": {
+            "target": "smithy.api#String",
+            "traits": {}
+          }
+        },
+        "traits": {
+          "smithy.api#error": "client",
+          "smithy.api#httpError": 400,
+          "com.distilled.openapi#errorMatchers": [
+            {
+              "status": 400,
+              "body": {
+                "/error": "authorization_pending"
+              }
+            }
+          ],
+          "smithy.api#documentation": "The user has not completed device authorization. Wait for the polling interval before checking again."
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.convex.cli#ExchangeDeviceCodeRequest",
+      "value": {
+        "type": "structure",
+        "members": {
+          "client_id": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#required": {}
+            }
+          },
+          "device_code": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#required": {},
+              "smithy.api#sensitive": {}
+            }
+          },
+          "grant_type": {
+            "target": "com.convex.cli#DeviceCodeGrant",
+            "traits": {
+              "smithy.api#required": {}
+            }
+          }
+        },
+        "traits": {
+          "smithy.api#input": {}
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.convex.cli#ExchangeDeviceCodeResponse",
+      "value": {
+        "type": "structure",
+        "members": {
+          "access_token": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#required": {},
+              "smithy.api#sensitive": {}
+            }
+          },
+          "token_type": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#required": {}
+            }
+          },
+          "expires_in": {
+            "target": "smithy.api#Integer",
+            "traits": {}
+          },
+          "scope": {
+            "target": "smithy.api#String",
+            "traits": {}
+          },
+          "id_token": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#sensitive": {}
+            }
+          },
+          "refresh_token": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#sensitive": {}
+            }
+          }
+        },
+        "traits": {
+          "smithy.api#output": {}
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.convex.cli#ExchangeDeviceCode",
+      "value": {
+        "type": "operation",
+        "input": {
+          "target": "com.convex.cli#ExchangeDeviceCodeRequest"
+        },
+        "output": {
+          "target": "com.convex.cli#ExchangeDeviceCodeResponse"
+        },
+        "errors": [
+          {
+            "target": "com.convex.cli#AuthorizationPending"
+          }
+        ],
+        "traits": {
+          "smithy.api#unstable": {},
+          "smithy.api#auth": [],
+          "smithy.api#http": {
+            "method": "POST",
+            "uri": "/oauth2/token",
+            "server": "auth.convex.dev",
+            "code": 200,
+            "contentType": "form-urlencoded"
+          },
+          "smithy.api#documentation": "Exchange a device code once. Respect the issuer's polling interval and expiry.",
+          "distilled.retry#policy": {
+            "maxAttempts": 1
+          }
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.convex.cli#ConvexCli/operations/-",
+      "value": {
+        "target": "com.convex.cli#ExchangeDeviceCode"
+      }
+    }
+  ]
+}

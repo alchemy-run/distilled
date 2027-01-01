@@ -1,0 +1,670 @@
+{
+  "description": "Official Convex CLI 1.52.0 (https://unpkg.com/convex@1.52.0/src/cli/). lib/convexExport.ts requests and streams a ZIP. lib/convexImport.ts uploads 1-based parts as application/octet-stream and submits the ordered tokens. See also convex-backend crates/local_backend/src/snapshot_import.rs for the token types. These are distinct from the /api/v1 jobs. Local backend, 2026-12-30. A second ZIP request returned 400 ExportInProgress, which lib/convexExport.ts checks explicitly. Downloading an invalid snapshot timestamp returned 400 BadSnapshotId and timestamp 1 returned 404 ExportNotFound. Performing an import with an invalid ID returned 400 InvalidImport. Finishing a JSON Lines upload with a malformed table name returned 400 ImportInvalidName. A CSV without a table name or a ZIP with a table name returned 400 InvalidName. Local Convex backend 26984c6. Dropping the first successful response created two export records for one requestZipExport, two distinct upload tokens for one startImportUpload and two separate pending import jobs for one finishImportUpload. Send each request once by default.",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/shapes/com.convex.admin#RequestZipExportRequest",
+      "value": {
+        "type": "structure",
+        "members": {
+          "includeStorage": {
+            "target": "smithy.api#Boolean",
+            "traits": {
+              "smithy.api#required": {},
+              "smithy.api#httpQuery": "includeStorage"
+            }
+          }
+        },
+        "traits": {
+          "smithy.api#input": {}
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.convex.admin#RequestZipExport",
+      "value": {
+        "type": "operation",
+        "input": {
+          "target": "com.convex.admin#RequestZipExportRequest"
+        },
+        "output": {
+          "target": "smithy.api#Unit"
+        },
+        "traits": {
+          "smithy.api#http": {
+            "method": "POST",
+            "uri": "/api/export/request/zip",
+            "code": 200
+          },
+          "smithy.api#unstable": {},
+          "distilled.retry#policy": {
+            "maxAttempts": 1
+          }
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.convex.admin#ConvexAdmin/operations/-",
+      "value": {
+        "target": "com.convex.admin#RequestZipExport"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.convex.admin#DownloadZipExportRequest",
+      "value": {
+        "type": "structure",
+        "members": {
+          "snapshotExportTs": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#required": {},
+              "smithy.api#httpLabel": {}
+            }
+          }
+        },
+        "traits": {
+          "smithy.api#input": {}
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.convex.admin#DownloadZipExportResponse",
+      "value": {
+        "type": "structure",
+        "members": {
+          "body": {
+            "target": "smithy.api#Blob",
+            "traits": {
+              "smithy.api#required": {},
+              "com.distilled.openapi#rawResponse": {}
+            }
+          }
+        },
+        "traits": {
+          "smithy.api#output": {}
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.convex.admin#DownloadZipExport",
+      "value": {
+        "type": "operation",
+        "input": {
+          "target": "com.convex.admin#DownloadZipExportRequest"
+        },
+        "output": {
+          "target": "com.convex.admin#DownloadZipExportResponse"
+        },
+        "traits": {
+          "smithy.api#http": {
+            "method": "GET",
+            "uri": "/api/export/zip/{snapshotExportTs}",
+            "code": 200
+          },
+          "smithy.api#unstable": {},
+          "smithy.api#documentation": "Download a snapshot using its exact timestamp as a decimal string."
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.convex.admin#ConvexAdmin/operations/-",
+      "value": {
+        "target": "com.convex.admin#DownloadZipExport"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.convex.admin#StartImportUploadResponse",
+      "value": {
+        "type": "structure",
+        "members": {
+          "uploadToken": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#required": {},
+              "smithy.api#sensitive": {}
+            }
+          }
+        },
+        "traits": {
+          "smithy.api#output": {}
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.convex.admin#StartImportUpload",
+      "value": {
+        "type": "operation",
+        "input": {
+          "target": "smithy.api#Unit"
+        },
+        "output": {
+          "target": "com.convex.admin#StartImportUploadResponse"
+        },
+        "traits": {
+          "smithy.api#http": {
+            "method": "POST",
+            "uri": "/api/import/start_upload",
+            "code": 200
+          },
+          "smithy.api#unstable": {},
+          "distilled.retry#policy": {
+            "maxAttempts": 1
+          }
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.convex.admin#ConvexAdmin/operations/-",
+      "value": {
+        "target": "com.convex.admin#StartImportUpload"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.convex.admin#UploadImportPartRequest",
+      "value": {
+        "type": "structure",
+        "members": {
+          "uploadToken": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#required": {},
+              "smithy.api#sensitive": {},
+              "smithy.api#httpQuery": "uploadToken"
+            }
+          },
+          "partNumber": {
+            "target": "smithy.api#Integer",
+            "traits": {
+              "smithy.api#required": {},
+              "smithy.api#httpQuery": "partNumber"
+            }
+          },
+          "body": {
+            "target": "smithy.api#Blob",
+            "traits": {
+              "smithy.api#required": {},
+              "smithy.api#httpPayload": {}
+            }
+          }
+        },
+        "traits": {
+          "smithy.api#input": {}
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.convex.admin#UploadImportPartResponse",
+      "value": {
+        "type": "structure",
+        "members": {
+          "body": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#required": {},
+              "smithy.api#sensitive": {},
+              "com.distilled.openapi#rawResponse": {}
+            }
+          }
+        },
+        "traits": {
+          "smithy.api#output": {}
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.convex.admin#UploadImportPart",
+      "value": {
+        "type": "operation",
+        "input": {
+          "target": "com.convex.admin#UploadImportPartRequest"
+        },
+        "output": {
+          "target": "com.convex.admin#UploadImportPartResponse"
+        },
+        "traits": {
+          "smithy.api#http": {
+            "method": "POST",
+            "uri": "/api/import/upload_part",
+            "code": 200,
+            "bodyMediaType": "application/octet-stream"
+          },
+          "smithy.api#unstable": {},
+          "smithy.api#documentation": "Upload a binary part and retain the returned part token."
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.convex.admin#ConvexAdmin/operations/-",
+      "value": {
+        "target": "com.convex.admin#UploadImportPart"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.convex.admin#ImportMode",
+      "value": {
+        "type": "enum",
+        "members": {
+          "REQUIREEMPTY": {
+            "target": "smithy.api#Unit",
+            "traits": {
+              "smithy.api#enumValue": "requireEmpty"
+            }
+          },
+          "APPEND": {
+            "target": "smithy.api#Unit",
+            "traits": {
+              "smithy.api#enumValue": "append"
+            }
+          },
+          "REPLACE": {
+            "target": "smithy.api#Unit",
+            "traits": {
+              "smithy.api#enumValue": "replace"
+            }
+          },
+          "REPLACEALL": {
+            "target": "smithy.api#Unit",
+            "traits": {
+              "smithy.api#enumValue": "replaceAll"
+            }
+          }
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.convex.admin#ImportFormat",
+      "value": {
+        "type": "enum",
+        "members": {
+          "CSV": {
+            "target": "smithy.api#Unit",
+            "traits": {
+              "smithy.api#enumValue": "csv"
+            }
+          },
+          "JSONLINES": {
+            "target": "smithy.api#Unit",
+            "traits": {
+              "smithy.api#enumValue": "jsonLines"
+            }
+          },
+          "JSONARRAY": {
+            "target": "smithy.api#Unit",
+            "traits": {
+              "smithy.api#enumValue": "jsonArray"
+            }
+          },
+          "ZIP": {
+            "target": "smithy.api#Unit",
+            "traits": {
+              "smithy.api#enumValue": "zip"
+            }
+          }
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.convex.admin#ImportOptions",
+      "value": {
+        "type": "structure",
+        "members": {
+          "mode": {
+            "target": "com.convex.admin#ImportMode",
+            "traits": {
+              "smithy.api#required": {}
+            }
+          },
+          "format": {
+            "target": "com.convex.admin#ImportFormat",
+            "traits": {
+              "smithy.api#required": {}
+            }
+          },
+          "tableName": {
+            "target": "smithy.api#String",
+            "traits": {}
+          },
+          "componentPath": {
+            "target": "smithy.api#String",
+            "traits": {}
+          }
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.convex.admin#PartTokens",
+      "value": {
+        "type": "list",
+        "member": {
+          "target": "smithy.api#String",
+          "traits": {
+            "smithy.api#sensitive": {}
+          }
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.convex.admin#FinishImportUploadRequest",
+      "value": {
+        "type": "structure",
+        "members": {
+          "import": {
+            "target": "com.convex.admin#ImportOptions",
+            "traits": {
+              "smithy.api#required": {}
+            }
+          },
+          "uploadToken": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#required": {},
+              "smithy.api#sensitive": {}
+            }
+          },
+          "partTokens": {
+            "target": "com.convex.admin#PartTokens",
+            "traits": {
+              "smithy.api#required": {}
+            }
+          }
+        },
+        "traits": {
+          "smithy.api#input": {}
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.convex.admin#FinishImportUploadResponse",
+      "value": {
+        "type": "structure",
+        "members": {
+          "importId": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#required": {}
+            }
+          }
+        },
+        "traits": {
+          "smithy.api#output": {}
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.convex.admin#FinishImportUpload",
+      "value": {
+        "type": "operation",
+        "input": {
+          "target": "com.convex.admin#FinishImportUploadRequest"
+        },
+        "output": {
+          "target": "com.convex.admin#FinishImportUploadResponse"
+        },
+        "traits": {
+          "smithy.api#http": {
+            "method": "POST",
+            "uri": "/api/import/finish_upload",
+            "code": 200
+          },
+          "smithy.api#unstable": {},
+          "distilled.retry#policy": {
+            "maxAttempts": 1
+          }
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.convex.admin#ConvexAdmin/operations/-",
+      "value": {
+        "target": "com.convex.admin#FinishImportUpload"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.convex.admin#PerformImportRequest",
+      "value": {
+        "type": "structure",
+        "members": {
+          "importId": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#required": {}
+            }
+          }
+        },
+        "traits": {
+          "smithy.api#input": {}
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.convex.admin#PerformImport",
+      "value": {
+        "type": "operation",
+        "input": {
+          "target": "com.convex.admin#PerformImportRequest"
+        },
+        "output": {
+          "target": "smithy.api#Unit"
+        },
+        "traits": {
+          "smithy.api#http": {
+            "method": "POST",
+            "uri": "/api/perform_import",
+            "code": 200
+          },
+          "smithy.api#unstable": {}
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.convex.admin#ConvexAdmin/operations/-",
+      "value": {
+        "target": "com.convex.admin#PerformImport"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.convex.admin#ImportInvalidName",
+      "value": {
+        "type": "structure",
+        "members": {
+          "message": {
+            "target": "smithy.api#String"
+          }
+        },
+        "traits": {
+          "smithy.api#error": "client",
+          "smithy.api#httpError": 400,
+          "com.distilled.openapi#errorMatchers": [
+            {
+              "body": {
+                "/code": "ImportInvalidName"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.convex.admin#InvalidName",
+      "value": {
+        "type": "structure",
+        "members": {
+          "message": {
+            "target": "smithy.api#String"
+          }
+        },
+        "traits": {
+          "smithy.api#error": "client",
+          "smithy.api#httpError": 400,
+          "com.distilled.openapi#errorMatchers": [
+            {
+              "body": {
+                "/code": "InvalidName"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.convex.admin#BadSnapshotId",
+      "value": {
+        "type": "structure",
+        "members": {
+          "message": {
+            "target": "smithy.api#String"
+          }
+        },
+        "traits": {
+          "smithy.api#error": "client",
+          "smithy.api#httpError": 400,
+          "com.distilled.openapi#errorMatchers": [
+            {
+              "body": {
+                "/code": "BadSnapshotId"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.convex.admin#ExportInProgress",
+      "value": {
+        "type": "structure",
+        "members": {
+          "message": {
+            "target": "smithy.api#String"
+          }
+        },
+        "traits": {
+          "smithy.api#error": "client",
+          "smithy.api#httpError": 400,
+          "com.distilled.openapi#errorMatchers": [
+            {
+              "body": {
+                "/code": "ExportInProgress"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.convex.admin#ExportNotFound",
+      "value": {
+        "type": "structure",
+        "members": {
+          "message": {
+            "target": "smithy.api#String"
+          }
+        },
+        "traits": {
+          "smithy.api#error": "client",
+          "smithy.api#httpError": 404,
+          "com.distilled.openapi#errorMatchers": [
+            {
+              "body": {
+                "/code": "ExportNotFound"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.convex.admin#InvalidImport",
+      "value": {
+        "type": "structure",
+        "members": {
+          "message": {
+            "target": "smithy.api#String"
+          }
+        },
+        "traits": {
+          "smithy.api#error": "client",
+          "smithy.api#httpError": 400,
+          "com.distilled.openapi#errorMatchers": [
+            {
+              "body": {
+                "/code": "InvalidImport"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.convex.admin#DownloadZipExport/errors",
+      "value": [
+        {
+          "target": "com.convex.admin#BadSnapshotId"
+        },
+        {
+          "target": "com.convex.admin#ExportNotFound"
+        }
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.convex.admin#PerformImport/errors",
+      "value": [
+        {
+          "target": "com.convex.admin#InvalidImport"
+        }
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.convex.admin#RequestZipExport/errors",
+      "value": [
+        {
+          "target": "com.convex.admin#ExportInProgress"
+        }
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.convex.admin#FinishImportUpload/errors",
+      "value": [
+        {
+          "target": "com.convex.admin#ImportInvalidName"
+        },
+        {
+          "target": "com.convex.admin#InvalidName"
+        }
+      ]
+    }
+  ]
+}

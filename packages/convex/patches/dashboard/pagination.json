@@ -1,0 +1,27 @@
+{
+  "description": "These dashboard lists return their records outside the usual items field. Convex reads groups and pagination.nextCursor in DirectoryGroupsSheet.tsx (convex/convex-backend@6813f2fc5, lines 73–82 and 147). The older get_audit_log_events route returns events and cursor (auditLog.ts at ed61dc6ee, lines 30–74). It remains in the dashboard spec, but Convex switched to the platform's list_audit_log_events in convex/convex-backend@dfeb0b282.",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/shapes/com.convex.dashboard#ListDirectorySyncGroups/traits/smithy.api#paginated",
+      "value": {
+        "mode": "cursor",
+        "inputToken": "cursor",
+        "outputToken": "pagination.nextCursor",
+        "items": "groups",
+        "pageSize": "limit"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.convex.dashboard#GetAuditLogEvents/traits/smithy.api#paginated",
+      "value": {
+        "mode": "cursor",
+        "inputToken": "cursor",
+        "outputToken": "cursor",
+        "items": "events",
+        "pageSize": "limit"
+      }
+    }
+  ]
+}

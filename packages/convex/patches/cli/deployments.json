@@ -1,0 +1,944 @@
+{
+  "description": "Official Convex CLI 1.52.0 (https://unpkg.com/convex@1.52.0/src/cli/). The CLI management OpenAPI document omits deployment selection. lib/api.ts defines DeploymentAuthResponse and the requests for production, named and preview deployments. lib/deploymentSelection.ts defines ProjectSelection and reads the bare URL. deploy.ts uses instanceUrl, adminKey and isNewDeployment when claiming a preview. Keep both the input keys and the returned admin keys redacted. Treat deployment kinds as extensible like deployment types in the Management API. In deploy.ts, --preview-create sends reuse: false to claim_preview_deployment and deletes and recreates an existing preview of that name. Send a claim once so a lost response cannot trigger another replacement. On 2026-12-31, Convex Cloud returned deploymentId, reference and isDefault from team_and_project for prod, preview, dev and registered local deployments. All three matched the cloud deployment records. For a registered local deployment, deploymentId and reference were null. The team_and_project_for_key response also included deploymentId for restricted prod, preview and dev deploy keys. The CLI uses only a subset of these fields.",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/shapes/com.convex.cli#SlugSelectorKind",
+      "value": {
+        "type": "enum",
+        "members": {
+          "TEAMANDPROJECTSLUGS": {
+            "target": "smithy.api#Unit",
+            "traits": {
+              "smithy.api#enumValue": "teamAndProjectSlugs"
+            }
+          }
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.convex.cli#NamedSelectorKind",
+      "value": {
+        "type": "enum",
+        "members": {
+          "DEPLOYMENTNAME": {
+            "target": "smithy.api#Unit",
+            "traits": {
+              "smithy.api#enumValue": "deploymentName"
+            }
+          }
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.convex.cli#DeploymentKind",
+      "value": {
+        "type": "enum",
+        "members": {
+          "DEV": {
+            "target": "smithy.api#Unit",
+            "traits": {
+              "smithy.api#enumValue": "dev"
+            }
+          },
+          "PROD": {
+            "target": "smithy.api#Unit",
+            "traits": {
+              "smithy.api#enumValue": "prod"
+            }
+          },
+          "PREVIEW": {
+            "target": "smithy.api#Unit",
+            "traits": {
+              "smithy.api#enumValue": "preview"
+            }
+          },
+          "CUSTOM": {
+            "target": "smithy.api#Unit",
+            "traits": {
+              "smithy.api#enumValue": "custom"
+            }
+          },
+          "LOCAL": {
+            "target": "smithy.api#Unit",
+            "traits": {
+              "smithy.api#enumValue": "local"
+            }
+          }
+        },
+        "traits": {
+          "com.distilled.codegen#openEnum": {}
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.convex.cli#ProvisionKind",
+      "value": {
+        "type": "enum",
+        "members": {
+          "DEV": {
+            "target": "smithy.api#Unit",
+            "traits": {
+              "smithy.api#enumValue": "dev"
+            }
+          },
+          "PROD": {
+            "target": "smithy.api#Unit",
+            "traits": {
+              "smithy.api#enumValue": "prod"
+            }
+          }
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.convex.cli#ProjectSlugs",
+      "value": {
+        "type": "structure",
+        "members": {
+          "kind": {
+            "target": "com.convex.cli#SlugSelectorKind",
+            "traits": {
+              "smithy.api#required": {}
+            }
+          },
+          "teamSlug": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#required": {}
+            }
+          },
+          "projectSlug": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#required": {}
+            }
+          }
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.convex.cli#NamedDeployment",
+      "value": {
+        "type": "structure",
+        "members": {
+          "kind": {
+            "target": "com.convex.cli#NamedSelectorKind",
+            "traits": {
+              "smithy.api#required": {}
+            }
+          },
+          "deploymentName": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#required": {}
+            }
+          },
+          "deploymentType": {
+            "target": "com.convex.cli#DeploymentKind",
+            "traits": {
+              "smithy.api#required": {},
+              "com.distilled.openapi#nullable": {}
+            }
+          }
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.convex.cli#ProjectSelection",
+      "value": {
+        "type": "union",
+        "members": {
+          "slugs": {
+            "target": "com.convex.cli#ProjectSlugs"
+          },
+          "named": {
+            "target": "com.convex.cli#NamedDeployment"
+          }
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.convex.cli#GetDeploymentTeamAndProjectRequest",
+      "value": {
+        "type": "structure",
+        "members": {
+          "deploymentName": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#required": {},
+              "smithy.api#httpLabel": {}
+            }
+          }
+        },
+        "traits": {
+          "smithy.api#input": {}
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.convex.cli#GetDeploymentTeamAndProjectResponse",
+      "value": {
+        "type": "structure",
+        "members": {
+          "team": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#required": {}
+            }
+          },
+          "project": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#required": {}
+            }
+          },
+          "teamId": {
+            "target": "smithy.api#Integer",
+            "traits": {
+              "smithy.api#required": {}
+            }
+          },
+          "projectId": {
+            "target": "smithy.api#Integer",
+            "traits": {
+              "smithy.api#required": {}
+            }
+          },
+          "deploymentId": {
+            "target": "smithy.api#Integer",
+            "traits": {
+              "com.distilled.openapi#nullable": {}
+            }
+          },
+          "reference": {
+            "target": "smithy.api#String",
+            "traits": {
+              "com.distilled.openapi#nullable": {}
+            }
+          },
+          "isDefault": {
+            "target": "smithy.api#Boolean"
+          }
+        },
+        "traits": {
+          "smithy.api#output": {}
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.convex.cli#GetDeploymentTeamAndProject",
+      "value": {
+        "type": "operation",
+        "input": {
+          "target": "com.convex.cli#GetDeploymentTeamAndProjectRequest"
+        },
+        "output": {
+          "target": "com.convex.cli#GetDeploymentTeamAndProjectResponse"
+        },
+        "traits": {
+          "smithy.api#http": {
+            "method": "GET",
+            "uri": "/api/deployment/{deploymentName}/team_and_project",
+            "code": 200
+          },
+          "smithy.api#unstable": {},
+          "smithy.api#documentation": "Look up the project of a named deployment."
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.convex.cli#ConvexCli/operations/-",
+      "value": {
+        "target": "com.convex.cli#GetDeploymentTeamAndProject"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.convex.cli#GetTeamAndProjectForKeyRequest",
+      "value": {
+        "type": "structure",
+        "members": {
+          "deployKey": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#required": {},
+              "smithy.api#sensitive": {}
+            }
+          }
+        },
+        "traits": {
+          "smithy.api#input": {}
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.convex.cli#GetTeamAndProjectForKeyResponse",
+      "value": {
+        "type": "structure",
+        "members": {
+          "team": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#required": {}
+            }
+          },
+          "project": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#required": {}
+            }
+          },
+          "teamId": {
+            "target": "smithy.api#Integer",
+            "traits": {
+              "smithy.api#required": {}
+            }
+          },
+          "projectId": {
+            "target": "smithy.api#Integer",
+            "traits": {
+              "smithy.api#required": {}
+            }
+          },
+          "reference": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#required": {},
+              "com.distilled.openapi#nullable": {}
+            }
+          },
+          "isDefault": {
+            "target": "smithy.api#Boolean",
+            "traits": {
+              "smithy.api#required": {}
+            }
+          },
+          "deploymentId": {
+            "target": "smithy.api#Integer"
+          }
+        },
+        "traits": {
+          "smithy.api#output": {}
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.convex.cli#GetTeamAndProjectForKey",
+      "value": {
+        "type": "operation",
+        "input": {
+          "target": "com.convex.cli#GetTeamAndProjectForKeyRequest"
+        },
+        "output": {
+          "target": "com.convex.cli#GetTeamAndProjectForKeyResponse"
+        },
+        "traits": {
+          "smithy.api#http": {
+            "method": "POST",
+            "uri": "/api/deployment/team_and_project_for_key",
+            "code": 200
+          },
+          "smithy.api#unstable": {}
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.convex.cli#ConvexCli/operations/-",
+      "value": {
+        "target": "com.convex.cli#GetTeamAndProjectForKey"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.convex.cli#GetDeploymentUrlForKeyRequest",
+      "value": {
+        "type": "structure",
+        "members": {
+          "deployKey": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#required": {},
+              "smithy.api#sensitive": {}
+            }
+          }
+        },
+        "traits": {
+          "smithy.api#input": {}
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.convex.cli#GetDeploymentUrlForKeyResponse",
+      "value": {
+        "type": "structure",
+        "members": {
+          "body": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#required": {},
+              "com.distilled.openapi#rawResponse": {}
+            }
+          }
+        },
+        "traits": {
+          "smithy.api#output": {}
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.convex.cli#GetDeploymentUrlForKey",
+      "value": {
+        "type": "operation",
+        "input": {
+          "target": "com.convex.cli#GetDeploymentUrlForKeyRequest"
+        },
+        "output": {
+          "target": "com.convex.cli#GetDeploymentUrlForKeyResponse"
+        },
+        "traits": {
+          "smithy.api#http": {
+            "method": "POST",
+            "uri": "/api/deployment/url_for_key",
+            "code": 200
+          },
+          "smithy.api#unstable": {},
+          "smithy.api#documentation": "Resolve the deployment URL even when a custom domain is configured."
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.convex.cli#ConvexCli/operations/-",
+      "value": {
+        "target": "com.convex.cli#GetDeploymentUrlForKey"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.convex.cli#ProvisionAndAuthorizeDeploymentRequest",
+      "value": {
+        "type": "structure",
+        "members": {
+          "teamSlug": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#required": {},
+              "com.distilled.openapi#nullable": {}
+            }
+          },
+          "projectSlug": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#required": {},
+              "com.distilled.openapi#nullable": {}
+            }
+          },
+          "deploymentType": {
+            "target": "com.convex.cli#ProvisionKind",
+            "traits": {
+              "smithy.api#required": {}
+            }
+          }
+        },
+        "traits": {
+          "smithy.api#input": {}
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.convex.cli#ProvisionAndAuthorizeDeploymentResponse",
+      "value": {
+        "type": "structure",
+        "members": {
+          "deploymentName": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#required": {}
+            }
+          },
+          "url": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#required": {}
+            }
+          },
+          "adminKey": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#required": {},
+              "smithy.api#sensitive": {}
+            }
+          },
+          "reference": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#required": {},
+              "com.distilled.openapi#nullable": {}
+            }
+          },
+          "isDefault": {
+            "target": "smithy.api#Boolean",
+            "traits": {
+              "smithy.api#required": {}
+            }
+          }
+        },
+        "traits": {
+          "smithy.api#output": {}
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.convex.cli#ProvisionAndAuthorizeDeployment",
+      "value": {
+        "type": "operation",
+        "input": {
+          "target": "com.convex.cli#ProvisionAndAuthorizeDeploymentRequest"
+        },
+        "output": {
+          "target": "com.convex.cli#ProvisionAndAuthorizeDeploymentResponse"
+        },
+        "traits": {
+          "smithy.api#http": {
+            "method": "POST",
+            "uri": "/api/deployment/provision_and_authorize",
+            "code": 200
+          },
+          "smithy.api#unstable": {},
+          "smithy.api#documentation": "Use null slugs with a project deploy key. Can create a deployment."
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.convex.cli#ConvexCli/operations/-",
+      "value": {
+        "target": "com.convex.cli#ProvisionAndAuthorizeDeployment"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.convex.cli#AuthorizeProdRequest",
+      "value": {
+        "type": "structure",
+        "members": {
+          "deploymentName": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#required": {}
+            }
+          }
+        },
+        "traits": {
+          "smithy.api#input": {}
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.convex.cli#AuthorizeProdResponse",
+      "value": {
+        "type": "structure",
+        "members": {
+          "deploymentName": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#required": {}
+            }
+          },
+          "url": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#required": {}
+            }
+          },
+          "adminKey": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#required": {},
+              "smithy.api#sensitive": {}
+            }
+          },
+          "reference": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#required": {},
+              "com.distilled.openapi#nullable": {}
+            }
+          },
+          "isDefault": {
+            "target": "smithy.api#Boolean",
+            "traits": {
+              "smithy.api#required": {}
+            }
+          },
+          "deploymentType": {
+            "target": "com.convex.cli#DeploymentKind",
+            "traits": {
+              "smithy.api#required": {}
+            }
+          }
+        },
+        "traits": {
+          "smithy.api#output": {}
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.convex.cli#AuthorizeProd",
+      "value": {
+        "type": "operation",
+        "input": {
+          "target": "com.convex.cli#AuthorizeProdRequest"
+        },
+        "output": {
+          "target": "com.convex.cli#AuthorizeProdResponse"
+        },
+        "traits": {
+          "smithy.api#http": {
+            "method": "POST",
+            "uri": "/api/deployment/authorize_prod",
+            "code": 200
+          },
+          "smithy.api#unstable": {}
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.convex.cli#ConvexCli/operations/-",
+      "value": {
+        "target": "com.convex.cli#AuthorizeProd"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.convex.cli#AuthorizePreviewRequest",
+      "value": {
+        "type": "structure",
+        "members": {
+          "previewName": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#required": {}
+            }
+          },
+          "projectSelection": {
+            "target": "com.convex.cli#ProjectSelection",
+            "traits": {
+              "smithy.api#required": {}
+            }
+          }
+        },
+        "traits": {
+          "smithy.api#input": {}
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.convex.cli#AuthorizePreviewResponse",
+      "value": {
+        "type": "structure",
+        "members": {
+          "deploymentName": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#required": {}
+            }
+          },
+          "url": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#required": {}
+            }
+          },
+          "adminKey": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#required": {},
+              "smithy.api#sensitive": {}
+            }
+          },
+          "reference": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#required": {},
+              "com.distilled.openapi#nullable": {}
+            }
+          },
+          "isDefault": {
+            "target": "smithy.api#Boolean",
+            "traits": {
+              "smithy.api#required": {}
+            }
+          },
+          "deploymentType": {
+            "target": "com.convex.cli#DeploymentKind",
+            "traits": {
+              "smithy.api#required": {}
+            }
+          }
+        },
+        "traits": {
+          "smithy.api#output": {}
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.convex.cli#AuthorizePreview",
+      "value": {
+        "type": "operation",
+        "input": {
+          "target": "com.convex.cli#AuthorizePreviewRequest"
+        },
+        "output": {
+          "target": "com.convex.cli#AuthorizePreviewResponse"
+        },
+        "traits": {
+          "smithy.api#http": {
+            "method": "POST",
+            "uri": "/api/deployment/authorize_preview",
+            "code": 200
+          },
+          "smithy.api#unstable": {},
+          "smithy.api#documentation": "Connect to an existing named preview without claiming it again."
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.convex.cli#ConvexCli/operations/-",
+      "value": {
+        "target": "com.convex.cli#AuthorizePreview"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.convex.cli#AuthorizeDeploymentWithinCurrentProjectRequest",
+      "value": {
+        "type": "structure",
+        "members": {
+          "selectedDeploymentName": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#required": {}
+            }
+          },
+          "projectSelection": {
+            "target": "com.convex.cli#ProjectSelection",
+            "traits": {
+              "smithy.api#required": {}
+            }
+          }
+        },
+        "traits": {
+          "smithy.api#input": {}
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.convex.cli#AuthorizeDeploymentWithinCurrentProjectResponse",
+      "value": {
+        "type": "structure",
+        "members": {
+          "deploymentName": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#required": {}
+            }
+          },
+          "url": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#required": {}
+            }
+          },
+          "adminKey": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#required": {},
+              "smithy.api#sensitive": {}
+            }
+          },
+          "reference": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#required": {},
+              "com.distilled.openapi#nullable": {}
+            }
+          },
+          "isDefault": {
+            "target": "smithy.api#Boolean",
+            "traits": {
+              "smithy.api#required": {}
+            }
+          },
+          "deploymentType": {
+            "target": "com.convex.cli#DeploymentKind",
+            "traits": {
+              "smithy.api#required": {}
+            }
+          }
+        },
+        "traits": {
+          "smithy.api#output": {}
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.convex.cli#AuthorizeDeploymentWithinCurrentProject",
+      "value": {
+        "type": "operation",
+        "input": {
+          "target": "com.convex.cli#AuthorizeDeploymentWithinCurrentProjectRequest"
+        },
+        "output": {
+          "target": "com.convex.cli#AuthorizeDeploymentWithinCurrentProjectResponse"
+        },
+        "traits": {
+          "smithy.api#http": {
+            "method": "POST",
+            "uri": "/api/deployment/authorize_within_current_project",
+            "code": 200
+          },
+          "smithy.api#unstable": {}
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.convex.cli#ConvexCli/operations/-",
+      "value": {
+        "target": "com.convex.cli#AuthorizeDeploymentWithinCurrentProject"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.convex.cli#ClaimPreviewDeploymentRequest",
+      "value": {
+        "type": "structure",
+        "members": {
+          "identifier": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#required": {}
+            }
+          },
+          "projectSelection": {
+            "target": "com.convex.cli#ProjectSlugs",
+            "traits": {
+              "smithy.api#required": {}
+            }
+          },
+          "reuse": {
+            "target": "smithy.api#Boolean",
+            "traits": {
+              "smithy.api#required": {}
+            }
+          }
+        },
+        "traits": {
+          "smithy.api#input": {}
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.convex.cli#ClaimPreviewDeploymentResponse",
+      "value": {
+        "type": "structure",
+        "members": {
+          "deploymentName": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#required": {}
+            }
+          },
+          "instanceUrl": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#required": {}
+            }
+          },
+          "adminKey": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#required": {},
+              "smithy.api#sensitive": {}
+            }
+          },
+          "reference": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#required": {}
+            }
+          },
+          "isNewDeployment": {
+            "target": "smithy.api#Boolean",
+            "traits": {
+              "smithy.api#required": {}
+            }
+          }
+        },
+        "traits": {
+          "smithy.api#output": {}
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.convex.cli#ClaimPreviewDeployment",
+      "value": {
+        "type": "operation",
+        "input": {
+          "target": "com.convex.cli#ClaimPreviewDeploymentRequest"
+        },
+        "output": {
+          "target": "com.convex.cli#ClaimPreviewDeploymentResponse"
+        },
+        "traits": {
+          "smithy.api#http": {
+            "method": "POST",
+            "uri": "/api/claim_preview_deployment",
+            "code": 200
+          },
+          "smithy.api#unstable": {},
+          "smithy.api#documentation": "Claim the preview for a branch. This can create or replace a deployment.",
+          "distilled.retry#policy": {
+            "maxAttempts": 1
+          }
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.convex.cli#ConvexCli/operations/-",
+      "value": {
+        "target": "com.convex.cli#ClaimPreviewDeployment"
+      }
+    }
+  ]
+}
