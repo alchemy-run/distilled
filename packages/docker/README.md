@@ -59,5 +59,21 @@ Streaming uploads are one-shot: core does not replay them on a retry or
 a body-preserving redirect. The existing REST status handling can return
 a successful empty result when such a redirect is not followed; a
 non-replayed redirect does not establish that the upload completed.
-Retry policies for repeatable bodies have not changed. Progress events
-from image build/import/load are separate from these binary contracts.
+Retry policies for repeatable bodies have not changed.
+
+## Streams
+
+Docker sends one JSON object per line for these operations, and each returns a `Stream` of them:
+
+- `createImage`, `imageBuild`, `imageLoad`, `imagePush`, `pluginPull`, `pluginPush` and `pluginUpgrade` stream `DockerProgressEvent`.
+- `systemEvents` streams `EventMessage`.
+- `containerStats` streams `ContainerStatsResponse`. With `stream: false` it ends after one.
+
+Docker answers HTTP 200 before the work is done. When a build, load, pull or push then fails, the stream fails with `DockerProgressError`, and its `message` is Docker's reason. Run the stream to its end to know the outcome:
+
+```ts
+const pull = Docker.createImage({ fromImage: "alpine", tag: "3.22" }).pipe(
+  Stream.runForEach((event) => Effect.log(event.status)),
+  Effect.catchTag("DockerProgressError", (error) => Effect.logError(error.message)),
+);
+```
