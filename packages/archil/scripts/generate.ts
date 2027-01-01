@@ -14,6 +14,8 @@
 
 import { runGeneratorCli } from "@distilled.cloud/dev/codegen/cli";
 import type { SdkSpec } from "@distilled.cloud/dev/codegen/generator";
+import { messageEmission } from "@distilled.cloud/dev/codegen/messages";
+import { JSON_PRELUDE, TS_JSON_PRELUDE } from "@distilled.cloud/dev/codegen/prelude";
 
 const NULLABLE_TRAIT = "com.distilled.openapi#nullable";
 const ERROR_MATCHERS_TRAIT = "com.distilled.openapi#errorMatchers";
@@ -80,6 +82,20 @@ const archilSpec: SdkSpec = {
       : code,
 };
 
+/** The sandbox process socket, whose operations are messages. */
+const processSpec: SdkSpec = {
+  ...archilSpec,
+  prelude: { ...JSON_PRELUDE, Blob: "S.Unknown" },
+  tsPrelude: { ...TS_JSON_PRELUDE, Blob: "Uint8Array" },
+  ...messageEmission({
+    protocol: "ProcessProtocol",
+    connection: "ProcessConnection",
+    commonErrorType: "ProcessError",
+    from: "../process-protocol.ts",
+    sourceNote: ".generated-specs (manual-specs/process.messages.json)",
+  }),
+};
+
 runGeneratorCli({
   description: "Generate the Archil Effect SDK from the Smithy model",
   convert: () => import("./convert.ts"),
@@ -87,5 +103,5 @@ runGeneratorCli({
   // patches/ holds OpenAPI-document patches consumed by scripts/convert.ts;
   // there is no smithy-model patch chain.
   patchesDir: false,
-  spec: () => archilSpec,
+  spec: (model) => ("com.archil.process#StartProcess" in model.shapes ? processSpec : archilSpec),
 });

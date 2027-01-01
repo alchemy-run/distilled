@@ -12,15 +12,19 @@
  *             multi-segment resource names) keep their `/` and `%XX`
  *             escapes and encode the rest, with core's label checks;
  *             query params (arrays as repeated `k=v`), plus `alt=json`
- *             on every request; a single
+ *             on every request (`alt=media` on a download); a single
  *             `HttpBody()` member as the whole JSON request body; a
  *             `Media()` member as a file sent to the method's upload URL
  *             (`./media-upload.ts`), which `call` finishes for a
  *             resumable upload.
  *
  *   response: 2xx JSON body returned as-is (GCP wire names are already the
- *             TS-facing names). Failures carry the standard GCP error
- *             envelope `{ error: { code, message, status, details } }` --
+ *             TS-facing names), or a download's bytes as a stream.
+ *             A server-streaming method answers a JSON array of messages:
+ *             a plain call returns the array, and `.stream()` emits each
+ *             message as it arrives (its `framing`, core `jsonArray`). Failures
+ *             carry the standard GCP error envelope
+ *             `{ error: { code, message, status, details } }` --
  *             dispatch is per-op matcher classes (`matchTypedError`, which
  *             reads their declared `status` and `details` under `error`)
  *             then core's class for the HTTP status, which the service
@@ -30,7 +34,9 @@
  *             the same way, with the HTTP status its code maps to.
  */
 
-import { InternalServerError } from "@distilled.cloud/core/errors";
+import { resolveNode } from "@distilled.cloud/core/annotations";
+import * as API from "@distilled.cloud/core/api";
+import { InternalServerError, isRetryableServerStatus } from "@distilled.cloud/core/errors";
 import { GRPC_HTTP_STATUS, GRPC_STATUS_NAMES } from "@distilled.cloud/core/grpc-status";
 import type {
   DecodeArgs,
@@ -41,19 +47,25 @@ import type {
   ProtocolOf,
 } from "@distilled.cloud/core/protocol";
 import {
+  bigIntsBelow,
   encodeLabel,
   getAnn,
   getProps,
   hasPropAnn,
   checkLabel,
   InvalidInput,
+  mapKeys,
   matchTypedError,
   nameOf,
   responseErrorFields,
 } from "@distilled.cloud/core/protocol-http";
 import {
   declaredStatusClass,
+  type FramedBody,
+  hasSensitiveMember,
   type RawBody,
+  readBinaryResponse,
+  type StreamFraming,
   unwrapRedactedDeep,
   validateSuccess,
 } from "@distilled.cloud/core/protocol-rest";
@@ -76,6 +88,8 @@ import * as HttpClientRequest from "effect/http/HttpClientRequest";
 import type * as HttpClientResponse from "effect/http/HttpClientResponse";
 import * as Option from "effect/Option";
 import * as Redacted from "effect/Redacted";
+import type * as AST from "effect/SchemaAST";
+import type * as Stream from "effect/Stream";
 import { Credentials, type Config } from "./credentials-service.ts";
 import * as Endpoint from "./endpoint.ts";
 import { type GcpServiceError, GCPParseError, UnknownGCPError } from "./errors.ts";
@@ -114,6 +128,10 @@ const appendQuery = (query: URLSearchParams, name: string, value: unknown): void
     query.append(name, String(value));
   }
 };
+
+/** A body member as JSON: its `bigint` values as strings of digits. */
+const toWire = (type: AST.AST, value: unknown): unknown =>
+  bigIntsBelow(type) === undefined ? value : mapKeys(type, value, "encode", undefined, true);
 
 /**
  * Shape of GCP's standard error envelope as documented at
@@ -204,7 +222,12 @@ interface Built {
   readonly resumable?: ResumableUpload;
   /** The body is the caller's stream, sent once. */
   readonly oneShot: boolean;
+  /** The request's path with its `{label}` names: the `template` of `Send.send`. */
+  readonly template: string;
 }
+
+const templateOf = (base: string, path: string): string =>
+  `${base.replace(/^[a-z][a-z\d+.-]*:\/\/[^/]*/i, "").replace(/^(?!\/)/, "/")}${path}`;
 
 /**
  * The headers every request of a call carries: the bearer token, and the
@@ -318,17 +341,18 @@ const buildWith =
           headers[nameOf(prop, headerSymbol).toLowerCase()] = String(value);
         } else if (hasPropAnn(prop, httpBodySymbol)) {
           // The generated `body` member IS the whole JSON request body.
-          rawBody = value;
+          rawBody = toWire(prop.type, value);
         } else {
           // Plain members (patch-introduced) become JSON body fields.
-          bodyBag[nameOf(prop, bodySymbol)] = value;
+          bodyBag[nameOf(prop, bodySymbol)] = toWire(prop.type, value);
           hasBodyBag = true;
         }
       }
       // Ask for JSON: an API whose discovery `alt` defaults to something else
       // (Groups Settings defaults to `atom`) answers in that format otherwise.
       // Google's own clients send `alt=json` on every request.
-      if (!query.has("alt")) query.set("alt", "json");
+      if (http.download) query.set("alt", "media");
+      else if (!query.has("alt")) query.set("alt", "json");
 
       // Optional overrides, read from the calling fiber like Credentials but
       // never listed in an operation's requirements.
@@ -370,6 +394,7 @@ const buildWith =
         return {
           request: opening(http.media.root, mediaUri, session.contentType, session.size),
           oneShot: false,
+          template: templateOf(http.media.root, http.media.path),
         } satisfies Built;
       }
 
@@ -382,7 +407,11 @@ const buildWith =
         if (body !== undefined && http.method !== "GET" && http.method !== "HEAD") {
           request = request.pipe(HttpClientRequest.bodyJsonUnsafe(body));
         }
-        return { request, oneShot: false } satisfies Built;
+        return {
+          request,
+          oneShot: false,
+          template: templateOf(http.baseUrl, http.uri),
+        } satisfies Built;
       }
 
       // A file goes to the method's upload URL (see ./media-upload.ts).
@@ -411,12 +440,14 @@ const buildWith =
             ),
           ),
           oneShot,
+          template: templateOf(http.media.root, http.media.path),
         } satisfies Built;
       }
       return {
         request: opening(http.media.root, mediaUri, contentType, size),
         resumable: { media, contentType, headers, oneShot },
         oneShot,
+        template: templateOf(http.media.root, http.media.path),
       } satisfies Built;
     });
 
@@ -428,6 +459,10 @@ const encodePublic = (args: EncodeArgs) => Effect.map(buildPublic(args), (built)
 
 export const decode = ({ response, outputAst, errors }: DecodeArgs) =>
   Effect.gen(function* () {
+    if (response.status >= 200 && response.status < 300) {
+      const download = readBinaryResponse(response, outputAst);
+      if (download !== undefined) return yield* download;
+    }
     // Read as text and parse tolerantly -- some error responses (proxies,
     // HTML error pages) carry non-JSON bodies. A body read that fails (reset
     // or abort mid-body) fails the call with its `HttpClientError`.
@@ -476,9 +511,9 @@ export const decode = ({ response, outputAst, errors }: DecodeArgs) =>
         );
       }
 
-      // 3. Any other 5xx -> retryable server error, as in core's REST
+      // 3. Any other retryable 5xx -> retryable server error, as in core's REST
       //    protocol.
-      if (status >= 500) {
+      if (isRetryableServerStatus(status)) {
         return yield* Effect.fail(
           new InternalServerError({
             message,
@@ -499,22 +534,38 @@ export const decode = ({ response, outputAst, errors }: DecodeArgs) =>
       );
     }
 
-    // Success: the JSON body is the payload verbatim (GCP wire names are
-    // already the TS-facing names). Empty bodies (204 / empty 200) decode
-    // to an empty object so `<Op>Response {}` outputs stay well-typed.
-    // Strict mode (core/response-validation) checks it against the output
-    // schema, and sensitive members come back Redacted (core
-    // `validateSuccess`).
-    return yield* validateSuccess(
+    // Empty bodies (204 / empty 200) decode to an empty object so
+    // `<Op>Response {}` outputs stay well-typed, and to `[]` for the array a
+    // server-streaming method answers.
+    return yield* decodeSuccess(
       outputAst,
-      {
-        value: nonJson ? text : json === undefined ? {} : json,
-        body: nonJson ? text : json,
-        nonJson,
-      },
-      (info) => new GCPParseError(info),
+      json === undefined && !nonJson ? (resolveNode(outputAst)._tag === "Arrays" ? [] : {}) : json,
+      text,
+      nonJson,
     );
   });
+
+/**
+ * A 2xx JSON body (or one message of a stream) as the payload: GCP wire
+ * names are already the TS-facing names, and its 64-bit integers are read
+ * as `bigint`. Strict mode (core/response-validation) checks it against
+ * the schema, and sensitive members come back Redacted (core
+ * `validateSuccess`).
+ */
+const decodeSuccess = (ast: AST.AST, json: unknown, text: string, nonJson: boolean) =>
+  validateSuccess(
+    ast,
+    {
+      value: nonJson
+        ? text
+        : bigIntsBelow(ast) === undefined
+          ? json
+          : mapKeys(ast, json, "decode", undefined, true),
+      body: nonJson ? text : json,
+      nonJson,
+    },
+    (info) => new GCPParseError(info),
+  );
 
 // Core's encode -> send -> decode, with the rest of a resumable upload
 // between the session's first answer and the decode.
@@ -530,18 +581,80 @@ const callWith =
           (error) => withResponseStatus(error, response.status),
         );
       return Effect.flatMap(builder({ input, inputAst: op.inputAst }), (built) =>
-        Effect.flatMap(Send.send(context, client, built.request, built.oneShot), (response) =>
-          built.resumable === undefined || response.status < 200 || response.status >= 300
-            ? finish(response)
-            : Effect.flatMap(uploadResumable(context, client, built.resumable, response), finish),
+        Effect.flatMap(
+          Send.send(context, client, built.request, built.oneShot, built.template),
+          (response) =>
+            built.resumable === undefined || response.status < 200 || response.status >= 300
+              ? finish(response)
+              : Effect.flatMap(uploadResumable(context, client, built.resumable, response), finish),
         ),
       );
     });
+
+type Failure = Effect.Error<ReturnType<typeof decode>> | Effect.Error<ReturnType<typeof build>>;
+
+/**
+ * `.stream()` of a server-streaming method: the request a plain call sends,
+ * and each message of the answer's JSON array as it arrives. A failed
+ * status fails as a plain call does, before any message.
+ */
+const streamWith =
+  <E, R>(builder: ReturnType<typeof buildWith<E, R>>) =>
+  (op: Operation, input: unknown): Stream.Stream<unknown, Failure | E | SdkError, R> => {
+    const framing = op.config.framing as StreamFraming | undefined;
+    if (framing === undefined) return API.cannotStream(op);
+    const itemAst = op.config.items?.ast ?? op.outputAst;
+    const open = Effect.withFiber((fiber) => {
+      const context = fiber.context as Context.Context<any>;
+      const client = Context.get(context, HttpClient.HttpClient);
+      return Effect.flatMap(builder({ input, inputAst: op.inputAst }), (built) =>
+        Effect.flatMap(
+          Send.send(context, client, built.request, built.oneShot, built.template),
+          (response) =>
+            response.status >= 400
+              ? Effect.flatMap(
+                  Effect.mapError(
+                    decode({
+                      response,
+                      outputAst: op.outputAst,
+                      errors: op.errors,
+                      config: op.config,
+                    }),
+                    (error) => withResponseStatus(error, response.status),
+                  ),
+                  // A failed status always decodes to a failure.
+                  () =>
+                    Effect.fail(
+                      new SdkError({ message: `HTTP ${response.status} decoded as a success` }),
+                    ),
+                )
+              : Effect.succeed<FramedBody<Failure | E | SdkError>>({
+                  body: response.stream,
+                  item: (json, text) => decodeSuccess(itemAst, json, text, false),
+                  invalid: (text) =>
+                    new GCPParseError({
+                      body: hasSensitiveMember(itemAst) ? "[REDACTED]" : text,
+                      cause: "Invalid JSON frame",
+                    }),
+                  error: (json, text) =>
+                    new UnknownGCPError({
+                      status: response.status,
+                      message:
+                        extractGCPErrorEnvelope(json).message ?? `the stream failed: ${text}`,
+                      body: json ?? text,
+                    }),
+                }),
+        ),
+      );
+    });
+    return framing.stream(open);
+  };
 
 const gcpProtocolMethods = {
   encode,
   decode,
   call: callWith(build),
+  stream: streamWith(build),
 } satisfies Protocol<unknown, unknown>;
 
 export const GcpProtocol: ProtocolOf<typeof gcpProtocolMethods> = gcpProtocolMethods;
@@ -550,6 +663,7 @@ const gcpPublicProtocolMethods = {
   encode: encodePublic,
   decode,
   call: callWith(buildPublic),
+  stream: streamWith(buildPublic),
 };
 
 /** The protocol of an operation that takes no credentials: no `Authorization` header. */

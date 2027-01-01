@@ -1,0 +1,110 @@
+{
+  "description": "Complete the creative delete operations from Snap's docs (https://developers.snap.com/api/marketing-api/Ads-API/creatives, \"Deleting Creatives\", mirror e560473). The converter reads a curl's body and the first JSON example, so it misses three documented things. (1) `POST .../bulk-operations:delete` needs an `Idempotency-Key` header with a random UUID; without it the API answers E1004 \"Idempotency-Key header is required for bulk-operations mutating verbs\". (2) A finished job's response also has `results` (EXPLICIT jobs, one per input ID, with an `error` when the Creative was skipped or failed) and `progress` (ORPHANS jobs); the first example is a RUNNING job, which has neither. (3) A Creative that `DELETE .../creatives` could not delete has a `sub_request_error_reason`, shown only in the page's second example.",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/shapes/com.snapchat.ads#DeletingCreativesAsynchronousRequest/members/idempotency_key",
+      "value": {
+        "target": "smithy.api#String",
+        "traits": {
+          "smithy.api#httpHeader": "Idempotency-Key",
+          "smithy.api#idempotencyToken": {},
+          "smithy.api#documentation": "UUID that makes a retry return the first request's job. Generated once per call when unset."
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.snapchat.ads#DeleteJobResultError",
+      "value": {
+        "type": "structure",
+        "members": {
+          "code": {
+            "target": "smithy.api#String"
+          },
+          "message": {
+            "target": "smithy.api#String"
+          }
+        },
+        "traits": {}
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.snapchat.ads#DeleteJobResultDeletedIdsList",
+      "value": {
+        "type": "list",
+        "member": {
+          "target": "smithy.api#String"
+        },
+        "traits": {}
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.snapchat.ads#DeleteJobResult",
+      "value": {
+        "type": "structure",
+        "members": {
+          "input_id": {
+            "target": "smithy.api#String"
+          },
+          "status": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#documentation": "SUCCEEDED, SKIPPED (not deleted) or FAILED (an error stopped the deletion)."
+            }
+          },
+          "deleted_ids": {
+            "target": "com.snapchat.ads#DeleteJobResultDeletedIdsList"
+          },
+          "error": {
+            "target": "com.snapchat.ads#DeleteJobResultError",
+            "traits": {
+              "smithy.api#documentation": "Why the item was skipped or failed."
+            }
+          },
+          "entity_type": {
+            "target": "smithy.api#String"
+          }
+        },
+        "traits": {}
+      }
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.snapchat.ads#CancelOrphansDeleteJobResponseResultsList/member/target",
+      "value": "com.snapchat.ads#DeleteJobResult"
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.snapchat.ads#GetStatusOfAsynchronousDeleteJobResponse/members/progress",
+      "value": {
+        "target": "com.snapchat.ads#CancelOrphansDeleteJobResponseProgress",
+        "traits": {
+          "smithy.api#documentation": "Counts of an ORPHANS job: Creatives checked, deleted, and failed."
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.snapchat.ads#GetStatusOfAsynchronousDeleteJobResponse/members/results",
+      "value": {
+        "target": "com.snapchat.ads#CancelOrphansDeleteJobResponseResultsList",
+        "traits": {
+          "smithy.api#documentation": "One result per input ID of a finished EXPLICIT job."
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.snapchat.ads#DeletingCreativesResponseCreativesItem/members/sub_request_error_reason",
+      "value": {
+        "target": "smithy.api#String",
+        "traits": {
+          "smithy.api#documentation": "Why this Creative could not be deleted."
+        }
+      }
+    }
+  ]
+}

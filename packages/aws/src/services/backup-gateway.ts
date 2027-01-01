@@ -131,7 +131,7 @@ export class ResourceNotFoundException
       message: /*@__PURE__*/ S.optional(S.String).pipe(/*@__PURE__*/ T.ErrorMessage()),
     },
     /*@__PURE__*/ T.HttpError(404),
-  ).pipe(C.withBadRequestError) {}
+  ).pipe(C.withNotFoundError) {}
 export class ThrottlingException
   extends /*@__PURE__*/ S.TaggedError<ThrottlingException>()(
     "ThrottlingException",
@@ -170,7 +170,7 @@ export interface Tag {
 }
 export type Tags = Tag[];
 export interface CreateGatewayInput {
-  ActivationKey: string;
+  ActivationKey: redacted.Redacted<string>;
   GatewayDisplayName: string;
   GatewayType: string;
   Tags?: Tag[] | undefined;
@@ -1685,7 +1685,7 @@ function __c26(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          ActivationKey: S.String,
+          ActivationKey: SensitiveString,
           GatewayDisplayName: S.String,
           GatewayType: S.String,
           Tags: S.optional(__S(217, __c27, 1)),

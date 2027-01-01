@@ -160,7 +160,7 @@ export interface MasterSpec {
   /** Locations specification for Kubernetes control-plane (master) instances. Works in conjunction with [etcd_cluster_size]. See it's documentation for details. Possible combinations: - 1 location and etcd_cluster_size = 1 - a single node cluster whose availability is limited by the availability of a single Compute Instance; downtime is expected during cluster updates. - 1 location and etcd_cluster_size = 3 - a highly available cluster within a single availability zone; can survive the failure of a Compute Instance, a server, or an individual server rack. - 3 location and etcd_cluster_size = 3 - a highly available cluster with each etcd instance located within separate availability zone; can survive the failure of a single availability zone. */
   locations?: LocationSpecList | undefined;
   /** Number of etcd nodes in cluster. Works in conjunction with [locations]. See it's documentation for details. Optional. If not set, will be assumed equal to the number of locations. */
-  etcdClusterSize?: string | undefined;
+  etcdClusterSize?: bigint | undefined;
   /** Specification of parameters for external IPv4 networking. */
   externalV4AddressSpec?: ExternalAddressSpec | undefined;
   /** Specification of parameters for external IPv6 networking. */
@@ -180,7 +180,7 @@ export interface IPAllocationPolicy {
   /** CIDR block. IP range for allocating pod addresses. It should not overlap with any subnet in the network the Kubernetes cluster located in. Static routes will be set up for this CIDR blocks in node subnets. Deprecated: use cluster_ipv4_cidr_blocks instead. */
   clusterIpv4CidrBlock?: string | undefined;
   /** Size of the masks that are assigned for each node in the cluster. If not specified, 24 is used. */
-  nodeIpv4CidrMaskSize?: string | undefined;
+  nodeIpv4CidrMaskSize?: bigint | undefined;
   /** CIDR block. IP range Kubernetes service Kubernetes cluster IP addresses will be allocated from. It should not overlap with any subnet in the network the Kubernetes cluster located in. */
   serviceIpv4CidrBlock?: string | undefined;
   /** IPv6 range for allocating pod IP addresses. Deprecated: use cluster_ipv6_cidr_blocks instead. */
@@ -210,6 +210,14 @@ export type CiliumRoutingMode = "ROUTING_MODE_UNSPECIFIED" | "TUNNEL" | (string 
 export interface Cilium {
   routingMode?: CiliumRoutingMode | undefined;
 }
+/** Managed networking in the cluster including VPC native routing (default on create when network_implementation is unset and network_policy.provider is not CALICO). */
+export type NativeNetworking = AnytimeMaintenanceWindow;
+/** Managed Calico CNI. */
+export type Calico = AnytimeMaintenanceWindow;
+/** Bring-your-own CNI - service manages VPC routes to direct traffic to pod IPs to the nodes the pods are deployed on. */
+export type ManageNetworkRoutes = AnytimeMaintenanceWindow;
+/** Bring-your-own CNI - service does not manage VPC routes. */
+export type UnmanagedNetworking = AnytimeMaintenanceWindow;
 export interface WorkloadIdentityFederationSpec {
   /** Identifies whether Workload Identity Federation is enabled. */
   enabled?: boolean | undefined;
@@ -241,6 +249,14 @@ export interface CreateClusterRequest {
   /** KMS provider configuration. */
   kmsProvider?: KMSProvider | undefined;
   cilium?: Cilium | undefined;
+  /** Managed networking in the cluster including VPC native routing (default on create when network_implementation is unset and network_policy.provider is not CALICO). */
+  nativeNetworking?: AnytimeMaintenanceWindow | undefined;
+  /** Managed Calico CNI. */
+  calico?: AnytimeMaintenanceWindow | undefined;
+  /** Bring-your-own CNI - service manages VPC routes to direct traffic to pod IPs to the nodes the pods are deployed on. */
+  manageNetworkRoutes?: AnytimeMaintenanceWindow | undefined;
+  /** Bring-your-own CNI - service does not manage VPC routes. */
+  unmanagedNetworking?: AnytimeMaintenanceWindow | undefined;
   workloadIdentityFederation?: WorkloadIdentityFederationSpec | undefined;
 }
 export type DocumentList = Array<unknown>;
@@ -361,11 +377,11 @@ export interface VersionInfo {
 }
 export interface MasterResources {
   /** The number of cores available to each master instance. */
-  cores: string;
+  cores: bigint;
   /** Baseline level of CPU performance with the ability to burst performance above that baseline level. This field sets baseline performance for each core. */
-  coreFraction: string;
+  coreFraction: bigint;
   /** The amount of memory available to each master instance, specified in bytes. */
-  memory: string;
+  memory: bigint;
 }
 /** Fixed master instance resources. */
 export interface MasterScalePolicyFixedScale {
@@ -389,7 +405,7 @@ export interface Master {
   /** Locations specification for Kubernetes control-plane (master) instances. */
   locations: LocationList;
   /** Number of etcd nodes in cluster. */
-  etcdClusterSize: string;
+  etcdClusterSize: bigint;
   /** Version of Kubernetes components that runs on the master. */
   version: string;
   /** Endpoints of the master. Endpoints constitute of scheme and port (i.e. `https://ip-address:port`) and can be used by the clients to communicate with the Kubernetes API of the Kubernetes cluster. */
@@ -465,6 +481,14 @@ export interface GetClusterResponse {
   /** Log group where cluster stores cluster system logs, like audit, events, or controlplane logs. */
   logGroupId: string;
   cilium?: Cilium | undefined;
+  /** Managed networking in the cluster including VPC native routing (default on create when network_implementation is unset and network_policy.provider is not CALICO). */
+  nativeNetworking?: AnytimeMaintenanceWindow | undefined;
+  /** Managed Calico CNI. */
+  calico?: AnytimeMaintenanceWindow | undefined;
+  /** Bring-your-own CNI - service manages VPC routes to direct traffic to pod IPs to the nodes the pods are deployed on. */
+  manageNetworkRoutes?: AnytimeMaintenanceWindow | undefined;
+  /** Bring-your-own CNI - service does not manage VPC routes. */
+  unmanagedNetworking?: AnytimeMaintenanceWindow | undefined;
   scheduledMaintenance?: ScheduledMaintenance | undefined;
   workloadIdentityFederation?: WorkloadIdentityFederation | undefined;
 }
@@ -472,7 +496,7 @@ export interface ListAccessBindingsRequest {
   /** ID of the resource to list access bindings for. To get the resource ID, use a corresponding List request. For example, use the [yandex.cloud.resourcemanager.v1.CloudService.List] request to get the Cloud resource ID. */
   resourceId: string;
   /** The maximum number of results per page that should be returned. If the number of available results is larger than [page_size], the service returns a [ListAccessBindingsResponse.next_page_token] that can be used to get the next page of results in subsequent list requests. Default value: 100. */
-  pageSize?: string | undefined;
+  pageSize?: bigint | undefined;
   /** Page token. Set [page_token] to the [ListAccessBindingsResponse.next_page_token] returned by a previous list request to get the next page of results. */
   pageToken?: string | undefined;
 }
@@ -502,7 +526,7 @@ export interface ListClustersRequest {
   /** ID of the folder to list Kubernetes cluster in. To get the folder ID use a [yandex.cloud.resourcemanager.v1.FolderService.List] request. */
   folderId?: string | undefined;
   /** The maximum number of results per page to return. If the number of available results is larger than [page_size], the service returns a [ListClustersResponse.next_page_token] that can be used to get the next page of results in subsequent list requests. Default value: 100. */
-  pageSize?: string | undefined;
+  pageSize?: bigint | undefined;
   /** Page token. To get the next page of results, set `page_token` to the [ListClustersResponse.next_page_token] returned by a previous list request. */
   pageToken?: string | undefined;
   /** A filter expression that filters resources listed in the response. The expression must specify: 1. The field name. Currently you can use filtering only on [Cluster.name] field. 2. An `=` operator. 3. The value in double quotes (`"`). Must be 3-63 characters long and match the regular expression `[a-z][-a-z0-9]{1,61}[a-z0-9]`. */
@@ -546,6 +570,14 @@ export interface Cluster {
   /** Log group where cluster stores cluster system logs, like audit, events, or controlplane logs. */
   logGroupId: string;
   cilium?: Cilium | undefined;
+  /** Managed networking in the cluster including VPC native routing (default on create when network_implementation is unset and network_policy.provider is not CALICO). */
+  nativeNetworking?: AnytimeMaintenanceWindow | undefined;
+  /** Managed Calico CNI. */
+  calico?: AnytimeMaintenanceWindow | undefined;
+  /** Bring-your-own CNI - service manages VPC routes to direct traffic to pod IPs to the nodes the pods are deployed on. */
+  manageNetworkRoutes?: AnytimeMaintenanceWindow | undefined;
+  /** Bring-your-own CNI - service does not manage VPC routes. */
+  unmanagedNetworking?: AnytimeMaintenanceWindow | undefined;
   scheduledMaintenance?: ScheduledMaintenance | undefined;
   workloadIdentityFederation?: WorkloadIdentityFederation | undefined;
 }
@@ -560,7 +592,7 @@ export interface ListNodeGroupsRequest {
   /** ID of the Kubernetes cluster to list node groups in. To get the Kubernetes cluster ID use a [ClusterService.List] request. */
   clusterId: string;
   /** The maximum number of results per page to return. If the number of available results is larger than [page_size], the service returns a [ListClusterNodeGroupsResponse.next_page_token] that can be used to get the next page of results in subsequent list requests. Default value: 100. */
-  pageSize?: string | undefined;
+  pageSize?: bigint | undefined;
   /** Page token. To get the next page of results, set `page_token` to the [ListClusterNodeGroupsResponse.next_page_token] returned by a previous list request. */
   pageToken?: string | undefined;
   /** A filter expression that filters resources listed in the response. Currently you can use filtering only on [Cluster.name] field. */
@@ -578,19 +610,19 @@ export type NodeGroupStatus =
   | (string & {});
 export interface ResourcesSpec {
   /** Amount of memory available to the node, specified in bytes. */
-  memory: string;
+  memory: bigint;
   /** Number of cores available to the node. */
-  cores: string;
+  cores: bigint;
   /** Baseline level of CPU performance with the possibility to burst performance above that baseline level. This field sets baseline performance for each core. */
-  coreFraction: string;
+  coreFraction: bigint;
   /** Number of GPUs available to the node. */
-  gpus: string;
+  gpus: bigint;
 }
 export interface DiskSpec {
   /** ID of the disk type. */
   diskTypeId: string;
   /** Size of the disk, specified in bytes. */
-  diskSize: string;
+  diskSize: bigint;
 }
 export type IpVersion = "IP_VERSION_UNSPECIFIED" | "IPV4" | "IPV6" | (string & {});
 export interface OneToOneNatSpec {
@@ -603,7 +635,7 @@ export interface DnsRecordSpec {
   /** DNS zone id (optional, if not set, private zone is used). */
   dnsZoneId: string;
   /** DNS record ttl, values in 0-86400 (optional). */
-  ttl: string;
+  ttl: bigint;
   /** When set to true, also create PTR DNS record (optional). */
   ptr: boolean;
 }
@@ -653,7 +685,7 @@ export interface NodeTemplateContainerRuntimeSettings {
 }
 export interface NodeTemplateContainerNetworkSettings {
   /** MTU (Maximum Transmission Unit) size for pod network interfaces. */
-  podMtu: string;
+  podMtu: bigint;
 }
 export type GpuSettingsGpuEnvironment =
   | "GPU_ENVIRONMENT_UNSPECIFIED"
@@ -700,15 +732,15 @@ export interface NodeTemplate {
 }
 export interface ScalePolicyFixedScale {
   /** Number of nodes in the node group. */
-  size: string;
+  size: bigint;
 }
 export interface ScalePolicyAutoScale {
   /** Minimum number of nodes in the node group. */
-  minSize: string;
+  minSize: bigint;
   /** Maximum number of nodes in the node group. */
-  maxSize: string;
+  maxSize: bigint;
   /** Initial number of nodes in the node group. */
-  initialSize: string;
+  initialSize: bigint;
 }
 export interface ScalePolicy {
   /** Fixed scale policy of the node group. */
@@ -729,9 +761,9 @@ export interface NodeGroupAllocationPolicy {
 }
 export interface DeployPolicy {
   /** The maximum number of running instances that can be taken offline (i.e., stopped or deleted) at the same time during the update process. If [max_expansion] is not specified or set to zero, [max_unavailable] must be set to a non-zero value. */
-  maxUnavailable: string;
+  maxUnavailable: bigint;
   /** The maximum number of instances that can be temporarily allocated above the group's target size during the update process. If [max_unavailable] is not specified or set to zero, [max_expansion] must be set to a non-zero value. */
-  maxExpansion: string;
+  maxExpansion: bigint;
 }
 export interface NodeGroupMaintenancePolicy {
   /** If set to true, automatic updates are installed in the specified period of time with no interaction from the user. If set to false, automatic upgrades are disabled. */
@@ -822,7 +854,7 @@ export interface ListNodesRequest {
   /** ID of the Kubernetes cluster to list nodes in. To get the Kubernetes cluster ID use a [ClusterService.List] request. */
   clusterId: string;
   /** The maximum number of results per page to return. If the number of available results is larger than [page_size], the service returns a [ListClusterNodesResponse.next_page_token] that can be used to get the next page of results in subsequent list requests. Default value: 100. */
-  pageSize?: string | undefined;
+  pageSize?: bigint | undefined;
   /** Page token. To get the next page of results, set `page_token` to the [ListClusterNodeGroupsResponse.next_page_token] returned by a previous list request. */
   pageToken?: string | undefined;
 }
@@ -906,7 +938,7 @@ export interface ListOperationsRequest {
   /** ID of the Kubernetes cluster to list operations for. */
   clusterId: string;
   /** The maximum number of results per page that should be returned. If the number of available results is larger than [page_size], the service returns a [ListClusterOperationsResponse.next_page_token] that can be used to get the next page of results in subsequent list requests. Default value: 100. */
-  pageSize?: string | undefined;
+  pageSize?: bigint | undefined;
   /** Page token. To get the next page of results, set `page_token` to the [ListClusterOperationsResponse.next_page_token] returned by a previous list request. */
   pageToken?: string | undefined;
   /** A filter expression that filters resources listed in the response. Currently you can use filtering only on [Cluster.name] field. */
@@ -1485,7 +1517,7 @@ function __c0(j: number): any {
           zonalMasterSpec: S.optional(__S(1, __c0, 1)),
           regionalMasterSpec: S.optional(__S(4, __c0, 4)),
           locations: S.optional(__S(66, __c2, 2)),
-          etcdClusterSize: S.optional(S.String),
+          etcdClusterSize: S.optional(S.BigInt.pipe(T.BigIntString())),
           externalV4AddressSpec: S.optional(__S(64, __c2, 0)),
           externalV6AddressSpec: S.optional(__S(64, __c2, 0)),
           version: S.optional(S.String),
@@ -1512,6 +1544,10 @@ function __c0(j: number): any {
           networkPolicy: S.optional(__S(131, __c4, 3)),
           kmsProvider: S.optional(__S(96, __c3, 0)),
           cilium: S.optional(__S(97, __c3, 1)),
+          nativeNetworking: S.optional(__S(161, __c5, 1)),
+          calico: S.optional(__S(161, __c5, 1)),
+          manageNetworkRoutes: S.optional(__S(161, __c5, 1)),
+          unmanagedNetworking: S.optional(__S(161, __c5, 1)),
           workloadIdentityFederation: S.optional(__S(69, __c2, 5)),
         }).pipe(
           T.Http({
@@ -1531,20 +1567,20 @@ function __c1(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          code: S.Number,
-          message: S.String,
-          details: __S(32, __c1, 0),
+          code: S.Number.pipe(S.withDecodingDefaultKey(0)),
+          message: S.String.pipe(S.withDecodingDefaultKey("")),
+          details: __S(32, __c1, 0).pipe(S.withDecodingDefaultKey([])),
         }),
       ).annotate({ identifier: "Status" });
     case 2:
       return S.suspend(() =>
         S.Struct({
-          id: S.String,
-          description: S.String,
+          id: S.String.pipe(S.withDecodingDefaultKey("")),
+          description: S.String.pipe(S.withDecodingDefaultKey("")),
           createdAt: S.optional(S.String),
-          createdBy: S.String,
+          createdBy: S.String.pipe(S.withDecodingDefaultKey("")),
           modifiedAt: S.optional(S.String),
-          done: S.Boolean,
+          done: S.Boolean.pipe(S.withDecodingDefaultKey(false)),
           metadata: S.optional(S.Unknown),
           error: S.optional(__S(33, __c1, 1)),
           response: S.optional(S.Unknown),
@@ -1594,13 +1630,15 @@ function __c3(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          keyId: S.optional(S.String),
+          keyId: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "KMSProvider" });
     case 1:
       return S.suspend(() =>
         S.Struct({
-          routingMode: S.optional(S.String),
+          routingMode: S.optional(S.String).pipe(
+            S.withDecodingDefaultKey("ROUTING_MODE_UNSPECIFIED"),
+          ),
         }),
       ).annotate({ identifier: "Cilium" });
   }
@@ -1610,38 +1648,40 @@ function __c4(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          autoUpgrade: S.optional(S.Boolean),
+          autoUpgrade: S.optional(S.Boolean).pipe(S.withDecodingDefaultKey(false)),
           maintenanceWindow: S.optional(__S(168, __c5, 8)),
         }),
       ).annotate({ identifier: "MasterMaintenancePolicy" });
     case 1:
       return S.suspend(() =>
         S.Struct({
-          enabled: S.optional(S.Boolean),
+          enabled: S.optional(S.Boolean).pipe(S.withDecodingDefaultKey(false)),
           logGroupId: S.optional(S.String),
           folderId: S.optional(S.String),
-          auditEnabled: S.optional(S.Boolean),
-          clusterAutoscalerEnabled: S.optional(S.Boolean),
-          kubeApiserverEnabled: S.optional(S.Boolean),
-          eventsEnabled: S.optional(S.Boolean),
+          auditEnabled: S.optional(S.Boolean).pipe(S.withDecodingDefaultKey(false)),
+          clusterAutoscalerEnabled: S.optional(S.Boolean).pipe(S.withDecodingDefaultKey(false)),
+          kubeApiserverEnabled: S.optional(S.Boolean).pipe(S.withDecodingDefaultKey(false)),
+          eventsEnabled: S.optional(S.Boolean).pipe(S.withDecodingDefaultKey(false)),
         }),
       ).annotate({ identifier: "MasterLogging" });
     case 2:
       return S.suspend(() =>
         S.Struct({
-          clusterIpv4CidrBlock: S.optional(S.String),
-          nodeIpv4CidrMaskSize: S.optional(S.String),
-          serviceIpv4CidrBlock: S.optional(S.String),
-          clusterIpv6CidrBlock: S.optional(S.String),
-          serviceIpv6CidrBlock: S.optional(S.String),
-          clusterIpv4CidrBlocks: S.optional(__S(169, __c5, 9)),
-          clusterIpv6CidrBlocks: S.optional(__S(169, __c5, 9)),
+          clusterIpv4CidrBlock: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
+          nodeIpv4CidrMaskSize: S.optional(S.BigInt.pipe(T.BigIntString())).pipe(
+            S.withDecodingDefaultKey("0"),
+          ),
+          serviceIpv4CidrBlock: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
+          clusterIpv6CidrBlock: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
+          serviceIpv6CidrBlock: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
+          clusterIpv4CidrBlocks: S.optional(__S(169, __c5, 9)).pipe(S.withDecodingDefaultKey([])),
+          clusterIpv6CidrBlocks: S.optional(__S(169, __c5, 9)).pipe(S.withDecodingDefaultKey([])),
         }),
       ).annotate({ identifier: "IPAllocationPolicy" });
     case 3:
       return S.suspend(() =>
         S.Struct({
-          provider: S.optional(S.String),
+          provider: S.optional(S.String).pipe(S.withDecodingDefaultKey("PROVIDER_UNSPECIFIED")),
         }),
       ).annotate({ identifier: "NetworkPolicy" });
   }
@@ -1655,10 +1695,10 @@ function __c5(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          hours: S.optional(S.Number),
-          minutes: S.optional(S.Number),
-          seconds: S.optional(S.Number),
-          nanos: S.optional(S.Number),
+          hours: S.optional(S.Number).pipe(S.withDecodingDefaultKey(0)),
+          minutes: S.optional(S.Number).pipe(S.withDecodingDefaultKey(0)),
+          seconds: S.optional(S.Number).pipe(S.withDecodingDefaultKey(0)),
+          nanos: S.optional(S.Number).pipe(S.withDecodingDefaultKey(0)),
         }),
       ).annotate({ identifier: "TimeOfDay" });
     case 3:
@@ -1673,7 +1713,7 @@ function __c5(j: number): any {
     case 5:
       return S.suspend(() =>
         S.Struct({
-          days: S.optional(__S(164, __c5, 4)),
+          days: S.optional(__S(164, __c5, 4)).pipe(S.withDecodingDefaultKey([])),
           startTime: S.optional(__S(162, __c5, 2)),
           duration: S.optional(S.String),
         }),
@@ -1683,7 +1723,7 @@ function __c5(j: number): any {
     case 7:
       return S.suspend(() =>
         S.Struct({
-          daysOfWeek: S.optional(__S(166, __c5, 6)),
+          daysOfWeek: S.optional(__S(166, __c5, 6)).pipe(S.withDecodingDefaultKey([])),
         }),
       ).annotate({ identifier: "WeeklyMaintenanceWindow" });
     case 8:
@@ -1845,52 +1885,52 @@ function __c12(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          zoneId: S.String,
-          internalV4Address: S.String,
-          externalV4Address: S.String,
+          zoneId: S.String.pipe(S.withDecodingDefaultKey("")),
+          internalV4Address: S.String.pipe(S.withDecodingDefaultKey("")),
+          externalV4Address: S.String.pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "ZonalMaster" });
     case 1:
       return S.suspend(() =>
         S.Struct({
-          regionId: S.String,
-          internalV4Address: S.String,
-          externalV4Address: S.String,
-          externalV6Address: S.String,
+          regionId: S.String.pipe(S.withDecodingDefaultKey("")),
+          internalV4Address: S.String.pipe(S.withDecodingDefaultKey("")),
+          externalV4Address: S.String.pipe(S.withDecodingDefaultKey("")),
+          externalV6Address: S.String.pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "RegionalMaster" });
     case 2:
       return S.suspend(() =>
         S.Struct({
-          internalV4Endpoint: S.String,
-          externalV4Endpoint: S.String,
-          externalV6Endpoint: S.String,
+          internalV4Endpoint: S.String.pipe(S.withDecodingDefaultKey("")),
+          externalV4Endpoint: S.String.pipe(S.withDecodingDefaultKey("")),
+          externalV6Endpoint: S.String.pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "MasterEndpoints" });
     case 3:
       return S.suspend(() =>
         S.Struct({
-          clusterCaCertificate: S.String,
+          clusterCaCertificate: S.String.pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "MasterAuth" });
     case 4:
       return S.suspend(() =>
         S.Struct({
-          cores: S.String,
-          coreFraction: S.String,
-          memory: S.String,
+          cores: S.BigInt.pipe(T.BigIntString()).pipe(S.withDecodingDefaultKey("0")),
+          coreFraction: S.BigInt.pipe(T.BigIntString()).pipe(S.withDecodingDefaultKey("0")),
+          memory: S.BigInt.pipe(T.BigIntString()).pipe(S.withDecodingDefaultKey("0")),
         }),
       ).annotate({ identifier: "MasterResources" });
     case 5:
       return S.suspend(() =>
         S.Struct({
-          resourcePresetId: S.String,
+          resourcePresetId: S.String.pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "MasterScalePolicyFixedScale" });
     case 6:
       return S.suspend(() =>
         S.Struct({
-          minResourcePresetId: S.String,
+          minResourcePresetId: S.String.pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "MasterScalePolicyAutoScale" });
     case 7:
@@ -1905,14 +1945,14 @@ function __c12(j: number): any {
         S.Struct({
           zonalMaster: S.optional(__S(384, __c12, 0)),
           regionalMaster: S.optional(__S(385, __c12, 1)),
-          locations: __S(417, __c13, 1),
-          etcdClusterSize: S.String,
-          version: S.String,
+          locations: __S(417, __c13, 1).pipe(S.withDecodingDefaultKey([])),
+          etcdClusterSize: S.BigInt.pipe(T.BigIntString()).pipe(S.withDecodingDefaultKey("0")),
+          version: S.String.pipe(S.withDecodingDefaultKey("")),
           endpoints: S.optional(__S(386, __c12, 2)),
           masterAuth: S.optional(__S(387, __c12, 3)),
           versionInfo: S.optional(__S(418, __c13, 2)),
           maintenancePolicy: S.optional(__S(128, __c4, 0)),
-          securityGroupIds: __S(169, __c5, 9),
+          securityGroupIds: __S(169, __c5, 9).pipe(S.withDecodingDefaultKey([])),
           masterLogging: S.optional(__S(129, __c4, 1)),
           resources: S.optional(__S(388, __c12, 4)),
           scalePolicy: S.optional(__S(391, __c12, 7)),
@@ -1924,39 +1964,43 @@ function __c12(j: number): any {
           delayedUntil: S.optional(S.String),
           availableFrom: S.optional(S.String),
           noLaterThan: S.optional(S.String),
-          description: S.String,
+          description: S.String.pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "ScheduledMaintenance" });
     case 10:
       return S.suspend(() =>
         S.Struct({
-          enabled: S.Boolean,
-          issuer: S.String,
-          jwksUri: S.String,
+          enabled: S.Boolean.pipe(S.withDecodingDefaultKey(false)),
+          issuer: S.String.pipe(S.withDecodingDefaultKey("")),
+          jwksUri: S.String.pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "WorkloadIdentityFederation" });
     case 11:
       return S.suspend(() =>
         S.Struct({
-          id: S.String,
-          folderId: S.String,
+          id: S.String.pipe(S.withDecodingDefaultKey("")),
+          folderId: S.String.pipe(S.withDecodingDefaultKey("")),
           createdAt: S.optional(S.String),
-          name: S.String,
-          description: S.String,
-          labels: __S(160, __c5, 0),
-          status: S.String,
-          health: S.String,
-          networkId: S.String,
+          name: S.String.pipe(S.withDecodingDefaultKey("")),
+          description: S.String.pipe(S.withDecodingDefaultKey("")),
+          labels: __S(160, __c5, 0).pipe(S.withDecodingDefaultKey({})),
+          status: S.String.pipe(S.withDecodingDefaultKey("STATUS_UNSPECIFIED")),
+          health: S.String.pipe(S.withDecodingDefaultKey("HEALTH_UNSPECIFIED")),
+          networkId: S.String.pipe(S.withDecodingDefaultKey("")),
           master: S.optional(__S(392, __c12, 8)),
           ipAllocationPolicy: S.optional(__S(130, __c4, 2)),
           gatewayIpv4Address: S.optional(S.String),
-          serviceAccountId: S.String,
-          nodeServiceAccountId: S.String,
-          releaseChannel: S.String,
+          serviceAccountId: S.String.pipe(S.withDecodingDefaultKey("")),
+          nodeServiceAccountId: S.String.pipe(S.withDecodingDefaultKey("")),
+          releaseChannel: S.String.pipe(S.withDecodingDefaultKey("RELEASE_CHANNEL_UNSPECIFIED")),
           networkPolicy: S.optional(__S(131, __c4, 3)),
           kmsProvider: S.optional(__S(96, __c3, 0)),
-          logGroupId: S.String,
+          logGroupId: S.String.pipe(S.withDecodingDefaultKey("")),
           cilium: S.optional(__S(97, __c3, 1)),
+          nativeNetworking: S.optional(__S(161, __c5, 1)),
+          calico: S.optional(__S(161, __c5, 1)),
+          manageNetworkRoutes: S.optional(__S(161, __c5, 1)),
+          unmanagedNetworking: S.optional(__S(161, __c5, 1)),
           scheduledMaintenance: S.optional(__S(393, __c12, 9)),
           workloadIdentityFederation: S.optional(__S(394, __c12, 10)),
         }),
@@ -1968,8 +2012,8 @@ function __c13(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          zoneId: S.String,
-          subnetId: S.String,
+          zoneId: S.String.pipe(S.withDecodingDefaultKey("")),
+          subnetId: S.String.pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "Location" });
     case 1:
@@ -1977,10 +2021,10 @@ function __c13(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          currentVersion: S.String,
-          newRevisionAvailable: S.Boolean,
-          newRevisionSummary: S.String,
-          versionDeprecated: S.Boolean,
+          currentVersion: S.String.pipe(S.withDecodingDefaultKey("")),
+          newRevisionAvailable: S.Boolean.pipe(S.withDecodingDefaultKey(false)),
+          newRevisionSummary: S.String.pipe(S.withDecodingDefaultKey("")),
+          versionDeprecated: S.Boolean.pipe(S.withDecodingDefaultKey(false)),
         }),
       ).annotate({ identifier: "VersionInfo" });
   }
@@ -1991,7 +2035,7 @@ function __c14(j: number): any {
       return S.suspend(() =>
         S.Struct({
           resourceId: S.String.pipe(T.Label()),
-          pageSize: S.optional(S.String.pipe(T.Query())),
+          pageSize: S.optional(S.BigInt.pipe(T.BigIntString()).pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
@@ -2005,8 +2049,8 @@ function __c14(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          accessBindings: __S(480, __c15, 0),
-          nextPageToken: S.String,
+          accessBindings: __S(480, __c15, 0).pipe(S.withDecodingDefaultKey([])),
+          nextPageToken: S.String.pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "ListAccessBindingsResponse" });
   }
@@ -2022,16 +2066,16 @@ function __c16(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          id: S.optional(S.String),
-          type: S.optional(S.String),
+          id: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
+          type: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "Subject" });
     case 1:
       return S.suspend(() =>
         S.Struct({
-          roleId: S.optional(S.String),
+          roleId: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
           subject: S.optional(__S(512, __c16, 0)),
-          celExpression: S.optional(S.String),
+          celExpression: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "AccessBinding" });
   }
@@ -2042,7 +2086,7 @@ function __c17(j: number): any {
       return S.suspend(() =>
         S.Struct({
           folderId: S.optional(S.String.pipe(T.Query())),
-          pageSize: S.optional(S.String.pipe(T.Query())),
+          pageSize: S.optional(S.BigInt.pipe(T.BigIntString()).pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
           filter: S.optional(S.String.pipe(T.Query())),
         }).pipe(
@@ -2059,8 +2103,8 @@ function __c17(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          clusters: __S(545, __c17, 1),
-          nextPageToken: S.String,
+          clusters: __S(545, __c17, 1).pipe(S.withDecodingDefaultKey([])),
+          nextPageToken: S.String.pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "ListClustersResponse" });
   }
@@ -2071,7 +2115,7 @@ function __c18(j: number): any {
       return S.suspend(() =>
         S.Struct({
           clusterId: S.String.pipe(T.Label()),
-          pageSize: S.optional(S.String.pipe(T.Query())),
+          pageSize: S.optional(S.BigInt.pipe(T.BigIntString()).pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
           filter: S.optional(S.String.pipe(T.Query())),
         }).pipe(
@@ -2086,16 +2130,16 @@ function __c18(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          ipVersion: S.String,
+          ipVersion: S.String.pipe(S.withDecodingDefaultKey("IP_VERSION_UNSPECIFIED")),
         }),
       ).annotate({ identifier: "OneToOneNatSpec" });
     case 2:
       return S.suspend(() =>
         S.Struct({
-          fqdn: S.String,
-          dnsZoneId: S.String,
-          ttl: S.String,
-          ptr: S.Boolean,
+          fqdn: S.String.pipe(S.withDecodingDefaultKey("")),
+          dnsZoneId: S.String.pipe(S.withDecodingDefaultKey("")),
+          ttl: S.BigInt.pipe(T.BigIntString()).pipe(S.withDecodingDefaultKey("0")),
+          ptr: S.Boolean.pipe(S.withDecodingDefaultKey(false)),
         }),
       ).annotate({ identifier: "DnsRecordSpec" });
     case 3:
@@ -2104,22 +2148,22 @@ function __c18(j: number): any {
       return S.suspend(() =>
         S.Struct({
           oneToOneNatSpec: S.optional(__S(577, __c18, 1)),
-          dnsRecordSpecs: __S(579, __c18, 3),
+          dnsRecordSpecs: __S(579, __c18, 3).pipe(S.withDecodingDefaultKey([])),
         }),
       ).annotate({ identifier: "NodeAddressSpec" });
     case 5:
       return S.suspend(() =>
         S.Struct({
-          preemptible: S.Boolean,
+          preemptible: S.Boolean.pipe(S.withDecodingDefaultKey(false)),
         }),
       ).annotate({ identifier: "SchedulingPolicy" });
     case 6:
       return S.suspend(() =>
         S.Struct({
-          subnetIds: __S(169, __c5, 9),
+          subnetIds: __S(169, __c5, 9).pipe(S.withDecodingDefaultKey([])),
           primaryV4AddressSpec: S.optional(__S(580, __c18, 4)),
           primaryV6AddressSpec: S.optional(__S(580, __c18, 4)),
-          securityGroupIds: __S(169, __c5, 9),
+          securityGroupIds: __S(169, __c5, 9).pipe(S.withDecodingDefaultKey([])),
         }),
       ).annotate({ identifier: "NetworkInterfaceSpec" });
     case 7:
@@ -2127,41 +2171,41 @@ function __c18(j: number): any {
     case 8:
       return S.suspend(() =>
         S.Struct({
-          placementGroupId: S.String,
+          placementGroupId: S.String.pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "PlacementPolicy" });
     case 9:
       return S.suspend(() =>
         S.Struct({
-          type: S.String,
+          type: S.String.pipe(S.withDecodingDefaultKey("TYPE_UNSPECIFIED")),
         }),
       ).annotate({ identifier: "NodeTemplateNetworkSettings" });
     case 10:
       return S.suspend(() =>
         S.Struct({
-          podMtu: S.String,
+          podMtu: S.BigInt.pipe(T.BigIntString()).pipe(S.withDecodingDefaultKey("0")),
         }),
       ).annotate({ identifier: "NodeTemplateContainerNetworkSettings" });
     case 11:
       return S.suspend(() =>
         S.Struct({
-          gpuClusterId: S.String,
-          gpuEnvironment: S.String,
+          gpuClusterId: S.String.pipe(S.withDecodingDefaultKey("")),
+          gpuEnvironment: S.String.pipe(S.withDecodingDefaultKey("GPU_ENVIRONMENT_UNSPECIFIED")),
         }),
       ).annotate({ identifier: "GpuSettings" });
     case 12:
       return S.suspend(() =>
         S.Struct({
-          name: S.String,
-          labels: __S(160, __c5, 0),
-          platformId: S.String,
+          name: S.String.pipe(S.withDecodingDefaultKey("")),
+          labels: __S(160, __c5, 0).pipe(S.withDecodingDefaultKey({})),
+          platformId: S.String.pipe(S.withDecodingDefaultKey("")),
           resourcesSpec: S.optional(__S(608, __c19, 0)),
           bootDiskSpec: S.optional(__S(609, __c19, 1)),
-          reservedInstancePoolId: S.String,
-          metadata: __S(160, __c5, 0),
+          reservedInstancePoolId: S.String.pipe(S.withDecodingDefaultKey("")),
+          metadata: __S(160, __c5, 0).pipe(S.withDecodingDefaultKey({})),
           v4AddressSpec: S.optional(__S(580, __c18, 4)),
           schedulingPolicy: S.optional(__S(581, __c18, 5)),
-          networkInterfaceSpecs: __S(583, __c18, 7),
+          networkInterfaceSpecs: __S(583, __c18, 7).pipe(S.withDecodingDefaultKey([])),
           placementPolicy: S.optional(__S(584, __c18, 8)),
           networkSettings: S.optional(__S(585, __c18, 9)),
           containerRuntimeSettings: S.optional(__S(585, __c18, 9)),
@@ -2172,15 +2216,15 @@ function __c18(j: number): any {
     case 13:
       return S.suspend(() =>
         S.Struct({
-          size: S.String,
+          size: S.BigInt.pipe(T.BigIntString()).pipe(S.withDecodingDefaultKey("0")),
         }),
       ).annotate({ identifier: "ScalePolicyFixedScale" });
     case 14:
       return S.suspend(() =>
         S.Struct({
-          minSize: S.String,
-          maxSize: S.String,
-          initialSize: S.String,
+          minSize: S.BigInt.pipe(T.BigIntString()).pipe(S.withDecodingDefaultKey("0")),
+          maxSize: S.BigInt.pipe(T.BigIntString()).pipe(S.withDecodingDefaultKey("0")),
+          initialSize: S.BigInt.pipe(T.BigIntString()).pipe(S.withDecodingDefaultKey("0")),
         }),
       ).annotate({ identifier: "ScalePolicyAutoScale" });
     case 15:
@@ -2193,35 +2237,35 @@ function __c18(j: number): any {
     case 16:
       return S.suspend(() =>
         S.Struct({
-          locations: __S(417, __c13, 1),
+          locations: __S(417, __c13, 1).pipe(S.withDecodingDefaultKey([])),
         }),
       ).annotate({ identifier: "NodeGroupAllocationPolicy" });
     case 17:
       return S.suspend(() =>
         S.Struct({
-          maxUnavailable: S.String,
-          maxExpansion: S.String,
+          maxUnavailable: S.BigInt.pipe(T.BigIntString()).pipe(S.withDecodingDefaultKey("0")),
+          maxExpansion: S.BigInt.pipe(T.BigIntString()).pipe(S.withDecodingDefaultKey("0")),
         }),
       ).annotate({ identifier: "DeployPolicy" });
     case 18:
       return S.suspend(() =>
         S.Struct({
-          autoUpgrade: S.Boolean,
-          autoRepair: S.Boolean,
+          autoUpgrade: S.Boolean.pipe(S.withDecodingDefaultKey(false)),
+          autoRepair: S.Boolean.pipe(S.withDecodingDefaultKey(false)),
           maintenanceWindow: S.optional(__S(168, __c5, 8)),
         }),
       ).annotate({ identifier: "NodeGroupMaintenancePolicy" });
     case 19:
       return S.suspend(() =>
         S.Struct({
-          enabled: S.Boolean,
+          enabled: S.Boolean.pipe(S.withDecodingDefaultKey(false)),
         }),
       ).annotate({ identifier: "NodeGroupWorkloadIdentityFederation" });
     case 20:
       return S.suspend(() =>
         S.Struct({
-          key: S.String,
-          value: S.String,
+          key: S.String.pipe(S.withDecodingDefaultKey("")),
+          value: S.String.pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "Variable" });
     case 21:
@@ -2229,26 +2273,26 @@ function __c18(j: number): any {
     case 22:
       return S.suspend(() =>
         S.Struct({
-          id: S.String,
-          clusterId: S.String,
+          id: S.String.pipe(S.withDecodingDefaultKey("")),
+          clusterId: S.String.pipe(S.withDecodingDefaultKey("")),
           createdAt: S.optional(S.String),
-          name: S.String,
-          description: S.String,
-          labels: __S(160, __c5, 0),
-          status: S.String,
+          name: S.String.pipe(S.withDecodingDefaultKey("")),
+          description: S.String.pipe(S.withDecodingDefaultKey("")),
+          labels: __S(160, __c5, 0).pipe(S.withDecodingDefaultKey({})),
+          status: S.String.pipe(S.withDecodingDefaultKey("STATUS_UNSPECIFIED")),
           nodeTemplate: S.optional(__S(588, __c18, 12)),
           scalePolicy: S.optional(__S(591, __c18, 15)),
           allocationPolicy: S.optional(__S(592, __c18, 16)),
           deployPolicy: S.optional(__S(593, __c18, 17)),
-          instanceGroupId: S.String,
-          nodeVersion: S.String,
+          instanceGroupId: S.String.pipe(S.withDecodingDefaultKey("")),
+          nodeVersion: S.String.pipe(S.withDecodingDefaultKey("")),
           versionInfo: S.optional(__S(418, __c13, 2)),
           maintenancePolicy: S.optional(__S(594, __c18, 18)),
-          allowedUnsafeSysctls: __S(169, __c5, 9),
-          nodeTaints: __S(611, __c19, 3),
-          nodeLabels: __S(160, __c5, 0),
+          allowedUnsafeSysctls: __S(169, __c5, 9).pipe(S.withDecodingDefaultKey([])),
+          nodeTaints: __S(611, __c19, 3).pipe(S.withDecodingDefaultKey([])),
+          nodeLabels: __S(160, __c5, 0).pipe(S.withDecodingDefaultKey({})),
           workloadIdentityFederation: S.optional(__S(595, __c18, 19)),
-          variables: __S(597, __c18, 21),
+          variables: __S(597, __c18, 21).pipe(S.withDecodingDefaultKey([])),
         }),
       ).annotate({ identifier: "NodeGroup" });
     case 23:
@@ -2256,8 +2300,8 @@ function __c18(j: number): any {
     case 24:
       return S.suspend(() =>
         S.Struct({
-          nodeGroups: __S(599, __c18, 23),
-          nextPageToken: S.String,
+          nodeGroups: __S(599, __c18, 23).pipe(S.withDecodingDefaultKey([])),
+          nextPageToken: S.String.pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "ListNodeGroupsResponse" });
   }
@@ -2267,25 +2311,25 @@ function __c19(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          memory: S.String,
-          cores: S.String,
-          coreFraction: S.String,
-          gpus: S.String,
+          memory: S.BigInt.pipe(T.BigIntString()).pipe(S.withDecodingDefaultKey("0")),
+          cores: S.BigInt.pipe(T.BigIntString()).pipe(S.withDecodingDefaultKey("0")),
+          coreFraction: S.BigInt.pipe(T.BigIntString()).pipe(S.withDecodingDefaultKey("0")),
+          gpus: S.BigInt.pipe(T.BigIntString()).pipe(S.withDecodingDefaultKey("0")),
         }),
       ).annotate({ identifier: "ResourcesSpec" });
     case 1:
       return S.suspend(() =>
         S.Struct({
-          diskTypeId: S.String,
-          diskSize: S.String,
+          diskTypeId: S.String.pipe(S.withDecodingDefaultKey("")),
+          diskSize: S.BigInt.pipe(T.BigIntString()).pipe(S.withDecodingDefaultKey("0")),
         }),
       ).annotate({ identifier: "DiskSpec" });
     case 2:
       return S.suspend(() =>
         S.Struct({
-          key: S.String,
-          value: S.String,
-          effect: S.String,
+          key: S.String.pipe(S.withDecodingDefaultKey("")),
+          value: S.String.pipe(S.withDecodingDefaultKey("")),
+          effect: S.String.pipe(S.withDecodingDefaultKey("EFFECT_UNSPECIFIED")),
         }),
       ).annotate({ identifier: "Taint" });
     case 3:
@@ -2298,7 +2342,7 @@ function __c20(j: number): any {
       return S.suspend(() =>
         S.Struct({
           clusterId: S.String.pipe(T.Label()),
-          pageSize: S.optional(S.String.pipe(T.Query())),
+          pageSize: S.optional(S.BigInt.pipe(T.BigIntString()).pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
@@ -2319,17 +2363,17 @@ function __c20(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          id: S.String,
-          status: S.String,
-          statusMessage: S.String,
+          id: S.String.pipe(S.withDecodingDefaultKey("")),
+          status: S.String.pipe(S.withDecodingDefaultKey("")),
+          statusMessage: S.String.pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "NodeCloudStatus" });
     case 3:
       return S.suspend(() =>
         S.Struct({
-          type: S.String,
-          status: S.String,
-          message: S.String,
+          type: S.String.pipe(S.withDecodingDefaultKey("")),
+          status: S.String.pipe(S.withDecodingDefaultKey("")),
+          message: S.String.pipe(S.withDecodingDefaultKey("")),
           lastHeartbeatTime: S.optional(S.String),
           lastTransitionTime: S.optional(S.String),
         }),
@@ -2339,8 +2383,8 @@ function __c20(j: number): any {
     case 5:
       return S.suspend(() =>
         S.Struct({
-          driverName: S.String,
-          volumeHandle: S.String,
+          driverName: S.String.pipe(S.withDecodingDefaultKey("")),
+          volumeHandle: S.String.pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "AttachedVolume" });
     case 6:
@@ -2348,16 +2392,16 @@ function __c20(j: number): any {
     case 7:
       return S.suspend(() =>
         S.Struct({
-          id: S.String,
-          conditions: __S(644, __c20, 4),
-          taints: __S(611, __c19, 3),
-          attachedVolumes: __S(646, __c20, 6),
+          id: S.String.pipe(S.withDecodingDefaultKey("")),
+          conditions: __S(644, __c20, 4).pipe(S.withDecodingDefaultKey([])),
+          taints: __S(611, __c19, 3).pipe(S.withDecodingDefaultKey([])),
+          attachedVolumes: __S(646, __c20, 6).pipe(S.withDecodingDefaultKey([])),
         }),
       ).annotate({ identifier: "NodeKubernetesStatus" });
     case 8:
       return S.suspend(() =>
         S.Struct({
-          status: S.String,
+          status: S.String.pipe(S.withDecodingDefaultKey("STATUS_UNSPECIFIED")),
           spec: S.optional(__S(641, __c20, 1)),
           cloudStatus: S.optional(__S(642, __c20, 2)),
           kubernetesStatus: S.optional(__S(647, __c20, 7)),
@@ -2368,8 +2412,8 @@ function __c20(j: number): any {
     case 10:
       return S.suspend(() =>
         S.Struct({
-          nodes: __S(649, __c20, 9),
-          nextPageToken: S.String,
+          nodes: __S(649, __c20, 9).pipe(S.withDecodingDefaultKey([])),
+          nextPageToken: S.String.pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "ListNodesResponse" });
   }
@@ -2380,7 +2424,7 @@ function __c21(j: number): any {
       return S.suspend(() =>
         S.Struct({
           clusterId: S.String.pipe(T.Label()),
-          pageSize: S.optional(S.String.pipe(T.Query())),
+          pageSize: S.optional(S.BigInt.pipe(T.BigIntString()).pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
           filter: S.optional(S.String.pipe(T.Query())),
         }).pipe(
@@ -2397,8 +2441,8 @@ function __c21(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          operations: __S(673, __c21, 1),
-          nextPageToken: S.String,
+          operations: __S(673, __c21, 1).pipe(S.withDecodingDefaultKey([])),
+          nextPageToken: S.String.pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "ListOperationsResponse" });
   }

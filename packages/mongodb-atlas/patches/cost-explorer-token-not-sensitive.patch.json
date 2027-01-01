@@ -1,0 +1,9 @@
+{
+  "description": "The `{token}` path label of GET /api/atlas/v2/orgs/{orgId}/billing/costExplorer/usage/{token} identifies a Cost Explorer query: POST .../costExplorer/usage returns it, and this call polls for the query's result (the spec describes the parameter as \"Unique 64 digit string that identifies the Cost Explorer query.\"). It is not a credential. The shared name rule marks a path label named `token` sensitive; this removes the mark.",
+  "patches": [
+    {
+      "op": "remove",
+      "path": "/shapes/com.mongodbatlas.api#GetOrgBillingCostExplorerUsageRequest/members/token/traits/smithy.api#sensitive"
+    }
+  ]
+}

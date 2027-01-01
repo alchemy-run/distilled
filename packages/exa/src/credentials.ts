@@ -20,6 +20,7 @@
 
 import * as EffectConfig from "@distilled.cloud/core/config";
 import { ConfigError } from "@distilled.cloud/core/errors";
+import { checkBaseUrl } from "@distilled.cloud/core/protocol-http";
 import * as Context from "effect/Context";
 import * as Effect from "effect/Effect";
 import * as Layer from "effect/Layer";
@@ -59,7 +60,7 @@ const envConfig = /*@__PURE__*/ EffectConfig.all({
  */
 export const CredentialsFromEnv = /*@__PURE__*/ Layer.effect(
   Credentials,
-  /*@__PURE__*/ Effect.map(
+  /*@__PURE__*/ Effect.flatMap(
     /*@__PURE__*/ envConfig.pipe(
       /*@__PURE__*/ Effect.mapError(
         () => new ConfigError({ message: "EXA_API_KEY environment variable is required" }),
@@ -71,7 +72,10 @@ export const CredentialsFromEnv = /*@__PURE__*/ Layer.effect(
         teamManagementBaseUrl: DEFAULT_TEAM_MANAGEMENT_BASE_URL,
       })),
     ),
-    (config) => Effect.succeed(config),
+    (config) =>
+      Effect.map(checkBaseUrl("EXA_API_BASE_URL", config.apiBaseUrl), (apiBaseUrl) =>
+        Effect.succeed({ ...config, apiBaseUrl }),
+      ),
   ),
 );
 
@@ -81,13 +85,21 @@ export const credentials = (config: {
   readonly serviceApiKey?: Redacted.Redacted<string>;
   readonly apiBaseUrl?: string;
   readonly teamManagementBaseUrl?: string;
-}): Layer.Layer<Credentials> =>
-  Layer.succeed(
+}): Layer.Layer<Credentials, ConfigError> =>
+  Layer.effect(
     Credentials,
-    Effect.succeed({
-      apiKey: config.apiKey,
-      serviceApiKey: config.serviceApiKey,
-      apiBaseUrl: config.apiBaseUrl ?? DEFAULT_API_BASE_URL,
-      teamManagementBaseUrl: config.teamManagementBaseUrl ?? DEFAULT_TEAM_MANAGEMENT_BASE_URL,
+    Effect.gen(function* () {
+      return Effect.succeed({
+        apiKey: config.apiKey,
+        serviceApiKey: config.serviceApiKey,
+        apiBaseUrl: yield* checkBaseUrl(
+          "Exa apiBaseUrl",
+          config.apiBaseUrl ?? DEFAULT_API_BASE_URL,
+        ),
+        teamManagementBaseUrl: yield* checkBaseUrl(
+          "Exa teamManagementBaseUrl",
+          config.teamManagementBaseUrl ?? DEFAULT_TEAM_MANAGEMENT_BASE_URL,
+        ),
+      });
     }),
   );

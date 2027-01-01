@@ -2,6 +2,6 @@
 export * as dashboard_v1 from "./dashboard_v1.ts";
 export * as dashboard_v2 from "./dashboard_v2.ts";
 export * as folder from "./folder.ts";
-export * as grafana from "./grafana.ts";
+export * as legacy from "./legacy.ts";
 export * as playlist from "./playlist.ts";
 export * as preferences from "./preferences.ts";

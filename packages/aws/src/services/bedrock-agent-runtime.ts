@@ -148,7 +148,7 @@ export class ResourceNotFoundException
     "ResourceNotFoundException",
     { message: /*@__PURE__*/ S.optional(S.String).pipe(/*@__PURE__*/ T.ErrorMessage()) },
     /*@__PURE__*/ T.HttpError(404),
-  ).pipe(C.withBadRequestError) {}
+  ).pipe(C.withNotFoundError) {}
 export class ServiceQuotaExceededException
   extends /*@__PURE__*/ S.TaggedError<ServiceQuotaExceededException>()(
     "ServiceQuotaExceededException",
@@ -168,7 +168,7 @@ export class ValidationException
     /*@__PURE__*/ T.HttpError(400),
   ).pipe(C.withBadRequestError) {}
 export interface AgenticRetrieveMessageContent {
-  text?: string | undefined;
+  text?: redacted.Redacted<string> | undefined;
 }
 export type ConversationRole = "user" | "assistant" | (string & {});
 export interface AgenticRetrieveMessage {
@@ -447,7 +447,7 @@ export interface AgenticRetrievePolicyConfiguration {
 }
 export type NextToken = string;
 export interface UserContext {
-  userId: string;
+  userId: redacted.Redacted<string>;
 }
 export type AgentCoreMemoryId = string;
 export type AgentCoreMemoryActorId = string;
@@ -912,7 +912,7 @@ export interface EndSessionResponse {
 export type InputQueryType = "TEXT" | (string & {});
 export interface QueryGenerationInput {
   type: InputQueryType;
-  text: string;
+  text: redacted.Redacted<string>;
 }
 export type QueryTransformationMode = "TEXT_TO_SQL" | (string & {});
 export type TextToSqlConfigurationType = "KNOWLEDGE_BASE" | (string & {});
@@ -935,7 +935,7 @@ export interface GenerateQueryRequest {
 export type GeneratedQueryType = "REDSHIFT_SQL" | (string & {});
 export interface GeneratedQuery {
   type?: GeneratedQueryType | undefined;
-  sql?: string | undefined;
+  sql?: redacted.Redacted<string> | undefined;
 }
 export type GeneratedQueries = GeneratedQuery[];
 export interface GenerateQueryResponse {
@@ -1082,7 +1082,7 @@ export interface ImageBlock {
   source: ImageSource;
 }
 export type BedrockSessionContentBlock =
-  | { text: string; image?: undefined }
+  | { text: redacted.Redacted<string>; image?: undefined }
   | { text?: undefined; image: ImageBlock };
 export type BedrockSessionContentBlocks = BedrockSessionContentBlock[];
 export type InvocationStepPayload = { contentBlocks: BedrockSessionContentBlock[] };
@@ -1201,9 +1201,9 @@ export interface VectorSearchRerankingConfiguration {
 }
 export type AttributeType = "STRING" | "NUMBER" | "BOOLEAN" | "STRING_LIST" | (string & {});
 export interface MetadataAttributeSchema {
-  key: string;
+  key: redacted.Redacted<string>;
   type: AttributeType;
-  description: string;
+  description: redacted.Redacted<string>;
 }
 export type MetadataAttributeSchemaList = MetadataAttributeSchema[];
 export interface ImplicitFilterConfiguration {
@@ -1247,7 +1247,7 @@ export interface KnowledgeBaseConfiguration {
   retrievalConfiguration: KnowledgeBaseRetrievalConfiguration;
 }
 export type KnowledgeBaseConfigurations = KnowledgeBaseConfiguration[];
-export type ContentBlock = { text: string };
+export type ContentBlock = { text: redacted.Redacted<string> };
 export type ContentBlocks = ContentBlock[];
 export interface Message {
   role: ConversationRole;
@@ -1303,7 +1303,7 @@ export interface Span {
   end?: number | undefined;
 }
 export interface TextResponsePart {
-  text?: string | undefined;
+  text?: redacted.Redacted<string> | undefined;
   span?: Span | undefined;
 }
 export interface GeneratedResponsePart {
@@ -1333,15 +1333,15 @@ export type RetrievalResultContentColumnType =
   | "STRING"
   | (string & {});
 export interface RetrievalResultContentColumn {
-  columnName?: string | undefined;
-  columnValue?: string | undefined;
+  columnName?: redacted.Redacted<string> | undefined;
+  columnValue?: redacted.Redacted<string> | undefined;
   type?: RetrievalResultContentColumnType | undefined;
 }
 export type RetrievalResultContentRow = RetrievalResultContentColumn[];
 export interface RetrievalResultContent {
   type?: RetrievalResultContentType | undefined;
-  text?: string | undefined;
-  byteContent?: string | undefined;
+  text?: redacted.Redacted<string> | undefined;
+  byteContent?: redacted.Redacted<string> | undefined;
   video?: VideoSegment | undefined;
   audio?: AudioSegment | undefined;
   row?: RetrievalResultContentColumn[] | undefined;
@@ -1426,7 +1426,7 @@ export type TraceId = string;
 export type GuardrailTopicType = "DENY" | (string & {});
 export type GuardrailTopicPolicyAction = "BLOCKED" | (string & {});
 export interface GuardrailTopic {
-  name?: string | undefined;
+  name?: redacted.Redacted<string> | undefined;
   type?: GuardrailTopicType | undefined;
   action?: GuardrailTopicPolicyAction | undefined;
 }
@@ -1455,13 +1455,13 @@ export interface GuardrailContentPolicyAssessment {
 }
 export type GuardrailWordPolicyAction = "BLOCKED" | (string & {});
 export interface GuardrailCustomWord {
-  match?: string | undefined;
+  match?: redacted.Redacted<string> | undefined;
   action?: GuardrailWordPolicyAction | undefined;
 }
 export type GuardrailCustomWordList = GuardrailCustomWord[];
 export type GuardrailManagedWordType = "PROFANITY" | (string & {});
 export interface GuardrailManagedWord {
-  match?: string | undefined;
+  match?: redacted.Redacted<string> | undefined;
   type?: GuardrailManagedWordType | undefined;
   action?: GuardrailWordPolicyAction | undefined;
 }
@@ -1506,14 +1506,14 @@ export type GuardrailPiiEntityType =
 export type GuardrailSensitiveInformationPolicyAction = "BLOCKED" | "ANONYMIZED" | (string & {});
 export interface GuardrailPiiEntityFilter {
   type?: GuardrailPiiEntityType | undefined;
-  match?: string | undefined;
+  match?: redacted.Redacted<string> | undefined;
   action?: GuardrailSensitiveInformationPolicyAction | undefined;
 }
 export type GuardrailPiiEntityFilterList = GuardrailPiiEntityFilter[];
 export interface GuardrailRegexFilter {
-  name?: string | undefined;
-  regex?: string | undefined;
-  match?: string | undefined;
+  name?: redacted.Redacted<string> | undefined;
+  regex?: redacted.Redacted<string> | undefined;
+  match?: redacted.Redacted<string> | undefined;
   action?: GuardrailSensitiveInformationPolicyAction | undefined;
 }
 export type GuardrailRegexFilterList = GuardrailRegexFilter[];
@@ -1537,12 +1537,12 @@ export interface Metadata {
   endTime?: Date | undefined;
   totalTimeMs?: number | undefined;
   operationTotalTimeMs?: number | undefined;
-  clientRequestId?: string | undefined;
+  clientRequestId?: redacted.Redacted<string> | undefined;
   usage?: Usage | undefined;
 }
 export interface GuardrailTrace {
   action?: GuardrailAction | undefined;
-  traceId?: string | undefined;
+  traceId?: redacted.Redacted<string> | undefined;
   inputAssessments?: GuardrailAssessment[] | undefined;
   outputAssessments?: GuardrailAssessment[] | undefined;
   metadata?: Metadata | undefined;
@@ -1571,14 +1571,14 @@ export interface InferenceConfiguration {
 }
 export type ModelIdentifier = string;
 export interface ModelInvocationInput {
-  traceId?: string | undefined;
+  traceId?: redacted.Redacted<string> | undefined;
   text?: redacted.Redacted<string> | undefined;
   type?: PromptType | undefined;
-  overrideLambda?: string | undefined;
+  overrideLambda?: redacted.Redacted<string> | undefined;
   promptCreationMode?: CreationMode | undefined;
   inferenceConfiguration?: InferenceConfiguration | undefined;
   parserMode?: CreationMode | undefined;
-  foundationModel?: string | undefined;
+  foundationModel?: redacted.Redacted<string> | undefined;
 }
 export type RationaleString = redacted.Redacted<string>;
 export interface PreProcessingParsedResponse {
@@ -1586,17 +1586,17 @@ export interface PreProcessingParsedResponse {
   isValid?: boolean | undefined;
 }
 export interface RawResponse {
-  content?: string | undefined;
+  content?: redacted.Redacted<string> | undefined;
 }
 export interface ReasoningTextBlock {
-  text: string;
-  signature?: string | undefined;
+  text: redacted.Redacted<string>;
+  signature?: redacted.Redacted<string> | undefined;
 }
 export type ReasoningContentBlock =
   | { reasoningText: ReasoningTextBlock; redactedContent?: undefined }
   | { reasoningText?: undefined; redactedContent: Uint8Array };
 export interface PreProcessingModelInvocationOutput {
-  traceId?: string | undefined;
+  traceId?: redacted.Redacted<string> | undefined;
   parsedResponse?: PreProcessingParsedResponse | undefined;
   rawResponse?: RawResponse | undefined;
   metadata?: Metadata | undefined;
@@ -1606,7 +1606,7 @@ export type PreProcessingTrace =
   | { modelInvocationInput: ModelInvocationInput; modelInvocationOutput?: undefined }
   | { modelInvocationInput?: undefined; modelInvocationOutput: PreProcessingModelInvocationOutput };
 export interface Rationale {
-  traceId?: string | undefined;
+  traceId?: redacted.Redacted<string> | undefined;
   text?: redacted.Redacted<string> | undefined;
 }
 export type InvocationType =
@@ -1668,7 +1668,7 @@ export interface AgentCollaboratorInvocationInput {
   input?: AgentCollaboratorInputPayload | undefined;
 }
 export interface InvocationInput {
-  traceId?: string | undefined;
+  traceId?: redacted.Redacted<string> | undefined;
   invocationType?: InvocationType | undefined;
   actionGroupInvocationInput?: ActionGroupInvocationInput | undefined;
   knowledgeBaseLookupInput?: KnowledgeBaseLookupInput | undefined;
@@ -1738,7 +1738,7 @@ export type InvocationInputMember =
 export type InvocationInputs = InvocationInputMember[];
 export interface ReturnControlPayload {
   invocationInputs?: InvocationInputMember[] | undefined;
-  invocationId?: string | undefined;
+  invocationId?: redacted.Redacted<string> | undefined;
 }
 export interface AgentCollaboratorOutputPayload {
   type?: PayloadType | undefined;
@@ -1762,7 +1762,7 @@ export interface FinalResponse {
 }
 export type Source = "ACTION_GROUP" | "KNOWLEDGE_BASE" | "PARSER" | (string & {});
 export interface RepromptResponse {
-  text?: string | undefined;
+  text?: redacted.Redacted<string> | undefined;
   source?: Source | undefined;
 }
 export interface CodeInterpreterInvocationOutput {
@@ -1773,7 +1773,7 @@ export interface CodeInterpreterInvocationOutput {
   metadata?: Metadata | undefined;
 }
 export interface Observation {
-  traceId?: string | undefined;
+  traceId?: redacted.Redacted<string> | undefined;
   type?: Type | undefined;
   actionGroupInvocationOutput?: ActionGroupInvocationOutput | undefined;
   agentCollaboratorInvocationOutput?: AgentCollaboratorInvocationOutput | undefined;
@@ -1783,7 +1783,7 @@ export interface Observation {
   codeInterpreterInvocationOutput?: CodeInterpreterInvocationOutput | undefined;
 }
 export interface OrchestrationModelInvocationOutput {
-  traceId?: string | undefined;
+  traceId?: redacted.Redacted<string> | undefined;
   rawResponse?: RawResponse | undefined;
   metadata?: Metadata | undefined;
   reasoningContent?: ReasoningContentBlock | undefined;
@@ -1829,7 +1829,7 @@ export interface PostProcessingParsedResponse {
   text?: redacted.Redacted<string> | undefined;
 }
 export interface PostProcessingModelInvocationOutput {
-  traceId?: string | undefined;
+  traceId?: redacted.Redacted<string> | undefined;
   parsedResponse?: PostProcessingParsedResponse | undefined;
   rawResponse?: RawResponse | undefined;
   metadata?: Metadata | undefined;
@@ -1842,7 +1842,7 @@ export type PostProcessingTrace =
       modelInvocationOutput: PostProcessingModelInvocationOutput;
     };
 export interface RoutingClassifierModelInvocationOutput {
-  traceId?: string | undefined;
+  traceId?: redacted.Redacted<string> | undefined;
   rawResponse?: RawResponse | undefined;
   metadata?: Metadata | undefined;
 }
@@ -1873,16 +1873,16 @@ export type RoutingClassifierTrace =
     };
 export type FailureReasonString = redacted.Redacted<string>;
 export interface FailureTrace {
-  traceId?: string | undefined;
+  traceId?: redacted.Redacted<string> | undefined;
   failureReason?: redacted.Redacted<string> | undefined;
   failureCode?: number | undefined;
   metadata?: Metadata | undefined;
 }
 export interface CustomOrchestrationTraceEvent {
-  text?: string | undefined;
+  text?: redacted.Redacted<string> | undefined;
 }
 export interface CustomOrchestrationTrace {
-  traceId?: string | undefined;
+  traceId?: redacted.Redacted<string> | undefined;
   event?: CustomOrchestrationTraceEvent | undefined;
 }
 export type Trace =
@@ -1953,19 +1953,19 @@ export type Caller = { agentAliasArn: string };
 export type CallerChain = Caller[];
 export type AgentVersion = string;
 export interface TracePart {
-  sessionId?: string | undefined;
+  sessionId?: redacted.Redacted<string> | undefined;
   trace?: Trace | undefined;
   callerChain?: Caller[] | undefined;
   eventTime?: Date | undefined;
   collaboratorName?: redacted.Redacted<string> | undefined;
-  agentId?: string | undefined;
-  agentAliasId?: string | undefined;
-  agentVersion?: string | undefined;
+  agentId?: redacted.Redacted<string> | undefined;
+  agentAliasId?: redacted.Redacted<string> | undefined;
+  agentVersion?: redacted.Redacted<string> | undefined;
 }
 export type FileBody = redacted.Redacted<Uint8Array>;
 export interface OutputFile {
-  name?: string | undefined;
-  type?: string | undefined;
+  name?: redacted.Redacted<string> | undefined;
+  type?: redacted.Redacted<string> | undefined;
   bytes?: redacted.Redacted<Uint8Array> | undefined;
 }
 export type OutputFiles = OutputFile[];
@@ -2236,7 +2236,7 @@ export type NodeType =
   | (string & {});
 export type FlowOutputContent = { document: any };
 export interface FlowOutputEvent {
-  nodeName: string;
+  nodeName: redacted.Redacted<string>;
   nodeType: NodeType;
   content: FlowOutputContent;
 }
@@ -2248,8 +2248,8 @@ export type FlowTraceNodeInputContent = { document: any };
 export type FlowNodeOutputName = string;
 export type FlowNodeInputExpression = redacted.Redacted<string>;
 export interface FlowTraceNodeInputSource {
-  nodeName: string;
-  outputFieldName: string;
+  nodeName: redacted.Redacted<string>;
+  outputFieldName: redacted.Redacted<string>;
   expression: redacted.Redacted<string>;
 }
 export type FlowNodeIODataType =
@@ -2266,13 +2266,13 @@ export type FlowNodeInputCategory =
   | (string & {});
 export type FlowControlNodeType = "Iterator" | "Loop" | (string & {});
 export interface FlowTraceNodeInputExecutionChainItem {
-  nodeName: string;
+  nodeName: redacted.Redacted<string>;
   index?: number | undefined;
   type: FlowControlNodeType;
 }
 export type FlowTraceNodeInputExecutionChain = FlowTraceNodeInputExecutionChainItem[];
 export interface FlowTraceNodeInputField {
-  nodeInputName: string;
+  nodeInputName: redacted.Redacted<string>;
   content: FlowTraceNodeInputContent;
   source?: FlowTraceNodeInputSource | undefined;
   type?: FlowNodeIODataType | undefined;
@@ -2281,51 +2281,51 @@ export interface FlowTraceNodeInputField {
 }
 export type FlowTraceNodeInputFields = FlowTraceNodeInputField[];
 export interface FlowTraceNodeInputEvent {
-  nodeName: string;
+  nodeName: redacted.Redacted<string>;
   timestamp: Date;
   fields: FlowTraceNodeInputField[];
 }
 export type FlowTraceNodeOutputContent = { document: any };
 export type FlowNodeInputName = string;
 export interface FlowTraceNodeOutputNext {
-  nodeName: string;
-  inputFieldName: string;
+  nodeName: redacted.Redacted<string>;
+  inputFieldName: redacted.Redacted<string>;
 }
 export type FlowTraceNodeOutputNextList = FlowTraceNodeOutputNext[];
 export interface FlowTraceNodeOutputField {
-  nodeOutputName: string;
+  nodeOutputName: redacted.Redacted<string>;
   content: FlowTraceNodeOutputContent;
   next?: FlowTraceNodeOutputNext[] | undefined;
   type?: FlowNodeIODataType | undefined;
 }
 export type FlowTraceNodeOutputFields = FlowTraceNodeOutputField[];
 export interface FlowTraceNodeOutputEvent {
-  nodeName: string;
+  nodeName: redacted.Redacted<string>;
   timestamp: Date;
   fields: FlowTraceNodeOutputField[];
 }
 export interface FlowTraceCondition {
-  conditionName: string;
+  conditionName: redacted.Redacted<string>;
 }
 export type FlowTraceConditions = FlowTraceCondition[];
 export interface FlowTraceConditionNodeResultEvent {
-  nodeName: string;
+  nodeName: redacted.Redacted<string>;
   timestamp: Date;
   satisfiedConditions: FlowTraceCondition[];
 }
 export interface FlowTraceNodeActionEvent {
-  nodeName: string;
+  nodeName: redacted.Redacted<string>;
   timestamp: Date;
-  requestId: string;
-  serviceName: string;
-  operationName: string;
+  requestId: redacted.Redacted<string>;
+  serviceName: redacted.Redacted<string>;
+  operationName: redacted.Redacted<string>;
   operationRequest?: any | undefined;
   operationResponse?: any | undefined;
 }
 export type AgentTraces = TracePart[];
 export type TraceElements = { agentTraces: TracePart[] };
 export interface FlowTraceDependencyEvent {
-  nodeName: string;
+  nodeName: redacted.Redacted<string>;
   timestamp: Date;
   traceElements: TraceElements;
 }
@@ -2370,7 +2370,7 @@ export interface FlowTraceEvent {
 }
 export type FlowMultiTurnInputContent = { document: any };
 export interface FlowMultiTurnInputRequestEvent {
-  nodeName: string;
+  nodeName: redacted.Redacted<string>;
   nodeType: NodeType;
   content: FlowMultiTurnInputContent;
 }
@@ -2657,7 +2657,7 @@ export interface PromptConfiguration {
 export type PromptConfigurations = PromptConfiguration[];
 export interface PromptOverrideConfiguration {
   promptConfigurations: PromptConfiguration[];
-  overrideLambda?: string | undefined;
+  overrideLambda?: redacted.Redacted<string> | undefined;
 }
 export type AgentCollaboration = "SUPERVISOR" | "SUPERVISOR_ROUTER" | "DISABLED" | (string & {});
 export type CollaborationInstruction = redacted.Redacted<string>;
@@ -2728,7 +2728,7 @@ export interface InlineAgentPayloadPart {
   attribution?: Attribution | undefined;
 }
 export interface InlineAgentTracePart {
-  sessionId?: string | undefined;
+  sessionId?: redacted.Redacted<string> | undefined;
   trace?: Trace | undefined;
   callerChain?: Caller[] | undefined;
   eventTime?: Date | undefined;
@@ -2736,7 +2736,7 @@ export interface InlineAgentTracePart {
 }
 export interface InlineAgentReturnControlPayload {
   invocationInputs?: InvocationInputMember[] | undefined;
-  invocationId?: string | undefined;
+  invocationId?: redacted.Redacted<string> | undefined;
 }
 export interface InlineAgentFilePart {
   files?: OutputFile[] | undefined;
@@ -2953,22 +2953,22 @@ export interface ListFlowExecutionEventsRequest {
 }
 export type FlowExecutionContent = { document: any };
 export interface FlowInputField {
-  name: string;
+  name: redacted.Redacted<string>;
   content: FlowExecutionContent;
 }
 export type FlowInputFields = FlowInputField[];
 export interface FlowExecutionInputEvent {
-  nodeName: string;
+  nodeName: redacted.Redacted<string>;
   timestamp: Date;
   fields: FlowInputField[];
 }
 export interface FlowOutputField {
-  name: string;
+  name: redacted.Redacted<string>;
   content: FlowExecutionContent;
 }
 export type FlowOutputFields = FlowOutputField[];
 export interface FlowExecutionOutputEvent {
-  nodeName: string;
+  nodeName: redacted.Redacted<string>;
   timestamp: Date;
   fields: FlowOutputField[];
 }
@@ -2985,7 +2985,7 @@ export interface NodeInputExecutionChainItem {
 }
 export type NodeInputExecutionChain = NodeInputExecutionChainItem[];
 export interface NodeInputField {
-  name: string;
+  name: redacted.Redacted<string>;
   content: NodeExecutionContent;
   source?: NodeInputSource | undefined;
   type?: FlowNodeIODataType | undefined;
@@ -2994,33 +2994,33 @@ export interface NodeInputField {
 }
 export type NodeInputFields = NodeInputField[];
 export interface NodeInputEvent {
-  nodeName: string;
+  nodeName: redacted.Redacted<string>;
   timestamp: Date;
   fields: NodeInputField[];
 }
 export interface NodeOutputNext {
-  nodeName: string;
-  inputFieldName: string;
+  nodeName: redacted.Redacted<string>;
+  inputFieldName: redacted.Redacted<string>;
 }
 export type NodeOutputNextList = NodeOutputNext[];
 export interface NodeOutputField {
-  name: string;
+  name: redacted.Redacted<string>;
   content: NodeExecutionContent;
   next?: NodeOutputNext[] | undefined;
   type?: FlowNodeIODataType | undefined;
 }
 export type NodeOutputFields = NodeOutputField[];
 export interface NodeOutputEvent {
-  nodeName: string;
+  nodeName: redacted.Redacted<string>;
   timestamp: Date;
   fields: NodeOutputField[];
 }
 export interface SatisfiedCondition {
-  conditionName: string;
+  conditionName: redacted.Redacted<string>;
 }
 export type SatisfiedConditions = SatisfiedCondition[];
 export interface ConditionResultEvent {
-  nodeName: string;
+  nodeName: redacted.Redacted<string>;
   timestamp: Date;
   satisfiedConditions: SatisfiedCondition[];
 }
@@ -3031,10 +3031,10 @@ export type NodeErrorCode =
   | "INTERNAL_SERVER"
   | (string & {});
 export interface NodeFailureEvent {
-  nodeName: string;
+  nodeName: redacted.Redacted<string>;
   timestamp: Date;
   errorCode: NodeErrorCode;
-  errorMessage: string;
+  errorMessage: redacted.Redacted<string>;
 }
 export type FlowErrorCode =
   | "VALIDATION"
@@ -3044,20 +3044,20 @@ export type FlowErrorCode =
 export interface FlowFailureEvent {
   timestamp: Date;
   errorCode: FlowErrorCode;
-  errorMessage: string;
+  errorMessage: redacted.Redacted<string>;
 }
 export interface NodeActionEvent {
-  nodeName: string;
+  nodeName: redacted.Redacted<string>;
   timestamp: Date;
-  requestId: string;
-  serviceName: string;
-  operationName: string;
+  requestId: redacted.Redacted<string>;
+  serviceName: redacted.Redacted<string>;
+  operationName: redacted.Redacted<string>;
   operationRequest?: any | undefined;
   operationResponse?: any | undefined;
 }
 export type NodeTraceElements = { agentTraces: TracePart[] };
 export interface NodeDependencyEvent {
-  nodeName: string;
+  nodeName: redacted.Redacted<string>;
   timestamp: Date;
   traceElements: NodeTraceElements;
 }
@@ -3242,7 +3242,7 @@ export interface ListTagsForResourceResponse {
   tags?: { [key: string]: string | undefined } | undefined;
 }
 export interface TextPrompt {
-  text: string;
+  text: redacted.Redacted<string>;
 }
 export type InputPrompt = { textPrompt: TextPrompt };
 export interface OptimizePromptRequest {
@@ -3254,7 +3254,7 @@ export interface OptimizedPromptEvent {
   optimizedPrompt?: OptimizedPrompt | undefined;
 }
 export interface AnalyzePromptEvent {
-  message?: string | undefined;
+  message?: redacted.Redacted<string> | undefined;
 }
 export type OptimizedPromptStream =
   | {
@@ -3352,7 +3352,7 @@ export interface PutInvocationStepResponse {
 }
 export type RerankQueryContentType = "TEXT" | (string & {});
 export interface RerankTextDocument {
-  text?: string | undefined;
+  text?: redacted.Redacted<string> | undefined;
 }
 export interface RerankQuery {
   type: RerankQueryContentType;
@@ -3408,7 +3408,7 @@ export interface InputImage {
 }
 export interface KnowledgeBaseQuery {
   type?: KnowledgeBaseQueryType | undefined;
-  text?: string | undefined;
+  text?: redacted.Redacted<string> | undefined;
   image?: InputImage | undefined;
 }
 export interface GuardrailConfiguration {
@@ -3438,7 +3438,7 @@ export interface RetrieveResponse {
   nextToken?: string | undefined;
 }
 export interface RetrieveAndGenerateInput {
-  text: string;
+  text: redacted.Redacted<string>;
 }
 export type RetrieveAndGenerateType = "KNOWLEDGE_BASE" | "EXTERNAL_SOURCES" | (string & {});
 export type TextPromptTemplate = redacted.Redacted<string>;
@@ -3526,7 +3526,7 @@ export interface RetrieveAndGenerateRequest {
   userContext?: UserContext | undefined;
 }
 export interface RetrieveAndGenerateOutput {
-  text: string;
+  text: redacted.Redacted<string>;
 }
 export interface RetrieveAndGenerateResponse {
   sessionId: string;
@@ -3542,7 +3542,7 @@ export interface RetrieveAndGenerateStreamRequest {
   userContext?: UserContext | undefined;
 }
 export interface RetrieveAndGenerateOutputEvent {
-  text: string;
+  text: redacted.Redacted<string>;
 }
 export interface CitationEvent {
   citation?: Citation | undefined;
@@ -3790,7 +3790,7 @@ export const agenticRetrieveStream: API.OperationMethod<
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(25, __c0, 25) as any as S.Schema<AgenticRetrieveStreamRequest>,
-  output: __S(57, __c1, 25) as any as S.Schema<AgenticRetrieveStreamResponse>,
+  output: __S(58, __c1, 26) as any as S.Schema<AgenticRetrieveStreamResponse>,
   errors: [
     AccessDeniedException,
     BadGatewayException,
@@ -3826,8 +3826,8 @@ export const checkIngestedDocumentAcl: API.OperationMethod<
   CheckIngestedDocumentAclError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(288, __c9, 0) as any as S.Schema<CheckIngestedDocumentAclRequest>,
-  output: __S(289, __c9, 1) as any as S.Schema<CheckIngestedDocumentAclResponse>,
+  input: __S(256, __c8, 0) as any as S.Schema<CheckIngestedDocumentAclRequest>,
+  output: __S(257, __c8, 1) as any as S.Schema<CheckIngestedDocumentAclResponse>,
   errors: [
     AccessDeniedException,
     InternalServerException,
@@ -3869,8 +3869,8 @@ export const createInvocation: API.OperationMethod<
   CreateInvocationError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(320, __c10, 0) as any as S.Schema<CreateInvocationRequest>,
-  output: __S(352, __c11, 0) as any as S.Schema<CreateInvocationResponse>,
+  input: __S(288, __c9, 0) as any as S.Schema<CreateInvocationRequest>,
+  output: __S(320, __c10, 0) as any as S.Schema<CreateInvocationResponse>,
   errors: [
     AccessDeniedException,
     ConflictException,
@@ -3919,8 +3919,8 @@ export const createSession: API.OperationMethod<
   CreateSessionError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(384, __c12, 0) as any as S.Schema<CreateSessionRequest>,
-  output: __S(385, __c12, 1) as any as S.Schema<CreateSessionResponse>,
+  input: __S(352, __c11, 0) as any as S.Schema<CreateSessionRequest>,
+  output: __S(353, __c11, 1) as any as S.Schema<CreateSessionResponse>,
   errors: [
     AccessDeniedException,
     ConflictException,
@@ -3957,8 +3957,8 @@ export const deleteAgentMemory: API.OperationMethod<
   DeleteAgentMemoryError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(448, __c14, 0) as any as S.Schema<DeleteAgentMemoryRequest>,
-  output: __S(480, __c15, 0) as any as S.Schema<DeleteAgentMemoryResponse>,
+  input: __S(416, __c13, 0) as any as S.Schema<DeleteAgentMemoryRequest>,
+  output: __S(448, __c14, 0) as any as S.Schema<DeleteAgentMemoryResponse>,
   errors: [
     AccessDeniedException,
     BadGatewayException,
@@ -3995,8 +3995,8 @@ export const deleteSession: API.OperationMethod<
   DeleteSessionError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(512, __c16, 0) as any as S.Schema<DeleteSessionRequest>,
-  output: __S(480, __c15, 0) as any as S.Schema<DeleteSessionResponse>,
+  input: __S(480, __c15, 0) as any as S.Schema<DeleteSessionRequest>,
+  output: __S(448, __c14, 0) as any as S.Schema<DeleteSessionResponse>,
   errors: [
     AccessDeniedException,
     ConflictException,
@@ -4030,8 +4030,8 @@ export const endSession: API.OperationMethod<
   EndSessionError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(544, __c17, 0) as any as S.Schema<EndSessionRequest>,
-  output: __S(545, __c17, 1) as any as S.Schema<EndSessionResponse>,
+  input: __S(512, __c16, 0) as any as S.Schema<EndSessionRequest>,
+  output: __S(513, __c16, 1) as any as S.Schema<EndSessionResponse>,
   errors: [
     AccessDeniedException,
     ConflictException,
@@ -4068,8 +4068,8 @@ export const generateQuery: API.OperationMethod<
   GenerateQueryError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(580, __c18, 4) as any as S.Schema<GenerateQueryRequest>,
-  output: __S(583, __c18, 7) as any as S.Schema<GenerateQueryResponse>,
+  input: __S(548, __c17, 4) as any as S.Schema<GenerateQueryRequest>,
+  output: __S(551, __c17, 7) as any as S.Schema<GenerateQueryResponse>,
   errors: [
     AccessDeniedException,
     BadGatewayException,
@@ -4110,8 +4110,8 @@ export const getAgentMemory: API.PaginatedOperationMethod<
   Credentials | HttpClient.HttpClient,
   Memory
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(608, __c19, 0) as any as S.Schema<GetAgentMemoryRequest>,
-  output: __S(612, __c19, 4) as any as S.Schema<GetAgentMemoryResponse>,
+  input: __S(576, __c18, 0) as any as S.Schema<GetAgentMemoryRequest>,
+  output: __S(580, __c18, 4) as any as S.Schema<GetAgentMemoryResponse>,
   errors: [
     AccessDeniedException,
     BadGatewayException,
@@ -4153,8 +4153,8 @@ export const getDocumentContent: API.OperationMethod<
   GetDocumentContentError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(640, __c20, 0) as any as S.Schema<GetDocumentContentRequest>,
-  output: __S(641, __c20, 1) as any as S.Schema<GetDocumentContentResponse>,
+  input: __S(608, __c19, 0) as any as S.Schema<GetDocumentContentRequest>,
+  output: __S(609, __c19, 1) as any as S.Schema<GetDocumentContentResponse>,
   errors: [
     AccessDeniedException,
     InternalServerException,
@@ -4188,8 +4188,8 @@ export const getExecutionFlowSnapshot: API.OperationMethod<
   GetExecutionFlowSnapshotError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(672, __c21, 0) as any as S.Schema<GetExecutionFlowSnapshotRequest>,
-  output: __S(673, __c21, 1) as any as S.Schema<GetExecutionFlowSnapshotResponse>,
+  input: __S(640, __c20, 0) as any as S.Schema<GetExecutionFlowSnapshotRequest>,
+  output: __S(641, __c20, 1) as any as S.Schema<GetExecutionFlowSnapshotResponse>,
   errors: [
     AccessDeniedException,
     InternalServerException,
@@ -4221,8 +4221,8 @@ export const getFlowExecution: API.OperationMethod<
   GetFlowExecutionError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(704, __c22, 0) as any as S.Schema<GetFlowExecutionRequest>,
-  output: __S(707, __c22, 3) as any as S.Schema<GetFlowExecutionResponse>,
+  input: __S(672, __c21, 0) as any as S.Schema<GetFlowExecutionRequest>,
+  output: __S(675, __c21, 3) as any as S.Schema<GetFlowExecutionResponse>,
   errors: [
     AccessDeniedException,
     InternalServerException,
@@ -4254,8 +4254,8 @@ export const getIngestedDocumentAcl: API.OperationMethod<
   GetIngestedDocumentAclError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(736, __c23, 0) as any as S.Schema<GetIngestedDocumentAclRequest>,
-  output: __S(743, __c23, 7) as any as S.Schema<GetIngestedDocumentAclResponse>,
+  input: __S(704, __c22, 0) as any as S.Schema<GetIngestedDocumentAclRequest>,
+  output: __S(711, __c22, 7) as any as S.Schema<GetIngestedDocumentAclResponse>,
   errors: [
     AccessDeniedException,
     InternalServerException,
@@ -4287,8 +4287,8 @@ export const getInvocationStep: API.OperationMethod<
   GetInvocationStepError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(768, __c24, 0) as any as S.Schema<GetInvocationStepRequest>,
-  output: __S(770, __c24, 2) as any as S.Schema<GetInvocationStepResponse>,
+  input: __S(736, __c23, 0) as any as S.Schema<GetInvocationStepRequest>,
+  output: __S(738, __c23, 2) as any as S.Schema<GetInvocationStepResponse>,
   errors: [
     AccessDeniedException,
     InternalServerException,
@@ -4320,8 +4320,8 @@ export const getSession: API.OperationMethod<
   GetSessionError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(864, __c27, 0) as any as S.Schema<GetSessionRequest>,
-  output: __S(865, __c27, 1) as any as S.Schema<GetSessionResponse>,
+  input: __S(832, __c26, 0) as any as S.Schema<GetSessionRequest>,
+  output: __S(833, __c26, 1) as any as S.Schema<GetSessionResponse>,
   errors: [
     AccessDeniedException,
     InternalServerException,
@@ -4380,8 +4380,8 @@ export const invokeAgent: API.OperationMethod<
   InvokeAgentError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(899, __c28, 3) as any as S.Schema<InvokeAgentRequest>,
-  output: __S(901, __c28, 5) as any as S.Schema<InvokeAgentResponse>,
+  input: __S(867, __c27, 3) as any as S.Schema<InvokeAgentRequest>,
+  output: __S(869, __c27, 5) as any as S.Schema<InvokeAgentResponse>,
   errors: [
     AccessDeniedException,
     BadGatewayException,
@@ -4424,8 +4424,8 @@ export const invokeFlow: API.OperationMethod<
   InvokeFlowError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1344, __c42, 0) as any as S.Schema<InvokeFlowRequest>,
-  output: __S(1356, __c42, 12) as any as S.Schema<InvokeFlowResponse>,
+  input: __S(1312, __c41, 0) as any as S.Schema<InvokeFlowRequest>,
+  output: __S(1327, __c41, 15) as any as S.Schema<InvokeFlowResponse>,
   errors: [
     AccessDeniedException,
     BadGatewayException,
@@ -4475,8 +4475,8 @@ export const invokeInlineAgent: API.OperationMethod<
   InvokeInlineAgentError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1495, __c46, 23) as any as S.Schema<InvokeInlineAgentRequest>,
-  output: __S(1498, __c46, 26) as any as S.Schema<InvokeInlineAgentResponse>,
+  input: __S(1463, __c45, 23) as any as S.Schema<InvokeInlineAgentRequest>,
+  output: __S(1466, __c45, 26) as any as S.Schema<InvokeInlineAgentResponse>,
   errors: [
     AccessDeniedException,
     BadGatewayException,
@@ -4515,8 +4515,8 @@ export const listFlowExecutionEvents: API.PaginatedOperationMethod<
   Credentials | HttpClient.HttpClient,
   FlowExecutionEvent
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(1504, __c47, 0) as any as S.Schema<ListFlowExecutionEventsRequest>,
-  output: __S(1518, __c47, 14) as any as S.Schema<ListFlowExecutionEventsResponse>,
+  input: __S(1472, __c46, 0) as any as S.Schema<ListFlowExecutionEventsRequest>,
+  output: __S(1489, __c46, 17) as any as S.Schema<ListFlowExecutionEventsResponse>,
   errors: [
     AccessDeniedException,
     InternalServerException,
@@ -4557,8 +4557,8 @@ export const listFlowExecutions: API.PaginatedOperationMethod<
   Credentials | HttpClient.HttpClient,
   FlowExecutionSummary
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(1536, __c48, 0) as any as S.Schema<ListFlowExecutionsRequest>,
-  output: __S(1539, __c48, 3) as any as S.Schema<ListFlowExecutionsResponse>,
+  input: __S(1504, __c47, 0) as any as S.Schema<ListFlowExecutionsRequest>,
+  output: __S(1507, __c47, 3) as any as S.Schema<ListFlowExecutionsResponse>,
   errors: [
     AccessDeniedException,
     InternalServerException,
@@ -4597,8 +4597,8 @@ export const listInvocations: API.PaginatedOperationMethod<
   Credentials | HttpClient.HttpClient,
   InvocationSummary
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(1568, __c49, 0) as any as S.Schema<ListInvocationsRequest>,
-  output: __S(1570, __c49, 2) as any as S.Schema<ListInvocationsResponse>,
+  input: __S(1536, __c48, 0) as any as S.Schema<ListInvocationsRequest>,
+  output: __S(1538, __c48, 2) as any as S.Schema<ListInvocationsResponse>,
   errors: [
     AccessDeniedException,
     InternalServerException,
@@ -4637,8 +4637,8 @@ export const listInvocationSteps: API.PaginatedOperationMethod<
   Credentials | HttpClient.HttpClient,
   InvocationStepSummary
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(1600, __c50, 0) as any as S.Schema<ListInvocationStepsRequest>,
-  output: __S(1603, __c50, 3) as any as S.Schema<ListInvocationStepsResponse>,
+  input: __S(1568, __c49, 0) as any as S.Schema<ListInvocationStepsRequest>,
+  output: __S(1571, __c49, 3) as any as S.Schema<ListInvocationStepsResponse>,
   errors: [
     AccessDeniedException,
     InternalServerException,
@@ -4676,8 +4676,8 @@ export const listSessions: API.PaginatedOperationMethod<
   Credentials | HttpClient.HttpClient,
   SessionSummary
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(1632, __c51, 0) as any as S.Schema<ListSessionsRequest>,
-  output: __S(1634, __c51, 2) as any as S.Schema<ListSessionsResponse>,
+  input: __S(1600, __c50, 0) as any as S.Schema<ListSessionsRequest>,
+  output: __S(1602, __c50, 2) as any as S.Schema<ListSessionsResponse>,
   errors: [
     AccessDeniedException,
     InternalServerException,
@@ -4714,8 +4714,8 @@ export const listTagsForResource: API.OperationMethod<
   ListTagsForResourceError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1696, __c53, 0) as any as S.Schema<ListTagsForResourceRequest>,
-  output: __S(1697, __c53, 1) as any as S.Schema<ListTagsForResourceResponse>,
+  input: __S(1664, __c52, 0) as any as S.Schema<ListTagsForResourceRequest>,
+  output: __S(1665, __c52, 1) as any as S.Schema<ListTagsForResourceResponse>,
   errors: [
     AccessDeniedException,
     InternalServerException,
@@ -4748,8 +4748,8 @@ export const optimizePrompt: API.OperationMethod<
   OptimizePromptError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1729, __c54, 1) as any as S.Schema<OptimizePromptRequest>,
-  output: __S(1733, __c54, 5) as any as S.Schema<OptimizePromptResponse>,
+  input: __S(1697, __c53, 1) as any as S.Schema<OptimizePromptRequest>,
+  output: __S(1701, __c53, 5) as any as S.Schema<OptimizePromptResponse>,
   errors: [
     AccessDeniedException,
     BadGatewayException,
@@ -5095,7 +5095,7 @@ export const tagResource: API.OperationMethod<
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(2016, __c63, 0) as any as S.Schema<TagResourceRequest>,
-  output: __S(480, __c15, 0) as any as S.Schema<TagResourceResponse>,
+  output: __S(448, __c14, 0) as any as S.Schema<TagResourceResponse>,
   errors: [
     AccessDeniedException,
     InternalServerException,
@@ -5129,7 +5129,7 @@ export const untagResource: API.OperationMethod<
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(2048, __c64, 0) as any as S.Schema<UntagResourceRequest>,
-  output: __S(480, __c15, 0) as any as S.Schema<UntagResourceResponse>,
+  output: __S(448, __c14, 0) as any as S.Schema<UntagResourceResponse>,
   errors: [
     AccessDeniedException,
     InternalServerException,
@@ -5163,7 +5163,7 @@ export const updateSession: API.OperationMethod<
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(2080, __c65, 0) as any as S.Schema<UpdateSessionRequest>,
-  output: __S(1664, __c52, 0) as any as S.Schema<UpdateSessionResponse>,
+  output: __S(1632, __c51, 0) as any as S.Schema<UpdateSessionResponse>,
   errors: [
     AccessDeniedException,
     ConflictException,
@@ -5248,7 +5248,7 @@ function __c0(j: number): any {
       ).annotate({ identifier: "AgenticRetrieveConfiguration" });
     case 14:
       return S.suspend(() =>
-        S.Struct({ bedrockGuardrailConfiguration: S.optional(__S(256, __c8, 0)) }),
+        S.Struct({ bedrockGuardrailConfiguration: S.optional(__S(224, __c7, 0)) }),
       ).annotate({ identifier: "AgenticRetrievePolicyConfiguration" });
     case 15:
       return S.suspend(() => S.Struct({ actorId: S.String, sessionId: S.String })).annotate({
@@ -5477,11 +5477,15 @@ function __c1(j: number): any {
         S.Struct({ id: S.String, timestamp: S.Number, attributes: __S(54, __c1, 22) }),
       ).annotate({ identifier: "AgenticRetrieveTraceEvent" });
     case 24:
+      return S.suspend(() => S.Struct({ text: S.String })).annotate({
+        identifier: "AgenticRetrieveResponseEvent",
+      });
+    case 25:
       return T.EventStream(
         /*@__PURE__*/ S.Union([
           /*@__PURE__*/ S.Struct({ result: __S(35, __c1, 3) }),
           /*@__PURE__*/ S.Struct({ traceEvent: __S(55, __c1, 23) }),
-          /*@__PURE__*/ S.Struct({ responseEvent: __S(224, __c7, 0) }),
+          /*@__PURE__*/ S.Struct({ responseEvent: __S(56, __c1, 24) }),
           /*@__PURE__*/ S.Struct({
             internalServerException: /*@__PURE__*/ S.suspend(
               () => InternalServerException,
@@ -5529,16 +5533,16 @@ function __c1(j: number): any {
           }),
         ]),
       );
-    case 25:
+    case 26:
       return S.suspend(() =>
-        S.Struct({ stream: __S(56, __c1, 24).pipe(T.HttpPayload()) }),
+        S.Struct({ stream: __S(57, __c1, 25).pipe(T.HttpPayload()) }),
       ).annotate({ identifier: "AgenticRetrieveStreamResponse" });
   }
 }
 function __c2(j: number): any {
   switch (j) {
     case 0:
-      return S.suspend(() => S.Struct({ userId: S.String })).annotate({
+      return S.suspend(() => S.Struct({ userId: SensitiveString })).annotate({
         identifier: "UserContext",
       });
   }
@@ -5546,7 +5550,7 @@ function __c2(j: number): any {
 function __c3(j: number): any {
   switch (j) {
     case 0:
-      return S.suspend(() => S.Struct({ text: S.optional(S.String) })).annotate({
+      return S.suspend(() => S.Struct({ text: S.optional(SensitiveString) })).annotate({
         identifier: "AgenticRetrieveMessageContent",
       });
   }
@@ -5604,20 +5608,12 @@ function __c6(j: number): any {
 function __c7(j: number): any {
   switch (j) {
     case 0:
-      return S.suspend(() => S.Struct({ text: S.String })).annotate({
-        identifier: "AgenticRetrieveResponseEvent",
-      });
-  }
-}
-function __c8(j: number): any {
-  switch (j) {
-    case 0:
       return S.suspend(() =>
         S.Struct({ guardrailId: S.String, guardrailVersion: S.String }),
       ).annotate({ identifier: "AgenticRetrieveBedrockGuardrailConfiguration" });
   }
 }
-function __c9(j: number): any {
+function __c8(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5646,7 +5642,7 @@ function __c9(j: number): any {
       });
   }
 }
-function __c10(j: number): any {
+function __c9(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5667,7 +5663,7 @@ function __c10(j: number): any {
       ).annotate({ identifier: "CreateInvocationRequest" });
   }
 }
-function __c11(j: number): any {
+function __c10(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5679,14 +5675,14 @@ function __c11(j: number): any {
       ).annotate({ identifier: "CreateInvocationResponse" });
   }
 }
-function __c12(j: number): any {
+function __c11(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          sessionMetadata: S.optional(__S(416, __c13, 0)),
+          sessionMetadata: S.optional(__S(384, __c12, 0)),
           encryptionKeyArn: S.optional(S.String),
-          tags: S.optional(__S(416, __c13, 0)),
+          tags: S.optional(__S(384, __c12, 0)),
         }).pipe(T.all(T.Http({ method: "PUT", uri: "/sessions/" }), svc, auth, proto, ver, rules)),
       ).annotate({ identifier: "CreateSessionRequest" });
     case 1:
@@ -5700,13 +5696,13 @@ function __c12(j: number): any {
       ).annotate({ identifier: "CreateSessionResponse" });
   }
 }
-function __c13(j: number): any {
+function __c12(j: number): any {
   switch (j) {
     case 0:
       return S.Record(S.String, /*@__PURE__*/ S.String.pipe(S.optional));
   }
 }
-function __c14(j: number): any {
+function __c13(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5731,13 +5727,13 @@ function __c14(j: number): any {
       ).annotate({ identifier: "DeleteAgentMemoryRequest" });
   }
 }
-function __c15(j: number): any {
+function __c14(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() => S.Struct({})).annotate({ identifier: "DeleteAgentMemoryResponse" });
   }
 }
-function __c16(j: number): any {
+function __c15(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5754,7 +5750,7 @@ function __c16(j: number): any {
       ).annotate({ identifier: "DeleteSessionRequest" });
   }
 }
-function __c17(j: number): any {
+function __c16(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5775,10 +5771,10 @@ function __c17(j: number): any {
       ).annotate({ identifier: "EndSessionResponse" });
   }
 }
-function __c18(j: number): any {
+function __c17(j: number): any {
   switch (j) {
     case 0:
-      return S.suspend(() => S.Struct({ type: S.String, text: S.String })).annotate({
+      return S.suspend(() => S.Struct({ type: S.String, text: SensitiveString })).annotate({
         identifier: "QueryGenerationInput",
       });
     case 1:
@@ -5787,34 +5783,34 @@ function __c18(j: number): any {
       });
     case 2:
       return S.suspend(() =>
-        S.Struct({ type: S.String, knowledgeBaseConfiguration: S.optional(__S(577, __c18, 1)) }),
+        S.Struct({ type: S.String, knowledgeBaseConfiguration: S.optional(__S(545, __c17, 1)) }),
       ).annotate({ identifier: "TextToSqlConfiguration" });
     case 3:
       return S.suspend(() =>
-        S.Struct({ mode: S.String, textToSqlConfiguration: S.optional(__S(578, __c18, 2)) }),
+        S.Struct({ mode: S.String, textToSqlConfiguration: S.optional(__S(546, __c17, 2)) }),
       ).annotate({ identifier: "TransformationConfiguration" });
     case 4:
       return S.suspend(() =>
         S.Struct({
-          queryGenerationInput: __S(576, __c18, 0),
-          transformationConfiguration: __S(579, __c18, 3),
+          queryGenerationInput: __S(544, __c17, 0),
+          transformationConfiguration: __S(547, __c17, 3),
         }).pipe(
           T.all(T.Http({ method: "POST", uri: "/generateQuery" }), svc, auth, proto, ver, rules),
         ),
       ).annotate({ identifier: "GenerateQueryRequest" });
     case 5:
       return S.suspend(() =>
-        S.Struct({ type: S.optional(S.String), sql: S.optional(S.String) }),
+        S.Struct({ type: S.optional(S.String), sql: S.optional(SensitiveString) }),
       ).annotate({ identifier: "GeneratedQuery" });
     case 6:
-      return S.Array(__S(581, __c18, 5));
+      return S.Array(__S(549, __c17, 5));
     case 7:
-      return S.suspend(() => S.Struct({ queries: S.optional(__S(582, __c18, 6)) })).annotate({
+      return S.suspend(() => S.Struct({ queries: S.optional(__S(550, __c17, 6)) })).annotate({
         identifier: "GenerateQueryResponse",
       });
   }
 }
-function __c19(j: number): any {
+function __c18(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5850,19 +5846,19 @@ function __c19(j: number): any {
         }),
       ).annotate({ identifier: "MemorySessionSummary" });
     case 2:
-      return S.Union([/*@__PURE__*/ S.Struct({ sessionSummary: __S(609, __c19, 1) })]);
+      return S.Union([/*@__PURE__*/ S.Struct({ sessionSummary: __S(577, __c18, 1) })]);
     case 3:
-      return S.Array(__S(610, __c19, 2));
+      return S.Array(__S(578, __c18, 2));
     case 4:
       return S.suspend(() =>
         S.Struct({
           nextToken: S.optional(S.String),
-          memoryContents: S.optional(__S(611, __c19, 3)),
+          memoryContents: S.optional(__S(579, __c18, 3)),
         }),
       ).annotate({ identifier: "GetAgentMemoryResponse" });
   }
 }
-function __c20(j: number): any {
+function __c19(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5897,7 +5893,7 @@ function __c20(j: number): any {
       ).annotate({ identifier: "GetDocumentContentResponse" });
   }
 }
-function __c21(j: number): any {
+function __c20(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5932,7 +5928,7 @@ function __c21(j: number): any {
       ).annotate({ identifier: "GetExecutionFlowSnapshotResponse" });
   }
 }
-function __c22(j: number): any {
+function __c21(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5963,7 +5959,7 @@ function __c22(j: number): any {
         }),
       ).annotate({ identifier: "FlowExecutionError" });
     case 2:
-      return S.Array(__S(705, __c22, 1));
+      return S.Array(__S(673, __c21, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
@@ -5971,7 +5967,7 @@ function __c22(j: number): any {
           status: S.String,
           startedAt: T.DateFromString.pipe(T.TimestampFormat("date-time")),
           endedAt: S.optional(T.DateFromString.pipe(T.TimestampFormat("date-time"))),
-          errors: S.optional(__S(706, __c22, 2)),
+          errors: S.optional(__S(674, __c21, 2)),
           flowAliasIdentifier: S.String,
           flowIdentifier: S.String,
           flowVersion: S.String,
@@ -5979,7 +5975,7 @@ function __c22(j: number): any {
       ).annotate({ identifier: "GetFlowExecutionResponse" });
   }
 }
-function __c23(j: number): any {
+function __c22(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6006,38 +6002,38 @@ function __c23(j: number): any {
         identifier: "DocumentAclUser",
       });
     case 2:
-      return S.Array(__S(737, __c23, 1));
+      return S.Array(__S(705, __c22, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
           conditionOperator: S.optional(S.String),
-          users: S.optional(__S(738, __c23, 2)),
-          groups: S.optional(__S(738, __c23, 2)),
+          users: S.optional(__S(706, __c22, 2)),
+          groups: S.optional(__S(706, __c22, 2)),
         }),
       ).annotate({ identifier: "DocumentAclCondition" });
     case 4:
-      return S.Array(__S(739, __c23, 3));
+      return S.Array(__S(707, __c22, 3));
     case 5:
       return S.suspend(() =>
         S.Struct({
           memberRelation: S.optional(S.String),
-          conditions: S.optional(__S(740, __c23, 4)),
+          conditions: S.optional(__S(708, __c22, 4)),
         }),
       ).annotate({ identifier: "DocumentAclMembership" });
     case 6:
       return S.suspend(() =>
         S.Struct({
-          allowList: S.optional(__S(741, __c23, 5)),
-          denyList: S.optional(__S(741, __c23, 5)),
+          allowList: S.optional(__S(709, __c22, 5)),
+          denyList: S.optional(__S(709, __c22, 5)),
         }),
       ).annotate({ identifier: "DocumentAcl" });
     case 7:
-      return S.suspend(() => S.Struct({ documentAcl: __S(742, __c23, 6) })).annotate({
+      return S.suspend(() => S.Struct({ documentAcl: __S(710, __c22, 6) })).annotate({
         identifier: "GetIngestedDocumentAclResponse",
       });
   }
 }
-function __c24(j: number): any {
+function __c23(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6066,44 +6062,44 @@ function __c24(j: number): any {
           invocationId: S.String,
           invocationStepId: S.String,
           invocationStepTime: T.DateFromString.pipe(T.TimestampFormat("date-time")),
-          payload: __S(836, __c26, 4),
+          payload: __S(804, __c25, 4),
         }),
       ).annotate({ identifier: "InvocationStep" });
     case 2:
-      return S.suspend(() => S.Struct({ invocationStep: __S(769, __c24, 1) })).annotate({
+      return S.suspend(() => S.Struct({ invocationStep: __S(737, __c23, 1) })).annotate({
         identifier: "GetInvocationStepResponse",
       });
   }
 }
-function __c25(j: number): any {
+function __c24(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() => S.Struct({ uri: S.String })).annotate({ identifier: "S3Location" });
   }
 }
-function __c26(j: number): any {
+function __c25(j: number): any {
   switch (j) {
     case 0:
       return S.Union([
         /*@__PURE__*/ S.Struct({ bytes: T.Blob }),
-        /*@__PURE__*/ S.Struct({ s3Location: __S(800, __c25, 0) }),
+        /*@__PURE__*/ S.Struct({ s3Location: __S(768, __c24, 0) }),
       ]);
     case 1:
-      return S.suspend(() => S.Struct({ format: S.String, source: __S(832, __c26, 0) })).annotate({
+      return S.suspend(() => S.Struct({ format: S.String, source: __S(800, __c25, 0) })).annotate({
         identifier: "ImageBlock",
       });
     case 2:
       return S.Union([
-        /*@__PURE__*/ S.Struct({ text: S.String }),
-        /*@__PURE__*/ S.Struct({ image: __S(833, __c26, 1) }),
+        /*@__PURE__*/ S.Struct({ text: SensitiveString }),
+        /*@__PURE__*/ S.Struct({ image: __S(801, __c25, 1) }),
       ]);
     case 3:
-      return S.Array(__S(834, __c26, 2));
+      return S.Array(__S(802, __c25, 2));
     case 4:
-      return S.Union([/*@__PURE__*/ S.Struct({ contentBlocks: __S(835, __c26, 3) })]);
+      return S.Union([/*@__PURE__*/ S.Struct({ contentBlocks: __S(803, __c25, 3) })]);
   }
 }
-function __c27(j: number): any {
+function __c26(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6126,36 +6122,36 @@ function __c27(j: number): any {
           sessionStatus: S.String,
           createdAt: T.DateFromString.pipe(T.TimestampFormat("date-time")),
           lastUpdatedAt: T.DateFromString.pipe(T.TimestampFormat("date-time")),
-          sessionMetadata: S.optional(__S(416, __c13, 0)),
+          sessionMetadata: S.optional(__S(384, __c12, 0)),
           encryptionKeyArn: S.optional(S.String),
         }),
       ).annotate({ identifier: "GetSessionResponse" });
   }
 }
-function __c28(j: number): any {
+function __c27(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
-        S.Struct({ knowledgeBaseId: S.String, retrievalConfiguration: __S(1259, __c39, 11) }),
+        S.Struct({ knowledgeBaseId: S.String, retrievalConfiguration: __S(1227, __c38, 11) }),
       ).annotate({ identifier: "KnowledgeBaseConfiguration" });
     case 1:
-      return S.Array(__S(896, __c28, 0));
+      return S.Array(__S(864, __c27, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          sessionAttributes: S.optional(__S(416, __c13, 0)),
-          promptSessionAttributes: S.optional(__S(416, __c13, 0)),
-          returnControlInvocationResults: S.optional(__S(936, __c29, 8)),
+          sessionAttributes: S.optional(__S(384, __c12, 0)),
+          promptSessionAttributes: S.optional(__S(384, __c12, 0)),
+          returnControlInvocationResults: S.optional(__S(904, __c28, 8)),
           invocationId: S.optional(S.String),
-          files: S.optional(__S(1187, __c37, 3)),
-          knowledgeBaseConfigurations: S.optional(__S(897, __c28, 1)),
-          conversationHistory: S.optional(__S(1192, __c37, 8)),
+          files: S.optional(__S(1155, __c36, 3)),
+          knowledgeBaseConfigurations: S.optional(__S(865, __c27, 1)),
+          conversationHistory: S.optional(__S(1160, __c36, 8)),
         }),
       ).annotate({ identifier: "SessionState" });
     case 3:
       return S.suspend(() =>
         S.Struct({
-          sessionState: S.optional(__S(898, __c28, 2)),
+          sessionState: S.optional(__S(866, __c27, 2)),
           agentId: S.String.pipe(T.HttpLabel("agentId")),
           agentAliasId: S.String.pipe(T.HttpLabel("agentAliasId")),
           sessionId: S.String.pipe(T.HttpLabel("sessionId")),
@@ -6163,9 +6159,9 @@ function __c28(j: number): any {
           enableTrace: S.optional(S.Boolean),
           inputText: S.optional(SensitiveString),
           memoryId: S.optional(S.String),
-          bedrockModelConfigurations: S.optional(__S(1120, __c35, 0)),
-          streamingConfigurations: S.optional(__S(1193, __c37, 9)),
-          promptCreationConfigurations: S.optional(__S(1194, __c37, 10)),
+          bedrockModelConfigurations: S.optional(__S(1088, __c34, 0)),
+          streamingConfigurations: S.optional(__S(1161, __c36, 9)),
+          promptCreationConfigurations: S.optional(__S(1162, __c36, 10)),
           sourceArn: S.optional(S.String).pipe(T.HttpHeader("x-amz-source-arn")),
         }).pipe(
           T.all(
@@ -6184,9 +6180,9 @@ function __c28(j: number): any {
     case 4:
       return T.EventStream(
         /*@__PURE__*/ S.Union([
-          /*@__PURE__*/ S.Struct({ chunk: __S(1196, __c37, 12) }),
-          /*@__PURE__*/ S.Struct({ trace: __S(1152, __c36, 0) }),
-          /*@__PURE__*/ S.Struct({ returnControl: __S(986, __c30, 26) }),
+          /*@__PURE__*/ S.Struct({ chunk: __S(1164, __c36, 12) }),
+          /*@__PURE__*/ S.Struct({ trace: __S(1120, __c35, 0) }),
+          /*@__PURE__*/ S.Struct({ returnControl: __S(954, __c29, 26) }),
           /*@__PURE__*/ S.Struct({
             internalServerException: /*@__PURE__*/ S.suspend(
               () => InternalServerException,
@@ -6237,13 +6233,13 @@ function __c28(j: number): any {
               identifier: "ModelNotReadyException",
             }),
           }),
-          /*@__PURE__*/ S.Struct({ files: __S(1199, __c37, 15) }),
+          /*@__PURE__*/ S.Struct({ files: __S(1167, __c36, 15) }),
         ]),
       );
     case 5:
       return S.suspend(() =>
         S.Struct({
-          completion: __S(900, __c28, 4).pipe(T.HttpPayload()),
+          completion: __S(868, __c27, 4).pipe(T.HttpPayload()),
           contentType: S.String.pipe(T.HttpHeader("x-amzn-bedrock-agent-content-type")),
           sessionId: S.String.pipe(T.HttpHeader("x-amz-bedrock-agent-session-id")),
           memoryId: S.optional(S.String).pipe(T.HttpHeader("x-amz-bedrock-agent-memory-id")),
@@ -6251,22 +6247,22 @@ function __c28(j: number): any {
       ).annotate({ identifier: "InvokeAgentResponse" });
   }
 }
-function __c29(j: number): any {
+function __c28(j: number): any {
   switch (j) {
     case 0:
       return S.Union([/*@__PURE__*/ S.Struct({ bytes: T.Blob })]);
     case 1:
-      return S.suspend(() => S.Struct({ format: S.String, source: __S(928, __c29, 0) })).annotate({
+      return S.suspend(() => S.Struct({ format: S.String, source: __S(896, __c28, 0) })).annotate({
         identifier: "ImageInput",
       });
     case 2:
-      return S.Array(__S(929, __c29, 1));
+      return S.Array(__S(897, __c28, 1));
     case 3:
       return S.suspend(() =>
-        S.Struct({ body: S.optional(S.String), images: S.optional(__S(930, __c29, 2)) }),
+        S.Struct({ body: S.optional(S.String), images: S.optional(__S(898, __c28, 2)) }),
       ).annotate({ identifier: "ContentBody" });
     case 4:
-      return S.Record(S.String, /*@__PURE__*/ __S(931, __c29, 3).pipe(S.optional));
+      return S.Record(S.String, /*@__PURE__*/ __S(899, __c28, 3).pipe(S.optional));
     case 5:
       return S.suspend(() =>
         S.Struct({
@@ -6276,7 +6272,7 @@ function __c29(j: number): any {
           confirmationState: S.optional(S.String),
           responseState: S.optional(S.String),
           httpStatusCode: S.optional(S.Number),
-          responseBody: S.optional(__S(932, __c29, 4)),
+          responseBody: S.optional(__S(900, __c28, 4)),
           agentId: S.optional(S.String),
         }),
       ).annotate({ identifier: "ApiResult" });
@@ -6286,30 +6282,30 @@ function __c29(j: number): any {
           actionGroup: S.String,
           confirmationState: S.optional(S.String),
           function: S.optional(S.String),
-          responseBody: S.optional(__S(932, __c29, 4)),
+          responseBody: S.optional(__S(900, __c28, 4)),
           responseState: S.optional(S.String),
           agentId: S.optional(S.String),
         }),
       ).annotate({ identifier: "FunctionResult" });
     case 7:
       return S.Union([
-        /*@__PURE__*/ S.Struct({ apiResult: __S(933, __c29, 5) }),
-        /*@__PURE__*/ S.Struct({ functionResult: __S(934, __c29, 6) }),
+        /*@__PURE__*/ S.Struct({ apiResult: __S(901, __c28, 5) }),
+        /*@__PURE__*/ S.Struct({ functionResult: __S(902, __c28, 6) }),
       ]);
     case 8:
-      return S.Array(__S(935, __c29, 7));
+      return S.Array(__S(903, __c28, 7));
     case 9:
       return S.suspend(() =>
         S.Struct({
-          name: S.optional(S.String),
+          name: S.optional(SensitiveString),
           type: S.optional(S.String),
           action: S.optional(S.String),
         }),
       ).annotate({ identifier: "GuardrailTopic" });
     case 10:
-      return S.Array(__S(937, __c29, 9));
+      return S.Array(__S(905, __c28, 9));
     case 11:
-      return S.suspend(() => S.Struct({ topics: S.optional(__S(938, __c29, 10)) })).annotate({
+      return S.suspend(() => S.Struct({ topics: S.optional(__S(906, __c28, 10)) })).annotate({
         identifier: "GuardrailTopicPolicyAssessment",
       });
     case 12:
@@ -6321,73 +6317,73 @@ function __c29(j: number): any {
         }),
       ).annotate({ identifier: "GuardrailContentFilter" });
     case 13:
-      return S.Array(__S(940, __c29, 12));
+      return S.Array(__S(908, __c28, 12));
     case 14:
-      return S.suspend(() => S.Struct({ filters: S.optional(__S(941, __c29, 13)) })).annotate({
+      return S.suspend(() => S.Struct({ filters: S.optional(__S(909, __c28, 13)) })).annotate({
         identifier: "GuardrailContentPolicyAssessment",
       });
     case 15:
       return S.suspend(() =>
-        S.Struct({ match: S.optional(S.String), action: S.optional(S.String) }),
+        S.Struct({ match: S.optional(SensitiveString), action: S.optional(S.String) }),
       ).annotate({ identifier: "GuardrailCustomWord" });
     case 16:
-      return S.Array(__S(943, __c29, 15));
+      return S.Array(__S(911, __c28, 15));
     case 17:
       return S.suspend(() =>
         S.Struct({
-          match: S.optional(S.String),
+          match: S.optional(SensitiveString),
           type: S.optional(S.String),
           action: S.optional(S.String),
         }),
       ).annotate({ identifier: "GuardrailManagedWord" });
     case 18:
-      return S.Array(__S(945, __c29, 17));
+      return S.Array(__S(913, __c28, 17));
     case 19:
       return S.suspend(() =>
         S.Struct({
-          customWords: S.optional(__S(944, __c29, 16)),
-          managedWordLists: S.optional(__S(946, __c29, 18)),
+          customWords: S.optional(__S(912, __c28, 16)),
+          managedWordLists: S.optional(__S(914, __c28, 18)),
         }),
       ).annotate({ identifier: "GuardrailWordPolicyAssessment" });
     case 20:
       return S.suspend(() =>
         S.Struct({
           type: S.optional(S.String),
-          match: S.optional(S.String),
+          match: S.optional(SensitiveString),
           action: S.optional(S.String),
         }),
       ).annotate({ identifier: "GuardrailPiiEntityFilter" });
     case 21:
-      return S.Array(__S(948, __c29, 20));
+      return S.Array(__S(916, __c28, 20));
     case 22:
       return S.suspend(() =>
         S.Struct({
-          name: S.optional(S.String),
-          regex: S.optional(S.String),
-          match: S.optional(S.String),
+          name: S.optional(SensitiveString),
+          regex: S.optional(SensitiveString),
+          match: S.optional(SensitiveString),
           action: S.optional(S.String),
         }),
       ).annotate({ identifier: "GuardrailRegexFilter" });
     case 23:
-      return S.Array(__S(950, __c29, 22));
+      return S.Array(__S(918, __c28, 22));
     case 24:
       return S.suspend(() =>
         S.Struct({
-          piiEntities: S.optional(__S(949, __c29, 21)),
-          regexes: S.optional(__S(951, __c29, 23)),
+          piiEntities: S.optional(__S(917, __c28, 21)),
+          regexes: S.optional(__S(919, __c28, 23)),
         }),
       ).annotate({ identifier: "GuardrailSensitiveInformationPolicyAssessment" });
     case 25:
       return S.suspend(() =>
         S.Struct({
-          topicPolicy: S.optional(__S(939, __c29, 11)),
-          contentPolicy: S.optional(__S(942, __c29, 14)),
-          wordPolicy: S.optional(__S(947, __c29, 19)),
-          sensitiveInformationPolicy: S.optional(__S(952, __c29, 24)),
+          topicPolicy: S.optional(__S(907, __c28, 11)),
+          contentPolicy: S.optional(__S(910, __c28, 14)),
+          wordPolicy: S.optional(__S(915, __c28, 19)),
+          sensitiveInformationPolicy: S.optional(__S(920, __c28, 24)),
         }),
       ).annotate({ identifier: "GuardrailAssessment" });
     case 26:
-      return S.Array(__S(953, __c29, 25));
+      return S.Array(__S(921, __c28, 25));
     case 27:
       return S.suspend(() =>
         S.Struct({ inputTokens: S.optional(S.Number), outputTokens: S.optional(S.Number) }),
@@ -6399,18 +6395,18 @@ function __c29(j: number): any {
           endTime: S.optional(T.DateFromString.pipe(T.TimestampFormat("date-time"))),
           totalTimeMs: S.optional(S.Number),
           operationTotalTimeMs: S.optional(S.Number),
-          clientRequestId: S.optional(S.String),
-          usage: S.optional(__S(955, __c29, 27)),
+          clientRequestId: S.optional(SensitiveString),
+          usage: S.optional(__S(923, __c28, 27)),
         }),
       ).annotate({ identifier: "Metadata" });
     case 29:
       return S.suspend(() =>
         S.Struct({
           action: S.optional(S.String),
-          traceId: S.optional(S.String),
-          inputAssessments: S.optional(__S(954, __c29, 26)),
-          outputAssessments: S.optional(__S(954, __c29, 26)),
-          metadata: S.optional(__S(956, __c29, 28)),
+          traceId: S.optional(SensitiveString),
+          inputAssessments: S.optional(__S(922, __c28, 26)),
+          outputAssessments: S.optional(__S(922, __c28, 26)),
+          metadata: S.optional(__S(924, __c28, 28)),
         }),
       ).annotate({ identifier: "GuardrailTrace" });
     case 30:
@@ -6426,55 +6422,55 @@ function __c29(j: number): any {
     case 31:
       return S.suspend(() =>
         S.Struct({
-          traceId: S.optional(S.String),
+          traceId: S.optional(SensitiveString),
           text: S.optional(SensitiveString),
           type: S.optional(S.String),
-          overrideLambda: S.optional(S.String),
+          overrideLambda: S.optional(SensitiveString),
           promptCreationMode: S.optional(S.String),
-          inferenceConfiguration: S.optional(__S(958, __c29, 30)),
+          inferenceConfiguration: S.optional(__S(926, __c28, 30)),
           parserMode: S.optional(S.String),
-          foundationModel: S.optional(S.String),
+          foundationModel: S.optional(SensitiveString),
         }),
       ).annotate({ identifier: "ModelInvocationInput" });
   }
 }
-function __c30(j: number): any {
+function __c29(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({ rationale: S.optional(SensitiveString), isValid: S.optional(S.Boolean) }),
       ).annotate({ identifier: "PreProcessingParsedResponse" });
     case 1:
-      return S.suspend(() => S.Struct({ content: S.optional(S.String) })).annotate({
+      return S.suspend(() => S.Struct({ content: S.optional(SensitiveString) })).annotate({
         identifier: "RawResponse",
       });
     case 2:
       return S.suspend(() =>
-        S.Struct({ text: S.String, signature: S.optional(S.String) }),
+        S.Struct({ text: SensitiveString, signature: S.optional(SensitiveString) }),
       ).annotate({ identifier: "ReasoningTextBlock" });
     case 3:
       return S.Union([
-        /*@__PURE__*/ S.Struct({ reasoningText: __S(962, __c30, 2) }),
+        /*@__PURE__*/ S.Struct({ reasoningText: __S(930, __c29, 2) }),
         /*@__PURE__*/ S.Struct({ redactedContent: T.Blob }),
       ]);
     case 4:
       return S.suspend(() =>
         S.Struct({
-          traceId: S.optional(S.String),
-          parsedResponse: S.optional(__S(960, __c30, 0)),
-          rawResponse: S.optional(__S(961, __c30, 1)),
-          metadata: S.optional(__S(956, __c29, 28)),
-          reasoningContent: S.optional(__S(963, __c30, 3)),
+          traceId: S.optional(SensitiveString),
+          parsedResponse: S.optional(__S(928, __c29, 0)),
+          rawResponse: S.optional(__S(929, __c29, 1)),
+          metadata: S.optional(__S(924, __c28, 28)),
+          reasoningContent: S.optional(__S(931, __c29, 3)),
         }),
       ).annotate({ identifier: "PreProcessingModelInvocationOutput" });
     case 5:
       return S.Union([
-        /*@__PURE__*/ S.Struct({ modelInvocationInput: __S(959, __c29, 31) }),
-        /*@__PURE__*/ S.Struct({ modelInvocationOutput: __S(964, __c30, 4) }),
+        /*@__PURE__*/ S.Struct({ modelInvocationInput: __S(927, __c28, 31) }),
+        /*@__PURE__*/ S.Struct({ modelInvocationOutput: __S(932, __c29, 4) }),
       ]);
     case 6:
       return S.suspend(() =>
-        S.Struct({ traceId: S.optional(S.String), text: S.optional(SensitiveString) }),
+        S.Struct({ traceId: S.optional(SensitiveString), text: S.optional(SensitiveString) }),
       ).annotate({ identifier: "Rationale" });
     case 7:
       return S.suspend(() =>
@@ -6485,11 +6481,11 @@ function __c30(j: number): any {
         }),
       ).annotate({ identifier: "Parameter" });
     case 8:
-      return S.Array(__S(967, __c30, 7));
+      return S.Array(__S(935, __c29, 7));
     case 9:
-      return S.Record(S.String, /*@__PURE__*/ __S(968, __c30, 8).pipe(S.optional));
+      return S.Record(S.String, /*@__PURE__*/ __S(936, __c29, 8).pipe(S.optional));
     case 10:
-      return S.suspend(() => S.Struct({ content: S.optional(__S(969, __c30, 9)) })).annotate({
+      return S.suspend(() => S.Struct({ content: S.optional(__S(937, __c29, 9)) })).annotate({
         identifier: "RequestBody",
       });
     case 11:
@@ -6498,8 +6494,8 @@ function __c30(j: number): any {
           actionGroupName: S.optional(SensitiveString),
           verb: S.optional(SensitiveString),
           apiPath: S.optional(SensitiveString),
-          parameters: S.optional(__S(968, __c30, 8)),
-          requestBody: S.optional(__S(970, __c30, 10)),
+          parameters: S.optional(__S(936, __c29, 8)),
+          requestBody: S.optional(__S(938, __c29, 10)),
           function: S.optional(SensitiveString),
           executionType: S.optional(S.String),
           invocationId: S.optional(S.String),
@@ -6520,7 +6516,7 @@ function __c30(j: number): any {
       return S.suspend(() =>
         S.Struct({
           invocationId: S.optional(S.String),
-          returnControlInvocationResults: S.optional(__S(936, __c29, 8)),
+          returnControlInvocationResults: S.optional(__S(904, __c28, 8)),
         }),
       ).annotate({ identifier: "ReturnControlResults" });
     case 15:
@@ -6528,7 +6524,7 @@ function __c30(j: number): any {
         S.Struct({
           type: S.optional(S.String),
           text: S.optional(SensitiveString),
-          returnControlResults: S.optional(__S(974, __c30, 14)),
+          returnControlResults: S.optional(__S(942, __c29, 14)),
         }),
       ).annotate({ identifier: "AgentCollaboratorInputPayload" });
     case 16:
@@ -6536,32 +6532,32 @@ function __c30(j: number): any {
         S.Struct({
           agentCollaboratorName: S.optional(S.String),
           agentCollaboratorAliasArn: S.optional(S.String),
-          input: S.optional(__S(975, __c30, 15)),
+          input: S.optional(__S(943, __c29, 15)),
         }),
       ).annotate({ identifier: "AgentCollaboratorInvocationInput" });
     case 17:
       return S.suspend(() =>
         S.Struct({
-          traceId: S.optional(S.String),
+          traceId: S.optional(SensitiveString),
           invocationType: S.optional(S.String),
-          actionGroupInvocationInput: S.optional(__S(971, __c30, 11)),
-          knowledgeBaseLookupInput: S.optional(__S(972, __c30, 12)),
-          codeInterpreterInvocationInput: S.optional(__S(973, __c30, 13)),
-          agentCollaboratorInvocationInput: S.optional(__S(976, __c30, 16)),
+          actionGroupInvocationInput: S.optional(__S(939, __c29, 11)),
+          knowledgeBaseLookupInput: S.optional(__S(940, __c29, 12)),
+          codeInterpreterInvocationInput: S.optional(__S(941, __c29, 13)),
+          agentCollaboratorInvocationInput: S.optional(__S(944, __c29, 16)),
         }),
       ).annotate({ identifier: "InvocationInput" });
     case 18:
       return S.suspend(() =>
-        S.Struct({ text: S.optional(SensitiveString), metadata: S.optional(__S(956, __c29, 28)) }),
+        S.Struct({ text: S.optional(SensitiveString), metadata: S.optional(__S(924, __c28, 28)) }),
       ).annotate({ identifier: "ActionGroupInvocationOutput" });
     case 19:
-      return S.suspend(() => S.Struct({ properties: S.optional(__S(968, __c30, 8)) })).annotate({
+      return S.suspend(() => S.Struct({ properties: S.optional(__S(936, __c29, 8)) })).annotate({
         identifier: "PropertyParameters",
       });
     case 20:
-      return S.Record(S.String, /*@__PURE__*/ __S(979, __c30, 19).pipe(S.optional));
+      return S.Record(S.String, /*@__PURE__*/ __S(947, __c29, 19).pipe(S.optional));
     case 21:
-      return S.suspend(() => S.Struct({ content: S.optional(__S(980, __c30, 20)) })).annotate({
+      return S.suspend(() => S.Struct({ content: S.optional(__S(948, __c29, 20)) })).annotate({
         identifier: "ApiRequestBody",
       });
     case 22:
@@ -6570,8 +6566,8 @@ function __c30(j: number): any {
           actionGroup: S.String,
           httpMethod: S.optional(S.String),
           apiPath: S.optional(SensitiveString),
-          parameters: S.optional(__S(968, __c30, 8)),
-          requestBody: S.optional(__S(981, __c30, 21)),
+          parameters: S.optional(__S(936, __c29, 8)),
+          requestBody: S.optional(__S(949, __c29, 21)),
           actionInvocationType: S.optional(S.String),
           agentId: S.optional(S.String),
           collaboratorName: S.optional(SensitiveString),
@@ -6581,7 +6577,7 @@ function __c30(j: number): any {
       return S.suspend(() =>
         S.Struct({
           actionGroup: S.String,
-          parameters: S.optional(__S(968, __c30, 8)),
+          parameters: S.optional(__S(936, __c29, 8)),
           function: S.optional(S.String),
           actionInvocationType: S.optional(S.String),
           agentId: S.optional(S.String),
@@ -6590,16 +6586,16 @@ function __c30(j: number): any {
       ).annotate({ identifier: "FunctionInvocationInput" });
     case 24:
       return S.Union([
-        /*@__PURE__*/ S.Struct({ apiInvocationInput: __S(982, __c30, 22) }),
-        /*@__PURE__*/ S.Struct({ functionInvocationInput: __S(983, __c30, 23) }),
+        /*@__PURE__*/ S.Struct({ apiInvocationInput: __S(950, __c29, 22) }),
+        /*@__PURE__*/ S.Struct({ functionInvocationInput: __S(951, __c29, 23) }),
       ]);
     case 25:
-      return S.Array(__S(984, __c30, 24));
+      return S.Array(__S(952, __c29, 24));
     case 26:
       return S.suspend(() =>
         S.Struct({
-          invocationInputs: S.optional(__S(985, __c30, 25)),
-          invocationId: S.optional(S.String),
+          invocationInputs: S.optional(__S(953, __c29, 25)),
+          invocationId: S.optional(SensitiveString),
         }),
       ).annotate({ identifier: "ReturnControlPayload" });
     case 27:
@@ -6607,7 +6603,7 @@ function __c30(j: number): any {
         S.Struct({
           type: S.optional(S.String),
           text: S.optional(SensitiveString),
-          returnControlPayload: S.optional(__S(986, __c30, 26)),
+          returnControlPayload: S.optional(__S(954, __c29, 26)),
         }),
       ).annotate({ identifier: "AgentCollaboratorOutputPayload" });
     case 28:
@@ -6615,20 +6611,20 @@ function __c30(j: number): any {
         S.Struct({
           agentCollaboratorName: S.optional(S.String),
           agentCollaboratorAliasArn: S.optional(S.String),
-          output: S.optional(__S(987, __c30, 27)),
-          metadata: S.optional(__S(956, __c29, 28)),
+          output: S.optional(__S(955, __c29, 27)),
+          metadata: S.optional(__S(924, __c28, 28)),
         }),
       ).annotate({ identifier: "AgentCollaboratorInvocationOutput" });
     case 29:
       return S.suspend(() =>
         S.Struct({
-          retrievedReferences: S.optional(__S(1057, __c33, 1)),
-          metadata: S.optional(__S(956, __c29, 28)),
+          retrievedReferences: S.optional(__S(1025, __c32, 1)),
+          metadata: S.optional(__S(924, __c28, 28)),
         }),
       ).annotate({ identifier: "KnowledgeBaseLookupOutput" });
     case 30:
       return S.suspend(() =>
-        S.Struct({ text: S.optional(S.String), source: S.optional(S.String) }),
+        S.Struct({ text: S.optional(SensitiveString), source: S.optional(S.String) }),
       ).annotate({ identifier: "RepromptResponse" });
     case 31:
       return S.suspend(() =>
@@ -6637,107 +6633,103 @@ function __c30(j: number): any {
           executionError: S.optional(S.String),
           files: S.optional(__S(160, __c5, 0)),
           executionTimeout: S.optional(S.Boolean),
-          metadata: S.optional(__S(956, __c29, 28)),
+          metadata: S.optional(__S(924, __c28, 28)),
         }),
       ).annotate({ identifier: "CodeInterpreterInvocationOutput" });
   }
 }
-function __c31(j: number): any {
+function __c30(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          traceId: S.optional(S.String),
+          traceId: S.optional(SensitiveString),
           type: S.optional(S.String),
-          actionGroupInvocationOutput: S.optional(__S(978, __c30, 18)),
-          agentCollaboratorInvocationOutput: S.optional(__S(988, __c30, 28)),
-          knowledgeBaseLookupOutput: S.optional(__S(989, __c30, 29)),
-          finalResponse: S.optional(__S(978, __c30, 18)),
-          repromptResponse: S.optional(__S(990, __c30, 30)),
-          codeInterpreterInvocationOutput: S.optional(__S(991, __c30, 31)),
+          actionGroupInvocationOutput: S.optional(__S(946, __c29, 18)),
+          agentCollaboratorInvocationOutput: S.optional(__S(956, __c29, 28)),
+          knowledgeBaseLookupOutput: S.optional(__S(957, __c29, 29)),
+          finalResponse: S.optional(__S(946, __c29, 18)),
+          repromptResponse: S.optional(__S(958, __c29, 30)),
+          codeInterpreterInvocationOutput: S.optional(__S(959, __c29, 31)),
         }),
       ).annotate({ identifier: "Observation" });
     case 1:
       return S.suspend(() =>
         S.Struct({
-          traceId: S.optional(S.String),
-          rawResponse: S.optional(__S(961, __c30, 1)),
-          metadata: S.optional(__S(956, __c29, 28)),
-          reasoningContent: S.optional(__S(963, __c30, 3)),
+          traceId: S.optional(SensitiveString),
+          rawResponse: S.optional(__S(929, __c29, 1)),
+          metadata: S.optional(__S(924, __c28, 28)),
+          reasoningContent: S.optional(__S(931, __c29, 3)),
         }),
       ).annotate({ identifier: "OrchestrationModelInvocationOutput" });
     case 2:
       return S.Union([
-        /*@__PURE__*/ S.Struct({ rationale: __S(966, __c30, 6) }),
-        /*@__PURE__*/ S.Struct({ invocationInput: __S(977, __c30, 17) }),
-        /*@__PURE__*/ S.Struct({ observation: __S(992, __c31, 0) }),
-        /*@__PURE__*/ S.Struct({ modelInvocationInput: __S(959, __c29, 31) }),
-        /*@__PURE__*/ S.Struct({ modelInvocationOutput: __S(993, __c31, 1) }),
+        /*@__PURE__*/ S.Struct({ rationale: __S(934, __c29, 6) }),
+        /*@__PURE__*/ S.Struct({ invocationInput: __S(945, __c29, 17) }),
+        /*@__PURE__*/ S.Struct({ observation: __S(960, __c30, 0) }),
+        /*@__PURE__*/ S.Struct({ modelInvocationInput: __S(927, __c28, 31) }),
+        /*@__PURE__*/ S.Struct({ modelInvocationOutput: __S(961, __c30, 1) }),
       ]);
     case 3:
-      return S.suspend(() => S.Struct({ text: S.optional(SensitiveString) })).annotate({
-        identifier: "PostProcessingParsedResponse",
-      });
-    case 4:
       return S.suspend(() =>
         S.Struct({
-          traceId: S.optional(S.String),
-          parsedResponse: S.optional(__S(995, __c31, 3)),
-          rawResponse: S.optional(__S(961, __c30, 1)),
-          metadata: S.optional(__S(956, __c29, 28)),
-          reasoningContent: S.optional(__S(963, __c30, 3)),
+          traceId: S.optional(SensitiveString),
+          parsedResponse: S.optional(__S(96, __c3, 0)),
+          rawResponse: S.optional(__S(929, __c29, 1)),
+          metadata: S.optional(__S(924, __c28, 28)),
+          reasoningContent: S.optional(__S(931, __c29, 3)),
         }),
       ).annotate({ identifier: "PostProcessingModelInvocationOutput" });
-    case 5:
+    case 4:
       return S.Union([
-        /*@__PURE__*/ S.Struct({ modelInvocationInput: __S(959, __c29, 31) }),
-        /*@__PURE__*/ S.Struct({ modelInvocationOutput: __S(996, __c31, 4) }),
+        /*@__PURE__*/ S.Struct({ modelInvocationInput: __S(927, __c28, 31) }),
+        /*@__PURE__*/ S.Struct({ modelInvocationOutput: __S(963, __c30, 3) }),
       ]);
-    case 6:
+    case 5:
       return S.suspend(() =>
         S.Struct({
-          traceId: S.optional(S.String),
-          rawResponse: S.optional(__S(961, __c30, 1)),
-          metadata: S.optional(__S(956, __c29, 28)),
+          traceId: S.optional(SensitiveString),
+          rawResponse: S.optional(__S(929, __c29, 1)),
+          metadata: S.optional(__S(924, __c28, 28)),
         }),
       ).annotate({ identifier: "RoutingClassifierModelInvocationOutput" });
-    case 7:
+    case 6:
       return S.Union([
-        /*@__PURE__*/ S.Struct({ invocationInput: __S(977, __c30, 17) }),
-        /*@__PURE__*/ S.Struct({ observation: __S(992, __c31, 0) }),
-        /*@__PURE__*/ S.Struct({ modelInvocationInput: __S(959, __c29, 31) }),
-        /*@__PURE__*/ S.Struct({ modelInvocationOutput: __S(998, __c31, 6) }),
+        /*@__PURE__*/ S.Struct({ invocationInput: __S(945, __c29, 17) }),
+        /*@__PURE__*/ S.Struct({ observation: __S(960, __c30, 0) }),
+        /*@__PURE__*/ S.Struct({ modelInvocationInput: __S(927, __c28, 31) }),
+        /*@__PURE__*/ S.Struct({ modelInvocationOutput: __S(965, __c30, 5) }),
       ]);
-    case 8:
+    case 7:
       return S.suspend(() =>
         S.Struct({
-          traceId: S.optional(S.String),
+          traceId: S.optional(SensitiveString),
           failureReason: S.optional(SensitiveString),
           failureCode: S.optional(S.Number),
-          metadata: S.optional(__S(956, __c29, 28)),
+          metadata: S.optional(__S(924, __c28, 28)),
         }),
       ).annotate({ identifier: "FailureTrace" });
-    case 9:
+    case 8:
       return S.suspend(() =>
-        S.Struct({ traceId: S.optional(S.String), event: S.optional(__S(96, __c3, 0)) }),
+        S.Struct({ traceId: S.optional(SensitiveString), event: S.optional(__S(96, __c3, 0)) }),
       ).annotate({ identifier: "CustomOrchestrationTrace" });
-    case 10:
+    case 9:
       return S.Union([
-        /*@__PURE__*/ S.Struct({ guardrailTrace: __S(957, __c29, 29) }),
-        /*@__PURE__*/ S.Struct({ preProcessingTrace: __S(965, __c30, 5) }),
-        /*@__PURE__*/ S.Struct({ orchestrationTrace: __S(994, __c31, 2) }),
-        /*@__PURE__*/ S.Struct({ postProcessingTrace: __S(997, __c31, 5) }),
-        /*@__PURE__*/ S.Struct({ routingClassifierTrace: __S(999, __c31, 7) }),
-        /*@__PURE__*/ S.Struct({ failureTrace: __S(1000, __c31, 8) }),
-        /*@__PURE__*/ S.Struct({ customOrchestrationTrace: __S(1001, __c31, 9) }),
+        /*@__PURE__*/ S.Struct({ guardrailTrace: __S(925, __c28, 29) }),
+        /*@__PURE__*/ S.Struct({ preProcessingTrace: __S(933, __c29, 5) }),
+        /*@__PURE__*/ S.Struct({ orchestrationTrace: __S(962, __c30, 2) }),
+        /*@__PURE__*/ S.Struct({ postProcessingTrace: __S(964, __c30, 4) }),
+        /*@__PURE__*/ S.Struct({ routingClassifierTrace: __S(966, __c30, 6) }),
+        /*@__PURE__*/ S.Struct({ failureTrace: __S(967, __c30, 7) }),
+        /*@__PURE__*/ S.Struct({ customOrchestrationTrace: __S(968, __c30, 8) }),
       ]);
-    case 11:
+    case 10:
       return S.Union([/*@__PURE__*/ S.Struct({ agentAliasArn: S.String })]);
-    case 12:
-      return S.Array(__S(1003, __c31, 11));
+    case 11:
+      return S.Array(__S(970, __c30, 10));
   }
 }
-function __c32(j: number): any {
+function __c31(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() => S.Struct({ s3Uri: S.String, summary: S.optional(S.String) })).annotate(
@@ -6750,22 +6742,22 @@ function __c32(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          columnName: S.optional(S.String),
-          columnValue: S.optional(S.String),
+          columnName: S.optional(SensitiveString),
+          columnValue: S.optional(SensitiveString),
           type: S.optional(S.String),
         }),
       ).annotate({ identifier: "RetrievalResultContentColumn" });
     case 3:
-      return S.Array(__S(1026, __c32, 2));
+      return S.Array(__S(994, __c31, 2));
     case 4:
       return S.suspend(() =>
         S.Struct({
           type: S.optional(S.String),
-          text: S.optional(S.String),
-          byteContent: S.optional(S.String),
-          video: S.optional(__S(1024, __c32, 0)),
-          audio: S.optional(__S(1025, __c32, 1)),
-          row: S.optional(__S(1027, __c32, 3)),
+          text: S.optional(SensitiveString),
+          byteContent: S.optional(SensitiveString),
+          video: S.optional(__S(992, __c31, 0)),
+          audio: S.optional(__S(993, __c31, 1)),
+          row: S.optional(__S(995, __c31, 3)),
         }),
       ).annotate({ identifier: "RetrievalResultContent" });
     case 5:
@@ -6788,35 +6780,35 @@ function __c32(j: number): any {
       return S.suspend(() =>
         S.Struct({
           type: S.String,
-          s3Location: S.optional(__S(1029, __c32, 5)),
-          webLocation: S.optional(__S(1030, __c32, 6)),
-          confluenceLocation: S.optional(__S(1030, __c32, 6)),
-          salesforceLocation: S.optional(__S(1030, __c32, 6)),
-          sharePointLocation: S.optional(__S(1030, __c32, 6)),
-          customDocumentLocation: S.optional(__S(1031, __c32, 7)),
-          kendraDocumentLocation: S.optional(__S(1029, __c32, 5)),
-          sqlLocation: S.optional(__S(1032, __c32, 8)),
-          oneDriveLocation: S.optional(__S(1030, __c32, 6)),
-          googleDriveLocation: S.optional(__S(1030, __c32, 6)),
+          s3Location: S.optional(__S(997, __c31, 5)),
+          webLocation: S.optional(__S(998, __c31, 6)),
+          confluenceLocation: S.optional(__S(998, __c31, 6)),
+          salesforceLocation: S.optional(__S(998, __c31, 6)),
+          sharePointLocation: S.optional(__S(998, __c31, 6)),
+          customDocumentLocation: S.optional(__S(999, __c31, 7)),
+          kendraDocumentLocation: S.optional(__S(997, __c31, 5)),
+          sqlLocation: S.optional(__S(1000, __c31, 8)),
+          oneDriveLocation: S.optional(__S(998, __c31, 6)),
+          googleDriveLocation: S.optional(__S(998, __c31, 6)),
         }),
       ).annotate({ identifier: "RetrievalResultLocation" });
   }
 }
-function __c33(j: number): any {
+function __c32(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          content: S.optional(__S(1028, __c32, 4)),
-          location: S.optional(__S(1033, __c32, 9)),
+          content: S.optional(__S(996, __c31, 4)),
+          location: S.optional(__S(1001, __c31, 9)),
           metadata: S.optional(__S(128, __c4, 0)),
         }),
       ).annotate({ identifier: "RetrievedReference" });
     case 1:
-      return S.Array(__S(1056, __c33, 0));
+      return S.Array(__S(1024, __c32, 0));
   }
 }
-function __c34(j: number): any {
+function __c33(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() => S.Struct({ latency: S.optional(S.String) })).annotate({
@@ -6824,32 +6816,32 @@ function __c34(j: number): any {
       });
   }
 }
+function __c34(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({ performanceConfig: S.optional(__S(1056, __c33, 0)) }),
+      ).annotate({ identifier: "BedrockModelConfigurations" });
+  }
+}
 function __c35(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
-        S.Struct({ performanceConfig: S.optional(__S(1088, __c34, 0)) }),
-      ).annotate({ identifier: "BedrockModelConfigurations" });
-  }
-}
-function __c36(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
         S.Struct({
-          sessionId: S.optional(S.String),
-          trace: S.optional(__S(1002, __c31, 10)),
-          callerChain: S.optional(__S(1004, __c31, 12)),
+          sessionId: S.optional(SensitiveString),
+          trace: S.optional(__S(969, __c30, 9)),
+          callerChain: S.optional(__S(971, __c30, 11)),
           eventTime: S.optional(T.DateFromString.pipe(T.TimestampFormat("date-time"))),
           collaboratorName: S.optional(SensitiveString),
-          agentId: S.optional(S.String),
-          agentAliasId: S.optional(S.String),
-          agentVersion: S.optional(S.String),
+          agentId: S.optional(SensitiveString),
+          agentAliasId: S.optional(SensitiveString),
+          agentVersion: S.optional(SensitiveString),
         }),
       ).annotate({ identifier: "TracePart" });
   }
 }
-function __c37(j: number): any {
+function __c36(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() => S.Struct({ mediaType: S.String, data: SensitiveBlob })).annotate({
@@ -6859,28 +6851,28 @@ function __c37(j: number): any {
       return S.suspend(() =>
         S.Struct({
           sourceType: S.String,
-          s3Location: S.optional(__S(800, __c25, 0)),
-          byteContent: S.optional(__S(1184, __c37, 0)),
+          s3Location: S.optional(__S(768, __c24, 0)),
+          byteContent: S.optional(__S(1152, __c36, 0)),
         }),
       ).annotate({ identifier: "FileSource" });
     case 2:
       return S.suspend(() =>
-        S.Struct({ name: S.String, source: __S(1185, __c37, 1), useCase: S.String }),
+        S.Struct({ name: S.String, source: __S(1153, __c36, 1), useCase: S.String }),
       ).annotate({ identifier: "InputFile" });
     case 3:
-      return S.Array(__S(1186, __c37, 2));
+      return S.Array(__S(1154, __c36, 2));
     case 4:
-      return S.Union([/*@__PURE__*/ S.Struct({ text: S.String })]);
+      return S.Union([/*@__PURE__*/ S.Struct({ text: SensitiveString })]);
     case 5:
-      return S.Array(__S(1188, __c37, 4));
+      return S.Array(__S(1156, __c36, 4));
     case 6:
-      return S.suspend(() => S.Struct({ role: S.String, content: __S(1189, __c37, 5) })).annotate({
+      return S.suspend(() => S.Struct({ role: S.String, content: __S(1157, __c36, 5) })).annotate({
         identifier: "Message",
       });
     case 7:
-      return S.Array(__S(1190, __c37, 6));
+      return S.Array(__S(1158, __c36, 6));
     case 8:
-      return S.suspend(() => S.Struct({ messages: S.optional(__S(1191, __c37, 7)) })).annotate({
+      return S.suspend(() => S.Struct({ messages: S.optional(__S(1159, __c36, 7)) })).annotate({
         identifier: "ConversationHistory",
       });
     case 9:
@@ -6898,33 +6890,33 @@ function __c37(j: number): any {
         }),
       ).annotate({ identifier: "PromptCreationConfigurations" });
     case 11:
-      return S.suspend(() => S.Struct({ citations: S.optional(__S(1280, __c40, 0)) })).annotate({
+      return S.suspend(() => S.Struct({ citations: S.optional(__S(1248, __c39, 0)) })).annotate({
         identifier: "Attribution",
       });
     case 12:
       return S.suspend(() =>
         S.Struct({
           bytes: S.optional(SensitiveBlob),
-          attribution: S.optional(__S(1195, __c37, 11)),
+          attribution: S.optional(__S(1163, __c36, 11)),
         }),
       ).annotate({ identifier: "PayloadPart" });
     case 13:
       return S.suspend(() =>
         S.Struct({
-          name: S.optional(S.String),
-          type: S.optional(S.String),
+          name: S.optional(SensitiveString),
+          type: S.optional(SensitiveString),
           bytes: S.optional(SensitiveBlob),
         }),
       ).annotate({ identifier: "OutputFile" });
     case 14:
-      return S.Array(__S(1197, __c37, 13));
+      return S.Array(__S(1165, __c36, 13));
     case 15:
-      return S.suspend(() => S.Struct({ files: S.optional(__S(1198, __c37, 14)) })).annotate({
+      return S.suspend(() => S.Struct({ files: S.optional(__S(1166, __c36, 14)) })).annotate({
         identifier: "FilePart",
       });
   }
 }
-function __c38(j: number): any {
+function __c37(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6935,50 +6927,50 @@ function __c38(j: number): any {
       ).annotate({ identifier: "VectorSearchBedrockRerankingModelConfiguration" });
   }
 }
-function __c39(j: number): any {
+function __c38(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() => S.Struct({ fieldName: S.String })).annotate({
         identifier: "FieldForReranking",
       });
     case 1:
-      return S.Array(__S(1248, __c39, 0));
+      return S.Array(__S(1216, __c38, 0));
     case 2:
       return S.Union([
-        /*@__PURE__*/ S.Struct({ fieldsToInclude: __S(1249, __c39, 1) }),
-        /*@__PURE__*/ S.Struct({ fieldsToExclude: __S(1249, __c39, 1) }),
+        /*@__PURE__*/ S.Struct({ fieldsToInclude: __S(1217, __c38, 1) }),
+        /*@__PURE__*/ S.Struct({ fieldsToExclude: __S(1217, __c38, 1) }),
       ]);
     case 3:
       return S.suspend(() =>
         S.Struct({
           selectionMode: S.String,
-          selectiveModeConfiguration: S.optional(__S(1250, __c39, 2)),
+          selectiveModeConfiguration: S.optional(__S(1218, __c38, 2)),
         }),
       ).annotate({ identifier: "MetadataConfigurationForReranking" });
     case 4:
       return S.suspend(() =>
         S.Struct({
-          modelConfiguration: __S(1216, __c38, 0),
+          modelConfiguration: __S(1184, __c37, 0),
           numberOfRerankedResults: S.optional(S.Number),
-          metadataConfiguration: S.optional(__S(1251, __c39, 3)),
+          metadataConfiguration: S.optional(__S(1219, __c38, 3)),
         }),
       ).annotate({ identifier: "VectorSearchBedrockRerankingConfiguration" });
     case 5:
       return S.suspend(() =>
         S.Struct({
           type: S.String,
-          bedrockRerankingConfiguration: S.optional(__S(1252, __c39, 4)),
+          bedrockRerankingConfiguration: S.optional(__S(1220, __c38, 4)),
         }),
       ).annotate({ identifier: "VectorSearchRerankingConfiguration" });
     case 6:
       return S.suspend(() =>
-        S.Struct({ key: S.String, type: S.String, description: S.String }),
+        S.Struct({ key: SensitiveString, type: S.String, description: SensitiveString }),
       ).annotate({ identifier: "MetadataAttributeSchema" });
     case 7:
-      return S.Array(__S(1254, __c39, 6));
+      return S.Array(__S(1222, __c38, 6));
     case 8:
       return S.suspend(() =>
-        S.Struct({ metadataAttributes: __S(1255, __c39, 7), modelArn: S.String }),
+        S.Struct({ metadataAttributes: __S(1223, __c38, 7), modelArn: S.String }),
       ).annotate({ identifier: "ImplicitFilterConfiguration" });
     case 9:
       return S.suspend(() =>
@@ -6986,8 +6978,8 @@ function __c39(j: number): any {
           numberOfResults: S.optional(S.Number),
           overrideSearchType: S.optional(S.String),
           filter: S.optional(__S(194, __c6, 2)),
-          rerankingConfiguration: S.optional(__S(1253, __c39, 5)),
-          implicitFilterConfiguration: S.optional(__S(1256, __c39, 8)),
+          rerankingConfiguration: S.optional(__S(1221, __c38, 5)),
+          implicitFilterConfiguration: S.optional(__S(1224, __c38, 8)),
         }),
       ).annotate({ identifier: "KnowledgeBaseVectorSearchConfiguration" });
     case 10:
@@ -6996,25 +6988,25 @@ function __c39(j: number): any {
           numberOfResults: S.optional(S.Number),
           filter: S.optional(__S(194, __c6, 2)),
           rerankingModelType: S.optional(S.String),
-          rerankingConfiguration: S.optional(__S(1253, __c39, 5)),
+          rerankingConfiguration: S.optional(__S(1221, __c38, 5)),
         }),
       ).annotate({ identifier: "ManagedSearchConfiguration" });
     case 11:
       return S.suspend(() =>
         S.Struct({
-          vectorSearchConfiguration: S.optional(__S(1257, __c39, 9)),
-          managedSearchConfiguration: S.optional(__S(1258, __c39, 10)),
+          vectorSearchConfiguration: S.optional(__S(1225, __c38, 9)),
+          managedSearchConfiguration: S.optional(__S(1226, __c38, 10)),
         }),
       ).annotate({ identifier: "KnowledgeBaseRetrievalConfiguration" });
   }
 }
-function __c40(j: number): any {
+function __c39(j: number): any {
   switch (j) {
     case 0:
-      return S.Array(__S(1315, __c41, 3));
+      return S.Array(__S(1283, __c40, 3));
   }
 }
-function __c41(j: number): any {
+function __c40(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7022,31 +7014,31 @@ function __c41(j: number): any {
       ).annotate({ identifier: "Span" });
     case 1:
       return S.suspend(() =>
-        S.Struct({ text: S.optional(S.String), span: S.optional(__S(1312, __c41, 0)) }),
+        S.Struct({ text: S.optional(SensitiveString), span: S.optional(__S(1280, __c40, 0)) }),
       ).annotate({ identifier: "TextResponsePart" });
     case 2:
       return S.suspend(() =>
-        S.Struct({ textResponsePart: S.optional(__S(1313, __c41, 1)) }),
+        S.Struct({ textResponsePart: S.optional(__S(1281, __c40, 1)) }),
       ).annotate({ identifier: "GeneratedResponsePart" });
     case 3:
       return S.suspend(() =>
         S.Struct({
-          generatedResponsePart: S.optional(__S(1314, __c41, 2)),
-          retrievedReferences: S.optional(__S(1057, __c33, 1)),
+          generatedResponsePart: S.optional(__S(1282, __c40, 2)),
+          retrievedReferences: S.optional(__S(1025, __c32, 1)),
         }),
       ).annotate({ identifier: "Citation" });
   }
 }
-function __c42(j: number): any {
+function __c41(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           flowIdentifier: S.String.pipe(T.HttpLabel("flowIdentifier")),
           flowAliasIdentifier: S.String.pipe(T.HttpLabel("flowAliasIdentifier")),
-          inputs: __S(1441, __c45, 1),
+          inputs: __S(1409, __c44, 1),
           enableTrace: S.optional(S.Boolean),
-          modelPerformanceConfiguration: S.optional(__S(1120, __c35, 0)),
+          modelPerformanceConfiguration: S.optional(__S(1088, __c34, 0)),
           executionId: S.optional(S.String),
         }).pipe(
           T.all(
@@ -7064,7 +7056,7 @@ function __c42(j: number): any {
       ).annotate({ identifier: "InvokeFlowRequest" });
     case 1:
       return S.suspend(() =>
-        S.Struct({ nodeName: S.String, nodeType: S.String, content: __S(1408, __c44, 0) }),
+        S.Struct({ nodeName: SensitiveString, nodeType: S.String, content: __S(1376, __c43, 0) }),
       ).annotate({ identifier: "FlowOutputEvent" });
     case 2:
       return S.suspend(() => S.Struct({ completionReason: S.String })).annotate({
@@ -7073,61 +7065,75 @@ function __c42(j: number): any {
     case 3:
       return S.suspend(() =>
         S.Struct({
-          nodeInputName: S.String,
-          content: __S(1408, __c44, 0),
-          source: S.optional(__S(1376, __c43, 0)),
-          type: S.optional(S.String),
-          category: S.optional(S.String),
-          executionChain: S.optional(__S(1378, __c43, 2)),
+          nodeName: SensitiveString,
+          outputFieldName: SensitiveString,
+          expression: SensitiveString,
         }),
-      ).annotate({ identifier: "FlowTraceNodeInputField" });
+      ).annotate({ identifier: "FlowTraceNodeInputSource" });
     case 4:
-      return S.Array(__S(1347, __c42, 3));
-    case 5:
       return S.suspend(() =>
-        S.Struct({
-          nodeName: S.String,
-          timestamp: T.DateFromString.pipe(T.TimestampFormat("date-time")),
-          fields: __S(1348, __c42, 4),
-        }),
-      ).annotate({ identifier: "FlowTraceNodeInputEvent" });
+        S.Struct({ nodeName: SensitiveString, index: S.optional(S.Number), type: S.String }),
+      ).annotate({ identifier: "FlowTraceNodeInputExecutionChainItem" });
+    case 5:
+      return S.Array(__S(1316, __c41, 4));
     case 6:
       return S.suspend(() =>
         S.Struct({
-          nodeOutputName: S.String,
-          content: __S(1408, __c44, 0),
-          next: S.optional(__S(1380, __c43, 4)),
+          nodeInputName: SensitiveString,
+          content: __S(1376, __c43, 0),
+          source: S.optional(__S(1315, __c41, 3)),
           type: S.optional(S.String),
+          category: S.optional(S.String),
+          executionChain: S.optional(__S(1317, __c41, 5)),
         }),
-      ).annotate({ identifier: "FlowTraceNodeOutputField" });
+      ).annotate({ identifier: "FlowTraceNodeInputField" });
     case 7:
-      return S.Array(__S(1350, __c42, 6));
+      return S.Array(__S(1318, __c41, 6));
     case 8:
       return S.suspend(() =>
         S.Struct({
-          nodeName: S.String,
+          nodeName: SensitiveString,
           timestamp: T.DateFromString.pipe(T.TimestampFormat("date-time")),
-          fields: __S(1351, __c42, 7),
+          fields: __S(1319, __c41, 7),
+        }),
+      ).annotate({ identifier: "FlowTraceNodeInputEvent" });
+    case 9:
+      return S.suspend(() =>
+        S.Struct({
+          nodeOutputName: SensitiveString,
+          content: __S(1376, __c43, 0),
+          next: S.optional(__S(1345, __c42, 1)),
+          type: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "FlowTraceNodeOutputField" });
+    case 10:
+      return S.Array(__S(1321, __c41, 9));
+    case 11:
+      return S.suspend(() =>
+        S.Struct({
+          nodeName: SensitiveString,
+          timestamp: T.DateFromString.pipe(T.TimestampFormat("date-time")),
+          fields: __S(1322, __c41, 10),
         }),
       ).annotate({ identifier: "FlowTraceNodeOutputEvent" });
-    case 9:
+    case 12:
       return S.Union([
-        /*@__PURE__*/ S.Struct({ nodeInputTrace: __S(1349, __c42, 5) }),
-        /*@__PURE__*/ S.Struct({ nodeOutputTrace: __S(1352, __c42, 8) }),
-        /*@__PURE__*/ S.Struct({ conditionNodeResultTrace: __S(1383, __c43, 7) }),
-        /*@__PURE__*/ S.Struct({ nodeActionTrace: __S(1384, __c43, 8) }),
-        /*@__PURE__*/ S.Struct({ nodeDependencyTrace: __S(1387, __c43, 11) }),
+        /*@__PURE__*/ S.Struct({ nodeInputTrace: __S(1320, __c41, 8) }),
+        /*@__PURE__*/ S.Struct({ nodeOutputTrace: __S(1323, __c41, 11) }),
+        /*@__PURE__*/ S.Struct({ conditionNodeResultTrace: __S(1348, __c42, 4) }),
+        /*@__PURE__*/ S.Struct({ nodeActionTrace: __S(1349, __c42, 5) }),
+        /*@__PURE__*/ S.Struct({ nodeDependencyTrace: __S(1352, __c42, 8) }),
       ]);
-    case 10:
-      return S.suspend(() => S.Struct({ trace: __S(1353, __c42, 9) })).annotate({
+    case 13:
+      return S.suspend(() => S.Struct({ trace: __S(1324, __c41, 12) })).annotate({
         identifier: "FlowTraceEvent",
       });
-    case 11:
+    case 14:
       return T.EventStream(
         /*@__PURE__*/ S.Union([
-          /*@__PURE__*/ S.Struct({ flowOutputEvent: __S(1345, __c42, 1) }),
-          /*@__PURE__*/ S.Struct({ flowCompletionEvent: __S(1346, __c42, 2) }),
-          /*@__PURE__*/ S.Struct({ flowTraceEvent: __S(1354, __c42, 10) }),
+          /*@__PURE__*/ S.Struct({ flowOutputEvent: __S(1313, __c41, 1) }),
+          /*@__PURE__*/ S.Struct({ flowCompletionEvent: __S(1314, __c41, 2) }),
+          /*@__PURE__*/ S.Struct({ flowTraceEvent: __S(1325, __c41, 13) }),
           /*@__PURE__*/ S.Struct({
             internalServerException: /*@__PURE__*/ S.suspend(
               () => InternalServerException,
@@ -7173,98 +7179,88 @@ function __c42(j: number): any {
               identifier: "BadGatewayException",
             }),
           }),
-          /*@__PURE__*/ S.Struct({ flowMultiTurnInputRequestEvent: __S(1345, __c42, 1) }),
+          /*@__PURE__*/ S.Struct({ flowMultiTurnInputRequestEvent: __S(1313, __c41, 1) }),
         ]),
       );
-    case 12:
+    case 15:
       return S.suspend(() =>
         S.Struct({
-          responseStream: __S(1355, __c42, 11).pipe(T.HttpPayload()),
+          responseStream: __S(1326, __c41, 14).pipe(T.HttpPayload()),
           executionId: S.optional(S.String).pipe(T.HttpHeader("x-amz-bedrock-flow-execution-id")),
         }),
       ).annotate({ identifier: "InvokeFlowResponse" });
   }
 }
-function __c43(j: number): any {
+function __c42(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
-        S.Struct({ nodeName: S.String, outputFieldName: S.String, expression: SensitiveString }),
-      ).annotate({ identifier: "FlowTraceNodeInputSource" });
+        S.Struct({ nodeName: SensitiveString, inputFieldName: SensitiveString }),
+      ).annotate({ identifier: "FlowTraceNodeOutputNext" });
     case 1:
-      return S.suspend(() =>
-        S.Struct({ nodeName: S.String, index: S.optional(S.Number), type: S.String }),
-      ).annotate({ identifier: "FlowTraceNodeInputExecutionChainItem" });
+      return S.Array(__S(1344, __c42, 0));
     case 2:
-      return S.Array(__S(1377, __c43, 1));
-    case 3:
-      return S.suspend(() => S.Struct({ nodeName: S.String, inputFieldName: S.String })).annotate({
-        identifier: "FlowTraceNodeOutputNext",
-      });
-    case 4:
-      return S.Array(__S(1379, __c43, 3));
-    case 5:
-      return S.suspend(() => S.Struct({ conditionName: S.String })).annotate({
+      return S.suspend(() => S.Struct({ conditionName: SensitiveString })).annotate({
         identifier: "FlowTraceCondition",
       });
-    case 6:
-      return S.Array(__S(1381, __c43, 5));
-    case 7:
+    case 3:
+      return S.Array(__S(1346, __c42, 2));
+    case 4:
       return S.suspend(() =>
         S.Struct({
-          nodeName: S.String,
+          nodeName: SensitiveString,
           timestamp: T.DateFromString.pipe(T.TimestampFormat("date-time")),
-          satisfiedConditions: __S(1382, __c43, 6),
+          satisfiedConditions: __S(1347, __c42, 3),
         }),
       ).annotate({ identifier: "FlowTraceConditionNodeResultEvent" });
-    case 8:
+    case 5:
       return S.suspend(() =>
         S.Struct({
-          nodeName: S.String,
+          nodeName: SensitiveString,
           timestamp: T.DateFromString.pipe(T.TimestampFormat("date-time")),
-          requestId: S.String,
-          serviceName: S.String,
-          operationName: S.String,
+          requestId: SensitiveString,
+          serviceName: SensitiveString,
+          operationName: SensitiveString,
           operationRequest: S.optional(S.Any),
           operationResponse: S.optional(S.Any),
         }),
       ).annotate({ identifier: "FlowTraceNodeActionEvent" });
-    case 9:
-      return S.Array(__S(1152, __c36, 0));
-    case 10:
-      return S.Union([/*@__PURE__*/ S.Struct({ agentTraces: __S(1385, __c43, 9) })]);
-    case 11:
+    case 6:
+      return S.Array(__S(1120, __c35, 0));
+    case 7:
+      return S.Union([/*@__PURE__*/ S.Struct({ agentTraces: __S(1350, __c42, 6) })]);
+    case 8:
       return S.suspend(() =>
         S.Struct({
-          nodeName: S.String,
+          nodeName: SensitiveString,
           timestamp: T.DateFromString.pipe(T.TimestampFormat("date-time")),
-          traceElements: __S(1386, __c43, 10),
+          traceElements: __S(1351, __c42, 7),
         }),
       ).annotate({ identifier: "FlowTraceDependencyEvent" });
   }
 }
-function __c44(j: number): any {
+function __c43(j: number): any {
   switch (j) {
     case 0:
       return S.Union([/*@__PURE__*/ S.Struct({ document: S.Any })]);
   }
 }
-function __c45(j: number): any {
+function __c44(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           nodeName: S.String,
           nodeOutputName: S.optional(S.String),
-          content: __S(1408, __c44, 0),
+          content: __S(1376, __c43, 0),
           nodeInputName: S.optional(S.String),
         }),
       ).annotate({ identifier: "FlowInput" });
     case 1:
-      return S.Array(__S(1440, __c45, 0));
+      return S.Array(__S(1408, __c44, 0));
   }
 }
-function __c46(j: number): any {
+function __c45(j: number): any {
   switch (j) {
     case 0:
       return S.Union([
@@ -7277,7 +7273,7 @@ function __c46(j: number): any {
       ).annotate({ identifier: "S3Identifier" });
     case 2:
       return S.Union([
-        /*@__PURE__*/ S.Struct({ s3: __S(1473, __c46, 1) }),
+        /*@__PURE__*/ S.Struct({ s3: __S(1441, __c45, 1) }),
         /*@__PURE__*/ S.Struct({ payload: SensitiveString }),
       ]);
     case 3:
@@ -7289,44 +7285,44 @@ function __c46(j: number): any {
         }),
       ).annotate({ identifier: "ParameterDetail" });
     case 4:
-      return S.Record(S.String, /*@__PURE__*/ __S(1475, __c46, 3).pipe(S.optional));
+      return S.Record(S.String, /*@__PURE__*/ __S(1443, __c45, 3).pipe(S.optional));
     case 5:
       return S.suspend(() =>
         S.Struct({
           name: SensitiveString,
           description: S.optional(S.String),
-          parameters: S.optional(__S(1476, __c46, 4)),
+          parameters: S.optional(__S(1444, __c45, 4)),
           requireConfirmation: S.optional(S.String),
         }),
       ).annotate({ identifier: "FunctionDefinition" });
     case 6:
-      return S.Array(__S(1477, __c46, 5));
+      return S.Array(__S(1445, __c45, 5));
     case 7:
-      return S.Union([/*@__PURE__*/ S.Struct({ functions: __S(1478, __c46, 6) })]);
+      return S.Union([/*@__PURE__*/ S.Struct({ functions: __S(1446, __c45, 6) })]);
     case 8:
       return S.suspend(() =>
         S.Struct({
           actionGroupName: SensitiveString,
           description: S.optional(SensitiveString),
           parentActionGroupSignature: S.optional(S.String),
-          actionGroupExecutor: S.optional(__S(1472, __c46, 0)),
-          apiSchema: S.optional(__S(1474, __c46, 2)),
-          functionSchema: S.optional(__S(1479, __c46, 7)),
-          parentActionGroupSignatureParams: S.optional(__S(416, __c13, 0)),
+          actionGroupExecutor: S.optional(__S(1440, __c45, 0)),
+          apiSchema: S.optional(__S(1442, __c45, 2)),
+          functionSchema: S.optional(__S(1447, __c45, 7)),
+          parentActionGroupSignatureParams: S.optional(__S(384, __c12, 0)),
         }),
       ).annotate({ identifier: "AgentActionGroup" });
     case 9:
-      return S.Array(__S(1480, __c46, 8));
+      return S.Array(__S(1448, __c45, 8));
     case 10:
       return S.suspend(() =>
         S.Struct({
           knowledgeBaseId: S.String,
           description: SensitiveString,
-          retrievalConfiguration: S.optional(__S(1259, __c39, 11)),
+          retrievalConfiguration: S.optional(__S(1227, __c38, 11)),
         }),
       ).annotate({ identifier: "KnowledgeBase" });
     case 11:
-      return S.Array(__S(1482, __c46, 10));
+      return S.Array(__S(1450, __c45, 10));
     case 12:
       return S.suspend(() =>
         S.Struct({ guardrailIdentifier: S.String, guardrailVersion: S.String }),
@@ -7338,19 +7334,19 @@ function __c46(j: number): any {
           promptCreationMode: S.optional(S.String),
           promptState: S.optional(S.String),
           basePromptTemplate: S.optional(SensitiveString),
-          inferenceConfiguration: S.optional(__S(958, __c29, 30)),
+          inferenceConfiguration: S.optional(__S(926, __c28, 30)),
           parserMode: S.optional(S.String),
           foundationModel: S.optional(S.String),
           additionalModelRequestFields: S.optional(S.Any),
         }),
       ).annotate({ identifier: "PromptConfiguration" });
     case 14:
-      return S.Array(__S(1485, __c46, 13));
+      return S.Array(__S(1453, __c45, 13));
     case 15:
       return S.suspend(() =>
         S.Struct({
-          promptConfigurations: __S(1486, __c46, 14),
-          overrideLambda: S.optional(S.String),
+          promptConfigurations: __S(1454, __c45, 14),
+          overrideLambda: S.optional(SensitiveString),
         }),
       ).annotate({ identifier: "PromptOverrideConfiguration" });
     case 16:
@@ -7363,16 +7359,16 @@ function __c46(j: number): any {
         }),
       ).annotate({ identifier: "CollaboratorConfiguration" });
     case 17:
-      return S.Array(__S(1488, __c46, 16));
+      return S.Array(__S(1456, __c45, 16));
     case 18:
       return S.suspend(() =>
         S.Struct({
-          sessionAttributes: S.optional(__S(416, __c13, 0)),
-          promptSessionAttributes: S.optional(__S(416, __c13, 0)),
-          returnControlInvocationResults: S.optional(__S(936, __c29, 8)),
+          sessionAttributes: S.optional(__S(384, __c12, 0)),
+          promptSessionAttributes: S.optional(__S(384, __c12, 0)),
+          returnControlInvocationResults: S.optional(__S(904, __c28, 8)),
           invocationId: S.optional(S.String),
-          files: S.optional(__S(1187, __c37, 3)),
-          conversationHistory: S.optional(__S(1192, __c37, 8)),
+          files: S.optional(__S(1155, __c36, 3)),
+          conversationHistory: S.optional(__S(1160, __c36, 8)),
         }),
       ).annotate({ identifier: "InlineSessionState" });
     case 19:
@@ -7382,21 +7378,21 @@ function __c46(j: number): any {
           foundationModel: S.String,
           instruction: SensitiveString,
           idleSessionTTLInSeconds: S.optional(S.Number),
-          actionGroups: S.optional(__S(1481, __c46, 9)),
-          knowledgeBases: S.optional(__S(1483, __c46, 11)),
-          guardrailConfiguration: S.optional(__S(1484, __c46, 12)),
-          promptOverrideConfiguration: S.optional(__S(1487, __c46, 15)),
+          actionGroups: S.optional(__S(1449, __c45, 9)),
+          knowledgeBases: S.optional(__S(1451, __c45, 11)),
+          guardrailConfiguration: S.optional(__S(1452, __c45, 12)),
+          promptOverrideConfiguration: S.optional(__S(1455, __c45, 15)),
           agentCollaboration: S.optional(S.String),
-          collaboratorConfigurations: S.optional(__S(1489, __c46, 17)),
+          collaboratorConfigurations: S.optional(__S(1457, __c45, 17)),
           agentName: S.optional(SensitiveString),
         }),
       ).annotate({ identifier: "Collaborator" });
     case 20:
-      return S.Array(__S(1491, __c46, 19));
+      return S.Array(__S(1459, __c45, 19));
     case 21:
       return S.Union([/*@__PURE__*/ S.Struct({ lambda: S.String })]);
     case 22:
-      return S.suspend(() => S.Struct({ executor: S.optional(__S(1493, __c46, 21)) })).annotate({
+      return S.suspend(() => S.Struct({ executor: S.optional(__S(1461, __c45, 21)) })).annotate({
         identifier: "CustomOrchestration",
       });
     case 23:
@@ -7406,24 +7402,24 @@ function __c46(j: number): any {
           foundationModel: S.String,
           instruction: SensitiveString,
           idleSessionTTLInSeconds: S.optional(S.Number),
-          actionGroups: S.optional(__S(1481, __c46, 9)),
-          knowledgeBases: S.optional(__S(1483, __c46, 11)),
-          guardrailConfiguration: S.optional(__S(1484, __c46, 12)),
-          promptOverrideConfiguration: S.optional(__S(1487, __c46, 15)),
+          actionGroups: S.optional(__S(1449, __c45, 9)),
+          knowledgeBases: S.optional(__S(1451, __c45, 11)),
+          guardrailConfiguration: S.optional(__S(1452, __c45, 12)),
+          promptOverrideConfiguration: S.optional(__S(1455, __c45, 15)),
           agentCollaboration: S.optional(S.String),
-          collaboratorConfigurations: S.optional(__S(1489, __c46, 17)),
+          collaboratorConfigurations: S.optional(__S(1457, __c45, 17)),
           agentName: S.optional(SensitiveString),
           sessionId: S.String.pipe(T.HttpLabel("sessionId")),
           endSession: S.optional(S.Boolean),
           enableTrace: S.optional(S.Boolean),
           inputText: S.optional(SensitiveString),
-          streamingConfigurations: S.optional(__S(1193, __c37, 9)),
-          promptCreationConfigurations: S.optional(__S(1194, __c37, 10)),
-          inlineSessionState: S.optional(__S(1490, __c46, 18)),
-          collaborators: S.optional(__S(1492, __c46, 20)),
-          bedrockModelConfigurations: S.optional(__S(1120, __c35, 0)),
+          streamingConfigurations: S.optional(__S(1161, __c36, 9)),
+          promptCreationConfigurations: S.optional(__S(1162, __c36, 10)),
+          inlineSessionState: S.optional(__S(1458, __c45, 18)),
+          collaborators: S.optional(__S(1460, __c45, 20)),
+          bedrockModelConfigurations: S.optional(__S(1088, __c34, 0)),
           orchestrationType: S.optional(S.String),
-          customOrchestration: S.optional(__S(1494, __c46, 22)),
+          customOrchestration: S.optional(__S(1462, __c45, 22)),
         }).pipe(
           T.all(
             T.Http({ method: "POST", uri: "/agents/{sessionId}" }),
@@ -7438,9 +7434,9 @@ function __c46(j: number): any {
     case 24:
       return S.suspend(() =>
         S.Struct({
-          sessionId: S.optional(S.String),
-          trace: S.optional(__S(1002, __c31, 10)),
-          callerChain: S.optional(__S(1004, __c31, 12)),
+          sessionId: S.optional(SensitiveString),
+          trace: S.optional(__S(969, __c30, 9)),
+          callerChain: S.optional(__S(971, __c30, 11)),
           eventTime: S.optional(T.DateFromString.pipe(T.TimestampFormat("date-time"))),
           collaboratorName: S.optional(SensitiveString),
         }),
@@ -7448,9 +7444,9 @@ function __c46(j: number): any {
     case 25:
       return T.EventStream(
         /*@__PURE__*/ S.Union([
-          /*@__PURE__*/ S.Struct({ chunk: __S(1196, __c37, 12) }),
-          /*@__PURE__*/ S.Struct({ trace: __S(1496, __c46, 24) }),
-          /*@__PURE__*/ S.Struct({ returnControl: __S(986, __c30, 26) }),
+          /*@__PURE__*/ S.Struct({ chunk: __S(1164, __c36, 12) }),
+          /*@__PURE__*/ S.Struct({ trace: __S(1464, __c45, 24) }),
+          /*@__PURE__*/ S.Struct({ returnControl: __S(954, __c29, 26) }),
           /*@__PURE__*/ S.Struct({
             internalServerException: /*@__PURE__*/ S.suspend(
               () => InternalServerException,
@@ -7496,20 +7492,20 @@ function __c46(j: number): any {
               identifier: "BadGatewayException",
             }),
           }),
-          /*@__PURE__*/ S.Struct({ files: __S(1199, __c37, 15) }),
+          /*@__PURE__*/ S.Struct({ files: __S(1167, __c36, 15) }),
         ]),
       );
     case 26:
       return S.suspend(() =>
         S.Struct({
-          completion: __S(1497, __c46, 25).pipe(T.HttpPayload()),
+          completion: __S(1465, __c45, 25).pipe(T.HttpPayload()),
           contentType: S.String.pipe(T.HttpHeader("x-amzn-bedrock-agent-content-type")),
           sessionId: S.String.pipe(T.HttpHeader("x-amz-bedrock-agent-session-id")),
         }),
       ).annotate({ identifier: "InvokeInlineAgentResponse" });
   }
 }
-function __c47(j: number): any {
+function __c46(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7535,97 +7531,107 @@ function __c47(j: number): any {
         ),
       ).annotate({ identifier: "ListFlowExecutionEventsRequest" });
     case 1:
-      return S.suspend(() => S.Struct({ name: S.String, content: __S(1408, __c44, 0) })).annotate({
-        identifier: "FlowInputField",
-      });
+      return S.suspend(() =>
+        S.Struct({ name: SensitiveString, content: __S(1376, __c43, 0) }),
+      ).annotate({ identifier: "FlowInputField" });
     case 2:
-      return S.Array(__S(1505, __c47, 1));
+      return S.Array(__S(1473, __c46, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          nodeName: S.String,
+          nodeName: SensitiveString,
           timestamp: T.DateFromString.pipe(T.TimestampFormat("date-time")),
-          fields: __S(1506, __c47, 2),
+          fields: __S(1474, __c46, 2),
         }),
       ).annotate({ identifier: "FlowExecutionInputEvent" });
     case 4:
       return S.suspend(() =>
-        S.Struct({
-          name: S.String,
-          content: __S(1408, __c44, 0),
-          source: S.optional(__S(1376, __c43, 0)),
-          type: S.optional(S.String),
-          category: S.optional(S.String),
-          executionChain: S.optional(__S(1378, __c43, 2)),
-        }),
-      ).annotate({ identifier: "NodeInputField" });
+        S.Struct({ nodeName: S.String, outputFieldName: S.String, expression: SensitiveString }),
+      ).annotate({ identifier: "NodeInputSource" });
     case 5:
-      return S.Array(__S(1508, __c47, 4));
-    case 6:
       return S.suspend(() =>
-        S.Struct({
-          nodeName: S.String,
-          timestamp: T.DateFromString.pipe(T.TimestampFormat("date-time")),
-          fields: __S(1509, __c47, 5),
-        }),
-      ).annotate({ identifier: "NodeInputEvent" });
+        S.Struct({ nodeName: S.String, index: S.optional(S.Number), type: S.String }),
+      ).annotate({ identifier: "NodeInputExecutionChainItem" });
+    case 6:
+      return S.Array(__S(1477, __c46, 5));
     case 7:
       return S.suspend(() =>
         S.Struct({
-          name: S.String,
-          content: __S(1408, __c44, 0),
-          next: S.optional(__S(1380, __c43, 4)),
+          name: SensitiveString,
+          content: __S(1376, __c43, 0),
+          source: S.optional(__S(1476, __c46, 4)),
           type: S.optional(S.String),
+          category: S.optional(S.String),
+          executionChain: S.optional(__S(1478, __c46, 6)),
         }),
-      ).annotate({ identifier: "NodeOutputField" });
+      ).annotate({ identifier: "NodeInputField" });
     case 8:
-      return S.Array(__S(1511, __c47, 7));
+      return S.Array(__S(1479, __c46, 7));
     case 9:
       return S.suspend(() =>
         S.Struct({
-          nodeName: S.String,
+          nodeName: SensitiveString,
           timestamp: T.DateFromString.pipe(T.TimestampFormat("date-time")),
-          fields: __S(1512, __c47, 8),
+          fields: __S(1480, __c46, 8),
         }),
-      ).annotate({ identifier: "NodeOutputEvent" });
+      ).annotate({ identifier: "NodeInputEvent" });
     case 10:
       return S.suspend(() =>
         S.Struct({
-          nodeName: S.String,
+          name: SensitiveString,
+          content: __S(1376, __c43, 0),
+          next: S.optional(__S(1345, __c42, 1)),
+          type: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "NodeOutputField" });
+    case 11:
+      return S.Array(__S(1482, __c46, 10));
+    case 12:
+      return S.suspend(() =>
+        S.Struct({
+          nodeName: SensitiveString,
+          timestamp: T.DateFromString.pipe(T.TimestampFormat("date-time")),
+          fields: __S(1483, __c46, 11),
+        }),
+      ).annotate({ identifier: "NodeOutputEvent" });
+    case 13:
+      return S.suspend(() =>
+        S.Struct({
+          nodeName: SensitiveString,
           timestamp: T.DateFromString.pipe(T.TimestampFormat("date-time")),
           errorCode: S.String,
-          errorMessage: S.String,
+          errorMessage: SensitiveString,
         }),
       ).annotate({ identifier: "NodeFailureEvent" });
-    case 11:
+    case 14:
       return S.suspend(() =>
         S.Struct({
           timestamp: T.DateFromString.pipe(T.TimestampFormat("date-time")),
           errorCode: S.String,
-          errorMessage: S.String,
+          errorMessage: SensitiveString,
         }),
       ).annotate({ identifier: "FlowFailureEvent" });
-    case 12:
+    case 15:
       return S.Union([
-        /*@__PURE__*/ S.Struct({ flowInputEvent: __S(1507, __c47, 3) }),
-        /*@__PURE__*/ S.Struct({ flowOutputEvent: __S(1507, __c47, 3) }),
-        /*@__PURE__*/ S.Struct({ nodeInputEvent: __S(1510, __c47, 6) }),
-        /*@__PURE__*/ S.Struct({ nodeOutputEvent: __S(1513, __c47, 9) }),
-        /*@__PURE__*/ S.Struct({ conditionResultEvent: __S(1383, __c43, 7) }),
-        /*@__PURE__*/ S.Struct({ nodeFailureEvent: __S(1514, __c47, 10) }),
-        /*@__PURE__*/ S.Struct({ flowFailureEvent: __S(1515, __c47, 11) }),
-        /*@__PURE__*/ S.Struct({ nodeActionEvent: __S(1384, __c43, 8) }),
-        /*@__PURE__*/ S.Struct({ nodeDependencyEvent: __S(1387, __c43, 11) }),
+        /*@__PURE__*/ S.Struct({ flowInputEvent: __S(1475, __c46, 3) }),
+        /*@__PURE__*/ S.Struct({ flowOutputEvent: __S(1475, __c46, 3) }),
+        /*@__PURE__*/ S.Struct({ nodeInputEvent: __S(1481, __c46, 9) }),
+        /*@__PURE__*/ S.Struct({ nodeOutputEvent: __S(1484, __c46, 12) }),
+        /*@__PURE__*/ S.Struct({ conditionResultEvent: __S(1348, __c42, 4) }),
+        /*@__PURE__*/ S.Struct({ nodeFailureEvent: __S(1485, __c46, 13) }),
+        /*@__PURE__*/ S.Struct({ flowFailureEvent: __S(1486, __c46, 14) }),
+        /*@__PURE__*/ S.Struct({ nodeActionEvent: __S(1349, __c42, 5) }),
+        /*@__PURE__*/ S.Struct({ nodeDependencyEvent: __S(1352, __c42, 8) }),
       ]);
-    case 13:
-      return S.Array(__S(1516, __c47, 12));
-    case 14:
+    case 16:
+      return S.Array(__S(1487, __c46, 15));
+    case 17:
       return S.suspend(() =>
-        S.Struct({ flowExecutionEvents: __S(1517, __c47, 13), nextToken: S.optional(S.String) }),
+        S.Struct({ flowExecutionEvents: __S(1488, __c46, 16), nextToken: S.optional(S.String) }),
       ).annotate({ identifier: "ListFlowExecutionEventsResponse" });
   }
 }
-function __c48(j: number): any {
+function __c47(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7658,14 +7664,14 @@ function __c48(j: number): any {
         }),
       ).annotate({ identifier: "FlowExecutionSummary" });
     case 2:
-      return S.Array(__S(1537, __c48, 1));
+      return S.Array(__S(1505, __c47, 1));
     case 3:
       return S.suspend(() =>
-        S.Struct({ flowExecutionSummaries: __S(1538, __c48, 2), nextToken: S.optional(S.String) }),
+        S.Struct({ flowExecutionSummaries: __S(1506, __c47, 2), nextToken: S.optional(S.String) }),
       ).annotate({ identifier: "ListFlowExecutionsResponse" });
   }
 }
-function __c49(j: number): any {
+function __c48(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7685,14 +7691,14 @@ function __c49(j: number): any {
         ),
       ).annotate({ identifier: "ListInvocationsRequest" });
     case 1:
-      return S.Array(__S(352, __c11, 0));
+      return S.Array(__S(320, __c10, 0));
     case 2:
       return S.suspend(() =>
-        S.Struct({ invocationSummaries: __S(1569, __c49, 1), nextToken: S.optional(S.String) }),
+        S.Struct({ invocationSummaries: __S(1537, __c48, 1), nextToken: S.optional(S.String) }),
       ).annotate({ identifier: "ListInvocationsResponse" });
   }
 }
-function __c50(j: number): any {
+function __c49(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7722,14 +7728,14 @@ function __c50(j: number): any {
         }),
       ).annotate({ identifier: "InvocationStepSummary" });
     case 2:
-      return S.Array(__S(1601, __c50, 1));
+      return S.Array(__S(1569, __c49, 1));
     case 3:
       return S.suspend(() =>
-        S.Struct({ invocationStepSummaries: __S(1602, __c50, 2), nextToken: S.optional(S.String) }),
+        S.Struct({ invocationStepSummaries: __S(1570, __c49, 2), nextToken: S.optional(S.String) }),
       ).annotate({ identifier: "ListInvocationStepsResponse" });
   }
 }
-function __c51(j: number): any {
+function __c50(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7739,14 +7745,14 @@ function __c51(j: number): any {
         }).pipe(T.all(T.Http({ method: "POST", uri: "/sessions/" }), svc, auth, proto, ver, rules)),
       ).annotate({ identifier: "ListSessionsRequest" });
     case 1:
-      return S.Array(__S(1664, __c52, 0));
+      return S.Array(__S(1632, __c51, 0));
     case 2:
       return S.suspend(() =>
-        S.Struct({ sessionSummaries: __S(1633, __c51, 1), nextToken: S.optional(S.String) }),
+        S.Struct({ sessionSummaries: __S(1601, __c50, 1), nextToken: S.optional(S.String) }),
       ).annotate({ identifier: "ListSessionsResponse" });
   }
 }
-function __c52(j: number): any {
+function __c51(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7760,7 +7766,7 @@ function __c52(j: number): any {
       ).annotate({ identifier: "SessionSummary" });
   }
 }
-function __c53(j: number): any {
+function __c52(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7776,34 +7782,34 @@ function __c53(j: number): any {
         ),
       ).annotate({ identifier: "ListTagsForResourceRequest" });
     case 1:
-      return S.suspend(() => S.Struct({ tags: S.optional(__S(416, __c13, 0)) })).annotate({
+      return S.suspend(() => S.Struct({ tags: S.optional(__S(384, __c12, 0)) })).annotate({
         identifier: "ListTagsForResourceResponse",
       });
   }
 }
-function __c54(j: number): any {
+function __c53(j: number): any {
   switch (j) {
     case 0:
-      return S.Union([/*@__PURE__*/ S.Struct({ textPrompt: __S(224, __c7, 0) })]);
+      return S.Union([/*@__PURE__*/ S.Struct({ textPrompt: __S(1728, __c54, 0) })]);
     case 1:
       return S.suspend(() =>
-        S.Struct({ input: __S(1728, __c54, 0), targetModelId: S.String }).pipe(
+        S.Struct({ input: __S(1696, __c53, 0), targetModelId: S.String }).pipe(
           T.all(T.Http({ method: "POST", uri: "/optimize-prompt" }), svc, auth, proto, ver, rules),
         ),
       ).annotate({ identifier: "OptimizePromptRequest" });
     case 2:
       return S.suspend(() =>
-        S.Struct({ optimizedPrompt: S.optional(__S(1728, __c54, 0)) }),
+        S.Struct({ optimizedPrompt: S.optional(__S(1696, __c53, 0)) }),
       ).annotate({ identifier: "OptimizedPromptEvent" });
     case 3:
-      return S.suspend(() => S.Struct({ message: S.optional(S.String) })).annotate({
+      return S.suspend(() => S.Struct({ message: S.optional(SensitiveString) })).annotate({
         identifier: "AnalyzePromptEvent",
       });
     case 4:
       return T.EventStream(
         /*@__PURE__*/ S.Union([
-          /*@__PURE__*/ S.Struct({ optimizedPromptEvent: __S(1730, __c54, 2) }),
-          /*@__PURE__*/ S.Struct({ analyzePromptEvent: __S(1731, __c54, 3) }),
+          /*@__PURE__*/ S.Struct({ optimizedPromptEvent: __S(1698, __c53, 2) }),
+          /*@__PURE__*/ S.Struct({ analyzePromptEvent: __S(1699, __c53, 3) }),
           /*@__PURE__*/ S.Struct({
             internalServerException: /*@__PURE__*/ S.suspend(
               () => InternalServerException,
@@ -7838,8 +7844,16 @@ function __c54(j: number): any {
       );
     case 5:
       return S.suspend(() =>
-        S.Struct({ optimizedPrompt: __S(1732, __c54, 4).pipe(T.HttpPayload()) }),
+        S.Struct({ optimizedPrompt: __S(1700, __c53, 4).pipe(T.HttpPayload()) }),
       ).annotate({ identifier: "OptimizePromptResponse" });
+  }
+}
+function __c54(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() => S.Struct({ text: SensitiveString })).annotate({
+        identifier: "TextPrompt",
+      });
   }
 }
 function __c55(j: number): any {
@@ -7850,7 +7864,7 @@ function __c55(j: number): any {
           sessionIdentifier: S.String.pipe(T.HttpLabel("sessionIdentifier")),
           invocationIdentifier: S.String,
           invocationStepTime: T.DateFromString.pipe(T.TimestampFormat("date-time")),
-          payload: __S(836, __c26, 4),
+          payload: __S(804, __c25, 4),
           invocationStepId: S.optional(S.String),
         }).pipe(
           T.all(
@@ -7895,7 +7909,7 @@ function __c56(j: number): any {
       return S.suspend(() =>
         S.Struct({
           numberOfResults: S.optional(S.Number),
-          modelConfiguration: __S(1216, __c38, 0),
+          modelConfiguration: __S(1184, __c37, 0),
         }),
       ).annotate({ identifier: "BedrockRerankingConfiguration" });
     case 6:
@@ -7937,7 +7951,7 @@ function __c57(j: number): any {
       return S.suspend(() =>
         S.Struct({
           type: S.optional(S.String),
-          text: S.optional(S.String),
+          text: S.optional(SensitiveString),
           image: S.optional(__S(1824, __c57, 0)),
         }),
       ).annotate({ identifier: "KnowledgeBaseQuery" });
@@ -7946,8 +7960,8 @@ function __c57(j: number): any {
         S.Struct({
           knowledgeBaseId: S.String.pipe(T.HttpLabel("knowledgeBaseId")),
           retrievalQuery: __S(1825, __c57, 1),
-          retrievalConfiguration: S.optional(__S(1259, __c39, 11)),
-          guardrailConfiguration: S.optional(__S(256, __c8, 0)),
+          retrievalConfiguration: S.optional(__S(1227, __c38, 11)),
+          guardrailConfiguration: S.optional(__S(224, __c7, 0)),
           nextToken: S.optional(S.String),
           userContext: S.optional(__S(64, __c2, 0)),
         }).pipe(
@@ -7964,8 +7978,8 @@ function __c57(j: number): any {
     case 3:
       return S.suspend(() =>
         S.Struct({
-          content: __S(1028, __c32, 4),
-          location: S.optional(__S(1033, __c32, 9)),
+          content: __S(996, __c31, 4),
+          location: S.optional(__S(1001, __c31, 9)),
           score: S.optional(S.Number),
           metadata: S.optional(__S(128, __c4, 0)),
           documentId: S.optional(S.String),
@@ -7989,7 +8003,7 @@ function __c58(j: number): any {
       return S.suspend(() =>
         S.Struct({
           sessionId: S.optional(S.String),
-          input: __S(224, __c7, 0) as any as S.Schema<RetrieveAndGenerateInput>,
+          input: __S(1728, __c54, 0) as any as S.Schema<RetrieveAndGenerateInput>,
           retrieveAndGenerateConfiguration: S.optional(__S(1899, __c59, 11)),
           sessionConfiguration: S.optional(__S(1900, __c59, 12)),
           userContext: S.optional(__S(64, __c2, 0)),
@@ -8008,8 +8022,8 @@ function __c58(j: number): any {
       return S.suspend(() =>
         S.Struct({
           sessionId: S.String,
-          output: __S(224, __c7, 0) as any as S.Schema<RetrieveAndGenerateOutput>,
-          citations: S.optional(__S(1280, __c40, 0)),
+          output: __S(1728, __c54, 0) as any as S.Schema<RetrieveAndGenerateOutput>,
+          citations: S.optional(__S(1248, __c39, 0)),
           guardrailAction: S.optional(S.String),
         }),
       ).annotate({ identifier: "RetrieveAndGenerateResponse" });
@@ -8038,10 +8052,10 @@ function __c59(j: number): any {
       return S.suspend(() =>
         S.Struct({
           promptTemplate: S.optional(__S(1888, __c59, 0)),
-          guardrailConfiguration: S.optional(__S(256, __c8, 0)),
+          guardrailConfiguration: S.optional(__S(224, __c7, 0)),
           inferenceConfig: S.optional(__S(1890, __c59, 2)),
           additionalModelRequestFields: S.optional(__S(128, __c4, 0)),
-          performanceConfig: S.optional(__S(1088, __c34, 0)),
+          performanceConfig: S.optional(__S(1056, __c33, 0)),
         }),
       ).annotate({ identifier: "GenerationConfiguration" });
     case 4:
@@ -8055,7 +8069,7 @@ function __c59(j: number): any {
           inferenceConfig: S.optional(__S(1890, __c59, 2)),
           additionalModelRequestFields: S.optional(__S(128, __c4, 0)),
           queryTransformationConfiguration: S.optional(__S(1892, __c59, 4)),
-          performanceConfig: S.optional(__S(1088, __c34, 0)),
+          performanceConfig: S.optional(__S(1056, __c33, 0)),
         }),
       ).annotate({ identifier: "OrchestrationConfiguration" });
     case 6:
@@ -8063,7 +8077,7 @@ function __c59(j: number): any {
         S.Struct({
           knowledgeBaseId: S.String,
           modelArn: S.String,
-          retrievalConfiguration: S.optional(__S(1259, __c39, 11)),
+          retrievalConfiguration: S.optional(__S(1227, __c38, 11)),
           generationConfiguration: S.optional(__S(1891, __c59, 3)),
           orchestrationConfiguration: S.optional(__S(1893, __c59, 5)),
         }),
@@ -8076,7 +8090,7 @@ function __c59(j: number): any {
       return S.suspend(() =>
         S.Struct({
           sourceType: S.String,
-          s3Location: S.optional(__S(800, __c25, 0)),
+          s3Location: S.optional(__S(768, __c24, 0)),
           byteContent: S.optional(__S(1895, __c59, 7)),
         }),
       ).annotate({ identifier: "ExternalSource" });
@@ -8110,7 +8124,7 @@ function __c60(j: number): any {
       return S.suspend(() =>
         S.Struct({
           sessionId: S.optional(S.String),
-          input: __S(224, __c7, 0) as any as S.Schema<RetrieveAndGenerateInput>,
+          input: __S(1728, __c54, 0) as any as S.Schema<RetrieveAndGenerateInput>,
           retrieveAndGenerateConfiguration: S.optional(__S(1899, __c59, 11)),
           sessionConfiguration: S.optional(__S(1900, __c59, 12)),
           userContext: S.optional(__S(64, __c2, 0)),
@@ -8128,9 +8142,9 @@ function __c60(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          citation: S.optional(__S(1315, __c41, 3)),
-          generatedResponsePart: S.optional(__S(1314, __c41, 2)),
-          retrievedReferences: S.optional(__S(1057, __c33, 1)),
+          citation: S.optional(__S(1283, __c40, 3)),
+          generatedResponsePart: S.optional(__S(1282, __c40, 2)),
+          retrievedReferences: S.optional(__S(1025, __c32, 1)),
         }),
       ).annotate({ identifier: "CitationEvent" });
     case 2:
@@ -8141,7 +8155,7 @@ function __c60(j: number): any {
       return T.EventStream(
         /*@__PURE__*/ S.Union([
           /*@__PURE__*/ S.Struct({
-            output: __S(224, __c7, 0) as any as S.Schema<RetrieveAndGenerateOutputEvent>,
+            output: __S(1728, __c54, 0) as any as S.Schema<RetrieveAndGenerateOutputEvent>,
           }),
           /*@__PURE__*/ S.Struct({ citation: __S(1921, __c60, 1) }),
           /*@__PURE__*/ S.Struct({ guardrail: __S(1922, __c60, 2) }),
@@ -8209,8 +8223,8 @@ function __c61(j: number): any {
           flowIdentifier: S.String.pipe(T.HttpLabel("flowIdentifier")),
           flowAliasIdentifier: S.String.pipe(T.HttpLabel("flowAliasIdentifier")),
           flowExecutionName: S.optional(S.String),
-          inputs: __S(1441, __c45, 1),
-          modelPerformanceConfiguration: S.optional(__S(1120, __c35, 0)),
+          inputs: __S(1409, __c44, 1),
+          modelPerformanceConfiguration: S.optional(__S(1088, __c34, 0)),
         }).pipe(
           T.all(
             T.Http({
@@ -8265,7 +8279,7 @@ function __c63(j: number): any {
       return S.suspend(() =>
         S.Struct({
           resourceArn: S.String.pipe(T.HttpLabel("resourceArn")),
-          tags: __S(416, __c13, 0),
+          tags: __S(384, __c12, 0),
         }).pipe(
           T.all(
             T.Http({ method: "POST", uri: "/tags/{resourceArn}" }),
@@ -8304,7 +8318,7 @@ function __c65(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          sessionMetadata: S.optional(__S(416, __c13, 0)),
+          sessionMetadata: S.optional(__S(384, __c12, 0)),
           sessionIdentifier: S.String.pipe(T.HttpLabel("sessionIdentifier")),
         }).pipe(
           T.all(

@@ -1530,7 +1530,7 @@ export interface RegistryCredentials {
   /** Container Registry Username */
   username?: string | undefined;
   /** The name of the Secret that contains the registry login password */
-  passwordSecretRef?: Redacted.Redacted<string> | undefined;
+  passwordSecretRef?: string | undefined;
   /** A Managed Identity to use to authenticate with Azure Container Registry. For user-assigned identities, use the full user-assigned identity Resource ID. For system-assigned identities, use 'system' */
   identity?: string | undefined;
 }
@@ -2245,7 +2245,7 @@ export interface SessionRegistryCredentials {
   /** Container registry username. */
   username?: string | undefined;
   /** The name of the secret that contains the registry login password */
-  passwordSecretRef?: Redacted.Redacted<string> | undefined;
+  passwordSecretRef?: string | undefined;
   /** A Managed Identity to use to authenticate with Azure Container Registry. For user-assigned identities, use the full user-assigned identity Resource ID. For system-assigned identities, use 'system' */
   identity?: string | undefined;
 }
@@ -13776,7 +13776,7 @@ function __c60(j: number): any {
         S.Struct({
           server: S.optional(S.String),
           username: S.optional(S.String),
-          passwordSecretRef: S.optional(S.String.pipe(T.SensitiveValue({}))),
+          passwordSecretRef: S.optional(S.String),
           identity: S.optional(S.String),
         }),
       ).annotate({ identifier: "RegistryCredentials" });

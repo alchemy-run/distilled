@@ -20,6 +20,7 @@
 
 import * as EffectConfig from "@distilled.cloud/core/config";
 import { ConfigError } from "@distilled.cloud/core/errors";
+import { checkBaseUrl } from "@distilled.cloud/core/protocol-http";
 import * as Context from "effect/Context";
 import * as Effect from "effect/Effect";
 import * as Layer from "effect/Layer";
@@ -67,12 +68,16 @@ export const ApiEndpoint = /*@__PURE__*/ Context.Reference<Effect.Effect<Omit<Co
   },
 );
 
-const layer = (config: Config): Layer.Layer<Credentials> =>
-  Layer.mergeAll(
-    Layer.succeed(Credentials, Effect.succeed(config)),
-    Layer.succeed(
-      ApiEndpoint,
-      Effect.succeed({ apiBaseUrl: config.apiBaseUrl, apiVersionDate: config.apiVersionDate }),
+const layer = (config: Config): Layer.Layer<Credentials, ConfigError> =>
+  Layer.unwrap(
+    Effect.map(checkBaseUrl("Whop apiBaseUrl", config.apiBaseUrl), (apiBaseUrl) =>
+      Layer.mergeAll(
+        Layer.succeed(Credentials, Effect.succeed({ ...config, apiBaseUrl })),
+        Layer.succeed(
+          ApiEndpoint,
+          Effect.succeed({ apiBaseUrl, apiVersionDate: config.apiVersionDate }),
+        ),
+      ),
     ),
   );
 
@@ -115,7 +120,7 @@ export const credentials = (config: {
   readonly apiKey: Redacted.Redacted<string>;
   readonly apiBaseUrl?: string;
   readonly apiVersionDate?: string;
-}): Layer.Layer<Credentials> =>
+}): Layer.Layer<Credentials, ConfigError> =>
   layer({
     apiKey: config.apiKey,
     apiBaseUrl: config.apiBaseUrl ?? DEFAULT_API_BASE_URL,

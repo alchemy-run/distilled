@@ -67,7 +67,7 @@ export class NotFound
       message: S.String,
       body: /*@__PURE__*/ S.optional(S.Unknown),
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
-    }).pipe(C.withBadRequestError),
+    }).pipe(C.withNotFoundError),
     [{ status: 404 }],
   )
 {
@@ -494,8 +494,8 @@ export const createAccessGroupProject: API.OperationMethod<
   CreateAccessGroupProjectError,
   VercelOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(56, __c7, 0) as any as S.Schema<CreateAccessGroupProjectRequest>,
-  output: __S(64, __c8, 0) as any as S.Schema<CreateAccessGroupProjectResponse>,
+  input: __S(64, __c8, 0) as any as S.Schema<CreateAccessGroupProjectRequest>,
+  output: __S(72, __c9, 0) as any as S.Schema<CreateAccessGroupProjectResponse>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: VercelServiceErrors,
   protocol: VercelProtocol,
@@ -512,8 +512,8 @@ export const deleteAccessGroup: API.OperationMethod<
   DeleteAccessGroupError,
   VercelOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(72, __c9, 0) as any as S.Schema<DeleteAccessGroupRequest>,
-  output: __S(80, __c10, 0) as any as S.Schema<DeleteAccessGroupResponse>,
+  input: __S(80, __c10, 0) as any as S.Schema<DeleteAccessGroupRequest>,
+  output: __S(88, __c11, 0) as any as S.Schema<DeleteAccessGroupResponse>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: VercelServiceErrors,
   protocol: VercelProtocol,
@@ -530,8 +530,8 @@ export const deleteAccessGroupProject: API.OperationMethod<
   DeleteAccessGroupProjectError,
   VercelOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(88, __c11, 0) as any as S.Schema<DeleteAccessGroupProjectRequest>,
-  output: __S(80, __c10, 0) as any as S.Schema<DeleteAccessGroupProjectResponse>,
+  input: __S(96, __c12, 0) as any as S.Schema<DeleteAccessGroupProjectRequest>,
+  output: __S(88, __c11, 0) as any as S.Schema<DeleteAccessGroupProjectResponse>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: VercelServiceErrors,
   protocol: VercelProtocol,
@@ -548,8 +548,8 @@ export const listAccessGroupMembers: API.OperationMethod<
   ListAccessGroupMembersError,
   VercelOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(96, __c12, 0) as any as S.Schema<ListAccessGroupMembersRequest>,
-  output: __S(99, __c12, 3) as any as S.Schema<ListAccessGroupMembersResponse>,
+  input: __S(104, __c13, 0) as any as S.Schema<ListAccessGroupMembersRequest>,
+  output: __S(107, __c13, 3) as any as S.Schema<ListAccessGroupMembersResponse>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: VercelServiceErrors,
   protocol: VercelProtocol,
@@ -566,8 +566,8 @@ export const listAccessGroupProjects: API.OperationMethod<
   ListAccessGroupProjectsError,
   VercelOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(112, __c14, 0) as any as S.Schema<ListAccessGroupProjectsRequest>,
-  output: __S(116, __c14, 4) as any as S.Schema<ListAccessGroupProjectsResponse>,
+  input: __S(120, __c15, 0) as any as S.Schema<ListAccessGroupProjectsRequest>,
+  output: __S(124, __c15, 4) as any as S.Schema<ListAccessGroupProjectsResponse>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: VercelServiceErrors,
   protocol: VercelProtocol,
@@ -584,8 +584,8 @@ export const listAccessGroups: API.OperationMethod<
   ListAccessGroupsError,
   VercelOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(120, __c15, 0) as any as S.Schema<ListAccessGroupsRequest>,
-  output: __S(121, __c15, 1) as any as S.Schema<ListAccessGroupsResponse>,
+  input: __S(128, __c16, 0) as any as S.Schema<ListAccessGroupsRequest>,
+  output: __S(133, __c16, 5) as any as S.Schema<ListAccessGroupsResponse>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: VercelServiceErrors,
   protocol: VercelProtocol,
@@ -621,7 +621,7 @@ export const readAccessGroupProject: API.OperationMethod<
   VercelOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(8, __c1, 0) as any as S.Schema<ReadAccessGroupProjectRequest>,
-  output: __S(64, __c8, 0) as any as S.Schema<ReadAccessGroupProjectResponse>,
+  output: __S(72, __c9, 0) as any as S.Schema<ReadAccessGroupProjectResponse>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: VercelServiceErrors,
   protocol: VercelProtocol,
@@ -657,7 +657,7 @@ export const updateAccessGroupProject: API.OperationMethod<
   VercelOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(24, __c3, 0) as any as S.Schema<UpdateAccessGroupProjectRequest>,
-  output: __S(64, __c8, 0) as any as S.Schema<UpdateAccessGroupProjectResponse>,
+  output: __S(72, __c9, 0) as any as S.Schema<UpdateAccessGroupProjectResponse>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: VercelServiceErrors,
   protocol: VercelProtocol,
@@ -682,14 +682,14 @@ function __c0(j: number): any {
         S.Struct({
           accessGroupId: S.String,
           createdAt: S.String,
-          entitlements: S.optional(__S(41, __c5, 1)),
+          entitlements: S.optional(__S(40, __c5, 0)),
           isDsyncManaged: S.Boolean,
           membersCount: S.Number,
           name: S.String,
           projectsCount: S.Number,
           teamId: S.String,
-          teamPermissions: S.optional(__S(41, __c5, 1)),
-          teamRoles: S.optional(__S(40, __c5, 0)),
+          teamPermissions: S.optional(__S(40, __c5, 0)),
+          teamRoles: S.optional(__S(56, __c7, 0)),
           updatedAt: S.String,
         }),
       ).annotate({ identifier: "ReadAccessGroupResponse" });
@@ -724,8 +724,8 @@ function __c2(j: number): any {
           slug: S.optional(S.String.pipe(T.Query())),
           name: S.optional(S.String),
           projects: S.optional(__S(49, __c6, 1)),
-          membersToAdd: S.optional(__S(40, __c5, 0)),
-          membersToRemove: S.optional(__S(40, __c5, 0)),
+          membersToAdd: S.optional(__S(56, __c7, 0)),
+          membersToRemove: S.optional(__S(56, __c7, 0)),
         }).pipe(T.Http({ method: "POST", uri: "/v1/access-groups/{idOrName}", code: 200 })),
       ).annotate({ identifier: "UpdateAccessGroupRequest" });
   }
@@ -759,7 +759,7 @@ function __c4(j: number): any {
           slug: S.optional(S.String.pipe(T.Query())),
           name: S.String,
           projects: S.optional(__S(49, __c6, 1)),
-          membersToAdd: S.optional(__S(40, __c5, 0)),
+          membersToAdd: S.optional(__S(56, __c7, 0)),
         }).pipe(T.Http({ method: "POST", uri: "/v1/access-groups", code: 200 })),
       ).annotate({ identifier: "CreateAccessGroupRequest" });
   }
@@ -767,8 +767,6 @@ function __c4(j: number): any {
 function __c5(j: number): any {
   switch (j) {
     case 0:
-      return S.Array(S.String);
-    case 1:
       return S.Array(S.String);
   }
 }
@@ -788,19 +786,25 @@ function __c6(j: number): any {
         S.Struct({
           accessGroupId: S.String,
           createdAt: S.String,
-          entitlements: __S(41, __c5, 1),
+          entitlements: __S(40, __c5, 0),
           membersCount: S.Number,
           name: S.String,
           projectsCount: S.Number,
           teamId: S.String,
-          teamPermissions: S.optional(__S(40, __c5, 0)),
-          teamRoles: S.optional(__S(40, __c5, 0)),
+          teamPermissions: S.optional(__S(56, __c7, 0)),
+          teamRoles: S.optional(__S(56, __c7, 0)),
           updatedAt: S.String,
         }),
       ).annotate({ identifier: "CreateAccessGroupResponse" });
   }
 }
 function __c7(j: number): any {
+  switch (j) {
+    case 0:
+      return S.Array(S.String);
+  }
+}
+function __c8(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -820,7 +824,7 @@ function __c7(j: number): any {
       ).annotate({ identifier: "CreateAccessGroupProjectRequest" });
   }
 }
-function __c8(j: number): any {
+function __c9(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -835,7 +839,7 @@ function __c8(j: number): any {
       ).annotate({ identifier: "CreateAccessGroupProjectResponse" });
   }
 }
-function __c9(j: number): any {
+function __c10(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -847,13 +851,13 @@ function __c9(j: number): any {
       ).annotate({ identifier: "DeleteAccessGroupRequest" });
   }
 }
-function __c10(j: number): any {
+function __c11(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() => S.Struct({})).annotate({ identifier: "DeleteAccessGroupResponse" });
   }
 }
-function __c11(j: number): any {
+function __c12(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -872,7 +876,7 @@ function __c11(j: number): any {
       ).annotate({ identifier: "DeleteAccessGroupProjectRequest" });
   }
 }
-function __c12(j: number): any {
+function __c13(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -898,17 +902,17 @@ function __c12(j: number): any {
         }),
       ).annotate({ identifier: "ListAccessGroupMembersResponseMembersItem" });
     case 2:
-      return S.Array(__S(97, __c12, 1));
+      return S.Array(__S(105, __c13, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          members: __S(98, __c12, 2),
-          pagination: __S(104, __c13, 0),
+          members: __S(106, __c13, 2),
+          pagination: __S(112, __c14, 0),
         }),
       ).annotate({ identifier: "ListAccessGroupMembersResponse" });
   }
 }
-function __c13(j: number): any {
+function __c14(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -919,7 +923,7 @@ function __c13(j: number): any {
       ).annotate({ identifier: "ListAccessGroupMembersResponsePagination" });
   }
 }
-function __c14(j: number): any {
+function __c15(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -943,24 +947,24 @@ function __c14(j: number): any {
       return S.suspend(() =>
         S.Struct({
           createdAt: S.String,
-          project: __S(113, __c14, 1),
+          project: __S(121, __c15, 1),
           projectId: S.String,
           role: S.String,
           updatedAt: S.String,
         }),
       ).annotate({ identifier: "ListAccessGroupProjectsResponseProjectsItem" });
     case 3:
-      return S.Array(__S(114, __c14, 2));
+      return S.Array(__S(122, __c15, 2));
     case 4:
       return S.suspend(() =>
         S.Struct({
-          pagination: __S(104, __c13, 0),
-          projects: __S(115, __c14, 3),
+          pagination: __S(112, __c14, 0),
+          projects: __S(123, __c15, 3),
         }),
       ).annotate({ identifier: "ListAccessGroupProjectsResponse" });
   }
 }
-function __c15(j: number): any {
+function __c16(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -976,7 +980,36 @@ function __c15(j: number): any {
         }).pipe(T.Http({ method: "GET", uri: "/v1/access-groups", code: 200 })),
       ).annotate({ identifier: "ListAccessGroupsRequest" });
     case 1:
-      return S.suspend(() => S.Unknown.pipe(T.RawResponseRoot())).annotate({
+      return S.suspend(() =>
+        S.Struct({
+          accessGroupId: S.String,
+          createdAt: S.String,
+          entitlements: S.optional(__S(56, __c7, 0)),
+          isDsyncManaged: S.Boolean,
+          members: S.optional(__S(56, __c7, 0)),
+          membersCount: S.Number,
+          name: S.String,
+          projects: S.optional(__S(56, __c7, 0)),
+          projectsCount: S.Number,
+          teamId: S.String,
+          teamPermissions: S.optional(__S(56, __c7, 0)),
+          teamRoles: S.optional(__S(56, __c7, 0)),
+          updatedAt: S.String,
+        }),
+      ).annotate({ identifier: "ListAccessGroupsResponseBodyCase1AccessGroupsItem" });
+    case 2:
+      return S.Array(__S(129, __c16, 1));
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          accessGroups: __S(130, __c16, 2),
+          pagination: __S(112, __c14, 0),
+        }),
+      ).annotate({ identifier: "ListAccessGroupsResponseBodyCase1" });
+    case 4:
+      return S.Union([S.Unknown, __S(131, __c16, 3)]);
+    case 5:
+      return S.suspend(() => __S(132, __c16, 4).pipe(T.RawResponseRoot())).annotate({
         identifier: "ListAccessGroupsResponse",
       });
   }

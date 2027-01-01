@@ -33,7 +33,7 @@ export class CustomRegionsUnavailable
       message: S.String,
       body: /*@__PURE__*/ S.optional(S.Unknown),
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
-    }).pipe(C.withBadRequestError),
+    }).pipe(C.withNotFoundError),
     [{ status: 404, message: { includes: "Cannot POST" } }],
   )
 {
@@ -52,7 +52,7 @@ export class DefaultQueueTimeoutUnavailable
         body: /*@__PURE__*/ S.optional(S.Unknown),
         headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
       },
-    ).pipe(C.withBadRequestError),
+    ).pipe(C.withNotFoundError),
     [{ status: 404, message: { includes: "Cannot PATCH" } }],
   )
 {
@@ -84,7 +84,7 @@ export class IdentityProviderNotFound
       message: S.String,
       body: /*@__PURE__*/ S.optional(S.Unknown),
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
-    }).pipe(C.withBadRequestError),
+    }).pipe(C.withNotFoundError),
     [{ status: 404 }],
   )
 {
@@ -103,7 +103,7 @@ export class OrganizationInvitationNotFound
         body: /*@__PURE__*/ S.optional(S.Unknown),
         headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
       },
-    ).pipe(C.withBadRequestError),
+    ).pipe(C.withNotFoundError),
     [{ status: 404 }],
   )
 {
@@ -119,7 +119,7 @@ export class OrganizationMemberNotFound
       message: S.String,
       body: /*@__PURE__*/ S.optional(S.Unknown),
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
-    }).pipe(C.withBadRequestError),
+    }).pipe(C.withNotFoundError),
     [{ status: 404 }],
   )
 {
@@ -135,7 +135,7 @@ export class OrganizationNotFound
       message: S.String,
       body: /*@__PURE__*/ S.optional(S.Unknown),
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
-    }).pipe(C.withBadRequestError),
+    }).pipe(C.withNotFoundError),
     [{ status: 404 }],
   )
 {
@@ -167,7 +167,7 @@ export class OrganizationRoleNotFound
       message: S.String,
       body: /*@__PURE__*/ S.optional(S.Unknown),
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
-    }).pipe(C.withBadRequestError),
+    }).pipe(C.withNotFoundError),
     [{ status: 404 }],
   )
 {
@@ -199,7 +199,7 @@ export class RegionNotFound
       message: S.String,
       body: /*@__PURE__*/ S.optional(S.Unknown),
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
-    }).pipe(C.withBadRequestError),
+    }).pipe(C.withNotFoundError),
     [{ status: 404 }],
   )
 {
@@ -320,6 +320,12 @@ export interface OtelConfig {
   endpoint: string;
   /** Headers */
   headers?: OtelConfigHeadersMap | null | undefined;
+  /** Whether metrics reported by the organization's sandboxes are forwarded to the endpoint. Organization-level metrics are forwarded regardless. Defaults to true; when omitted on update, the current value is kept. */
+  sandboxMetricsEnabled?: boolean | undefined;
+  /** Whether traces reported by the organization's sandboxes are forwarded to the endpoint. Defaults to true; when omitted on update, the current value is kept. */
+  sandboxTracesEnabled?: boolean | undefined;
+  /** Whether logs reported by the organization's sandboxes are forwarded to the endpoint. Defaults to true; when omitted on update, the current value is kept. */
+  sandboxLogsEnabled?: boolean | undefined;
   /** Organization ID the config belongs to */
   organizationId?: string | undefined;
 }
@@ -372,7 +378,7 @@ export interface Organization {
   scimEnabled: boolean;
   /** Default region ID */
   defaultRegionId?: string | undefined;
-  /** ID of the WorkOS organization mirrored from this organization (absent for personal organizations, which are never mirrored) */
+  /** ID of the WorkOS organization mirrored from this organization (absent for personal organizations, which are never mirrored, and while WorkOS has deleted it) */
   workosOrgId?: string | undefined;
   /** Connection state of the WorkOS SCIM directory, as last reported by WorkOS (absent when no directory has ever reported in) */
   directorySyncStatus?: DirectorySyncStatus | undefined;
@@ -663,7 +669,7 @@ export interface GetOrganizationOtelConfigRequest {
 }
 export interface GetOrganizationOtelConfigBySandboxAuthTokenRequest {
   /** Sandbox Auth Token */
-  authToken: string;
+  authToken: Redacted.Redacted<string>;
 }
 export interface GetOrganizationUsageOverviewRequest {
   /** Organization ID */
@@ -740,7 +746,7 @@ export interface Region {
 }
 export interface GetSandboxIdentityBySandboxAuthTokenRequest {
   /** Sandbox Auth Token */
-  authToken: string;
+  authToken: Redacted.Redacted<string>;
 }
 export interface SandboxIdentity {
   /** Sandbox ID */
@@ -996,6 +1002,12 @@ export interface UpdateOrganizationOtelConfigRequest {
   endpoint: string;
   /** Headers */
   headers?: UpdateOrganizationOtelConfigRequestHeadersMap | null | undefined;
+  /** Whether metrics reported by the organization's sandboxes are forwarded to the endpoint. Organization-level metrics are forwarded regardless. Defaults to true; when omitted on update, the current value is kept. */
+  sandboxMetricsEnabled?: boolean | undefined;
+  /** Whether traces reported by the organization's sandboxes are forwarded to the endpoint. Defaults to true; when omitted on update, the current value is kept. */
+  sandboxTracesEnabled?: boolean | undefined;
+  /** Whether logs reported by the organization's sandboxes are forwarded to the endpoint. Defaults to true; when omitted on update, the current value is kept. */
+  sandboxLogsEnabled?: boolean | undefined;
 }
 export interface UpdateOrganizationOtelConfigResponse {}
 export type UpdateOrganizationRoleRequestPermissionsItem =
@@ -1446,7 +1458,7 @@ export const getOrganizationOtelConfigBySandboxAuthToken: API.OperationMethod<
   protocol: DaytonaProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
-  span: "GetOrganizationOtelConfigBySandboxAuthToken",
+  span: { op: "GetOrganizationOtelConfigBySandboxAuthToken", input: { authToken: [] } },
 }));
 
 export type GetOrganizationUsageOverviewError = OrganizationNotFound | DaytonaOpError;
@@ -1500,7 +1512,7 @@ export const getSandboxIdentityBySandboxAuthToken: API.OperationMethod<
   protocol: DaytonaProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
-  span: "GetSandboxIdentityBySandboxAuthToken",
+  span: { op: "GetSandboxIdentityBySandboxAuthToken", input: { authToken: [] } },
 }));
 
 export type GetTelemetryDisabledOrganizationIdsError = DaytonaOpError;
@@ -2063,6 +2075,9 @@ function __c8(j: number): any {
         S.Struct({
           endpoint: S.String,
           headers: S.optional(S.NullOr(__S(72, __c9, 0))),
+          sandboxMetricsEnabled: S.optional(S.Boolean),
+          sandboxTracesEnabled: S.optional(S.Boolean),
+          sandboxLogsEnabled: S.optional(S.Boolean),
           organizationId: S.optional(S.String),
         }),
       ).annotate({ identifier: "OtelConfig" });
@@ -2469,7 +2484,7 @@ function __c30(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          authToken: S.String.pipe(T.Label()),
+          authToken: S.String.pipe(T.Label(), T.SensitiveValue({})),
         }).pipe(
           T.Http({
             method: "GET",
@@ -2563,7 +2578,7 @@ function __c34(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          authToken: S.String.pipe(T.Label()),
+          authToken: S.String.pipe(T.Label(), T.SensitiveValue({})),
         }).pipe(
           T.Http({
             method: "GET",
@@ -3029,6 +3044,9 @@ function __c59(j: number): any {
           organizationId: S.String.pipe(T.Label()),
           endpoint: S.String,
           headers: S.optional(S.NullOr(__S(72, __c9, 0))),
+          sandboxMetricsEnabled: S.optional(S.Boolean),
+          sandboxTracesEnabled: S.optional(S.Boolean),
+          sandboxLogsEnabled: S.optional(S.Boolean),
         }).pipe(
           T.Http({ method: "PUT", uri: "/organizations/{organizationId}/otel-config", code: 200 }),
         ),

@@ -236,7 +236,7 @@ export class IntegrationNotFoundFault
     "IntegrationNotFoundFault",
     { message: /*@__PURE__*/ S.optional(S.String).pipe(/*@__PURE__*/ T.ErrorMessage()) },
     /*@__PURE__*/ T.HttpError(404),
-  ).pipe(C.withBadRequestError) {}
+  ).pipe(C.withNotFoundError) {}
 export class IntegrationQuotaExceededFault
   extends /*@__PURE__*/ S.TaggedError<IntegrationQuotaExceededFault>()(
     "IntegrationQuotaExceededFault",
@@ -317,7 +317,7 @@ export class ResourceNotFoundException
     "ResourceNotFoundException",
     { message: /*@__PURE__*/ S.optional(S.String).pipe(/*@__PURE__*/ T.ErrorMessage()) },
     /*@__PURE__*/ T.HttpError(404),
-  ).pipe(C.withBadRequestError) {}
+  ).pipe(C.withNotFoundError) {}
 export class ResourceNotReadyException
   extends /*@__PURE__*/ S.TaggedError<ResourceNotReadyException>()("ResourceNotReadyException", {
     message: /*@__PURE__*/ S.optional(S.String).pipe(/*@__PURE__*/ T.ErrorMessage()),
@@ -350,7 +350,7 @@ export class TargetResourceNotFound
     "TargetResourceNotFound",
     { message: /*@__PURE__*/ S.optional(S.String).pipe(/*@__PURE__*/ T.ErrorMessage()) },
     /*@__PURE__*/ T.HttpError(404),
-  ).pipe(C.withBadRequestError) {}
+  ).pipe(C.withNotFoundError) {}
 export class ThrottlingException
   extends /*@__PURE__*/ S.TaggedError<ThrottlingException>()("ThrottlingException", {
     message: /*@__PURE__*/ S.optional(S.String).pipe(/*@__PURE__*/ T.ErrorMessage()),
@@ -2297,7 +2297,7 @@ export interface SourceControlDetails {
   Folder?: string | undefined;
   LastCommitId?: string | undefined;
   AuthStrategy?: SourceControlAuthStrategy | undefined;
-  AuthToken?: string | undefined;
+  AuthToken?: redacted.Redacted<string> | undefined;
 }
 export type MaintenanceWindow = string;
 export type AutoUpgradeStatus =
@@ -3230,7 +3230,7 @@ export interface BasicAuthenticationCredentials {
 }
 export type CredentialKey = string;
 export type CredentialValue = string;
-export type CredentialMap = { [key: string]: string | undefined };
+export type CredentialMap = { [key: string]: redacted.Redacted<string> | undefined };
 export interface AuthenticationConfigurationInput {
   AuthenticationType?: AuthenticationType | undefined;
   OAuth2Properties?: OAuth2PropertiesInput | undefined;
@@ -3238,7 +3238,9 @@ export interface AuthenticationConfigurationInput {
   KmsKeyArn?: string | undefined;
   CredentialBrokerProperties?: CredentialBrokerProperties | undefined;
   BasicAuthenticationCredentials?: BasicAuthenticationCredentials | undefined;
-  CustomAuthenticationCredentials?: { [key: string]: string | undefined } | undefined;
+  CustomAuthenticationCredentials?:
+    | { [key: string]: redacted.Redacted<string> | undefined }
+    | undefined;
 }
 export type ComputeEnvironment = "SPARK" | "ATHENA" | "PYTHON" | (string & {});
 export type ComputeEnvironmentList = ComputeEnvironment[];
@@ -6881,7 +6883,7 @@ export interface RunIdentifier {
 export type StatisticNameString = string;
 export type StatisticEvaluationLevel = "Dataset" | "Column" | "Multicolumn" | (string & {});
 export type ReferenceDatasetsList = string[];
-export type StatisticPropertiesMap = { [key: string]: string | undefined };
+export type StatisticPropertiesMap = { [key: string]: redacted.Redacted<string> | undefined };
 export interface StatisticSummary {
   StatisticId?: string | undefined;
   ProfileId?: string | undefined;
@@ -6892,7 +6894,7 @@ export interface StatisticSummary {
   EvaluationLevel?: StatisticEvaluationLevel | undefined;
   ColumnsReferenced?: string[] | undefined;
   ReferencedDatasets?: string[] | undefined;
-  StatisticProperties?: { [key: string]: string | undefined } | undefined;
+  StatisticProperties?: { [key: string]: redacted.Redacted<string> | undefined } | undefined;
   RecordedOn?: Date | undefined;
   InclusionAnnotation?: TimestampedInclusionAnnotation | undefined;
 }
@@ -8161,7 +8163,7 @@ export interface UpdateJobFromSourceControlRequest {
   Folder?: string | undefined;
   CommitId?: string | undefined;
   AuthStrategy?: SourceControlAuthStrategy | undefined;
-  AuthToken?: string | undefined;
+  AuthToken?: redacted.Redacted<string> | undefined;
 }
 export interface UpdateJobFromSourceControlResponse {
   JobName?: string | undefined;
@@ -8218,7 +8220,7 @@ export interface UpdateSourceControlFromJobRequest {
   Folder?: string | undefined;
   CommitId?: string | undefined;
   AuthStrategy?: SourceControlAuthStrategy | undefined;
-  AuthToken?: string | undefined;
+  AuthToken?: redacted.Redacted<string> | undefined;
 }
 export interface UpdateSourceControlFromJobResponse {
   JobName?: string | undefined;
@@ -9370,7 +9372,7 @@ export const createCrawler: API.OperationMethod<
   CreateCrawlerError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(13632, __c426, 0) as any as S.Schema<CreateCrawlerRequest>,
+  input: __S(13664, __c427, 0) as any as S.Schema<CreateCrawlerRequest>,
   output: __S(13024, __c407, 0) as any as S.Schema<CreateCrawlerResponse>,
   errors: [
     AlreadyExistsException,
@@ -9408,7 +9410,7 @@ export const createCustomEntityType: API.OperationMethod<
   CreateCustomEntityTypeError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(13664, __c427, 0) as any as S.Schema<CreateCustomEntityTypeRequest>,
+  input: __S(13696, __c428, 0) as any as S.Schema<CreateCustomEntityTypeRequest>,
   output: __S(13216, __c413, 0) as any as S.Schema<CreateCustomEntityTypeResponse>,
   errors: [
     AccessDeniedException,
@@ -9448,7 +9450,7 @@ export const createDatabase: API.OperationMethod<
   CreateDatabaseError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(13696, __c428, 0) as any as S.Schema<CreateDatabaseRequest>,
+  input: __S(13728, __c429, 0) as any as S.Schema<CreateDatabaseRequest>,
   output: __S(13024, __c407, 0) as any as S.Schema<CreateDatabaseResponse>,
   errors: [
     AlreadyExistsException,
@@ -9491,8 +9493,8 @@ export const createDataQualityEvaluationConfig: API.OperationMethod<
   CreateDataQualityEvaluationConfigError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(13792, __c431, 0) as any as S.Schema<CreateDataQualityEvaluationConfigRequest>,
-  output: __S(13793, __c431, 1) as any as S.Schema<CreateDataQualityEvaluationConfigResponse>,
+  input: __S(13824, __c432, 0) as any as S.Schema<CreateDataQualityEvaluationConfigRequest>,
+  output: __S(13825, __c432, 1) as any as S.Schema<CreateDataQualityEvaluationConfigResponse>,
   errors: [
     AccessDeniedException,
     AlreadyExistsException,
@@ -9529,7 +9531,7 @@ export const createDataQualityRuleset: API.OperationMethod<
   CreateDataQualityRulesetError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(13856, __c433, 0) as any as S.Schema<CreateDataQualityRulesetRequest>,
+  input: __S(13888, __c434, 0) as any as S.Schema<CreateDataQualityRulesetRequest>,
   output: __S(13216, __c413, 0) as any as S.Schema<CreateDataQualityRulesetResponse>,
   errors: [
     AlreadyExistsException,
@@ -9565,8 +9567,8 @@ export const createDevEndpoint: API.OperationMethod<
   CreateDevEndpointError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(13920, __c435, 0) as any as S.Schema<CreateDevEndpointRequest>,
-  output: __S(13921, __c435, 1) as any as S.Schema<CreateDevEndpointResponse>,
+  input: __S(13952, __c436, 0) as any as S.Schema<CreateDevEndpointRequest>,
+  output: __S(13953, __c436, 1) as any as S.Schema<CreateDevEndpointResponse>,
   errors: [
     AccessDeniedException,
     AlreadyExistsException,
@@ -9602,8 +9604,8 @@ export const createGlossary: API.OperationMethod<
   CreateGlossaryError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(13952, __c436, 0) as any as S.Schema<CreateGlossaryRequest>,
-  output: __S(13984, __c437, 0) as any as S.Schema<CreateGlossaryResponse>,
+  input: __S(13984, __c437, 0) as any as S.Schema<CreateGlossaryRequest>,
+  output: __S(14016, __c438, 0) as any as S.Schema<CreateGlossaryResponse>,
   errors: [
     AccessDeniedException,
     AlreadyExistsException,
@@ -9638,8 +9640,8 @@ export const createGlossaryTerm: API.OperationMethod<
   CreateGlossaryTermError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(14016, __c438, 0) as any as S.Schema<CreateGlossaryTermRequest>,
-  output: __S(14048, __c439, 0) as any as S.Schema<CreateGlossaryTermResponse>,
+  input: __S(14048, __c439, 0) as any as S.Schema<CreateGlossaryTermRequest>,
+  output: __S(14080, __c440, 0) as any as S.Schema<CreateGlossaryTermResponse>,
   errors: [
     AccessDeniedException,
     AlreadyExistsException,
@@ -9675,8 +9677,8 @@ export const createGlueIdentityCenterConfiguration: API.OperationMethod<
   CreateGlueIdentityCenterConfigurationError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(14080, __c440, 0) as any as S.Schema<CreateGlueIdentityCenterConfigurationRequest>,
-  output: __S(14081, __c440, 1) as any as S.Schema<CreateGlueIdentityCenterConfigurationResponse>,
+  input: __S(14112, __c441, 0) as any as S.Schema<CreateGlueIdentityCenterConfigurationRequest>,
+  output: __S(14113, __c441, 1) as any as S.Schema<CreateGlueIdentityCenterConfigurationResponse>,
   errors: [
     AccessDeniedException,
     AlreadyExistsException,
@@ -9716,8 +9718,8 @@ export const createIntegration: API.OperationMethod<
   CreateIntegrationError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(14112, __c441, 0) as any as S.Schema<CreateIntegrationRequest>,
-  output: __S(14208, __c444, 0) as any as S.Schema<CreateIntegrationResponse>,
+  input: __S(14144, __c442, 0) as any as S.Schema<CreateIntegrationRequest>,
+  output: __S(14240, __c445, 0) as any as S.Schema<CreateIntegrationResponse>,
   errors: [
     AccessDeniedException,
     ConflictException,
@@ -9759,8 +9761,8 @@ export const createIntegrationResourceProperty: API.OperationMethod<
   CreateIntegrationResourcePropertyError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(14272, __c446, 0) as any as S.Schema<CreateIntegrationResourcePropertyRequest>,
-  output: __S(14336, __c448, 0) as any as S.Schema<CreateIntegrationResourcePropertyResponse>,
+  input: __S(14304, __c447, 0) as any as S.Schema<CreateIntegrationResourcePropertyRequest>,
+  output: __S(14368, __c449, 0) as any as S.Schema<CreateIntegrationResourcePropertyResponse>,
   errors: [
     AccessDeniedException,
     ConflictException,
@@ -9797,7 +9799,7 @@ export const createIntegrationTableProperties: API.OperationMethod<
   CreateIntegrationTablePropertiesError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(14368, __c449, 0) as any as S.Schema<CreateIntegrationTablePropertiesRequest>,
+  input: __S(14400, __c450, 0) as any as S.Schema<CreateIntegrationTablePropertiesRequest>,
   output: __S(13024, __c407, 0) as any as S.Schema<CreateIntegrationTablePropertiesResponse>,
   errors: [
     AccessDeniedException,
@@ -9835,7 +9837,7 @@ export const createJob: API.OperationMethod<
   CreateJobError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(14432, __c451, 0) as any as S.Schema<CreateJobRequest>,
+  input: __S(14464, __c452, 0) as any as S.Schema<CreateJobRequest>,
   output: __S(13216, __c413, 0) as any as S.Schema<CreateJobResponse>,
   errors: [
     AlreadyExistsException,
@@ -9885,8 +9887,8 @@ export const createMLTransform: API.OperationMethod<
   CreateMLTransformError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(14464, __c452, 0) as any as S.Schema<CreateMLTransformRequest>,
-  output: __S(14496, __c453, 0) as any as S.Schema<CreateMLTransformResponse>,
+  input: __S(14496, __c453, 0) as any as S.Schema<CreateMLTransformRequest>,
+  output: __S(14528, __c454, 0) as any as S.Schema<CreateMLTransformResponse>,
   errors: [
     AccessDeniedException,
     AlreadyExistsException,
@@ -9922,7 +9924,7 @@ export const createPartition: API.OperationMethod<
   CreatePartitionError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(14592, __c456, 0) as any as S.Schema<CreatePartitionRequest>,
+  input: __S(14624, __c457, 0) as any as S.Schema<CreatePartitionRequest>,
   output: __S(13024, __c407, 0) as any as S.Schema<CreatePartitionResponse>,
   errors: [
     AlreadyExistsException,
@@ -9959,7 +9961,7 @@ export const createPartitionIndex: API.OperationMethod<
   CreatePartitionIndexError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(14624, __c457, 0) as any as S.Schema<CreatePartitionIndexRequest>,
+  input: __S(14656, __c458, 0) as any as S.Schema<CreatePartitionIndexRequest>,
   output: __S(13024, __c407, 0) as any as S.Schema<CreatePartitionIndexResponse>,
   errors: [
     AlreadyExistsException,
@@ -11223,7 +11225,7 @@ export const deleteMLTransform: API.OperationMethod<
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(1536, __c48, 0) as any as S.Schema<DeleteMLTransformRequest>,
-  output: __S(14496, __c453, 0) as any as S.Schema<DeleteMLTransformResponse>,
+  output: __S(14528, __c454, 0) as any as S.Schema<DeleteMLTransformResponse>,
   errors: [
     EntityNotFoundException,
     InternalServiceException,
@@ -16427,7 +16429,7 @@ export const modifyIntegration: API.OperationMethod<
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(7808, __c244, 0) as any as S.Schema<ModifyIntegrationRequest>,
-  output: __S(14208, __c444, 0) as any as S.Schema<ModifyIntegrationResponse>,
+  output: __S(14240, __c445, 0) as any as S.Schema<ModifyIntegrationResponse>,
   errors: [
     AccessDeniedException,
     ConflictException,
@@ -18674,7 +18676,7 @@ export const updateGlossary: API.OperationMethod<
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(10016, __c313, 0) as any as S.Schema<UpdateGlossaryRequest>,
-  output: __S(13984, __c437, 0) as any as S.Schema<UpdateGlossaryResponse>,
+  output: __S(14016, __c438, 0) as any as S.Schema<UpdateGlossaryResponse>,
   errors: [
     AccessDeniedException,
     AlreadyExistsException,
@@ -18711,7 +18713,7 @@ export const updateGlossaryTerm: API.OperationMethod<
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(10048, __c314, 0) as any as S.Schema<UpdateGlossaryTermRequest>,
-  output: __S(14048, __c439, 0) as any as S.Schema<UpdateGlossaryTermResponse>,
+  output: __S(14080, __c440, 0) as any as S.Schema<UpdateGlossaryTermResponse>,
   errors: [
     AccessDeniedException,
     AlreadyExistsException,
@@ -18938,7 +18940,7 @@ export const updateMLTransform: API.OperationMethod<
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(10240, __c320, 0) as any as S.Schema<UpdateMLTransformRequest>,
-  output: __S(14496, __c453, 0) as any as S.Schema<UpdateMLTransformResponse>,
+  output: __S(14528, __c454, 0) as any as S.Schema<UpdateMLTransformResponse>,
   errors: [
     AccessDeniedException,
     EntityNotFoundException,
@@ -19598,7 +19600,7 @@ function __c11(j: number): any {
 function __c12(j: number): any {
   switch (j) {
     case 0:
-      return S.Array(__S(14656, __c458, 0));
+      return S.Array(__S(14688, __c459, 0));
     case 1:
       return S.suspend(() =>
         S.Struct({
@@ -20179,10 +20181,10 @@ function __c43(j: number): any {
           IntegrationArn: S.String,
           KmsKeyId: S.optional(S.String),
           AdditionalEncryptionContext: S.optional(__S(10816, __c338, 0)),
-          Tags: S.optional(__S(14241, __c445, 1)),
+          Tags: S.optional(__S(14273, __c446, 1)),
           Status: S.String,
           CreateTime: S.Date.pipe(T.TimestampFormat("epoch-seconds")),
-          Errors: S.optional(__S(14144, __c442, 0)),
+          Errors: S.optional(__S(14176, __c443, 0)),
           DataFilter: S.optional(S.String),
         }),
       ).annotate({ identifier: "DeleteIntegrationResponse" });
@@ -20723,8 +20725,8 @@ function __c69(j: number): any {
           IntegrationArn: S.String,
           Status: S.String,
           CreateTime: S.Date.pipe(T.TimestampFormat("epoch-seconds")),
-          IntegrationConfig: S.optional(__S(14176, __c443, 0)),
-          Errors: S.optional(__S(14144, __c442, 0)),
+          IntegrationConfig: S.optional(__S(14208, __c444, 0)),
+          Errors: S.optional(__S(14176, __c443, 0)),
         }),
       ).annotate({ identifier: "InboundIntegration" });
     case 2:
@@ -20759,11 +20761,11 @@ function __c70(j: number): any {
           IntegrationArn: S.String,
           KmsKeyId: S.optional(S.String),
           AdditionalEncryptionContext: S.optional(__S(10816, __c338, 0)),
-          Tags: S.optional(__S(14241, __c445, 1)),
+          Tags: S.optional(__S(14273, __c446, 1)),
           Status: S.String,
           CreateTime: S.Date.pipe(T.TimestampFormat("epoch-seconds")),
-          IntegrationConfig: S.optional(__S(14176, __c443, 0)),
-          Errors: S.optional(__S(14144, __c442, 0)),
+          IntegrationConfig: S.optional(__S(14208, __c444, 0)),
+          Errors: S.optional(__S(14176, __c443, 0)),
           DataFilter: S.optional(S.String),
         }),
       ).annotate({ identifier: "Integration" });
@@ -21029,7 +21031,7 @@ function __c83(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
-        S.Struct({ Mode: S.optional(S.String), Errors: S.optional(__S(14144, __c442, 0)) }),
+        S.Struct({ Mode: S.optional(S.String), Errors: S.optional(__S(14176, __c443, 0)) }),
       ).annotate({ identifier: "GetCatalogDiscoveryOutput" });
   }
 }
@@ -21614,9 +21616,9 @@ function __c106(j: number): any {
           Parameters: S.optional(__S(10816, __c338, 0)),
           CreateTime: S.optional(S.Date.pipe(T.TimestampFormat("epoch-seconds"))),
           CreateTableDefaultPermissions: S.optional(__S(13346, __c417, 2)),
-          TargetDatabase: S.optional(__S(13728, __c429, 0)),
+          TargetDatabase: S.optional(__S(13760, __c430, 0)),
           CatalogId: S.optional(S.String),
-          FederatedDatabase: S.optional(__S(13729, __c429, 1)),
+          FederatedDatabase: S.optional(__S(13761, __c430, 1)),
         }),
       ).annotate({ identifier: "Database" });
   }
@@ -21772,7 +21774,7 @@ function __c114(j: number): any {
           CreatedOn: S.optional(S.Date.pipe(T.TimestampFormat("epoch-seconds"))),
           LastModifiedOn: S.optional(S.Date.pipe(T.TimestampFormat("epoch-seconds"))),
           Level: S.optional(S.String),
-          DataSource: S.optional(__S(13825, __c432, 1)),
+          DataSource: S.optional(__S(13857, __c433, 1)),
           RulesetName: S.optional(S.String),
           ManagedRulesetName: S.optional(S.String),
           Triggers: S.optional(__S(11296, __c353, 0)),
@@ -21783,7 +21785,7 @@ function __c114(j: number): any {
           Role: S.optional(S.String),
           NumberOfWorkers: S.optional(S.Number),
           Timeout: S.optional(S.Number),
-          AdditionalRunOptions: S.optional(__S(13826, __c432, 2)),
+          AdditionalRunOptions: S.optional(__S(13858, __c433, 2)),
           AdditionalDataSources: S.optional(__S(11782, __c368, 6)),
         }),
       ).annotate({ identifier: "GetDataQualityEvaluationConfigResponse" });
@@ -21934,7 +21936,7 @@ function __c121(j: number): any {
           Name: S.optional(S.String),
           Description: S.optional(S.String),
           Ruleset: S.optional(S.String),
-          TargetTable: S.optional(__S(13888, __c434, 0)),
+          TargetTable: S.optional(__S(13920, __c435, 0)),
           CreatedOn: S.optional(S.Date.pipe(T.TimestampFormat("epoch-seconds"))),
           LastModifiedOn: S.optional(S.Date.pipe(T.TimestampFormat("epoch-seconds"))),
           RecommendationRunId: S.optional(S.String),
@@ -22131,8 +22133,8 @@ function __c132(j: number): any {
         S.Struct({
           ResourceArn: S.optional(S.String),
           ResourcePropertyArn: S.optional(S.String),
-          SourceProcessingProperties: S.optional(__S(14304, __c447, 0)),
-          TargetProcessingProperties: S.optional(__S(14305, __c447, 1)),
+          SourceProcessingProperties: S.optional(__S(14336, __c448, 0)),
+          TargetProcessingProperties: S.optional(__S(14337, __c448, 1)),
         }),
       ).annotate({ identifier: "GetIntegrationResourcePropertyResponse" });
   }
@@ -22150,8 +22152,8 @@ function __c133(j: number): any {
         S.Struct({
           ResourceArn: S.optional(S.String),
           TableName: S.optional(S.String),
-          SourceTableConfig: S.optional(__S(14400, __c450, 0)),
-          TargetTableConfig: S.optional(__S(14403, __c450, 3)),
+          SourceTableConfig: S.optional(__S(14432, __c451, 0)),
+          TargetTableConfig: S.optional(__S(14435, __c451, 3)),
         }),
       ).annotate({ identifier: "GetIntegrationTablePropertiesResponse" });
   }
@@ -22537,8 +22539,8 @@ function __c151(j: number): any {
           Status: S.optional(S.String),
           CreatedOn: S.optional(S.Date.pipe(T.TimestampFormat("epoch-seconds"))),
           LastModifiedOn: S.optional(S.Date.pipe(T.TimestampFormat("epoch-seconds"))),
-          InputRecordTables: S.optional(__S(14528, __c454, 0)),
-          Parameters: S.optional(__S(14561, __c455, 1)),
+          InputRecordTables: S.optional(__S(14560, __c455, 0)),
+          Parameters: S.optional(__S(14593, __c456, 1)),
           EvaluationMetrics: S.optional(__S(4836, __c151, 4)),
           LabelCount: S.optional(S.Number),
           Schema: S.optional(__S(4865, __c152, 1)),
@@ -22549,7 +22551,7 @@ function __c151(j: number): any {
           NumberOfWorkers: S.optional(S.Number),
           Timeout: S.optional(S.Number),
           MaxRetries: S.optional(S.Number),
-          TransformEncryption: S.optional(__S(14530, __c454, 2)),
+          TransformEncryption: S.optional(__S(14562, __c455, 2)),
         }),
       ).annotate({ identifier: "GetMLTransformResponse" });
   }
@@ -24016,7 +24018,7 @@ function __c218(j: number): any {
           CreatedAfter: S.optional(S.Date.pipe(T.TimestampFormat("epoch-seconds"))),
           LastModifiedBefore: S.optional(S.Date.pipe(T.TimestampFormat("epoch-seconds"))),
           LastModifiedAfter: S.optional(S.Date.pipe(T.TimestampFormat("epoch-seconds"))),
-          TargetTable: S.optional(__S(13888, __c434, 0)),
+          TargetTable: S.optional(__S(13920, __c435, 0)),
         }),
       ).annotate({ identifier: "DataQualityRulesetFilterCriteria" });
     case 1:
@@ -24035,7 +24037,7 @@ function __c218(j: number): any {
           Description: S.optional(S.String),
           CreatedOn: S.optional(S.Date.pipe(T.TimestampFormat("epoch-seconds"))),
           LastModifiedOn: S.optional(S.Date.pipe(T.TimestampFormat("epoch-seconds"))),
-          TargetTable: S.optional(__S(13888, __c434, 0)),
+          TargetTable: S.optional(__S(13920, __c435, 0)),
           RecommendationRunId: S.optional(S.String),
           RuleCount: S.optional(S.Number),
         }),
@@ -24138,7 +24140,7 @@ function __c223(j: number): any {
           EvaluationLevel: S.optional(S.String),
           ColumnsReferenced: S.optional(__S(10688, __c334, 0)),
           ReferencedDatasets: S.optional(__S(10688, __c334, 0)),
-          StatisticProperties: S.optional(__S(10816, __c338, 0)),
+          StatisticProperties: S.optional(__S(13568, __c424, 0)),
           RecordedOn: S.optional(S.Date.pipe(T.TimestampFormat("epoch-seconds"))),
           InclusionAnnotation: S.optional(__S(7072, __c221, 0)),
         }),
@@ -24280,7 +24282,7 @@ function __c229(j: number): any {
         }).pipe(T.all(T.Http({ method: "POST", uri: "/" }), svc, auth, proto, ver, rules)),
       ).annotate({ identifier: "ListIntegrationResourcePropertiesRequest" });
     case 1:
-      return S.Array(__S(14336, __c448, 0));
+      return S.Array(__S(14368, __c449, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
@@ -24305,8 +24307,8 @@ function __c230(j: number): any {
         S.Struct({
           ResourceArn: S.String,
           TableName: S.String,
-          SourceTableConfig: S.optional(__S(14400, __c450, 0)),
-          TargetTableConfig: S.optional(__S(14403, __c450, 3)),
+          SourceTableConfig: S.optional(__S(14432, __c451, 0)),
+          TargetTableConfig: S.optional(__S(14435, __c451, 3)),
         }),
       ).annotate({ identifier: "IntegrationTableProperties" });
     case 2:
@@ -24626,7 +24628,7 @@ function __c244(j: number): any {
           IntegrationIdentifier: S.String,
           Description: S.optional(S.String),
           DataFilter: S.optional(S.String),
-          IntegrationConfig: S.optional(__S(14176, __c443, 0)),
+          IntegrationConfig: S.optional(__S(14208, __c444, 0)),
           IntegrationName: S.optional(S.String),
         }).pipe(T.all(T.Http({ method: "POST", uri: "/" }), svc, auth, proto, ver, rules)),
       ).annotate({ identifier: "ModifyIntegrationRequest" });
@@ -25580,7 +25582,7 @@ function __c296(j: number): any {
         S.Struct({
           ConnectionType: S.String,
           ConnectionProperties: __S(12096, __c378, 0),
-          AuthenticationConfiguration: S.optional(__S(13572, __c424, 4)),
+          AuthenticationConfiguration: S.optional(__S(13604, __c425, 4)),
         }),
       ).annotate({ identifier: "TestConnectionInput" });
     case 1:
@@ -25758,7 +25760,7 @@ function __c306(j: number): any {
         S.Struct({
           CatalogId: S.optional(S.String),
           Name: S.String,
-          ConnectionInput: __S(13600, __c425, 0),
+          ConnectionInput: __S(13632, __c426, 0),
         }).pipe(T.all(T.Http({ method: "POST", uri: "/" }), svc, auth, proto, ver, rules)),
       ).annotate({ identifier: "UpdateConnectionRequest" });
   }
@@ -25804,7 +25806,7 @@ function __c309(j: number): any {
         S.Struct({
           CatalogId: S.optional(S.String),
           Name: S.String,
-          DatabaseInput: __S(13760, __c430, 0),
+          DatabaseInput: __S(13792, __c431, 0),
         }).pipe(T.all(T.Http({ method: "POST", uri: "/" }), svc, auth, proto, ver, rules)),
       ).annotate({ identifier: "UpdateDatabaseRequest" });
   }
@@ -25815,7 +25817,7 @@ function __c310(j: number): any {
       return S.suspend(() =>
         S.Struct({
           Name: S.String,
-          DataSource: S.optional(__S(13825, __c432, 1)),
+          DataSource: S.optional(__S(13857, __c433, 1)),
           RulesetName: S.optional(S.String),
           ManagedRulesetName: S.optional(S.String),
           Triggers: S.optional(__S(11296, __c353, 0)),
@@ -25826,7 +25828,7 @@ function __c310(j: number): any {
           Role: S.optional(S.String),
           NumberOfWorkers: S.optional(S.Number),
           Timeout: S.optional(S.Number),
-          AdditionalRunOptions: S.optional(__S(13826, __c432, 2)),
+          AdditionalRunOptions: S.optional(__S(13858, __c433, 2)),
           AdditionalDataSources: S.optional(__S(11782, __c368, 6)),
         }).pipe(T.all(T.Http({ method: "POST", uri: "/" }), svc, auth, proto, ver, rules)),
       ).annotate({ identifier: "UpdateDataQualityEvaluationConfigRequest" });
@@ -25938,8 +25940,8 @@ function __c316(j: number): any {
       return S.suspend(() =>
         S.Struct({
           ResourceArn: S.String,
-          SourceProcessingProperties: S.optional(__S(14304, __c447, 0)),
-          TargetProcessingProperties: S.optional(__S(14305, __c447, 1)),
+          SourceProcessingProperties: S.optional(__S(14336, __c448, 0)),
+          TargetProcessingProperties: S.optional(__S(14337, __c448, 1)),
         }).pipe(T.all(T.Http({ method: "POST", uri: "/" }), svc, auth, proto, ver, rules)),
       ).annotate({ identifier: "UpdateIntegrationResourcePropertyRequest" });
   }
@@ -25951,8 +25953,8 @@ function __c317(j: number): any {
         S.Struct({
           ResourceArn: S.String,
           TableName: S.String,
-          SourceTableConfig: S.optional(__S(14400, __c450, 0)),
-          TargetTableConfig: S.optional(__S(14403, __c450, 3)),
+          SourceTableConfig: S.optional(__S(14432, __c451, 0)),
+          TargetTableConfig: S.optional(__S(14435, __c451, 3)),
         }).pipe(T.all(T.Http({ method: "POST", uri: "/" }), svc, auth, proto, ver, rules)),
       ).annotate({ identifier: "UpdateIntegrationTablePropertiesRequest" });
   }
@@ -26008,7 +26010,7 @@ function __c319(j: number): any {
           Folder: S.optional(S.String),
           CommitId: S.optional(S.String),
           AuthStrategy: S.optional(S.String),
-          AuthToken: S.optional(S.String),
+          AuthToken: S.optional(SensitiveString),
         }).pipe(T.all(T.Http({ method: "POST", uri: "/" }), svc, auth, proto, ver, rules)),
       ).annotate({ identifier: "UpdateJobFromSourceControlRequest" });
   }
@@ -26021,7 +26023,7 @@ function __c320(j: number): any {
           TransformId: S.String,
           Name: S.optional(S.String),
           Description: S.optional(S.String),
-          Parameters: S.optional(__S(14561, __c455, 1)),
+          Parameters: S.optional(__S(14593, __c456, 1)),
           Role: S.optional(S.String),
           GlueVersion: S.optional(S.String),
           MaxCapacity: S.optional(S.Number),
@@ -26083,7 +26085,7 @@ function __c324(j: number): any {
           Folder: S.optional(S.String),
           CommitId: S.optional(S.String),
           AuthStrategy: S.optional(S.String),
-          AuthToken: S.optional(S.String),
+          AuthToken: S.optional(SensitiveString),
         }).pipe(T.all(T.Http({ method: "POST", uri: "/" }), svc, auth, proto, ver, rules)),
       ).annotate({ identifier: "UpdateSourceControlFromJobRequest" });
   }
@@ -28512,7 +28514,7 @@ function __c383(j: number): any {
           Folder: S.optional(S.String),
           LastCommitId: S.optional(S.String),
           AuthStrategy: S.optional(S.String),
-          AuthToken: S.optional(S.String),
+          AuthToken: S.optional(SensitiveString),
         }),
       ).annotate({ identifier: "SourceControlDetails" });
   }
@@ -29420,7 +29422,7 @@ function __c421(j: number): any {
       return S.suspend(() =>
         S.Struct({
           CatalogId: S.optional(S.String),
-          ConnectionInput: __S(13600, __c425, 0),
+          ConnectionInput: __S(13632, __c426, 0),
           Tags: S.optional(__S(10816, __c338, 0)),
         }).pipe(T.all(T.Http({ method: "POST", uri: "/" }), svc, auth, proto, ver, rules)),
       ).annotate({ identifier: "CreateConnectionRequest" });
@@ -29464,6 +29466,12 @@ function __c423(j: number): any {
 function __c424(j: number): any {
   switch (j) {
     case 0:
+      return S.Record(S.String, /*@__PURE__*/ SensitiveString.pipe(S.optional));
+  }
+}
+function __c425(j: number): any {
+  switch (j) {
+    case 0:
       return S.suspend(() =>
         S.Struct({
           AuthorizationCode: S.optional(SensitiveString),
@@ -29486,8 +29494,8 @@ function __c424(j: number): any {
           OAuth2ClientApplication: S.optional(__S(13504, __c422, 0)),
           TokenUrl: S.optional(S.String),
           TokenUrlParametersMap: S.optional(__S(10816, __c338, 0)),
-          AuthorizationCodeProperties: S.optional(__S(13568, __c424, 0)),
-          OAuth2Credentials: S.optional(__S(13569, __c424, 1)),
+          AuthorizationCodeProperties: S.optional(__S(13600, __c425, 0)),
+          OAuth2Credentials: S.optional(__S(13601, __c425, 1)),
         }),
       ).annotate({ identifier: "OAuth2PropertiesInput" });
     case 3:
@@ -29498,17 +29506,17 @@ function __c424(j: number): any {
       return S.suspend(() =>
         S.Struct({
           AuthenticationType: S.optional(S.String),
-          OAuth2Properties: S.optional(__S(13570, __c424, 2)),
+          OAuth2Properties: S.optional(__S(13602, __c425, 2)),
           SecretArn: S.optional(S.String),
           KmsKeyArn: S.optional(S.String),
           CredentialBrokerProperties: S.optional(__S(13505, __c422, 1)),
-          BasicAuthenticationCredentials: S.optional(__S(13571, __c424, 3)),
-          CustomAuthenticationCredentials: S.optional(__S(10816, __c338, 0)),
+          BasicAuthenticationCredentials: S.optional(__S(13603, __c425, 3)),
+          CustomAuthenticationCredentials: S.optional(__S(13568, __c424, 0)),
         }),
       ).annotate({ identifier: "AuthenticationConfigurationInput" });
   }
 }
-function __c425(j: number): any {
+function __c426(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -29522,14 +29530,14 @@ function __c425(j: number): any {
           AthenaProperties: S.optional(__S(10816, __c338, 0)),
           PythonProperties: S.optional(__S(10816, __c338, 0)),
           PhysicalConnectionRequirements: S.optional(__S(13536, __c423, 0)),
-          AuthenticationConfiguration: S.optional(__S(13572, __c424, 4)),
+          AuthenticationConfiguration: S.optional(__S(13604, __c425, 4)),
           ValidateCredentials: S.optional(S.Boolean),
           ValidateForComputeEnvironments: S.optional(__S(11296, __c353, 0)),
         }),
       ).annotate({ identifier: "ConnectionInput" });
   }
 }
-function __c426(j: number): any {
+function __c427(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -29554,7 +29562,7 @@ function __c426(j: number): any {
       ).annotate({ identifier: "CreateCrawlerRequest" });
   }
 }
-function __c427(j: number): any {
+function __c428(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -29567,19 +29575,19 @@ function __c427(j: number): any {
       ).annotate({ identifier: "CreateCustomEntityTypeRequest" });
   }
 }
-function __c428(j: number): any {
+function __c429(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           CatalogId: S.optional(S.String),
-          DatabaseInput: __S(13760, __c430, 0),
+          DatabaseInput: __S(13792, __c431, 0),
           Tags: S.optional(__S(10816, __c338, 0)),
         }).pipe(T.all(T.Http({ method: "POST", uri: "/" }), svc, auth, proto, ver, rules)),
       ).annotate({ identifier: "CreateDatabaseRequest" });
   }
 }
-function __c429(j: number): any {
+function __c430(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -29599,7 +29607,7 @@ function __c429(j: number): any {
       ).annotate({ identifier: "FederatedDatabase" });
   }
 }
-function __c430(j: number): any {
+function __c431(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -29609,20 +29617,20 @@ function __c430(j: number): any {
           LocationUri: S.optional(S.String),
           Parameters: S.optional(__S(10816, __c338, 0)),
           CreateTableDefaultPermissions: S.optional(__S(13346, __c417, 2)),
-          TargetDatabase: S.optional(__S(13728, __c429, 0)),
-          FederatedDatabase: S.optional(__S(13729, __c429, 1)),
+          TargetDatabase: S.optional(__S(13760, __c430, 0)),
+          FederatedDatabase: S.optional(__S(13761, __c430, 1)),
         }),
       ).annotate({ identifier: "DatabaseInput" });
   }
 }
-function __c431(j: number): any {
+function __c432(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           Name: S.String,
           Level: S.String,
-          DataSource: __S(13825, __c432, 1),
+          DataSource: __S(13857, __c433, 1),
           RulesetName: S.optional(S.String),
           ManagedRulesetName: S.optional(S.String),
           Triggers: S.optional(__S(11296, __c353, 0)),
@@ -29632,7 +29640,7 @@ function __c431(j: number): any {
           Role: S.String,
           NumberOfWorkers: S.optional(S.Number),
           Timeout: S.optional(S.Number),
-          AdditionalRunOptions: S.optional(__S(13826, __c432, 2)),
+          AdditionalRunOptions: S.optional(__S(13858, __c433, 2)),
           AdditionalDataSources: S.optional(__S(11782, __c368, 6)),
           Tags: S.optional(__S(10816, __c338, 0)),
           ClientToken: S.optional(S.String).pipe(T.IdempotencyToken()),
@@ -29644,7 +29652,7 @@ function __c431(j: number): any {
       ).annotate({ identifier: "CreateDataQualityEvaluationConfigResponse" });
   }
 }
-function __c432(j: number): any {
+function __c433(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -29658,7 +29666,7 @@ function __c432(j: number): any {
         }),
       ).annotate({ identifier: "DataQualityEvaluationConfigGlueTables" });
     case 1:
-      return S.suspend(() => S.Struct({ GlueTables: S.optional(__S(13824, __c432, 0)) })).annotate({
+      return S.suspend(() => S.Struct({ GlueTables: S.optional(__S(13856, __c433, 0)) })).annotate({
         identifier: "DataQualityEvaluationConfigDataSource",
       });
     case 2:
@@ -29678,7 +29686,7 @@ function __c432(j: number): any {
       ).annotate({ identifier: "DataQualityEvaluationConfigAdditionalRunOptions" });
   }
 }
-function __c433(j: number): any {
+function __c434(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -29687,14 +29695,14 @@ function __c433(j: number): any {
           Description: S.optional(S.String),
           Ruleset: S.String,
           Tags: S.optional(__S(10816, __c338, 0)),
-          TargetTable: S.optional(__S(13888, __c434, 0)),
+          TargetTable: S.optional(__S(13920, __c435, 0)),
           DataQualitySecurityConfiguration: S.optional(S.String),
           ClientToken: S.optional(S.String),
         }).pipe(T.all(T.Http({ method: "POST", uri: "/" }), svc, auth, proto, ver, rules)),
       ).annotate({ identifier: "CreateDataQualityRulesetRequest" });
   }
 }
-function __c434(j: number): any {
+function __c435(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -29702,7 +29710,7 @@ function __c434(j: number): any {
       ).annotate({ identifier: "DataQualityTargetTable" });
   }
 }
-function __c435(j: number): any {
+function __c436(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -29750,7 +29758,7 @@ function __c435(j: number): any {
       ).annotate({ identifier: "CreateDevEndpointResponse" });
   }
 }
-function __c436(j: number): any {
+function __c437(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -29764,7 +29772,7 @@ function __c436(j: number): any {
       ).annotate({ identifier: "CreateGlossaryRequest" });
   }
 }
-function __c437(j: number): any {
+function __c438(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -29776,7 +29784,7 @@ function __c437(j: number): any {
       ).annotate({ identifier: "CreateGlossaryResponse" });
   }
 }
-function __c438(j: number): any {
+function __c439(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -29792,7 +29800,7 @@ function __c438(j: number): any {
       ).annotate({ identifier: "CreateGlossaryTermRequest" });
   }
 }
-function __c439(j: number): any {
+function __c440(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -29806,7 +29814,7 @@ function __c439(j: number): any {
       ).annotate({ identifier: "CreateGlossaryTermResponse" });
   }
 }
-function __c440(j: number): any {
+function __c441(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -29822,7 +29830,7 @@ function __c440(j: number): any {
       });
   }
 }
-function __c441(j: number): any {
+function __c442(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -29834,19 +29842,19 @@ function __c441(j: number): any {
           DataFilter: S.optional(S.String),
           KmsKeyId: S.optional(S.String),
           AdditionalEncryptionContext: S.optional(__S(10816, __c338, 0)),
-          Tags: S.optional(__S(14241, __c445, 1)),
-          IntegrationConfig: S.optional(__S(14176, __c443, 0)),
+          Tags: S.optional(__S(14273, __c446, 1)),
+          IntegrationConfig: S.optional(__S(14208, __c444, 0)),
         }).pipe(T.all(T.Http({ method: "POST", uri: "/" }), svc, auth, proto, ver, rules)),
       ).annotate({ identifier: "CreateIntegrationRequest" });
   }
 }
-function __c442(j: number): any {
+function __c443(j: number): any {
   switch (j) {
     case 0:
       return S.Array(__S(10752, __c336, 0));
   }
 }
-function __c443(j: number): any {
+function __c444(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -29859,7 +29867,7 @@ function __c443(j: number): any {
       ).annotate({ identifier: "IntegrationConfig" });
   }
 }
-function __c444(j: number): any {
+function __c445(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -29871,40 +29879,40 @@ function __c444(j: number): any {
           IntegrationArn: S.String,
           KmsKeyId: S.optional(S.String),
           AdditionalEncryptionContext: S.optional(__S(10816, __c338, 0)),
-          Tags: S.optional(__S(14241, __c445, 1)),
+          Tags: S.optional(__S(14273, __c446, 1)),
           Status: S.String,
           CreateTime: S.Date.pipe(T.TimestampFormat("epoch-seconds")),
-          Errors: S.optional(__S(14144, __c442, 0)),
+          Errors: S.optional(__S(14176, __c443, 0)),
           DataFilter: S.optional(S.String),
-          IntegrationConfig: S.optional(__S(14176, __c443, 0)),
+          IntegrationConfig: S.optional(__S(14208, __c444, 0)),
         }),
       ).annotate({ identifier: "CreateIntegrationResponse" });
-  }
-}
-function __c445(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({ key: S.optional(S.String), value: S.optional(S.String) }),
-      ).annotate({ identifier: "Tag" });
-    case 1:
-      return S.Array(__S(14240, __c445, 0));
   }
 }
 function __c446(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
+        S.Struct({ key: S.optional(S.String), value: S.optional(S.String) }),
+      ).annotate({ identifier: "Tag" });
+    case 1:
+      return S.Array(__S(14272, __c446, 0));
+  }
+}
+function __c447(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
         S.Struct({
           ResourceArn: S.String,
-          SourceProcessingProperties: S.optional(__S(14304, __c447, 0)),
-          TargetProcessingProperties: S.optional(__S(14305, __c447, 1)),
-          Tags: S.optional(__S(14241, __c445, 1)),
+          SourceProcessingProperties: S.optional(__S(14336, __c448, 0)),
+          TargetProcessingProperties: S.optional(__S(14337, __c448, 1)),
+          Tags: S.optional(__S(14273, __c446, 1)),
         }).pipe(T.all(T.Http({ method: "POST", uri: "/" }), svc, auth, proto, ver, rules)),
       ).annotate({ identifier: "CreateIntegrationResourcePropertyRequest" });
   }
 }
-function __c447(j: number): any {
+function __c448(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() => S.Struct({ RoleArn: S.optional(S.String) })).annotate({
@@ -29921,33 +29929,33 @@ function __c447(j: number): any {
       ).annotate({ identifier: "TargetProcessingProperties" });
   }
 }
-function __c448(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          ResourceArn: S.String,
-          ResourcePropertyArn: S.optional(S.String),
-          SourceProcessingProperties: S.optional(__S(14304, __c447, 0)),
-          TargetProcessingProperties: S.optional(__S(14305, __c447, 1)),
-        }),
-      ).annotate({ identifier: "CreateIntegrationResourcePropertyResponse" });
-  }
-}
 function __c449(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           ResourceArn: S.String,
+          ResourcePropertyArn: S.optional(S.String),
+          SourceProcessingProperties: S.optional(__S(14336, __c448, 0)),
+          TargetProcessingProperties: S.optional(__S(14337, __c448, 1)),
+        }),
+      ).annotate({ identifier: "CreateIntegrationResourcePropertyResponse" });
+  }
+}
+function __c450(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          ResourceArn: S.String,
           TableName: S.String,
-          SourceTableConfig: S.optional(__S(14400, __c450, 0)),
-          TargetTableConfig: S.optional(__S(14403, __c450, 3)),
+          SourceTableConfig: S.optional(__S(14432, __c451, 0)),
+          TargetTableConfig: S.optional(__S(14435, __c451, 3)),
         }).pipe(T.all(T.Http({ method: "POST", uri: "/" }), svc, auth, proto, ver, rules)),
       ).annotate({ identifier: "CreateIntegrationTablePropertiesRequest" });
   }
 }
-function __c450(j: number): any {
+function __c451(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -29967,19 +29975,19 @@ function __c450(j: number): any {
         }),
       ).annotate({ identifier: "IntegrationPartition" });
     case 2:
-      return S.Array(__S(14401, __c450, 1));
+      return S.Array(__S(14433, __c451, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
           UnnestSpec: S.optional(S.String),
-          PartitionSpec: S.optional(__S(14402, __c450, 2)),
+          PartitionSpec: S.optional(__S(14434, __c451, 2)),
           TargetTableName: S.optional(S.String),
           IntegrationArn: S.optional(S.String),
         }),
       ).annotate({ identifier: "TargetTableConfig" });
   }
 }
-function __c451(j: number): any {
+function __c452(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -30013,15 +30021,15 @@ function __c451(j: number): any {
       ).annotate({ identifier: "CreateJobRequest" });
   }
 }
-function __c452(j: number): any {
+function __c453(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           Name: S.String,
           Description: S.optional(S.String),
-          InputRecordTables: __S(14528, __c454, 0),
-          Parameters: __S(14561, __c455, 1),
+          InputRecordTables: __S(14560, __c455, 0),
+          Parameters: __S(14593, __c456, 1),
           Role: S.String,
           GlueVersion: S.optional(S.String),
           MaxCapacity: S.optional(S.Number),
@@ -30030,12 +30038,12 @@ function __c452(j: number): any {
           Timeout: S.optional(S.Number),
           MaxRetries: S.optional(S.Number),
           Tags: S.optional(__S(10816, __c338, 0)),
-          TransformEncryption: S.optional(__S(14530, __c454, 2)),
+          TransformEncryption: S.optional(__S(14562, __c455, 2)),
         }).pipe(T.all(T.Http({ method: "POST", uri: "/" }), svc, auth, proto, ver, rules)),
       ).annotate({ identifier: "CreateMLTransformRequest" });
   }
 }
-function __c453(j: number): any {
+function __c454(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() => S.Struct({ TransformId: S.optional(S.String) })).annotate({
@@ -30043,7 +30051,7 @@ function __c453(j: number): any {
       });
   }
 }
-function __c454(j: number): any {
+function __c455(j: number): any {
   switch (j) {
     case 0:
       return S.Array(__S(11616, __c363, 0));
@@ -30054,13 +30062,13 @@ function __c454(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          MlUserDataEncryption: S.optional(__S(14529, __c454, 1)),
+          MlUserDataEncryption: S.optional(__S(14561, __c455, 1)),
           TaskRunSecurityConfigurationName: S.optional(S.String),
         }),
       ).annotate({ identifier: "TransformEncryption" });
   }
 }
-function __c455(j: number): any {
+function __c456(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -30075,12 +30083,12 @@ function __c455(j: number): any {
       return S.suspend(() =>
         S.Struct({
           TransformType: S.String,
-          FindMatchesParameters: S.optional(__S(14560, __c455, 0)),
+          FindMatchesParameters: S.optional(__S(14592, __c456, 0)),
         }),
       ).annotate({ identifier: "TransformParameters" });
   }
 }
-function __c456(j: number): any {
+function __c457(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -30093,7 +30101,7 @@ function __c456(j: number): any {
       ).annotate({ identifier: "CreatePartitionRequest" });
   }
 }
-function __c457(j: number): any {
+function __c458(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -30101,12 +30109,12 @@ function __c457(j: number): any {
           CatalogId: S.optional(S.String),
           DatabaseName: S.String,
           TableName: S.String,
-          PartitionIndex: __S(14656, __c458, 0),
+          PartitionIndex: __S(14688, __c459, 0),
         }).pipe(T.all(T.Http({ method: "POST", uri: "/" }), svc, auth, proto, ver, rules)),
       ).annotate({ identifier: "CreatePartitionIndexRequest" });
   }
 }
-function __c458(j: number): any {
+function __c459(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>

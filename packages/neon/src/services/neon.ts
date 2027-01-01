@@ -89,7 +89,7 @@ export class NotFound
         /*@__PURE__*/ S.Union([/*@__PURE__*/ S.suspend(() => __S(752, __c47, 0)), S.String]),
       ),
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
-    }).pipe(C.withBadRequestError),
+    }).pipe(C.withNotFoundError),
     [{ status: 404 }],
   )
 {
@@ -370,7 +370,7 @@ export interface CreateOrgApiKeyRequest {
   org_id: string;
   /** A user-specified API key name. This value is required when creating an API key. */
   key_name: string;
-  /** If set, the API key can access only this project */
+  /** If set, the API key can access only this project. A project-scoped key doesn't inherit its creator's organization admin permissions. It can't change the project's IP allowlist or control access over the public internet or a VPC. */
   project_id?: string | undefined;
 }
 export interface CreateOrgApiKeyResponse {
@@ -5218,7 +5218,7 @@ export const updateOrganizationMember: API.OperationMethod<
 }));
 
 export type UpdateProjectError = BadRequest | NotFound | NeonOpError;
-/** Update project Updates the specified project. Configurable properties include the project name, default compute settings, history retention period, and IP allowlist. */
+/** Update project Updates the specified project. Configurable properties include the project name, default compute settings, history retention period, and IP allowlist. For an organization-owned project, you need admin access to the organization, not just the project, to include `allowed_ips`, `block_public_connections`, or `block_vpc_connections` in `project.settings`. Use an organization-wide API key, an organization admin's personal API key, or an OAuth token with project write access on behalf of an organization admin. With a project-scoped API key, including any of these fields causes the entire request to fail with `404 Not Found`, even if the values are unchanged. Omit these fields when updating other settings. */
 export const updateProject: API.OperationMethod<
   UpdateProjectRequest,
   UpdateProjectResponse,

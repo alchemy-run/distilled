@@ -36,7 +36,7 @@ export type RecognitionSpecAudioEncoding =
 export interface RecognitionSpec {
   audioEncoding?: RecognitionSpecAudioEncoding | undefined;
   /** 8000, 16000, 48000 only for pcm */
-  sampleRateHertz?: string | undefined;
+  sampleRateHertz?: bigint | undefined;
   /** code in BCP-47 */
   languageCode?: string | undefined;
   profanityFilter?: boolean | undefined;
@@ -45,7 +45,7 @@ export interface RecognitionSpec {
   partialResults?: boolean | undefined;
   singleUtterance?: boolean | undefined;
   /** Used only for long running recognize. */
-  audioChannelCount?: string | undefined;
+  audioChannelCount?: bigint | undefined;
   /** This mark allows disable normalization text */
   rawResults?: boolean | undefined;
   /** Rewrite text in literature style (default: false) */
@@ -117,13 +117,13 @@ function __c0(j: number): any {
       return S.suspend(() =>
         S.Struct({
           audioEncoding: S.optional(S.String),
-          sampleRateHertz: S.optional(S.String),
+          sampleRateHertz: S.optional(S.BigInt.pipe(T.BigIntString())),
           languageCode: S.optional(S.String),
           profanityFilter: S.optional(S.Boolean),
           model: S.optional(S.String),
           partialResults: S.optional(S.Boolean),
           singleUtterance: S.optional(S.Boolean),
-          audioChannelCount: S.optional(S.String),
+          audioChannelCount: S.optional(S.BigInt.pipe(T.BigIntString())),
           rawResults: S.optional(S.Boolean),
           literatureText: S.optional(S.Boolean),
         }),
@@ -161,20 +161,20 @@ function __c0(j: number): any {
     case 5:
       return S.suspend(() =>
         S.Struct({
-          code: S.Number,
-          message: S.String,
-          details: __S(4, __c0, 4),
+          code: S.Number.pipe(S.withDecodingDefaultKey(0)),
+          message: S.String.pipe(S.withDecodingDefaultKey("")),
+          details: __S(4, __c0, 4).pipe(S.withDecodingDefaultKey([])),
         }),
       ).annotate({ identifier: "Status" });
     case 6:
       return S.suspend(() =>
         S.Struct({
-          id: S.String,
-          description: S.String,
+          id: S.String.pipe(S.withDecodingDefaultKey("")),
+          description: S.String.pipe(S.withDecodingDefaultKey("")),
           createdAt: S.optional(S.String),
-          createdBy: S.String,
+          createdBy: S.String.pipe(S.withDecodingDefaultKey("")),
           modifiedAt: S.optional(S.String),
-          done: S.Boolean,
+          done: S.Boolean.pipe(S.withDecodingDefaultKey(false)),
           metadata: S.optional(S.Unknown),
           error: S.optional(__S(5, __c0, 5)),
           response: S.optional(S.Unknown),

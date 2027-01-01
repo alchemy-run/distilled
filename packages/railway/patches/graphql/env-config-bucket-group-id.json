@@ -1,0 +1,19 @@
+{
+  "description": "Add optional nullable `groupId` (`string | null`) to `EnvironmentConfig.buckets[id]`, matching `EnvironmentConfig.services[id].groupId` and GraphQL `Bucket.groupId`. Railway's official CLI (`railwayapp/cli`, `src/iac/compiler.rs`) writes `bucket[\"groupId\"]` and reads `field_str(bucket, \"groupId\")` from `EnvironmentConfig`; live calls on 2026-12-20 against `backboard.railway.com/graphql/v2` accepted `environmentPatchCommit` with `patch.buckets[id].groupId` set to a group ID and cleared with `null` (HTTP 200) and returned `buckets[id].groupId` in `Query.environment.config`, while `environment.schema.json` omits `groupId` from `buckets` entries. (`EnvironmentConfig.groups[id].groupId` is intentionally omitted: live probe on 2026-12-21 received `BAD_USER_INPUT` `Invalid patch: groups.<id>: Unrecognized key: \"groupId\"` on both set and `null` clear.)",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/types/EnvironmentConfig/schema/properties/buckets/anyOf/0/additionalProperties/properties/groupId",
+      "value": {
+        "anyOf": [
+          {
+            "type": "string"
+          },
+          {
+            "type": "null"
+          }
+        ]
+      }
+    }
+  ]
+}

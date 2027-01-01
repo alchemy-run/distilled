@@ -137,7 +137,7 @@ export class NotFound
         ]),
       ),
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
-    }).pipe(C.withBadRequestError),
+    }).pipe(C.withNotFoundError),
     [{ status: 404 }],
   )
 {
@@ -16337,6 +16337,19 @@ export interface IndicesSegmentsShardSegmentRouting {
   /** The current state of the shard. */
   state: string;
 }
+/** The sort metadata for one field in the segment. */
+export interface IndicesSegmentsSegmentSortField {
+  /** The name of the sorted field. */
+  field: string;
+  /** Which value to use when a field has multiple values. */
+  mode?: IndicesCommonSegmentSortMode | undefined;
+  /** The string representation of the sort value used for missing fields. */
+  missing?: string | undefined;
+  /** Whether the sort order is reversed. */
+  reverse: boolean;
+}
+/** The index sort fields for the segment, in sort priority order. */
+export type IndicesSegmentsSegmentSortList = Array<IndicesSegmentsSegmentSortField>;
 /** The attributes of the segment. */
 export type IndicesSegmentsSegmentAttributesMap = { [key: string]: string | undefined };
 /** The detailed information about a segment. */
@@ -16358,6 +16371,8 @@ export interface IndicesSegmentsSegment {
   version: string;
   /** Whether the segment is compound. */
   compound?: boolean | undefined;
+  /** The index sort fields for the segment, in sort priority order. */
+  sort?: IndicesSegmentsSegmentSortList | undefined;
   /** The attributes of the segment. */
   attributes?: IndicesSegmentsSegmentAttributesMap | undefined;
 }

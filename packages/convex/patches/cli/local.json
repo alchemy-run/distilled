@@ -1,0 +1,500 @@
+{
+  "description": "Official Convex CLI 1.52.0 (https://unpkg.com/convex@1.52.0/src/cli/). lib/localDeployment/bigBrain.ts and lib/localDeployment/dashboard.ts send these local project and optional event requests. The CLI management spec omits them. Self-hosted dashboard events can run without a Convex login. The CLI bigBrainFetch helper adds Authorization only if present. The CLI declares eventFields as an optional Record<string, unknown>. lib/localDeployment/dashboard.ts uses the same persistent anonymous identifier as CLI login. Mark selfHostedUuid sensitive too. In lib/localDeployment the CLI can register a deployment with instanceName set to null. The self-hosted event includes the installation identifier, not a unique event ID. Send each once by default to avoid repeating a registration or recording an event twice after a lost reply. On 2026-12-31, Convex Cloud returned just kind from POST /api/deployment/existing_dev before a dev deployment existed. After provisioning it, the same request also returned the deployment authorization fields. The CLI only reads kind. Treat the returned admin key as sensitive, as in AuthorizeProd.",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/shapes/com.convex.cli#DevDeploymentStatus",
+      "value": {
+        "type": "enum",
+        "members": {
+          "EXISTS": {
+            "target": "smithy.api#Unit",
+            "traits": {
+              "smithy.api#enumValue": "Exists"
+            }
+          },
+          "DOESNOTEXIST": {
+            "target": "smithy.api#Unit",
+            "traits": {
+              "smithy.api#enumValue": "DoesNotExist"
+            }
+          }
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.convex.cli#ProjectCountKind",
+      "value": {
+        "type": "enum",
+        "members": {
+          "NONE": {
+            "target": "smithy.api#Unit",
+            "traits": {
+              "smithy.api#enumValue": "none"
+            }
+          },
+          "ONE": {
+            "target": "smithy.api#Unit",
+            "traits": {
+              "smithy.api#enumValue": "one"
+            }
+          },
+          "MULTIPLE": {
+            "target": "smithy.api#Unit",
+            "traits": {
+              "smithy.api#enumValue": "multiple"
+            }
+          }
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.convex.cli#ProjectCount",
+      "value": {
+        "type": "structure",
+        "members": {
+          "kind": {
+            "target": "com.convex.cli#ProjectCountKind",
+            "traits": {
+              "smithy.api#required": {}
+            }
+          }
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.convex.cli#CheckExistingDevDeploymentRequest",
+      "value": {
+        "type": "structure",
+        "members": {
+          "teamSlug": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#required": {}
+            }
+          },
+          "projectSlug": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#required": {}
+            }
+          }
+        },
+        "traits": {
+          "smithy.api#input": {}
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.convex.cli#CheckExistingDevDeploymentResponse",
+      "value": {
+        "type": "structure",
+        "members": {
+          "kind": {
+            "target": "com.convex.cli#DevDeploymentStatus",
+            "traits": {
+              "smithy.api#required": {}
+            }
+          },
+          "deploymentName": {
+            "target": "smithy.api#String"
+          },
+          "url": {
+            "target": "smithy.api#String"
+          },
+          "adminKey": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#sensitive": {}
+            }
+          },
+          "reference": {
+            "target": "smithy.api#String",
+            "traits": {
+              "com.distilled.openapi#nullable": {}
+            }
+          },
+          "isDefault": {
+            "target": "smithy.api#Boolean"
+          },
+          "deploymentType": {
+            "target": "com.convex.cli#DeploymentKind"
+          }
+        },
+        "traits": {
+          "smithy.api#output": {}
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.convex.cli#CheckExistingDevDeployment",
+      "value": {
+        "type": "operation",
+        "input": {
+          "target": "com.convex.cli#CheckExistingDevDeploymentRequest"
+        },
+        "output": {
+          "target": "com.convex.cli#CheckExistingDevDeploymentResponse"
+        },
+        "traits": {
+          "smithy.api#http": {
+            "method": "POST",
+            "uri": "/api/deployment/existing_dev",
+            "code": 200
+          },
+          "smithy.api#unstable": {}
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.convex.cli#ConvexCli/operations/-",
+      "value": {
+        "target": "com.convex.cli#CheckExistingDevDeployment"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.convex.cli#StartLocalDeploymentRequest",
+      "value": {
+        "type": "structure",
+        "members": {
+          "teamSlug": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#required": {}
+            }
+          },
+          "projectSlug": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#required": {}
+            }
+          },
+          "port": {
+            "target": "smithy.api#Integer",
+            "traits": {
+              "smithy.api#required": {}
+            }
+          },
+          "instanceName": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#required": {},
+              "com.distilled.openapi#nullable": {}
+            }
+          }
+        },
+        "traits": {
+          "smithy.api#input": {}
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.convex.cli#StartLocalDeploymentResponse",
+      "value": {
+        "type": "structure",
+        "members": {
+          "deploymentName": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#required": {}
+            }
+          },
+          "adminKey": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#required": {},
+              "smithy.api#sensitive": {}
+            }
+          },
+          "projectId": {
+            "target": "smithy.api#Integer",
+            "traits": {
+              "smithy.api#required": {}
+            }
+          }
+        },
+        "traits": {
+          "smithy.api#output": {}
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.convex.cli#StartLocalDeployment",
+      "value": {
+        "type": "operation",
+        "input": {
+          "target": "com.convex.cli#StartLocalDeploymentRequest"
+        },
+        "output": {
+          "target": "com.convex.cli#StartLocalDeploymentResponse"
+        },
+        "traits": {
+          "smithy.api#http": {
+            "method": "POST",
+            "uri": "/api/local_deployment/start",
+            "code": 200
+          },
+          "smithy.api#unstable": {},
+          "distilled.retry#policy": {
+            "maxAttempts": 1
+          }
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.convex.cli#ConvexCli/operations/-",
+      "value": {
+        "target": "com.convex.cli#StartLocalDeployment"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.convex.cli#PauseLocalDeploymentRequest",
+      "value": {
+        "type": "structure",
+        "members": {
+          "teamSlug": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#required": {}
+            }
+          },
+          "projectSlug": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#required": {}
+            }
+          }
+        },
+        "traits": {
+          "smithy.api#input": {}
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.convex.cli#PauseLocalDeployment",
+      "value": {
+        "type": "operation",
+        "input": {
+          "target": "com.convex.cli#PauseLocalDeploymentRequest"
+        },
+        "output": {
+          "target": "smithy.api#Unit"
+        },
+        "traits": {
+          "smithy.api#http": {
+            "method": "POST",
+            "uri": "/api/local_deployment/pause",
+            "code": 200
+          },
+          "smithy.api#unstable": {}
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.convex.cli#ConvexCli/operations/-",
+      "value": {
+        "target": "com.convex.cli#PauseLocalDeployment"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.convex.cli#RecordLocalDeploymentActivityRequest",
+      "value": {
+        "type": "structure",
+        "members": {
+          "instanceName": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#required": {}
+            }
+          },
+          "adminKey": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#required": {},
+              "smithy.api#sensitive": {}
+            }
+          }
+        },
+        "traits": {
+          "smithy.api#input": {}
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.convex.cli#RecordLocalDeploymentActivity",
+      "value": {
+        "type": "operation",
+        "input": {
+          "target": "com.convex.cli#RecordLocalDeploymentActivityRequest"
+        },
+        "output": {
+          "target": "smithy.api#Unit"
+        },
+        "traits": {
+          "smithy.api#http": {
+            "method": "POST",
+            "uri": "/api/local_deployment/record_activity",
+            "code": 200
+          },
+          "smithy.api#unstable": {}
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.convex.cli#ConvexCli/operations/-",
+      "value": {
+        "target": "com.convex.cli#RecordLocalDeploymentActivity"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.convex.cli#GetLocalDeploymentFeatureMetadataRequest",
+      "value": {
+        "type": "structure",
+        "members": {},
+        "traits": {
+          "smithy.api#input": {}
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.convex.cli#GetLocalDeploymentFeatureMetadataResponse",
+      "value": {
+        "type": "structure",
+        "members": {
+          "totalProjects": {
+            "target": "com.convex.cli#ProjectCount",
+            "traits": {
+              "smithy.api#required": {}
+            }
+          }
+        },
+        "traits": {
+          "smithy.api#output": {}
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.convex.cli#GetLocalDeploymentFeatureMetadata",
+      "value": {
+        "type": "operation",
+        "input": {
+          "target": "com.convex.cli#GetLocalDeploymentFeatureMetadataRequest"
+        },
+        "output": {
+          "target": "com.convex.cli#GetLocalDeploymentFeatureMetadataResponse"
+        },
+        "traits": {
+          "smithy.api#http": {
+            "method": "POST",
+            "uri": "/api/local_deployment/enable_feature_metadata",
+            "code": 200
+          },
+          "smithy.api#unstable": {}
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.convex.cli#ConvexCli/operations/-",
+      "value": {
+        "target": "com.convex.cli#GetLocalDeploymentFeatureMetadata"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.convex.cli#EventFields",
+      "value": {
+        "type": "map",
+        "key": {
+          "target": "smithy.api#String"
+        },
+        "value": {
+          "target": "smithy.api#Document"
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.convex.cli#ReportSelfHostedEventRequest",
+      "value": {
+        "type": "structure",
+        "members": {
+          "selfHostedUuid": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#sensitive": {}
+            }
+          },
+          "eventName": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#required": {}
+            }
+          },
+          "eventFields": {
+            "target": "com.convex.cli#EventFields",
+            "traits": {}
+          },
+          "tag": {
+            "target": "smithy.api#String",
+            "traits": {}
+          }
+        },
+        "traits": {
+          "smithy.api#input": {}
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.convex.cli#ReportSelfHostedEvent",
+      "value": {
+        "type": "operation",
+        "input": {
+          "target": "com.convex.cli#ReportSelfHostedEventRequest"
+        },
+        "output": {
+          "target": "smithy.api#Unit"
+        },
+        "traits": {
+          "smithy.api#http": {
+            "method": "POST",
+            "uri": "/api/self_hosted_event",
+            "code": 200
+          },
+          "smithy.api#unstable": {},
+          "smithy.api#auth": [],
+          "distilled.retry#policy": {
+            "maxAttempts": 1
+          }
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.convex.cli#ConvexCli/operations/-",
+      "value": {
+        "target": "com.convex.cli#ReportSelfHostedEvent"
+      }
+    }
+  ]
+}

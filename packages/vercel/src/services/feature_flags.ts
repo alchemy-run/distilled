@@ -85,7 +85,7 @@ export class NotFound
       message: S.String,
       body: /*@__PURE__*/ S.optional(S.Unknown),
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
-    }).pipe(C.withBadRequestError),
+    }).pipe(C.withNotFoundError),
     [{ status: 404 }],
   )
 {
@@ -3417,8 +3417,8 @@ export const createFlag: API.OperationMethod<
   CreateFlagError,
   VercelOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(978, __c30, 18) as any as S.Schema<CreateFlagRequest>,
-  output: __S(987, __c30, 27) as any as S.Schema<CreateFlagResponse>,
+  input: __S(993, __c31, 1) as any as S.Schema<CreateFlagRequest>,
+  output: __S(1100, __c34, 12) as any as S.Schema<CreateFlagResponse>,
   errors: [BadRequest, PaymentRequired, Forbidden, NotFound, Conflict],
   serviceErrors: VercelServiceErrors,
   protocol: VercelProtocol,
@@ -3441,8 +3441,8 @@ export const createFlagSegment: API.OperationMethod<
   CreateFlagSegmentError,
   VercelOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1125, __c35, 5) as any as S.Schema<CreateFlagSegmentRequest>,
-  output: __S(1131, __c35, 11) as any as S.Schema<CreateFlagSegmentResponse>,
+  input: __S(1216, __c38, 0) as any as S.Schema<CreateFlagSegmentRequest>,
+  output: __S(1285, __c40, 5) as any as S.Schema<CreateFlagSegmentResponse>,
   errors: [BadRequest, PaymentRequired, Forbidden, NotFound, Conflict],
   serviceErrors: VercelServiceErrors,
   protocol: VercelProtocol,
@@ -3465,8 +3465,8 @@ export const createFlagsProjectConnection: API.OperationMethod<
   CreateFlagsProjectConnectionError,
   VercelOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1152, __c36, 0) as any as S.Schema<CreateFlagsProjectConnectionRequest>,
-  output: __S(1153, __c36, 1) as any as S.Schema<CreateFlagsProjectConnectionResponse>,
+  input: __S(1312, __c41, 0) as any as S.Schema<CreateFlagsProjectConnectionRequest>,
+  output: __S(1313, __c41, 1) as any as S.Schema<CreateFlagsProjectConnectionResponse>,
   errors: [BadRequest, PaymentRequired, Forbidden, NotFound, Conflict],
   serviceErrors: VercelServiceErrors,
   protocol: VercelProtocol,
@@ -3489,8 +3489,8 @@ export const createSdkKey: API.OperationMethod<
   CreateSdkKeyError,
   VercelOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1184, __c37, 0) as any as S.Schema<CreateSdkKeyRequest>,
-  output: __S(1185, __c37, 1) as any as S.Schema<FlagsSdkKeyWithSecrets>,
+  input: __S(1344, __c42, 0) as any as S.Schema<CreateSdkKeyRequest>,
+  output: __S(1345, __c42, 1) as any as S.Schema<FlagsSdkKeyWithSecrets>,
   errors: [BadRequest, PaymentRequired, Forbidden, NotFound, Conflict],
   serviceErrors: VercelServiceErrors,
   protocol: VercelProtocol,
@@ -3513,8 +3513,8 @@ export const deleteFlag: API.OperationMethod<
   DeleteFlagError,
   VercelOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1216, __c38, 0) as any as S.Schema<DeleteFlagRequest>,
-  output: __S(1248, __c39, 0) as any as S.Schema<DeleteFlagResponse>,
+  input: __S(1376, __c43, 0) as any as S.Schema<DeleteFlagRequest>,
+  output: __S(1408, __c44, 0) as any as S.Schema<DeleteFlagResponse>,
   errors: [BadRequest, PaymentRequired, Forbidden, NotFound, Conflict],
   serviceErrors: VercelServiceErrors,
   protocol: VercelProtocol,
@@ -3538,7 +3538,7 @@ export const deleteFlagSegment: API.OperationMethod<
   VercelOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(0, __c0, 0) as any as S.Schema<DeleteFlagSegmentRequest>,
-  output: __S(1248, __c39, 0) as any as S.Schema<DeleteFlagSegmentResponse>,
+  output: __S(1408, __c44, 0) as any as S.Schema<DeleteFlagSegmentResponse>,
   errors: [BadRequest, PaymentRequired, Forbidden, NotFound, Conflict],
   serviceErrors: VercelServiceErrors,
   protocol: VercelProtocol,
@@ -3562,7 +3562,7 @@ export const deleteFlagsProjectConnection: API.OperationMethod<
   VercelOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(32, __c1, 0) as any as S.Schema<DeleteFlagsProjectConnectionRequest>,
-  output: __S(1248, __c39, 0) as any as S.Schema<DeleteFlagsProjectConnectionResponse>,
+  output: __S(1408, __c44, 0) as any as S.Schema<DeleteFlagsProjectConnectionResponse>,
   errors: [BadRequest, PaymentRequired, Forbidden, NotFound, Conflict],
   serviceErrors: VercelServiceErrors,
   protocol: VercelProtocol,
@@ -3586,7 +3586,7 @@ export const deleteSdkKey: API.OperationMethod<
   VercelOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(64, __c2, 0) as any as S.Schema<DeleteSdkKeyRequest>,
-  output: __S(1248, __c39, 0) as any as S.Schema<DeleteSdkKeyResponse>,
+  output: __S(1408, __c44, 0) as any as S.Schema<DeleteSdkKeyResponse>,
   errors: [BadRequest, PaymentRequired, Forbidden, NotFound, Conflict],
   serviceErrors: VercelServiceErrors,
   protocol: VercelProtocol,
@@ -3604,7 +3604,7 @@ export const getDeploymentFeatureFlags: API.OperationMethod<
   VercelOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(96, __c3, 0) as any as S.Schema<GetDeploymentFeatureFlagsRequest>,
-  output: __S(102, __c3, 6) as any as S.Schema<GetDeploymentFeatureFlagsResponse>,
+  output: __S(105, __c3, 9) as any as S.Schema<GetDeploymentFeatureFlagsResponse>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: VercelServiceErrors,
   protocol: VercelProtocol,
@@ -3618,7 +3618,7 @@ export type GetFlagError = BadRequest | PaymentRequired | Forbidden | NotFound |
 export const getFlag: API.OperationMethod<GetFlagRequest, Flag, GetFlagError, VercelOpContext> =
   /*@__PURE__*/ API.make(() => ({
     input: __S(128, __c4, 0) as any as S.Schema<GetFlagRequest>,
-    output: __S(200, __c6, 8) as any as S.Schema<Flag>,
+    output: __S(192, __c6, 0) as any as S.Schema<Flag>,
     errors: [BadRequest, PaymentRequired, Forbidden, NotFound],
     serviceErrors: VercelServiceErrors,
     protocol: VercelProtocol,
@@ -3641,7 +3641,7 @@ export const getFlagSegment: API.OperationMethod<
   VercelOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(224, __c7, 0) as any as S.Schema<GetFlagSegmentRequest>,
-  output: __S(261, __c8, 5) as any as S.Schema<Segment>,
+  output: __S(256, __c8, 0) as any as S.Schema<Segment>,
   errors: [BadRequest, PaymentRequired, Forbidden, NotFound],
   serviceErrors: VercelServiceErrors,
   protocol: VercelProtocol,
@@ -3687,7 +3687,7 @@ export const getFlagsProjectConnections: API.OperationMethod<
   VercelOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(352, __c11, 0) as any as S.Schema<GetFlagsProjectConnectionsRequest>,
-  output: __S(353, __c11, 1) as any as S.Schema<GetFlagsProjectConnectionsResponse>,
+  output: __S(357, __c11, 5) as any as S.Schema<GetFlagsProjectConnectionsResponse>,
   errors: [BadRequest, PaymentRequired, Forbidden, NotFound],
   serviceErrors: VercelServiceErrors,
   protocol: VercelProtocol,
@@ -3810,7 +3810,7 @@ export const listFlagsV2: API.OperationMethod<
   VercelOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(640, __c20, 0) as any as S.Schema<ListFlagsV2Request>,
-  output: __S(642, __c20, 2) as any as S.Schema<ListFlagsV2Response>,
+  output: __S(675, __c21, 3) as any as S.Schema<ListFlagsV2Response>,
   errors: [BadRequest, PaymentRequired, Forbidden, NotFound],
   serviceErrors: VercelServiceErrors,
   protocol: VercelProtocol,
@@ -3832,8 +3832,8 @@ export const listFlagVersions: API.OperationMethod<
   ListFlagVersionsError,
   VercelOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(672, __c21, 0) as any as S.Schema<ListFlagVersionsRequest>,
-  output: __S(684, __c21, 12) as any as S.Schema<ListFlagVersionsResponse>,
+  input: __S(704, __c22, 0) as any as S.Schema<ListFlagVersionsRequest>,
+  output: __S(708, __c22, 4) as any as S.Schema<ListFlagVersionsResponse>,
   errors: [BadRequest, PaymentRequired, Forbidden, NotFound],
   serviceErrors: VercelServiceErrors,
   protocol: VercelProtocol,
@@ -3850,7 +3850,7 @@ export const listTeamFlags: API.OperationMethod<
   ListTeamFlagsError,
   VercelOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(704, __c22, 0) as any as S.Schema<ListTeamFlagsRequest>,
+  input: __S(736, __c23, 0) as any as S.Schema<ListTeamFlagsRequest>,
   output: __S(577, __c18, 1) as any as S.Schema<ListTeamFlagsResponse>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: VercelServiceErrors,
@@ -3868,8 +3868,8 @@ export const listTeamFlagSettings: API.OperationMethod<
   ListTeamFlagSettingsError,
   VercelOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(736, __c23, 0) as any as S.Schema<ListTeamFlagSettingsRequest>,
-  output: __S(737, __c23, 1) as any as S.Schema<ListTeamFlagSettingsResponse>,
+  input: __S(768, __c24, 0) as any as S.Schema<ListTeamFlagSettingsRequest>,
+  output: __S(772, __c24, 4) as any as S.Schema<ListTeamFlagSettingsResponse>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: VercelServiceErrors,
   protocol: VercelProtocol,
@@ -3886,8 +3886,8 @@ export const listTeamFlagsV2: API.OperationMethod<
   ListTeamFlagsV2Error,
   VercelOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(768, __c24, 0) as any as S.Schema<ListTeamFlagsV2Request>,
-  output: __S(770, __c24, 2) as any as S.Schema<ListTeamFlagsV2Response>,
+  input: __S(800, __c25, 0) as any as S.Schema<ListTeamFlagsV2Request>,
+  output: __S(675, __c21, 3) as any as S.Schema<ListTeamFlagsV2Response>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: VercelServiceErrors,
   protocol: VercelProtocol,
@@ -3909,8 +3909,8 @@ export const lookupFlagLabels: API.OperationMethod<
   LookupFlagLabelsError,
   VercelOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(802, __c25, 2) as any as S.Schema<LookupFlagLabelsRequest>,
-  output: __S(805, __c25, 5) as any as S.Schema<LookupFlagLabelsResponse>,
+  input: __S(834, __c26, 2) as any as S.Schema<LookupFlagLabelsRequest>,
+  output: __S(837, __c26, 5) as any as S.Schema<LookupFlagLabelsResponse>,
   errors: [BadRequest, PaymentRequired, Forbidden, NotFound],
   serviceErrors: VercelServiceErrors,
   protocol: VercelProtocol,
@@ -3927,8 +3927,8 @@ export const signFlagOverrides: API.OperationMethod<
   SignFlagOverridesError,
   VercelOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(832, __c26, 0) as any as S.Schema<SignFlagOverridesRequest>,
-  output: __S(833, __c26, 1) as any as S.Schema<SignFlagOverridesResponse>,
+  input: __S(864, __c27, 0) as any as S.Schema<SignFlagOverridesRequest>,
+  output: __S(865, __c27, 1) as any as S.Schema<SignFlagOverridesResponse>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: VercelServiceErrors,
   protocol: VercelProtocol,
@@ -3951,8 +3951,8 @@ export const updateFlag: API.OperationMethod<
   UpdateFlagError,
   VercelOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(872, __c27, 8) as any as S.Schema<UpdateFlagRequest>,
-  output: __S(881, __c27, 17) as any as S.Schema<UpdateFlagResponse>,
+  input: __S(897, __c28, 1) as any as S.Schema<UpdateFlagRequest>,
+  output: __S(1100, __c34, 12) as any as S.Schema<UpdateFlagResponse>,
   errors: [BadRequest, PaymentRequired, Forbidden, NotFound, Conflict],
   serviceErrors: VercelServiceErrors,
   protocol: VercelProtocol,
@@ -3975,8 +3975,8 @@ export const updateFlagSegment: API.OperationMethod<
   UpdateFlagSegmentError,
   VercelOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(903, __c28, 7) as any as S.Schema<UpdateFlagSegmentRequest>,
-  output: __S(904, __c28, 8) as any as S.Schema<UpdateFlagSegmentResponse>,
+  input: __S(930, __c29, 2) as any as S.Schema<UpdateFlagSegmentRequest>,
+  output: __S(932, __c29, 4) as any as S.Schema<UpdateFlagSegmentResponse>,
   errors: [BadRequest, PaymentRequired, Forbidden, NotFound, Conflict],
   serviceErrors: VercelServiceErrors,
   protocol: VercelProtocol,
@@ -3999,7 +3999,7 @@ export const updateFlagSettings: API.OperationMethod<
   UpdateFlagSettingsError,
   VercelOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(932, __c29, 4) as any as S.Schema<UpdateFlagSettingsRequest>,
+  input: __S(964, __c30, 4) as any as S.Schema<UpdateFlagSettingsRequest>,
   output: __S(327, __c10, 7) as any as S.Schema<UpdateFlagSettingsResponse>,
   errors: [BadRequest, PaymentRequired, Forbidden, NotFound, Conflict],
   serviceErrors: VercelServiceErrors,
@@ -4081,28 +4081,38 @@ function __c3(j: number): any {
         ),
       ).annotate({ identifier: "GetDeploymentFeatureFlagsRequest" });
     case 1:
+      return S.Union([S.String, S.Number, __S(1024, __c32, 0), __S(1025, __c32, 1), S.Boolean]);
+    case 2:
       return S.suspend(() =>
         S.Struct({
           label: S.optional(S.String),
-          value: S.NullOr(S.Unknown),
+          value: S.NullOr(__S(97, __c3, 1)),
         }),
       ).annotate({ identifier: "GetDeploymentFeatureFlagsResponseFlagsItemOptionsItem" });
-    case 2:
-      return S.Array(__S(97, __c3, 1));
     case 3:
+      return S.Array(__S(98, __c3, 2));
+    case 4:
       return S.suspend(() =>
         S.Struct({
-          defaultValue: S.optional(S.NullOr(S.Unknown)),
+          provider: S.String,
+        }),
+      ).annotate({ identifier: "GetDeploymentFeatureFlagsResponseFlagsItemOriginCase1" });
+    case 5:
+      return S.Union([S.String, __S(100, __c3, 4)]);
+    case 6:
+      return S.suspend(() =>
+        S.Struct({
+          defaultValue: S.optional(S.NullOr(__S(97, __c3, 1))),
           description: S.optional(S.String),
-          options: S.optional(__S(98, __c3, 2)),
-          origin: S.optional(S.Unknown),
+          options: S.optional(__S(99, __c3, 3)),
+          origin: S.optional(__S(101, __c3, 5)),
           projectMismatch: S.optional(S.Boolean),
           slug: S.String,
         }),
       ).annotate({ identifier: "GetDeploymentFeatureFlagsResponseFlagsItem" });
-    case 4:
-      return S.Array(__S(99, __c3, 3));
-    case 5:
+    case 7:
+      return S.Array(__S(102, __c3, 6));
+    case 8:
       return S.suspend(() =>
         S.Struct({
           createdAt: S.Number,
@@ -4112,11 +4122,11 @@ function __c3(j: number): any {
           responseStatus: S.Number,
         }),
       ).annotate({ identifier: "GetDeploymentFeatureFlagsResponseStatus" });
-    case 6:
+    case 9:
       return S.suspend(() =>
         S.Struct({
-          flags: __S(100, __c3, 4),
-          status: S.NullOr(__S(101, __c3, 5)),
+          flags: __S(103, __c3, 7),
+          status: S.NullOr(__S(104, __c3, 8)),
         }),
       ).annotate({ identifier: "GetDeploymentFeatureFlagsResponse" });
   }
@@ -4164,59 +4174,13 @@ function __c6(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          cmp: S.String,
-          cmpOptions: S.optional(__S(1092, __c34, 4)),
-          lhs: S.Unknown,
-          rhs: S.optional(S.Unknown),
-        }),
-      ).annotate({ identifier: "FlagEnvironmentsValueRulesItemConditionsItem" });
-    case 1:
-      return S.Array(__S(192, __c6, 0));
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
-          conditions: __S(193, __c6, 1),
-          id: S.String,
-          outcome: S.Unknown,
-        }),
-      ).annotate({ identifier: "FlagEnvironmentsValueRulesItem" });
-    case 3:
-      return S.Array(__S(194, __c6, 2));
-    case 4:
-      return S.suspend(() =>
-        S.Struct({
-          active: S.Boolean,
-          fallthrough: S.Unknown,
-          pausedOutcome: __S(994, __c31, 2),
-          reuse: S.optional(__S(992, __c31, 0)),
-          revision: S.optional(S.Number),
-          rules: __S(195, __c6, 3),
-          targets: S.optional(__S(993, __c31, 1)),
-        }),
-      ).annotate({ identifier: "FlagEnvironmentsValue" });
-    case 5:
-      return S.Record(S.String, __S(196, __c6, 4));
-    case 6:
-      return S.suspend(() =>
-        S.Struct({
-          description: S.optional(S.String),
-          id: S.String,
-          label: S.optional(S.String),
-          value: S.NullOr(S.Unknown),
-        }),
-      ).annotate({ identifier: "FlagVariantsItem" });
-    case 7:
-      return S.Array(__S(198, __c6, 6));
-    case 8:
-      return S.suspend(() =>
-        S.Struct({
           createdAt: S.Number,
           createdBy: S.String,
           description: S.optional(S.String),
-          environments: __S(197, __c6, 5),
+          environments: __S(1068, __c33, 12),
           id: S.String,
           kind: S.String,
-          maintainerIds: S.optional(__S(1056, __c33, 0)),
+          maintainerIds: S.optional(__S(1120, __c35, 0)),
           ownerId: S.String,
           permanent: S.optional(S.Boolean),
           projectId: S.String,
@@ -4225,11 +4189,11 @@ function __c6(j: number): any {
           seenInProduction: S.optional(S.Boolean),
           slug: S.String,
           state: S.String,
-          tags: S.optional(__S(1056, __c33, 0)),
+          tags: S.optional(__S(1120, __c35, 0)),
           typeName: S.String,
           updatedAt: S.Number,
           updatedBy: S.optional(S.String),
-          variants: __S(199, __c6, 7),
+          variants: __S(1071, __c33, 15),
           metadata: S.optional(__S(161, __c5, 1)),
         }),
       ).annotate({ identifier: "Flag" });
@@ -4260,38 +4224,9 @@ function __c8(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          cmp: S.String,
-          cmpOptions: S.optional(__S(1092, __c34, 4)),
-          lhs: S.Unknown,
-          rhs: S.optional(S.Unknown),
-        }),
-      ).annotate({ identifier: "SegmentDataRulesItemConditionsItem" });
-    case 1:
-      return S.Array(__S(256, __c8, 0));
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
-          conditions: __S(257, __c8, 1),
-          id: S.String,
-          outcome: S.Unknown,
-        }),
-      ).annotate({ identifier: "SegmentDataRulesItem" });
-    case 3:
-      return S.Array(__S(258, __c8, 2));
-    case 4:
-      return S.suspend(() =>
-        S.Struct({
-          exclude: S.optional(__S(1091, __c34, 3)),
-          include: S.optional(__S(1091, __c34, 3)),
-          rules: S.optional(__S(259, __c8, 3)),
-        }),
-      ).annotate({ identifier: "SegmentData" });
-    case 5:
-      return S.suspend(() =>
-        S.Struct({
           createdAt: S.Number,
           createdBy: S.optional(S.String),
-          data: __S(260, __c8, 4),
+          data: __S(1252, __c39, 4),
           description: S.optional(S.String),
           hint: S.String,
           id: S.String,
@@ -4300,8 +4235,8 @@ function __c8(j: number): any {
           slug: S.String,
           typeName: S.String,
           updatedAt: S.Number,
-          usedByFlags: S.optional(__S(1056, __c33, 0)),
-          usedBySegments: S.optional(__S(1056, __c33, 0)),
+          usedByFlags: S.optional(__S(1120, __c35, 0)),
+          usedBySegments: S.optional(__S(1120, __c35, 0)),
           metadata: S.optional(__S(161, __c5, 1)),
         }),
       ).annotate({ identifier: "Segment" });
@@ -4373,7 +4308,7 @@ function __c10(j: number): any {
           createdAt: S.optional(S.Number),
           enabled: S.Boolean,
           entities: __S(325, __c10, 5),
-          environments: __S(1056, __c33, 0),
+          environments: __S(1120, __c35, 0),
           metadata: __S(326, __c10, 6),
           ownerId: S.optional(S.String),
           projectId: S.String,
@@ -4401,7 +4336,28 @@ function __c11(j: number): any {
         ),
       ).annotate({ identifier: "GetFlagsProjectConnectionsRequest" });
     case 1:
-      return S.suspend(() => S.Unknown.pipe(T.RawResponseRoot())).annotate({
+      return S.suspend(() =>
+        S.Struct({
+          consumerProjectId: S.String,
+          consumerProjectName: S.optional(S.String),
+          createdAt: S.Number,
+          createdBy: S.String,
+          sourceProjectId: S.String,
+          sourceProjectName: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "GetFlagsProjectConnectionsResponseBodyCase1DataItem" });
+    case 2:
+      return S.Array(__S(353, __c11, 1));
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          data: __S(354, __c11, 2),
+        }),
+      ).annotate({ identifier: "GetFlagsProjectConnectionsResponseBodyCase1" });
+    case 4:
+      return S.Union([S.Unknown, __S(355, __c11, 3)]);
+    case 5:
+      return S.suspend(() => __S(356, __c11, 4).pipe(T.RawResponseRoot())).annotate({
         identifier: "GetFlagsProjectConnectionsResponse",
       });
   }
@@ -4551,7 +4507,7 @@ function __c17(j: number): any {
           limit: S.optional(S.Number.pipe(T.Query())),
           cursor: S.optional(S.String.pipe(T.Query())),
           search: S.optional(S.String.pipe(T.Query())),
-          tags: S.optional(__S(1056, __c33, 0).pipe(T.Query())),
+          tags: S.optional(__S(1120, __c35, 0).pipe(T.Query())),
           teamId: S.optional(S.String.pipe(T.Query())),
           slug: S.optional(S.String.pipe(T.Query())),
         }).pipe(
@@ -4567,7 +4523,7 @@ function __c17(j: number): any {
 function __c18(j: number): any {
   switch (j) {
     case 0:
-      return S.Array(__S(200, __c6, 8));
+      return S.Array(__S(192, __c6, 0));
     case 1:
       return S.suspend(() =>
         S.Struct({
@@ -4595,7 +4551,7 @@ function __c19(j: number): any {
         ),
       ).annotate({ identifier: "ListFlagSegmentsRequest" });
     case 1:
-      return S.Array(__S(261, __c8, 5));
+      return S.Array(__S(256, __c8, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
@@ -4614,9 +4570,9 @@ function __c20(j: number): any {
           limit: S.optional(S.Number.pipe(T.Query())),
           cursor: S.optional(S.String.pipe(T.Query())),
           search: S.optional(S.String.pipe(T.Query())),
-          tags: S.optional(__S(1056, __c33, 0).pipe(T.Query())),
+          tags: S.optional(__S(1120, __c35, 0).pipe(T.Query())),
           createdBy: S.optional(S.String.pipe(T.Query())),
-          maintainerIds: S.optional(__S(1056, __c33, 0).pipe(T.Query())),
+          maintainerIds: S.optional(__S(1120, __c35, 0).pipe(T.Query())),
           includeMarketplaceFlags: S.optional(S.Boolean.pipe(T.Query())),
           teamId: S.optional(S.String.pipe(T.Query())),
           slug: S.optional(S.String.pipe(T.Query())),
@@ -4628,18 +4584,44 @@ function __c20(j: number): any {
           }),
         ),
       ).annotate({ identifier: "ListFlagsV2Request" });
+  }
+}
+function __c21(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          category: S.optional(S.String),
+          createdAt: S.optional(S.Number),
+          description: S.optional(S.String),
+          externalId: S.String,
+          id: S.String,
+          integrationConfigurationId: S.String,
+          name: S.optional(S.String),
+          origin: S.String,
+          ownerId: S.String,
+          projectId: S.String,
+          resourceId: S.String,
+          slug: S.String,
+          state: S.String,
+          typeName: S.String,
+          updatedAt: S.optional(S.Number),
+        }),
+      ).annotate({ identifier: "MarketplaceFlag" });
     case 1:
-      return S.Array(S.Unknown);
+      return S.Union([__S(192, __c6, 0), __S(672, __c21, 0)]);
     case 2:
+      return S.Array(__S(673, __c21, 1));
+    case 3:
       return S.suspend(() =>
         S.Struct({
           pagination: __S(448, __c14, 0),
-          data: __S(641, __c20, 1),
+          data: __S(674, __c21, 2),
         }),
       ).annotate({ identifier: "ListFlagsV2Response" });
   }
 }
-function __c21(j: number): any {
+function __c22(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4663,93 +4645,42 @@ function __c21(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          cmp: S.String,
-          cmpOptions: S.optional(__S(1092, __c34, 4)),
-          lhs: S.Unknown,
-          rhs: S.optional(S.Unknown),
-        }),
-      ).annotate({
-        identifier:
-          "ListFlagVersionsResponseVersionsItemDataEnvironmentsValueRulesItemConditionsItem",
-      });
-    case 2:
-      return S.Array(__S(673, __c21, 1));
-    case 3:
-      return S.suspend(() =>
-        S.Struct({
-          conditions: __S(674, __c21, 2),
-          id: S.String,
-          outcome: S.Unknown,
-        }),
-      ).annotate({
-        identifier: "ListFlagVersionsResponseVersionsItemDataEnvironmentsValueRulesItem",
-      });
-    case 4:
-      return S.Array(__S(675, __c21, 3));
-    case 5:
-      return S.suspend(() =>
-        S.Struct({
-          active: S.Boolean,
-          fallthrough: S.Unknown,
-          pausedOutcome: __S(994, __c31, 2),
-          reuse: S.optional(__S(992, __c31, 0)),
-          revision: S.optional(S.Number),
-          rules: __S(676, __c21, 4),
-          targets: S.optional(__S(993, __c31, 1)),
-        }),
-      ).annotate({ identifier: "ListFlagVersionsResponseVersionsItemDataEnvironmentsValue" });
-    case 6:
-      return S.Record(S.String, __S(677, __c21, 5));
-    case 7:
-      return S.suspend(() =>
-        S.Struct({
           description: S.optional(S.String),
-          id: S.String,
-          label: S.optional(S.String),
-          value: S.NullOr(S.Unknown),
-        }),
-      ).annotate({ identifier: "ListFlagVersionsResponseVersionsItemDataVariantsItem" });
-    case 8:
-      return S.Array(__S(679, __c21, 7));
-    case 9:
-      return S.suspend(() =>
-        S.Struct({
-          description: S.optional(S.String),
-          environments: __S(678, __c21, 6),
-          maintainerIds: S.optional(__S(1056, __c33, 0)),
+          environments: __S(1068, __c33, 12),
+          maintainerIds: S.optional(__S(1120, __c35, 0)),
           permanent: S.optional(S.Boolean),
           seed: S.Number,
           state: S.String,
-          tags: S.optional(__S(1056, __c33, 0)),
-          variants: __S(680, __c21, 8),
+          tags: S.optional(__S(1120, __c35, 0)),
+          variants: __S(1071, __c33, 15),
         }),
       ).annotate({ identifier: "ListFlagVersionsResponseVersionsItemData" });
-    case 10:
+    case 2:
       return S.suspend(() =>
         S.Struct({
-          changedEnvironments: __S(1056, __c33, 0),
+          changedEnvironments: __S(1120, __c35, 0),
           createdAt: S.Number,
           createdBy: S.optional(S.String),
           flagId: S.String,
           id: S.String,
           message: S.optional(S.String),
           revision: S.Number,
-          data: __S(681, __c21, 9),
+          data: __S(705, __c22, 1),
           metadata: S.optional(__S(161, __c5, 1)),
         }),
       ).annotate({ identifier: "ListFlagVersionsResponseVersionsItem" });
-    case 11:
-      return S.Array(__S(682, __c21, 10));
-    case 12:
+    case 3:
+      return S.Array(__S(706, __c22, 2));
+    case 4:
       return S.suspend(() =>
         S.Struct({
           pagination: S.Unknown,
-          versions: __S(683, __c21, 11),
+          versions: __S(707, __c22, 3),
         }),
       ).annotate({ identifier: "ListFlagVersionsResponse" });
   }
 }
-function __c22(j: number): any {
+function __c23(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4761,7 +4692,7 @@ function __c22(j: number): any {
           cursor: S.optional(S.String.pipe(T.Query())),
           search: S.optional(S.String.pipe(T.Query())),
           kind: S.optional(S.String.pipe(T.Query())),
-          tags: S.optional(__S(1056, __c33, 0).pipe(T.Query())),
+          tags: S.optional(__S(1120, __c35, 0).pipe(T.Query())),
           slug: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({ method: "GET", uri: "/v1/teams/{teamId}/feature-flags/flags", code: 200 }),
@@ -4769,7 +4700,7 @@ function __c22(j: number): any {
       ).annotate({ identifier: "ListTeamFlagsRequest" });
   }
 }
-function __c23(j: number): any {
+function __c24(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4783,12 +4714,23 @@ function __c23(j: number): any {
         ),
       ).annotate({ identifier: "ListTeamFlagSettingsRequest" });
     case 1:
-      return S.suspend(() => S.Unknown.pipe(T.RawResponseRoot())).annotate({
+      return S.Array(__S(327, __c10, 7));
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          data: __S(769, __c24, 1),
+          pagination: __S(448, __c14, 0),
+        }),
+      ).annotate({ identifier: "ListTeamFlagSettingsResponseBodyCase1" });
+    case 3:
+      return S.Union([S.Unknown, __S(770, __c24, 2)]);
+    case 4:
+      return S.suspend(() => __S(771, __c24, 3).pipe(T.RawResponseRoot())).annotate({
         identifier: "ListTeamFlagSettingsResponse",
       });
   }
 }
-function __c24(j: number): any {
+function __c25(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4799,27 +4741,18 @@ function __c24(j: number): any {
           cursor: S.optional(S.String.pipe(T.Query())),
           search: S.optional(S.String.pipe(T.Query())),
           kind: S.optional(S.String.pipe(T.Query())),
-          tags: S.optional(__S(1056, __c33, 0).pipe(T.Query())),
+          tags: S.optional(__S(1120, __c35, 0).pipe(T.Query())),
           createdBy: S.optional(S.String.pipe(T.Query())),
-          maintainerIds: S.optional(__S(1056, __c33, 0).pipe(T.Query())),
+          maintainerIds: S.optional(__S(1120, __c35, 0).pipe(T.Query())),
           includeMarketplaceFlags: S.optional(S.Boolean.pipe(T.Query())),
           slug: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({ method: "GET", uri: "/v2/teams/{teamId}/feature-flags/flags", code: 200 }),
         ),
       ).annotate({ identifier: "ListTeamFlagsV2Request" });
-    case 1:
-      return S.Array(S.Unknown);
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
-          pagination: __S(448, __c14, 0),
-          data: __S(769, __c24, 1),
-        }),
-      ).annotate({ identifier: "ListTeamFlagsV2Response" });
   }
 }
-function __c25(j: number): any {
+function __c26(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4830,14 +4763,14 @@ function __c25(j: number): any {
         }),
       ).annotate({ identifier: "LookupFlagLabelsRequestItemsItem" });
     case 1:
-      return S.Array(__S(800, __c25, 0));
+      return S.Array(__S(832, __c26, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
           projectIdOrName: S.String.pipe(T.Label()),
           teamId: S.optional(S.String.pipe(T.Query())),
           slug: S.optional(S.String.pipe(T.Query())),
-          items: __S(801, __c25, 1),
+          items: __S(833, __c26, 1),
         }).pipe(
           T.Http({
             method: "POST",
@@ -4855,17 +4788,17 @@ function __c25(j: number): any {
         }),
       ).annotate({ identifier: "LookupFlagLabelsResponseMissingItem" });
     case 4:
-      return S.Array(__S(803, __c25, 3));
+      return S.Array(__S(835, __c26, 3));
     case 5:
       return S.suspend(() =>
         S.Struct({
           data: __S(513, __c16, 1),
-          missing: __S(804, __c25, 4),
+          missing: __S(836, __c26, 4),
         }),
       ).annotate({ identifier: "LookupFlagLabelsResponse" });
   }
 }
-function __c26(j: number): any {
+function __c27(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4893,55 +4826,11 @@ function __c26(j: number): any {
       ).annotate({ identifier: "SignFlagOverridesResponse" });
   }
 }
-function __c27(j: number): any {
+function __c28(j: number): any {
   switch (j) {
     case 0:
-      return S.suspend(() =>
-        S.Struct({
-          id: S.String,
-          label: S.optional(S.String),
-          description: S.optional(S.String),
-          value: S.Unknown,
-        }),
-      ).annotate({ identifier: "UpdateFlagRequestVariantsItem" });
+      return S.Record(S.String, __S(1096, __c34, 8));
     case 1:
-      return S.Array(__S(864, __c27, 0));
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
-          lhs: S.Unknown,
-          cmp: S.String,
-          rhs: S.optional(S.Unknown),
-          cmpOptions: S.optional(__S(1092, __c34, 4)),
-        }),
-      ).annotate({ identifier: "UpdateFlagRequestEnvironmentsValueRulesItemConditionsItem" });
-    case 3:
-      return S.Array(__S(866, __c27, 2));
-    case 4:
-      return S.suspend(() =>
-        S.Struct({
-          id: S.String,
-          conditions: __S(867, __c27, 3),
-          outcome: S.Unknown,
-        }),
-      ).annotate({ identifier: "UpdateFlagRequestEnvironmentsValueRulesItem" });
-    case 5:
-      return S.Array(__S(868, __c27, 4));
-    case 6:
-      return S.suspend(() =>
-        S.Struct({
-          active: S.Boolean,
-          reuse: S.optional(__S(992, __c31, 0)),
-          targets: S.optional(__S(993, __c31, 1)),
-          pausedOutcome: __S(1024, __c32, 0),
-          rules: __S(869, __c27, 5),
-          fallthrough: S.Unknown,
-          revision: S.optional(S.Number),
-        }),
-      ).annotate({ identifier: "UpdateFlagRequestEnvironmentsValue" });
-    case 7:
-      return S.Record(S.String, __S(870, __c27, 6));
-    case 8:
       return S.suspend(() =>
         S.Struct({
           projectIdOrName: S.String.pipe(T.Label()),
@@ -4952,14 +4841,14 @@ function __c27(j: number): any {
           slug: S.optional(S.String.pipe(T.Query())),
           createdBy: S.optional(S.String),
           message: S.optional(S.String),
-          variants: S.optional(__S(865, __c27, 1)),
-          environments: S.optional(__S(871, __c27, 7)),
+          variants: S.optional(__S(1099, __c34, 11)),
+          environments: S.optional(__S(896, __c28, 0)),
           seed: S.optional(S.Number),
           description: S.optional(S.String),
           state: S.optional(S.String),
-          maintainerIds: S.optional(__S(1056, __c33, 0)),
+          maintainerIds: S.optional(__S(1120, __c35, 0)),
           permanent: S.optional(S.Boolean),
-          tags: S.optional(__S(1056, __c33, 0)),
+          tags: S.optional(__S(1120, __c35, 0)),
         }).pipe(
           T.Http({
             method: "PATCH",
@@ -4968,80 +4857,9 @@ function __c27(j: number): any {
           }),
         ),
       ).annotate({ identifier: "UpdateFlagRequest" });
-    case 9:
-      return S.suspend(() =>
-        S.Struct({
-          cmp: S.String,
-          cmpOptions: S.optional(__S(1092, __c34, 4)),
-          lhs: S.Unknown,
-          rhs: S.optional(S.Unknown),
-        }),
-      ).annotate({ identifier: "UpdateFlagResponseEnvironmentsValueRulesItemConditionsItem" });
-    case 10:
-      return S.Array(__S(873, __c27, 9));
-    case 11:
-      return S.suspend(() =>
-        S.Struct({
-          conditions: __S(874, __c27, 10),
-          id: S.String,
-          outcome: S.Unknown,
-        }),
-      ).annotate({ identifier: "UpdateFlagResponseEnvironmentsValueRulesItem" });
-    case 12:
-      return S.Array(__S(875, __c27, 11));
-    case 13:
-      return S.suspend(() =>
-        S.Struct({
-          active: S.Boolean,
-          fallthrough: S.Unknown,
-          pausedOutcome: __S(994, __c31, 2),
-          reuse: S.optional(__S(992, __c31, 0)),
-          revision: S.optional(S.Number),
-          rules: __S(876, __c27, 12),
-          targets: S.optional(__S(993, __c31, 1)),
-        }),
-      ).annotate({ identifier: "UpdateFlagResponseEnvironmentsValue" });
-    case 14:
-      return S.Record(S.String, __S(877, __c27, 13));
-    case 15:
-      return S.suspend(() =>
-        S.Struct({
-          description: S.optional(S.String),
-          id: S.String,
-          label: S.optional(S.String),
-          value: S.NullOr(S.Unknown),
-        }),
-      ).annotate({ identifier: "UpdateFlagResponseVariantsItem" });
-    case 16:
-      return S.Array(__S(879, __c27, 15));
-    case 17:
-      return S.suspend(() =>
-        S.Struct({
-          createdAt: S.Number,
-          createdBy: S.String,
-          description: S.optional(S.String),
-          environments: __S(878, __c27, 14),
-          id: S.String,
-          kind: S.String,
-          maintainerIds: S.optional(__S(1056, __c33, 0)),
-          ownerId: S.String,
-          permanent: S.optional(S.Boolean),
-          projectId: S.String,
-          revision: S.Number,
-          seed: S.Number,
-          seenInProduction: S.optional(S.Boolean),
-          slug: S.String,
-          state: S.String,
-          tags: S.optional(__S(1056, __c33, 0)),
-          typeName: S.String,
-          updatedAt: S.Number,
-          updatedBy: S.optional(S.String),
-          variants: __S(880, __c27, 16),
-        }),
-      ).annotate({ identifier: "UpdateFlagResponse" });
   }
 }
-function __c28(j: number): any {
+function __c29(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5050,41 +4868,12 @@ function __c28(j: number): any {
           field: S.String,
           entity: S.String,
           attribute: S.String,
-          value: __S(1088, __c34, 0),
+          value: __S(1152, __c36, 0),
         }),
       ).annotate({ identifier: "UpdateFlagSegmentRequestOperationsItem" });
     case 1:
-      return S.Array(__S(896, __c28, 0));
+      return S.Array(__S(928, __c29, 0));
     case 2:
-      return S.suspend(() =>
-        S.Struct({
-          lhs: S.Unknown,
-          cmp: S.String,
-          rhs: S.optional(S.Unknown),
-          cmpOptions: S.optional(__S(1092, __c34, 4)),
-        }),
-      ).annotate({ identifier: "UpdateFlagSegmentRequestDataRulesItemConditionsItem" });
-    case 3:
-      return S.Array(__S(898, __c28, 2));
-    case 4:
-      return S.suspend(() =>
-        S.Struct({
-          id: S.String,
-          conditions: __S(899, __c28, 3),
-          outcome: S.Unknown,
-        }),
-      ).annotate({ identifier: "UpdateFlagSegmentRequestDataRulesItem" });
-    case 5:
-      return S.Array(__S(900, __c28, 4));
-    case 6:
-      return S.suspend(() =>
-        S.Struct({
-          rules: S.optional(__S(901, __c28, 5)),
-          include: S.optional(__S(1091, __c34, 3)),
-          exclude: S.optional(__S(1091, __c34, 3)),
-        }),
-      ).annotate({ identifier: "UpdateFlagSegmentRequestData" });
-    case 7:
       return S.suspend(() =>
         S.Struct({
           projectIdOrName: S.String.pipe(T.Label()),
@@ -5092,10 +4881,10 @@ function __c28(j: number): any {
           withMetadata: S.optional(S.Boolean.pipe(T.Query())),
           teamId: S.optional(S.String.pipe(T.Query())),
           slug: S.optional(S.String.pipe(T.Query())),
-          operations: S.optional(__S(897, __c28, 1)),
+          operations: S.optional(__S(929, __c29, 1)),
           label: S.optional(S.String),
           description: S.optional(S.String),
-          data: S.optional(__S(902, __c28, 6)),
+          data: S.optional(__S(1284, __c40, 4)),
           hint: S.optional(S.String),
         }).pipe(
           T.Http({
@@ -5105,13 +4894,15 @@ function __c28(j: number): any {
           }),
         ),
       ).annotate({ identifier: "UpdateFlagSegmentRequest" });
-    case 8:
-      return S.suspend(() => S.Unknown.pipe(T.RawResponseRoot())).annotate({
+    case 3:
+      return S.Union([__S(1285, __c40, 5), __S(256, __c8, 0)]);
+    case 4:
+      return S.suspend(() => __S(931, __c29, 3).pipe(T.RawResponseRoot())).annotate({
         identifier: "UpdateFlagSegmentResponse",
       });
   }
 }
-function __c29(j: number): any {
+function __c30(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5122,25 +4913,25 @@ function __c29(j: number): any {
         }),
       ).annotate({ identifier: "UpdateFlagSettingsRequestEntitiesItemAttributesItem" });
     case 1:
-      return S.Array(__S(928, __c29, 0));
+      return S.Array(__S(960, __c30, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
           kind: S.String,
           label: S.String,
-          attributes: __S(929, __c29, 1),
+          attributes: __S(961, __c30, 1),
         }),
       ).annotate({ identifier: "UpdateFlagSettingsRequestEntitiesItem" });
     case 3:
-      return S.Array(__S(930, __c29, 2));
+      return S.Array(__S(962, __c30, 2));
     case 4:
       return S.suspend(() =>
         S.Struct({
           projectIdOrName: S.String.pipe(T.Label()),
           teamId: S.optional(S.String.pipe(T.Query())),
           slug: S.optional(S.String.pipe(T.Query())),
-          entities: S.optional(__S(931, __c29, 3)),
-          environments: S.optional(__S(1056, __c33, 0)),
+          entities: S.optional(__S(963, __c30, 3)),
+          environments: S.optional(__S(1120, __c35, 0)),
         }).pipe(
           T.Http({
             method: "PATCH",
@@ -5151,141 +4942,31 @@ function __c29(j: number): any {
       ).annotate({ identifier: "UpdateFlagSettingsRequest" });
   }
 }
-function __c30(j: number): any {
+function __c31(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          lhs: S.Unknown,
-          cmp: S.String,
-          rhs: S.optional(S.Unknown),
-          cmpOptions: S.optional(__S(1092, __c34, 4)),
-        }),
-      ).annotate({ identifier: "CreateFlagRequestEnvironmentsProductionRulesItemConditionsItem" });
-    case 1:
-      return S.Array(__S(960, __c30, 0));
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
-          id: S.String,
-          conditions: __S(961, __c30, 1),
-          outcome: S.Unknown,
-        }),
-      ).annotate({ identifier: "CreateFlagRequestEnvironmentsProductionRulesItem" });
-    case 3:
-      return S.Array(__S(962, __c30, 2));
-    case 4:
-      return S.suspend(() =>
-        S.Struct({
-          active: S.Boolean,
-          reuse: S.optional(__S(992, __c31, 0)),
-          targets: S.optional(__S(993, __c31, 1)),
-          pausedOutcome: __S(1024, __c32, 0),
-          rules: __S(963, __c30, 3),
-          fallthrough: S.Unknown,
-          revision: S.optional(S.Number),
-        }),
-      ).annotate({ identifier: "CreateFlagRequestEnvironmentsProduction" });
-    case 5:
-      return S.suspend(() =>
-        S.Struct({
-          lhs: S.Unknown,
-          cmp: S.String,
-          rhs: S.optional(S.Unknown),
-          cmpOptions: S.optional(__S(1092, __c34, 4)),
-        }),
-      ).annotate({ identifier: "CreateFlagRequestEnvironmentsPreviewRulesItemConditionsItem" });
-    case 6:
-      return S.Array(__S(965, __c30, 5));
-    case 7:
-      return S.suspend(() =>
-        S.Struct({
-          id: S.String,
-          conditions: __S(966, __c30, 6),
-          outcome: S.Unknown,
-        }),
-      ).annotate({ identifier: "CreateFlagRequestEnvironmentsPreviewRulesItem" });
-    case 8:
-      return S.Array(__S(967, __c30, 7));
-    case 9:
-      return S.suspend(() =>
-        S.Struct({
-          active: S.Boolean,
-          reuse: S.optional(__S(992, __c31, 0)),
-          targets: S.optional(__S(993, __c31, 1)),
-          pausedOutcome: __S(1024, __c32, 0),
-          rules: __S(968, __c30, 8),
-          fallthrough: S.Unknown,
-          revision: S.optional(S.Number),
-        }),
-      ).annotate({ identifier: "CreateFlagRequestEnvironmentsPreview" });
-    case 10:
-      return S.suspend(() =>
-        S.Struct({
-          lhs: S.Unknown,
-          cmp: S.String,
-          rhs: S.optional(S.Unknown),
-          cmpOptions: S.optional(__S(1092, __c34, 4)),
-        }),
-      ).annotate({ identifier: "CreateFlagRequestEnvironmentsDevelopmentRulesItemConditionsItem" });
-    case 11:
-      return S.Array(__S(970, __c30, 10));
-    case 12:
-      return S.suspend(() =>
-        S.Struct({
-          id: S.String,
-          conditions: __S(971, __c30, 11),
-          outcome: S.Unknown,
-        }),
-      ).annotate({ identifier: "CreateFlagRequestEnvironmentsDevelopmentRulesItem" });
-    case 13:
-      return S.Array(__S(972, __c30, 12));
-    case 14:
-      return S.suspend(() =>
-        S.Struct({
-          active: S.Boolean,
-          reuse: S.optional(__S(992, __c31, 0)),
-          targets: S.optional(__S(993, __c31, 1)),
-          pausedOutcome: __S(1024, __c32, 0),
-          rules: __S(973, __c30, 13),
-          fallthrough: S.Unknown,
-          revision: S.optional(S.Number),
-        }),
-      ).annotate({ identifier: "CreateFlagRequestEnvironmentsDevelopment" });
-    case 15:
-      return S.suspend(() =>
-        S.Struct({
-          production: __S(964, __c30, 4),
-          preview: __S(969, __c30, 9),
-          development: __S(974, __c30, 14),
+          production: __S(1096, __c34, 8),
+          preview: __S(1096, __c34, 8),
+          development: __S(1096, __c34, 8),
         }),
       ).annotate({ identifier: "CreateFlagRequestEnvironments" });
-    case 16:
-      return S.suspend(() =>
-        S.Struct({
-          id: S.String,
-          label: S.optional(S.String),
-          description: S.optional(S.String),
-          value: S.Unknown,
-        }),
-      ).annotate({ identifier: "CreateFlagRequestVariantsItem" });
-    case 17:
-      return S.Array(__S(976, __c30, 16));
-    case 18:
+    case 1:
       return S.suspend(() =>
         S.Struct({
           projectIdOrName: S.String.pipe(T.Label()),
           teamId: S.optional(S.String.pipe(T.Query())),
           slug: S.optional(S.String.pipe(T.Query())),
-          environments: __S(975, __c30, 15),
+          environments: __S(992, __c31, 0),
           kind: S.String,
-          variants: S.optional(__S(977, __c30, 17)),
+          variants: S.optional(__S(1099, __c34, 11)),
           seed: S.optional(S.Number),
           description: S.optional(S.String),
           state: S.optional(S.String),
-          maintainerIds: S.optional(__S(1056, __c33, 0)),
+          maintainerIds: S.optional(__S(1120, __c35, 0)),
           permanent: S.optional(S.Boolean),
-          tags: S.optional(__S(1056, __c33, 0)),
+          tags: S.optional(__S(1120, __c35, 0)),
         }).pipe(
           T.Http({
             method: "PUT",
@@ -5294,80 +4975,17 @@ function __c30(j: number): any {
           }),
         ),
       ).annotate({ identifier: "CreateFlagRequest" });
-    case 19:
-      return S.suspend(() =>
-        S.Struct({
-          cmp: S.String,
-          cmpOptions: S.optional(__S(1092, __c34, 4)),
-          lhs: S.Unknown,
-          rhs: S.optional(S.Unknown),
-        }),
-      ).annotate({ identifier: "CreateFlagResponseEnvironmentsValueRulesItemConditionsItem" });
-    case 20:
-      return S.Array(__S(979, __c30, 19));
-    case 21:
-      return S.suspend(() =>
-        S.Struct({
-          conditions: __S(980, __c30, 20),
-          id: S.String,
-          outcome: S.Unknown,
-        }),
-      ).annotate({ identifier: "CreateFlagResponseEnvironmentsValueRulesItem" });
-    case 22:
-      return S.Array(__S(981, __c30, 21));
-    case 23:
-      return S.suspend(() =>
-        S.Struct({
-          active: S.Boolean,
-          fallthrough: S.Unknown,
-          pausedOutcome: __S(994, __c31, 2),
-          reuse: S.optional(__S(992, __c31, 0)),
-          revision: S.optional(S.Number),
-          rules: __S(982, __c30, 22),
-          targets: S.optional(__S(993, __c31, 1)),
-        }),
-      ).annotate({ identifier: "CreateFlagResponseEnvironmentsValue" });
-    case 24:
-      return S.Record(S.String, __S(983, __c30, 23));
-    case 25:
-      return S.suspend(() =>
-        S.Struct({
-          description: S.optional(S.String),
-          id: S.String,
-          label: S.optional(S.String),
-          value: S.NullOr(S.Unknown),
-        }),
-      ).annotate({ identifier: "CreateFlagResponseVariantsItem" });
-    case 26:
-      return S.Array(__S(985, __c30, 25));
-    case 27:
-      return S.suspend(() =>
-        S.Struct({
-          createdAt: S.Number,
-          createdBy: S.String,
-          description: S.optional(S.String),
-          environments: __S(984, __c30, 24),
-          id: S.String,
-          kind: S.String,
-          maintainerIds: S.optional(__S(1056, __c33, 0)),
-          ownerId: S.String,
-          permanent: S.optional(S.Boolean),
-          projectId: S.String,
-          revision: S.Number,
-          seed: S.Number,
-          seenInProduction: S.optional(S.Boolean),
-          slug: S.String,
-          state: S.String,
-          tags: S.optional(__S(1056, __c33, 0)),
-          typeName: S.String,
-          updatedAt: S.Number,
-          updatedBy: S.optional(S.String),
-          variants: __S(986, __c30, 26),
-        }),
-      ).annotate({ identifier: "CreateFlagResponse" });
   }
 }
-function __c31(j: number): any {
+function __c32(j: number): any {
+  switch (j) {
+    case 0:
+      return S.Array(S.Unknown);
+    case 1:
+      return S.Record(S.String, S.Unknown);
+  }
+}
+function __c33(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5377,17 +4995,89 @@ function __c31(j: number): any {
         }),
       ).annotate({ identifier: "CreateFlagRequestEnvironmentsProductionReuse" });
     case 1:
-      return S.Record(S.String, __S(1091, __c34, 3));
+      return S.Record(S.String, __S(1155, __c36, 3));
     case 2:
+      return S.Record(S.String, S.Number);
+    case 3:
       return S.suspend(() =>
         S.Struct({
           type: S.String,
           variantId: S.String,
         }),
       ).annotate({ identifier: "CreateFlagResponseEnvironmentsValueFallthroughCase0" });
+    case 4:
+      return S.suspend(() =>
+        S.Struct({
+          base: __S(1161, __c36, 9),
+          defaultVariantId: S.String,
+          type: S.String,
+          weights: __S(1058, __c33, 2),
+        }),
+      ).annotate({ identifier: "CreateFlagResponseEnvironmentsValueFallthroughCase1" });
+    case 5:
+      return S.suspend(() =>
+        S.Struct({
+          durationMs: S.Number,
+          promille: S.Number,
+        }),
+      ).annotate({ identifier: "CreateFlagResponseEnvironmentsValueFallthroughCase2SlotsItem" });
+    case 6:
+      return S.Array(__S(1061, __c33, 5));
+    case 7:
+      return S.suspend(() =>
+        S.Struct({
+          base: __S(1161, __c36, 9),
+          defaultVariantId: S.String,
+          finalPromille: S.optional(S.Number),
+          rollFromVariantId: S.String,
+          rollToVariantId: S.String,
+          slots: __S(1062, __c33, 6),
+          startTimestamp: S.Number,
+          type: S.String,
+        }),
+      ).annotate({ identifier: "CreateFlagResponseEnvironmentsValueFallthroughCase2" });
+    case 8:
+      return S.Union([__S(1059, __c33, 3), __S(1060, __c33, 4), __S(1063, __c33, 7)]);
+    case 9:
+      return S.suspend(() =>
+        S.Struct({
+          conditions: __S(1168, __c36, 16),
+          id: S.String,
+          outcome: __S(1064, __c33, 8),
+        }),
+      ).annotate({ identifier: "CreateFlagResponseEnvironmentsValueRulesItem" });
+    case 10:
+      return S.Array(__S(1065, __c33, 9));
+    case 11:
+      return S.suspend(() =>
+        S.Struct({
+          active: S.Boolean,
+          fallthrough: __S(1064, __c33, 8),
+          pausedOutcome: __S(1059, __c33, 3),
+          reuse: S.optional(__S(1056, __c33, 0)),
+          revision: S.optional(S.Number),
+          rules: __S(1066, __c33, 10),
+          targets: S.optional(__S(1057, __c33, 1)),
+        }),
+      ).annotate({ identifier: "CreateFlagResponseEnvironmentsValue" });
+    case 12:
+      return S.Record(S.String, __S(1067, __c33, 11));
+    case 13:
+      return S.Union([S.String, S.Number, __S(1025, __c32, 1), __S(1024, __c32, 0), S.Boolean]);
+    case 14:
+      return S.suspend(() =>
+        S.Struct({
+          description: S.optional(S.String),
+          id: S.String,
+          label: S.optional(S.String),
+          value: S.NullOr(__S(1069, __c33, 13)),
+        }),
+      ).annotate({ identifier: "CreateFlagResponseVariantsItem" });
+    case 15:
+      return S.Array(__S(1070, __c33, 14));
   }
 }
-function __c32(j: number): any {
+function __c34(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5396,15 +5086,110 @@ function __c32(j: number): any {
           variantId: S.String,
         }),
       ).annotate({ identifier: "CreateFlagRequestEnvironmentsProductionPausedOutcome" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          type: S.Unknown,
+          base: __S(1185, __c37, 1),
+          weights: __S(1058, __c33, 2),
+          defaultVariantId: S.String,
+        }),
+      ).annotate({ identifier: "CreateFlagRequestEnvironmentsProductionRulesItemOutcomeCase1" });
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          promille: S.Number,
+          durationMs: S.Number,
+        }),
+      ).annotate({
+        identifier: "CreateFlagRequestEnvironmentsProductionRulesItemOutcomeCase2SlotsItem",
+      });
+    case 3:
+      return S.Array(__S(1090, __c34, 2));
+    case 4:
+      return S.suspend(() =>
+        S.Struct({
+          type: S.Unknown,
+          base: __S(1185, __c37, 1),
+          startTimestamp: S.Number,
+          rollFromVariantId: S.String,
+          rollToVariantId: S.String,
+          defaultVariantId: S.String,
+          slots: __S(1091, __c34, 3),
+          finalPromille: S.optional(S.Number),
+        }),
+      ).annotate({ identifier: "CreateFlagRequestEnvironmentsProductionRulesItemOutcomeCase2" });
+    case 5:
+      return S.Union([__S(1088, __c34, 0), __S(1089, __c34, 1), __S(1092, __c34, 4)]);
+    case 6:
+      return S.suspend(() =>
+        S.Struct({
+          id: S.String,
+          conditions: __S(1191, __c37, 7),
+          outcome: __S(1093, __c34, 5),
+        }),
+      ).annotate({ identifier: "CreateFlagRequestEnvironmentsProductionRulesItem" });
+    case 7:
+      return S.Array(__S(1094, __c34, 6));
+    case 8:
+      return S.suspend(() =>
+        S.Struct({
+          active: S.Boolean,
+          reuse: S.optional(__S(1056, __c33, 0)),
+          targets: S.optional(__S(1057, __c33, 1)),
+          pausedOutcome: __S(1088, __c34, 0),
+          rules: __S(1095, __c34, 7),
+          fallthrough: __S(1093, __c34, 5),
+          revision: S.optional(S.Number),
+        }),
+      ).annotate({ identifier: "CreateFlagRequestEnvironmentsProduction" });
+    case 9:
+      return S.Union([S.String, S.Number, S.Boolean, S.Unknown, __S(1024, __c32, 0)]);
+    case 10:
+      return S.suspend(() =>
+        S.Struct({
+          id: S.String,
+          label: S.optional(S.String),
+          description: S.optional(S.String),
+          value: __S(1097, __c34, 9),
+        }),
+      ).annotate({ identifier: "CreateFlagRequestVariantsItem" });
+    case 11:
+      return S.Array(__S(1098, __c34, 10));
+    case 12:
+      return S.suspend(() =>
+        S.Struct({
+          createdAt: S.Number,
+          createdBy: S.String,
+          description: S.optional(S.String),
+          environments: __S(1068, __c33, 12),
+          id: S.String,
+          kind: S.String,
+          maintainerIds: S.optional(__S(1120, __c35, 0)),
+          ownerId: S.String,
+          permanent: S.optional(S.Boolean),
+          projectId: S.String,
+          revision: S.Number,
+          seed: S.Number,
+          seenInProduction: S.optional(S.Boolean),
+          slug: S.String,
+          state: S.String,
+          tags: S.optional(__S(1120, __c35, 0)),
+          typeName: S.String,
+          updatedAt: S.Number,
+          updatedBy: S.optional(S.String),
+          variants: __S(1071, __c33, 15),
+        }),
+      ).annotate({ identifier: "CreateFlagResponse" });
   }
 }
-function __c33(j: number): any {
+function __c35(j: number): any {
   switch (j) {
     case 0:
       return S.Array(S.String);
   }
 }
-function __c34(j: number): any {
+function __c36(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5416,12 +5201,38 @@ function __c34(j: number): any {
         identifier: "CreateFlagRequestEnvironmentsProductionTargetsValueValueValueItem",
       });
     case 1:
-      return S.Array(__S(1088, __c34, 0));
+      return S.Array(__S(1152, __c36, 0));
     case 2:
-      return S.Record(S.String, __S(1089, __c34, 1));
+      return S.Record(S.String, __S(1153, __c36, 1));
     case 3:
-      return S.Record(S.String, __S(1090, __c34, 2));
+      return S.Record(S.String, __S(1154, __c36, 2));
     case 4:
+      return S.suspend(() =>
+        S.Struct({
+          label: S.optional(S.String),
+          note: S.optional(S.String),
+          value: S.Number,
+        }),
+      ).annotate({
+        identifier:
+          "CreateFlagRequestEnvironmentsProductionRulesItemConditionsItemRhsCase0ItemsItemCase0",
+      });
+    case 5:
+      return S.suspend(() =>
+        S.Struct({
+          label: S.optional(S.String),
+          note: S.optional(S.String),
+          value: S.String,
+        }),
+      ).annotate({
+        identifier:
+          "CreateFlagRequestEnvironmentsProductionRulesItemConditionsItemRhsCase0ItemsItemCase1",
+      });
+    case 6:
+      return S.Union([__S(1156, __c36, 4), __S(1157, __c36, 5)]);
+    case 7:
+      return S.Array(__S(1158, __c36, 6));
+    case 8:
       return S.suspend(() =>
         S.Struct({
           ignoreCase: S.optional(S.Boolean),
@@ -5429,40 +5240,117 @@ function __c34(j: number): any {
       ).annotate({
         identifier: "CreateFlagRequestEnvironmentsProductionRulesItemConditionsItemCmpOptions",
       });
+    case 9:
+      return S.suspend(() =>
+        S.Struct({
+          attribute: S.String,
+          kind: S.String,
+          type: S.String,
+        }),
+      ).annotate({ identifier: "CreateFlagResponseEnvironmentsValueFallthroughCase1Base" });
+    case 10:
+      return S.suspend(() =>
+        S.Struct({
+          type: S.String,
+        }),
+      ).annotate({
+        identifier: "CreateFlagResponseEnvironmentsValueRulesItemConditionsItemLhsCase0",
+      });
+    case 11:
+      return S.Union([__S(1162, __c36, 10), __S(1161, __c36, 9)]);
+    case 12:
+      return S.suspend(() =>
+        S.Struct({
+          items: __S(1159, __c36, 7),
+          type: S.String,
+        }),
+      ).annotate({
+        identifier: "CreateFlagResponseEnvironmentsValueRulesItemConditionsItemRhsCase2",
+      });
+    case 13:
+      return S.suspend(() =>
+        S.Struct({
+          flags: S.String,
+          pattern: S.String,
+          type: S.String,
+        }),
+      ).annotate({
+        identifier: "CreateFlagResponseEnvironmentsValueRulesItemConditionsItemRhsCase3",
+      });
+    case 14:
+      return S.Union([S.String, S.Number, __S(1164, __c36, 12), __S(1165, __c36, 13), S.Boolean]);
+    case 15:
+      return S.suspend(() =>
+        S.Struct({
+          cmp: S.String,
+          cmpOptions: S.optional(__S(1160, __c36, 8)),
+          lhs: __S(1163, __c36, 11),
+          rhs: S.optional(__S(1166, __c36, 14)),
+        }),
+      ).annotate({ identifier: "CreateFlagResponseEnvironmentsValueRulesItemConditionsItem" });
+    case 16:
+      return S.Array(__S(1167, __c36, 15));
   }
 }
-function __c35(j: number): any {
+function __c37(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          lhs: S.Unknown,
-          cmp: S.String,
-          rhs: S.optional(S.Unknown),
-          cmpOptions: S.optional(__S(1092, __c34, 4)),
+          type: S.Unknown,
         }),
-      ).annotate({ identifier: "CreateFlagSegmentRequestDataRulesItemConditionsItem" });
+      ).annotate({
+        identifier: "CreateFlagRequestEnvironmentsProductionRulesItemConditionsItemLhsCase0",
+      });
     case 1:
-      return S.Array(__S(1120, __c35, 0));
-    case 2:
       return S.suspend(() =>
         S.Struct({
-          id: S.String,
-          conditions: __S(1121, __c35, 1),
-          outcome: S.Unknown,
+          type: S.Unknown,
+          kind: S.String,
+          attribute: S.String,
         }),
-      ).annotate({ identifier: "CreateFlagSegmentRequestDataRulesItem" });
+      ).annotate({
+        identifier: "CreateFlagRequestEnvironmentsProductionRulesItemConditionsItemLhsCase1",
+      });
+    case 2:
+      return S.Union([__S(1184, __c37, 0), __S(1185, __c37, 1)]);
     case 3:
-      return S.Array(__S(1122, __c35, 2));
+      return S.suspend(() =>
+        S.Struct({
+          type: S.String,
+          items: __S(1159, __c36, 7),
+        }),
+      ).annotate({
+        identifier: "CreateFlagRequestEnvironmentsProductionRulesItemConditionsItemRhsCase0",
+      });
     case 4:
       return S.suspend(() =>
         S.Struct({
-          rules: S.optional(__S(1123, __c35, 3)),
-          include: S.optional(__S(1091, __c34, 3)),
-          exclude: S.optional(__S(1091, __c34, 3)),
+          type: S.Unknown,
+          pattern: S.String,
+          flags: S.String,
         }),
-      ).annotate({ identifier: "CreateFlagSegmentRequestData" });
+      ).annotate({
+        identifier: "CreateFlagRequestEnvironmentsProductionRulesItemConditionsItemRhsCase1",
+      });
     case 5:
+      return S.Union([__S(1187, __c37, 3), __S(1188, __c37, 4), S.String, S.Number, S.Boolean]);
+    case 6:
+      return S.suspend(() =>
+        S.Struct({
+          lhs: __S(1186, __c37, 2),
+          cmp: S.String,
+          rhs: S.optional(__S(1189, __c37, 5)),
+          cmpOptions: S.optional(__S(1160, __c36, 8)),
+        }),
+      ).annotate({ identifier: "CreateFlagRequestEnvironmentsProductionRulesItemConditionsItem" });
+    case 7:
+      return S.Array(__S(1190, __c37, 6));
+  }
+}
+function __c38(j: number): any {
+  switch (j) {
+    case 0:
       return S.suspend(() =>
         S.Struct({
           projectIdOrName: S.String.pipe(T.Label()),
@@ -5471,7 +5359,7 @@ function __c35(j: number): any {
           createdBy: S.optional(S.String),
           label: S.String,
           description: S.optional(S.String),
-          data: __S(1124, __c35, 4),
+          data: __S(1284, __c40, 4),
           hint: S.String,
         }).pipe(
           T.Http({
@@ -5481,41 +5369,76 @@ function __c35(j: number): any {
           }),
         ),
       ).annotate({ identifier: "CreateFlagSegmentRequest" });
-    case 6:
+  }
+}
+function __c39(j: number): any {
+  switch (j) {
+    case 0:
       return S.suspend(() =>
         S.Struct({
-          cmp: S.String,
-          cmpOptions: S.optional(__S(1092, __c34, 4)),
-          lhs: S.Unknown,
-          rhs: S.optional(S.Unknown),
+          base: __S(1161, __c36, 9),
+          passPromille: S.Number,
+          type: S.String,
         }),
-      ).annotate({ identifier: "CreateFlagSegmentResponseDataRulesItemConditionsItem" });
-    case 7:
-      return S.Array(__S(1126, __c35, 6));
-    case 8:
+      ).annotate({ identifier: "CreateFlagSegmentResponseDataRulesItemOutcomeCase1" });
+    case 1:
+      return S.Union([__S(1162, __c36, 10), __S(1248, __c39, 0)]);
+    case 2:
       return S.suspend(() =>
         S.Struct({
-          conditions: __S(1127, __c35, 7),
+          conditions: __S(1168, __c36, 16),
           id: S.String,
-          outcome: S.Unknown,
+          outcome: __S(1249, __c39, 1),
         }),
       ).annotate({ identifier: "CreateFlagSegmentResponseDataRulesItem" });
-    case 9:
-      return S.Array(__S(1128, __c35, 8));
-    case 10:
+    case 3:
+      return S.Array(__S(1250, __c39, 2));
+    case 4:
       return S.suspend(() =>
         S.Struct({
-          exclude: S.optional(__S(1091, __c34, 3)),
-          include: S.optional(__S(1091, __c34, 3)),
-          rules: S.optional(__S(1129, __c35, 9)),
+          exclude: S.optional(__S(1155, __c36, 3)),
+          include: S.optional(__S(1155, __c36, 3)),
+          rules: S.optional(__S(1251, __c39, 3)),
         }),
       ).annotate({ identifier: "CreateFlagSegmentResponseData" });
-    case 11:
+  }
+}
+function __c40(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          type: S.Unknown,
+          base: __S(1185, __c37, 1),
+          passPromille: S.Number,
+        }),
+      ).annotate({ identifier: "CreateFlagSegmentRequestDataRulesItemOutcomeCase1" });
+    case 1:
+      return S.Union([__S(1184, __c37, 0), __S(1280, __c40, 0)]);
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          id: S.String,
+          conditions: __S(1191, __c37, 7),
+          outcome: __S(1281, __c40, 1),
+        }),
+      ).annotate({ identifier: "CreateFlagSegmentRequestDataRulesItem" });
+    case 3:
+      return S.Array(__S(1282, __c40, 2));
+    case 4:
+      return S.suspend(() =>
+        S.Struct({
+          rules: S.optional(__S(1283, __c40, 3)),
+          include: S.optional(__S(1155, __c36, 3)),
+          exclude: S.optional(__S(1155, __c36, 3)),
+        }),
+      ).annotate({ identifier: "CreateFlagSegmentRequestData" });
+    case 5:
       return S.suspend(() =>
         S.Struct({
           createdAt: S.Number,
           createdBy: S.optional(S.String),
-          data: __S(1130, __c35, 10),
+          data: __S(1252, __c39, 4),
           description: S.optional(S.String),
           hint: S.String,
           id: S.String,
@@ -5524,13 +5447,13 @@ function __c35(j: number): any {
           slug: S.String,
           typeName: S.String,
           updatedAt: S.Number,
-          usedByFlags: S.optional(__S(1056, __c33, 0)),
-          usedBySegments: S.optional(__S(1056, __c33, 0)),
+          usedByFlags: S.optional(__S(1120, __c35, 0)),
+          usedBySegments: S.optional(__S(1120, __c35, 0)),
         }),
       ).annotate({ identifier: "CreateFlagSegmentResponse" });
   }
 }
-function __c36(j: number): any {
+function __c41(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5560,7 +5483,7 @@ function __c36(j: number): any {
       ).annotate({ identifier: "CreateFlagsProjectConnectionResponse" });
   }
 }
-function __c37(j: number): any {
+function __c42(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5598,7 +5521,7 @@ function __c37(j: number): any {
       ).annotate({ identifier: "FlagsSdkKeyWithSecrets" });
   }
 }
-function __c38(j: number): any {
+function __c43(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5619,7 +5542,7 @@ function __c38(j: number): any {
       ).annotate({ identifier: "DeleteFlagRequest" });
   }
 }
-function __c39(j: number): any {
+function __c44(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() => S.Struct({})).annotate({ identifier: "DeleteFlagResponse" });

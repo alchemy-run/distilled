@@ -22,7 +22,7 @@ number.
    it by hand in a new `src/*.ts` module, even with core's `API.make*`
    builders. Hand-written operations are only for SDKs that have no spec and
    write every operation by hand. Example: Meta's `GET /search` and
-   `GET /ads_archive` go in `packages/meta-business/patches/`, like
+   `GET /ads_archive` go in `packages/meta/patches/graph/`, like
    `packages/doppler/patches/cli-auth.patch.json` adds the Doppler CLI login
    operations.
 2. **Do not edit generated files.** `packages/*/src/services/` comes only from
@@ -187,6 +187,11 @@ number.
     `loadModule(() => import("./token-operation.ts"))`; #2645 moved 9 such
     calls in 7 SDKs and lists what changed for callers. A hand-built
     `POST /oauth/token` in `credentials.ts` is not accepted.
+21. **Support only the latest version.** An SDK supports the latest version
+    of its provider's API and server. Do not add version negotiation, a
+    fallback or a compatibility branch for an older one. Example: #4173 made
+    the Docker SDK ask the daemon for its API version, so that older Docker
+    releases worked, and was closed.
 
 ## Getting the repo
 
@@ -266,7 +271,7 @@ same condition. Tests use vitest: `pnpm vitest run
 ## Things that will surprise you
 
 - **The generator is its own package.** `packages/dev`
-  (`@distilled.cloud/dev`, private, never published) holds the codegen
+  (`@distilled.cloud/dev`) holds the codegen
   (`src/codegen/`) and the SDK test helpers (`src/testing.ts`). Packages list
   it in `devDependencies`; no SDK imports it at runtime. `@distilled.cloud/core`
   is the runtime only.

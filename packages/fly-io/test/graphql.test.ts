@@ -32,7 +32,9 @@ const respondWith = (status: number, body: string) => {
   const layer = GraphQLLive.pipe(
     Layer.provideMerge(http),
     Layer.provideMerge(
-      credentials({ apiKey: Redacted.make("fly-token"), apiBaseUrl: "https://machines.test" }),
+      Layer.orDie(
+        credentials({ apiKey: Redacted.make("fly-token"), apiBaseUrl: "https://machines.test" }),
+      ),
     ),
   );
   return { layer, seen };

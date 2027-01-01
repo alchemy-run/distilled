@@ -1,0 +1,75 @@
+{
+  "description": "`MonitorV2Schedule` is an object with `interval`, `cron` and `timezone` whose `oneOf` only says which of them go together (https://api.keenable.ai/openapi.json 0.1.94). The converter reads that `oneOf` as the whole type and gives a Document, so `schedule` took and returned `unknown`. Model the object from its `properties`.",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/shapes/com.keenable.api#MonitorV2ScheduleObject",
+      "value": {
+        "type": "structure",
+        "members": {
+          "interval": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#documentation": "A delivery every N, counted from the last delivery. One unit, `m` (minutes), `h`, `d` or `w`: `90m`, not `1h30m`. From `5m` to `520w`."
+            }
+          },
+          "cron": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#documentation": "5-field cron (minute hour day-of-month month day-of-week), at least 5 minutes apart."
+            }
+          },
+          "timezone": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#documentation": "IANA time zone for `cron`; UTC when left out. Only with `cron`."
+            }
+          }
+        },
+        "traits": {
+          "smithy.api#documentation": "A schedule object: exactly one of `interval` or `cron`."
+        }
+      }
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.keenable.api#MonitorV2Schedule2/members/MonitorV2Schedule/target",
+      "value": "com.keenable.api#MonitorV2ScheduleObject"
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.keenable.api#MonitorV2CreateRequestSchedule/members/MonitorV2Schedule/target",
+      "value": "com.keenable.api#MonitorV2ScheduleObject"
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.keenable.api#MonitorV2WithSecretSchedule/members/MonitorV2Schedule/target",
+      "value": "com.keenable.api#MonitorV2ScheduleObject"
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.keenable.api#MonitorV2UpdateRequestSchedule/members/MonitorV2Schedule/target",
+      "value": "com.keenable.api#MonitorV2ScheduleObject"
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.keenable.api#MonitorV2DeletedSchedule/members/MonitorV2Schedule/target",
+      "value": "com.keenable.api#MonitorV2ScheduleObject"
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.keenable.api#MonitorsV2UpdateRequestSchedule/members/MonitorV2Schedule/target",
+      "value": "com.keenable.api#MonitorV2ScheduleObject"
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.keenable.api#MonitorsV2UpdateResponseSchedule/members/MonitorV2Schedule/target",
+      "value": "com.keenable.api#MonitorV2ScheduleObject"
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.keenable.api#MonitorsV2DeleteResponseSchedule/members/MonitorV2Schedule/target",
+      "value": "com.keenable.api#MonitorV2ScheduleObject"
+    }
+  ]
+}

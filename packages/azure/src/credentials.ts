@@ -33,9 +33,11 @@
 
 import * as EffectConfig from "@distilled.cloud/core/config";
 import { ConfigError } from "@distilled.cloud/core/errors";
-import { encodeLabel } from "@distilled.cloud/core/protocol-http";
+import { checkBaseUrl, encodeLabel } from "@distilled.cloud/core/protocol-http";
+import * as Send from "@distilled.cloud/core/send";
 import { refreshing } from "@distilled.cloud/core/token-cache";
 import * as Clock from "effect/Clock";
+import * as Duration from "effect/Duration";
 import * as Effect from "effect/Effect";
 import * as FetchHttpClient from "effect/http/FetchHttpClient";
 import * as HttpClient from "effect/http/HttpClient";
@@ -55,6 +57,7 @@ import {
   ManagedIdentityUnavailable,
   TokenRequestFailed,
 } from "./credentials-service.ts";
+import { atLeastServerWait, azureRetryAfter } from "./retry-after.ts";
 
 export * from "./credentials-service.ts";
 
@@ -150,6 +153,8 @@ interface TokenResponse {
   readonly status: number;
   /** The parsed JSON body, or `undefined` when the body is not JSON. */
   readonly body: Record<string, unknown> | undefined;
+  /** The server's wait before a retry (`Retry-After` and Azure's ms headers). */
+  readonly retryAfter: Duration.Duration | undefined;
 }
 
 /** A transport failure (connection refused, DNS, timeout); never a response. */
@@ -163,9 +168,13 @@ const send = (
   request: HttpClientRequest.HttpClientRequest,
   timeoutMs: number,
 ): Effect.Effect<TokenResponse, Unreachable> =>
-  HttpClient.execute(request).pipe(
+  Effect.flatMap(HttpClient.HttpClient, (client) => Send.execute(client, request)).pipe(
     Effect.flatMap((response) =>
-      Effect.map(response.text, (text) => ({ status: response.status, body: parseJson(text) })),
+      Effect.map(response.text, (text) => ({
+        status: response.status,
+        body: parseJson(text),
+        retryAfter: azureRetryAfter(response.headers),
+      })),
     ),
     Effect.timeout(timeoutMs),
     Effect.mapError((cause): Unreachable => ({
@@ -189,6 +198,12 @@ const parseJson = (text: string): Record<string, unknown> | undefined => {
   }
 };
 
+/** A transient status, retried; the last one is returned when retries run out. */
+interface Transient {
+  readonly _tag: "Transient";
+  readonly response: TokenResponse;
+}
+
 /** Statuses a token endpoint answers transiently (IMDS also uses 404 and 410 while starting). */
 const isTransientStatus = (status: number, imds: boolean) =>
   status === 429 || status >= 500 || (imds && (status === 404 || status === 410));
@@ -196,7 +211,8 @@ const isTransientStatus = (status: number, imds: boolean) =>
 /**
  * Send with bounded retries: transport failures briefly ({@link TOKEN_RETRY};
  * a host with no identity endpoint fails fast), transient statuses on the
- * endpoint's own schedule ({@link IMDS_RETRY} for IMDS). Returns the last
+ * endpoint's own schedule ({@link IMDS_RETRY} for IMDS), waiting at least
+ * the server's `Retry-After`. Returns the last
  * response, or the transport failure once retries run out.
  */
 const sendWithRetry = (
@@ -207,11 +223,16 @@ const sendWithRetry = (
     Effect.retry(TOKEN_RETRY),
     Effect.flatMap((response) =>
       isTransientStatus(response.status, options.imds)
-        ? Effect.fail({ _tag: "Transient" as const, response })
+        ? Effect.fail<Transient>({ _tag: "Transient", response })
         : Effect.succeed(response),
     ),
     Effect.retry({
-      ...(options.imds ? IMDS_RETRY : TOKEN_RETRY),
+      times: (options.imds ? IMDS_RETRY : TOKEN_RETRY).times,
+      schedule: atLeastServerWait(
+        (options.imds ? IMDS_RETRY : TOKEN_RETRY).schedule,
+        (e: Unreachable | Transient) =>
+          e._tag === "Transient" ? e.response.retryAfter : undefined,
+      ),
       while: (e) => e._tag === "Transient",
     }),
     // Out of retries on a transient status: the caller reports that response.
@@ -287,12 +308,17 @@ const tokenEndpoint = (
   tenantId: string,
 ): Effect.Effect<string, ConfigError> =>
   encodeLabel("tenantId", tenantId).pipe(
-    Effect.map((tenant) => `${authorityHost.replace(/\/+$/, "")}/${tenant}/oauth2/v2.0/token`),
     Effect.mapError(
       () =>
         new ConfigError({
           message: `The configured tenantId ${JSON.stringify(String(tenantId))} cannot be a URL path segment`,
         }),
+    ),
+    Effect.flatMap((tenant) =>
+      Effect.map(
+        checkBaseUrl("Azure authorityHost", authorityHost),
+        (authority) => `${authority}/${tenant}/oauth2/v2.0/token`,
+      ),
     ),
   );
 
@@ -391,27 +417,51 @@ const layer = (config: Effect.Effect<Config, ConfigError>): Layer.Layer<Credenti
     Effect.map(Effect.flatMap(config, check), (checked) => Effect.succeed(checked)),
   );
 
+const ENVIRONMENT = [
+  "AZURE_TENANT_ID",
+  "AZURE_CLIENT_ID",
+  "AZURE_CLIENT_SECRET",
+  "AZURE_SUBSCRIPTION_ID",
+  "AZURE_API_BASE_URL",
+  "AZURE_AUTHORITY_HOST",
+  "AZURE_FEDERATED_TOKEN_FILE",
+  "AZURE_BEARER_TOKEN",
+  "IDENTITY_ENDPOINT",
+  "IDENTITY_HEADER",
+] as const;
+
 /**
- * The config `resolve` returns, resolved by the first build of a layer value
- * and kept for the builds after it, so they share one token cache
- * (AGENTS.md rule 16).
+ * The config `resolve` returns, kept with the environment it was resolved
+ * under. Builds of a layer value under the same environment share one token
+ * cache (AGENTS.md rule 16); a build under another environment resolves
+ * again.
  */
 const resolvedOnce = (
   resolve: Effect.Effect<Effect.Effect<Config, ConfigError>, ConfigError>,
 ): Effect.Effect<Config, ConfigError> => {
-  let kept: Effect.Effect<Config, ConfigError> | undefined;
-  return Effect.suspend(() =>
-    kept !== undefined
-      ? kept
-      : resolve.pipe(
-          Effect.flatMap((config) =>
-            Effect.suspend(() => {
-              // A concurrent first build may have resolved already; keep one.
-              kept ??= config;
-              return kept;
-            }),
-          ),
+  let kept:
+    | {
+        readonly environment: ReadonlyArray<string | undefined>;
+        readonly config: Effect.Effect<Config, ConfigError>;
+      }
+    | undefined;
+  const keptFor = (environment: ReadonlyArray<string | undefined>) =>
+    kept !== undefined && kept.environment.every((value, i) => value === environment[i])
+      ? kept.config
+      : undefined;
+  return Effect.flatMap(Effect.forEach(ENVIRONMENT, optionalEnv), (environment) =>
+    Effect.suspend(
+      () =>
+        keptFor(environment) ??
+        Effect.flatMap(resolve, (config) =>
+          Effect.suspend(() => {
+            const concurrent = keptFor(environment);
+            if (concurrent !== undefined) return concurrent;
+            kept = { environment, config };
+            return config;
+          }),
         ),
+    ),
   );
 };
 
@@ -455,7 +505,9 @@ export interface ManagedIdentityOptions {
  * Environment variable `name`, or `undefined` when it is not set. A
  * `ConfigProvider` that cannot read its source fails with `ConfigError`.
  */
-const optionalEnv = (name: string): Effect.Effect<string | undefined, ConfigError> =>
+const optionalEnv = (
+  name: (typeof ENVIRONMENT)[number],
+): Effect.Effect<string | undefined, ConfigError> =>
   EffectConfig.option(EffectConfig.String(name)).pipe(
     Effect.map(Option.getOrUndefined),
     Effect.mapError(
@@ -706,7 +758,7 @@ const clientAssertionConfig = (
  * its service account is federated with (`AZURE_CLIENT_ID`,
  * `AZURE_TENANT_ID`). {@link fromManagedIdentity} uses it too when the
  * workload identity webhook set those variables. The environment is read
- * once, when the layer is built.
+ * when the layer is built.
  *
  * @example
  * ```ts
@@ -737,7 +789,7 @@ export const fromWorkloadIdentity = (
               options.subscriptionId !== undefined
                 ? Effect.succeed(options.subscriptionId)
                 : subscriptionFromEnv,
-            tenantId: options.tenantId,
+            tenantId: options.tenantId ?? resolved?.tenantId,
             apiBaseUrl: options.apiBaseUrl,
           },
         );
@@ -843,7 +895,7 @@ const managedIdentityConfig = (options: ManagedIdentityOptions) =>
         options.subscriptionId !== undefined
           ? Effect.succeed(options.subscriptionId)
           : subscriptionFromEnv,
-      tenantId: options.tenantId,
+      tenantId: options.tenantId ?? host.workload?.tenantId,
       apiBaseUrl: options.apiBaseUrl,
     }),
   );
@@ -853,8 +905,7 @@ const managedIdentityConfig = (options: ManagedIdentityOptions) =>
  * Container Apps serve tokens at `IDENTITY_ENDPOINT` (api-version
  * 2019-08-01, `X-IDENTITY-HEADER`); VMs and AKS at the instance metadata
  * service (api-version 2018-02-01, `Metadata: true`). `clientId` selects a
- * user-assigned identity. The environment is read once, when the layer is
- * built.
+ * user-assigned identity. The environment is read when the layer is built.
  *
  * @example
  * ```ts
@@ -966,9 +1017,9 @@ const imdsAnswers: Effect.Effect<boolean> = /*@__PURE__*/ Effect.suspend(() =>
  *    metadata service answers (`AZURE_CLIENT_ID` selects a user-assigned one);
  * 3. a static token: `AZURE_BEARER_TOKEN` + `AZURE_SUBSCRIPTION_ID`.
  *
- * The choice is made when the layer is first built and kept for the layer's
- * lifetime. An environment with no credentials fails the layer with
- * `ConfigError`.
+ * The choice is made when the layer is built, and kept for later builds
+ * under the same environment. An environment with no credentials fails the
+ * layer with `ConfigError`.
  */
 export const fromEnv = (): Layer.Layer<Credentials, ConfigError> => {
   const choose = Effect.gen(function* () {

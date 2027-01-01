@@ -4,7 +4,7 @@
  *
  * Clowder is self-hosted, so there is no public instance to fetch from: each
  * instance serves its spec at `/api/v1/openapi.json`, and the repository
- * commits the same document as `apps/docs/openapi-v1.json`, the snapshot its
+ * commits the same document as `apps/site/openapi-v1.json`, the snapshot its
  * tests keep in step with the code. Only that file is downloaded, straight
  * from raw.githubusercontent.com; the repository is never cloned.
  *
@@ -19,7 +19,7 @@ import { mkdirSync } from "fs";
 import { writeFile } from "fs/promises";
 
 const OPENAPI_SPEC_URL =
-  "https://raw.githubusercontent.com/clowder-run/clowder/master/apps/docs/openapi-v1.json";
+  "https://raw.githubusercontent.com/clowder-run/clowder/master/apps/site/openapi-v1.json";
 const SPECS_DIR = "../specs";
 const OUTPUT_PATH = `${SPECS_DIR}/openapi.json`;
 

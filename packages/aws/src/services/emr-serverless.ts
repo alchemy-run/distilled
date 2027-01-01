@@ -112,7 +112,7 @@ export class ResourceNotFoundException
     "ResourceNotFoundException",
     { message: /*@__PURE__*/ S.String.pipe(/*@__PURE__*/ T.ErrorMessage()) },
     /*@__PURE__*/ T.HttpError(404),
-  ).pipe(C.withBadRequestError) {}
+  ).pipe(C.withNotFoundError) {}
 export class ServiceQuotaExceededException
   extends /*@__PURE__*/ S.TaggedError<ServiceQuotaExceededException>()(
     "ServiceQuotaExceededException",
@@ -196,10 +196,10 @@ export type WorkerTypeSpecificationInputMap = {
 export type String1024 = string;
 export type ConfigurationPropertyKey = string;
 export type ConfigurationPropertyValue = string;
-export type SensitivePropertiesMap = { [key: string]: string | undefined };
+export type SensitivePropertiesMap = { [key: string]: redacted.Redacted<string> | undefined };
 export interface Configuration {
   classification: string;
-  properties?: { [key: string]: string | undefined } | undefined;
+  properties?: { [key: string]: redacted.Redacted<string> | undefined } | undefined;
   configurations?: Configuration[] | undefined;
 }
 export type ConfigurationList = Configuration[];
@@ -1405,7 +1405,7 @@ function __c2(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          applicationConfiguration: S.optional(__S(201, __c25, 1)),
+          applicationConfiguration: S.optional(__S(202, __c25, 2)),
           monitoringConfiguration: S.optional(__S(229, __c28, 5)),
           diskEncryptionConfiguration: S.optional(__S(230, __c28, 6)),
         }),
@@ -1520,7 +1520,7 @@ function __c5(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
-        S.Struct({ runtimeConfiguration: S.optional(__S(201, __c25, 1)) }),
+        S.Struct({ runtimeConfiguration: S.optional(__S(202, __c25, 2)) }),
       ).annotate({ identifier: "SessionConfigurationOverrides" });
   }
 }
@@ -1950,7 +1950,7 @@ function __c19(j: number): any {
           workerTypeSpecifications: S.optional(__S(178, __c22, 2)),
           interactiveConfiguration: S.optional(__S(237, __c29, 5)),
           releaseLabel: S.optional(S.String),
-          runtimeConfiguration: S.optional(__S(201, __c25, 1)),
+          runtimeConfiguration: S.optional(__S(202, __c25, 2)),
           monitoringConfiguration: S.optional(__S(229, __c28, 5)),
           diskEncryptionConfiguration: S.optional(__S(230, __c28, 6)),
           schedulerConfiguration: S.optional(__S(238, __c29, 6)),
@@ -2014,7 +2014,7 @@ function __c21(j: number): any {
           architecture: S.optional(S.String),
           imageConfiguration: S.optional(__S(176, __c22, 0)),
           workerTypeSpecifications: S.optional(__S(178, __c22, 2)),
-          runtimeConfiguration: S.optional(__S(201, __c25, 1)),
+          runtimeConfiguration: S.optional(__S(202, __c25, 2)),
           monitoringConfiguration: S.optional(__S(229, __c28, 5)),
           diskEncryptionConfiguration: S.optional(__S(230, __c28, 6)),
           interactiveConfiguration: S.optional(__S(237, __c29, 5)),
@@ -2070,18 +2070,20 @@ function __c24(j: number): any {
 function __c25(j: number): any {
   switch (j) {
     case 0:
+      return S.Record(S.String, /*@__PURE__*/ SensitiveString.pipe(S.optional));
+    case 1:
       return S.suspend(() =>
         S.Struct({
           classification: S.String,
-          properties: S.optional(__S(192, __c24, 0)),
+          properties: S.optional(__S(200, __c25, 0)),
           configurations: S.optional(
-            S.suspend(() => __S(201, __c25, 1)).annotate({ identifier: "ConfigurationList" }),
+            S.suspend(() => __S(202, __c25, 2)).annotate({ identifier: "ConfigurationList" }),
           ),
         }),
       ).annotate({ identifier: "Configuration" });
-    case 1:
+    case 2:
       return S.Array(
-        /*@__PURE__*/ S.suspend((): S.Schema<Configuration> => __S(200, __c25, 0)).annotate({
+        /*@__PURE__*/ S.suspend((): S.Schema<Configuration> => __S(201, __c25, 1)).annotate({
           identifier: "Configuration",
         }),
       );
@@ -2281,7 +2283,7 @@ function __c34(j: number): any {
           architecture: S.optional(S.String),
           imageConfiguration: S.optional(__S(264, __c33, 0)),
           workerTypeSpecifications: S.optional(__S(266, __c33, 2)),
-          runtimeConfiguration: S.optional(__S(201, __c25, 1)),
+          runtimeConfiguration: S.optional(__S(202, __c25, 2)),
           monitoringConfiguration: S.optional(__S(229, __c28, 5)),
           diskEncryptionConfiguration: S.optional(__S(230, __c28, 6)),
           interactiveConfiguration: S.optional(__S(237, __c29, 5)),

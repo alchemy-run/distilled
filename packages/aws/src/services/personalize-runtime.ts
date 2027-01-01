@@ -108,7 +108,7 @@ export class ResourceNotFoundException
     "ResourceNotFoundException",
     { message: /*@__PURE__*/ S.optional(S.String).pipe(/*@__PURE__*/ T.ErrorMessage()) },
     /*@__PURE__*/ T.HttpError(404),
-  ).pipe(C.withBadRequestError) {}
+  ).pipe(C.withNotFoundError) {}
 export type Arn = string;
 export type UserID = string;
 export type NumResults = number;
@@ -154,14 +154,14 @@ export interface GetPersonalizedRankingRequest {
 }
 export type Name = string;
 export type ColumnValue = string;
-export type Metadata = { [key: string]: string | undefined };
+export type Metadata = { [key: string]: redacted.Redacted<string> | undefined };
 export type Reason = string;
 export type ReasonList = string[];
 export interface PredictedItem {
   itemId?: string | undefined;
   score?: number | undefined;
   promotionName?: string | undefined;
-  metadata?: { [key: string]: string | undefined } | undefined;
+  metadata?: { [key: string]: redacted.Redacted<string> | undefined } | undefined;
   reason?: string[] | undefined;
 }
 export type ItemList = PredictedItem[];
@@ -240,8 +240,8 @@ export const getPersonalizedRanking: API.OperationMethod<
   GetPersonalizedRankingError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(16, __c2, 0) as any as S.Schema<GetPersonalizedRankingRequest>,
-  output: __S(17, __c2, 1) as any as S.Schema<GetPersonalizedRankingResponse>,
+  input: __S(8, __c2, 0) as any as S.Schema<GetPersonalizedRankingRequest>,
+  output: __S(9, __c2, 1) as any as S.Schema<GetPersonalizedRankingResponse>,
   errors: [InvalidInputException, ResourceNotFoundException],
   serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
@@ -275,8 +275,8 @@ export const getRecommendations: API.OperationMethod<
   GetRecommendationsError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(34, __c4, 2) as any as S.Schema<GetRecommendationsRequest>,
-  output: __S(35, __c4, 3) as any as S.Schema<GetRecommendationsResponse>,
+  input: __S(18, __c4, 2) as any as S.Schema<GetRecommendationsRequest>,
+  output: __S(19, __c4, 3) as any as S.Schema<GetRecommendationsResponse>,
   errors: [InvalidInputException, ResourceNotFoundException],
   serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
@@ -296,7 +296,7 @@ function __c0(j: number): any {
           userId: S.optional(S.String),
           numResults: S.optional(S.Number),
           filterArn: S.optional(S.String),
-          filterValues: S.optional(__S(8, __c1, 0)),
+          filterValues: S.optional(__S(4, __c1, 0)),
         }).pipe(
           T.all(
             T.Http({ method: "POST", uri: "/action-recommendations" }),
@@ -335,12 +335,12 @@ function __c2(j: number): any {
       return S.suspend(() =>
         S.Struct({
           campaignArn: S.String,
-          inputList: __S(24, __c3, 0),
+          inputList: __S(12, __c3, 0),
           userId: S.String,
-          context: S.optional(__S(8, __c1, 0)),
+          context: S.optional(__S(4, __c1, 0)),
           filterArn: S.optional(S.String),
-          filterValues: S.optional(__S(8, __c1, 0)),
-          metadataColumns: S.optional(__S(25, __c3, 1)),
+          filterValues: S.optional(__S(4, __c1, 0)),
+          metadataColumns: S.optional(__S(13, __c3, 1)),
         }).pipe(
           T.all(
             T.Http({ method: "POST", uri: "/personalize-ranking" }),
@@ -355,7 +355,7 @@ function __c2(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          personalizedRanking: S.optional(__S(28, __c3, 4)),
+          personalizedRanking: S.optional(__S(15, __c3, 3)),
           recommendationId: S.optional(S.String),
         }),
       ).annotate({ identifier: "GetPersonalizedRankingResponse" });
@@ -366,21 +366,19 @@ function __c3(j: number): any {
     case 0:
       return S.Array(S.String);
     case 1:
-      return S.Record(S.String, /*@__PURE__*/ __S(24, __c3, 0).pipe(S.optional));
+      return S.Record(S.String, /*@__PURE__*/ __S(12, __c3, 0).pipe(S.optional));
     case 2:
-      return S.Record(S.String, /*@__PURE__*/ S.String.pipe(S.optional));
-    case 3:
       return S.suspend(() =>
         S.Struct({
           itemId: S.optional(S.String),
           score: S.optional(S.Number),
           promotionName: S.optional(S.String),
-          metadata: S.optional(__S(26, __c3, 2)),
-          reason: S.optional(__S(24, __c3, 0)),
+          metadata: S.optional(__S(4, __c1, 0)),
+          reason: S.optional(__S(12, __c3, 0)),
         }),
       ).annotate({ identifier: "PredictedItem" });
-    case 4:
-      return S.Array(__S(27, __c3, 3));
+    case 3:
+      return S.Array(__S(14, __c3, 2));
   }
 }
 function __c4(j: number): any {
@@ -391,11 +389,11 @@ function __c4(j: number): any {
           name: S.optional(S.String),
           percentPromotedItems: S.optional(S.Number),
           filterArn: S.optional(S.String),
-          filterValues: S.optional(__S(8, __c1, 0)),
+          filterValues: S.optional(__S(4, __c1, 0)),
         }),
       ).annotate({ identifier: "Promotion" });
     case 1:
-      return S.Array(__S(32, __c4, 0));
+      return S.Array(__S(16, __c4, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
@@ -403,12 +401,12 @@ function __c4(j: number): any {
           itemId: S.optional(S.String),
           userId: S.optional(S.String),
           numResults: S.optional(S.Number),
-          context: S.optional(__S(8, __c1, 0)),
+          context: S.optional(__S(4, __c1, 0)),
           filterArn: S.optional(S.String),
-          filterValues: S.optional(__S(8, __c1, 0)),
+          filterValues: S.optional(__S(4, __c1, 0)),
           recommenderArn: S.optional(S.String),
-          promotions: S.optional(__S(33, __c4, 1)),
-          metadataColumns: S.optional(__S(25, __c3, 1)),
+          promotions: S.optional(__S(17, __c4, 1)),
+          metadataColumns: S.optional(__S(13, __c3, 1)),
         }).pipe(
           T.all(T.Http({ method: "POST", uri: "/recommendations" }), svc, auth, proto, ver, rules),
         ),
@@ -416,7 +414,7 @@ function __c4(j: number): any {
     case 3:
       return S.suspend(() =>
         S.Struct({
-          itemList: S.optional(__S(28, __c3, 4)),
+          itemList: S.optional(__S(15, __c3, 3)),
           recommendationId: S.optional(S.String),
         }),
       ).annotate({ identifier: "GetRecommendationsResponse" });

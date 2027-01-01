@@ -120,7 +120,7 @@ export interface CreateGroupMemberRoleRequest {
   admin_merge_request?: boolean | null | undefined;
   /** Allows archiving of projects. */
   archive_project?: boolean | null | undefined;
-  /** Ability to archive or unarchive a subgroup. This ability does not allow archiving top-level groups. Archiving unlinks projects from their fork networks and closes their open cross-fork merge requests, and unarchiving does not restore either. */
+  /** Ability to archive or unarchive a subgroup. This ability does not allow archiving top-level groups. Archiving closes the open cross-fork merge requests of its projects and, unless the keep_fork_relationship_on_archive feature flag is enabled, unlinks the projects from their fork networks. Unarchiving does not restore either. */
   archive_subgroup?: boolean | null | undefined;
   /** Enable, disable, and configure items from the AI catalog for a project. */
   admin_ai_catalog_item_consumer?: boolean | null | undefined;
@@ -180,7 +180,7 @@ export interface CreateGroupMemberRoleRequest {
   pull_container_image?: boolean | null | undefined;
   /** Grants the ability to push images to the container registry */
   push_container_image?: boolean | null | undefined;
-  /** Read GitLab Duo Agent Platform artifacts, including audit events and session metadata, that are exposed through the agent artifacts dashboard. */
+  /** Read GitLab Duo Agent Platform artifacts that are exposed through the agent artifacts dashboard, including audit events and session metadata. Also read the full content of sessions, including shell output and local file contents. This does not include conversations with the default GitLab Duo agent or a custom agent, or sessions you start from Slack. */
   read_agent_artifacts?: boolean | null | undefined;
   /** Read compliance capabilities including adherence, violations, and frameworks for groups and projects. */
   read_compliance_dashboard?: boolean | null | undefined;
@@ -236,7 +236,7 @@ export interface CreateMemberRoleRequest {
   admin_merge_request?: boolean | null | undefined;
   /** Allows archiving of projects. */
   archive_project?: boolean | null | undefined;
-  /** Ability to archive or unarchive a subgroup. This ability does not allow archiving top-level groups. Archiving unlinks projects from their fork networks and closes their open cross-fork merge requests, and unarchiving does not restore either. */
+  /** Ability to archive or unarchive a subgroup. This ability does not allow archiving top-level groups. Archiving closes the open cross-fork merge requests of its projects and, unless the keep_fork_relationship_on_archive feature flag is enabled, unlinks the projects from their fork networks. Unarchiving does not restore either. */
   archive_subgroup?: boolean | null | undefined;
   /** Enable, disable, and configure items from the AI catalog for a project. */
   admin_ai_catalog_item_consumer?: boolean | null | undefined;
@@ -296,7 +296,7 @@ export interface CreateMemberRoleRequest {
   pull_container_image?: boolean | null | undefined;
   /** Grants the ability to push images to the container registry */
   push_container_image?: boolean | null | undefined;
-  /** Read GitLab Duo Agent Platform artifacts, including audit events and session metadata, that are exposed through the agent artifacts dashboard. */
+  /** Read GitLab Duo Agent Platform artifacts that are exposed through the agent artifacts dashboard, including audit events and session metadata. Also read the full content of sessions, including shell output and local file contents. This does not include conversations with the default GitLab Duo agent or a custom agent, or sessions you start from Slack. */
   read_agent_artifacts?: boolean | null | undefined;
   /** Read compliance capabilities including adherence, violations, and frameworks for groups and projects. */
   read_compliance_dashboard?: boolean | null | undefined;

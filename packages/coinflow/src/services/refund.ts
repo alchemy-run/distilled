@@ -245,16 +245,7 @@ export type GetRefundsResponse = GetRefundsResponseBodyList;
 export interface GetRefundsViaPaymentIdRequest {
   paymentId: string;
 }
-export type Blockchain =
-  | "solana"
-  | "eth"
-  | "polygon"
-  | "base"
-  | "user"
-  | "arbitrum"
-  | "stellar"
-  | "monad"
-  | "tempo";
+export type Blockchain = "solana" | "eth" | "polygon" | "base" | "user" | "arbitrum" | "tempo";
 export type AvailabilityStatus = "Functional" | "Blocked" | "Override";
 export type AvailabilitySource = "duplicate_identity";
 export interface IAvailability {
@@ -571,8 +562,6 @@ export interface IMerchantStringSettlementAddresses {
   base?: string | undefined;
   user?: string | undefined;
   arbitrum?: string | undefined;
-  stellar?: string | undefined;
-  monad?: string | undefined;
   tempo?: string | undefined;
   isvAttestation?: SettlementWalletIsvAttestation | undefined;
   directVendor?: DirectVendorSettlement | undefined;
@@ -757,6 +746,7 @@ export type PaymentProcessor =
   | "nmi_direct"
   | "mvb"
   | "fifththird"
+  | "worldpaycanada"
   | "natwest"
   | "crb"
   | "highnote"
@@ -1127,7 +1117,7 @@ export interface ApplePayIntegratorRegistration {
 }
 export interface CardSettingsApplePayCertificates {
   merchantIdCert: string;
-  privatePem: string;
+  privatePem: Redacted.Redacted<string>;
   certPem: string;
   merchantDisplay: string;
   merchantIdentifier: string;
@@ -1741,8 +1731,6 @@ export interface PartialRecordBlockchainBoolean {
   base?: boolean | undefined;
   user?: boolean | undefined;
   arbitrum?: boolean | undefined;
-  stellar?: boolean | undefined;
-  monad?: boolean | undefined;
   tempo?: boolean | undefined;
 }
 export interface IMerchantStringWithdrawFeePayment {
@@ -1760,6 +1748,7 @@ export type CardNameMatchResult =
   | "not_supported";
 /** ANI/MAV results that block push to card. Unset blocks only NoMatch; Match never blocks. */
 export type IMerchantStringAniBlockedResultsList = Array<CardNameMatchResult>;
+export type IMerchantStringAniCheckoutBlockedResultsList = Array<CardNameMatchResult>;
 export type PayoutProviderOption = "aptpay" | "coinfx" | "checkbook" | "BRAID" | "brale" | "mock";
 export type IMerchantStringBankPayoutProviderList = Array<PayoutProviderOption>;
 export type IbanPayoutProvider = "merge" | "mock" | "ivy" | "conduit";
@@ -1938,8 +1927,28 @@ export interface PartialRecordCurrencyNumber {
   SSP?: number | undefined;
   VES?: number | undefined;
 }
-export type CardPayoutProvider = "aptpay" | "checkbook" | "shift4" | "citcon" | "crb" | "MOCK";
+export type CardPayoutProvider =
+  | "aptpay"
+  | "checkbook"
+  | "shift4"
+  | "citcon"
+  | "crb"
+  | "worldpay"
+  | "MOCK";
 export type IMerchantStringP2cPayoutProvidersList = Array<CardPayoutProvider>;
+export type PartialRecordCardPayoutProviderCardTypeArrayAptpayList = Array<CardType>;
+export type PartialRecordCardPayoutProviderCardTypeArrayCheckbookList = Array<CardType>;
+export type PartialRecordCardPayoutProviderCardTypeArrayCitconList = Array<CardType>;
+export type PartialRecordCardPayoutProviderCardTypeArrayCrbList = Array<CardType>;
+export type PartialRecordCardPayoutProviderCardTypeArrayMOCKList = Array<CardType>;
+/** Make all properties in T optional */
+export interface PartialRecordCardPayoutProviderCardTypeArray {
+  aptpay?: PartialRecordCardPayoutProviderCardTypeArrayAptpayList | undefined;
+  checkbook?: PartialRecordCardPayoutProviderCardTypeArrayCheckbookList | undefined;
+  citcon?: PartialRecordCardPayoutProviderCardTypeArrayCitconList | undefined;
+  crb?: PartialRecordCardPayoutProviderCardTypeArrayCrbList | undefined;
+  MOCK?: PartialRecordCardPayoutProviderCardTypeArrayMOCKList | undefined;
+}
 export type ApplePayPayoutProvider = "aptpay" | "MOCK";
 export type VenmoPayoutProvider = "checkbook" | "citcon" | "mock" | "paypal";
 export type IMerchantStringVenmoPayoutProvidersList = Array<VenmoPayoutProvider>;
@@ -2303,6 +2312,8 @@ export interface IMerchantString {
   requireAniCheck: boolean;
   /** ANI/MAV results that block push to card. Unset blocks only NoMatch; Match never blocks. */
   aniBlockedResults?: IMerchantStringAniBlockedResultsList | undefined;
+  requireCheckoutAniCheck?: boolean | undefined;
+  aniCheckoutBlockedResults?: IMerchantStringAniCheckoutBlockedResultsList | undefined;
   /** Opts AptPay push to card into credit cards; other providers stay debit-only. */
   allowCreditForPushToCard?: boolean | undefined;
   bankPayoutProvider?: IMerchantStringBankPayoutProviderList | undefined;
@@ -2318,6 +2329,7 @@ export interface IMerchantString {
   payoutFxMarkupBps?: PartialRecordCurrencyNumber | undefined;
   eftPayoutProvider?: EftPayoutProvider | undefined;
   p2cPayoutProviders?: IMerchantStringP2cPayoutProvidersList | undefined;
+  p2cPayoutCardNetworks?: PartialRecordCardPayoutProviderCardTypeArray | undefined;
   p2cPayoutProvider?: CardPayoutProvider | undefined;
   globalP2cPayoutProvider?: CardPayoutProvider | undefined;
   appleP2cPayoutProvider?: ApplePayPayoutProvider | undefined;
@@ -2418,6 +2430,12 @@ export interface IMerchantString {
 export type ICustomerStringMerchant = string | IMerchantString;
 export type FailedAttemptSetting = "Standard" | "Exempt";
 export type CustomerVerificationSetting = "Enforced" | "Exempt";
+export type CustomerCardRiskStateRequire3DS = "require_3ds";
+export type CustomerCardRiskStateBlocked = "blocked";
+/** Exempt is stored as `exempt3DS`; only the other non-default states live here. */
+export type ICustomerStringCardRiskState =
+  | CustomerCardRiskStateRequire3DS
+  | CustomerCardRiskStateBlocked;
 export type OverrideMethodCustomerOverride = "customer_override";
 export type EditorType = "Coinflow" | "Merchant" | "System" | "Isv";
 export interface CustomerOverrideAuditLog {
@@ -2549,6 +2567,8 @@ export interface ICustomerString {
   failedAttemptSetting: FailedAttemptSetting;
   verificationSetting: CustomerVerificationSetting;
   exempt3DS?: boolean | undefined;
+  /** Exempt is stored as `exempt3DS`; only the other non-default states live here. */
+  cardRiskState?: ICustomerStringCardRiskState | undefined;
   chargebackProtectionOverrideLog?: CustomerOverrideAuditLog | undefined;
   geoBlockOverride?: IGeoBlockOverride | undefined;
   /** Per-customer overrides of merchant `blockConfig`. Only honored when they raise the effective limit. */
@@ -3010,6 +3030,12 @@ export interface SessionInfo {
   userAgent: string;
   endUserIp: string;
 }
+export type CardValidationProvider = "shift4" | "evervault";
+export interface ICardValidation {
+  result: CardNameMatchResult;
+  provider?: CardValidationProvider | undefined;
+  checkedAt: string;
+}
 export type NameMatchFailedCheck = "fullName" | "firstName" | "lastName";
 export type PanType = "DPAN" | "PAN" | "NetworkToken";
 /** How the Smart BIN node treated the processor order for a payment's first attempt. Same vocabulary as the `arm` column on `smart_bin_first_attempts`. `randomized` = training shuffle; `preserveOrder` = cost order kept (holdout, no issuer, fail-open, or a ranking that separated nothing); `reordered` = the ranking produced tiers and the cascade follows them. */
@@ -3406,6 +3432,7 @@ export type RoutingTarget =
   | "nmi_direct"
   | "mvb"
   | "fifththird"
+  | "worldpaycanada"
   | "natwest"
   | "crb"
   | "highnote"
@@ -3489,6 +3516,37 @@ export interface TokenSubtotal {
   /** Number of decimals for the token */
   decimals?: number | undefined;
 }
+export type ThreeDSReason =
+  | "merchant_request"
+  | "customer_setting"
+  | "rule"
+  | "amount_threshold"
+  | "fraud_hint"
+  | "coinflow_step_up"
+  | "external"
+  | "customer_exempt"
+  | "below_threshold"
+  | "sca_not_required"
+  | "flow_not_supported";
+export type CardRiskBlockReason = "rule" | "customer" | "email";
+export type CardRiskRuleAction = "require_3ds" | "block";
+export type CardRiskRuleMode = "live" | "shadow" | "disabled";
+export interface CardRiskRuleMatch {
+  ruleId: string;
+  name: string;
+  action: CardRiskRuleAction;
+  mode: CardRiskRuleMode;
+}
+export type CardRiskOutcomeMatchedRulesList = Array<CardRiskRuleMatch>;
+export interface CardRiskOutcome {
+  threeDSReason?: ThreeDSReason | undefined;
+  threeDSRuleId?: string | undefined;
+  threeDSRuleName?: string | undefined;
+  blockReason?: CardRiskBlockReason | undefined;
+  blockRuleId?: string | undefined;
+  blockRuleName?: string | undefined;
+  matchedRules?: CardRiskOutcomeMatchedRulesList | undefined;
+}
 export type Verification3DS = "Required" | "Exempt" | "NotApplicable";
 export type MobileWallet = "applePay" | "googlePay" | "paze";
 export type CardPaymentStatus =
@@ -3502,6 +3560,7 @@ export type CardPaymentStatus =
   | "CHARGEBACK_WON"
   | "VOIDED";
 export interface IPaymentStringCardInfo {
+  cardValidation?: ICardValidation | undefined;
   nameMatchFailedCheck?: NameMatchFailedCheck | undefined;
   individualNameMatchThreshold?: number | undefined;
   nameMatchLastNameScore?: number | undefined;
@@ -3514,6 +3573,11 @@ export interface IPaymentStringCardInfo {
   smartBinReordered?: SmartBinArm | undefined;
   normalizedIssuer?: string | null | undefined;
   storedTransactionType?: StoredCardTransactionType | undefined;
+  nameCheckSaveSlow?: boolean | undefined;
+  /** The decline came from Coinflow before the charge reached the card network. */
+  declinedBeforeNetwork?: boolean | undefined;
+  /** Mastercard merchant advice code returned with a decline. */
+  merchantAdviceCode?: string | undefined;
   /** Mastercard Transaction Link ID. */
   tlid?: string | undefined;
   /** Merchant that supplied an external `networkTransactionId`. */
@@ -3536,6 +3600,7 @@ export interface IPaymentStringCardInfo {
   tokenSubtotal?: TokenSubtotal | undefined;
   transaction?: string | undefined;
   secureTransactionId?: string | undefined;
+  cardRisk?: CardRiskOutcome | undefined;
   processed3DS?: Verification3DS | undefined;
   cardType?: CardType | undefined;
   last4?: string | undefined;
@@ -3887,7 +3952,6 @@ export type BlockchainETH = "eth";
 export type BlockchainPOLYGON = "polygon";
 export type BlockchainBASE = "base";
 export type BlockchainARBITRUM = "arbitrum";
-export type BlockchainMONAD = "monad";
 export type BlockchainTEMPO = "tempo";
 export type OperationalBlockchain =
   | BlockchainSOLANA
@@ -3895,7 +3959,6 @@ export type OperationalBlockchain =
   | BlockchainPOLYGON
   | BlockchainBASE
   | BlockchainARBITRUM
-  | BlockchainMONAD
   | BlockchainTEMPO;
 export type SettlementType = "Credits" | "USDC";
 export interface ISubscriptionPlanString {
@@ -4223,8 +4286,6 @@ export interface IMerchantMongooseTypesObjectIdSettlementAddresses {
   base?: string | undefined;
   user?: string | undefined;
   arbitrum?: string | undefined;
-  stellar?: string | undefined;
-  monad?: string | undefined;
   tempo?: string | undefined;
   isvAttestation?: SettlementWalletIsvAttestation | undefined;
   directVendor?: DirectVendorSettlement | undefined;
@@ -4269,6 +4330,8 @@ export type IMerchantMongooseTypesObjectIdBillingEmailsList = Array<string>;
 export type IMerchantMongooseTypesObjectIdWithdrawFeePayment = IMerchantStringWithdrawFeePayment;
 /** ANI/MAV results that block push to card. Unset blocks only NoMatch; Match never blocks. */
 export type IMerchantMongooseTypesObjectIdAniBlockedResultsList = Array<CardNameMatchResult>;
+export type IMerchantMongooseTypesObjectIdAniCheckoutBlockedResultsList =
+  Array<CardNameMatchResult>;
 export type IMerchantMongooseTypesObjectIdBankPayoutProviderList = Array<PayoutProviderOption>;
 export type IMerchantMongooseTypesObjectIdIbanPayoutProvidersList = Array<IbanPayoutProvider>;
 export type IMerchantMongooseTypesObjectIdSwiftPayoutProvidersList = Array<SwiftPayoutProvider>;
@@ -4378,6 +4441,10 @@ export interface IMerchantMongooseTypesObjectId {
   requireAniCheck: boolean;
   /** ANI/MAV results that block push to card. Unset blocks only NoMatch; Match never blocks. */
   aniBlockedResults?: IMerchantMongooseTypesObjectIdAniBlockedResultsList | undefined;
+  requireCheckoutAniCheck?: boolean | undefined;
+  aniCheckoutBlockedResults?:
+    | IMerchantMongooseTypesObjectIdAniCheckoutBlockedResultsList
+    | undefined;
   /** Opts AptPay push to card into credit cards; other providers stay debit-only. */
   allowCreditForPushToCard?: boolean | undefined;
   bankPayoutProvider?: IMerchantMongooseTypesObjectIdBankPayoutProviderList | undefined;
@@ -4393,6 +4460,7 @@ export interface IMerchantMongooseTypesObjectId {
   payoutFxMarkupBps?: PartialRecordCurrencyNumber | undefined;
   eftPayoutProvider?: EftPayoutProvider | undefined;
   p2cPayoutProviders?: IMerchantMongooseTypesObjectIdP2cPayoutProvidersList | undefined;
+  p2cPayoutCardNetworks?: PartialRecordCardPayoutProviderCardTypeArray | undefined;
   p2cPayoutProvider?: CardPayoutProvider | undefined;
   globalP2cPayoutProvider?: CardPayoutProvider | undefined;
   appleP2cPayoutProvider?: ApplePayPayoutProvider | undefined;
@@ -4493,6 +4561,10 @@ export interface IMerchantMongooseTypesObjectId {
   updatedAt?: string | undefined;
 }
 export type ICustomerMongooseTypesObjectIdMerchant = string | IMerchantMongooseTypesObjectId;
+/** Exempt is stored as `exempt3DS`; only the other non-default states live here. */
+export type ICustomerMongooseTypesObjectIdCardRiskState =
+  | CustomerCardRiskStateRequire3DS
+  | CustomerCardRiskStateBlocked;
 /** Per-customer overrides of merchant `blockConfig`. Only honored when they raise the effective limit. */
 export type ICustomerMongooseTypesObjectIdBlockConfigOverride = ICustomerStringBlockConfigOverride;
 export type ICustomerVerisoulMongooseTypesObjectIdCountriesList = Array<string>;
@@ -4550,6 +4622,8 @@ export interface ICustomerMongooseTypesObjectId {
   failedAttemptSetting: FailedAttemptSetting;
   verificationSetting: CustomerVerificationSetting;
   exempt3DS?: boolean | undefined;
+  /** Exempt is stored as `exempt3DS`; only the other non-default states live here. */
+  cardRiskState?: ICustomerMongooseTypesObjectIdCardRiskState | undefined;
   chargebackProtectionOverrideLog?: CustomerOverrideAuditLog | undefined;
   geoBlockOverride?: IGeoBlockOverride | undefined;
   /** Per-customer overrides of merchant `blockConfig`. Only honored when they raise the effective limit. */
@@ -4566,6 +4640,7 @@ export type IPaymentMongooseTypesObjectIdMerchant = string | IMerchantMongooseTy
 export type IPaymentMongooseTypesObjectIdCardInfoProcessorModifiersList =
   Array<ProcessorModifierKind>;
 export interface IPaymentMongooseTypesObjectIdCardInfo {
+  cardValidation?: ICardValidation | undefined;
   nameMatchFailedCheck?: NameMatchFailedCheck | undefined;
   individualNameMatchThreshold?: number | undefined;
   nameMatchLastNameScore?: number | undefined;
@@ -4578,6 +4653,11 @@ export interface IPaymentMongooseTypesObjectIdCardInfo {
   smartBinReordered?: SmartBinArm | undefined;
   normalizedIssuer?: string | null | undefined;
   storedTransactionType?: StoredCardTransactionType | undefined;
+  nameCheckSaveSlow?: boolean | undefined;
+  /** The decline came from Coinflow before the charge reached the card network. */
+  declinedBeforeNetwork?: boolean | undefined;
+  /** Mastercard merchant advice code returned with a decline. */
+  merchantAdviceCode?: string | undefined;
   /** Mastercard Transaction Link ID. */
   tlid?: string | undefined;
   /** Merchant that supplied an external `networkTransactionId`. */
@@ -4600,6 +4680,7 @@ export interface IPaymentMongooseTypesObjectIdCardInfo {
   tokenSubtotal?: TokenSubtotal | undefined;
   transaction?: string | undefined;
   secureTransactionId?: string | undefined;
+  cardRisk?: CardRiskOutcome | undefined;
   processed3DS?: Verification3DS | undefined;
   cardType?: CardType | undefined;
   last4?: string | undefined;

@@ -267,7 +267,7 @@ describe("gRPC over HTTP/2 on cloudflare:sockets", () => {
   });
 
   test("streams messages split across frames", async () => {
-    const result = await run(Stream.runCollect(count.stream({ count: 4 })));
+    const result = await run(Stream.runCollect(count({ count: 4 })));
     expect(result._tag).toBe("Success");
     expect(Array.from(result.success as Iterable<Reply>).map((r) => r.index)).toEqual([1, 2, 3, 4]);
   });
@@ -279,7 +279,7 @@ describe("gRPC over HTTP/2 on cloudflare:sockets", () => {
   });
 
   test("reads replies larger than the flow-control window", async () => {
-    const result = await run(Stream.runCollect(count.stream({ count: 3 })));
+    const result = await run(Stream.runCollect(count({ count: 3 })));
     expect(result._tag).toBe("Success");
     const replies = Array.from(result.success as Iterable<Reply>);
     expect(replies.map((r) => r.index)).toEqual([1, 2, 3]);
@@ -625,12 +625,12 @@ describe("HTTP/2 on cloudflare:sockets: the request", () => {
     expect(new TextDecoder().decode(peer.writes[0]!.subarray(0, 24))).toBe(PREFACE);
     const [settings, window, headers, ...rest] = peer.frames;
     expect(rest).toEqual([]);
-    // ENABLE_PUSH = 0, INITIAL_WINDOW_SIZE = 1 048 576.
+    // ENABLE_PUSH = 0, INITIAL_WINDOW_SIZE = 1 048 576, MAX_HEADER_LIST_SIZE = 65 536.
     expect(settings).toEqual({
       type: SETTINGS,
       flags: 0,
       stream: 0,
-      payload: Uint8Array.of(0, 2, 0, 0, 0, 0, 0, 4, 0, 0x10, 0, 0),
+      payload: Uint8Array.of(0, 2, 0, 0, 0, 0, 0, 4, 0, 0x10, 0, 0, 0, 6, 0, 1, 0, 0),
     });
     // The connection's window, raised from 65 535 to match.
     expect(window).toEqual({
@@ -1264,9 +1264,9 @@ describe("HTTP/2 on cloudflare:sockets: DATA", () => {
 
 describe("HTTP/2 on cloudflare:sockets: this end's windows", () => {
   const end = data("", END_STREAM);
-  /** The response `frames` make, then what the transport handed back. */
+  /** The response `frames` make, one a read, then what the transport handed back. */
   const handedBack = async (...frames: ReadonlyArray<Uint8Array>) => {
-    const { peer, response } = await reply([cat(head200, ...frames)]);
+    const { peer, response } = await reply([head200, ...frames]);
     const body = new Uint8Array(await Effect.runPromise(response.arrayBuffer));
     return { peer, received: body.length, updates: updates(peer) };
   };
@@ -1352,6 +1352,50 @@ describe("HTTP/2 on cloudflare:sockets: this end's windows", () => {
     );
     expect(received).toBe(65_536);
     expect(updates).toEqual([]);
+  });
+
+  test("hands nothing back for a reply that arrives while the request body waits", async () => {
+    const seen: unknown[] = [];
+    const { peer, response } = await reply(
+      [
+        head200,
+        ...Array.from({ length: 64 }, () => d16),
+        (peer) => {
+          seen.push(...updates(peer));
+          return cat(windowUpdate(0, 70_000), windowUpdate(1, 70_000));
+        },
+        end,
+      ],
+      { request: postRequest(70_000) },
+    );
+    expect(seen).toEqual([]);
+    expect(updates(peer)).toEqual([]);
+    expect((await Effect.runPromise(response.arrayBuffer)).byteLength).toBe(1_048_576);
+    expect(updates(peer)).toEqual([
+      [0, 1_048_576],
+      [1, 1_048_576],
+    ]);
+  });
+
+  test("a server that sends past its window fails the body", async () => {
+    const full = Array.from({ length: 64 }, () => d16);
+    const peer = await bodyFailsWith(
+      [head200, ...full, data("a"), "hang"],
+      "DATA exceeds the flow-control window",
+      { request: postRequest(70_000) },
+    );
+    expect(peer.reads).toBe(66);
+  });
+
+  test("many small frames that wait for the reader are one body", async () => {
+    const octets = Uint8Array.from({ length: 5000 }, (_, at) => at % 251);
+    const { response } = await reply(
+      [cat(head200, ...Array.from(octets, (octet) => data([octet])), end)],
+      { request: postRequest(70_000) },
+    );
+    const parts = Array.from(await Effect.runPromise(Stream.runCollect(response.stream)));
+    expect(cat(...parts)).toEqual(octets);
+    expect(parts.length).toBeLessThan(1024);
   });
 });
 
@@ -1944,6 +1988,31 @@ describe("HTTP/2 on cloudflare:sockets: headers and trailers", () => {
     expect(cut.cause).toBeInstanceOf(HpackError);
   });
 
+  test("a header block that never ends is refused at 65 536 octets of frames", async () => {
+    const message = "a header block exceeds 65536 octets";
+    for (const size of [0, 1, 16_384]) {
+      const frames = Math.floor((65_536 - 10) / (9 + size));
+      const first = frameOf(HEADERS, 0, 1, [0x88]);
+      const more = frameOf(CONTINUATION, 0, 1, new Uint8Array(size));
+      const upTo = cat(first, ...Array.from({ length: frames }, () => more));
+      const peer = await refusedWith([upTo, more, "hang"], message);
+      expect(peer.reads).toBe(2);
+      await bodyFailsWith([cat(head200, upTo), more, "hang"], message);
+    }
+  });
+
+  test("a small block that decodes to a large header list is refused", async () => {
+    const value = "v".repeat(4000);
+    // The literal is added to the table, and each 0xbe repeats it.
+    const block = cat([0x88, 0x40, 1, 0x78, 0x7f, 0xa1, 0x1e], text(value));
+    const bomb = cat(block, new Uint8Array(12_000).fill(0xbe));
+    const message = "the header list exceeds 65536 octets";
+    const { cause } = await refused([frameOf(HEADERS, END_HEADERS, 1, bomb), "hang"]);
+    expect(cause).toBeInstanceOf(HpackError);
+    expect(cause.message).toBe(message);
+    await bodyFailsWith([head200, frameOf(HEADERS, end, 1, bomb), "hang"], message);
+  });
+
   test("trailers that do not decode fail the body", async () => {
     const { cause } = await bodyFailure([
       cat(head200, data("a")),
@@ -2064,12 +2133,6 @@ describe("HTTP/2 on cloudflare:sockets: the connection", () => {
     ["a later DATA frame", () => postRequest(40_000), [done], 2],
     ["the SETTINGS acknowledgement", () => getRequest(), [cat(settingsOf(), done)], 1],
     ["a PING acknowledgement", () => getRequest(), [cat(ping(), done)], 1],
-    [
-      "a window handed back in the read with the head",
-      () => getRequest(),
-      [cat(head200, d16, d16, d16, d16, data("a", END_STREAM))],
-      1,
-    ],
   ] as const)("a failed write of %s fails the request", async (_, request, script, failWrite) => {
     const peer = await refusedWith(script, "write refused", { request: request(), failWrite });
     expect(peer.writes.length).toBe(failWrite);
@@ -2078,7 +2141,7 @@ describe("HTTP/2 on cloudflare:sockets: the connection", () => {
   test.each([
     ["a PING acknowledgement", [head200, cat(ping(), data("a", END_STREAM))]],
     ["the SETTINGS acknowledgement", [head200, cat(settingsOf(), data("a", END_STREAM))]],
-    ["a window handed back", [head200, cat(d16, d16, d16, d16, data("a", END_STREAM))]],
+    ["a window handed back", [head200, cat(d16, d16, d16, d16), data("a", END_STREAM)]],
   ] as const)("a failed write of %s after the head fails the body", async (_, script) => {
     const peer = await bodyFailsWith(script, "write refused", { failWrite: 1 });
     expect(peer.writes.length).toBe(1);

@@ -15,6 +15,7 @@
 
 import * as EffectConfig from "@distilled.cloud/core/config";
 import { ConfigError } from "@distilled.cloud/core/errors";
+import { checkBaseUrl } from "@distilled.cloud/core/protocol-http";
 import * as Context from "effect/Context";
 import * as Effect from "effect/Effect";
 import * as Layer from "effect/Layer";
@@ -54,13 +55,8 @@ const envConfig = /*@__PURE__*/ EffectConfig.all({
  */
 export const CredentialsFromEnv: Layer.Layer<Credentials, ConfigError> = /*@__PURE__*/ Layer.effect(
   Credentials,
-  /*@__PURE__*/ Effect.map(
+  /*@__PURE__*/ Effect.flatMap(
     /*@__PURE__*/ envConfig.pipe(
-      /*@__PURE__*/ Effect.map(({ keyId, keySecret, apiBaseUrl }) => ({
-        keyId,
-        keySecret,
-        apiBaseUrl: apiBaseUrl.replace(/\/+$/, ""),
-      })),
       /*@__PURE__*/ Effect.mapError(
         () =>
           new ConfigError({
@@ -69,7 +65,10 @@ export const CredentialsFromEnv: Layer.Layer<Credentials, ConfigError> = /*@__PU
           }),
       ),
     ),
-    (config) => Effect.succeed(config),
+    (config) =>
+      Effect.map(checkBaseUrl("CLICKHOUSE_CLOUD_API_URL", config.apiBaseUrl), (apiBaseUrl) =>
+        Effect.succeed({ ...config, apiBaseUrl }),
+      ),
   ),
 );
 
@@ -78,12 +77,16 @@ export const credentials = (config: {
   readonly keyId: string;
   readonly keySecret: Redacted.Redacted<string>;
   readonly apiBaseUrl?: string;
-}): Layer.Layer<Credentials> =>
-  Layer.succeed(
+}): Layer.Layer<Credentials, ConfigError> =>
+  Layer.effect(
     Credentials,
-    Effect.succeed({
-      keyId: config.keyId,
-      keySecret: config.keySecret,
-      apiBaseUrl: (config.apiBaseUrl ?? DEFAULT_API_BASE_URL).replace(/\/+$/, ""),
-    }),
+    Effect.map(
+      checkBaseUrl("ClickHouseCloud apiBaseUrl", config.apiBaseUrl ?? DEFAULT_API_BASE_URL),
+      (apiBaseUrl) =>
+        Effect.succeed({
+          keyId: config.keyId,
+          keySecret: config.keySecret,
+          apiBaseUrl,
+        }),
+    ),
   );

@@ -72,6 +72,12 @@ export interface CreateApplicationRequest {
   clientGrant?: ClientGrant | undefined;
   /** Resource labels as key:value pairs. */
   labels?: StringMap | undefined;
+  /** Whether the application is visible to assigned users in the My Applications portal. Default value: false. */
+  visibleInMyApps?: boolean | undefined;
+  /** Optional URL used by SP to redirect the user to after successful authentication. */
+  targetLinkUri?: string | undefined;
+  /** Convenient name of the application. */
+  displayName?: string | undefined;
 }
 export type DocumentList = Array<unknown>;
 /** The `Status` type defines a logical error model that is suitable for different programming environments, including REST APIs and RPC APIs. It is used by [gRPC](https://github.com/grpc). The error model is designed to be: - Simple to use and understand for most users - Flexible enough to meet unexpected needs # Overview The `Status` message contains three pieces of data: error code, error message, and error details. The error code should be an enum value of [google.rpc.Code][google.rpc.Code], but it may accept additional error codes if needed. The error message should be a developer-facing English message that helps developers *understand* and *resolve* the error. If a localized user-facing error message is needed, put the localized message in the error details or localize it in the client. The optional error details may contain arbitrary information about the error. There is a predefined set of error detail types in the package `google.rpc` that can be used for common error conditions. # Language mapping The `Status` message is the logical representation of the error model, but it is not necessarily the actual wire format. When the `Status` message is exposed in different client libraries and different wire protocols, it can be mapped differently. For example, it will likely be mapped to some exceptions in Java, but more likely mapped to some error codes in C. # Other uses The error model and the `Status` message can be used in a variety of environments, either with or without APIs, to provide a consistent developer experience across different environments. Example uses of this error model include: - Partial errors. If a service needs to return partial errors to the client, it may embed the `Status` in the normal response to indicate the partial errors. - Workflow errors. A typical workflow has multiple steps. Each step may have a `Status` message for error reporting. - Batch operations. If a client uses batch request and batch response, the `Status` message should be used directly inside batch response, one for each error sub-response. - Asynchronous operations. If an API call embeds asynchronous operation results in its response, the status of those operations should be represented directly using the `Status` message. - Logging. If some API errors are stored in logs, the message `Status` could be used directly after any stripping needed for security/privacy reasons. */
@@ -160,12 +166,18 @@ export interface GetApplicationResponse {
   createdAt?: string | undefined;
   /** Modification timestamp. */
   updatedAt?: string | undefined;
+  /** Whether the application is visible to assigned users in the My Applications portal. Default value: false. */
+  visibleInMyApps: boolean;
+  /** Optional URL used by SP to redirect the user to after successful authentication. */
+  targetLinkUri: string;
+  /** Convenient name of the application. */
+  displayName: string;
 }
 export interface ListAccessBindingsRequest {
   /** ID of the resource to list access bindings for. To get the resource ID, use a corresponding List request. For example, use the [yandex.cloud.resourcemanager.v1.CloudService.List] request to get the Cloud resource ID. */
   resourceId: string;
   /** The maximum number of results per page that should be returned. If the number of available results is larger than [page_size], the service returns a [ListAccessBindingsResponse.next_page_token] that can be used to get the next page of results in subsequent list requests. Default value: 100. */
-  pageSize?: string | undefined;
+  pageSize?: bigint | undefined;
   /** Page token. Set [page_token] to the [ListAccessBindingsResponse.next_page_token] returned by a previous list request to get the next page of results. */
   pageToken?: string | undefined;
 }
@@ -195,7 +207,7 @@ export interface ListApplicationsRequest {
   /** ID of the organization to list OAuth applications in. */
   organizationId?: string | undefined;
   /** The maximum number of results per page to return. If the number of available results is larger than [page_size], the service returns a [ListApplicationsResponse.next_page_token] that can be used to get the next page of results in subsequent list requests. Default value: 100. */
-  pageSize?: string | undefined;
+  pageSize?: bigint | undefined;
   /** Page token. To get the next page of results, set [page_token] to the [ListApplicationsResponse.next_page_token] returned by a previous list request. */
   pageToken?: string | undefined;
   /** A filter expression that filters resources listed in the response. */
@@ -223,6 +235,12 @@ export interface Application {
   createdAt?: string | undefined;
   /** Modification timestamp. */
   updatedAt?: string | undefined;
+  /** Whether the application is visible to assigned users in the My Applications portal. Default value: false. */
+  visibleInMyApps: boolean;
+  /** Optional URL used by SP to redirect the user to after successful authentication. */
+  targetLinkUri: string;
+  /** Convenient name of the application. */
+  displayName: string;
 }
 export type ApplicationList = Array<Application>;
 export interface ListApplicationsResponse {
@@ -235,7 +253,7 @@ export interface ListAssignmentsRequest {
   /** ID of the OAuth application to update. To get the OAuth application ID, make a [ApplicationService.List] request. */
   applicationId: string;
   /** The maximum number of results per page to return. If the number of available results is larger than [page_size], the service returns a [ListAssignmentsResponse.next_page_token] that can be used to get the next page of results in subsequent list requests. */
-  pageSize?: string | undefined;
+  pageSize?: bigint | undefined;
   /** Page token. To get the next page of results, set [page_token] to the [ListAssignmentsResponse.next_page_token] returned by a previous list request. */
   pageToken?: string | undefined;
 }
@@ -255,7 +273,7 @@ export interface ListOperationsRequest {
   /** ID of the OAuth application to list operations for. */
   applicationId: string;
   /** The maximum number of results per page to return. */
-  pageSize?: string | undefined;
+  pageSize?: bigint | undefined;
   /** Page token for pagination. */
   pageToken?: string | undefined;
 }
@@ -414,6 +432,12 @@ export interface UpdateApplicationRequest {
   clientGrant?: ClientGrant | undefined;
   /** Resource labels as key:value pairs. */
   labels?: StringMap | undefined;
+  /** Whether the application is visible to assigned users in the My Applications portal. Default value: false. */
+  visibleInMyApps?: boolean | undefined;
+  /** Optional URL used by SP to redirect the user to after successful authentication. */
+  targetLinkUri?: string | undefined;
+  /** Convenient name of the application. */
+  displayName?: string | undefined;
 }
 export interface UpdateApplicationResponse {
   /** ID of the operation. */
@@ -757,6 +781,9 @@ function __c0(j: number): any {
           groupClaimsSettings: S.optional(__S(8, __c2, 0)),
           clientGrant: S.optional(__S(10, __c2, 2)),
           labels: S.optional(__S(11, __c2, 3)),
+          visibleInMyApps: S.optional(S.Boolean),
+          targetLinkUri: S.optional(S.String),
+          displayName: S.optional(S.String),
         }).pipe(
           T.Http({
             method: "POST",
@@ -775,20 +802,20 @@ function __c1(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          code: S.Number,
-          message: S.String,
-          details: __S(4, __c1, 0),
+          code: S.Number.pipe(S.withDecodingDefaultKey(0)),
+          message: S.String.pipe(S.withDecodingDefaultKey("")),
+          details: __S(4, __c1, 0).pipe(S.withDecodingDefaultKey([])),
         }),
       ).annotate({ identifier: "Status2" });
     case 2:
       return S.suspend(() =>
         S.Struct({
-          id: S.String,
-          description: S.String,
+          id: S.String.pipe(S.withDecodingDefaultKey("")),
+          description: S.String.pipe(S.withDecodingDefaultKey("")),
           createdAt: S.optional(S.String),
-          createdBy: S.String,
+          createdBy: S.String.pipe(S.withDecodingDefaultKey("")),
           modifiedAt: S.optional(S.String),
-          done: S.Boolean,
+          done: S.Boolean.pipe(S.withDecodingDefaultKey(false)),
           metadata: S.optional(S.Unknown),
           error: S.optional(__S(5, __c1, 1)),
           response: S.optional(S.Unknown),
@@ -801,8 +828,12 @@ function __c2(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          groupDistributionType: S.optional(S.String),
-          groupClaimValue: S.optional(S.String),
+          groupDistributionType: S.optional(S.String).pipe(
+            S.withDecodingDefaultKey("GROUP_DISTRIBUTION_TYPE_UNSPECIFIED"),
+          ),
+          groupClaimValue: S.optional(S.String).pipe(
+            S.withDecodingDefaultKey("GROUP_CLAIM_VALUE_UNSPECIFIED"),
+          ),
         }),
       ).annotate({ identifier: "GroupClaimsSettings" });
     case 1:
@@ -810,8 +841,8 @@ function __c2(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          clientId: S.optional(S.String),
-          authorizedScopes: S.optional(__S(9, __c2, 1)),
+          clientId: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
+          authorizedScopes: S.optional(__S(9, __c2, 1)).pipe(S.withDecodingDefaultKey([])),
         }),
       ).annotate({ identifier: "ClientGrant" });
     case 3:
@@ -874,6 +905,9 @@ function __c5(j: number): any {
           groupClaimsSettings: S.optional(__S(8, __c2, 0)),
           clientGrant: S.optional(__S(10, __c2, 2)),
           labels: S.optional(__S(11, __c2, 3)),
+          visibleInMyApps: S.optional(S.Boolean),
+          targetLinkUri: S.optional(S.String),
+          displayName: S.optional(S.String),
         }).pipe(
           T.Http({
             method: "PATCH",
@@ -934,16 +968,19 @@ function __c8(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          id: S.String,
-          name: S.String,
-          organizationId: S.String,
-          description: S.String,
+          id: S.String.pipe(S.withDecodingDefaultKey("")),
+          name: S.String.pipe(S.withDecodingDefaultKey("")),
+          organizationId: S.String.pipe(S.withDecodingDefaultKey("")),
+          description: S.String.pipe(S.withDecodingDefaultKey("")),
           groupClaimsSettings: S.optional(__S(8, __c2, 0)),
           clientGrant: S.optional(__S(10, __c2, 2)),
-          status: S.String,
-          labels: __S(11, __c2, 3),
+          status: S.String.pipe(S.withDecodingDefaultKey("STATUS_UNSPECIFIED")),
+          labels: __S(11, __c2, 3).pipe(S.withDecodingDefaultKey({})),
           createdAt: S.optional(S.String),
           updatedAt: S.optional(S.String),
+          visibleInMyApps: S.Boolean.pipe(S.withDecodingDefaultKey(false)),
+          targetLinkUri: S.String.pipe(S.withDecodingDefaultKey("")),
+          displayName: S.String.pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "GetApplicationResponse" });
   }
@@ -954,7 +991,7 @@ function __c9(j: number): any {
       return S.suspend(() =>
         S.Struct({
           resourceId: S.String.pipe(T.Label()),
-          pageSize: S.optional(S.String.pipe(T.Query())),
+          pageSize: S.optional(S.BigInt.pipe(T.BigIntString()).pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
@@ -968,8 +1005,8 @@ function __c9(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          accessBindings: __S(40, __c10, 0),
-          nextPageToken: S.String,
+          accessBindings: __S(40, __c10, 0).pipe(S.withDecodingDefaultKey([])),
+          nextPageToken: S.String.pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "ListAccessBindingsResponse" });
   }
@@ -985,16 +1022,16 @@ function __c11(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          id: S.optional(S.String),
-          type: S.optional(S.String),
+          id: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
+          type: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "Subject" });
     case 1:
       return S.suspend(() =>
         S.Struct({
-          roleId: S.optional(S.String),
+          roleId: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
           subject: S.optional(__S(44, __c11, 0)),
-          celExpression: S.optional(S.String),
+          celExpression: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "AccessBinding" });
   }
@@ -1005,7 +1042,7 @@ function __c12(j: number): any {
       return S.suspend(() =>
         S.Struct({
           organizationId: S.optional(S.String.pipe(T.Query())),
-          pageSize: S.optional(S.String.pipe(T.Query())),
+          pageSize: S.optional(S.BigInt.pipe(T.BigIntString()).pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
           filter: S.optional(S.String.pipe(T.Query())),
         }).pipe(
@@ -1022,8 +1059,8 @@ function __c12(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          applications: __S(49, __c12, 1),
-          nextPageToken: S.String,
+          applications: __S(49, __c12, 1).pipe(S.withDecodingDefaultKey([])),
+          nextPageToken: S.String.pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "ListApplicationsResponse" });
   }
@@ -1034,7 +1071,7 @@ function __c13(j: number): any {
       return S.suspend(() =>
         S.Struct({
           applicationId: S.String.pipe(T.Label()),
-          pageSize: S.optional(S.String.pipe(T.Query())),
+          pageSize: S.optional(S.BigInt.pipe(T.BigIntString()).pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
@@ -1050,8 +1087,8 @@ function __c13(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          assignments: __S(53, __c13, 1),
-          nextPageToken: S.String,
+          assignments: __S(53, __c13, 1).pipe(S.withDecodingDefaultKey([])),
+          nextPageToken: S.String.pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "ListAssignmentsResponse" });
   }
@@ -1061,7 +1098,7 @@ function __c14(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          subjectId: S.optional(S.String),
+          subjectId: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "Assignment" });
   }
@@ -1072,7 +1109,7 @@ function __c15(j: number): any {
       return S.suspend(() =>
         S.Struct({
           applicationId: S.String.pipe(T.Label()),
-          pageSize: S.optional(S.String.pipe(T.Query())),
+          pageSize: S.optional(S.BigInt.pipe(T.BigIntString()).pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
@@ -1088,8 +1125,8 @@ function __c15(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          operations: __S(61, __c15, 1),
-          nextPageToken: S.String,
+          operations: __S(61, __c15, 1).pipe(S.withDecodingDefaultKey([])),
+          nextPageToken: S.String.pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "ListOperationsResponse" });
   }

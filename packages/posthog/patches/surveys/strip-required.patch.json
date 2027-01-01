@@ -59,19 +59,19 @@
     },
     {
       "op": "remove",
-      "path": "/shapes/com.posthog.surveys#MinimalFeatureFlag/members/id/traits"
+      "path": "/shapes/com.posthog.surveys#SurveyFlag/members/id/traits"
     },
     {
       "op": "remove",
-      "path": "/shapes/com.posthog.surveys#MinimalFeatureFlag/members/team_id/traits"
+      "path": "/shapes/com.posthog.surveys#SurveyFlag/members/team_id/traits"
     },
     {
       "op": "remove",
-      "path": "/shapes/com.posthog.surveys#MinimalFeatureFlag/members/key/traits"
+      "path": "/shapes/com.posthog.surveys#SurveyFlag/members/key/traits"
     },
     {
       "op": "remove",
-      "path": "/shapes/com.posthog.surveys#MinimalFeatureFlag/members/evaluation_contexts/traits"
+      "path": "/shapes/com.posthog.surveys#SurveyFlag/members/evaluation_contexts/traits"
     },
     {
       "op": "remove",

@@ -1,0 +1,25 @@
+{
+  "description": "Lifecycle states. `CloudInstance.state` is a plain string in the spec, while `CloudInstanceV2.state` names the states of the same instances (`creating`, `updating`, `deleting`, `ready`, `deleted`, `pausing`, `paused`, `resuming`; https://api.surrealdb.com/openapi/public.yaml read 2026-12-21), and SurrealDB's own client types the field with those names (`InstanceState` in surrealdb/surrealist `src/types.tsx` at a53fa38b). So it targets that enum. Live on 2026-12-21 one instance went through all eight. The enum is open: the CLI reference also shows `pending`, `provisioning` and a failed state, and says a state it has never seen \"keeps the wait going\" because Cloud's vocabulary grows (https://surrealdb.com/docs/reference/cli/cloud/long-running-operations). `CloudOrganization.state` misspells `terminated` as `termianted`; the same client compares the field with `terminated` (`src/cloud/helpers.tsx`). Which spelling the wire sends has not been captured (an active organization reads `onboarded`), so both are listed.",
+  "patches": [
+    {
+      "op": "replace",
+      "path": "/shapes/com.surrealdb.cloud#CloudInstance/members/state/target",
+      "value": "com.surrealdb.cloud#CloudInstanceV2State"
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.surrealdb.cloud#CloudInstanceV2State/traits/com.distilled.codegen#openEnum",
+      "value": {}
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.surrealdb.cloud#CloudOrganizationState/members/TERMINATED",
+      "value": {
+        "target": "smithy.api#Unit",
+        "traits": {
+          "smithy.api#enumValue": "terminated"
+        }
+      }
+    }
+  ]
+}

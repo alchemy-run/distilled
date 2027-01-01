@@ -1,0 +1,29 @@
+{
+  "description": "`GET /v1/metrics` answers 200 with a `text/plain` body in the Prometheus exposition format (a bare string schema), and the converter reads only JSON success bodies, so the operation came out with no output. Give it a string output: a sole raw `body` member, which the generator collapses to `string`. Source: https://limrun.com/openapi.json.",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/shapes/com.limrun#GetMetricsResponse",
+      "value": {
+        "type": "structure",
+        "members": {
+          "body": {
+            "target": "smithy.api#String",
+            "traits": {
+              "com.distilled.openapi#rawResponse": {},
+              "smithy.api#required": {}
+            }
+          }
+        },
+        "traits": {
+          "smithy.api#output": {}
+        }
+      }
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.limrun#GetMetrics/output/target",
+      "value": "com.limrun#GetMetricsResponse"
+    }
+  ]
+}

@@ -129,7 +129,7 @@ export class NotFound
       details: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Array(S.Unknown)),
       body: /*@__PURE__*/ S.optional(S.Unknown),
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
-    }).pipe(C.withBadRequestError),
+    }).pipe(C.withNotFoundError),
     [{ status: 404 }],
   )
 {
@@ -186,10 +186,10 @@ export type StringList = Array<string>;
 export interface SiteVerificationWebResourceResource {
   /** The address and type of a site that is verified or will be verified. */
   site?: SiteVerificationWebResourceResourceSite | undefined;
-  /** The email addresses of all verified owners. */
-  owners?: StringList | undefined;
   /** The string used to identify this site. This value should be used in the "id" portion of the REST URL for the Get, Update, and Delete operations. */
   id?: string | undefined;
+  /** The email addresses of all verified owners. */
+  owners?: StringList | undefined;
 }
 export interface InsertWebResourceRequest extends SiteVerificationWebResourceResource {
   /** Selector specifying which fields to include in a partial response. */
@@ -514,8 +514,8 @@ function __c5(j: number): any {
       return S.suspend(() =>
         S.Struct({
           site: S.optional(__S(20, __c5, 0)),
-          owners: S.optional(__S(21, __c5, 1)),
           id: S.optional(S.String),
+          owners: S.optional(__S(21, __c5, 1)),
         }),
       ).annotate({ identifier: "SiteVerificationWebResourceResource" });
   }

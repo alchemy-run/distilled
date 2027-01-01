@@ -1,4 +1,5 @@
 import { inspect } from "node:util";
+import type { ConfigError } from "@distilled.cloud/core/errors";
 import * as ResponseValidation from "@distilled.cloud/core/response-validation";
 import * as Duration from "effect/Duration";
 import * as Effect from "effect/Effect";
@@ -63,11 +64,11 @@ const fakeHttp = (reply: Reply) => {
 const run = <A, E>(
   operation: Effect.Effect<A, E, SlackOpContext>,
   reply: Reply,
-  creds: Layer.Layer<Credentials> = bot,
+  creds: Layer.Layer<Credentials, ConfigError> = bot,
 ) => {
   const http = fakeHttp(reply);
   const promise = Effect.runPromise(
-    operation.pipe(Retry.none, Effect.provide(Layer.mergeAll(http.layer, creds))),
+    operation.pipe(Retry.none, Effect.provide(Layer.mergeAll(http.layer, Layer.orDie(creds)))),
   );
   return { requests: http.requests, promise };
 };

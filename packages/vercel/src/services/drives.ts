@@ -84,7 +84,7 @@ export class NotFound
       message: S.String,
       body: /*@__PURE__*/ S.optional(S.Unknown),
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
-    }).pipe(C.withBadRequestError),
+    }).pipe(C.withNotFoundError),
     [{ status: 404 }],
   )
 {
@@ -646,8 +646,8 @@ export const batchDriveFs: API.OperationMethod<
   BatchDriveFsError,
   VercelOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(81, __c20, 1) as any as S.Schema<BatchDriveFsRequest>,
-  output: __S(82, __c20, 2) as any as S.Schema<BatchDriveFsResponse>,
+  input: __S(166, __c20, 6) as any as S.Schema<BatchDriveFsRequest>,
+  output: __S(167, __c20, 7) as any as S.Schema<BatchDriveFsResponse>,
   errors: [BadRequest, Forbidden, NotFound, Conflict],
   serviceErrors: VercelServiceErrors,
   protocol: VercelProtocol,
@@ -670,8 +670,8 @@ export const createDriveSnapshot: API.OperationMethod<
   CreateDriveSnapshotError,
   VercelOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(84, __c21, 0) as any as S.Schema<CreateDriveSnapshotRequest>,
-  output: __S(88, __c22, 0) as any as S.Schema<CreateDriveSnapshotResponse>,
+  input: __S(168, __c21, 0) as any as S.Schema<CreateDriveSnapshotRequest>,
+  output: __S(176, __c22, 0) as any as S.Schema<CreateDriveSnapshotResponse>,
   errors: [BadRequest, PaymentRequired, Forbidden, NotFound, Conflict],
   serviceErrors: VercelServiceErrors,
   protocol: VercelProtocol,
@@ -688,8 +688,8 @@ export const deleteDriveSnapshot: API.OperationMethod<
   DeleteDriveSnapshotError,
   VercelOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(96, __c24, 0) as any as S.Schema<DeleteDriveSnapshotRequest>,
-  output: __S(88, __c22, 0) as any as S.Schema<DeleteDriveSnapshotResponse>,
+  input: __S(192, __c24, 0) as any as S.Schema<DeleteDriveSnapshotRequest>,
+  output: __S(176, __c22, 0) as any as S.Schema<DeleteDriveSnapshotResponse>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: VercelServiceErrors,
   protocol: VercelProtocol,
@@ -706,8 +706,8 @@ export const deleteDriveV1: API.OperationMethod<
   DeleteDriveV1Error,
   VercelOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(100, __c25, 0) as any as S.Schema<DeleteDriveV1Request>,
-  output: __S(104, __c26, 0) as any as S.Schema<DeleteDriveV1Response>,
+  input: __S(200, __c25, 0) as any as S.Schema<DeleteDriveV1Request>,
+  output: __S(208, __c26, 0) as any as S.Schema<DeleteDriveV1Response>,
   errors: [BadRequest, Forbidden, NotFound, Conflict],
   serviceErrors: VercelServiceErrors,
   protocol: VercelProtocol,
@@ -730,8 +730,8 @@ export const exportDriveFs: API.OperationMethod<
   ExportDriveFsError,
   VercelOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(112, __c28, 0) as any as S.Schema<ExportDriveFsRequest>,
-  output: __S(116, __c29, 0) as any as S.Schema<ExportDriveFsResponse>,
+  input: __S(224, __c28, 0) as any as S.Schema<ExportDriveFsRequest>,
+  output: __S(232, __c29, 0) as any as S.Schema<ExportDriveFsResponse>,
   errors: [BadRequest, PaymentRequired, Forbidden, NotFound, Conflict],
   serviceErrors: VercelServiceErrors,
   protocol: VercelProtocol,
@@ -749,7 +749,7 @@ export const flushDriveFs: API.OperationMethod<
   VercelOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(0, __c0, 0) as any as S.Schema<FlushDriveFsRequest>,
-  output: __S(4, __c1, 0) as any as S.Schema<FlushDriveFsResponse>,
+  output: __S(8, __c1, 0) as any as S.Schema<FlushDriveFsResponse>,
   errors: [BadRequest, Forbidden, NotFound, Conflict],
   serviceErrors: VercelServiceErrors,
   protocol: VercelProtocol,
@@ -772,8 +772,8 @@ export const forkDriveSnapshotV1: API.OperationMethod<
   ForkDriveSnapshotV1Error,
   VercelOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(8, __c2, 0) as any as S.Schema<ForkDriveSnapshotV1Request>,
-  output: __S(104, __c26, 0) as any as S.Schema<ForkDriveSnapshotV1Response>,
+  input: __S(16, __c2, 0) as any as S.Schema<ForkDriveSnapshotV1Request>,
+  output: __S(208, __c26, 0) as any as S.Schema<ForkDriveSnapshotV1Response>,
   errors: [BadRequest, PaymentRequired, Forbidden, NotFound, Conflict],
   serviceErrors: VercelServiceErrors,
   protocol: VercelProtocol,
@@ -796,8 +796,8 @@ export const forkDriveV1: API.OperationMethod<
   ForkDriveV1Error,
   VercelOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(12, __c3, 0) as any as S.Schema<ForkDriveV1Request>,
-  output: __S(104, __c26, 0) as any as S.Schema<ForkDriveV1Response>,
+  input: __S(24, __c3, 0) as any as S.Schema<ForkDriveV1Request>,
+  output: __S(208, __c26, 0) as any as S.Schema<ForkDriveV1Response>,
   errors: [BadRequest, PaymentRequired, Forbidden, NotFound, Conflict],
   serviceErrors: VercelServiceErrors,
   protocol: VercelProtocol,
@@ -814,8 +814,8 @@ export const getDriveFsCapabilities: API.OperationMethod<
   GetDriveFsCapabilitiesError,
   VercelOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(16, __c4, 0) as any as S.Schema<GetDriveFsCapabilitiesRequest>,
-  output: __S(18, __c4, 2) as any as S.Schema<GetDriveFsCapabilitiesResponse>,
+  input: __S(32, __c4, 0) as any as S.Schema<GetDriveFsCapabilitiesRequest>,
+  output: __S(34, __c4, 2) as any as S.Schema<GetDriveFsCapabilitiesResponse>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: VercelServiceErrors,
   protocol: VercelProtocol,
@@ -832,8 +832,8 @@ export const getDriveFsStat: API.OperationMethod<
   GetDriveFsStatError,
   VercelOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(20, __c5, 0) as any as S.Schema<GetDriveFsStatRequest>,
-  output: __S(21, __c5, 1) as any as S.Schema<GetDriveFsStatResponse>,
+  input: __S(40, __c5, 0) as any as S.Schema<GetDriveFsStatRequest>,
+  output: __S(41, __c5, 1) as any as S.Schema<GetDriveFsStatResponse>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: VercelServiceErrors,
   protocol: VercelProtocol,
@@ -850,8 +850,8 @@ export const getDriveSnapshot: API.OperationMethod<
   GetDriveSnapshotError,
   VercelOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(28, __c7, 0) as any as S.Schema<GetDriveSnapshotRequest>,
-  output: __S(88, __c22, 0) as any as S.Schema<GetDriveSnapshotResponse>,
+  input: __S(56, __c7, 0) as any as S.Schema<GetDriveSnapshotRequest>,
+  output: __S(176, __c22, 0) as any as S.Schema<GetDriveSnapshotResponse>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: VercelServiceErrors,
   protocol: VercelProtocol,
@@ -868,8 +868,8 @@ export const getDriveV1: API.OperationMethod<
   GetDriveV1Error,
   VercelOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(32, __c8, 0) as any as S.Schema<GetDriveV1Request>,
-  output: __S(104, __c26, 0) as any as S.Schema<GetDriveV1Response>,
+  input: __S(64, __c8, 0) as any as S.Schema<GetDriveV1Request>,
+  output: __S(208, __c26, 0) as any as S.Schema<GetDriveV1Response>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: VercelServiceErrors,
   protocol: VercelProtocol,
@@ -892,8 +892,8 @@ export const getOrCreateDriveV1: API.OperationMethod<
   GetOrCreateDriveV1Error,
   VercelOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(36, __c9, 0) as any as S.Schema<GetOrCreateDriveV1Request>,
-  output: __S(104, __c26, 0) as any as S.Schema<GetOrCreateDriveV1Response>,
+  input: __S(72, __c9, 0) as any as S.Schema<GetOrCreateDriveV1Request>,
+  output: __S(208, __c26, 0) as any as S.Schema<GetOrCreateDriveV1Response>,
   errors: [BadRequest, PaymentRequired, Forbidden, NotFound, Conflict],
   serviceErrors: VercelServiceErrors,
   protocol: VercelProtocol,
@@ -910,8 +910,8 @@ export const importDriveFs: API.OperationMethod<
   ImportDriveFsError,
   VercelOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(40, __c10, 0) as any as S.Schema<ImportDriveFsRequest>,
-  output: __S(4, __c1, 0) as any as S.Schema<ImportDriveFsResponse>,
+  input: __S(80, __c10, 0) as any as S.Schema<ImportDriveFsRequest>,
+  output: __S(8, __c1, 0) as any as S.Schema<ImportDriveFsResponse>,
   errors: [BadRequest, Forbidden, NotFound, Conflict],
   serviceErrors: VercelServiceErrors,
   protocol: VercelProtocol,
@@ -928,8 +928,8 @@ export const listDriveFsFiles: API.OperationMethod<
   ListDriveFsFilesError,
   VercelOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(44, __c11, 0) as any as S.Schema<ListDriveFsFilesRequest>,
-  output: __S(46, __c11, 2) as any as S.Schema<ListDriveFsFilesResponse>,
+  input: __S(88, __c11, 0) as any as S.Schema<ListDriveFsFilesRequest>,
+  output: __S(90, __c11, 2) as any as S.Schema<ListDriveFsFilesResponse>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: VercelServiceErrors,
   protocol: VercelProtocol,
@@ -946,8 +946,8 @@ export const listDriveSnapshots: API.OperationMethod<
   ListDriveSnapshotsError,
   VercelOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(52, __c13, 0) as any as S.Schema<ListDriveSnapshotsRequest>,
-  output: __S(54, __c13, 2) as any as S.Schema<ListDriveSnapshotsResponse>,
+  input: __S(104, __c13, 0) as any as S.Schema<ListDriveSnapshotsRequest>,
+  output: __S(106, __c13, 2) as any as S.Schema<ListDriveSnapshotsResponse>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: VercelServiceErrors,
   protocol: VercelProtocol,
@@ -964,8 +964,8 @@ export const listDrivesV1: API.OperationMethod<
   ListDrivesV1Error,
   VercelOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(56, __c14, 0) as any as S.Schema<ListDrivesV1Request>,
-  output: __S(58, __c14, 2) as any as S.Schema<ListDrivesV1Response>,
+  input: __S(112, __c14, 0) as any as S.Schema<ListDrivesV1Request>,
+  output: __S(114, __c14, 2) as any as S.Schema<ListDrivesV1Response>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: VercelServiceErrors,
   protocol: VercelProtocol,
@@ -982,8 +982,8 @@ export const readDriveFsFile: API.OperationMethod<
   ReadDriveFsFileError,
   VercelOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(60, __c15, 0) as any as S.Schema<ReadDriveFsFileRequest>,
-  output: __S(116, __c29, 0) as any as S.Schema<ReadDriveFsFileResponse>,
+  input: __S(120, __c15, 0) as any as S.Schema<ReadDriveFsFileRequest>,
+  output: __S(232, __c29, 0) as any as S.Schema<ReadDriveFsFileResponse>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: VercelServiceErrors,
   protocol: VercelProtocol,
@@ -1000,8 +1000,8 @@ export const removeDriveFsFile: API.OperationMethod<
   RemoveDriveFsFileError,
   VercelOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(64, __c16, 0) as any as S.Schema<RemoveDriveFsFileRequest>,
-  output: __S(68, __c17, 0) as any as S.Schema<RemoveDriveFsFileResponse>,
+  input: __S(128, __c16, 0) as any as S.Schema<RemoveDriveFsFileRequest>,
+  output: __S(136, __c17, 0) as any as S.Schema<RemoveDriveFsFileResponse>,
   errors: [BadRequest, Forbidden, NotFound, Conflict],
   serviceErrors: VercelServiceErrors,
   protocol: VercelProtocol,
@@ -1018,8 +1018,8 @@ export const renameDriveFsFile: API.OperationMethod<
   RenameDriveFsFileError,
   VercelOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(72, __c18, 0) as any as S.Schema<RenameDriveFsFileRequest>,
-  output: __S(68, __c17, 0) as any as S.Schema<RenameDriveFsFileResponse>,
+  input: __S(144, __c18, 0) as any as S.Schema<RenameDriveFsFileRequest>,
+  output: __S(136, __c17, 0) as any as S.Schema<RenameDriveFsFileResponse>,
   errors: [BadRequest, Forbidden, NotFound, Conflict],
   serviceErrors: VercelServiceErrors,
   protocol: VercelProtocol,
@@ -1036,8 +1036,8 @@ export const writeDriveFsFile: API.OperationMethod<
   WriteDriveFsFileError,
   VercelOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(76, __c19, 0) as any as S.Schema<WriteDriveFsFileRequest>,
-  output: __S(68, __c17, 0) as any as S.Schema<WriteDriveFsFileResponse>,
+  input: __S(152, __c19, 0) as any as S.Schema<WriteDriveFsFileRequest>,
+  output: __S(136, __c17, 0) as any as S.Schema<WriteDriveFsFileResponse>,
   errors: [BadRequest, Forbidden, NotFound, Conflict],
   serviceErrors: VercelServiceErrors,
   protocol: VercelProtocol,
@@ -1125,7 +1125,7 @@ function __c4(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          capabilities: __S(17, __c4, 1),
+          capabilities: __S(33, __c4, 1),
         }),
       ).annotate({ identifier: "GetDriveFsCapabilitiesResponse" });
   }
@@ -1146,7 +1146,7 @@ function __c5(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          stat: __S(24, __c6, 0),
+          stat: __S(48, __c6, 0),
         }),
       ).annotate({ identifier: "GetDriveFsStatResponse" });
   }
@@ -1246,12 +1246,12 @@ function __c11(j: number): any {
         }).pipe(T.Http({ method: "GET", uri: "/v1/drives/{name}/fs/list", code: 200 })),
       ).annotate({ identifier: "ListDriveFsFilesRequest" });
     case 1:
-      return S.Array(__S(24, __c6, 0));
+      return S.Array(__S(48, __c6, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          entries: __S(45, __c11, 1),
-          pagination: __S(48, __c12, 0),
+          entries: __S(89, __c11, 1),
+          pagination: __S(96, __c12, 0),
         }),
       ).annotate({ identifier: "ListDriveFsFilesResponse" });
   }
@@ -1283,12 +1283,12 @@ function __c13(j: number): any {
         }).pipe(T.Http({ method: "GET", uri: "/v1/drives/{driveName}/snapshots", code: 200 })),
       ).annotate({ identifier: "ListDriveSnapshotsRequest" });
     case 1:
-      return S.Array(__S(92, __c23, 0));
+      return S.Array(__S(184, __c23, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          pagination: __S(48, __c12, 0),
-          snapshots: __S(53, __c13, 1),
+          pagination: __S(96, __c12, 0),
+          snapshots: __S(105, __c13, 1),
         }),
       ).annotate({ identifier: "ListDriveSnapshotsResponse" });
   }
@@ -1309,12 +1309,12 @@ function __c14(j: number): any {
         }).pipe(T.Http({ method: "GET", uri: "/v1/drives", code: 200 })),
       ).annotate({ identifier: "ListDrivesV1Request" });
     case 1:
-      return S.Array(__S(108, __c27, 0));
+      return S.Array(__S(216, __c27, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          drives: __S(57, __c14, 1),
-          pagination: __S(48, __c12, 0),
+          drives: __S(113, __c14, 1),
+          pagination: __S(96, __c12, 0),
         }),
       ).annotate({ identifier: "ListDrivesV1Response" });
   }
@@ -1393,20 +1393,61 @@ function __c19(j: number): any {
 function __c20(j: number): any {
   switch (j) {
     case 0:
-      return S.Array(S.Unknown);
+      return S.suspend(() =>
+        S.Struct({
+          op: S.String,
+          path: S.String,
+          content: S.String,
+          mode: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "BatchDriveFsRequestOpsItemCase0" });
     case 1:
+      return S.suspend(() =>
+        S.Struct({
+          op: S.String,
+          path: S.String,
+          recursive: S.optional(S.Boolean),
+        }),
+      ).annotate({ identifier: "BatchDriveFsRequestOpsItemCase1" });
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          op: S.String,
+          from: S.String,
+          to: S.String,
+        }),
+      ).annotate({ identifier: "BatchDriveFsRequestOpsItemCase2" });
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          op: S.String,
+          path: S.String,
+          parents: S.optional(S.Boolean),
+          mode: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "BatchDriveFsRequestOpsItemCase3" });
+    case 4:
+      return S.Union([
+        __S(160, __c20, 0),
+        __S(161, __c20, 1),
+        __S(162, __c20, 2),
+        __S(163, __c20, 3),
+      ]);
+    case 5:
+      return S.Array(__S(164, __c20, 4));
+    case 6:
       return S.suspend(() =>
         S.Struct({
           name: S.String.pipe(T.Label()),
           projectId: S.optional(S.String.pipe(T.Query())),
           teamId: S.optional(S.String.pipe(T.Query())),
           slug: S.optional(S.String.pipe(T.Query())),
-          ops: __S(80, __c20, 0),
+          ops: __S(165, __c20, 5),
           ifRevision: S.optional(S.String),
           flush: S.optional(S.Boolean),
         }).pipe(T.Http({ method: "POST", uri: "/v1/drives/{name}/fs/batch", code: 200 })),
       ).annotate({ identifier: "BatchDriveFsRequest" });
-    case 2:
+    case 7:
       return S.suspend(() =>
         S.Struct({
           revision: S.optional(S.NullOr(S.String)),
@@ -1433,7 +1474,7 @@ function __c22(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          snapshot: __S(92, __c23, 0),
+          snapshot: __S(184, __c23, 0),
         }),
       ).annotate({ identifier: "CreateDriveSnapshotResponse" });
   }
@@ -1494,7 +1535,7 @@ function __c26(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          drive: __S(108, __c27, 0),
+          drive: __S(216, __c27, 0),
         }),
       ).annotate({ identifier: "DeleteDriveV1Response" });
   }

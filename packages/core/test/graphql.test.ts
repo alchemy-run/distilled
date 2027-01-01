@@ -1,10 +1,14 @@
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
+import * as Context from "effect/Context";
+import * as Duration from "effect/Duration";
 import * as Effect from "effect/Effect";
+import * as Fiber from "effect/Fiber";
 import * as Layer from "effect/Layer";
 import * as Redacted from "effect/Redacted";
 import * as S from "effect/Schema";
 import * as Stream from "effect/Stream";
+import * as TestClock from "effect/testing/TestClock";
 import { describe, expect, test } from "vitest";
 import {
   GqlTransport,
@@ -21,6 +25,7 @@ import {
   rootLeaf,
   rootList,
   scalarField,
+  type CompiledOperation,
   type FieldWithArgs,
   type GraphQLResponse,
   type OpaqueScalar,
@@ -28,6 +33,7 @@ import {
 } from "../src/graphql.ts";
 import { Query } from "../src/query.ts";
 import * as ResponseValidation from "../src/response-validation.ts";
+import type { Policy } from "../src/retry.ts";
 
 type UserRow = {
   email: string;
@@ -561,6 +567,73 @@ describe("malformed responses fail with typed errors", () => {
   });
 });
 
+describe("queries retry under the SDK's retry policy", () => {
+  class RateLimited extends S.TaggedError<RateLimited>()("RateLimited", errorFields) {}
+  const errors = [
+    errorSpec(RateLimited, "RateLimited", [{ code: "RATE_LIMITED" }], {
+      retryable: true,
+      global: true,
+    }),
+  ];
+  class TestRetry extends Context.Service<TestRetry, Policy>()("TestRetry") {}
+  const limited = (retryAfter?: string): GraphQLResponse => ({
+    data: null,
+    errors: [{ message: "slow down", extensions: { code: "RATE_LIMITED" } }],
+    status: 429,
+    ...(retryAfter === undefined ? {} : { headers: { "retry-after": retryAfter } }),
+  });
+  const run = (
+    responses: ReadonlyArray<GraphQLResponse>,
+    options: { kind?: "query" | "mutation"; policy?: Policy } = {},
+  ) => {
+    const times: number[] = [];
+    const transport = Layer.succeed(GqlTransport, {
+      execute: () =>
+        Effect.clockWith((clock) => {
+          times.push(clock.currentTimeMillisUnsafe());
+          return Effect.succeed(responses[Math.min(times.length - 1, responses.length - 1)]!);
+        }),
+      retry: TestRetry,
+    });
+    const layer =
+      options.policy === undefined
+        ? transport
+        : Layer.merge(transport, Layer.succeed(TestRetry, options.policy));
+    const program = Query.fn(() =>
+      rootLeaf<boolean>(options.kind ?? "query", "ping", false, {}, {}, errors),
+    )();
+    return Effect.runPromise(
+      Effect.gen(function* () {
+        const fiber = yield* Effect.forkChild(Effect.result(program));
+        yield* TestClock.adjust(Duration.hours(1));
+        return { result: yield* Fiber.join(fiber), times };
+      }).pipe(Effect.provide(Layer.mergeAll(layer, TestClock.layer()))),
+    );
+  };
+
+  test("the default policy makes 3 attempts", async () => {
+    const { result, times } = await run([limited()]);
+    expect(result._tag).toBe("Failure");
+    expect(times).toHaveLength(3);
+  });
+
+  test("a retry waits at least the server's Retry-After", async () => {
+    const { result, times } = await run([limited("5"), { data: { ping: true } }]);
+    expect(result).toMatchObject({ _tag: "Success", success: true });
+    expect(times[1]! - times[0]!).toBeGreaterThanOrEqual(5_000);
+  });
+
+  test("a policy under the transport's retry tag replaces the default", async () => {
+    const { times } = await run([limited()], { policy: { while: () => false } });
+    expect(times).toHaveLength(1);
+  });
+
+  test("mutations are never retried", async () => {
+    const { times } = await run([limited()], { kind: "mutation" });
+    expect(times).toHaveLength(1);
+  });
+});
+
 test("the GraphQL client does not load the REST or HTTP protocol modules", () => {
   const source = readFileSync(join(import.meta.dirname, "..", "src", "graphql.ts"), "utf8");
   expect(source).not.toMatch(/from "\.\/protocol-(rest|http)\.ts"/);
@@ -1044,5 +1117,190 @@ describe("caller callbacks and response shape", () => {
       program().pipe(Effect.provide(respond({ owner: { toString: "field" } }))),
     );
     expect(result).toBe("field");
+  });
+});
+
+describe("idempotency keys and pagination safety", () => {
+  const ItemMeta: TypeMeta = {
+    name: "Item",
+    fields: { id: scalarField("id") },
+  };
+  const OrderMeta: TypeMeta = {
+    name: "Order",
+    fields: {
+      id: scalarField("id"),
+      lines: connectionField("lines", ItemMeta, {
+        first: "Int",
+        after: "String",
+        last: "Int",
+        before: "String",
+      }),
+    },
+  };
+  const CreateOrderPayloadMeta: TypeMeta = {
+    name: "CreateOrderPayload",
+    fields: {
+      order: objectField("order", OrderMeta),
+    },
+  };
+
+  test("sends an idempotency key in a directive or an input, and fills a missing one per run", async () => {
+    const seen: CompiledOperation[] = [];
+    const transport = Layer.succeed(GqlTransport, {
+      execute: (req) => {
+        seen.push(req);
+        return Effect.succeed({ data: { adjust: { order: { id: "o1" } } } });
+      },
+    });
+    const adjust = (args?: { readonly qty?: number; readonly idempotencyKey?: string }) =>
+      root<{ order: { id: string } }>(
+        "mutation",
+        "adjust",
+        CreateOrderPayloadMeta,
+        args,
+        { qty: "Int" },
+        [],
+        {
+          argOptions: {
+            directiveArgs: {
+              idempotencyKey: { directive: "idempotent", arg: "key", type: "String!" },
+            },
+            idempotencyTokens: [["idempotencyKey"]],
+          },
+        },
+      );
+    const run = <A, E>(effect: Effect.Effect<A, E, GqlTransport>) =>
+      Effect.runPromise(effect.pipe(Effect.provide(transport)));
+
+    await run(Query.fn(() => adjust({ qty: 1, idempotencyKey: "k-1" }).order.id)());
+    expect(seen[0]!.document).toContain("adjust(qty: $v0) @idempotent(key: $v1)");
+    expect(seen[0]!.variables).toEqual({ v0: 1, v1: "k-1" });
+
+    const uuid = /^[0-9a-f]{8}(-[0-9a-f]{4}){3}-[0-9a-f]{12}$/;
+    const call = Query.fn(() => {
+      const payload = adjust();
+      return { a: payload.order.id, b: payload.order.id };
+    })();
+    await run(call);
+    await run(call);
+    const [, first, second] = seen;
+    expect(first!.document).toContain("adjust @idempotent(key: $v0)");
+    expect(first!.variables).toEqual({ v0: expect.stringMatching(uuid) });
+    expect(second!.variables.v0).toMatch(uuid);
+    expect(second!.variables.v0).not.toBe(first!.variables.v0);
+
+    const charge = (input: { readonly amount: number; readonly idempotencyKey?: string }) =>
+      root<{ order: { id: string } }>(
+        "mutation",
+        "adjust",
+        CreateOrderPayloadMeta,
+        { input },
+        { input: "ChargeInput!" },
+        [],
+        { argOptions: { idempotencyTokens: [["input", "idempotencyKey"]] } },
+      );
+    const input = { amount: 5 };
+    await run(Query.fn(() => charge(input).order.id)());
+    expect(seen[3]!.variables).toEqual({
+      v0: { amount: 5, idempotencyKey: expect.stringMatching(uuid) },
+    });
+    expect(input).toEqual({ amount: 5 });
+    await run(Query.fn(() => charge({ amount: 5, idempotencyKey: "k-2" }).order.id)());
+    expect(seen[4]!.variables).toEqual({ v0: { amount: 5, idempotencyKey: "k-2" } });
+  });
+
+  test("Query.pages rejects mutation-rooted selections and backward pagination before sending any request", async () => {
+    let calls = 0;
+    const transport = Layer.succeed(GqlTransport, {
+      execute: () => {
+        calls++;
+        return Effect.succeed({ data: {} });
+      },
+    });
+    const createOrder = () =>
+      root<{ order: { id: string; lines: ReadonlyArray<{ id: string }> } }>(
+        "mutation",
+        "createOrder",
+        CreateOrderPayloadMeta,
+      );
+    const mutErr = await Effect.runPromise(
+      Effect.flip(
+        Stream.runCollect(
+          Query.items(
+            createOrder()
+              .order.lines({ first: 1 })
+              .pipe(Query.map((line) => line.id)),
+          ),
+        ).pipe(Effect.provide(transport)),
+      ),
+    );
+    expect(mutErr).toMatchObject({ _tag: "GqlError" });
+    expect(calls).toBe(0);
+
+    const items = (args?: { first?: number; after?: string; last?: number; before?: string }) =>
+      rootConnection<{ id: string }>("query", "items", ItemMeta, args, {
+        first: "Int",
+        after: "String",
+        last: "Int",
+        before: "String",
+      });
+    const backErr = await Effect.runPromise(
+      Effect.flip(
+        Stream.runCollect(Query.pages(items({ last: 5 }).pipe(Query.map((item) => item.id)))).pipe(
+          Effect.provide(transport),
+        ),
+      ),
+    );
+    expect(backErr).toMatchObject({ _tag: "GqlError" });
+    expect(calls).toBe(0);
+  });
+
+  test("Query.pages fails on malformed pageInfo and repeated initial cursor", async () => {
+    const items = (args?: { first?: number; after?: string }) =>
+      rootConnection<{ id: string }>("query", "items", ItemMeta, args, {
+        first: "Int",
+        after: "String",
+      });
+
+    for (const badPageInfo of [null, { hasNextPage: "true", endCursor: "c1" }, {}]) {
+      const transport = Layer.succeed(GqlTransport, {
+        execute: () =>
+          Effect.succeed({
+            data: { items: { edges: [{ node: { id: "1" } }], pageInfo: badPageInfo } },
+          }),
+      });
+      const err = await Effect.runPromise(
+        Effect.flip(
+          Stream.runCollect(Query.pages(items({ first: 1 }).pipe(Query.map((i) => i.id)))).pipe(
+            Effect.provide(transport),
+          ),
+        ),
+      );
+      expect(err).toMatchObject({ _tag: "GraphQLPaginationError" });
+    }
+
+    // Starting cursor is seeded in `seen`, so returning it after page 2 fails instead of looping.
+    let step = 0;
+    const loopTransport = Layer.succeed(GqlTransport, {
+      execute: () => {
+        step++;
+        return Effect.succeed({
+          data: {
+            items: {
+              edges: [{ node: { id: String(step) } }],
+              pageInfo: { hasNextPage: true, endCursor: step === 1 ? "c2" : "c0" },
+            },
+          },
+        });
+      },
+    });
+    const loopErr = await Effect.runPromise(
+      Effect.flip(
+        Stream.runCollect(
+          Query.pages(items({ first: 1, after: "c0" }).pipe(Query.map((i) => i.id))),
+        ).pipe(Effect.provide(loopTransport)),
+      ),
+    );
+    expect(loopErr).toMatchObject({ _tag: "GraphQLPaginationError", cursor: "c0" });
   });
 });

@@ -1,0 +1,15 @@
+{
+  "description": "A presigned URL carries its credential in the query, so a log of one is a leak: mark the download URL of `appInstallation` and the upload URL of `stopVideoRecordingSession` sensitive.",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/shapes/com.limrun.signaling#InstallAppRequest/members/url/traits/smithy.api#sensitive",
+      "value": {}
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.limrun.signaling#RecordingUpload/members/presignedUrl/traits/smithy.api#sensitive",
+      "value": {}
+    }
+  ]
+}

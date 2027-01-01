@@ -90,7 +90,7 @@ export interface InstanceResourcesRequest {
   memory?: number | undefined;
   disk?: number | undefined;
 }
-/** Your own key/value pairs. Stored, never interpreted. */
+/** Your own key/value pairs, up to 4 KB serialized. Stored, never interpreted. */
 export type CreateInstanceRequestMetadataMap = { [key: string]: string | undefined };
 /** Environment variables for the container, as string key/value pairs. Set once at create and replayed on every restart, update, and wake. Any number of entries, each under 128 KB and 256 KB in total; keys are uppercase letters, digits, and underscores starting with a letter; values are strings. See Environment variables. */
 export type CreateInstanceRequestEnvMap = { [key: string]: Redacted.Redacted<string> | undefined };
@@ -108,17 +108,19 @@ export interface InstanceNetworkAllowList {
 /** Where the instance can connect: `"allow-all"`, `"deny-all"`, or `{ "allow": [...] }` with the stored domains and IPv4 networks. See Network access. */
 export type InstanceNetwork = string | InstanceNetworkAllowList;
 export interface CreateInstanceRequest {
+  /** Makes the create safe to retry. A key you choose, such as a UUID: 1 to 255 letters, digits, hyphens, or underscores. */
+  idempotencyKey?: string | undefined;
   budget?: CreateInstanceBudget | undefined;
   /** A system or workspace template name, or another workspace's public template as `{workspace_id}/{name}`. Defaults to `agent37-base`, a plain Linux sandbox with no agent; pass an agent template such as `agent37-hermes` for the Agent API. Add `@<version>` to pin a published release. See Template selection for harness requirements and version rules. */
   template?: string | undefined;
   resources?: InstanceResourcesRequest | undefined;
-  /** `default` is used when you omit `type`. It is the cheapest, and for light use, such as a harness that chats, runs small scripts, or does light computer use, it is all you need. `vm` is a whole virtual machine with its own kernel, for steady CPU use such as heavier computer use, and for Docker, Kubernetes, databases, and Android emulators, at 2.5x the default compute rate. See VM instances. `performance` is a VM whose cores are held for it alone, for builds, compiles, and other sustained heavy CPU, at 4x the default compute rate. `vm` and `performance` need a funded workspace and take longer to create, since they boot a kernel. See Default and Performance instances. */
+  /** `default` is used when you omit `type`. It is the cheapest, and for light use, such as a harness that chats, runs small scripts, or does light computer use, it is all you need. `vm` is a whole virtual machine with its own kernel, for heavier computer use, Docker, Kubernetes, databases, and Android emulators, at 2.5x the default compute rate. See VM instances. `performance` is a VM built for builds, compiles, and other sustained heavy CPU work, at 4x the default compute rate. `vm` and `performance` need a funded workspace and take longer to create, since they boot a kernel. See Default and Performance instances. */
   type?: string | undefined;
-  /** Where the instance runs: `us`, `eu` (France or the UK), or `ap-south` (India, Mumbai). The price is the same in all three. The region is fixed for the life of the instance. Every later operation honours it: a stop and start, a wake, a resize that has to move the instance to another host, and a restore all keep it on the same continent. A `resize` body carrying `region` returns `400 invalid_request`. To move region, create a new instance there and copy the data over (a backup and a restore is the usual way). There is no fallback. If the region you asked for has no room for the shape you asked for, the create returns `503 no_capacity` rather than placing the instance somewhere else. `eu` and `ap-south` run the instance, its disk, and everything your code writes to that disk in that region. Backups of an `eu` instance are stored in the EU. Backups of an `ap-south` instance, and every instance's own control-plane record (its id, shape, and status), are stored in the US; if that matters for your use case, email vishnu@agent37.com before you build on it. **`us` is the only region that runs every instance type.** `eu` and `ap-south` run VM and Performance instances, so a create in either should also send `"type": "vm"` or `"type": "performance"`. A `default` create there returns `400 invalid_request`, and the message says so. */
+  /** Where the instance runs. The price is the same everywhere. * `us`: either US coast, whichever has room. This is the one least likely to be full. * `us-east`: Virginia only. * `us-west`: Oregon only. * `eu`: France or the UK. * `ap-south`: India or Singapore. The instance object returns the `region` you asked for, plus `subregion`, the US coast the instance is on now. Every later operation keeps the instance in its region: a stop and start, a wake, a resize that has to move it to another host, and a restore. An instance created in `us-east` or `us-west` never moves to the other coast by itself. The one change you can make is from a US coast to `us`, with `PATCH`, which lets its next start use either coast. For any other move, create a new instance there and copy the files over. A `resize` body carrying `region` returns `400 invalid_request`. There is no fallback. If the region you asked for has no room for the shape you asked for, the create returns `503 no_capacity` rather than placing the instance somewhere else. `eu` and `ap-south` run the instance, its disk, and everything your code writes to that disk in that region. Backups of an `eu` instance are stored in the EU. Backups of an `ap-south` instance, and every instance's own control-plane record (its id, shape, and status), are stored in the US; if that matters for your use case, email support@agent37.com before you build on it. **`us` and `ap-south` run every instance type.** `us-east`, `us-west` and `eu` run VM and Performance instances only, so a create in any of them should also send `"type": "vm"` or `"type": "performance"`. A `default` create there returns `400 invalid_request`, and the message says so. `default` instances are coming soon to `eu`. */
   region?: string | undefined;
-  /** A label for the instance. */
+  /** A label for the instance, up to 200 characters. */
   name?: string | undefined;
-  /** Your own key/value pairs. Stored, never interpreted. */
+  /** Your own key/value pairs, up to 4 KB serialized. Stored, never interpreted. */
   metadata?: CreateInstanceRequestMetadataMap | undefined;
   /** Environment variables for the container, as string key/value pairs. Set once at create and replayed on every restart, update, and wake. Any number of entries, each under 128 KB and 256 KB in total; keys are uppercase letters, digits, and underscores starting with a letter; values are strings. See Environment variables. */
   env?: CreateInstanceRequestEnvMap | undefined;
@@ -126,6 +128,8 @@ export interface CreateInstanceRequest {
   auto_sleep?: boolean | undefined;
   /** How long the instance must be idle before it sleeps, in seconds. An integer from `300` to `259200` (five minutes to three days). Only meaningful with `auto_sleep: true`. */
   idle_timeout_seconds?: number | undefined;
+  /** Whether a request to one of the instance's URLs, or an SSH connection, wakes it from sleep. Set `false` to keep a sleeping instance asleep until you call `start`, `exec`, `update`, or `restart`: a request to one of its URLs then returns `409 auto_wake_disabled`. See Decide what wakes an instance. */
+  auto_wake?: boolean | undefined;
   /** Delete the instance once it has stayed asleep or stopped for this many seconds. An integer from `3600` to `31536000` (one hour to one year); `null` keeps it until you delete it. See Auto-delete. */
   auto_delete_seconds?: number | null | undefined;
   /** Ports to expose at permanent unauthenticated URLs, each `{ port, prefix?, label? }`, for webhooks and other callers that can't send a credential. See Public ports, or follow the end-to-end Hermes webhook setup for port `8644`. */
@@ -147,7 +151,7 @@ export type InstanceStatus =
   | "failed"
   | "deleting"
   | "deleted";
-/** Why the most recent lifecycle operation failed, as `{ code, message, detail?, operation, at }`, or `null` when there is no failure reason. `detail`, when present, carries the raw failure output, including the tail of your container's console log when the container exited or never opened its port; use it to see your own application's startup error. The failing request's own `502` already carries the same `message` and `detail` (see errors), so this field is for reading the reason later, not for discovering it. `at` is an epoch-second timestamp. It also reads `instance_limit_reached` on a sleeping instance that a request woke past your memory limit, which went back to sleep. On a sleeping instance whose memory a sleep could not save, it reads `memory_not_saved` until the instance wakes. */
+/** Why the most recent lifecycle operation failed, as `{ code, message, detail?, operation, at }`, or `null` when there is no failure reason. `detail`, when present, carries the raw failure output, including the tail of your container's console log when the container exited or never opened its port; use it to see your own application's startup error. The failing request's own `502` already carries the same `message` and `detail` (see errors), so this field is for reading the reason later, not for discovering it. `at` is an epoch-second timestamp. It also reads `instance_limit_reached` on a sleeping instance that a request woke past your memory limit, which went back to sleep. On a sleeping instance whose memory a sleep could not save, it reads `memory_not_saved` until the instance wakes. On a `running` instance, `memory_not_restored` (with `operation: "wake"`) means its last wake from sleep booted fresh: the memory from before the sleep was not restored, so the programs that were running have stopped, and its files are kept. A wake that kept its programs leaves the field `null`, and so does a restart of a sleeping instance, which boots fresh because you asked it to. The same code with `operation: "create"` is on an instance created from a snapshot that holds running programs that started from the saved files instead. The next lifecycle call clears it. */
 export interface InstanceStatusReason {
   code: string;
   message: string;
@@ -200,8 +204,10 @@ export interface Instance {
   image_digest: string | null;
   /** `default` or `performance`. See Default and Performance instances. */
   type: string;
-  /** Where the instance runs: `us`, `eu` (France or the UK), or `ap-south` (India, Mumbai). Set at create, fixed for the life of the instance. See `region` on create. */
+  /** Where the instance is allowed to run, as you asked for it at create: `us` (either US coast), `us-east` (Virginia), `us-west` (Oregon), `eu` (France or the UK), or `ap-south` (India or Singapore). See `region` on create. */
   region: string;
+  /** The US coast the instance is on now: `us-east` or `us-west`. An instance whose `region` is `us` can come back on the other coast when it starts or wakes; one whose `region` names a coast stays on it. Absent outside the US, and on an older instance in cold storage until it next starts. */
+  subregion?: string | undefined;
   /** The folder the disk is mounted at: the one set by `mount_path` on create, or else the image user's home folder. */
   mount_path: string;
   resources: InstanceResources;
@@ -217,6 +223,8 @@ export interface Instance {
   metadata: InstanceMetadataMap | null;
   /** Whether the instance sleeps on idle. Set at create or by `PATCH`. See Auto-sleep. */
   auto_sleep: boolean;
+  /** Whether a request to one of the instance's URLs, or an SSH connection, wakes it from sleep. `true` unless you set it to `false` at create or by `PATCH`. See Decide what wakes an instance. */
+  auto_wake: boolean;
   /** How long the instance must be idle before it sleeps, in seconds. Defaults to `900`. */
   idle_timeout_seconds: number;
   /** How long the instance may stay asleep or stopped before it is deleted, in seconds. `null` means it is kept until you delete it. See Auto-delete. */
@@ -226,7 +234,7 @@ export interface Instance {
   past_due: boolean;
   /** Creation time in epoch seconds. */
   created: number;
-  /** Present only while `status` is `sleeping` or `waking`: when the instance fell asleep, in epoch seconds. It does not signal that the checkpoint has finished: `status` flips to `sleeping` before the checkpoint is written, and during the write this field can be `null` or still carry an earlier timestamp. Instances moved to cold storage are rebuilt on wake (see Auto-sleep). */
+  /** Present only while `status` is `sleeping` or `waking`: when the instance fell asleep, in epoch seconds. It does not signal that the checkpoint has finished: `status` flips to `sleeping` before the checkpoint is written, and during the write this field can be `null` or still carry an earlier timestamp. */
   slept_at?: number | null | undefined;
 }
 export interface CreateInstanceBackupRequest {
@@ -356,8 +364,10 @@ export interface TemplateRevision {
   created: number;
   snapshot_id: unknown | null;
   size_bytes: unknown | null;
+  /** Only on a template that is a snapshot of an instance: `full` when it holds that instance's running programs beside its files, `filesystem` when it holds its files alone. See Keep running programs. */
+  mode: string | null;
 }
-/** Every published release of a workspace template, newest first: `{ "revision": 2, "image_digest": "sha256:...", "created": 1752547200, "snapshot_id": null, "size_bytes": null }`. A revision that is a snapshot of an instance carries its `snapshot_id` and `size_bytes`, the size its storage is charged on; both are `null` on a revision built from an image. Pin one with `name@<revision>` on instance create or update. Returned on `GET /v1/templates/{name}` only; absent from the list endpoint and from system templates. Templates that predate release history list only the revisions published since. */
+/** Every published release of a workspace template, newest first: `{ "revision": 2, "image_digest": "sha256:...", "created": 1752547200, "snapshot_id": null, "size_bytes": null, "mode": null }`. A revision that is a snapshot of an instance carries its `snapshot_id`, its `size_bytes`, the size its storage is charged on, and its `mode` (`full` or `filesystem`); all three are `null` on a revision built from an image. Pin one with `name@<revision>` on instance create or update. Returned on `GET /v1/templates/{name}` only; absent from the list endpoint and from system templates. Templates that predate release history list only the revisions published since. */
 export type TemplateRevisionsList = Array<TemplateRevision>;
 /** A workspace template registered from a registry reference echoes that reference as `image_ref` and adds the pinned `image_digest`; one published by a cloud build has an `image_digest` and no `image_ref`: */
 export interface Template {
@@ -387,8 +397,10 @@ export interface Template {
   image_digest?: string | undefined;
   /** On workspace templates, whether other workspaces can create from it. Absent on system templates. */
   public?: boolean | undefined;
-  /** Every published release of a workspace template, newest first: `{ "revision": 2, "image_digest": "sha256:...", "created": 1752547200, "snapshot_id": null, "size_bytes": null }`. A revision that is a snapshot of an instance carries its `snapshot_id` and `size_bytes`, the size its storage is charged on; both are `null` on a revision built from an image. Pin one with `name@<revision>` on instance create or update. Returned on `GET /v1/templates/{name}` only; absent from the list endpoint and from system templates. Templates that predate release history list only the revisions published since. */
+  /** Every published release of a workspace template, newest first: `{ "revision": 2, "image_digest": "sha256:...", "created": 1752547200, "snapshot_id": null, "size_bytes": null, "mode": null }`. A revision that is a snapshot of an instance carries its `snapshot_id`, its `size_bytes`, the size its storage is charged on, and its `mode` (`full` or `filesystem`); all three are `null` on a revision built from an image. Pin one with `name@<revision>` on instance create or update. Returned on `GET /v1/templates/{name}` only; absent from the list endpoint and from system templates. Templates that predate release history list only the revisions published since. */
   revisions?: TemplateRevisionsList | undefined;
+  /** Only on a template that is a snapshot of an instance: `full` when it holds that instance's running programs beside its files, `filesystem` when it holds its files alone. */
+  mode?: string | undefined;
 }
 export interface CreateTemplateBuildRequest {
   /** The template the build publishes, following the same rules as template names. A new name is created at revision `1` when the build succeeds; an existing name gets a new revision. */
@@ -504,19 +516,23 @@ export type EditInstanceRequestEnvMap = {
 export interface EditInstanceRequest {
   /** The instance id, returned when you create an instance. */
   id: string;
-  /** A label for the instance, up to 60 characters. `null` or `""` clears it. */
+  /** A label for the instance, up to 200 characters. `null` or `""` clears it. */
   name?: string | null | undefined;
   /** Key/value pairs to merge into the stored object, up to 4 KB serialized. Unsent keys are kept, and a key sent with `null` is stored as `null`, not removed. `null` or `{}` clears the whole object. */
   metadata?: EditInstanceRequestMetadataMap | null | undefined;
-  /** Environment variables for the container. The keys you send are set, a `null` value unsets that one variable, and the rest of the stored environment is left alone. Stored only: the new values reach the container on its next start, restart, update, or resize, never on a wake. Write-only, so `env` is never returned. */
+  /** Environment variables for the container. The keys you send are set, a `null` value unsets that one variable, and the rest of the stored environment is left alone. Stored only: the new values reach the container on its next start, restart, update, or resize of CPU or memory, never on a wake. Write-only, so `env` is never returned. */
   env?: EditInstanceRequestEnvMap | undefined;
   /** Turn auto-sleep on or off. Takes effect within about half a minute, with no restart and no recreate. */
   auto_sleep?: boolean | undefined;
   /** The new idle timeout: an integer from `300` to `259200` seconds. */
   idle_timeout_seconds?: number | undefined;
+  /** Whether a request to one of the instance's URLs, or an SSH connection, wakes it from sleep. `false` keeps a sleeping instance asleep until you call `start`, `exec`, `update`, or `restart`. Takes effect within about a minute, with no restart. See Decide what wakes an instance. */
+  auto_wake?: boolean | undefined;
   /** Delete the instance once it has stayed asleep or stopped for this many seconds: an integer from `3600` to `31536000`, or `null` to turn it off. See Auto-delete. */
   auto_delete_seconds?: number | null | undefined;
   network?: InstanceNetwork | undefined;
+  /** `"us"`, on an instance created in `us-east` or `us-west`, lets it run on either US coast. A running instance stays where it is and keeps running; the change applies the next time it starts. Use it when a start returns `409 capacity_unavailable` because the coast is full. Any other region change returns `400 invalid_request`. */
+  region?: string | undefined;
 }
 export interface EditInstanceCronRequest {
   id: string;
@@ -537,7 +553,7 @@ export interface ExecInstanceRequest {
   user?: string | undefined;
   /** Pass `true` to start the command and get an answer right away, for a server or any job you do not want to wait on. The response is the command's process ID, and the command keeps running with no time limit. Its output is discarded unless the command sends it somewhere, for example `npm run dev > dev.log 2>&1`. */
   background?: boolean | undefined;
-  /** A label for this run, 1 to 128 characters, that makes a resend safe. If your connection drops before the answer arrives, send the identical request again with the same `name`: you get that run's result, waiting for it if it is still running, and the command does not run a second time. A name is remembered while its command runs and for 5 minutes after it finishes; the same name with a different command in that time returns `400 invalid_request`. Leave it out and every call runs. Calls to `api.agent37.com` do this for you. */
+  /** A label for this run, 1 to 128 characters, that makes a resend safe. If your connection drops before the answer arrives, send the identical request again with the same `name`: you get that run's result, waiting for it if it is still running, and the command does not run a second time. A name is remembered while its command runs and for 5 minutes after it finishes; the same name with a different command in that time returns `400 invalid_request`. Leave it out and every call runs. */
   name?: string | undefined;
 }
 export interface ExecInstanceResponse {
@@ -564,7 +580,7 @@ export interface ForkInstanceRequest {
   auto_delete_seconds?: number | null | undefined;
 }
 export interface GetBillingRequest {}
-export type BillingTier = 0 | 1 | 2 | 3 | 4;
+export type BillingTier = 0 | 1 | 2 | 3 | 4 | 5;
 /** The refill rule, or `null` until a top-up arms one: `enabled`, `threshold_usd`, and `amount_usd`. See Automatic top-up. */
 export interface BillingAutoTopUp {
   enabled: boolean;
@@ -574,9 +590,9 @@ export interface BillingAutoTopUp {
 export interface Billing {
   /** What the wallet holds, in dollars. Negative while a workspace is past due. */
   balance_usd: number;
-  /** `0` before the first top-up, then `1`, `2`, `3`, or `4` as total top-ups pass the thresholds in Memory limit. */
+  /** `0` before the first top-up, then `1`, `2`, or `3` as total top-ups pass the thresholds in Memory limit. `4` while the $500 monthly plan is paid, and `5` while the $2,000 one is. */
   tier: BillingTier;
-  /** The memory, in GB, the workspace may have running at once: `40`, `200`, `800`, or `3200` by tier, unless a limit was set for the workspace. `32` on the free tier. */
+  /** The memory, in GB, the workspace may have running at once: `40`, `200`, `1000`, `3200`, or `8000` by tier, unless a limit was set for the workspace. `32` on the free tier. */
   memory_limit_gb: number;
   /** The same limit as a number of the smallest instance (2 vCPU / 4 GB): `memory_limit_gb` divided by 4. */
   instance_limit: number;
@@ -697,7 +713,7 @@ export interface InstanceUsageService {
   cost_micros: number;
   calls: number;
 }
-/** Per-service breakdown. `llm` carries `cost_micros`, `calls`, `input_tokens`, and `output_tokens`; `brave`, `composio`, and `perflo` carry `cost_micros` and `calls`. `perflo` is paid tools. */
+/** Per-service breakdown. `llm` carries `cost_micros`, `calls`, `input_tokens`, and `output_tokens`; `brave`, `composio`, and `perflo` carry `cost_micros` and `calls`. `perflo` is spend on paid tools, which are no longer available. */
 export interface InstanceUsageByIntegration {
   llm: InstanceUsageLlm;
   brave: InstanceUsageService;
@@ -767,6 +783,9 @@ export interface GetUsageRequest {
 }
 export interface UsageByIntegrationCompute {
   cost_micros: number;
+  cpu_micros: number;
+  memory_micros: number;
+  disk_micros: number;
   awake_minutes: number;
 }
 export type UsageByIntegrationLlm = InstanceUsageLlm;
@@ -775,7 +794,7 @@ export interface UsageByIntegrationBrave {
 }
 export type UsageByIntegrationComposio = UsageByIntegrationBrave;
 export type UsageByIntegrationPerflo = UsageByIntegrationBrave;
-/** `compute`, `llm`, `brave`, `composio`, and `perflo`, each with `cost_micros`. `compute` also carries `awake_minutes`, and `llm` carries `calls`, `input_tokens`, and `output_tokens`. `perflo` is paid tools. */
+/** `compute`, `llm`, `brave`, `composio`, and `perflo`, each with `cost_micros`. `compute` also carries `cpu_micros`, `memory_micros`, `disk_micros`, and `awake_minutes`, and `llm` carries `calls`, `input_tokens`, and `output_tokens`. `perflo` is spend on paid tools, which are no longer available. */
 export interface UsageByIntegration {
   compute: UsageByIntegrationCompute;
   llm: InstanceUsageLlm;
@@ -796,6 +815,9 @@ export interface UsageDay {
   date: string;
   total_micros: number;
   compute_micros: number;
+  cpu_micros: number;
+  memory_micros: number;
+  disk_micros: number;
   llm_micros: number;
   brave_micros: number;
   composio_micros: number;
@@ -805,12 +827,15 @@ export interface UsageDay {
   output_tokens: number;
   awake_minutes: number;
 }
-/** One entry per UTC day in the window, oldest first: `date`, `total_micros`, `compute_micros`, `llm_micros`, `brave_micros`, `composio_micros`, `perflo_micros`, `llm_calls`, `input_tokens`, `output_tokens`, `awake_minutes`. Days with no spend are present with zeros. `awake_minutes` is the minutes billed at the running rate; sleeping and stopped time is not counted. It is recorded from 2026-11-08, so earlier days report `0`. */
+/** One entry per UTC day in the window, oldest first: `date`, `total_micros`, `compute_micros`, `cpu_micros`, `memory_micros`, `disk_micros`, `llm_micros`, `brave_micros`, `composio_micros`, `perflo_micros`, `llm_calls`, `input_tokens`, `output_tokens`, `awake_minutes`. Days with no spend are present with zeros. `awake_minutes` is the minutes billed at the running rate; sleeping and stopped time is not counted. It is recorded from 2026-11-08, so earlier days report `0`. `cpu_micros`, `memory_micros`, and `disk_micros` are what compute paid for and add up to `compute_micros`; a stopped or sleeping instance pays for disk alone. They are recorded from 2026-11-09, so earlier days report `0` for all three. */
 export type UsageDaysList = Array<UsageDay>;
 export interface UsageInstance {
   id: string;
   total_micros: number;
   compute_micros: number;
+  cpu_micros: number;
+  memory_micros: number;
+  disk_micros: number;
   llm_micros: number;
   brave_micros: number;
   composio_micros: number;
@@ -832,7 +857,7 @@ export interface Usage {
   by_integration: UsageByIntegration;
   /** One entry per model called in the window, highest spend first: `model` (the id as the provider reports it), `cost_micros`, `calls`, `input_tokens`, `output_tokens`. Calls whose model was not recorded are grouped under `unknown`. */
   by_model: UsageByModelList;
-  /** One entry per UTC day in the window, oldest first: `date`, `total_micros`, `compute_micros`, `llm_micros`, `brave_micros`, `composio_micros`, `perflo_micros`, `llm_calls`, `input_tokens`, `output_tokens`, `awake_minutes`. Days with no spend are present with zeros. `awake_minutes` is the minutes billed at the running rate; sleeping and stopped time is not counted. It is recorded from 2026-11-08, so earlier days report `0`. */
+  /** One entry per UTC day in the window, oldest first: `date`, `total_micros`, `compute_micros`, `cpu_micros`, `memory_micros`, `disk_micros`, `llm_micros`, `brave_micros`, `composio_micros`, `perflo_micros`, `llm_calls`, `input_tokens`, `output_tokens`, `awake_minutes`. Days with no spend are present with zeros. `awake_minutes` is the minutes billed at the running rate; sleeping and stopped time is not counted. It is recorded from 2026-11-08, so earlier days report `0`. `cpu_micros`, `memory_micros`, and `disk_micros` are what compute paid for and add up to `compute_micros`; a stopped or sleeping instance pays for disk alone. They are recorded from 2026-11-09, so earlier days report `0` for all three. */
   days: UsageDaysList;
   /** One entry per instance that spent anything in the window, highest total first, with the same fields as a day plus the instance `id`. `null` when the window holds more than 50,000 instance-days (an instance counts once for each day it spent): shorten the window, or pass `instance_id`, which works at any size. An id the workspace never charged returns an empty list. A snapshot's storage is a row of its own, under its `snapshot_id`. */
   instances: UsageInstancesList | null;
@@ -872,11 +897,11 @@ export type CronRunStatus = "triggered" | "skipped";
 export interface CronRun {
   id: string;
   ran_at: number;
-  /** The session the firing ran on. Read what the agent actually did with `GET /v1/sessions/{session_id}` on the instance URL, adding `?profile=` when the cron names one. When the firing goes to `hermes`, `openclaw` or `claude-code` (the cron's `agent`, or else the template's own), it is set when the run is recorded, so the `202` from running it now already carries it. For `codex`, `grok`, `opencode` and `pi`, whose harnesses issue their own session ids, and on a workspace template when the cron sets no `agent`, it is `null` at first and filled in once the turn finishes. It stays `null` on a turn still running about 13 minutes after the firing (the turn itself carries on). On a skip it is `null`, except a `wake_failed` run that was already given an id: that session never started. */
+  /** The session the firing ran on. Read what the agent actually did with `GET /v1/sessions/{session_id}` on the instance URL, adding `?profile=` when the cron names one. When the firing goes to `hermes`, `openclaw` or `claude-code` (the cron's `agent`, or else the template's own), it is set when the run is recorded, so the `202` from running it now already carries it. For `codex`, `grok`, `opencode` and `pi`, whose harnesses issue their own session ids, and on a workspace template when the cron sets no `agent`, it is `null` at first and filled in once the turn finishes. It stays `null` on a turn still running about 13 minutes after the firing (the turn itself carries on). On a skip it is `null`, except an `instance_limit_reached` or `wake_failed` run that was already given an id: that session never started. */
   session_id: string | null;
   /** `triggered` (the turn was started) or `skipped` (nothing was sent). */
   status: CronRunStatus;
-  /** Why it was skipped: `instance_stopped`, `past_due`, `free_hours_exhausted`, or `wake_failed`. */
+  /** Why it was skipped: `instance_stopped`, `past_due`, `free_hours_exhausted`, `instance_limit_reached` (waking the instance would have taken the workspace past its memory limit), or `wake_failed`. */
   reason: string | null;
 }
 export type ListInstanceCronRunsResponseDataList = Array<CronRun>;
@@ -1022,7 +1047,7 @@ export interface RemoveMemberResponse {
 export interface ResizeInstanceRequest {
   /** The instance id, returned when you create an instance. */
   id: string;
-  /** Target vCPUs: up to 4, or 8 with 64 GB of memory on a VM or Performance instance. Send a valid CPU and memory shape; omitted values keep their current value. Unlike create, resize does not adjust a shape for you: a pair that is not a shape returns `400` with the valid ones listed. */
+  /** Target vCPUs: up to 4, or 8 with 32 or 64 GB of memory on a VM or Performance instance. A VM also takes 2 with 8 GB. Send a valid CPU and memory shape; omitted values keep their current value. Unlike create, resize does not adjust a shape for you: a pair that is not a shape returns `400` with the valid ones listed. */
   cpu?: number | undefined;
   /** Target memory in GB. See instance sizing for valid shapes. */
   memory?: number | undefined;
@@ -1049,6 +1074,14 @@ export interface RestoreInstanceRequest {
   id: string;
   /** A backup id from List backups. Restore replaces the current data in place; back up first if you need to keep it. */
   backup: string;
+}
+export interface RevokeInstanceSignedUrlRequest {
+  id: string;
+  /** The signed URL to stop, default or embed. Send either `url` or any entry of `domain_urls`: they are the same link, and revoking one stops them all. */
+  url: Redacted.Redacted<string>;
+}
+export interface RevokeInstanceSignedUrlResponse {
+  revoked: boolean;
 }
 export interface RunInstanceCronRequest {
   id: string;
@@ -1112,6 +1145,8 @@ export interface SnapshotInstanceRequest {
   name: string;
   /** A note for your own reference. */
   description?: string | undefined;
+  /** What the snapshot saves: `filesystem` for the instance's files, or `full` for its files and the programs it is running. `full` is for `vm` and `performance` instances; on a `default` instance it returns `400`. See Keep running programs. */
+  mode?: string | undefined;
 }
 export interface StartInstanceRequest {
   /** The instance id, returned when you create an instance. */
@@ -1334,8 +1369,8 @@ export const createInstanceSignedUrl: API.OperationMethod<
   CreateInstanceSignedUrlError,
   Agent37OpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1312, __c82, 0) as any as S.Schema<CreateInstanceSignedUrlRequest>,
-  output: __S(1314, __c82, 2) as any as S.Schema<CreateInstanceSignedUrlResponse>,
+  input: __S(1328, __c83, 0) as any as S.Schema<CreateInstanceSignedUrlRequest>,
+  output: __S(1330, __c83, 2) as any as S.Schema<CreateInstanceSignedUrlResponse>,
   errors: [],
   serviceErrors: Agent37ServiceErrors,
   protocol: Agent37Protocol,
@@ -1352,8 +1387,8 @@ export const createSshKey: API.OperationMethod<
   CreateSshKeyError,
   Agent37OpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1328, __c83, 0) as any as S.Schema<CreateSshKeyRequest>,
-  output: __S(1344, __c84, 0) as any as S.Schema<SshKey>,
+  input: __S(1344, __c84, 0) as any as S.Schema<CreateSshKeyRequest>,
+  output: __S(1360, __c85, 0) as any as S.Schema<SshKey>,
   errors: [],
   serviceErrors: Agent37ServiceErrors,
   protocol: Agent37Protocol,
@@ -1370,8 +1405,8 @@ export const createTemplate: API.OperationMethod<
   CreateTemplateError,
   Agent37OpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1360, __c85, 0) as any as S.Schema<CreateTemplateRequest>,
-  output: __S(1378, __c86, 2) as any as S.Schema<Template>,
+  input: __S(1376, __c86, 0) as any as S.Schema<CreateTemplateRequest>,
+  output: __S(1394, __c87, 2) as any as S.Schema<Template>,
   errors: [],
   serviceErrors: Agent37ServiceErrors,
   protocol: Agent37Protocol,
@@ -1417,7 +1452,7 @@ export const createWebhook: API.OperationMethod<
 }));
 
 export type DeleteDomainError = Agent37OpError;
-/** Delete a domain Deleting stops routing under the domain within seconds and releases its DNS hosting; your `agent37.app` URLs are unaffected. The delete acts once; repeating it returns `404`. */
+/** Delete a domain Deleting stops routing under the domain within seconds and releases its DNS hosting; your `agent37.app` URLs are unaffected. Change the domain's nameservers at your registrar too, so it no longer points at us. The delete acts once; repeating it returns `404`. */
 export const deleteDomain: API.OperationMethod<
   DeleteDomainRequest,
   DeleteDomainResponse,
@@ -1597,7 +1632,7 @@ export const editInstanceCron: API.OperationMethod<
 }));
 
 export type ExecInstanceError = Agent37OpError;
-/** Run commands Run any shell command inside an instance from your backend, the escape hatch for anything the API does not wrap. */
+/** Run commands Run any shell command inside a sandbox from your backend and read its exit code, stdout, and stderr. */
 export const execInstance: API.OperationMethod<
   ExecInstanceRequest,
   ExecInstanceResponse,
@@ -1783,7 +1818,7 @@ export const getTemplate: API.OperationMethod<
   Agent37OpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(624, __c39, 0) as any as S.Schema<GetTemplateRequest>,
-  output: __S(1378, __c86, 2) as any as S.Schema<Template>,
+  output: __S(1394, __c87, 2) as any as S.Schema<Template>,
   errors: [],
   serviceErrors: Agent37ServiceErrors,
   protocol: Agent37Protocol,
@@ -2146,7 +2181,7 @@ export const resizeInstance: API.OperationMethod<
 }));
 
 export type RestartInstanceError = Agent37OpError;
-/** Restart an instance Restart an instance using its current image and files. */
+/** Restart an instance Restart a running instance, or boot a sleeping one fresh, on its current image and files. */
 export const restartInstance: API.OperationMethod<
   RestartInstanceRequest,
   InstanceAck,
@@ -2181,15 +2216,33 @@ export const restoreInstance: API.OperationMethod<
   span: "RestoreInstance",
 }));
 
+export type RevokeInstanceSignedUrlError = Agent37OpError;
+/** Revoke a signed URL Stop a link before it expires by sending it back: */
+export const revokeInstanceSignedUrl: API.OperationMethod<
+  RevokeInstanceSignedUrlRequest,
+  RevokeInstanceSignedUrlResponse,
+  RevokeInstanceSignedUrlError,
+  Agent37OpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(1088, __c68, 0) as any as S.Schema<RevokeInstanceSignedUrlRequest>,
+  output: __S(1089, __c68, 1) as any as S.Schema<RevokeInstanceSignedUrlResponse>,
+  errors: [],
+  serviceErrors: Agent37ServiceErrors,
+  protocol: Agent37Protocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "RevokeInstanceSignedUrl",
+}));
+
 export type RunInstanceCronError = Agent37OpError;
-/** Run one now `POST /v1/instances/{id}/crons/{cronId}/run` fires the cron immediately, whether or not it is enabled, without touching its schedule. It answers `202` with the run record as soon as the run is recorded, before the turn is sent, so a run that reads `triggered` here can still end up `skipped` with `wake_failed`. */
+/** Run one now `POST /v1/instances/{id}/crons/{cronId}/run` fires the cron immediately, whether or not it is enabled, without touching its schedule. It answers `202` with the run record as soon as the run is recorded, before the turn is sent, so a run that reads `triggered` here can still end up `skipped` with `instance_limit_reached` or `wake_failed`. */
 export const runInstanceCron: API.OperationMethod<
   RunInstanceCronRequest,
   CronRun,
   RunInstanceCronError,
   Agent37OpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1088, __c68, 0) as any as S.Schema<RunInstanceCronRequest>,
+  input: __S(1104, __c69, 0) as any as S.Schema<RunInstanceCronRequest>,
   output: __S(768, __c48, 0) as any as S.Schema<CronRun>,
   errors: [],
   serviceErrors: Agent37ServiceErrors,
@@ -2207,8 +2260,8 @@ export const sendFeedback: API.OperationMethod<
   SendFeedbackError,
   Agent37OpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1104, __c69, 0) as any as S.Schema<SendFeedbackRequest>,
-  output: __S(1105, __c69, 1) as any as S.Schema<SendFeedbackResponse>,
+  input: __S(1120, __c70, 0) as any as S.Schema<SendFeedbackRequest>,
+  output: __S(1121, __c70, 1) as any as S.Schema<SendFeedbackResponse>,
   errors: [],
   serviceErrors: Agent37ServiceErrors,
   protocol: Agent37Protocol,
@@ -2225,7 +2278,7 @@ export const setInstanceBudget: API.OperationMethod<
   SetInstanceBudgetError,
   Agent37OpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1120, __c70, 0) as any as S.Schema<SetInstanceBudgetRequest>,
+  input: __S(1136, __c71, 0) as any as S.Schema<SetInstanceBudgetRequest>,
   output: __S(400, __c25, 0) as any as S.Schema<InstanceBudget>,
   errors: [],
   serviceErrors: Agent37ServiceErrors,
@@ -2243,8 +2296,8 @@ export const signup: API.OperationMethod<
   SignupError,
   Agent37PublicOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1136, __c71, 0) as any as S.Schema<SignupRequest>,
-  output: __S(1137, __c71, 1) as any as S.Schema<SignupResponse>,
+  input: __S(1152, __c72, 0) as any as S.Schema<SignupRequest>,
+  output: __S(1153, __c72, 1) as any as S.Schema<SignupResponse>,
   errors: [],
   serviceErrors: Agent37ServiceErrors,
   protocol: Agent37PublicProtocol,
@@ -2261,8 +2314,8 @@ export const sleepInstance: API.OperationMethod<
   SleepInstanceError,
   Agent37OpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1152, __c72, 0) as any as S.Schema<SleepInstanceRequest>,
-  output: __S(1153, __c72, 1) as any as S.Schema<SleepInstanceResponse>,
+  input: __S(1168, __c73, 0) as any as S.Schema<SleepInstanceRequest>,
+  output: __S(1169, __c73, 1) as any as S.Schema<SleepInstanceResponse>,
   errors: [],
   serviceErrors: Agent37ServiceErrors,
   protocol: Agent37Protocol,
@@ -2279,8 +2332,8 @@ export const snapshotInstance: API.OperationMethod<
   SnapshotInstanceError,
   Agent37OpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1168, __c73, 0) as any as S.Schema<SnapshotInstanceRequest>,
-  output: __S(1378, __c86, 2) as any as S.Schema<Template>,
+  input: __S(1200, __c75, 0) as any as S.Schema<SnapshotInstanceRequest>,
+  output: __S(1394, __c87, 2) as any as S.Schema<Template>,
   errors: [],
   serviceErrors: Agent37ServiceErrors,
   protocol: Agent37Protocol,
@@ -2297,7 +2350,7 @@ export const startInstance: API.OperationMethod<
   StartInstanceError,
   Agent37OpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1200, __c75, 0) as any as S.Schema<StartInstanceRequest>,
+  input: __S(1216, __c76, 0) as any as S.Schema<StartInstanceRequest>,
   output: __S(1056, __c66, 0) as any as S.Schema<InstanceAck>,
   errors: [],
   serviceErrors: Agent37ServiceErrors,
@@ -2315,7 +2368,7 @@ export const startTemplateBuild: API.OperationMethod<
   StartTemplateBuildError,
   Agent37OpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1217, __c76, 1) as any as S.Schema<StartTemplateBuildRequest>,
+  input: __S(1233, __c77, 1) as any as S.Schema<StartTemplateBuildRequest>,
   output: __S(1056, __c66, 0) as any as S.Schema<StartTemplateBuildResponse>,
   errors: [],
   serviceErrors: Agent37ServiceErrors,
@@ -2333,7 +2386,7 @@ export const stopInstance: API.OperationMethod<
   StopInstanceError,
   Agent37OpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1232, __c77, 0) as any as S.Schema<StopInstanceRequest>,
+  input: __S(1248, __c78, 0) as any as S.Schema<StopInstanceRequest>,
   output: __S(1056, __c66, 0) as any as S.Schema<InstanceAck>,
   errors: [],
   serviceErrors: Agent37ServiceErrors,
@@ -2351,7 +2404,7 @@ export const topUpInstanceBudget: API.OperationMethod<
   TopUpInstanceBudgetError,
   Agent37OpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1248, __c78, 0) as any as S.Schema<TopUpInstanceBudgetRequest>,
+  input: __S(1264, __c79, 0) as any as S.Schema<TopUpInstanceBudgetRequest>,
   output: __S(400, __c25, 0) as any as S.Schema<InstanceBudget>,
   errors: [],
   serviceErrors: Agent37ServiceErrors,
@@ -2369,8 +2422,8 @@ export const updateInstance: API.OperationMethod<
   UpdateInstanceError,
   Agent37OpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1264, __c79, 0) as any as S.Schema<UpdateInstanceRequest>,
-  output: __S(1265, __c79, 1) as any as S.Schema<UpdateInstanceResponse>,
+  input: __S(1280, __c80, 0) as any as S.Schema<UpdateInstanceRequest>,
+  output: __S(1281, __c80, 1) as any as S.Schema<UpdateInstanceResponse>,
   errors: [],
   serviceErrors: Agent37ServiceErrors,
   protocol: Agent37Protocol,
@@ -2387,8 +2440,8 @@ export const updateTemplate: API.OperationMethod<
   UpdateTemplateError,
   Agent37OpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1280, __c80, 0) as any as S.Schema<UpdateTemplateRequest>,
-  output: __S(1378, __c86, 2) as any as S.Schema<Template>,
+  input: __S(1296, __c81, 0) as any as S.Schema<UpdateTemplateRequest>,
+  output: __S(1394, __c87, 2) as any as S.Schema<Template>,
   errors: [],
   serviceErrors: Agent37ServiceErrors,
   protocol: Agent37Protocol,
@@ -2405,8 +2458,8 @@ export const verifyDomain: API.OperationMethod<
   VerifyDomainError,
   Agent37OpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1296, __c81, 0) as any as S.Schema<VerifyDomainRequest>,
-  output: __S(1297, __c81, 1) as any as S.Schema<VerifyDomainResponse>,
+  input: __S(1312, __c82, 0) as any as S.Schema<VerifyDomainRequest>,
+  output: __S(1313, __c82, 1) as any as S.Schema<VerifyDomainResponse>,
   errors: [],
   serviceErrors: Agent37ServiceErrors,
   protocol: Agent37Protocol,
@@ -2688,8 +2741,10 @@ function __c17(j: number): any {
           env: S.optional(__S(272, __c17, 0)),
           auto_sleep: S.optional(S.Boolean),
           idle_timeout_seconds: S.optional(S.Number),
+          auto_wake: S.optional(S.Boolean),
           auto_delete_seconds: S.optional(S.NullOr(S.Number)),
           network: S.optional(__S(481, __c30, 1)),
+          region: S.optional(S.String),
         }).pipe(T.Http({ method: "PATCH", uri: "/v1/instances/{id}", code: 200 })),
       ).annotate({ identifier: "EditInstanceRequest" });
   }
@@ -2896,6 +2951,9 @@ function __c28(j: number): any {
     case 3:
       return S.suspend(() =>
         S.Struct({
+          idempotencyKey: S.optional(
+            S.String.pipe(T.Header("Idempotency-Key"), T.IdempotencyToken()),
+          ),
           budget: S.optional(__S(448, __c28, 0)),
           template: S.optional(S.String),
           resources: S.optional(__S(528, __c33, 0)),
@@ -2906,6 +2964,7 @@ function __c28(j: number): any {
           env: S.optional(__S(560, __c35, 0)),
           auto_sleep: S.optional(S.Boolean),
           idle_timeout_seconds: S.optional(S.Number),
+          auto_wake: S.optional(S.Boolean),
           auto_delete_seconds: S.optional(S.NullOr(S.Number)),
           public_ports: S.optional(__S(450, __c28, 2)),
           network: S.optional(__S(481, __c30, 1)),
@@ -2944,6 +3003,7 @@ function __c30(j: number): any {
           image_digest: S.NullOr(S.String),
           type: S.String,
           region: S.String,
+          subregion: S.optional(S.String),
           mount_path: S.String,
           resources: __S(496, __c31, 0),
           url: S.String,
@@ -2952,6 +3012,7 @@ function __c30(j: number): any {
           name: S.NullOr(S.String),
           metadata: S.NullOr(__S(482, __c30, 2)),
           auto_sleep: S.Boolean,
+          auto_wake: S.Boolean,
           idle_timeout_seconds: S.Number,
           auto_delete_seconds: S.NullOr(S.Number),
           network: __S(481, __c30, 1),
@@ -3204,6 +3265,9 @@ function __c43(j: number): any {
       return S.suspend(() =>
         S.Struct({
           cost_micros: S.Number,
+          cpu_micros: S.Number,
+          memory_micros: S.Number,
+          disk_micros: S.Number,
           awake_minutes: S.Number,
         }),
       ).annotate({ identifier: "UsageByIntegrationCompute" });
@@ -3241,6 +3305,9 @@ function __c43(j: number): any {
           date: S.String,
           total_micros: S.Number,
           compute_micros: S.Number,
+          cpu_micros: S.Number,
+          memory_micros: S.Number,
+          disk_micros: S.Number,
           llm_micros: S.Number,
           brave_micros: S.Number,
           composio_micros: S.Number,
@@ -3259,6 +3326,9 @@ function __c43(j: number): any {
           id: S.String,
           total_micros: S.Number,
           compute_micros: S.Number,
+          cpu_micros: S.Number,
+          memory_micros: S.Number,
+          disk_micros: S.Number,
           llm_micros: S.Number,
           brave_micros: S.Number,
           composio_micros: S.Number,
@@ -3582,7 +3652,7 @@ function __c58(j: number): any {
         S.Struct({}).pipe(T.Http({ method: "GET", uri: "/v1/ssh-keys", code: 200 })),
       ).annotate({ identifier: "ListSshKeysRequest" });
     case 1:
-      return S.Array(__S(1344, __c84, 0));
+      return S.Array(__S(1360, __c85, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
@@ -3598,7 +3668,7 @@ function __c59(j: number): any {
         S.Struct({}).pipe(T.Http({ method: "GET", uri: "/v1/templates", code: 200 })),
       ).annotate({ identifier: "ListTemplatesRequest" });
     case 1:
-      return S.Array(__S(1378, __c86, 2));
+      return S.Array(__S(1394, __c87, 2));
     case 2:
       return S.suspend(() =>
         S.Struct({
@@ -3738,6 +3808,23 @@ function __c68(j: number): any {
       return S.suspend(() =>
         S.Struct({
           id: S.String.pipe(T.Label()),
+          url: S.String.pipe(T.SensitiveValue({})),
+        }).pipe(T.Http({ method: "POST", uri: "/v1/instances/{id}/signed-url/revoke", code: 200 })),
+      ).annotate({ identifier: "RevokeInstanceSignedUrlRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          revoked: S.Boolean,
+        }),
+      ).annotate({ identifier: "RevokeInstanceSignedUrlResponse" });
+  }
+}
+function __c69(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          id: S.String.pipe(T.Label()),
           cronId: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({ method: "POST", uri: "/v1/instances/{id}/crons/{cronId}/run", code: 200 }),
@@ -3745,7 +3832,7 @@ function __c68(j: number): any {
       ).annotate({ identifier: "RunInstanceCronRequest" });
   }
 }
-function __c69(j: number): any {
+function __c70(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3763,7 +3850,7 @@ function __c69(j: number): any {
       ).annotate({ identifier: "SendFeedbackResponse" });
   }
 }
-function __c70(j: number): any {
+function __c71(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3774,7 +3861,7 @@ function __c70(j: number): any {
       ).annotate({ identifier: "SetInstanceBudgetRequest" });
   }
 }
-function __c71(j: number): any {
+function __c72(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3798,7 +3885,7 @@ function __c71(j: number): any {
       ).annotate({ identifier: "SignupResponse" });
   }
 }
-function __c72(j: number): any {
+function __c73(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3814,18 +3901,6 @@ function __c72(j: number): any {
           status_reason: S.optional(S.NullOr(__S(512, __c32, 0))),
         }),
       ).annotate({ identifier: "SleepInstanceResponse" });
-  }
-}
-function __c73(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          id: S.String.pipe(T.Label()),
-          name: S.String,
-          description: S.optional(S.String),
-        }).pipe(T.Http({ method: "POST", uri: "/v1/instances/{id}/snapshot", code: 200 })),
-      ).annotate({ identifier: "SnapshotInstanceRequest" });
   }
 }
 function __c74(j: number): any {
@@ -3847,25 +3922,38 @@ function __c75(j: number): any {
       return S.suspend(() =>
         S.Struct({
           id: S.String.pipe(T.Label()),
-        }).pipe(T.Http({ method: "POST", uri: "/v1/instances/{id}/start", code: 200 })),
-      ).annotate({ identifier: "StartInstanceRequest" });
+          name: S.String,
+          description: S.optional(S.String),
+          mode: S.optional(S.String),
+        }).pipe(T.Http({ method: "POST", uri: "/v1/instances/{id}/snapshot", code: 200 })),
+      ).annotate({ identifier: "SnapshotInstanceRequest" });
   }
 }
 function __c76(j: number): any {
   switch (j) {
     case 0:
-      return S.Record(S.String, __S(1392, __c87, 0));
+      return S.suspend(() =>
+        S.Struct({
+          id: S.String.pipe(T.Label()),
+        }).pipe(T.Http({ method: "POST", uri: "/v1/instances/{id}/start", code: 200 })),
+      ).annotate({ identifier: "StartInstanceRequest" });
+  }
+}
+function __c77(j: number): any {
+  switch (j) {
+    case 0:
+      return S.Record(S.String, __S(1408, __c88, 0));
     case 1:
       return S.suspend(() =>
         S.Struct({
           id: S.String.pipe(T.Label()),
           secrets: S.optional(__S(560, __c35, 0)),
-          registry_auth: S.optional(__S(1216, __c76, 0)),
+          registry_auth: S.optional(__S(1232, __c77, 0)),
         }).pipe(T.Http({ method: "POST", uri: "/v1/template-builds/{id}/start", code: 200 })),
       ).annotate({ identifier: "StartTemplateBuildRequest" });
   }
 }
-function __c77(j: number): any {
+function __c78(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3875,7 +3963,7 @@ function __c77(j: number): any {
       ).annotate({ identifier: "StopInstanceRequest" });
   }
 }
-function __c78(j: number): any {
+function __c79(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3887,7 +3975,7 @@ function __c78(j: number): any {
       ).annotate({ identifier: "TopUpInstanceBudgetRequest" });
   }
 }
-function __c79(j: number): any {
+function __c80(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3909,14 +3997,14 @@ function __c79(j: number): any {
       ).annotate({ identifier: "UpdateInstanceResponse" });
   }
 }
-function __c80(j: number): any {
+function __c81(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           name: S.String.pipe(T.Label()),
           image_ref: S.optional(S.String),
-          registry_auth: S.optional(__S(1392, __c87, 0)),
+          registry_auth: S.optional(__S(1408, __c88, 0)),
           description: S.optional(S.String),
           default_port: S.optional(S.NullOr(S.Number)),
           entrypoint: S.optional(S.NullOr(__S(256, __c16, 0))),
@@ -3925,7 +4013,7 @@ function __c80(j: number): any {
       ).annotate({ identifier: "UpdateTemplateRequest" });
   }
 }
-function __c81(j: number): any {
+function __c82(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3942,7 +4030,7 @@ function __c81(j: number): any {
       ).annotate({ identifier: "VerifyDomainResponse" });
   }
 }
-function __c82(j: number): any {
+function __c83(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3959,14 +4047,14 @@ function __c82(j: number): any {
       return S.suspend(() =>
         S.Struct({
           url: S.String.pipe(T.SensitiveValue({})),
-          domain_urls: __S(1313, __c82, 1),
+          domain_urls: __S(1329, __c83, 1),
           port: S.Number,
           expires_at: S.Number,
         }),
       ).annotate({ identifier: "CreateInstanceSignedUrlResponse" });
   }
 }
-function __c83(j: number): any {
+function __c84(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3977,7 +4065,7 @@ function __c83(j: number): any {
       ).annotate({ identifier: "CreateSshKeyRequest" });
   }
 }
-function __c84(j: number): any {
+function __c85(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3991,14 +4079,14 @@ function __c84(j: number): any {
       ).annotate({ identifier: "SshKey" });
   }
 }
-function __c85(j: number): any {
+function __c86(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           name: S.String,
           image_ref: S.String,
-          registry_auth: S.optional(__S(1392, __c87, 0)),
+          registry_auth: S.optional(__S(1408, __c88, 0)),
           description: S.optional(S.String),
           default_port: S.optional(S.Number),
           entrypoint: S.optional(__S(256, __c16, 0)),
@@ -4007,7 +4095,7 @@ function __c85(j: number): any {
       ).annotate({ identifier: "CreateTemplateRequest" });
   }
 }
-function __c86(j: number): any {
+function __c87(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4017,10 +4105,11 @@ function __c86(j: number): any {
           created: S.Number,
           snapshot_id: S.NullOr(S.Unknown),
           size_bytes: S.NullOr(S.Unknown),
+          mode: S.NullOr(S.String),
         }),
       ).annotate({ identifier: "TemplateRevision" });
     case 1:
-      return S.Array(__S(1376, __c86, 0));
+      return S.Array(__S(1392, __c87, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
@@ -4037,12 +4126,13 @@ function __c86(j: number): any {
           status: S.optional(S.String),
           image_digest: S.optional(S.String),
           public: S.optional(S.Boolean),
-          revisions: S.optional(__S(1377, __c86, 1)),
+          revisions: S.optional(__S(1393, __c87, 1)),
+          mode: S.optional(S.String),
         }),
       ).annotate({ identifier: "Template" });
   }
 }
-function __c87(j: number): any {
+function __c88(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>

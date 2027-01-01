@@ -64,6 +64,25 @@ export class Conflict
   declare readonly headers?: { readonly [key: string]: string };
 }
 
+export class NotFound
+  extends /*@__PURE__*/ T.applyErrorMatchers(
+    /*@__PURE__*/ S.TaggedError<NotFound>()("NotFound", {
+      code: S.Number,
+      message: S.String,
+      body: /*@__PURE__*/ S.optional(
+        /*@__PURE__*/ S.Union([/*@__PURE__*/ S.suspend(() => __S(1, __c0, 1)), S.String]),
+      ),
+      headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
+    }).pipe(C.withNotFoundError),
+    [{ status: 404 }],
+  )
+{
+  declare readonly code: number;
+  declare readonly message: string;
+  declare readonly body?: V1ErrorResponse | string;
+  declare readonly headers?: { readonly [key: string]: string };
+}
+
 export interface AddAudiencePeopleRequest {
   /** Audience ID, prefixed `adaud_`. */
   id: string;
@@ -74,6 +93,24 @@ export interface AddAudiencePeopleRequest {
 }
 /** Whether the audience targets a defined group of people or people similar to an existing audience. */
 export type AudienceAudienceType = "custom" | "lookalike";
+/** Column layout of the hashed CSV (`sha256_customer_list`: `email,phone,fn,ln,ct,st,zip,country`). */
+export type AudienceHashedFileFormat = "sha256_customer_list";
+/** Intended use for this hashed customer list: `targeting`, `lookalike_seed`, or `exclusion`. */
+export type AudienceHashedFilePurpose = "targeting" | "lookalike_seed" | "exclusion";
+export interface AudienceHashedFile {
+  /** When the hashed CSV was last built, as an ISO 8601 timestamp. */
+  built_at: string | null;
+  /** Hashed row counts keyed by uppercase ISO 3166-1 alpha-2 country code (or `UNKNOWN` when absent). */
+  counts_by_country: unknown;
+  /** Column layout of the hashed CSV (`sha256_customer_list`: `email,phone,fn,ln,ct,st,zip,country`). */
+  format: AudienceHashedFileFormat;
+  /** Intended use for this hashed customer list: `targeting`, `lookalike_seed`, or `exclusion`. */
+  purpose: AudienceHashedFilePurpose;
+  /** Whether a downloadable SHA-256 hashed customer list CSV is built and meets the privacy floor. */
+  ready: boolean;
+  /** Hashed rows in the CSV after exact-line deduplication of the first 2,000,000 unique lines (later rows are kept as written). */
+  row_count: number;
+}
 /** Membership source: an uploaded CSV, Whop People filters, or social engagement. Engagement audiences can no longer be created. */
 export type AudienceSourceType = "csv_upload" | "people_filter" | "engagement";
 /** Processing state. When the audience is `pending`, `partial`, or `failed`, `error_message` says why. */
@@ -89,6 +126,8 @@ export interface Audience {
   error_message: string | null;
   /** Saved Whop People filters that define membership, using the same keys as `GET /people`. `null` for uploaded lists, engagement audiences, and lookalikes. */
   filters: unknown | null;
+  /** Metadata for the SHA-256 hashed customer list CSV (`email,phone,fn,ln,ct,st,zip,country`). Returned only when you hold a live claim on the campaign and have signed the Runner Agreement. Call `POST /audiences/{id}/download` to mint a short-lived download URL. */
+  hashed_file?: AudienceHashedFile | undefined;
   /** Audience ID, prefixed `adaud_`. */
   id: string;
   /** When the audience membership was last rebuilt, as an ISO 8601 timestamp. `null` until the first build completes. */
@@ -172,17 +211,48 @@ export interface DeleteAudienceRequest {
 export interface DeleteAudienceResponse {
   success: boolean;
 }
+export interface DownloadAudienceRequest {
+  /** Audience ID, prefixed `adaud_`. */
+  id: string;
+  /** The claimed ad campaign ID, prefixed `adcamp_`. */
+  ad_campaign_id: string;
+  /** A unique key that makes this request safe to retry. See [Idempotent requests](https://docs.whop.com/developer/api/idempotency). */
+  idempotency_key?: string | undefined;
+}
+/** Column layout of the hashed CSV (`sha256_customer_list`: `email,phone,fn,ln,ct,st,zip,country`). */
+export type AudienceHashedFileDownloadFormat = "sha256_customer_list";
+/** Intended use for this hashed customer list: `targeting`, `lookalike_seed`, or `exclusion`. */
+export type AudienceHashedFileDownloadPurpose = "targeting" | "lookalike_seed" | "exclusion";
+export interface AudienceHashedFileDownload {
+  /** Hashed row counts keyed by uppercase ISO 3166-1 alpha-2 country code (or `UNKNOWN` when absent). */
+  counts_by_country: unknown;
+  /** When `url` expires, as an ISO 8601 timestamp. */
+  expires_at: string;
+  /** Suggested filename for the downloaded CSV. */
+  filename: string;
+  /** Column layout of the hashed CSV (`sha256_customer_list`: `email,phone,fn,ln,ct,st,zip,country`). */
+  format: AudienceHashedFileDownloadFormat;
+  /** Intended use for this hashed customer list: `targeting`, `lookalike_seed`, or `exclusion`. */
+  purpose: AudienceHashedFileDownloadPurpose;
+  /** Deduplicated hashed rows in the CSV. */
+  row_count: number;
+  /** Short-lived presigned download URL for the SHA-256 hashed customer list CSV. Expires in 15 minutes. */
+  url: string;
+}
 export type ListAudiencesRequestAudienceType = "custom" | "lookalike";
 export type ListAudiencesRequestSourceType = "csv_upload" | "people_filter" | "engagement";
+export type ListAudiencesRequestAdCampaignIdsList = Array<string>;
 export interface ListAudiencesRequest {
-  /** Account ID, prefixed `biz_`. */
-  account_id: string;
+  /** Account ID, prefixed `biz_`. Required unless you pass `ad_campaign_ids`. */
+  account_id?: string | undefined;
   /** Audience ID, prefixed `adaud_`, used to filter the response to one audience. */
   audience_id?: string | undefined;
   /** Filter by custom or lookalike audiences. */
   audience_type?: ListAudiencesRequestAudienceType | (string & {}) | undefined;
   /** Filter by uploaded customer lists, Whop People filters, or social engagement. */
   source_type?: ListAudiencesRequestSourceType | (string & {}) | undefined;
+  /** Campaign IDs, prefixed `adcamp_`, used in place of `account_id` through the open advertising supply protocol. Lists non-PII People filters on unclaimed campaigns and hashed customer lists on campaigns you currently hold. */
+  ad_campaign_ids?: ListAudiencesRequestAdCampaignIdsList | undefined;
   /** Number of results to return from the start of the range. */
   first?: number | undefined;
   /** Return results after this cursor. Use `page_info.end_cursor` from the previous response to fetch the next page. */
@@ -226,8 +296,8 @@ export const addAudiencePeople: API.OperationMethod<
   AddAudiencePeopleError,
   WhopOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4, __c1, 0) as any as S.Schema<AddAudiencePeopleRequest>,
-  output: __S(8, __c2, 0) as any as S.Schema<Audience>,
+  input: __S(8, __c1, 0) as any as S.Schema<AddAudiencePeopleRequest>,
+  output: __S(17, __c2, 1) as any as S.Schema<Audience>,
   errors: [Conflict],
   serviceErrors: WhopServiceErrors,
   protocol: WhopProtocol,
@@ -244,8 +314,8 @@ export const createAudience: API.OperationMethod<
   CreateAudienceError,
   WhopOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(13, __c3, 1) as any as S.Schema<CreateAudienceRequest>,
-  output: __S(14, __c3, 2) as any as S.Schema<CreateAudienceResponse>,
+  input: __S(25, __c3, 1) as any as S.Schema<CreateAudienceRequest>,
+  output: __S(26, __c3, 2) as any as S.Schema<CreateAudienceResponse>,
   errors: [BadRequest, Conflict],
   serviceErrors: WhopServiceErrors,
   protocol: WhopProtocol,
@@ -262,14 +332,32 @@ export const deleteAudience: API.OperationMethod<
   DeleteAudienceError,
   WhopOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(16, __c4, 0) as any as S.Schema<DeleteAudienceRequest>,
-  output: __S(17, __c4, 1) as any as S.Schema<DeleteAudienceResponse>,
+  input: __S(32, __c4, 0) as any as S.Schema<DeleteAudienceRequest>,
+  output: __S(33, __c4, 1) as any as S.Schema<DeleteAudienceResponse>,
   errors: [],
   serviceErrors: WhopServiceErrors,
   protocol: WhopProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "DeleteAudience",
+}));
+
+export type DownloadAudienceError = NotFound | Conflict | WhopOpError;
+/** Download Hashed Audience CSV Mints a 15-minute presigned download URL for an audience's SHA-256 hashed customer list CSV (`sha256_customer_list` layout). Takes a Whop session or a user API key with `ad_campaign:basic:read`. You must hold a live claim on `ad_campaign_id`, have signed the Runner Agreement, and have access to the audience. Every minted download is logged. */
+export const downloadAudience: API.OperationMethod<
+  DownloadAudienceRequest,
+  AudienceHashedFileDownload,
+  DownloadAudienceError,
+  WhopOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(40, __c5, 0) as any as S.Schema<DownloadAudienceRequest>,
+  output: __S(41, __c5, 1) as any as S.Schema<AudienceHashedFileDownload>,
+  errors: [NotFound, Conflict],
+  serviceErrors: WhopServiceErrors,
+  protocol: WhopProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "DownloadAudience",
 }));
 
 export type ListAudiencesError = WhopOpError;
@@ -282,8 +370,8 @@ export const listAudiences: API.PaginatedOperationMethod<
   Audience
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(21, __c5, 1) as any as S.Schema<ListAudiencesRequest>,
-    output: __S(23, __c5, 3) as any as S.Schema<ListAudiencesResponse>,
+    input: __S(50, __c6, 2) as any as S.Schema<ListAudiencesRequest>,
+    output: __S(52, __c6, 4) as any as S.Schema<ListAudiencesResponse>,
     errors: [],
     serviceErrors: WhopServiceErrors,
     protocol: WhopProtocol,
@@ -310,8 +398,8 @@ export const updateAudience: API.OperationMethod<
   UpdateAudienceError,
   WhopOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(24, __c6, 0) as any as S.Schema<UpdateAudienceRequest>,
-  output: __S(8, __c2, 0) as any as S.Schema<Audience>,
+  input: __S(56, __c7, 0) as any as S.Schema<UpdateAudienceRequest>,
+  output: __S(17, __c2, 1) as any as S.Schema<Audience>,
   errors: [],
   serviceErrors: WhopServiceErrors,
   protocol: WhopProtocol,
@@ -358,11 +446,23 @@ function __c2(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          built_at: S.NullOr(S.String),
+          counts_by_country: S.Unknown,
+          format: S.String,
+          purpose: S.String,
+          ready: S.Boolean,
+          row_count: S.Number,
+        }),
+      ).annotate({ identifier: "AudienceHashedFile" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
           audience_type: S.String,
           auto_refresh: S.Boolean,
           created_at: S.String,
           error_message: S.NullOr(S.String),
           filters: S.NullOr(S.Unknown),
+          hashed_file: S.optional(__S(16, __c2, 0)),
           id: S.String,
           last_refreshed_at: S.NullOr(S.String),
           lookalike_ratio: S.NullOr(S.Number),
@@ -398,7 +498,7 @@ function __c3(j: number): any {
           account_id: S.String,
           audience_type: S.optional(S.String),
           auto_refresh: S.optional(S.Boolean),
-          column_mapping: S.optional(__S(12, __c3, 0)),
+          column_mapping: S.optional(__S(24, __c3, 0)),
           count: S.optional(S.Number),
           file_id: S.optional(S.String),
           filters: S.optional(S.Unknown),
@@ -436,19 +536,48 @@ function __c4(j: number): any {
 function __c5(j: number): any {
   switch (j) {
     case 0:
-      return S.Array(__S(8, __c2, 0));
+      return S.suspend(() =>
+        S.Struct({
+          id: S.String.pipe(T.Label()),
+          ad_campaign_id: S.String,
+          idempotency_key: S.optional(
+            S.String.pipe(T.Header("Idempotency-Key"), T.IdempotencyToken()),
+          ),
+        }).pipe(T.Http({ method: "POST", uri: "/audiences/{id}/download", code: 200 })),
+      ).annotate({ identifier: "DownloadAudienceRequest" });
     case 1:
       return S.suspend(() =>
         S.Struct({
-          account_id: S.String.pipe(T.Query()),
+          counts_by_country: S.Unknown,
+          expires_at: S.String,
+          filename: S.String,
+          format: S.String,
+          purpose: S.String,
+          row_count: S.Number,
+          url: S.String,
+        }),
+      ).annotate({ identifier: "AudienceHashedFileDownload" });
+  }
+}
+function __c6(j: number): any {
+  switch (j) {
+    case 0:
+      return S.Array(__S(17, __c2, 1));
+    case 1:
+      return S.Array(S.String);
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          account_id: S.optional(S.String.pipe(T.Query())),
           audience_id: S.optional(S.String.pipe(T.Query())),
           audience_type: S.optional(S.String.pipe(T.Query())),
           source_type: S.optional(S.String.pipe(T.Query())),
+          ad_campaign_ids: S.optional(__S(49, __c6, 1).pipe(T.Query())),
           first: S.optional(S.Number.pipe(T.Query())),
           after: S.optional(S.String.pipe(T.Query())),
         }).pipe(T.Http({ method: "GET", uri: "/audiences", code: 200 })),
       ).annotate({ identifier: "ListAudiencesRequest" });
-    case 2:
+    case 3:
       return S.suspend(() =>
         S.Struct({
           end_cursor: S.NullOr(S.String),
@@ -457,16 +586,16 @@ function __c5(j: number): any {
           start_cursor: S.NullOr(S.String),
         }),
       ).annotate({ identifier: "ListAudiencesResponsePageInfo" });
-    case 3:
+    case 4:
       return S.suspend(() =>
         S.Struct({
-          data: __S(20, __c5, 0),
-          page_info: __S(22, __c5, 2),
+          data: __S(48, __c6, 0),
+          page_info: __S(51, __c6, 3),
         }),
       ).annotate({ identifier: "ListAudiencesResponse" });
   }
 }
-function __c6(j: number): any {
+function __c7(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>

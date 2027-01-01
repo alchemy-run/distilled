@@ -71,7 +71,7 @@ export class NotFound
         /*@__PURE__*/ S.Union([/*@__PURE__*/ S.suspend(() => __S(2, __c0, 2)), S.String]),
       ),
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
-    }).pipe(C.withBadRequestError),
+    }).pipe(C.withNotFoundError),
     [{ status: 404 }],
   )
 {
@@ -101,6 +101,18 @@ export interface GetEnvironmentRequest {
   environmentId: string;
 }
 export type GetEnvironmentResponse = unknown;
+export interface GetEnvironmentConnectionsRequest {
+  environmentId: string;
+}
+export type GetEnvironmentConnectionsResponse = unknown;
+export interface GetEnvironmentUsageRequest {
+  environmentId: string;
+}
+export type GetEnvironmentUsageResponse = unknown;
+export interface GetEnvironmentVolumeSizesRequest {
+  environmentId: string;
+}
+export type GetEnvironmentVolumeSizesResponse = unknown;
 export interface ListEnvironmentsByProjectIdRequest {
   projectId: string;
 }
@@ -166,8 +178,8 @@ export const createEnvironment: API.OperationMethod<
   CreateEnvironmentError,
   DokployOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4, __c1, 0) as any as S.Schema<CreateEnvironmentRequest>,
-  output: __S(8, __c2, 0) as any as S.Schema<CreateEnvironmentResponse>,
+  input: __S(16, __c4, 0) as any as S.Schema<CreateEnvironmentRequest>,
+  output: __S(20, __c5, 0) as any as S.Schema<CreateEnvironmentResponse>,
   errors: [BadRequest, Forbidden],
   serviceErrors: DokployServiceErrors,
   protocol: DokployProtocol,
@@ -183,8 +195,8 @@ export const deleteEnvironment: API.OperationMethod<
   DeleteEnvironmentError,
   DokployOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(12, __c3, 0) as any as S.Schema<DeleteEnvironmentRequest>,
-  output: __S(8, __c2, 0) as any as S.Schema<DeleteEnvironmentResponse>,
+  input: __S(24, __c6, 0) as any as S.Schema<DeleteEnvironmentRequest>,
+  output: __S(20, __c5, 0) as any as S.Schema<DeleteEnvironmentResponse>,
   errors: [BadRequest, Forbidden],
   serviceErrors: DokployServiceErrors,
   protocol: DokployProtocol,
@@ -200,8 +212,8 @@ export const duplicateEnvironment: API.OperationMethod<
   DuplicateEnvironmentError,
   DokployOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(16, __c4, 0) as any as S.Schema<DuplicateEnvironmentRequest>,
-  output: __S(8, __c2, 0) as any as S.Schema<DuplicateEnvironmentResponse>,
+  input: __S(28, __c7, 0) as any as S.Schema<DuplicateEnvironmentRequest>,
+  output: __S(20, __c5, 0) as any as S.Schema<DuplicateEnvironmentResponse>,
   errors: [BadRequest, Forbidden],
   serviceErrors: DokployServiceErrors,
   protocol: DokployProtocol,
@@ -217,14 +229,65 @@ export const getEnvironment: API.OperationMethod<
   GetEnvironmentError,
   DokployOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(20, __c5, 0) as any as S.Schema<GetEnvironmentRequest>,
-  output: __S(8, __c2, 0) as any as S.Schema<GetEnvironmentResponse>,
+  input: __S(32, __c8, 0) as any as S.Schema<GetEnvironmentRequest>,
+  output: __S(20, __c5, 0) as any as S.Schema<GetEnvironmentResponse>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: DokployServiceErrors,
   protocol: DokployProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "GetEnvironment",
+}));
+
+export type GetEnvironmentConnectionsError = BadRequest | Forbidden | NotFound | DokployOpError;
+export const getEnvironmentConnections: API.OperationMethod<
+  GetEnvironmentConnectionsRequest,
+  GetEnvironmentConnectionsResponse,
+  GetEnvironmentConnectionsError,
+  DokployOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(36, __c9, 0) as any as S.Schema<GetEnvironmentConnectionsRequest>,
+  output: __S(20, __c5, 0) as any as S.Schema<GetEnvironmentConnectionsResponse>,
+  errors: [BadRequest, Forbidden, NotFound],
+  serviceErrors: DokployServiceErrors,
+  protocol: DokployProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "GetEnvironmentConnections",
+}));
+
+export type GetEnvironmentUsageError = BadRequest | Forbidden | NotFound | DokployOpError;
+export const getEnvironmentUsage: API.OperationMethod<
+  GetEnvironmentUsageRequest,
+  GetEnvironmentUsageResponse,
+  GetEnvironmentUsageError,
+  DokployOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(40, __c10, 0) as any as S.Schema<GetEnvironmentUsageRequest>,
+  output: __S(20, __c5, 0) as any as S.Schema<GetEnvironmentUsageResponse>,
+  errors: [BadRequest, Forbidden, NotFound],
+  serviceErrors: DokployServiceErrors,
+  protocol: DokployProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "GetEnvironmentUsage",
+}));
+
+export type GetEnvironmentVolumeSizesError = BadRequest | Forbidden | NotFound | DokployOpError;
+export const getEnvironmentVolumeSizes: API.OperationMethod<
+  GetEnvironmentVolumeSizesRequest,
+  GetEnvironmentVolumeSizesResponse,
+  GetEnvironmentVolumeSizesError,
+  DokployOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(44, __c11, 0) as any as S.Schema<GetEnvironmentVolumeSizesRequest>,
+  output: __S(20, __c5, 0) as any as S.Schema<GetEnvironmentVolumeSizesResponse>,
+  errors: [BadRequest, Forbidden, NotFound],
+  serviceErrors: DokployServiceErrors,
+  protocol: DokployProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "GetEnvironmentVolumeSizes",
 }));
 
 export type ListEnvironmentsByProjectIdError = BadRequest | Forbidden | NotFound | DokployOpError;
@@ -234,8 +297,8 @@ export const listEnvironmentsByProjectId: API.OperationMethod<
   ListEnvironmentsByProjectIdError,
   DokployOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(24, __c6, 0) as any as S.Schema<ListEnvironmentsByProjectIdRequest>,
-  output: __S(8, __c2, 0) as any as S.Schema<ListEnvironmentsByProjectIdResponse>,
+  input: __S(4, __c1, 0) as any as S.Schema<ListEnvironmentsByProjectIdRequest>,
+  output: __S(20, __c5, 0) as any as S.Schema<ListEnvironmentsByProjectIdResponse>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: DokployServiceErrors,
   protocol: DokployProtocol,
@@ -251,8 +314,8 @@ export const searchEnvironment: API.OperationMethod<
   SearchEnvironmentError,
   DokployOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(28, __c7, 0) as any as S.Schema<SearchEnvironmentRequest>,
-  output: __S(8, __c2, 0) as any as S.Schema<SearchEnvironmentResponse>,
+  input: __S(8, __c2, 0) as any as S.Schema<SearchEnvironmentRequest>,
+  output: __S(20, __c5, 0) as any as S.Schema<SearchEnvironmentResponse>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: DokployServiceErrors,
   protocol: DokployProtocol,
@@ -268,8 +331,8 @@ export const updateEnvironment: API.OperationMethod<
   UpdateEnvironmentError,
   DokployOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(32, __c8, 0) as any as S.Schema<UpdateEnvironmentRequest>,
-  output: __S(8, __c2, 0) as any as S.Schema<UpdateEnvironmentResponse>,
+  input: __S(12, __c3, 0) as any as S.Schema<UpdateEnvironmentRequest>,
+  output: __S(20, __c5, 0) as any as S.Schema<UpdateEnvironmentResponse>,
   errors: [BadRequest, Forbidden],
   serviceErrors: DokployServiceErrors,
   protocol: DokployProtocol,
@@ -304,64 +367,12 @@ function __c1(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          name: S.String,
-          description: S.optional(S.String),
-          projectId: S.String,
-        }).pipe(T.Http({ method: "POST", uri: "/environment.create", code: 200 })),
-      ).annotate({ identifier: "CreateEnvironmentRequest" });
-  }
-}
-function __c2(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() => S.Unknown.pipe(T.RawResponseRoot())).annotate({
-        identifier: "CreateEnvironmentResponse",
-      });
-  }
-}
-function __c3(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          environmentId: S.String,
-        }).pipe(T.Http({ method: "POST", uri: "/environment.remove", code: 200 })),
-      ).annotate({ identifier: "DeleteEnvironmentRequest" });
-  }
-}
-function __c4(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          environmentId: S.String,
-          name: S.String,
-          description: S.optional(S.String),
-        }).pipe(T.Http({ method: "POST", uri: "/environment.duplicate", code: 200 })),
-      ).annotate({ identifier: "DuplicateEnvironmentRequest" });
-  }
-}
-function __c5(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          environmentId: S.String.pipe(T.Query()),
-        }).pipe(T.Http({ method: "GET", uri: "/environment.one", code: 200 })),
-      ).annotate({ identifier: "GetEnvironmentRequest" });
-  }
-}
-function __c6(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
           projectId: S.String.pipe(T.Query()),
         }).pipe(T.Http({ method: "GET", uri: "/environment.byProjectId", code: 200 })),
       ).annotate({ identifier: "ListEnvironmentsByProjectIdRequest" });
   }
 }
-function __c7(j: number): any {
+function __c2(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -376,7 +387,7 @@ function __c7(j: number): any {
       ).annotate({ identifier: "SearchEnvironmentRequest" });
   }
 }
-function __c8(j: number): any {
+function __c3(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -387,6 +398,88 @@ function __c8(j: number): any {
           env: S.optional(S.String),
         }).pipe(T.Http({ method: "POST", uri: "/environment.update", code: 200 })),
       ).annotate({ identifier: "UpdateEnvironmentRequest" });
+  }
+}
+function __c4(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          name: S.String,
+          description: S.optional(S.String),
+          projectId: S.String,
+        }).pipe(T.Http({ method: "POST", uri: "/environment.create", code: 200 })),
+      ).annotate({ identifier: "CreateEnvironmentRequest" });
+  }
+}
+function __c5(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() => S.Unknown.pipe(T.RawResponseRoot())).annotate({
+        identifier: "CreateEnvironmentResponse",
+      });
+  }
+}
+function __c6(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          environmentId: S.String,
+        }).pipe(T.Http({ method: "POST", uri: "/environment.remove", code: 200 })),
+      ).annotate({ identifier: "DeleteEnvironmentRequest" });
+  }
+}
+function __c7(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          environmentId: S.String,
+          name: S.String,
+          description: S.optional(S.String),
+        }).pipe(T.Http({ method: "POST", uri: "/environment.duplicate", code: 200 })),
+      ).annotate({ identifier: "DuplicateEnvironmentRequest" });
+  }
+}
+function __c8(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          environmentId: S.String.pipe(T.Query()),
+        }).pipe(T.Http({ method: "GET", uri: "/environment.one", code: 200 })),
+      ).annotate({ identifier: "GetEnvironmentRequest" });
+  }
+}
+function __c9(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          environmentId: S.String.pipe(T.Query()),
+        }).pipe(T.Http({ method: "GET", uri: "/environment.connections", code: 200 })),
+      ).annotate({ identifier: "GetEnvironmentConnectionsRequest" });
+  }
+}
+function __c10(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          environmentId: S.String.pipe(T.Query()),
+        }).pipe(T.Http({ method: "GET", uri: "/environment.usage", code: 200 })),
+      ).annotate({ identifier: "GetEnvironmentUsageRequest" });
+  }
+}
+function __c11(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          environmentId: S.String.pipe(T.Query()),
+        }).pipe(T.Http({ method: "GET", uri: "/environment.volumeSizes", code: 200 })),
+      ).annotate({ identifier: "GetEnvironmentVolumeSizesRequest" });
   }
 }
 // Schema table: entry i is schema j of builder f, made on first reach.

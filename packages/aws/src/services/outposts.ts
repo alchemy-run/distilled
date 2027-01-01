@@ -125,7 +125,7 @@ export class NotFoundException
     "NotFoundException",
     { message: /*@__PURE__*/ S.optional(S.String).pipe(/*@__PURE__*/ T.ErrorMessage()) },
     /*@__PURE__*/ T.HttpError(404),
-  ).pipe(C.withBadRequestError) {}
+  ).pipe(C.withNotFoundError) {}
 export class ServiceQuotaExceededException
   extends /*@__PURE__*/ S.TaggedError<ServiceQuotaExceededException>()(
     "ServiceQuotaExceededException",
@@ -493,17 +493,17 @@ export type DistrictOrCounty = string;
 export type PostalCode = string;
 export type Municipality = string;
 export interface Address {
-  ContactName: string;
-  ContactPhoneNumber: string;
-  AddressLine1: string;
-  AddressLine2?: string | undefined;
-  AddressLine3?: string | undefined;
-  City: string;
-  StateOrRegion: string;
-  DistrictOrCounty?: string | undefined;
-  PostalCode: string;
-  CountryCode: string;
-  Municipality?: string | undefined;
+  ContactName: redacted.Redacted<string>;
+  ContactPhoneNumber: redacted.Redacted<string>;
+  AddressLine1: redacted.Redacted<string>;
+  AddressLine2?: redacted.Redacted<string> | undefined;
+  AddressLine3?: redacted.Redacted<string> | undefined;
+  City: redacted.Redacted<string>;
+  StateOrRegion: redacted.Redacted<string>;
+  DistrictOrCounty?: redacted.Redacted<string> | undefined;
+  PostalCode: redacted.Redacted<string>;
+  CountryCode: redacted.Redacted<string>;
+  Municipality?: redacted.Redacted<string> | undefined;
 }
 export type PowerDrawKva =
   | "POWER_5_KVA"
@@ -2908,17 +2908,17 @@ function __c12(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          ContactName: S.String,
-          ContactPhoneNumber: S.String,
-          AddressLine1: S.String,
-          AddressLine2: S.optional(S.String),
-          AddressLine3: S.optional(S.String),
-          City: S.String,
-          StateOrRegion: S.String,
-          DistrictOrCounty: S.optional(S.String),
-          PostalCode: S.String,
-          CountryCode: S.String,
-          Municipality: S.optional(S.String),
+          ContactName: SensitiveString,
+          ContactPhoneNumber: SensitiveString,
+          AddressLine1: SensitiveString,
+          AddressLine2: S.optional(SensitiveString),
+          AddressLine3: S.optional(SensitiveString),
+          City: SensitiveString,
+          StateOrRegion: SensitiveString,
+          DistrictOrCounty: S.optional(SensitiveString),
+          PostalCode: SensitiveString,
+          CountryCode: SensitiveString,
+          Municipality: S.optional(SensitiveString),
         }),
       ).annotate({ identifier: "Address" });
   }

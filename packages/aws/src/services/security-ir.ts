@@ -125,7 +125,7 @@ export class ResourceNotFoundException
     "ResourceNotFoundException",
     { message: /*@__PURE__*/ S.String.pipe(/*@__PURE__*/ T.ErrorMessage()) },
     /*@__PURE__*/ T.HttpError(404),
-  ).pipe(C.withBadRequestError) {}
+  ).pipe(C.withNotFoundError) {}
 export class SecurityIncidentResponseNotActiveException
   extends /*@__PURE__*/ S.TaggedError<SecurityIncidentResponseNotActiveException>()(
     "SecurityIncidentResponseNotActiveException",
@@ -284,6 +284,7 @@ export type AwsRegion =
   | "me-south-1"
   | "mx-central-1"
   | "sa-east-1"
+  | "sa-west-1"
   | "us-east-1"
   | "us-east-2"
   | "us-west-1"

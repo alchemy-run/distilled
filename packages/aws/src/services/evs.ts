@@ -107,7 +107,7 @@ export class ResourceNotFoundException
       resourceType: S.String,
     },
     /*@__PURE__*/ T.HttpError(404),
-  ).pipe(C.withBadRequestError) {}
+  ).pipe(C.withNotFoundError) {}
 export class ServiceQuotaExceededException
   extends /*@__PURE__*/ S.TaggedError<ServiceQuotaExceededException>()(
     "ServiceQuotaExceededException",
@@ -539,7 +539,7 @@ export interface GetDepotUrlRequest {
 }
 export interface GetDepotUrlResponse {
   depotUrl: string;
-  token: string;
+  token: redacted.Redacted<string>;
 }
 export interface GetEnvironmentRequest {
   environmentId: string;
@@ -1530,7 +1530,7 @@ function __c14(j: number): any {
         }).pipe(T.all(T.Http({ method: "POST", uri: "/" }), svc, auth, proto, ver, rules)),
       ).annotate({ identifier: "GetDepotUrlRequest" });
     case 1:
-      return S.suspend(() => S.Struct({ depotUrl: S.String, token: S.String })).annotate({
+      return S.suspend(() => S.Struct({ depotUrl: S.String, token: SensitiveString })).annotate({
         identifier: "GetDepotUrlResponse",
       });
   }

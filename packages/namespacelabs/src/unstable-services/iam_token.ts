@@ -82,7 +82,7 @@ export class NotFound
       message: S.String,
       body: S.Unknown,
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
-    }).pipe(C.withBadRequestError),
+    }).pipe(C.withNotFoundError),
     [{ status: 404 }],
   )
 {
@@ -243,7 +243,7 @@ export interface IssueTenantTokenRequest {
   /** A integration-specified identifier that represents the user that is requesting these credentials. The actor identity is embedded into the verifiable claims of the resulting JWT. */
   actorId?: string | undefined;
   /** For how long should the resulting credentials be valid for. If not specified, a short-lived default is used (e.g 15mins). */
-  durationSecs?: string | undefined;
+  durationSecs?: bigint | undefined;
   /** A set of policies that apply to this tenant token. */
   policies?: TenantTokenPolicyList | undefined;
   /** Configure the access permissions available with this token. */
@@ -271,7 +271,7 @@ export interface ListRevokableTokensRequest {
   /** If a previous response returned a `pagination_cursor`, it can be specified to continue reading results with the same arguments as the original call. */
   paginationCursor?: string | undefined;
   /** The maximum number of entries to return as part of this ListRevokableTokens request. A maximum number of entries may also be specified when `pagination_cursor` is set. We won't return more than `max_entries`, but may return fewer. */
-  maxEntries?: string | undefined;
+  maxEntries?: bigint | undefined;
   /** If true, include revoked tokens in the results. */
   includeRevoked?: boolean | undefined;
 }
@@ -587,7 +587,7 @@ function __c0(j: number): any {
         S.Struct({
           tenantId: S.optional(S.String),
           actorId: S.optional(S.String),
-          durationSecs: S.optional(S.String),
+          durationSecs: S.optional(S.BigInt.pipe(T.BigIntString())),
           policies: S.optional(__S(37, __c9, 1)),
           access: S.optional(__S(40, __c10, 0)),
         }).pipe(
@@ -605,7 +605,7 @@ function __c1(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          bearerToken: S.String.pipe(T.SensitiveValue({})),
+          bearerToken: S.String.pipe(T.SensitiveValue({})).pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "IssueTenantTokenResponse" });
   }
@@ -635,7 +635,7 @@ function __c3(j: number): any {
       return S.suspend(() =>
         S.Struct({
           paginationCursor: S.optional(S.String),
-          maxEntries: S.optional(S.String),
+          maxEntries: S.optional(S.BigInt.pipe(T.BigIntString())),
           includeRevoked: S.optional(S.Boolean),
         }).pipe(
           T.Http({
@@ -650,8 +650,8 @@ function __c3(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          tokens: __S(13, __c3, 1),
-          paginationCursor: S.String,
+          tokens: __S(13, __c3, 1).pipe(S.withDecodingDefaultKey([])),
+          paginationCursor: S.String.pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "ListRevokableTokensResponse" });
   }
@@ -716,7 +716,7 @@ function __c6(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          revokedTokenIds: __S(28, __c7, 0),
+          revokedTokenIds: __S(28, __c7, 0).pipe(S.withDecodingDefaultKey([])),
         }),
       ).annotate({ identifier: "BatchRevokeRevokableTokenResponse" });
   }
@@ -749,7 +749,7 @@ function __c8(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          bearerToken: S.String.pipe(T.SensitiveValue({})),
+          bearerToken: S.String.pipe(T.SensitiveValue({})).pipe(S.withDecodingDefaultKey("")),
           token: S.optional(__S(48, __c12, 0)),
         }),
       ).annotate({ identifier: "CreateRevokableTokenResponse" });
@@ -783,9 +783,9 @@ function __c11(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          resourceType: S.optional(S.String),
-          resourceId: S.optional(S.String),
-          actions: S.optional(__S(28, __c7, 0)),
+          resourceType: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
+          resourceId: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
+          actions: S.optional(__S(28, __c7, 0)).pipe(S.withDecodingDefaultKey([])),
         }),
       ).annotate({ identifier: "Permission" });
     case 1:
@@ -797,18 +797,18 @@ function __c12(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          tokenId: S.String,
-          tenantId: S.String,
-          name: S.String,
-          description: S.String,
+          tokenId: S.String.pipe(S.withDecodingDefaultKey("")),
+          tenantId: S.String.pipe(S.withDecodingDefaultKey("")),
+          name: S.String.pipe(S.withDecodingDefaultKey("")),
+          description: S.String.pipe(S.withDecodingDefaultKey("")),
           createdAt: S.optional(S.String),
           expiresAt: S.optional(S.String),
           revokedAt: S.optional(S.String),
-          revokedByActorId: S.String,
-          creatorActorId: S.String,
-          scope: S.String,
-          permissions: __S(45, __c11, 1),
-          state: S.String,
+          revokedByActorId: S.String.pipe(S.withDecodingDefaultKey("")),
+          creatorActorId: S.String.pipe(S.withDecodingDefaultKey("")),
+          scope: S.String.pipe(S.withDecodingDefaultKey("SCOPE_UNKNOWN")),
+          permissions: __S(45, __c11, 1).pipe(S.withDecodingDefaultKey([])),
+          state: S.String.pipe(S.withDecodingDefaultKey("STATE_UNKNOWN")),
         }),
       ).annotate({ identifier: "RevokableToken" });
   }
@@ -830,7 +830,7 @@ function __c13(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          idToken: S.String.pipe(T.SensitiveValue({})),
+          idToken: S.String.pipe(T.SensitiveValue({})).pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "IssueIdTokenResponse" });
   }

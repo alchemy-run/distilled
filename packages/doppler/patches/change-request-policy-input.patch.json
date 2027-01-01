@@ -1,0 +1,159 @@
+{
+  "description": "The pinned Doppler OpenAPI change-request-policies-create/update schemas model targets.projects as a string with format json despite documenting a dictionary. The retrieve/list examples show project slug keys mapping to {all, envSlugs, configNames}; rules and subject enum examples are RequiredReviewer, DisallowSelfReview, WorkplaceUser and Group, without literal quote characters. Correct request types and project target map. The official Terraform provider (https://github.com/DopplerHQ/terraform-provider-doppler/blob/f42855182d0d695ffdd3011da7a8134d498239b1/doppler/resource_change_request_policy.go#L374-L382) sends AutoAssignReviewers with strategy all or matchCount; the Terraform setting `never` omits the rule rather than sending a wire strategy.",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/shapes/com.doppler.api#ChangeRequestPolicyTargetSlugs",
+      "value": {
+        "type": "list",
+        "member": {
+          "target": "smithy.api#String"
+        },
+        "traits": {}
+      },
+      "before": "com.doppler.api#ChangeRequestPoliciesCreateRequestTargets"
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.doppler.api#ChangeRequestPolicyProjectTarget",
+      "value": {
+        "type": "structure",
+        "members": {
+          "all": {
+            "target": "smithy.api#Boolean"
+          },
+          "envSlugs": {
+            "target": "com.doppler.api#ChangeRequestPolicyTargetSlugs"
+          },
+          "configNames": {
+            "target": "com.doppler.api#ChangeRequestPolicyTargetSlugs"
+          }
+        },
+        "traits": {}
+      },
+      "before": "com.doppler.api#ChangeRequestPoliciesCreateRequestTargets"
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.doppler.api#ChangeRequestPolicyProjectTargets",
+      "value": {
+        "type": "map",
+        "key": {
+          "target": "smithy.api#String"
+        },
+        "value": {
+          "target": "com.doppler.api#ChangeRequestPolicyProjectTarget"
+        },
+        "traits": {}
+      },
+      "before": "com.doppler.api#ChangeRequestPoliciesCreateRequestTargets"
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.doppler.api#ChangeRequestPoliciesCreateRequestRulesItemType/members/REQUIREDREVIEWER/traits/smithy.api#enumValue",
+      "value": "RequiredReviewer"
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.doppler.api#ChangeRequestPoliciesCreateRequestRulesItemType/members/DISALLOWSELFREVIEW/traits/smithy.api#enumValue",
+      "value": "DisallowSelfReview"
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.doppler.api#ChangeRequestPoliciesCreateRequestRulesItemSubjectsItemType/members/WORKPLACEUSER/traits/smithy.api#enumValue",
+      "value": "WorkplaceUser"
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.doppler.api#ChangeRequestPoliciesCreateRequestRulesItemSubjectsItemType/members/GROUP/traits/smithy.api#enumValue",
+      "value": "Group"
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.doppler.api#ChangeRequestPoliciesCreateRequestTargets/members/projects/target",
+      "value": "com.doppler.api#ChangeRequestPolicyProjectTargets"
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.doppler.api#ChangeRequestPoliciesUpdateRequestRulesItemType/members/REQUIREDREVIEWER/traits/smithy.api#enumValue",
+      "value": "RequiredReviewer"
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.doppler.api#ChangeRequestPoliciesUpdateRequestRulesItemType/members/DISALLOWSELFREVIEW/traits/smithy.api#enumValue",
+      "value": "DisallowSelfReview"
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.doppler.api#ChangeRequestPoliciesUpdateRequestRulesItemSubjectsItemType/members/WORKPLACEUSER/traits/smithy.api#enumValue",
+      "value": "WorkplaceUser"
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.doppler.api#ChangeRequestPoliciesUpdateRequestRulesItemSubjectsItemType/members/GROUP/traits/smithy.api#enumValue",
+      "value": "Group"
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.doppler.api#ChangeRequestPoliciesUpdateRequestTargets/members/projects/target",
+      "value": "com.doppler.api#ChangeRequestPolicyProjectTargets"
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.doppler.api#ChangeRequestPolicyAutoAssignStrategy",
+      "before": "com.doppler.api#ChangeRequestPoliciesCreateRequestRulesItem",
+      "value": {
+        "type": "enum",
+        "members": {
+          "ALL": {
+            "target": "smithy.api#Unit",
+            "traits": {
+              "smithy.api#enumValue": "all"
+            }
+          },
+          "MATCHCOUNT": {
+            "target": "smithy.api#Unit",
+            "traits": {
+              "smithy.api#enumValue": "matchCount"
+            }
+          }
+        },
+        "traits": {}
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.doppler.api#ChangeRequestPoliciesCreateRequestRulesItemType/members/AUTOASSIGNREVIEWERS",
+      "value": {
+        "target": "smithy.api#Unit",
+        "traits": {
+          "smithy.api#enumValue": "AutoAssignReviewers"
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.doppler.api#ChangeRequestPoliciesCreateRequestRulesItem/members/strategy",
+      "value": {
+        "target": "com.doppler.api#ChangeRequestPolicyAutoAssignStrategy"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.doppler.api#ChangeRequestPoliciesUpdateRequestRulesItemType/members/AUTOASSIGNREVIEWERS",
+      "value": {
+        "target": "smithy.api#Unit",
+        "traits": {
+          "smithy.api#enumValue": "AutoAssignReviewers"
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.doppler.api#ChangeRequestPoliciesUpdateRequestRulesItem/members/strategy",
+      "value": {
+        "target": "com.doppler.api#ChangeRequestPolicyAutoAssignStrategy"
+      }
+    }
+  ]
+}

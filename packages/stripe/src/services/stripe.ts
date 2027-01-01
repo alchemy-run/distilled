@@ -35,7 +35,7 @@ export class EventDestinationNotFound
       message: S.String,
       body: /*@__PURE__*/ S.optional(S.Unknown),
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
-    }).pipe(C.withBadRequestError),
+    }).pipe(C.withNotFoundError),
     [{ status: 404, body: { "/error/code": "not_found" } }],
   )
 {
@@ -6953,7 +6953,7 @@ export interface IssuingCard {
   /** Three-letter [ISO currency code](https://www.iso.org/iso-4217-currency-codes.html), in lowercase. Supported currencies are `usd` in the US, `eur` in the EU, and `gbp` in the UK. */
   currency: string;
   /** The card's CVC. For security reasons, this is only available for virtual cards, and will be omitted unless you explicitly request it with [the `expand` parameter](https://docs.stripe.com/api/expanding_objects). Additionally, it's only available via the ["Retrieve a card" endpoint](https://docs.stripe.com/api/issuing/cards/retrieve), not via "List all cards" or any other endpoint. */
-  cvc?: string | undefined;
+  cvc?: Redacted.Redacted<string> | undefined;
   /** The expiration month of the card. */
   exp_month: number;
   /** The expiration year of the card. */
@@ -13841,7 +13841,7 @@ export type SubscriptionAutomaticTaxDisabledReason = "requires_location_inputs";
 /** The connected account being referenced when `type` is `account`. */
 export type ConnectAccountReferenceAccount = string | Account;
 /** Type of the account referenced. */
-export type ConnectAccountReferenceType = "account" | "self";
+export type ConnectAccountReferenceType = "account" | "self" | "stripe";
 export interface ConnectAccountReference {
   /** The connected account being referenced when `type` is `account`. */
   account?: ConnectAccountReferenceAccount | undefined;
@@ -55354,7 +55354,7 @@ export interface CreatePaymentMethodRequestCardCase0Networks {
 }
 export interface CreatePaymentMethodRequestCardCase0 {
   /** The card's CVC. It is highly recommended to always include this value. */
-  cvc?: string | undefined;
+  cvc?: Redacted.Redacted<string> | undefined;
   /** Two-digit number representing the card's expiration month. */
   exp_month: number;
   /** Four-digit number representing the card's expiration year. */
@@ -74457,7 +74457,7 @@ export interface CreateTestHelpersRefundExpireRequest {
 /** Simulated data for the card payment method. */
 export interface CreateTestHelpersTerminalReaderPresentPaymentMethodRequestCard {
   /** Card security code. */
-  cvc?: string | undefined;
+  cvc?: Redacted.Redacted<string> | undefined;
   /** Two-digit number representing the card's expiration month. */
   exp_month: number;
   /** Two- or four-digit number representing the card's expiration year. */
@@ -76033,7 +76033,7 @@ export interface CreateThreeDSecureAuthenticationRequestPaymentMethodDataBilling
   phone?: string | undefined;
 }
 export interface CreateThreeDSecureAuthenticationRequestPaymentMethodDataCardCase0 {
-  cvc?: string | undefined;
+  cvc?: Redacted.Redacted<string> | undefined;
   exp_month: number;
   exp_year: number;
   number: string;
@@ -76756,7 +76756,7 @@ export interface CreateTokenRequestCardCase0 {
   /** Required in order to add the card to an account; in all other cases, this parameter is not used. When added to an account, the card (which must be a debit card) can be used as a transfer destination for funds in this currency. */
   currency?: string | undefined;
   /** Card security code. Highly recommended to always include this value. */
-  cvc?: string | undefined;
+  cvc?: Redacted.Redacted<string> | undefined;
   /** Two-digit number representing the card's expiration month. */
   exp_month: string;
   /** Two- or four-digit number representing the card's expiration year. */
@@ -76773,7 +76773,7 @@ export type CreateTokenRequestCard = CreateTokenRequestCardCase0 | string;
 /** The updated CVC value this token represents. */
 export interface CreateTokenRequestCvcUpdate {
   /** The CVC value, in string form. */
-  cvc: string;
+  cvc: Redacted.Redacted<string>;
 }
 /** Specifies which fields in the response should be expanded. */
 export type CreateTokenRequestExpandList = Array<string>;
@@ -119256,7 +119256,7 @@ function __c16(j: number): any {
           cardholder: __S(457, __c14, 9),
           created: S.Number,
           currency: S.String,
-          cvc: S.optional(S.String),
+          cvc: S.optional(S.String.pipe(T.SensitiveValue({}))),
           exp_month: S.Number,
           exp_year: S.Number,
           financial_account: S.optional(S.NullOr(S.String)),
@@ -131792,7 +131792,7 @@ function __c297(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          cvc: S.optional(S.String),
+          cvc: S.optional(S.String.pipe(T.SensitiveValue({}))),
           exp_month: S.Number,
           exp_year: S.Number,
           number: S.String,
@@ -133156,7 +133156,7 @@ function __c336(j: number): any {
     case 5:
       return S.suspend(() =>
         S.Struct({
-          cvc: S.String,
+          cvc: S.String.pipe(T.SensitiveValue({})),
         }),
       ).annotate({ identifier: "CreateTokenRequestCvcUpdate" });
     case 6:

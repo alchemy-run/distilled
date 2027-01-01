@@ -1,0 +1,14 @@
+{
+  "description": "Type the errors CreateNamespace returns",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/shapes/com.cloudflare.artifacts#CreateNamespace/errors",
+      "value": [
+        {
+          "target": "com.cloudflare.artifacts#NamespaceAlreadyExists"
+        }
+      ]
+    }
+  ]
+}

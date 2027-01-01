@@ -23,6 +23,7 @@
 
 import { spawnSync } from "child_process";
 import { mkdirSync, mkdtempSync, readdirSync, readFileSync, rmSync, writeFileSync } from "fs";
+import { setDefaultAutoSelectFamilyAttemptTimeout } from "net";
 import { tmpdir } from "os";
 import { dirname, join, relative } from "path";
 
@@ -35,6 +36,12 @@ const KEEP = [/^yandex\/.+\.proto$/, /^third_party\/googleapis\/google\/(rpc|typ
 
 const SPECS_DIR = "../specs";
 
+const MAX_ATTEMPTS = 5;
+const FETCH_TIMEOUT_MS = 60_000;
+
+// Node's default of 250 ms is too short for a connection from a US runner to api.cloud.yandex.net.
+setDefaultAutoSelectFamilyAttemptTimeout(10_000);
+
 const walk = (dir: string): string[] =>
   readdirSync(dir, { withFileTypes: true }).flatMap((entry) => {
     const full = join(dir, entry.name);
@@ -44,17 +51,36 @@ const walk = (dir: string): string[] =>
 const isProto3 = (text: string): boolean => /syntax\s*=\s*"proto3"\s*;/.test(text);
 const hasService = (text: string): boolean => /\bservice\s+\w+\s*\{/.test(text);
 
-const fetchOk = async (url: string): Promise<Response> => {
-  console.log(`Fetching ${url}...`);
-  const response = await fetch(url);
-  if (!response.ok) {
-    throw new Error(`Failed to fetch ${url}: ${response.status} ${response.statusText}`);
+class HttpError extends Error {
+  readonly status: number;
+  constructor(status: number, statusText: string) {
+    super(`HTTP ${status} ${statusText}`);
+    this.status = status;
   }
-  return response;
+}
+
+const isTransient = (e: unknown): boolean =>
+  !(e instanceof HttpError) || e.status === 408 || e.status === 429 || e.status >= 500;
+
+const fetchBody = async (url: string): Promise<Buffer> => {
+  console.log(`Fetching ${url}...`);
+  for (let attempt = 1; ; attempt++) {
+    try {
+      const response = await fetch(url, { signal: AbortSignal.timeout(FETCH_TIMEOUT_MS) });
+      if (!response.ok) throw new HttpError(response.status, response.statusText);
+      return Buffer.from(await response.arrayBuffer());
+    } catch (e) {
+      if (attempt >= MAX_ATTEMPTS || !isTransient(e)) {
+        throw new Error(`Failed to fetch ${url}: ${(e as Error).message}`, { cause: e });
+      }
+      console.log(`  attempt ${attempt} failed (${(e as Error).message}), retrying...`);
+      await new Promise((r) => setTimeout(r, 2000 * attempt));
+    }
+  }
 };
 
 const fetchProtos = async (): Promise<Map<string, string>> => {
-  const tarball = Buffer.from(await (await fetchOk(PROTO_TARBALL)).arrayBuffer());
+  const tarball = await fetchBody(PROTO_TARBALL);
   const extractDir = mkdtempSync(join(tmpdir(), "yandex-cloudapi-"));
   try {
     const tar = spawnSync("tar", ["-xzf", "-", "-C", extractDir, "--strip-components=1"], {
@@ -86,13 +112,13 @@ const fetchProtos = async (): Promise<Map<string, string>> => {
 };
 
 const fetchEndpoints = async () => {
-  const go = await (await fetchOk(GO_ENDPOINTS)).text();
+  const go = (await fetchBody(GO_ENDPOINTS)).toString("utf-8");
   const byPrefix: Record<string, string> = {};
   for (const m of go.matchAll(/FullName\("([^"]+)"\)\s*:\s*"([^"]+)"/g)) byPrefix[m[1]!] = m[2]!;
   if (!byPrefix["yandex.cloud.compute.v1"]) {
     throw new Error(`${GO_ENDPOINTS} has no yandex.cloud.compute.v1 entry — refusing to write`);
   }
-  const list = (await (await fetchOk(ENDPOINT_LIST)).json()) as {
+  const list = JSON.parse((await fetchBody(ENDPOINT_LIST)).toString("utf-8")) as {
     endpoints?: Array<{ id?: unknown; address?: unknown }>;
   };
   const hosts: Record<string, string> = {};

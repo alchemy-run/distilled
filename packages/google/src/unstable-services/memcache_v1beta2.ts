@@ -103,7 +103,7 @@ export class NotFound
       details: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Array(S.Unknown)),
       body: /*@__PURE__*/ S.optional(S.Unknown),
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
-    }).pipe(C.withBadRequestError),
+    }).pipe(C.withNotFoundError),
     [{ status: 404 }],
   )
 {
@@ -144,14 +144,14 @@ export interface Status {
 export interface Operation {
   /** The normal, successful response of the operation. If the original method returns no data on success, such as `Delete`, the response is `google.protobuf.Empty`. If the original method is standard `Get`/`Create`/`Update`, the response should be the resource. For other methods, the response should have the type `XxxResponse`, where `Xxx` is the original method name. For example, if the original method name is `TakeSnapshot()`, the inferred response type is `TakeSnapshotResponse`. */
   response?: DocumentMap | undefined;
-  /** If the value is `false`, it means the operation is still in progress. If `true`, the operation is completed, and either `error` or `response` is available. */
-  done?: boolean | undefined;
   /** The server-assigned name, which is only unique within the same service that originally returns it. If you use the default HTTP mapping, the `name` should be a resource name ending with `operations/{unique_id}`. */
   name?: string | undefined;
-  /** The error result of the operation in case of failure or cancellation. */
-  error?: Status | undefined;
   /** Service-specific metadata associated with the operation. It typically contains progress information and common metadata such as create time. Some services might not provide such metadata. Any method that returns a long-running operation should document the metadata type, if any. */
   metadata?: DocumentMap | undefined;
+  /** The error result of the operation in case of failure or cancellation. */
+  error?: Status | undefined;
+  /** If the value is `false`, it means the operation is still in progress. If `true`, the operation is completed, and either `error` or `response` is available. */
+  done?: boolean | undefined;
 }
 /** Request for ApplySoftwareUpdate. */
 export interface ApplySoftwareUpdateRequest {
@@ -178,36 +178,12 @@ export interface CancelProjectsLocationsOperationsRequest {
 }
 /** A generic empty message that you can re-use to avoid defining duplicated empty messages in your APIs. A typical example is to use it as the request or the response type of an API method. For instance: service Foo { rpc Bar(google.protobuf.Empty) returns (google.protobuf.Empty); } */
 export interface Empty {}
-/** Configuration for a Memcached Node. */
-export interface NodeConfig {
-  /** Required. Number of cpus per Memcached node. */
-  cpuCount?: number | undefined;
-  /** Required. Memory size in MiB for each Memcached node. */
-  memorySizeMb?: number | undefined;
-}
 export type StringMap = { [key: string]: string | undefined };
-export type InstanceStateEnum =
-  | "STATE_UNSPECIFIED"
-  | "CREATING"
-  | "READY"
-  | "UPDATING"
-  | "DELETING"
-  | "PERFORMING_MAINTENANCE"
-  | "MEMCACHE_VERSION_UPGRADING";
 export interface MemcacheParameters {
-  /** User defined set of parameters to use in the memcached process. */
-  params?: StringMap | undefined;
   /** Output only. The unique ID associated with this set of parameters. Users can use this id to determine if the parameters associated with the instance differ from the parameters associated with the nodes. A discrepancy between parameter ids can inform users that they may need to take action to apply parameters on nodes. */
   id?: string | undefined;
-}
-/** Upcoming maintenance schedule. */
-export interface MaintenanceSchedule {
-  /** Output only. The deadline that the maintenance schedule start time can not go beyond, including reschedule. */
-  scheduleDeadlineTime?: string | undefined;
-  /** Output only. The start time of any upcoming scheduled maintenance for this instance. */
-  startTime?: string | undefined;
-  /** Output only. The end time of any upcoming scheduled maintenance for this instance. */
-  endTime?: string | undefined;
+  /** User defined set of parameters to use in the memcached process. */
+  params?: StringMap | undefined;
 }
 export type WeeklyMaintenanceWindowDayEnum =
   | "DAY_OF_WEEK_UNSPECIFIED"
@@ -220,14 +196,14 @@ export type WeeklyMaintenanceWindowDayEnum =
   | "SUNDAY";
 /** Represents a time of day. The date and time zone are either not significant or are specified elsewhere. An API may choose to allow leap seconds. Related types are google.type.Date and `google.protobuf.Timestamp`. */
 export interface TimeOfDay {
-  /** Minutes of an hour. Must be greater than or equal to 0 and less than or equal to 59. */
-  minutes?: number | undefined;
-  /** Hours of a day in 24 hour format. Must be greater than or equal to 0 and typically must be less than or equal to 23. An API may choose to allow the value "24:00:00" for scenarios like business closing time. */
-  hours?: number | undefined;
   /** Seconds of a minute. Must be greater than or equal to 0 and typically must be less than or equal to 59. An API may allow the value 60 if it allows leap-seconds. */
   seconds?: number | undefined;
   /** Fractions of seconds, in nanoseconds. Must be greater than or equal to 0 and less than or equal to 999,999,999. */
   nanos?: number | undefined;
+  /** Hours of a day in 24 hour format. Must be greater than or equal to 0 and typically must be less than or equal to 23. An API may choose to allow the value "24:00:00" for scenarios like business closing time. */
+  hours?: number | undefined;
+  /** Minutes of an hour. Must be greater than or equal to 0 and less than or equal to 59. */
+  minutes?: number | undefined;
 }
 /** Time window specified for weekly operations. */
 export interface WeeklyMaintenanceWindow {
@@ -243,12 +219,66 @@ export type WeeklyMaintenanceWindowList = Array<WeeklyMaintenanceWindow>;
 export interface GoogleCloudMemcacheV1beta2MaintenancePolicy {
   /** Output only. The time when the policy was updated. */
   updateTime?: string | undefined;
-  /** Required. Maintenance window that is applied to resources covered by this policy. Minimum 1. For the current version, the maximum number of weekly_maintenance_windows is expected to be one. */
-  weeklyMaintenanceWindow?: WeeklyMaintenanceWindowList | undefined;
   /** Output only. The time when the policy was created. */
   createTime?: string | undefined;
   /** Description of what this policy is for. Create/Update methods return INVALID_ARGUMENT if the length is greater than 512. */
   description?: string | undefined;
+  /** Required. Maintenance window that is applied to resources covered by this policy. Minimum 1. For the current version, the maximum number of weekly_maintenance_windows is expected to be one. */
+  weeklyMaintenanceWindow?: WeeklyMaintenanceWindowList | undefined;
+}
+/** Configuration for a Memcached Node. */
+export interface NodeConfig {
+  /** Required. Number of cpus per Memcached node. */
+  cpuCount?: number | undefined;
+  /** Required. Memory size in MiB for each Memcached node. */
+  memorySizeMb?: number | undefined;
+}
+export type InstanceStateEnum =
+  | "STATE_UNSPECIFIED"
+  | "CREATING"
+  | "READY"
+  | "UPDATING"
+  | "DELETING"
+  | "PERFORMING_MAINTENANCE"
+  | "MEMCACHE_VERSION_UPGRADING";
+export type NodeStateEnum = "STATE_UNSPECIFIED" | "CREATING" | "READY" | "DELETING" | "UPDATING";
+export type NodeMemcacheVersionEnum =
+  | "MEMCACHE_VERSION_UNSPECIFIED"
+  | "MEMCACHE_1_5"
+  | "MEMCACHE_1_6_15";
+export interface Node {
+  /** User defined parameters currently applied to the node. */
+  parameters?: MemcacheParameters | undefined;
+  /** Output only. Hostname or IP address of the Memcached node used by the clients to connect to the Memcached server on this node. */
+  host?: string | undefined;
+  /** Output only. Identifier of the Memcached node. The node id does not include project or location like the Memcached instance name. */
+  nodeId?: string | undefined;
+  /** Output only. Location (GCP Zone) for the Memcached node. */
+  zone?: string | undefined;
+  /** Output only. The port number of the Memcached server on this node. */
+  port?: number | undefined;
+  /** Output only. Current state of the Memcached node. */
+  state?: NodeStateEnum | (string & {}) | undefined;
+  /** Output only. The full version of memcached server running on this node. e.g. - memcached-1.5.16 */
+  memcacheFullVersion?: string | undefined;
+  /** Output only. Returns true if there is an update waiting to be applied */
+  updateAvailable?: boolean | undefined;
+  /** Output only. Major version of memcached server running on this node, e.g. MEMCACHE_1_5 */
+  memcacheVersion?: NodeMemcacheVersionEnum | (string & {}) | undefined;
+}
+export type NodeList = Array<Node>;
+export type InstanceMemcacheVersionEnum =
+  | "MEMCACHE_VERSION_UNSPECIFIED"
+  | "MEMCACHE_1_5"
+  | "MEMCACHE_1_6_15";
+/** Upcoming maintenance schedule. */
+export interface MaintenanceSchedule {
+  /** Output only. The end time of any upcoming scheduled maintenance for this instance. */
+  endTime?: string | undefined;
+  /** Output only. The start time of any upcoming scheduled maintenance for this instance. */
+  startTime?: string | undefined;
+  /** Output only. The deadline that the maintenance schedule start time can not go beyond, including reschedule. */
+  scheduleDeadlineTime?: string | undefined;
 }
 export type InstanceMessageCodeEnum = "CODE_UNSPECIFIED" | "ZONE_DISTRIBUTION_UNBALANCED";
 export interface InstanceMessage {
@@ -258,88 +288,58 @@ export interface InstanceMessage {
   code?: InstanceMessageCodeEnum | (string & {}) | undefined;
 }
 export type InstanceMessageList = Array<InstanceMessage>;
-export type NodeMemcacheVersionEnum =
-  | "MEMCACHE_VERSION_UNSPECIFIED"
-  | "MEMCACHE_1_5"
-  | "MEMCACHE_1_6_15";
-export type NodeStateEnum = "STATE_UNSPECIFIED" | "CREATING" | "READY" | "DELETING" | "UPDATING";
-export interface Node {
-  /** Output only. Identifier of the Memcached node. The node id does not include project or location like the Memcached instance name. */
-  nodeId?: string | undefined;
-  /** Output only. Major version of memcached server running on this node, e.g. MEMCACHE_1_5 */
-  memcacheVersion?: NodeMemcacheVersionEnum | (string & {}) | undefined;
-  /** Output only. Returns true if there is an update waiting to be applied */
-  updateAvailable?: boolean | undefined;
-  /** Output only. Current state of the Memcached node. */
-  state?: NodeStateEnum | (string & {}) | undefined;
-  /** Output only. Location (GCP Zone) for the Memcached node. */
-  zone?: string | undefined;
-  /** Output only. The full version of memcached server running on this node. e.g. - memcached-1.5.16 */
-  memcacheFullVersion?: string | undefined;
-  /** Output only. Hostname or IP address of the Memcached node used by the clients to connect to the Memcached server on this node. */
-  host?: string | undefined;
-  /** User defined parameters currently applied to the node. */
-  parameters?: MemcacheParameters | undefined;
-  /** Output only. The port number of the Memcached server on this node. */
-  port?: number | undefined;
-}
-export type NodeList = Array<Node>;
-export type InstanceMemcacheVersionEnum =
-  | "MEMCACHE_VERSION_UNSPECIFIED"
-  | "MEMCACHE_1_5"
-  | "MEMCACHE_1_6_15";
 /** A Memorystore for Memcached instance */
 export interface Instance {
-  /** Required. Configuration for Memcached nodes. */
-  nodeConfig?: NodeConfig | undefined;
   /** Optional. Output only. Reserved for future use. */
   satisfiesPzi?: boolean | undefined;
-  /** Output only. The time the instance was created. */
-  createTime?: string | undefined;
-  /** Output only. The time the instance was updated. */
-  updateTime?: string | undefined;
+  /** User defined parameters to apply to the memcached process on each node. */
+  parameters?: MemcacheParameters | undefined;
+  /** Optional. Output only. Reserved for future use. */
+  satisfiesPzs?: boolean | undefined;
   /** Resource labels to represent user-provided metadata. Refer to cloud documentation on labels for more details. https://cloud.google.com/compute/docs/labeling-resources */
   labels?: StringMap | undefined;
-  /** User provided name for the instance, which is only used for display purposes. Cannot be more than 80 characters. */
-  displayName?: string | undefined;
+  /** Zones in which Memcached nodes should be provisioned. Memcached nodes will be equally distributed across these zones. If not provided, the service will by default create nodes in all zones in the region for the instance. */
+  zones?: StringList | undefined;
+  /** The maintenance policy for the instance. If not provided, the maintenance event will be performed based on Memorystore internal rollout schedule. */
+  maintenancePolicy?: GoogleCloudMemcacheV1beta2MaintenancePolicy | undefined;
+  /** Output only. The effective maintenance version of the instance. */
+  effectiveMaintenanceVersion?: string | undefined;
+  /** Required. Configuration for Memcached nodes. */
+  nodeConfig?: NodeConfig | undefined;
   /** Required. Unique name of the resource in this scope including project and location using the form: `projects/{project_id}/locations/{location_id}/instances/{instance_id}` Note: Memcached instances are managed and addressed at the regional level so `location_id` here refers to a Google Cloud region; however, users may choose which zones Memcached nodes should be provisioned in within an instance. Refer to zones field for more details. */
   name?: string | undefined;
   /** Output only. The available maintenance versions that can be applied to the instance. */
   availableMaintenanceVersions?: StringList | undefined;
-  /** Required. Number of nodes in the Memcached instance. */
-  nodeCount?: number | undefined;
-  /** Zones in which Memcached nodes should be provisioned. Memcached nodes will be equally distributed across these zones. If not provided, the service will by default create nodes in all zones in the region for the instance. */
-  zones?: StringList | undefined;
-  /** Output only. The state of this Memcached instance. */
-  state?: InstanceStateEnum | (string & {}) | undefined;
-  /** User defined parameters to apply to the memcached process on each node. */
-  parameters?: MemcacheParameters | undefined;
-  /** Output only. Published maintenance schedule. */
-  maintenanceSchedule?: MaintenanceSchedule | undefined;
-  /** Output only. The full version of memcached server running on this instance. System automatically determines the full memcached version for an instance based on the input MemcacheVersion. The full version format will be "memcached-1.5.16". */
-  memcacheFullVersion?: string | undefined;
-  /** The maintenance policy for the instance. If not provided, the maintenance event will be performed based on Memorystore internal rollout schedule. */
-  maintenancePolicy?: GoogleCloudMemcacheV1beta2MaintenancePolicy | undefined;
-  /** List of messages that describe the current state of the Memcached instance. */
-  instanceMessages?: InstanceMessageList | undefined;
-  /** Output only. The effective maintenance version of the instance. */
-  effectiveMaintenanceVersion?: string | undefined;
-  /** Optional. Contains the id of allocated IP address ranges associated with the private service access connection for example, "test-default" associated with IP range 10.0.0.0/29. */
-  reservedIpRangeId?: StringList | undefined;
   /** Output only. Endpoint for the Discovery API. */
   discoveryEndpoint?: string | undefined;
   /** Optional. Last self service update maintenance version triggered by the customer. If it is empty, it means that the maintenance version is not set by the user. */
   maintenanceVersion?: string | undefined;
-  /** The full name of the Google Compute Engine [network](https://cloud.google.com/vpc/docs/vpc) to which the instance is connected. If left unspecified, the `default` network will be used. */
-  authorizedNetwork?: string | undefined;
+  /** Output only. The state of this Memcached instance. */
+  state?: InstanceStateEnum | (string & {}) | undefined;
+  /** Required. Number of nodes in the Memcached instance. */
+  nodeCount?: number | undefined;
   /** Output only. List of Memcached nodes. Refer to Node message for more details. */
   memcacheNodes?: NodeList | undefined;
-  /** Optional. Output only. Reserved for future use. */
-  satisfiesPzs?: boolean | undefined;
+  /** Output only. The time the instance was created. */
+  createTime?: string | undefined;
+  /** Output only. The full version of memcached server running on this instance. System automatically determines the full memcached version for an instance based on the input MemcacheVersion. The full version format will be "memcached-1.5.16". */
+  memcacheFullVersion?: string | undefined;
+  /** User provided name for the instance, which is only used for display purposes. Cannot be more than 80 characters. */
+  displayName?: string | undefined;
+  /** Output only. The time the instance was updated. */
+  updateTime?: string | undefined;
+  /** Optional. Contains the id of allocated IP address ranges associated with the private service access connection for example, "test-default" associated with IP range 10.0.0.0/29. */
+  reservedIpRangeId?: StringList | undefined;
   /** Output only. Returns true if there is an update waiting to be applied */
   updateAvailable?: boolean | undefined;
   /** The major version of Memcached software. If not provided, latest supported version will be used. Currently the latest supported major version is `MEMCACHE_1_5`. The minor version will be automatically determined by our system based on the latest supported minor version. */
   memcacheVersion?: InstanceMemcacheVersionEnum | (string & {}) | undefined;
+  /** Output only. Published maintenance schedule. */
+  maintenanceSchedule?: MaintenanceSchedule | undefined;
+  /** The full name of the Google Compute Engine [network](https://cloud.google.com/vpc/docs/vpc) to which the instance is connected. If left unspecified, the `default` network will be used. */
+  authorizedNetwork?: string | undefined;
+  /** List of messages that describe the current state of the Memcached instance. */
+  instanceMessages?: InstanceMessageList | undefined;
 }
 export interface CreateProjectsLocationsInstancesRequest extends Instance {
   /** Selector specifying which fields to include in a partial response. */
@@ -369,16 +369,16 @@ export interface GetProjectsLocationsRequest {
 }
 /** A resource that represents a Google Cloud location. */
 export interface Location {
+  /** The friendly name for this location, typically a nearby city name. For example, "Tokyo". */
+  displayName?: string | undefined;
   /** Service-specific metadata. For example the available capacity at the given location. */
   metadata?: DocumentMap | undefined;
   /** Resource name for the location, which may vary between implementations. For example: `"projects/example-project/locations/us-east1"` */
   name?: string | undefined;
-  /** The friendly name for this location, typically a nearby city name. For example, "Tokyo". */
-  displayName?: string | undefined;
-  /** The canonical id for this location. For example: `"us-east1"`. */
-  locationId?: string | undefined;
   /** Cross-service attributes for the location. For example {"cloud.googleapis.com/region": "us-east1"} */
   labels?: StringMap | undefined;
+  /** The canonical id for this location. For example: `"us-east1"`. */
+  locationId?: string | undefined;
 }
 export interface GetProjectsLocationsInstancesRequest {
   /** Selector specifying which fields to include in a partial response. */
@@ -397,60 +397,60 @@ export interface ListProjectsLocationsRequest {
   fields?: string | undefined;
   /** The resource that owns the locations collection, if applicable. */
   name: string;
-  /** A page token received from the `next_page_token` field in the response. Send that page token to receive the subsequent page. */
-  pageToken?: string | undefined;
-  /** Optional. Do not use this field unless explicitly documented otherwise. This is primarily for internal usage. */
-  extraLocationTypes?: StringList | undefined;
   /** The maximum number of results to return. If not set, the service selects a default. */
   pageSize?: number | undefined;
+  /** A page token received from the `next_page_token` field in the response. Send that page token to receive the subsequent page. */
+  pageToken?: string | undefined;
   /** A filter to narrow down results to a preferred subset. The filtering language accepts strings like `"displayName=tokyo"`, and is documented in more detail in [AIP-160](https://google.aip.dev/160). */
   filter?: string | undefined;
+  /** Optional. Do not use this field unless explicitly documented otherwise. This is primarily for internal usage. */
+  extraLocationTypes?: StringList | undefined;
 }
 export type LocationList = Array<Location>;
 /** The response message for Locations.ListLocations. */
 export interface ListLocationsResponse {
-  /** A list of locations that matches the specified filter in the request. */
-  locations?: LocationList | undefined;
   /** The standard List next-page token. */
   nextPageToken?: string | undefined;
+  /** A list of locations that matches the specified filter in the request. */
+  locations?: LocationList | undefined;
 }
 export interface ListProjectsLocationsInstancesRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  /** Required. The resource name of the instance location using the form: `projects/{project_id}/locations/{location_id}` where `location_id` refers to a GCP region */
-  parent: string;
-  /** The maximum number of items to return. If not specified, a default value of 1000 will be used by the service. Regardless of the `page_size` value, the response may include a partial list and a caller should only rely on response's `next_page_token` to determine if there are more instances left to be queried. */
-  pageSize?: number | undefined;
-  /** Sort results. Supported values are "name", "name desc" or "" (unsorted). */
-  orderBy?: string | undefined;
-  /** The `next_page_token` value returned from a previous List request, if any. */
-  pageToken?: string | undefined;
   /** List filter. For example, exclude all Memcached instances with name as my-instance by specifying `"name != my-instance"`. */
   filter?: string | undefined;
+  /** The `next_page_token` value returned from a previous List request, if any. */
+  pageToken?: string | undefined;
+  /** Sort results. Supported values are "name", "name desc" or "" (unsorted). */
+  orderBy?: string | undefined;
+  /** The maximum number of items to return. If not specified, a default value of 1000 will be used by the service. Regardless of the `page_size` value, the response may include a partial list and a caller should only rely on response's `next_page_token` to determine if there are more instances left to be queried. */
+  pageSize?: number | undefined;
+  /** Required. The resource name of the instance location using the form: `projects/{project_id}/locations/{location_id}` where `location_id` refers to a GCP region */
+  parent: string;
 }
 export type InstanceList = Array<Instance>;
 /** Response for ListInstances. */
 export interface ListInstancesResponse {
-  /** A list of Memcached instances in the project in the specified location, or across all locations. If the `location_id` in the parent field of the request is "-", all regions available to the project are queried, and the results aggregated. */
-  resources?: InstanceList | undefined;
   /** Token to retrieve the next page of results, or empty if there are no more results in the list. */
   nextPageToken?: string | undefined;
   /** Locations that could not be reached. */
   unreachable?: StringList | undefined;
+  /** A list of Memcached instances in the project in the specified location, or across all locations. If the `location_id` in the parent field of the request is "-", all regions available to the project are queried, and the results aggregated. */
+  resources?: InstanceList | undefined;
 }
 export interface ListProjectsLocationsOperationsRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  /** The name of the operation's parent resource. */
-  name: string;
   /** The standard list page size. */
   pageSize?: number | undefined;
-  /** When set to `true`, operations that are reachable are returned as normal, and those that are unreachable are returned in the ListOperationsResponse.unreachable field. This can only be `true` when reading across collections. For example, when `parent` is set to `"projects/example/locations/-"`. This field is not supported by default and will result in an `UNIMPLEMENTED` error if set unless explicitly documented otherwise in service or product specific documentation. */
-  returnPartialSuccess?: boolean | undefined;
-  /** The standard list filter. */
-  filter?: string | undefined;
   /** The standard list page token. */
   pageToken?: string | undefined;
+  /** The standard list filter. */
+  filter?: string | undefined;
+  /** When set to `true`, operations that are reachable are returned as normal, and those that are unreachable are returned in the ListOperationsResponse.unreachable field. This can only be `true` when reading across collections. For example, when `parent` is set to `"projects/example/locations/-"`. This field is not supported by default and will result in an `UNIMPLEMENTED` error if set unless explicitly documented otherwise in service or product specific documentation. */
+  returnPartialSuccess?: boolean | undefined;
+  /** The name of the operation's parent resource. */
+  name: string;
 }
 export type OperationList = Array<Operation>;
 /** The response message for Operations.ListOperations. */
@@ -465,10 +465,10 @@ export interface ListOperationsResponse {
 export interface PatchProjectsLocationsInstancesRequest extends Omit<Instance, "name"> {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  /** Required. Mask of fields to update. * `displayName` */
-  updateMask?: string | undefined;
   /** Required. Unique name of the resource in this scope including project and location using the form: `projects/{project_id}/locations/{location_id}/instances/{instance_id}` Note: Memcached instances are managed and addressed at the regional level so `location_id` here refers to a Google Cloud region; however, users may choose which zones Memcached nodes should be provisioned in within an instance. Refer to zones field for more details. */
   name: string;
+  /** Required. Mask of fields to update. * `displayName` */
+  updateMask?: string | undefined;
 }
 export type RescheduleMaintenanceRequestRescheduleTypeEnum =
   | "RESCHEDULE_TYPE_UNSPECIFIED"
@@ -894,11 +894,11 @@ function __c1(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          displayName: S.optional(S.String),
           metadata: S.optional(__S(208, __c13, 0)),
           name: S.optional(S.String),
-          displayName: S.optional(S.String),
-          locationId: S.optional(S.String),
           labels: S.optional(__S(304, __c19, 0)),
+          locationId: S.optional(S.String),
         }),
       ).annotate({ identifier: "Location" });
   }
@@ -944,10 +944,10 @@ function __c4(j: number): any {
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
-          pageToken: S.optional(S.String.pipe(T.Query())),
-          extraLocationTypes: S.optional(__S(192, __c12, 0).pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
+          pageToken: S.optional(S.String.pipe(T.Query())),
           filter: S.optional(S.String.pipe(T.Query())),
+          extraLocationTypes: S.optional(__S(192, __c12, 0).pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -961,8 +961,8 @@ function __c4(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          locations: S.optional(__S(65, __c4, 1)),
           nextPageToken: S.optional(S.String),
+          locations: S.optional(__S(65, __c4, 1)),
         }),
       ).annotate({ identifier: "ListLocationsResponse" });
   }
@@ -973,11 +973,11 @@ function __c5(j: number): any {
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
-          parent: S.String.pipe(T.Label()),
-          pageSize: S.optional(S.Number.pipe(T.Query())),
-          orderBy: S.optional(S.String.pipe(T.Query())),
-          pageToken: S.optional(S.String.pipe(T.Query())),
           filter: S.optional(S.String.pipe(T.Query())),
+          pageToken: S.optional(S.String.pipe(T.Query())),
+          orderBy: S.optional(S.String.pipe(T.Query())),
+          pageSize: S.optional(S.Number.pipe(T.Query())),
+          parent: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
             method: "GET",
@@ -991,9 +991,9 @@ function __c5(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          resources: S.optional(__S(81, __c5, 1)),
           nextPageToken: S.optional(S.String),
           unreachable: S.optional(__S(192, __c12, 0)),
+          resources: S.optional(__S(81, __c5, 1)),
         }),
       ).annotate({ identifier: "ListInstancesResponse" });
   }
@@ -1004,11 +1004,11 @@ function __c6(j: number): any {
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
-          name: S.String.pipe(T.Label()),
           pageSize: S.optional(S.Number.pipe(T.Query())),
-          returnPartialSuccess: S.optional(S.Boolean.pipe(T.Query())),
-          filter: S.optional(S.String.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
+          filter: S.optional(S.String.pipe(T.Query())),
+          returnPartialSuccess: S.optional(S.Boolean.pipe(T.Query())),
+          name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
             method: "GET",
@@ -1037,8 +1037,8 @@ function __c7(j: number): any {
           __S(330, __c20, 10),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
-            updateMask: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
+            updateMask: S.optional(S.String.pipe(T.Query())),
           }),
         ).pipe(
           T.Http({
@@ -1185,10 +1185,10 @@ function __c14(j: number): any {
       return S.suspend(() =>
         S.Struct({
           response: S.optional(__S(208, __c13, 0)),
-          done: S.optional(S.Boolean),
           name: S.optional(S.String),
-          error: S.optional(__S(225, __c14, 1)),
           metadata: S.optional(__S(208, __c13, 0)),
+          error: S.optional(__S(225, __c14, 1)),
+          done: S.optional(S.Boolean),
         }),
       ).annotate({ identifier: "Operation" });
   }
@@ -1276,99 +1276,99 @@ function __c20(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          cpuCount: S.optional(S.Number),
-          memorySizeMb: S.optional(S.Number),
-        }),
-      ).annotate({ identifier: "NodeConfig" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          scheduleDeadlineTime: S.optional(S.String),
-          startTime: S.optional(S.String),
-          endTime: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "MaintenanceSchedule" });
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
-          minutes: S.optional(S.Number),
-          hours: S.optional(S.Number),
           seconds: S.optional(S.Number),
           nanos: S.optional(S.Number),
+          hours: S.optional(S.Number),
+          minutes: S.optional(S.Number),
         }),
       ).annotate({ identifier: "TimeOfDay" });
-    case 3:
+    case 1:
       return S.suspend(() =>
         S.Struct({
           duration: S.optional(S.String),
           day: S.optional(S.String),
-          startTime: S.optional(__S(322, __c20, 2)),
+          startTime: S.optional(__S(320, __c20, 0)),
         }),
       ).annotate({ identifier: "WeeklyMaintenanceWindow" });
-    case 4:
-      return S.Array(__S(323, __c20, 3));
-    case 5:
+    case 2:
+      return S.Array(__S(321, __c20, 1));
+    case 3:
       return S.suspend(() =>
         S.Struct({
           updateTime: S.optional(S.String),
-          weeklyMaintenanceWindow: S.optional(__S(324, __c20, 4)),
           createTime: S.optional(S.String),
           description: S.optional(S.String),
+          weeklyMaintenanceWindow: S.optional(__S(322, __c20, 2)),
         }),
       ).annotate({ identifier: "GoogleCloudMemcacheV1beta2MaintenancePolicy" });
+    case 4:
+      return S.suspend(() =>
+        S.Struct({
+          cpuCount: S.optional(S.Number),
+          memorySizeMb: S.optional(S.Number),
+        }),
+      ).annotate({ identifier: "NodeConfig" });
+    case 5:
+      return S.suspend(() =>
+        S.Struct({
+          parameters: S.optional(__S(336, __c21, 0)),
+          host: S.optional(S.String),
+          nodeId: S.optional(S.String),
+          zone: S.optional(S.String),
+          port: S.optional(S.Number),
+          state: S.optional(S.String),
+          memcacheFullVersion: S.optional(S.String),
+          updateAvailable: S.optional(S.Boolean),
+          memcacheVersion: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "Node" });
     case 6:
+      return S.Array(__S(325, __c20, 5));
+    case 7:
+      return S.suspend(() =>
+        S.Struct({
+          endTime: S.optional(S.String),
+          startTime: S.optional(S.String),
+          scheduleDeadlineTime: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "MaintenanceSchedule" });
+    case 8:
       return S.suspend(() =>
         S.Struct({
           message: S.optional(S.String),
           code: S.optional(S.String),
         }),
       ).annotate({ identifier: "InstanceMessage" });
-    case 7:
-      return S.Array(__S(326, __c20, 6));
-    case 8:
-      return S.suspend(() =>
-        S.Struct({
-          nodeId: S.optional(S.String),
-          memcacheVersion: S.optional(S.String),
-          updateAvailable: S.optional(S.Boolean),
-          state: S.optional(S.String),
-          zone: S.optional(S.String),
-          memcacheFullVersion: S.optional(S.String),
-          host: S.optional(S.String),
-          parameters: S.optional(__S(336, __c21, 0)),
-          port: S.optional(S.Number),
-        }),
-      ).annotate({ identifier: "Node" });
     case 9:
       return S.Array(__S(328, __c20, 8));
     case 10:
       return S.suspend(() =>
         S.Struct({
-          nodeConfig: S.optional(__S(320, __c20, 0)),
           satisfiesPzi: S.optional(S.Boolean),
-          createTime: S.optional(S.String),
-          updateTime: S.optional(S.String),
+          parameters: S.optional(__S(336, __c21, 0)),
+          satisfiesPzs: S.optional(S.Boolean),
           labels: S.optional(__S(304, __c19, 0)),
-          displayName: S.optional(S.String),
+          zones: S.optional(__S(192, __c12, 0)),
+          maintenancePolicy: S.optional(__S(323, __c20, 3)),
+          effectiveMaintenanceVersion: S.optional(S.String),
+          nodeConfig: S.optional(__S(324, __c20, 4)),
           name: S.optional(S.String),
           availableMaintenanceVersions: S.optional(__S(192, __c12, 0)),
-          nodeCount: S.optional(S.Number),
-          zones: S.optional(__S(192, __c12, 0)),
-          state: S.optional(S.String),
-          parameters: S.optional(__S(336, __c21, 0)),
-          maintenanceSchedule: S.optional(__S(321, __c20, 1)),
-          memcacheFullVersion: S.optional(S.String),
-          maintenancePolicy: S.optional(__S(325, __c20, 5)),
-          instanceMessages: S.optional(__S(327, __c20, 7)),
-          effectiveMaintenanceVersion: S.optional(S.String),
-          reservedIpRangeId: S.optional(__S(192, __c12, 0)),
           discoveryEndpoint: S.optional(S.String),
           maintenanceVersion: S.optional(S.String),
-          authorizedNetwork: S.optional(S.String),
-          memcacheNodes: S.optional(__S(329, __c20, 9)),
-          satisfiesPzs: S.optional(S.Boolean),
+          state: S.optional(S.String),
+          nodeCount: S.optional(S.Number),
+          memcacheNodes: S.optional(__S(326, __c20, 6)),
+          createTime: S.optional(S.String),
+          memcacheFullVersion: S.optional(S.String),
+          displayName: S.optional(S.String),
+          updateTime: S.optional(S.String),
+          reservedIpRangeId: S.optional(__S(192, __c12, 0)),
           updateAvailable: S.optional(S.Boolean),
           memcacheVersion: S.optional(S.String),
+          maintenanceSchedule: S.optional(__S(327, __c20, 7)),
+          authorizedNetwork: S.optional(S.String),
+          instanceMessages: S.optional(__S(329, __c20, 9)),
         }),
       ).annotate({ identifier: "Instance" });
   }
@@ -1378,8 +1378,8 @@ function __c21(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          params: S.optional(__S(304, __c19, 0)),
           id: S.optional(S.String),
+          params: S.optional(__S(304, __c19, 0)),
         }),
       ).annotate({ identifier: "MemcacheParameters" });
   }

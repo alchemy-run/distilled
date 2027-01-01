@@ -304,7 +304,7 @@ export interface ImageRegistryCredential {
   /** The password for the private registry. */
   password?: Redacted.Redacted<string> | undefined;
   /** The reference for the private registry password. */
-  passwordReference?: Redacted.Redacted<string> | undefined;
+  passwordReference?: string | undefined;
   /** The identity for the private registry. */
   identity?: string | undefined;
   /** The identity URL for the private registry. */
@@ -3565,7 +3565,7 @@ function __c9(j: number): any {
           server: S.String,
           username: S.optional(S.String),
           password: S.optional(S.String.pipe(T.SensitiveValue({}))),
-          passwordReference: S.optional(S.String.pipe(T.SensitiveValue({}))),
+          passwordReference: S.optional(S.String),
           identity: S.optional(S.String),
           identityUrl: S.optional(S.String),
         }),

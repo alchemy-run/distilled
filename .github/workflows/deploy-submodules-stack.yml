@@ -65,6 +65,10 @@ jobs:
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.STACKS_CLOUDFLARE_ACCOUNT_ID }}
           # The dedicated org the spec-mirror repositories live in.
           DISTILLED_REPOS_OWNER: ${{ vars.DISTILLED_REPOS_OWNER }}
+          # The stack writes both into every mirror, which files its issues here
+          # as this GitHub App.
+          SPEC_MIRROR_APP_CLIENT_ID: ${{ secrets.SPEC_MIRROR_APP_CLIENT_ID }}
+          SPEC_MIRROR_APP_PRIVATE_KEY: ${{ secrets.SPEC_MIRROR_APP_PRIVATE_KEY }}
         # --yes auto-accepts prompts (e.g. a state-store version upgrade),
         # which would otherwise hang a non-interactive CI run.
         run: pnpm exec alchemy deploy --stage prod --yes

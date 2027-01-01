@@ -84,7 +84,7 @@ export class NotFound
       message: S.String,
       body: /*@__PURE__*/ S.optional(S.Unknown),
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
-    }).pipe(C.withBadRequestError),
+    }).pipe(C.withNotFoundError),
     [{ status: 404 }],
   )
 {
@@ -751,8 +751,8 @@ export const addRepositoryPermission: API.OperationMethod<
   AddRepositoryPermissionError,
   VercelOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(96, __c24, 0) as any as S.Schema<AddRepositoryPermissionRequest>,
-  output: __S(97, __c24, 1) as any as S.Schema<AddRepositoryPermissionResponse>,
+  input: __S(384, __c24, 0) as any as S.Schema<AddRepositoryPermissionRequest>,
+  output: __S(385, __c24, 1) as any as S.Schema<AddRepositoryPermissionResponse>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: VercelServiceErrors,
   protocol: VercelProtocol,
@@ -769,8 +769,8 @@ export const clearRepositoryPermissions: API.OperationMethod<
   ClearRepositoryPermissionsError,
   VercelOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(104, __c26, 0) as any as S.Schema<ClearRepositoryPermissionsRequest>,
-  output: __S(108, __c27, 0) as any as S.Schema<ClearRepositoryPermissionsResponse>,
+  input: __S(416, __c26, 0) as any as S.Schema<ClearRepositoryPermissionsRequest>,
+  output: __S(432, __c27, 0) as any as S.Schema<ClearRepositoryPermissionsResponse>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: VercelServiceErrors,
   protocol: VercelProtocol,
@@ -793,12 +793,12 @@ export const createByTeamSlugByProjectSlugByRepositoryNameBlobsUploads: API.Oper
   VercelOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    112,
+    448,
     __c28,
     0,
   ) as any as S.Schema<CreateByTeamSlugByProjectSlugByRepositoryNameBlobsUploadsRequest>,
   output: __S(
-    108,
+    432,
     __c27,
     0,
   ) as any as S.Schema<CreateByTeamSlugByProjectSlugByRepositoryNameBlobsUploadsResponse>,
@@ -824,8 +824,8 @@ export const createRepository: API.OperationMethod<
   CreateRepositoryError,
   VercelOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(116, __c29, 0) as any as S.Schema<CreateRepositoryRequest>,
-  output: __S(120, __c30, 0) as any as S.Schema<CreateRepositoryResponse>,
+  input: __S(464, __c29, 0) as any as S.Schema<CreateRepositoryRequest>,
+  output: __S(480, __c30, 0) as any as S.Schema<CreateRepositoryResponse>,
   errors: [BadRequest, PaymentRequired, Forbidden, NotFound, Conflict],
   serviceErrors: VercelServiceErrors,
   protocol: VercelProtocol,
@@ -842,8 +842,8 @@ export const deleteBlob: API.OperationMethod<
   DeleteBlobError,
   VercelOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(128, __c32, 0) as any as S.Schema<DeleteBlobRequest>,
-  output: __S(132, __c33, 0) as any as S.Schema<DeleteBlobResponse>,
+  input: __S(512, __c32, 0) as any as S.Schema<DeleteBlobRequest>,
+  output: __S(528, __c33, 0) as any as S.Schema<DeleteBlobResponse>,
   errors: [BadRequest, PaymentRequired, Forbidden, NotFound],
   serviceErrors: VercelServiceErrors,
   protocol: VercelProtocol,
@@ -866,7 +866,7 @@ export const deleteBlobsUpload: API.OperationMethod<
   VercelOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(0, __c0, 0) as any as S.Schema<DeleteBlobsUploadRequest>,
-  output: __S(108, __c27, 0) as any as S.Schema<DeleteBlobsUploadResponse>,
+  output: __S(432, __c27, 0) as any as S.Schema<DeleteBlobsUploadResponse>,
   errors: [BadRequest, PaymentRequired, Forbidden, NotFound],
   serviceErrors: VercelServiceErrors,
   protocol: VercelProtocol,
@@ -888,8 +888,8 @@ export const deleteManifest: API.OperationMethod<
   DeleteManifestError,
   VercelOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4, __c1, 0) as any as S.Schema<DeleteManifestRequest>,
-  output: __S(108, __c27, 0) as any as S.Schema<DeleteManifestResponse>,
+  input: __S(16, __c1, 0) as any as S.Schema<DeleteManifestRequest>,
+  output: __S(432, __c27, 0) as any as S.Schema<DeleteManifestResponse>,
   errors: [BadRequest, PaymentRequired, Forbidden, NotFound],
   serviceErrors: VercelServiceErrors,
   protocol: VercelProtocol,
@@ -906,8 +906,8 @@ export const deleteRepository: API.OperationMethod<
   DeleteRepositoryError,
   VercelOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(8, __c2, 0) as any as S.Schema<DeleteRepositoryRequest>,
-  output: __S(108, __c27, 0) as any as S.Schema<DeleteRepositoryResponse>,
+  input: __S(32, __c2, 0) as any as S.Schema<DeleteRepositoryRequest>,
+  output: __S(432, __c27, 0) as any as S.Schema<DeleteRepositoryResponse>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: VercelServiceErrors,
   protocol: VercelProtocol,
@@ -924,8 +924,8 @@ export const deleteRepositoryImage: API.OperationMethod<
   DeleteRepositoryImageError,
   VercelOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(12, __c3, 0) as any as S.Schema<DeleteRepositoryImageRequest>,
-  output: __S(108, __c27, 0) as any as S.Schema<DeleteRepositoryImageResponse>,
+  input: __S(48, __c3, 0) as any as S.Schema<DeleteRepositoryImageRequest>,
+  output: __S(432, __c27, 0) as any as S.Schema<DeleteRepositoryImageResponse>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: VercelServiceErrors,
   protocol: VercelProtocol,
@@ -942,8 +942,8 @@ export const getBlob: API.OperationMethod<
   GetBlobError,
   VercelOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(16, __c4, 0) as any as S.Schema<GetBlobRequest>,
-  output: __S(132, __c33, 0) as any as S.Schema<GetBlobResponse>,
+  input: __S(64, __c4, 0) as any as S.Schema<GetBlobRequest>,
+  output: __S(528, __c33, 0) as any as S.Schema<GetBlobResponse>,
   errors: [BadRequest, PaymentRequired, Forbidden, NotFound],
   serviceErrors: VercelServiceErrors,
   protocol: VercelProtocol,
@@ -965,8 +965,8 @@ export const getBlobsUpload: API.OperationMethod<
   GetBlobsUploadError,
   VercelOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(20, __c5, 0) as any as S.Schema<GetBlobsUploadRequest>,
-  output: __S(108, __c27, 0) as any as S.Schema<GetBlobsUploadResponse>,
+  input: __S(80, __c5, 0) as any as S.Schema<GetBlobsUploadRequest>,
+  output: __S(432, __c27, 0) as any as S.Schema<GetBlobsUploadResponse>,
   errors: [BadRequest, PaymentRequired, Forbidden, NotFound],
   serviceErrors: VercelServiceErrors,
   protocol: VercelProtocol,
@@ -983,8 +983,8 @@ export const getManifest: API.OperationMethod<
   GetManifestError,
   VercelOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(24, __c6, 0) as any as S.Schema<GetManifestRequest>,
-  output: __S(132, __c33, 0) as any as S.Schema<GetManifestResponse>,
+  input: __S(96, __c6, 0) as any as S.Schema<GetManifestRequest>,
+  output: __S(528, __c33, 0) as any as S.Schema<GetManifestResponse>,
   errors: [BadRequest, PaymentRequired, Forbidden, NotFound],
   serviceErrors: VercelServiceErrors,
   protocol: VercelProtocol,
@@ -1001,8 +1001,8 @@ export const getRepository: API.OperationMethod<
   GetRepositoryError,
   VercelOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(28, __c7, 0) as any as S.Schema<GetRepositoryRequest>,
-  output: __S(120, __c30, 0) as any as S.Schema<GetRepositoryResponse>,
+  input: __S(112, __c7, 0) as any as S.Schema<GetRepositoryRequest>,
+  output: __S(480, __c30, 0) as any as S.Schema<GetRepositoryResponse>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: VercelServiceErrors,
   protocol: VercelProtocol,
@@ -1019,8 +1019,8 @@ export const getRepositoryImage: API.OperationMethod<
   GetRepositoryImageError,
   VercelOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(32, __c8, 0) as any as S.Schema<GetRepositoryImageRequest>,
-  output: __S(35, __c8, 3) as any as S.Schema<GetRepositoryImageResponse>,
+  input: __S(128, __c8, 0) as any as S.Schema<GetRepositoryImageRequest>,
+  output: __S(136, __c8, 8) as any as S.Schema<GetRepositoryImageResponse>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: VercelServiceErrors,
   protocol: VercelProtocol,
@@ -1037,8 +1037,8 @@ export const getRepositoryTag: API.OperationMethod<
   GetRepositoryTagError,
   VercelOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(40, __c10, 0) as any as S.Schema<GetRepositoryTagRequest>,
-  output: __S(41, __c10, 1) as any as S.Schema<GetRepositoryTagResponse>,
+  input: __S(160, __c10, 0) as any as S.Schema<GetRepositoryTagRequest>,
+  output: __S(161, __c10, 1) as any as S.Schema<GetRepositoryTagResponse>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: VercelServiceErrors,
   protocol: VercelProtocol,
@@ -1055,8 +1055,8 @@ export const getRoot: API.OperationMethod<
   GetRootError,
   VercelOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(48, __c12, 0) as any as S.Schema<GetRootRequest>,
-  output: __S(49, __c12, 1) as any as S.Schema<GetRootResponse>,
+  input: __S(192, __c12, 0) as any as S.Schema<GetRootRequest>,
+  output: __S(193, __c12, 1) as any as S.Schema<GetRootResponse>,
   errors: [BadRequest, PaymentRequired, Forbidden, NotFound],
   serviceErrors: VercelServiceErrors,
   protocol: VercelProtocol,
@@ -1073,8 +1073,8 @@ export const getTagsList: API.OperationMethod<
   GetTagsListError,
   VercelOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(52, __c13, 0) as any as S.Schema<GetTagsListRequest>,
-  output: __S(53, __c13, 1) as any as S.Schema<GetTagsListResponse>,
+  input: __S(208, __c13, 0) as any as S.Schema<GetTagsListRequest>,
+  output: __S(209, __c13, 1) as any as S.Schema<GetTagsListResponse>,
   errors: [BadRequest, PaymentRequired, Forbidden, NotFound],
   serviceErrors: VercelServiceErrors,
   protocol: VercelProtocol,
@@ -1091,8 +1091,8 @@ export const headBlob: API.OperationMethod<
   HeadBlobError,
   VercelOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(56, __c14, 0) as any as S.Schema<HeadBlobRequest>,
-  output: __S(132, __c33, 0) as any as S.Schema<HeadBlobResponse>,
+  input: __S(224, __c14, 0) as any as S.Schema<HeadBlobRequest>,
+  output: __S(528, __c33, 0) as any as S.Schema<HeadBlobResponse>,
   errors: [BadRequest, PaymentRequired, Forbidden, NotFound],
   serviceErrors: VercelServiceErrors,
   protocol: VercelProtocol,
@@ -1109,8 +1109,8 @@ export const headManifest: API.OperationMethod<
   HeadManifestError,
   VercelOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(60, __c15, 0) as any as S.Schema<HeadManifestRequest>,
-  output: __S(132, __c33, 0) as any as S.Schema<HeadManifestResponse>,
+  input: __S(240, __c15, 0) as any as S.Schema<HeadManifestRequest>,
+  output: __S(528, __c33, 0) as any as S.Schema<HeadManifestResponse>,
   errors: [BadRequest, PaymentRequired, Forbidden, NotFound],
   serviceErrors: VercelServiceErrors,
   protocol: VercelProtocol,
@@ -1127,8 +1127,8 @@ export const listRepositories: API.OperationMethod<
   ListRepositoriesError,
   VercelOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(64, __c16, 0) as any as S.Schema<ListRepositoriesRequest>,
-  output: __S(66, __c16, 2) as any as S.Schema<VcrRepositoryList>,
+  input: __S(256, __c16, 0) as any as S.Schema<ListRepositoriesRequest>,
+  output: __S(258, __c16, 2) as any as S.Schema<VcrRepositoryList>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: VercelServiceErrors,
   protocol: VercelProtocol,
@@ -1145,8 +1145,8 @@ export const listRepositoryImages: API.OperationMethod<
   ListRepositoryImagesError,
   VercelOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(68, __c17, 0) as any as S.Schema<ListRepositoryImagesRequest>,
-  output: __S(71, __c17, 3) as any as S.Schema<VcrImageList>,
+  input: __S(272, __c17, 0) as any as S.Schema<ListRepositoryImagesRequest>,
+  output: __S(275, __c17, 3) as any as S.Schema<VcrImageList>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: VercelServiceErrors,
   protocol: VercelProtocol,
@@ -1163,8 +1163,8 @@ export const listRepositoryPermissions: API.OperationMethod<
   ListRepositoryPermissionsError,
   VercelOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(72, __c18, 0) as any as S.Schema<ListRepositoryPermissionsRequest>,
-  output: __S(74, __c18, 2) as any as S.Schema<VcrRepositoryPermissionList>,
+  input: __S(288, __c18, 0) as any as S.Schema<ListRepositoryPermissionsRequest>,
+  output: __S(290, __c18, 2) as any as S.Schema<VcrRepositoryPermissionList>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: VercelServiceErrors,
   protocol: VercelProtocol,
@@ -1181,8 +1181,8 @@ export const listRepositoryTags: API.OperationMethod<
   ListRepositoryTagsError,
   VercelOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(76, __c19, 0) as any as S.Schema<ListRepositoryTagsRequest>,
-  output: __S(78, __c19, 2) as any as S.Schema<ListRepositoryTagsResponse>,
+  input: __S(304, __c19, 0) as any as S.Schema<ListRepositoryTagsRequest>,
+  output: __S(306, __c19, 2) as any as S.Schema<ListRepositoryTagsResponse>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: VercelServiceErrors,
   protocol: VercelProtocol,
@@ -1199,8 +1199,8 @@ export const removeRepositoryPermission: API.OperationMethod<
   RemoveRepositoryPermissionError,
   VercelOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(80, __c20, 0) as any as S.Schema<RemoveRepositoryPermissionRequest>,
-  output: __S(108, __c27, 0) as any as S.Schema<RemoveRepositoryPermissionResponse>,
+  input: __S(320, __c20, 0) as any as S.Schema<RemoveRepositoryPermissionRequest>,
+  output: __S(432, __c27, 0) as any as S.Schema<RemoveRepositoryPermissionResponse>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: VercelServiceErrors,
   protocol: VercelProtocol,
@@ -1223,12 +1223,12 @@ export const replaceByTeamSlugByProjectSlugByRepositoryNameBlobsUploadsByUuid: A
   VercelOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    84,
+    336,
     __c21,
     0,
   ) as any as S.Schema<ReplaceByTeamSlugByProjectSlugByRepositoryNameBlobsUploadsByUuidRequest>,
   output: __S(
-    108,
+    432,
     __c27,
     0,
   ) as any as S.Schema<ReplaceByTeamSlugByProjectSlugByRepositoryNameBlobsUploadsByUuidResponse>,
@@ -1254,12 +1254,12 @@ export const replaceByTeamSlugByProjectSlugByRepositoryNameManifestsByReference:
   VercelOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    88,
+    352,
     __c22,
     0,
   ) as any as S.Schema<ReplaceByTeamSlugByProjectSlugByRepositoryNameManifestsByReferenceRequest>,
   output: __S(
-    108,
+    432,
     __c27,
     0,
   ) as any as S.Schema<ReplaceByTeamSlugByProjectSlugByRepositoryNameManifestsByReferenceResponse>,
@@ -1285,12 +1285,12 @@ export const updateByTeamSlugByProjectSlugByRepositoryNameBlobsUploadsByUuid: AP
   VercelOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    92,
+    368,
     __c23,
     0,
   ) as any as S.Schema<UpdateByTeamSlugByProjectSlugByRepositoryNameBlobsUploadsByUuidRequest>,
   output: __S(
-    108,
+    432,
     __c27,
     0,
   ) as any as S.Schema<UpdateByTeamSlugByProjectSlugByRepositoryNameBlobsUploadsByUuidResponse>,
@@ -1463,28 +1463,76 @@ function __c8(j: number): any {
         ),
       ).annotate({ identifier: "GetRepositoryImageRequest" });
     case 1:
-      return S.Array(S.Unknown);
+      return S.suspend(() =>
+        S.Struct({
+          createdBy: S.NullOr(S.String),
+          digest: S.NullOr(S.String),
+          operation: S.String,
+          sizeBytes: S.NullOr(S.Number),
+          baseImage: S.NullOr(S.String),
+          collapsedDigests: __S(144, __c9, 0),
+          collapsedLayerCount: S.Number,
+          type: S.String,
+        }),
+      ).annotate({ identifier: "VcrImageLayerCase0" });
     case 2:
+      return S.suspend(() =>
+        S.Struct({
+          createdBy: S.NullOr(S.String),
+          digest: S.NullOr(S.String),
+          operation: S.String,
+          sizeBytes: S.NullOr(S.Number),
+          command: S.NullOr(S.String),
+          type: S.String,
+        }),
+      ).annotate({ identifier: "VcrImageLayerCase1" });
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          createdBy: S.NullOr(S.String),
+          digest: S.NullOr(S.String),
+          operation: S.String,
+          sizeBytes: S.NullOr(S.Number),
+          env: S.NullOr(S.String),
+          type: S.String,
+        }),
+      ).annotate({ identifier: "VcrImageLayerCase2" });
+    case 4:
+      return S.suspend(() =>
+        S.Struct({
+          createdBy: S.NullOr(S.String),
+          digest: S.NullOr(S.String),
+          operation: S.String,
+          sizeBytes: S.NullOr(S.Number),
+          type: S.String,
+          value: S.NullOr(S.String),
+        }),
+      ).annotate({ identifier: "VcrImageLayerCase3" });
+    case 5:
+      return S.Union([__S(129, __c8, 1), __S(130, __c8, 2), __S(131, __c8, 3), __S(132, __c8, 4)]);
+    case 6:
+      return S.Array(__S(133, __c8, 5));
+    case 7:
       return S.suspend(() =>
         S.Struct({
           arch: S.optional(S.String),
           createdAt: S.String,
           id: S.String,
           kind: S.String,
-          layers: __S(33, __c8, 1),
+          layers: __S(134, __c8, 6),
           manifestDigest: S.String,
           platform: S.optional(S.String),
           pushedBy: S.optional(S.String),
           repositoryId: S.String,
           sizeInBytes: S.Number,
           status: S.NullOr(S.String),
-          tags: __S(36, __c9, 0),
+          tags: __S(144, __c9, 0),
         }),
       ).annotate({ identifier: "VcrImageDetail" });
-    case 3:
+    case 8:
       return S.suspend(() =>
         S.Struct({
-          image: __S(34, __c8, 2),
+          image: __S(135, __c8, 7),
         }),
       ).annotate({ identifier: "GetRepositoryImageResponse" });
   }
@@ -1512,7 +1560,7 @@ function __c10(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          tag: __S(44, __c11, 0),
+          tag: __S(176, __c11, 0),
         }),
       ).annotate({ identifier: "GetRepositoryTagResponse" });
   }
@@ -1571,7 +1619,7 @@ function __c13(j: number): any {
       return S.suspend(() =>
         S.Struct({
           name: S.String,
-          tags: __S(36, __c9, 0),
+          tags: __S(144, __c9, 0),
         }),
       ).annotate({ identifier: "GetTagsListResponse" });
   }
@@ -1627,12 +1675,12 @@ function __c16(j: number): any {
         }).pipe(T.Http({ method: "GET", uri: "/v1/vcr/repository", code: 200 })),
       ).annotate({ identifier: "ListRepositoriesRequest" });
     case 1:
-      return S.Array(__S(124, __c31, 0));
+      return S.Array(__S(496, __c31, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
           nextCursor: S.optional(S.String),
-          repositories: __S(65, __c16, 1),
+          repositories: __S(257, __c16, 1),
         }),
       ).annotate({ identifier: "VcrRepositoryList" });
   }
@@ -1664,15 +1712,15 @@ function __c17(j: number): any {
           repositoryId: S.String,
           sizeInBytes: S.Number,
           status: S.NullOr(S.String),
-          tags: __S(36, __c9, 0),
+          tags: __S(144, __c9, 0),
         }),
       ).annotate({ identifier: "VcrImageListItem" });
     case 2:
-      return S.Array(__S(69, __c17, 1));
+      return S.Array(__S(273, __c17, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          images: __S(70, __c17, 2),
+          images: __S(274, __c17, 2),
           nextCursor: S.optional(S.String),
         }),
       ).annotate({ identifier: "VcrImageList" });
@@ -1694,12 +1742,12 @@ function __c18(j: number): any {
         ),
       ).annotate({ identifier: "ListRepositoryPermissionsRequest" });
     case 1:
-      return S.Array(__S(100, __c25, 0));
+      return S.Array(__S(400, __c25, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
           nextCursor: S.optional(S.String),
-          permissions: __S(73, __c18, 1),
+          permissions: __S(289, __c18, 1),
         }),
       ).annotate({ identifier: "VcrRepositoryPermissionList" });
   }
@@ -1720,12 +1768,12 @@ function __c19(j: number): any {
         }).pipe(T.Http({ method: "GET", uri: "/v1/vcr/repository/{idOrName}/tags", code: 200 })),
       ).annotate({ identifier: "ListRepositoryTagsRequest" });
     case 1:
-      return S.Array(__S(44, __c11, 0));
+      return S.Array(__S(176, __c11, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
           nextCursor: S.optional(S.String),
-          tags: __S(77, __c19, 1),
+          tags: __S(305, __c19, 1),
         }),
       ).annotate({ identifier: "ListRepositoryTagsResponse" });
   }
@@ -1827,7 +1875,7 @@ function __c24(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          permission: __S(100, __c25, 0),
+          permission: __S(400, __c25, 0),
         }),
       ).annotate({ identifier: "AddRepositoryPermissionResponse" });
   }
@@ -1912,7 +1960,7 @@ function __c30(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          repository: __S(124, __c31, 0),
+          repository: __S(496, __c31, 0),
         }),
       ).annotate({ identifier: "CreateRepositoryResponse" });
   }

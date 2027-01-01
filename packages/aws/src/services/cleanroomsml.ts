@@ -3,6 +3,7 @@ import * as S from "@distilled.cloud/core/schema-lite";
 import * as __L from "@distilled.cloud/core/schema-lite";
 import * as TxXray from "@distilled.cloud/core/telemetry-xray";
 import type * as HttpClient from "effect/http/HttpClient";
+import type * as redacted from "effect/Redacted";
 import * as C from "../category.ts";
 import type { Credentials } from "../credentials.ts";
 import type { CommonErrors } from "../errors.ts";
@@ -10,6 +11,7 @@ import { AwsServiceErrors } from "../errors.ts";
 import { AwsProtocol } from "../protocol.ts";
 import type { RegionInput } from "../region.ts";
 import { Retry } from "../retry.ts";
+import { SensitiveString } from "../sensitive.ts";
 import * as T from "../traits.ts";
 // Schema table, filled on first reach (see __S at the end).
 const __s: any[] = [];
@@ -116,7 +118,7 @@ export class ResourceNotFoundException
     "ResourceNotFoundException",
     { message: /*@__PURE__*/ S.String.pipe(/*@__PURE__*/ T.ErrorMessage()) },
     /*@__PURE__*/ T.HttpError(404),
-  ).pipe(C.withBadRequestError) {}
+  ).pipe(C.withNotFoundError) {}
 export class ServiceQuotaExceededException
   extends /*@__PURE__*/ S.TaggedError<ServiceQuotaExceededException>()(
     "ServiceQuotaExceededException",
@@ -330,11 +332,11 @@ export type ConfiguredModelAlgorithmAssociationArnList = string[];
 export type AnalysisTemplateArn = string;
 export type ParameterName = string;
 export type ParameterValue = string;
-export type ParameterMap = { [key: string]: string | undefined };
+export type ParameterMap = { [key: string]: redacted.Redacted<string> | undefined };
 export interface ProtectedQuerySQLParameters {
-  queryString?: string | undefined;
-  analysisTemplateArn?: string | undefined;
-  parameters?: { [key: string]: string | undefined } | undefined;
+  queryString?: redacted.Redacted<string> | undefined;
+  analysisTemplateArn?: redacted.Redacted<string> | undefined;
+  parameters?: { [key: string]: redacted.Redacted<string> | undefined } | undefined;
 }
 export type WorkerComputeType = "CR.1X" | "CR.4X" | "CR.8X" | (string & {});
 export type SparkPropertyKey = string;
@@ -3815,25 +3817,27 @@ function __c12(j: number): any {
 function __c13(j: number): any {
   switch (j) {
     case 0:
+      return S.Record(S.String, /*@__PURE__*/ SensitiveString.pipe(S.optional));
+    case 1:
       return S.suspend(() =>
         S.Struct({
-          queryString: S.optional(S.String),
-          analysisTemplateArn: S.optional(S.String),
-          parameters: S.optional(__S(1392, __c87, 0)),
+          queryString: S.optional(SensitiveString),
+          analysisTemplateArn: S.optional(SensitiveString),
+          parameters: S.optional(__S(208, __c13, 0)),
         }),
       ).annotate({ identifier: "ProtectedQuerySQLParameters" });
-    case 1:
-      return S.Union([/*@__PURE__*/ S.Struct({ spark: __S(1392, __c87, 0) })]);
     case 2:
+      return S.Union([/*@__PURE__*/ S.Struct({ spark: __S(1392, __c87, 0) })]);
+    case 3:
       return S.suspend(() =>
         S.Struct({
           type: S.optional(S.String),
           number: S.optional(S.Number),
-          properties: S.optional(__S(209, __c13, 1)),
+          properties: S.optional(__S(210, __c13, 2)),
         }),
       ).annotate({ identifier: "WorkerComputeConfiguration" });
-    case 3:
-      return S.Union([/*@__PURE__*/ S.Struct({ worker: __S(210, __c13, 2) })]);
+    case 4:
+      return S.Union([/*@__PURE__*/ S.Struct({ worker: __S(211, __c13, 3) })]);
   }
 }
 function __c14(j: number): any {
@@ -3852,8 +3856,8 @@ function __c15(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          sqlParameters: __S(208, __c13, 0),
-          computeConfiguration: S.optional(__S(211, __c13, 3)),
+          sqlParameters: __S(209, __c13, 1),
+          computeConfiguration: S.optional(__S(212, __c13, 4)),
           resultFormat: S.optional(S.String),
         }),
       ).annotate({ identifier: "ProtectedQueryInputParameters" });
@@ -4285,8 +4289,8 @@ function __c35(j: number): any {
         S.Struct({
           dataSource: S.optional(__S(32, __c2, 0)),
           roleArn: S.String,
-          sqlParameters: S.optional(__S(208, __c13, 0)),
-          sqlComputeConfiguration: S.optional(__S(211, __c13, 3)),
+          sqlParameters: S.optional(__S(209, __c13, 1)),
+          sqlComputeConfiguration: S.optional(__S(212, __c13, 4)),
         }),
       ).annotate({ identifier: "AudienceGenerationJobDataSource" });
   }

@@ -118,6 +118,32 @@ export interface CreateEtcdSnapshotPolicyRequest {
 export interface CreateEtcdSnapshotPolicyResponse {
   RequestId?: string | undefined;
 }
+export interface DeleteEtcdInstanceRequest {
+  InstanceId: string;
+  /** Region the call goes to (`X-TC-Region`), e.g. `ap-guangzhou`. Overrides the `Region` layer and the credentials' region. Leave it unset for a product that is not regional. */
+  region?: string | undefined;
+}
+export interface DeleteEtcdInstanceResponse {
+  RequestId?: string | undefined;
+}
+export interface DeleteEtcdSnapshotRequest {
+  InstanceId: string;
+  SnapshotName: string;
+  /** Region the call goes to (`X-TC-Region`), e.g. `ap-guangzhou`. Overrides the `Region` layer and the credentials' region. Leave it unset for a product that is not regional. */
+  region?: string | undefined;
+}
+export interface DeleteEtcdSnapshotResponse {
+  RequestId?: string | undefined;
+}
+export interface DeleteEtcdSnapshotPolicyRequest {
+  InstanceId: string;
+  SnapshotPolicyName: string;
+  /** Region the call goes to (`X-TC-Region`), e.g. `ap-guangzhou`. Overrides the `Region` layer and the credentials' region. Leave it unset for a product that is not regional. */
+  region?: string | undefined;
+}
+export interface DeleteEtcdSnapshotPolicyResponse {
+  RequestId?: string | undefined;
+}
 export interface DescribeEtcdAvailableVersionsRequest {
   /** Region the call goes to (`X-TC-Region`), e.g. `ap-guangzhou`. Overrides the `Region` layer and the credentials' region. Leave it unset for a product that is not regional. */
   region?: string | undefined;
@@ -416,6 +442,57 @@ export const createEtcdSnapshotPolicy: API.OperationMethod<
   span: "CreateEtcdSnapshotPolicy",
 }));
 
+export type DeleteEtcdInstanceError = TencentCloudOpError;
+export const deleteEtcdInstance: API.OperationMethod<
+  DeleteEtcdInstanceRequest,
+  DeleteEtcdInstanceResponse,
+  DeleteEtcdInstanceError,
+  TencentCloudOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(160, __c20, 0) as any as S.Schema<DeleteEtcdInstanceRequest>,
+  output: __S(40, __c5, 0) as any as S.Schema<DeleteEtcdInstanceResponse>,
+  errors: [],
+  serviceErrors: TencentCloudServiceErrors,
+  protocol: TencentCloudProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "DeleteEtcdInstance",
+}));
+
+export type DeleteEtcdSnapshotError = TencentCloudOpError;
+export const deleteEtcdSnapshot: API.OperationMethod<
+  DeleteEtcdSnapshotRequest,
+  DeleteEtcdSnapshotResponse,
+  DeleteEtcdSnapshotError,
+  TencentCloudOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(168, __c21, 0) as any as S.Schema<DeleteEtcdSnapshotRequest>,
+  output: __S(40, __c5, 0) as any as S.Schema<DeleteEtcdSnapshotResponse>,
+  errors: [],
+  serviceErrors: TencentCloudServiceErrors,
+  protocol: TencentCloudProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "DeleteEtcdSnapshot",
+}));
+
+export type DeleteEtcdSnapshotPolicyError = TencentCloudOpError;
+export const deleteEtcdSnapshotPolicy: API.OperationMethod<
+  DeleteEtcdSnapshotPolicyRequest,
+  DeleteEtcdSnapshotPolicyResponse,
+  DeleteEtcdSnapshotPolicyError,
+  TencentCloudOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(176, __c22, 0) as any as S.Schema<DeleteEtcdSnapshotPolicyRequest>,
+  output: __S(40, __c5, 0) as any as S.Schema<DeleteEtcdSnapshotPolicyResponse>,
+  errors: [],
+  serviceErrors: TencentCloudServiceErrors,
+  protocol: TencentCloudProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "DeleteEtcdSnapshotPolicy",
+}));
+
 export type DescribeEtcdAvailableVersionsError = TencentCloudOpError;
 export const describeEtcdAvailableVersions: API.OperationMethod<
   DescribeEtcdAvailableVersionsRequest,
@@ -423,8 +500,8 @@ export const describeEtcdAvailableVersions: API.OperationMethod<
   DescribeEtcdAvailableVersionsError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(136, __c17, 0) as any as S.Schema<DescribeEtcdAvailableVersionsRequest>,
-  output: __S(139, __c17, 3) as any as S.Schema<DescribeEtcdAvailableVersionsResponse>,
+  input: __S(184, __c23, 0) as any as S.Schema<DescribeEtcdAvailableVersionsRequest>,
+  output: __S(187, __c23, 3) as any as S.Schema<DescribeEtcdAvailableVersionsResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -440,8 +517,8 @@ export const describeEtcdCreatingProgress: API.OperationMethod<
   DescribeEtcdCreatingProgressError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(144, __c18, 0) as any as S.Schema<DescribeEtcdCreatingProgressRequest>,
-  output: __S(147, __c18, 3) as any as S.Schema<DescribeEtcdCreatingProgressResponse>,
+  input: __S(192, __c24, 0) as any as S.Schema<DescribeEtcdCreatingProgressRequest>,
+  output: __S(195, __c24, 3) as any as S.Schema<DescribeEtcdCreatingProgressResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -457,8 +534,8 @@ export const describeEtcdCredentials: API.OperationMethod<
   DescribeEtcdCredentialsError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(152, __c19, 0) as any as S.Schema<DescribeEtcdCredentialsRequest>,
-  output: __S(155, __c19, 3) as any as S.Schema<DescribeEtcdCredentialsResponse>,
+  input: __S(200, __c25, 0) as any as S.Schema<DescribeEtcdCredentialsRequest>,
+  output: __S(203, __c25, 3) as any as S.Schema<DescribeEtcdCredentialsResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -474,8 +551,8 @@ export const describeEtcdInstances: API.OperationMethod<
   DescribeEtcdInstancesError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(160, __c20, 0) as any as S.Schema<DescribeEtcdInstancesRequest>,
-  output: __S(165, __c20, 5) as any as S.Schema<DescribeEtcdInstancesResponse>,
+  input: __S(208, __c26, 0) as any as S.Schema<DescribeEtcdInstancesRequest>,
+  output: __S(213, __c26, 5) as any as S.Schema<DescribeEtcdInstancesResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -491,8 +568,8 @@ export const describeEtcdQuota: API.OperationMethod<
   DescribeEtcdQuotaError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(176, __c22, 0) as any as S.Schema<DescribeEtcdQuotaRequest>,
-  output: __S(177, __c22, 1) as any as S.Schema<DescribeEtcdQuotaResponse>,
+  input: __S(48, __c6, 0) as any as S.Schema<DescribeEtcdQuotaRequest>,
+  output: __S(49, __c6, 1) as any as S.Schema<DescribeEtcdQuotaResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -508,8 +585,8 @@ export const describeEtcdRegions: API.OperationMethod<
   DescribeEtcdRegionsError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(184, __c23, 0) as any as S.Schema<DescribeEtcdRegionsRequest>,
-  output: __S(187, __c23, 3) as any as S.Schema<DescribeEtcdRegionsResponse>,
+  input: __S(56, __c7, 0) as any as S.Schema<DescribeEtcdRegionsRequest>,
+  output: __S(59, __c7, 3) as any as S.Schema<DescribeEtcdRegionsResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -525,8 +602,8 @@ export const describeEtcdSnapshotPolicies: API.OperationMethod<
   DescribeEtcdSnapshotPoliciesError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(192, __c24, 0) as any as S.Schema<DescribeEtcdSnapshotPoliciesRequest>,
-  output: __S(195, __c24, 3) as any as S.Schema<DescribeEtcdSnapshotPoliciesResponse>,
+  input: __S(64, __c8, 0) as any as S.Schema<DescribeEtcdSnapshotPoliciesRequest>,
+  output: __S(67, __c8, 3) as any as S.Schema<DescribeEtcdSnapshotPoliciesResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -542,8 +619,8 @@ export const describeEtcdSnapshots: API.OperationMethod<
   DescribeEtcdSnapshotsError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(48, __c6, 0) as any as S.Schema<DescribeEtcdSnapshotsRequest>,
-  output: __S(51, __c6, 3) as any as S.Schema<DescribeEtcdSnapshotsResponse>,
+  input: __S(72, __c9, 0) as any as S.Schema<DescribeEtcdSnapshotsRequest>,
+  output: __S(75, __c9, 3) as any as S.Schema<DescribeEtcdSnapshotsResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -559,8 +636,8 @@ export const describeEtcdTasks: API.OperationMethod<
   DescribeEtcdTasksError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(56, __c7, 0) as any as S.Schema<DescribeEtcdTasksRequest>,
-  output: __S(59, __c7, 3) as any as S.Schema<DescribeEtcdTasksResponse>,
+  input: __S(80, __c10, 0) as any as S.Schema<DescribeEtcdTasksRequest>,
+  output: __S(83, __c10, 3) as any as S.Schema<DescribeEtcdTasksResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -576,8 +653,8 @@ export const describeRPCMethodList: API.OperationMethod<
   DescribeRPCMethodListError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(64, __c8, 0) as any as S.Schema<DescribeRPCMethodListRequest>,
-  output: __S(67, __c8, 3) as any as S.Schema<DescribeRPCMethodListResponse>,
+  input: __S(88, __c11, 0) as any as S.Schema<DescribeRPCMethodListRequest>,
+  output: __S(91, __c11, 3) as any as S.Schema<DescribeRPCMethodListResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -593,7 +670,7 @@ export const disableEtcdInstanceDeletionProtection: API.OperationMethod<
   DisableEtcdInstanceDeletionProtectionError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(72, __c9, 0) as any as S.Schema<DisableEtcdInstanceDeletionProtectionRequest>,
+  input: __S(96, __c12, 0) as any as S.Schema<DisableEtcdInstanceDeletionProtectionRequest>,
   output: __S(40, __c5, 0) as any as S.Schema<DisableEtcdInstanceDeletionProtectionResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
@@ -610,7 +687,7 @@ export const enableEtcdInstanceDeletionProtection: API.OperationMethod<
   EnableEtcdInstanceDeletionProtectionError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(80, __c10, 0) as any as S.Schema<EnableEtcdInstanceDeletionProtectionRequest>,
+  input: __S(104, __c13, 0) as any as S.Schema<EnableEtcdInstanceDeletionProtectionRequest>,
   output: __S(40, __c5, 0) as any as S.Schema<EnableEtcdInstanceDeletionProtectionResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
@@ -627,7 +704,7 @@ export const modifyEtcdAttribute: API.OperationMethod<
   ModifyEtcdAttributeError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(88, __c11, 0) as any as S.Schema<ModifyEtcdAttributeRequest>,
+  input: __S(112, __c14, 0) as any as S.Schema<ModifyEtcdAttributeRequest>,
   output: __S(40, __c5, 0) as any as S.Schema<ModifyEtcdAttributeResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
@@ -644,7 +721,7 @@ export const modifyEtcdConfiguration: API.OperationMethod<
   ModifyEtcdConfigurationError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(97, __c12, 1) as any as S.Schema<ModifyEtcdConfigurationRequest>,
+  input: __S(121, __c15, 1) as any as S.Schema<ModifyEtcdConfigurationRequest>,
   output: __S(40, __c5, 0) as any as S.Schema<ModifyEtcdConfigurationResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
@@ -661,7 +738,7 @@ export const modifyEtcdSnapshotPolicy: API.OperationMethod<
   ModifyEtcdSnapshotPolicyError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(104, __c13, 0) as any as S.Schema<ModifyEtcdSnapshotPolicyRequest>,
+  input: __S(136, __c17, 0) as any as S.Schema<ModifyEtcdSnapshotPolicyRequest>,
   output: __S(40, __c5, 0) as any as S.Schema<ModifyEtcdSnapshotPolicyResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
@@ -678,7 +755,7 @@ export const resizeEtcdInstance: API.OperationMethod<
   ResizeEtcdInstanceError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(112, __c14, 0) as any as S.Schema<ResizeEtcdInstanceRequest>,
+  input: __S(144, __c18, 0) as any as S.Schema<ResizeEtcdInstanceRequest>,
   output: __S(40, __c5, 0) as any as S.Schema<ResizeEtcdInstanceResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
@@ -695,7 +772,7 @@ export const upgradeEtcdInstance: API.OperationMethod<
   UpgradeEtcdInstanceError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(120, __c15, 0) as any as S.Schema<UpgradeEtcdInstanceRequest>,
+  input: __S(152, __c19, 0) as any as S.Schema<UpgradeEtcdInstanceRequest>,
   output: __S(40, __c5, 0) as any as S.Schema<UpgradeEtcdInstanceResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
@@ -854,6 +931,88 @@ function __c6(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
+        }).pipe(T.Action({ service: "cetcd", version: "2022-03-25", action: "DescribeEtcdQuota" })),
+      ).annotate({ identifier: "DescribeEtcdQuotaRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          QuotaLimit: S.optional(S.Number),
+          RequestId: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "DescribeEtcdQuotaResponse" });
+  }
+}
+function __c7(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
+        }).pipe(
+          T.Action({ service: "cetcd", version: "2022-03-25", action: "DescribeEtcdRegions" }),
+        ),
+      ).annotate({ identifier: "DescribeEtcdRegionsRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          RegionName: S.optional(S.NullOr(S.String)),
+          RegionId: S.optional(S.NullOr(S.Number)),
+          Status: S.optional(S.NullOr(S.String)),
+          FeatureGates: S.optional(S.NullOr(S.String)),
+          Alias: S.optional(S.NullOr(S.String)),
+          Remark: S.optional(S.NullOr(S.String)),
+        }),
+      ).annotate({ identifier: "RegionInstance" });
+    case 2:
+      return S.Array(__S(57, __c7, 1));
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          Regions: S.optional(S.NullOr(__S(58, __c7, 2))),
+          RequestId: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "DescribeEtcdRegionsResponse" });
+  }
+}
+function __c8(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          InstanceId: S.String,
+          region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
+        }).pipe(
+          T.Action({
+            service: "cetcd",
+            version: "2022-03-25",
+            action: "DescribeEtcdSnapshotPolicies",
+          }),
+        ),
+      ).annotate({ identifier: "DescribeEtcdSnapshotPoliciesRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          Name: S.optional(S.String),
+          BackupSettings: S.optional(__S(16, __c2, 0)),
+        }),
+      ).annotate({ identifier: "EtcdSnapshotPolicy" });
+    case 2:
+      return S.Array(__S(65, __c8, 1));
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          SnapshotPolicies: S.optional(S.NullOr(__S(66, __c8, 2))),
+          RequestId: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "DescribeEtcdSnapshotPoliciesResponse" });
+  }
+}
+function __c9(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
           InstanceId: S.String,
           region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
         }).pipe(
@@ -868,23 +1027,23 @@ function __c6(j: number): any {
         }),
       ).annotate({ identifier: "EtcdSnapshot" });
     case 2:
-      return S.Array(__S(49, __c6, 1));
+      return S.Array(__S(73, __c9, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          Snapshots: S.optional(S.NullOr(__S(50, __c6, 2))),
+          Snapshots: S.optional(S.NullOr(__S(74, __c9, 2))),
           RequestId: S.optional(S.String),
         }),
       ).annotate({ identifier: "DescribeEtcdSnapshotsResponse" });
   }
 }
-function __c7(j: number): any {
+function __c10(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           TaskID: S.optional(S.String),
-          Filters: S.optional(__S(169, __c21, 1)),
+          Filters: S.optional(__S(217, __c27, 1)),
           region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
         }).pipe(T.Action({ service: "cetcd", version: "2022-03-25", action: "DescribeEtcdTasks" })),
       ).annotate({ identifier: "DescribeEtcdTasksRequest" });
@@ -900,17 +1059,17 @@ function __c7(j: number): any {
         }),
       ).annotate({ identifier: "EtcdTaskInfo" });
     case 2:
-      return S.Array(__S(57, __c7, 1));
+      return S.Array(__S(81, __c10, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          Tasks: S.optional(S.NullOr(__S(58, __c7, 2))),
+          Tasks: S.optional(S.NullOr(__S(82, __c10, 2))),
           RequestId: S.optional(S.String),
         }),
       ).annotate({ identifier: "DescribeEtcdTasksResponse" });
   }
 }
-function __c8(j: number): any {
+function __c11(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -931,17 +1090,17 @@ function __c8(j: number): any {
         }),
       ).annotate({ identifier: "RPCMethod" });
     case 2:
-      return S.Array(__S(65, __c8, 1));
+      return S.Array(__S(89, __c11, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          MethodList: S.optional(__S(66, __c8, 2)),
+          MethodList: S.optional(__S(90, __c11, 2)),
           RequestId: S.optional(S.String),
         }),
       ).annotate({ identifier: "DescribeRPCMethodListResponse" });
   }
 }
-function __c9(j: number): any {
+function __c12(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -958,7 +1117,7 @@ function __c9(j: number): any {
       ).annotate({ identifier: "DisableEtcdInstanceDeletionProtectionRequest" });
   }
 }
-function __c10(j: number): any {
+function __c13(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -975,7 +1134,7 @@ function __c10(j: number): any {
       ).annotate({ identifier: "EnableEtcdInstanceDeletionProtectionRequest" });
   }
 }
-function __c11(j: number): any {
+function __c14(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -994,7 +1153,7 @@ function __c11(j: number): any {
       ).annotate({ identifier: "ModifyEtcdAttributeRequest" });
   }
 }
-function __c12(j: number): any {
+function __c15(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1011,56 +1170,13 @@ function __c12(j: number): any {
           AutoCompactionSettings: S.optional(__S(8, __c1, 0)),
           MonitorSettings: S.optional(__S(10, __c1, 2)),
           ChargeType: S.optional(S.String),
-          InstanceConfig: S.optional(__S(96, __c12, 0)),
+          InstanceConfig: S.optional(__S(120, __c15, 0)),
           PrepaidConfig: S.optional(__S(11, __c1, 3)),
           region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
         }).pipe(
           T.Action({ service: "cetcd", version: "2022-03-25", action: "ModifyEtcdConfiguration" }),
         ),
       ).annotate({ identifier: "ModifyEtcdConfigurationRequest" });
-  }
-}
-function __c13(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          InstanceId: S.String,
-          SnapshotPolicyName: S.String,
-          BackupSettings: __S(16, __c2, 0),
-          region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
-        }).pipe(
-          T.Action({ service: "cetcd", version: "2022-03-25", action: "ModifyEtcdSnapshotPolicy" }),
-        ),
-      ).annotate({ identifier: "ModifyEtcdSnapshotPolicyRequest" });
-  }
-}
-function __c14(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          InstanceId: S.String,
-          Size: S.Number,
-          region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
-        }).pipe(
-          T.Action({ service: "cetcd", version: "2022-03-25", action: "ResizeEtcdInstance" }),
-        ),
-      ).annotate({ identifier: "ResizeEtcdInstanceRequest" });
-  }
-}
-function __c15(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          InstanceId: S.String,
-          EtcdVersion: S.String,
-          region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
-        }).pipe(
-          T.Action({ service: "cetcd", version: "2022-03-25", action: "UpgradeEtcdInstance" }),
-        ),
-      ).annotate({ identifier: "UpgradeEtcdInstanceRequest" });
   }
 }
 function __c16(j: number): any {
@@ -1083,6 +1199,90 @@ function __c17(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          InstanceId: S.String,
+          SnapshotPolicyName: S.String,
+          BackupSettings: __S(16, __c2, 0),
+          region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
+        }).pipe(
+          T.Action({ service: "cetcd", version: "2022-03-25", action: "ModifyEtcdSnapshotPolicy" }),
+        ),
+      ).annotate({ identifier: "ModifyEtcdSnapshotPolicyRequest" });
+  }
+}
+function __c18(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          InstanceId: S.String,
+          Size: S.Number,
+          region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
+        }).pipe(
+          T.Action({ service: "cetcd", version: "2022-03-25", action: "ResizeEtcdInstance" }),
+        ),
+      ).annotate({ identifier: "ResizeEtcdInstanceRequest" });
+  }
+}
+function __c19(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          InstanceId: S.String,
+          EtcdVersion: S.String,
+          region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
+        }).pipe(
+          T.Action({ service: "cetcd", version: "2022-03-25", action: "UpgradeEtcdInstance" }),
+        ),
+      ).annotate({ identifier: "UpgradeEtcdInstanceRequest" });
+  }
+}
+function __c20(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          InstanceId: S.String,
+          region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
+        }).pipe(
+          T.Action({ service: "cetcd", version: "2022-03-25", action: "DeleteEtcdInstance" }),
+        ),
+      ).annotate({ identifier: "DeleteEtcdInstanceRequest" });
+  }
+}
+function __c21(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          InstanceId: S.String,
+          SnapshotName: S.String,
+          region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
+        }).pipe(
+          T.Action({ service: "cetcd", version: "2022-03-25", action: "DeleteEtcdSnapshot" }),
+        ),
+      ).annotate({ identifier: "DeleteEtcdSnapshotRequest" });
+  }
+}
+function __c22(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          InstanceId: S.String,
+          SnapshotPolicyName: S.String,
+          region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
+        }).pipe(
+          T.Action({ service: "cetcd", version: "2022-03-25", action: "DeleteEtcdSnapshotPolicy" }),
+        ),
+      ).annotate({ identifier: "DeleteEtcdSnapshotPolicyRequest" });
+  }
+}
+function __c23(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
           region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
         }).pipe(
           T.Action({
@@ -1101,17 +1301,17 @@ function __c17(j: number): any {
         }),
       ).annotate({ identifier: "VersionInstance" });
     case 2:
-      return S.Array(__S(137, __c17, 1));
+      return S.Array(__S(185, __c23, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          Versions: S.optional(S.NullOr(__S(138, __c17, 2))),
+          Versions: S.optional(S.NullOr(__S(186, __c23, 2))),
           RequestId: S.optional(S.String),
         }),
       ).annotate({ identifier: "DescribeEtcdAvailableVersionsResponse" });
   }
 }
-function __c18(j: number): any {
+function __c24(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1137,17 +1337,17 @@ function __c18(j: number): any {
         }),
       ).annotate({ identifier: "TaskStepInfo" });
     case 2:
-      return S.Array(__S(145, __c18, 1));
+      return S.Array(__S(193, __c24, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          Steps: S.optional(S.NullOr(__S(146, __c18, 2))),
+          Steps: S.optional(S.NullOr(__S(194, __c24, 2))),
           RequestId: S.optional(S.String),
         }),
       ).annotate({ identifier: "DescribeEtcdCreatingProgressResponse" });
   }
 }
-function __c19(j: number): any {
+function __c25(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1167,23 +1367,23 @@ function __c19(j: number): any {
         }),
       ).annotate({ identifier: "EtcdCredential" });
     case 2:
-      return S.Array(__S(153, __c19, 1));
+      return S.Array(__S(201, __c25, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          Credentials: S.optional(S.NullOr(__S(154, __c19, 2))),
+          Credentials: S.optional(S.NullOr(__S(202, __c25, 2))),
           RequestId: S.optional(S.String),
         }),
       ).annotate({ identifier: "DescribeEtcdCredentialsResponse" });
   }
 }
-function __c20(j: number): any {
+function __c26(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           InstanceIds: S.optional(__S(24, __c3, 0)),
-          Filters: S.optional(__S(169, __c21, 1)),
+          Filters: S.optional(__S(217, __c27, 1)),
           Offset: S.optional(S.Number),
           Limit: S.optional(S.Number),
           region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
@@ -1201,7 +1401,7 @@ function __c20(j: number): any {
         }),
       ).annotate({ identifier: "EtcdMember" });
     case 2:
-      return S.Array(__S(161, __c20, 1));
+      return S.Array(__S(209, __c26, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
@@ -1211,24 +1411,24 @@ function __c20(j: number): any {
           VpcId: S.optional(S.String),
           Version: S.optional(S.String),
           Status: S.optional(S.String),
-          Members: S.optional(S.NullOr(__S(162, __c20, 2))),
+          Members: S.optional(S.NullOr(__S(210, __c26, 2))),
           Endpoint: S.optional(S.NullOr(S.String)),
           DeletionProtection: S.optional(S.NullOr(S.Boolean)),
         }),
       ).annotate({ identifier: "Etcd" });
     case 4:
-      return S.Array(__S(163, __c20, 3));
+      return S.Array(__S(211, __c26, 3));
     case 5:
       return S.suspend(() =>
         S.Struct({
-          Etcds: S.optional(S.NullOr(__S(164, __c20, 4))),
+          Etcds: S.optional(S.NullOr(__S(212, __c26, 4))),
           TotalCount: S.optional(S.Number),
           RequestId: S.optional(S.String),
         }),
       ).annotate({ identifier: "DescribeEtcdInstancesResponse" });
   }
 }
-function __c21(j: number): any {
+function __c27(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1238,89 +1438,7 @@ function __c21(j: number): any {
         }),
       ).annotate({ identifier: "Filter" });
     case 1:
-      return S.Array(__S(168, __c21, 0));
-  }
-}
-function __c22(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
-        }).pipe(T.Action({ service: "cetcd", version: "2022-03-25", action: "DescribeEtcdQuota" })),
-      ).annotate({ identifier: "DescribeEtcdQuotaRequest" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          QuotaLimit: S.optional(S.Number),
-          RequestId: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "DescribeEtcdQuotaResponse" });
-  }
-}
-function __c23(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
-        }).pipe(
-          T.Action({ service: "cetcd", version: "2022-03-25", action: "DescribeEtcdRegions" }),
-        ),
-      ).annotate({ identifier: "DescribeEtcdRegionsRequest" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          RegionName: S.optional(S.NullOr(S.String)),
-          RegionId: S.optional(S.NullOr(S.Number)),
-          Status: S.optional(S.NullOr(S.String)),
-          FeatureGates: S.optional(S.NullOr(S.String)),
-          Alias: S.optional(S.NullOr(S.String)),
-          Remark: S.optional(S.NullOr(S.String)),
-        }),
-      ).annotate({ identifier: "RegionInstance" });
-    case 2:
-      return S.Array(__S(185, __c23, 1));
-    case 3:
-      return S.suspend(() =>
-        S.Struct({
-          Regions: S.optional(S.NullOr(__S(186, __c23, 2))),
-          RequestId: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "DescribeEtcdRegionsResponse" });
-  }
-}
-function __c24(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          InstanceId: S.String,
-          region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
-        }).pipe(
-          T.Action({
-            service: "cetcd",
-            version: "2022-03-25",
-            action: "DescribeEtcdSnapshotPolicies",
-          }),
-        ),
-      ).annotate({ identifier: "DescribeEtcdSnapshotPoliciesRequest" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          Name: S.optional(S.String),
-          BackupSettings: S.optional(__S(16, __c2, 0)),
-        }),
-      ).annotate({ identifier: "EtcdSnapshotPolicy" });
-    case 2:
-      return S.Array(__S(193, __c24, 1));
-    case 3:
-      return S.suspend(() =>
-        S.Struct({
-          SnapshotPolicies: S.optional(S.NullOr(__S(194, __c24, 2))),
-          RequestId: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "DescribeEtcdSnapshotPoliciesResponse" });
+      return S.Array(__S(216, __c27, 0));
   }
 }
 // Schema table: entry i is schema j of builder f, made on first reach.

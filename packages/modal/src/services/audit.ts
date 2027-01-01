@@ -28,26 +28,26 @@ export interface AuditLogCountRequest {
   /** Search query in the audit log search syntax */
   q?: string | undefined;
   /** Oldest time bound in Unix milliseconds, inclusive */
-  oldestMs?: string | undefined;
+  oldestMs?: bigint | undefined;
   /** Newest time bound in Unix milliseconds, exclusive */
-  newestMs?: string | undefined;
+  newestMs?: bigint | undefined;
 }
 export interface AuditLogCountResponse {
-  count: string;
+  count: bigint;
 }
 export interface AuditLogPlanRequest {
   /** Search query in the audit log search syntax */
   q?: string | undefined;
   /** Oldest time bound in Unix milliseconds, inclusive */
-  oldestMs?: string | undefined;
+  oldestMs?: bigint | undefined;
   /** Newest time bound in Unix milliseconds, exclusive */
-  newestMs?: string | undefined;
+  newestMs?: bigint | undefined;
   /** Approximate entries per bucket; 0 selects the default */
   bucketSize?: number | undefined;
 }
 /** A position in the results. Pass it back unchanged. */
 export interface AuditLogCursor {
-  eventAtDesc?: string | undefined;
+  eventAtDesc?: bigint | undefined;
   id?: string | undefined;
 }
 export type AuditLogCursorList = Array<AuditLogCursor>;
@@ -68,9 +68,9 @@ export interface ListAuditLogRequest {
   /** Search query in the audit log search syntax */
   q?: string | undefined;
   /** Oldest time bound in Unix milliseconds, inclusive */
-  oldestMs?: string | undefined;
+  oldestMs?: bigint | undefined;
   /** Newest time bound in Unix milliseconds, exclusive */
-  newestMs?: string | undefined;
+  newestMs?: bigint | undefined;
   /** Maximum entries to return; 0 selects the default */
   limit?: number | undefined;
   /** Oldest cursor bound, inclusive; omit to read to oldest_ms */
@@ -200,8 +200,8 @@ function __c0(j: number): any {
       return S.suspend(() =>
         S.Struct({
           q: S.optional(S.String),
-          oldestMs: S.optional(S.String),
-          newestMs: S.optional(S.String),
+          oldestMs: S.optional(S.BigInt.pipe(T.BigIntString())),
+          newestMs: S.optional(S.BigInt.pipe(T.BigIntString())),
         }).pipe(
           T.Http({ method: "POST", uri: "/modal.client.ModalClient/AuditLogCount", code: 200 }),
         ),
@@ -209,7 +209,7 @@ function __c0(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          count: S.String,
+          count: S.BigInt.pipe(T.BigIntString()),
         }),
       ).annotate({ identifier: "AuditLogCountResponse" });
   }
@@ -220,8 +220,8 @@ function __c1(j: number): any {
       return S.suspend(() =>
         S.Struct({
           q: S.optional(S.String),
-          oldestMs: S.optional(S.String),
-          newestMs: S.optional(S.String),
+          oldestMs: S.optional(S.BigInt.pipe(T.BigIntString())),
+          newestMs: S.optional(S.BigInt.pipe(T.BigIntString())),
           bucketSize: S.optional(S.Number),
         }).pipe(
           T.Http({ method: "POST", uri: "/modal.client.ModalClient/AuditLogPlan", code: 200 }),
@@ -242,7 +242,7 @@ function __c2(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          eventAtDesc: S.optional(S.String),
+          eventAtDesc: S.optional(S.BigInt.pipe(T.BigIntString())),
           id: S.optional(S.String),
         }),
       ).annotate({ identifier: "AuditLogCursor" });
@@ -279,8 +279,8 @@ function __c4(j: number): any {
       return S.suspend(() =>
         S.Struct({
           q: S.optional(S.String),
-          oldestMs: S.optional(S.String),
-          newestMs: S.optional(S.String),
+          oldestMs: S.optional(S.BigInt.pipe(T.BigIntString())),
+          newestMs: S.optional(S.BigInt.pipe(T.BigIntString())),
           limit: S.optional(S.Number),
           oldestCursor: S.optional(__S(16, __c2, 0)),
           newestCursor: S.optional(__S(16, __c2, 0)),

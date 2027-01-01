@@ -1,0 +1,121 @@
+{
+  "description": "Convex CLI 1.52.0 lib/logs.ts polls GET /api/stream_function_logs (https://unpkg.com/convex@1.52.0/src/cli/lib/logs.ts). The mirrored function-logs OpenAPI document publishes the request and response schemas without an operation. The handler (convex/convex-backend@26984c6, crates/local_backend/src/logs.rs:79–169) takes StreamFunctionLogs query parameters and returns StreamUdfExecutionResponse. It filters after advancing the cursor. On an idle local backend a poll returned 200 with no entries and the same cursor after 60 seconds. Its client version check selects structured log lines for supported CLI and dashboard clients. On local backend 26984c6 the same entries returned strings without Convex-Client and LogLineJson objects with npm-cli-1.52.0, matching the LogLine union in lib/logs.ts. It only filters when both sessionId and clientRequestCounter are present. On 2026-12-31 the local backend returned all four entries with either filter alone, 400 for clientRequestCounter=null and 500 for sessionId=null with a counter. Omit absent query parameters instead of encoding null. GetIndexesArgs in crates/local_backend/src/dashboard.rs uses camelCase. On local backend 26984c6 the documented component_id returned the root index for a child component. Only componentId returned the child index.",
+  "patches": [
+    {
+      "op": "move",
+      "from": "/shapes/com.convex.admin#StreamFunctionLogs",
+      "path": "/shapes/com.convex.admin#StreamFunctionLogsRequest"
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.convex.admin#StreamFunctionLogsRequest/traits/smithy.api#input",
+      "value": {}
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.convex.admin#StreamFunctionLogsRequest/members/cursor/traits/smithy.api#httpQuery",
+      "value": "cursor"
+    },
+    {
+      "op": "remove",
+      "path": "/shapes/com.convex.admin#StreamFunctionLogsRequest/members/sessionId/traits/com.distilled.openapi#nullable"
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.convex.admin#StreamFunctionLogsRequest/members/sessionId/traits/smithy.api#httpQuery",
+      "value": "sessionId"
+    },
+    {
+      "op": "remove",
+      "path": "/shapes/com.convex.admin#StreamFunctionLogsRequest/members/clientRequestCounter/traits/com.distilled.openapi#nullable"
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.convex.admin#StreamFunctionLogsRequest/members/clientRequestCounter/traits/smithy.api#httpQuery",
+      "value": "clientRequestCounter"
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.convex.admin#StreamFunctionLogsRequest/members/sessionId/traits/smithy.api#documentation",
+      "value": "Filters by request only together with `clientRequestCounter`. With one of the two, Convex returns every log."
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.convex.admin#StreamFunctionLogsRequest/members/clientRequestCounter/traits/smithy.api#documentation",
+      "value": "Filters by request only together with `sessionId`. With one of the two, Convex returns every log."
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.convex.admin#StreamFunctionLogsRequest/members/convexClient",
+      "value": {
+        "target": "smithy.api#String",
+        "traits": {
+          "smithy.api#httpHeader": "Convex-Client",
+          "smithy.api#documentation": "Convex returns structured log lines for supported CLI and dashboard versions. Omit for text lines."
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.convex.admin#LogLine",
+      "value": {
+        "type": "union",
+        "members": {
+          "text": {
+            "target": "smithy.api#String"
+          },
+          "structured": {
+            "target": "com.convex.admin#LogLineJson"
+          }
+        }
+      }
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.convex.admin#FunctionExecutionJsonCase0LogLinesList/member/target",
+      "value": "com.convex.admin#LogLine"
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.convex.admin#FunctionExecutionJsonCase1LogLinesList/member/target",
+      "value": "com.convex.admin#LogLine"
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.convex.admin#StreamFunctionLogs",
+      "value": {
+        "type": "operation",
+        "input": {
+          "target": "com.convex.admin#StreamFunctionLogsRequest"
+        },
+        "output": {
+          "target": "com.convex.admin#StreamUdfExecutionResponse"
+        },
+        "traits": {
+          "smithy.api#http": {
+            "method": "GET",
+            "uri": "/api/stream_function_logs",
+            "code": 200
+          },
+          "smithy.api#unstable": {},
+          "distilled.retry#policy": {
+            "longPoll": true
+          },
+          "smithy.api#documentation": "Read one batch of function logs. If no logs arrive, Convex waits up to 60 seconds and returns an empty batch with the same cursor. Pass both sessionId and clientRequestCounter to filter by request, or omit both. Use newCursor for the next poll even if the filter excluded every entry."
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.convex.admin#ConvexAdmin/operations/-",
+      "value": {
+        "target": "com.convex.admin#StreamFunctionLogs"
+      }
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.convex.admin#GetIndexesRequest/members/component_id/traits/smithy.api#httpQuery",
+      "value": "componentId"
+    }
+  ]
+}

@@ -72,13 +72,13 @@ export type GlobalPermission =
 export type GlobalPermissionList = Array<GlobalPermission>;
 export interface ConnectionLimits {
   /** The maximum permitted number of user questions per hour. */
-  maxQuestionsPerHour?: string | undefined;
+  maxQuestionsPerHour?: bigint | undefined;
   /** The maximum permitted number of user updates per hour. */
-  maxUpdatesPerHour?: string | undefined;
+  maxUpdatesPerHour?: bigint | undefined;
   /** The maximum permitted number of simultaneous client connections per hour. */
-  maxConnectionsPerHour?: string | undefined;
+  maxConnectionsPerHour?: bigint | undefined;
   /** The maximum number of simultaneous connections permitted to any given MySQL user account. */
-  maxUserConnections?: string | undefined;
+  maxUserConnections?: bigint | undefined;
 }
 export type AuthPlugin =
   | "AUTH_PLUGIN_UNSPECIFIED"
@@ -248,7 +248,7 @@ export interface ListUsersRequest {
   /** ID of the cluster to list the users in. To get this ID, make a [ClusterService.List] request. */
   clusterId: string;
   /** The maximum number of results per page to return. If the number of available results is larger than [page_size], the API returns a [ListUsersResponse.next_page_token] that can be used to get the next page of results in the subsequent [UserService.List] requests. */
-  pageSize?: string | undefined;
+  pageSize?: bigint | undefined;
   /** Page token that can be used to iterate through multiple pages of results. To get the next page of results, set [page_token] to the [ListUsersResponse.next_page_token] returned by the previous [UserService.List] request. */
   pageToken?: string | undefined;
 }
@@ -526,20 +526,20 @@ function __c1(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          code: S.Number,
-          message: S.String,
-          details: __S(4, __c1, 0),
+          code: S.Number.pipe(S.withDecodingDefaultKey(0)),
+          message: S.String.pipe(S.withDecodingDefaultKey("")),
+          details: __S(4, __c1, 0).pipe(S.withDecodingDefaultKey([])),
         }),
       ).annotate({ identifier: "Status" });
     case 2:
       return S.suspend(() =>
         S.Struct({
-          id: S.String,
-          description: S.String,
+          id: S.String.pipe(S.withDecodingDefaultKey("")),
+          description: S.String.pipe(S.withDecodingDefaultKey("")),
           createdAt: S.optional(S.String),
-          createdBy: S.String,
+          createdBy: S.String.pipe(S.withDecodingDefaultKey("")),
           modifiedAt: S.optional(S.String),
-          done: S.Boolean,
+          done: S.Boolean.pipe(S.withDecodingDefaultKey(false)),
           metadata: S.optional(S.Unknown),
           error: S.optional(__S(5, __c1, 1)),
           response: S.optional(S.Unknown),
@@ -554,8 +554,8 @@ function __c2(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          databaseName: S.optional(S.String),
-          roles: S.optional(__S(8, __c2, 0)),
+          databaseName: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
+          roles: S.optional(__S(8, __c2, 0)).pipe(S.withDecodingDefaultKey([])),
         }),
       ).annotate({ identifier: "Permission" });
   }
@@ -565,9 +565,9 @@ function __c3(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          connectionId: S.optional(S.String),
-          connectionFolderId: S.optional(S.String),
-          secretFolderId: S.optional(S.String),
+          connectionId: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
+          connectionFolderId: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
+          secretFolderId: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "UserConnectionManager" });
   }
@@ -579,10 +579,10 @@ function __c4(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          maxQuestionsPerHour: S.optional(S.String),
-          maxUpdatesPerHour: S.optional(S.String),
-          maxConnectionsPerHour: S.optional(S.String),
-          maxUserConnections: S.optional(S.String),
+          maxQuestionsPerHour: S.optional(S.BigInt.pipe(T.BigIntString())),
+          maxUpdatesPerHour: S.optional(S.BigInt.pipe(T.BigIntString())),
+          maxConnectionsPerHour: S.optional(S.BigInt.pipe(T.BigIntString())),
+          maxUserConnections: S.optional(S.BigInt.pipe(T.BigIntString())),
         }),
       ).annotate({ identifier: "ConnectionLimits" });
   }
@@ -628,20 +628,22 @@ function __c7(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          connectionId: S.String,
+          connectionId: S.String.pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "ConnectionManager" });
     case 1:
       return S.suspend(() =>
         S.Struct({
-          name: S.String,
-          clusterId: S.String,
-          permissions: __S(16, __c4, 0),
-          globalPermissions: __S(8, __c2, 0),
+          name: S.String.pipe(S.withDecodingDefaultKey("")),
+          clusterId: S.String.pipe(S.withDecodingDefaultKey("")),
+          permissions: __S(16, __c4, 0).pipe(S.withDecodingDefaultKey([])),
+          globalPermissions: __S(8, __c2, 0).pipe(S.withDecodingDefaultKey([])),
           connectionLimits: S.optional(__S(17, __c4, 1)),
-          authenticationPlugin: S.String,
+          authenticationPlugin: S.String.pipe(S.withDecodingDefaultKey("AUTH_PLUGIN_UNSPECIFIED")),
           connectionManager: S.optional(__S(28, __c7, 0)),
-          deletionProtectionMode: S.String,
+          deletionProtectionMode: S.String.pipe(
+            S.withDecodingDefaultKey("DELETION_PROTECTION_MODE_UNSPECIFIED"),
+          ),
           userConnectionManager: S.optional(__S(12, __c3, 0)),
         }),
       ).annotate({ identifier: "GetUserResponse" });
@@ -672,7 +674,7 @@ function __c9(j: number): any {
       return S.suspend(() =>
         S.Struct({
           clusterId: S.String.pipe(T.Label()),
-          pageSize: S.optional(S.String.pipe(T.Query())),
+          pageSize: S.optional(S.BigInt.pipe(T.BigIntString()).pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
@@ -688,8 +690,8 @@ function __c9(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          users: __S(37, __c9, 1),
-          nextPageToken: S.String,
+          users: __S(37, __c9, 1).pipe(S.withDecodingDefaultKey([])),
+          nextPageToken: S.String.pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "ListUsersResponse" });
   }

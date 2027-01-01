@@ -120,6 +120,8 @@ export interface ModelCapabilities {
 export type ModelInfoLifecycle = "active" | "deprecated" | "retired";
 /** A Claude model line, such as `opus` or `sonnet`. More lines may be added as new values. */
 export type ModelLine = "haiku" | "sonnet" | "opus" | "fable" | "mythos";
+/** Object type. For Models, this is always `"model"`. */
+export type ModelInfoType = "model";
 export interface ModelInfo {
   /** Object mapping capability names to their support details. Keys are always present for all known capabilities. */
   capabilities: ModelCapabilities | null;
@@ -142,10 +144,9 @@ export interface ModelInfo {
   /** RFC 3339 datetime string representing the model's currently scheduled retirement date. The schedule can be revised until retirement occurs; `null` while the model is `active` or while no retirement is scheduled. A past date on a `deprecated` model means retirement is overdue, not that it has occurred: `lifecycle` is the retirement signal. */
   retires_at: string | null;
   /** Object type. For Models, this is always `"model"`. */
-  type: string;
+  type: ModelInfoType;
 }
 export type ListModelsRequestLifecycleItem = "active" | "deprecated" | "retired";
-/** Filter the list to models in any of the given lifecycle stages (`active`, `deprecated`, or `retired`). Up to 3 values. When omitted, the list contains the `active` and `deprecated` models; `retired` models appear only when `retired` is requested explicitly. */
 export type ListModelsRequestLifecycleList = Array<ListModelsRequestLifecycleItem | (string & {})>;
 export interface ListModelsRequest {
   /** ID of the object to use as a cursor for pagination. When provided, returns the page of results immediately before this object. */

@@ -1,6 +1,6 @@
 {
   "name": "@distilled.cloud/upload",
-  "version": "1.0.0-rc.24",
+  "version": "1.0.0-rc.25",
   "description": "Effect-native helpers for uploading a body of any size: its size, its bytes as a stream, and the stream cut into fixed-size chunks with bounded memory. Shared by the distilled SDKs that upload in parts.",
   "license": "Apache-2.0",
   "repository": {

@@ -17,6 +17,7 @@
 import * as EffectConfig from "@distilled.cloud/core/config";
 import type { Checked } from "@distilled.cloud/core/config";
 import { ConfigError } from "@distilled.cloud/core/errors";
+import { baseUrlFromConfig } from "@distilled.cloud/core/protocol-http";
 import * as Context from "effect/Context";
 import * as Effect from "effect/Effect";
 import * as Layer from "effect/Layer";
@@ -41,35 +42,14 @@ export class Credentials
     "RedditCredentials",
   ) {}
 
-/** An absolute http(s) URL with no credentials, query or fragment. */
-const isBaseUrl = (value: string): boolean => {
-  if (!URL.canParse(value)) return false;
-  const url = new URL(value);
-  return (
-    (url.protocol === "https:" || url.protocol === "http:") &&
-    url.username === "" &&
-    url.password === "" &&
-    url.search === "" &&
-    url.hash === ""
-  );
-};
-
-const trimSlash = (url: string): string => url.replace(/\/+$/, "");
-
 /**
  * Check `config`: `apiBaseUrl` must be an absolute http(s) URL without
  * credentials, query or fragment, and `accessToken` must not be empty.
  * For a `Credentials` layer of your own, for example one that rotates tokens.
  */
 export const check = (config: Config): Effect.Effect<Checked<Config>, ConfigError> => {
-  const apiBaseUrl = trimSlash(config.apiBaseUrl);
-  if (!isBaseUrl(apiBaseUrl)) {
-    return Effect.fail(
-      new ConfigError({
-        message: `The configured Reddit Ads API base URL ${JSON.stringify(String(config.apiBaseUrl))} is not an absolute http(s) URL without credentials, query or fragment`,
-      }),
-    );
-  }
+  const apiBaseUrl = baseUrlFromConfig("Reddit Ads API base URL", config.apiBaseUrl);
+  if (typeof apiBaseUrl !== "string") return Effect.fail(apiBaseUrl);
   if (Redacted.value(config.accessToken).trim() === "") {
     return Effect.fail(new ConfigError({ message: "The Reddit access token must not be empty" }));
   }
@@ -97,7 +77,7 @@ export const fromAccessToken = (config: {
   layer(
     Effect.succeed({
       accessToken: config.accessToken,
-      apiBaseUrl: trimSlash(config.apiBaseUrl ?? DEFAULT_API_BASE_URL),
+      apiBaseUrl: config.apiBaseUrl ?? DEFAULT_API_BASE_URL,
       ...(config.userAgent !== undefined ? { userAgent: config.userAgent } : {}),
     }),
   );
@@ -130,7 +110,7 @@ export const CredentialsFromEnv: Layer.Layer<Credentials, ConfigError> = /*@__PU
       const ua = Option.getOrUndefined(userAgent);
       return {
         accessToken,
-        apiBaseUrl: trimSlash(apiBaseUrl),
+        apiBaseUrl,
         ...(ua !== undefined ? { userAgent: ua } : {}),
       };
     }),

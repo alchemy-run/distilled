@@ -72,7 +72,7 @@ export class NotFound
         /*@__PURE__*/ S.Union([/*@__PURE__*/ S.suspend(() => __S(2, __c0, 2)), S.String]),
       ),
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
-    }).pipe(C.withBadRequestError),
+    }).pipe(C.withNotFoundError),
     [{ status: 404 }],
   )
 {
@@ -175,6 +175,7 @@ export interface UpdatePostgresRequestHealthCheckSwarm {
   Interval?: number | undefined;
   Timeout?: number | undefined;
   StartPeriod?: number | undefined;
+  StartInterval?: number | undefined;
   Retries?: number | undefined;
 }
 export interface UpdatePostgresRequestRestartPolicySwarm {
@@ -205,7 +206,7 @@ export interface UpdatePostgresRequestPlacementSwarm {
   Platforms?: UpdatePostgresRequestPlacementSwarmPlatformsList | undefined;
 }
 export interface UpdatePostgresRequestUpdateConfigSwarm {
-  Parallelism: number;
+  Parallelism?: number | undefined;
   Delay?: number | undefined;
   FailureAction?: string | undefined;
   Monitor?: number | undefined;
@@ -733,6 +734,7 @@ function __c9(j: number): any {
           Interval: S.optional(S.Number),
           Timeout: S.optional(S.Number),
           StartPeriod: S.optional(S.Number),
+          StartInterval: S.optional(S.Number),
           Retries: S.optional(S.Number),
         }),
       ).annotate({ identifier: "UpdatePostgresRequestHealthCheckSwarm" });
@@ -780,7 +782,7 @@ function __c9(j: number): any {
     case 9:
       return S.suspend(() =>
         S.Struct({
-          Parallelism: S.Number,
+          Parallelism: S.optional(S.Number),
           Delay: S.optional(S.Number),
           FailureAction: S.optional(S.String),
           Monitor: S.optional(S.Number),

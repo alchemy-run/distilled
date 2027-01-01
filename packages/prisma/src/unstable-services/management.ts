@@ -39,7 +39,7 @@ export class BadRequest
       message: S.String,
       body: /*@__PURE__*/ S.optional(
         /*@__PURE__*/ S.Union([
-          /*@__PURE__*/ S.suspend(() => __S(33, __c2, 1)),
+          /*@__PURE__*/ S.suspend(() => __S(65, __c2, 1)),
           /*@__PURE__*/ S.suspend(() => __S(1, __c0, 1)),
           S.String,
         ]),
@@ -63,8 +63,8 @@ export class Conflict
       body: /*@__PURE__*/ S.optional(
         /*@__PURE__*/ S.Union([
           /*@__PURE__*/ S.suspend(() => __S(1, __c0, 1)),
-          /*@__PURE__*/ S.suspend(() => __S(49, __c3, 1)),
-          /*@__PURE__*/ S.suspend(() => __S(65, __c4, 1)),
+          /*@__PURE__*/ S.suspend(() => __S(97, __c3, 1)),
+          /*@__PURE__*/ S.suspend(() => __S(129, __c4, 1)),
           S.String,
         ]),
       ),
@@ -144,7 +144,7 @@ export class NotFound
         /*@__PURE__*/ S.Union([/*@__PURE__*/ S.suspend(() => __S(1, __c0, 1)), S.String]),
       ),
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
-    }).pipe(C.withBadRequestError),
+    }).pipe(C.withNotFoundError),
     [{ status: 404 }],
   )
 {
@@ -161,8 +161,8 @@ export class RoutingUrlInvalidHostname
       message: S.String,
       body: /*@__PURE__*/ S.optional(
         /*@__PURE__*/ S.Union([
-          /*@__PURE__*/ S.suspend(() => __S(65, __c4, 1)),
-          /*@__PURE__*/ S.suspend(() => __S(65, __c4, 1)),
+          /*@__PURE__*/ S.suspend(() => __S(129, __c4, 1)),
+          /*@__PURE__*/ S.suspend(() => __S(129, __c4, 1)),
           S.String,
         ]),
       ),
@@ -172,7 +172,7 @@ export class RoutingUrlInvalidHostname
   )
 {
   declare readonly message: string;
-  declare readonly body?: Error422Body | Error422Body2 | string;
+  declare readonly body?: Error422Body | Error422Body3 | string;
   declare readonly headers?: { readonly [key: string]: string };
 }
 
@@ -182,7 +182,7 @@ export class RoutingUrlLogicalIdTaken
     /*@__PURE__*/ S.TaggedError<RoutingUrlLogicalIdTaken>()("RoutingUrlLogicalIdTaken", {
       message: S.String,
       body: /*@__PURE__*/ S.optional(
-        /*@__PURE__*/ S.Union([/*@__PURE__*/ S.suspend(() => __S(65, __c4, 1)), S.String]),
+        /*@__PURE__*/ S.Union([/*@__PURE__*/ S.suspend(() => __S(129, __c4, 1)), S.String]),
       ),
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }).pipe(C.withConflictError, C.withAlreadyExistsError),
@@ -200,7 +200,7 @@ export class RoutingUrlQuotaExceeded
     /*@__PURE__*/ S.TaggedError<RoutingUrlQuotaExceeded>()("RoutingUrlQuotaExceeded", {
       message: S.String,
       body: /*@__PURE__*/ S.optional(
-        /*@__PURE__*/ S.Union([/*@__PURE__*/ S.suspend(() => __S(65, __c4, 1)), S.String]),
+        /*@__PURE__*/ S.Union([/*@__PURE__*/ S.suspend(() => __S(129, __c4, 1)), S.String]),
       ),
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }).pipe(C.withConflictError, C.withQuotaError),
@@ -218,7 +218,7 @@ export class RoutingUrlServiceNotOnABranch
     /*@__PURE__*/ S.TaggedError<RoutingUrlServiceNotOnABranch>()("RoutingUrlServiceNotOnABranch", {
       message: S.String,
       body: /*@__PURE__*/ S.optional(
-        /*@__PURE__*/ S.Union([/*@__PURE__*/ S.suspend(() => __S(65, __c4, 1)), S.String]),
+        /*@__PURE__*/ S.Union([/*@__PURE__*/ S.suspend(() => __S(129, __c4, 1)), S.String]),
       ),
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }).pipe(C.withBadRequestError),
@@ -238,7 +238,7 @@ export class RoutingUrlServiceOnAnotherBranch
       {
         message: S.String,
         body: /*@__PURE__*/ S.optional(
-          /*@__PURE__*/ S.Union([/*@__PURE__*/ S.suspend(() => __S(65, __c4, 1)), S.String]),
+          /*@__PURE__*/ S.Union([/*@__PURE__*/ S.suspend(() => __S(129, __c4, 1)), S.String]),
         ),
         headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
       },
@@ -247,7 +247,7 @@ export class RoutingUrlServiceOnAnotherBranch
   )
 {
   declare readonly message: string;
-  declare readonly body?: Error422Body2 | string;
+  declare readonly body?: Error422Body3 | string;
   declare readonly headers?: { readonly [key: string]: string };
 }
 
@@ -259,8 +259,8 @@ export class UnprocessableEntity
       body: /*@__PURE__*/ S.optional(
         /*@__PURE__*/ S.Union([
           /*@__PURE__*/ S.suspend(() => __S(1, __c0, 1)),
-          /*@__PURE__*/ S.suspend(() => __S(65, __c4, 1)),
-          /*@__PURE__*/ S.suspend(() => __S(65, __c4, 1)),
+          /*@__PURE__*/ S.suspend(() => __S(129, __c4, 1)),
+          /*@__PURE__*/ S.suspend(() => __S(129, __c4, 1)),
           S.String,
         ]),
       ),
@@ -271,7 +271,7 @@ export class UnprocessableEntity
 {
   declare readonly code: number;
   declare readonly message: string;
-  declare readonly body?: Error404Body | Error422Body | Error422Body2 | string;
+  declare readonly body?: Error404Body | Error422Body | Error422Body3 | string;
   declare readonly headers?: { readonly [key: string]: string };
 }
 
@@ -1285,6 +1285,91 @@ export interface GetDeploymentLogsRequest {
   cursor?: string | undefined;
 }
 export interface GetDeploymentLogsResponse {}
+export type GetDeploymentMetricsRequestRange = "1h" | "6h" | "24h" | "7d" | "30d";
+export interface GetDeploymentMetricsRequest {
+  deploymentId: string;
+  /** Lookback window for workload metrics (`1h`, `6h`, `24h`, `7d`, or `30d`). Defaults to `1h`. */
+  range?: GetDeploymentMetricsRequestRange | (string & {}) | undefined;
+}
+export type GetDeploymentMetricsResponseDataRange = "1h" | "6h" | "24h" | "7d" | "30d";
+export type GetDeploymentMetricsResponseDataStatus = "available" | "empty" | "unsupported";
+export interface GetDeploymentMetricsResponseDataMetricsTotals {
+  cpuMs: number;
+  runningMs: number;
+  memoryGiBHours: number;
+  cpuMsPerRunningSec: number | null;
+}
+export interface GetDeploymentMetricsResponseDataMetricsUsageBucketsItem {
+  timestamp: string;
+  cpuMsPerSec: number;
+  runningPct: number;
+  memoryGiBSecondsPerSec: number;
+}
+export type GetDeploymentMetricsResponseDataMetricsUsageBucketsList =
+  Array<GetDeploymentMetricsResponseDataMetricsUsageBucketsItem>;
+export interface GetDeploymentMetricsResponseDataMetricsVcpuSeriesItemPointsItem {
+  timestamp: string;
+  vcpuPct: number;
+}
+export type GetDeploymentMetricsResponseDataMetricsVcpuSeriesItemPointsList =
+  Array<GetDeploymentMetricsResponseDataMetricsVcpuSeriesItemPointsItem>;
+export interface GetDeploymentMetricsResponseDataMetricsVcpuSeriesItem {
+  vcpu: number;
+  points: GetDeploymentMetricsResponseDataMetricsVcpuSeriesItemPointsList;
+  lastPct: number | null;
+  meanPct: number | null;
+  maxPct: number | null;
+}
+export type GetDeploymentMetricsResponseDataMetricsVcpuSeriesList =
+  Array<GetDeploymentMetricsResponseDataMetricsVcpuSeriesItem>;
+export interface GetDeploymentMetricsResponseDataMetricsMemoryBucketsItem {
+  timestamp: string;
+  avgHeldBytes: number;
+  maxHeldBytes: number;
+  lastHeldBytes: number;
+  configuredBytes: number;
+}
+export type GetDeploymentMetricsResponseDataMetricsMemoryBucketsList =
+  Array<GetDeploymentMetricsResponseDataMetricsMemoryBucketsItem>;
+export interface GetDeploymentMetricsResponseDataMetricsMemorySummary {
+  lastHeldBytes: number | null;
+  maxHeldBytes: number | null;
+  configuredBytes: number | null;
+}
+export interface GetDeploymentMetricsResponseDataMetricsRequestRateBucketsItem {
+  timestamp: string;
+  requestCount: number;
+  requestsPerSec: number;
+}
+export type GetDeploymentMetricsResponseDataMetricsRequestRateBucketsList =
+  Array<GetDeploymentMetricsResponseDataMetricsRequestRateBucketsItem>;
+export interface GetDeploymentMetricsResponseDataMetricsRequestRateSummary {
+  totalRequests: number;
+  lastRps: number | null;
+  meanRps: number | null;
+  maxRps: number | null;
+}
+export interface GetDeploymentMetricsResponseDataMetrics {
+  totals: GetDeploymentMetricsResponseDataMetricsTotals;
+  usageBuckets: GetDeploymentMetricsResponseDataMetricsUsageBucketsList;
+  vcpuSeries: GetDeploymentMetricsResponseDataMetricsVcpuSeriesList;
+  memoryBuckets: GetDeploymentMetricsResponseDataMetricsMemoryBucketsList;
+  memorySummary: GetDeploymentMetricsResponseDataMetricsMemorySummary;
+  requestRateBuckets: GetDeploymentMetricsResponseDataMetricsRequestRateBucketsList;
+  requestRateSummary: GetDeploymentMetricsResponseDataMetricsRequestRateSummary;
+}
+export interface GetDeploymentMetricsResponseData {
+  deploymentId: string;
+  range: GetDeploymentMetricsResponseDataRange;
+  startDate: string;
+  endDate: string;
+  bucketSeconds: number;
+  status: GetDeploymentMetricsResponseDataStatus;
+  metrics: GetDeploymentMetricsResponseDataMetrics | null;
+}
+export interface GetDeploymentMetricsResponse {
+  data: GetDeploymentMetricsResponseData;
+}
 export interface GetDomainRequest {
   domainId: string;
 }
@@ -2618,21 +2703,21 @@ export interface Error422BodyError {
 export interface Error422Body {
   error: Error422BodyError;
 }
-export type Error422BodyErrorCode2 =
+export type Error422BodyErrorCode3 =
   | "validation-error"
   | "invalid-hostname"
   | "service-on-another-branch";
 /** DNS record the caller must publish before retrying. Present on `domain-ownership-required` errors. */
-export type Error422BodyErrorVerification2 = CreateDomainOwnershipVerifyResponseDataVerification;
-export interface Error422BodyError2 {
-  code: Error422BodyErrorCode2;
+export type Error422BodyErrorVerification3 = CreateDomainOwnershipVerifyResponseDataVerification;
+export interface Error422BodyError3 {
+  code: Error422BodyErrorCode3;
   message: string;
   hint?: string | undefined;
   /** DNS record the caller must publish before retrying. Present on `domain-ownership-required` errors. */
   verification?: CreateDomainOwnershipVerifyResponseDataVerification | undefined;
 }
-export interface Error422Body2 {
-  error: Error422BodyError2;
+export interface Error422Body3 {
+  error: Error422BodyError3;
 }
 export type CreateAuthGithubActionsPostgresError = BadRequest | PrismaOpError;
 /** Find the Prisma Postgres database of a GitHub Actions job's branch U+26A0 Experimental endpoint: this API is in active development and may change at any time without notice. U+26A0 Verifies a GitHub Actions OIDC token with audience `prisma-postgres` from a push. Returns the username of the database on the Prisma branch with the same name, and the audience of the token to send as its Postgres password. The project must have GitHub Actions database login turned on. */
@@ -2642,8 +2727,8 @@ export const createAuthGithubActionsPostgres: API.OperationMethod<
   CreateAuthGithubActionsPostgresError,
   PrismaPublicOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(80, __c5, 0) as any as S.Schema<CreateAuthGithubActionsPostgresRequest>,
-  output: __S(82, __c5, 2) as any as S.Schema<CreateAuthGithubActionsPostgresResponse>,
+  input: __S(160, __c5, 0) as any as S.Schema<CreateAuthGithubActionsPostgresRequest>,
+  output: __S(162, __c5, 2) as any as S.Schema<CreateAuthGithubActionsPostgresResponse>,
   errors: [BadRequest],
   serviceErrors: PrismaServiceErrors,
   protocol: PrismaPublicProtocol,
@@ -2660,8 +2745,8 @@ export const createAuthGithubActionsToken: API.OperationMethod<
   CreateAuthGithubActionsTokenError,
   PrismaPublicOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(96, __c6, 0) as any as S.Schema<CreateAuthGithubActionsTokenRequest>,
-  output: __S(113, __c7, 1) as any as S.Schema<CreateAuthGithubActionsTokenResponse>,
+  input: __S(192, __c6, 0) as any as S.Schema<CreateAuthGithubActionsTokenRequest>,
+  output: __S(225, __c7, 1) as any as S.Schema<CreateAuthGithubActionsTokenResponse>,
   errors: [BadRequest],
   serviceErrors: PrismaServiceErrors,
   protocol: PrismaPublicProtocol,
@@ -2678,8 +2763,8 @@ export const createAuthSandboxToken: API.OperationMethod<
   CreateAuthSandboxTokenError,
   PrismaPublicOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(128, __c8, 0) as any as S.Schema<CreateAuthSandboxTokenRequest>,
-  output: __S(113, __c7, 1) as any as S.Schema<CreateAuthSandboxTokenResponse>,
+  input: __S(256, __c8, 0) as any as S.Schema<CreateAuthSandboxTokenRequest>,
+  output: __S(225, __c7, 1) as any as S.Schema<CreateAuthSandboxTokenResponse>,
   errors: [],
   serviceErrors: PrismaServiceErrors,
   protocol: PrismaPublicProtocol,
@@ -2696,8 +2781,8 @@ export const createBuild: API.OperationMethod<
   CreateBuildError,
   PrismaOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(145, __c9, 1) as any as S.Schema<CreateBuildRequest>,
-  output: __S(176, __c11, 0) as any as S.Schema<CreateBuildResponse>,
+  input: __S(289, __c9, 1) as any as S.Schema<CreateBuildRequest>,
+  output: __S(352, __c11, 0) as any as S.Schema<CreateBuildResponse>,
   errors: [BadRequest, NotFound],
   serviceErrors: PrismaServiceErrors,
   protocol: PrismaProtocol,
@@ -2719,8 +2804,8 @@ export const createDeploymentStart: API.OperationMethod<
   CreateDeploymentStartError,
   PrismaOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(192, __c12, 0) as any as S.Schema<CreateDeploymentStartRequest>,
-  output: __S(194, __c12, 2) as any as S.Schema<CreateDeploymentStartResponse>,
+  input: __S(384, __c12, 0) as any as S.Schema<CreateDeploymentStartRequest>,
+  output: __S(386, __c12, 2) as any as S.Schema<CreateDeploymentStartResponse>,
   errors: [BadRequest, Forbidden, NotFound, Conflict],
   serviceErrors: PrismaServiceErrors,
   protocol: PrismaProtocol,
@@ -2742,8 +2827,8 @@ export const createDeploymentStop: API.OperationMethod<
   CreateDeploymentStopError,
   PrismaOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(208, __c13, 0) as any as S.Schema<CreateDeploymentStopRequest>,
-  output: __S(224, __c14, 0) as any as S.Schema<CreateDeploymentStopResponse>,
+  input: __S(416, __c13, 0) as any as S.Schema<CreateDeploymentStopRequest>,
+  output: __S(448, __c14, 0) as any as S.Schema<CreateDeploymentStopResponse>,
   errors: [BadRequest, Forbidden, NotFound, Conflict],
   serviceErrors: PrismaServiceErrors,
   protocol: PrismaProtocol,
@@ -2760,8 +2845,8 @@ export const createDomainOwnershipVerify: API.OperationMethod<
   CreateDomainOwnershipVerifyError,
   PrismaOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(240, __c15, 0) as any as S.Schema<CreateDomainOwnershipVerifyRequest>,
-  output: __S(256, __c16, 0) as any as S.Schema<CreateDomainOwnershipVerifyResponse>,
+  input: __S(480, __c15, 0) as any as S.Schema<CreateDomainOwnershipVerifyRequest>,
+  output: __S(512, __c16, 0) as any as S.Schema<CreateDomainOwnershipVerifyResponse>,
   errors: [BadRequest, NotFound],
   serviceErrors: PrismaServiceErrors,
   protocol: PrismaProtocol,
@@ -2778,8 +2863,8 @@ export const createDomainRetry: API.OperationMethod<
   CreateDomainRetryError,
   PrismaOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(288, __c18, 0) as any as S.Schema<CreateDomainRetryRequest>,
-  output: __S(304, __c19, 0) as any as S.Schema<CreateDomainRetryResponse>,
+  input: __S(576, __c18, 0) as any as S.Schema<CreateDomainRetryRequest>,
+  output: __S(608, __c19, 0) as any as S.Schema<CreateDomainRetryResponse>,
   errors: [BadRequest, Forbidden, NotFound, Conflict],
   serviceErrors: PrismaServiceErrors,
   protocol: PrismaProtocol,
@@ -2801,8 +2886,8 @@ export const createEnvironmentVariable: API.OperationMethod<
   CreateEnvironmentVariableError,
   PrismaOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(336, __c21, 0) as any as S.Schema<CreateEnvironmentVariableRequest>,
-  output: __S(368, __c23, 0) as any as S.Schema<CreateEnvironmentVariableResponse>,
+  input: __S(672, __c21, 0) as any as S.Schema<CreateEnvironmentVariableRequest>,
+  output: __S(736, __c23, 0) as any as S.Schema<CreateEnvironmentVariableResponse>,
   errors: [BadRequest, NotFound, Conflict, UnprocessableEntity],
   serviceErrors: PrismaServiceErrors,
   protocol: PrismaProtocol,
@@ -2824,8 +2909,8 @@ export const createProjectBranch: API.OperationMethod<
   CreateProjectBranchError,
   PrismaOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(384, __c24, 0) as any as S.Schema<CreateProjectBranchRequest>,
-  output: __S(403, __c25, 3) as any as S.Schema<CreateProjectBranchResponse>,
+  input: __S(768, __c24, 0) as any as S.Schema<CreateProjectBranchRequest>,
+  output: __S(803, __c25, 3) as any as S.Schema<CreateProjectBranchResponse>,
   errors: [BadRequest, NotFound, Conflict, UnprocessableEntity],
   serviceErrors: PrismaServiceErrors,
   protocol: PrismaProtocol,
@@ -2846,8 +2931,8 @@ export const createProjectBranchAlchemyStateLease: API.OperationMethod<
   CreateProjectBranchAlchemyStateLeaseError,
   PrismaOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(416, __c26, 0) as any as S.Schema<CreateProjectBranchAlchemyStateLeaseRequest>,
-  output: __S(433, __c27, 1) as any as S.Schema<CreateProjectBranchAlchemyStateLeaseResponse>,
+  input: __S(832, __c26, 0) as any as S.Schema<CreateProjectBranchAlchemyStateLeaseRequest>,
+  output: __S(865, __c27, 1) as any as S.Schema<CreateProjectBranchAlchemyStateLeaseResponse>,
   errors: [BadRequest, NotFound, Conflict],
   serviceErrors: PrismaServiceErrors,
   protocol: PrismaProtocol,
@@ -2869,8 +2954,8 @@ export const createScmInstallationsInstallIntent: API.OperationMethod<
   CreateScmInstallationsInstallIntentError,
   PrismaOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(448, __c28, 0) as any as S.Schema<CreateScmInstallationsInstallIntentRequest>,
-  output: __S(450, __c28, 2) as any as S.Schema<CreateScmInstallationsInstallIntentResponse>,
+  input: __S(896, __c28, 0) as any as S.Schema<CreateScmInstallationsInstallIntentRequest>,
+  output: __S(898, __c28, 2) as any as S.Schema<CreateScmInstallationsInstallIntentResponse>,
   errors: [BadRequest, Forbidden, NotFound, UnprocessableEntity],
   serviceErrors: PrismaServiceErrors,
   protocol: PrismaProtocol,
@@ -2893,8 +2978,8 @@ export const createService: API.OperationMethod<
   CreateServiceError,
   PrismaOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(464, __c29, 0) as any as S.Schema<CreateServiceRequest>,
-  output: __S(496, __c31, 0) as any as S.Schema<CreateServiceResponse>,
+  input: __S(928, __c29, 0) as any as S.Schema<CreateServiceRequest>,
+  output: __S(992, __c31, 0) as any as S.Schema<CreateServiceResponse>,
   errors: [BadRequest, Forbidden, NotFound, Conflict, UnprocessableEntity],
   serviceErrors: PrismaServiceErrors,
   protocol: PrismaProtocol,
@@ -2919,8 +3004,8 @@ export const createServiceDomain: API.OperationMethod<
   CreateServiceDomainError,
   PrismaOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(512, __c32, 0) as any as S.Schema<CreateServiceDomainRequest>,
-  output: __S(304, __c19, 0) as any as S.Schema<CreateServiceDomainResponse>,
+  input: __S(1024, __c32, 0) as any as S.Schema<CreateServiceDomainRequest>,
+  output: __S(608, __c19, 0) as any as S.Schema<CreateServiceDomainResponse>,
   errors: [
     BadRequest,
     Forbidden,
@@ -2951,8 +3036,8 @@ export const createServicePromote: API.OperationMethod<
   CreateServicePromoteError,
   PrismaOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(528, __c33, 0) as any as S.Schema<CreateServicePromoteRequest>,
-  output: __S(545, __c34, 1) as any as S.Schema<CreateServicePromoteResponse>,
+  input: __S(1056, __c33, 0) as any as S.Schema<CreateServicePromoteRequest>,
+  output: __S(1089, __c34, 1) as any as S.Schema<CreateServicePromoteResponse>,
   errors: [BadRequest, Forbidden, NotFound, Conflict, UnprocessableEntity],
   serviceErrors: PrismaServiceErrors,
   protocol: PrismaProtocol,
@@ -2975,8 +3060,8 @@ export const createServiceRollback: API.OperationMethod<
   CreateServiceRollbackError,
   PrismaOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(560, __c35, 0) as any as S.Schema<CreateServiceRollbackRequest>,
-  output: __S(545, __c34, 1) as any as S.Schema<CreateServiceRollbackResponse>,
+  input: __S(1120, __c35, 0) as any as S.Schema<CreateServiceRollbackRequest>,
+  output: __S(1089, __c34, 1) as any as S.Schema<CreateServiceRollbackResponse>,
   errors: [BadRequest, Forbidden, NotFound, Conflict, UnprocessableEntity],
   serviceErrors: PrismaServiceErrors,
   protocol: PrismaProtocol,
@@ -3002,8 +3087,8 @@ export const createServiceUrl: API.OperationMethod<
   CreateServiceUrlError,
   PrismaOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(576, __c36, 0) as any as S.Schema<CreateServiceUrlRequest>,
-  output: __S(608, __c38, 0) as any as S.Schema<CreateServiceUrlResponse>,
+  input: __S(1152, __c36, 0) as any as S.Schema<CreateServiceUrlRequest>,
+  output: __S(1216, __c38, 0) as any as S.Schema<CreateServiceUrlResponse>,
   errors: [
     BadRequest,
     NotFound,
@@ -3035,8 +3120,8 @@ export const createSourceRepository: API.OperationMethod<
   CreateSourceRepositoryError,
   PrismaOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(624, __c39, 0) as any as S.Schema<CreateSourceRepositoryRequest>,
-  output: __S(656, __c41, 0) as any as S.Schema<CreateSourceRepositoryResponse>,
+  input: __S(1248, __c39, 0) as any as S.Schema<CreateSourceRepositoryRequest>,
+  output: __S(1312, __c41, 0) as any as S.Schema<CreateSourceRepositoryResponse>,
   errors: [BadRequest, Forbidden, NotFound, Conflict, UnprocessableEntity],
   serviceErrors: PrismaServiceErrors,
   protocol: PrismaProtocol,
@@ -3053,8 +3138,8 @@ export const createUrlCheck: API.OperationMethod<
   CreateUrlCheckError,
   PrismaOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(672, __c42, 0) as any as S.Schema<CreateUrlCheckRequest>,
-  output: __S(608, __c38, 0) as any as S.Schema<CreateUrlCheckResponse>,
+  input: __S(1344, __c42, 0) as any as S.Schema<CreateUrlCheckRequest>,
+  output: __S(1216, __c38, 0) as any as S.Schema<CreateUrlCheckResponse>,
   errors: [BadRequest, NotFound],
   serviceErrors: PrismaServiceErrors,
   protocol: PrismaProtocol,
@@ -3071,8 +3156,8 @@ export const createWorkspace: API.OperationMethod<
   CreateWorkspaceError,
   PrismaOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(688, __c43, 0) as any as S.Schema<CreateWorkspaceRequest>,
-  output: __S(690, __c43, 2) as any as S.Schema<CreateWorkspaceResponse>,
+  input: __S(1376, __c43, 0) as any as S.Schema<CreateWorkspaceRequest>,
+  output: __S(1378, __c43, 2) as any as S.Schema<CreateWorkspaceResponse>,
   errors: [BadRequest, Forbidden, Conflict],
   serviceErrors: PrismaServiceErrors,
   protocol: PrismaProtocol,
@@ -3093,8 +3178,8 @@ export const createWorkspaceDomainOwnership: API.OperationMethod<
   CreateWorkspaceDomainOwnershipError,
   PrismaOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(704, __c44, 0) as any as S.Schema<CreateWorkspaceDomainOwnershipRequest>,
-  output: __S(256, __c16, 0) as any as S.Schema<CreateWorkspaceDomainOwnershipResponse>,
+  input: __S(1408, __c44, 0) as any as S.Schema<CreateWorkspaceDomainOwnershipRequest>,
+  output: __S(512, __c16, 0) as any as S.Schema<CreateWorkspaceDomainOwnershipResponse>,
   errors: [BadRequest, NotFound, UnprocessableEntity],
   serviceErrors: PrismaServiceErrors,
   protocol: PrismaProtocol,
@@ -3116,8 +3201,8 @@ export const deleteBranch: API.OperationMethod<
   DeleteBranchError,
   PrismaOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(720, __c45, 0) as any as S.Schema<DeleteBranchRequest>,
-  output: __S(224, __c14, 0) as any as S.Schema<DeleteBranchResponse>,
+  input: __S(1440, __c45, 0) as any as S.Schema<DeleteBranchRequest>,
+  output: __S(448, __c14, 0) as any as S.Schema<DeleteBranchResponse>,
   errors: [BadRequest, NotFound, Conflict, UnprocessableEntity],
   serviceErrors: PrismaServiceErrors,
   protocol: PrismaProtocol,
@@ -3134,8 +3219,8 @@ export const deleteDeployment: API.OperationMethod<
   DeleteDeploymentError,
   PrismaOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(736, __c46, 0) as any as S.Schema<DeleteDeploymentRequest>,
-  output: __S(224, __c14, 0) as any as S.Schema<DeleteDeploymentResponse>,
+  input: __S(1472, __c46, 0) as any as S.Schema<DeleteDeploymentRequest>,
+  output: __S(448, __c14, 0) as any as S.Schema<DeleteDeploymentResponse>,
   errors: [BadRequest, Forbidden, NotFound, Conflict],
   serviceErrors: PrismaServiceErrors,
   protocol: PrismaProtocol,
@@ -3152,8 +3237,8 @@ export const deleteDomain: API.OperationMethod<
   DeleteDomainError,
   PrismaOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(752, __c47, 0) as any as S.Schema<DeleteDomainRequest>,
-  output: __S(224, __c14, 0) as any as S.Schema<DeleteDomainResponse>,
+  input: __S(1504, __c47, 0) as any as S.Schema<DeleteDomainRequest>,
+  output: __S(448, __c14, 0) as any as S.Schema<DeleteDomainResponse>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: PrismaServiceErrors,
   protocol: PrismaProtocol,
@@ -3170,8 +3255,8 @@ export const deleteDomainOwnership: API.OperationMethod<
   DeleteDomainOwnershipError,
   PrismaOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(768, __c48, 0) as any as S.Schema<DeleteDomainOwnershipRequest>,
-  output: __S(224, __c14, 0) as any as S.Schema<DeleteDomainOwnershipResponse>,
+  input: __S(1536, __c48, 0) as any as S.Schema<DeleteDomainOwnershipRequest>,
+  output: __S(448, __c14, 0) as any as S.Schema<DeleteDomainOwnershipResponse>,
   errors: [BadRequest, NotFound],
   serviceErrors: PrismaServiceErrors,
   protocol: PrismaProtocol,
@@ -3192,8 +3277,8 @@ export const deleteEnvironmentVariable: API.OperationMethod<
   DeleteEnvironmentVariableError,
   PrismaOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(784, __c49, 0) as any as S.Schema<DeleteEnvironmentVariableRequest>,
-  output: __S(224, __c14, 0) as any as S.Schema<DeleteEnvironmentVariableResponse>,
+  input: __S(1568, __c49, 0) as any as S.Schema<DeleteEnvironmentVariableRequest>,
+  output: __S(448, __c14, 0) as any as S.Schema<DeleteEnvironmentVariableResponse>,
   errors: [BadRequest, NotFound, UnprocessableEntity],
   serviceErrors: PrismaServiceErrors,
   protocol: PrismaProtocol,
@@ -3210,8 +3295,8 @@ export const deleteProjectBranchAlchemyStateLease: API.OperationMethod<
   DeleteProjectBranchAlchemyStateLeaseError,
   PrismaOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(800, __c50, 0) as any as S.Schema<DeleteProjectBranchAlchemyStateLeaseRequest>,
-  output: __S(224, __c14, 0) as any as S.Schema<DeleteProjectBranchAlchemyStateLeaseResponse>,
+  input: __S(1600, __c50, 0) as any as S.Schema<DeleteProjectBranchAlchemyStateLeaseRequest>,
+  output: __S(448, __c14, 0) as any as S.Schema<DeleteProjectBranchAlchemyStateLeaseResponse>,
   errors: [BadRequest, NotFound],
   serviceErrors: PrismaServiceErrors,
   protocol: PrismaProtocol,
@@ -3232,8 +3317,8 @@ export const deleteProjectBranchAlchemyStateStateStack: API.OperationMethod<
   DeleteProjectBranchAlchemyStateStateStackError,
   PrismaOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(816, __c51, 0) as any as S.Schema<DeleteProjectBranchAlchemyStateStateStackRequest>,
-  output: __S(224, __c14, 0) as any as S.Schema<DeleteProjectBranchAlchemyStateStateStackResponse>,
+  input: __S(1632, __c51, 0) as any as S.Schema<DeleteProjectBranchAlchemyStateStateStackRequest>,
+  output: __S(448, __c14, 0) as any as S.Schema<DeleteProjectBranchAlchemyStateStateStackResponse>,
   errors: [BadRequest, NotFound, Conflict],
   serviceErrors: PrismaServiceErrors,
   protocol: PrismaProtocol,
@@ -3255,12 +3340,12 @@ export const deleteProjectBranchAlchemyStateStateStackStageResource: API.Operati
   PrismaOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    832,
+    1664,
     __c52,
     0,
   ) as any as S.Schema<DeleteProjectBranchAlchemyStateStateStackStageResourceRequest>,
   output: __S(
-    224,
+    448,
     __c14,
     0,
   ) as any as S.Schema<DeleteProjectBranchAlchemyStateStateStackStageResourceResponse>,
@@ -3272,7 +3357,13 @@ export const deleteProjectBranchAlchemyStateStateStackStageResource: API.Operati
   span: "DeleteProjectBranchAlchemyStateStateStackStageResource",
 }));
 
-export type DeleteServiceError = BadRequest | Forbidden | NotFound | Conflict | PrismaOpError;
+export type DeleteServiceError =
+  | BadRequest
+  | Forbidden
+  | NotFound
+  | Conflict
+  | UnprocessableEntity
+  | PrismaOpError;
 /** Delete service U+26A0 Experimental endpoint: this API is in active development and may change at any time without notice. U+26A0 Deletes a service. Deployments under the service are deleted before the service is deleted. */
 export const deleteService: API.OperationMethod<
   DeleteServiceRequest,
@@ -3280,9 +3371,9 @@ export const deleteService: API.OperationMethod<
   DeleteServiceError,
   PrismaOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(848, __c53, 0) as any as S.Schema<DeleteServiceRequest>,
-  output: __S(224, __c14, 0) as any as S.Schema<DeleteServiceResponse>,
-  errors: [BadRequest, Forbidden, NotFound, Conflict],
+  input: __S(1696, __c53, 0) as any as S.Schema<DeleteServiceRequest>,
+  output: __S(448, __c14, 0) as any as S.Schema<DeleteServiceResponse>,
+  errors: [BadRequest, Forbidden, NotFound, Conflict, UnprocessableEntity],
   serviceErrors: PrismaServiceErrors,
   protocol: PrismaProtocol,
   retry: Retry.Retry,
@@ -3298,8 +3389,8 @@ export const deleteSourceRepository: API.OperationMethod<
   DeleteSourceRepositoryError,
   PrismaOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(864, __c54, 0) as any as S.Schema<DeleteSourceRepositoryRequest>,
-  output: __S(224, __c14, 0) as any as S.Schema<DeleteSourceRepositoryResponse>,
+  input: __S(1728, __c54, 0) as any as S.Schema<DeleteSourceRepositoryRequest>,
+  output: __S(448, __c14, 0) as any as S.Schema<DeleteSourceRepositoryResponse>,
   errors: [BadRequest, NotFound],
   serviceErrors: PrismaServiceErrors,
   protocol: PrismaProtocol,
@@ -3316,8 +3407,8 @@ export const deleteUrl: API.OperationMethod<
   DeleteUrlError,
   PrismaOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(880, __c55, 0) as any as S.Schema<DeleteUrlRequest>,
-  output: __S(224, __c14, 0) as any as S.Schema<DeleteUrlResponse>,
+  input: __S(1760, __c55, 0) as any as S.Schema<DeleteUrlRequest>,
+  output: __S(448, __c14, 0) as any as S.Schema<DeleteUrlResponse>,
   errors: [BadRequest, NotFound],
   serviceErrors: PrismaServiceErrors,
   protocol: PrismaProtocol,
@@ -3334,8 +3425,8 @@ export const getBranch: API.OperationMethod<
   GetBranchError,
   PrismaOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(896, __c56, 0) as any as S.Schema<GetBranchRequest>,
-  output: __S(403, __c25, 3) as any as S.Schema<GetBranchResponse>,
+  input: __S(1792, __c56, 0) as any as S.Schema<GetBranchRequest>,
+  output: __S(803, __c25, 3) as any as S.Schema<GetBranchResponse>,
   errors: [BadRequest, NotFound],
   serviceErrors: PrismaServiceErrors,
   protocol: PrismaProtocol,
@@ -3352,8 +3443,8 @@ export const getBuild: API.OperationMethod<
   GetBuildError,
   PrismaOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(912, __c57, 0) as any as S.Schema<GetBuildRequest>,
-  output: __S(916, __c57, 4) as any as S.Schema<GetBuildResponse>,
+  input: __S(1824, __c57, 0) as any as S.Schema<GetBuildRequest>,
+  output: __S(1828, __c57, 4) as any as S.Schema<GetBuildResponse>,
   errors: [BadRequest, NotFound],
   serviceErrors: PrismaServiceErrors,
   protocol: PrismaProtocol,
@@ -3370,8 +3461,8 @@ export const getBuildLogs: API.OperationMethod<
   GetBuildLogsError,
   PrismaOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(928, __c58, 0) as any as S.Schema<GetBuildLogsRequest>,
-  output: __S(933, __c58, 5) as any as S.Schema<GetBuildLogsResponse>,
+  input: __S(1856, __c58, 0) as any as S.Schema<GetBuildLogsRequest>,
+  output: __S(1861, __c58, 5) as any as S.Schema<GetBuildLogsResponse>,
   errors: [BadRequest, NotFound, UnprocessableEntity],
   serviceErrors: PrismaServiceErrors,
   protocol: PrismaProtocol,
@@ -3388,8 +3479,8 @@ export const getBuilds: API.OperationMethod<
   GetBuildsError,
   PrismaOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(960, __c60, 0) as any as S.Schema<GetBuildsRequest>,
-  output: __S(962, __c60, 2) as any as S.Schema<GetBuildsResponse>,
+  input: __S(1920, __c60, 0) as any as S.Schema<GetBuildsRequest>,
+  output: __S(1922, __c60, 2) as any as S.Schema<GetBuildsResponse>,
   errors: [BadRequest, NotFound, UnprocessableEntity],
   serviceErrors: PrismaServiceErrors,
   protocol: PrismaProtocol,
@@ -3406,8 +3497,8 @@ export const getDeployment: API.OperationMethod<
   GetDeploymentError,
   PrismaOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(992, __c62, 0) as any as S.Schema<GetDeploymentRequest>,
-  output: __S(996, __c62, 4) as any as S.Schema<GetDeploymentResponse>,
+  input: __S(1984, __c62, 0) as any as S.Schema<GetDeploymentRequest>,
+  output: __S(1988, __c62, 4) as any as S.Schema<GetDeploymentResponse>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: PrismaServiceErrors,
   protocol: PrismaProtocol,
@@ -3424,14 +3515,37 @@ export const getDeploymentLogs: API.OperationMethod<
   GetDeploymentLogsError,
   PrismaOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1008, __c63, 0) as any as S.Schema<GetDeploymentLogsRequest>,
-  output: __S(224, __c14, 0) as any as S.Schema<GetDeploymentLogsResponse>,
+  input: __S(2016, __c63, 0) as any as S.Schema<GetDeploymentLogsRequest>,
+  output: __S(448, __c14, 0) as any as S.Schema<GetDeploymentLogsResponse>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: PrismaServiceErrors,
   protocol: PrismaProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "GetDeploymentLogs",
+}));
+
+export type GetDeploymentMetricsError =
+  | BadRequest
+  | Forbidden
+  | NotFound
+  | UnprocessableEntity
+  | PrismaOpError;
+/** Get deployment metrics U+26A0 Experimental endpoint: this API is in active development and may change at any time without notice. U+26A0 Returns per-workload usage totals, usage rates, requests per second (RPS), per-vCPU utilization, and memory held for a Compute deployment over the requested lookback window. */
+export const getDeploymentMetrics: API.OperationMethod<
+  GetDeploymentMetricsRequest,
+  GetDeploymentMetricsResponse,
+  GetDeploymentMetricsError,
+  PrismaOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(2048, __c64, 0) as any as S.Schema<GetDeploymentMetricsRequest>,
+  output: __S(2064, __c64, 16) as any as S.Schema<GetDeploymentMetricsResponse>,
+  errors: [BadRequest, Forbidden, NotFound, UnprocessableEntity],
+  serviceErrors: PrismaServiceErrors,
+  protocol: PrismaProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "GetDeploymentMetrics",
 }));
 
 export type GetDomainError = BadRequest | Forbidden | NotFound | PrismaOpError;
@@ -3442,8 +3556,8 @@ export const getDomain: API.OperationMethod<
   GetDomainError,
   PrismaOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1024, __c64, 0) as any as S.Schema<GetDomainRequest>,
-  output: __S(304, __c19, 0) as any as S.Schema<GetDomainResponse>,
+  input: __S(2080, __c65, 0) as any as S.Schema<GetDomainRequest>,
+  output: __S(608, __c19, 0) as any as S.Schema<GetDomainResponse>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: PrismaServiceErrors,
   protocol: PrismaProtocol,
@@ -3460,8 +3574,8 @@ export const getDomainOwnership: API.OperationMethod<
   GetDomainOwnershipError,
   PrismaOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1040, __c65, 0) as any as S.Schema<GetDomainOwnershipRequest>,
-  output: __S(256, __c16, 0) as any as S.Schema<GetDomainOwnershipResponse>,
+  input: __S(2112, __c66, 0) as any as S.Schema<GetDomainOwnershipRequest>,
+  output: __S(512, __c16, 0) as any as S.Schema<GetDomainOwnershipResponse>,
   errors: [BadRequest, NotFound],
   serviceErrors: PrismaServiceErrors,
   protocol: PrismaProtocol,
@@ -3482,8 +3596,8 @@ export const getEnvironmentVariable: API.OperationMethod<
   GetEnvironmentVariableError,
   PrismaOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1056, __c66, 0) as any as S.Schema<GetEnvironmentVariableRequest>,
-  output: __S(368, __c23, 0) as any as S.Schema<GetEnvironmentVariableResponse>,
+  input: __S(2144, __c67, 0) as any as S.Schema<GetEnvironmentVariableRequest>,
+  output: __S(736, __c23, 0) as any as S.Schema<GetEnvironmentVariableResponse>,
   errors: [BadRequest, NotFound, UnprocessableEntity],
   serviceErrors: PrismaServiceErrors,
   protocol: PrismaProtocol,
@@ -3504,8 +3618,8 @@ export const getEnvironmentVariables: API.OperationMethod<
   GetEnvironmentVariablesError,
   PrismaOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1072, __c67, 0) as any as S.Schema<GetEnvironmentVariablesRequest>,
-  output: __S(1074, __c67, 2) as any as S.Schema<GetEnvironmentVariablesResponse>,
+  input: __S(2176, __c68, 0) as any as S.Schema<GetEnvironmentVariablesRequest>,
+  output: __S(2178, __c68, 2) as any as S.Schema<GetEnvironmentVariablesResponse>,
   errors: [NotFound, BadRequest, UnprocessableEntity],
   serviceErrors: PrismaServiceErrors,
   protocol: PrismaProtocol,
@@ -3526,8 +3640,8 @@ export const getProjectBranchAlchemyStateStateStacks: API.OperationMethod<
   GetProjectBranchAlchemyStateStateStacksError,
   PrismaOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1088, __c68, 0) as any as S.Schema<GetProjectBranchAlchemyStateStateStacksRequest>,
-  output: __S(1104, __c69, 0) as any as S.Schema<GetProjectBranchAlchemyStateStateStacksResponse>,
+  input: __S(2208, __c69, 0) as any as S.Schema<GetProjectBranchAlchemyStateStateStacksRequest>,
+  output: __S(2240, __c70, 0) as any as S.Schema<GetProjectBranchAlchemyStateStateStacksResponse>,
   errors: [BadRequest, NotFound, Conflict],
   serviceErrors: PrismaServiceErrors,
   protocol: PrismaProtocol,
@@ -3549,13 +3663,13 @@ export const getProjectBranchAlchemyStateStateStackStageOutput: API.OperationMet
   PrismaOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    1120,
-    __c70,
+    2272,
+    __c71,
     0,
   ) as any as S.Schema<GetProjectBranchAlchemyStateStateStackStageOutputRequest>,
   output: __S(
-    1136,
-    __c71,
+    2304,
+    __c72,
     0,
   ) as any as S.Schema<GetProjectBranchAlchemyStateStateStackStageOutputResponse>,
   errors: [BadRequest, NotFound, Conflict],
@@ -3579,13 +3693,13 @@ export const getProjectBranchAlchemyStateStateStackStageReplacedResources: API.O
   PrismaOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    1152,
-    __c72,
+    2336,
+    __c73,
     0,
   ) as any as S.Schema<GetProjectBranchAlchemyStateStateStackStageReplacedResourcesRequest>,
   output: __S(
-    1153,
-    __c72,
+    2337,
+    __c73,
     1,
   ) as any as S.Schema<GetProjectBranchAlchemyStateStateStackStageReplacedResourcesResponse>,
   errors: [BadRequest, NotFound, Conflict],
@@ -3609,13 +3723,13 @@ export const getProjectBranchAlchemyStateStateStackStageResource: API.OperationM
   PrismaOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    1168,
-    __c73,
+    2368,
+    __c74,
     0,
   ) as any as S.Schema<GetProjectBranchAlchemyStateStateStackStageResourceRequest>,
   output: __S(
-    1136,
-    __c71,
+    2304,
+    __c72,
     0,
   ) as any as S.Schema<GetProjectBranchAlchemyStateStateStackStageResourceResponse>,
   errors: [BadRequest, NotFound, Conflict],
@@ -3639,13 +3753,13 @@ export const getProjectBranchAlchemyStateStateStackStageResources: API.Operation
   PrismaOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    1184,
-    __c74,
+    2400,
+    __c75,
     0,
   ) as any as S.Schema<GetProjectBranchAlchemyStateStateStackStageResourcesRequest>,
   output: __S(
-    1104,
-    __c69,
+    2240,
+    __c70,
     0,
   ) as any as S.Schema<GetProjectBranchAlchemyStateStateStackStageResourcesResponse>,
   errors: [BadRequest, NotFound, Conflict],
@@ -3669,13 +3783,13 @@ export const getProjectBranchAlchemyStateStateStackStages: API.OperationMethod<
   PrismaOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    1200,
-    __c75,
+    2432,
+    __c76,
     0,
   ) as any as S.Schema<GetProjectBranchAlchemyStateStateStackStagesRequest>,
   output: __S(
-    1104,
-    __c69,
+    2240,
+    __c70,
     0,
   ) as any as S.Schema<GetProjectBranchAlchemyStateStateStackStagesResponse>,
   errors: [BadRequest, NotFound, Conflict],
@@ -3694,8 +3808,8 @@ export const getProjectBranchAlchemyStateVersion: API.OperationMethod<
   GetProjectBranchAlchemyStateVersionError,
   PrismaOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1216, __c76, 0) as any as S.Schema<GetProjectBranchAlchemyStateVersionRequest>,
-  output: __S(1217, __c76, 1) as any as S.Schema<GetProjectBranchAlchemyStateVersionResponse>,
+  input: __S(2464, __c77, 0) as any as S.Schema<GetProjectBranchAlchemyStateVersionRequest>,
+  output: __S(2465, __c77, 1) as any as S.Schema<GetProjectBranchAlchemyStateVersionResponse>,
   errors: [],
   serviceErrors: PrismaServiceErrors,
   protocol: PrismaProtocol,
@@ -3712,8 +3826,8 @@ export const getProjectBranchApplicationTopology: API.OperationMethod<
   GetProjectBranchApplicationTopologyError,
   PrismaOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1232, __c77, 0) as any as S.Schema<GetProjectBranchApplicationTopologyRequest>,
-  output: __S(1256, __c78, 8) as any as S.Schema<GetProjectBranchApplicationTopologyResponse>,
+  input: __S(2496, __c78, 0) as any as S.Schema<GetProjectBranchApplicationTopologyRequest>,
+  output: __S(2536, __c79, 8) as any as S.Schema<GetProjectBranchApplicationTopologyResponse>,
   errors: [BadRequest, NotFound],
   serviceErrors: PrismaServiceErrors,
   protocol: PrismaProtocol,
@@ -3730,8 +3844,8 @@ export const getProjectBranchUrls: API.OperationMethod<
   GetProjectBranchUrlsError,
   PrismaOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1264, __c79, 0) as any as S.Schema<GetProjectBranchUrlsRequest>,
-  output: __S(1297, __c81, 1) as any as S.Schema<GetProjectBranchUrlsResponse>,
+  input: __S(2560, __c80, 0) as any as S.Schema<GetProjectBranchUrlsRequest>,
+  output: __S(2625, __c82, 1) as any as S.Schema<GetProjectBranchUrlsResponse>,
   errors: [BadRequest, NotFound],
   serviceErrors: PrismaServiceErrors,
   protocol: PrismaProtocol,
@@ -3752,8 +3866,8 @@ export const getScmInstallationRepositories: API.OperationMethod<
   GetScmInstallationRepositoriesError,
   PrismaOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1312, __c82, 0) as any as S.Schema<GetScmInstallationRepositoriesRequest>,
-  output: __S(1315, __c82, 3) as any as S.Schema<GetScmInstallationRepositoriesResponse>,
+  input: __S(2656, __c83, 0) as any as S.Schema<GetScmInstallationRepositoriesRequest>,
+  output: __S(2659, __c83, 3) as any as S.Schema<GetScmInstallationRepositoriesResponse>,
   errors: [BadRequest, NotFound, UnprocessableEntity],
   serviceErrors: PrismaServiceErrors,
   protocol: PrismaProtocol,
@@ -3770,8 +3884,8 @@ export const getScmInstallations: API.OperationMethod<
   GetScmInstallationsError,
   PrismaOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1328, __c83, 0) as any as S.Schema<GetScmInstallationsRequest>,
-  output: __S(1331, __c83, 3) as any as S.Schema<GetScmInstallationsResponse>,
+  input: __S(2688, __c84, 0) as any as S.Schema<GetScmInstallationsRequest>,
+  output: __S(2691, __c84, 3) as any as S.Schema<GetScmInstallationsResponse>,
   errors: [BadRequest, UnprocessableEntity],
   serviceErrors: PrismaServiceErrors,
   protocol: PrismaProtocol,
@@ -3788,8 +3902,8 @@ export const getService: API.OperationMethod<
   GetServiceError,
   PrismaOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1344, __c84, 0) as any as S.Schema<GetServiceRequest>,
-  output: __S(496, __c31, 0) as any as S.Schema<GetServiceResponse>,
+  input: __S(2720, __c85, 0) as any as S.Schema<GetServiceRequest>,
+  output: __S(992, __c31, 0) as any as S.Schema<GetServiceResponse>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: PrismaServiceErrors,
   protocol: PrismaProtocol,
@@ -3811,8 +3925,8 @@ export const getServiceDeployments: API.OperationMethod<
   GetServiceDeploymentsError,
   PrismaOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1360, __c85, 0) as any as S.Schema<GetServiceDeploymentsRequest>,
-  output: __S(1363, __c85, 3) as any as S.Schema<GetServiceDeploymentsResponse>,
+  input: __S(2752, __c86, 0) as any as S.Schema<GetServiceDeploymentsRequest>,
+  output: __S(2755, __c86, 3) as any as S.Schema<GetServiceDeploymentsResponse>,
   errors: [BadRequest, Forbidden, NotFound, UnprocessableEntity],
   serviceErrors: PrismaServiceErrors,
   protocol: PrismaProtocol,
@@ -3829,8 +3943,8 @@ export const getServiceDomains: API.OperationMethod<
   GetServiceDomainsError,
   PrismaOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1376, __c86, 0) as any as S.Schema<GetServiceDomainsRequest>,
-  output: __S(1378, __c86, 2) as any as S.Schema<GetServiceDomainsResponse>,
+  input: __S(2784, __c87, 0) as any as S.Schema<GetServiceDomainsRequest>,
+  output: __S(2786, __c87, 2) as any as S.Schema<GetServiceDomainsResponse>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: PrismaServiceErrors,
   protocol: PrismaProtocol,
@@ -3852,8 +3966,8 @@ export const getServices: API.OperationMethod<
   GetServicesError,
   PrismaOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1392, __c87, 0) as any as S.Schema<GetServicesRequest>,
-  output: __S(1394, __c87, 2) as any as S.Schema<GetServicesResponse>,
+  input: __S(2816, __c88, 0) as any as S.Schema<GetServicesRequest>,
+  output: __S(2818, __c88, 2) as any as S.Schema<GetServicesResponse>,
   errors: [BadRequest, NotFound, Forbidden, UnprocessableEntity],
   serviceErrors: PrismaServiceErrors,
   protocol: PrismaProtocol,
@@ -3870,8 +3984,8 @@ export const getServiceUrls: API.OperationMethod<
   GetServiceUrlsError,
   PrismaOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1408, __c88, 0) as any as S.Schema<GetServiceUrlsRequest>,
-  output: __S(1297, __c81, 1) as any as S.Schema<GetServiceUrlsResponse>,
+  input: __S(2848, __c89, 0) as any as S.Schema<GetServiceUrlsRequest>,
+  output: __S(2625, __c82, 1) as any as S.Schema<GetServiceUrlsResponse>,
   errors: [BadRequest, NotFound],
   serviceErrors: PrismaServiceErrors,
   protocol: PrismaProtocol,
@@ -3892,8 +4006,8 @@ export const getSourceRepositories: API.OperationMethod<
   GetSourceRepositoriesError,
   PrismaOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1424, __c89, 0) as any as S.Schema<GetSourceRepositoriesRequest>,
-  output: __S(1426, __c89, 2) as any as S.Schema<GetSourceRepositoriesResponse>,
+  input: __S(2880, __c90, 0) as any as S.Schema<GetSourceRepositoriesRequest>,
+  output: __S(2882, __c90, 2) as any as S.Schema<GetSourceRepositoriesResponse>,
   errors: [BadRequest, NotFound, UnprocessableEntity],
   serviceErrors: PrismaServiceErrors,
   protocol: PrismaProtocol,
@@ -3910,8 +4024,8 @@ export const getSourceRepository: API.OperationMethod<
   GetSourceRepositoryError,
   PrismaOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1440, __c90, 0) as any as S.Schema<GetSourceRepositoryRequest>,
-  output: __S(656, __c41, 0) as any as S.Schema<GetSourceRepositoryResponse>,
+  input: __S(2912, __c91, 0) as any as S.Schema<GetSourceRepositoryRequest>,
+  output: __S(1312, __c41, 0) as any as S.Schema<GetSourceRepositoryResponse>,
   errors: [BadRequest, NotFound],
   serviceErrors: PrismaServiceErrors,
   protocol: PrismaProtocol,
@@ -3928,8 +4042,8 @@ export const getUrl: API.OperationMethod<
   GetUrlError,
   PrismaOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1456, __c91, 0) as any as S.Schema<GetUrlRequest>,
-  output: __S(608, __c38, 0) as any as S.Schema<GetUrlResponse>,
+  input: __S(2944, __c92, 0) as any as S.Schema<GetUrlRequest>,
+  output: __S(1216, __c38, 0) as any as S.Schema<GetUrlResponse>,
   errors: [BadRequest, NotFound],
   serviceErrors: PrismaServiceErrors,
   protocol: PrismaProtocol,
@@ -3950,8 +4064,8 @@ export const getWorkspaceDomainOwnerships: API.OperationMethod<
   GetWorkspaceDomainOwnershipsError,
   PrismaOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1472, __c92, 0) as any as S.Schema<GetWorkspaceDomainOwnershipsRequest>,
-  output: __S(1474, __c92, 2) as any as S.Schema<GetWorkspaceDomainOwnershipsResponse>,
+  input: __S(2976, __c93, 0) as any as S.Schema<GetWorkspaceDomainOwnershipsRequest>,
+  output: __S(2978, __c93, 2) as any as S.Schema<GetWorkspaceDomainOwnershipsResponse>,
   errors: [BadRequest, NotFound, UnprocessableEntity],
   serviceErrors: PrismaServiceErrors,
   protocol: PrismaProtocol,
@@ -3972,8 +4086,8 @@ export const getWorkspaceDomainOwnershipsVerification: API.OperationMethod<
   GetWorkspaceDomainOwnershipsVerificationError,
   PrismaOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1488, __c93, 0) as any as S.Schema<GetWorkspaceDomainOwnershipsVerificationRequest>,
-  output: __S(1489, __c93, 1) as any as S.Schema<GetWorkspaceDomainOwnershipsVerificationResponse>,
+  input: __S(3008, __c94, 0) as any as S.Schema<GetWorkspaceDomainOwnershipsVerificationRequest>,
+  output: __S(3009, __c94, 1) as any as S.Schema<GetWorkspaceDomainOwnershipsVerificationResponse>,
   errors: [BadRequest, NotFound, UnprocessableEntity],
   serviceErrors: PrismaServiceErrors,
   protocol: PrismaProtocol,
@@ -3990,8 +4104,8 @@ export const putBuildResource: API.OperationMethod<
   PutBuildResourceError,
   PrismaOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1504, __c94, 0) as any as S.Schema<PutBuildResourceRequest>,
-  output: __S(224, __c14, 0) as any as S.Schema<PutBuildResourceResponse>,
+  input: __S(3040, __c95, 0) as any as S.Schema<PutBuildResourceRequest>,
+  output: __S(448, __c14, 0) as any as S.Schema<PutBuildResourceResponse>,
   errors: [BadRequest, NotFound],
   serviceErrors: PrismaServiceErrors,
   protocol: PrismaProtocol,
@@ -4013,13 +4127,13 @@ export const putProjectBranchAlchemyStateStateStackStageOutput: API.OperationMet
   PrismaOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    1520,
-    __c95,
+    3072,
+    __c96,
     0,
   ) as any as S.Schema<PutProjectBranchAlchemyStateStateStackStageOutputRequest>,
   output: __S(
-    1136,
-    __c71,
+    2304,
+    __c72,
     0,
   ) as any as S.Schema<PutProjectBranchAlchemyStateStateStackStageOutputResponse>,
   errors: [BadRequest, NotFound, Conflict],
@@ -4043,13 +4157,13 @@ export const putProjectBranchAlchemyStateStateStackStageResource: API.OperationM
   PrismaOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    1536,
-    __c96,
+    3104,
+    __c97,
     0,
   ) as any as S.Schema<PutProjectBranchAlchemyStateStateStackStageResourceRequest>,
   output: __S(
-    1136,
-    __c71,
+    2304,
+    __c72,
     0,
   ) as any as S.Schema<PutProjectBranchAlchemyStateStateStackStageResourceResponse>,
   errors: [BadRequest, NotFound, Conflict],
@@ -4072,8 +4186,8 @@ export const putProjectBranchApplicationTopology: API.OperationMethod<
   PutProjectBranchApplicationTopologyError,
   PrismaOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1552, __c97, 0) as any as S.Schema<PutProjectBranchApplicationTopologyRequest>,
-  output: __S(1256, __c78, 8) as any as S.Schema<PutProjectBranchApplicationTopologyResponse>,
+  input: __S(3136, __c98, 0) as any as S.Schema<PutProjectBranchApplicationTopologyRequest>,
+  output: __S(2536, __c79, 8) as any as S.Schema<PutProjectBranchApplicationTopologyResponse>,
   errors: [BadRequest, NotFound, UnprocessableEntity],
   serviceErrors: PrismaServiceErrors,
   protocol: PrismaProtocol,
@@ -4095,8 +4209,8 @@ export const updateBranch: API.OperationMethod<
   UpdateBranchError,
   PrismaOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1568, __c98, 0) as any as S.Schema<UpdateBranchRequest>,
-  output: __S(403, __c25, 3) as any as S.Schema<UpdateBranchResponse>,
+  input: __S(3168, __c99, 0) as any as S.Schema<UpdateBranchRequest>,
+  output: __S(803, __c25, 3) as any as S.Schema<UpdateBranchResponse>,
   errors: [BadRequest, NotFound, Conflict, UnprocessableEntity],
   serviceErrors: PrismaServiceErrors,
   protocol: PrismaProtocol,
@@ -4113,8 +4227,8 @@ export const updateBuild: API.OperationMethod<
   UpdateBuildError,
   PrismaOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1584, __c99, 0) as any as S.Schema<UpdateBuildRequest>,
-  output: __S(176, __c11, 0) as any as S.Schema<UpdateBuildResponse>,
+  input: __S(3200, __c100, 0) as any as S.Schema<UpdateBuildRequest>,
+  output: __S(352, __c11, 0) as any as S.Schema<UpdateBuildResponse>,
   errors: [BadRequest, NotFound, Conflict],
   serviceErrors: PrismaServiceErrors,
   protocol: PrismaProtocol,
@@ -4135,8 +4249,8 @@ export const updateEnvironmentVariable: API.OperationMethod<
   UpdateEnvironmentVariableError,
   PrismaOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1600, __c100, 0) as any as S.Schema<UpdateEnvironmentVariableRequest>,
-  output: __S(368, __c23, 0) as any as S.Schema<UpdateEnvironmentVariableResponse>,
+  input: __S(3232, __c101, 0) as any as S.Schema<UpdateEnvironmentVariableRequest>,
+  output: __S(736, __c23, 0) as any as S.Schema<UpdateEnvironmentVariableResponse>,
   errors: [BadRequest, NotFound, UnprocessableEntity],
   serviceErrors: PrismaServiceErrors,
   protocol: PrismaProtocol,
@@ -4153,8 +4267,8 @@ export const updateProjectBranchAlchemyStateLease: API.OperationMethod<
   UpdateProjectBranchAlchemyStateLeaseError,
   PrismaOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1616, __c101, 0) as any as S.Schema<UpdateProjectBranchAlchemyStateLeaseRequest>,
-  output: __S(433, __c27, 1) as any as S.Schema<UpdateProjectBranchAlchemyStateLeaseResponse>,
+  input: __S(3264, __c102, 0) as any as S.Schema<UpdateProjectBranchAlchemyStateLeaseRequest>,
+  output: __S(865, __c27, 1) as any as S.Schema<UpdateProjectBranchAlchemyStateLeaseResponse>,
   errors: [BadRequest, NotFound],
   serviceErrors: PrismaServiceErrors,
   protocol: PrismaProtocol,
@@ -4177,8 +4291,8 @@ export const updateService: API.OperationMethod<
   UpdateServiceError,
   PrismaOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1632, __c102, 0) as any as S.Schema<UpdateServiceRequest>,
-  output: __S(496, __c31, 0) as any as S.Schema<UpdateServiceResponse>,
+  input: __S(3296, __c103, 0) as any as S.Schema<UpdateServiceRequest>,
+  output: __S(992, __c31, 0) as any as S.Schema<UpdateServiceResponse>,
   errors: [BadRequest, Forbidden, NotFound, Conflict, UnprocessableEntity],
   serviceErrors: PrismaServiceErrors,
   protocol: PrismaProtocol,
@@ -4204,8 +4318,8 @@ export const updateUrl: API.OperationMethod<
   UpdateUrlError,
   PrismaOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1648, __c103, 0) as any as S.Schema<UpdateUrlRequest>,
-  output: __S(608, __c38, 0) as any as S.Schema<UpdateUrlResponse>,
+  input: __S(3328, __c104, 0) as any as S.Schema<UpdateUrlRequest>,
+  output: __S(1216, __c38, 0) as any as S.Schema<UpdateUrlResponse>,
   errors: [
     BadRequest,
     NotFound,
@@ -4232,7 +4346,7 @@ function __c0(j: number): any {
           code: S.String,
           message: S.String,
           hint: S.optional(S.String),
-          verification: S.optional(__S(16, __c1, 0)),
+          verification: S.optional(__S(32, __c1, 0)),
         }),
       ).annotate({ identifier: "Error404BodyError" });
     case 1:
@@ -4264,7 +4378,7 @@ function __c2(j: number): any {
       return S.suspend(() =>
         S.Struct({
           success: S.Boolean,
-          error: __S(32, __c2, 0),
+          error: __S(64, __c2, 0),
           data: S.Unknown,
         }),
       ).annotate({ identifier: "Error400Body" });
@@ -4287,7 +4401,7 @@ function __c3(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          error: __S(48, __c3, 0),
+          error: __S(96, __c3, 0),
         }),
       ).annotate({ identifier: "Error409Body" });
   }
@@ -4300,13 +4414,13 @@ function __c4(j: number): any {
           code: S.String,
           message: S.String,
           hint: S.optional(S.String),
-          verification: S.optional(__S(16, __c1, 0)),
+          verification: S.optional(__S(32, __c1, 0)),
         }),
       ).annotate({ identifier: "Error409BodyError2" });
     case 1:
       return S.suspend(() =>
         S.Struct({
-          error: __S(64, __c4, 0),
+          error: __S(128, __c4, 0),
         }),
       ).annotate({ identifier: "Error409Body2" });
   }
@@ -4330,7 +4444,7 @@ function __c5(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          data: __S(81, __c5, 1),
+          data: __S(161, __c5, 1),
         }),
       ).annotate({ identifier: "CreateAuthGithubActionsPostgresResponse" });
   }
@@ -4361,7 +4475,7 @@ function __c7(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          data: __S(112, __c7, 0),
+          data: __S(224, __c7, 0),
         }),
       ).annotate({ identifier: "CreateAuthGithubActionsTokenResponse" });
   }
@@ -4391,7 +4505,7 @@ function __c9(j: number): any {
           source: S.String,
           commitSha: S.String,
           branchName: S.String,
-          runIdentity: S.optional(__S(144, __c9, 0)),
+          runIdentity: S.optional(__S(288, __c9, 0)),
           externalLogUrl: S.optional(S.String),
           projectId: S.optional(S.String),
           branchId: S.optional(S.String),
@@ -4431,7 +4545,7 @@ function __c11(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          data: __S(160, __c10, 0),
+          data: __S(320, __c10, 0),
         }),
       ).annotate({ identifier: "CreateBuildResponse" });
   }
@@ -4453,7 +4567,7 @@ function __c12(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          data: __S(193, __c12, 1),
+          data: __S(385, __c12, 1),
         }),
       ).annotate({ identifier: "CreateDeploymentStartResponse" });
   }
@@ -4495,7 +4609,7 @@ function __c16(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          data: __S(272, __c17, 0),
+          data: __S(544, __c17, 0),
         }),
       ).annotate({ identifier: "CreateDomainOwnershipVerifyResponse" });
   }
@@ -4509,7 +4623,7 @@ function __c17(j: number): any {
           type: S.String,
           workspaceId: S.String,
           domain: S.String,
-          verification: __S(16, __c1, 0),
+          verification: __S(32, __c1, 0),
           status: S.String,
           expiresAt: S.NullOr(S.String),
           verificationRecordLastSeenAt: S.NullOr(S.String),
@@ -4535,7 +4649,7 @@ function __c19(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          data: __S(322, __c20, 2),
+          data: __S(642, __c20, 2),
         }),
       ).annotate({ identifier: "CreateDomainRetryResponse" });
   }
@@ -4552,7 +4666,7 @@ function __c20(j: number): any {
         }),
       ).annotate({ identifier: "CreateDomainRetryResponseDataDnsRecordsItem" });
     case 1:
-      return S.Array(__S(320, __c20, 0));
+      return S.Array(__S(640, __c20, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
@@ -4569,7 +4683,7 @@ function __c20(j: number): any {
           certExpiresAt: S.NullOr(S.String),
           createdAt: S.String,
           updatedAt: S.String,
-          dnsRecords: __S(321, __c20, 1),
+          dnsRecords: __S(641, __c20, 1),
         }),
       ).annotate({ identifier: "CreateDomainRetryResponseData" });
   }
@@ -4613,7 +4727,7 @@ function __c23(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          data: __S(352, __c22, 0),
+          data: __S(704, __c22, 0),
         }),
       ).annotate({ identifier: "CreateEnvironmentVariableResponse" });
   }
@@ -4659,14 +4773,14 @@ function __c25(j: number): any {
           role: S.String,
           createdAt: S.String,
           updatedAt: S.String,
-          project: __S(400, __c25, 0),
-          variableGroup: __S(401, __c25, 1),
+          project: __S(800, __c25, 0),
+          variableGroup: __S(801, __c25, 1),
         }),
       ).annotate({ identifier: "CreateProjectBranchResponseData" });
     case 3:
       return S.suspend(() =>
         S.Struct({
-          data: __S(402, __c25, 2),
+          data: __S(802, __c25, 2),
         }),
       ).annotate({ identifier: "CreateProjectBranchResponse" });
   }
@@ -4704,7 +4818,7 @@ function __c27(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          data: __S(432, __c27, 0),
+          data: __S(864, __c27, 0),
         }),
       ).annotate({ identifier: "CreateProjectBranchAlchemyStateLeaseResponse" });
   }
@@ -4736,7 +4850,7 @@ function __c28(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          data: __S(449, __c28, 1),
+          data: __S(897, __c28, 1),
         }),
       ).annotate({ identifier: "CreateScmInstallationsInstallIntentResponse" });
   }
@@ -4772,7 +4886,7 @@ function __c30(j: number): any {
           type: S.String,
           url: S.String,
           name: S.String,
-          region: __S(480, __c30, 0),
+          region: __S(960, __c30, 0),
           projectId: S.String,
           branchId: S.NullOr(S.String),
           latestDeploymentId: S.NullOr(S.String),
@@ -4788,7 +4902,7 @@ function __c31(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          data: __S(481, __c30, 1),
+          data: __S(961, __c30, 1),
         }),
       ).annotate({ identifier: "CreateServiceResponse" });
   }
@@ -4828,7 +4942,7 @@ function __c34(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          data: __S(544, __c34, 0),
+          data: __S(1088, __c34, 0),
         }),
       ).annotate({ identifier: "CreateServicePromoteResponse" });
   }
@@ -4888,7 +5002,7 @@ function __c37(j: number): any {
         }),
       ).annotate({ identifier: "CreateServiceUrlResponseDataRecordsItem" });
     case 3:
-      return S.Array(__S(594, __c37, 2));
+      return S.Array(__S(1186, __c37, 2));
     case 4:
       return S.suspend(() =>
         S.Struct({
@@ -4930,14 +5044,14 @@ function __c37(j: number): any {
           status: S.String,
           state: S.String,
           certificateLimitResetsAt: S.NullOr(S.String),
-          conditions: __S(592, __c37, 0),
+          conditions: __S(1184, __c37, 0),
           firstUnmetCondition: S.NullOr(S.String),
-          ownershipExpiry: S.NullOr(__S(593, __c37, 1)),
-          records: __S(595, __c37, 3),
-          heldBy: S.NullOr(__S(596, __c37, 4)),
-          customDomain: S.NullOr(__S(597, __c37, 5)),
+          ownershipExpiry: S.NullOr(__S(1185, __c37, 1)),
+          records: __S(1187, __c37, 3),
+          heldBy: S.NullOr(__S(1188, __c37, 4)),
+          customDomain: S.NullOr(__S(1189, __c37, 5)),
           customDomainSyncError: S.NullOr(S.String),
-          switchboardDns: S.NullOr(__S(598, __c37, 6)),
+          switchboardDns: S.NullOr(__S(1190, __c37, 6)),
           setupUrl: S.NullOr(S.String),
           createdAt: S.String,
           updatedAt: S.String,
@@ -4950,7 +5064,7 @@ function __c38(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          data: __S(599, __c37, 7),
+          data: __S(1191, __c37, 7),
         }),
       ).annotate({ identifier: "CreateServiceUrlResponse" });
   }
@@ -4997,7 +5111,7 @@ function __c41(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          data: __S(640, __c40, 0),
+          data: __S(1280, __c40, 0),
           hint: S.optional(S.String),
         }),
       ).annotate({ identifier: "CreateSourceRepositoryResponse" });
@@ -5034,7 +5148,7 @@ function __c43(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          data: __S(689, __c43, 1),
+          data: __S(1377, __c43, 1),
         }),
       ).annotate({ identifier: "CreateWorkspaceResponse" });
   }
@@ -5224,7 +5338,7 @@ function __c57(j: number): any {
         }),
       ).annotate({ identifier: "GetBuildResponseDataResourcesItem" });
     case 2:
-      return S.Array(__S(913, __c57, 1));
+      return S.Array(__S(1825, __c57, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
@@ -5245,13 +5359,13 @@ function __c57(j: number): any {
           createdAt: S.String,
           startedAt: S.NullOr(S.String),
           finishedAt: S.NullOr(S.String),
-          resources: __S(914, __c57, 2),
+          resources: __S(1826, __c57, 2),
         }),
       ).annotate({ identifier: "GetBuildResponseData" });
     case 4:
       return S.suspend(() =>
         S.Struct({
-          data: __S(915, __c57, 3),
+          data: __S(1827, __c57, 3),
         }),
       ).annotate({ identifier: "GetBuildResponse" });
   }
@@ -5273,30 +5387,30 @@ function __c58(j: number): any {
         }),
       ).annotate({ identifier: "GetBuildLogsResponseDataJobStepsItem" });
     case 2:
-      return S.Array(__S(929, __c58, 1));
+      return S.Array(__S(1857, __c58, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
           name: S.String,
           url: S.String,
           conclusion: S.NullOr(S.String),
-          steps: __S(930, __c58, 2),
+          steps: __S(1858, __c58, 2),
         }),
       ).annotate({ identifier: "GetBuildLogsResponseDataJob" });
     case 4:
       return S.suspend(() =>
         S.Struct({
           buildId: S.String,
-          job: __S(931, __c58, 3),
-          lines: __S(944, __c59, 0),
+          job: __S(1859, __c58, 3),
+          lines: __S(1888, __c59, 0),
           truncated: S.Boolean,
-          errors: __S(944, __c59, 0),
+          errors: __S(1888, __c59, 0),
         }),
       ).annotate({ identifier: "GetBuildLogsResponseData" });
     case 5:
       return S.suspend(() =>
         S.Struct({
-          data: __S(932, __c58, 4),
+          data: __S(1860, __c58, 4),
         }),
       ).annotate({ identifier: "GetBuildLogsResponse" });
   }
@@ -5320,12 +5434,12 @@ function __c60(j: number): any {
         }).pipe(T.Http({ method: "GET", uri: "/v1/builds", code: 200 })),
       ).annotate({ identifier: "GetBuildsRequest" });
     case 1:
-      return S.Array(__S(160, __c10, 0));
+      return S.Array(__S(320, __c10, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          data: __S(961, __c60, 1),
-          pagination: __S(976, __c61, 0),
+          data: __S(1921, __c60, 1),
+          pagination: __S(1952, __c61, 0),
         }),
       ).annotate({ identifier: "GetBuildsResponse" });
   }
@@ -5367,15 +5481,15 @@ function __c62(j: number): any {
           foundryVersionId: S.String,
           status: S.String,
           previewDomain: S.NullOr(S.String),
-          envVars: S.optional(__S(993, __c62, 1)),
-          portMapping: S.optional(__S(994, __c62, 2)),
+          envVars: S.optional(__S(1985, __c62, 1)),
+          portMapping: S.optional(__S(1986, __c62, 2)),
           createdAt: S.String,
         }),
       ).annotate({ identifier: "GetDeploymentResponseData" });
     case 4:
       return S.suspend(() =>
         S.Struct({
-          data: __S(995, __c62, 3),
+          data: __S(1987, __c62, 3),
         }),
       ).annotate({ identifier: "GetDeploymentResponse" });
   }
@@ -5398,12 +5512,135 @@ function __c64(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          deploymentId: S.String.pipe(T.Label()),
+          range: S.optional(S.String.pipe(T.Query())),
+        }).pipe(
+          T.Http({ method: "GET", uri: "/v1/deployments/{deploymentId}/metrics", code: 200 }),
+        ),
+      ).annotate({ identifier: "GetDeploymentMetricsRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          cpuMs: S.Number,
+          runningMs: S.Number,
+          memoryGiBHours: S.Number,
+          cpuMsPerRunningSec: S.NullOr(S.Number),
+        }),
+      ).annotate({ identifier: "GetDeploymentMetricsResponseDataMetricsTotals" });
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          timestamp: S.String,
+          cpuMsPerSec: S.Number,
+          runningPct: S.Number,
+          memoryGiBSecondsPerSec: S.Number,
+        }),
+      ).annotate({ identifier: "GetDeploymentMetricsResponseDataMetricsUsageBucketsItem" });
+    case 3:
+      return S.Array(__S(2050, __c64, 2));
+    case 4:
+      return S.suspend(() =>
+        S.Struct({
+          timestamp: S.String,
+          vcpuPct: S.Number,
+        }),
+      ).annotate({ identifier: "GetDeploymentMetricsResponseDataMetricsVcpuSeriesItemPointsItem" });
+    case 5:
+      return S.Array(__S(2052, __c64, 4));
+    case 6:
+      return S.suspend(() =>
+        S.Struct({
+          vcpu: S.Number,
+          points: __S(2053, __c64, 5),
+          lastPct: S.NullOr(S.Number),
+          meanPct: S.NullOr(S.Number),
+          maxPct: S.NullOr(S.Number),
+        }),
+      ).annotate({ identifier: "GetDeploymentMetricsResponseDataMetricsVcpuSeriesItem" });
+    case 7:
+      return S.Array(__S(2054, __c64, 6));
+    case 8:
+      return S.suspend(() =>
+        S.Struct({
+          timestamp: S.String,
+          avgHeldBytes: S.Number,
+          maxHeldBytes: S.Number,
+          lastHeldBytes: S.Number,
+          configuredBytes: S.Number,
+        }),
+      ).annotate({ identifier: "GetDeploymentMetricsResponseDataMetricsMemoryBucketsItem" });
+    case 9:
+      return S.Array(__S(2056, __c64, 8));
+    case 10:
+      return S.suspend(() =>
+        S.Struct({
+          lastHeldBytes: S.NullOr(S.Number),
+          maxHeldBytes: S.NullOr(S.Number),
+          configuredBytes: S.NullOr(S.Number),
+        }),
+      ).annotate({ identifier: "GetDeploymentMetricsResponseDataMetricsMemorySummary" });
+    case 11:
+      return S.suspend(() =>
+        S.Struct({
+          timestamp: S.String,
+          requestCount: S.Number,
+          requestsPerSec: S.Number,
+        }),
+      ).annotate({ identifier: "GetDeploymentMetricsResponseDataMetricsRequestRateBucketsItem" });
+    case 12:
+      return S.Array(__S(2059, __c64, 11));
+    case 13:
+      return S.suspend(() =>
+        S.Struct({
+          totalRequests: S.Number,
+          lastRps: S.NullOr(S.Number),
+          meanRps: S.NullOr(S.Number),
+          maxRps: S.NullOr(S.Number),
+        }),
+      ).annotate({ identifier: "GetDeploymentMetricsResponseDataMetricsRequestRateSummary" });
+    case 14:
+      return S.suspend(() =>
+        S.Struct({
+          totals: __S(2049, __c64, 1),
+          usageBuckets: __S(2051, __c64, 3),
+          vcpuSeries: __S(2055, __c64, 7),
+          memoryBuckets: __S(2057, __c64, 9),
+          memorySummary: __S(2058, __c64, 10),
+          requestRateBuckets: __S(2060, __c64, 12),
+          requestRateSummary: __S(2061, __c64, 13),
+        }),
+      ).annotate({ identifier: "GetDeploymentMetricsResponseDataMetrics" });
+    case 15:
+      return S.suspend(() =>
+        S.Struct({
+          deploymentId: S.String,
+          range: S.String,
+          startDate: S.String,
+          endDate: S.String,
+          bucketSeconds: S.Number,
+          status: S.String,
+          metrics: S.NullOr(__S(2062, __c64, 14)),
+        }),
+      ).annotate({ identifier: "GetDeploymentMetricsResponseData" });
+    case 16:
+      return S.suspend(() =>
+        S.Struct({
+          data: __S(2063, __c64, 15),
+        }),
+      ).annotate({ identifier: "GetDeploymentMetricsResponse" });
+  }
+}
+function __c65(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
           domainId: S.String.pipe(T.Label()),
         }).pipe(T.Http({ method: "GET", uri: "/v1/domains/{domainId}", code: 200 })),
       ).annotate({ identifier: "GetDomainRequest" });
   }
 }
-function __c65(j: number): any {
+function __c66(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5415,7 +5652,7 @@ function __c65(j: number): any {
       ).annotate({ identifier: "GetDomainOwnershipRequest" });
   }
 }
-function __c66(j: number): any {
+function __c67(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5425,7 +5662,7 @@ function __c66(j: number): any {
       ).annotate({ identifier: "GetEnvironmentVariableRequest" });
   }
 }
-function __c67(j: number): any {
+function __c68(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5439,17 +5676,17 @@ function __c67(j: number): any {
         }).pipe(T.Http({ method: "GET", uri: "/v1/environment-variables", code: 200 })),
       ).annotate({ identifier: "GetEnvironmentVariablesRequest" });
     case 1:
-      return S.Array(__S(352, __c22, 0));
+      return S.Array(__S(704, __c22, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          data: __S(1073, __c67, 1),
-          pagination: __S(976, __c61, 0),
+          data: __S(2177, __c68, 1),
+          pagination: __S(1952, __c61, 0),
         }),
       ).annotate({ identifier: "GetEnvironmentVariablesResponse" });
   }
 }
-function __c68(j: number): any {
+function __c69(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5466,15 +5703,15 @@ function __c68(j: number): any {
       ).annotate({ identifier: "GetProjectBranchAlchemyStateStateStacksRequest" });
   }
 }
-function __c69(j: number): any {
+function __c70(j: number): any {
   switch (j) {
     case 0:
-      return S.suspend(() => __S(944, __c59, 0).pipe(T.RawResponseRoot())).annotate({
+      return S.suspend(() => __S(1888, __c59, 0).pipe(T.RawResponseRoot())).annotate({
         identifier: "GetProjectBranchAlchemyStateStateStacksResponse",
       });
   }
 }
-function __c70(j: number): any {
+function __c71(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5493,7 +5730,7 @@ function __c70(j: number): any {
       ).annotate({ identifier: "GetProjectBranchAlchemyStateStateStackStageOutputRequest" });
   }
 }
-function __c71(j: number): any {
+function __c72(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() => S.Unknown.pipe(T.RawResponseRoot())).annotate({
@@ -5501,7 +5738,7 @@ function __c71(j: number): any {
       });
   }
 }
-function __c72(j: number): any {
+function __c73(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5521,12 +5758,12 @@ function __c72(j: number): any {
         identifier: "GetProjectBranchAlchemyStateStateStackStageReplacedResourcesRequest",
       });
     case 1:
-      return S.suspend(() => __S(32, __c2, 0).pipe(T.RawResponseRoot())).annotate({
+      return S.suspend(() => __S(64, __c2, 0).pipe(T.RawResponseRoot())).annotate({
         identifier: "GetProjectBranchAlchemyStateStateStackStageReplacedResourcesResponse",
       });
   }
 }
-function __c73(j: number): any {
+function __c74(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5546,7 +5783,7 @@ function __c73(j: number): any {
       ).annotate({ identifier: "GetProjectBranchAlchemyStateStateStackStageResourceRequest" });
   }
 }
-function __c74(j: number): any {
+function __c75(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5565,7 +5802,7 @@ function __c74(j: number): any {
       ).annotate({ identifier: "GetProjectBranchAlchemyStateStateStackStageResourcesRequest" });
   }
 }
-function __c75(j: number): any {
+function __c76(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5583,7 +5820,7 @@ function __c75(j: number): any {
       ).annotate({ identifier: "GetProjectBranchAlchemyStateStateStackStagesRequest" });
   }
 }
-function __c76(j: number): any {
+function __c77(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5606,7 +5843,7 @@ function __c76(j: number): any {
       ).annotate({ identifier: "GetProjectBranchAlchemyStateVersionResponse" });
   }
 }
-function __c77(j: number): any {
+function __c78(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5623,7 +5860,7 @@ function __c77(j: number): any {
       ).annotate({ identifier: "GetProjectBranchApplicationTopologyRequest" });
   }
 }
-function __c78(j: number): any {
+function __c79(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5635,7 +5872,7 @@ function __c78(j: number): any {
         }),
       ).annotate({ identifier: "GetProjectBranchApplicationTopologyResponseDataNodesItem" });
     case 1:
-      return S.Array(__S(1248, __c78, 0));
+      return S.Array(__S(2528, __c79, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
@@ -5647,7 +5884,7 @@ function __c78(j: number): any {
         }),
       ).annotate({ identifier: "GetProjectBranchApplicationTopologyResponseDataPortsItem" });
     case 3:
-      return S.Array(__S(1250, __c78, 2));
+      return S.Array(__S(2530, __c79, 2));
     case 4:
       return S.suspend(() =>
         S.Struct({
@@ -5659,20 +5896,20 @@ function __c78(j: number): any {
     case 5:
       return S.suspend(() =>
         S.Struct({
-          from: __S(1252, __c78, 4),
-          to: __S(1252, __c78, 4),
+          from: __S(2532, __c79, 4),
+          to: __S(2532, __c79, 4),
           family: S.String,
           style: S.optional(S.String),
         }),
       ).annotate({ identifier: "GetProjectBranchApplicationTopologyResponseDataEdgesItem" });
     case 6:
-      return S.Array(__S(1253, __c78, 5));
+      return S.Array(__S(2533, __c79, 5));
     case 7:
       return S.suspend(() =>
         S.Struct({
-          nodes: __S(1249, __c78, 1),
-          ports: __S(1251, __c78, 3),
-          edges: __S(1254, __c78, 6),
+          nodes: __S(2529, __c79, 1),
+          ports: __S(2531, __c79, 3),
+          edges: __S(2534, __c79, 6),
           contentHash: S.optional(S.String),
           writtenAt: S.optional(S.String),
         }),
@@ -5680,12 +5917,12 @@ function __c78(j: number): any {
     case 8:
       return S.suspend(() =>
         S.Struct({
-          data: __S(1255, __c78, 7),
+          data: __S(2535, __c79, 7),
         }),
       ).annotate({ identifier: "GetProjectBranchApplicationTopologyResponse" });
   }
 }
-function __c79(j: number): any {
+function __c80(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5703,7 +5940,7 @@ function __c79(j: number): any {
       ).annotate({ identifier: "GetProjectBranchUrlsRequest" });
   }
 }
-function __c80(j: number): any {
+function __c81(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5714,20 +5951,20 @@ function __c80(j: number): any {
       ).annotate({ identifier: "GetProjectBranchUrlsResponsePagination" });
   }
 }
-function __c81(j: number): any {
+function __c82(j: number): any {
   switch (j) {
     case 0:
-      return S.Array(__S(599, __c37, 7));
+      return S.Array(__S(1191, __c37, 7));
     case 1:
       return S.suspend(() =>
         S.Struct({
-          data: __S(1296, __c81, 0),
-          pagination: __S(1280, __c80, 0),
+          data: __S(2624, __c82, 0),
+          pagination: __S(2592, __c81, 0),
         }),
       ).annotate({ identifier: "GetProjectBranchUrlsResponse" });
   }
 }
-function __c82(j: number): any {
+function __c83(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5754,17 +5991,17 @@ function __c82(j: number): any {
         }),
       ).annotate({ identifier: "GetScmInstallationRepositoriesResponseDataItem" });
     case 2:
-      return S.Array(__S(1313, __c82, 1));
+      return S.Array(__S(2657, __c83, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          data: __S(1314, __c82, 2),
-          pagination: __S(976, __c61, 0),
+          data: __S(2658, __c83, 2),
+          pagination: __S(1952, __c61, 0),
         }),
       ).annotate({ identifier: "GetScmInstallationRepositoriesResponse" });
   }
 }
-function __c83(j: number): any {
+function __c84(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5792,18 +6029,18 @@ function __c83(j: number): any {
         }),
       ).annotate({ identifier: "GetScmInstallationsResponseDataItem" });
     case 2:
-      return S.Array(__S(1329, __c83, 1));
+      return S.Array(__S(2689, __c84, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          data: __S(1330, __c83, 2),
-          pagination: __S(976, __c61, 0),
+          data: __S(2690, __c84, 2),
+          pagination: __S(1952, __c61, 0),
           hint: S.optional(S.String),
         }),
       ).annotate({ identifier: "GetScmInstallationsResponse" });
   }
 }
-function __c84(j: number): any {
+function __c85(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5813,7 +6050,7 @@ function __c84(j: number): any {
       ).annotate({ identifier: "GetServiceRequest" });
   }
 }
-function __c85(j: number): any {
+function __c86(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5835,17 +6072,17 @@ function __c85(j: number): any {
         }),
       ).annotate({ identifier: "GetServiceDeploymentsResponseDataItem" });
     case 2:
-      return S.Array(__S(1361, __c85, 1));
+      return S.Array(__S(2753, __c86, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          data: __S(1362, __c85, 2),
-          pagination: __S(976, __c61, 0),
+          data: __S(2754, __c86, 2),
+          pagination: __S(1952, __c61, 0),
         }),
       ).annotate({ identifier: "GetServiceDeploymentsResponse" });
   }
 }
-function __c86(j: number): any {
+function __c87(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5854,17 +6091,17 @@ function __c86(j: number): any {
         }).pipe(T.Http({ method: "GET", uri: "/v1/services/{serviceId}/domains", code: 200 })),
       ).annotate({ identifier: "GetServiceDomainsRequest" });
     case 1:
-      return S.Array(__S(322, __c20, 2));
+      return S.Array(__S(642, __c20, 2));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          data: __S(1377, __c86, 1),
-          pagination: __S(1280, __c80, 0),
+          data: __S(2785, __c87, 1),
+          pagination: __S(2592, __c81, 0),
         }),
       ).annotate({ identifier: "GetServiceDomainsResponse" });
   }
 }
-function __c87(j: number): any {
+function __c88(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5878,17 +6115,17 @@ function __c87(j: number): any {
         }).pipe(T.Http({ method: "GET", uri: "/v1/services", code: 200 })),
       ).annotate({ identifier: "GetServicesRequest" });
     case 1:
-      return S.Array(__S(481, __c30, 1));
+      return S.Array(__S(961, __c30, 1));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          data: __S(1393, __c87, 1),
-          pagination: __S(976, __c61, 0),
+          data: __S(2817, __c88, 1),
+          pagination: __S(1952, __c61, 0),
         }),
       ).annotate({ identifier: "GetServicesResponse" });
   }
 }
-function __c88(j: number): any {
+function __c89(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5898,7 +6135,7 @@ function __c88(j: number): any {
       ).annotate({ identifier: "GetServiceUrlsRequest" });
   }
 }
-function __c89(j: number): any {
+function __c90(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5909,17 +6146,17 @@ function __c89(j: number): any {
         }).pipe(T.Http({ method: "GET", uri: "/v1/source-repositories", code: 200 })),
       ).annotate({ identifier: "GetSourceRepositoriesRequest" });
     case 1:
-      return S.Array(__S(640, __c40, 0));
+      return S.Array(__S(1280, __c40, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          data: __S(1425, __c89, 1),
-          pagination: __S(976, __c61, 0),
+          data: __S(2881, __c90, 1),
+          pagination: __S(1952, __c61, 0),
         }),
       ).annotate({ identifier: "GetSourceRepositoriesResponse" });
   }
 }
-function __c90(j: number): any {
+function __c91(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5929,7 +6166,7 @@ function __c90(j: number): any {
       ).annotate({ identifier: "GetSourceRepositoryRequest" });
   }
 }
-function __c91(j: number): any {
+function __c92(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5939,7 +6176,7 @@ function __c91(j: number): any {
       ).annotate({ identifier: "GetUrlRequest" });
   }
 }
-function __c92(j: number): any {
+function __c93(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5957,17 +6194,17 @@ function __c92(j: number): any {
         ),
       ).annotate({ identifier: "GetWorkspaceDomainOwnershipsRequest" });
     case 1:
-      return S.Array(__S(272, __c17, 0));
+      return S.Array(__S(544, __c17, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          data: __S(1473, __c92, 1),
-          pagination: __S(976, __c61, 0),
+          data: __S(2977, __c93, 1),
+          pagination: __S(1952, __c61, 0),
         }),
       ).annotate({ identifier: "GetWorkspaceDomainOwnershipsResponse" });
   }
 }
-function __c93(j: number): any {
+function __c94(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5985,12 +6222,12 @@ function __c93(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          data: __S(16, __c1, 0),
+          data: __S(32, __c1, 0),
         }),
       ).annotate({ identifier: "GetWorkspaceDomainOwnershipsVerificationResponse" });
   }
 }
-function __c94(j: number): any {
+function __c95(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6009,7 +6246,7 @@ function __c94(j: number): any {
       ).annotate({ identifier: "PutBuildResourceRequest" });
   }
 }
-function __c95(j: number): any {
+function __c96(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6028,7 +6265,7 @@ function __c95(j: number): any {
       ).annotate({ identifier: "PutProjectBranchAlchemyStateStateStackStageOutputRequest" });
   }
 }
-function __c96(j: number): any {
+function __c97(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6048,7 +6285,7 @@ function __c96(j: number): any {
       ).annotate({ identifier: "PutProjectBranchAlchemyStateStateStackStageResourceRequest" });
   }
 }
-function __c97(j: number): any {
+function __c98(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6056,9 +6293,9 @@ function __c97(j: number): any {
           projectId: S.String.pipe(T.Label()),
           branchId: S.String.pipe(T.Label()),
           contentHash: S.optional(S.String),
-          nodes: __S(1249, __c78, 1),
-          ports: __S(1251, __c78, 3),
-          edges: __S(1254, __c78, 6),
+          nodes: __S(2529, __c79, 1),
+          ports: __S(2531, __c79, 3),
+          edges: __S(2534, __c79, 6),
         }).pipe(
           T.Http({
             method: "PUT",
@@ -6069,7 +6306,7 @@ function __c97(j: number): any {
       ).annotate({ identifier: "PutProjectBranchApplicationTopologyRequest" });
   }
 }
-function __c98(j: number): any {
+function __c99(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6080,7 +6317,7 @@ function __c98(j: number): any {
       ).annotate({ identifier: "UpdateBranchRequest" });
   }
 }
-function __c99(j: number): any {
+function __c100(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6099,7 +6336,7 @@ function __c99(j: number): any {
       ).annotate({ identifier: "UpdateBuildRequest" });
   }
 }
-function __c100(j: number): any {
+function __c101(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6112,7 +6349,7 @@ function __c100(j: number): any {
       ).annotate({ identifier: "UpdateEnvironmentVariableRequest" });
   }
 }
-function __c101(j: number): any {
+function __c102(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6130,7 +6367,7 @@ function __c101(j: number): any {
       ).annotate({ identifier: "UpdateProjectBranchAlchemyStateLeaseRequest" });
   }
 }
-function __c102(j: number): any {
+function __c103(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6144,7 +6381,7 @@ function __c102(j: number): any {
       ).annotate({ identifier: "UpdateServiceRequest" });
   }
 }
-function __c103(j: number): any {
+function __c104(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>

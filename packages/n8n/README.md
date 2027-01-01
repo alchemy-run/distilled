@@ -10,10 +10,10 @@ on docs.n8n.io loads it.
 Every operation of the spec is here, exported from the package root:
 workflows (create, update, publish, archive, transfer, history, tags, test
 runs), executions, credentials, data tables and their rows, projects and
-folders, tags, variables, users and roles, agents, source control,
-promotions, packages, security audit, insights and the instance settings
-(LDAP, SAML, OIDC, log streaming, OpenTelemetry, rate limits). The three
-operations the spec marks deprecated (`activateWorkflow`,
+folders, tags, variables, users and roles, agents, skills, execution
+limits, source control, promotions, packages, security audit, insights and
+the instance settings (LDAP, SAML, OIDC, log streaming, OpenTelemetry, rate
+limits). The three operations the spec marks deprecated (`activateWorkflow`,
 `deactivateWorkflow` and the old `GET /workflows/{id}/{versionId}`) are left
 out: use `publishWorkflow`, `unpublishWorkflow` and `getWorkflowVersion`.
 

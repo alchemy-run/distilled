@@ -165,7 +165,7 @@ export type AppPermissionsOrganizationCustomProperties = "read" | "write" | "adm
 export type AppPermissionsOrganizationCopilotSeatManagement = "read" | "write";
 /** The level of permission to grant the access token to view and manage Copilot cloud agent settings for an organization. */
 export type AppPermissionsOrganizationCopilotAgentSettings = "read" | "write";
-/** The level of permission to grant the access token to make Copilot requests billed to the organization where the app is installed. This property is in public preview and is subject to change. */
+/** The level of permission to grant the access token to make Copilot requests billed to the organization where the app is installed. */
 export type AppPermissionsOrganizationCopilotRequests = "read";
 /** The level of permission to grant the access token for managing external custom properties for repositories in an organization. */
 export type AppPermissionsOrganizationExternalPropertiesForRepos = "read" | "write" | "admin";
@@ -302,7 +302,7 @@ export interface AppPermissions {
     | AppPermissionsOrganizationCopilotAgentSettings
     | (string & {})
     | undefined;
-  /** The level of permission to grant the access token to make Copilot requests billed to the organization where the app is installed. This property is in public preview and is subject to change. */
+  /** The level of permission to grant the access token to make Copilot requests billed to the organization where the app is installed. */
   organization_copilot_requests?:
     | AppPermissionsOrganizationCopilotRequests
     | (string & {})
@@ -456,7 +456,7 @@ export interface CreateFromManifestResponse {
   installations_count?: number | undefined;
   client_secret: Redacted.Redacted<string>;
   webhook_secret: Redacted.Redacted<string> | null;
-  pem: string;
+  pem: Redacted.Redacted<string>;
 }
 /** List of repository names that the token should have access to */
 export type CreateInstallationAccessTokenRequestRepositoriesList = Array<string>;
@@ -3083,7 +3083,7 @@ function __c37(j: number): any {
           installations_count: S.optional(S.Number),
           client_secret: S.String.pipe(T.SensitiveValue({})),
           webhook_secret: S.NullOr(S.String).pipe(T.SensitiveValue({})),
-          pem: S.String,
+          pem: S.String.pipe(T.SensitiveValue({})),
         }),
       ).annotate({ identifier: "CreateFromManifestResponse" });
   }

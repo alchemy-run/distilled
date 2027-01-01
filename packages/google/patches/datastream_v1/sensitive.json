@@ -1,0 +1,20 @@
+{
+  "description": "`clientKey` on `ServerAndClientVerification`, `MongodbSslConfig` and `MysqlSslConfig` is the PEM-encoded private key associated with the client certificate: the Discovery document describes it as \"Input only. PEM-encoded private key associated with the client certificate\" / \"PEM-encoded private key associated with the Client Certificate\". The shared secret-name rule does not match `clientKey`, so it stays a plain string; mark it sensitive. Docs: https://cloud.google.com/datastream/docs/reference/rest/v1/projects.locations.connectionProfiles#mysqlsslconfig. Reported in #2980.",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/shapes/com.gcp.datastream_v1#ServerAndClientVerification/members/clientKey/traits/smithy.api#sensitive",
+      "value": {}
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.gcp.datastream_v1#MongodbSslConfig/members/clientKey/traits/smithy.api#sensitive",
+      "value": {}
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.gcp.datastream_v1#MysqlSslConfig/members/clientKey/traits/smithy.api#sensitive",
+      "value": {}
+    }
+  ]
+}

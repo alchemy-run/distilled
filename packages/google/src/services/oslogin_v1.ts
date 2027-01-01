@@ -103,7 +103,7 @@ export class NotFound
       details: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Array(S.Unknown)),
       body: /*@__PURE__*/ S.optional(S.Unknown),
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
-    }).pipe(C.withBadRequestError),
+    }).pipe(C.withNotFoundError),
     [{ status: 404 }],
   )
 {
@@ -139,14 +139,14 @@ export class UserCredentialMismatch
 
 /** The SSH public key information associated with a Google account. */
 export interface SshPublicKey {
-  /** Output only. The canonical resource name. */
-  name?: string | undefined;
+  /** An expiration time in microseconds since epoch. */
+  expirationTimeUsec?: bigint | undefined;
   /** Output only. The SHA-256 fingerprint of the SSH public key. */
   fingerprint?: string | undefined;
+  /** Output only. The canonical resource name. */
+  name?: string | undefined;
   /** Required. Public key text in SSH format, defined by [RFC4253](https://www.ietf.org/rfc/rfc4253.txt) section 6.6. */
   key?: string | undefined;
-  /** An expiration time in microseconds since epoch. */
-  expirationTimeUsec?: string | undefined;
 }
 export interface CreateUsersSshPublicKeysRequest extends SshPublicKey {
   /** Selector specifying which fields to include in a partial response. */
@@ -171,12 +171,12 @@ export interface DeleteUsersSshPublicKeysRequest {
 export interface GetLoginProfileUsersRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  /** Required. The unique ID for the user in format `users/{user}`. */
-  name: string;
-  /** Optional. A system ID for filtering the results of the request. */
-  systemId?: string | undefined;
   /** Required. The project ID of the Google Cloud Platform project. */
   projectId?: string | undefined;
+  /** Optional. A system ID for filtering the results of the request. */
+  systemId?: string | undefined;
+  /** Required. The unique ID for the user in format `users/{user}`. */
+  name: string;
 }
 export type SshPublicKeyMap = { [key: string]: SshPublicKey | undefined };
 export type PosixAccountOperatingSystemTypeEnum =
@@ -185,28 +185,28 @@ export type PosixAccountOperatingSystemTypeEnum =
   | "WINDOWS";
 /** The POSIX account information associated with a Google account. */
 export interface PosixAccount {
-  /** The operating system type where this account applies. */
-  operatingSystemType?: PosixAccountOperatingSystemTypeEnum | undefined;
   /** The path to the logic shell for this account. */
   shell?: string | undefined;
-  /** The GECOS (user information) entry for this account. */
-  gecos?: string | undefined;
-  /** The username of the POSIX account. */
-  username?: string | undefined;
   /** Only one POSIX account can be marked as primary. */
   primary?: boolean | undefined;
+  /** The username of the POSIX account. */
+  username?: string | undefined;
+  /** The path to the home directory for this account. */
+  homeDirectory?: string | undefined;
+  /** The default group ID. */
+  gid?: bigint | undefined;
+  /** The user ID. */
+  uid?: bigint | undefined;
   /** Output only. The canonical resource name. */
   name?: string | undefined;
-  /** The default group ID. */
-  gid?: string | undefined;
+  /** The GECOS (user information) entry for this account. */
+  gecos?: string | undefined;
   /** Output only. A POSIX account identifier. */
   accountId?: string | undefined;
   /** System identifier for which account the username or uid applies to. By default, the empty value is used. */
   systemId?: string | undefined;
-  /** The user ID. */
-  uid?: string | undefined;
-  /** The path to the home directory for this account. */
-  homeDirectory?: string | undefined;
+  /** The operating system type where this account applies. */
+  operatingSystemType?: PosixAccountOperatingSystemTypeEnum | undefined;
 }
 export type PosixAccountList = Array<PosixAccount>;
 /** The user profile information used for logging in to a virtual machine on Google Compute Engine. */
@@ -228,10 +228,10 @@ export type StringList = Array<string>;
 export interface ImportSshPublicKeyUsersRequest extends SshPublicKey {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  /** Required. The unique ID for the user in format `users/{user}`. */
-  parent: string;
   /** Optional. The regions to which to assert that the key was written. If unspecified, defaults to all regions. Regions are listed at https://cloud.google.com/about/locations#region. */
   regions?: StringList | undefined;
+  /** Required. The unique ID for the user in format `users/{user}`. */
+  parent: string;
   /** The project ID of the Google Cloud Platform project. */
   projectId?: string | undefined;
 }
@@ -263,16 +263,16 @@ export interface ProvisionPosixAccountUsersProjectsRequest extends ProvisionPosi
 }
 /** A request message for signing an SSH public key. */
 export interface SignSshPublicKeyRequest {
-  /** Required. The SSH public key to sign. */
-  sshPublicKey?: string | undefined;
-  /** The App Engine instance to sign the SSH public key for. Expected format: apps/{app}/services/{service}/versions/{version}/instances/{instance} */
-  appEngineInstance?: string | undefined;
-  /** The Compute instance to sign the SSH public key for. Expected format: projects/{project}/zones/{zone}/instances/{numeric_instance_id} */
-  computeInstance?: string | undefined;
-  /** Optional. The Cloud Run resource to sign the SSH public key for. Expected formats: - `projects/{project}/locations/{location}/services/{service}` - `projects/{project}/locations/{location}/workerPools/{worker_pool}` - `projects/{project}/locations/{location}/jobs/{job}` - `projects/{project}/locations/{location}/instances/{instance}` */
-  cloudRunResource?: string | undefined;
   /** Optional. The service account for the instance. If the instance in question does not have a service account, this field should be left empty. If the wrong service account is provided, this operation will return a signed certificate that will not be accepted by the VM. */
   serviceAccount?: string | undefined;
+  /** The Compute instance to sign the SSH public key for. Expected format: projects/{project}/zones/{zone}/instances/{numeric_instance_id} */
+  computeInstance?: string | undefined;
+  /** The App Engine instance to sign the SSH public key for. Expected format: apps/{app}/services/{service}/versions/{version}/instances/{instance} */
+  appEngineInstance?: string | undefined;
+  /** Required. The SSH public key to sign. */
+  sshPublicKey?: string | undefined;
+  /** Optional. The Cloud Run resource to sign the SSH public key for. Expected formats: - `projects/{project}/locations/{location}/services/{service}` - `projects/{project}/locations/{location}/workerPools/{worker_pool}` - `projects/{project}/locations/{location}/jobs/{job}` - `projects/{project}/locations/{location}/instances/{instance}` */
+  cloudRunResource?: string | undefined;
 }
 export interface SignSshPublicKeyProjectsLocationsRequest extends SignSshPublicKeyRequest {
   /** Selector specifying which fields to include in a partial response. */
@@ -498,8 +498,8 @@ function __c0(j: number): any {
           __S(24, __c6, 0),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
-            parent: S.String.pipe(T.Label()),
             regions: S.optional(__S(4, __c1, 0).pipe(T.Query())),
+            parent: S.String.pipe(T.Label()),
             projectId: S.optional(S.String.pipe(T.Query())),
           }),
         ).pipe(
@@ -573,11 +573,11 @@ function __c4(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          sshPublicKey: S.optional(S.String),
-          appEngineInstance: S.optional(S.String),
-          computeInstance: S.optional(S.String),
-          cloudRunResource: S.optional(S.String),
           serviceAccount: S.optional(S.String),
+          computeInstance: S.optional(S.String),
+          appEngineInstance: S.optional(S.String),
+          sshPublicKey: S.optional(S.String),
+          cloudRunResource: S.optional(S.String),
         }),
       ).annotate({ identifier: "SignSshPublicKeyRequest" });
     case 1:
@@ -629,10 +629,10 @@ function __c6(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          name: S.optional(S.String),
+          expirationTimeUsec: S.optional(S.BigInt.pipe(T.BigIntString())),
           fingerprint: S.optional(S.String),
+          name: S.optional(S.String),
           key: S.optional(S.String),
-          expirationTimeUsec: S.optional(S.String),
         }),
       ).annotate({ identifier: "SshPublicKey" });
   }
@@ -683,9 +683,9 @@ function __c10(j: number): any {
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
-          name: S.String.pipe(T.Label()),
-          systemId: S.optional(S.String.pipe(T.Query())),
           projectId: S.optional(S.String.pipe(T.Query())),
+          systemId: S.optional(S.String.pipe(T.Query())),
+          name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
             method: "GET",
@@ -717,17 +717,17 @@ function __c12(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          operatingSystemType: S.optional(S.String),
           shell: S.optional(S.String),
-          gecos: S.optional(S.String),
-          username: S.optional(S.String),
           primary: S.optional(S.Boolean),
+          username: S.optional(S.String),
+          homeDirectory: S.optional(S.String),
+          gid: S.optional(S.BigInt.pipe(T.BigIntString())),
+          uid: S.optional(S.BigInt.pipe(T.BigIntString())),
           name: S.optional(S.String),
-          gid: S.optional(S.String),
+          gecos: S.optional(S.String),
           accountId: S.optional(S.String),
           systemId: S.optional(S.String),
-          uid: S.optional(S.String),
-          homeDirectory: S.optional(S.String),
+          operatingSystemType: S.optional(S.String),
         }),
       ).annotate({ identifier: "PosixAccount" });
   }

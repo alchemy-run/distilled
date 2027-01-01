@@ -103,7 +103,7 @@ export class NotFound
       details: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Array(S.Unknown)),
       body: /*@__PURE__*/ S.optional(S.Unknown),
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
-    }).pipe(C.withBadRequestError),
+    }).pipe(C.withNotFoundError),
     [{ status: 404 }],
   )
 {
@@ -116,6 +116,13 @@ export class NotFound
 }
 
 export type StringList = Array<string>;
+export type GoogleCloudAssetV1p7beta1ExportAssetsRequestContentTypeEnum =
+  | "CONTENT_TYPE_UNSPECIFIED"
+  | "RESOURCE"
+  | "IAM_POLICY"
+  | "ORG_POLICY"
+  | "ACCESS_POLICY"
+  | "RELATIONSHIP";
 /** A Cloud Storage location. */
 export interface GoogleCloudAssetV1p7beta1GcsDestination {
   /** The URI of the Cloud Storage object. It's the same URI that is used by gcloud storage. Example: "gs://bucket_name/object_name". See [Viewing and Editing Object Metadata](https://cloud.google.com/storage/docs/viewing-editing-metadata) for more information. */
@@ -134,8 +141,6 @@ export interface GoogleCloudAssetV1p7beta1PartitionSpec {
 }
 /** A BigQuery destination for exporting assets to. */
 export interface GoogleCloudAssetV1p7beta1BigQueryDestination {
-  /** If this flag is `TRUE`, the snapshot results will be written to one or multiple tables, each of which contains results of one asset type. The [force] and [partition_spec] fields will apply to each of them. Field [table] will be concatenated with "_" and the asset type names (see https://cloud.google.com/asset-inventory/docs/supported-asset-types for supported asset types) to construct per-asset-type table names, in which all non-alphanumeric characters like "." and "/" will be substituted by "_". Example: if field [table] is "mytable" and snapshot results contain "storage.googleapis.com/Bucket" assets, the corresponding table name will be "mytable_storage_googleapis_com_Bucket". If any of these tables does not exist, a new table with the concatenated name will be created. When [content_type] in the ExportAssetsRequest is `RESOURCE`, the schema of each table will include RECORD-type columns mapped to the nested fields in the Asset.resource.data field of that asset type (up to the 15 nested level BigQuery supports (https://cloud.google.com/bigquery/docs/nested-repeated#limitations)). The fields in >15 nested levels will be stored in JSON format string as a child column of its parent RECORD column. If error occurs when exporting to any table, the whole export call will return an error but the export results that already succeed will persist. Example: if exporting to table_type_A succeeds when exporting to table_type_B fails during one export call, the results in table_type_A will persist and there will not be partial results persisting in a table. */
-  separateTablesPerAssetType?: boolean | undefined;
   /** Required. The BigQuery table to which the snapshot result should be written. If this table does not exist, a new table with the given name will be created. */
   table?: string | undefined;
   /** If the destination table already exists and this flag is `TRUE`, the table will be overwritten by the contents of assets snapshot. If the flag is `FALSE` or unset and the destination table already exists, the export call returns an INVALID_ARGUMENT error. */
@@ -144,6 +149,8 @@ export interface GoogleCloudAssetV1p7beta1BigQueryDestination {
   partitionSpec?: GoogleCloudAssetV1p7beta1PartitionSpec | undefined;
   /** Required. The BigQuery dataset in format "projects/projectId/datasets/datasetId", to which the snapshot result should be exported. If this dataset does not exist, the export call returns an INVALID_ARGUMENT error. */
   dataset?: string | undefined;
+  /** If this flag is `TRUE`, the snapshot results will be written to one or multiple tables, each of which contains results of one asset type. The [force] and [partition_spec] fields will apply to each of them. Field [table] will be concatenated with "_" and the asset type names (see https://cloud.google.com/asset-inventory/docs/supported-asset-types for supported asset types) to construct per-asset-type table names, in which all non-alphanumeric characters like "." and "/" will be substituted by "_". Example: if field [table] is "mytable" and snapshot results contain "storage.googleapis.com/Bucket" assets, the corresponding table name will be "mytable_storage_googleapis_com_Bucket". If any of these tables does not exist, a new table with the concatenated name will be created. When [content_type] in the ExportAssetsRequest is `RESOURCE`, the schema of each table will include RECORD-type columns mapped to the nested fields in the Asset.resource.data field of that asset type (up to the 15 nested level BigQuery supports (https://cloud.google.com/bigquery/docs/nested-repeated#limitations)). The fields in >15 nested levels will be stored in JSON format string as a child column of its parent RECORD column. If error occurs when exporting to any table, the whole export call will return an error but the export results that already succeed will persist. Example: if exporting to table_type_A succeeds when exporting to table_type_B fails during one export call, the results in table_type_A will persist and there will not be partial results persisting in a table. */
+  separateTablesPerAssetType?: boolean | undefined;
 }
 /** Output configuration for export assets destination. */
 export interface GoogleCloudAssetV1p7beta1OutputConfig {
@@ -152,28 +159,21 @@ export interface GoogleCloudAssetV1p7beta1OutputConfig {
   /** Destination on BigQuery. The output table stores the fields in asset proto as columns in BigQuery. */
   bigqueryDestination?: GoogleCloudAssetV1p7beta1BigQueryDestination | undefined;
 }
-export type GoogleCloudAssetV1p7beta1ExportAssetsRequestContentTypeEnum =
-  | "CONTENT_TYPE_UNSPECIFIED"
-  | "RESOURCE"
-  | "IAM_POLICY"
-  | "ORG_POLICY"
-  | "ACCESS_POLICY"
-  | "RELATIONSHIP";
 /** Export asset request. */
 export interface GoogleCloudAssetV1p7beta1ExportAssetsRequest {
   /** A list of relationship types to export, for example: `INSTANCE_TO_INSTANCEGROUP`. This field should only be specified if content_type=RELATIONSHIP. If specified, it will snapshot [asset_types]' specified relationships, or give errors if any relationship_types' supported types are not in [asset_types]. If not specified, it will snapshot all [asset_types]' supported relationships. An unspecified [asset_types] field means all supported asset_types. See [Introduction to Cloud Asset Inventory](https://cloud.google.com/asset-inventory/docs/overview) for all supported asset types and relationship types. */
   relationshipTypes?: StringList | undefined;
-  /** Required. Output configuration indicating where the results will be output to. */
-  outputConfig?: GoogleCloudAssetV1p7beta1OutputConfig | undefined;
   /** Asset content type. If not specified, no content but the asset name will be returned. */
   contentType?:
     | GoogleCloudAssetV1p7beta1ExportAssetsRequestContentTypeEnum
     | (string & {})
     | undefined;
-  /** A list of asset types to take a snapshot for. For example: "compute.googleapis.com/Disk". Regular expressions are also supported. For example: * "compute.googleapis.com.*" snapshots resources whose asset type starts with "compute.googleapis.com". * ".*Instance" snapshots resources whose asset type ends with "Instance". * ".*Instance.*" snapshots resources whose asset type contains "Instance". See [RE2](https://github.com/google/re2/wiki/Syntax) for all supported regular expression syntax. If the regular expression does not match any supported asset type, an INVALID_ARGUMENT error will be returned. If specified, only matching assets will be returned, otherwise, it will snapshot all asset types. See [Introduction to Cloud Asset Inventory](https://cloud.google.com/asset-inventory/docs/overview) for all supported asset types. */
-  assetTypes?: StringList | undefined;
   /** Timestamp to take an asset snapshot. This can only be set to a timestamp between the current time and the current time minus 35 days (inclusive). If not specified, the current time will be used. Due to delays in resource data collection and indexing, there is a volatile window during which running the same query may get different results. */
   readTime?: string | undefined;
+  /** A list of asset types to take a snapshot for. For example: "compute.googleapis.com/Disk". Regular expressions are also supported. For example: * "compute.googleapis.com.*" snapshots resources whose asset type starts with "compute.googleapis.com". * ".*Instance" snapshots resources whose asset type ends with "Instance". * ".*Instance.*" snapshots resources whose asset type contains "Instance". See [RE2](https://github.com/google/re2/wiki/Syntax) for all supported regular expression syntax. If the regular expression does not match any supported asset type, an INVALID_ARGUMENT error will be returned. If specified, only matching assets will be returned, otherwise, it will snapshot all asset types. See [Introduction to Cloud Asset Inventory](https://cloud.google.com/asset-inventory/docs/overview) for all supported asset types. */
+  assetTypes?: StringList | undefined;
+  /** Required. Output configuration indicating where the results will be output to. */
+  outputConfig?: GoogleCloudAssetV1p7beta1OutputConfig | undefined;
 }
 export interface ExportAssetsV1p7beta1Request extends GoogleCloudAssetV1p7beta1ExportAssetsRequest {
   /** Selector specifying which fields to include in a partial response. */
@@ -196,14 +196,14 @@ export interface Status {
 export interface Operation {
   /** Service-specific metadata associated with the operation. It typically contains progress information and common metadata such as create time. Some services might not provide such metadata. Any method that returns a long-running operation should document the metadata type, if any. */
   metadata?: DocumentMap | undefined;
-  /** If the value is `false`, it means the operation is still in progress. If `true`, the operation is completed, and either `error` or `response` is available. */
-  done?: boolean | undefined;
   /** The normal, successful response of the operation. If the original method returns no data on success, such as `Delete`, the response is `google.protobuf.Empty`. If the original method is standard `Get`/`Create`/`Update`, the response should be the resource. For other methods, the response should have the type `XxxResponse`, where `Xxx` is the original method name. For example, if the original method name is `TakeSnapshot()`, the inferred response type is `TakeSnapshotResponse`. */
   response?: DocumentMap | undefined;
-  /** The error result of the operation in case of failure or cancellation. */
-  error?: Status | undefined;
   /** The server-assigned name, which is only unique within the same service that originally returns it. If you use the default HTTP mapping, the `name` should be a resource name ending with `operations/{unique_id}`. */
   name?: string | undefined;
+  /** The error result of the operation in case of failure or cancellation. */
+  error?: Status | undefined;
+  /** If the value is `false`, it means the operation is still in progress. If `true`, the operation is completed, and either `error` or `response` is available. */
+  done?: boolean | undefined;
 }
 export interface GetOperationsRequest {
   /** Selector specifying which fields to include in a partial response. */
@@ -268,11 +268,11 @@ function __c0(j: number): any {
     case 3:
       return S.suspend(() =>
         S.Struct({
-          separateTablesPerAssetType: S.optional(S.Boolean),
           table: S.optional(S.String),
           force: S.optional(S.Boolean),
           partitionSpec: S.optional(__S(2, __c0, 2)),
           dataset: S.optional(S.String),
+          separateTablesPerAssetType: S.optional(S.Boolean),
         }),
       ).annotate({ identifier: "GoogleCloudAssetV1p7beta1BigQueryDestination" });
     case 4:
@@ -286,10 +286,10 @@ function __c0(j: number): any {
       return S.suspend(() =>
         S.Struct({
           relationshipTypes: S.optional(__S(0, __c0, 0)),
-          outputConfig: S.optional(__S(4, __c0, 4)),
           contentType: S.optional(S.String),
-          assetTypes: S.optional(__S(0, __c0, 0)),
           readTime: S.optional(S.String),
+          assetTypes: S.optional(__S(0, __c0, 0)),
+          outputConfig: S.optional(__S(4, __c0, 4)),
         }),
       ).annotate({ identifier: "GoogleCloudAssetV1p7beta1ExportAssetsRequest" });
     case 6:
@@ -328,10 +328,10 @@ function __c1(j: number): any {
       return S.suspend(() =>
         S.Struct({
           metadata: S.optional(__S(8, __c1, 0)),
-          done: S.optional(S.Boolean),
           response: S.optional(__S(8, __c1, 0)),
-          error: S.optional(__S(10, __c1, 2)),
           name: S.optional(S.String),
+          error: S.optional(__S(10, __c1, 2)),
+          done: S.optional(S.Boolean),
         }),
       ).annotate({ identifier: "Operation" });
   }

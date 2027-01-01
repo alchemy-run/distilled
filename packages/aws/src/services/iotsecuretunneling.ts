@@ -130,7 +130,7 @@ export class ResourceNotFoundException
       /*@__PURE__*/ T.AwsQueryError({ code: "ResourceNotFoundException", httpResponseCode: 404 }),
       /*@__PURE__*/ T.HttpError(404),
     ),
-  ).pipe(C.withBadRequestError) {}
+  ).pipe(C.withNotFoundError) {}
 export type TunnelId = string;
 export type DeleteFlag = boolean;
 export interface CloseTunnelRequest {

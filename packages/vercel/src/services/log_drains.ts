@@ -85,7 +85,7 @@ export class NotFound
       message: S.String,
       body: /*@__PURE__*/ S.optional(S.Unknown),
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
-    }).pipe(C.withBadRequestError),
+    }).pipe(C.withNotFoundError),
     [{ status: 404 }],
   )
 {
@@ -238,6 +238,7 @@ export interface GetAllLogDrainsRequest {
 }
 export type GetAllLogDrainsResponseBodyItemProjectsMetadataItemFramework =
   | "actix-web"
+  | "adonisjs"
   | "angular"
   | "ash"
   | "astro"
@@ -341,6 +342,7 @@ export interface GetConfigurableLogDrainRequest {
 }
 export type GetConfigurableLogDrainResponseProjectsMetadataItemFramework =
   | "actix-web"
+  | "adonisjs"
   | "angular"
   | "ash"
   | "astro"
@@ -533,7 +535,7 @@ export const createLogDrain: API.OperationMethod<
   VercelOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(0, __c0, 0) as any as S.Schema<CreateLogDrainRequest>,
-  output: __S(1, __c0, 1) as any as S.Schema<CreateLogDrainResponse>,
+  output: __S(14, __c1, 6) as any as S.Schema<CreateLogDrainResponse>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: VercelServiceErrors,
   protocol: VercelProtocol,
@@ -555,8 +557,8 @@ export const deleteConfigurableLogDrain: API.OperationMethod<
   DeleteConfigurableLogDrainError,
   VercelOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(8, __c2, 0) as any as S.Schema<DeleteConfigurableLogDrainRequest>,
-  output: __S(12, __c3, 0) as any as S.Schema<DeleteConfigurableLogDrainResponse>,
+  input: __S(16, __c2, 0) as any as S.Schema<DeleteConfigurableLogDrainRequest>,
+  output: __S(24, __c3, 0) as any as S.Schema<DeleteConfigurableLogDrainResponse>,
   errors: [BadRequest, Forbidden, NotFound, Conflict],
   serviceErrors: VercelServiceErrors,
   protocol: VercelProtocol,
@@ -573,8 +575,8 @@ export const deleteIntegrationLogDrain: API.OperationMethod<
   DeleteIntegrationLogDrainError,
   VercelOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(16, __c4, 0) as any as S.Schema<DeleteIntegrationLogDrainRequest>,
-  output: __S(12, __c3, 0) as any as S.Schema<DeleteIntegrationLogDrainResponse>,
+  input: __S(32, __c4, 0) as any as S.Schema<DeleteIntegrationLogDrainRequest>,
+  output: __S(24, __c3, 0) as any as S.Schema<DeleteIntegrationLogDrainResponse>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: VercelServiceErrors,
   protocol: VercelProtocol,
@@ -591,8 +593,8 @@ export const getAllLogDrains: API.OperationMethod<
   GetAllLogDrainsError,
   VercelOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(20, __c5, 0) as any as S.Schema<GetAllLogDrainsRequest>,
-  output: __S(23, __c5, 3) as any as S.Schema<GetAllLogDrainsResponse>,
+  input: __S(40, __c5, 0) as any as S.Schema<GetAllLogDrainsRequest>,
+  output: __S(43, __c5, 3) as any as S.Schema<GetAllLogDrainsResponse>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: VercelServiceErrors,
   protocol: VercelProtocol,
@@ -609,8 +611,8 @@ export const getConfigurableLogDrain: API.OperationMethod<
   GetConfigurableLogDrainError,
   VercelOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(28, __c7, 0) as any as S.Schema<GetConfigurableLogDrainRequest>,
-  output: __S(29, __c7, 1) as any as S.Schema<GetConfigurableLogDrainResponse>,
+  input: __S(56, __c7, 0) as any as S.Schema<GetConfigurableLogDrainRequest>,
+  output: __S(57, __c7, 1) as any as S.Schema<GetConfigurableLogDrainResponse>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: VercelServiceErrors,
   protocol: VercelProtocol,
@@ -627,8 +629,8 @@ export const getIntegrationLogDrains: API.OperationMethod<
   GetIntegrationLogDrainsError,
   VercelOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(32, __c8, 0) as any as S.Schema<GetIntegrationLogDrainsRequest>,
-  output: __S(35, __c8, 3) as any as S.Schema<GetIntegrationLogDrainsResponse>,
+  input: __S(64, __c8, 0) as any as S.Schema<GetIntegrationLogDrainsRequest>,
+  output: __S(66, __c8, 2) as any as S.Schema<GetIntegrationLogDrainsResponse>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: VercelServiceErrors,
   protocol: VercelProtocol,
@@ -646,37 +648,15 @@ function __c0(j: number): any {
           teamId: S.optional(S.String.pipe(T.Query())),
           slug: S.optional(S.String.pipe(T.Query())),
           name: S.String,
-          projectIds: S.optional(__S(4, __c1, 0)),
+          projectIds: S.optional(__S(8, __c1, 0)),
           secret: S.optional(S.String.pipe(T.SensitiveValue({}))),
           deliveryFormat: S.optional(S.String),
           url: S.String,
-          sources: S.optional(__S(5, __c1, 1)),
-          headers: S.optional(__S(6, __c1, 2)),
-          environments: S.optional(__S(5, __c1, 1)),
+          sources: S.optional(__S(9, __c1, 1)),
+          headers: S.optional(__S(10, __c1, 2)),
+          environments: S.optional(__S(9, __c1, 1)),
         }).pipe(T.Http({ method: "POST", uri: "/v2/integrations/log-drains", code: 200 })),
       ).annotate({ identifier: "CreateLogDrainRequest" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          branch: S.optional(S.String),
-          clientId: S.optional(S.String),
-          configurationId: S.optional(S.String),
-          createdAt: S.Number,
-          createdFrom: S.optional(S.String),
-          deliveryFormat: S.optional(S.String),
-          environments: S.optional(__S(5, __c1, 1)),
-          headers: S.optional(__S(6, __c1, 2)),
-          id: S.String,
-          name: S.String,
-          ownerId: S.String,
-          projectId: S.optional(S.NullOr(S.String)),
-          projectIds: S.optional(__S(4, __c1, 0)),
-          samplingRate: S.optional(S.Number),
-          source: S.Unknown,
-          sources: S.optional(__S(5, __c1, 1)),
-          url: S.String,
-        }),
-      ).annotate({ identifier: "CreateLogDrainResponse" });
   }
 }
 function __c1(j: number): any {
@@ -687,6 +667,47 @@ function __c1(j: number): any {
       return S.Array(S.String);
     case 2:
       return S.Record(S.String, S.String);
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          defaultFor: S.optional(S.String),
+          kind: S.String,
+        }),
+      ).annotate({ identifier: "CreateLogDrainResponseSourceCase0" });
+    case 4:
+      return S.suspend(() =>
+        S.Struct({
+          externalResourceId: S.optional(S.String),
+          integrationConfigurationId: S.String,
+          integrationId: S.String,
+          kind: S.String,
+          resourceId: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "CreateLogDrainResponseSourceCase1" });
+    case 5:
+      return S.Union([__S(11, __c1, 3), __S(12, __c1, 4)]);
+    case 6:
+      return S.suspend(() =>
+        S.Struct({
+          branch: S.optional(S.String),
+          clientId: S.optional(S.String),
+          configurationId: S.optional(S.String),
+          createdAt: S.Number,
+          createdFrom: S.optional(S.String),
+          deliveryFormat: S.optional(S.String),
+          environments: S.optional(__S(9, __c1, 1)),
+          headers: S.optional(__S(10, __c1, 2)),
+          id: S.String,
+          name: S.String,
+          ownerId: S.String,
+          projectId: S.optional(S.NullOr(S.String)),
+          projectIds: S.optional(__S(8, __c1, 0)),
+          samplingRate: S.optional(S.Number),
+          source: __S(13, __c1, 5),
+          sources: S.optional(__S(9, __c1, 1)),
+          url: S.String,
+        }),
+      ).annotate({ identifier: "CreateLogDrainResponse" });
   }
 }
 function __c2(j: number): any {
@@ -742,13 +763,13 @@ function __c5(j: number): any {
           integrationConfigurationUri: S.optional(S.String),
           integrationIcon: S.optional(S.String),
           integrationWebsite: S.optional(S.String),
-          projectsMetadata: S.optional(S.NullOr(__S(25, __c6, 1))),
+          projectsMetadata: S.optional(S.NullOr(__S(49, __c6, 1))),
         }),
       ).annotate({ identifier: "GetAllLogDrainsResponseBodyItem" });
     case 2:
-      return S.Array(__S(21, __c5, 1));
+      return S.Array(__S(41, __c5, 1));
     case 3:
-      return S.suspend(() => __S(22, __c5, 2).pipe(T.RawResponseRoot())).annotate({
+      return S.suspend(() => __S(42, __c5, 2).pipe(T.RawResponseRoot())).annotate({
         identifier: "GetAllLogDrainsResponse",
       });
   }
@@ -765,7 +786,7 @@ function __c6(j: number): any {
         }),
       ).annotate({ identifier: "GetAllLogDrainsResponseBodyItemProjectsMetadataItem" });
     case 1:
-      return S.Array(__S(24, __c6, 0));
+      return S.Array(__S(48, __c6, 0));
   }
 }
 function __c7(j: number): any {
@@ -788,7 +809,7 @@ function __c7(j: number): any {
           integrationConfigurationUri: S.optional(S.String),
           integrationIcon: S.optional(S.String),
           integrationWebsite: S.optional(S.String),
-          projectsMetadata: S.optional(S.NullOr(__S(25, __c6, 1))),
+          projectsMetadata: S.optional(S.NullOr(__S(49, __c6, 1))),
         }),
       ).annotate({ identifier: "GetConfigurableLogDrainResponse" });
   }
@@ -804,31 +825,9 @@ function __c8(j: number): any {
         }).pipe(T.Http({ method: "GET", uri: "/v2/integrations/log-drains", code: 200 })),
       ).annotate({ identifier: "GetIntegrationLogDrainsRequest" });
     case 1:
-      return S.suspend(() =>
-        S.Struct({
-          branch: S.optional(S.String),
-          clientId: S.optional(S.String),
-          configurationId: S.optional(S.String),
-          createdAt: S.Number,
-          createdFrom: S.optional(S.String),
-          deliveryFormat: S.optional(S.String),
-          environments: S.optional(__S(5, __c1, 1)),
-          headers: S.optional(__S(6, __c1, 2)),
-          id: S.String,
-          name: S.String,
-          ownerId: S.String,
-          projectId: S.optional(S.NullOr(S.String)),
-          projectIds: S.optional(__S(4, __c1, 0)),
-          samplingRate: S.optional(S.Number),
-          source: S.Unknown,
-          sources: S.optional(__S(5, __c1, 1)),
-          url: S.String,
-        }),
-      ).annotate({ identifier: "GetIntegrationLogDrainsResponseBodyItem" });
+      return S.Array(__S(14, __c1, 6));
     case 2:
-      return S.Array(__S(33, __c8, 1));
-    case 3:
-      return S.suspend(() => __S(34, __c8, 2).pipe(T.RawResponseRoot())).annotate({
+      return S.suspend(() => __S(65, __c8, 1).pipe(T.RawResponseRoot())).annotate({
         identifier: "GetIntegrationLogDrainsResponse",
       });
   }

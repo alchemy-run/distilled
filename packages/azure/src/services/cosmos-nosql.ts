@@ -56,7 +56,7 @@ export class CosmosNotFound
       message: S.String,
       headers: S.Unknown,
       body: /*@__PURE__*/ S.optional(S.Unknown),
-    }).pipe(C.withBadRequestError),
+    }).pipe(C.withNotFoundError),
     [{ status: 404 }],
   )
 {
@@ -243,7 +243,7 @@ export interface ListDocumentsResponse {
   /** The container's resource id. */
   _rid?: string | undefined;
   /** The documents of this page. */
-  Documents?: DocumentList | undefined;
+  Documents: DocumentList;
   /** How many documents this page has. */
   _count?: number | undefined;
   /** The token for the next page (`x-ms-continuation`); absent on the last page. */
@@ -335,7 +335,7 @@ export interface QueryDocumentsResponse {
   /** The container's resource id. */
   _rid?: string | undefined;
   /** The documents of this page. */
-  Documents?: DocumentList | undefined;
+  Documents: DocumentList;
   /** How many documents this page has. */
   _count?: number | undefined;
   /** The token for the next page (`x-ms-continuation`); absent on the last page. */
@@ -499,12 +499,13 @@ export type ListDocumentsError =
   | CosmosRbacPermissionDenied
   | AzureOpError;
 /** List the documents of a container, one page at a time (`GET /dbs/{db}/colls/{coll}/docs`); with `aIm: "Incremental feed"` it reads the change feed. */
-export const ListDocuments: API.OperationMethod<
+export const ListDocuments: API.PaginatedOperationMethod<
   ListDocumentsRequest,
   ListDocumentsResponse,
   ListDocumentsError,
-  AzureOpContext
-> = /*@__PURE__*/ API.make(() => ({
+  AzureOpContext,
+  unknown
+> = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(36, __c9, 0) as any as S.Schema<ListDocumentsRequest>,
   output: __S(40, __c10, 0) as any as S.Schema<ListDocumentsResponse>,
   errors: [CosmosNotFound, CosmosTooManyRequests, CosmosRbacPermissionDenied],
@@ -513,7 +514,14 @@ export const ListDocuments: API.OperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListDocuments",
-}));
+  pagination: {
+    mode: "cursor",
+    inputToken: "continuation",
+    outputToken: "continuation",
+    items: "Documents",
+    pageSize: "maxItemCount",
+  } as const,
+})) as any;
 
 export type PatchDocumentError =
   | CosmosNotFound
@@ -553,12 +561,13 @@ export type QueryDocumentsError =
   | CosmosRbacPermissionDenied
   | AzureOpError;
 /** Run a SQL query over a container, one page at a time (`POST /dbs/{db}/colls/{coll}/docs`, `x-ms-documentdb-isquery: True`, `application/query+json`). */
-export const QueryDocuments: API.OperationMethod<
+export const QueryDocuments: API.PaginatedOperationMethod<
   QueryDocumentsRequest,
   QueryDocumentsResponse,
   QueryDocumentsError,
-  AzureOpContext
-> = /*@__PURE__*/ API.make(() => ({
+  AzureOpContext,
+  unknown
+> = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(6, __c1, 2) as any as S.Schema<QueryDocumentsRequest>,
   output: __S(40, __c10, 0) as any as S.Schema<QueryDocumentsResponse>,
   errors: [CosmosNotFound, CosmosTooManyRequests, CosmosRbacPermissionDenied],
@@ -567,7 +576,14 @@ export const QueryDocuments: API.OperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "QueryDocuments",
-}));
+  pagination: {
+    mode: "cursor",
+    inputToken: "continuation",
+    outputToken: "continuation",
+    items: "Documents",
+    pageSize: "maxItemCount",
+  } as const,
+})) as any;
 
 export type ReplaceDocumentError =
   | CosmosNotFound
@@ -942,7 +958,7 @@ function __c10(j: number): any {
       return S.suspend(() =>
         S.Struct({
           _rid: S.optional(S.String),
-          Documents: S.optional(__S(20, __c5, 0)),
+          Documents: __S(20, __c5, 0),
           _count: S.optional(S.Number),
           continuation: S.optional(S.String.pipe(T.Header("x-ms-continuation"))),
           requestCharge: S.optional(S.Number.pipe(T.Header("x-ms-request-charge"))),

@@ -84,7 +84,7 @@ export class NotFound
       message: S.String,
       body: /*@__PURE__*/ S.optional(S.Unknown),
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
-    }).pipe(C.withBadRequestError),
+    }).pipe(C.withNotFoundError),
     [{ status: 404 }],
   )
 {
@@ -407,8 +407,8 @@ export const createRecord: API.OperationMethod<
   CreateRecordError,
   VercelOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(6, __c1, 2) as any as S.Schema<CreateRecordRequest>,
-  output: __S(7, __c1, 3) as any as S.Schema<CreateRecordResponse>,
+  input: __S(10, __c1, 2) as any as S.Schema<CreateRecordRequest>,
+  output: __S(14, __c1, 6) as any as S.Schema<CreateRecordResponse>,
   errors: [BadRequest, PaymentRequired, Forbidden, NotFound, Conflict],
   serviceErrors: VercelServiceErrors,
   protocol: VercelProtocol,
@@ -424,8 +424,8 @@ export const getDomainsRecord: API.OperationMethod<
   GetDomainsRecordError,
   VercelOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(8, __c2, 0) as any as S.Schema<GetDomainsRecordRequest>,
-  output: __S(12, __c3, 0) as any as S.Schema<GetDomainsRecordResponse>,
+  input: __S(16, __c2, 0) as any as S.Schema<GetDomainsRecordRequest>,
+  output: __S(24, __c3, 0) as any as S.Schema<GetDomainsRecordResponse>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: VercelServiceErrors,
   protocol: VercelProtocol,
@@ -442,8 +442,8 @@ export const getRecords: API.OperationMethod<
   GetRecordsError,
   VercelOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(16, __c4, 0) as any as S.Schema<GetRecordsRequest>,
-  output: __S(17, __c4, 1) as any as S.Schema<GetRecordsResponse>,
+  input: __S(32, __c4, 0) as any as S.Schema<GetRecordsRequest>,
+  output: __S(39, __c4, 7) as any as S.Schema<GetRecordsResponse>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: VercelServiceErrors,
   protocol: VercelProtocol,
@@ -460,8 +460,8 @@ export const removeRecord: API.OperationMethod<
   RemoveRecordError,
   VercelOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(20, __c5, 0) as any as S.Schema<RemoveRecordRequest>,
-  output: __S(21, __c5, 1) as any as S.Schema<RemoveRecordResponse>,
+  input: __S(40, __c5, 0) as any as S.Schema<RemoveRecordRequest>,
+  output: __S(41, __c5, 1) as any as S.Schema<RemoveRecordResponse>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: VercelServiceErrors,
   protocol: VercelProtocol,
@@ -482,8 +482,8 @@ export const replaceDomainsByDomainRecords: API.OperationMethod<
   ReplaceDomainsByDomainRecordsError,
   VercelOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(24, __c6, 0) as any as S.Schema<ReplaceDomainsByDomainRecordsRequest>,
-  output: __S(26, __c6, 2) as any as S.Schema<ReplaceDomainsByDomainRecordsResponse>,
+  input: __S(48, __c6, 0) as any as S.Schema<ReplaceDomainsByDomainRecordsRequest>,
+  output: __S(50, __c6, 2) as any as S.Schema<ReplaceDomainsByDomainRecordsResponse>,
   errors: [BadRequest, Forbidden, NotFound, Conflict],
   serviceErrors: VercelServiceErrors,
   protocol: VercelProtocol,
@@ -507,7 +507,7 @@ export const updateRecord: API.OperationMethod<
   VercelOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(2, __c0, 2) as any as S.Schema<UpdateRecordRequest>,
-  output: __S(12, __c3, 0) as any as S.Schema<UpdateRecordResponse>,
+  output: __S(24, __c3, 0) as any as S.Schema<UpdateRecordResponse>,
   errors: [BadRequest, PaymentRequired, Forbidden, NotFound, Conflict],
   serviceErrors: VercelServiceErrors,
   protocol: VercelProtocol,
@@ -585,12 +585,27 @@ function __c1(j: number): any {
           value: S.optional(S.String),
           comment: S.optional(S.String),
           mxPriority: S.optional(S.Number),
-          srv: S.optional(__S(4, __c1, 0)),
-          https: S.optional(__S(5, __c1, 1)),
+          srv: S.optional(__S(8, __c1, 0)),
+          https: S.optional(__S(9, __c1, 1)),
         }).pipe(T.Http({ method: "POST", uri: "/v2/domains/{domain}/records", code: 200 })),
       ).annotate({ identifier: "CreateRecordRequest" });
     case 3:
-      return S.suspend(() => S.Unknown.pipe(T.RawResponseRoot())).annotate({
+      return S.suspend(() =>
+        S.Struct({
+          uid: S.optional(S.String),
+          updated: S.Number,
+        }),
+      ).annotate({ identifier: "CreateRecordResponseBodyCase0" });
+    case 4:
+      return S.suspend(() =>
+        S.Struct({
+          uid: S.String,
+        }),
+      ).annotate({ identifier: "CreateRecordResponseBodyCase1" });
+    case 5:
+      return S.Union([__S(11, __c1, 3), __S(12, __c1, 4)]);
+    case 6:
+      return S.suspend(() => __S(13, __c1, 5).pipe(T.RawResponseRoot())).annotate({
         identifier: "CreateRecordResponse",
       });
   }
@@ -640,7 +655,51 @@ function __c4(j: number): any {
         }).pipe(T.Http({ method: "GET", uri: "/v5/domains/{domain}/records", code: 200 })),
       ).annotate({ identifier: "GetRecordsRequest" });
     case 1:
-      return S.suspend(() => S.Unknown.pipe(T.RawResponseRoot())).annotate({
+      return S.suspend(() =>
+        S.Struct({
+          comment: S.optional(S.String),
+          created: S.NullOr(S.Number),
+          createdAt: S.NullOr(S.Number),
+          creator: S.String,
+          id: S.String,
+          mxPriority: S.optional(S.Number),
+          name: S.String,
+          priority: S.optional(S.Number),
+          slug: S.String,
+          ttl: S.optional(S.Number),
+          type: S.String,
+          updated: S.NullOr(S.Number),
+          updatedAt: S.NullOr(S.Number),
+          value: S.String,
+        }),
+      ).annotate({ identifier: "GetRecordsResponseBodyCase1RecordsItem" });
+    case 2:
+      return S.Array(__S(33, __c4, 1));
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          records: __S(34, __c4, 2),
+        }),
+      ).annotate({ identifier: "GetRecordsResponseBodyCase1" });
+    case 4:
+      return S.suspend(() =>
+        S.Struct({
+          count: S.Number,
+          next: S.NullOr(S.Number),
+          prev: S.NullOr(S.Number),
+        }),
+      ).annotate({ identifier: "Pagination" });
+    case 5:
+      return S.suspend(() =>
+        S.Struct({
+          pagination: __S(36, __c4, 4),
+          records: __S(34, __c4, 2),
+        }),
+      ).annotate({ identifier: "GetRecordsResponseBodyCase2" });
+    case 6:
+      return S.Union([S.String, __S(35, __c4, 3), __S(37, __c4, 5)]);
+    case 7:
+      return S.suspend(() => __S(38, __c4, 6).pipe(T.RawResponseRoot())).annotate({
         identifier: "GetRecordsResponse",
       });
   }
@@ -679,7 +738,7 @@ function __c6(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          recordIds: __S(25, __c6, 1),
+          recordIds: __S(49, __c6, 1),
         }),
       ).annotate({ identifier: "ReplaceDomainsByDomainRecordsResponse" });
   }

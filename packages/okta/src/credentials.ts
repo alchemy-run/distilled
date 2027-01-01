@@ -15,6 +15,7 @@
 
 import * as EffectConfig from "@distilled.cloud/core/config";
 import { ConfigError } from "@distilled.cloud/core/errors";
+import { checkBaseUrl } from "@distilled.cloud/core/protocol-http";
 import * as Context from "effect/Context";
 import * as Effect from "effect/Effect";
 import * as Layer from "effect/Layer";
@@ -31,8 +32,6 @@ export interface Config {
 
 export class Credentials
   extends /*@__PURE__*/ Context.Service<Credentials, Effect.Effect<Config>>()("OktaCredentials") {}
-
-const stripTrailingSlash = (url: string): string => url.replace(/\/+$/, "");
 
 /**
  * The org base URL of the operations that send no credentials (the
@@ -60,26 +59,28 @@ export const fromApiToken = (config: {
   readonly apiToken: Redacted.Redacted<string>;
   readonly apiBaseUrl: string;
   readonly authScheme?: AuthScheme;
-}): Layer.Layer<Credentials> => {
-  const apiBaseUrl = stripTrailingSlash(config.apiBaseUrl);
-  return Layer.mergeAll(
-    Layer.succeed(
-      Credentials,
-      Effect.succeed({
-        apiToken: config.apiToken,
-        apiBaseUrl,
-        authScheme: config.authScheme ?? "SSWS",
-      }),
+}): Layer.Layer<Credentials, ConfigError> =>
+  Layer.unwrap(
+    Effect.map(checkBaseUrl("Okta apiBaseUrl", config.apiBaseUrl), (apiBaseUrl) =>
+      Layer.mergeAll(
+        Layer.succeed(
+          Credentials,
+          Effect.succeed({
+            apiToken: config.apiToken,
+            apiBaseUrl,
+            authScheme: config.authScheme ?? "SSWS",
+          }),
+        ),
+        apiBaseUrlLayer(apiBaseUrl),
+      ),
     ),
-    apiBaseUrlLayer(apiBaseUrl),
   );
-};
 
 /** Layer from an OAuth 2.0 access token + org base URL. */
 export const fromAccessToken = (config: {
   readonly accessToken: Redacted.Redacted<string>;
   readonly apiBaseUrl: string;
-}): Layer.Layer<Credentials> =>
+}): Layer.Layer<Credentials, ConfigError> =>
   fromApiToken({
     apiToken: config.accessToken,
     apiBaseUrl: config.apiBaseUrl,
@@ -110,15 +111,11 @@ export const CredentialsFromEnv: Layer.Layer<Credentials, ConfigError> = /*@__PU
 
       return {
         apiToken: Redacted.make(apiToken),
-        apiBaseUrl: stripTrailingSlash(apiBaseUrl),
+        apiBaseUrl,
         authScheme,
       };
     }),
-    (config) =>
-      Layer.mergeAll(
-        Layer.succeed(Credentials, Effect.succeed(config)),
-        apiBaseUrlLayer(config.apiBaseUrl),
-      ),
+    fromApiToken,
   ),
 );
 

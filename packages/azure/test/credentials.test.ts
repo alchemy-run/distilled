@@ -560,7 +560,11 @@ describe("fromWorkloadIdentity", () => {
     const result = await run(
       Effect.gen(function* () {
         const c = yield* config;
-        return { subscriptionId: c.subscriptionId, token: yield* c.token(ARM_SCOPE) };
+        return {
+          subscriptionId: c.subscriptionId,
+          tenantId: c.tenantId,
+          token: yield* c.token(ARM_SCOPE),
+        };
       }),
       fromWorkloadIdentity(),
       layer,
@@ -574,6 +578,7 @@ describe("fromWorkloadIdentity", () => {
     );
     expect(Redacted.value(result.token)).toBe(`wi:${ARM_SCOPE}`);
     expect(result.subscriptionId).toBe(SP.subscriptionId);
+    expect(result.tenantId).toBe("tenant-1");
     expect(calls).toHaveLength(1);
     expect(calls[0]!.url.toString()).toBe(LOGIN);
     expect(Object.fromEntries(new URLSearchParams(calls[0]!.body))).toEqual({
@@ -588,12 +593,21 @@ describe("fromWorkloadIdentity", () => {
   test("fromManagedIdentity uses the exchange in a pod the webhook configured", async () => {
     const file = await tokenFile("projected.jwt");
     const { calls, layer } = fakeHttp(workloadRoute);
-    const result = await run(armToken, fromManagedIdentity(), layer, {
-      AZURE_FEDERATED_TOKEN_FILE: file,
-      AZURE_CLIENT_ID: "wi-client",
-      AZURE_TENANT_ID: "tenant-1",
-    });
-    expect(Redacted.value(result)).toBe(`wi:${ARM_SCOPE}`);
+    const result = await run(
+      Effect.gen(function* () {
+        const c = yield* config;
+        return { tenantId: c.tenantId, token: yield* c.token(ARM_SCOPE) };
+      }),
+      fromManagedIdentity(),
+      layer,
+      {
+        AZURE_FEDERATED_TOKEN_FILE: file,
+        AZURE_CLIENT_ID: "wi-client",
+        AZURE_TENANT_ID: "tenant-1",
+      },
+    );
+    expect(Redacted.value(result.token)).toBe(`wi:${ARM_SCOPE}`);
+    expect(result.tenantId).toBe("tenant-1");
     expect(calls.map((c) => c.url.host)).toEqual(["login.microsoftonline.com"]);
   });
 
@@ -731,6 +745,34 @@ describe("fromEnv", () => {
     expect(result).toEqual(["static", "static", "static"]);
     // Only the first use probes IMDS.
     expect(calls).toHaveLength(1);
+  });
+
+  test("one layer value built under two environments mints for each, and shares a token within one", async () => {
+    const { calls, layer } = fakeHttp((call) => ({
+      status: 200,
+      json: { access_token: `token-of-${call.url.pathname.split("/")[1]}`, expires_in: 3599 },
+    }));
+    const credentials = fromEnv();
+    const vars = (tenant: string) => ({
+      AZURE_TENANT_ID: tenant,
+      AZURE_CLIENT_ID: SP.clientId,
+      AZURE_CLIENT_SECRET: SECRET,
+      AZURE_SUBSCRIPTION_ID: SP.subscriptionId,
+    });
+    const tokens = [
+      await run(armToken, credentials, layer, vars("tenant-a")),
+      await run(armToken, credentials, layer, vars("tenant-b")),
+      await run(armToken, credentials, layer, vars("tenant-b")),
+    ];
+    expect(tokens.map(Redacted.value)).toEqual([
+      "token-of-tenant-a",
+      "token-of-tenant-b",
+      "token-of-tenant-b",
+    ]);
+    expect(calls.map((c) => c.url.pathname)).toEqual([
+      "/tenant-a/oauth2/v2.0/token",
+      "/tenant-b/oauth2/v2.0/token",
+    ]);
   });
 
   test("nothing configured fails with ConfigError when the layer is built", async () => {

@@ -23,6 +23,7 @@ const TELEMETRY = {
   ],
   prefix: "Rivet",
   service: "Namespaces",
+  labels: "rivet",
   propagate: "w3c",
 } as const;
 
@@ -57,6 +58,150 @@ export class NamespaceAlreadyExists
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }).pipe(C.withConflictError),
     [{ status: 409, headers: { "x-rivet-error": "namespace.name_not_unique" } }],
+  )
+{
+  declare readonly message: string;
+  declare readonly body?: ErrorResponse | string;
+  declare readonly headers?: { readonly [key: string]: string };
+}
+
+/** The namespace was upgraded from an earlier release and its actors are still being moved; retry later (`namespace.backfill_pending`). */
+export class NamespaceBackfillPending
+  extends /*@__PURE__*/ T.applyErrorMatchers(
+    /*@__PURE__*/ S.TaggedError<NamespaceBackfillPending>()("NamespaceBackfillPending", {
+      message: S.String,
+      body: /*@__PURE__*/ S.optional(
+        /*@__PURE__*/ S.Union([/*@__PURE__*/ S.suspend(() => __S(0, __c0, 0)), S.String]),
+      ),
+      headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
+    }).pipe(C.withConflictError),
+    [{ status: 409, headers: { "x-rivet-error": "namespace.backfill_pending" } }],
+  )
+{
+  declare readonly message: string;
+  declare readonly body?: ErrorResponse | string;
+  declare readonly headers?: { readonly [key: string]: string };
+}
+
+/** The namespace has actors from an earlier release that could not be moved; destroy them first (`namespace.backfill_skipped`). */
+export class NamespaceBackfillSkipped
+  extends /*@__PURE__*/ T.applyErrorMatchers(
+    /*@__PURE__*/ S.TaggedError<NamespaceBackfillSkipped>()("NamespaceBackfillSkipped", {
+      message: S.String,
+      body: /*@__PURE__*/ S.optional(
+        /*@__PURE__*/ S.Union([/*@__PURE__*/ S.suspend(() => __S(0, __c0, 0)), S.String]),
+      ),
+      headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
+    }).pipe(C.withConflictError),
+    [{ status: 409, headers: { "x-rivet-error": "namespace.backfill_skipped" } }],
+  )
+{
+  declare readonly message: string;
+  declare readonly body?: ErrorResponse | string;
+  declare readonly headers?: { readonly [key: string]: string };
+}
+
+/** The namespace's fork was refused and its name is retired (`namespace.failed`). */
+export class NamespaceFailed
+  extends /*@__PURE__*/ T.applyErrorMatchers(
+    /*@__PURE__*/ S.TaggedError<NamespaceFailed>()("NamespaceFailed", {
+      message: S.String,
+      body: /*@__PURE__*/ S.optional(
+        /*@__PURE__*/ S.Union([/*@__PURE__*/ S.suspend(() => __S(0, __c0, 0)), S.String]),
+      ),
+      headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
+    }).pipe(C.withConflictError),
+    [{ status: 409, headers: { "x-rivet-error": "namespace.failed" } }],
+  )
+{
+  declare readonly message: string;
+  declare readonly body?: ErrorResponse | string;
+  declare readonly headers?: { readonly [key: string]: string };
+}
+
+/** A fork of the namespace is not archived; archive it first (`namespace.has_forks`). */
+export class NamespaceHasForks
+  extends /*@__PURE__*/ T.applyErrorMatchers(
+    /*@__PURE__*/ S.TaggedError<NamespaceHasForks>()("NamespaceHasForks", {
+      message: S.String,
+      body: /*@__PURE__*/ S.optional(
+        /*@__PURE__*/ S.Union([/*@__PURE__*/ S.suspend(() => __S(0, __c0, 0)), S.String]),
+      ),
+      headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
+    }).pipe(C.withConflictError),
+    [{ status: 409, headers: { "x-rivet-error": "namespace.has_forks" } }],
+  )
+{
+  declare readonly message: string;
+  declare readonly body?: ErrorResponse | string;
+  declare readonly headers?: { readonly [key: string]: string };
+}
+
+/** A node of the namespace is still connected; stop its nodes before archiving it (`namespace.has_nodes`). */
+export class NamespaceHasNodes
+  extends /*@__PURE__*/ T.applyErrorMatchers(
+    /*@__PURE__*/ S.TaggedError<NamespaceHasNodes>()("NamespaceHasNodes", {
+      message: S.String,
+      body: /*@__PURE__*/ S.optional(
+        /*@__PURE__*/ S.Union([/*@__PURE__*/ S.suspend(() => __S(0, __c0, 0)), S.String]),
+      ),
+      headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
+    }).pipe(C.withConflictError),
+    [{ status: 409, headers: { "x-rivet-error": "namespace.has_nodes" } }],
+  )
+{
+  declare readonly message: string;
+  declare readonly body?: ErrorResponse | string;
+  declare readonly headers?: { readonly [key: string]: string };
+}
+
+/** No namespace has this name (`namespace.not_found`). */
+export class NamespaceNotFound
+  extends /*@__PURE__*/ T.applyErrorMatchers(
+    /*@__PURE__*/ S.TaggedError<NamespaceNotFound>()("NamespaceNotFound", {
+      message: S.String,
+      body: /*@__PURE__*/ S.optional(
+        /*@__PURE__*/ S.Union([/*@__PURE__*/ S.suspend(() => __S(0, __c0, 0)), S.String]),
+      ),
+      headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
+    }).pipe(C.withNotFoundError),
+    [{ status: 404, headers: { "x-rivet-error": "namespace.not_found" } }],
+  )
+{
+  declare readonly message: string;
+  declare readonly body?: ErrorResponse | string;
+  declare readonly headers?: { readonly [key: string]: string };
+}
+
+/** The namespace's creation or fork has not finished; retry (`namespace.pending`). */
+export class NamespacePending
+  extends /*@__PURE__*/ T.applyErrorMatchers(
+    /*@__PURE__*/ S.TaggedError<NamespacePending>()("NamespacePending", {
+      message: S.String,
+      body: /*@__PURE__*/ S.optional(
+        /*@__PURE__*/ S.Union([/*@__PURE__*/ S.suspend(() => __S(0, __c0, 0)), S.String]),
+      ),
+      headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
+    }).pipe(C.withConflictError),
+    [{ status: 409, headers: { "x-rivet-error": "namespace.pending" } }],
+  )
+{
+  declare readonly message: string;
+  declare readonly body?: ErrorResponse | string;
+  declare readonly headers?: { readonly [key: string]: string };
+}
+
+/** The `default` namespace cannot be archived (`namespace.protected`). */
+export class NamespaceProtected
+  extends /*@__PURE__*/ T.applyErrorMatchers(
+    /*@__PURE__*/ S.TaggedError<NamespaceProtected>()("NamespaceProtected", {
+      message: S.String,
+      body: /*@__PURE__*/ S.optional(
+        /*@__PURE__*/ S.Union([/*@__PURE__*/ S.suspend(() => __S(0, __c0, 0)), S.String]),
+      ),
+      headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
+    }).pipe(C.withAuthError),
+    [{ status: 403, headers: { "x-rivet-error": "namespace.protected" } }],
   )
 {
   declare readonly message: string;
@@ -104,15 +249,53 @@ export class StorageOverloaded
   declare readonly retryAfter?: Duration.Duration;
 }
 
-export interface CreateNamespaceRequest {
-  /** Immutable namespace name. A DNS label of 1 to 63 lowercase letters, digits and hyphens. */
+export interface ArchiveNamespaceRequest {
+  /** The namespace to archive. */
   name: string;
 }
+/** `creating` while a new namespace's volume group is created, `forking` while a fork's group writes run, `live` once the namespace serves, `archiving` while its nodes stop what they host, `archived` once its storage is closed, for good, and `failed` when a fork was refused after its record was written; the name is then retired. */
+export type NamespaceStatus = "creating" | "forking" | "live" | "archiving" | "archived" | "failed";
+export interface NamespaceForkedFrom {
+  /** The parent namespace. */
+  namespace: string;
+  /** The parent's fork number this namespace was made at. */
+  fork_number: number;
+  /** When the fork finished, in Unix milliseconds. */
+  forked_ts: number;
+}
+/** An actor the move into the namespace's volume group could not move. */
+export interface NamespaceSkippedActor {
+  /** ID of the actor. */
+  actor_id: string;
+  /** Actor name. */
+  name: string;
+  /** Actor key in the slash form, or `null` for an actor without one. */
+  key: string | null;
+}
+/** Legacy: for a namespace upgraded from an earlier release, the actors the move into its volume group could not move, at most 1,000. Each stays reachable by its ID and key until destroyed; destroying it removes it from this list. Empty for every other namespace. Removed with the backfill in 3.1. */
+export type NamespaceSkippedList = Array<NamespaceSkippedActor>;
 export interface Namespace {
   /** Namespace name. */
   name: string;
   /** When the namespace was created, in Unix milliseconds. */
   create_ts: number;
+  /** `creating` while a new namespace's volume group is created, `forking` while a fork's group writes run, `live` once the namespace serves, `archiving` while its nodes stop what they host, `archived` once its storage is closed, for good, and `failed` when a fork was refused after its record was written; the name is then retired. */
+  status: NamespaceStatus;
+  /** What the namespace was forked from; `null` for a namespace that is not a fork, and while a fork's number is not yet known. */
+  forked_from?: NamespaceForkedFrom | null | undefined;
+  /** When the namespace was archived, in Unix milliseconds; `null` unless `archived`. */
+  archived_ts?: number | null | undefined;
+  /** Legacy: for a namespace upgraded from an earlier release, the actors the move into its volume group could not move, at most 1,000. Each stays reachable by its ID and key until destroyed; destroying it removes it from this list. Empty for every other namespace. Removed with the backfill in 3.1. */
+  skipped?: NamespaceSkippedList | undefined;
+  /** Legacy: how many actors the move could not move and are not destroyed yet, which can exceed the length of `skipped`. Forks and archives of the namespace are refused while it is above zero. Removed with the backfill in 3.1. */
+  skipped_count?: number | undefined;
+}
+export interface NamespacesArchiveResponse {
+  namespace: Namespace;
+}
+export interface CreateNamespaceRequest {
+  /** Immutable namespace name. A DNS label of 1 to 63 lowercase letters, digits and hyphens. */
+  name: string;
 }
 export interface NamespacesCreateResponse {
   namespace: Namespace;
@@ -142,9 +325,51 @@ export interface ErrorResponse {
   code: string;
   /** Human-readable error message. */
   message: string;
-  /** Extra details. Only present on some errors raised while authenticating or authorizing the request. */
+  /** Extra details on some errors, for example the retry hint of a refusal or the new actor of a pending fork. */
   metadata?: unknown | undefined;
 }
+export type ArchiveNamespaceError =
+  | NamespaceNotFound
+  | NamespaceProtected
+  | NamespaceHasNodes
+  | NamespaceHasForks
+  | NamespacePending
+  | NamespaceFailed
+  | NamespaceBackfillPending
+  | NamespaceBackfillSkipped
+  | StorageOverloaded
+  | StorageCommandCapacity
+  | CommandDeadlineElapsed
+  | RivetOpError;
+/** Archives a namespace: refuses new work for it, stops what its nodes host, then closes its storage. Archiving is final. Requires the admin token. */
+export const archiveNamespace: API.OperationMethod<
+  ArchiveNamespaceRequest,
+  NamespacesArchiveResponse,
+  ArchiveNamespaceError,
+  RivetOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(4, __c1, 0) as any as S.Schema<ArchiveNamespaceRequest>,
+  output: __S(8, __c2, 0) as any as S.Schema<NamespacesArchiveResponse>,
+  errors: [
+    NamespaceNotFound,
+    NamespaceProtected,
+    NamespaceHasNodes,
+    NamespaceHasForks,
+    NamespacePending,
+    NamespaceFailed,
+    NamespaceBackfillPending,
+    NamespaceBackfillSkipped,
+    StorageOverloaded,
+    StorageCommandCapacity,
+    CommandDeadlineElapsed,
+  ],
+  serviceErrors: RivetServiceErrors,
+  protocol: RivetProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "ArchiveNamespace",
+}));
+
 export type CreateNamespaceError =
   | NamespaceAlreadyExists
   | StorageOverloaded
@@ -158,8 +383,8 @@ export const createNamespace: API.OperationMethod<
   CreateNamespaceError,
   RivetOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4, __c1, 0) as any as S.Schema<CreateNamespaceRequest>,
-  output: __S(5, __c1, 1) as any as S.Schema<NamespacesCreateResponse>,
+  input: __S(16, __c4, 0) as any as S.Schema<CreateNamespaceRequest>,
+  output: __S(8, __c2, 0) as any as S.Schema<NamespacesCreateResponse>,
   errors: [
     NamespaceAlreadyExists,
     StorageOverloaded,
@@ -187,8 +412,8 @@ export const listNamespaces: API.PaginatedOperationMethod<
   Namespace
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(12, __c3, 0) as any as S.Schema<ListNamespacesRequest>,
-    output: __S(15, __c3, 3) as any as S.Schema<NamespaceListResponse>,
+    input: __S(20, __c5, 0) as any as S.Schema<ListNamespacesRequest>,
+    output: __S(23, __c5, 3) as any as S.Schema<NamespaceListResponse>,
     errors: [StorageOverloaded, StorageCommandCapacity, CommandDeadlineElapsed],
     serviceErrors: RivetServiceErrors,
     protocol: RivetProtocol,
@@ -225,15 +450,9 @@ function __c1(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          name: S.String,
-        }).pipe(T.Http({ method: "POST", uri: "/namespaces", code: 200 })),
-      ).annotate({ identifier: "CreateNamespaceRequest" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          namespace: __S(8, __c2, 0),
-        }),
-      ).annotate({ identifier: "NamespacesCreateResponse" });
+          name: S.String.pipe(T.Label()),
+        }).pipe(T.Http({ method: "POST", uri: "/namespaces/{name}/archive", code: 200 })),
+      ).annotate({ identifier: "ArchiveNamespaceRequest" });
   }
 }
 function __c2(j: number): any {
@@ -241,13 +460,56 @@ function __c2(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          namespace: __S(15, __c3, 3),
+        }),
+      ).annotate({ identifier: "NamespacesArchiveResponse" });
+  }
+}
+function __c3(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          namespace: S.String,
+          fork_number: S.Number,
+          forked_ts: S.Number,
+        }),
+      ).annotate({ identifier: "NamespaceForkedFrom" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          actor_id: S.String,
+          name: S.String,
+          key: S.NullOr(S.String),
+        }),
+      ).annotate({ identifier: "NamespaceSkippedActor" });
+    case 2:
+      return S.Array(__S(13, __c3, 1));
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
           name: S.String,
           create_ts: S.Number,
+          status: S.String,
+          forked_from: S.optional(S.NullOr(__S(12, __c3, 0))),
+          archived_ts: S.optional(S.NullOr(S.Number)),
+          skipped: S.optional(__S(14, __c3, 2)),
+          skipped_count: S.optional(S.Number),
         }),
       ).annotate({ identifier: "Namespace" });
   }
 }
-function __c3(j: number): any {
+function __c4(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          name: S.String,
+        }).pipe(T.Http({ method: "POST", uri: "/namespaces", code: 200 })),
+      ).annotate({ identifier: "CreateNamespaceRequest" });
+  }
+}
+function __c5(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -258,7 +520,7 @@ function __c3(j: number): any {
         }).pipe(T.Http({ method: "GET", uri: "/namespaces", code: 200 })),
       ).annotate({ identifier: "ListNamespacesRequest" });
     case 1:
-      return S.Array(__S(8, __c2, 0));
+      return S.Array(__S(15, __c3, 3));
     case 2:
       return S.suspend(() =>
         S.Struct({
@@ -268,8 +530,8 @@ function __c3(j: number): any {
     case 3:
       return S.suspend(() =>
         S.Struct({
-          namespaces: __S(13, __c3, 1),
-          pagination: __S(14, __c3, 2),
+          namespaces: __S(21, __c5, 1),
+          pagination: __S(22, __c5, 2),
         }),
       ).annotate({ identifier: "NamespaceListResponse" });
   }

@@ -36,7 +36,7 @@ export interface DnsRecordSpec {
   /** DNS zone id (optional, if not set, private zone used) */
   dnsZoneId?: string | undefined;
   /** DNS record ttl, values in 0-86400 (optional) The value must be between 0 and 86400. */
-  ttl?: string | undefined;
+  ttl?: bigint | undefined;
   /** When set to true, also create PTR DNS record (optional) */
   ptr?: boolean | undefined;
 }
@@ -93,7 +93,7 @@ export type AttachedDiskSpecMode = "MODE_UNSPECIFIED" | "READ_ONLY" | "READ_WRIT
 export interface DiskPlacementPolicy {
   /** Placement group ID. */
   placementGroupId?: string | undefined;
-  placementGroupPartition?: string | undefined;
+  placementGroupPartition?: bigint | undefined;
 }
 export interface AttachedDiskSpecDiskSpec {
   /** Name of the disk. The value must match the regular expression: `|[a-z]([-_a-z0-9]{0,61}[a-z0-9])?`. */
@@ -103,9 +103,9 @@ export interface AttachedDiskSpecDiskSpec {
   /** ID of the disk type. To get a list of available disk types, use the [yandex.cloud.compute.v1.DiskTypeService.List] request. The length must be less than or equal to 50. */
   typeId?: string | undefined;
   /** Size of the disk, specified in bytes. The value must be between 4194304 and 4398046511104. This field is required. */
-  size?: string | undefined;
+  size?: bigint | undefined;
   /** Block size of the disk, specified in bytes. The default is 4096. */
-  blockSize?: string | undefined;
+  blockSize?: bigint | undefined;
   /** Placement policy configuration. */
   diskPlacementPolicy?: DiskPlacementPolicy | undefined;
   /** ID of the image to create the disk from. The length must be less than or equal to 50. */
@@ -192,6 +192,21 @@ export interface AttachFilesystemResponse {
   /** The normal response of the operation in case of success. If the original method returns no data on success, such as Delete, the response is [google.protobuf.Empty]. If the original method is the standard Create/Update, the response should be the target resource of the operation. Any method that returns a long-running operation should document the response type, if any. */
   response?: unknown | undefined;
 }
+/** Configuration for allocating a prefix from an IPAM CIDR. */
+export interface IpamCidrSpecPrefixLenSpec {
+  /** ID of the IPAM CIDR to allocate the prefix from. The length must be less than or equal to 50. This field is required. */
+  sourceIpamCidrId?: string | undefined;
+  /** Length of the prefix to allocate, in bits. The value must be between 0 and 128. */
+  prefixLength?: bigint | undefined;
+}
+/** An existing IPAM CIDR or a request to allocate a prefix from an IPAM CIDR. */
+export interface IpamCidrSpec {
+  /** ID of an existing IPAM CIDR to delegate. The length must be less than or equal to 50. */
+  ipamCidrId?: string | undefined;
+  /** Allocate and delegate a prefix of the specified length from an IPAM CIDR. */
+  prefixLenSpec?: IpamCidrSpecPrefixLenSpec | undefined;
+}
+export type IpamCidrSpecList = Array<IpamCidrSpec>;
 export interface PrimaryAddressSpec {
   /** An IPv4 internal network address that is assigned to the instance for this network interface. If not specified by the user, an unused internal IP is assigned by the system. */
   address?: string | undefined;
@@ -199,6 +214,8 @@ export interface PrimaryAddressSpec {
   oneToOneNatSpec?: OneToOneNatSpec | undefined;
   /** Internal DNS configuration */
   dnsRecordSpecs?: DnsRecordSpecList | undefined;
+  /** IP prefixes to delegate to the instance through this address. */
+  delegatedPrefixSpecs?: IpamCidrSpecList | undefined;
 }
 export type StringList = Array<string>;
 export interface AttachNetworkInterfaceRequest {
@@ -236,13 +253,13 @@ export interface AttachNetworkInterfaceResponse {
 export type StringMap = { [key: string]: string | undefined };
 export interface ResourcesSpec {
   /** The amount of memory available to the instance, specified in bytes. The value must be less than or equal to 274877906944. This field is required. */
-  memory?: string | undefined;
+  memory?: bigint | undefined;
   /** The number of cores available to the instance. The value must satisfy: 2,4,6,8,10,12,14,16,18,20,22,24,26,28,30,32,34,36,40,44,48,52,56,60,64,68,72,76,80. This field is required. */
-  cores?: string | undefined;
+  cores?: bigint | undefined;
   /** Baseline level of CPU performance with the ability to burst performance above that baseline level. This field sets baseline performance for each core. For example, if you need only 5% of the CPU performance, you can set core_fraction=5. For more information, see [Levels of core performance](/docs/compute/concepts/performance-levels). The value must satisfy: 0,5,20,50,100. */
-  coreFraction?: string | undefined;
+  coreFraction?: bigint | undefined;
   /** The number of GPUs available to the instance. The value must satisfy: 0,1,2,4. */
-  gpus?: string | undefined;
+  gpus?: bigint | undefined;
 }
 export type AttachedDiskSpecList = Array<AttachedDiskSpec>;
 export type AttachedFilesystemSpecList = Array<AttachedFilesystemSpec>;
@@ -252,7 +269,7 @@ export interface PhysicalLocalDiskSpec {
 }
 export interface AttachedLocalDiskSpec {
   /** Size of the disk, specified in bytes. This field is required. */
-  size?: string | undefined;
+  size?: bigint | undefined;
   /** Local disk configuration */
   physicalLocalDisk?: PhysicalLocalDiskSpec | undefined;
 }
@@ -303,7 +320,7 @@ export interface PlacementPolicy {
   /** Placement group ID. */
   placementGroupId?: string | undefined;
   /** Placement group partition */
-  placementGroupPartition?: string | undefined;
+  placementGroupPartition?: bigint | undefined;
   /** List of affinity rules. Scheduler will attempt to allocate instances according to order of rules. */
   hostAffinityRules?: PlacementPolicyHostAffinityRuleList | undefined;
 }
@@ -562,13 +579,13 @@ export interface GetInstanceRequest {
 }
 export interface Resources {
   /** The amount of memory available to the instance, specified in bytes. */
-  memory: string;
+  memory: bigint;
   /** The number of cores available to the instance. */
-  cores: string;
+  cores: bigint;
   /** Baseline level of CPU performance with the ability to burst performance above that baseline level. This field sets baseline performance for each core. */
-  coreFraction: string;
+  coreFraction: bigint;
   /** The number of GPUs available to the instance. */
-  gpus: string;
+  gpus: bigint;
 }
 export type InstanceStatus =
   | "STATUS_UNSPECIFIED"
@@ -601,7 +618,7 @@ export interface DnsRecord {
   /** DNS zone id for the record (optional, if not set, some private zone is used). */
   dnsZoneId: string;
   /** DNS record ttl (optional, if not set, a reasonable default is used.) */
-  ttl: string;
+  ttl: bigint;
   /** When true, indicates there is a corresponding auto-created PTR DNS record. */
   ptr: boolean;
 }
@@ -614,6 +631,14 @@ export interface OneToOneNat {
   /** External DNS configuration */
   dnsRecords: DnsRecordList;
 }
+/** An IPAM CIDR delegated to the instance. */
+export interface IpamCidr {
+  /** ID of the delegated IPAM CIDR. */
+  ipamCidrId: string;
+  /** Delegated IP prefix in CIDR notation. */
+  prefix: string;
+}
+export type IpamCidrList = Array<IpamCidr>;
 export interface PrimaryAddress {
   /** An IPv4 internal network address that is assigned to the instance for this network interface. */
   address: string;
@@ -621,6 +646,8 @@ export interface PrimaryAddress {
   oneToOneNat?: OneToOneNat | undefined;
   /** Internal DNS configuration */
   dnsRecords: DnsRecordList;
+  /** IP prefixes delegated to the instance through this address. */
+  delegatedPrefixes: IpamCidrList;
 }
 export interface NetworkInterface {
   /** The index of the network interface, will be generated by the server, 0,1,2... etc if not specified. */
@@ -663,7 +690,7 @@ export interface PhysicalLocalDisk {
 }
 export interface AttachedLocalDisk {
   /** Size of the disk, specified in bytes. */
-  size: string;
+  size: bigint;
   /** Serial number that is reflected into the /dev/disk/by-id/ tree of a Linux operating system running within the instance. This value can be used to reference the device for mounting, resizing, and so on, from within the instance. */
   deviceName: string;
   /** Local disk configuration */
@@ -763,7 +790,7 @@ export interface GetSerialPortOutputRequest {
   /** ID of the instance to return the serial port output for. The length must be less than or equal to 50. This field is required. */
   instanceId: string;
   /** Serial port to retrieve data from. The default is 1. The value must satisfy: 1,2,3,4. */
-  port?: string | undefined;
+  port?: bigint | undefined;
 }
 export interface GetSerialPortOutputResponse {
   /** The contents of the serial port output, starting from the time when the instance started to boot. */
@@ -773,7 +800,7 @@ export interface ListAccessBindingsRequest {
   /** ID of the resource to list access bindings for. To get the resource ID, use a corresponding List request. For example, use the [yandex.cloud.resourcemanager.v1.CloudService.List] request to get the Cloud resource ID. */
   resourceId: string;
   /** The maximum number of results per page that should be returned. If the number of available results is larger than [page_size], the service returns a [ListAccessBindingsResponse.next_page_token] that can be used to get the next page of results in subsequent list requests. Default value: 100. */
-  pageSize?: string | undefined;
+  pageSize?: bigint | undefined;
   /** Page token. Set [page_token] to the [ListAccessBindingsResponse.next_page_token] returned by a previous list request to get the next page of results. */
   pageToken?: string | undefined;
 }
@@ -803,7 +830,7 @@ export interface ListInstancesRequest {
   /** ID of the Folder to list instances in. To get the folder ID, use a [yandex.cloud.resourcemanager.v1.FolderService.List] request. The length must be less than or equal to 50. This field is required. */
   folderId?: string | undefined;
   /** The maximum number of results per page to return. If the number of available results is larger than [page_size], the service returns a [ListInstancesResponse.next_page_token] that can be used to get the next page of results in subsequent list requests. The value must be less than or equal to 1000. */
-  pageSize?: string | undefined;
+  pageSize?: bigint | undefined;
   /** Page token. To get the next page of results, set [page_token] to the [ListInstancesResponse.next_page_token] returned by a previous list request. The length must be less than or equal to 100. */
   pageToken?: string | undefined;
   /** A filter expression that filters resources listed in the response. The expression consists of one or more conditions united by `AND` operator: `<condition1> [AND <condition2> [<...> AND <conditionN>]]`. Each condition has the form `<field> <operator> <value>`, where: 1. `<field>` is the field name. Currently you can use filtering on these fields only: - `id`: ID of the instance. - `name`: name of the instance. - `created_at`: timestamp representing the moment in time the instance was created at. - `status`: [status](/docs/compute/concepts/vm-statuses) of the instance. - `zone_id`: ID of the [availability zone](/docs/overview/concepts/geo-scope) where the instance resides. - `platform_id`: ID of the hardware [platform configuration](/docs/compute/concepts/vm-platforms) the instance is created on. - `host_id`: ID of the [dedicated host](/docs/compute/concepts/dedicated-host) that the instance belongs to. 2. `<operator>` is a logical operator, one of `=`, `!=`, `IN`, `NOT IN`. 3. `<value>` represents a value. String values should be written in double (`"`) or single (`'`) quotes. C-style escape sequences are supported (`\"` turns to `"`, `\'` to `'`, `\\` to backslash). The length must be less than or equal to 1000. */
@@ -887,7 +914,7 @@ export interface ListOperationsRequest {
   /** ID of the Instance resource to list operations for. The length must be less than or equal to 50. This field is required. */
   instanceId: string;
   /** The maximum number of results per page to return. If the number of available results is larger than [page_size], the service returns a [ListInstanceOperationsResponse.next_page_token] that can be used to get the next page of results in subsequent list requests. The value must be less than or equal to 1000. */
-  pageSize?: string | undefined;
+  pageSize?: bigint | undefined;
   /** Page token. To get the next page of results, set [page_token] to the [ListInstanceOperationsResponse.next_page_token] returned by a previous list request. The length must be less than or equal to 100. */
   pageToken?: string | undefined;
 }
@@ -1465,7 +1492,7 @@ export const getInstance: API.OperationMethod<
   YandexCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(1248, __c39, 0) as any as S.Schema<GetInstanceRequest>,
-  output: __S(1298, __c40, 18) as any as S.Schema<GetInstanceResponse>,
+  output: __S(1300, __c40, 20) as any as S.Schema<GetInstanceResponse>,
   errors: [],
   serviceErrors: YandexCloudServiceErrors,
   protocol: YandexCloudProtocol,
@@ -1819,20 +1846,20 @@ function __c1(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          code: S.Number,
-          message: S.String,
-          details: __S(32, __c1, 0),
+          code: S.Number.pipe(S.withDecodingDefaultKey(0)),
+          message: S.String.pipe(S.withDecodingDefaultKey("")),
+          details: __S(32, __c1, 0).pipe(S.withDecodingDefaultKey([])),
         }),
       ).annotate({ identifier: "Status" });
     case 2:
       return S.suspend(() =>
         S.Struct({
-          id: S.String,
-          description: S.String,
+          id: S.String.pipe(S.withDecodingDefaultKey("")),
+          description: S.String.pipe(S.withDecodingDefaultKey("")),
           createdAt: S.optional(S.String),
-          createdBy: S.String,
+          createdBy: S.String.pipe(S.withDecodingDefaultKey("")),
           modifiedAt: S.optional(S.String),
-          done: S.Boolean,
+          done: S.Boolean.pipe(S.withDecodingDefaultKey(false)),
           metadata: S.optional(S.Unknown),
           error: S.optional(__S(33, __c1, 1)),
           response: S.optional(S.Unknown),
@@ -1847,7 +1874,7 @@ function __c2(j: number): any {
         S.Struct({
           fqdn: S.optional(S.String),
           dnsZoneId: S.optional(S.String),
-          ttl: S.optional(S.String),
+          ttl: S.optional(S.BigInt.pipe(T.BigIntString())),
           ptr: S.optional(S.Boolean),
         }),
       ).annotate({ identifier: "DnsRecordSpec" });
@@ -1889,8 +1916,8 @@ function __c4(j: number): any {
           name: S.optional(S.String),
           description: S.optional(S.String),
           typeId: S.optional(S.String),
-          size: S.optional(S.String),
-          blockSize: S.optional(S.String),
+          size: S.optional(S.BigInt.pipe(T.BigIntString())),
+          blockSize: S.optional(S.BigInt.pipe(T.BigIntString())),
           diskPlacementPolicy: S.optional(__S(160, __c5, 0)),
           imageId: S.optional(S.String),
           snapshotId: S.optional(S.String),
@@ -1915,7 +1942,7 @@ function __c5(j: number): any {
       return S.suspend(() =>
         S.Struct({
           placementGroupId: S.optional(S.String),
-          placementGroupPartition: S.optional(S.String),
+          placementGroupPartition: S.optional(S.BigInt.pipe(T.BigIntString())),
         }),
       ).annotate({ identifier: "DiskPlacementPolicy" });
   }
@@ -1926,7 +1953,7 @@ function __c6(j: number): any {
       return S.suspend(() =>
         S.Struct({
           instanceId: S.String.pipe(T.Label()),
-          port: S.optional(S.String.pipe(T.Query())),
+          port: S.optional(S.BigInt.pipe(T.BigIntString()).pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -1939,7 +1966,7 @@ function __c6(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          contents: S.String,
+          contents: S.String.pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "GetSerialPortOutputResponse" });
   }
@@ -1950,7 +1977,7 @@ function __c7(j: number): any {
       return S.suspend(() =>
         S.Struct({
           resourceId: S.String.pipe(T.Label()),
-          pageSize: S.optional(S.String.pipe(T.Query())),
+          pageSize: S.optional(S.BigInt.pipe(T.BigIntString()).pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
@@ -1964,8 +1991,8 @@ function __c7(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          accessBindings: __S(256, __c8, 0),
-          nextPageToken: S.String,
+          accessBindings: __S(256, __c8, 0).pipe(S.withDecodingDefaultKey([])),
+          nextPageToken: S.String.pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "ListAccessBindingsResponse" });
   }
@@ -1981,16 +2008,16 @@ function __c9(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          id: S.optional(S.String),
-          type: S.optional(S.String),
+          id: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
+          type: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "Subject" });
     case 1:
       return S.suspend(() =>
         S.Struct({
-          roleId: S.optional(S.String),
+          roleId: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
           subject: S.optional(__S(288, __c9, 0)),
-          celExpression: S.optional(S.String),
+          celExpression: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "AccessBinding" });
   }
@@ -2001,7 +2028,7 @@ function __c10(j: number): any {
       return S.suspend(() =>
         S.Struct({
           folderId: S.optional(S.String.pipe(T.Query())),
-          pageSize: S.optional(S.String.pipe(T.Query())),
+          pageSize: S.optional(S.BigInt.pipe(T.BigIntString()).pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
           filter: S.optional(S.String.pipe(T.Query())),
           orderBy: S.optional(S.String.pipe(T.Query())),
@@ -2015,12 +2042,12 @@ function __c10(j: number): any {
         ),
       ).annotate({ identifier: "ListInstancesRequest" });
     case 1:
-      return S.Array(__S(1298, __c40, 18));
+      return S.Array(__S(1300, __c40, 20));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          instances: __S(321, __c10, 1),
-          nextPageToken: S.String,
+          instances: __S(321, __c10, 1).pipe(S.withDecodingDefaultKey([])),
+          nextPageToken: S.String.pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "ListInstancesResponse" });
   }
@@ -2031,7 +2058,7 @@ function __c11(j: number): any {
       return S.suspend(() =>
         S.Struct({
           instanceId: S.String.pipe(T.Label()),
-          pageSize: S.optional(S.String.pipe(T.Query())),
+          pageSize: S.optional(S.BigInt.pipe(T.BigIntString()).pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
@@ -2047,8 +2074,8 @@ function __c11(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          operations: __S(353, __c11, 1),
-          nextPageToken: S.String,
+          operations: __S(353, __c11, 1).pipe(S.withDecodingDefaultKey([])),
+          nextPageToken: S.String.pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "ListOperationsResponse" });
   }
@@ -2325,8 +2352,8 @@ function __c25(j: number): any {
           networkInterfaceIndex: S.optional(S.String),
           updateMask: S.optional(S.String),
           subnetId: S.optional(S.String),
-          primaryV4AddressSpec: S.optional(__S(864, __c27, 0)),
-          primaryV6AddressSpec: S.optional(__S(864, __c27, 0)),
+          primaryV4AddressSpec: S.optional(__S(867, __c27, 3)),
+          primaryV6AddressSpec: S.optional(__S(867, __c27, 3)),
           securityGroupIds: S.optional(__S(896, __c28, 0)),
         }).pipe(
           T.Http({
@@ -2347,7 +2374,7 @@ function __c26(j: number): any {
           instanceId: S.String.pipe(T.Label()),
           networkInterfaceIndex: S.optional(S.String),
           subnetId: S.optional(S.String),
-          primaryV4AddressSpec: S.optional(__S(864, __c27, 0)),
+          primaryV4AddressSpec: S.optional(__S(867, __c27, 3)),
           securityGroupIds: S.optional(__S(896, __c28, 0)),
         }).pipe(
           T.Http({
@@ -2365,9 +2392,26 @@ function __c27(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          sourceIpamCidrId: S.optional(S.String),
+          prefixLength: S.optional(S.BigInt.pipe(T.BigIntString())),
+        }),
+      ).annotate({ identifier: "IpamCidrSpecPrefixLenSpec" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          ipamCidrId: S.optional(S.String),
+          prefixLenSpec: S.optional(__S(864, __c27, 0)),
+        }),
+      ).annotate({ identifier: "IpamCidrSpec" });
+    case 2:
+      return S.Array(__S(865, __c27, 1));
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
           address: S.optional(S.String),
           oneToOneNatSpec: S.optional(__S(66, __c2, 2)),
           dnsRecordSpecs: S.optional(__S(65, __c2, 1)),
+          delegatedPrefixSpecs: S.optional(__S(866, __c27, 2)),
         }),
       ).annotate({ identifier: "PrimaryAddressSpec" });
   }
@@ -2393,7 +2437,7 @@ function __c29(j: number): any {
     case 3:
       return S.suspend(() =>
         S.Struct({
-          size: S.optional(S.String),
+          size: S.optional(S.BigInt.pipe(T.BigIntString())),
           physicalLocalDisk: S.optional(__S(930, __c29, 2)),
         }),
       ).annotate({ identifier: "AttachedLocalDiskSpec" });
@@ -2445,8 +2489,8 @@ function __c30(j: number): any {
         S.Struct({
           index: S.optional(S.String),
           subnetId: S.optional(S.String),
-          primaryV4AddressSpec: S.optional(__S(864, __c27, 0)),
-          primaryV6AddressSpec: S.optional(__S(864, __c27, 0)),
+          primaryV4AddressSpec: S.optional(__S(867, __c27, 3)),
+          primaryV6AddressSpec: S.optional(__S(867, __c27, 3)),
           securityGroupIds: S.optional(__S(896, __c28, 0)),
         }),
       ).annotate({ identifier: "NetworkInterfaceSpec" });
@@ -2459,10 +2503,10 @@ function __c31(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          memory: S.optional(S.String),
-          cores: S.optional(S.String),
-          coreFraction: S.optional(S.String),
-          gpus: S.optional(S.String),
+          memory: S.optional(S.BigInt.pipe(T.BigIntString())),
+          cores: S.optional(S.BigInt.pipe(T.BigIntString())),
+          coreFraction: S.optional(S.BigInt.pipe(T.BigIntString())),
+          gpus: S.optional(S.BigInt.pipe(T.BigIntString())),
         }),
       ).annotate({ identifier: "ResourcesSpec" });
   }
@@ -2472,7 +2516,7 @@ function __c32(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          gpuClusterId: S.optional(S.String),
+          gpuClusterId: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "GpuSettings" });
   }
@@ -2482,21 +2526,21 @@ function __c33(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          preemptible: S.optional(S.Boolean),
+          preemptible: S.optional(S.Boolean).pipe(S.withDecodingDefaultKey(false)),
         }),
       ).annotate({ identifier: "SchedulingPolicy" });
     case 1:
       return S.suspend(() =>
         S.Struct({
-          type: S.optional(S.String),
+          type: S.optional(S.String).pipe(S.withDecodingDefaultKey("TYPE_UNSPECIFIED")),
         }),
       ).annotate({ identifier: "NetworkSettings" });
     case 2:
       return S.suspend(() =>
         S.Struct({
-          key: S.optional(S.String),
-          op: S.optional(S.String),
-          values: S.optional(__S(896, __c28, 0)),
+          key: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
+          op: S.optional(S.String).pipe(S.withDecodingDefaultKey("OPERATOR_UNSPECIFIED")),
+          values: S.optional(__S(896, __c28, 0)).pipe(S.withDecodingDefaultKey([])),
         }),
       ).annotate({ identifier: "PlacementPolicyHostAffinityRule" });
     case 3:
@@ -2504,34 +2548,50 @@ function __c33(j: number): any {
     case 4:
       return S.suspend(() =>
         S.Struct({
-          placementGroupId: S.optional(S.String),
-          placementGroupPartition: S.optional(S.String),
-          hostAffinityRules: S.optional(__S(1059, __c33, 3)),
+          placementGroupId: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
+          placementGroupPartition: S.optional(S.BigInt.pipe(T.BigIntString())).pipe(
+            S.withDecodingDefaultKey("0"),
+          ),
+          hostAffinityRules: S.optional(__S(1059, __c33, 3)).pipe(S.withDecodingDefaultKey([])),
         }),
       ).annotate({ identifier: "PlacementPolicy" });
     case 5:
       return S.suspend(() =>
         S.Struct({
-          gceHttpEndpoint: S.optional(S.String),
-          awsV1HttpEndpoint: S.optional(S.String),
-          gceHttpToken: S.optional(S.String),
-          awsV1HttpToken: S.optional(S.String),
-          awsV2HttpEndpoint: S.optional(S.String),
-          awsV2HttpToken: S.optional(S.String),
+          gceHttpEndpoint: S.optional(S.String).pipe(
+            S.withDecodingDefaultKey("METADATA_OPTION_UNSPECIFIED"),
+          ),
+          awsV1HttpEndpoint: S.optional(S.String).pipe(
+            S.withDecodingDefaultKey("METADATA_OPTION_UNSPECIFIED"),
+          ),
+          gceHttpToken: S.optional(S.String).pipe(
+            S.withDecodingDefaultKey("METADATA_OPTION_UNSPECIFIED"),
+          ),
+          awsV1HttpToken: S.optional(S.String).pipe(
+            S.withDecodingDefaultKey("METADATA_OPTION_UNSPECIFIED"),
+          ),
+          awsV2HttpEndpoint: S.optional(S.String).pipe(
+            S.withDecodingDefaultKey("METADATA_OPTION_UNSPECIFIED"),
+          ),
+          awsV2HttpToken: S.optional(S.String).pipe(
+            S.withDecodingDefaultKey("METADATA_OPTION_UNSPECIFIED"),
+          ),
         }),
       ).annotate({ identifier: "MetadataOptions" });
     case 6:
       return S.suspend(() =>
         S.Struct({
-          sshAuthorization: S.optional(S.String),
+          sshAuthorization: S.optional(S.String).pipe(
+            S.withDecodingDefaultKey("SSH_AUTHORIZATION_UNSPECIFIED"),
+          ),
         }),
       ).annotate({ identifier: "SerialPortSettings" });
     case 7:
       return S.suspend(() =>
         S.Struct({
-          id: S.optional(S.String),
-          key: S.optional(S.String),
-          versionId: S.optional(S.String),
+          id: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
+          key: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
+          versionId: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "Secret" });
     case 8:
@@ -2539,19 +2599,19 @@ function __c33(j: number): any {
     case 9:
       return S.suspend(() =>
         S.Struct({
-          productId: S.optional(S.String),
-          secrets: S.optional(__S(1064, __c33, 8)),
-          environment: S.optional(__S(1088, __c34, 0)),
+          productId: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
+          secrets: S.optional(__S(1064, __c33, 8)).pipe(S.withDecodingDefaultKey({})),
+          environment: S.optional(__S(1088, __c34, 0)).pipe(S.withDecodingDefaultKey({})),
         }),
       ).annotate({ identifier: "ContainerSolutionSpec" });
     case 10:
       return S.suspend(() =>
         S.Struct({
-          enabled: S.optional(S.Boolean),
-          initialPolicyIds: S.optional(__S(896, __c28, 0)),
-          recoveryFromBackup: S.optional(S.Boolean),
-          backupId: S.optional(S.String),
-          instanceRegistrationId: S.optional(S.String),
+          enabled: S.optional(S.Boolean).pipe(S.withDecodingDefaultKey(false)),
+          initialPolicyIds: S.optional(__S(896, __c28, 0)).pipe(S.withDecodingDefaultKey([])),
+          recoveryFromBackup: S.optional(S.Boolean).pipe(S.withDecodingDefaultKey(false)),
+          backupId: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
+          instanceRegistrationId: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "BackupSpec" });
     case 11:
@@ -2665,19 +2725,19 @@ function __c40(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          memory: S.String,
-          cores: S.String,
-          coreFraction: S.String,
-          gpus: S.String,
+          memory: S.BigInt.pipe(T.BigIntString()).pipe(S.withDecodingDefaultKey("0")),
+          cores: S.BigInt.pipe(T.BigIntString()).pipe(S.withDecodingDefaultKey("0")),
+          coreFraction: S.BigInt.pipe(T.BigIntString()).pipe(S.withDecodingDefaultKey("0")),
+          gpus: S.BigInt.pipe(T.BigIntString()).pipe(S.withDecodingDefaultKey("0")),
         }),
       ).annotate({ identifier: "Resources" });
     case 1:
       return S.suspend(() =>
         S.Struct({
-          mode: S.String,
-          deviceName: S.String,
-          autoDelete: S.Boolean,
-          diskId: S.String,
+          mode: S.String.pipe(S.withDecodingDefaultKey("MODE_UNSPECIFIED")),
+          deviceName: S.String.pipe(S.withDecodingDefaultKey("")),
+          autoDelete: S.Boolean.pipe(S.withDecodingDefaultKey(false)),
+          diskId: S.String.pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "AttachedDisk" });
     case 2:
@@ -2685,10 +2745,10 @@ function __c40(j: number): any {
     case 3:
       return S.suspend(() =>
         S.Struct({
-          fqdn: S.String,
-          dnsZoneId: S.String,
-          ttl: S.String,
-          ptr: S.Boolean,
+          fqdn: S.String.pipe(S.withDecodingDefaultKey("")),
+          dnsZoneId: S.String.pipe(S.withDecodingDefaultKey("")),
+          ttl: S.BigInt.pipe(T.BigIntString()).pipe(S.withDecodingDefaultKey("0")),
+          ptr: S.Boolean.pipe(S.withDecodingDefaultKey(false)),
         }),
       ).annotate({ identifier: "DnsRecord" });
     case 4:
@@ -2696,119 +2756,131 @@ function __c40(j: number): any {
     case 5:
       return S.suspend(() =>
         S.Struct({
-          address: S.String,
-          ipVersion: S.String,
-          dnsRecords: __S(1284, __c40, 4),
+          address: S.String.pipe(S.withDecodingDefaultKey("")),
+          ipVersion: S.String.pipe(S.withDecodingDefaultKey("IP_VERSION_UNSPECIFIED")),
+          dnsRecords: __S(1284, __c40, 4).pipe(S.withDecodingDefaultKey([])),
         }),
       ).annotate({ identifier: "OneToOneNat" });
     case 6:
       return S.suspend(() =>
         S.Struct({
-          address: S.String,
-          oneToOneNat: S.optional(__S(1285, __c40, 5)),
-          dnsRecords: __S(1284, __c40, 4),
+          ipamCidrId: S.String.pipe(S.withDecodingDefaultKey("")),
+          prefix: S.String.pipe(S.withDecodingDefaultKey("")),
         }),
-      ).annotate({ identifier: "PrimaryAddress" });
+      ).annotate({ identifier: "IpamCidr" });
     case 7:
+      return S.Array(__S(1286, __c40, 6));
+    case 8:
       return S.suspend(() =>
         S.Struct({
-          index: S.String,
-          macAddress: S.String,
-          subnetId: S.String,
-          primaryV4Address: S.optional(__S(1286, __c40, 6)),
-          primaryV6Address: S.optional(__S(1286, __c40, 6)),
-          securityGroupIds: __S(896, __c28, 0),
+          address: S.String.pipe(S.withDecodingDefaultKey("")),
+          oneToOneNat: S.optional(__S(1285, __c40, 5)),
+          dnsRecords: __S(1284, __c40, 4).pipe(S.withDecodingDefaultKey([])),
+          delegatedPrefixes: __S(1287, __c40, 7).pipe(S.withDecodingDefaultKey([])),
         }),
-      ).annotate({ identifier: "NetworkInterface" });
-    case 8:
-      return S.Array(__S(1287, __c40, 7));
+      ).annotate({ identifier: "PrimaryAddress" });
     case 9:
       return S.suspend(() =>
         S.Struct({
-          mode: S.String,
-          deviceName: S.String,
-          filesystemId: S.String,
+          index: S.String.pipe(S.withDecodingDefaultKey("")),
+          macAddress: S.String.pipe(S.withDecodingDefaultKey("")),
+          subnetId: S.String.pipe(S.withDecodingDefaultKey("")),
+          primaryV4Address: S.optional(__S(1288, __c40, 8)),
+          primaryV6Address: S.optional(__S(1288, __c40, 8)),
+          securityGroupIds: __S(896, __c28, 0).pipe(S.withDecodingDefaultKey([])),
         }),
-      ).annotate({ identifier: "AttachedFilesystem" });
+      ).annotate({ identifier: "NetworkInterface" });
     case 10:
       return S.Array(__S(1289, __c40, 9));
     case 11:
       return S.suspend(() =>
         S.Struct({
-          keyId: S.String,
-          versionId: S.String,
+          mode: S.String.pipe(S.withDecodingDefaultKey("MODE_UNSPECIFIED")),
+          deviceName: S.String.pipe(S.withDecodingDefaultKey("")),
+          filesystemId: S.String.pipe(S.withDecodingDefaultKey("")),
         }),
-      ).annotate({ identifier: "KMSKey" });
+      ).annotate({ identifier: "AttachedFilesystem" });
     case 12:
-      return S.suspend(() =>
-        S.Struct({
-          kmsKey: S.optional(__S(1291, __c40, 11)),
-        }),
-      ).annotate({ identifier: "PhysicalLocalDisk" });
+      return S.Array(__S(1291, __c40, 11));
     case 13:
       return S.suspend(() =>
         S.Struct({
-          size: S.String,
-          deviceName: S.String,
-          physicalLocalDisk: S.optional(__S(1292, __c40, 12)),
+          keyId: S.String.pipe(S.withDecodingDefaultKey("")),
+          versionId: S.String.pipe(S.withDecodingDefaultKey("")),
         }),
-      ).annotate({ identifier: "AttachedLocalDisk" });
+      ).annotate({ identifier: "KMSKey" });
     case 14:
-      return S.Array(__S(1293, __c40, 13));
+      return S.suspend(() =>
+        S.Struct({
+          kmsKey: S.optional(__S(1293, __c40, 13)),
+        }),
+      ).annotate({ identifier: "PhysicalLocalDisk" });
     case 15:
       return S.suspend(() =>
         S.Struct({
-          pciTopology: S.String,
+          size: S.BigInt.pipe(T.BigIntString()).pipe(S.withDecodingDefaultKey("0")),
+          deviceName: S.String.pipe(S.withDecodingDefaultKey("")),
+          physicalLocalDisk: S.optional(__S(1294, __c40, 14)),
         }),
-      ).annotate({ identifier: "LegacyHardwareFeatures" });
+      ).annotate({ identifier: "AttachedLocalDisk" });
     case 16:
-      return S.suspend(() =>
-        S.Struct({
-          secureBootTemplateId: S.String,
-          vtpmEnabled: S.Boolean,
-        }),
-      ).annotate({ identifier: "Generation2HardwareFeatures" });
+      return S.Array(__S(1295, __c40, 15));
     case 17:
       return S.suspend(() =>
         S.Struct({
-          legacyFeatures: S.optional(__S(1295, __c40, 15)),
-          generation2Features: S.optional(__S(1296, __c40, 16)),
+          pciTopology: S.String.pipe(S.withDecodingDefaultKey("PCI_TOPOLOGY_UNSPECIFIED")),
         }),
-      ).annotate({ identifier: "HardwareGeneration" });
+      ).annotate({ identifier: "LegacyHardwareFeatures" });
     case 18:
       return S.suspend(() =>
         S.Struct({
-          id: S.String,
-          folderId: S.String,
+          secureBootTemplateId: S.String.pipe(S.withDecodingDefaultKey("")),
+          vtpmEnabled: S.Boolean.pipe(S.withDecodingDefaultKey(false)),
+        }),
+      ).annotate({ identifier: "Generation2HardwareFeatures" });
+    case 19:
+      return S.suspend(() =>
+        S.Struct({
+          legacyFeatures: S.optional(__S(1297, __c40, 17)),
+          generation2Features: S.optional(__S(1298, __c40, 18)),
+        }),
+      ).annotate({ identifier: "HardwareGeneration" });
+    case 20:
+      return S.suspend(() =>
+        S.Struct({
+          id: S.String.pipe(S.withDecodingDefaultKey("")),
+          folderId: S.String.pipe(S.withDecodingDefaultKey("")),
           createdAt: S.optional(S.String),
-          name: S.String,
-          description: S.String,
-          labels: __S(1088, __c34, 0),
-          zoneId: S.String,
-          platformId: S.String,
+          name: S.String.pipe(S.withDecodingDefaultKey("")),
+          description: S.String.pipe(S.withDecodingDefaultKey("")),
+          labels: __S(1088, __c34, 0).pipe(S.withDecodingDefaultKey({})),
+          zoneId: S.String.pipe(S.withDecodingDefaultKey("")),
+          platformId: S.String.pipe(S.withDecodingDefaultKey("")),
           resources: S.optional(__S(1280, __c40, 0)),
-          status: S.String,
-          metadata: __S(1088, __c34, 0),
+          status: S.String.pipe(S.withDecodingDefaultKey("STATUS_UNSPECIFIED")),
+          metadata: __S(1088, __c34, 0).pipe(S.withDecodingDefaultKey({})),
           bootDisk: S.optional(__S(1281, __c40, 1)),
-          secondaryDisks: __S(1282, __c40, 2),
-          networkInterfaces: __S(1288, __c40, 8),
-          fqdn: S.String,
+          secondaryDisks: __S(1282, __c40, 2).pipe(S.withDecodingDefaultKey([])),
+          networkInterfaces: __S(1290, __c40, 10).pipe(S.withDecodingDefaultKey([])),
+          fqdn: S.String.pipe(S.withDecodingDefaultKey("")),
           schedulingPolicy: S.optional(__S(1056, __c33, 0)),
-          serviceAccountId: S.String,
+          serviceAccountId: S.String.pipe(S.withDecodingDefaultKey("")),
           networkSettings: S.optional(__S(1057, __c33, 1)),
           placementPolicy: S.optional(__S(1060, __c33, 4)),
-          hostGroupId: S.String,
-          hostId: S.String,
-          filesystems: __S(1290, __c40, 10),
-          localDisks: __S(1294, __c40, 14),
+          hostGroupId: S.String.pipe(S.withDecodingDefaultKey("")),
+          hostId: S.String.pipe(S.withDecodingDefaultKey("")),
+          filesystems: __S(1292, __c40, 12).pipe(S.withDecodingDefaultKey([])),
+          localDisks: __S(1296, __c40, 16).pipe(S.withDecodingDefaultKey([])),
           gpuSettings: S.optional(__S(1024, __c32, 0)),
-          maintenancePolicy: S.String,
+          maintenancePolicy: S.String.pipe(
+            S.withDecodingDefaultKey("MAINTENANCE_POLICY_UNSPECIFIED"),
+          ),
           maintenanceGracePeriod: S.optional(S.String),
           metadataOptions: S.optional(__S(1061, __c33, 5)),
           serialPortSettings: S.optional(__S(1062, __c33, 6)),
-          hardwareGeneration: S.optional(__S(1297, __c40, 17)),
+          hardwareGeneration: S.optional(__S(1299, __c40, 19)),
           application: S.optional(__S(1067, __c33, 11)),
-          reservedInstancePoolId: S.String,
+          reservedInstancePoolId: S.String.pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "GetInstanceResponse" });
   }

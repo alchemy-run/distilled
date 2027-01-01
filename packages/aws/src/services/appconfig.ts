@@ -148,7 +148,7 @@ export class ResourceNotFoundException
       ResourceName: /*@__PURE__*/ S.optional(S.String),
     },
     /*@__PURE__*/ T.HttpError(404),
-  ).pipe(C.withBadRequestError) {}
+  ).pipe(C.withNotFoundError) {}
 export class ServiceQuotaExceededException
   extends /*@__PURE__*/ S.TaggedError<ServiceQuotaExceededException>()(
     "ServiceQuotaExceededException",
@@ -874,7 +874,7 @@ export interface ResourceTags {
   Tags?: { [key: string]: string | undefined } | undefined;
 }
 export type DynamicParameterKey = string;
-export type DynamicParameterMap = { [key: string]: string | undefined };
+export type DynamicParameterMap = { [key: string]: redacted.Redacted<string> | undefined };
 export interface StartDeploymentRequest {
   ApplicationId: string;
   EnvironmentId: string;
@@ -884,11 +884,11 @@ export interface StartDeploymentRequest {
   Description?: string | undefined;
   Tags?: { [key: string]: string | undefined } | undefined;
   KmsKeyIdentifier?: string | undefined;
-  DynamicExtensionParameters?: { [key: string]: string | undefined } | undefined;
+  DynamicExtensionParameters?: { [key: string]: redacted.Redacted<string> | undefined } | undefined;
   LatestDeploymentNumber?: number | undefined;
 }
 export interface DeploymentParameters {
-  DynamicExtensionParameters?: { [key: string]: string | undefined } | undefined;
+  DynamicExtensionParameters?: { [key: string]: redacted.Redacted<string> | undefined } | undefined;
   Tags?: { [key: string]: string | undefined } | undefined;
 }
 export interface StartExperimentRunRequest {
@@ -1023,8 +1023,8 @@ export const createApplication: API.OperationMethod<
   CreateApplicationError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(512, __c64, 0) as any as S.Schema<CreateApplicationRequest>,
-  output: __S(520, __c65, 0) as any as S.Schema<Application>,
+  input: __S(520, __c65, 0) as any as S.Schema<CreateApplicationRequest>,
+  output: __S(528, __c66, 0) as any as S.Schema<Application>,
   errors: [BadRequestException, InternalServerException, ServiceQuotaExceededException],
   serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
@@ -1077,8 +1077,8 @@ export const createConfigurationProfile: API.OperationMethod<
   CreateConfigurationProfileError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(552, __c69, 0) as any as S.Schema<CreateConfigurationProfileRequest>,
-  output: __S(562, __c70, 2) as any as S.Schema<ConfigurationProfile>,
+  input: __S(560, __c70, 0) as any as S.Schema<CreateConfigurationProfileRequest>,
+  output: __S(570, __c71, 2) as any as S.Schema<ConfigurationProfile>,
   errors: [
     BadRequestException,
     InternalServerException,
@@ -1110,8 +1110,8 @@ export const createDeploymentStrategy: API.OperationMethod<
   CreateDeploymentStrategyError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(568, __c71, 0) as any as S.Schema<CreateDeploymentStrategyRequest>,
-  output: __S(576, __c72, 0) as any as S.Schema<DeploymentStrategy>,
+  input: __S(576, __c72, 0) as any as S.Schema<CreateDeploymentStrategyRequest>,
+  output: __S(584, __c73, 0) as any as S.Schema<DeploymentStrategy>,
   errors: [BadRequestException, InternalServerException, ServiceQuotaExceededException],
   serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
@@ -1143,8 +1143,8 @@ export const createEnvironment: API.OperationMethod<
   CreateEnvironmentError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(584, __c73, 0) as any as S.Schema<CreateEnvironmentRequest>,
-  output: __S(594, __c74, 2) as any as S.Schema<Environment>,
+  input: __S(592, __c74, 0) as any as S.Schema<CreateEnvironmentRequest>,
+  output: __S(602, __c75, 2) as any as S.Schema<Environment>,
   errors: [
     BadRequestException,
     InternalServerException,
@@ -1588,7 +1588,7 @@ export const getApplication: API.OperationMethod<
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(184, __c23, 0) as any as S.Schema<GetApplicationRequest>,
-  output: __S(520, __c65, 0) as any as S.Schema<Application>,
+  output: __S(528, __c66, 0) as any as S.Schema<Application>,
   errors: [BadRequestException, InternalServerException, ResourceNotFoundException],
   serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
@@ -1646,7 +1646,7 @@ export const getConfigurationProfile: API.OperationMethod<
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(200, __c25, 0) as any as S.Schema<GetConfigurationProfileRequest>,
-  output: __S(562, __c70, 2) as any as S.Schema<ConfigurationProfile>,
+  output: __S(570, __c71, 2) as any as S.Schema<ConfigurationProfile>,
   errors: [BadRequestException, InternalServerException, ResourceNotFoundException],
   serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
@@ -1700,7 +1700,7 @@ export const getDeploymentStrategy: API.OperationMethod<
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(224, __c28, 0) as any as S.Schema<GetDeploymentStrategyRequest>,
-  output: __S(576, __c72, 0) as any as S.Schema<DeploymentStrategy>,
+  output: __S(584, __c73, 0) as any as S.Schema<DeploymentStrategy>,
   errors: [BadRequestException, InternalServerException, ResourceNotFoundException],
   serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
@@ -1730,7 +1730,7 @@ export const getEnvironment: API.OperationMethod<
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(232, __c29, 0) as any as S.Schema<GetEnvironmentRequest>,
-  output: __S(594, __c74, 2) as any as S.Schema<Environment>,
+  output: __S(602, __c75, 2) as any as S.Schema<Environment>,
   errors: [BadRequestException, InternalServerException, ResourceNotFoundException],
   serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
@@ -2289,7 +2289,7 @@ export const startExperimentRun: API.OperationMethod<
   StartExperimentRunError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(400, __c50, 0) as any as S.Schema<StartExperimentRunRequest>,
+  input: __S(408, __c51, 0) as any as S.Schema<StartExperimentRunRequest>,
   output: __S(266, __c33, 2) as any as S.Schema<ExperimentRun>,
   errors: [
     BadRequestException,
@@ -2324,7 +2324,7 @@ export const stopDeployment: API.OperationMethod<
   StopDeploymentError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(416, __c52, 0) as any as S.Schema<StopDeploymentRequest>,
+  input: __S(424, __c53, 0) as any as S.Schema<StopDeploymentRequest>,
   output: __S(222, __c27, 6) as any as S.Schema<Deployment>,
   errors: [BadRequestException, InternalServerException, ResourceNotFoundException],
   serviceErrors: AwsServiceErrors,
@@ -2350,7 +2350,7 @@ export const stopExperimentRun: API.OperationMethod<
   StopExperimentRunError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(424, __c53, 0) as any as S.Schema<StopExperimentRunRequest>,
+  input: __S(432, __c54, 0) as any as S.Schema<StopExperimentRunRequest>,
   output: __S(266, __c33, 2) as any as S.Schema<ExperimentRun>,
   errors: [
     BadRequestException,
@@ -2382,7 +2382,7 @@ export const tagResource: API.OperationMethod<
   TagResourceError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(432, __c54, 0) as any as S.Schema<TagResourceRequest>,
+  input: __S(440, __c55, 0) as any as S.Schema<TagResourceRequest>,
   output: __S(104, __c13, 0) as any as S.Schema<TagResourceResponse>,
   errors: [BadRequestException, InternalServerException, ResourceNotFoundException],
   serviceErrors: AwsServiceErrors,
@@ -2407,7 +2407,7 @@ export const untagResource: API.OperationMethod<
   UntagResourceError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(440, __c55, 0) as any as S.Schema<UntagResourceRequest>,
+  input: __S(448, __c56, 0) as any as S.Schema<UntagResourceRequest>,
   output: __S(104, __c13, 0) as any as S.Schema<UntagResourceResponse>,
   errors: [BadRequestException, InternalServerException, ResourceNotFoundException],
   serviceErrors: AwsServiceErrors,
@@ -2431,7 +2431,7 @@ export const updateAccountSettings: API.OperationMethod<
   UpdateAccountSettingsError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(448, __c56, 0) as any as S.Schema<UpdateAccountSettingsRequest>,
+  input: __S(456, __c57, 0) as any as S.Schema<UpdateAccountSettingsRequest>,
   output: __S(178, __c22, 2) as any as S.Schema<AccountSettings>,
   errors: [BadRequestException, InternalServerException],
   serviceErrors: AwsServiceErrors,
@@ -2456,8 +2456,8 @@ export const updateApplication: API.OperationMethod<
   UpdateApplicationError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(456, __c57, 0) as any as S.Schema<UpdateApplicationRequest>,
-  output: __S(520, __c65, 0) as any as S.Schema<Application>,
+  input: __S(464, __c58, 0) as any as S.Schema<UpdateApplicationRequest>,
+  output: __S(528, __c66, 0) as any as S.Schema<Application>,
   errors: [BadRequestException, InternalServerException, ResourceNotFoundException],
   serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
@@ -2481,8 +2481,8 @@ export const updateConfigurationProfile: API.OperationMethod<
   UpdateConfigurationProfileError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(464, __c58, 0) as any as S.Schema<UpdateConfigurationProfileRequest>,
-  output: __S(562, __c70, 2) as any as S.Schema<ConfigurationProfile>,
+  input: __S(472, __c59, 0) as any as S.Schema<UpdateConfigurationProfileRequest>,
+  output: __S(570, __c71, 2) as any as S.Schema<ConfigurationProfile>,
   errors: [BadRequestException, InternalServerException, ResourceNotFoundException],
   serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
@@ -2506,8 +2506,8 @@ export const updateDeploymentStrategy: API.OperationMethod<
   UpdateDeploymentStrategyError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(472, __c59, 0) as any as S.Schema<UpdateDeploymentStrategyRequest>,
-  output: __S(576, __c72, 0) as any as S.Schema<DeploymentStrategy>,
+  input: __S(480, __c60, 0) as any as S.Schema<UpdateDeploymentStrategyRequest>,
+  output: __S(584, __c73, 0) as any as S.Schema<DeploymentStrategy>,
   errors: [BadRequestException, InternalServerException, ResourceNotFoundException],
   serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
@@ -2531,8 +2531,8 @@ export const updateEnvironment: API.OperationMethod<
   UpdateEnvironmentError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(480, __c60, 0) as any as S.Schema<UpdateEnvironmentRequest>,
-  output: __S(594, __c74, 2) as any as S.Schema<Environment>,
+  input: __S(488, __c61, 0) as any as S.Schema<UpdateEnvironmentRequest>,
+  output: __S(602, __c75, 2) as any as S.Schema<Environment>,
   errors: [BadRequestException, InternalServerException, ResourceNotFoundException],
   serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
@@ -2557,7 +2557,7 @@ export const updateExperimentDefinition: API.OperationMethod<
   UpdateExperimentDefinitionError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(488, __c61, 0) as any as S.Schema<UpdateExperimentDefinitionRequest>,
+  input: __S(496, __c62, 0) as any as S.Schema<UpdateExperimentDefinitionRequest>,
   output: __S(32, __c4, 0) as any as S.Schema<ExperimentDefinition>,
   errors: [
     BadRequestException,
@@ -2588,7 +2588,7 @@ export const updateExperimentRun: API.OperationMethod<
   UpdateExperimentRunError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(496, __c62, 0) as any as S.Schema<UpdateExperimentRunRequest>,
+  input: __S(504, __c63, 0) as any as S.Schema<UpdateExperimentRunRequest>,
   output: __S(266, __c33, 2) as any as S.Schema<ExperimentRun>,
   errors: [
     BadRequestException,
@@ -2621,7 +2621,7 @@ export const updateExtension: API.OperationMethod<
   UpdateExtensionError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(504, __c63, 0) as any as S.Schema<UpdateExtensionRequest>,
+  input: __S(512, __c64, 0) as any as S.Schema<UpdateExtensionRequest>,
   output: __S(61, __c7, 5) as any as S.Schema<Extension>,
   errors: [
     BadRequestException,
@@ -2653,7 +2653,7 @@ export const updateExtensionAssociation: API.OperationMethod<
   UpdateExtensionAssociationError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(536, __c67, 0) as any as S.Schema<UpdateExtensionAssociationRequest>,
+  input: __S(544, __c68, 0) as any as S.Schema<UpdateExtensionAssociationRequest>,
   output: __S(72, __c9, 0) as any as S.Schema<ExtensionAssociation>,
   errors: [BadRequestException, InternalServerException, ResourceNotFoundException],
   serviceErrors: AwsServiceErrors,
@@ -2678,7 +2678,7 @@ export const validateConfiguration: API.OperationMethod<
   ValidateConfigurationError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(544, __c68, 0) as any as S.Schema<ValidateConfigurationRequest>,
+  input: __S(552, __c69, 0) as any as S.Schema<ValidateConfigurationRequest>,
   output: __S(104, __c13, 0) as any as S.Schema<ValidateConfigurationResponse>,
   errors: [BadRequestException, InternalServerException, ResourceNotFoundException],
   serviceErrors: AwsServiceErrors,
@@ -2724,7 +2724,7 @@ function __c1(j: number): any {
           Hypothesis: S.optional(S.String),
           AudienceDescription: S.optional(S.String),
           LaunchCriteria: S.optional(S.String),
-          Tags: S.optional(__S(528, __c66, 0)),
+          Tags: S.optional(__S(536, __c67, 0)),
         }).pipe(
           T.all(
             T.Http({
@@ -2826,7 +2826,7 @@ function __c6(j: number): any {
           Description: S.optional(S.String),
           Actions: __S(58, __c7, 2),
           Parameters: S.optional(__S(60, __c7, 4)),
-          Tags: S.optional(__S(528, __c66, 0)),
+          Tags: S.optional(__S(536, __c67, 0)),
           LatestVersionNumber: S.optional(S.Number).pipe(T.HttpHeader("Latest-Version-Number")),
         }).pipe(
           T.all(T.Http({ method: "POST", uri: "/extensions" }), svc, auth, proto, ver, rules),
@@ -2881,8 +2881,8 @@ function __c8(j: number): any {
           ExtensionIdentifier: S.String,
           ExtensionVersionNumber: S.optional(S.Number),
           ResourceIdentifier: S.String,
-          Parameters: S.optional(__S(528, __c66, 0)),
-          Tags: S.optional(__S(528, __c66, 0)),
+          Parameters: S.optional(__S(536, __c67, 0)),
+          Tags: S.optional(__S(536, __c67, 0)),
         }).pipe(
           T.all(
             T.Http({ method: "POST", uri: "/extensionassociations" }),
@@ -2905,7 +2905,7 @@ function __c9(j: number): any {
           ExtensionArn: S.optional(S.String),
           ResourceArn: S.optional(S.String),
           Arn: S.optional(S.String),
-          Parameters: S.optional(__S(528, __c66, 0)),
+          Parameters: S.optional(__S(536, __c67, 0)),
           ExtensionVersionNumber: S.optional(S.Number),
         }),
       ).annotate({ identifier: "ExtensionAssociation" });
@@ -3305,7 +3305,7 @@ function __c27(j: number): any {
           ExtensionId: S.optional(S.String),
           ExtensionAssociationId: S.optional(S.String),
           VersionNumber: S.optional(S.Number),
-          Parameters: S.optional(__S(528, __c66, 0)),
+          Parameters: S.optional(__S(536, __c67, 0)),
         }),
       ).annotate({ identifier: "AppliedExtension" });
     case 5:
@@ -3433,7 +3433,7 @@ function __c31(j: number): any {
 function __c32(j: number): any {
   switch (j) {
     case 0:
-      return S.Union([/*@__PURE__*/ S.Struct({ Inline: __S(528, __c66, 0) })]);
+      return S.Union([/*@__PURE__*/ S.Struct({ Inline: __S(536, __c67, 0) })]);
   }
 }
 function __c33(j: number): any {
@@ -3557,7 +3557,7 @@ function __c37(j: number): any {
         ),
       ).annotate({ identifier: "ListApplicationsRequest" });
     case 1:
-      return S.Array(__S(520, __c65, 0));
+      return S.Array(__S(528, __c66, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({ Items: S.optional(__S(297, __c37, 1)), NextToken: S.optional(S.String) }),
@@ -3674,7 +3674,7 @@ function __c40(j: number): any {
         ),
       ).annotate({ identifier: "ListDeploymentStrategiesRequest" });
     case 1:
-      return S.Array(__S(576, __c72, 0));
+      return S.Array(__S(584, __c73, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({ Items: S.optional(__S(321, __c40, 1)), NextToken: S.optional(S.String) }),
@@ -3701,7 +3701,7 @@ function __c41(j: number): any {
         ),
       ).annotate({ identifier: "ListEnvironmentsRequest" });
     case 1:
-      return S.Array(__S(594, __c74, 2));
+      return S.Array(__S(602, __c75, 2));
     case 2:
       return S.suspend(() =>
         S.Struct({ Items: S.optional(__S(329, __c41, 1)), NextToken: S.optional(S.String) }),
@@ -3974,7 +3974,7 @@ function __c48(j: number): any {
         ),
       ).annotate({ identifier: "ListTagsForResourceRequest" });
     case 1:
-      return S.suspend(() => S.Struct({ Tags: S.optional(__S(528, __c66, 0)) })).annotate({
+      return S.suspend(() => S.Struct({ Tags: S.optional(__S(536, __c67, 0)) })).annotate({
         identifier: "ResourceTags",
       });
   }
@@ -3990,9 +3990,9 @@ function __c49(j: number): any {
           ConfigurationProfileId: S.String,
           ConfigurationVersion: S.String,
           Description: S.optional(S.String),
-          Tags: S.optional(__S(528, __c66, 0)),
+          Tags: S.optional(__S(536, __c67, 0)),
           KmsKeyIdentifier: S.optional(S.String),
-          DynamicExtensionParameters: S.optional(__S(528, __c66, 0)),
+          DynamicExtensionParameters: S.optional(__S(400, __c50, 0)),
           LatestDeploymentNumber: S.optional(S.Number),
         }).pipe(
           T.all(
@@ -4013,6 +4013,12 @@ function __c49(j: number): any {
 function __c50(j: number): any {
   switch (j) {
     case 0:
+      return S.Record(S.String, /*@__PURE__*/ SensitiveString.pipe(S.optional));
+  }
+}
+function __c51(j: number): any {
+  switch (j) {
+    case 0:
       return S.suspend(() =>
         S.Struct({
           ApplicationIdentifier: S.String.pipe(T.HttpLabel("ApplicationIdentifier")),
@@ -4022,8 +4028,8 @@ function __c50(j: number): any {
           Description: S.optional(S.String),
           ExposurePercentage: S.optional(S.Number),
           TreatmentOverrides: S.optional(__S(256, __c32, 0)),
-          Tags: S.optional(__S(528, __c66, 0)),
-          DeploymentParameters: S.optional(__S(408, __c51, 0)),
+          Tags: S.optional(__S(536, __c67, 0)),
+          DeploymentParameters: S.optional(__S(416, __c52, 0)),
         }).pipe(
           T.all(
             T.Http({
@@ -4040,18 +4046,18 @@ function __c50(j: number): any {
       ).annotate({ identifier: "StartExperimentRunRequest" });
   }
 }
-function __c51(j: number): any {
+function __c52(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          DynamicExtensionParameters: S.optional(__S(528, __c66, 0)),
-          Tags: S.optional(__S(528, __c66, 0)),
+          DynamicExtensionParameters: S.optional(__S(400, __c50, 0)),
+          Tags: S.optional(__S(536, __c67, 0)),
         }),
       ).annotate({ identifier: "DeploymentParameters" });
   }
 }
-function __c52(j: number): any {
+function __c53(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4076,7 +4082,7 @@ function __c52(j: number): any {
       ).annotate({ identifier: "StopDeploymentRequest" });
   }
 }
-function __c53(j: number): any {
+function __c54(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4087,7 +4093,7 @@ function __c53(j: number): any {
           ),
           Run: S.Number.pipe(T.HttpLabel("Run")),
           Result: S.optional(__S(264, __c33, 0)),
-          DeploymentParameters: S.optional(__S(408, __c51, 0)),
+          DeploymentParameters: S.optional(__S(416, __c52, 0)),
         }).pipe(
           T.all(
             T.Http({
@@ -4104,13 +4110,13 @@ function __c53(j: number): any {
       ).annotate({ identifier: "StopExperimentRunRequest" });
   }
 }
-function __c54(j: number): any {
+function __c55(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           ResourceArn: S.String.pipe(T.HttpLabel("ResourceArn")),
-          Tags: __S(528, __c66, 0),
+          Tags: __S(536, __c67, 0),
         }).pipe(
           T.all(
             T.Http({ method: "POST", uri: "/tags/{ResourceArn}" }),
@@ -4124,7 +4130,7 @@ function __c54(j: number): any {
       ).annotate({ identifier: "TagResourceRequest" });
   }
 }
-function __c55(j: number): any {
+function __c56(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4144,7 +4150,7 @@ function __c55(j: number): any {
       ).annotate({ identifier: "UntagResourceRequest" });
   }
 }
-function __c56(j: number): any {
+function __c57(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4155,7 +4161,7 @@ function __c56(j: number): any {
       ).annotate({ identifier: "UpdateAccountSettingsRequest" });
   }
 }
-function __c57(j: number): any {
+function __c58(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4176,7 +4182,7 @@ function __c57(j: number): any {
       ).annotate({ identifier: "UpdateApplicationRequest" });
   }
 }
-function __c58(j: number): any {
+function __c59(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4186,7 +4192,7 @@ function __c58(j: number): any {
           Name: S.optional(S.String),
           Description: S.optional(S.String),
           RetrievalRoleArn: S.optional(S.String),
-          Validators: S.optional(__S(561, __c70, 1)),
+          Validators: S.optional(__S(569, __c71, 1)),
           KmsKeyIdentifier: S.optional(S.String),
         }).pipe(
           T.all(
@@ -4204,7 +4210,7 @@ function __c58(j: number): any {
       ).annotate({ identifier: "UpdateConfigurationProfileRequest" });
   }
 }
-function __c59(j: number): any {
+function __c60(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4228,7 +4234,7 @@ function __c59(j: number): any {
       ).annotate({ identifier: "UpdateDeploymentStrategyRequest" });
   }
 }
-function __c60(j: number): any {
+function __c61(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4237,7 +4243,7 @@ function __c60(j: number): any {
           EnvironmentId: S.String.pipe(T.HttpLabel("EnvironmentId")),
           Name: S.optional(S.String),
           Description: S.optional(S.String),
-          Monitors: S.optional(__S(593, __c74, 1)),
+          Monitors: S.optional(__S(601, __c75, 1)),
         }).pipe(
           T.all(
             T.Http({
@@ -4254,7 +4260,7 @@ function __c60(j: number): any {
       ).annotate({ identifier: "UpdateEnvironmentRequest" });
   }
 }
-function __c61(j: number): any {
+function __c62(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4285,7 +4291,7 @@ function __c61(j: number): any {
       ).annotate({ identifier: "UpdateExperimentDefinitionRequest" });
   }
 }
-function __c62(j: number): any {
+function __c63(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4298,7 +4304,7 @@ function __c62(j: number): any {
           Description: S.optional(S.String),
           ExposurePercentage: S.optional(S.Number),
           TreatmentOverrides: S.optional(__S(256, __c32, 0)),
-          DeploymentParameters: S.optional(__S(408, __c51, 0)),
+          DeploymentParameters: S.optional(__S(416, __c52, 0)),
         }).pipe(
           T.all(
             T.Http({
@@ -4315,7 +4321,7 @@ function __c62(j: number): any {
       ).annotate({ identifier: "UpdateExperimentRunRequest" });
   }
 }
-function __c63(j: number): any {
+function __c64(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4338,21 +4344,21 @@ function __c63(j: number): any {
       ).annotate({ identifier: "UpdateExtensionRequest" });
   }
 }
-function __c64(j: number): any {
+function __c65(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           Name: S.String,
           Description: S.optional(S.String),
-          Tags: S.optional(__S(528, __c66, 0)),
+          Tags: S.optional(__S(536, __c67, 0)),
         }).pipe(
           T.all(T.Http({ method: "POST", uri: "/applications" }), svc, auth, proto, ver, rules),
         ),
       ).annotate({ identifier: "CreateApplicationRequest" });
   }
 }
-function __c65(j: number): any {
+function __c66(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4364,19 +4370,19 @@ function __c65(j: number): any {
       ).annotate({ identifier: "Application" });
   }
 }
-function __c66(j: number): any {
+function __c67(j: number): any {
   switch (j) {
     case 0:
       return S.Record(S.String, /*@__PURE__*/ S.String.pipe(S.optional));
   }
 }
-function __c67(j: number): any {
+function __c68(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           ExtensionAssociationId: S.String.pipe(T.HttpLabel("ExtensionAssociationId")),
-          Parameters: S.optional(__S(528, __c66, 0)),
+          Parameters: S.optional(__S(536, __c67, 0)),
         }).pipe(
           T.all(
             T.Http({ method: "PATCH", uri: "/extensionassociations/{ExtensionAssociationId}" }),
@@ -4390,7 +4396,7 @@ function __c67(j: number): any {
       ).annotate({ identifier: "UpdateExtensionAssociationRequest" });
   }
 }
-function __c68(j: number): any {
+function __c69(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4414,7 +4420,7 @@ function __c68(j: number): any {
       ).annotate({ identifier: "ValidateConfigurationRequest" });
   }
 }
-function __c69(j: number): any {
+function __c70(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4424,8 +4430,8 @@ function __c69(j: number): any {
           Description: S.optional(S.String),
           LocationUri: S.String,
           RetrievalRoleArn: S.optional(S.String),
-          Validators: S.optional(__S(561, __c70, 1)),
-          Tags: S.optional(__S(528, __c66, 0)),
+          Validators: S.optional(__S(569, __c71, 1)),
+          Tags: S.optional(__S(536, __c67, 0)),
           Type: S.optional(S.String),
           KmsKeyIdentifier: S.optional(S.String),
         }).pipe(
@@ -4441,14 +4447,14 @@ function __c69(j: number): any {
       ).annotate({ identifier: "CreateConfigurationProfileRequest" });
   }
 }
-function __c70(j: number): any {
+function __c71(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() => S.Struct({ Type: S.String, Content: SensitiveString })).annotate({
         identifier: "Validator",
       });
     case 1:
-      return S.Array(__S(560, __c70, 0));
+      return S.Array(__S(568, __c71, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
@@ -4458,7 +4464,7 @@ function __c70(j: number): any {
           Description: S.optional(S.String),
           LocationUri: S.optional(S.String),
           RetrievalRoleArn: S.optional(S.String),
-          Validators: S.optional(__S(561, __c70, 1)),
+          Validators: S.optional(__S(569, __c71, 1)),
           Type: S.optional(S.String),
           KmsKeyArn: S.optional(S.String),
           KmsKeyIdentifier: S.optional(S.String),
@@ -4466,7 +4472,7 @@ function __c70(j: number): any {
       ).annotate({ identifier: "ConfigurationProfile" });
   }
 }
-function __c71(j: number): any {
+function __c72(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4478,7 +4484,7 @@ function __c71(j: number): any {
           GrowthFactor: S.Number,
           GrowthType: S.optional(S.String),
           ReplicateTo: S.optional(S.String),
-          Tags: S.optional(__S(528, __c66, 0)),
+          Tags: S.optional(__S(536, __c67, 0)),
         }).pipe(
           T.all(
             T.Http({ method: "POST", uri: "/deploymentstrategies" }),
@@ -4492,7 +4498,7 @@ function __c71(j: number): any {
       ).annotate({ identifier: "CreateDeploymentStrategyRequest" });
   }
 }
-function __c72(j: number): any {
+function __c73(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4509,7 +4515,7 @@ function __c72(j: number): any {
       ).annotate({ identifier: "DeploymentStrategy" });
   }
 }
-function __c73(j: number): any {
+function __c74(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4517,8 +4523,8 @@ function __c73(j: number): any {
           ApplicationId: S.String.pipe(T.HttpLabel("ApplicationId")),
           Name: S.String,
           Description: S.optional(S.String),
-          Monitors: S.optional(__S(593, __c74, 1)),
-          Tags: S.optional(__S(528, __c66, 0)),
+          Monitors: S.optional(__S(601, __c75, 1)),
+          Tags: S.optional(__S(536, __c67, 0)),
         }).pipe(
           T.all(
             T.Http({ method: "POST", uri: "/applications/{ApplicationId}/environments" }),
@@ -4532,14 +4538,14 @@ function __c73(j: number): any {
       ).annotate({ identifier: "CreateEnvironmentRequest" });
   }
 }
-function __c74(j: number): any {
+function __c75(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({ AlarmArn: S.String, AlarmRoleArn: S.optional(S.String) }),
       ).annotate({ identifier: "Monitor" });
     case 1:
-      return S.Array(__S(592, __c74, 0));
+      return S.Array(__S(600, __c75, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
@@ -4548,7 +4554,7 @@ function __c74(j: number): any {
           Name: S.optional(S.String),
           Description: S.optional(S.String),
           State: S.optional(S.String),
-          Monitors: S.optional(__S(593, __c74, 1)),
+          Monitors: S.optional(__S(601, __c75, 1)),
         }),
       ).annotate({ identifier: "Environment" });
   }

@@ -104,6 +104,7 @@ export interface APIEntitiesNote {
   noteable_type?: string | undefined;
   /** ID of the project the note belongs to. */
   project_id?: number | undefined;
+  /** SHA of the single commit the diff thread was started on, or the commit SHA the thread was imported with. A reply has the same value as the first note in its thread. Null if the thread was started on the full merge request diff. Returned only for diff notes on merge requests. */
   commit_id?: string | undefined;
   /** Position of the note in the diff. Returned only for diff notes. */
   position?: unknown | undefined;
@@ -117,11 +118,17 @@ export interface APIEntitiesNote {
   resolved_at?: string | undefined;
   /** Suggestions in the note. Returned only for diff notes on merge requests. */
   suggestions?: APIEntitiesNoteSuggestionsList | undefined;
+  /** Earlier name of `internal`, with the same value. Use `internal` instead. */
   confidential?: boolean | undefined;
+  /** Internal notes are returned only to users who can view internal notes, which needs the Planner, Reporter, Security Manager, Developer, Maintainer, or Owner role, or administrator access. When Admin Mode is enabled, an administrator token also needs the `admin_mode` scope. Set when the note is created, and cannot be changed. A reply has the same value as the first note in its thread. Can be `true` only for notes on issues, work items, merge requests, epics (Premium and Ultimate only), and wiki pages, and never for diff notes. */
   internal?: boolean | undefined;
+  /** Whether the note has a recorded import source, such as GitHub or a project export. For the source, see `imported_from`. False for some imported notes with no recorded source, such as FogBugz notes, Bitbucket Server inline comments, and imported approval system notes. */
   imported?: boolean | undefined;
+  /** Import source recorded for the note: `gitlab_migration` (direct transfer), `gitlab_project` (project export or custom project template), `gitlab_group`, `github`, `bitbucket`, `bitbucket_server`, `gitea`, or `offline_transfer`. Set to `none` if the note was not imported, or if no source was recorded for it, such as for FogBugz notes, Bitbucket Server inline comments, and imported approval system notes. */
   imported_from?: string | undefined;
+  /** Internal ID of the issue, work item, or merge request the note belongs to. Null for notes on other objects, such as snippets, commits, designs, and wiki pages. */
   noteable_iid?: number | undefined;
+  /** Changes made by quick actions in the note, keyed by the attribute they change, such as `label_ids` or `spend_time`. Empty except in the response to creating or editing the note. */
   commands_changes?: unknown | undefined;
 }
 /** Notes in the discussion. */
@@ -131,7 +138,9 @@ export interface APIEntitiesDiscussion {
   id?: string | undefined;
   /** If `true`, the discussion is a single note and not a thread. */
   individual_note?: boolean | undefined;
+  /** If `true`, the thread can be resolved. True for a thread that has at least one thread or diff note that is not a system note, on an issue, work item, merge request, design, wiki page, epic (Premium and Ultimate only), or compliance violation (Ultimate only). False for a single note that is not a thread, for threads on commits and snippets, and for threads of older-format diff notes (`type` is `LegacyDiffNote`), such as most diff comments imported from GitHub. */
   resolvable?: boolean | undefined;
+  /** If `true`, every note in the thread that can be resolved is resolved. Changes back to `false` when the thread is unresolved. A reply to a resolved thread is resolved too, so it does not change the value. Returned only for resolvable threads. */
   resolved?: boolean | undefined;
   /** Notes in the discussion. */
   notes?: APIEntitiesDiscussionNotesList | undefined;
@@ -197,7 +206,7 @@ export interface CreateProjectMergeRequestDiscussionRequestPositionLineRangeEnd 
   /** End new_line line number */
   new_line?: number | null | undefined;
 }
-/** Multi-line start and end */
+/** Line range for a multi-line diff note. If omitted for a `text` diff note, the range defaults to the single line given by `position[old_line]` and `position[new_line]`. Changed to default to a single line for `text` diff notes in GitLab 19.8 */
 export interface CreateProjectMergeRequestDiscussionRequestPositionLineRange {
   /** Start line for a multi-line note */
   start?: CreateProjectMergeRequestDiscussionRequestPositionLineRangeStart | null | undefined;
@@ -230,7 +239,7 @@ export interface CreateProjectMergeRequestDiscussionRequestPosition {
   x?: number | null | undefined;
   /** For `image` diff notes, the Y coordinate in the image */
   y?: number | null | undefined;
-  /** Multi-line start and end */
+  /** Line range for a multi-line diff note. If omitted for a `text` diff note, the range defaults to the single line given by `position[old_line]` and `position[new_line]`. Changed to default to a single line for `text` diff notes in GitLab 19.8 */
   line_range?: CreateProjectMergeRequestDiscussionRequestPositionLineRange | null | undefined;
 }
 export interface CreateProjectMergeRequestDiscussionRequest {
@@ -356,6 +365,7 @@ export interface DeleteGroupEpicDiscussionNoteRequest {
   /** ID of the discussion note. */
   note_id: number;
 }
+export interface DeleteGroupEpicDiscussionNoteResponse {}
 export interface DeleteProjectIssueDiscussionNoteRequest {
   /** ID or URL-encoded path of the project. */
   id: string;
@@ -366,6 +376,7 @@ export interface DeleteProjectIssueDiscussionNoteRequest {
   /** ID of the discussion note. */
   note_id: number;
 }
+export interface DeleteProjectIssueDiscussionNoteResponse {}
 export interface DeleteProjectMergeRequestDiscussionNoteRequest {
   /** ID or URL-encoded path of the project. */
   id: string;
@@ -376,6 +387,7 @@ export interface DeleteProjectMergeRequestDiscussionNoteRequest {
   /** ID of the discussion note. */
   note_id: number;
 }
+export interface DeleteProjectMergeRequestDiscussionNoteResponse {}
 export interface DeleteProjectRepositoryCommitDiscussionNoteRequest {
   /** ID or URL-encoded path of the project. */
   id: string;
@@ -386,6 +398,7 @@ export interface DeleteProjectRepositoryCommitDiscussionNoteRequest {
   /** ID of the discussion note. */
   note_id: number;
 }
+export interface DeleteProjectRepositoryCommitDiscussionNoteResponse {}
 export interface DeleteProjectSnippetDiscussionNoteRequest {
   /** ID or URL-encoded path of the project. */
   id: string;
@@ -396,6 +409,7 @@ export interface DeleteProjectSnippetDiscussionNoteRequest {
   /** ID of the discussion note. */
   note_id: number;
 }
+export interface DeleteProjectSnippetDiscussionNoteResponse {}
 export interface GetGroupEpicDiscussionRequest {
   /** ID or URL-encoded path of the group. */
   id: string;
@@ -745,7 +759,7 @@ export const createProjectIssueDiscussion: API.OperationMethod<
   CreateProjectIssueDiscussionError,
   GitLabOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(136, __c17, 0) as any as S.Schema<CreateProjectIssueDiscussionRequest>,
+  input: __S(144, __c18, 0) as any as S.Schema<CreateProjectIssueDiscussionRequest>,
   output: __S(24, __c3, 0) as any as S.Schema<APIEntitiesDiscussion>,
   errors: [],
   serviceErrors: GitLabServiceErrors,
@@ -763,7 +777,7 @@ export const createProjectIssueDiscussionNote: API.OperationMethod<
   CreateProjectIssueDiscussionNoteError,
   GitLabOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(224, __c28, 0) as any as S.Schema<CreateProjectIssueDiscussionNoteRequest>,
+  input: __S(232, __c29, 0) as any as S.Schema<CreateProjectIssueDiscussionNoteRequest>,
   output: __S(13, __c1, 5) as any as S.Schema<APIEntitiesNote>,
   errors: [],
   serviceErrors: GitLabServiceErrors,
@@ -781,7 +795,7 @@ export const createProjectMergeRequestDiscussion: API.OperationMethod<
   CreateProjectMergeRequestDiscussionError,
   GitLabOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(312, __c39, 0) as any as S.Schema<CreateProjectMergeRequestDiscussionRequest>,
+  input: __S(320, __c40, 0) as any as S.Schema<CreateProjectMergeRequestDiscussionRequest>,
   output: __S(24, __c3, 0) as any as S.Schema<APIEntitiesDiscussion>,
   errors: [],
   serviceErrors: GitLabServiceErrors,
@@ -799,7 +813,7 @@ export const createProjectMergeRequestDiscussionNote: API.OperationMethod<
   CreateProjectMergeRequestDiscussionNoteError,
   GitLabOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(352, __c44, 0) as any as S.Schema<CreateProjectMergeRequestDiscussionNoteRequest>,
+  input: __S(360, __c45, 0) as any as S.Schema<CreateProjectMergeRequestDiscussionNoteRequest>,
   output: __S(13, __c1, 5) as any as S.Schema<APIEntitiesNote>,
   errors: [],
   serviceErrors: GitLabServiceErrors,
@@ -817,7 +831,7 @@ export const createProjectRepositoryCommitDiscussion: API.OperationMethod<
   CreateProjectRepositoryCommitDiscussionError,
   GitLabOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(360, __c45, 0) as any as S.Schema<CreateProjectRepositoryCommitDiscussionRequest>,
+  input: __S(368, __c46, 0) as any as S.Schema<CreateProjectRepositoryCommitDiscussionRequest>,
   output: __S(24, __c3, 0) as any as S.Schema<APIEntitiesDiscussion>,
   errors: [],
   serviceErrors: GitLabServiceErrors,
@@ -835,7 +849,7 @@ export const createProjectRepositoryCommitDiscussionNote: API.OperationMethod<
   CreateProjectRepositoryCommitDiscussionNoteError,
   GitLabOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(368, __c46, 0) as any as S.Schema<CreateProjectRepositoryCommitDiscussionNoteRequest>,
+  input: __S(376, __c47, 0) as any as S.Schema<CreateProjectRepositoryCommitDiscussionNoteRequest>,
   output: __S(13, __c1, 5) as any as S.Schema<APIEntitiesNote>,
   errors: [],
   serviceErrors: GitLabServiceErrors,
@@ -853,7 +867,7 @@ export const createProjectSnippetDiscussion: API.OperationMethod<
   CreateProjectSnippetDiscussionError,
   GitLabOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(376, __c47, 0) as any as S.Schema<CreateProjectSnippetDiscussionRequest>,
+  input: __S(384, __c48, 0) as any as S.Schema<CreateProjectSnippetDiscussionRequest>,
   output: __S(24, __c3, 0) as any as S.Schema<APIEntitiesDiscussion>,
   errors: [],
   serviceErrors: GitLabServiceErrors,
@@ -871,7 +885,7 @@ export const createProjectSnippetDiscussionNote: API.OperationMethod<
   CreateProjectSnippetDiscussionNoteError,
   GitLabOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(384, __c48, 0) as any as S.Schema<CreateProjectSnippetDiscussionNoteRequest>,
+  input: __S(392, __c49, 0) as any as S.Schema<CreateProjectSnippetDiscussionNoteRequest>,
   output: __S(13, __c1, 5) as any as S.Schema<APIEntitiesNote>,
   errors: [],
   serviceErrors: GitLabServiceErrors,
@@ -885,12 +899,12 @@ export type DeleteGroupEpicDiscussionNoteError = GitLabOpError;
 /** Delete a comment from an epic discussion Deletes a specified comment from a epic discussion. */
 export const deleteGroupEpicDiscussionNote: API.OperationMethod<
   DeleteGroupEpicDiscussionNoteRequest,
-  APIEntitiesNote,
+  DeleteGroupEpicDiscussionNoteResponse,
   DeleteGroupEpicDiscussionNoteError,
   GitLabOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(40, __c5, 0) as any as S.Schema<DeleteGroupEpicDiscussionNoteRequest>,
-  output: __S(13, __c1, 5) as any as S.Schema<APIEntitiesNote>,
+  output: __S(48, __c6, 0) as any as S.Schema<DeleteGroupEpicDiscussionNoteResponse>,
   errors: [],
   serviceErrors: GitLabServiceErrors,
   protocol: GitLabProtocol,
@@ -903,12 +917,12 @@ export type DeleteProjectIssueDiscussionNoteError = GitLabOpError;
 /** Delete a comment from an issue discussion Deletes a specified comment from a issue discussion. */
 export const deleteProjectIssueDiscussionNote: API.OperationMethod<
   DeleteProjectIssueDiscussionNoteRequest,
-  APIEntitiesNote,
+  DeleteProjectIssueDiscussionNoteResponse,
   DeleteProjectIssueDiscussionNoteError,
   GitLabOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(48, __c6, 0) as any as S.Schema<DeleteProjectIssueDiscussionNoteRequest>,
-  output: __S(13, __c1, 5) as any as S.Schema<APIEntitiesNote>,
+  input: __S(56, __c7, 0) as any as S.Schema<DeleteProjectIssueDiscussionNoteRequest>,
+  output: __S(48, __c6, 0) as any as S.Schema<DeleteProjectIssueDiscussionNoteResponse>,
   errors: [],
   serviceErrors: GitLabServiceErrors,
   protocol: GitLabProtocol,
@@ -921,12 +935,12 @@ export type DeleteProjectMergeRequestDiscussionNoteError = GitLabOpError;
 /** Delete a comment from a merge request discussion Deletes a specified comment from a merge request discussion. */
 export const deleteProjectMergeRequestDiscussionNote: API.OperationMethod<
   DeleteProjectMergeRequestDiscussionNoteRequest,
-  APIEntitiesNote,
+  DeleteProjectMergeRequestDiscussionNoteResponse,
   DeleteProjectMergeRequestDiscussionNoteError,
   GitLabOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(56, __c7, 0) as any as S.Schema<DeleteProjectMergeRequestDiscussionNoteRequest>,
-  output: __S(13, __c1, 5) as any as S.Schema<APIEntitiesNote>,
+  input: __S(64, __c8, 0) as any as S.Schema<DeleteProjectMergeRequestDiscussionNoteRequest>,
+  output: __S(48, __c6, 0) as any as S.Schema<DeleteProjectMergeRequestDiscussionNoteResponse>,
   errors: [],
   serviceErrors: GitLabServiceErrors,
   protocol: GitLabProtocol,
@@ -939,12 +953,12 @@ export type DeleteProjectRepositoryCommitDiscussionNoteError = GitLabOpError;
 /** Delete a comment from a commit discussion Deletes a specified comment from a commit discussion. */
 export const deleteProjectRepositoryCommitDiscussionNote: API.OperationMethod<
   DeleteProjectRepositoryCommitDiscussionNoteRequest,
-  APIEntitiesNote,
+  DeleteProjectRepositoryCommitDiscussionNoteResponse,
   DeleteProjectRepositoryCommitDiscussionNoteError,
   GitLabOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(64, __c8, 0) as any as S.Schema<DeleteProjectRepositoryCommitDiscussionNoteRequest>,
-  output: __S(13, __c1, 5) as any as S.Schema<APIEntitiesNote>,
+  input: __S(72, __c9, 0) as any as S.Schema<DeleteProjectRepositoryCommitDiscussionNoteRequest>,
+  output: __S(48, __c6, 0) as any as S.Schema<DeleteProjectRepositoryCommitDiscussionNoteResponse>,
   errors: [],
   serviceErrors: GitLabServiceErrors,
   protocol: GitLabProtocol,
@@ -957,12 +971,12 @@ export type DeleteProjectSnippetDiscussionNoteError = GitLabOpError;
 /** Delete a comment from a snippet discussion Deletes a specified comment from a snippet discussion. */
 export const deleteProjectSnippetDiscussionNote: API.OperationMethod<
   DeleteProjectSnippetDiscussionNoteRequest,
-  APIEntitiesNote,
+  DeleteProjectSnippetDiscussionNoteResponse,
   DeleteProjectSnippetDiscussionNoteError,
   GitLabOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(72, __c9, 0) as any as S.Schema<DeleteProjectSnippetDiscussionNoteRequest>,
-  output: __S(13, __c1, 5) as any as S.Schema<APIEntitiesNote>,
+  input: __S(80, __c10, 0) as any as S.Schema<DeleteProjectSnippetDiscussionNoteRequest>,
+  output: __S(48, __c6, 0) as any as S.Schema<DeleteProjectSnippetDiscussionNoteResponse>,
   errors: [],
   serviceErrors: GitLabServiceErrors,
   protocol: GitLabProtocol,
@@ -979,7 +993,7 @@ export const getGroupEpicDiscussion: API.OperationMethod<
   GetGroupEpicDiscussionError,
   GitLabOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(80, __c10, 0) as any as S.Schema<GetGroupEpicDiscussionRequest>,
+  input: __S(88, __c11, 0) as any as S.Schema<GetGroupEpicDiscussionRequest>,
   output: __S(24, __c3, 0) as any as S.Schema<APIEntitiesDiscussion>,
   errors: [],
   serviceErrors: GitLabServiceErrors,
@@ -997,7 +1011,7 @@ export const getGroupEpicDiscussionNote: API.OperationMethod<
   GetGroupEpicDiscussionNoteError,
   GitLabOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(88, __c11, 0) as any as S.Schema<GetGroupEpicDiscussionNoteRequest>,
+  input: __S(96, __c12, 0) as any as S.Schema<GetGroupEpicDiscussionNoteRequest>,
   output: __S(13, __c1, 5) as any as S.Schema<APIEntitiesNote>,
   errors: [],
   serviceErrors: GitLabServiceErrors,
@@ -1015,8 +1029,8 @@ export const getGroupEpicDiscussionNotes: API.OperationMethod<
   GetGroupEpicDiscussionNotesError,
   GitLabOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(96, __c12, 0) as any as S.Schema<GetGroupEpicDiscussionNotesRequest>,
-  output: __S(104, __c13, 0) as any as S.Schema<GetGroupEpicDiscussionNotesResponse>,
+  input: __S(104, __c13, 0) as any as S.Schema<GetGroupEpicDiscussionNotesRequest>,
+  output: __S(112, __c14, 0) as any as S.Schema<GetGroupEpicDiscussionNotesResponse>,
   errors: [],
   serviceErrors: GitLabServiceErrors,
   protocol: GitLabProtocol,
@@ -1035,8 +1049,8 @@ export const getGroupEpicDiscussions: API.PaginatedOperationMethod<
   APIEntitiesDiscussion
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(112, __c14, 0) as any as S.Schema<GetGroupEpicDiscussionsRequest>,
-    output: __S(121, __c15, 1) as any as S.Schema<GetGroupEpicDiscussionsResponse>,
+    input: __S(120, __c15, 0) as any as S.Schema<GetGroupEpicDiscussionsRequest>,
+    output: __S(129, __c16, 1) as any as S.Schema<GetGroupEpicDiscussionsResponse>,
     errors: [],
     serviceErrors: GitLabServiceErrors,
     protocol: GitLabProtocol,
@@ -1056,7 +1070,7 @@ export const getProjectIssueDiscussion: API.OperationMethod<
   GetProjectIssueDiscussionError,
   GitLabOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(128, __c16, 0) as any as S.Schema<GetProjectIssueDiscussionRequest>,
+  input: __S(136, __c17, 0) as any as S.Schema<GetProjectIssueDiscussionRequest>,
   output: __S(24, __c3, 0) as any as S.Schema<APIEntitiesDiscussion>,
   errors: [],
   serviceErrors: GitLabServiceErrors,
@@ -1074,7 +1088,7 @@ export const getProjectIssueDiscussionNote: API.OperationMethod<
   GetProjectIssueDiscussionNoteError,
   GitLabOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(144, __c18, 0) as any as S.Schema<GetProjectIssueDiscussionNoteRequest>,
+  input: __S(152, __c19, 0) as any as S.Schema<GetProjectIssueDiscussionNoteRequest>,
   output: __S(13, __c1, 5) as any as S.Schema<APIEntitiesNote>,
   errors: [],
   serviceErrors: GitLabServiceErrors,
@@ -1092,8 +1106,8 @@ export const getProjectIssueDiscussionNotes: API.OperationMethod<
   GetProjectIssueDiscussionNotesError,
   GitLabOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(152, __c19, 0) as any as S.Schema<GetProjectIssueDiscussionNotesRequest>,
-  output: __S(104, __c13, 0) as any as S.Schema<GetProjectIssueDiscussionNotesResponse>,
+  input: __S(160, __c20, 0) as any as S.Schema<GetProjectIssueDiscussionNotesRequest>,
+  output: __S(112, __c14, 0) as any as S.Schema<GetProjectIssueDiscussionNotesResponse>,
   errors: [],
   serviceErrors: GitLabServiceErrors,
   protocol: GitLabProtocol,
@@ -1112,8 +1126,8 @@ export const getProjectIssueDiscussions: API.PaginatedOperationMethod<
   APIEntitiesDiscussion
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(160, __c20, 0) as any as S.Schema<GetProjectIssueDiscussionsRequest>,
-    output: __S(121, __c15, 1) as any as S.Schema<GetProjectIssueDiscussionsResponse>,
+    input: __S(168, __c21, 0) as any as S.Schema<GetProjectIssueDiscussionsRequest>,
+    output: __S(129, __c16, 1) as any as S.Schema<GetProjectIssueDiscussionsResponse>,
     errors: [],
     serviceErrors: GitLabServiceErrors,
     protocol: GitLabProtocol,
@@ -1133,7 +1147,7 @@ export const getProjectMergeRequestDiscussion: API.OperationMethod<
   GetProjectMergeRequestDiscussionError,
   GitLabOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(168, __c21, 0) as any as S.Schema<GetProjectMergeRequestDiscussionRequest>,
+  input: __S(176, __c22, 0) as any as S.Schema<GetProjectMergeRequestDiscussionRequest>,
   output: __S(24, __c3, 0) as any as S.Schema<APIEntitiesDiscussion>,
   errors: [],
   serviceErrors: GitLabServiceErrors,
@@ -1151,7 +1165,7 @@ export const getProjectMergeRequestDiscussionNote: API.OperationMethod<
   GetProjectMergeRequestDiscussionNoteError,
   GitLabOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(176, __c22, 0) as any as S.Schema<GetProjectMergeRequestDiscussionNoteRequest>,
+  input: __S(184, __c23, 0) as any as S.Schema<GetProjectMergeRequestDiscussionNoteRequest>,
   output: __S(13, __c1, 5) as any as S.Schema<APIEntitiesNote>,
   errors: [],
   serviceErrors: GitLabServiceErrors,
@@ -1169,8 +1183,8 @@ export const getProjectMergeRequestDiscussionNotes: API.OperationMethod<
   GetProjectMergeRequestDiscussionNotesError,
   GitLabOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(184, __c23, 0) as any as S.Schema<GetProjectMergeRequestDiscussionNotesRequest>,
-  output: __S(104, __c13, 0) as any as S.Schema<GetProjectMergeRequestDiscussionNotesResponse>,
+  input: __S(192, __c24, 0) as any as S.Schema<GetProjectMergeRequestDiscussionNotesRequest>,
+  output: __S(112, __c14, 0) as any as S.Schema<GetProjectMergeRequestDiscussionNotesResponse>,
   errors: [],
   serviceErrors: GitLabServiceErrors,
   protocol: GitLabProtocol,
@@ -1189,8 +1203,8 @@ export const getProjectMergeRequestDiscussions: API.PaginatedOperationMethod<
   APIEntitiesDiscussion
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(192, __c24, 0) as any as S.Schema<GetProjectMergeRequestDiscussionsRequest>,
-    output: __S(121, __c15, 1) as any as S.Schema<GetProjectMergeRequestDiscussionsResponse>,
+    input: __S(200, __c25, 0) as any as S.Schema<GetProjectMergeRequestDiscussionsRequest>,
+    output: __S(129, __c16, 1) as any as S.Schema<GetProjectMergeRequestDiscussionsResponse>,
     errors: [],
     serviceErrors: GitLabServiceErrors,
     protocol: GitLabProtocol,
@@ -1210,7 +1224,7 @@ export const getProjectRepositoryCommitDiscussion: API.OperationMethod<
   GetProjectRepositoryCommitDiscussionError,
   GitLabOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(200, __c25, 0) as any as S.Schema<GetProjectRepositoryCommitDiscussionRequest>,
+  input: __S(208, __c26, 0) as any as S.Schema<GetProjectRepositoryCommitDiscussionRequest>,
   output: __S(24, __c3, 0) as any as S.Schema<APIEntitiesDiscussion>,
   errors: [],
   serviceErrors: GitLabServiceErrors,
@@ -1228,7 +1242,7 @@ export const getProjectRepositoryCommitDiscussionNote: API.OperationMethod<
   GetProjectRepositoryCommitDiscussionNoteError,
   GitLabOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(208, __c26, 0) as any as S.Schema<GetProjectRepositoryCommitDiscussionNoteRequest>,
+  input: __S(216, __c27, 0) as any as S.Schema<GetProjectRepositoryCommitDiscussionNoteRequest>,
   output: __S(13, __c1, 5) as any as S.Schema<APIEntitiesNote>,
   errors: [],
   serviceErrors: GitLabServiceErrors,
@@ -1246,8 +1260,8 @@ export const getProjectRepositoryCommitDiscussionNotes: API.OperationMethod<
   GetProjectRepositoryCommitDiscussionNotesError,
   GitLabOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(216, __c27, 0) as any as S.Schema<GetProjectRepositoryCommitDiscussionNotesRequest>,
-  output: __S(104, __c13, 0) as any as S.Schema<GetProjectRepositoryCommitDiscussionNotesResponse>,
+  input: __S(224, __c28, 0) as any as S.Schema<GetProjectRepositoryCommitDiscussionNotesRequest>,
+  output: __S(112, __c14, 0) as any as S.Schema<GetProjectRepositoryCommitDiscussionNotesResponse>,
   errors: [],
   serviceErrors: GitLabServiceErrors,
   protocol: GitLabProtocol,
@@ -1266,8 +1280,8 @@ export const getProjectRepositoryCommitDiscussions: API.PaginatedOperationMethod
   APIEntitiesDiscussion
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(232, __c29, 0) as any as S.Schema<GetProjectRepositoryCommitDiscussionsRequest>,
-    output: __S(121, __c15, 1) as any as S.Schema<GetProjectRepositoryCommitDiscussionsResponse>,
+    input: __S(240, __c30, 0) as any as S.Schema<GetProjectRepositoryCommitDiscussionsRequest>,
+    output: __S(129, __c16, 1) as any as S.Schema<GetProjectRepositoryCommitDiscussionsResponse>,
     errors: [],
     serviceErrors: GitLabServiceErrors,
     protocol: GitLabProtocol,
@@ -1287,7 +1301,7 @@ export const getProjectSnippetDiscussion: API.OperationMethod<
   GetProjectSnippetDiscussionError,
   GitLabOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(240, __c30, 0) as any as S.Schema<GetProjectSnippetDiscussionRequest>,
+  input: __S(248, __c31, 0) as any as S.Schema<GetProjectSnippetDiscussionRequest>,
   output: __S(24, __c3, 0) as any as S.Schema<APIEntitiesDiscussion>,
   errors: [],
   serviceErrors: GitLabServiceErrors,
@@ -1305,7 +1319,7 @@ export const getProjectSnippetDiscussionNote: API.OperationMethod<
   GetProjectSnippetDiscussionNoteError,
   GitLabOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(248, __c31, 0) as any as S.Schema<GetProjectSnippetDiscussionNoteRequest>,
+  input: __S(256, __c32, 0) as any as S.Schema<GetProjectSnippetDiscussionNoteRequest>,
   output: __S(13, __c1, 5) as any as S.Schema<APIEntitiesNote>,
   errors: [],
   serviceErrors: GitLabServiceErrors,
@@ -1323,8 +1337,8 @@ export const getProjectSnippetDiscussionNotes: API.OperationMethod<
   GetProjectSnippetDiscussionNotesError,
   GitLabOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(256, __c32, 0) as any as S.Schema<GetProjectSnippetDiscussionNotesRequest>,
-  output: __S(104, __c13, 0) as any as S.Schema<GetProjectSnippetDiscussionNotesResponse>,
+  input: __S(264, __c33, 0) as any as S.Schema<GetProjectSnippetDiscussionNotesRequest>,
+  output: __S(112, __c14, 0) as any as S.Schema<GetProjectSnippetDiscussionNotesResponse>,
   errors: [],
   serviceErrors: GitLabServiceErrors,
   protocol: GitLabProtocol,
@@ -1343,8 +1357,8 @@ export const getProjectSnippetDiscussions: API.PaginatedOperationMethod<
   APIEntitiesDiscussion
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(264, __c33, 0) as any as S.Schema<GetProjectSnippetDiscussionsRequest>,
-    output: __S(121, __c15, 1) as any as S.Schema<GetProjectSnippetDiscussionsResponse>,
+    input: __S(272, __c34, 0) as any as S.Schema<GetProjectSnippetDiscussionsRequest>,
+    output: __S(129, __c16, 1) as any as S.Schema<GetProjectSnippetDiscussionsResponse>,
     errors: [],
     serviceErrors: GitLabServiceErrors,
     protocol: GitLabProtocol,
@@ -1364,7 +1378,7 @@ export const putGroupEpicDiscussion: API.OperationMethod<
   PutGroupEpicDiscussionError,
   GitLabOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(272, __c34, 0) as any as S.Schema<PutGroupEpicDiscussionRequest>,
+  input: __S(280, __c35, 0) as any as S.Schema<PutGroupEpicDiscussionRequest>,
   output: __S(24, __c3, 0) as any as S.Schema<APIEntitiesDiscussion>,
   errors: [],
   serviceErrors: GitLabServiceErrors,
@@ -1382,7 +1396,7 @@ export const putGroupEpicDiscussionNote: API.OperationMethod<
   PutGroupEpicDiscussionNoteError,
   GitLabOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(280, __c35, 0) as any as S.Schema<PutGroupEpicDiscussionNoteRequest>,
+  input: __S(288, __c36, 0) as any as S.Schema<PutGroupEpicDiscussionNoteRequest>,
   output: __S(13, __c1, 5) as any as S.Schema<APIEntitiesNote>,
   errors: [],
   serviceErrors: GitLabServiceErrors,
@@ -1400,7 +1414,7 @@ export const putProjectIssueDiscussion: API.OperationMethod<
   PutProjectIssueDiscussionError,
   GitLabOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(288, __c36, 0) as any as S.Schema<PutProjectIssueDiscussionRequest>,
+  input: __S(296, __c37, 0) as any as S.Schema<PutProjectIssueDiscussionRequest>,
   output: __S(24, __c3, 0) as any as S.Schema<APIEntitiesDiscussion>,
   errors: [],
   serviceErrors: GitLabServiceErrors,
@@ -1418,7 +1432,7 @@ export const putProjectIssueDiscussionNote: API.OperationMethod<
   PutProjectIssueDiscussionNoteError,
   GitLabOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(296, __c37, 0) as any as S.Schema<PutProjectIssueDiscussionNoteRequest>,
+  input: __S(304, __c38, 0) as any as S.Schema<PutProjectIssueDiscussionNoteRequest>,
   output: __S(13, __c1, 5) as any as S.Schema<APIEntitiesNote>,
   errors: [],
   serviceErrors: GitLabServiceErrors,
@@ -1436,7 +1450,7 @@ export const putProjectMergeRequestDiscussion: API.OperationMethod<
   PutProjectMergeRequestDiscussionError,
   GitLabOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(304, __c38, 0) as any as S.Schema<PutProjectMergeRequestDiscussionRequest>,
+  input: __S(312, __c39, 0) as any as S.Schema<PutProjectMergeRequestDiscussionRequest>,
   output: __S(24, __c3, 0) as any as S.Schema<APIEntitiesDiscussion>,
   errors: [],
   serviceErrors: GitLabServiceErrors,
@@ -1454,7 +1468,7 @@ export const putProjectMergeRequestDiscussionNote: API.OperationMethod<
   PutProjectMergeRequestDiscussionNoteError,
   GitLabOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(328, __c41, 0) as any as S.Schema<PutProjectMergeRequestDiscussionNoteRequest>,
+  input: __S(336, __c42, 0) as any as S.Schema<PutProjectMergeRequestDiscussionNoteRequest>,
   output: __S(13, __c1, 5) as any as S.Schema<APIEntitiesNote>,
   errors: [],
   serviceErrors: GitLabServiceErrors,
@@ -1472,7 +1486,7 @@ export const putProjectRepositoryCommitDiscussionNote: API.OperationMethod<
   PutProjectRepositoryCommitDiscussionNoteError,
   GitLabOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(336, __c42, 0) as any as S.Schema<PutProjectRepositoryCommitDiscussionNoteRequest>,
+  input: __S(344, __c43, 0) as any as S.Schema<PutProjectRepositoryCommitDiscussionNoteRequest>,
   output: __S(13, __c1, 5) as any as S.Schema<APIEntitiesNote>,
   errors: [],
   serviceErrors: GitLabServiceErrors,
@@ -1490,7 +1504,7 @@ export const putProjectSnippetDiscussionNote: API.OperationMethod<
   PutProjectSnippetDiscussionNoteError,
   GitLabOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(344, __c43, 0) as any as S.Schema<PutProjectSnippetDiscussionNoteRequest>,
+  input: __S(352, __c44, 0) as any as S.Schema<PutProjectSnippetDiscussionNoteRequest>,
   output: __S(13, __c1, 5) as any as S.Schema<APIEntitiesNote>,
   errors: [],
   serviceErrors: GitLabServiceErrors,
@@ -1652,6 +1666,14 @@ function __c5(j: number): any {
 function __c6(j: number): any {
   switch (j) {
     case 0:
+      return S.suspend(() => S.Struct({})).annotate({
+        identifier: "DeleteGroupEpicDiscussionNoteResponse",
+      });
+  }
+}
+function __c7(j: number): any {
+  switch (j) {
+    case 0:
       return S.suspend(() =>
         S.Struct({
           id: S.String.pipe(T.Label()),
@@ -1668,7 +1690,7 @@ function __c6(j: number): any {
       ).annotate({ identifier: "DeleteProjectIssueDiscussionNoteRequest" });
   }
 }
-function __c7(j: number): any {
+function __c8(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1687,7 +1709,7 @@ function __c7(j: number): any {
       ).annotate({ identifier: "DeleteProjectMergeRequestDiscussionNoteRequest" });
   }
 }
-function __c8(j: number): any {
+function __c9(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1706,7 +1728,7 @@ function __c8(j: number): any {
       ).annotate({ identifier: "DeleteProjectRepositoryCommitDiscussionNoteRequest" });
   }
 }
-function __c9(j: number): any {
+function __c10(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1725,7 +1747,7 @@ function __c9(j: number): any {
       ).annotate({ identifier: "DeleteProjectSnippetDiscussionNoteRequest" });
   }
 }
-function __c10(j: number): any {
+function __c11(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1743,7 +1765,7 @@ function __c10(j: number): any {
       ).annotate({ identifier: "GetGroupEpicDiscussionRequest" });
   }
 }
-function __c11(j: number): any {
+function __c12(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1762,7 +1784,7 @@ function __c11(j: number): any {
       ).annotate({ identifier: "GetGroupEpicDiscussionNoteRequest" });
   }
 }
-function __c12(j: number): any {
+function __c13(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1780,7 +1802,7 @@ function __c12(j: number): any {
       ).annotate({ identifier: "GetGroupEpicDiscussionNotesRequest" });
   }
 }
-function __c13(j: number): any {
+function __c14(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() => __S(16, __c2, 0).pipe(T.RawResponseRoot())).annotate({
@@ -1788,7 +1810,7 @@ function __c13(j: number): any {
       });
   }
 }
-function __c14(j: number): any {
+function __c15(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1807,17 +1829,17 @@ function __c14(j: number): any {
       ).annotate({ identifier: "GetGroupEpicDiscussionsRequest" });
   }
 }
-function __c15(j: number): any {
+function __c16(j: number): any {
   switch (j) {
     case 0:
       return S.Array(__S(24, __c3, 0));
     case 1:
-      return S.suspend(() => __S(120, __c15, 0).pipe(T.RawResponseRoot())).annotate({
+      return S.suspend(() => __S(128, __c16, 0).pipe(T.RawResponseRoot())).annotate({
         identifier: "GetGroupEpicDiscussionsResponse",
       });
   }
 }
-function __c16(j: number): any {
+function __c17(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1835,7 +1857,7 @@ function __c16(j: number): any {
       ).annotate({ identifier: "GetProjectIssueDiscussionRequest" });
   }
 }
-function __c17(j: number): any {
+function __c18(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1854,7 +1876,7 @@ function __c17(j: number): any {
       ).annotate({ identifier: "CreateProjectIssueDiscussionRequest" });
   }
 }
-function __c18(j: number): any {
+function __c19(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1873,7 +1895,7 @@ function __c18(j: number): any {
       ).annotate({ identifier: "GetProjectIssueDiscussionNoteRequest" });
   }
 }
-function __c19(j: number): any {
+function __c20(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1891,7 +1913,7 @@ function __c19(j: number): any {
       ).annotate({ identifier: "GetProjectIssueDiscussionNotesRequest" });
   }
 }
-function __c20(j: number): any {
+function __c21(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1910,7 +1932,7 @@ function __c20(j: number): any {
       ).annotate({ identifier: "GetProjectIssueDiscussionsRequest" });
   }
 }
-function __c21(j: number): any {
+function __c22(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1928,7 +1950,7 @@ function __c21(j: number): any {
       ).annotate({ identifier: "GetProjectMergeRequestDiscussionRequest" });
   }
 }
-function __c22(j: number): any {
+function __c23(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1947,7 +1969,7 @@ function __c22(j: number): any {
       ).annotate({ identifier: "GetProjectMergeRequestDiscussionNoteRequest" });
   }
 }
-function __c23(j: number): any {
+function __c24(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1965,7 +1987,7 @@ function __c23(j: number): any {
       ).annotate({ identifier: "GetProjectMergeRequestDiscussionNotesRequest" });
   }
 }
-function __c24(j: number): any {
+function __c25(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1984,7 +2006,7 @@ function __c24(j: number): any {
       ).annotate({ identifier: "GetProjectMergeRequestDiscussionsRequest" });
   }
 }
-function __c25(j: number): any {
+function __c26(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2002,7 +2024,7 @@ function __c25(j: number): any {
       ).annotate({ identifier: "GetProjectRepositoryCommitDiscussionRequest" });
   }
 }
-function __c26(j: number): any {
+function __c27(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2021,7 +2043,7 @@ function __c26(j: number): any {
       ).annotate({ identifier: "GetProjectRepositoryCommitDiscussionNoteRequest" });
   }
 }
-function __c27(j: number): any {
+function __c28(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2039,7 +2061,7 @@ function __c27(j: number): any {
       ).annotate({ identifier: "GetProjectRepositoryCommitDiscussionNotesRequest" });
   }
 }
-function __c28(j: number): any {
+function __c29(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2059,7 +2081,7 @@ function __c28(j: number): any {
       ).annotate({ identifier: "CreateProjectIssueDiscussionNoteRequest" });
   }
 }
-function __c29(j: number): any {
+function __c30(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2078,7 +2100,7 @@ function __c29(j: number): any {
       ).annotate({ identifier: "GetProjectRepositoryCommitDiscussionsRequest" });
   }
 }
-function __c30(j: number): any {
+function __c31(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2096,7 +2118,7 @@ function __c30(j: number): any {
       ).annotate({ identifier: "GetProjectSnippetDiscussionRequest" });
   }
 }
-function __c31(j: number): any {
+function __c32(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2115,7 +2137,7 @@ function __c31(j: number): any {
       ).annotate({ identifier: "GetProjectSnippetDiscussionNoteRequest" });
   }
 }
-function __c32(j: number): any {
+function __c33(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2133,7 +2155,7 @@ function __c32(j: number): any {
       ).annotate({ identifier: "GetProjectSnippetDiscussionNotesRequest" });
   }
 }
-function __c33(j: number): any {
+function __c34(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2152,7 +2174,7 @@ function __c33(j: number): any {
       ).annotate({ identifier: "GetProjectSnippetDiscussionsRequest" });
   }
 }
-function __c34(j: number): any {
+function __c35(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2171,7 +2193,7 @@ function __c34(j: number): any {
       ).annotate({ identifier: "PutGroupEpicDiscussionRequest" });
   }
 }
-function __c35(j: number): any {
+function __c36(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2192,7 +2214,7 @@ function __c35(j: number): any {
       ).annotate({ identifier: "PutGroupEpicDiscussionNoteRequest" });
   }
 }
-function __c36(j: number): any {
+function __c37(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2211,7 +2233,7 @@ function __c36(j: number): any {
       ).annotate({ identifier: "PutProjectIssueDiscussionRequest" });
   }
 }
-function __c37(j: number): any {
+function __c38(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2232,7 +2254,7 @@ function __c37(j: number): any {
       ).annotate({ identifier: "PutProjectIssueDiscussionNoteRequest" });
   }
 }
-function __c38(j: number): any {
+function __c39(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2251,7 +2273,7 @@ function __c38(j: number): any {
       ).annotate({ identifier: "PutProjectMergeRequestDiscussionRequest" });
   }
 }
-function __c39(j: number): any {
+function __c40(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2260,7 +2282,7 @@ function __c39(j: number): any {
           noteable_id: S.Number.pipe(T.Label()),
           body: S.NullOr(S.String),
           created_at: S.optional(S.NullOr(S.String)),
-          position: S.optional(S.NullOr(__S(322, __c40, 2))),
+          position: S.optional(S.NullOr(__S(330, __c41, 2))),
         }).pipe(
           T.Http({
             method: "POST",
@@ -2271,7 +2293,7 @@ function __c39(j: number): any {
       ).annotate({ identifier: "CreateProjectMergeRequestDiscussionRequest" });
   }
 }
-function __c40(j: number): any {
+function __c41(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2287,8 +2309,8 @@ function __c40(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          start: S.optional(S.NullOr(__S(320, __c40, 0))),
-          end: S.optional(S.NullOr(__S(320, __c40, 0))),
+          start: S.optional(S.NullOr(__S(328, __c41, 0))),
+          end: S.optional(S.NullOr(__S(328, __c41, 0))),
         }),
       ).annotate({ identifier: "CreateProjectMergeRequestDiscussionRequestPositionLineRange" });
     case 2:
@@ -2306,12 +2328,12 @@ function __c40(j: number): any {
           height: S.optional(S.NullOr(S.Number)),
           x: S.optional(S.NullOr(S.Number)),
           y: S.optional(S.NullOr(S.Number)),
-          line_range: S.optional(S.NullOr(__S(321, __c40, 1))),
+          line_range: S.optional(S.NullOr(__S(329, __c41, 1))),
         }),
       ).annotate({ identifier: "CreateProjectMergeRequestDiscussionRequestPosition" });
   }
 }
-function __c41(j: number): any {
+function __c42(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2332,7 +2354,7 @@ function __c41(j: number): any {
       ).annotate({ identifier: "PutProjectMergeRequestDiscussionNoteRequest" });
   }
 }
-function __c42(j: number): any {
+function __c43(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2353,7 +2375,7 @@ function __c42(j: number): any {
       ).annotate({ identifier: "PutProjectRepositoryCommitDiscussionNoteRequest" });
   }
 }
-function __c43(j: number): any {
+function __c44(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2374,7 +2396,7 @@ function __c43(j: number): any {
       ).annotate({ identifier: "PutProjectSnippetDiscussionNoteRequest" });
   }
 }
-function __c44(j: number): any {
+function __c45(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2394,7 +2416,7 @@ function __c44(j: number): any {
       ).annotate({ identifier: "CreateProjectMergeRequestDiscussionNoteRequest" });
   }
 }
-function __c45(j: number): any {
+function __c46(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2403,7 +2425,7 @@ function __c45(j: number): any {
           noteable_id: S.String.pipe(T.Label()),
           body: S.NullOr(S.String),
           created_at: S.optional(S.NullOr(S.String)),
-          position: S.optional(S.NullOr(__S(322, __c40, 2))),
+          position: S.optional(S.NullOr(__S(330, __c41, 2))),
         }).pipe(
           T.Http({
             method: "POST",
@@ -2414,7 +2436,7 @@ function __c45(j: number): any {
       ).annotate({ identifier: "CreateProjectRepositoryCommitDiscussionRequest" });
   }
 }
-function __c46(j: number): any {
+function __c47(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2434,7 +2456,7 @@ function __c46(j: number): any {
       ).annotate({ identifier: "CreateProjectRepositoryCommitDiscussionNoteRequest" });
   }
 }
-function __c47(j: number): any {
+function __c48(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2453,7 +2475,7 @@ function __c47(j: number): any {
       ).annotate({ identifier: "CreateProjectSnippetDiscussionRequest" });
   }
 }
-function __c48(j: number): any {
+function __c49(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>

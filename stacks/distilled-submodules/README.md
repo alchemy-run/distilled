@@ -87,6 +87,11 @@ readme.md                            # per repo
 plus `.meta/pnpm-lock.yaml`, which the mirror's own workflow commits and the
 stack never touches.
 
+A mirror's run holds the key that files issues in `alchemy-run/distilled`, so
+nothing it names floats: `.meta/package.json` names every dependency by exact
+version, and `update-specs.yml` names every action by commit. `pnpm specs:check`
+refuses a range, a tag or a branch in either.
+
 Shared files live in [`scaffold/`](./scaffold); per-repository files live in
 [`spec-repos/<package>/`](./spec-repos). **There is no generic fetch script** —
 no two upstreams publish their specs the same way. The existing ones are a
@@ -122,8 +127,8 @@ API and takes signed requests only, so the shared workflow passes the
 repository's `AWS_ACCESS_KEY_ID` and `AWS_SECRET_ACCESS_KEY` Actions secrets
 to the fetch step. Only `spec-mirror-aws` holds them; every other mirror sees
 them empty. They are minted and written by
-[`stacks/distilled-monorepo`](../distilled-monorepo), not by this stack: its
-token has no Secrets permission, and minting an AWS key is an admin deploy.
+[`stacks/distilled-monorepo`](../distilled-monorepo), not by this stack:
+minting an AWS key is an admin deploy.
 
 `motherduck` also mirrors the tools of MotherDuck's remote MCP server, from
 its `tools/list`, and their public reference pages. The server answers 401 without a token, so the
@@ -135,8 +140,7 @@ from `MOTHERDUCK_SPEC_MIRROR_TOKEN`.
 
 Each mirror reports to `alchemy-run/distilled` itself. The last steps of
 `update-specs.yml` mint a token from the spec-mirror GitHub App (Issues:
-write on that one repository; client id and key written by
-`stacks/distilled-monorepo`) and run `.meta/report-issues.ts`:
+write on that one repository) and run `.meta/report-issues.ts`:
 
 - a failed run opens `Nightly spec fetch failed: spec-mirror-<pkg>`, or
   comments on it if it is open, or reopens it if it is closed, with links to
@@ -145,9 +149,12 @@ write on that one repository; client id and key written by
 - a run that pushes new specs opens `Spec updated: spec-mirror-<pkg>` with the
   commit and its changed files, or comments on the open one.
 
-A mirror without the App's secrets skips these steps and warns. A disabled
-workflow can't report itself, and GitHub disables a schedule after 60 days
-without a commit, so the `enable-schedules` job of
+This stack writes the App's `SPEC_MIRROR_APP_CLIENT_ID` and
+`SPEC_MIRROR_APP_PRIVATE_KEY` into every mirror, so a new mirror gets them on
+the deploy that creates it. A mirror without them skips these steps and warns.
+
+A disabled workflow can't report itself, and GitHub disables a schedule after 60
+days without a commit, so the `enable-schedules` job of
 `deploy-submodules-stack.yml` turns any schedule disabled for inactivity
 back on, on every push to `main`.
 
@@ -183,7 +190,8 @@ revert, and a package that reads from a gitignored directory can never reach
 Runs automatically on every push to `main` via
 [`.github/workflows/deploy-submodules-stack.yml`](../../.github/workflows/deploy-submodules-stack.yml).
 CI reads `ALCHEMY_GITHUB_TOKEN`, `STACKS_CLOUDFLARE_API_TOKEN`,
-`STACKS_CLOUDFLARE_ACCOUNT_ID` (secrets) and `DISTILLED_REPOS_OWNER`
+`STACKS_CLOUDFLARE_ACCOUNT_ID`, `SPEC_MIRROR_APP_CLIENT_ID`,
+`SPEC_MIRROR_APP_PRIVATE_KEY` (secrets) and `DISTILLED_REPOS_OWNER`
 (variable) — all provisioned as code by
 [`stacks/distilled-monorepo`](../distilled-monorepo), never pasted by hand.
 
@@ -200,6 +208,7 @@ The token needs to be a fine-grained PAT owned by the `distilled-mirror` org,
 scoped to **All repositories**, with **Administration: Read and write** (create
 repositories, settings, topics), **Contents: Read and write** (commit the
 scaffold), **Workflows: Read and write** (the scaffold includes
-`.github/workflows/update-specs.yml`) and **Actions: Read and write** (turn
-a mirror's schedule back on after GitHub disables it). No organization
+`.github/workflows/update-specs.yml`), **Actions: Read and write** (turn
+a mirror's schedule back on after GitHub disables it) and **Secrets: Read and
+write** (the App's credentials). No organization
 permissions are needed.

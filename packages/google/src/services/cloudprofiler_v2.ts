@@ -103,7 +103,7 @@ export class NotFound
       details: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Array(S.Unknown)),
       body: /*@__PURE__*/ S.optional(S.Unknown),
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
-    }).pipe(C.withBadRequestError),
+    }).pipe(C.withNotFoundError),
     [{ status: 404 }],
   )
 {
@@ -140,14 +140,14 @@ export interface Profile {
   profileType?: ProfileProfileTypeEnum | (string & {}) | undefined;
   /** Output only. Start time for the profile. This output is only present in response from the ListProfiles method. */
   startTime?: string | undefined;
-  /** Output only. Opaque, server-assigned, unique ID for this profile. */
-  name?: string | undefined;
   /** Input only. Profile bytes, as a gzip compressed serialized proto, the format is https://github.com/google/pprof/blob/master/proto/profile.proto. */
   profileBytes?: string | undefined;
-  /** Duration of the profiling session. Input (for the offline mode) or output (for the online mode). The field represents requested profiling duration. It may slightly differ from the effective profiling duration, which is recorded in the profile data, in case the profiling can't be stopped immediately (e.g. in case stopping the profiling is handled asynchronously). */
-  duration?: string | undefined;
+  /** Output only. Opaque, server-assigned, unique ID for this profile. */
+  name?: string | undefined;
   /** Input only. Labels associated to this specific profile. These labels will get merged with the deployment labels for the final data set. See documentation on deployment labels for validation rules and limits. */
   labels?: StringMap | undefined;
+  /** Duration of the profiling session. Input (for the offline mode) or output (for the online mode). The field represents requested profiling duration. It may slightly differ from the effective profiling duration, which is recorded in the profile data, in case the profiling can't be stopped immediately (e.g. in case stopping the profiling is handled asynchronously). */
+  duration?: string | undefined;
   /** Deployment this profile corresponds to. */
   deployment?: Deployment | undefined;
 }
@@ -171,10 +171,10 @@ export type CreateProfileRequestProfileTypeItemEnumList = Array<
 >;
 /** CreateProfileRequest describes a profile resource online creation request. The deployment field must be populated. The profile_type specifies the list of profile types supported by the agent. The creation call will hang until a profile of one of these types needs to be collected. */
 export interface CreateProfileRequest {
-  /** One or more profile types that the agent is capable of providing. */
-  profileType?: CreateProfileRequestProfileTypeItemEnumList | undefined;
   /** Deployment details. */
   deployment?: Deployment | undefined;
+  /** One or more profile types that the agent is capable of providing. */
+  profileType?: CreateProfileRequestProfileTypeItemEnumList | undefined;
 }
 export interface CreateProjectsProfilesRequest extends CreateProfileRequest {
   /** Selector specifying which fields to include in a partial response. */
@@ -185,30 +185,30 @@ export interface CreateProjectsProfilesRequest extends CreateProfileRequest {
 export interface ListProjectsProfilesRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  /** Required. The parent, which owns this collection of profiles. Format: projects/{user_project_id} */
-  parent: string;
-  /** Optional. The token to continue pagination and get profiles from a particular page. When paginating, all other parameters provided to `ListProfiles` must match the call that provided the page token. */
-  pageToken?: string | undefined;
   /** Optional. The maximum number of items to return. Default page_size is 1000. Max limit is 1000. */
   pageSize?: number | undefined;
+  /** Optional. The token to continue pagination and get profiles from a particular page. When paginating, all other parameters provided to `ListProfiles` must match the call that provided the page token. */
+  pageToken?: string | undefined;
+  /** Required. The parent, which owns this collection of profiles. Format: projects/{user_project_id} */
+  parent: string;
 }
 export type ProfileList = Array<Profile>;
 /** ListProfileResponse contains the list of collected profiles for deployments in projects which the user has permissions to view. */
 export interface ListProfilesResponse {
   /** Token to receive the next page of results. This field maybe empty if there are no more profiles to fetch. */
   nextPageToken?: string | undefined;
-  /** List of profiles fetched. */
-  profiles?: ProfileList | undefined;
   /** Number of profiles that were skipped in the current page since they were not able to be fetched successfully. This should typically be zero. A non-zero value may indicate a transient failure, in which case if the number is too high for your use case, the call may be retried. */
   skippedProfiles?: number | undefined;
+  /** List of profiles fetched. */
+  profiles?: ProfileList | undefined;
 }
 export interface PatchProjectsProfilesRequest extends Omit<Profile, "name"> {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  /** Field mask used to specify the fields to be overwritten. Currently only profile_bytes and labels fields are supported by UpdateProfile, so only those fields can be specified in the mask. When no mask is provided, all fields are overwritten. */
-  updateMask?: string | undefined;
   /** Output only. Opaque, server-assigned, unique ID for this profile. */
   name: string;
+  /** Field mask used to specify the fields to be overwritten. Currently only profile_bytes and labels fields are supported by UpdateProfile, so only those fields can be specified in the mask. When no mask is provided, all fields are overwritten. */
+  updateMask?: string | undefined;
 }
 export type CreateOfflineProjectsProfilesError =
   | NotFound
@@ -330,10 +330,10 @@ function __c1(j: number): any {
         S.Struct({
           profileType: S.optional(S.String),
           startTime: S.optional(S.String),
-          name: S.optional(S.String),
           profileBytes: S.optional(S.String),
-          duration: S.optional(S.String),
+          name: S.optional(S.String),
           labels: S.optional(__S(4, __c1, 0)),
+          duration: S.optional(S.String),
           deployment: S.optional(__S(5, __c1, 1)),
         }),
       ).annotate({ identifier: "Profile" });
@@ -346,8 +346,8 @@ function __c2(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          profileType: S.optional(__S(8, __c2, 0)),
           deployment: S.optional(__S(5, __c1, 1)),
+          profileType: S.optional(__S(8, __c2, 0)),
         }),
       ).annotate({ identifier: "CreateProfileRequest" });
     case 2:
@@ -374,9 +374,9 @@ function __c3(j: number): any {
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
-          parent: S.String.pipe(T.Label()),
-          pageToken: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
+          pageToken: S.optional(S.String.pipe(T.Query())),
+          parent: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
             method: "GET",
@@ -391,8 +391,8 @@ function __c3(j: number): any {
       return S.suspend(() =>
         S.Struct({
           nextPageToken: S.optional(S.String),
-          profiles: S.optional(__S(13, __c3, 1)),
           skippedProfiles: S.optional(S.Number),
+          profiles: S.optional(__S(13, __c3, 1)),
         }),
       ).annotate({ identifier: "ListProfilesResponse" });
   }
@@ -405,8 +405,8 @@ function __c4(j: number): any {
           __S(6, __c1, 2),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
-            updateMask: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
+            updateMask: S.optional(S.String.pipe(T.Query())),
           }),
         ).pipe(
           T.Http({

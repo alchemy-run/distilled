@@ -49,6 +49,7 @@ export interface DeleteProjectFreezePeriodRequest {
   /** ID of the freeze period. */
   freeze_period_id: number;
 }
+export interface DeleteProjectFreezePeriodResponse {}
 export interface GetProjectFreezePeriodRequest {
   /** ID or URL-encoded path of the project. */
   id: string;
@@ -99,12 +100,12 @@ export type DeleteProjectFreezePeriodError = GitLabOpError;
 /** Delete a freeze period Deletes a freeze period for a specified `freeze_period_id`. You must have the Maintainer or Owner role for the project. */
 export const deleteProjectFreezePeriod: API.OperationMethod<
   DeleteProjectFreezePeriodRequest,
-  APIEntitiesFreezePeriod,
+  DeleteProjectFreezePeriodResponse,
   DeleteProjectFreezePeriodError,
   GitLabOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(8, __c2, 0) as any as S.Schema<DeleteProjectFreezePeriodRequest>,
-  output: __S(4, __c1, 0) as any as S.Schema<APIEntitiesFreezePeriod>,
+  output: __S(9, __c2, 1) as any as S.Schema<DeleteProjectFreezePeriodResponse>,
   errors: [],
   serviceErrors: GitLabServiceErrors,
   protocol: GitLabProtocol,
@@ -216,6 +217,10 @@ function __c2(j: number): any {
           }),
         ),
       ).annotate({ identifier: "DeleteProjectFreezePeriodRequest" });
+    case 1:
+      return S.suspend(() => S.Struct({})).annotate({
+        identifier: "DeleteProjectFreezePeriodResponse",
+      });
   }
 }
 function __c3(j: number): any {

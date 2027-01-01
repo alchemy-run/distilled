@@ -27,13 +27,15 @@ import * as FetchHttpClient from "effect/http/FetchHttpClient";
 import * as Headers from "effect/http/Headers";
 import * as HttpBody from "effect/http/HttpBody";
 import type * as HttpClient from "effect/http/HttpClient";
-import type * as HttpClientError from "effect/http/HttpClientError";
+import * as HttpClientError from "effect/http/HttpClientError";
 import * as HttpClientRequest from "effect/http/HttpClientRequest";
-import type * as HttpClientResponse from "effect/http/HttpClientResponse";
+import * as HttpClientResponse from "effect/http/HttpClientResponse";
 import * as Url from "effect/http/Url";
 import * as UrlParams from "effect/http/UrlParams";
 import * as Option from "effect/Option";
+import * as Record from "effect/Record";
 import * as Result from "effect/Result";
+import * as Stream from "effect/Stream";
 import * as RetryState from "./retry-state.ts";
 import * as Telemetry from "./telemetry.ts";
 
@@ -127,31 +129,193 @@ const nextHop = (
   );
 };
 
+const redactRequest = (
+  request: HttpClientRequest.HttpClientRequest,
+  template: string | undefined,
+): HttpClientRequest.HttpClientRequest => {
+  const sensitive = Object.keys(request.headers).filter((name) => !CROSS_ORIGIN_HEADERS.has(name));
+  const url = Url.fromString(request.url);
+  const origin = Result.isSuccess(url) && url.success.origin !== "null" ? url.success.origin : "";
+  return HttpClientRequest.makeWith(
+    request.method,
+    `${origin}${template ?? "/<redacted>"}`,
+    UrlParams.empty,
+    Option.none(),
+    Headers.fromInput(Record.map(Headers.redact(request.headers, sensitive), String)),
+    HttpBody.empty,
+  );
+};
+
+const requestReasons = {
+  TransportError: HttpClientError.TransportError,
+  EncodeError: HttpClientError.EncodeError,
+  InvalidUrlError: HttpClientError.InvalidUrlError,
+};
+
+const responseReasons = {
+  StatusCodeError: HttpClientError.StatusCodeError,
+  DecodeError: HttpClientError.DecodeError,
+  EmptyBodyError: HttpClientError.EmptyBodyError,
+};
+
+const detachedResponse = (
+  request: HttpClientRequest.HttpClientRequest,
+  { status, headers, cookies, remoteAddress }: HttpClientResponse.HttpClientResponse,
+): HttpClientResponse.HttpClientResponse =>
+  Object.create(HttpClientResponse.fromWeb(request, new Response(null)), {
+    status: { value: status, enumerable: true },
+    headers: { value: headers, enumerable: true },
+    cookies: { value: cookies, enumerable: true },
+    remoteAddress: { value: remoteAddress, enumerable: true },
+  });
+
+const sentUrls = (request: HttpClientRequest.HttpClientRequest): ReadonlyArray<string> => {
+  const url = Url.fromString(request.url);
+  if (Result.isFailure(url)) return [request.url];
+  const full = Url.make(request.url, request.urlParams, Option.getOrUndefined(request.hash));
+  const { pathname, search, hash } = Result.isSuccess(full) ? full.success : url.success;
+  const href = Result.isSuccess(full) ? full.success.href : url.success.href;
+  const path = `${pathname}${search}`;
+  return [href, hash === "" ? href : href.slice(0, -hash.length), request.url, path].filter(
+    (text) => text.length > 1,
+  );
+};
+
+const holdsUrl = (value: unknown, sent: ReadonlyArray<string>, depth = 0): boolean => {
+  if (typeof value === "string") return sent.some((url) => value.includes(url));
+  if (typeof value !== "object" || value === null || depth > 3) return false;
+  return Reflect.ownKeys(value).some((key) =>
+    holdsUrl(Reflect.getOwnPropertyDescriptor(value, key)?.value, sent, depth + 1),
+  );
+};
+
+// A runtime's own error can hold the request URL: Bun's fetch error has it in `path`.
+const redactCause = (cause: unknown, redactText: (text: string) => string, depth = 0): unknown => {
+  if (typeof cause === "string") return redactText(cause);
+  const redacted = new Error(cause instanceof Error ? redactText(cause.message) : "");
+  if (cause instanceof Error) {
+    redacted.name = cause.name;
+    if (cause.cause !== undefined && depth < 3) {
+      redacted.cause = redactCause(cause.cause, redactText, depth + 1);
+    }
+  }
+  const code = (cause as { readonly code?: unknown } | null)?.code;
+  if (typeof code === "string") Object.assign(redacted, { code });
+  return redacted;
+};
+
+/** The error with no request body, every header outside {@link CROSS_ORIGIN_HEADERS} redacted, and the origin plus `template` (or `/<redacted>`) as its URL. */
+export const withoutCredentials = (
+  { reason }: HttpClientError.HttpClientError,
+  template?: string,
+): HttpClientError.HttpClientError => {
+  const { cause, description } = reason;
+  const request = redactRequest(reason.request, template);
+  const sent = sentUrls(reason.request);
+  const redactText = (text: string) =>
+    sent.reduce((shown, url) => shown.replaceAll(url, request.url), text);
+  const props = {
+    request,
+    ...(cause === undefined
+      ? {}
+      : { cause: holdsUrl(cause, sent) ? redactCause(cause, redactText) : cause }),
+    ...(description === undefined ? {} : { description: redactText(description) }),
+  };
+  return new HttpClientError.HttpClientError({
+    reason:
+      "response" in reason
+        ? new responseReasons[reason._tag]({
+            ...props,
+            response: detachedResponse(request, reason.response),
+          })
+        : new requestReasons[reason._tag](props),
+  });
+};
+
+const redactBodyErrors = (
+  response: HttpClientResponse.HttpClientResponse,
+  template?: string,
+): HttpClientResponse.HttpClientResponse => {
+  const redact = (error: HttpClientError.HttpClientError) => withoutCredentials(error, template);
+  return Object.create(response, {
+    stream: { get: () => Stream.mapError(response.stream, redact) },
+    arrayBuffer: { get: () => Effect.mapError(response.arrayBuffer, redact) },
+    text: { get: () => Effect.mapError(response.text, redact) },
+    json: { get: () => Effect.mapError(response.json, redact) },
+    formData: { get: () => Effect.mapError(response.formData, redact) },
+    urlParamsBody: { get: () => Effect.mapError(response.urlParamsBody, redact) },
+  });
+};
+
+const unsendableHeader = (headers: Headers.Headers): string | undefined =>
+  Object.keys(headers).find((name) =>
+    /[\0\r\n]/.test(headers[name]!.replace(/^[\t\n\r ]+|[\t\n\r ]+$/g, "")),
+  );
+
+const unsendable = (
+  request: HttpClientRequest.HttpClientRequest,
+): HttpClientError.HttpClientError | undefined => {
+  const name = unsendableHeader(request.headers);
+  return name === undefined
+    ? undefined
+    : new HttpClientError.HttpClientError({
+        reason: new HttpClientError.EncodeError({
+          request,
+          description: `the ${name} header has a line break or a null character`,
+        }),
+      });
+};
+
+/** `client.execute(request)` whose errors, and its body's, hold no credentials. */
+export const execute = (
+  client: HttpClient.HttpClient,
+  request: HttpClientRequest.HttpClientRequest,
+): Effect.Effect<HttpClientResponse.HttpClientResponse, HttpClientError.HttpClientError> =>
+  Effect.suspend(() => {
+    const refused = unsendable(request);
+    return refused !== undefined
+      ? Effect.fail(withoutCredentials(refused))
+      : Effect.mapBoth(client.execute(request), {
+          onFailure: (error) => withoutCredentials(error),
+          onSuccess: (response) => redactBodyErrors(response),
+        });
+  });
+
+/** `template` is the operation's `T.Http` uri: an `HttpClientError` of the first hop shows it after the origin. */
 export const send = (
   context: Context.Context<any>,
   client: HttpClient.HttpClient,
   request: HttpClientRequest.HttpClientRequest,
   oneShot?: boolean,
+  template?: string,
 ): Effect.Effect<HttpClientResponse.HttpClientResponse, HttpClientError.HttpClientError> => {
   const once = oneShot ?? request.body._tag === "Stream";
   const hop = (
     request: HttpClientRequest.HttpClientRequest,
     redirects: number,
-  ): Effect.Effect<HttpClientResponse.HttpClientResponse, HttpClientError.HttpClientError> =>
+  ): Effect.Effect<HttpClientResponse.HttpClientResponse, HttpClientError.HttpClientError> => {
+    const shown = redirects === 0 ? template : undefined;
+    const redact = (error: HttpClientError.HttpClientError) => withoutCredentials(error, shown);
     // Inside `suspend`: the retry layer runs this same effect again for each
     // attempt, and each attempt must record its own request.
-    Effect.suspend(() => {
+    return Effect.suspend(() => {
       RetryState.recordRequest(request.url, once);
-      return Effect.flatMap(Telemetry.execute(context, client, request), (response) => {
-        const next = redirects < MAX_REDIRECTS ? nextHop(request, response, !once) : undefined;
-        if (next !== undefined) return hop(next, redirects + 1);
-        RetryState.recordResponse(
-          response.status,
-          response.headers as Readonly<Record<string, string | undefined>>,
-        );
-        return Effect.succeed(response);
-      });
+      const refused = unsendable(request);
+      if (refused !== undefined) return Effect.fail(redact(refused));
+      return Effect.flatMap(
+        Effect.mapError(Telemetry.execute(context, client, request), redact),
+        (response) => {
+          const next = redirects < MAX_REDIRECTS ? nextHop(request, response, !once) : undefined;
+          if (next !== undefined) return hop(next, redirects + 1);
+          RetryState.recordResponse(
+            response.status,
+            response.headers as Readonly<Record<string, string | undefined>>,
+          );
+          return Effect.succeed(redactBodyErrors(response, shown));
+        },
+      );
     });
+  };
   const init = manualRedirects(context);
   const sent = hop(request, 0);
   return init === undefined ? sent : Effect.provideService(sent, FetchHttpClient.RequestInit, init);

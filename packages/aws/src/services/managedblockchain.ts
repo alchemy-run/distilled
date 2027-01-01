@@ -139,7 +139,7 @@ export class ResourceNotFoundException
       ResourceName: /*@__PURE__*/ S.optional(S.String),
     },
     /*@__PURE__*/ T.HttpError(404),
-  ).pipe(C.withBadRequestError) {}
+  ).pipe(C.withNotFoundError) {}
 export class ResourceNotReadyException
   extends /*@__PURE__*/ S.TaggedError<ResourceNotReadyException>()(
     "ResourceNotReadyException",
@@ -183,7 +183,7 @@ export type ResourceIdString = string;
 export type AccessorBillingTokenString = string;
 export interface CreateAccessorOutput {
   AccessorId?: string | undefined;
-  BillingToken?: string | undefined;
+  BillingToken?: redacted.Redacted<string> | undefined;
   NetworkType?: AccessorNetworkType | undefined;
 }
 export type NetworkMemberNameString = string;
@@ -337,7 +337,7 @@ export type OutputTagMap = { [key: string]: string | undefined };
 export interface Accessor {
   Id?: string | undefined;
   Type?: AccessorType | undefined;
-  BillingToken?: string | undefined;
+  BillingToken?: redacted.Redacted<string> | undefined;
   Status?: AccessorStatus | undefined;
   CreationDate?: Date | undefined;
   Arn?: string | undefined;
@@ -1723,7 +1723,7 @@ function __c0(j: number): any {
       return S.suspend(() =>
         S.Struct({
           AccessorId: S.optional(S.String),
-          BillingToken: S.optional(S.String),
+          BillingToken: S.optional(SensitiveString),
           NetworkType: S.optional(S.String),
         }),
       ).annotate({ identifier: "CreateAccessorOutput" });
@@ -2040,7 +2040,7 @@ function __c16(j: number): any {
         S.Struct({
           Id: S.optional(S.String),
           Type: S.optional(S.String),
-          BillingToken: S.optional(S.String),
+          BillingToken: S.optional(SensitiveString),
           Status: S.optional(S.String),
           CreationDate: S.optional(T.DateFromString.pipe(T.TimestampFormat("date-time"))),
           Arn: S.optional(S.String),

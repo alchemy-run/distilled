@@ -7,7 +7,8 @@
  * folder is hand-written.
  *
  * X API v2 is one service, so its operations are exported straight off
- * the package root.
+ * the package root. The X Ads API is its own service at
+ * `@distilled.cloud/x/ads`, with its own credentials.
  *
  * @example
  * ```ts

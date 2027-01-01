@@ -1,17 +1,16 @@
 /**
- * Fly.io protocols -- Machines REST, UI-EX REST (MPG), and Sprites REST. The
+ * Fly.io protocols -- Machines REST and Sprites REST. The
  * GraphQL API is a Query SDK (`./GraphQL`, src/graphql-transport.ts).
  *
  * Machines (`FlyIoProtocol`) is a plain bearer-token JSON API at
- * `api.machines.dev` (routes carry the `/v1` prefix). MPG (`FlyApiProtocol`) is the same token against
- * `https://api.fly.io`.
+ * `api.machines.dev` (routes carry the `/v1` prefix).
  *
  * Sprites (`SpritesProtocol`) sends the {@link SpritesCredentials} token as
  * `Authorization: Bearer` at `https://api.sprites.dev/v1`. The Sprites API
  * rejects a Fly token, and the protocol never mints a Sprites token.
  */
 
-import { InternalServerError } from "@distilled.cloud/core/errors";
+import { InternalServerError, isRetryableServerStatus } from "@distilled.cloud/core/errors";
 import type {
   DecodeArgs,
   EncodeArgs,
@@ -45,7 +44,6 @@ import * as Redacted from "effect/Redacted";
 import {
   ApiBaseUrl,
   Credentials,
-  DEFAULT_FLY_API_BASE_URL,
   DEFAULT_SPRITES_API_BASE_URL,
   SpritesCredentials,
 } from "./credentials.ts";
@@ -57,7 +55,7 @@ import {
 } from "./errors.ts";
 
 /**
- * What every generated Machines and MPG operation fails with besides its
+ * What every generated Machines operation fails with besides its
  * own errors: the service's errors, the protocol's, and what resolving the
  * credentials fails with. Generated service files annotate operations with
  * `API.OperationMethod<I, O, FlyIoOpError, FlyIoOpContext>` explicitly so
@@ -65,9 +63,9 @@ import {
  */
 export type FlyIoOpError =
   | FlyIoServiceError
-  | ErrorOf<typeof FlyIoProtocol | typeof FlyApiProtocol | typeof FlyIoPublicProtocol>;
+  | ErrorOf<typeof FlyIoProtocol | typeof FlyIoPublicProtocol>;
 
-/** Context (requirements) shared by Machines / MPG operations. */
+/** Context (requirements) shared by Machines operations. */
 export type FlyIoOpContext = Credentials | HttpClient.HttpClient;
 
 /** Context of the Machines operations that send no credentials. */
@@ -195,16 +193,6 @@ const flyIoPublicProtocolMethods = {
 export const FlyIoPublicProtocol: ProtocolOf<typeof flyIoPublicProtocolMethods> =
   flyIoPublicProtocolMethods;
 
-/** MPG UI-EX REST at `https://api.fly.io` with the Machines bearer token. */
-export const FlyApiProtocol = /*@__PURE__*/ restProtocol({
-  credentials: resolveFlyCreds,
-  baseUrl: () => DEFAULT_FLY_API_BASE_URL,
-  headers: (creds) => ({
-    Authorization: `Bearer ${Redacted.value(creds.apiKey)}`,
-  }),
-  ...flyFailures,
-});
-
 const parseMaybeNdjson = (body: unknown): unknown => {
   if (typeof body !== "string") return body;
   const lines = body
@@ -292,7 +280,7 @@ const decodeSpritesResponse = ({ response, outputAst, errors: errorClasses }: De
           }),
         );
       }
-      if (status >= 500) {
+      if (isRetryableServerStatus(status)) {
         return yield* Effect.fail(
           new InternalServerError({
             message,

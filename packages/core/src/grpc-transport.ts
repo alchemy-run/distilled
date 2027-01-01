@@ -47,6 +47,7 @@ import * as Option from "effect/Option";
 import { pipeArguments } from "effect/Pipeable";
 import type * as Schema from "effect/Schema";
 import * as Stream from "effect/Stream";
+import { withoutCredentials } from "./send.ts";
 
 /**
  * The `HttpClient` gRPC calls go through. `undefined` (the default) sends
@@ -137,6 +138,31 @@ export const resetReply = (code: number): Reply => ({
   trailers: Effect.succeed(resetTrailers(code)),
 });
 
+const unsendableHeader = (headers: Headers.Headers): string | undefined => {
+  for (const [name, value] of Object.entries(headers)) {
+    if (!/^[!#$%&'*+\-.^_`|~0-9A-Za-z]+$/.test(name)) {
+      return `the header name ${JSON.stringify(String(name))} is not an HTTP token`;
+    }
+    if (/[\0\r\n]/.test(value)) return `the ${name} header has a line break or a null character`;
+  }
+  return undefined;
+};
+
+/** Fails with an `EncodeError` when a header's name is no HTTP token or its value has CR, LF or NUL. */
+export const checkHeaders = (
+  request: HttpClientRequest.HttpClientRequest,
+): Effect.Effect<void, HttpClientError.HttpClientError> =>
+  Effect.suspend(() => {
+    const description = unsendableHeader(request.headers);
+    return description === undefined
+      ? Effect.void
+      : Effect.fail(
+          new HttpClientError.HttpClientError({
+            reason: new HttpClientError.EncodeError({ request, description }),
+          }),
+        );
+  });
+
 /**
  * Build a transport's response from its {@link Reply}. Fails with the
  * `TypeError` of a head that is no valid HTTP head (a header name that is no
@@ -180,7 +206,7 @@ export const trailersOf = (
   const reply = repliesByRequest.get(response.request);
   return reply === undefined
     ? Effect.succeed({})
-    : Effect.mapError(reply.trailers, (cause) => decodeError(response, cause));
+    : Effect.mapError(reply.trailers, (cause) => withoutCredentials(decodeError(response, cause)));
 };
 
 const decodeError = (response: HttpClientResponse.HttpClientResponse, cause: unknown) =>

@@ -1,0 +1,45 @@
+{
+  "description": "Four request fields pair their `type` with an `allOf` that holds only a description, which the converter reads as untyped. The spec types them as strings, and the tunnel `protocol` as the number 1, as does OpenCode's source (https://github.com/anomalyco/opencode/blob/d2ace48764099b08451ccb6ffb7840fbfb9f26e8/packages/protocol/src/groups/experimental/browser-tunnel.ts).",
+  "patches": [
+    {
+      "op": "test",
+      "path": "/shapes/com.opencode.api#ExperimentalBrowserTunnelTokenRequest/members/connectionID/target",
+      "value": "smithy.api#Document"
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.opencode.api#ExperimentalBrowserTunnelTokenRequest/members/connectionID/target",
+      "value": "smithy.api#String"
+    },
+    {
+      "op": "test",
+      "path": "/shapes/com.opencode.api#ExperimentalBrowserTunnelTokenRequest/members/protocol/target",
+      "value": "smithy.api#Document"
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.opencode.api#ExperimentalBrowserTunnelTokenRequest/members/protocol/target",
+      "value": "com.opencode.api#BrowserTunnelTokenProtocol"
+    },
+    {
+      "op": "test",
+      "path": "/shapes/com.opencode.api#ExperimentalBrowserTunnelGrantRequest/members/connectionID/target",
+      "value": "smithy.api#Document"
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.opencode.api#ExperimentalBrowserTunnelGrantRequest/members/connectionID/target",
+      "value": "smithy.api#String"
+    },
+    {
+      "op": "test",
+      "path": "/shapes/com.opencode.api#ExperimentalMcpAppCallRequest/members/name/target",
+      "value": "smithy.api#Document"
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.opencode.api#ExperimentalMcpAppCallRequest/members/name/target",
+      "value": "smithy.api#String"
+    }
+  ]
+}

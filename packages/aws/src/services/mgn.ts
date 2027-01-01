@@ -3,6 +3,7 @@ import * as S from "@distilled.cloud/core/schema-lite";
 import * as __L from "@distilled.cloud/core/schema-lite";
 import * as TxXray from "@distilled.cloud/core/telemetry-xray";
 import type * as HttpClient from "effect/http/HttpClient";
+import type * as redacted from "effect/Redacted";
 import * as C from "../category.ts";
 import type { Credentials } from "../credentials.ts";
 import type { CommonErrors } from "../errors.ts";
@@ -10,6 +11,7 @@ import { AwsServiceErrors } from "../errors.ts";
 import { AwsProtocol } from "../protocol.ts";
 import type { RegionInput } from "../region.ts";
 import { Retry } from "../retry.ts";
+import { SensitiveString } from "../sensitive.ts";
 import * as T from "../traits.ts";
 // Schema table, filled on first reach (see __S at the end).
 const __s: any[] = [];
@@ -135,7 +137,7 @@ export class ResourceNotFoundException
       resourceType: /*@__PURE__*/ S.optional(S.String),
     },
     /*@__PURE__*/ T.HttpError(404),
-  ).pipe(C.withBadRequestError) {}
+  ).pipe(C.withNotFoundError) {}
 export class ServiceQuotaExceededException
   extends /*@__PURE__*/ S.TaggedError<ServiceQuotaExceededException>()(
     "ServiceQuotaExceededException",
@@ -208,7 +210,7 @@ export interface ApplicationAggregatedStatus {
 }
 export type TagKey = string;
 export type TagValue = string;
-export type TagsMap = { [key: string]: string | undefined };
+export type TagsMap = { [key: string]: redacted.Redacted<string> | undefined };
 export type WaveID = string;
 export interface Application {
   applicationID?: string | undefined;
@@ -219,7 +221,7 @@ export interface Application {
   applicationAggregatedStatus?: ApplicationAggregatedStatus | undefined;
   creationDateTime?: string | undefined;
   lastModifiedDateTime?: string | undefined;
-  tags?: { [key: string]: string | undefined } | undefined;
+  tags?: { [key: string]: redacted.Redacted<string> | undefined } | undefined;
   waveID?: string | undefined;
 }
 export interface ArchiveWaveRequest {
@@ -246,7 +248,7 @@ export interface Wave {
   waveAggregatedStatus?: WaveAggregatedStatus | undefined;
   creationDateTime?: string | undefined;
   lastModifiedDateTime?: string | undefined;
-  tags?: { [key: string]: string | undefined } | undefined;
+  tags?: { [key: string]: redacted.Redacted<string> | undefined } | undefined;
 }
 export type ApplicationIDs = string[];
 export interface AssociateApplicationsRequest {
@@ -425,7 +427,7 @@ export interface SourceServer {
   sourceServerID?: string | undefined;
   arn?: string | undefined;
   isArchived?: boolean | undefined;
-  tags?: { [key: string]: string | undefined } | undefined;
+  tags?: { [key: string]: redacted.Redacted<string> | undefined } | undefined;
   launchedInstance?: LaunchedInstance | undefined;
   dataReplicationInfo?: DataReplicationInfo | undefined;
   lifeCycle?: LifeCycle | undefined;
@@ -440,7 +442,7 @@ export interface SourceServer {
 export interface CreateApplicationRequest {
   name: string;
   description?: string | undefined;
-  tags?: { [key: string]: string | undefined } | undefined;
+  tags?: { [key: string]: redacted.Redacted<string> | undefined } | undefined;
   accountID?: string | undefined;
 }
 export type ConnectorName = string;
@@ -456,7 +458,7 @@ export interface ConnectorSsmCommandConfig {
 export interface CreateConnectorRequest {
   name: string;
   ssmInstanceID: string;
-  tags?: { [key: string]: string | undefined } | undefined;
+  tags?: { [key: string]: redacted.Redacted<string> | undefined } | undefined;
   ssmCommandConfig?: ConnectorSsmCommandConfig | undefined;
 }
 export type ConnectorID = string;
@@ -465,7 +467,7 @@ export interface Connector {
   name?: string | undefined;
   ssmInstanceID?: string | undefined;
   arn?: string | undefined;
-  tags?: { [key: string]: string | undefined } | undefined;
+  tags?: { [key: string]: redacted.Redacted<string> | undefined } | undefined;
   ssmCommandConfig?: ConnectorSsmCommandConfig | undefined;
 }
 export type PostLaunchActionsDeploymentType = string;
@@ -523,7 +525,7 @@ export interface CreateLaunchConfigurationTemplateRequest {
   enableMapAutoTagging?: boolean | undefined;
   mapAutoTaggingMpeID?: string | undefined;
   mapAutoTaggingKey?: string | undefined;
-  tags?: { [key: string]: string | undefined } | undefined;
+  tags?: { [key: string]: redacted.Redacted<string> | undefined } | undefined;
   launchDisposition?: string | undefined;
   targetInstanceTypeRightSizingMethod?: string | undefined;
   copyPrivateIp?: boolean | undefined;
@@ -546,7 +548,7 @@ export interface LaunchConfigurationTemplate {
   enableMapAutoTagging?: boolean | undefined;
   mapAutoTaggingMpeID?: string | undefined;
   mapAutoTaggingKey?: string | undefined;
-  tags?: { [key: string]: string | undefined } | undefined;
+  tags?: { [key: string]: redacted.Redacted<string> | undefined } | undefined;
   ec2LaunchTemplateID?: string | undefined;
   launchDisposition?: string | undefined;
   targetInstanceTypeRightSizingMethod?: string | undefined;
@@ -598,7 +600,7 @@ export interface CidrMapping {
 export type CidrMappingsList = CidrMapping[];
 export type ScopeTagKey = string;
 export type ScopeTagValue = string;
-export type ScopeTagsMap = { [key: string]: string | undefined };
+export type ScopeTagsMap = { [key: string]: redacted.Redacted<string> | undefined };
 export interface CreateNetworkMigrationDefinitionRequest {
   clientToken?: string | undefined;
   name: string;
@@ -610,8 +612,8 @@ export interface CreateNetworkMigrationDefinitionRequest {
   targetDeployment?: string | undefined;
   vpcProvisioningStrategy?: string | undefined;
   cidrMappings?: CidrMapping[] | undefined;
-  tags?: { [key: string]: string | undefined } | undefined;
-  scopeTags?: { [key: string]: string | undefined } | undefined;
+  tags?: { [key: string]: redacted.Redacted<string> | undefined } | undefined;
+  scopeTags?: { [key: string]: redacted.Redacted<string> | undefined } | undefined;
 }
 export type NetworkMigrationDefinitionID = string;
 export interface NetworkMigrationDefinition {
@@ -628,8 +630,8 @@ export interface NetworkMigrationDefinition {
   cidrMappings?: CidrMapping[] | undefined;
   createdAt?: Date | undefined;
   updatedAt?: Date | undefined;
-  tags?: { [key: string]: string | undefined } | undefined;
-  scopeTags?: { [key: string]: string | undefined } | undefined;
+  tags?: { [key: string]: redacted.Redacted<string> | undefined } | undefined;
+  scopeTags?: { [key: string]: redacted.Redacted<string> | undefined } | undefined;
 }
 export type RemoteSourceActionName = string;
 export type RemoteSourceActionDescription = string;
@@ -641,7 +643,7 @@ export interface CreateRemoteSourceActionRequest {
   ssmParameterName: string;
   timeoutSeconds?: number | undefined;
   operatingSystem?: string | undefined;
-  tags?: { [key: string]: string | undefined } | undefined;
+  tags?: { [key: string]: redacted.Redacted<string> | undefined } | undefined;
   accountID?: string | undefined;
 }
 export type RemoteSourceActionID = string;
@@ -654,7 +656,7 @@ export interface CreateRemoteSourceActionResponse {
   ssmParameterName?: string | undefined;
   timeoutSeconds?: number | undefined;
   operatingSystem?: string | undefined;
-  tags?: { [key: string]: string | undefined } | undefined;
+  tags?: { [key: string]: redacted.Redacted<string> | undefined } | undefined;
 }
 export type SubnetID = string;
 export type SecurityGroupID = string;
@@ -687,9 +689,9 @@ export interface CreateReplicationConfigurationTemplateRequest {
   bandwidthThrottling: number;
   dataPlaneRouting: string;
   createPublicIP: boolean;
-  stagingAreaTags: { [key: string]: string | undefined };
+  stagingAreaTags: { [key: string]: redacted.Redacted<string> | undefined };
   useFipsEndpoint?: boolean | undefined;
-  tags?: { [key: string]: string | undefined } | undefined;
+  tags?: { [key: string]: redacted.Redacted<string> | undefined } | undefined;
   internetProtocol?: string | undefined;
   storeSnapshotOnLocalZone?: boolean | undefined;
   outpostSnapshotLocation?: string | undefined;
@@ -710,9 +712,9 @@ export interface ReplicationConfigurationTemplate {
   bandwidthThrottling?: number | undefined;
   dataPlaneRouting?: string | undefined;
   createPublicIP?: boolean | undefined;
-  stagingAreaTags?: { [key: string]: string | undefined } | undefined;
+  stagingAreaTags?: { [key: string]: redacted.Redacted<string> | undefined } | undefined;
   useFipsEndpoint?: boolean | undefined;
-  tags?: { [key: string]: string | undefined } | undefined;
+  tags?: { [key: string]: redacted.Redacted<string> | undefined } | undefined;
   internetProtocol?: string | undefined;
   storeSnapshotOnLocalZone?: boolean | undefined;
   outpostSnapshotLocation?: string | undefined;
@@ -721,7 +723,7 @@ export interface ReplicationConfigurationTemplate {
 export interface CreateWaveRequest {
   name: string;
   description?: string | undefined;
-  tags?: { [key: string]: string | undefined } | undefined;
+  tags?: { [key: string]: redacted.Redacted<string> | undefined } | undefined;
   accountID?: string | undefined;
 }
 export interface DeleteApplicationRequest {
@@ -842,7 +844,7 @@ export interface Job {
   endDateTime?: string | undefined;
   status?: string | undefined;
   participatingServers?: ParticipatingServer[] | undefined;
-  tags?: { [key: string]: string | undefined } | undefined;
+  tags?: { [key: string]: redacted.Redacted<string> | undefined } | undefined;
 }
 export type JobsList = Job[];
 export interface DescribeJobsResponse {
@@ -904,8 +906,8 @@ export interface VcenterClient {
   vcenterUUID?: string | undefined;
   datacenterName?: string | undefined;
   lastSeenDatetime?: string | undefined;
-  sourceServerTags?: { [key: string]: string | undefined } | undefined;
-  tags?: { [key: string]: string | undefined } | undefined;
+  sourceServerTags?: { [key: string]: redacted.Redacted<string> | undefined } | undefined;
+  tags?: { [key: string]: redacted.Redacted<string> | undefined } | undefined;
 }
 export type VcenterClientList = VcenterClient[];
 export interface DescribeVcenterClientsResponse {
@@ -1012,6 +1014,13 @@ export interface SecurityGroupRuleConfiguration {
 export type OperationConfigurationUnion =
   | { securityGroup: SecurityGroupConfiguration; securityGroupRule?: undefined }
   | { securityGroup?: undefined; securityGroupRule: SecurityGroupRuleConfiguration };
+export type AvailabilityZoneID = string;
+export interface SubnetConfiguration {
+  availabilityZoneID?: string | undefined;
+}
+export interface ResourceConfiguration {
+  subnet?: SubnetConfiguration | undefined;
+}
 export interface NetworkMigrationMapperSegmentConstruct {
   constructID?: string | undefined;
   constructType?: string | undefined;
@@ -1024,6 +1033,7 @@ export interface NetworkMigrationMapperSegmentConstruct {
   properties?: { [key: string]: string | undefined } | undefined;
   enrichedProperties?: { [key: string]: any | undefined } | undefined;
   configuration?: OperationConfigurationUnion | undefined;
+  resourceConfiguration?: ResourceConfiguration | undefined;
 }
 export interface GetNetworkMigrationMapperSegmentConstructResponse {
   construct?: NetworkMigrationMapperSegmentConstruct | undefined;
@@ -1056,7 +1066,7 @@ export interface ReplicationConfiguration {
   bandwidthThrottling?: number | undefined;
   dataPlaneRouting?: string | undefined;
   createPublicIP?: boolean | undefined;
-  stagingAreaTags?: { [key: string]: string | undefined } | undefined;
+  stagingAreaTags?: { [key: string]: redacted.Redacted<string> | undefined } | undefined;
   useFipsEndpoint?: boolean | undefined;
   internetProtocol?: string | undefined;
   storeSnapshotOnLocalZone?: boolean | undefined;
@@ -1142,7 +1152,7 @@ export interface ExportTask {
   status?: string | undefined;
   progressPercentage?: number | undefined;
   summary?: ExportTaskSummary | undefined;
-  tags?: { [key: string]: string | undefined } | undefined;
+  tags?: { [key: string]: redacted.Redacted<string> | undefined } | undefined;
 }
 export type ExportsList = ExportTask[];
 export interface ListExportsResponse {
@@ -1252,7 +1262,7 @@ export interface ImportTask {
   status?: string | undefined;
   progressPercentage?: number | undefined;
   summary?: ImportTaskSummary | undefined;
-  tags?: { [key: string]: string | undefined } | undefined;
+  tags?: { [key: string]: redacted.Redacted<string> | undefined } | undefined;
 }
 export type ImportList = ImportTask[];
 export interface ListImportsResponse {
@@ -1434,8 +1444,8 @@ export interface NetworkMigrationDefinitionSummary {
   name?: string | undefined;
   sourceEnvironment?: string | undefined;
   arn?: string | undefined;
-  tags?: { [key: string]: string | undefined } | undefined;
-  scopeTags?: { [key: string]: string | undefined } | undefined;
+  tags?: { [key: string]: redacted.Redacted<string> | undefined } | undefined;
+  scopeTags?: { [key: string]: redacted.Redacted<string> | undefined } | undefined;
   definitionType?: string | undefined;
 }
 export type NetworkMigrationDefinitionSummariesList = NetworkMigrationDefinitionSummary[];
@@ -1519,7 +1529,7 @@ export interface NetworkMigrationExecution {
   activity?: string | undefined;
   createdAt?: Date | undefined;
   updatedAt?: Date | undefined;
-  tags?: { [key: string]: string | undefined } | undefined;
+  tags?: { [key: string]: redacted.Redacted<string> | undefined } | undefined;
 }
 export type NetworkMigrationExecutionsList = NetworkMigrationExecution[];
 export interface ListNetworkMigrationExecutionsResponse {
@@ -1619,7 +1629,7 @@ export interface NetworkMigrationMapperSegment {
   outputS3Configuration?: S3Configuration | undefined;
   createdAt?: Date | undefined;
   updatedAt?: Date | undefined;
-  scopeTags?: { [key: string]: string | undefined } | undefined;
+  scopeTags?: { [key: string]: redacted.Redacted<string> | undefined } | undefined;
   targetAccount?: string | undefined;
   referencedSegments?: string[] | undefined;
 }
@@ -1752,7 +1762,7 @@ export interface RemoteSourceActionJob {
   startedAt?: Date | undefined;
   endedAt?: Date | undefined;
   statusReason?: string | undefined;
-  tags?: { [key: string]: string | undefined } | undefined;
+  tags?: { [key: string]: redacted.Redacted<string> | undefined } | undefined;
 }
 export type RemoteSourceActionJobsList = RemoteSourceActionJob[];
 export interface ListRemoteSourceActionJobsResponse {
@@ -1777,7 +1787,7 @@ export interface RemoteSourceAction {
   ssmParameterName?: string | undefined;
   timeoutSeconds?: number | undefined;
   operatingSystem?: string | undefined;
-  tags?: { [key: string]: string | undefined } | undefined;
+  tags?: { [key: string]: redacted.Redacted<string> | undefined } | undefined;
 }
 export type RemoteSourceActionsList = RemoteSourceAction[];
 export interface ListRemoteSourceActionsResponse {
@@ -1824,7 +1834,7 @@ export interface ListTagsForResourceRequest {
   resourceArn: string;
 }
 export interface ListTagsForResourceResponse {
-  tags?: { [key: string]: string | undefined } | undefined;
+  tags?: { [key: string]: redacted.Redacted<string> | undefined } | undefined;
 }
 export interface TemplateActionsRequestFilters {
   actionIDs?: string[] | undefined;
@@ -1932,7 +1942,7 @@ export interface RetryDataReplicationRequest {
 export type StartCutoverRequestSourceServerIDs = string[];
 export interface StartCutoverRequest {
   sourceServerIDs: string[];
-  tags?: { [key: string]: string | undefined } | undefined;
+  tags?: { [key: string]: redacted.Redacted<string> | undefined } | undefined;
   accountID?: string | undefined;
 }
 export interface StartCutoverResponse {
@@ -1942,7 +1952,7 @@ export interface StartExportRequest {
   s3Bucket: string;
   s3Key: string;
   s3BucketOwner?: string | undefined;
-  tags?: { [key: string]: string | undefined } | undefined;
+  tags?: { [key: string]: redacted.Redacted<string> | undefined } | undefined;
 }
 export interface StartExportResponse {
   exportTask?: ExportTask | undefined;
@@ -1950,7 +1960,7 @@ export interface StartExportResponse {
 export interface StartImportRequest {
   clientToken?: string | undefined;
   s3BucketSource: S3BucketSource;
-  tags?: { [key: string]: string | undefined } | undefined;
+  tags?: { [key: string]: redacted.Redacted<string> | undefined } | undefined;
 }
 export interface StartImportResponse {
   importTask?: ImportTask | undefined;
@@ -2102,13 +2112,13 @@ export interface SegmentCreateOperation {
   name: string;
   description?: string | undefined;
   targetAccount?: string | undefined;
-  scopeTags?: { [key: string]: string | undefined } | undefined;
+  scopeTags?: { [key: string]: redacted.Redacted<string> | undefined } | undefined;
 }
 export interface SegmentUpdateOperation {
   name?: string | undefined;
   description?: string | undefined;
   targetAccount?: string | undefined;
-  scopeTags?: { [key: string]: string | undefined } | undefined;
+  scopeTags?: { [key: string]: redacted.Redacted<string> | undefined } | undefined;
 }
 export interface SegmentDeleteOperation {}
 export type SegmentOperation =
@@ -2120,7 +2130,7 @@ export interface StartNetworkMigrationMappingUpdateSegment {
   segmentLogicalID?: string | undefined;
   operation?: SegmentOperation | undefined;
   targetAccount?: string | undefined;
-  scopeTags?: { [key: string]: string | undefined } | undefined;
+  scopeTags?: { [key: string]: redacted.Redacted<string> | undefined } | undefined;
 }
 export type StartNetworkMigrationMappingUpdateSegments =
   StartNetworkMigrationMappingUpdateSegment[];
@@ -2138,7 +2148,7 @@ export interface StartRemoteSourceActionJobRequest {
   connectorArn: string;
   sourceServerArns: string[];
   clientToken?: string | undefined;
-  tags?: { [key: string]: string | undefined } | undefined;
+  tags?: { [key: string]: redacted.Redacted<string> | undefined } | undefined;
   accountID?: string | undefined;
 }
 export interface StartRemoteSourceActionJobResponse {
@@ -2151,7 +2161,7 @@ export interface StartReplicationRequest {
 export type StartTestRequestSourceServerIDs = string[];
 export interface StartTestRequest {
   sourceServerIDs: string[];
-  tags?: { [key: string]: string | undefined } | undefined;
+  tags?: { [key: string]: redacted.Redacted<string> | undefined } | undefined;
   accountID?: string | undefined;
 }
 export interface StartTestResponse {
@@ -2163,13 +2173,13 @@ export interface StopReplicationRequest {
 }
 export interface TagResourceRequest {
   resourceArn: string;
-  tags: { [key: string]: string | undefined };
+  tags: { [key: string]: redacted.Redacted<string> | undefined };
 }
 export interface TagResourceResponse {}
 export type TerminateTargetInstancesRequestSourceServerIDs = string[];
 export interface TerminateTargetInstancesRequest {
   sourceServerIDs: string[];
-  tags?: { [key: string]: string | undefined } | undefined;
+  tags?: { [key: string]: redacted.Redacted<string> | undefined } | undefined;
   accountID?: string | undefined;
 }
 export interface TerminateTargetInstancesResponse {
@@ -2183,10 +2193,10 @@ export interface UnarchiveWaveRequest {
   waveID: string;
   accountID?: string | undefined;
 }
-export type TagKeys = string[];
+export type TagKeys = redacted.Redacted<string>[];
 export interface UntagResourceRequest {
   resourceArn: string;
-  tagKeys: string[];
+  tagKeys: redacted.Redacted<string>[];
 }
 export interface UntagResourceResponse {}
 export interface UpdateApplicationRequest {
@@ -2267,14 +2277,14 @@ export interface UpdateNetworkMigrationDefinitionRequest {
   targetDeployment?: string | undefined;
   vpcProvisioningStrategy?: string | undefined;
   cidrMappings?: CidrMapping[] | undefined;
-  scopeTags?: { [key: string]: string | undefined } | undefined;
+  scopeTags?: { [key: string]: redacted.Redacted<string> | undefined } | undefined;
   definitionType?: string | undefined;
 }
 export interface UpdateNetworkMigrationMapperSegmentRequest {
   networkMigrationDefinitionID: string;
   networkMigrationExecutionID: string;
   segmentID: string;
-  scopeTags?: { [key: string]: string | undefined } | undefined;
+  scopeTags?: { [key: string]: redacted.Redacted<string> | undefined } | undefined;
 }
 export interface UpdateRemoteSourceActionRequest {
   remoteSourceActionID: string;
@@ -2293,7 +2303,7 @@ export interface UpdateRemoteSourceActionResponse {
   ssmParameterName?: string | undefined;
   timeoutSeconds?: number | undefined;
   operatingSystem?: string | undefined;
-  tags?: { [key: string]: string | undefined } | undefined;
+  tags?: { [key: string]: redacted.Redacted<string> | undefined } | undefined;
 }
 export interface UpdateReplicationConfigurationRequest {
   sourceServerID: string;
@@ -2310,7 +2320,7 @@ export interface UpdateReplicationConfigurationRequest {
   bandwidthThrottling?: number | undefined;
   dataPlaneRouting?: string | undefined;
   createPublicIP?: boolean | undefined;
-  stagingAreaTags?: { [key: string]: string | undefined } | undefined;
+  stagingAreaTags?: { [key: string]: redacted.Redacted<string> | undefined } | undefined;
   useFipsEndpoint?: boolean | undefined;
   accountID?: string | undefined;
   internetProtocol?: string | undefined;
@@ -2332,7 +2342,7 @@ export interface UpdateReplicationConfigurationTemplateRequest {
   bandwidthThrottling?: number | undefined;
   dataPlaneRouting?: string | undefined;
   createPublicIP?: boolean | undefined;
-  stagingAreaTags?: { [key: string]: string | undefined } | undefined;
+  stagingAreaTags?: { [key: string]: redacted.Redacted<string> | undefined } | undefined;
   useFipsEndpoint?: boolean | undefined;
   internetProtocol?: string | undefined;
   storeSnapshotOnLocalZone?: boolean | undefined;
@@ -5134,7 +5144,7 @@ export const untagResource: API.OperationMethod<
   UntagResourceError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(128, __c4, 0) as any as S.Schema<UntagResourceRequest>,
+  input: __S(129, __c4, 1) as any as S.Schema<UntagResourceRequest>,
   output: __S(96, __c3, 0) as any as S.Schema<UntagResourceResponse>,
   errors: [
     AccessDeniedException,
@@ -5572,10 +5582,12 @@ function __c3(j: number): any {
 function __c4(j: number): any {
   switch (j) {
     case 0:
+      return S.Array(SensitiveString);
+    case 1:
       return S.suspend(() =>
         S.Struct({
           resourceArn: S.String.pipe(T.HttpLabel("resourceArn")),
-          tagKeys: __S(64, __c2, 0).pipe(T.HttpQuery("tagKeys")),
+          tagKeys: __S(128, __c4, 0).pipe(T.HttpQuery("tagKeys")),
         }).pipe(
           T.all(
             T.Http({ method: "DELETE", uri: "/tags/{resourceArn}" }),
@@ -7161,7 +7173,7 @@ function __c64(j: number): any {
         ),
       ).annotate({ identifier: "GetNetworkMigrationMapperSegmentConstructRequest" });
     case 1:
-      return S.suspend(() => S.Struct({ construct: S.optional(__S(2080, __c65, 0)) })).annotate({
+      return S.suspend(() => S.Struct({ construct: S.optional(__S(2082, __c65, 2)) })).annotate({
         identifier: "GetNetworkMigrationMapperSegmentConstructResponse",
       });
   }
@@ -7169,6 +7181,14 @@ function __c64(j: number): any {
 function __c65(j: number): any {
   switch (j) {
     case 0:
+      return S.suspend(() => S.Struct({ availabilityZoneID: S.optional(S.String) })).annotate({
+        identifier: "SubnetConfiguration",
+      });
+    case 1:
+      return S.suspend(() => S.Struct({ subnet: S.optional(__S(2080, __c65, 0)) })).annotate({
+        identifier: "ResourceConfiguration",
+      });
+    case 2:
       return S.suspend(() =>
         S.Struct({
           constructID: S.optional(S.String),
@@ -7179,9 +7199,10 @@ function __c65(j: number): any {
           excluded: S.optional(S.Boolean),
           createdAt: S.optional(S.Date.pipe(T.TimestampFormat("epoch-seconds"))),
           updatedAt: S.optional(S.Date.pipe(T.TimestampFormat("epoch-seconds"))),
-          properties: S.optional(__S(3808, __c119, 0)),
-          enrichedProperties: S.optional(__S(2112, __c66, 0)),
-          configuration: S.optional(__S(2116, __c66, 4)),
+          properties: S.optional(__S(2112, __c66, 0)),
+          enrichedProperties: S.optional(__S(2113, __c66, 1)),
+          configuration: S.optional(__S(2117, __c66, 5)),
+          resourceConfiguration: S.optional(__S(2081, __c65, 1)),
         }),
       ).annotate({ identifier: "NetworkMigrationMapperSegmentConstruct" });
   }
@@ -7189,8 +7210,10 @@ function __c65(j: number): any {
 function __c66(j: number): any {
   switch (j) {
     case 0:
-      return S.Record(S.String, /*@__PURE__*/ S.Any.pipe(S.optional));
+      return S.Record(S.String, /*@__PURE__*/ S.String.pipe(S.optional));
     case 1:
+      return S.Record(S.String, /*@__PURE__*/ S.Any.pipe(S.optional));
+    case 2:
       return S.suspend(() =>
         S.Struct({
           cidrs: S.optional(__S(64, __c2, 0)),
@@ -7198,18 +7221,18 @@ function __c66(j: number): any {
           userProvidedIDs: S.optional(__S(64, __c2, 0)),
         }),
       ).annotate({ identifier: "SecurityGroupAssociations" });
-    case 2:
-      return S.suspend(() => S.Struct({ associations: S.optional(__S(2113, __c66, 1)) })).annotate({
+    case 3:
+      return S.suspend(() => S.Struct({ associations: S.optional(__S(2114, __c66, 2)) })).annotate({
         identifier: "SecurityGroupConfiguration",
       });
-    case 3:
+    case 4:
       return S.suspend(() => S.Struct({ enableReferencing: S.optional(S.Boolean) })).annotate({
         identifier: "SecurityGroupRuleConfiguration",
       });
-    case 4:
+    case 5:
       return S.Union([
-        /*@__PURE__*/ S.Struct({ securityGroup: __S(2114, __c66, 2) }),
-        /*@__PURE__*/ S.Struct({ securityGroupRule: __S(2115, __c66, 3) }),
+        /*@__PURE__*/ S.Struct({ securityGroup: __S(2115, __c66, 3) }),
+        /*@__PURE__*/ S.Struct({ securityGroupRule: __S(2116, __c66, 4) }),
       ]);
   }
 }
@@ -8096,7 +8119,7 @@ function __c94(j: number): any {
         ),
       ).annotate({ identifier: "ListNetworkMigrationMapperSegmentConstructsRequest" });
     case 2:
-      return S.Array(__S(2080, __c65, 0));
+      return S.Array(__S(2082, __c65, 2));
     case 3:
       return S.suspend(() =>
         S.Struct({ items: S.optional(__S(3010, __c94, 2)), nextToken: S.optional(S.String) }),
@@ -8692,7 +8715,7 @@ function __c118(j: number): any {
 function __c119(j: number): any {
   switch (j) {
     case 0:
-      return S.Record(S.String, /*@__PURE__*/ S.String.pipe(S.optional));
+      return S.Record(S.String, /*@__PURE__*/ SensitiveString.pipe(S.optional));
   }
 }
 function __c120(j: number): any {
@@ -8985,7 +9008,7 @@ function __c135(j: number): any {
         S.Struct({
           name: S.optional(S.String),
           excluded: S.optional(S.Boolean),
-          properties: S.optional(__S(3808, __c119, 0)),
+          properties: S.optional(__S(2112, __c66, 0)),
         }),
       ).annotate({ identifier: "UpdateOperation" });
     case 7:
@@ -8993,9 +9016,9 @@ function __c135(j: number): any {
         S.Struct({
           name: S.optional(S.String),
           excluded: S.optional(S.Boolean),
-          properties: S.optional(__S(2112, __c66, 0)),
+          properties: S.optional(__S(2113, __c66, 1)),
           propertiesToDelete: S.optional(__S(64, __c2, 0)),
-          configuration: S.optional(__S(2116, __c66, 4)),
+          configuration: S.optional(__S(2117, __c66, 5)),
         }),
       ).annotate({ identifier: "UpdateOperationV2" });
     case 8:
@@ -9003,8 +9026,8 @@ function __c135(j: number): any {
         S.Struct({
           name: S.optional(S.String),
           excluded: S.optional(S.Boolean),
-          properties: S.optional(__S(2112, __c66, 0)),
-          configuration: S.optional(__S(2116, __c66, 4)),
+          properties: S.optional(__S(2113, __c66, 1)),
+          configuration: S.optional(__S(2117, __c66, 5)),
         }),
       ).annotate({ identifier: "CreateOperation" });
     case 9:

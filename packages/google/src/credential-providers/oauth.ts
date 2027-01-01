@@ -9,6 +9,7 @@ import { reveal } from "@distilled.cloud/core/redacted";
 import { responseStatusOf } from "@distilled.cloud/core/response-status";
 import { lenient } from "@distilled.cloud/core/response-validation";
 import { loadModule } from "@distilled.cloud/core/sdk-error";
+import * as Send from "@distilled.cloud/core/send";
 import * as Effect from "effect/Effect";
 import * as HttpClient from "effect/http/HttpClient";
 import * as HttpClientRequest from "effect/http/HttpClientRequest";
@@ -53,7 +54,7 @@ export const requestText = (
 > =>
   Effect.gen(function* () {
     const http = yield* HttpClient.HttpClient;
-    const response = yield* http.execute(request);
+    const response = yield* Send.execute(http, request);
     const text = yield* response.text;
     if (response.status < 200 || response.status >= 300) {
       let body: unknown;

@@ -43,6 +43,7 @@ export interface CreateAudioModerationSyncTaskRequest {
   Name?: string | undefined;
   FileContent?: string | undefined;
   FileUrl?: string | undefined;
+  BizTag?: string | undefined;
   /** Region the call goes to (`X-TC-Region`), e.g. `ap-guangzhou`. Overrides the `Region` layer and the credentials' region. Leave it unset for a product that is not regional. */
   region?: string | undefined;
 }
@@ -109,20 +110,21 @@ export interface RecognitionResult {
 export type RecognitionResultList = Array<RecognitionResult>;
 export interface CreateAudioModerationSyncTaskResponse {
   DataId?: string | undefined;
-  Name?: string | null | undefined;
+  Name?: string | undefined;
   BizType?: string | undefined;
-  Suggestion?: string | null | undefined;
-  Label?: string | null | undefined;
-  AsrText?: string | null | undefined;
-  TextResults?: TextResultList | null | undefined;
-  MoanResults?: MoanResultList | null | undefined;
-  SubLabel?: string | null | undefined;
-  LanguageResults?: AudioResultDetailLanguageResultList | null | undefined;
-  SpeakerResults?: AudioResultDetailSpeakerResultList | null | undefined;
-  RecognitionResults?: RecognitionResultList | null | undefined;
-  Duration?: string | null | undefined;
+  Suggestion?: string | undefined;
+  Label?: string | undefined;
+  AsrText?: string | undefined;
+  TextResults?: TextResultList | undefined;
+  MoanResults?: MoanResultList | undefined;
+  SubLabel?: string | undefined;
+  LanguageResults?: AudioResultDetailLanguageResultList | undefined;
+  SpeakerResults?: AudioResultDetailSpeakerResultList | undefined;
+  RecognitionResults?: RecognitionResultList | undefined;
+  Duration?: string | undefined;
   HitFlag?: number | undefined;
   Score?: number | undefined;
+  SubTag?: string | undefined;
   RequestId?: string | undefined;
 }
 export interface BucketInfo {
@@ -142,20 +144,8 @@ export interface TaskInput {
 }
 export type TaskInputList = Array<TaskInput>;
 export interface User {
-  Level?: number | undefined;
-  Gender?: number | undefined;
-  Age?: number | undefined;
   UserId?: string | undefined;
-  Phone?: string | undefined;
-  AccountType?: string | undefined;
-  Nickname?: string | undefined;
-  HeadUrl?: string | undefined;
-  Desc?: string | undefined;
   RoomId?: string | undefined;
-  GroupId?: string | undefined;
-  GroupSize?: number | undefined;
-  ReceiverId?: string | undefined;
-  SendTime?: string | undefined;
 }
 export interface CreateAudioModerationTaskRequest {
   Tasks: TaskInputList;
@@ -164,6 +154,7 @@ export interface CreateAudioModerationTaskRequest {
   Seed?: string | undefined;
   CallbackUrl?: string | undefined;
   User?: User | undefined;
+  BizTag?: string | undefined;
   /** Region the call goes to (`X-TC-Region`), e.g. `ap-guangzhou`. Overrides the `Region` layer and the credentials' region. Leave it unset for a product that is not regional. */
   region?: string | undefined;
 }
@@ -325,6 +316,7 @@ export interface DescribeTaskDetailResponse {
   Label?: string | undefined;
   MediaInfo?: MediaInfo | undefined;
   HitSnippetInfos?: HitSnippetInfosList | undefined;
+  BizTag?: string | undefined;
   RequestId?: string | undefined;
 }
 export interface TaskFilter {
@@ -477,6 +469,7 @@ function __c1(j: number): any {
           Name: S.optional(S.String),
           FileContent: S.optional(S.String),
           FileUrl: S.optional(S.String),
+          BizTag: S.optional(S.String),
           region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
         }).pipe(
           T.Action({
@@ -503,20 +496,21 @@ function __c1(j: number): any {
       return S.suspend(() =>
         S.Struct({
           DataId: S.optional(S.String),
-          Name: S.optional(S.NullOr(S.String)),
+          Name: S.optional(S.String),
           BizType: S.optional(S.String),
-          Suggestion: S.optional(S.NullOr(S.String)),
-          Label: S.optional(S.NullOr(S.String)),
-          AsrText: S.optional(S.NullOr(S.String)),
-          TextResults: S.optional(S.NullOr(__S(69, __c2, 5))),
-          MoanResults: S.optional(S.NullOr(__S(34, __c1, 2))),
-          SubLabel: S.optional(S.NullOr(S.String)),
-          LanguageResults: S.optional(S.NullOr(__S(71, __c2, 7))),
-          SpeakerResults: S.optional(S.NullOr(__S(73, __c2, 9))),
-          RecognitionResults: S.optional(S.NullOr(__S(77, __c2, 13))),
-          Duration: S.optional(S.NullOr(S.String)),
+          Suggestion: S.optional(S.String),
+          Label: S.optional(S.String),
+          AsrText: S.optional(S.String),
+          TextResults: S.optional(__S(69, __c2, 5)),
+          MoanResults: S.optional(__S(34, __c1, 2)),
+          SubLabel: S.optional(S.String),
+          LanguageResults: S.optional(__S(71, __c2, 7)),
+          SpeakerResults: S.optional(__S(73, __c2, 9)),
+          RecognitionResults: S.optional(__S(77, __c2, 13)),
+          Duration: S.optional(S.String),
           HitFlag: S.optional(S.Number),
           Score: S.optional(S.Number),
+          SubTag: S.optional(S.String),
           RequestId: S.optional(S.String),
         }),
       ).annotate({ identifier: "CreateAudioModerationSyncTaskResponse" });
@@ -634,20 +628,8 @@ function __c4(j: number): any {
     case 3:
       return S.suspend(() =>
         S.Struct({
-          Level: S.optional(S.Number),
-          Gender: S.optional(S.Number),
-          Age: S.optional(S.Number),
           UserId: S.optional(S.String),
-          Phone: S.optional(S.String),
-          AccountType: S.optional(S.String),
-          Nickname: S.optional(S.String),
-          HeadUrl: S.optional(S.String),
-          Desc: S.optional(S.String),
           RoomId: S.optional(S.String),
-          GroupId: S.optional(S.String),
-          GroupSize: S.optional(S.Number),
-          ReceiverId: S.optional(S.String),
-          SendTime: S.optional(S.String),
         }),
       ).annotate({ identifier: "User" });
     case 4:
@@ -659,6 +641,7 @@ function __c4(j: number): any {
           Seed: S.optional(S.String),
           CallbackUrl: S.optional(S.String),
           User: S.optional(__S(131, __c4, 3)),
+          BizTag: S.optional(S.String),
           region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
         }).pipe(
           T.Action({ service: "ams", version: "2020-12-29", action: "CreateAudioModerationTask" }),
@@ -852,6 +835,7 @@ function __c6(j: number): any {
           Label: S.optional(S.String),
           MediaInfo: S.optional(__S(227, __c7, 3)),
           HitSnippetInfos: S.optional(__S(204, __c6, 12)),
+          BizTag: S.optional(S.String),
           RequestId: S.optional(S.String),
         }),
       ).annotate({ identifier: "DescribeTaskDetailResponse" });

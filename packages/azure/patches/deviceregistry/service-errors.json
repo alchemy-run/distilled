@@ -1,0 +1,54 @@
+{
+  "description": "Microsoft.DeviceRegistry answers a schema registry whose managed identity lacks a storage data role (e.g. Storage Blob Data Contributor) on its blob container, or whose role assignment has not propagated, with HTTP 403 `AuthorizationPermissionMismatch`. Type it on this service only: the code is generic across Azure data planes (Storage's own 403 is `StorageAuthorizationFailure`, Cosmos DB for Table's is `TablePermissionDenied`), so it cannot stay in the client-level `AZURE_ERROR_CODE_MAP`. Evidence: the wire response recorded on the class in #687 and the collision table in #2986.",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/shapes/com.azure.deviceregistry#SchemaRegistryStorageAccessDenied",
+      "value": {
+        "type": "structure",
+        "members": {
+          "message": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#documentation": "The service's error message."
+            }
+          }
+        },
+        "traits": {
+          "smithy.api#error": "client",
+          "smithy.api#httpError": 403,
+          "smithy.api#documentation": "Microsoft.DeviceRegistry: the schema registry's managed identity lacks a storage data role (e.g. `Storage Blob Data Contributor`) on its blob container, or the role assignment has not propagated yet (HTTP 403 `AuthorizationPermissionMismatch`).",
+          "com.distilled.openapi#errorMatchers": [
+            {
+              "status": 403,
+              "body": {
+                "/error/code": "AuthorizationPermissionMismatch"
+              }
+            },
+            {
+              "status": 403,
+              "body": {
+                "/code": "AuthorizationPermissionMismatch"
+              }
+            },
+            {
+              "status": 403,
+              "body": {
+                "/error/details/0/code": "AuthorizationPermissionMismatch"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.azure.deviceregistry#Deviceregistry/errors",
+      "value": [
+        {
+          "target": "com.azure.deviceregistry#SchemaRegistryStorageAccessDenied"
+        }
+      ]
+    }
+  ]
+}

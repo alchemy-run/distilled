@@ -69,7 +69,7 @@ export class NotFound
       message: S.String,
       body: /*@__PURE__*/ S.optional(S.Unknown),
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
-    }).pipe(C.withBadRequestError),
+    }).pipe(C.withNotFoundError),
     [{ status: 404 }],
   )
 {
@@ -114,6 +114,8 @@ export interface JitAccessResponseOutput {
 export interface V1ApplyAMigrationRequest {
   /** Project ref */
   ref: string;
+  /** A unique key to ensure the same migration is tracked only once. */
+  idempotencyKey?: string | undefined;
   query: string;
   name?: string | undefined;
   rollback?: string | undefined;
@@ -231,6 +233,7 @@ export interface BulkUpdateFunctionBodyItem {
   entrypoint_path?: string | undefined;
   import_map_path?: string | undefined;
   ezbr_sha256?: string | undefined;
+  source_sha256?: string | undefined;
 }
 export type BulkUpdateFunctionBody = Array<BulkUpdateFunctionBodyItem>;
 export interface V1BulkUpdateFunctionsRequest {
@@ -270,7 +273,7 @@ export interface V1CancelAProjectRestorationResponse {}
 export interface V1ClaimProjectForOrganizationRequest {
   /** Organization slug */
   slug: string;
-  token: string;
+  token: Redacted.Redacted<string>;
 }
 export interface V1ClaimProjectForOrganizationResponse {}
 export type V1CreateABranchRequestDesiredInstanceSize =
@@ -354,6 +357,8 @@ export interface BranchResponseOutput {
   name: string;
   project_ref: string;
   parent_project_ref: string;
+  /** Region of the branch database. */
+  region: string;
   is_default: boolean;
   git_branch?: string | undefined;
   pr_number?: number | undefined;
@@ -990,6 +995,8 @@ export type BranchDetailResponseOutputStatus =
   | "RIGHTSIZING";
 export interface BranchDetailResponseOutput {
   ref: string;
+  /** Region of the branch database. */
+  region: string;
   postgres_version: string;
   postgres_engine: string;
   release_channel: string;
@@ -1769,7 +1776,7 @@ export interface V1ListEntitlementsResponseOutput {
 export interface V1GetOrganizationProjectClaimRequest {
   /** Organization slug */
   slug: string;
-  token: string;
+  token: Redacted.Redacted<string>;
 }
 export interface OrganizationProjectClaimResponseOutputProject {
   ref: string;
@@ -3218,7 +3225,7 @@ export interface V1UpdateAFunctionRequest {
   function_slug: string;
   slug?: string | undefined;
   name?: string | undefined;
-  verify_jwt?: string | undefined;
+  verify_jwt?: Redacted.Redacted<string> | undefined;
   import_map?: string | undefined;
   entrypoint_path?: string | undefined;
   import_map_path?: string | undefined;
@@ -3824,6 +3831,8 @@ export interface V1UpdateStorageConfigResponse {}
 export interface V1UpsertAMigrationRequest {
   /** Project ref */
   ref: string;
+  /** A unique key to ensure the same migration is tracked only once. */
+  idempotencyKey?: string | undefined;
   query: string;
   name?: string | undefined;
   rollback?: string | undefined;
@@ -4009,7 +4018,7 @@ export const v1ClaimProjectForOrganization: API.OperationMethod<
   protocol: SupabaseProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
-  span: "V1ClaimProjectForOrganization",
+  span: { op: "V1ClaimProjectForOrganization", input: { token: [] } },
 }));
 
 export type V1CreateABranchError = BadRequest | Forbidden | NotFound | SupabaseOpError;
@@ -4836,7 +4845,7 @@ export const v1GetOrganizationProjectClaim: API.OperationMethod<
   protocol: SupabaseProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
-  span: "V1GetOrganizationProjectClaim",
+  span: { op: "V1GetOrganizationProjectClaim", input: { token: [] } },
 }));
 
 export type V1GetPoolerConfigError = BadRequest | Forbidden | SupabaseOpError;
@@ -6491,7 +6500,7 @@ function __c12(j: number): any {
       return S.suspend(() =>
         S.Struct({
           slug: S.String.pipe(T.Label()),
-          token: S.String.pipe(T.Label()),
+          token: S.String.pipe(T.Label(), T.SensitiveValue({})),
         }).pipe(
           T.Http({
             method: "POST",
@@ -6649,7 +6658,7 @@ function __c22(j: number): any {
           function_slug: S.String.pipe(T.Label()),
           slug: S.optional(S.String.pipe(T.Query())),
           name: S.optional(S.String.pipe(T.Query())),
-          verify_jwt: S.optional(S.String.pipe(T.Query())),
+          verify_jwt: S.optional(S.String.pipe(T.Query(), T.SensitiveValue({}))),
           import_map: S.optional(S.String.pipe(T.Query())),
           entrypoint_path: S.optional(S.String.pipe(T.Query())),
           import_map_path: S.optional(S.String.pipe(T.Query())),
@@ -6698,6 +6707,7 @@ function __c24(j: number): any {
           name: S.String,
           project_ref: S.String,
           parent_project_ref: S.String,
+          region: S.String,
           is_default: S.Boolean,
           git_branch: S.optional(S.String),
           pr_number: S.optional(S.Number),
@@ -7354,6 +7364,9 @@ function __c42(j: number): any {
       return S.suspend(() =>
         S.Struct({
           ref: S.String.pipe(T.Label()),
+          idempotencyKey: S.optional(
+            S.String.pipe(T.Header("Idempotency-Key"), T.IdempotencyToken()),
+          ),
           query: S.String,
           name: S.optional(S.String),
           rollback: S.optional(S.String),
@@ -8085,6 +8098,7 @@ function __c77(j: number): any {
       return S.suspend(() =>
         S.Struct({
           ref: S.String,
+          region: S.String,
           postgres_version: S.String,
           postgres_engine: S.String,
           release_channel: S.String,
@@ -8156,6 +8170,9 @@ function __c81(j: number): any {
       return S.suspend(() =>
         S.Struct({
           ref: S.String.pipe(T.Label()),
+          idempotencyKey: S.optional(
+            S.String.pipe(T.Header("Idempotency-Key"), T.IdempotencyToken()),
+          ),
           query: S.String,
           name: S.optional(S.String),
           rollback: S.optional(S.String),
@@ -8888,7 +8905,7 @@ function __c104(j: number): any {
       return S.suspend(() =>
         S.Struct({
           slug: S.String.pipe(T.Label()),
-          token: S.String.pipe(T.Label()),
+          token: S.String.pipe(T.Label(), T.SensitiveValue({})),
         }).pipe(
           T.Http({
             method: "GET",
@@ -9882,6 +9899,7 @@ function __c147(j: number): any {
           entrypoint_path: S.optional(S.String),
           import_map_path: S.optional(S.String),
           ezbr_sha256: S.optional(S.String),
+          source_sha256: S.optional(S.String),
         }),
       ).annotate({ identifier: "BulkUpdateFunctionBodyItem" });
     case 1:

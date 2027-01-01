@@ -102,6 +102,8 @@ export interface CatalogCredentialRequest {
   /** Provides the Cloudflare API token for accessing R2. */
   token: Redacted.Redacted<string>;
 }
+/** Specifies the data-locality jurisdiction of the catalog. The first enable sets it, and it cannot change. Must match the jurisdiction of the R2 bucket. */
+export type CatalogJurisdiction = "default" | "fedramp";
 export interface EnableBasinCatalogRequest {
   /** Identifies the account. */
   accountId: string;
@@ -109,6 +111,8 @@ export interface EnableBasinCatalogRequest {
   bucketName: string;
   /** Contains request to store catalog credentials. */
   credential?: CatalogCredentialRequest | undefined;
+  /** Specifies the data-locality jurisdiction of the catalog. The first enable sets it, and it cannot change. Must match the jurisdiction of the R2 bucket. */
+  jurisdiction?: CatalogJurisdiction | (string & {}) | undefined;
 }
 export interface EnableBasinCatalogResponse {
   /** Specifies the Iceberg REST catalog URI that clients use to connect to the catalog. */
@@ -139,9 +143,9 @@ export interface CatalogCompactionConfig {
 }
 /** Configures snapshot expiration settings. */
 export interface SnapshotExpirationConfig {
-  /** Specifies the maximum age for snapshots. The system deletes snapshots older than this age. Format: <number><unit> where unit is d (days), h (hours), m (minutes), or s (seconds). Examples: "7d" (7 days), "48h" (48 hours), "2880m" (2,880 minutes). Defaults to "7d". */
+  /** Specifies the maximum age for snapshots. The system deletes snapshots older than this age. Format: <number><unit> where unit is d (days), h (hours), m (minutes), or s (seconds). Examples: "7d" (7 days), "48h" (48 hours), "2880m" (2,880 minutes). Defaults to "5d". */
   maxSnapshotAge: string;
-  /** Specifies the minimum number of snapshots to retain. Defaults to 100. */
+  /** Specifies the minimum number of snapshots to retain. Defaults to 5. */
   minSnapshotsToKeep: number;
   /** Specifies the state of maintenance operations. */
   state: CatalogMaintenanceState;
@@ -166,8 +170,8 @@ export interface GetBasinCatalogResponse {
   credentialStatus?: GetBasinCatalogResponseCredentialStatus | null | undefined;
   /** Use this to uniquely identify the catalog. */
   id: string;
-  /** Specifies the data-locality jurisdiction of the catalog. The first enable sets it, and it cannot change. Currently always `default`. */
-  jurisdiction?: string | null | undefined;
+  /** Specifies the data-locality jurisdiction of the catalog. The first enable sets it, and it cannot change. Must match the jurisdiction of the R2 bucket. */
+  jurisdiction?: CatalogJurisdiction | null | undefined;
   /** Configures maintenance for the catalog. */
   maintenanceConfig?: CatalogMaintenanceConfig | null | undefined;
   /** Specifies the catalog name (generated from account and bucket name). */
@@ -265,9 +269,9 @@ export interface TableCompactionConfig {
   targetSizeMb: CatalogTargetFileSize;
 }
 export interface TableSnapshotExpirationConfig {
-  /** Specifies the maximum age for snapshots. */
+  /** Specifies the maximum age for snapshots. Defaults to "5d". */
   maxSnapshotAge: string;
-  /** Specifies the minimum number of snapshots to retain. Defaults to 100. */
+  /** Specifies the minimum number of snapshots to retain. Defaults to 5. */
   minSnapshotsToKeep: number;
   /** Earliest time when the scheduler can claim this operation. Null when disabled. */
   nextEligibleAt?: string | null | undefined;
@@ -304,8 +308,8 @@ export interface R2DataCatalog {
   credentialStatus?: R2DataCatalogCredentialStatus | null | undefined;
   /** Use this to uniquely identify the catalog. */
   id: string;
-  /** Specifies the data-locality jurisdiction of the catalog. The first enable sets it, and it cannot change. Currently always `default`. */
-  jurisdiction?: string | null | undefined;
+  /** Specifies the data-locality jurisdiction of the catalog. The first enable sets it, and it cannot change. Must match the jurisdiction of the R2 bucket. */
+  jurisdiction?: CatalogJurisdiction | null | undefined;
   /** Configures maintenance for the catalog. */
   maintenanceConfig?: CatalogMaintenanceConfig | null | undefined;
   /** Specifies the catalog name (generated from account and bucket name). */
@@ -1228,6 +1232,7 @@ function __c15(j: number): any {
           accountId: S.String.pipe(T.Label("account_id")),
           bucketName: S.String.pipe(T.Label("bucket_name")),
           credential: S.optional(__S(120, __c15, 0)),
+          jurisdiction: S.optional(S.String),
         }).pipe(
           T.Http({
             method: "POST",

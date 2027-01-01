@@ -66,6 +66,12 @@ const ADS_NAMES: Record<string, string> = {
   "POST /v1/pixels/{pixel_id}/custom_conversions": "createPixelCustomConversion",
   "GET /v1/custom_conversions/{custom_conversion_id}": "getCustomConversion",
   "DELETE /v1/custom_conversions/{custom_conversion_id}": "deleteCustomConversion",
+  "DELETE /v1/creatives/{creative_id}": "deleteCreative",
+  "DELETE /v1/adaccounts/{ad_account_id}/creatives": "deleteCreatives",
+  "POST /v1/adaccounts/{ad_account_id}/bulk-operations:delete": "createDeleteJob",
+  "GET /v1/adaccounts/{ad_account_id}/bulk-operations/{job_id}": "getDeleteJob",
+  "POST /v1/adaccounts/{ad_account_id}/bulk-operations/{job_id}:cancel": "cancelDeleteJob",
+  "PUT /v1/adaccounts/{ad_account_id}/lead_generation_forms": "updateLeadGenerationForm",
 };
 
 const PUBLIC_PROFILE_NAMES: Record<string, string> = {

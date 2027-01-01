@@ -40,7 +40,7 @@ import * as GcpCredentials from "@distilled.cloud/google/Credentials";
 import * as Storage from "@distilled.cloud/google/storage_v1";
 import * as NeonCredentials from "@distilled.cloud/neon/Credentials";
 import * as Neon from "@distilled.cloud/neon/neon";
-import { CredentialsFromToken, GraphQLLive, Railway } from "@distilled.cloud/railway";
+import { CredentialsFromApiToken, GraphQLLive, Railway } from "@distilled.cloud/railway";
 import { encodeEvent } from "@distilled.cloud/s3/eventstream/codec";
 import { serializeInputEventOrThrow } from "@distilled.cloud/s3/eventstream/serializer";
 import * as SlackChat from "@distilled.cloud/slack/chat";
@@ -238,7 +238,7 @@ const providers = Layer.mergeAll(
 
 const railway = Layer.mergeAll(
   GraphQLLive,
-  CredentialsFromToken({ token: Redacted.make("railway-token") }),
+  CredentialsFromApiToken({ token: Redacted.make("railway-token") }),
 );
 
 const aws = Layer.mergeAll(AwsCredentials.mock, Region.of("us-east-1"));

@@ -99,7 +99,7 @@ export class NotFound
         /*@__PURE__*/ S.Union([/*@__PURE__*/ S.suspend(() => __S(1, __c0, 1)), S.String]),
       ),
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
-    }).pipe(C.withBadRequestError),
+    }).pipe(C.withNotFoundError),
     [{ status: 404 }],
   )
 {
@@ -377,6 +377,8 @@ export interface App {
   businesses_with_recent_sales_count: number;
   /** The app's App Store category, or `null` when none has been set. An app can show a category that `GET /apps/categories` does not list, if it was categorized before the current store categories. */
   category: AppCategory | null;
+  /** When the app was created, as an ISO 8601 timestamp. */
+  created_at: string;
   /** The user who owns the publishing account. */
   creator: AppCreator;
   /** URL path for the account dashboard view, or `null` when not configured. */
@@ -636,6 +638,8 @@ export interface AppListItem {
   businesses_with_recent_sales_count: number;
   /** The app's App Store category, or `null` when none has been set. An app can show a category that `GET /apps/categories` does not list, if it was categorized before the current store categories. */
   category: AppCategory | null;
+  /** When the app was created, as an ISO 8601 timestamp. */
+  created_at: string;
   /** The user who owns the publishing account. */
   creator: AppCreator;
   /** URL path for the account dashboard view, or `null` when not configured. */
@@ -1038,6 +1042,7 @@ function __c1(j: number): any {
           businesses_created_logo_urls: __S(112, __c7, 0),
           businesses_with_recent_sales_count: S.Number,
           category: S.NullOr(__S(144, __c9, 0)),
+          created_at: S.String,
           creator: __S(117, __c7, 5),
           dashboard_path: S.NullOr(S.String),
           description: S.NullOr(S.String),
@@ -1314,6 +1319,7 @@ function __c8(j: number): any {
           businesses_created_logo_urls: __S(112, __c7, 0),
           businesses_with_recent_sales_count: S.Number,
           category: S.NullOr(__S(144, __c9, 0)),
+          created_at: S.String,
           creator: __S(117, __c7, 5),
           dashboard_path: S.NullOr(S.String),
           default_api_key: S.NullOr(__S(129, __c8, 1)),

@@ -199,6 +199,7 @@ export interface Placement {
   DedicatedResourcePackTenancy?: string | undefined;
   DedicatedResourcePackIds?: StringList | undefined;
   RackId?: string | undefined;
+  PhysicalMachineIds?: StringList | undefined;
 }
 export interface CreateComputeEnvRequest {
   ComputeEnv: NamedComputeEnv;
@@ -1662,6 +1663,7 @@ function __c9(j: number): any {
           DedicatedResourcePackTenancy: S.optional(S.String),
           DedicatedResourcePackIds: S.optional(__S(32, __c1, 0)),
           RackId: S.optional(S.String),
+          PhysicalMachineIds: S.optional(__S(32, __c1, 0)),
         }),
       ).annotate({ identifier: "Placement" });
   }

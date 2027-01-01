@@ -82,7 +82,7 @@ function __c0(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          signedCertificate: S.String,
+          signedCertificate: S.String.pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "GenerateSshCertificateResponse" });
   }

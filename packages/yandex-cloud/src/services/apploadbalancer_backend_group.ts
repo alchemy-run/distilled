@@ -41,9 +41,9 @@ export interface LoadBalancingConfig {
   /** Load balancing mode for the backend. For details about load balancing modes, see [documentation](/docs/application-load-balancer/concepts/backend-group#balancing-mode). */
   mode?: LoadBalancingMode | undefined;
   /** Threshold for panic mode. If percentage of healthy backends in the group drops below threshold, panic mode will be activated and traffic will be routed to all backends, regardless of their health check status. This helps to avoid overloading healthy backends. For details about panic mode, see [documentation](/docs/application-load-balancer/concepts/backend-group#panic-mode). If the value is `0`, panic mode will never be activated and traffic is routed only to healthy backends at all times. Default value: `0`. */
-  panicThreshold?: string | undefined;
+  panicThreshold?: bigint | undefined;
   /** Percentage of traffic that a load balancer node sends to healthy backends in its availability zone. The rest is divided equally between other zones. For details about zone-aware routing, see [documentation](/docs/application-load-balancer/concepts/backend-group#locality). If there are no healthy backends in an availability zone, all the traffic is divided between other zones. If [strict_locality] is `true`, the specified value is ignored. A load balancer node sends all the traffic within its availability zone, regardless of backends' health. Default value: `0`. */
-  localityAwareRoutingPercent?: string | undefined;
+  localityAwareRoutingPercent?: bigint | undefined;
   /** Specifies whether a load balancer node should only send traffic to backends in its availability zone, regardless of their health, and ignore backends in other zones. If set to `true` and there are no healthy backends in the zone, the node in this zone will respond to incoming traffic with errors. For details about strict locality, see [documentation](/docs/application-load-balancer/concepts/backend-group#locality). If `strict_locality` is `true`, the value specified in [locality_aware_routing_percent] is ignored. Default value: `false`. */
   strictLocality?: boolean | undefined;
 }
@@ -65,6 +65,7 @@ export interface HealthCheckStreamHealthCheck {
   /** Data that must be contained in the messages received from targets for a successful health check. If not specified, no messages are expected from targets, and those that are received are not checked. */
   receive?: Payload | undefined;
 }
+export type LongList = Array<bigint>;
 /** A resource for HTTP health check settings. */
 export interface HealthCheckHttpHealthCheck {
   /** Value for the HTTP/1.1 `Host` header or the HTTP/2 `:authority` pseudo-header used in requests to targets. */
@@ -74,7 +75,7 @@ export interface HealthCheckHttpHealthCheck {
   /** Enables HTTP/2 usage in health checks. Default value: `false`, HTTP/1.1 is used. */
   useHttp2?: boolean | undefined;
   /** A list of HTTP response statuses considered healthy. By default only 200 HTTP status code considered healthy. */
-  expectedStatuses?: StringList | undefined;
+  expectedStatuses?: LongList | undefined;
 }
 /** A resource for gRPC health check settings. */
 export interface HealthCheckGrpcHealthCheck {
@@ -112,11 +113,11 @@ export interface HealthCheck {
   interval?: string | undefined;
   intervalJitterPercent?: number | undefined;
   /** Number of consecutive successful health checks required to mark an unhealthy target as healthy. Both `0` and `1` values amount to one successful check required. The value is ignored when a load balancer is initialized; a target is marked healthy after one successful check. Default value: `0`. */
-  healthyThreshold?: string | undefined;
+  healthyThreshold?: bigint | undefined;
   /** Number of consecutive failed health checks required to mark a healthy target as unhealthy. Both `0` and `1` values amount to one unsuccessful check required. The value is ignored if a health check is failed due to an HTTP `503 Service Unavailable` response from the target (not applicable to TCP stream health checks). The target is immediately marked unhealthy. Default value: `0`. */
-  unhealthyThreshold?: string | undefined;
+  unhealthyThreshold?: bigint | undefined;
   /** Port used for health checks. If not specified, the backend port ([HttpBackend.port] or [GrpcBackend.port]) is used for health checks. */
-  healthcheckPort?: string | undefined;
+  healthcheckPort?: bigint | undefined;
   /** TCP stream health check settings. */
   stream?: HealthCheckStreamHealthCheck | undefined;
   /** HTTP health check settings. */
@@ -142,11 +143,11 @@ export interface StreamBackend {
   /** Name of the backend. */
   name?: string | undefined;
   /** Backend weight. Traffic is distributed between backends of a backend group according to their weights. Weights must be set either for all backends in a group or for none of them. Setting no weights is the same as setting equal non-zero weights for all backends. If the weight is non-positive, traffic is not sent to the backend. */
-  backendWeight?: string | undefined;
+  backendWeight?: bigint | undefined;
   /** Load balancing configuration for the backend. */
   loadBalancingConfig?: LoadBalancingConfig | undefined;
   /** Port used by all targets to receive traffic. */
-  port?: string | undefined;
+  port?: bigint | undefined;
   /** Target groups that belong to the backend. For details about target groups, see [documentation](/docs/application-load-balancer/concepts/target-group). */
   targetGroups?: TargetGroupsBackend | undefined;
   /** Health checks to perform on targets from target groups. For details about health checking, see [documentation](/docs/application-load-balancer/concepts/backend-group#health-checks). If no health checks are specified, active health checking is not performed. */
@@ -168,11 +169,11 @@ export interface HttpBackend {
   /** Name of the backend. */
   name?: string | undefined;
   /** Backend weight. Traffic is distributed between backends of a backend group according to their weights. Weights must be set either for all backends in a group or for none of them. Setting no weights is the same as setting equal non-zero weights for all backends. If the weight is non-positive, traffic is not sent to the backend. */
-  backendWeight?: string | undefined;
+  backendWeight?: bigint | undefined;
   /** Load balancing configuration for the backend. */
   loadBalancingConfig?: LoadBalancingConfig | undefined;
   /** Port used by all targets to receive traffic. */
-  port?: string | undefined;
+  port?: bigint | undefined;
   /** Object Storage bucket to use as the backend. For details about buckets, see [documentation](/docs/storage/concepts/bucket). If a bucket is used as a backend, the list of bucket objects and the objects themselves must be publicly accessible. For instructions, see [documentation](/docs/storage/operations/buckets/bucket-availability). */
   storageBucket?: StorageBucketBackend | undefined;
   /** Target groups that belong to the backend. For details about target groups, see [documentation](/docs/application-load-balancer/concepts/target-group). */
@@ -189,11 +190,11 @@ export interface GrpcBackend {
   /** Name of the backend. */
   name?: string | undefined;
   /** Backend weight. Traffic is distributed between backends of a backend group according to their weights. Weights must be set either for all backends of a group or for none of them. Setting no weights is the same as setting equal non-zero weights for all backends. If the weight is non-positive, traffic is not sent to the backend. */
-  backendWeight?: string | undefined;
+  backendWeight?: bigint | undefined;
   /** Load balancing configuration for the backend. */
   loadBalancingConfig?: LoadBalancingConfig | undefined;
   /** Port used by all targets to receive traffic. */
-  port?: string | undefined;
+  port?: bigint | undefined;
   /** Target groups that belong to the backend. */
   targetGroups?: TargetGroupsBackend | undefined;
   /** Health checks to perform on targets from target groups. For details about health checking, see [documentation](/docs/application-load-balancer/concepts/backend-group#health-checks). If no health checks are specified, active health checking is not performed. */
@@ -381,7 +382,7 @@ export interface ListBackendGroupsRequest {
   /** ID of the folder to list backend groups in. To get the folder ID, make a [yandex.cloud.resourcemanager.v1.FolderService.List] request. */
   folderId?: string | undefined;
   /** The maximum number of results per page to return. If the number of available results is larger than `page_size`, the service returns a [ListBackendGroupsResponse.next_page_token] that can be used to get the next page of results in subsequent list requests. Default value: 100. */
-  pageSize?: string | undefined;
+  pageSize?: bigint | undefined;
   /** Page token. To get the next page of results, set `page_token` to the [ListBackendGroupsResponse.next_page_token] returned by a previous list request. */
   pageToken?: string | undefined;
   /** A filter expression that filters backend groups listed in the response. The expression must specify: 1. The field name. Currently you can use filtering only on [BackendGroup.name] field. 2. An `=` operator. 3. The value in double quotes (`"`). Must be 3-63 characters long and match the regular expression `[a-z][-a-z0-9]{1,61}[a-z0-9]`. Example of a filter: `name=my-backend-group`. */
@@ -419,7 +420,7 @@ export interface ListOperationsRequest {
   /** ID of the backend group to get operations for. To get the backend group ID, use a [BackendGroupService.List] request. */
   backendGroupId: string;
   /** The maximum number of results per page that should be returned. If the number of available results is larger than [page_size], the service returns a [ListBackendGroupOperationsResponse.next_page_token] that can be used to get the next page of results in subsequent list requests. Default value: 100. */
-  pageSize?: string | undefined;
+  pageSize?: bigint | undefined;
   /** Page token. To get the next page of results, set [page_token] to the [ListBackendGroupOperationsResponse.next_page_token] returned by a previous list request. */
   pageToken?: string | undefined;
 }
@@ -736,9 +737,9 @@ function __c0(j: number): any {
       return S.suspend(() =>
         S.Struct({
           backendGroupId: S.String.pipe(T.Label()),
-          stream: S.optional(__S(77, __c2, 13)),
-          http: S.optional(__S(79, __c2, 15)),
-          grpc: S.optional(__S(80, __c2, 16)),
+          stream: S.optional(__S(78, __c2, 14)),
+          http: S.optional(__S(80, __c2, 16)),
+          grpc: S.optional(__S(81, __c2, 17)),
         }).pipe(
           T.Http({
             method: "POST",
@@ -757,20 +758,20 @@ function __c1(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          code: S.Number,
-          message: S.String,
-          details: __S(32, __c1, 0),
+          code: S.Number.pipe(S.withDecodingDefaultKey(0)),
+          message: S.String.pipe(S.withDecodingDefaultKey("")),
+          details: __S(32, __c1, 0).pipe(S.withDecodingDefaultKey([])),
         }),
       ).annotate({ identifier: "Status" });
     case 2:
       return S.suspend(() =>
         S.Struct({
-          id: S.String,
-          description: S.String,
+          id: S.String.pipe(S.withDecodingDefaultKey("")),
+          description: S.String.pipe(S.withDecodingDefaultKey("")),
           createdAt: S.optional(S.String),
-          createdBy: S.String,
+          createdBy: S.String.pipe(S.withDecodingDefaultKey("")),
           modifiedAt: S.optional(S.String),
-          done: S.Boolean,
+          done: S.Boolean.pipe(S.withDecodingDefaultKey(false)),
           metadata: S.optional(S.Unknown),
           error: S.optional(__S(33, __c1, 1)),
           response: S.optional(S.Unknown),
@@ -783,10 +784,14 @@ function __c2(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          mode: S.optional(S.String),
-          panicThreshold: S.optional(S.String),
-          localityAwareRoutingPercent: S.optional(S.String),
-          strictLocality: S.optional(S.Boolean),
+          mode: S.optional(S.String).pipe(S.withDecodingDefaultKey("ROUND_ROBIN")),
+          panicThreshold: S.optional(S.BigInt.pipe(T.BigIntString())).pipe(
+            S.withDecodingDefaultKey("0"),
+          ),
+          localityAwareRoutingPercent: S.optional(S.BigInt.pipe(T.BigIntString())).pipe(
+            S.withDecodingDefaultKey("0"),
+          ),
+          strictLocality: S.optional(S.Boolean).pipe(S.withDecodingDefaultKey(false)),
         }),
       ).annotate({ identifier: "LoadBalancingConfig" });
     case 1:
@@ -794,7 +799,7 @@ function __c2(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          targetGroupIds: S.optional(__S(65, __c2, 1)),
+          targetGroupIds: S.optional(__S(65, __c2, 1)).pipe(S.withDecodingDefaultKey([])),
         }),
       ).annotate({ identifier: "TargetGroupsBackend" });
     case 3:
@@ -811,105 +816,115 @@ function __c2(j: number): any {
         }),
       ).annotate({ identifier: "HealthCheckStreamHealthCheck" });
     case 5:
-      return S.suspend(() =>
-        S.Struct({
-          host: S.optional(S.String),
-          path: S.optional(S.String),
-          useHttp2: S.optional(S.Boolean),
-          expectedStatuses: S.optional(__S(65, __c2, 1)),
-        }),
-      ).annotate({ identifier: "HealthCheckHttpHealthCheck" });
+      return S.Array(/*@__PURE__*/ S.BigInt.pipe(/*@__PURE__*/ T.BigIntString()));
     case 6:
       return S.suspend(() =>
         S.Struct({
-          serviceName: S.optional(S.String),
+          host: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
+          path: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
+          useHttp2: S.optional(S.Boolean).pipe(S.withDecodingDefaultKey(false)),
+          expectedStatuses: S.optional(__S(69, __c2, 5)).pipe(S.withDecodingDefaultKey([])),
+        }),
+      ).annotate({ identifier: "HealthCheckHttpHealthCheck" });
+    case 7:
+      return S.suspend(() =>
+        S.Struct({
+          serviceName: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "HealthCheckGrpcHealthCheck" });
-    case 7:
-      return S.suspend(() => S.Struct({})).annotate({ identifier: "PlaintextTransportSettings" });
     case 8:
+      return S.suspend(() => S.Struct({})).annotate({ identifier: "PlaintextTransportSettings" });
+    case 9:
       return S.suspend(() =>
         S.Struct({
           trustedCaId: S.optional(S.String),
           trustedCaBytes: S.optional(S.String),
         }),
       ).annotate({ identifier: "ValidationContext" });
-    case 9:
-      return S.suspend(() =>
-        S.Struct({
-          certificateId: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "ClientCertificateOptions" });
     case 10:
       return S.suspend(() =>
         S.Struct({
-          sni: S.optional(S.String),
-          validationContext: S.optional(__S(72, __c2, 8)),
-          clientCertificate: S.optional(__S(73, __c2, 9)),
+          certificateId: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
+        }),
+      ).annotate({ identifier: "ClientCertificateOptions" });
+    case 11:
+      return S.suspend(() =>
+        S.Struct({
+          sni: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
+          validationContext: S.optional(__S(73, __c2, 9)),
+          clientCertificate: S.optional(__S(74, __c2, 10)),
         }),
       ).annotate({ identifier: "SecureTransportSettings" });
-    case 11:
+    case 12:
       return S.suspend(() =>
         S.Struct({
           timeout: S.optional(S.String),
           interval: S.optional(S.String),
-          intervalJitterPercent: S.optional(S.Number),
-          healthyThreshold: S.optional(S.String),
-          unhealthyThreshold: S.optional(S.String),
-          healthcheckPort: S.optional(S.String),
+          intervalJitterPercent: S.optional(S.Number).pipe(S.withDecodingDefaultKey(0)),
+          healthyThreshold: S.optional(S.BigInt.pipe(T.BigIntString())).pipe(
+            S.withDecodingDefaultKey("0"),
+          ),
+          unhealthyThreshold: S.optional(S.BigInt.pipe(T.BigIntString())).pipe(
+            S.withDecodingDefaultKey("0"),
+          ),
+          healthcheckPort: S.optional(S.BigInt.pipe(T.BigIntString())).pipe(
+            S.withDecodingDefaultKey("0"),
+          ),
           stream: S.optional(__S(68, __c2, 4)),
-          http: S.optional(__S(69, __c2, 5)),
-          grpc: S.optional(__S(70, __c2, 6)),
-          plaintext: S.optional(__S(71, __c2, 7).pipe(T.SensitiveValue({}))),
-          tls: S.optional(__S(74, __c2, 10)),
+          http: S.optional(__S(70, __c2, 6)),
+          grpc: S.optional(__S(71, __c2, 7)),
+          plaintext: S.optional(__S(72, __c2, 8).pipe(T.SensitiveValue({}))),
+          tls: S.optional(__S(75, __c2, 11)),
         }),
       ).annotate({ identifier: "HealthCheck" });
-    case 12:
-      return S.Array(__S(75, __c2, 11));
     case 13:
-      return S.suspend(() =>
-        S.Struct({
-          name: S.optional(S.String),
-          backendWeight: S.optional(S.String),
-          loadBalancingConfig: S.optional(__S(64, __c2, 0)),
-          port: S.optional(S.String),
-          targetGroups: S.optional(__S(66, __c2, 2)),
-          healthchecks: S.optional(__S(76, __c2, 12)),
-          tls: S.optional(__S(74, __c2, 10)),
-          enableProxyProtocol: S.optional(S.Boolean),
-          keepConnectionsOnHostHealthFailure: S.optional(S.Boolean),
-        }),
-      ).annotate({ identifier: "StreamBackend" });
+      return S.Array(__S(76, __c2, 12));
     case 14:
       return S.suspend(() =>
         S.Struct({
-          bucket: S.optional(S.String),
+          name: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
+          backendWeight: S.optional(S.BigInt.pipe(T.BigIntString())),
+          loadBalancingConfig: S.optional(__S(64, __c2, 0)),
+          port: S.optional(S.BigInt.pipe(T.BigIntString())).pipe(S.withDecodingDefaultKey("0")),
+          targetGroups: S.optional(__S(66, __c2, 2)),
+          healthchecks: S.optional(__S(77, __c2, 13)).pipe(S.withDecodingDefaultKey([])),
+          tls: S.optional(__S(75, __c2, 11)),
+          enableProxyProtocol: S.optional(S.Boolean).pipe(S.withDecodingDefaultKey(false)),
+          keepConnectionsOnHostHealthFailure: S.optional(S.Boolean).pipe(
+            S.withDecodingDefaultKey(false),
+          ),
         }),
-      ).annotate({ identifier: "StorageBucketBackend" });
+      ).annotate({ identifier: "StreamBackend" });
     case 15:
       return S.suspend(() =>
         S.Struct({
-          name: S.optional(S.String),
-          backendWeight: S.optional(S.String),
-          loadBalancingConfig: S.optional(__S(64, __c2, 0)),
-          port: S.optional(S.String),
-          storageBucket: S.optional(__S(78, __c2, 14)),
-          targetGroups: S.optional(__S(66, __c2, 2)),
-          healthchecks: S.optional(__S(76, __c2, 12)),
-          tls: S.optional(__S(74, __c2, 10)),
-          useHttp2: S.optional(S.Boolean),
+          bucket: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
         }),
-      ).annotate({ identifier: "HttpBackend" });
+      ).annotate({ identifier: "StorageBucketBackend" });
     case 16:
       return S.suspend(() =>
         S.Struct({
-          name: S.optional(S.String),
-          backendWeight: S.optional(S.String),
+          name: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
+          backendWeight: S.optional(S.BigInt.pipe(T.BigIntString())),
           loadBalancingConfig: S.optional(__S(64, __c2, 0)),
-          port: S.optional(S.String),
+          port: S.optional(S.BigInt.pipe(T.BigIntString())).pipe(S.withDecodingDefaultKey("0")),
+          storageBucket: S.optional(__S(79, __c2, 15)),
           targetGroups: S.optional(__S(66, __c2, 2)),
-          healthchecks: S.optional(__S(76, __c2, 12)),
-          tls: S.optional(__S(74, __c2, 10)),
+          healthchecks: S.optional(__S(77, __c2, 13)).pipe(S.withDecodingDefaultKey([])),
+          tls: S.optional(__S(75, __c2, 11)),
+          useHttp2: S.optional(S.Boolean).pipe(S.withDecodingDefaultKey(false)),
+        }),
+      ).annotate({ identifier: "HttpBackend" });
+    case 17:
+      return S.suspend(() =>
+        S.Struct({
+          name: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
+          backendWeight: S.optional(S.BigInt.pipe(T.BigIntString())),
+          loadBalancingConfig: S.optional(__S(64, __c2, 0)),
+          port: S.optional(S.BigInt.pipe(T.BigIntString())).pipe(S.withDecodingDefaultKey("0")),
+          targetGroups: S.optional(__S(66, __c2, 2)),
+          healthchecks: S.optional(__S(77, __c2, 13)).pipe(S.withDecodingDefaultKey([])),
+          tls: S.optional(__S(75, __c2, 11)),
         }),
       ).annotate({ identifier: "GrpcBackend" });
   }
@@ -942,51 +957,51 @@ function __c4(j: number): any {
     case 0:
       return S.Record(S.String, S.String);
     case 1:
-      return S.Array(__S(77, __c2, 13));
+      return S.Array(__S(78, __c2, 14));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          sourceIp: S.optional(S.Boolean),
+          sourceIp: S.optional(S.Boolean).pipe(S.withDecodingDefaultKey(false)),
         }),
       ).annotate({ identifier: "ConnectionSessionAffinity" });
     case 3:
       return S.suspend(() =>
         S.Struct({
-          backends: S.optional(__S(129, __c4, 1)),
+          backends: S.optional(__S(129, __c4, 1)).pipe(S.withDecodingDefaultKey([])),
           connection: S.optional(__S(130, __c4, 2)),
         }),
       ).annotate({ identifier: "StreamBackendGroup" });
     case 4:
-      return S.Array(__S(79, __c2, 15));
+      return S.Array(__S(80, __c2, 16));
     case 5:
       return S.suspend(() =>
         S.Struct({
-          headerName: S.optional(S.String),
+          headerName: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "HeaderSessionAffinity" });
     case 6:
       return S.suspend(() =>
         S.Struct({
-          name: S.optional(S.String),
+          name: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
           ttl: S.optional(S.String),
-          path: S.optional(S.String),
+          path: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "CookieSessionAffinity" });
     case 7:
       return S.suspend(() =>
         S.Struct({
-          backends: S.optional(__S(132, __c4, 4)),
+          backends: S.optional(__S(132, __c4, 4)).pipe(S.withDecodingDefaultKey([])),
           connection: S.optional(__S(130, __c4, 2)),
           header: S.optional(__S(133, __c4, 5)),
           cookie: S.optional(__S(134, __c4, 6)),
         }),
       ).annotate({ identifier: "HttpBackendGroup" });
     case 8:
-      return S.Array(__S(80, __c2, 16));
+      return S.Array(__S(81, __c2, 17));
     case 9:
       return S.suspend(() =>
         S.Struct({
-          backends: S.optional(__S(136, __c4, 8)),
+          backends: S.optional(__S(136, __c4, 8)).pipe(S.withDecodingDefaultKey([])),
           connection: S.optional(__S(130, __c4, 2)),
           header: S.optional(__S(133, __c4, 5)),
           cookie: S.optional(__S(134, __c4, 6)),
@@ -1033,11 +1048,11 @@ function __c7(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          id: S.String,
-          name: S.String,
-          description: S.String,
-          folderId: S.String,
-          labels: __S(128, __c4, 0),
+          id: S.String.pipe(S.withDecodingDefaultKey("")),
+          name: S.String.pipe(S.withDecodingDefaultKey("")),
+          description: S.String.pipe(S.withDecodingDefaultKey("")),
+          folderId: S.String.pipe(S.withDecodingDefaultKey("")),
+          labels: __S(128, __c4, 0).pipe(S.withDecodingDefaultKey({})),
           stream: S.optional(__S(131, __c4, 3)),
           http: S.optional(__S(135, __c4, 7)),
           grpc: S.optional(__S(137, __c4, 9)),
@@ -1052,7 +1067,7 @@ function __c8(j: number): any {
       return S.suspend(() =>
         S.Struct({
           folderId: S.optional(S.String.pipe(T.Query())),
-          pageSize: S.optional(S.String.pipe(T.Query())),
+          pageSize: S.optional(S.BigInt.pipe(T.BigIntString()).pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
           filter: S.optional(S.String.pipe(T.Query())),
         }).pipe(
@@ -1069,8 +1084,8 @@ function __c8(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          backendGroups: __S(257, __c8, 1),
-          nextPageToken: S.String,
+          backendGroups: __S(257, __c8, 1).pipe(S.withDecodingDefaultKey([])),
+          nextPageToken: S.String.pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "ListBackendGroupsResponse" });
   }
@@ -1081,7 +1096,7 @@ function __c9(j: number): any {
       return S.suspend(() =>
         S.Struct({
           backendGroupId: S.String.pipe(T.Label()),
-          pageSize: S.optional(S.String.pipe(T.Query())),
+          pageSize: S.optional(S.BigInt.pipe(T.BigIntString()).pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
@@ -1097,8 +1112,8 @@ function __c9(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          operations: __S(289, __c9, 1),
-          nextPageToken: S.String,
+          operations: __S(289, __c9, 1).pipe(S.withDecodingDefaultKey([])),
+          nextPageToken: S.String.pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "ListOperationsResponse" });
   }
@@ -1128,9 +1143,9 @@ function __c11(j: number): any {
         S.Struct({
           backendGroupId: S.String.pipe(T.Label()),
           updateMask: S.optional(S.String),
-          stream: S.optional(__S(77, __c2, 13)),
-          http: S.optional(__S(79, __c2, 15)),
-          grpc: S.optional(__S(80, __c2, 16)),
+          stream: S.optional(__S(78, __c2, 14)),
+          http: S.optional(__S(80, __c2, 16)),
+          grpc: S.optional(__S(81, __c2, 17)),
         }).pipe(
           T.Http({
             method: "POST",

@@ -282,6 +282,7 @@ export interface GetPaperResponseLinkedModelsItemResourceGroup {
 /** The agent that created the repository, while the repository remains under the agent's owner */
 export interface GetPaperResponseLinkedModelsItemAgent {
   name: string;
+  avatarUrl: string;
 }
 export type GetPaperResponseLinkedModelsItemAuthorDataCase0Plan =
   | "team"
@@ -470,11 +471,7 @@ export interface GetPaperResponseCommentsItemAuthorCase0OauthApp {
   name: string;
 }
 /** The agent of the author that wrote the event, shown as "<agent>, agent of <author>" */
-export interface GetPaperResponseCommentsItemAuthorCase0Agent {
-  name: string;
-  fullname: string;
-  avatarUrl: string;
-}
+export type GetPaperResponseCommentsItemAuthorCase0Agent = GetPaperResponseLinkedModelsItemAgent;
 export type GetPaperResponseCommentsItemAuthorCase0Plan =
   | "team"
   | "enterprise"
@@ -486,7 +483,7 @@ export interface GetPaperResponseCommentsItemAuthorCase0 {
   isBlockedByMe?: boolean | undefined;
   oauthApp?: GetPaperResponseCommentsItemAuthorCase0OauthApp | undefined;
   /** The agent of the author that wrote the event, shown as "<agent>, agent of <author>" */
-  agent?: GetPaperResponseCommentsItemAuthorCase0Agent | undefined;
+  agent?: GetPaperResponseLinkedModelsItemAgent | undefined;
   /** A hex string of 24 characters representing an ObjectId. */
   _id: string;
   avatarUrl: string;
@@ -505,8 +502,7 @@ export type GetPaperResponseCommentsItemAuthorCase1OauthAppImageData =
 export type GetPaperResponseCommentsItemAuthorCase1OauthApp =
   GetPaperResponseCommentsItemAuthorCase0OauthApp;
 /** The agent of the author that wrote the event, shown as "<agent>, agent of <author>" */
-export type GetPaperResponseCommentsItemAuthorCase1Agent =
-  GetPaperResponseCommentsItemAuthorCase0Agent;
+export type GetPaperResponseCommentsItemAuthorCase1Agent = GetPaperResponseLinkedModelsItemAgent;
 export type GetPaperResponseCommentsItemAuthorCase1PrimaryOrgPlan =
   | "team"
   | "enterprise"
@@ -537,7 +533,7 @@ export interface GetPaperResponseCommentsItemAuthorCase1 {
   isBlockedByMe?: boolean | undefined;
   oauthApp?: GetPaperResponseCommentsItemAuthorCase0OauthApp | undefined;
   /** The agent of the author that wrote the event, shown as "<agent>, agent of <author>" */
-  agent?: GetPaperResponseCommentsItemAuthorCase0Agent | undefined;
+  agent?: GetPaperResponseLinkedModelsItemAgent | undefined;
   /** A hex string of 24 characters representing an ObjectId. */
   _id: string;
   avatarUrl: string;
@@ -1079,6 +1075,7 @@ function __c4(j: number): any {
       return S.suspend(() =>
         S.Struct({
           name: S.String,
+          avatarUrl: S.String,
         }),
       ).annotate({ identifier: "GetPaperResponseLinkedModelsItemAgent" });
     case 7:

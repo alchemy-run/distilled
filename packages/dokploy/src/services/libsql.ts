@@ -72,7 +72,7 @@ export class NotFound
         /*@__PURE__*/ S.Union([/*@__PURE__*/ S.suspend(() => __S(2, __c0, 2)), S.String]),
       ),
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
-    }).pipe(C.withBadRequestError),
+    }).pipe(C.withNotFoundError),
     [{ status: 404 }],
   )
 {
@@ -94,7 +94,7 @@ export interface CreateLibsqlRequest {
   appName: string;
   dockerImage: string;
   environmentId: string;
-  description: string | null;
+  description?: string | null | undefined;
   databaseUser: string;
   databasePassword: Redacted.Redacted<string>;
   sqldNode: CreateLibsqlRequestSqldNode | (string & {});
@@ -164,6 +164,7 @@ export interface UpdateLibsqlRequestHealthCheckSwarm {
   Interval?: number | undefined;
   Timeout?: number | undefined;
   StartPeriod?: number | undefined;
+  StartInterval?: number | undefined;
   Retries?: number | undefined;
 }
 export interface UpdateLibsqlRequestRestartPolicySwarm {
@@ -194,7 +195,7 @@ export interface UpdateLibsqlRequestPlacementSwarm {
   Platforms?: UpdateLibsqlRequestPlacementSwarmPlatformsList | undefined;
 }
 export interface UpdateLibsqlRequestUpdateConfigSwarm {
-  Parallelism: number;
+  Parallelism?: number | undefined;
   Delay?: number | undefined;
   FailureAction?: string | undefined;
   Monitor?: number | undefined;
@@ -655,6 +656,7 @@ function __c7(j: number): any {
           Interval: S.optional(S.Number),
           Timeout: S.optional(S.Number),
           StartPeriod: S.optional(S.Number),
+          StartInterval: S.optional(S.Number),
           Retries: S.optional(S.Number),
         }),
       ).annotate({ identifier: "UpdateLibsqlRequestHealthCheckSwarm" });
@@ -702,7 +704,7 @@ function __c7(j: number): any {
     case 9:
       return S.suspend(() =>
         S.Struct({
-          Parallelism: S.Number,
+          Parallelism: S.optional(S.Number),
           Delay: S.optional(S.Number),
           FailureAction: S.optional(S.String),
           Monitor: S.optional(S.Number),
@@ -839,7 +841,7 @@ function __c10(j: number): any {
           appName: S.String,
           dockerImage: S.String,
           environmentId: S.String,
-          description: S.NullOr(S.String),
+          description: S.optional(S.NullOr(S.String)),
           databaseUser: S.String,
           databasePassword: S.String.pipe(T.SensitiveValue({})),
           sqldNode: S.String,

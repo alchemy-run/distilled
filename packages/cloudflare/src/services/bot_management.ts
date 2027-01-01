@@ -124,7 +124,7 @@ export interface AiAgents {
   /** Action to apply to one supported personal AI agent. */
   openaiAgent?: AiAgentAction | (string & {}) | null | undefined;
 }
-/** Enable rule to block AI Scrapers and Crawlers. */
+/** Deprecated. Use ai_training, ai_search, and ai_user instead. */
 export type AiBotsProtection = "block" | "disabled" | "only_on_ad_pages";
 /** Configure robots.txt policy for AI search bots. */
 export type AiSearch = "disabled" | "block" | "only_on_ad_pages";
@@ -132,7 +132,7 @@ export type AiSearch = "disabled" | "block" | "only_on_ad_pages";
 export type AiTraining = "disabled" | "disallow" | "block" | "only_on_ad_pages";
 /** Configure robots.txt policy for AI assistant and agent bots. */
 export type AiUser = "disabled" | "block" | "only_on_ad_pages";
-/** Specifies the Robots Access Control License variant to use. */
+/** Deprecated Robots Access Control License variant used for managed robots.txt content. */
 export type CfRobotsVariant = "off" | "policy_only";
 /** Enable rule to block content bots. When enabled, blocks automated traffic with low bot scores, excluding safe verified bot categories. Exceptions should be managed via skip rules. */
 export type ContentBotsProtection = "block" | "disabled";
@@ -156,7 +156,9 @@ export interface BotFightModeConfigStaleZoneConfiguration {
 export interface BotFightModeConfig {
   /** Configure blocking behavior for supported personal AI agents. */
   aiAgents?: AiAgents | null | undefined;
-  /** Enable rule to block AI Scrapers and Crawlers. */
+  /** Deprecated temporary migration flag tracking zones opted out of AI bots managed-rule updates. */
+  aiBotsMigrationOptOut?: boolean | null | undefined;
+  /** Deprecated. Use ai_training, ai_search, and ai_user instead. */
   aiBotsProtection?: AiBotsProtection | null | undefined;
   /** Configure robots.txt policy for AI search bots. */
   aiSearch?: AiSearch | null | undefined;
@@ -166,7 +168,7 @@ export interface BotFightModeConfig {
   aiUser?: AiUser | null | undefined;
   /** Enable Bot Preference Sync for this zone. When enabled, Cloudflare can serve robots.txt content derived from the zone's AI Search, AI User, and AI Training preferences. */
   botPreferenceSyncEnabled?: boolean | null | undefined;
-  /** Specifies the Robots Access Control License variant to use. */
+  /** Deprecated Robots Access Control License variant used for managed robots.txt content. */
   cfRobotsVariant?: CfRobotsVariant | null | undefined;
   /** Enable rule to block content bots. When enabled, blocks automated traffic with low bot scores, excluding safe verified bot categories. Exceptions should be managed via skip rules. */
   contentBotsProtection?: ContentBotsProtection | null | undefined;
@@ -174,7 +176,7 @@ export interface BotFightModeConfig {
   crawlerProtection?: CrawlerProtection | null | undefined;
   /** Use lightweight, invisible JavaScript detections to improve Bot Management. [Learn more about JavaScript Detections](https://developers.cloudflare.com/bots/reference/javascript-detections/). */
   enableJs?: boolean | null | undefined;
-  /** Enable cloudflare managed robots.txt. If an existing robots.txt is detected, then managed robots.txt will be prepended to the existing robots.txt. */
+  /** Deprecated. Use bot_preference_sync_enabled instead. */
   isRobotsTxtManaged?: boolean | null | undefined;
   /** Whether to use JavaScript Detection results submitted through the API for this zone. */
   jsdApiResultsEnabled?: boolean | null | undefined;
@@ -199,7 +201,9 @@ export interface SbfmDefinitelyConfigStaleZoneConfiguration {
 export interface SbfmDefinitelyConfig {
   /** Configure blocking behavior for supported personal AI agents. */
   aiAgents?: AiAgents | null | undefined;
-  /** Enable rule to block AI Scrapers and Crawlers. */
+  /** Deprecated temporary migration flag tracking zones opted out of AI bots managed-rule updates. */
+  aiBotsMigrationOptOut?: boolean | null | undefined;
+  /** Deprecated. Use ai_training, ai_search, and ai_user instead. */
   aiBotsProtection?: AiBotsProtection | null | undefined;
   /** Configure robots.txt policy for AI search bots. */
   aiSearch?: AiSearch | null | undefined;
@@ -209,7 +213,7 @@ export interface SbfmDefinitelyConfig {
   aiUser?: AiUser | null | undefined;
   /** Enable Bot Preference Sync for this zone. When enabled, Cloudflare can serve robots.txt content derived from the zone's AI Search, AI User, and AI Training preferences. */
   botPreferenceSyncEnabled?: boolean | null | undefined;
-  /** Specifies the Robots Access Control License variant to use. */
+  /** Deprecated Robots Access Control License variant used for managed robots.txt content. */
   cfRobotsVariant?: CfRobotsVariant | null | undefined;
   /** Enable rule to block content bots. When enabled, blocks automated traffic with low bot scores, excluding safe verified bot categories. Exceptions should be managed via skip rules. */
   contentBotsProtection?: ContentBotsProtection | null | undefined;
@@ -217,7 +221,7 @@ export interface SbfmDefinitelyConfig {
   crawlerProtection?: CrawlerProtection | null | undefined;
   /** Use lightweight, invisible JavaScript detections to improve Bot Management. [Learn more about JavaScript Detections](https://developers.cloudflare.com/bots/reference/javascript-detections/). */
   enableJs?: boolean | null | undefined;
-  /** Enable cloudflare managed robots.txt. If an existing robots.txt is detected, then managed robots.txt will be prepended to the existing robots.txt. */
+  /** Deprecated. Use bot_preference_sync_enabled instead. */
   isRobotsTxtManaged?: boolean | null | undefined;
   /** Whether to use JavaScript Detection results submitted through the API for this zone. */
   jsdApiResultsEnabled?: boolean | null | undefined;
@@ -244,7 +248,9 @@ export interface SbfmLikelyConfigStaleZoneConfiguration {
 export interface SbfmLikelyConfig {
   /** Configure blocking behavior for supported personal AI agents. */
   aiAgents?: AiAgents | null | undefined;
-  /** Enable rule to block AI Scrapers and Crawlers. */
+  /** Deprecated temporary migration flag tracking zones opted out of AI bots managed-rule updates. */
+  aiBotsMigrationOptOut?: boolean | null | undefined;
+  /** Deprecated. Use ai_training, ai_search, and ai_user instead. */
   aiBotsProtection?: AiBotsProtection | null | undefined;
   /** Configure robots.txt policy for AI search bots. */
   aiSearch?: AiSearch | null | undefined;
@@ -254,7 +260,7 @@ export interface SbfmLikelyConfig {
   aiUser?: AiUser | null | undefined;
   /** Enable Bot Preference Sync for this zone. When enabled, Cloudflare can serve robots.txt content derived from the zone's AI Search, AI User, and AI Training preferences. */
   botPreferenceSyncEnabled?: boolean | null | undefined;
-  /** Specifies the Robots Access Control License variant to use. */
+  /** Deprecated Robots Access Control License variant used for managed robots.txt content. */
   cfRobotsVariant?: CfRobotsVariant | null | undefined;
   /** Enable rule to block content bots. When enabled, blocks automated traffic with low bot scores, excluding safe verified bot categories. Exceptions should be managed via skip rules. */
   contentBotsProtection?: ContentBotsProtection | null | undefined;
@@ -262,7 +268,7 @@ export interface SbfmLikelyConfig {
   crawlerProtection?: CrawlerProtection | null | undefined;
   /** Use lightweight, invisible JavaScript detections to improve Bot Management. [Learn more about JavaScript Detections](https://developers.cloudflare.com/bots/reference/javascript-detections/). */
   enableJs?: boolean | null | undefined;
-  /** Enable cloudflare managed robots.txt. If an existing robots.txt is detected, then managed robots.txt will be prepended to the existing robots.txt. */
+  /** Deprecated. Use bot_preference_sync_enabled instead. */
   isRobotsTxtManaged?: boolean | null | undefined;
   /** Whether to use JavaScript Detection results submitted through the API for this zone. */
   jsdApiResultsEnabled?: boolean | null | undefined;
@@ -299,7 +305,9 @@ export interface BmSubscriptionConfigStaleZoneConfiguration {
 export interface BmSubscriptionConfig {
   /** Configure blocking behavior for supported personal AI agents. */
   aiAgents?: AiAgents | null | undefined;
-  /** Enable rule to block AI Scrapers and Crawlers. */
+  /** Deprecated temporary migration flag tracking zones opted out of AI bots managed-rule updates. */
+  aiBotsMigrationOptOut?: boolean | null | undefined;
+  /** Deprecated. Use ai_training, ai_search, and ai_user instead. */
   aiBotsProtection?: AiBotsProtection | null | undefined;
   /** Configure robots.txt policy for AI search bots. */
   aiSearch?: AiSearch | null | undefined;
@@ -309,7 +317,7 @@ export interface BmSubscriptionConfig {
   aiUser?: AiUser | null | undefined;
   /** Enable Bot Preference Sync for this zone. When enabled, Cloudflare can serve robots.txt content derived from the zone's AI Search, AI User, and AI Training preferences. */
   botPreferenceSyncEnabled?: boolean | null | undefined;
-  /** Specifies the Robots Access Control License variant to use. */
+  /** Deprecated Robots Access Control License variant used for managed robots.txt content. */
   cfRobotsVariant?: CfRobotsVariant | null | undefined;
   /** Enable rule to block content bots. When enabled, blocks automated traffic with low bot scores, excluding safe verified bot categories. Exceptions should be managed via skip rules. */
   contentBotsProtection?: ContentBotsProtection | null | undefined;
@@ -317,7 +325,7 @@ export interface BmSubscriptionConfig {
   crawlerProtection?: CrawlerProtection | null | undefined;
   /** Use lightweight, invisible JavaScript detections to improve Bot Management. [Learn more about JavaScript Detections](https://developers.cloudflare.com/bots/reference/javascript-detections/). */
   enableJs?: boolean | null | undefined;
-  /** Enable cloudflare managed robots.txt. If an existing robots.txt is detected, then managed robots.txt will be prepended to the existing robots.txt. */
+  /** Deprecated. Use bot_preference_sync_enabled instead. */
   isRobotsTxtManaged?: boolean | null | undefined;
   /** Whether to use JavaScript Detection results submitted through the API for this zone. */
   jsdApiResultsEnabled?: boolean | null | undefined;
@@ -362,7 +370,7 @@ export interface FeedbackReport {
 }
 export type ListFeedbackResponseResult = Array<FeedbackReport>;
 export type ListFeedbackResponse = ListFeedbackResponseResult;
-/** Enable rule to block AI Scrapers and Crawlers. */
+/** Deprecated. Use ai_training, ai_search, and ai_user instead. */
 export type UpdateBotManagementRequestAiBotsProtection = "block" | "disabled" | "only_on_ad_pages";
 /** Configure robots.txt policy for AI search bots. */
 export type UpdateBotManagementRequestAiSearch = "disabled" | "block" | "only_on_ad_pages";
@@ -374,7 +382,7 @@ export type UpdateBotManagementRequestAiTraining =
   | "only_on_ad_pages";
 /** Configure robots.txt policy for AI assistant and agent bots. */
 export type UpdateBotManagementRequestAiUser = "disabled" | "block" | "only_on_ad_pages";
-/** Specifies the Robots Access Control License variant to use. */
+/** Deprecated Robots Access Control License variant used for managed robots.txt content. */
 export type UpdateBotManagementRequestCfRobotsVariant = "off" | "policy_only";
 /** Enable rule to block content bots. When enabled, blocks automated traffic with low bot scores, excluding safe verified bot categories. Exceptions should be managed via skip rules. */
 export type UpdateBotManagementRequestContentBotsProtection = "block" | "disabled";
@@ -392,7 +400,9 @@ export interface UpdateBotManagementRequest {
   zoneId: string;
   /** Configure blocking behavior for supported personal AI agents. */
   aiAgents?: AiAgents | undefined;
-  /** Enable rule to block AI Scrapers and Crawlers. */
+  /** Deprecated temporary migration flag tracking zones opted out of AI bots managed-rule updates. */
+  aiBotsMigrationOptOut?: boolean | undefined;
+  /** Deprecated. Use ai_training, ai_search, and ai_user instead. */
   aiBotsProtection?: UpdateBotManagementRequestAiBotsProtection | (string & {}) | undefined;
   /** Configure robots.txt policy for AI search bots. */
   aiSearch?: UpdateBotManagementRequestAiSearch | (string & {}) | undefined;
@@ -402,7 +412,7 @@ export interface UpdateBotManagementRequest {
   aiUser?: UpdateBotManagementRequestAiUser | (string & {}) | undefined;
   /** Enable Bot Preference Sync for this zone. When enabled, Cloudflare can serve robots.txt content derived from the zone's AI Search, AI User, and AI Training preferences. */
   botPreferenceSyncEnabled?: boolean | undefined;
-  /** Specifies the Robots Access Control License variant to use. */
+  /** Deprecated Robots Access Control License variant used for managed robots.txt content. */
   cfRobotsVariant?: UpdateBotManagementRequestCfRobotsVariant | (string & {}) | undefined;
   /** Enable rule to block content bots. When enabled, blocks automated traffic with low bot scores, excluding safe verified bot categories. Exceptions should be managed via skip rules. */
   contentBotsProtection?:
@@ -413,7 +423,7 @@ export interface UpdateBotManagementRequest {
   crawlerProtection?: UpdateBotManagementRequestCrawlerProtection | (string & {}) | undefined;
   /** Use lightweight, invisible JavaScript detections to improve Bot Management. [Learn more about JavaScript Detections](https://developers.cloudflare.com/bots/reference/javascript-detections/). */
   enableJs?: boolean | undefined;
-  /** Enable cloudflare managed robots.txt. If an existing robots.txt is detected, then managed robots.txt will be prepended to the existing robots.txt. */
+  /** Deprecated. Use bot_preference_sync_enabled instead. */
   isRobotsTxtManaged?: boolean | undefined;
   /** Whether to use JavaScript Detection results submitted through the API for this zone. */
   jsdApiResultsEnabled?: boolean | undefined;
@@ -608,6 +618,9 @@ function __c3(j: number): any {
       return S.suspend(() =>
         S.Struct({
           aiAgents: S.optional(S.NullOr(__S(48, __c3, 0)).pipe(T.Body("ai_agents"))),
+          aiBotsMigrationOptOut: S.optional(
+            S.NullOr(S.Boolean).pipe(T.Body("ai_bots_migration_opt_out")),
+          ),
           aiBotsProtection: S.optional(S.NullOr(S.String).pipe(T.Body("ai_bots_protection"))),
           aiSearch: S.optional(S.NullOr(S.String).pipe(T.Body("ai_search"))),
           aiTraining: S.optional(S.NullOr(S.String).pipe(T.Body("ai_training"))),
@@ -643,6 +656,9 @@ function __c3(j: number): any {
       return S.suspend(() =>
         S.Struct({
           aiAgents: S.optional(S.NullOr(__S(48, __c3, 0)).pipe(T.Body("ai_agents"))),
+          aiBotsMigrationOptOut: S.optional(
+            S.NullOr(S.Boolean).pipe(T.Body("ai_bots_migration_opt_out")),
+          ),
           aiBotsProtection: S.optional(S.NullOr(S.String).pipe(T.Body("ai_bots_protection"))),
           aiSearch: S.optional(S.NullOr(S.String).pipe(T.Body("ai_search"))),
           aiTraining: S.optional(S.NullOr(S.String).pipe(T.Body("ai_training"))),
@@ -684,6 +700,9 @@ function __c3(j: number): any {
       return S.suspend(() =>
         S.Struct({
           aiAgents: S.optional(S.NullOr(__S(48, __c3, 0)).pipe(T.Body("ai_agents"))),
+          aiBotsMigrationOptOut: S.optional(
+            S.NullOr(S.Boolean).pipe(T.Body("ai_bots_migration_opt_out")),
+          ),
           aiBotsProtection: S.optional(S.NullOr(S.String).pipe(T.Body("ai_bots_protection"))),
           aiSearch: S.optional(S.NullOr(S.String).pipe(T.Body("ai_search"))),
           aiTraining: S.optional(S.NullOr(S.String).pipe(T.Body("ai_training"))),
@@ -735,6 +754,9 @@ function __c3(j: number): any {
       return S.suspend(() =>
         S.Struct({
           aiAgents: S.optional(S.NullOr(__S(48, __c3, 0)).pipe(T.Body("ai_agents"))),
+          aiBotsMigrationOptOut: S.optional(
+            S.NullOr(S.Boolean).pipe(T.Body("ai_bots_migration_opt_out")),
+          ),
           aiBotsProtection: S.optional(S.NullOr(S.String).pipe(T.Body("ai_bots_protection"))),
           aiSearch: S.optional(S.NullOr(S.String).pipe(T.Body("ai_search"))),
           aiTraining: S.optional(S.NullOr(S.String).pipe(T.Body("ai_training"))),
@@ -814,6 +836,7 @@ function __c5(j: number): any {
         S.Struct({
           zoneId: S.String.pipe(T.Label("zone_id")),
           aiAgents: S.optional(__S(48, __c3, 0).pipe(T.Body("ai_agents"))),
+          aiBotsMigrationOptOut: S.optional(S.Boolean.pipe(T.Body("ai_bots_migration_opt_out"))),
           aiBotsProtection: S.optional(S.String.pipe(T.Body("ai_bots_protection"))),
           aiSearch: S.optional(S.String.pipe(T.Body("ai_search"))),
           aiTraining: S.optional(S.String.pipe(T.Body("ai_training"))),

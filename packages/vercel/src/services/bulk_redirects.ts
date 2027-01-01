@@ -66,7 +66,7 @@ export class NotFound
       message: S.String,
       body: /*@__PURE__*/ S.optional(S.Unknown),
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
-    }).pipe(C.withBadRequestError),
+    }).pipe(C.withNotFoundError),
     [{ status: 404 }],
   )
 {
@@ -172,7 +172,7 @@ export interface EditRedirectResponse {
   version: DeleteRedirectsResponseBodyCase0Version;
 }
 export type GetRedirectsRequestDiffCase1 = "only";
-export type GetRedirectsRequestDiff = boolean | GetRedirectsRequestDiffCase1;
+export type GetRedirectsRequestDiff = boolean | GetRedirectsRequestDiffCase1 | (string & {});
 export type GetRedirectsRequestSortBy = "source" | "destination" | "statusCode";
 export type GetRedirectsRequestSortOrder = "asc" | "desc";
 export interface GetRedirectsRequest {
@@ -324,7 +324,7 @@ export const deleteRedirects: API.OperationMethod<
   VercelOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(0, __c0, 0) as any as S.Schema<DeleteRedirectsRequest>,
-  output: __S(1, __c0, 1) as any as S.Schema<DeleteRedirectsResponse>,
+  output: __S(4, __c0, 4) as any as S.Schema<DeleteRedirectsResponse>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: VercelServiceErrors,
   protocol: VercelProtocol,
@@ -341,8 +341,8 @@ export const editRedirect: API.OperationMethod<
   EditRedirectError,
   VercelOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(9, __c2, 1) as any as S.Schema<EditRedirectRequest>,
-  output: __S(16, __c4, 0) as any as S.Schema<EditRedirectResponse>,
+  input: __S(65, __c4, 1) as any as S.Schema<EditRedirectRequest>,
+  output: __S(32, __c2, 0) as any as S.Schema<EditRedirectResponse>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: VercelServiceErrors,
   protocol: VercelProtocol,
@@ -359,8 +359,8 @@ export const getRedirects: API.OperationMethod<
   GetRedirectsError,
   VercelOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(20, __c5, 0) as any as S.Schema<GetRedirectsRequest>,
-  output: __S(21, __c5, 1) as any as S.Schema<GetRedirectsResponse>,
+  input: __S(81, __c5, 1) as any as S.Schema<GetRedirectsRequest>,
+  output: __S(89, __c5, 9) as any as S.Schema<GetRedirectsResponse>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: VercelServiceErrors,
   protocol: VercelProtocol,
@@ -377,8 +377,8 @@ export const getVersions: API.OperationMethod<
   GetVersionsError,
   VercelOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(24, __c6, 0) as any as S.Schema<GetVersionsRequest>,
-  output: __S(26, __c6, 2) as any as S.Schema<GetVersionsResponse>,
+  input: __S(96, __c6, 0) as any as S.Schema<GetVersionsRequest>,
+  output: __S(98, __c6, 2) as any as S.Schema<GetVersionsResponse>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: VercelServiceErrors,
   protocol: VercelProtocol,
@@ -395,8 +395,8 @@ export const restoreRedirects: API.OperationMethod<
   RestoreRedirectsError,
   VercelOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(28, __c7, 0) as any as S.Schema<RestoreRedirectsRequest>,
-  output: __S(29, __c7, 1) as any as S.Schema<RestoreRedirectsResponse>,
+  input: __S(112, __c7, 0) as any as S.Schema<RestoreRedirectsRequest>,
+  output: __S(113, __c7, 1) as any as S.Schema<RestoreRedirectsResponse>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: VercelServiceErrors,
   protocol: VercelProtocol,
@@ -413,8 +413,8 @@ export const stageRedirects: API.OperationMethod<
   StageRedirectsError,
   VercelOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(34, __c8, 2) as any as S.Schema<StageRedirectsRequest>,
-  output: __S(16, __c4, 0) as any as S.Schema<StageRedirectsResponse>,
+  input: __S(131, __c8, 3) as any as S.Schema<StageRedirectsRequest>,
+  output: __S(32, __c2, 0) as any as S.Schema<StageRedirectsResponse>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: VercelServiceErrors,
   protocol: VercelProtocol,
@@ -431,8 +431,8 @@ export const updateVersion: API.OperationMethod<
   UpdateVersionError,
   VercelOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(36, __c9, 0) as any as S.Schema<UpdateVersionRequest>,
-  output: __S(37, __c9, 1) as any as S.Schema<UpdateVersionResponse>,
+  input: __S(144, __c9, 0) as any as S.Schema<UpdateVersionRequest>,
+  output: __S(145, __c9, 1) as any as S.Schema<UpdateVersionResponse>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: VercelServiceErrors,
   protocol: VercelProtocol,
@@ -451,11 +451,27 @@ function __c0(j: number): any {
           teamId: S.optional(S.String.pipe(T.Query())),
           slug: S.optional(S.String.pipe(T.Query())),
           name: S.optional(S.String),
-          redirects: __S(4, __c1, 0),
+          redirects: __S(48, __c3, 0),
         }).pipe(T.Http({ method: "DELETE", uri: "/v1/bulk-redirects", code: 200 })),
       ).annotate({ identifier: "DeleteRedirectsRequest" });
     case 1:
-      return S.suspend(() => S.Unknown.pipe(T.RawResponseRoot())).annotate({
+      return S.suspend(() =>
+        S.Struct({
+          alias: S.optional(S.String),
+          version: __S(17, __c1, 1),
+        }),
+      ).annotate({ identifier: "DeleteRedirectsResponseBodyCase0" });
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          alias: S.NullOr(S.Unknown),
+          version: __S(17, __c1, 1),
+        }),
+      ).annotate({ identifier: "DeleteRedirectsResponseBodyCase1" });
+    case 3:
+      return S.Union([__S(1, __c0, 1), __S(2, __c0, 2), __S(32, __c2, 0)]);
+    case 4:
+      return S.suspend(() => __S(3, __c0, 3).pipe(T.RawResponseRoot())).annotate({
         identifier: "DeleteRedirectsResponse",
       });
   }
@@ -463,10 +479,48 @@ function __c0(j: number): any {
 function __c1(j: number): any {
   switch (j) {
     case 0:
-      return S.Array(S.String);
+      return S.suspend(() =>
+        S.Struct({
+          id: S.String,
+          name: S.optional(S.String),
+          type: S.String,
+        }),
+      ).annotate({ identifier: "DeleteRedirectsResponseBodyCase0VersionCreator" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          alias: S.optional(S.String),
+          createdBy: S.String,
+          creator: S.optional(__S(16, __c1, 0)),
+          id: S.String,
+          isLive: S.optional(S.Boolean),
+          isStaging: S.optional(S.Boolean),
+          key: S.String,
+          lastModified: S.Number,
+          name: S.optional(S.String),
+          redirectCount: S.optional(S.Number),
+        }),
+      ).annotate({ identifier: "DeleteRedirectsResponseBodyCase0Version" });
   }
 }
 function __c2(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          alias: S.NullOr(S.String),
+          version: __S(17, __c1, 1),
+        }),
+      ).annotate({ identifier: "DeleteRedirectsResponseBodyCase2" });
+  }
+}
+function __c3(j: number): any {
+  switch (j) {
+    case 0:
+      return S.Array(S.String);
+  }
+}
+function __c4(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -487,59 +541,23 @@ function __c2(j: number): any {
           teamId: S.optional(S.String.pipe(T.Query())),
           slug: S.optional(S.String.pipe(T.Query())),
           name: S.optional(S.String),
-          redirect: __S(8, __c2, 0),
+          redirect: __S(64, __c4, 0),
           restore: S.optional(S.Boolean),
         }).pipe(T.Http({ method: "PATCH", uri: "/v1/bulk-redirects", code: 200 })),
       ).annotate({ identifier: "EditRedirectRequest" });
   }
 }
-function __c3(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          id: S.String,
-          name: S.optional(S.String),
-          type: S.String,
-        }),
-      ).annotate({ identifier: "DeleteRedirectsResponseBodyCase0VersionCreator" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          alias: S.optional(S.String),
-          createdBy: S.String,
-          creator: S.optional(__S(12, __c3, 0)),
-          id: S.String,
-          isLive: S.optional(S.Boolean),
-          isStaging: S.optional(S.Boolean),
-          key: S.String,
-          lastModified: S.Number,
-          name: S.optional(S.String),
-          redirectCount: S.optional(S.Number),
-        }),
-      ).annotate({ identifier: "DeleteRedirectsResponseBodyCase0Version" });
-  }
-}
-function __c4(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          alias: S.NullOr(S.String),
-          version: __S(13, __c3, 1),
-        }),
-      ).annotate({ identifier: "DeleteRedirectsResponseBodyCase2" });
-  }
-}
 function __c5(j: number): any {
   switch (j) {
     case 0:
+      return S.Union([S.Boolean, S.String]);
+    case 1:
       return S.suspend(() =>
         S.Struct({
           projectId: S.String.pipe(T.Query()),
           versionId: S.optional(S.String.pipe(T.Query())),
           q: S.optional(S.String.pipe(T.Query())),
-          diff: S.optional(S.Unknown.pipe(T.Query())),
+          diff: S.optional(__S(80, __c5, 0).pipe(T.Query())),
           page: S.optional(S.Number.pipe(T.Query())),
           per_page: S.optional(S.Number.pipe(T.Query())),
           sort_by: S.optional(S.String.pipe(T.Query())),
@@ -548,8 +566,51 @@ function __c5(j: number): any {
           slug: S.optional(S.String.pipe(T.Query())),
         }).pipe(T.Http({ method: "GET", uri: "/v1/bulk-redirects", code: 200 })),
       ).annotate({ identifier: "GetRedirectsRequest" });
-    case 1:
-      return S.suspend(() => S.Unknown.pipe(T.RawResponseRoot())).annotate({
+    case 2:
+      return S.Record(S.String, S.Unknown);
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          numPages: S.Number,
+          page: S.Number,
+          per_page: S.Number,
+        }),
+      ).annotate({ identifier: "GetRedirectsResponseBodyCase1Pagination" });
+    case 4:
+      return S.suspend(() =>
+        S.Struct({
+          caseSensitive: S.optional(S.Boolean),
+          destination: S.String,
+          permanent: S.optional(S.Boolean),
+          preserveQueryParams: S.optional(S.Boolean),
+          query: S.optional(S.Boolean),
+          sensitive: S.optional(S.Boolean),
+          source: S.String,
+          statusCode: S.optional(S.Number),
+        }),
+      ).annotate({ identifier: "GetRedirectsResponseBodyCase1RedirectsItem" });
+    case 5:
+      return S.Array(__S(84, __c5, 4));
+    case 6:
+      return S.suspend(() =>
+        S.Struct({
+          pagination: __S(83, __c5, 3),
+          redirects: __S(85, __c5, 5),
+          version: S.optional(__S(17, __c1, 1)),
+        }),
+      ).annotate({ identifier: "GetRedirectsResponseBodyCase1" });
+    case 7:
+      return S.suspend(() =>
+        S.Struct({
+          pagination: __S(83, __c5, 3),
+          redirects: __S(85, __c5, 5),
+          version: __S(17, __c1, 1),
+        }),
+      ).annotate({ identifier: "GetRedirectsResponseBodyCase2" });
+    case 8:
+      return S.Union([__S(82, __c5, 2), __S(86, __c5, 6), __S(87, __c5, 7)]);
+    case 9:
+      return S.suspend(() => __S(88, __c5, 8).pipe(T.RawResponseRoot())).annotate({
         identifier: "GetRedirectsResponse",
       });
   }
@@ -565,11 +626,11 @@ function __c6(j: number): any {
         }).pipe(T.Http({ method: "GET", uri: "/v1/bulk-redirects/versions", code: 200 })),
       ).annotate({ identifier: "GetVersionsRequest" });
     case 1:
-      return S.Array(__S(13, __c3, 1));
+      return S.Array(__S(17, __c1, 1));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          versions: __S(25, __c6, 1),
+          versions: __S(97, __c6, 1),
         }),
       ).annotate({ identifier: "GetVersionsResponse" });
   }
@@ -583,15 +644,15 @@ function __c7(j: number): any {
           teamId: S.optional(S.String.pipe(T.Query())),
           slug: S.optional(S.String.pipe(T.Query())),
           name: S.optional(S.String),
-          redirects: __S(4, __c1, 0),
+          redirects: __S(48, __c3, 0),
         }).pipe(T.Http({ method: "POST", uri: "/v1/bulk-redirects/restore", code: 200 })),
       ).annotate({ identifier: "RestoreRedirectsRequest" });
     case 1:
       return S.suspend(() =>
         S.Struct({
-          failedToRestore: __S(4, __c1, 0),
-          restored: __S(4, __c1, 0),
-          version: __S(13, __c3, 1),
+          failedToRestore: __S(48, __c3, 0),
+          restored: __S(48, __c3, 0),
+          version: __S(17, __c1, 1),
         }),
       ).annotate({ identifier: "RestoreRedirectsResponse" });
   }
@@ -599,20 +660,22 @@ function __c7(j: number): any {
 function __c8(j: number): any {
   switch (j) {
     case 0:
+      return S.Union([S.Number, S.String]);
+    case 1:
       return S.suspend(() =>
         S.Struct({
           source: S.String,
           destination: S.String,
-          statusCode: S.optional(S.Unknown),
+          statusCode: S.optional(__S(128, __c8, 0)),
           permanent: S.optional(S.Boolean),
           caseSensitive: S.optional(S.Boolean),
           query: S.optional(S.Boolean),
           preserveQueryParams: S.optional(S.Boolean),
         }),
       ).annotate({ identifier: "StageRedirectsRequestRedirectsItem" });
-    case 1:
-      return S.Array(__S(32, __c8, 0));
     case 2:
+      return S.Array(__S(129, __c8, 1));
+    case 3:
       return S.suspend(() =>
         S.Struct({
           teamId: S.optional(S.String.pipe(T.Query())),
@@ -620,7 +683,7 @@ function __c8(j: number): any {
           projectId: S.String,
           overwrite: S.optional(S.Boolean),
           name: S.optional(S.String),
-          redirects: S.optional(__S(33, __c8, 1)),
+          redirects: S.optional(__S(130, __c8, 2)),
         }).pipe(T.Http({ method: "PUT", uri: "/v1/bulk-redirects", code: 200 })),
       ).annotate({ identifier: "StageRedirectsRequest" });
   }
@@ -641,7 +704,7 @@ function __c9(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          version: __S(13, __c3, 1),
+          version: __S(17, __c1, 1),
         }),
       ).annotate({ identifier: "UpdateVersionResponse" });
   }

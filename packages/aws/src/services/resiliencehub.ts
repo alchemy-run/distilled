@@ -3,6 +3,7 @@ import * as S from "@distilled.cloud/core/schema-lite";
 import * as __L from "@distilled.cloud/core/schema-lite";
 import * as TxXray from "@distilled.cloud/core/telemetry-xray";
 import type * as HttpClient from "effect/http/HttpClient";
+import type * as redacted from "effect/Redacted";
 import * as C from "../category.ts";
 import type { Credentials } from "../credentials.ts";
 import type { CommonErrors } from "../errors.ts";
@@ -10,6 +11,7 @@ import { AwsServiceErrors } from "../errors.ts";
 import { AwsProtocol } from "../protocol.ts";
 import type { RegionInput } from "../region.ts";
 import { Retry } from "../retry.ts";
+import { SensitiveString } from "../sensitive.ts";
 import * as T from "../traits.ts";
 // Schema table, filled on first reach (see __S at the end).
 const __s: any[] = [];
@@ -124,7 +126,7 @@ export class ResourceNotFoundException
       resourceType: /*@__PURE__*/ S.optional(S.String),
     },
     /*@__PURE__*/ T.HttpError(404),
-  ).pipe(C.withBadRequestError) {}
+  ).pipe(C.withNotFoundError) {}
 export class ServiceQuotaExceededException
   extends /*@__PURE__*/ S.TaggedError<ServiceQuotaExceededException>()(
     "ServiceQuotaExceededException",
@@ -255,7 +257,7 @@ export interface BatchUpdateRecommendationStatusResponse {
 export type EntityDescription = string;
 export type TagKey = string;
 export type TagValue = string;
-export type TagMap = { [key: string]: string | undefined };
+export type TagMap = { [key: string]: redacted.Redacted<string> | undefined };
 export type ClientToken = string;
 export type AppAssessmentScheduleType = "Disabled" | "Daily" | (string & {});
 export type PermissionModelType = "LegacyIAMUser" | "RoleBased" | (string & {});
@@ -278,7 +280,7 @@ export interface CreateAppRequest {
   name: string;
   description?: string | undefined;
   policyArn?: string | undefined;
-  tags?: { [key: string]: string | undefined } | undefined;
+  tags?: { [key: string]: redacted.Redacted<string> | undefined } | undefined;
   clientToken?: string | undefined;
   assessmentSchedule?: AppAssessmentScheduleType | undefined;
   permissionModel?: PermissionModel | undefined;
@@ -306,7 +308,7 @@ export interface App {
   lastAppComplianceEvaluationTime?: Date | undefined;
   resiliencyScore?: number | undefined;
   lastResiliencyScoreEvaluationTime?: Date | undefined;
-  tags?: { [key: string]: string | undefined } | undefined;
+  tags?: { [key: string]: redacted.Redacted<string> | undefined } | undefined;
   assessmentSchedule?: AppAssessmentScheduleType | undefined;
   permissionModel?: PermissionModel | undefined;
   eventSubscriptions?: EventSubscription[] | undefined;
@@ -393,7 +395,7 @@ export interface CreateRecommendationTemplateRequest {
   assessmentArn: string;
   name: string;
   clientToken?: string | undefined;
-  tags?: { [key: string]: string | undefined } | undefined;
+  tags?: { [key: string]: redacted.Redacted<string> | undefined } | undefined;
   bucketName?: string | undefined;
 }
 export interface S3Location {
@@ -419,7 +421,7 @@ export interface RecommendationTemplate {
   name: string;
   startTime?: Date | undefined;
   endTime?: Date | undefined;
-  tags?: { [key: string]: string | undefined } | undefined;
+  tags?: { [key: string]: redacted.Redacted<string> | undefined } | undefined;
   needsReplacements?: boolean | undefined;
 }
 export interface CreateRecommendationTemplateResponse {
@@ -452,7 +454,7 @@ export interface CreateResiliencyPolicyRequest {
   tier: ResiliencyPolicyTier;
   policy: { [key: string]: FailurePolicy | undefined };
   clientToken?: string | undefined;
-  tags?: { [key: string]: string | undefined } | undefined;
+  tags?: { [key: string]: redacted.Redacted<string> | undefined } | undefined;
 }
 export type EstimatedCostTier = "L1" | "L2" | "L3" | "L4" | (string & {});
 export interface ResiliencyPolicy {
@@ -464,7 +466,7 @@ export interface ResiliencyPolicy {
   estimatedCostTier?: EstimatedCostTier | undefined;
   policy?: { [key: string]: FailurePolicy | undefined } | undefined;
   creationTime?: Date | undefined;
-  tags?: { [key: string]: string | undefined } | undefined;
+  tags?: { [key: string]: redacted.Redacted<string> | undefined } | undefined;
 }
 export interface CreateResiliencyPolicyResponse {
   policy: ResiliencyPolicy;
@@ -641,7 +643,7 @@ export interface AppAssessment {
   assessmentName?: string | undefined;
   assessmentArn: string;
   policy?: ResiliencyPolicy | undefined;
-  tags?: { [key: string]: string | undefined } | undefined;
+  tags?: { [key: string]: redacted.Redacted<string> | undefined } | undefined;
   resourceErrorsDetails?: ResourceErrorsDetails | undefined;
   versionName?: string | undefined;
   driftStatus?: DriftStatus | undefined;
@@ -1243,7 +1245,7 @@ export interface ListTagsForResourceRequest {
   resourceArn: string;
 }
 export interface ListTagsForResourceResponse {
-  tags?: { [key: string]: string | undefined } | undefined;
+  tags?: { [key: string]: redacted.Redacted<string> | undefined } | undefined;
 }
 export interface ListTestRecommendationsRequest {
   nextToken?: string | undefined;
@@ -1352,7 +1354,7 @@ export interface StartAppAssessmentRequest {
   appVersion: string;
   assessmentName: string;
   clientToken?: string | undefined;
-  tags?: { [key: string]: string | undefined } | undefined;
+  tags?: { [key: string]: redacted.Redacted<string> | undefined } | undefined;
 }
 export interface StartAppAssessmentResponse {
   assessment: AppAssessment;
@@ -1376,13 +1378,13 @@ export interface StartResourceGroupingRecommendationTaskResponse {
 }
 export interface TagResourceRequest {
   resourceArn: string;
-  tags: { [key: string]: string | undefined };
+  tags: { [key: string]: redacted.Redacted<string> | undefined };
 }
 export interface TagResourceResponse {}
-export type TagKeyList = string[];
+export type TagKeyList = redacted.Redacted<string>[];
 export interface UntagResourceRequest {
   resourceArn: string;
-  tagKeys: string[];
+  tagKeys: redacted.Redacted<string>[];
 }
 export interface UntagResourceResponse {}
 export interface UpdateAppRequest {
@@ -3629,7 +3631,7 @@ export const untagResource: API.OperationMethod<
   UntagResourceError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1280, __c80, 0) as any as S.Schema<UntagResourceRequest>,
+  input: __S(1281, __c80, 1) as any as S.Schema<UntagResourceRequest>,
   output: __S(1264, __c79, 0) as any as S.Schema<UntagResourceResponse>,
   errors: [
     AccessDeniedException,
@@ -3878,7 +3880,7 @@ function __c1(j: number): any {
 function __c2(j: number): any {
   switch (j) {
     case 0:
-      return S.Record(S.String, /*@__PURE__*/ S.String.pipe(S.optional));
+      return S.Record(S.String, /*@__PURE__*/ SensitiveString.pipe(S.optional));
   }
 }
 function __c3(j: number): any {
@@ -5867,10 +5869,12 @@ function __c79(j: number): any {
 function __c80(j: number): any {
   switch (j) {
     case 0:
+      return S.Array(SensitiveString);
+    case 1:
       return S.suspend(() =>
         S.Struct({
           resourceArn: S.String.pipe(T.HttpLabel("resourceArn")),
-          tagKeys: __S(16, __c1, 0).pipe(T.HttpQuery("tagKeys")),
+          tagKeys: __S(1280, __c80, 0).pipe(T.HttpQuery("tagKeys")),
         }).pipe(
           T.all(
             T.Http({ method: "DELETE", uri: "/tags/{resourceArn}" }),

@@ -4,6 +4,7 @@ import * as C from "@distilled.cloud/core/category";
 import * as S from "@distilled.cloud/core/schema-lite";
 import * as __L from "@distilled.cloud/core/schema-lite";
 import type * as Duration from "effect/Duration";
+import type * as Redacted from "effect/Redacted";
 import { NamespaceLabsServiceErrors } from "../errors.ts";
 import { paginateCursor } from "../pagination.ts";
 import {
@@ -81,7 +82,7 @@ export class NotFound
       message: S.String,
       body: S.Unknown,
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
-    }).pipe(C.withBadRequestError),
+    }).pipe(C.withNotFoundError),
     [{ status: 404 }],
   )
 {
@@ -146,7 +147,7 @@ export type ExpirationEnforcement =
   | (string & {});
 export interface GetDefaultPolicyResponse {
   /** The current revision. */
-  revision: string;
+  revision: bigint;
   /** The default expiration duration that is applied to newly created images. After this duration the image becomes inaccessible and the underlying blobs are deleted. Not set means no default policy is configured. Note: In JSON format, the Duration type is encoded as a string rather than an object, where the string ends in the suffix "s" (indicating seconds) and is preceded by the number of seconds, with nanoseconds expressed as fractional seconds. */
   defaultExpiration?: string | undefined;
   /** Controls whether expiration is enforced. */
@@ -158,12 +159,12 @@ export interface GetImageRequest {
   /** The reference to the image. Can be either a tag or a digest. Digests have the form sha256:<hash>. */
   reference?: string | undefined;
 }
-export type StringMap = { [key: string]: string | undefined };
+export type LongMap = { [key: string]: bigint | undefined };
 export interface ImageSizes {
   /** Total size of the image in bytes. */
-  total: string;
+  total: bigint;
   /** Size per platform in bytes. Keys are platform identifiers (e.g., "linux/amd64"). */
-  perPlatform: StringMap;
+  perPlatform: LongMap;
 }
 /** Labels are key/value pairs attached to entities such as tenants. */
 export interface Label {
@@ -201,11 +202,35 @@ export interface GetRepositoryPolicyRequest {
 }
 export interface GetRepositoryPolicyResponse {
   /** The current revision. */
-  revision: string;
+  revision: bigint;
   /** The expiration duration that is applied to newly created images in this repository. Not set means the default policy is used. Note: In JSON format, the Duration type is encoded as a string rather than an object, where the string ends in the suffix "s" (indicating seconds) and is preceded by the number of seconds, with nanoseconds expressed as fractional seconds. */
   expiration?: string | undefined;
   /** Controls whether expiration is enforced for this repository. */
   expirationEnforcement: ExpirationEnforcement;
+}
+export type RegistryAuthType =
+  | "REGISTRY_AUTH_TYPE_UNSPECIFIED"
+  | "REGISTRY_AUTH_TYPE_BASIC"
+  | (string & {});
+export interface IssueRegistryCredentialRequest {
+  /** Required. The type of credential to issue. */
+  authType?: RegistryAuthType | undefined;
+  /** How long the credential remains valid. Defaults to, and may not exceed, one hour. */
+  duration?: string | undefined;
+  /** Optional. Restricts the credential to one repository, such as `myapp` for `nscr.io/<workspace>/myapp`, with the caller's actions on it. */
+  repository?: string | undefined;
+}
+export interface BasicAuth {
+  username: string;
+  password: Redacted.Redacted<string>;
+}
+export interface IssueRegistryCredentialResponse {
+  /** The type of the issued credential, matching the request. */
+  authType: RegistryAuthType;
+  /** Set when `auth_type` is `REGISTRY_AUTH_TYPE_BASIC`. */
+  basicAuth?: BasicAuth | undefined;
+  /** When the credential stops being accepted. */
+  expiresAt?: string | undefined;
 }
 export type StringMatcherOperator = "OPERATOR_UNKNOWN" | "IS_ANY_OF" | "IS_NOT" | (string & {});
 export interface StringMatcher {
@@ -225,7 +250,7 @@ export interface ListImagesRequest {
   /** If a previous response returned a `pagination_cursor`, it can be specified to continue reading results with the same arguments as the original call. */
   paginationCursor?: string | undefined;
   /** The maximum number of entries to return as part of this ListImages request. A maximum number of entries may also be specified when `pagination_cursor` is set. We won't return more than `max_entries`, but may return fewer. */
-  maxEntries?: string | undefined;
+  maxEntries?: bigint | undefined;
   /** Filter images by repository name. If not specified, images from all repositories are returned. */
   matchRepository?: StringMatcher | undefined;
   /** Filter images by creation timestamp range. */
@@ -245,7 +270,7 @@ export interface ListRepositoriesRequest {
   /** If a previous response returned a `pagination_cursor`, it can be specified to continue reading results with the same arguments as the original call. */
   paginationCursor?: string | undefined;
   /** The maximum number of entries to return as part of this ListRepositories request. A maximum number of entries may also be specified when `pagination_cursor` is set. We won't return more than `max_entries`, but may return fewer. */
-  maxEntries?: string | undefined;
+  maxEntries?: bigint | undefined;
 }
 export interface Repository {
   /** The name of the repository. */
@@ -288,7 +313,7 @@ export interface ListTagsRequest {
   /** If a previous response returned a `pagination_cursor`, it can be specified to continue reading results with the same arguments as the original call. */
   paginationCursor?: string | undefined;
   /** The maximum number of entries to return as part of this ListTags request. A maximum number of entries may also be specified when `pagination_cursor` is set. We won't return more than `max_entries`, but may return fewer. */
-  maxEntries?: string | undefined;
+  maxEntries?: bigint | undefined;
   /** The repository to list tags from. */
   repository?: string | undefined;
 }
@@ -310,7 +335,7 @@ export interface ListTagVersionsRequest {
   /** If a previous response returned a `pagination_cursor`, it can be specified to continue reading results with the same arguments as the original call. */
   paginationCursor?: string | undefined;
   /** The maximum number of entries to return as part of this ListTagVersions request. A maximum number of entries may also be specified when `pagination_cursor` is set. We won't return more than `max_entries`, but may return fewer. */
-  maxEntries?: string | undefined;
+  maxEntries?: bigint | undefined;
   /** The repository containing the tag. */
   repository?: string | undefined;
   /** The tag to list versions for. */
@@ -356,7 +381,7 @@ export interface UnshareImageRequest {
 export interface UnshareImageResponse {}
 export interface UpdateDefaultPolicyRequest {
   /** Only update if revision matches. */
-  revision?: string | undefined;
+  revision?: bigint | undefined;
   /** The new default expiration duration for newly created images. A duration of at least 4h (=14400s) is required. In order to apply the expiration retroactively to existing images reach out to `support@namespace.so`. Note: In JSON format, the Duration type is encoded as a string rather than an object, where the string ends in the suffix "s" (indicating seconds) and is preceded by the number of seconds, with nanoseconds expressed as fractional seconds. */
   defaultExpiration?: string | undefined;
   /** Controls whether expiration is enforced. */
@@ -383,7 +408,7 @@ export interface UpdateRepositoryPolicyRequest {
   /** The repository to configure. */
   repository?: string | undefined;
   /** Only update if revision matches. */
-  revision?: string | undefined;
+  revision?: bigint | undefined;
   /** The expiration duration for newly created images in this repository. A duration of at least 4h (=14400s) is required. If set, this overrides the default policy for images pushed to this repository. If not set, the default policy is used. Note: In JSON format, the Duration type is encoded as a string rather than an object, where the string ends in the suffix "s" (indicating seconds) and is preceded by the number of seconds, with nanoseconds expressed as fractional seconds. */
   expiration?: string | undefined;
   /** Controls whether expiration is enforced for this repository. */
@@ -406,8 +431,8 @@ export const getDefaultPolicy: API.OperationMethod<
   GetDefaultPolicyError,
   NamespaceLabsOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(112, __c14, 0) as any as S.Schema<GetDefaultPolicyRequest>,
-  output: __S(113, __c14, 1) as any as S.Schema<GetDefaultPolicyResponse>,
+  input: __S(120, __c15, 0) as any as S.Schema<GetDefaultPolicyRequest>,
+  output: __S(121, __c15, 1) as any as S.Schema<GetDefaultPolicyResponse>,
   errors: [
     InvalidArgument,
     FailedPrecondition,
@@ -440,8 +465,8 @@ export const getImage: API.OperationMethod<
   GetImageError,
   NamespaceLabsOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(120, __c15, 0) as any as S.Schema<GetImageRequest>,
-  output: __S(121, __c15, 1) as any as S.Schema<GetImageResponse>,
+  input: __S(128, __c16, 0) as any as S.Schema<GetImageRequest>,
+  output: __S(129, __c16, 1) as any as S.Schema<GetImageResponse>,
   errors: [
     InvalidArgument,
     FailedPrecondition,
@@ -474,8 +499,8 @@ export const getRepositoryPolicy: API.OperationMethod<
   GetRepositoryPolicyError,
   NamespaceLabsOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(144, __c18, 0) as any as S.Schema<GetRepositoryPolicyRequest>,
-  output: __S(145, __c18, 1) as any as S.Schema<GetRepositoryPolicyResponse>,
+  input: __S(152, __c19, 0) as any as S.Schema<GetRepositoryPolicyRequest>,
+  output: __S(153, __c19, 1) as any as S.Schema<GetRepositoryPolicyResponse>,
   errors: [
     InvalidArgument,
     FailedPrecondition,
@@ -490,6 +515,40 @@ export const getRepositoryPolicy: API.OperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "GetRepositoryPolicy",
+}));
+
+export type IssueRegistryCredentialError =
+  | InvalidArgument
+  | FailedPrecondition
+  | Unauthenticated
+  | PermissionDenied
+  | NotFound
+  | AlreadyExists
+  | ResourceExhausted
+  | NamespaceLabsOpError;
+/** Issues a short-lived credential of the requested type for the workspace's container registries, such as HTTP basic auth for a Docker credential helper. The credential carries only the caller's container registry permissions. When the caller authenticates as a workload, such as a Namespace instance, the credential keeps the workload's identity and location, so registry operations are attributed to the workload and served from its site. ### Errors - If `auth_type` is unspecified, `duration` is negative or longer than one hour, or `repository` contains a wildcard, an `InvalidArgument` status is returned. - If the caller has no container registry permissions, or none on `repository`, a `PermissionDenied` status is returned. */
+export const issueRegistryCredential: API.OperationMethod<
+  IssueRegistryCredentialRequest,
+  IssueRegistryCredentialResponse,
+  IssueRegistryCredentialError,
+  NamespaceLabsOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(0, __c0, 0) as any as S.Schema<IssueRegistryCredentialRequest>,
+  output: __S(2, __c0, 2) as any as S.Schema<IssueRegistryCredentialResponse>,
+  errors: [
+    InvalidArgument,
+    FailedPrecondition,
+    Unauthenticated,
+    PermissionDenied,
+    NotFound,
+    AlreadyExists,
+    ResourceExhausted,
+  ],
+  serviceErrors: NamespaceLabsServiceErrors,
+  protocol: NamespaceLabsProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "IssueRegistryCredential",
 }));
 
 export type ListImagesError =
@@ -510,8 +569,8 @@ export const listImages: API.PaginatedOperationMethod<
   Image
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(1, __c0, 1) as any as S.Schema<ListImagesRequest>,
-    output: __S(3, __c0, 3) as any as S.Schema<ListImagesResponse>,
+    input: __S(9, __c1, 1) as any as S.Schema<ListImagesRequest>,
+    output: __S(11, __c1, 3) as any as S.Schema<ListImagesResponse>,
     errors: [
       InvalidArgument,
       FailedPrecondition,
@@ -554,8 +613,8 @@ export const listRepositories: API.PaginatedOperationMethod<
   Repository
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(16, __c2, 0) as any as S.Schema<ListRepositoriesRequest>,
-    output: __S(19, __c2, 3) as any as S.Schema<ListRepositoriesResponse>,
+    input: __S(24, __c3, 0) as any as S.Schema<ListRepositoriesRequest>,
+    output: __S(27, __c3, 3) as any as S.Schema<ListRepositoriesResponse>,
     errors: [
       InvalidArgument,
       FailedPrecondition,
@@ -596,8 +655,8 @@ export const listSharedImages: API.OperationMethod<
   ListSharedImagesError,
   NamespaceLabsOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(24, __c3, 0) as any as S.Schema<ListSharedImagesRequest>,
-  output: __S(26, __c3, 2) as any as S.Schema<ListSharedImagesResponse>,
+  input: __S(32, __c4, 0) as any as S.Schema<ListSharedImagesRequest>,
+  output: __S(34, __c4, 2) as any as S.Schema<ListSharedImagesResponse>,
   errors: [
     InvalidArgument,
     FailedPrecondition,
@@ -632,8 +691,8 @@ export const listTags: API.PaginatedOperationMethod<
   Tag
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(40, __c5, 0) as any as S.Schema<ListTagsRequest>,
-    output: __S(41, __c5, 1) as any as S.Schema<ListTagsResponse>,
+    input: __S(48, __c6, 0) as any as S.Schema<ListTagsRequest>,
+    output: __S(49, __c6, 1) as any as S.Schema<ListTagsResponse>,
     errors: [
       InvalidArgument,
       FailedPrecondition,
@@ -676,8 +735,8 @@ export const listTagVersions: API.PaginatedOperationMethod<
   Tag
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(56, __c7, 0) as any as S.Schema<ListTagVersionsRequest>,
-    output: __S(57, __c7, 1) as any as S.Schema<ListTagVersionsResponse>,
+    input: __S(64, __c8, 0) as any as S.Schema<ListTagVersionsRequest>,
+    output: __S(65, __c8, 1) as any as S.Schema<ListTagVersionsResponse>,
     errors: [
       InvalidArgument,
       FailedPrecondition,
@@ -718,8 +777,8 @@ export const shareImage: API.OperationMethod<
   ShareImageError,
   NamespaceLabsOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(64, __c8, 0) as any as S.Schema<ShareImageRequest>,
-  output: __S(32, __c4, 0) as any as S.Schema<ShareImageResponse>,
+  input: __S(72, __c9, 0) as any as S.Schema<ShareImageRequest>,
+  output: __S(40, __c5, 0) as any as S.Schema<ShareImageResponse>,
   errors: [
     InvalidArgument,
     FailedPrecondition,
@@ -752,8 +811,8 @@ export const unshareImage: API.OperationMethod<
   UnshareImageError,
   NamespaceLabsOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(72, __c9, 0) as any as S.Schema<UnshareImageRequest>,
-  output: __S(80, __c10, 0) as any as S.Schema<UnshareImageResponse>,
+  input: __S(80, __c10, 0) as any as S.Schema<UnshareImageRequest>,
+  output: __S(88, __c11, 0) as any as S.Schema<UnshareImageResponse>,
   errors: [
     InvalidArgument,
     FailedPrecondition,
@@ -786,8 +845,8 @@ export const updateDefaultPolicy: API.OperationMethod<
   UpdateDefaultPolicyError,
   NamespaceLabsOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(88, __c11, 0) as any as S.Schema<UpdateDefaultPolicyRequest>,
-  output: __S(80, __c10, 0) as any as S.Schema<UpdateDefaultPolicyResponse>,
+  input: __S(96, __c12, 0) as any as S.Schema<UpdateDefaultPolicyRequest>,
+  output: __S(88, __c11, 0) as any as S.Schema<UpdateDefaultPolicyResponse>,
   errors: [
     InvalidArgument,
     FailedPrecondition,
@@ -820,8 +879,8 @@ export const updateImageLifetime: API.OperationMethod<
   UpdateImageLifetimeError,
   NamespaceLabsOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(96, __c12, 0) as any as S.Schema<UpdateImageLifetimeRequest>,
-  output: __S(97, __c12, 1) as any as S.Schema<UpdateImageLifetimeResponse>,
+  input: __S(104, __c13, 0) as any as S.Schema<UpdateImageLifetimeRequest>,
+  output: __S(105, __c13, 1) as any as S.Schema<UpdateImageLifetimeResponse>,
   errors: [
     InvalidArgument,
     FailedPrecondition,
@@ -854,8 +913,8 @@ export const updateRepositoryPolicy: API.OperationMethod<
   UpdateRepositoryPolicyError,
   NamespaceLabsOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(104, __c13, 0) as any as S.Schema<UpdateRepositoryPolicyRequest>,
-  output: __S(80, __c10, 0) as any as S.Schema<UpdateRepositoryPolicyResponse>,
+  input: __S(112, __c14, 0) as any as S.Schema<UpdateRepositoryPolicyRequest>,
+  output: __S(88, __c11, 0) as any as S.Schema<UpdateRepositoryPolicyResponse>,
   errors: [
     InvalidArgument,
     FailedPrecondition,
@@ -878,6 +937,39 @@ function __c0(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          authType: S.optional(S.String),
+          duration: S.optional(S.String),
+          repository: S.optional(S.String),
+        }).pipe(
+          T.Http({
+            method: "POST",
+            uri: "/namespace.cloud.registry.v1beta.ContainerRegistryService/IssueRegistryCredential",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "IssueRegistryCredentialRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          username: S.String.pipe(S.withDecodingDefaultKey("")),
+          password: S.String.pipe(T.SensitiveValue({})).pipe(S.withDecodingDefaultKey("")),
+        }),
+      ).annotate({ identifier: "BasicAuth" });
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          authType: S.String.pipe(S.withDecodingDefaultKey("REGISTRY_AUTH_TYPE_UNSPECIFIED")),
+          basicAuth: S.optional(__S(1, __c0, 1)),
+          expiresAt: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "IssueRegistryCredentialResponse" });
+  }
+}
+function __c1(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
           after: S.optional(S.String),
           before: S.optional(S.String),
         }),
@@ -886,10 +978,10 @@ function __c0(j: number): any {
       return S.suspend(() =>
         S.Struct({
           paginationCursor: S.optional(S.String),
-          maxEntries: S.optional(S.String),
-          matchRepository: S.optional(__S(8, __c1, 0)),
-          createdAt: S.optional(__S(0, __c0, 0)),
-          expiresAt: S.optional(__S(0, __c0, 0)),
+          maxEntries: S.optional(S.BigInt.pipe(T.BigIntString())),
+          matchRepository: S.optional(__S(16, __c2, 0)),
+          createdAt: S.optional(__S(8, __c1, 0)),
+          expiresAt: S.optional(__S(8, __c1, 0)),
           deletionFilter: S.optional(S.String),
         }).pipe(
           T.Http({
@@ -900,25 +992,14 @@ function __c0(j: number): any {
         ),
       ).annotate({ identifier: "ListImagesRequest" });
     case 2:
-      return S.Array(__S(140, __c17, 4));
+      return S.Array(__S(148, __c18, 4));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          images: __S(2, __c0, 2),
-          paginationCursor: S.String,
+          images: __S(10, __c1, 2).pipe(S.withDecodingDefaultKey([])),
+          paginationCursor: S.String.pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "ListImagesResponse" });
-  }
-}
-function __c1(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          values: S.optional(__S(128, __c16, 0)),
-          op: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "StringMatcher" });
   }
 }
 function __c2(j: number): any {
@@ -926,8 +1007,19 @@ function __c2(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          values: S.optional(__S(136, __c17, 0)),
+          op: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "StringMatcher" });
+  }
+}
+function __c3(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
           paginationCursor: S.optional(S.String),
-          maxEntries: S.optional(S.String),
+          maxEntries: S.optional(S.BigInt.pipe(T.BigIntString())),
         }).pipe(
           T.Http({
             method: "POST",
@@ -939,27 +1031,27 @@ function __c2(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          name: S.String,
+          name: S.String.pipe(S.withDecodingDefaultKey("")),
           lastPush: S.optional(S.String),
         }),
       ).annotate({ identifier: "Repository" });
     case 2:
-      return S.Array(__S(17, __c2, 1));
+      return S.Array(__S(25, __c3, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          repositories: __S(18, __c2, 2),
-          paginationCursor: S.String,
+          repositories: __S(26, __c3, 2).pipe(S.withDecodingDefaultKey([])),
+          paginationCursor: S.String.pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "ListRepositoriesResponse" });
   }
 }
-function __c3(j: number): any {
+function __c4(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          matchRepositories: S.optional(__S(8, __c1, 0)),
+          matchRepositories: S.optional(__S(16, __c2, 0)),
           matchVisibility: S.optional(S.String),
         }).pipe(
           T.Http({
@@ -970,29 +1062,13 @@ function __c3(j: number): any {
         ),
       ).annotate({ identifier: "ListSharedImagesRequest" });
     case 1:
-      return S.Array(__S(32, __c4, 0));
+      return S.Array(__S(40, __c5, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          sharedImages: __S(25, __c3, 1),
+          sharedImages: __S(33, __c4, 1).pipe(S.withDecodingDefaultKey([])),
         }),
       ).annotate({ identifier: "ListSharedImagesResponse" });
-  }
-}
-function __c4(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          id: S.String,
-          sharedRepository: S.String,
-          sharedDigest: S.String,
-          expiresAt: S.optional(S.String),
-          imageRef: S.String,
-          visibility: S.String,
-          suffix: S.String,
-        }),
-      ).annotate({ identifier: "SharedImage" });
   }
 }
 function __c5(j: number): any {
@@ -1000,8 +1076,24 @@ function __c5(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          id: S.String.pipe(S.withDecodingDefaultKey("")),
+          sharedRepository: S.String.pipe(S.withDecodingDefaultKey("")),
+          sharedDigest: S.String.pipe(S.withDecodingDefaultKey("")),
+          expiresAt: S.optional(S.String),
+          imageRef: S.String.pipe(S.withDecodingDefaultKey("")),
+          visibility: S.String.pipe(S.withDecodingDefaultKey("UNKNOWN_VISIBILITY")),
+          suffix: S.String.pipe(S.withDecodingDefaultKey("")),
+        }),
+      ).annotate({ identifier: "SharedImage" });
+  }
+}
+function __c6(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
           paginationCursor: S.optional(S.String),
-          maxEntries: S.optional(S.String),
+          maxEntries: S.optional(S.BigInt.pipe(T.BigIntString())),
           repository: S.optional(S.String),
         }).pipe(
           T.Http({
@@ -1014,24 +1106,10 @@ function __c5(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          tags: __S(49, __c6, 1),
-          paginationCursor: S.String,
+          tags: __S(57, __c7, 1).pipe(S.withDecodingDefaultKey([])),
+          paginationCursor: S.String.pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "ListTagsResponse" });
-  }
-}
-function __c6(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          tag: S.String,
-          image: S.optional(__S(140, __c17, 4)),
-          createdAt: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "Tag" });
-    case 1:
-      return S.Array(__S(48, __c6, 0));
   }
 }
 function __c7(j: number): any {
@@ -1039,8 +1117,22 @@ function __c7(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          tag: S.String.pipe(S.withDecodingDefaultKey("")),
+          image: S.optional(__S(148, __c18, 4)),
+          createdAt: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "Tag" });
+    case 1:
+      return S.Array(__S(56, __c7, 0));
+  }
+}
+function __c8(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
           paginationCursor: S.optional(S.String),
-          maxEntries: S.optional(S.String),
+          maxEntries: S.optional(S.BigInt.pipe(T.BigIntString())),
           repository: S.optional(S.String),
           tag: S.optional(S.String),
         }).pipe(
@@ -1054,13 +1146,13 @@ function __c7(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          versions: __S(49, __c6, 1),
-          paginationCursor: S.String,
+          versions: __S(57, __c7, 1).pipe(S.withDecodingDefaultKey([])),
+          paginationCursor: S.String.pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "ListTagVersionsResponse" });
   }
 }
-function __c8(j: number): any {
+function __c9(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1080,7 +1172,7 @@ function __c8(j: number): any {
       ).annotate({ identifier: "ShareImageRequest" });
   }
 }
-function __c9(j: number): any {
+function __c10(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1096,18 +1188,18 @@ function __c9(j: number): any {
       ).annotate({ identifier: "UnshareImageRequest" });
   }
 }
-function __c10(j: number): any {
+function __c11(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() => S.Struct({})).annotate({ identifier: "UnshareImageResponse" });
   }
 }
-function __c11(j: number): any {
+function __c12(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          revision: S.optional(S.String),
+          revision: S.optional(S.BigInt.pipe(T.BigIntString())),
           defaultExpiration: S.optional(S.String),
           expirationEnforcement: S.optional(S.String),
         }).pipe(
@@ -1120,7 +1212,7 @@ function __c11(j: number): any {
       ).annotate({ identifier: "UpdateDefaultPolicyRequest" });
   }
 }
-function __c12(j: number): any {
+function __c13(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1146,13 +1238,13 @@ function __c12(j: number): any {
       ).annotate({ identifier: "UpdateImageLifetimeResponse" });
   }
 }
-function __c13(j: number): any {
+function __c14(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           repository: S.optional(S.String),
-          revision: S.optional(S.String),
+          revision: S.optional(S.BigInt.pipe(T.BigIntString())),
           expiration: S.optional(S.String),
           expirationEnforcement: S.optional(S.String),
         }).pipe(
@@ -1165,7 +1257,7 @@ function __c13(j: number): any {
       ).annotate({ identifier: "UpdateRepositoryPolicyRequest" });
   }
 }
-function __c14(j: number): any {
+function __c15(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1180,14 +1272,16 @@ function __c14(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          revision: S.String,
+          revision: S.BigInt.pipe(T.BigIntString()).pipe(S.withDecodingDefaultKey("0")),
           defaultExpiration: S.optional(S.String),
-          expirationEnforcement: S.String,
+          expirationEnforcement: S.String.pipe(
+            S.withDecodingDefaultKey("EXPIRATION_ENFORCEMENT_UNKNOWN"),
+          ),
         }),
       ).annotate({ identifier: "GetDefaultPolicyResponse" });
   }
 }
-function __c15(j: number): any {
+function __c16(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1205,53 +1299,53 @@ function __c15(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          image: S.optional(__S(140, __c17, 4)),
+          image: S.optional(__S(148, __c18, 4)),
         }),
       ).annotate({ identifier: "GetImageResponse" });
-  }
-}
-function __c16(j: number): any {
-  switch (j) {
-    case 0:
-      return S.Array(S.String);
   }
 }
 function __c17(j: number): any {
   switch (j) {
     case 0:
-      return S.Record(S.String, S.String);
+      return S.Array(S.String);
+  }
+}
+function __c18(j: number): any {
+  switch (j) {
+    case 0:
+      return S.Record(S.String, /*@__PURE__*/ S.BigInt.pipe(/*@__PURE__*/ T.BigIntString()));
     case 1:
       return S.suspend(() =>
         S.Struct({
-          total: S.String,
-          perPlatform: __S(136, __c17, 0),
+          total: S.BigInt.pipe(T.BigIntString()).pipe(S.withDecodingDefaultKey("0")),
+          perPlatform: __S(144, __c18, 0).pipe(S.withDecodingDefaultKey({})),
         }),
       ).annotate({ identifier: "ImageSizes" });
     case 2:
       return S.suspend(() =>
         S.Struct({
-          name: S.String,
-          value: S.String,
+          name: S.String.pipe(S.withDecodingDefaultKey("")),
+          value: S.String.pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "Label" });
     case 3:
-      return S.Array(__S(138, __c17, 2));
+      return S.Array(__S(146, __c18, 2));
     case 4:
       return S.suspend(() =>
         S.Struct({
-          repository: S.String,
-          digest: S.String,
+          repository: S.String.pipe(S.withDecodingDefaultKey("")),
+          digest: S.String.pipe(S.withDecodingDefaultKey("")),
           createdAt: S.optional(S.String),
           expiresAt: S.optional(S.String),
-          sizes: S.optional(__S(137, __c17, 1)),
+          sizes: S.optional(__S(145, __c18, 1)),
           deletedAt: S.optional(S.String),
-          labels: __S(139, __c17, 3),
-          tags: __S(128, __c16, 0),
+          labels: __S(147, __c18, 3).pipe(S.withDecodingDefaultKey([])),
+          tags: __S(136, __c17, 0).pipe(S.withDecodingDefaultKey([])),
         }),
       ).annotate({ identifier: "Image" });
   }
 }
-function __c18(j: number): any {
+function __c19(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1268,9 +1362,11 @@ function __c18(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          revision: S.String,
+          revision: S.BigInt.pipe(T.BigIntString()).pipe(S.withDecodingDefaultKey("0")),
           expiration: S.optional(S.String),
-          expirationEnforcement: S.String,
+          expirationEnforcement: S.String.pipe(
+            S.withDecodingDefaultKey("EXPIRATION_ENFORCEMENT_UNKNOWN"),
+          ),
         }),
       ).annotate({ identifier: "GetRepositoryPolicyResponse" });
   }

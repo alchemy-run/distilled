@@ -100,6 +100,7 @@ export interface ConfigureSubscribeJobRequest {
   ExtraAttr?: KeyValuePairOptionList | undefined;
   ConsumerVpcId?: string | undefined;
   ConsumerSubnetId?: string | undefined;
+  ConsumerSecurityGroupIds?: StringList | undefined;
   /** Region the call goes to (`X-TC-Region`), e.g. `ap-guangzhou`. Overrides the `Region` layer and the credentials' region. Leave it unset for a product that is not regional. */
   region?: string | undefined;
 }
@@ -772,6 +773,11 @@ export interface ProcessStepTip {
   Message?: string | undefined;
   Solution?: string | undefined;
   HelpDoc?: string | undefined;
+  CheckItemId?: number | undefined;
+  CheckItemName?: string | undefined;
+  CheckItemType?: string | undefined;
+  Status?: string | undefined;
+  Skippable?: boolean | undefined;
 }
 export type ProcessStepTipList = Array<ProcessStepTip>;
 export interface StepDetailInfo {
@@ -942,6 +948,9 @@ export interface DetailCheckItem {
   ErrorLog?: StringList | undefined;
   HelpDoc?: StringList | undefined;
   SkipInfo?: string | undefined;
+  CheckItemId?: number | undefined;
+  CheckItemType?: string | undefined;
+  Skippable?: boolean | undefined;
 }
 export type DetailCheckItemList = Array<DetailCheckItem>;
 export interface CheckStep {
@@ -1322,6 +1331,7 @@ export interface DescribeSubscribeDetailResponse {
   PurchaseMode?: string | null | undefined;
   PendingPaymentExpireTime?: string | null | undefined;
   HasUnpaidOrder?: boolean | null | undefined;
+  ConsumerSecurityGroupIds?: StringList | undefined;
   RequestId?: string | undefined;
 }
 export interface DescribeSubscribeJobsRequest {
@@ -1428,6 +1438,9 @@ export interface IncCompareAbstractInfo {
   CheckedRecord?: number | undefined;
   DiffRecord?: number | undefined;
   DiffTable?: number | undefined;
+  StartPositionTime?: number | undefined;
+  CurrentPositionTime?: number | undefined;
+  UnavailableRecord?: number | undefined;
 }
 export interface DescribeSyncCompareReportResponse {
   Abstract?: CompareAbstractInfo | null | undefined;
@@ -1768,6 +1781,15 @@ export interface ModifySyncCompareTaskNameRequest {
 export interface ModifySyncCompareTaskNameResponse {
   RequestId?: string | undefined;
 }
+export interface ModifySyncEndpointInfosRequest {
+  JobId: string;
+  EndpointInfo: SyncDBEndpointInfos;
+  /** Region the call goes to (`X-TC-Region`), e.g. `ap-guangzhou`. Overrides the `Region` layer and the credentials' region. Leave it unset for a product that is not regional. */
+  region?: string | undefined;
+}
+export interface ModifySyncEndpointInfosResponse {
+  RequestId?: string | undefined;
+}
 export interface DynamicOptions {
   OpTypes: StringList;
   DdlOptions: DdlOptionList;
@@ -2062,7 +2084,7 @@ export const continueMigrateJob: API.OperationMethod<
   ContinueMigrateJobError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1504, __c47, 0) as any as S.Schema<ContinueMigrateJobRequest>,
+  input: __S(1536, __c48, 0) as any as S.Schema<ContinueMigrateJobRequest>,
   output: __S(32, __c1, 0) as any as S.Schema<ContinueMigrateJobResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
@@ -2079,7 +2101,7 @@ export const continueSyncJob: API.OperationMethod<
   ContinueSyncJobError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1888, __c59, 0) as any as S.Schema<ContinueSyncJobRequest>,
+  input: __S(1920, __c60, 0) as any as S.Schema<ContinueSyncJobRequest>,
   output: __S(32, __c1, 0) as any as S.Schema<ContinueSyncJobResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
@@ -2096,7 +2118,7 @@ export const createCheckSyncJob: API.OperationMethod<
   CreateCheckSyncJobError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2240, __c70, 0) as any as S.Schema<CreateCheckSyncJobRequest>,
+  input: __S(2272, __c71, 0) as any as S.Schema<CreateCheckSyncJobRequest>,
   output: __S(32, __c1, 0) as any as S.Schema<CreateCheckSyncJobResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
@@ -2113,8 +2135,8 @@ export const createCompareTask: API.OperationMethod<
   CreateCompareTaskError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2592, __c81, 0) as any as S.Schema<CreateCompareTaskRequest>,
-  output: __S(2593, __c81, 1) as any as S.Schema<CreateCompareTaskResponse>,
+  input: __S(2624, __c82, 0) as any as S.Schema<CreateCompareTaskRequest>,
+  output: __S(2625, __c82, 1) as any as S.Schema<CreateCompareTaskResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -2130,7 +2152,7 @@ export const createConsumerGroup: API.OperationMethod<
   CreateConsumerGroupError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3008, __c94, 0) as any as S.Schema<CreateConsumerGroupRequest>,
+  input: __S(3040, __c95, 0) as any as S.Schema<CreateConsumerGroupRequest>,
   output: __S(32, __c1, 0) as any as S.Schema<CreateConsumerGroupResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
@@ -2147,7 +2169,7 @@ export const createMigrateCheckJob: API.OperationMethod<
   CreateMigrateCheckJobError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3360, __c105, 0) as any as S.Schema<CreateMigrateCheckJobRequest>,
+  input: __S(3392, __c106, 0) as any as S.Schema<CreateMigrateCheckJobRequest>,
   output: __S(32, __c1, 0) as any as S.Schema<CreateMigrateCheckJobResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
@@ -2164,8 +2186,8 @@ export const createMigrationService: API.OperationMethod<
   CreateMigrationServiceError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3552, __c111, 0) as any as S.Schema<CreateMigrationServiceRequest>,
-  output: __S(3553, __c111, 1) as any as S.Schema<CreateMigrationServiceResponse>,
+  input: __S(3616, __c113, 0) as any as S.Schema<CreateMigrationServiceRequest>,
+  output: __S(3617, __c113, 1) as any as S.Schema<CreateMigrationServiceResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -2351,8 +2373,8 @@ export const describeCompareReport: API.OperationMethod<
   DescribeCompareReportError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(896, __c28, 0) as any as S.Schema<DescribeCompareReportRequest>,
-  output: __S(897, __c28, 1) as any as S.Schema<DescribeCompareReportResponse>,
+  input: __S(928, __c29, 0) as any as S.Schema<DescribeCompareReportRequest>,
+  output: __S(929, __c29, 1) as any as S.Schema<DescribeCompareReportResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -2368,8 +2390,8 @@ export const describeCompareTasks: API.OperationMethod<
   DescribeCompareTasksError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(960, __c30, 0) as any as S.Schema<DescribeCompareTasksRequest>,
-  output: __S(961, __c30, 1) as any as S.Schema<DescribeCompareTasksResponse>,
+  input: __S(992, __c31, 0) as any as S.Schema<DescribeCompareTasksRequest>,
+  output: __S(993, __c31, 1) as any as S.Schema<DescribeCompareTasksResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -2385,8 +2407,8 @@ export const describeConsumerGroups: API.OperationMethod<
   DescribeConsumerGroupsError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1088, __c34, 0) as any as S.Schema<DescribeConsumerGroupsRequest>,
-  output: __S(1095, __c34, 7) as any as S.Schema<DescribeConsumerGroupsResponse>,
+  input: __S(1120, __c35, 0) as any as S.Schema<DescribeConsumerGroupsRequest>,
+  output: __S(1127, __c35, 7) as any as S.Schema<DescribeConsumerGroupsResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -2402,8 +2424,8 @@ export const describeMigrateAccountList: API.OperationMethod<
   DescribeMigrateAccountListError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1120, __c35, 0) as any as S.Schema<DescribeMigrateAccountListRequest>,
-  output: __S(1123, __c35, 3) as any as S.Schema<DescribeMigrateAccountListResponse>,
+  input: __S(1152, __c36, 0) as any as S.Schema<DescribeMigrateAccountListRequest>,
+  output: __S(1155, __c36, 3) as any as S.Schema<DescribeMigrateAccountListResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -2419,8 +2441,8 @@ export const describeMigrateDBInstances: API.OperationMethod<
   DescribeMigrateDBInstancesError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1152, __c36, 0) as any as S.Schema<DescribeMigrateDBInstancesRequest>,
-  output: __S(1155, __c36, 3) as any as S.Schema<DescribeMigrateDBInstancesResponse>,
+  input: __S(1184, __c37, 0) as any as S.Schema<DescribeMigrateDBInstancesRequest>,
+  output: __S(1187, __c37, 3) as any as S.Schema<DescribeMigrateDBInstancesResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -2436,8 +2458,8 @@ export const describeMigrateGtidCompareReport: API.OperationMethod<
   DescribeMigrateGtidCompareReportError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1184, __c37, 0) as any as S.Schema<DescribeMigrateGtidCompareReportRequest>,
-  output: __S(1218, __c38, 2) as any as S.Schema<DescribeMigrateGtidCompareReportResponse>,
+  input: __S(1216, __c38, 0) as any as S.Schema<DescribeMigrateGtidCompareReportRequest>,
+  output: __S(1250, __c39, 2) as any as S.Schema<DescribeMigrateGtidCompareReportResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -2453,8 +2475,8 @@ export const describeMigrationCheckJob: API.OperationMethod<
   DescribeMigrationCheckJobError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1248, __c39, 0) as any as S.Schema<DescribeMigrationCheckJobRequest>,
-  output: __S(1253, __c39, 5) as any as S.Schema<DescribeMigrationCheckJobResponse>,
+  input: __S(1280, __c40, 0) as any as S.Schema<DescribeMigrationCheckJobRequest>,
+  output: __S(1285, __c40, 5) as any as S.Schema<DescribeMigrationCheckJobResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -2470,8 +2492,8 @@ export const describeMigrationDetail: API.OperationMethod<
   DescribeMigrationDetailError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1280, __c40, 0) as any as S.Schema<DescribeMigrationDetailRequest>,
-  output: __S(1284, __c40, 4) as any as S.Schema<DescribeMigrationDetailResponse>,
+  input: __S(1312, __c41, 0) as any as S.Schema<DescribeMigrationDetailRequest>,
+  output: __S(1316, __c41, 4) as any as S.Schema<DescribeMigrationDetailResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -2487,8 +2509,8 @@ export const describeMigrationJobs: API.OperationMethod<
   DescribeMigrationJobsError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1408, __c44, 0) as any as S.Schema<DescribeMigrationJobsRequest>,
-  output: __S(1411, __c44, 3) as any as S.Schema<DescribeMigrationJobsResponse>,
+  input: __S(1440, __c45, 0) as any as S.Schema<DescribeMigrationJobsRequest>,
+  output: __S(1443, __c45, 3) as any as S.Schema<DescribeMigrationJobsResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -2504,7 +2526,7 @@ export const describeModifyCheckSyncJobResult: API.OperationMethod<
   DescribeModifyCheckSyncJobResultError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1472, __c46, 0) as any as S.Schema<DescribeModifyCheckSyncJobResultRequest>,
+  input: __S(1504, __c47, 0) as any as S.Schema<DescribeModifyCheckSyncJobResultRequest>,
   output: __S(544, __c17, 0) as any as S.Schema<DescribeModifyCheckSyncJobResultResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
@@ -2521,8 +2543,8 @@ export const describeOffsetByTime: API.OperationMethod<
   DescribeOffsetByTimeError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1536, __c48, 0) as any as S.Schema<DescribeOffsetByTimeRequest>,
-  output: __S(1539, __c48, 3) as any as S.Schema<DescribeOffsetByTimeResponse>,
+  input: __S(1568, __c49, 0) as any as S.Schema<DescribeOffsetByTimeRequest>,
+  output: __S(1571, __c49, 3) as any as S.Schema<DescribeOffsetByTimeResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -2538,8 +2560,8 @@ export const describeSubscribeCheckJob: API.OperationMethod<
   DescribeSubscribeCheckJobError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1568, __c49, 0) as any as S.Schema<DescribeSubscribeCheckJobRequest>,
-  output: __S(1573, __c49, 5) as any as S.Schema<DescribeSubscribeCheckJobResponse>,
+  input: __S(1600, __c50, 0) as any as S.Schema<DescribeSubscribeCheckJobRequest>,
+  output: __S(1605, __c50, 5) as any as S.Schema<DescribeSubscribeCheckJobResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -2555,8 +2577,8 @@ export const describeSubscribeDetail: API.OperationMethod<
   DescribeSubscribeDetailError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1600, __c50, 0) as any as S.Schema<DescribeSubscribeDetailRequest>,
-  output: __S(1601, __c50, 1) as any as S.Schema<DescribeSubscribeDetailResponse>,
+  input: __S(1632, __c51, 0) as any as S.Schema<DescribeSubscribeDetailRequest>,
+  output: __S(1633, __c51, 1) as any as S.Schema<DescribeSubscribeDetailResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -2572,8 +2594,8 @@ export const describeSubscribeJobs: API.OperationMethod<
   DescribeSubscribeJobsError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1664, __c52, 0) as any as S.Schema<DescribeSubscribeJobsRequest>,
-  output: __S(1667, __c52, 3) as any as S.Schema<DescribeSubscribeJobsResponse>,
+  input: __S(1696, __c53, 0) as any as S.Schema<DescribeSubscribeJobsRequest>,
+  output: __S(1699, __c53, 3) as any as S.Schema<DescribeSubscribeJobsResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -2589,8 +2611,8 @@ export const describeSubscribeReturnable: API.OperationMethod<
   DescribeSubscribeReturnableError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1696, __c53, 0) as any as S.Schema<DescribeSubscribeReturnableRequest>,
-  output: __S(1697, __c53, 1) as any as S.Schema<DescribeSubscribeReturnableResponse>,
+  input: __S(1728, __c54, 0) as any as S.Schema<DescribeSubscribeReturnableRequest>,
+  output: __S(1729, __c54, 1) as any as S.Schema<DescribeSubscribeReturnableResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -2606,8 +2628,8 @@ export const describeSyncCompareDiffItems: API.OperationMethod<
   DescribeSyncCompareDiffItemsError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1728, __c54, 0) as any as S.Schema<DescribeSyncCompareDiffItemsRequest>,
-  output: __S(1729, __c54, 1) as any as S.Schema<DescribeSyncCompareDiffItemsResponse>,
+  input: __S(1760, __c55, 0) as any as S.Schema<DescribeSyncCompareDiffItemsRequest>,
+  output: __S(1761, __c55, 1) as any as S.Schema<DescribeSyncCompareDiffItemsResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -2623,8 +2645,8 @@ export const describeSyncCompareReport: API.OperationMethod<
   DescribeSyncCompareReportError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1760, __c55, 0) as any as S.Schema<DescribeSyncCompareReportRequest>,
-  output: __S(1762, __c55, 2) as any as S.Schema<DescribeSyncCompareReportResponse>,
+  input: __S(1792, __c56, 0) as any as S.Schema<DescribeSyncCompareReportRequest>,
+  output: __S(1794, __c56, 2) as any as S.Schema<DescribeSyncCompareReportResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -2640,8 +2662,8 @@ export const describeSyncCompareTasks: API.OperationMethod<
   DescribeSyncCompareTasksError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1792, __c56, 0) as any as S.Schema<DescribeSyncCompareTasksRequest>,
-  output: __S(1793, __c56, 1) as any as S.Schema<DescribeSyncCompareTasksResponse>,
+  input: __S(1824, __c57, 0) as any as S.Schema<DescribeSyncCompareTasksRequest>,
+  output: __S(1825, __c57, 1) as any as S.Schema<DescribeSyncCompareTasksResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -2657,8 +2679,8 @@ export const describeSyncGtidCompareReport: API.OperationMethod<
   DescribeSyncGtidCompareReportError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1824, __c57, 0) as any as S.Schema<DescribeSyncGtidCompareReportRequest>,
-  output: __S(1218, __c38, 2) as any as S.Schema<DescribeSyncGtidCompareReportResponse>,
+  input: __S(1856, __c58, 0) as any as S.Schema<DescribeSyncGtidCompareReportRequest>,
+  output: __S(1250, __c39, 2) as any as S.Schema<DescribeSyncGtidCompareReportResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -2674,8 +2696,8 @@ export const describeSyncJobs: API.OperationMethod<
   DescribeSyncJobsError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1856, __c58, 0) as any as S.Schema<DescribeSyncJobsRequest>,
-  output: __S(1861, __c58, 5) as any as S.Schema<DescribeSyncJobsResponse>,
+  input: __S(1888, __c59, 0) as any as S.Schema<DescribeSyncJobsRequest>,
+  output: __S(1893, __c59, 5) as any as S.Schema<DescribeSyncJobsResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -2691,7 +2713,7 @@ export const destroyIsolatedSubscribe: API.OperationMethod<
   DestroyIsolatedSubscribeError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1920, __c60, 0) as any as S.Schema<DestroyIsolatedSubscribeRequest>,
+  input: __S(1952, __c61, 0) as any as S.Schema<DestroyIsolatedSubscribeRequest>,
   output: __S(32, __c1, 0) as any as S.Schema<DestroyIsolatedSubscribeResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
@@ -2708,7 +2730,7 @@ export const destroyMigrateJob: API.OperationMethod<
   DestroyMigrateJobError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1952, __c61, 0) as any as S.Schema<DestroyMigrateJobRequest>,
+  input: __S(1984, __c62, 0) as any as S.Schema<DestroyMigrateJobRequest>,
   output: __S(32, __c1, 0) as any as S.Schema<DestroyMigrateJobResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
@@ -2725,7 +2747,7 @@ export const destroySyncJob: API.OperationMethod<
   DestroySyncJobError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1984, __c62, 0) as any as S.Schema<DestroySyncJobRequest>,
+  input: __S(2016, __c63, 0) as any as S.Schema<DestroySyncJobRequest>,
   output: __S(32, __c1, 0) as any as S.Schema<DestroySyncJobResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
@@ -2742,7 +2764,7 @@ export const isolateMigrateJob: API.OperationMethod<
   IsolateMigrateJobError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2016, __c63, 0) as any as S.Schema<IsolateMigrateJobRequest>,
+  input: __S(2048, __c64, 0) as any as S.Schema<IsolateMigrateJobRequest>,
   output: __S(32, __c1, 0) as any as S.Schema<IsolateMigrateJobResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
@@ -2759,7 +2781,7 @@ export const isolateSubscribe: API.OperationMethod<
   IsolateSubscribeError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2048, __c64, 0) as any as S.Schema<IsolateSubscribeRequest>,
+  input: __S(2080, __c65, 0) as any as S.Schema<IsolateSubscribeRequest>,
   output: __S(32, __c1, 0) as any as S.Schema<IsolateSubscribeResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
@@ -2776,7 +2798,7 @@ export const isolateSyncJob: API.OperationMethod<
   IsolateSyncJobError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2080, __c65, 0) as any as S.Schema<IsolateSyncJobRequest>,
+  input: __S(2112, __c66, 0) as any as S.Schema<IsolateSyncJobRequest>,
   output: __S(32, __c1, 0) as any as S.Schema<IsolateSyncJobResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
@@ -2793,7 +2815,7 @@ export const modifyCompareTask: API.OperationMethod<
   ModifyCompareTaskError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2112, __c66, 0) as any as S.Schema<ModifyCompareTaskRequest>,
+  input: __S(2144, __c67, 0) as any as S.Schema<ModifyCompareTaskRequest>,
   output: __S(32, __c1, 0) as any as S.Schema<ModifyCompareTaskResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
@@ -2810,7 +2832,7 @@ export const modifyCompareTaskName: API.OperationMethod<
   ModifyCompareTaskNameError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2144, __c67, 0) as any as S.Schema<ModifyCompareTaskNameRequest>,
+  input: __S(2176, __c68, 0) as any as S.Schema<ModifyCompareTaskNameRequest>,
   output: __S(32, __c1, 0) as any as S.Schema<ModifyCompareTaskNameResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
@@ -2827,7 +2849,7 @@ export const modifyConsumerGroupDescription: API.OperationMethod<
   ModifyConsumerGroupDescriptionError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2176, __c68, 0) as any as S.Schema<ModifyConsumerGroupDescriptionRequest>,
+  input: __S(2208, __c69, 0) as any as S.Schema<ModifyConsumerGroupDescriptionRequest>,
   output: __S(32, __c1, 0) as any as S.Schema<ModifyConsumerGroupDescriptionResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
@@ -2844,7 +2866,7 @@ export const modifyConsumerGroupPassword: API.OperationMethod<
   ModifyConsumerGroupPasswordError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2208, __c69, 0) as any as S.Schema<ModifyConsumerGroupPasswordRequest>,
+  input: __S(2240, __c70, 0) as any as S.Schema<ModifyConsumerGroupPasswordRequest>,
   output: __S(32, __c1, 0) as any as S.Schema<ModifyConsumerGroupPasswordResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
@@ -2861,7 +2883,7 @@ export const modifyMigrateJobSpec: API.OperationMethod<
   ModifyMigrateJobSpecError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2272, __c71, 0) as any as S.Schema<ModifyMigrateJobSpecRequest>,
+  input: __S(2304, __c72, 0) as any as S.Schema<ModifyMigrateJobSpecRequest>,
   output: __S(32, __c1, 0) as any as S.Schema<ModifyMigrateJobSpecResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
@@ -2878,7 +2900,7 @@ export const modifyMigrateName: API.OperationMethod<
   ModifyMigrateNameError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2304, __c72, 0) as any as S.Schema<ModifyMigrateNameRequest>,
+  input: __S(2336, __c73, 0) as any as S.Schema<ModifyMigrateNameRequest>,
   output: __S(32, __c1, 0) as any as S.Schema<ModifyMigrateNameResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
@@ -2895,7 +2917,7 @@ export const modifyMigrateRateLimit: API.OperationMethod<
   ModifyMigrateRateLimitError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2336, __c73, 0) as any as S.Schema<ModifyMigrateRateLimitRequest>,
+  input: __S(2368, __c74, 0) as any as S.Schema<ModifyMigrateRateLimitRequest>,
   output: __S(32, __c1, 0) as any as S.Schema<ModifyMigrateRateLimitResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
@@ -2912,7 +2934,7 @@ export const modifyMigrateRuntimeAttribute: API.OperationMethod<
   ModifyMigrateRuntimeAttributeError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2368, __c74, 0) as any as S.Schema<ModifyMigrateRuntimeAttributeRequest>,
+  input: __S(2400, __c75, 0) as any as S.Schema<ModifyMigrateRuntimeAttributeRequest>,
   output: __S(32, __c1, 0) as any as S.Schema<ModifyMigrateRuntimeAttributeResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
@@ -2929,7 +2951,7 @@ export const modifyMigrationJob: API.OperationMethod<
   ModifyMigrationJobError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2400, __c75, 0) as any as S.Schema<ModifyMigrationJobRequest>,
+  input: __S(2432, __c76, 0) as any as S.Schema<ModifyMigrationJobRequest>,
   output: __S(32, __c1, 0) as any as S.Schema<ModifyMigrationJobResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
@@ -2946,7 +2968,7 @@ export const modifySubscribeAutoRenewFlag: API.OperationMethod<
   ModifySubscribeAutoRenewFlagError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2432, __c76, 0) as any as S.Schema<ModifySubscribeAutoRenewFlagRequest>,
+  input: __S(2464, __c77, 0) as any as S.Schema<ModifySubscribeAutoRenewFlagRequest>,
   output: __S(32, __c1, 0) as any as S.Schema<ModifySubscribeAutoRenewFlagResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
@@ -2963,7 +2985,7 @@ export const modifySubscribeName: API.OperationMethod<
   ModifySubscribeNameError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2464, __c77, 0) as any as S.Schema<ModifySubscribeNameRequest>,
+  input: __S(2496, __c78, 0) as any as S.Schema<ModifySubscribeNameRequest>,
   output: __S(32, __c1, 0) as any as S.Schema<ModifySubscribeNameResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
@@ -2980,7 +3002,7 @@ export const modifySubscribeObjects: API.OperationMethod<
   ModifySubscribeObjectsError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2498, __c78, 2) as any as S.Schema<ModifySubscribeObjectsRequest>,
+  input: __S(2530, __c79, 2) as any as S.Schema<ModifySubscribeObjectsRequest>,
   output: __S(32, __c1, 0) as any as S.Schema<ModifySubscribeObjectsResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
@@ -2997,7 +3019,7 @@ export const modifySyncCompareTask: API.OperationMethod<
   ModifySyncCompareTaskError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2528, __c79, 0) as any as S.Schema<ModifySyncCompareTaskRequest>,
+  input: __S(2560, __c80, 0) as any as S.Schema<ModifySyncCompareTaskRequest>,
   output: __S(32, __c1, 0) as any as S.Schema<ModifySyncCompareTaskResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
@@ -3014,7 +3036,7 @@ export const modifySyncCompareTaskName: API.OperationMethod<
   ModifySyncCompareTaskNameError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2560, __c80, 0) as any as S.Schema<ModifySyncCompareTaskNameRequest>,
+  input: __S(2592, __c81, 0) as any as S.Schema<ModifySyncCompareTaskNameRequest>,
   output: __S(32, __c1, 0) as any as S.Schema<ModifySyncCompareTaskNameResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
@@ -3024,6 +3046,23 @@ export const modifySyncCompareTaskName: API.OperationMethod<
   span: "ModifySyncCompareTaskName",
 }));
 
+export type ModifySyncEndpointInfosError = TencentCloudOpError;
+export const modifySyncEndpointInfos: API.OperationMethod<
+  ModifySyncEndpointInfosRequest,
+  ModifySyncEndpointInfosResponse,
+  ModifySyncEndpointInfosError,
+  TencentCloudOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(2720, __c85, 0) as any as S.Schema<ModifySyncEndpointInfosRequest>,
+  output: __S(32, __c1, 0) as any as S.Schema<ModifySyncEndpointInfosResponse>,
+  errors: [],
+  serviceErrors: TencentCloudServiceErrors,
+  protocol: TencentCloudProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "ModifySyncEndpointInfos",
+}));
+
 export type ModifySyncJobConfigError = TencentCloudOpError;
 export const modifySyncJobConfig: API.OperationMethod<
   ModifySyncJobConfigRequest,
@@ -3031,7 +3070,7 @@ export const modifySyncJobConfig: API.OperationMethod<
   ModifySyncJobConfigError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2689, __c84, 1) as any as S.Schema<ModifySyncJobConfigRequest>,
+  input: __S(2753, __c86, 1) as any as S.Schema<ModifySyncJobConfigRequest>,
   output: __S(32, __c1, 0) as any as S.Schema<ModifySyncJobConfigResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
@@ -3048,7 +3087,7 @@ export const modifySyncRateLimit: API.OperationMethod<
   ModifySyncRateLimitError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2720, __c85, 0) as any as S.Schema<ModifySyncRateLimitRequest>,
+  input: __S(2784, __c87, 0) as any as S.Schema<ModifySyncRateLimitRequest>,
   output: __S(32, __c1, 0) as any as S.Schema<ModifySyncRateLimitResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
@@ -3065,7 +3104,7 @@ export const pauseMigrateJob: API.OperationMethod<
   PauseMigrateJobError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2752, __c86, 0) as any as S.Schema<PauseMigrateJobRequest>,
+  input: __S(2816, __c88, 0) as any as S.Schema<PauseMigrateJobRequest>,
   output: __S(32, __c1, 0) as any as S.Schema<PauseMigrateJobResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
@@ -3082,7 +3121,7 @@ export const pauseSyncJob: API.OperationMethod<
   PauseSyncJobError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2784, __c87, 0) as any as S.Schema<PauseSyncJobRequest>,
+  input: __S(2848, __c89, 0) as any as S.Schema<PauseSyncJobRequest>,
   output: __S(32, __c1, 0) as any as S.Schema<PauseSyncJobResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
@@ -3099,7 +3138,7 @@ export const recoverMigrateJob: API.OperationMethod<
   RecoverMigrateJobError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2816, __c88, 0) as any as S.Schema<RecoverMigrateJobRequest>,
+  input: __S(2880, __c90, 0) as any as S.Schema<RecoverMigrateJobRequest>,
   output: __S(32, __c1, 0) as any as S.Schema<RecoverMigrateJobResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
@@ -3116,7 +3155,7 @@ export const recoverSyncJob: API.OperationMethod<
   RecoverSyncJobError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2848, __c89, 0) as any as S.Schema<RecoverSyncJobRequest>,
+  input: __S(2912, __c91, 0) as any as S.Schema<RecoverSyncJobRequest>,
   output: __S(32, __c1, 0) as any as S.Schema<RecoverSyncJobResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
@@ -3133,7 +3172,7 @@ export const resetConsumerGroupOffset: API.OperationMethod<
   ResetConsumerGroupOffsetError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2880, __c90, 0) as any as S.Schema<ResetConsumerGroupOffsetRequest>,
+  input: __S(2944, __c92, 0) as any as S.Schema<ResetConsumerGroupOffsetRequest>,
   output: __S(32, __c1, 0) as any as S.Schema<ResetConsumerGroupOffsetResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
@@ -3150,7 +3189,7 @@ export const resetSubscribe: API.OperationMethod<
   ResetSubscribeError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2912, __c91, 0) as any as S.Schema<ResetSubscribeRequest>,
+  input: __S(2976, __c93, 0) as any as S.Schema<ResetSubscribeRequest>,
   output: __S(32, __c1, 0) as any as S.Schema<ResetSubscribeResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
@@ -3167,7 +3206,7 @@ export const resetSyncJob: API.OperationMethod<
   ResetSyncJobError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2944, __c92, 0) as any as S.Schema<ResetSyncJobRequest>,
+  input: __S(3008, __c94, 0) as any as S.Schema<ResetSyncJobRequest>,
   output: __S(32, __c1, 0) as any as S.Schema<ResetSyncJobResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
@@ -3184,7 +3223,7 @@ export const resizeSyncJob: API.OperationMethod<
   ResizeSyncJobError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2976, __c93, 0) as any as S.Schema<ResizeSyncJobRequest>,
+  input: __S(3072, __c96, 0) as any as S.Schema<ResizeSyncJobRequest>,
   output: __S(32, __c1, 0) as any as S.Schema<ResizeSyncJobResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
@@ -3201,7 +3240,7 @@ export const resumeMigrateJob: API.OperationMethod<
   ResumeMigrateJobError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3040, __c95, 0) as any as S.Schema<ResumeMigrateJobRequest>,
+  input: __S(3104, __c97, 0) as any as S.Schema<ResumeMigrateJobRequest>,
   output: __S(32, __c1, 0) as any as S.Schema<ResumeMigrateJobResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
@@ -3218,7 +3257,7 @@ export const resumeSubscribe: API.OperationMethod<
   ResumeSubscribeError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3072, __c96, 0) as any as S.Schema<ResumeSubscribeRequest>,
+  input: __S(3136, __c98, 0) as any as S.Schema<ResumeSubscribeRequest>,
   output: __S(32, __c1, 0) as any as S.Schema<ResumeSubscribeResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
@@ -3235,7 +3274,7 @@ export const resumeSyncJob: API.OperationMethod<
   ResumeSyncJobError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3104, __c97, 0) as any as S.Schema<ResumeSyncJobRequest>,
+  input: __S(3168, __c99, 0) as any as S.Schema<ResumeSyncJobRequest>,
   output: __S(32, __c1, 0) as any as S.Schema<ResumeSyncJobResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
@@ -3252,8 +3291,8 @@ export const skipCheckItem: API.OperationMethod<
   SkipCheckItemError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3136, __c98, 0) as any as S.Schema<SkipCheckItemRequest>,
-  output: __S(3137, __c98, 1) as any as S.Schema<SkipCheckItemResponse>,
+  input: __S(3200, __c100, 0) as any as S.Schema<SkipCheckItemRequest>,
+  output: __S(3201, __c100, 1) as any as S.Schema<SkipCheckItemResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -3269,7 +3308,7 @@ export const skipSyncCheckItem: API.OperationMethod<
   SkipSyncCheckItemError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3168, __c99, 0) as any as S.Schema<SkipSyncCheckItemRequest>,
+  input: __S(3232, __c101, 0) as any as S.Schema<SkipSyncCheckItemRequest>,
   output: __S(32, __c1, 0) as any as S.Schema<SkipSyncCheckItemResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
@@ -3286,7 +3325,7 @@ export const startCompare: API.OperationMethod<
   StartCompareError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3200, __c100, 0) as any as S.Schema<StartCompareRequest>,
+  input: __S(3264, __c102, 0) as any as S.Schema<StartCompareRequest>,
   output: __S(32, __c1, 0) as any as S.Schema<StartCompareResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
@@ -3303,7 +3342,7 @@ export const startMigrateJob: API.OperationMethod<
   StartMigrateJobError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3232, __c101, 0) as any as S.Schema<StartMigrateJobRequest>,
+  input: __S(3296, __c103, 0) as any as S.Schema<StartMigrateJobRequest>,
   output: __S(32, __c1, 0) as any as S.Schema<StartMigrateJobResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
@@ -3320,7 +3359,7 @@ export const startModifySyncJob: API.OperationMethod<
   StartModifySyncJobError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3264, __c102, 0) as any as S.Schema<StartModifySyncJobRequest>,
+  input: __S(3328, __c104, 0) as any as S.Schema<StartModifySyncJobRequest>,
   output: __S(32, __c1, 0) as any as S.Schema<StartModifySyncJobResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
@@ -3337,7 +3376,7 @@ export const startSubscribe: API.OperationMethod<
   StartSubscribeError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3296, __c103, 0) as any as S.Schema<StartSubscribeRequest>,
+  input: __S(3360, __c105, 0) as any as S.Schema<StartSubscribeRequest>,
   output: __S(32, __c1, 0) as any as S.Schema<StartSubscribeResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
@@ -3354,7 +3393,7 @@ export const startSyncCompare: API.OperationMethod<
   StartSyncCompareError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3328, __c104, 0) as any as S.Schema<StartSyncCompareRequest>,
+  input: __S(3424, __c107, 0) as any as S.Schema<StartSyncCompareRequest>,
   output: __S(32, __c1, 0) as any as S.Schema<StartSyncCompareResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
@@ -3371,7 +3410,7 @@ export const startSyncJob: API.OperationMethod<
   StartSyncJobError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3392, __c106, 0) as any as S.Schema<StartSyncJobRequest>,
+  input: __S(3456, __c108, 0) as any as S.Schema<StartSyncJobRequest>,
   output: __S(32, __c1, 0) as any as S.Schema<StartSyncJobResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
@@ -3388,7 +3427,7 @@ export const stopCompare: API.OperationMethod<
   StopCompareError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3424, __c107, 0) as any as S.Schema<StopCompareRequest>,
+  input: __S(3488, __c109, 0) as any as S.Schema<StopCompareRequest>,
   output: __S(32, __c1, 0) as any as S.Schema<StopCompareResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
@@ -3405,7 +3444,7 @@ export const stopMigrateJob: API.OperationMethod<
   StopMigrateJobError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3456, __c108, 0) as any as S.Schema<StopMigrateJobRequest>,
+  input: __S(3520, __c110, 0) as any as S.Schema<StopMigrateJobRequest>,
   output: __S(32, __c1, 0) as any as S.Schema<StopMigrateJobResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
@@ -3422,7 +3461,7 @@ export const stopSyncCompare: API.OperationMethod<
   StopSyncCompareError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3488, __c109, 0) as any as S.Schema<StopSyncCompareRequest>,
+  input: __S(3552, __c111, 0) as any as S.Schema<StopSyncCompareRequest>,
   output: __S(32, __c1, 0) as any as S.Schema<StopSyncCompareResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
@@ -3439,7 +3478,7 @@ export const stopSyncJob: API.OperationMethod<
   StopSyncJobError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3520, __c110, 0) as any as S.Schema<StopSyncJobRequest>,
+  input: __S(3584, __c112, 0) as any as S.Schema<StopSyncJobRequest>,
   output: __S(32, __c1, 0) as any as S.Schema<StopSyncJobResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
@@ -3488,6 +3527,7 @@ function __c2(j: number): any {
           ExtraAttr: S.optional(__S(97, __c3, 1)),
           ConsumerVpcId: S.optional(S.String),
           ConsumerSubnetId: S.optional(S.String),
+          ConsumerSecurityGroupIds: S.optional(__S(128, __c4, 0)),
           region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
         }).pipe(
           T.Action({ service: "dts", version: "2021-12-06", action: "ConfigureSubscribeJob" }),
@@ -3612,7 +3652,7 @@ function __c9(j: number): any {
           Duration: S.optional(S.Number),
           AutoRenew: S.optional(S.Number),
           Count: S.optional(S.Number),
-          Tags: S.optional(__S(3585, __c112, 1)),
+          Tags: S.optional(__S(3649, __c114, 1)),
           Name: S.optional(S.String),
           SubscribeVersion: S.optional(S.String),
           InstanceClass: S.optional(S.String),
@@ -3651,8 +3691,8 @@ function __c11(j: number): any {
           JobId: S.String,
           TaskName: S.optional(S.String),
           ObjectMode: S.optional(S.String),
-          Objects: S.optional(__S(2664, __c83, 8)),
-          Options: S.optional(__S(2624, __c82, 0)),
+          Objects: S.optional(__S(2696, __c84, 8)),
+          Options: S.optional(__S(2656, __c83, 0)),
           region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
         }).pipe(
           T.Action({ service: "dts", version: "2021-12-06", action: "CreateSyncCompareTask" }),
@@ -3679,7 +3719,7 @@ function __c12(j: number): any {
           PayMode: S.optional(S.String),
           Specification: S.optional(S.String),
           TimeSpan: S.optional(S.Number),
-          Tags: S.optional(__S(3585, __c112, 1)),
+          Tags: S.optional(__S(3649, __c114, 1)),
           Count: S.optional(S.Number),
           AutoRenew: S.optional(S.Number),
           InstanceClass: S.optional(S.String),
@@ -3859,20 +3899,20 @@ function __c21(j: number): any {
           JobId: S.String,
           SrcAccessType: S.String,
           DstAccessType: S.String,
-          Objects: __S(880, __c27, 16),
+          Objects: __S(912, __c28, 16),
           JobName: S.optional(S.String),
           JobMode: S.optional(S.String),
           RunMode: S.optional(S.String),
           ExpectRunTime: S.optional(S.String),
           SrcConnectType: S.optional(S.String),
-          SrcInfo: S.optional(__S(832, __c26, 0)),
-          SrcInfos: S.optional(__S(834, __c26, 2)),
+          SrcInfo: S.optional(__S(864, __c27, 0)),
+          SrcInfos: S.optional(__S(866, __c27, 2)),
           SrcNodeType: S.optional(S.String),
-          DstInfo: S.optional(__S(832, __c26, 0)),
-          DstInfos: S.optional(__S(834, __c26, 2)),
+          DstInfo: S.optional(__S(864, __c27, 0)),
+          DstInfos: S.optional(__S(866, __c27, 2)),
           DstNodeType: S.optional(S.String),
-          Options: S.optional(__S(835, __c26, 3)),
-          ReverseOptions: S.optional(__S(835, __c26, 3)),
+          Options: S.optional(__S(832, __c26, 0)),
+          ReverseOptions: S.optional(__S(832, __c26, 0)),
           AutoRetryTimeRangeMinutes: S.optional(S.Number),
           SyncTopology: S.optional(S.String),
           region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
@@ -3943,6 +3983,29 @@ function __c26(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          InitType: S.optional(S.String),
+          DealOfExistSameTable: S.optional(S.String),
+          ConflictHandleType: S.optional(S.String),
+          AddAdditionalColumn: S.optional(S.Boolean),
+          OpTypes: S.optional(S.NullOr(__S(128, __c4, 0))),
+          ConflictHandleOption: S.optional(__S(913, __c28, 17)),
+          DdlOptions: S.optional(S.NullOr(__S(904, __c28, 8))),
+          KafkaOption: S.optional(__S(916, __c28, 20)),
+          RateLimitOption: S.optional(__S(736, __c23, 0)),
+          AutoRetryTimeRangeMinutes: S.optional(S.Number),
+          StartPosition: S.optional(S.String),
+          FilterBeginCommit: S.optional(S.Boolean),
+          FilterCheckpoint: S.optional(S.Boolean),
+          SkipDdlOnError: S.optional(__S(768, __c24, 0)),
+        }),
+      ).annotate({ identifier: "Options" });
+  }
+}
+function __c27(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
           Region: S.optional(S.String),
           Role: S.optional(S.String),
           DbKernel: S.optional(S.String),
@@ -3976,38 +4039,19 @@ function __c26(j: number): any {
         }),
       ).annotate({ identifier: "Endpoint" });
     case 1:
-      return S.Array(__S(832, __c26, 0));
+      return S.Array(__S(864, __c27, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
           Region: S.String,
           AccessType: S.String,
           DatabaseType: S.String,
-          Info: S.NullOr(__S(833, __c26, 1)),
+          Info: S.NullOr(__S(865, __c27, 1)),
         }),
       ).annotate({ identifier: "SyncDBEndpointInfos" });
-    case 3:
-      return S.suspend(() =>
-        S.Struct({
-          InitType: S.optional(S.String),
-          DealOfExistSameTable: S.optional(S.String),
-          ConflictHandleType: S.optional(S.String),
-          AddAdditionalColumn: S.optional(S.Boolean),
-          OpTypes: S.optional(S.NullOr(__S(128, __c4, 0))),
-          ConflictHandleOption: S.optional(__S(881, __c27, 17)),
-          DdlOptions: S.optional(S.NullOr(__S(872, __c27, 8))),
-          KafkaOption: S.optional(__S(884, __c27, 20)),
-          RateLimitOption: S.optional(__S(736, __c23, 0)),
-          AutoRetryTimeRangeMinutes: S.optional(S.Number),
-          StartPosition: S.optional(S.String),
-          FilterBeginCommit: S.optional(S.Boolean),
-          FilterCheckpoint: S.optional(S.Boolean),
-          SkipDdlOnError: S.optional(__S(768, __c24, 0)),
-        }),
-      ).annotate({ identifier: "Options" });
   }
 }
-function __c27(j: number): any {
+function __c28(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4017,7 +4061,7 @@ function __c27(j: number): any {
         }),
       ).annotate({ identifier: "Column" });
     case 1:
-      return S.Array(__S(864, __c27, 0));
+      return S.Array(__S(896, __c28, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
@@ -4025,13 +4069,13 @@ function __c27(j: number): any {
           NewTableName: S.optional(S.String),
           FilterCondition: S.optional(S.String),
           ColumnMode: S.optional(S.String),
-          Columns: S.optional(__S(865, __c27, 1)),
+          Columns: S.optional(__S(897, __c28, 1)),
           TmpTables: S.optional(__S(128, __c4, 0)),
           TableEditMode: S.optional(S.String),
         }),
       ).annotate({ identifier: "Table" });
     case 3:
-      return S.Array(__S(866, __c27, 2));
+      return S.Array(__S(898, __c28, 2));
     case 4:
       return S.suspend(() =>
         S.Struct({
@@ -4042,7 +4086,7 @@ function __c27(j: number): any {
           NewSchemaName: S.optional(S.String),
           SchemaMode: S.optional(S.String),
           TableMode: S.optional(S.String),
-          Tables: S.optional(__S(867, __c27, 3)),
+          Tables: S.optional(__S(899, __c28, 3)),
           ViewMode: S.optional(S.String),
           Views: S.optional(__S(801, __c25, 1)),
           FunctionMode: S.optional(S.String),
@@ -4056,7 +4100,7 @@ function __c27(j: number): any {
         }),
       ).annotate({ identifier: "Database" });
     case 5:
-      return S.Array(__S(868, __c27, 4));
+      return S.Array(__S(900, __c28, 4));
     case 6:
       return S.suspend(() =>
         S.Struct({
@@ -4071,51 +4115,51 @@ function __c27(j: number): any {
         }),
       ).annotate({ identifier: "DdlOption" });
     case 8:
-      return S.Array(__S(871, __c27, 7));
+      return S.Array(__S(903, __c28, 7));
     case 9:
       return S.suspend(() =>
         S.Struct({
           OpTypes: S.optional(__S(128, __c4, 0)),
-          DdlOptions: S.optional(__S(872, __c27, 8)),
+          DdlOptions: S.optional(__S(904, __c28, 8)),
         }),
       ).annotate({ identifier: "OpFilter" });
     case 10:
       return S.suspend(() =>
         S.Struct({
           TableName: S.String,
-          OpFilter: S.optional(__S(873, __c27, 9)),
+          OpFilter: S.optional(__S(905, __c28, 9)),
         }),
       ).annotate({ identifier: "TableFilter" });
     case 11:
-      return S.Array(__S(874, __c27, 10));
+      return S.Array(__S(906, __c28, 10));
     case 12:
       return S.suspend(() =>
         S.Struct({
           ViewName: S.String,
-          OpFilter: S.optional(__S(873, __c27, 9)),
+          OpFilter: S.optional(__S(905, __c28, 9)),
         }),
       ).annotate({ identifier: "ViewFilter" });
     case 13:
-      return S.Array(__S(876, __c27, 12));
+      return S.Array(__S(908, __c28, 12));
     case 14:
       return S.suspend(() =>
         S.Struct({
           DbName: S.String,
-          OpFilter: S.optional(__S(873, __c27, 9)),
-          Tables: S.optional(__S(875, __c27, 11)),
-          Views: S.optional(__S(877, __c27, 13)),
+          OpFilter: S.optional(__S(905, __c28, 9)),
+          Tables: S.optional(__S(907, __c28, 11)),
+          Views: S.optional(__S(909, __c28, 13)),
         }),
       ).annotate({ identifier: "DBOpFilter" });
     case 15:
-      return S.Array(__S(878, __c27, 14));
+      return S.Array(__S(910, __c28, 14));
     case 16:
       return S.suspend(() =>
         S.Struct({
           Mode: S.optional(S.String),
-          Databases: S.optional(S.NullOr(__S(869, __c27, 5))),
+          Databases: S.optional(S.NullOr(__S(901, __c28, 5))),
           AdvancedObjects: S.optional(__S(128, __c4, 0)),
-          OnlineDDL: S.optional(__S(870, __c27, 6)),
-          DatabasesOpFilter: S.optional(__S(879, __c27, 15)),
+          OnlineDDL: S.optional(__S(902, __c28, 6)),
+          DatabasesOpFilter: S.optional(__S(911, __c28, 15)),
         }),
       ).annotate({ identifier: "Objects" });
     case 17:
@@ -4139,20 +4183,20 @@ function __c27(j: number): any {
         }),
       ).annotate({ identifier: "TopicRule" });
     case 19:
-      return S.Array(__S(882, __c27, 18));
+      return S.Array(__S(914, __c28, 18));
     case 20:
       return S.suspend(() =>
         S.Struct({
           DataType: S.optional(S.String),
           TopicType: S.optional(S.String),
           DDLTopicName: S.optional(S.String),
-          TopicRules: S.optional(__S(883, __c27, 19)),
+          TopicRules: S.optional(__S(915, __c28, 19)),
           DataOption: S.optional(__S(97, __c3, 1)),
         }),
       ).annotate({ identifier: "KafkaOption" });
   }
 }
-function __c28(j: number): any {
+function __c29(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4175,20 +4219,20 @@ function __c28(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          Abstract: S.optional(__S(928, __c29, 0)),
-          Detail: S.optional(__S(953, __c29, 25)),
+          Abstract: S.optional(__S(960, __c30, 0)),
+          Detail: S.optional(__S(985, __c30, 25)),
           RequestId: S.optional(S.String),
         }),
       ).annotate({ identifier: "DescribeCompareReportResponse" });
   }
 }
-function __c29(j: number): any {
+function __c30(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          Options: S.optional(__S(2624, __c82, 0)),
-          Objects: S.optional(__S(2664, __c83, 8)),
+          Options: S.optional(__S(2656, __c83, 0)),
+          Objects: S.optional(__S(2696, __c84, 8)),
           Conclusion: S.optional(S.String),
           Status: S.optional(S.String),
           TotalTables: S.optional(S.Number),
@@ -4220,12 +4264,12 @@ function __c29(j: number): any {
         }),
       ).annotate({ identifier: "DifferenceItem" });
     case 2:
-      return S.Array(__S(929, __c29, 1));
+      return S.Array(__S(961, __c30, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
           TotalCount: S.optional(S.Number),
-          Items: S.optional(S.NullOr(__S(930, __c29, 2))),
+          Items: S.optional(S.NullOr(__S(962, __c30, 2))),
         }),
       ).annotate({ identifier: "DifferenceDetail" });
     case 4:
@@ -4238,12 +4282,12 @@ function __c29(j: number): any {
         }),
       ).annotate({ identifier: "SkippedItem" });
     case 5:
-      return S.Array(__S(932, __c29, 4));
+      return S.Array(__S(964, __c30, 4));
     case 6:
       return S.suspend(() =>
         S.Struct({
           TotalCount: S.optional(S.Number),
-          Items: S.optional(__S(933, __c29, 5)),
+          Items: S.optional(__S(965, __c30, 5)),
         }),
       ).annotate({ identifier: "SkippedDetail" });
     case 7:
@@ -4257,12 +4301,12 @@ function __c29(j: number): any {
         }),
       ).annotate({ identifier: "AdvancedObjectsItem" });
     case 8:
-      return S.Array(__S(935, __c29, 7));
+      return S.Array(__S(967, __c30, 7));
     case 9:
       return S.suspend(() =>
         S.Struct({
           TotalCount: S.optional(S.Number),
-          Items: S.optional(S.NullOr(__S(936, __c29, 8))),
+          Items: S.optional(S.NullOr(__S(968, __c30, 8))),
         }),
       ).annotate({ identifier: "DifferenceAdvancedObjectsDetail" });
     case 10:
@@ -4279,12 +4323,12 @@ function __c29(j: number): any {
         }),
       ).annotate({ identifier: "DifferenceData" });
     case 11:
-      return S.Array(__S(938, __c29, 10));
+      return S.Array(__S(970, __c30, 10));
     case 12:
       return S.suspend(() =>
         S.Struct({
           TotalCount: S.optional(S.Number),
-          Items: S.optional(S.NullOr(__S(939, __c29, 11))),
+          Items: S.optional(S.NullOr(__S(971, __c30, 11))),
         }),
       ).annotate({ identifier: "DifferenceDataDetail" });
     case 13:
@@ -4297,12 +4341,12 @@ function __c29(j: number): any {
         }),
       ).annotate({ identifier: "RowsCountDifference" });
     case 14:
-      return S.Array(__S(941, __c29, 13));
+      return S.Array(__S(973, __c30, 13));
     case 15:
       return S.suspend(() =>
         S.Struct({
           TotalCount: S.optional(S.Number),
-          Items: S.optional(S.NullOr(__S(942, __c29, 14))),
+          Items: S.optional(S.NullOr(__S(974, __c30, 14))),
         }),
       ).annotate({ identifier: "DifferenceRowDetail" });
     case 16:
@@ -4316,12 +4360,12 @@ function __c29(j: number): any {
         }),
       ).annotate({ identifier: "SchemaDifference" });
     case 17:
-      return S.Array(__S(944, __c29, 16));
+      return S.Array(__S(976, __c30, 16));
     case 18:
       return S.suspend(() =>
         S.Struct({
           TotalCount: S.optional(S.Number),
-          Items: S.optional(S.NullOr(__S(945, __c29, 17))),
+          Items: S.optional(S.NullOr(__S(977, __c30, 17))),
         }),
       ).annotate({ identifier: "DifferenceSchemaDetail" });
     case 19:
@@ -4336,12 +4380,12 @@ function __c29(j: number): any {
         }),
       ).annotate({ identifier: "OwnerDifference" });
     case 20:
-      return S.Array(__S(947, __c29, 19));
+      return S.Array(__S(979, __c30, 19));
     case 21:
       return S.suspend(() =>
         S.Struct({
           TotalCount: S.optional(S.Number),
-          Items: S.optional(S.NullOr(__S(948, __c29, 20))),
+          Items: S.optional(S.NullOr(__S(980, __c30, 20))),
         }),
       ).annotate({ identifier: "DifferenceOwnerDetail" });
     case 22:
@@ -4362,32 +4406,32 @@ function __c29(j: number): any {
         }),
       ).annotate({ identifier: "CompareTableResult" });
     case 23:
-      return S.Array(__S(950, __c29, 22));
+      return S.Array(__S(982, __c30, 22));
     case 24:
       return S.suspend(() =>
         S.Struct({
           TotalCount: S.optional(S.Number),
-          Items: S.optional(S.NullOr(__S(951, __c29, 23))),
+          Items: S.optional(S.NullOr(__S(983, __c30, 23))),
         }),
       ).annotate({ identifier: "CompareTableInfo" });
     case 25:
       return S.suspend(() =>
         S.Struct({
-          Difference: S.optional(__S(931, __c29, 3)),
-          Skipped: S.optional(__S(934, __c29, 6)),
-          DifferenceAdvancedObjects: S.optional(__S(937, __c29, 9)),
-          DifferenceData: S.optional(__S(940, __c29, 12)),
-          DifferenceRow: S.optional(__S(943, __c29, 15)),
-          DifferenceSchema: S.optional(__S(946, __c29, 18)),
-          DifferenceOwner: S.optional(__S(949, __c29, 21)),
-          FullProgress: S.optional(__S(952, __c29, 24)),
-          IncDifference: S.optional(__S(952, __c29, 24)),
-          InFlight: S.optional(__S(952, __c29, 24)),
+          Difference: S.optional(__S(963, __c30, 3)),
+          Skipped: S.optional(__S(966, __c30, 6)),
+          DifferenceAdvancedObjects: S.optional(__S(969, __c30, 9)),
+          DifferenceData: S.optional(__S(972, __c30, 12)),
+          DifferenceRow: S.optional(__S(975, __c30, 15)),
+          DifferenceSchema: S.optional(__S(978, __c30, 18)),
+          DifferenceOwner: S.optional(__S(981, __c30, 21)),
+          FullProgress: S.optional(__S(984, __c30, 24)),
+          IncDifference: S.optional(__S(984, __c30, 24)),
+          InFlight: S.optional(__S(984, __c30, 24)),
         }),
       ).annotate({ identifier: "CompareDetailInfo" });
   }
 }
-function __c30(j: number): any {
+function __c31(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4406,13 +4450,13 @@ function __c30(j: number): any {
       return S.suspend(() =>
         S.Struct({
           TotalCount: S.optional(S.Number),
-          Items: S.optional(__S(1057, __c33, 1)),
+          Items: S.optional(__S(1089, __c34, 1)),
           RequestId: S.optional(S.String),
         }),
       ).annotate({ identifier: "DescribeCompareTasksResponse" });
   }
 }
-function __c31(j: number): any {
+function __c32(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4420,10 +4464,15 @@ function __c31(j: number): any {
           Message: S.optional(S.String),
           Solution: S.optional(S.String),
           HelpDoc: S.optional(S.String),
+          CheckItemId: S.optional(S.Number),
+          CheckItemName: S.optional(S.String),
+          CheckItemType: S.optional(S.String),
+          Status: S.optional(S.String),
+          Skippable: S.optional(S.Boolean),
         }),
       ).annotate({ identifier: "ProcessStepTip" });
     case 1:
-      return S.Array(__S(992, __c31, 0));
+      return S.Array(__S(1024, __c32, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
@@ -4435,15 +4484,15 @@ function __c31(j: number): any {
           FinishTime: S.optional(S.String),
           StepMessage: S.optional(S.String),
           Percent: S.optional(S.Number),
-          Errors: S.optional(__S(993, __c31, 1)),
-          Warnings: S.optional(__S(993, __c31, 1)),
+          Errors: S.optional(__S(1025, __c32, 1)),
+          Warnings: S.optional(__S(1025, __c32, 1)),
         }),
       ).annotate({ identifier: "StepDetailInfo" });
     case 3:
-      return S.Array(__S(994, __c31, 2));
+      return S.Array(__S(1026, __c32, 2));
   }
 }
-function __c32(j: number): any {
+function __c33(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4453,12 +4502,12 @@ function __c32(j: number): any {
           StepAll: S.optional(S.Number),
           StepNow: S.optional(S.Number),
           Message: S.optional(S.String),
-          Steps: S.optional(__S(995, __c31, 3)),
+          Steps: S.optional(__S(1027, __c32, 3)),
         }),
       ).annotate({ identifier: "ProcessProgress" });
   }
 }
-function __c33(j: number): any {
+function __c34(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4467,23 +4516,23 @@ function __c33(j: number): any {
           CompareTaskId: S.optional(S.String),
           TaskName: S.optional(S.String),
           Status: S.optional(S.String),
-          Config: S.optional(__S(2664, __c83, 8)),
-          CheckProcess: S.optional(__S(1024, __c32, 0)),
-          CompareProcess: S.optional(__S(1024, __c32, 0)),
+          Config: S.optional(__S(2696, __c84, 8)),
+          CheckProcess: S.optional(__S(1056, __c33, 0)),
+          CompareProcess: S.optional(__S(1056, __c33, 0)),
           Conclusion: S.optional(S.String),
           CreatedAt: S.optional(S.String),
           StartedAt: S.optional(S.String),
           FinishedAt: S.optional(S.String),
           Method: S.optional(S.String),
-          Options: S.optional(__S(2624, __c82, 0)),
+          Options: S.optional(__S(2656, __c83, 0)),
           Message: S.optional(S.String),
         }),
       ).annotate({ identifier: "CompareTaskItem" });
     case 1:
-      return S.Array(__S(1056, __c33, 0));
+      return S.Array(__S(1088, __c34, 0));
   }
 }
-function __c34(j: number): any {
+function __c35(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4506,7 +4555,7 @@ function __c34(j: number): any {
         }),
       ).annotate({ identifier: "MonitorInfo" });
     case 2:
-      return S.Array(__S(1089, __c34, 1));
+      return S.Array(__S(1121, __c35, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
@@ -4515,7 +4564,7 @@ function __c34(j: number): any {
         }),
       ).annotate({ identifier: "PartitionAssignment" });
     case 4:
-      return S.Array(__S(1091, __c34, 3));
+      return S.Array(__S(1123, __c35, 3));
     case 5:
       return S.suspend(() =>
         S.Struct({
@@ -4525,26 +4574,26 @@ function __c34(j: number): any {
           ConsumerGroupOffset: S.optional(S.Number),
           ConsumerGroupLag: S.optional(S.Number),
           Latency: S.optional(S.Number),
-          StateOfPartition: S.optional(__S(1090, __c34, 2)),
+          StateOfPartition: S.optional(__S(1122, __c35, 2)),
           CreatedAt: S.optional(S.String),
           UpdatedAt: S.optional(S.String),
           ConsumerGroupState: S.optional(S.String),
-          PartitionAssignment: S.optional(__S(1092, __c34, 4)),
+          PartitionAssignment: S.optional(__S(1124, __c35, 4)),
         }),
       ).annotate({ identifier: "GroupInfo" });
     case 6:
-      return S.Array(__S(1093, __c34, 5));
+      return S.Array(__S(1125, __c35, 5));
     case 7:
       return S.suspend(() =>
         S.Struct({
           TotalCount: S.optional(S.Number),
-          Items: S.optional(__S(1094, __c34, 6)),
+          Items: S.optional(__S(1126, __c35, 6)),
           RequestId: S.optional(S.String),
         }),
       ).annotate({ identifier: "DescribeConsumerGroupsResponse" });
   }
 }
-function __c35(j: number): any {
+function __c36(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4566,18 +4615,18 @@ function __c35(j: number): any {
         }),
       ).annotate({ identifier: "SourceAccountItem" });
     case 2:
-      return S.Array(__S(1121, __c35, 1));
+      return S.Array(__S(1153, __c36, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
           TotalCount: S.optional(S.Number),
-          Items: S.optional(__S(1122, __c35, 2)),
+          Items: S.optional(__S(1154, __c36, 2)),
           RequestId: S.optional(S.String),
         }),
       ).annotate({ identifier: "DescribeMigrateAccountListResponse" });
   }
 }
-function __c36(j: number): any {
+function __c37(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4610,18 +4659,18 @@ function __c36(j: number): any {
         }),
       ).annotate({ identifier: "MigrateDBItem" });
     case 2:
-      return S.Array(__S(1153, __c36, 1));
+      return S.Array(__S(1185, __c37, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
           TotalCount: S.optional(S.Number),
-          Instances: S.optional(__S(1154, __c36, 2)),
+          Instances: S.optional(__S(1186, __c37, 2)),
           RequestId: S.optional(S.String),
         }),
       ).annotate({ identifier: "DescribeMigrateDBInstancesResponse" });
   }
 }
-function __c37(j: number): any {
+function __c38(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4640,7 +4689,7 @@ function __c37(j: number): any {
       ).annotate({ identifier: "DescribeMigrateGtidCompareReportRequest" });
   }
 }
-function __c38(j: number): any {
+function __c39(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4657,20 +4706,20 @@ function __c38(j: number): any {
         }),
       ).annotate({ identifier: "DifferenceDetails" });
     case 1:
-      return S.Array(__S(1216, __c38, 0));
+      return S.Array(__S(1248, __c39, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
           Conclusion: S.optional(S.String),
           Status: S.optional(S.String),
           Type: S.optional(S.String),
-          Detail: S.optional(__S(1217, __c38, 1)),
+          Detail: S.optional(__S(1249, __c39, 1)),
           RequestId: S.optional(S.String),
         }),
       ).annotate({ identifier: "DescribeMigrateGtidCompareReportResponse" });
   }
 }
-function __c39(j: number): any {
+function __c40(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4692,10 +4741,13 @@ function __c39(j: number): any {
           ErrorLog: S.optional(__S(128, __c4, 0)),
           HelpDoc: S.optional(__S(128, __c4, 0)),
           SkipInfo: S.optional(S.String),
+          CheckItemId: S.optional(S.Number),
+          CheckItemType: S.optional(S.String),
+          Skippable: S.optional(S.Boolean),
         }),
       ).annotate({ identifier: "DetailCheckItem" });
     case 2:
-      return S.Array(__S(1249, __c39, 1));
+      return S.Array(__S(1281, __c40, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
@@ -4704,25 +4756,25 @@ function __c39(j: number): any {
           StepName: S.optional(S.String),
           StepStatus: S.optional(S.String),
           StepMessage: S.optional(S.String),
-          DetailCheckItems: S.optional(__S(1250, __c39, 2)),
+          DetailCheckItems: S.optional(__S(1282, __c40, 2)),
           HasSkipped: S.optional(S.Boolean),
         }),
       ).annotate({ identifier: "CheckStep" });
     case 4:
-      return S.Array(__S(1251, __c39, 3));
+      return S.Array(__S(1283, __c40, 3));
     case 5:
       return S.suspend(() =>
         S.Struct({
           Status: S.optional(S.String),
           BriefMsg: S.optional(S.String),
-          StepInfo: S.optional(__S(1252, __c39, 4)),
+          StepInfo: S.optional(__S(1284, __c40, 4)),
           CheckFlag: S.optional(S.String),
           RequestId: S.optional(S.String),
         }),
       ).annotate({ identifier: "DescribeMigrationCheckJobResponse" });
   }
 }
-function __c40(j: number): any {
+function __c41(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4738,7 +4790,7 @@ function __c40(j: number): any {
         S.Struct({
           StartAt: S.optional(S.String),
           EndAt: S.optional(S.String),
-          Progress: S.optional(__S(1024, __c32, 0)),
+          Progress: S.optional(__S(1056, __c33, 0)),
         }),
       ).annotate({ identifier: "CheckStepInfo" });
     case 2:
@@ -4751,7 +4803,7 @@ function __c40(j: number): any {
         }),
       ).annotate({ identifier: "ErrorInfoItem" });
     case 3:
-      return S.Array(__S(1282, __c40, 2));
+      return S.Array(__S(1314, __c41, 2));
     case 4:
       return S.suspend(() =>
         S.Struct({
@@ -4763,18 +4815,18 @@ function __c40(j: number): any {
           EndTime: S.optional(S.String),
           BriefMsg: S.optional(S.String),
           Status: S.optional(S.String),
-          Action: S.optional(__S(1312, __c41, 0)),
-          StepInfo: S.optional(__S(1313, __c41, 1)),
-          SrcInfo: S.optional(__S(1346, __c42, 2)),
-          DstInfo: S.optional(__S(1346, __c42, 2)),
-          CompareTask: S.optional(__S(1314, __c41, 2)),
-          Tags: S.optional(__S(3585, __c112, 1)),
+          Action: S.optional(__S(1344, __c42, 0)),
+          StepInfo: S.optional(__S(1345, __c42, 1)),
+          SrcInfo: S.optional(__S(1378, __c43, 2)),
+          DstInfo: S.optional(__S(1378, __c43, 2)),
+          CompareTask: S.optional(__S(1346, __c42, 2)),
+          Tags: S.optional(__S(3649, __c114, 1)),
           RunMode: S.optional(S.String),
           ExpectRunTime: S.optional(S.String),
-          MigrateOption: S.optional(__S(1387, __c43, 11)),
-          CheckStepInfo: S.optional(__S(1281, __c40, 1)),
-          TradeInfo: S.optional(__S(1315, __c41, 3)),
-          ErrorInfo: S.optional(__S(1283, __c40, 3)),
+          MigrateOption: S.optional(__S(1419, __c44, 11)),
+          CheckStepInfo: S.optional(__S(1313, __c41, 1)),
+          TradeInfo: S.optional(__S(1347, __c42, 3)),
+          ErrorInfo: S.optional(__S(1315, __c41, 3)),
           DumperResumeCtrl: S.optional(S.String),
           RateLimitOption: S.optional(__S(736, __c23, 0)),
           SrcShardCount: S.optional(S.NullOr(S.Number)),
@@ -4787,7 +4839,7 @@ function __c40(j: number): any {
       ).annotate({ identifier: "DescribeMigrationDetailResponse" });
   }
 }
-function __c41(j: number): any {
+function __c42(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4803,7 +4855,7 @@ function __c41(j: number): any {
           StepNow: S.optional(S.Number),
           MasterSlaveDistance: S.optional(S.Number),
           SecondsBehindMaster: S.optional(S.Number),
-          StepInfo: S.optional(__S(995, __c31, 3)),
+          StepInfo: S.optional(__S(1027, __c32, 3)),
         }),
       ).annotate({ identifier: "MigrateDetailInfo" });
     case 2:
@@ -4831,7 +4883,7 @@ function __c41(j: number): any {
       ).annotate({ identifier: "TradeInfo" });
   }
 }
-function __c42(j: number): any {
+function __c43(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4862,7 +4914,7 @@ function __c42(j: number): any {
         }),
       ).annotate({ identifier: "DBInfo" });
     case 1:
-      return S.Array(__S(1344, __c42, 0));
+      return S.Array(__S(1376, __c43, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
@@ -4870,7 +4922,7 @@ function __c42(j: number): any {
           AccessType: S.String,
           DatabaseType: S.String,
           NodeType: S.String,
-          Info: __S(1345, __c42, 1),
+          Info: __S(1377, __c43, 1),
           Supplier: S.optional(S.String),
           ExtraAttr: S.optional(__S(97, __c3, 1)),
           DatabaseNetEnv: S.optional(S.String),
@@ -4880,7 +4932,7 @@ function __c42(j: number): any {
       ).annotate({ identifier: "DBEndpointInfo" });
   }
 }
-function __c43(j: number): any {
+function __c44(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4892,7 +4944,7 @@ function __c43(j: number): any {
         }),
       ).annotate({ identifier: "TableItem" });
     case 1:
-      return S.Array(__S(1376, __c43, 0));
+      return S.Array(__S(1408, __c44, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
@@ -4901,7 +4953,7 @@ function __c43(j: number): any {
         }),
       ).annotate({ identifier: "RoleItem" });
     case 3:
-      return S.Array(__S(1378, __c43, 2));
+      return S.Array(__S(1410, __c44, 2));
     case 4:
       return S.suspend(() =>
         S.Struct({
@@ -4912,11 +4964,11 @@ function __c43(j: number): any {
           DBMode: S.optional(S.String),
           SchemaMode: S.optional(S.String),
           TableMode: S.optional(S.String),
-          Tables: S.optional(__S(1377, __c43, 1)),
+          Tables: S.optional(__S(1409, __c44, 1)),
           ViewMode: S.optional(S.String),
           Views: S.optional(__S(801, __c25, 1)),
           RoleMode: S.optional(S.String),
-          Roles: S.optional(__S(1379, __c43, 3)),
+          Roles: S.optional(__S(1411, __c44, 3)),
           FunctionMode: S.optional(S.String),
           TriggerMode: S.optional(S.String),
           EventMode: S.optional(S.String),
@@ -4928,12 +4980,12 @@ function __c43(j: number): any {
         }),
       ).annotate({ identifier: "DBItem" });
     case 5:
-      return S.Array(__S(1380, __c43, 4));
+      return S.Array(__S(1412, __c44, 4));
     case 6:
       return S.suspend(() =>
         S.Struct({
           ObjectMode: S.String,
-          Databases: S.optional(__S(1381, __c43, 5)),
+          Databases: S.optional(__S(1413, __c44, 5)),
           AdvancedObjects: S.optional(S.NullOr(__S(128, __c4, 0))),
         }),
       ).annotate({ identifier: "DatabaseTableObject" });
@@ -4942,8 +4994,8 @@ function __c43(j: number): any {
         S.Struct({
           Mode: S.optional(S.String),
           ObjectMode: S.optional(S.String),
-          Objects: S.optional(S.NullOr(__S(1382, __c43, 6))),
-          Options: S.optional(__S(2624, __c82, 0)),
+          Objects: S.optional(S.NullOr(__S(1414, __c44, 6))),
+          Options: S.optional(__S(2656, __c83, 0)),
         }),
       ).annotate({ identifier: "ConsistencyOption" });
     case 8:
@@ -4971,26 +5023,26 @@ function __c43(j: number): any {
         }),
       ).annotate({ identifier: "AccountOption" });
     case 10:
-      return S.Array(__S(1385, __c43, 9));
+      return S.Array(__S(1417, __c44, 9));
     case 11:
       return S.suspend(() =>
         S.Struct({
-          DatabaseTable: __S(1382, __c43, 6),
+          DatabaseTable: __S(1414, __c44, 6),
           MigrateType: S.optional(S.String),
-          Consistency: S.optional(S.NullOr(__S(1383, __c43, 7))),
+          Consistency: S.optional(S.NullOr(__S(1415, __c44, 7))),
           IsMigrateAccount: S.optional(S.Boolean),
           IsOverrideRoot: S.optional(S.Boolean),
           IsDstReadOnly: S.optional(S.Boolean),
           ExtraAttr: S.optional(__S(97, __c3, 1)),
           MigrateWay: S.optional(S.String),
-          RateLimit: S.optional(__S(1384, __c43, 8)),
+          RateLimit: S.optional(__S(1416, __c44, 8)),
           SkipDdlOnError: S.optional(__S(768, __c24, 0)),
-          AccountList: S.optional(__S(1386, __c43, 10)),
+          AccountList: S.optional(__S(1418, __c44, 10)),
         }),
       ).annotate({ identifier: "MigrateOption" });
   }
 }
-function __c44(j: number): any {
+function __c45(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5010,7 +5062,7 @@ function __c44(j: number): any {
           OrderSeq: S.optional(S.String),
           Limit: S.optional(S.Number),
           Offset: S.optional(S.Number),
-          TagFilters: S.optional(__S(1441, __c45, 1)),
+          TagFilters: S.optional(__S(1473, __c46, 1)),
           region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
         }).pipe(
           T.Action({ service: "dts", version: "2021-12-06", action: "DescribeMigrationJobs" }),
@@ -5029,13 +5081,13 @@ function __c44(j: number): any {
           Status: S.optional(S.String),
           RunMode: S.optional(S.String),
           ExpectRunTime: S.optional(S.String),
-          Action: S.optional(__S(1312, __c41, 0)),
-          StepInfo: S.optional(__S(1313, __c41, 1)),
-          SrcInfo: S.optional(__S(1346, __c42, 2)),
-          DstInfo: S.optional(__S(1346, __c42, 2)),
-          CompareTask: S.optional(__S(1314, __c41, 2)),
-          TradeInfo: S.optional(__S(1315, __c41, 3)),
-          Tags: S.optional(__S(3585, __c112, 1)),
+          Action: S.optional(__S(1344, __c42, 0)),
+          StepInfo: S.optional(__S(1345, __c42, 1)),
+          SrcInfo: S.optional(__S(1378, __c43, 2)),
+          DstInfo: S.optional(__S(1378, __c43, 2)),
+          CompareTask: S.optional(__S(1346, __c42, 2)),
+          TradeInfo: S.optional(__S(1347, __c42, 3)),
+          Tags: S.optional(__S(3649, __c114, 1)),
           AutoRetryTimeRangeMinutes: S.optional(S.Number),
           DumperResumeCtrl: S.optional(S.String),
           SrcShardCount: S.optional(S.NullOr(S.Number)),
@@ -5046,18 +5098,18 @@ function __c44(j: number): any {
         }),
       ).annotate({ identifier: "JobItem" });
     case 2:
-      return S.Array(__S(1409, __c44, 1));
+      return S.Array(__S(1441, __c45, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
           TotalCount: S.optional(S.Number),
-          JobList: S.optional(__S(1410, __c44, 2)),
+          JobList: S.optional(__S(1442, __c45, 2)),
           RequestId: S.optional(S.String),
         }),
       ).annotate({ identifier: "DescribeMigrationJobsResponse" });
   }
 }
-function __c45(j: number): any {
+function __c46(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5067,10 +5119,10 @@ function __c45(j: number): any {
         }),
       ).annotate({ identifier: "TagFilter" });
     case 1:
-      return S.Array(__S(1440, __c45, 0));
+      return S.Array(__S(1472, __c46, 0));
   }
 }
-function __c46(j: number): any {
+function __c47(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5087,7 +5139,7 @@ function __c46(j: number): any {
       ).annotate({ identifier: "DescribeModifyCheckSyncJobResultRequest" });
   }
 }
-function __c47(j: number): any {
+function __c48(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5098,7 +5150,7 @@ function __c47(j: number): any {
       ).annotate({ identifier: "ContinueMigrateJobRequest" });
   }
 }
-function __c48(j: number): any {
+function __c49(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5118,17 +5170,17 @@ function __c48(j: number): any {
         }),
       ).annotate({ identifier: "OffsetTimeMap" });
     case 2:
-      return S.Array(__S(1537, __c48, 1));
+      return S.Array(__S(1569, __c49, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          Items: S.optional(__S(1538, __c48, 2)),
+          Items: S.optional(__S(1570, __c49, 2)),
           RequestId: S.optional(S.String),
         }),
       ).annotate({ identifier: "DescribeOffsetByTimeResponse" });
   }
 }
-function __c49(j: number): any {
+function __c50(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5149,7 +5201,7 @@ function __c49(j: number): any {
         }),
       ).annotate({ identifier: "SubscribeCheckStepTip" });
     case 2:
-      return S.Array(__S(1569, __c49, 1));
+      return S.Array(__S(1601, __c50, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
@@ -5158,12 +5210,12 @@ function __c49(j: number): any {
           StepNo: S.optional(S.Number),
           Status: S.optional(S.String),
           Percent: S.optional(S.Number),
-          Errors: S.optional(__S(1570, __c49, 2)),
-          Warnings: S.optional(__S(1570, __c49, 2)),
+          Errors: S.optional(__S(1602, __c50, 2)),
+          Warnings: S.optional(__S(1602, __c50, 2)),
         }),
       ).annotate({ identifier: "SubscribeCheckStepInfo" });
     case 4:
-      return S.Array(__S(1571, __c49, 3));
+      return S.Array(__S(1603, __c50, 3));
     case 5:
       return S.suspend(() =>
         S.Struct({
@@ -5173,13 +5225,13 @@ function __c49(j: number): any {
           Progress: S.optional(S.Number),
           StepAll: S.optional(S.Number),
           StepNow: S.optional(S.Number),
-          Steps: S.optional(__S(1572, __c49, 4)),
+          Steps: S.optional(__S(1604, __c50, 4)),
           RequestId: S.optional(S.String),
         }),
       ).annotate({ identifier: "DescribeSubscribeCheckJobResponse" });
   }
 }
-function __c50(j: number): any {
+function __c51(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5218,8 +5270,8 @@ function __c50(j: number): any {
           AccessType: S.optional(S.String),
           Endpoints: S.optional(__S(193, __c6, 1)),
           PipelineInfo: S.optional(__S(227, __c7, 3)),
-          Tags: S.optional(__S(3585, __c112, 1)),
-          Errors: S.optional(S.NullOr(__S(1633, __c51, 1))),
+          Tags: S.optional(__S(3649, __c114, 1)),
+          Errors: S.optional(S.NullOr(__S(1665, __c52, 1))),
           ExtraAttr: S.optional(__S(97, __c3, 1)),
           SubscribeVersion: S.optional(S.String),
           ConsumerVpcId: S.optional(S.String),
@@ -5232,12 +5284,13 @@ function __c50(j: number): any {
           PurchaseMode: S.optional(S.NullOr(S.String)),
           PendingPaymentExpireTime: S.optional(S.NullOr(S.String)),
           HasUnpaidOrder: S.optional(S.NullOr(S.Boolean)),
+          ConsumerSecurityGroupIds: S.optional(__S(128, __c4, 0)),
           RequestId: S.optional(S.String),
         }),
       ).annotate({ identifier: "DescribeSubscribeDetailResponse" });
   }
 }
-function __c51(j: number): any {
+function __c52(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5248,10 +5301,10 @@ function __c51(j: number): any {
         }),
       ).annotate({ identifier: "SubsErr" });
     case 1:
-      return S.Array(__S(1632, __c51, 0));
+      return S.Array(__S(1664, __c52, 0));
   }
 }
-function __c52(j: number): any {
+function __c53(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5268,7 +5321,7 @@ function __c52(j: number): any {
           Offset: S.optional(S.Number),
           Limit: S.optional(S.Number),
           OrderDirection: S.optional(S.String),
-          TagFilters: S.optional(__S(1441, __c45, 1)),
+          TagFilters: S.optional(__S(1473, __c46, 1)),
           region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
         }).pipe(
           T.Action({ service: "dts", version: "2021-12-06", action: "DescribeSubscribeJobs" }),
@@ -5296,8 +5349,8 @@ function __c52(j: number): any {
           AccessType: S.optional(S.String),
           Endpoints: S.optional(__S(193, __c6, 1)),
           SubscribeVersion: S.optional(S.String),
-          Tags: S.optional(S.NullOr(__S(3585, __c112, 1))),
-          Errors: S.optional(S.NullOr(__S(1633, __c51, 1))),
+          Tags: S.optional(S.NullOr(__S(3649, __c114, 1))),
+          Errors: S.optional(S.NullOr(__S(1665, __c52, 1))),
           InstanceClass: S.optional(S.String),
           ConsumerRoutePhase: S.optional(S.String),
           SrcShardCount: S.optional(S.NullOr(S.Number)),
@@ -5310,18 +5363,18 @@ function __c52(j: number): any {
         }),
       ).annotate({ identifier: "SubscribeInfo" });
     case 2:
-      return S.Array(__S(1665, __c52, 1));
+      return S.Array(__S(1697, __c53, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
           TotalCount: S.optional(S.Number),
-          Items: S.optional(__S(1666, __c52, 2)),
+          Items: S.optional(__S(1698, __c53, 2)),
           RequestId: S.optional(S.String),
         }),
       ).annotate({ identifier: "DescribeSubscribeJobsResponse" });
   }
 }
-function __c53(j: number): any {
+function __c54(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5346,7 +5399,7 @@ function __c53(j: number): any {
       ).annotate({ identifier: "DescribeSubscribeReturnableResponse" });
   }
 }
-function __c54(j: number): any {
+function __c55(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5380,7 +5433,7 @@ function __c54(j: number): any {
       ).annotate({ identifier: "DescribeSyncCompareDiffItemsResponse" });
   }
 }
-function __c55(j: number): any {
+function __c56(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5408,20 +5461,23 @@ function __c55(j: number): any {
           CheckedRecord: S.optional(S.Number),
           DiffRecord: S.optional(S.Number),
           DiffTable: S.optional(S.Number),
+          StartPositionTime: S.optional(S.Number),
+          CurrentPositionTime: S.optional(S.Number),
+          UnavailableRecord: S.optional(S.Number),
         }),
       ).annotate({ identifier: "IncCompareAbstractInfo" });
     case 2:
       return S.suspend(() =>
         S.Struct({
-          Abstract: S.optional(S.NullOr(__S(928, __c29, 0))),
-          Detail: S.optional(S.NullOr(__S(953, __c29, 25))),
-          IncAbstract: S.optional(__S(1761, __c55, 1)),
+          Abstract: S.optional(S.NullOr(__S(960, __c30, 0))),
+          Detail: S.optional(S.NullOr(__S(985, __c30, 25))),
+          IncAbstract: S.optional(__S(1793, __c56, 1)),
           RequestId: S.optional(S.String),
         }),
       ).annotate({ identifier: "DescribeSyncCompareReportResponse" });
   }
 }
-function __c56(j: number): any {
+function __c57(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5440,13 +5496,13 @@ function __c56(j: number): any {
       return S.suspend(() =>
         S.Struct({
           TotalCount: S.optional(S.NullOr(S.Number)),
-          Items: S.optional(S.NullOr(__S(1057, __c33, 1))),
+          Items: S.optional(S.NullOr(__S(1089, __c34, 1))),
           RequestId: S.optional(S.String),
         }),
       ).annotate({ identifier: "DescribeSyncCompareTasksResponse" });
   }
 }
-function __c57(j: number): any {
+function __c58(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5465,7 +5521,7 @@ function __c57(j: number): any {
       ).annotate({ identifier: "DescribeSyncGtidCompareReportRequest" });
   }
 }
-function __c58(j: number): any {
+function __c59(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5481,7 +5537,7 @@ function __c58(j: number): any {
           RunMode: S.optional(S.String),
           JobType: S.optional(S.String),
           PayMode: S.optional(S.String),
-          TagFilters: S.optional(__S(1441, __c45, 1)),
+          TagFilters: S.optional(__S(1473, __c46, 1)),
           SrcInfoPattern: S.optional(S.String),
           DstInfoPattern: S.optional(S.String),
           region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
@@ -5507,7 +5563,7 @@ function __c58(j: number): any {
           Message: S.optional(S.String),
           StepInfos: S.optional(S.NullOr(__S(579, __c18, 3))),
           CauseOfCompareDisable: S.optional(S.String),
-          ErrInfo: S.optional(__S(1857, __c58, 1)),
+          ErrInfo: S.optional(__S(1889, __c59, 1)),
           CauseOfSwapDisable: S.optional(S.String),
         }),
       ).annotate({ identifier: "SyncDetailInfo" });
@@ -5521,28 +5577,28 @@ function __c58(j: number): any {
           ExpectRunTime: S.optional(S.String),
           AllActions: S.optional(__S(128, __c4, 0)),
           Actions: S.optional(S.NullOr(__S(128, __c4, 0))),
-          Options: S.optional(__S(835, __c26, 3)),
-          Objects: S.optional(__S(880, __c27, 16)),
+          Options: S.optional(__S(832, __c26, 0)),
+          Objects: S.optional(__S(912, __c28, 16)),
           Specification: S.optional(S.String),
           ExpireTime: S.optional(S.String),
           SrcRegion: S.optional(S.String),
           SrcDatabaseType: S.optional(S.String),
           SrcAccessType: S.optional(S.String),
-          SrcInfo: S.optional(__S(832, __c26, 0)),
+          SrcInfo: S.optional(__S(864, __c27, 0)),
           SrcNodeType: S.optional(S.String),
-          SrcInfos: S.optional(__S(834, __c26, 2)),
+          SrcInfos: S.optional(__S(866, __c27, 2)),
           DstRegion: S.optional(S.String),
           DstDatabaseType: S.optional(S.String),
           DstAccessType: S.optional(S.String),
-          DstInfo: S.optional(__S(832, __c26, 0)),
+          DstInfo: S.optional(__S(864, __c27, 0)),
           DstNodeType: S.optional(S.String),
-          DstInfos: S.optional(__S(834, __c26, 2)),
+          DstInfos: S.optional(__S(866, __c27, 2)),
           CreateTime: S.optional(S.String),
           StartTime: S.optional(S.String),
           Status: S.optional(S.String),
           EndTime: S.optional(S.String),
-          Tags: S.optional(__S(3585, __c112, 1)),
-          Detail: S.optional(__S(1858, __c58, 2)),
+          Tags: S.optional(__S(3649, __c114, 1)),
+          Detail: S.optional(__S(1890, __c59, 2)),
           TradeStatus: S.optional(S.String),
           InstanceClass: S.optional(S.String),
           AutoRenew: S.optional(S.Number),
@@ -5552,7 +5608,7 @@ function __c58(j: number): any {
           DumperResumeCtrl: S.optional(S.String),
           SyncTopology: S.optional(S.String),
           GroupId: S.optional(S.String),
-          GroupMembers: S.optional(S.suspend(() => __S(1860, __c58, 4))),
+          GroupMembers: S.optional(S.suspend(() => __S(1892, __c59, 4))),
           GroupMemberType: S.optional(S.String),
           SrcShardCount: S.optional(S.NullOr(S.Number)),
           BilledShardCount: S.optional(S.NullOr(S.Number)),
@@ -5564,18 +5620,18 @@ function __c58(j: number): any {
         }),
       ).annotate({ identifier: "SyncJobInfo" });
     case 4:
-      return S.Array(__S(1859, __c58, 3));
+      return S.Array(__S(1891, __c59, 3));
     case 5:
       return S.suspend(() =>
         S.Struct({
           TotalCount: S.optional(S.Number),
-          JobList: S.optional(__S(1860, __c58, 4)),
+          JobList: S.optional(__S(1892, __c59, 4)),
           RequestId: S.optional(S.String),
         }),
       ).annotate({ identifier: "DescribeSyncJobsResponse" });
   }
 }
-function __c59(j: number): any {
+function __c60(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5586,7 +5642,7 @@ function __c59(j: number): any {
       ).annotate({ identifier: "ContinueSyncJobRequest" });
   }
 }
-function __c60(j: number): any {
+function __c61(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5599,7 +5655,7 @@ function __c60(j: number): any {
       ).annotate({ identifier: "DestroyIsolatedSubscribeRequest" });
   }
 }
-function __c61(j: number): any {
+function __c62(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5610,7 +5666,7 @@ function __c61(j: number): any {
       ).annotate({ identifier: "DestroyMigrateJobRequest" });
   }
 }
-function __c62(j: number): any {
+function __c63(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5621,7 +5677,7 @@ function __c62(j: number): any {
       ).annotate({ identifier: "DestroySyncJobRequest" });
   }
 }
-function __c63(j: number): any {
+function __c64(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5632,7 +5688,7 @@ function __c63(j: number): any {
       ).annotate({ identifier: "IsolateMigrateJobRequest" });
   }
 }
-function __c64(j: number): any {
+function __c65(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5643,7 +5699,7 @@ function __c64(j: number): any {
       ).annotate({ identifier: "IsolateSubscribeRequest" });
   }
 }
-function __c65(j: number): any {
+function __c66(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5654,7 +5710,7 @@ function __c65(j: number): any {
       ).annotate({ identifier: "IsolateSyncJobRequest" });
   }
 }
-function __c66(j: number): any {
+function __c67(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5663,14 +5719,14 @@ function __c66(j: number): any {
           CompareTaskId: S.String,
           TaskName: S.optional(S.String),
           ObjectMode: S.optional(S.String),
-          Objects: S.optional(__S(2664, __c83, 8)),
-          Options: S.optional(__S(2624, __c82, 0)),
+          Objects: S.optional(__S(2696, __c84, 8)),
+          Options: S.optional(__S(2656, __c83, 0)),
           region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
         }).pipe(T.Action({ service: "dts", version: "2021-12-06", action: "ModifyCompareTask" })),
       ).annotate({ identifier: "ModifyCompareTaskRequest" });
   }
 }
-function __c67(j: number): any {
+function __c68(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5685,7 +5741,7 @@ function __c67(j: number): any {
       ).annotate({ identifier: "ModifyCompareTaskNameRequest" });
   }
 }
-function __c68(j: number): any {
+function __c69(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5705,7 +5761,7 @@ function __c68(j: number): any {
       ).annotate({ identifier: "ModifyConsumerGroupDescriptionRequest" });
   }
 }
-function __c69(j: number): any {
+function __c70(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5725,7 +5781,7 @@ function __c69(j: number): any {
       ).annotate({ identifier: "ModifyConsumerGroupPasswordRequest" });
   }
 }
-function __c70(j: number): any {
+function __c71(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5736,7 +5792,7 @@ function __c70(j: number): any {
       ).annotate({ identifier: "CreateCheckSyncJobRequest" });
   }
 }
-function __c71(j: number): any {
+function __c72(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5750,7 +5806,7 @@ function __c71(j: number): any {
       ).annotate({ identifier: "ModifyMigrateJobSpecRequest" });
   }
 }
-function __c72(j: number): any {
+function __c73(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5762,7 +5818,7 @@ function __c72(j: number): any {
       ).annotate({ identifier: "ModifyMigrateNameRequest" });
   }
 }
-function __c73(j: number): any {
+function __c74(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5785,7 +5841,7 @@ function __c73(j: number): any {
       ).annotate({ identifier: "ModifyMigrateRateLimitRequest" });
   }
 }
-function __c74(j: number): any {
+function __c75(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5803,26 +5859,26 @@ function __c74(j: number): any {
       ).annotate({ identifier: "ModifyMigrateRuntimeAttributeRequest" });
   }
 }
-function __c75(j: number): any {
+function __c76(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           JobId: S.String,
           RunMode: S.String,
-          MigrateOption: __S(1387, __c43, 11),
-          SrcInfo: __S(1346, __c42, 2),
-          DstInfo: __S(1346, __c42, 2),
+          MigrateOption: __S(1419, __c44, 11),
+          SrcInfo: __S(1378, __c43, 2),
+          DstInfo: __S(1378, __c43, 2),
           JobName: S.optional(S.String),
           ExpectRunTime: S.optional(S.String),
-          Tags: S.optional(__S(3585, __c112, 1)),
+          Tags: S.optional(__S(3649, __c114, 1)),
           AutoRetryTimeRangeMinutes: S.optional(S.Number),
           region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
         }).pipe(T.Action({ service: "dts", version: "2021-12-06", action: "ModifyMigrationJob" })),
       ).annotate({ identifier: "ModifyMigrationJobRequest" });
   }
 }
-function __c76(j: number): any {
+function __c77(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5840,7 +5896,7 @@ function __c76(j: number): any {
       ).annotate({ identifier: "ModifySubscribeAutoRenewFlagRequest" });
   }
 }
-function __c77(j: number): any {
+function __c78(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5852,7 +5908,7 @@ function __c77(j: number): any {
       ).annotate({ identifier: "ModifySubscribeNameRequest" });
   }
 }
-function __c78(j: number): any {
+function __c79(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5863,13 +5919,13 @@ function __c78(j: number): any {
         }),
       ).annotate({ identifier: "ModifiedSubscribeObject" });
     case 1:
-      return S.Array(__S(2496, __c78, 0));
+      return S.Array(__S(2528, __c79, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
           SubscribeId: S.String,
           SubscribeObjectType: S.Number,
-          Objects: S.optional(__S(2497, __c78, 1)),
+          Objects: S.optional(__S(2529, __c79, 1)),
           DistributeRules: S.optional(__S(225, __c7, 1)),
           DefaultRuleType: S.optional(S.String),
           PipelineInfo: S.optional(__S(227, __c7, 3)),
@@ -5880,7 +5936,7 @@ function __c78(j: number): any {
       ).annotate({ identifier: "ModifySubscribeObjectsRequest" });
   }
 }
-function __c79(j: number): any {
+function __c80(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5889,8 +5945,8 @@ function __c79(j: number): any {
           CompareTaskId: S.String,
           TaskName: S.optional(S.String),
           ObjectMode: S.optional(S.String),
-          Objects: S.optional(__S(2664, __c83, 8)),
-          Options: S.optional(__S(2624, __c82, 0)),
+          Objects: S.optional(__S(2696, __c84, 8)),
+          Options: S.optional(__S(2656, __c83, 0)),
           region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
         }).pipe(
           T.Action({ service: "dts", version: "2021-12-06", action: "ModifySyncCompareTask" }),
@@ -5898,7 +5954,7 @@ function __c79(j: number): any {
       ).annotate({ identifier: "ModifySyncCompareTaskRequest" });
   }
 }
-function __c80(j: number): any {
+function __c81(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5913,7 +5969,7 @@ function __c80(j: number): any {
       ).annotate({ identifier: "ModifySyncCompareTaskNameRequest" });
   }
 }
-function __c81(j: number): any {
+function __c82(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5921,8 +5977,8 @@ function __c81(j: number): any {
           JobId: S.String,
           TaskName: S.optional(S.String),
           ObjectMode: S.optional(S.String),
-          Objects: S.optional(__S(2664, __c83, 8)),
-          Options: S.optional(__S(2624, __c82, 0)),
+          Objects: S.optional(__S(2696, __c84, 8)),
+          Options: S.optional(__S(2656, __c83, 0)),
           region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
         }).pipe(T.Action({ service: "dts", version: "2021-12-06", action: "CreateCompareTask" })),
       ).annotate({ identifier: "CreateCompareTaskRequest" });
@@ -5935,7 +5991,7 @@ function __c81(j: number): any {
       ).annotate({ identifier: "CreateCompareTaskResponse" });
   }
 }
-function __c82(j: number): any {
+function __c83(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5951,7 +6007,7 @@ function __c82(j: number): any {
       ).annotate({ identifier: "CompareOptions" });
   }
 }
-function __c83(j: number): any {
+function __c84(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5960,19 +6016,19 @@ function __c83(j: number): any {
         }),
       ).annotate({ identifier: "CompareColumnItem" });
     case 1:
-      return S.Array(__S(2656, __c83, 0));
+      return S.Array(__S(2688, __c84, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
           TableName: S.optional(S.String),
           ColumnMode: S.optional(S.String),
-          Columns: S.optional(__S(2657, __c83, 1)),
+          Columns: S.optional(__S(2689, __c84, 1)),
           FilterCondition: S.optional(S.String),
           FilterTimeZone: S.optional(S.String),
         }),
       ).annotate({ identifier: "CompareTableItem" });
     case 3:
-      return S.Array(__S(2658, __c83, 2));
+      return S.Array(__S(2690, __c84, 2));
     case 4:
       return S.suspend(() =>
         S.Struct({
@@ -5980,7 +6036,7 @@ function __c83(j: number): any {
         }),
       ).annotate({ identifier: "CompareViewItem" });
     case 5:
-      return S.Array(__S(2660, __c83, 4));
+      return S.Array(__S(2692, __c84, 4));
     case 6:
       return S.suspend(() =>
         S.Struct({
@@ -5988,34 +6044,48 @@ function __c83(j: number): any {
           DbMode: S.String,
           SchemaName: S.optional(S.String),
           TableMode: S.optional(S.String),
-          Tables: S.optional(__S(2659, __c83, 3)),
+          Tables: S.optional(__S(2691, __c84, 3)),
           ViewMode: S.optional(S.String),
-          Views: S.optional(S.NullOr(__S(2661, __c83, 5))),
+          Views: S.optional(S.NullOr(__S(2693, __c84, 5))),
         }),
       ).annotate({ identifier: "CompareObjectItem" });
     case 7:
-      return S.Array(__S(2662, __c83, 6));
+      return S.Array(__S(2694, __c84, 6));
     case 8:
       return S.suspend(() =>
         S.Struct({
           ObjectMode: S.String,
-          ObjectItems: S.optional(__S(2663, __c83, 7)),
+          ObjectItems: S.optional(__S(2695, __c84, 7)),
           AdvancedObjects: S.optional(S.NullOr(__S(128, __c4, 0))),
           ExtraAttr: S.optional(__S(97, __c3, 1)),
         }),
       ).annotate({ identifier: "CompareObject" });
   }
 }
-function __c84(j: number): any {
+function __c85(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          JobId: S.String,
+          EndpointInfo: __S(866, __c27, 2),
+          region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
+        }).pipe(
+          T.Action({ service: "dts", version: "2021-12-06", action: "ModifySyncEndpointInfos" }),
+        ),
+      ).annotate({ identifier: "ModifySyncEndpointInfosRequest" });
+  }
+}
+function __c86(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           OpTypes: __S(128, __c4, 0),
-          DdlOptions: __S(872, __c27, 8),
+          DdlOptions: __S(904, __c28, 8),
           ConflictHandleType: S.optional(S.String),
-          ConflictHandleOption: S.optional(__S(881, __c27, 17)),
-          KafkaOption: S.optional(__S(884, __c27, 20)),
+          ConflictHandleOption: S.optional(__S(913, __c28, 17)),
+          KafkaOption: S.optional(__S(916, __c28, 20)),
           FilterBeginCommit: S.optional(S.Boolean),
           FilterCheckpoint: S.optional(S.Boolean),
           DealOfExistSameTable: S.optional(S.String),
@@ -6026,14 +6096,14 @@ function __c84(j: number): any {
       return S.suspend(() =>
         S.Struct({
           JobId: S.String,
-          DynamicObjects: S.optional(__S(880, __c27, 16)),
-          DynamicOptions: S.optional(__S(2688, __c84, 0)),
+          DynamicObjects: S.optional(__S(912, __c28, 16)),
+          DynamicOptions: S.optional(__S(2752, __c86, 0)),
           region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
         }).pipe(T.Action({ service: "dts", version: "2021-12-06", action: "ModifySyncJobConfig" })),
       ).annotate({ identifier: "ModifySyncJobConfigRequest" });
   }
 }
-function __c85(j: number): any {
+function __c87(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6049,7 +6119,7 @@ function __c85(j: number): any {
       ).annotate({ identifier: "ModifySyncRateLimitRequest" });
   }
 }
-function __c86(j: number): any {
+function __c88(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6060,7 +6130,7 @@ function __c86(j: number): any {
       ).annotate({ identifier: "PauseMigrateJobRequest" });
   }
 }
-function __c87(j: number): any {
+function __c89(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6071,7 +6141,7 @@ function __c87(j: number): any {
       ).annotate({ identifier: "PauseSyncJobRequest" });
   }
 }
-function __c88(j: number): any {
+function __c90(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6082,7 +6152,7 @@ function __c88(j: number): any {
       ).annotate({ identifier: "RecoverMigrateJobRequest" });
   }
 }
-function __c89(j: number): any {
+function __c91(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6093,7 +6163,7 @@ function __c89(j: number): any {
       ).annotate({ identifier: "RecoverSyncJobRequest" });
   }
 }
-function __c90(j: number): any {
+function __c92(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6111,7 +6181,7 @@ function __c90(j: number): any {
       ).annotate({ identifier: "ResetConsumerGroupOffsetRequest" });
   }
 }
-function __c91(j: number): any {
+function __c93(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6122,7 +6192,7 @@ function __c91(j: number): any {
       ).annotate({ identifier: "ResetSubscribeRequest" });
   }
 }
-function __c92(j: number): any {
+function __c94(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6133,19 +6203,7 @@ function __c92(j: number): any {
       ).annotate({ identifier: "ResetSyncJobRequest" });
   }
 }
-function __c93(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          JobId: S.String,
-          NewInstanceClass: S.String,
-          region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
-        }).pipe(T.Action({ service: "dts", version: "2021-12-06", action: "ResizeSyncJob" })),
-      ).annotate({ identifier: "ResizeSyncJobRequest" });
-  }
-}
-function __c94(j: number): any {
+function __c95(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6160,7 +6218,19 @@ function __c94(j: number): any {
       ).annotate({ identifier: "CreateConsumerGroupRequest" });
   }
 }
-function __c95(j: number): any {
+function __c96(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          JobId: S.String,
+          NewInstanceClass: S.String,
+          region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
+        }).pipe(T.Action({ service: "dts", version: "2021-12-06", action: "ResizeSyncJob" })),
+      ).annotate({ identifier: "ResizeSyncJobRequest" });
+  }
+}
+function __c97(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6172,7 +6242,7 @@ function __c95(j: number): any {
       ).annotate({ identifier: "ResumeMigrateJobRequest" });
   }
 }
-function __c96(j: number): any {
+function __c98(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6183,7 +6253,7 @@ function __c96(j: number): any {
       ).annotate({ identifier: "ResumeSubscribeRequest" });
   }
 }
-function __c97(j: number): any {
+function __c99(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6194,7 +6264,7 @@ function __c97(j: number): any {
       ).annotate({ identifier: "ResumeSyncJobRequest" });
   }
 }
-function __c98(j: number): any {
+function __c100(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6214,7 +6284,7 @@ function __c98(j: number): any {
       ).annotate({ identifier: "SkipCheckItemResponse" });
   }
 }
-function __c99(j: number): any {
+function __c101(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6226,7 +6296,7 @@ function __c99(j: number): any {
       ).annotate({ identifier: "SkipSyncCheckItemRequest" });
   }
 }
-function __c100(j: number): any {
+function __c102(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6238,7 +6308,7 @@ function __c100(j: number): any {
       ).annotate({ identifier: "StartCompareRequest" });
   }
 }
-function __c101(j: number): any {
+function __c103(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6249,7 +6319,7 @@ function __c101(j: number): any {
       ).annotate({ identifier: "StartMigrateJobRequest" });
   }
 }
-function __c102(j: number): any {
+function __c104(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6260,7 +6330,7 @@ function __c102(j: number): any {
       ).annotate({ identifier: "StartModifySyncJobRequest" });
   }
 }
-function __c103(j: number): any {
+function __c105(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6271,19 +6341,7 @@ function __c103(j: number): any {
       ).annotate({ identifier: "StartSubscribeRequest" });
   }
 }
-function __c104(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          JobId: S.String,
-          CompareTaskId: S.String,
-          region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
-        }).pipe(T.Action({ service: "dts", version: "2021-12-06", action: "StartSyncCompare" })),
-      ).annotate({ identifier: "StartSyncCompareRequest" });
-  }
-}
-function __c105(j: number): any {
+function __c106(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6296,7 +6354,19 @@ function __c105(j: number): any {
       ).annotate({ identifier: "CreateMigrateCheckJobRequest" });
   }
 }
-function __c106(j: number): any {
+function __c107(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          JobId: S.String,
+          CompareTaskId: S.String,
+          region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
+        }).pipe(T.Action({ service: "dts", version: "2021-12-06", action: "StartSyncCompare" })),
+      ).annotate({ identifier: "StartSyncCompareRequest" });
+  }
+}
+function __c108(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6307,7 +6377,7 @@ function __c106(j: number): any {
       ).annotate({ identifier: "StartSyncJobRequest" });
   }
 }
-function __c107(j: number): any {
+function __c109(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6320,7 +6390,7 @@ function __c107(j: number): any {
       ).annotate({ identifier: "StopCompareRequest" });
   }
 }
-function __c108(j: number): any {
+function __c110(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6332,7 +6402,7 @@ function __c108(j: number): any {
       ).annotate({ identifier: "StopMigrateJobRequest" });
   }
 }
-function __c109(j: number): any {
+function __c111(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6345,7 +6415,7 @@ function __c109(j: number): any {
       ).annotate({ identifier: "StopSyncCompareRequest" });
   }
 }
-function __c110(j: number): any {
+function __c112(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6356,7 +6426,7 @@ function __c110(j: number): any {
       ).annotate({ identifier: "StopSyncJobRequest" });
   }
 }
-function __c111(j: number): any {
+function __c113(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6368,7 +6438,7 @@ function __c111(j: number): any {
           InstanceClass: S.optional(S.String),
           Count: S.optional(S.Number),
           JobName: S.optional(S.String),
-          Tags: S.optional(__S(3585, __c112, 1)),
+          Tags: S.optional(__S(3649, __c114, 1)),
           PurchaseMode: S.optional(S.String),
           SrcShardCount: S.optional(S.Number),
           region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
@@ -6385,7 +6455,7 @@ function __c111(j: number): any {
       ).annotate({ identifier: "CreateMigrationServiceResponse" });
   }
 }
-function __c112(j: number): any {
+function __c114(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6395,7 +6465,7 @@ function __c112(j: number): any {
         }),
       ).annotate({ identifier: "TagItem" });
     case 1:
-      return S.Array(__S(3584, __c112, 0));
+      return S.Array(__S(3648, __c114, 0));
   }
 }
 // Schema table: entry i is schema j of builder f, made on first reach.

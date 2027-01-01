@@ -67,7 +67,7 @@ export class NotFound
       message: S.String,
       body: /*@__PURE__*/ S.optional(S.Unknown),
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
-    }).pipe(C.withBadRequestError),
+    }).pipe(C.withNotFoundError),
     [{ status: 404 }],
   )
 {
@@ -247,8 +247,8 @@ export const artifactExists: API.OperationMethod<
   ArtifactExistsError,
   VercelOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4, __c1, 0) as any as S.Schema<ArtifactExistsRequest>,
-  output: __S(8, __c2, 0) as any as S.Schema<ArtifactExistsResponse>,
+  input: __S(8, __c1, 0) as any as S.Schema<ArtifactExistsRequest>,
+  output: __S(16, __c2, 0) as any as S.Schema<ArtifactExistsResponse>,
   errors: [BadRequest, PaymentRequired, Forbidden, NotFound],
   serviceErrors: VercelServiceErrors,
   protocol: VercelProtocol,
@@ -270,8 +270,8 @@ export const artifactQuery: API.OperationMethod<
   ArtifactQueryError,
   VercelOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(12, __c3, 0) as any as S.Schema<ArtifactQueryRequest>,
-  output: __S(14, __c3, 2) as any as S.Schema<ArtifactQueryResponse>,
+  input: __S(24, __c3, 0) as any as S.Schema<ArtifactQueryRequest>,
+  output: __S(30, __c3, 6) as any as S.Schema<ArtifactQueryResponse>,
   errors: [BadRequest, PaymentRequired, Forbidden, NotFound],
   serviceErrors: VercelServiceErrors,
   protocol: VercelProtocol,
@@ -288,8 +288,8 @@ export const deleteAllArtifacts: API.OperationMethod<
   DeleteAllArtifactsError,
   VercelOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(20, __c5, 0) as any as S.Schema<DeleteAllArtifactsRequest>,
-  output: __S(21, __c5, 1) as any as S.Schema<DeleteAllArtifactsResponse>,
+  input: __S(40, __c5, 0) as any as S.Schema<DeleteAllArtifactsRequest>,
+  output: __S(41, __c5, 1) as any as S.Schema<DeleteAllArtifactsResponse>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: VercelServiceErrors,
   protocol: VercelProtocol,
@@ -311,8 +311,8 @@ export const downloadArtifact: API.OperationMethod<
   DownloadArtifactError,
   VercelOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(24, __c6, 0) as any as S.Schema<DownloadArtifactRequest>,
-  output: __S(25, __c6, 1) as any as S.Schema<DownloadArtifactResponse>,
+  input: __S(48, __c6, 0) as any as S.Schema<DownloadArtifactRequest>,
+  output: __S(49, __c6, 1) as any as S.Schema<DownloadArtifactResponse>,
   errors: [BadRequest, PaymentRequired, Forbidden, NotFound],
   serviceErrors: VercelServiceErrors,
   protocol: VercelProtocol,
@@ -329,8 +329,8 @@ export const recordEvents: API.OperationMethod<
   RecordEventsError,
   VercelOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(30, __c7, 2) as any as S.Schema<RecordEventsRequest>,
-  output: __S(8, __c2, 0) as any as S.Schema<RecordEventsResponse>,
+  input: __S(58, __c7, 2) as any as S.Schema<RecordEventsRequest>,
+  output: __S(16, __c2, 0) as any as S.Schema<RecordEventsResponse>,
   errors: [BadRequest, PaymentRequired, Forbidden, NotFound],
   serviceErrors: VercelServiceErrors,
   protocol: VercelProtocol,
@@ -347,8 +347,8 @@ export const status: API.OperationMethod<
   StatusError,
   VercelOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(32, __c8, 0) as any as S.Schema<StatusRequest>,
-  output: __S(33, __c8, 1) as any as S.Schema<StatusResponse>,
+  input: __S(64, __c8, 0) as any as S.Schema<StatusRequest>,
+  output: __S(69, __c8, 5) as any as S.Schema<StatusResponse>,
   errors: [BadRequest, PaymentRequired, Forbidden, NotFound],
   serviceErrors: VercelServiceErrors,
   protocol: VercelProtocol,
@@ -403,7 +403,7 @@ function __c0(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          urls: __S(16, __c4, 0),
+          urls: __S(32, __c4, 0),
         }),
       ).annotate({ identifier: "UploadArtifactResponse" });
   }
@@ -433,13 +433,37 @@ function __c3(j: number): any {
         S.Struct({
           teamId: S.optional(S.String.pipe(T.Query())),
           slug: S.optional(S.String.pipe(T.Query())),
-          hashes: __S(16, __c4, 0),
+          hashes: __S(32, __c4, 0),
         }).pipe(T.Http({ method: "POST", uri: "/v8/artifacts", code: 200 })),
       ).annotate({ identifier: "ArtifactQueryRequest" });
     case 1:
-      return S.Record(S.String, /*@__PURE__*/ S.NullOr(S.Unknown));
+      return S.suspend(() =>
+        S.Struct({
+          dirtyHash: S.optional(S.String),
+          sha: S.optional(S.String),
+          size: S.Number,
+          tag: S.optional(S.String),
+          taskDurationMs: S.Number,
+        }),
+      ).annotate({ identifier: "ArtifactQueryResponseBodyValueCase0" });
     case 2:
-      return S.suspend(() => __S(13, __c3, 1).pipe(T.RawResponseRoot())).annotate({
+      return S.suspend(() =>
+        S.Struct({
+          message: S.String,
+        }),
+      ).annotate({ identifier: "ArtifactQueryResponseBodyValueCase1Error" });
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          error: __S(26, __c3, 2),
+        }),
+      ).annotate({ identifier: "ArtifactQueryResponseBodyValueCase1" });
+    case 4:
+      return S.Union([__S(25, __c3, 1), __S(27, __c3, 3)]);
+    case 5:
+      return S.Record(S.String, /*@__PURE__*/ S.NullOr(__S(28, __c3, 4)));
+    case 6:
+      return S.suspend(() => __S(29, __c3, 5).pipe(T.RawResponseRoot())).annotate({
         identifier: "ArtifactQueryResponse",
       });
   }
@@ -500,7 +524,7 @@ function __c7(j: number): any {
         }),
       ).annotate({ identifier: "RecordEventsRequestBodyItem" });
     case 1:
-      return S.Array(__S(28, __c7, 0));
+      return S.Array(__S(56, __c7, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
@@ -510,7 +534,7 @@ function __c7(j: number): any {
           xArtifactClientInteractive: S.optional(
             S.Number.pipe(T.Header("x-artifact-client-interactive")),
           ),
-          body: __S(29, __c7, 1).pipe(T.HttpBody()),
+          body: __S(57, __c7, 1).pipe(T.HttpBody()),
         }).pipe(T.Http({ method: "POST", uri: "/v8/artifacts/events", code: 200 })),
       ).annotate({ identifier: "RecordEventsRequest" });
   }
@@ -525,7 +549,28 @@ function __c8(j: number): any {
         }).pipe(T.Http({ method: "GET", uri: "/v8/artifacts/status", code: 200 })),
       ).annotate({ identifier: "StatusRequest" });
     case 1:
-      return S.suspend(() => S.Unknown.pipe(T.RawResponseRoot())).annotate({
+      return S.suspend(() =>
+        S.Struct({
+          status: S.String,
+        }),
+      ).annotate({ identifier: "StatusResponseBodyCase0" });
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          status: S.String,
+        }),
+      ).annotate({ identifier: "StatusResponseBodyCase1" });
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          readOnly: S.optional(S.Boolean),
+          status: S.String,
+        }),
+      ).annotate({ identifier: "StatusResponseBodyCase2" });
+    case 4:
+      return S.Union([__S(65, __c8, 1), __S(66, __c8, 2), __S(67, __c8, 3)]);
+    case 5:
+      return S.suspend(() => __S(68, __c8, 4).pipe(T.RawResponseRoot())).annotate({
         identifier: "StatusResponse",
       });
   }

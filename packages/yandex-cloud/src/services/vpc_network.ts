@@ -118,7 +118,7 @@ export interface ListNetworksRequest {
   /** ID of the folder to list networks in. To get the folder ID, use a [yandex.cloud.resourcemanager.v1.FolderService.List] request. The length must be less than or equal to 50. This field is required. */
   folderId?: string | undefined;
   /** The maximum number of results per page to return. If the number of available results is larger than [page_size], the service returns a [ListNetworksResponse.next_page_token] that can be used to get the next page of results in subsequent list requests. Default value: 100. The value must be less than or equal to 1000. */
-  pageSize?: string | undefined;
+  pageSize?: bigint | undefined;
   /** Page token. To get the next page of results, set [page_token] to the [ListNetworksResponse.next_page_token] returned by a previous list request. The length must be less than or equal to 100. */
   pageToken?: string | undefined;
   /** A filter expression that filters resources listed in the response. The expression must specify: 1. The field name. Currently you can use filtering only on the [Network.name] field. 2. An `=` operator. 3. The value in double quotes (`"`). Must be 3-63 characters long and match the regular expression `[a-z][-a-z0-9]{1,61}[a-z0-9]`. The length must be less than or equal to 1000. */
@@ -152,7 +152,7 @@ export interface ListOperationsRequest {
   /** ID of the Network resource to list operations for. The length must be less than or equal to 50. This field is required. */
   networkId: string;
   /** The maximum number of results per page that should be returned. If the number of available results is larger than [page_size], the service returns a [ListNetworkOperationsResponse.next_page_token] that can be used to get the next page of results in subsequent list requests. Default value: 100. The value must be less than or equal to 1000. */
-  pageSize?: string | undefined;
+  pageSize?: bigint | undefined;
   /** Page token. To get the next page of results, set [page_token] to the [ListNetworkOperationsResponse.next_page_token] returned by a previous list request. The length must be less than or equal to 100. */
   pageToken?: string | undefined;
 }
@@ -188,7 +188,7 @@ export interface ListRouteTablesRequest {
   /** ID of the Network resource to list route tables for. The length must be less than or equal to 50. This field is required. */
   networkId: string;
   /** The maximum number of results per page that should be returned. If the number of available results is larger than [page_size], the service returns a [ListNetworkRouteTablesResponse.next_page_token] that can be used to get the next page of results in subsequent list requests. Default value: 100. The value must be less than or equal to 1000. */
-  pageSize?: string | undefined;
+  pageSize?: bigint | undefined;
   /** Page token. Set [page_token] to the [ListNetworkRouteTablesResponse.next_page_token] returned by a previous list request to get the next page of results. The length must be less than or equal to 100. */
   pageToken?: string | undefined;
 }
@@ -234,7 +234,7 @@ export interface ListSecurityGroupsRequest {
   /** ID of the Network resource to list security groups for. The length must be less than or equal to 50. This field is required. */
   networkId: string;
   /** The maximum number of results per page that should be returned. If the number of available results is larger than [page_size], the service returns a [ListNetworkSecurityGroupsResponse.next_page_token] that can be used to get the next page of results in subsequent list requests. Default value: 100. The value must be less than or equal to 1000. */
-  pageSize?: string | undefined;
+  pageSize?: bigint | undefined;
   /** Page token. Set [page_token] to the [ListNetworkSecurityGroupsResponse.next_page_token] returned by a previous list request to get the next page of results. The length must be less than or equal to 100. */
   pageToken?: string | undefined;
 }
@@ -252,9 +252,9 @@ export type SecurityGroupRuleDirection =
   | (string & {});
 export interface PortRange {
   /** The lowest port in the range. The value must be between 0 and 65535. */
-  fromPort: string;
+  fromPort: bigint;
   /** The highest port in the range. The value must be between 0 and 65535. */
-  toPort: string;
+  toPort: bigint;
 }
 export type StringList = Array<string>;
 export interface CidrBlocks {
@@ -277,7 +277,7 @@ export interface SecurityGroupRule {
   /** Protocol name. Null value means any protocol. Values from [IANA](https://www.iana.org/assignments/protocol-numbers/protocol-numbers.xhtml). */
   protocolName: string;
   /** Protocol number from [IANA protocol numbers](https://www.iana.org/assignments/protocol-numbers/protocol-numbers.xhtml). */
-  protocolNumber: string;
+  protocolNumber: bigint;
   /** CIDR blocks to allow to recieve or send traffic. */
   cidrBlocks?: CidrBlocks | undefined;
   /** ID of the security group to add rule to. */
@@ -319,7 +319,7 @@ export interface ListSubnetsRequest {
   /** ID of the Network resource to list subnets for. The length must be less than or equal to 50. This field is required. */
   networkId: string;
   /** The maximum number of results per page that should be returned. If the number of available results is larger than [page_size], the service returns a [ListNetworkSubnetsResponse.next_page_token] that can be used to get the next page of results in subsequent list requests. Default value: 100. The value must be less than or equal to 1000. */
-  pageSize?: string | undefined;
+  pageSize?: bigint | undefined;
   /** Page token. Set [page_token] to the [ListNetworkSubnetsResponse.next_page_token] returned by a previous list request to get the next page of results. The length must be less than or equal to 100. */
   pageToken?: string | undefined;
 }
@@ -681,20 +681,20 @@ function __c1(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          code: S.Number,
-          message: S.String,
-          details: __S(8, __c1, 0),
+          code: S.Number.pipe(S.withDecodingDefaultKey(0)),
+          message: S.String.pipe(S.withDecodingDefaultKey("")),
+          details: __S(8, __c1, 0).pipe(S.withDecodingDefaultKey([])),
         }),
       ).annotate({ identifier: "Status" });
     case 2:
       return S.suspend(() =>
         S.Struct({
-          id: S.String,
-          description: S.String,
+          id: S.String.pipe(S.withDecodingDefaultKey("")),
+          description: S.String.pipe(S.withDecodingDefaultKey("")),
           createdAt: S.optional(S.String),
-          createdBy: S.String,
+          createdBy: S.String.pipe(S.withDecodingDefaultKey("")),
           modifiedAt: S.optional(S.String),
-          done: S.Boolean,
+          done: S.Boolean.pipe(S.withDecodingDefaultKey(false)),
           metadata: S.optional(S.Unknown),
           error: S.optional(__S(9, __c1, 1)),
           response: S.optional(S.Unknown),
@@ -747,13 +747,13 @@ function __c5(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          id: S.String,
-          folderId: S.String,
+          id: S.String.pipe(S.withDecodingDefaultKey("")),
+          folderId: S.String.pipe(S.withDecodingDefaultKey("")),
           createdAt: S.optional(S.String),
-          name: S.String,
-          description: S.String,
-          labels: __S(16, __c2, 0),
-          defaultSecurityGroupId: S.String,
+          name: S.String.pipe(S.withDecodingDefaultKey("")),
+          description: S.String.pipe(S.withDecodingDefaultKey("")),
+          labels: __S(16, __c2, 0).pipe(S.withDecodingDefaultKey({})),
+          defaultSecurityGroupId: S.String.pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "GetNetworkResponse" });
   }
@@ -764,7 +764,7 @@ function __c6(j: number): any {
       return S.suspend(() =>
         S.Struct({
           folderId: S.optional(S.String.pipe(T.Query())),
-          pageSize: S.optional(S.String.pipe(T.Query())),
+          pageSize: S.optional(S.BigInt.pipe(T.BigIntString()).pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
           filter: S.optional(S.String.pipe(T.Query())),
         }).pipe(
@@ -781,8 +781,8 @@ function __c6(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          networks: __S(49, __c6, 1),
-          nextPageToken: S.String,
+          networks: __S(49, __c6, 1).pipe(S.withDecodingDefaultKey([])),
+          nextPageToken: S.String.pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "ListNetworksResponse" });
   }
@@ -793,7 +793,7 @@ function __c7(j: number): any {
       return S.suspend(() =>
         S.Struct({
           networkId: S.String.pipe(T.Label()),
-          pageSize: S.optional(S.String.pipe(T.Query())),
+          pageSize: S.optional(S.BigInt.pipe(T.BigIntString()).pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
@@ -809,8 +809,8 @@ function __c7(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          operations: __S(57, __c7, 1),
-          nextPageToken: S.String,
+          operations: __S(57, __c7, 1).pipe(S.withDecodingDefaultKey([])),
+          nextPageToken: S.String.pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "ListOperationsResponse" });
   }
@@ -821,7 +821,7 @@ function __c8(j: number): any {
       return S.suspend(() =>
         S.Struct({
           networkId: S.String.pipe(T.Label()),
-          pageSize: S.optional(S.String.pipe(T.Query())),
+          pageSize: S.optional(S.BigInt.pipe(T.BigIntString()).pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
@@ -838,7 +838,7 @@ function __c8(j: number): any {
           destinationPrefix: S.optional(S.String),
           nextHopAddress: S.optional(S.String),
           gatewayId: S.optional(S.String),
-          labels: __S(16, __c2, 0),
+          labels: __S(16, __c2, 0).pipe(S.withDecodingDefaultKey({})),
         }),
       ).annotate({ identifier: "StaticRoute" });
     case 2:
@@ -846,14 +846,14 @@ function __c8(j: number): any {
     case 3:
       return S.suspend(() =>
         S.Struct({
-          id: S.String,
-          folderId: S.String,
+          id: S.String.pipe(S.withDecodingDefaultKey("")),
+          folderId: S.String.pipe(S.withDecodingDefaultKey("")),
           createdAt: S.optional(S.String),
-          name: S.String,
-          description: S.String,
-          labels: __S(16, __c2, 0),
-          networkId: S.String,
-          staticRoutes: __S(66, __c8, 2),
+          name: S.String.pipe(S.withDecodingDefaultKey("")),
+          description: S.String.pipe(S.withDecodingDefaultKey("")),
+          labels: __S(16, __c2, 0).pipe(S.withDecodingDefaultKey({})),
+          networkId: S.String.pipe(S.withDecodingDefaultKey("")),
+          staticRoutes: __S(66, __c8, 2).pipe(S.withDecodingDefaultKey([])),
         }),
       ).annotate({ identifier: "RouteTable" });
     case 4:
@@ -861,8 +861,8 @@ function __c8(j: number): any {
     case 5:
       return S.suspend(() =>
         S.Struct({
-          routeTables: __S(68, __c8, 4),
-          nextPageToken: S.String,
+          routeTables: __S(68, __c8, 4).pipe(S.withDecodingDefaultKey([])),
+          nextPageToken: S.String.pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "ListRouteTablesResponse" });
   }
@@ -873,7 +873,7 @@ function __c9(j: number): any {
       return S.suspend(() =>
         S.Struct({
           networkId: S.String.pipe(T.Label()),
-          pageSize: S.optional(S.String.pipe(T.Query())),
+          pageSize: S.optional(S.BigInt.pipe(T.BigIntString()).pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
@@ -887,27 +887,27 @@ function __c9(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          fromPort: S.String,
-          toPort: S.String,
+          fromPort: S.BigInt.pipe(T.BigIntString()).pipe(S.withDecodingDefaultKey("0")),
+          toPort: S.BigInt.pipe(T.BigIntString()).pipe(S.withDecodingDefaultKey("0")),
         }),
       ).annotate({ identifier: "PortRange" });
     case 2:
       return S.suspend(() =>
         S.Struct({
-          v4CidrBlocks: __S(80, __c10, 0),
-          v6CidrBlocks: __S(80, __c10, 0),
+          v4CidrBlocks: __S(80, __c10, 0).pipe(S.withDecodingDefaultKey([])),
+          v6CidrBlocks: __S(80, __c10, 0).pipe(S.withDecodingDefaultKey([])),
         }),
       ).annotate({ identifier: "CidrBlocks" });
     case 3:
       return S.suspend(() =>
         S.Struct({
-          id: S.String,
-          description: S.String,
-          labels: __S(16, __c2, 0),
-          direction: S.String,
+          id: S.String.pipe(S.withDecodingDefaultKey("")),
+          description: S.String.pipe(S.withDecodingDefaultKey("")),
+          labels: __S(16, __c2, 0).pipe(S.withDecodingDefaultKey({})),
+          direction: S.String.pipe(S.withDecodingDefaultKey("DIRECTION_UNSPECIFIED")),
           ports: S.optional(__S(73, __c9, 1)),
-          protocolName: S.String,
-          protocolNumber: S.String,
+          protocolName: S.String.pipe(S.withDecodingDefaultKey("")),
+          protocolNumber: S.BigInt.pipe(T.BigIntString()).pipe(S.withDecodingDefaultKey("0")),
           cidrBlocks: S.optional(__S(74, __c9, 2)),
           securityGroupId: S.optional(S.String),
           predefinedTarget: S.optional(S.String),
@@ -918,16 +918,16 @@ function __c9(j: number): any {
     case 5:
       return S.suspend(() =>
         S.Struct({
-          id: S.String,
-          folderId: S.String,
+          id: S.String.pipe(S.withDecodingDefaultKey("")),
+          folderId: S.String.pipe(S.withDecodingDefaultKey("")),
           createdAt: S.optional(S.String),
-          name: S.String,
-          description: S.String,
-          labels: __S(16, __c2, 0),
-          networkId: S.String,
-          status: S.String,
-          rules: __S(76, __c9, 4),
-          defaultForNetwork: S.Boolean,
+          name: S.String.pipe(S.withDecodingDefaultKey("")),
+          description: S.String.pipe(S.withDecodingDefaultKey("")),
+          labels: __S(16, __c2, 0).pipe(S.withDecodingDefaultKey({})),
+          networkId: S.String.pipe(S.withDecodingDefaultKey("")),
+          status: S.String.pipe(S.withDecodingDefaultKey("STATUS_UNSPECIFIED")),
+          rules: __S(76, __c9, 4).pipe(S.withDecodingDefaultKey([])),
+          defaultForNetwork: S.Boolean.pipe(S.withDecodingDefaultKey(false)),
         }),
       ).annotate({ identifier: "SecurityGroup" });
     case 6:
@@ -935,8 +935,8 @@ function __c9(j: number): any {
     case 7:
       return S.suspend(() =>
         S.Struct({
-          securityGroups: __S(78, __c9, 6),
-          nextPageToken: S.String,
+          securityGroups: __S(78, __c9, 6).pipe(S.withDecodingDefaultKey([])),
+          nextPageToken: S.String.pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "ListSecurityGroupsResponse" });
   }
@@ -953,7 +953,7 @@ function __c11(j: number): any {
       return S.suspend(() =>
         S.Struct({
           networkId: S.String.pipe(T.Label()),
-          pageSize: S.optional(S.String.pipe(T.Query())),
+          pageSize: S.optional(S.BigInt.pipe(T.BigIntString()).pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
@@ -967,25 +967,25 @@ function __c11(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          domainNameServers: __S(80, __c10, 0),
-          domainName: S.String,
-          ntpServers: __S(80, __c10, 0),
+          domainNameServers: __S(80, __c10, 0).pipe(S.withDecodingDefaultKey([])),
+          domainName: S.String.pipe(S.withDecodingDefaultKey("")),
+          ntpServers: __S(80, __c10, 0).pipe(S.withDecodingDefaultKey([])),
         }),
       ).annotate({ identifier: "DhcpOptions" });
     case 2:
       return S.suspend(() =>
         S.Struct({
-          id: S.String,
-          folderId: S.String,
+          id: S.String.pipe(S.withDecodingDefaultKey("")),
+          folderId: S.String.pipe(S.withDecodingDefaultKey("")),
           createdAt: S.optional(S.String),
-          name: S.String,
-          description: S.String,
-          labels: __S(16, __c2, 0),
-          networkId: S.String,
-          zoneId: S.String,
-          v4CidrBlocks: __S(80, __c10, 0),
-          v6CidrBlocks: __S(80, __c10, 0),
-          routeTableId: S.String,
+          name: S.String.pipe(S.withDecodingDefaultKey("")),
+          description: S.String.pipe(S.withDecodingDefaultKey("")),
+          labels: __S(16, __c2, 0).pipe(S.withDecodingDefaultKey({})),
+          networkId: S.String.pipe(S.withDecodingDefaultKey("")),
+          zoneId: S.String.pipe(S.withDecodingDefaultKey("")),
+          v4CidrBlocks: __S(80, __c10, 0).pipe(S.withDecodingDefaultKey([])),
+          v6CidrBlocks: __S(80, __c10, 0).pipe(S.withDecodingDefaultKey([])),
+          routeTableId: S.String.pipe(S.withDecodingDefaultKey("")),
           dhcpOptions: S.optional(__S(89, __c11, 1)),
         }),
       ).annotate({ identifier: "Subnet" });
@@ -994,8 +994,8 @@ function __c11(j: number): any {
     case 4:
       return S.suspend(() =>
         S.Struct({
-          subnets: __S(91, __c11, 3),
-          nextPageToken: S.String,
+          subnets: __S(91, __c11, 3).pipe(S.withDecodingDefaultKey([])),
+          nextPageToken: S.String.pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "ListSubnetsResponse" });
   }

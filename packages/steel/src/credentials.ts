@@ -10,6 +10,7 @@
 
 import * as EffectConfig from "@distilled.cloud/core/config";
 import { ConfigError } from "@distilled.cloud/core/errors";
+import { checkBaseUrl } from "@distilled.cloud/core/protocol-http";
 import * as Context from "effect/Context";
 import * as Effect from "effect/Effect";
 import * as Layer from "effect/Layer";
@@ -42,17 +43,16 @@ const envConfig = /*@__PURE__*/ EffectConfig.all({
  */
 export const CredentialsFromEnv: Layer.Layer<Credentials, ConfigError> = /*@__PURE__*/ Layer.effect(
   Credentials,
-  /*@__PURE__*/ Effect.map(
+  /*@__PURE__*/ Effect.flatMap(
     /*@__PURE__*/ envConfig.pipe(
-      /*@__PURE__*/ Effect.map(({ apiKey, baseUrl }) => ({
-        apiKey,
-        baseUrl: baseUrl.replace(/\/+$/, ""),
-      })),
       /*@__PURE__*/ Effect.mapError(
         () => new ConfigError({ message: "STEEL_API_KEY environment variable is required" }),
       ),
     ),
-    (config) => Effect.succeed(config),
+    (config) =>
+      Effect.map(checkBaseUrl("STEEL_BASE_URL", config.baseUrl), (baseUrl) =>
+        Effect.succeed({ ...config, baseUrl }),
+      ),
   ),
 );
 
@@ -60,11 +60,13 @@ export const CredentialsFromEnv: Layer.Layer<Credentials, ConfigError> = /*@__PU
 export const fromApiKey = (config: {
   readonly apiKey: Redacted.Redacted<string>;
   readonly baseUrl?: string;
-}): Layer.Layer<Credentials> =>
-  Layer.succeed(
+}): Layer.Layer<Credentials, ConfigError> =>
+  Layer.effect(
     Credentials,
-    Effect.succeed({
-      apiKey: config.apiKey,
-      baseUrl: (config.baseUrl ?? DEFAULT_BASE_URL).replace(/\/+$/, ""),
-    }),
+    Effect.map(checkBaseUrl("Steel baseUrl", config.baseUrl ?? DEFAULT_BASE_URL), (baseUrl) =>
+      Effect.succeed({
+        apiKey: config.apiKey,
+        baseUrl,
+      }),
+    ),
   );

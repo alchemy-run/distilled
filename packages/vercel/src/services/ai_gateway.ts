@@ -67,7 +67,7 @@ export class Forbidden
       code: S.Number,
       message: S.String,
       body: /*@__PURE__*/ S.optional(
-        /*@__PURE__*/ S.Union([/*@__PURE__*/ S.suspend(() => __S(193, __c12, 1)), S.String]),
+        /*@__PURE__*/ S.Union([/*@__PURE__*/ S.suspend(() => __S(417, __c13, 1)), S.String]),
       ),
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }).pipe(C.withAuthError),
@@ -87,7 +87,7 @@ export class NotFound
       message: S.String,
       body: /*@__PURE__*/ S.optional(S.Unknown),
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
-    }).pipe(C.withBadRequestError),
+    }).pipe(C.withNotFoundError),
     [{ status: 404 }],
   )
 {
@@ -380,6 +380,7 @@ export interface CreateAiGatewayVirtualModelConfigRequestProviderTimeoutsCase1 {
 /** Provider timeouts in milliseconds. `@default` ignores the value from the inference request. */
 export type CreateAiGatewayVirtualModelConfigRequestProviderTimeouts =
   | CreateAiGatewayVirtualModelConfigRequestProviderTimeoutsCase0
+  | (string & {})
   | CreateAiGatewayVirtualModelConfigRequestProviderTimeoutsCase1;
 /** Only use the fastest providers, with short timeouts. */
 export type CreateAiGatewayVirtualModelConfigRequestSpeed = "fast";
@@ -1090,6 +1091,7 @@ export interface UpdateAiGatewayVirtualModelConfigRequestProviderTimeoutsCase1 {
 /** Provider timeouts in milliseconds. `@default` ignores the value from the inference request. `null` removes the stored value. */
 export type UpdateAiGatewayVirtualModelConfigRequestProviderTimeouts =
   | UpdateAiGatewayVirtualModelConfigRequestProviderTimeoutsCase0
+  | (string & {})
   | UpdateAiGatewayVirtualModelConfigRequestProviderTimeoutsCase1;
 /** Only use the fastest providers, with short timeouts. `null` removes the stored value. */
 export type UpdateAiGatewayVirtualModelConfigRequestSpeed = "fast";
@@ -1285,6 +1287,7 @@ export interface UpdateAiGatewayVirtualModelConfigBySlugRequestProviderTimeoutsC
 /** Provider timeouts in milliseconds. `@default` ignores the value from the inference request. `null` removes the stored value. */
 export type UpdateAiGatewayVirtualModelConfigBySlugRequestProviderTimeouts =
   | UpdateAiGatewayVirtualModelConfigBySlugRequestProviderTimeoutsCase0
+  | (string & {})
   | UpdateAiGatewayVirtualModelConfigBySlugRequestProviderTimeoutsCase1;
 /** Only use the fastest providers, with short timeouts. `null` removes the stored value. */
 export type UpdateAiGatewayVirtualModelConfigBySlugRequestSpeed = "fast";
@@ -1438,7 +1441,7 @@ export interface APIKey {
   /** The ID of the app that created the API key, if any */
   createdByAppId: string | null;
   quota?: APIKeyQuota | undefined;
-  /** Generic metadata attached to the API key. The accepted shape depends on the key's `purpose` and is validated when the key is created. For `ai-gateway` keys this carries `environment` and `spendAttribution`. */
+  /** Generic metadata attached to the API key. The accepted shape depends on the key's `purpose` and is validated when the key is created. For `ai-gateway` keys this carries `environment` and `spendAttribution`, plus `budgetGroupId` when the key is bound to a budget group: the ID of a budget group in the key's team. Once group budgets are on for the team, the key's spend counts toward that group's budget, in addition to its other budgets. */
   metadata?: unknown | undefined;
 }
 export interface UpdateApiKeyQuotaResponse {
@@ -1470,7 +1473,7 @@ export interface UpsertAiGatewayBudgetRequest {
   increaseBy?: number | undefined;
   /** Defaults to monthly with `limitAmount`; `increaseBy` keeps the current period. Ignored for a member's own change that lapses (`expiresAt`): it takes the user default's period. */
   refreshPeriod?: UpsertAiGatewayBudgetRequestRefreshPeriod | (string & {}) | undefined;
-  /** Whether BYOK usage counts toward this budget. */
+  /** Whether BYOK usage counts toward this budget. When omitted, an existing budget keeps its setting, and a new budget, or one removed and added again, gets `false`. */
   includeByokInQuota?: boolean | undefined;
   alertThresholds?: UpsertAiGatewayBudgetRequestAlertThresholdsList | undefined;
   /** Why the budget is being changed, up to 500 characters. Recorded in the activity log and audit log drains, and sent in the ai-gateway.budget.updated webhook. */
@@ -1526,8 +1529,8 @@ export const archiveAiGatewayBudget: API.OperationMethod<
   ArchiveAiGatewayBudgetError,
   VercelOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(368, __c23, 0) as any as S.Schema<ArchiveAiGatewayBudgetRequest>,
-  output: __S(400, __c25, 0) as any as S.Schema<AiGatewayBudget>,
+  input: __S(768, __c24, 0) as any as S.Schema<ArchiveAiGatewayBudgetRequest>,
+  output: __S(800, __c25, 0) as any as S.Schema<AiGatewayBudget>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: VercelServiceErrors,
   protocol: VercelProtocol,
@@ -1544,8 +1547,8 @@ export const archiveAiGatewayBudgetDefault: API.OperationMethod<
   ArchiveAiGatewayBudgetDefaultError,
   VercelOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(416, __c26, 0) as any as S.Schema<ArchiveAiGatewayBudgetDefaultRequest>,
-  output: __S(417, __c26, 1) as any as S.Schema<ArchiveAiGatewayBudgetDefaultResponse>,
+  input: __S(864, __c27, 0) as any as S.Schema<ArchiveAiGatewayBudgetDefaultRequest>,
+  output: __S(865, __c27, 1) as any as S.Schema<ArchiveAiGatewayBudgetDefaultResponse>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: VercelServiceErrors,
   protocol: VercelProtocol,
@@ -1562,8 +1565,8 @@ export const createAiGatewayByokCredential: API.OperationMethod<
   CreateAiGatewayByokCredentialError,
   VercelOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(434, __c27, 2) as any as S.Schema<CreateAiGatewayByokCredentialRequest>,
-  output: __S(448, __c28, 0) as any as S.Schema<CreateAiGatewayByokCredentialResponse>,
+  input: __S(898, __c28, 2) as any as S.Schema<CreateAiGatewayByokCredentialRequest>,
+  output: __S(928, __c29, 0) as any as S.Schema<CreateAiGatewayByokCredentialResponse>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: VercelServiceErrors,
   protocol: VercelProtocol,
@@ -1580,8 +1583,8 @@ export const createAiGatewayRule: API.OperationMethod<
   CreateAiGatewayRuleError,
   VercelOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(465, __c29, 1) as any as S.Schema<CreateAiGatewayRuleRequest>,
-  output: __S(497, __c31, 1) as any as S.Schema<AiGatewayRule>,
+  input: __S(961, __c30, 1) as any as S.Schema<CreateAiGatewayRuleRequest>,
+  output: __S(1025, __c32, 1) as any as S.Schema<AiGatewayRule>,
   errors: [BadRequest, Forbidden, NotFound, Conflict],
   serviceErrors: VercelServiceErrors,
   protocol: VercelProtocol,
@@ -1603,8 +1606,8 @@ export const createAiGatewayVirtualModelConfig: API.OperationMethod<
   CreateAiGatewayVirtualModelConfigError,
   VercelOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(513, __c32, 1) as any as S.Schema<CreateAiGatewayVirtualModelConfigRequest>,
-  output: __S(554, __c34, 10) as any as S.Schema<AiGatewayVirtualModelConfig>,
+  input: __S(1056, __c33, 0) as any as S.Schema<CreateAiGatewayVirtualModelConfigRequest>,
+  output: __S(1141, __c35, 21) as any as S.Schema<AiGatewayVirtualModelConfig>,
   errors: [BadRequest, Forbidden, NotFound, Conflict],
   serviceErrors: VercelServiceErrors,
   protocol: VercelProtocol,
@@ -1621,8 +1624,8 @@ export const deleteAiGatewayByokCredential: API.OperationMethod<
   DeleteAiGatewayByokCredentialError,
   VercelOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(576, __c36, 0) as any as S.Schema<DeleteAiGatewayByokCredentialRequest>,
-  output: __S(592, __c37, 0) as any as S.Schema<DeleteAiGatewayByokCredentialResponse>,
+  input: __S(1184, __c37, 0) as any as S.Schema<DeleteAiGatewayByokCredentialRequest>,
+  output: __S(1216, __c38, 0) as any as S.Schema<DeleteAiGatewayByokCredentialResponse>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: VercelServiceErrors,
   protocol: VercelProtocol,
@@ -1640,7 +1643,7 @@ export const deleteAiGatewayRule: API.OperationMethod<
   VercelOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(0, __c0, 0) as any as S.Schema<DeleteAiGatewayRuleRequest>,
-  output: __S(592, __c37, 0) as any as S.Schema<DeleteAiGatewayRuleResponse>,
+  output: __S(1216, __c38, 0) as any as S.Schema<DeleteAiGatewayRuleResponse>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: VercelServiceErrors,
   protocol: VercelProtocol,
@@ -1661,8 +1664,8 @@ export const deleteAiGatewayVirtualModelConfig: API.OperationMethod<
   DeleteAiGatewayVirtualModelConfigError,
   VercelOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(16, __c1, 0) as any as S.Schema<DeleteAiGatewayVirtualModelConfigRequest>,
-  output: __S(592, __c37, 0) as any as S.Schema<DeleteAiGatewayVirtualModelConfigResponse>,
+  input: __S(32, __c1, 0) as any as S.Schema<DeleteAiGatewayVirtualModelConfigRequest>,
+  output: __S(1216, __c38, 0) as any as S.Schema<DeleteAiGatewayVirtualModelConfigResponse>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: VercelServiceErrors,
   protocol: VercelProtocol,
@@ -1683,8 +1686,8 @@ export const deleteAiGatewayVirtualModelConfigBySlug: API.OperationMethod<
   DeleteAiGatewayVirtualModelConfigBySlugError,
   VercelOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(32, __c2, 0) as any as S.Schema<DeleteAiGatewayVirtualModelConfigBySlugRequest>,
-  output: __S(592, __c37, 0) as any as S.Schema<DeleteAiGatewayVirtualModelConfigBySlugResponse>,
+  input: __S(64, __c2, 0) as any as S.Schema<DeleteAiGatewayVirtualModelConfigBySlugRequest>,
+  output: __S(1216, __c38, 0) as any as S.Schema<DeleteAiGatewayVirtualModelConfigBySlugResponse>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: VercelServiceErrors,
   protocol: VercelProtocol,
@@ -1701,8 +1704,8 @@ export const getAiGatewayByokCredential: API.OperationMethod<
   GetAiGatewayByokCredentialError,
   VercelOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(48, __c3, 0) as any as S.Schema<GetAiGatewayByokCredentialRequest>,
-  output: __S(448, __c28, 0) as any as S.Schema<GetAiGatewayByokCredentialResponse>,
+  input: __S(96, __c3, 0) as any as S.Schema<GetAiGatewayByokCredentialRequest>,
+  output: __S(928, __c29, 0) as any as S.Schema<GetAiGatewayByokCredentialResponse>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: VercelServiceErrors,
   protocol: VercelProtocol,
@@ -1719,8 +1722,8 @@ export const getAiGatewayVirtualModelConfig: API.OperationMethod<
   GetAiGatewayVirtualModelConfigError,
   VercelOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(64, __c4, 0) as any as S.Schema<GetAiGatewayVirtualModelConfigRequest>,
-  output: __S(65, __c4, 1) as any as S.Schema<GetAiGatewayVirtualModelConfigResponse>,
+  input: __S(128, __c4, 0) as any as S.Schema<GetAiGatewayVirtualModelConfigRequest>,
+  output: __S(130, __c4, 2) as any as S.Schema<GetAiGatewayVirtualModelConfigResponse>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: VercelServiceErrors,
   protocol: VercelProtocol,
@@ -1741,8 +1744,8 @@ export const getAiGatewayVirtualModelConfigBySlug: API.OperationMethod<
   GetAiGatewayVirtualModelConfigBySlugError,
   VercelOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(80, __c5, 0) as any as S.Schema<GetAiGatewayVirtualModelConfigBySlugRequest>,
-  output: __S(554, __c34, 10) as any as S.Schema<AiGatewayVirtualModelConfig>,
+  input: __S(224, __c7, 0) as any as S.Schema<GetAiGatewayVirtualModelConfigBySlugRequest>,
+  output: __S(1141, __c35, 21) as any as S.Schema<AiGatewayVirtualModelConfig>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: VercelServiceErrors,
   protocol: VercelProtocol,
@@ -1759,8 +1762,8 @@ export const listAiGatewayBudgetDefaults: API.OperationMethod<
   ListAiGatewayBudgetDefaultsError,
   VercelOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(96, __c6, 0) as any as S.Schema<ListAiGatewayBudgetDefaultsRequest>,
-  output: __S(98, __c6, 2) as any as S.Schema<AiGatewayBudgetDefaultList>,
+  input: __S(256, __c8, 0) as any as S.Schema<ListAiGatewayBudgetDefaultsRequest>,
+  output: __S(258, __c8, 2) as any as S.Schema<AiGatewayBudgetDefaultList>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: VercelServiceErrors,
   protocol: VercelProtocol,
@@ -1777,8 +1780,8 @@ export const listAiGatewayBudgets: API.OperationMethod<
   ListAiGatewayBudgetsError,
   VercelOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(128, __c8, 0) as any as S.Schema<ListAiGatewayBudgetsRequest>,
-  output: __S(131, __c8, 3) as any as S.Schema<AiGatewayBudgetList>,
+  input: __S(320, __c10, 0) as any as S.Schema<ListAiGatewayBudgetsRequest>,
+  output: __S(323, __c10, 3) as any as S.Schema<AiGatewayBudgetList>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: VercelServiceErrors,
   protocol: VercelProtocol,
@@ -1795,8 +1798,8 @@ export const listAiGatewayByokCredentials: API.OperationMethod<
   ListAiGatewayByokCredentialsError,
   VercelOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(144, __c9, 0) as any as S.Schema<ListAiGatewayByokCredentialsRequest>,
-  output: __S(149, __c9, 5) as any as S.Schema<ListAiGatewayByokCredentialsResponse>,
+  input: __S(352, __c11, 0) as any as S.Schema<ListAiGatewayByokCredentialsRequest>,
+  output: __S(357, __c11, 5) as any as S.Schema<ListAiGatewayByokCredentialsResponse>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: VercelServiceErrors,
   protocol: VercelProtocol,
@@ -1813,8 +1816,8 @@ export const listAiGatewayRouters: API.OperationMethod<
   ListAiGatewayRoutersError,
   VercelOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(160, __c10, 0) as any as S.Schema<ListAiGatewayRoutersRequest>,
-  output: __S(161, __c10, 1) as any as S.Schema<AiGatewayRouterList>,
+  input: __S(384, __c12, 0) as any as S.Schema<ListAiGatewayRoutersRequest>,
+  output: __S(385, __c12, 1) as any as S.Schema<AiGatewayRouterList>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: VercelServiceErrors,
   protocol: VercelProtocol,
@@ -1831,8 +1834,8 @@ export const listAiGatewayRules: API.OperationMethod<
   ListAiGatewayRulesError,
   VercelOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(208, __c13, 0) as any as S.Schema<ListAiGatewayRulesRequest>,
-  output: __S(211, __c13, 3) as any as S.Schema<AiGatewayRuleList>,
+  input: __S(448, __c14, 0) as any as S.Schema<ListAiGatewayRulesRequest>,
+  output: __S(451, __c14, 3) as any as S.Schema<AiGatewayRuleList>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: VercelServiceErrors,
   protocol: VercelProtocol,
@@ -1853,8 +1856,8 @@ export const listAiGatewayVirtualModelConfigs: API.OperationMethod<
   ListAiGatewayVirtualModelConfigsError,
   VercelOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(225, __c14, 1) as any as S.Schema<ListAiGatewayVirtualModelConfigsRequest>,
-  output: __S(224, __c14, 0) as any as S.Schema<AiGatewayVirtualModelConfigList>,
+  input: __S(480, __c15, 0) as any as S.Schema<ListAiGatewayVirtualModelConfigsRequest>,
+  output: __S(192, __c6, 0) as any as S.Schema<AiGatewayVirtualModelConfigList>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: VercelServiceErrors,
   protocol: VercelProtocol,
@@ -1871,8 +1874,8 @@ export const updateAiGatewayByokCredential: API.OperationMethod<
   UpdateAiGatewayByokCredentialError,
   VercelOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(240, __c15, 0) as any as S.Schema<UpdateAiGatewayByokCredentialRequest>,
-  output: __S(448, __c28, 0) as any as S.Schema<UpdateAiGatewayByokCredentialResponse>,
+  input: __S(512, __c16, 0) as any as S.Schema<UpdateAiGatewayByokCredentialRequest>,
+  output: __S(928, __c29, 0) as any as S.Schema<UpdateAiGatewayByokCredentialResponse>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: VercelServiceErrors,
   protocol: VercelProtocol,
@@ -1889,8 +1892,8 @@ export const updateAiGatewayRule: API.OperationMethod<
   UpdateAiGatewayRuleError,
   VercelOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(256, __c16, 0) as any as S.Schema<UpdateAiGatewayRuleRequest>,
-  output: __S(497, __c31, 1) as any as S.Schema<AiGatewayRule>,
+  input: __S(544, __c17, 0) as any as S.Schema<UpdateAiGatewayRuleRequest>,
+  output: __S(1025, __c32, 1) as any as S.Schema<AiGatewayRule>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: VercelServiceErrors,
   protocol: VercelProtocol,
@@ -1912,8 +1915,8 @@ export const updateAiGatewayVirtualModelConfig: API.OperationMethod<
   UpdateAiGatewayVirtualModelConfigError,
   VercelOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(273, __c17, 1) as any as S.Schema<UpdateAiGatewayVirtualModelConfigRequest>,
-  output: __S(554, __c34, 10) as any as S.Schema<AiGatewayVirtualModelConfig>,
+  input: __S(576, __c18, 0) as any as S.Schema<UpdateAiGatewayVirtualModelConfigRequest>,
+  output: __S(1141, __c35, 21) as any as S.Schema<AiGatewayVirtualModelConfig>,
   errors: [BadRequest, Forbidden, NotFound, Conflict],
   serviceErrors: VercelServiceErrors,
   protocol: VercelProtocol,
@@ -1935,8 +1938,8 @@ export const updateAiGatewayVirtualModelConfigBySlug: API.OperationMethod<
   UpdateAiGatewayVirtualModelConfigBySlugError,
   VercelOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(289, __c18, 1) as any as S.Schema<UpdateAiGatewayVirtualModelConfigBySlugRequest>,
-  output: __S(554, __c34, 10) as any as S.Schema<AiGatewayVirtualModelConfig>,
+  input: __S(608, __c19, 0) as any as S.Schema<UpdateAiGatewayVirtualModelConfigBySlugRequest>,
+  output: __S(1141, __c35, 21) as any as S.Schema<AiGatewayVirtualModelConfig>,
   errors: [BadRequest, Forbidden, NotFound, Conflict],
   serviceErrors: VercelServiceErrors,
   protocol: VercelProtocol,
@@ -1953,8 +1956,8 @@ export const updateApiKeyQuota: API.OperationMethod<
   UpdateApiKeyQuotaError,
   VercelOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(304, __c19, 0) as any as S.Schema<UpdateApiKeyQuotaRequest>,
-  output: __S(307, __c19, 3) as any as S.Schema<UpdateApiKeyQuotaResponse>,
+  input: __S(640, __c20, 0) as any as S.Schema<UpdateApiKeyQuotaRequest>,
+  output: __S(643, __c20, 3) as any as S.Schema<UpdateApiKeyQuotaResponse>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: VercelServiceErrors,
   protocol: VercelProtocol,
@@ -1971,8 +1974,8 @@ export const upsertAiGatewayBudget: API.OperationMethod<
   UpsertAiGatewayBudgetError,
   VercelOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(336, __c21, 0) as any as S.Schema<UpsertAiGatewayBudgetRequest>,
-  output: __S(400, __c25, 0) as any as S.Schema<AiGatewayBudget>,
+  input: __S(704, __c22, 0) as any as S.Schema<UpsertAiGatewayBudgetRequest>,
+  output: __S(800, __c25, 0) as any as S.Schema<AiGatewayBudget>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: VercelServiceErrors,
   protocol: VercelProtocol,
@@ -1989,8 +1992,8 @@ export const upsertAiGatewayBudgetDefault: API.OperationMethod<
   UpsertAiGatewayBudgetDefaultError,
   VercelOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(352, __c22, 0) as any as S.Schema<UpsertAiGatewayBudgetDefaultRequest>,
-  output: __S(112, __c7, 0) as any as S.Schema<AiGatewayBudgetDefault>,
+  input: __S(736, __c23, 0) as any as S.Schema<UpsertAiGatewayBudgetDefaultRequest>,
+  output: __S(288, __c9, 0) as any as S.Schema<AiGatewayBudgetDefault>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: VercelServiceErrors,
   protocol: VercelProtocol,
@@ -2079,12 +2082,31 @@ function __c4(j: number): any {
         }).pipe(T.Http({ method: "GET", uri: "/ai-gateway/virtual-model-configs", code: 200 })),
       ).annotate({ identifier: "GetAiGatewayVirtualModelConfigRequest" });
     case 1:
-      return S.suspend(() => S.Unknown.pipe(T.RawResponseRoot())).annotate({
+      return S.Union([__S(1141, __c35, 21), __S(192, __c6, 0)]);
+    case 2:
+      return S.suspend(() => __S(129, __c4, 1).pipe(T.RawResponseRoot())).annotate({
         identifier: "GetAiGatewayVirtualModelConfigResponse",
       });
   }
 }
 function __c5(j: number): any {
+  switch (j) {
+    case 0:
+      return S.Array(__S(1141, __c35, 21));
+  }
+}
+function __c6(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          cursor: S.NullOr(S.String),
+          virtualModelConfigs: __S(160, __c5, 0),
+        }),
+      ).annotate({ identifier: "AiGatewayVirtualModelConfigList" });
+  }
+}
+function __c7(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2099,7 +2121,7 @@ function __c5(j: number): any {
       ).annotate({ identifier: "GetAiGatewayVirtualModelConfigBySlugRequest" });
   }
 }
-function __c6(j: number): any {
+function __c8(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2109,23 +2131,23 @@ function __c6(j: number): any {
         }).pipe(T.Http({ method: "GET", uri: "/ai-gateway/budgets/defaults/list", code: 200 })),
       ).annotate({ identifier: "ListAiGatewayBudgetDefaultsRequest" });
     case 1:
-      return S.Array(__S(112, __c7, 0));
+      return S.Array(__S(288, __c9, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          defaults: __S(97, __c6, 1),
+          defaults: __S(257, __c8, 1),
         }),
       ).annotate({ identifier: "AiGatewayBudgetDefaultList" });
   }
 }
-function __c7(j: number): any {
+function __c9(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           active: S.Boolean,
-          alertThresholds: S.optional(__S(384, __c24, 0)),
-          appliesTo: S.optional(__S(528, __c33, 0)),
+          alertThresholds: S.optional(__S(832, __c26, 0)),
+          appliesTo: S.optional(__S(1088, __c34, 0)),
           createdAt: S.Number,
           limitAmount: S.Number,
           refreshPeriod: S.String,
@@ -2135,7 +2157,7 @@ function __c7(j: number): any {
       ).annotate({ identifier: "AiGatewayBudgetDefault" });
   }
 }
-function __c8(j: number): any {
+function __c10(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2149,7 +2171,7 @@ function __c8(j: number): any {
         }).pipe(T.Http({ method: "GET", uri: "/ai-gateway/budgets/list", code: 200 })),
       ).annotate({ identifier: "ListAiGatewayBudgetsRequest" });
     case 1:
-      return S.Array(__S(400, __c25, 0));
+      return S.Array(__S(800, __c25, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
@@ -2163,14 +2185,14 @@ function __c8(j: number): any {
     case 3:
       return S.suspend(() =>
         S.Struct({
-          budgets: __S(129, __c8, 1),
-          defaultCoveredCounts: S.optional(__S(130, __c8, 2)),
+          budgets: __S(321, __c10, 1),
+          defaultCoveredCounts: S.optional(__S(322, __c10, 2)),
           nextCursor: S.optional(S.NullOr(S.String)),
         }),
       ).annotate({ identifier: "AiGatewayBudgetList" });
   }
 }
-function __c9(j: number): any {
+function __c11(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2194,7 +2216,7 @@ function __c9(j: number): any {
         identifier: "ListAiGatewayByokCredentialsResponseCredentialsItemModelMappingsItem",
       });
     case 2:
-      return S.Array(__S(145, __c9, 1));
+      return S.Array(__S(353, __c11, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
@@ -2204,7 +2226,7 @@ function __c9(j: number): any {
           credentialId: S.String,
           deleted: S.Boolean,
           lastFourChars: S.String,
-          modelMappings: __S(146, __c9, 2),
+          modelMappings: __S(354, __c11, 2),
           name: S.String,
           ownerId: S.String,
           providerSlug: S.String,
@@ -2214,16 +2236,16 @@ function __c9(j: number): any {
         }),
       ).annotate({ identifier: "ListAiGatewayByokCredentialsResponseCredentialsItem" });
     case 4:
-      return S.Array(__S(147, __c9, 3));
+      return S.Array(__S(355, __c11, 3));
     case 5:
       return S.suspend(() =>
         S.Struct({
-          credentials: __S(148, __c9, 4),
+          credentials: __S(356, __c11, 4),
         }),
       ).annotate({ identifier: "ListAiGatewayByokCredentialsResponse" });
   }
 }
-function __c10(j: number): any {
+function __c12(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2236,18 +2258,12 @@ function __c10(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          routers: __S(176, __c11, 0),
+          routers: __S(160, __c5, 0),
         }),
       ).annotate({ identifier: "AiGatewayRouterList" });
   }
 }
-function __c11(j: number): any {
-  switch (j) {
-    case 0:
-      return S.Array(__S(554, __c34, 10));
-  }
-}
-function __c12(j: number): any {
+function __c13(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2259,12 +2275,12 @@ function __c12(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          error: __S(192, __c12, 0),
+          error: __S(416, __c13, 0),
         }),
       ).annotate({ identifier: "Error401Body" });
   }
 }
-function __c13(j: number): any {
+function __c14(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2279,13 +2295,13 @@ function __c13(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          action: S.optional(__S(480, __c30, 0)),
+          action: S.optional(__S(992, __c31, 0)),
           createdAt: S.Number,
           createdBy: S.optional(S.String),
           deleted: S.optional(S.Boolean),
           description: S.optional(S.String),
           enabled: S.Boolean,
-          match: S.optional(__S(481, __c30, 1)),
+          match: S.optional(__S(993, __c31, 1)),
           ownerId: S.String,
           ruleId: S.String,
           shadowedBy: S.optional(S.String),
@@ -2295,26 +2311,19 @@ function __c13(j: number): any {
         }),
       ).annotate({ identifier: "AiGatewayRuleListItem" });
     case 2:
-      return S.Array(__S(209, __c13, 1));
+      return S.Array(__S(449, __c14, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
           nextCursor: S.NullOr(S.String),
-          rules: __S(210, __c13, 2),
+          rules: __S(450, __c14, 2),
         }),
       ).annotate({ identifier: "AiGatewayRuleList" });
   }
 }
-function __c14(j: number): any {
+function __c15(j: number): any {
   switch (j) {
     case 0:
-      return S.suspend(() =>
-        S.Struct({
-          cursor: S.NullOr(S.String),
-          virtualModelConfigs: __S(176, __c11, 0),
-        }),
-      ).annotate({ identifier: "AiGatewayVirtualModelConfigList" });
-    case 1:
       return S.suspend(() =>
         S.Struct({
           ownerId: S.optional(S.String.pipe(T.Query())),
@@ -2329,7 +2338,7 @@ function __c14(j: number): any {
       ).annotate({ identifier: "ListAiGatewayVirtualModelConfigsRequest" });
   }
 }
-function __c15(j: number): any {
+function __c16(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2352,7 +2361,7 @@ function __c15(j: number): any {
       ).annotate({ identifier: "UpdateAiGatewayByokCredentialRequest" });
   }
 }
-function __c16(j: number): any {
+function __c17(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2362,16 +2371,14 @@ function __c16(j: number): any {
           ruleId: S.String,
           enabled: S.optional(S.Boolean),
           description: S.optional(S.String),
-          action: S.optional(__S(496, __c31, 0)),
+          action: S.optional(__S(1024, __c32, 0)),
         }).pipe(T.Http({ method: "PATCH", uri: "/ai-gateway/rules", code: 200 })),
       ).annotate({ identifier: "UpdateAiGatewayRuleRequest" });
   }
 }
-function __c17(j: number): any {
+function __c18(j: number): any {
   switch (j) {
     case 0:
-      return S.Array(S.Unknown);
-    case 1:
       return S.suspend(() =>
         S.Struct({
           teamId: S.optional(S.String.pipe(T.Query())),
@@ -2381,19 +2388,19 @@ function __c17(j: number): any {
           description: S.optional(S.String),
           status: S.optional(S.String),
           modelSlug: S.optional(S.String),
-          models: S.optional(__S(272, __c17, 0)),
-          providerOrder: S.optional(__S(544, __c34, 0)),
-          providerOnly: S.optional(__S(544, __c34, 0)),
-          observabilityTags: S.optional(__S(544, __c34, 0)),
+          models: S.optional(__S(1157, __c36, 5)),
+          providerOrder: S.optional(__S(1120, __c35, 0)),
+          providerOnly: S.optional(__S(1120, __c35, 0)),
+          observabilityTags: S.optional(__S(1120, __c35, 0)),
           deleted: S.optional(S.Boolean),
-          providerOptions: S.optional(S.NullOr(__S(546, __c34, 2))),
-          byokCredentialIds: S.optional(S.NullOr(__S(544, __c34, 0))),
-          inferenceRegion: S.optional(S.NullOr(__S(562, __c35, 2))),
+          providerOptions: S.optional(S.NullOr(__S(1122, __c35, 2))),
+          byokCredentialIds: S.optional(S.NullOr(__S(1120, __c35, 0))),
+          inferenceRegion: S.optional(S.NullOr(__S(1160, __c36, 8))),
           sort: S.optional(S.NullOr(S.String)),
-          has: S.optional(S.NullOr(__S(528, __c33, 0))),
+          has: S.optional(S.NullOr(__S(1088, __c34, 0))),
           caching: S.optional(S.NullOr(S.String)),
           serviceTier: S.optional(S.NullOr(S.String)),
-          providerTimeouts: S.optional(S.Unknown),
+          providerTimeouts: S.optional(__S(1161, __c36, 9)),
           zeroDataRetention: S.optional(S.NullOr(S.Boolean)),
           hipaaCompliant: S.optional(S.NullOr(S.Boolean)),
           disallowPromptTraining: S.optional(S.NullOr(S.Boolean)),
@@ -2403,11 +2410,9 @@ function __c17(j: number): any {
       ).annotate({ identifier: "UpdateAiGatewayVirtualModelConfigRequest" });
   }
 }
-function __c18(j: number): any {
+function __c19(j: number): any {
   switch (j) {
     case 0:
-      return S.Array(S.Unknown);
-    case 1:
       return S.suspend(() =>
         S.Struct({
           vmcSlug: S.String.pipe(T.Label()),
@@ -2417,19 +2422,19 @@ function __c18(j: number): any {
           description: S.optional(S.String),
           status: S.optional(S.String),
           modelSlug: S.optional(S.String),
-          models: S.optional(__S(288, __c18, 0)),
-          providerOrder: S.optional(__S(544, __c34, 0)),
-          providerOnly: S.optional(__S(544, __c34, 0)),
-          observabilityTags: S.optional(__S(544, __c34, 0)),
+          models: S.optional(__S(1157, __c36, 5)),
+          providerOrder: S.optional(__S(1120, __c35, 0)),
+          providerOnly: S.optional(__S(1120, __c35, 0)),
+          observabilityTags: S.optional(__S(1120, __c35, 0)),
           deleted: S.optional(S.Boolean),
-          providerOptions: S.optional(S.NullOr(__S(546, __c34, 2))),
-          byokCredentialIds: S.optional(S.NullOr(__S(544, __c34, 0))),
-          inferenceRegion: S.optional(S.NullOr(__S(562, __c35, 2))),
+          providerOptions: S.optional(S.NullOr(__S(1122, __c35, 2))),
+          byokCredentialIds: S.optional(S.NullOr(__S(1120, __c35, 0))),
+          inferenceRegion: S.optional(S.NullOr(__S(1160, __c36, 8))),
           sort: S.optional(S.NullOr(S.String)),
-          has: S.optional(S.NullOr(__S(528, __c33, 0))),
+          has: S.optional(S.NullOr(__S(1088, __c34, 0))),
           caching: S.optional(S.NullOr(S.String)),
           serviceTier: S.optional(S.NullOr(S.String)),
-          providerTimeouts: S.optional(S.Unknown),
+          providerTimeouts: S.optional(__S(1161, __c36, 9)),
           zeroDataRetention: S.optional(S.NullOr(S.Boolean)),
           hipaaCompliant: S.optional(S.NullOr(S.Boolean)),
           disallowPromptTraining: S.optional(S.NullOr(S.Boolean)),
@@ -2445,7 +2450,7 @@ function __c18(j: number): any {
       ).annotate({ identifier: "UpdateAiGatewayVirtualModelConfigBySlugRequest" });
   }
 }
-function __c19(j: number): any {
+function __c20(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2456,7 +2461,7 @@ function __c19(j: number): any {
           refreshPeriod: S.optional(S.String),
           active: S.optional(S.Boolean),
           archived: S.optional(S.Boolean),
-          alertThresholds: S.optional(__S(320, __c20, 0)),
+          alertThresholds: S.optional(__S(672, __c21, 0)),
           justification: S.optional(S.String),
         }).pipe(T.Http({ method: "PATCH", uri: "/v1/api-keys/{apiKeyID}/quota", code: 200 })),
       ).annotate({ identifier: "UpdateApiKeyQuotaRequest" });
@@ -2471,7 +2476,7 @@ function __c19(j: number): any {
           refreshPeriod: S.String,
           active: S.Boolean,
           archived: S.Boolean,
-          alertThresholds: S.optional(__S(384, __c24, 0)),
+          alertThresholds: S.optional(__S(832, __c26, 0)),
           createdAt: S.Number,
           updatedAt: S.Number,
         }),
@@ -2492,26 +2497,26 @@ function __c19(j: number): any {
           leakedAt: S.NullOr(S.Number),
           leakedUrl: S.NullOr(S.String),
           createdByAppId: S.NullOr(S.String),
-          quota: S.optional(__S(305, __c19, 1)),
+          quota: S.optional(__S(641, __c20, 1)),
           metadata: S.optional(S.Unknown),
         }),
       ).annotate({ identifier: "APIKey" });
     case 3:
       return S.suspend(() =>
         S.Struct({
-          apiKey: __S(306, __c19, 2),
-          quota: __S(305, __c19, 1),
+          apiKey: __S(642, __c20, 2),
+          quota: __S(641, __c20, 1),
         }),
       ).annotate({ identifier: "UpdateApiKeyQuotaResponse" });
   }
 }
-function __c20(j: number): any {
+function __c21(j: number): any {
   switch (j) {
     case 0:
       return S.Array(S.Number);
   }
 }
-function __c21(j: number): any {
+function __c22(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2526,13 +2531,13 @@ function __c21(j: number): any {
           increaseBy: S.optional(S.Number),
           refreshPeriod: S.optional(S.String),
           includeByokInQuota: S.optional(S.Boolean),
-          alertThresholds: S.optional(__S(320, __c20, 0)),
+          alertThresholds: S.optional(__S(672, __c21, 0)),
           justification: S.optional(S.String),
         }).pipe(T.Http({ method: "PUT", uri: "/ai-gateway/budgets", code: 200 })),
       ).annotate({ identifier: "UpsertAiGatewayBudgetRequest" });
   }
 }
-function __c22(j: number): any {
+function __c23(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2542,14 +2547,14 @@ function __c22(j: number): any {
           scopeType: S.String,
           limitAmount: S.Number,
           refreshPeriod: S.optional(S.String),
-          alertThresholds: S.optional(__S(320, __c20, 0)),
-          appliesTo: S.optional(__S(528, __c33, 0)),
+          alertThresholds: S.optional(__S(672, __c21, 0)),
+          appliesTo: S.optional(__S(1088, __c34, 0)),
           justification: S.optional(S.String),
         }).pipe(T.Http({ method: "PUT", uri: "/ai-gateway/budgets/defaults", code: 200 })),
       ).annotate({ identifier: "UpsertAiGatewayBudgetDefaultRequest" });
   }
 }
-function __c23(j: number): any {
+function __c24(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2565,19 +2570,13 @@ function __c23(j: number): any {
       ).annotate({ identifier: "ArchiveAiGatewayBudgetRequest" });
   }
 }
-function __c24(j: number): any {
-  switch (j) {
-    case 0:
-      return S.Array(S.Number);
-  }
-}
 function __c25(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           active: S.Boolean,
-          alertThresholds: S.optional(__S(384, __c24, 0)),
+          alertThresholds: S.optional(__S(832, __c26, 0)),
           archived: S.Boolean,
           createdAt: S.Number,
           currentByokSpend: S.Number,
@@ -2599,6 +2598,12 @@ function __c25(j: number): any {
 function __c26(j: number): any {
   switch (j) {
     case 0:
+      return S.Array(S.Number);
+  }
+}
+function __c27(j: number): any {
+  switch (j) {
+    case 0:
       return S.suspend(() =>
         S.Struct({
           scopeType: S.String.pipe(T.Query()),
@@ -2613,7 +2618,7 @@ function __c26(j: number): any {
       });
   }
 }
-function __c27(j: number): any {
+function __c28(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2623,7 +2628,7 @@ function __c27(j: number): any {
         }),
       ).annotate({ identifier: "CreateAiGatewayByokCredentialRequestMappingsItem" });
     case 1:
-      return S.Array(__S(432, __c27, 0));
+      return S.Array(__S(896, __c28, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
@@ -2635,12 +2640,12 @@ function __c27(j: number): any {
           active: S.optional(S.Boolean),
           zeroDataRetention: S.optional(S.Boolean),
           userId: S.optional(S.String),
-          mappings: S.optional(__S(433, __c27, 1)),
+          mappings: S.optional(__S(897, __c28, 1)),
         }).pipe(T.Http({ method: "POST", uri: "/ai-gateway/byok-credentials", code: 200 })),
       ).annotate({ identifier: "CreateAiGatewayByokCredentialRequest" });
   }
 }
-function __c28(j: number): any {
+function __c29(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2659,7 +2664,7 @@ function __c28(j: number): any {
       ).annotate({ identifier: "CreateAiGatewayByokCredentialResponse" });
   }
 }
-function __c29(j: number): any {
+function __c30(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2673,15 +2678,15 @@ function __c29(j: number): any {
           teamId: S.optional(S.String.pipe(T.Query())),
           slug: S.optional(S.String.pipe(T.Query())),
           type: S.String,
-          match: __S(464, __c29, 0),
-          action: S.optional(__S(496, __c31, 0)),
+          match: __S(960, __c30, 0),
+          action: S.optional(__S(1024, __c32, 0)),
           enabled: S.optional(S.Boolean),
           description: S.optional(S.String),
         }).pipe(T.Http({ method: "POST", uri: "/ai-gateway/rules", code: 200 })),
       ).annotate({ identifier: "CreateAiGatewayRuleRequest" });
   }
 }
-function __c30(j: number): any {
+function __c31(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2698,7 +2703,7 @@ function __c30(j: number): any {
       ).annotate({ identifier: "AiGatewayRuleMatch" });
   }
 }
-function __c31(j: number): any {
+function __c32(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2710,13 +2715,13 @@ function __c31(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          action: S.optional(__S(480, __c30, 0)),
+          action: S.optional(__S(992, __c31, 0)),
           createdAt: S.Number,
           createdBy: S.optional(S.String),
           deleted: S.optional(S.Boolean),
           description: S.optional(S.String),
           enabled: S.Boolean,
-          match: S.optional(__S(481, __c30, 1)),
+          match: S.optional(__S(993, __c31, 1)),
           ownerId: S.String,
           ruleId: S.String,
           type: S.String,
@@ -2726,11 +2731,9 @@ function __c31(j: number): any {
       ).annotate({ identifier: "AiGatewayRule" });
   }
 }
-function __c32(j: number): any {
+function __c33(j: number): any {
   switch (j) {
     case 0:
-      return S.Array(S.Unknown);
-    case 1:
       return S.suspend(() =>
         S.Struct({
           teamId: S.optional(S.String.pipe(T.Query())),
@@ -2740,18 +2743,18 @@ function __c32(j: number): any {
           description: S.optional(S.String),
           status: S.optional(S.String),
           modelSlug: S.optional(S.String),
-          models: S.optional(__S(512, __c32, 0)),
-          providerOrder: S.optional(__S(544, __c34, 0)),
-          providerOnly: S.optional(__S(544, __c34, 0)),
-          observabilityTags: S.optional(__S(544, __c34, 0)),
-          providerOptions: S.optional(__S(546, __c34, 2)),
-          byokCredentialIds: S.optional(__S(544, __c34, 0)),
-          inferenceRegion: S.optional(__S(562, __c35, 2)),
+          models: S.optional(__S(1157, __c36, 5)),
+          providerOrder: S.optional(__S(1120, __c35, 0)),
+          providerOnly: S.optional(__S(1120, __c35, 0)),
+          observabilityTags: S.optional(__S(1120, __c35, 0)),
+          providerOptions: S.optional(__S(1122, __c35, 2)),
+          byokCredentialIds: S.optional(__S(1120, __c35, 0)),
+          inferenceRegion: S.optional(__S(1160, __c36, 8)),
           sort: S.optional(S.String),
-          has: S.optional(__S(528, __c33, 0)),
+          has: S.optional(__S(1088, __c34, 0)),
           caching: S.optional(S.String),
           serviceTier: S.optional(S.String),
-          providerTimeouts: S.optional(S.Unknown),
+          providerTimeouts: S.optional(__S(1161, __c36, 9)),
           zeroDataRetention: S.optional(S.Boolean),
           hipaaCompliant: S.optional(S.Boolean),
           disallowPromptTraining: S.optional(S.Boolean),
@@ -2761,26 +2764,26 @@ function __c32(j: number): any {
       ).annotate({ identifier: "CreateAiGatewayVirtualModelConfigRequest" });
   }
 }
-function __c33(j: number): any {
+function __c34(j: number): any {
   switch (j) {
     case 0:
       return S.Array(S.String);
   }
 }
-function __c34(j: number): any {
+function __c35(j: number): any {
   switch (j) {
     case 0:
       return S.Array(S.String);
     case 1:
       return S.Record(S.String, S.Unknown);
     case 2:
-      return S.Record(S.String, __S(545, __c34, 1));
+      return S.Record(S.String, __S(1121, __c35, 1));
     case 3:
       return S.Record(S.String, S.Number);
     case 4:
       return S.suspend(() =>
         S.Struct({
-          byok: S.optional(__S(547, __c34, 3)),
+          byok: S.optional(__S(1123, __c35, 3)),
         }),
       ).annotate({ identifier: "CreateAiGatewayVirtualModelConfigRequestProviderTimeoutsCase1" });
     case 5:
@@ -2792,34 +2795,100 @@ function __c34(j: number): any {
         }),
       ).annotate({ identifier: "AiGatewayVirtualModelConfigInferenceRegionProvidersValue" });
     case 6:
-      return S.Record(S.String, /*@__PURE__*/ S.NullOr(__S(549, __c34, 5)));
+      return S.Record(S.String, /*@__PURE__*/ S.NullOr(__S(1125, __c35, 5)));
     case 7:
       return S.suspend(() =>
         S.Struct({
           geoRegion: S.optional(S.String),
           providerRegion: S.optional(S.String),
-          providers: S.optional(__S(550, __c34, 6)),
+          providers: S.optional(__S(1126, __c35, 6)),
           scope: S.optional(S.String),
         }),
       ).annotate({ identifier: "AiGatewayVirtualModelConfigInferenceRegion" });
     case 8:
-      return S.Array(S.Unknown);
+      return S.suspend(() =>
+        S.Struct({
+          effort: S.optional(S.String),
+          intelligence: S.optional(S.Number),
+          slug: S.String,
+        }),
+      ).annotate({ identifier: "AiGatewayVirtualModelConfigModelsItemCase1" });
     case 9:
       return S.suspend(() =>
         S.Struct({
-          cost: S.optional(__S(545, __c34, 1)),
-          intelligence: S.optional(__S(545, __c34, 1)),
-          tps: S.optional(__S(545, __c34, 1)),
-          ttft: S.optional(__S(545, __c34, 1)),
+          confidenceBelow: S.Number,
+          question: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "AiGatewayEvaluationFallbackConditionCase0" });
+    case 10:
+      return S.suspend(() =>
+        S.Struct({
+          probabilityBetween: __S(832, __c26, 0),
+          question: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "AiGatewayEvaluationFallbackConditionCase1" });
+    case 11:
+      return S.Array(/*@__PURE__*/ S.suspend(() => __S(1136, __c35, 16)));
+    case 12:
+      return S.suspend(() =>
+        S.Struct({
+          any: __S(1131, __c35, 11),
+        }),
+      ).annotate({ identifier: "AiGatewayEvaluationFallbackConditionCase2" });
+    case 13:
+      return S.suspend(() =>
+        S.Struct({
+          all: __S(1131, __c35, 11),
+        }),
+      ).annotate({ identifier: "AiGatewayEvaluationFallbackConditionCase3" });
+    case 14:
+      return S.suspend(() =>
+        S.Struct({
+          conditions: __S(1131, __c35, 11),
+          count: S.Number,
+        }),
+      ).annotate({ identifier: "AiGatewayEvaluationFallbackConditionCase4AtLeast" });
+    case 15:
+      return S.suspend(() =>
+        S.Struct({
+          atLeast: __S(1134, __c35, 14),
+        }),
+      ).annotate({ identifier: "AiGatewayEvaluationFallbackConditionCase4" });
+    case 16:
+      return S.Union([
+        __S(1129, __c35, 9),
+        __S(1130, __c35, 10),
+        __S(1132, __c35, 12),
+        __S(1133, __c35, 13),
+        __S(1135, __c35, 15),
+      ]);
+    case 17:
+      return S.suspend(() =>
+        S.Struct({
+          model: S.String,
+          when: __S(1136, __c35, 16),
+        }),
+      ).annotate({ identifier: "AiGatewayVirtualModelConfigModelsItemCase2" });
+    case 18:
+      return S.Union([S.String, __S(1128, __c35, 8), __S(1137, __c35, 17)]);
+    case 19:
+      return S.Array(__S(1138, __c35, 18));
+    case 20:
+      return S.suspend(() =>
+        S.Struct({
+          cost: S.optional(__S(1121, __c35, 1)),
+          intelligence: S.optional(__S(1121, __c35, 1)),
+          tps: S.optional(__S(1121, __c35, 1)),
+          ttft: S.optional(__S(1121, __c35, 1)),
         }),
       ).annotate({ identifier: "AiGatewayVirtualModelConfigSelectorOptions" });
-    case 10:
+    case 21:
       return S.suspend(() =>
         S.Struct({
           allowFallbackFromFast: S.optional(S.Boolean),
           autoRouterDefaultVersion: S.optional(S.Number),
           baseUrl: S.optional(S.String),
-          byokCredentialIds: S.optional(__S(544, __c34, 0)),
+          byokCredentialIds: S.optional(__S(1120, __c35, 0)),
           caching: S.optional(S.String),
           createdAt: S.Number,
           createdBy: S.optional(S.String),
@@ -2827,21 +2896,21 @@ function __c34(j: number): any {
           description: S.optional(S.String),
           disallowPromptTraining: S.optional(S.Boolean),
           displayName: S.optional(S.String),
-          has: S.optional(__S(528, __c33, 0)),
+          has: S.optional(__S(1088, __c34, 0)),
           hipaaCompliant: S.optional(S.Boolean),
-          inferenceRegion: S.optional(__S(551, __c34, 7)),
+          inferenceRegion: S.optional(__S(1127, __c35, 7)),
           instanceId: S.optional(S.String),
           kind: S.String,
-          models: S.optional(__S(552, __c34, 8)),
+          models: S.optional(__S(1139, __c35, 19)),
           modelSlug: S.optional(S.String),
-          observabilityTags: S.optional(__S(544, __c34, 0)),
+          observabilityTags: S.optional(__S(1120, __c35, 0)),
           ownerId: S.String,
-          providerOnly: S.optional(__S(544, __c34, 0)),
-          providerOptions: S.optional(__S(546, __c34, 2)),
-          providerOrder: S.optional(__S(544, __c34, 0)),
-          providerTimeouts: S.optional(__S(548, __c34, 4)),
+          providerOnly: S.optional(__S(1120, __c35, 0)),
+          providerOptions: S.optional(__S(1122, __c35, 2)),
+          providerOrder: S.optional(__S(1120, __c35, 0)),
+          providerTimeouts: S.optional(__S(1124, __c35, 4)),
           selector: S.optional(S.String),
-          selectorOptions: S.optional(__S(553, __c34, 9)),
+          selectorOptions: S.optional(__S(1140, __c35, 20)),
           serviceTier: S.optional(S.String),
           sort: S.optional(S.String),
           speed: S.optional(S.String),
@@ -2855,9 +2924,42 @@ function __c34(j: number): any {
       ).annotate({ identifier: "AiGatewayVirtualModelConfig" });
   }
 }
-function __c35(j: number): any {
+function __c36(j: number): any {
   switch (j) {
     case 0:
+      return S.Array(S.Unknown);
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          count: S.Number,
+          conditions: __S(1152, __c36, 0),
+        }),
+      ).annotate({
+        identifier: "CreateAiGatewayVirtualModelConfigRequestModelsItemCase1WhenAtLeast",
+      });
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          question: S.optional(S.String),
+          confidenceBelow: S.optional(S.Number),
+          probabilityBetween: S.optional(__S(832, __c26, 0)),
+          any: S.optional(__S(1152, __c36, 0)),
+          all: S.optional(__S(1152, __c36, 0)),
+          atLeast: S.optional(__S(1153, __c36, 1)),
+        }),
+      ).annotate({ identifier: "CreateAiGatewayVirtualModelConfigRequestModelsItemCase1When" });
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          model: S.String,
+          when: __S(1154, __c36, 2),
+        }),
+      ).annotate({ identifier: "CreateAiGatewayVirtualModelConfigRequestModelsItemCase1" });
+    case 4:
+      return S.Union([S.String, __S(1155, __c36, 3)]);
+    case 5:
+      return S.Array(__S(1156, __c36, 4));
+    case 6:
       return S.suspend(() =>
         S.Struct({
           scope: S.optional(S.String),
@@ -2866,19 +2968,21 @@ function __c35(j: number): any {
       ).annotate({
         identifier: "CreateAiGatewayVirtualModelConfigRequestInferenceRegionProvidersValue",
       });
-    case 1:
-      return S.Record(S.String, /*@__PURE__*/ S.NullOr(__S(560, __c35, 0)));
-    case 2:
+    case 7:
+      return S.Record(S.String, /*@__PURE__*/ S.NullOr(__S(1158, __c36, 6)));
+    case 8:
       return S.suspend(() =>
         S.Struct({
           scope: S.optional(S.String),
           geoRegion: S.optional(S.String),
-          providers: S.optional(__S(561, __c35, 1)),
+          providers: S.optional(__S(1159, __c36, 7)),
         }),
       ).annotate({ identifier: "CreateAiGatewayVirtualModelConfigRequestInferenceRegion" });
+    case 9:
+      return S.Union([S.String, __S(1124, __c35, 4)]);
   }
 }
-function __c36(j: number): any {
+function __c37(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2898,7 +3002,7 @@ function __c36(j: number): any {
       ).annotate({ identifier: "DeleteAiGatewayByokCredentialRequest" });
   }
 }
-function __c37(j: number): any {
+function __c38(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() => S.NullOr(S.Unknown).pipe(T.RawResponseRoot())).annotate({

@@ -3415,7 +3415,7 @@ export interface AccountKeyDatastoreSecrets {
   /** [Required] Credential type used to authentication with storage. */
   secretsType: AccountKeyDatastoreSecretsSecretsType;
   /** Storage account key. */
-  key?: string | null | undefined;
+  key?: Redacted.Redacted<string> | null | undefined;
 }
 /** Account key datastore credentials configuration. */
 export interface AccountKeyDatastoreCredentials {
@@ -3433,7 +3433,7 @@ export interface CertificateDatastoreSecrets {
   /** [Required] Credential type used to authentication with storage. */
   secretsType: CertificateDatastoreSecretsSecretsType;
   /** Service principal certificate. */
-  certificate?: string | null | undefined;
+  certificate?: Redacted.Redacted<string> | null | undefined;
 }
 /** Certificate datastore credentials configuration. */
 export interface CertificateDatastoreCredentials {
@@ -8566,6 +8566,12 @@ export interface RegistryPrivateLinkServiceConnectionState {
   /** Connection status of the service consumer with the service provider */
   status?: EndpointServiceConnectionStatus | (string & {}) | undefined;
 }
+/** Provisioning state of a registry private endpoint connection. */
+export type RegistryPrivateEndpointConnectionProvisioningState =
+  | "Succeeded"
+  | "Provisioning"
+  | "Failed"
+  | "Canceled";
 /** Properties of the Private Endpoint Connection */
 export interface RegistryPrivateEndpointConnectionProperties {
   /** The group ids */
@@ -8578,7 +8584,7 @@ export interface RegistryPrivateEndpointConnectionProperties {
     | null
     | undefined;
   /** One of null, "Succeeded", "Provisioning", "Failed". While not approved, it's null. */
-  provisioningState?: string | null | undefined;
+  provisioningState?: RegistryPrivateEndpointConnectionProvisioningState | null | undefined;
 }
 /** Private endpoint connection definition. */
 export interface RegistryPrivateEndpointConnection {
@@ -8857,7 +8863,7 @@ export interface SASCredential {
   /** [Required] Credential type used to authentication with storage. */
   credentialType: SASCredentialCredentialType;
   /** Full SAS Uri, including the storage, container/blob path and SAS token */
-  sasUri?: string | null | undefined;
+  sasUri?: Redacted.Redacted<string> | null | undefined;
 }
 /** DataReferenceCredential base class */
 export type DataReferenceCredential =
@@ -10639,9 +10645,9 @@ export interface AksComputeSecrets {
   /** The type of compute */
   computeType: AksComputeSecretsComputeType;
   /** Content of kubeconfig file that can be used to connect to the Kubernetes cluster. */
-  userKubeConfig?: string | undefined;
+  userKubeConfig?: Redacted.Redacted<string> | undefined;
   /** Content of kubeconfig file that can be used to connect to the Kubernetes cluster. */
-  adminKubeConfig?: string | undefined;
+  adminKubeConfig?: Redacted.Redacted<string> | undefined;
   /** Image registry pull secret. */
   imagePullSecretName?: string | null | undefined;
 }
@@ -13108,7 +13114,7 @@ export interface RegenerateOnlineEndpointKeysRequest {
   /** [Required] Specification for which type of key to generate. Primary or Secondary. */
   keyType: KeyType | (string & {});
   /** The value the key is set to. */
-  keyValue?: string | null | undefined;
+  keyValue?: Redacted.Redacted<string> | null | undefined;
 }
 export interface RegenerateOnlineEndpointKeysResponse {
   /** The Location header contains the URL where the status of the long running operation can be checked. */
@@ -13128,7 +13134,7 @@ export interface RegenerateServerlessEndpointKeysRequest {
   /** [Required] Specification for which type of key to generate. Primary or Secondary. */
   keyType: KeyType | (string & {});
   /** The value the key is set to. */
-  keyValue?: string | null | undefined;
+  keyValue?: Redacted.Redacted<string> | null | undefined;
 }
 /** Keys for endpoint authentication. */
 export interface RegenerateServerlessEndpointKeysResponse {
@@ -13161,8 +13167,6 @@ export interface RegistryPrivateEndpointConnectionPropertiesInput {
     | RegistryPrivateLinkServiceConnectionState
     | null
     | undefined;
-  /** One of null, "Succeeded", "Provisioning", "Failed". While not approved, it's null. */
-  provisioningState?: string | null | undefined;
 }
 /** Private endpoint connection definition. */
 export interface RegistryPrivateEndpointConnectionInput {
@@ -14783,7 +14787,7 @@ export const CodeVersionsCreateOrGetStartPendingUpload: API.OperationMethod<
   AzureOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(6976, __c218, 0) as any as S.Schema<CodeVersionsCreateOrGetStartPendingUploadRequest>,
-  output: __S(7010, __c219, 2) as any as S.Schema<PendingUploadResponseDto>,
+  output: __S(7009, __c219, 1) as any as S.Schema<PendingUploadResponseDto>,
   errors: [],
   serviceErrors: AzureServiceErrors,
   protocol: AzureProtocol,
@@ -14800,8 +14804,8 @@ export const CodeVersionsCreateOrUpdate: API.OperationMethod<
   CodeVersionsCreateOrUpdateError,
   AzureOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(7616, __c238, 0) as any as S.Schema<CodeVersionsCreateOrUpdateRequest>,
-  output: __S(7680, __c240, 0) as any as S.Schema<CodeVersionsCreateOrUpdateResponse>,
+  input: __S(7648, __c239, 0) as any as S.Schema<CodeVersionsCreateOrUpdateRequest>,
+  output: __S(7712, __c241, 0) as any as S.Schema<CodeVersionsCreateOrUpdateResponse>,
   errors: [],
   serviceErrors: AzureServiceErrors,
   protocol: AzureProtocol,
@@ -14818,7 +14822,7 @@ export const ComponentContainersCreateOrUpdate: API.OperationMethod<
   ComponentContainersCreateOrUpdateError,
   AzureOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(8224, __c257, 0) as any as S.Schema<ComponentContainersCreateOrUpdateRequest>,
+  input: __S(8256, __c258, 0) as any as S.Schema<ComponentContainersCreateOrUpdateRequest>,
   output: __S(6624, __c207, 0) as any as S.Schema<ComponentContainersCreateOrUpdateResponse>,
   errors: [],
   serviceErrors: AzureServiceErrors,
@@ -14836,8 +14840,8 @@ export const ComponentVersionsCreateOrUpdate: API.OperationMethod<
   ComponentVersionsCreateOrUpdateError,
   AzureOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(8800, __c275, 0) as any as S.Schema<ComponentVersionsCreateOrUpdateRequest>,
-  output: __S(8864, __c277, 0) as any as S.Schema<ComponentVersionsCreateOrUpdateResponse>,
+  input: __S(8832, __c276, 0) as any as S.Schema<ComponentVersionsCreateOrUpdateRequest>,
+  output: __S(8896, __c278, 0) as any as S.Schema<ComponentVersionsCreateOrUpdateResponse>,
   errors: [],
   serviceErrors: AzureServiceErrors,
   protocol: AzureProtocol,
@@ -14854,8 +14858,8 @@ export const ComputeCreateOrUpdate: API.OperationMethod<
   ComputeCreateOrUpdateError,
   AzureOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(9682, __c302, 18) as any as S.Schema<ComputeCreateOrUpdateRequest>,
-  output: __S(9683, __c302, 19) as any as S.Schema<ComputeCreateOrUpdateResponse>,
+  input: __S(9714, __c303, 18) as any as S.Schema<ComputeCreateOrUpdateRequest>,
+  output: __S(9715, __c303, 19) as any as S.Schema<ComputeCreateOrUpdateResponse>,
   errors: [],
   serviceErrors: AzureServiceErrors,
   protocol: AzureProtocol,
@@ -15592,7 +15596,7 @@ export const DeleteSchedule: API.OperationMethod<
   DeleteScheduleError,
   AzureOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(7040, __c220, 0) as any as S.Schema<DeleteScheduleRequest>,
+  input: __S(7072, __c221, 0) as any as S.Schema<DeleteScheduleRequest>,
   output: __S(5120, __c160, 0) as any as S.Schema<DeleteScheduleResponse>,
   errors: [],
   serviceErrors: AzureServiceErrors,
@@ -15610,7 +15614,7 @@ export const DeleteServerlessEndpoint: API.OperationMethod<
   DeleteServerlessEndpointError,
   AzureOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(7072, __c221, 0) as any as S.Schema<DeleteServerlessEndpointRequest>,
+  input: __S(7104, __c222, 0) as any as S.Schema<DeleteServerlessEndpointRequest>,
   output: __S(5120, __c160, 0) as any as S.Schema<DeleteServerlessEndpointResponse>,
   errors: [],
   serviceErrors: AzureServiceErrors,
@@ -15628,7 +15632,7 @@ export const DeleteWorkspace: API.OperationMethod<
   DeleteWorkspaceError,
   AzureOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(7104, __c222, 0) as any as S.Schema<DeleteWorkspaceRequest>,
+  input: __S(7136, __c223, 0) as any as S.Schema<DeleteWorkspaceRequest>,
   output: __S(5120, __c160, 0) as any as S.Schema<DeleteWorkspaceResponse>,
   errors: [],
   serviceErrors: AzureServiceErrors,
@@ -15646,7 +15650,7 @@ export const DeleteWorkspaceConnection: API.OperationMethod<
   DeleteWorkspaceConnectionError,
   AzureOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(7136, __c223, 0) as any as S.Schema<DeleteWorkspaceConnectionRequest>,
+  input: __S(7168, __c224, 0) as any as S.Schema<DeleteWorkspaceConnectionRequest>,
   output: __S(128, __c4, 0) as any as S.Schema<DeleteWorkspaceConnectionResponse>,
   errors: [],
   serviceErrors: AzureServiceErrors,
@@ -15664,7 +15668,7 @@ export const EnvironmentContainersCreateOrUpdate: API.OperationMethod<
   EnvironmentContainersCreateOrUpdateError,
   AzureOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(7168, __c224, 0) as any as S.Schema<EnvironmentContainersCreateOrUpdateRequest>,
+  input: __S(7200, __c225, 0) as any as S.Schema<EnvironmentContainersCreateOrUpdateRequest>,
   output: __S(6624, __c207, 0) as any as S.Schema<EnvironmentContainersCreateOrUpdateResponse>,
   errors: [],
   serviceErrors: AzureServiceErrors,
@@ -15682,8 +15686,8 @@ export const EnvironmentVersionsCreateOrUpdate: API.OperationMethod<
   EnvironmentVersionsCreateOrUpdateError,
   AzureOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(7200, __c225, 0) as any as S.Schema<EnvironmentVersionsCreateOrUpdateRequest>,
-  output: __S(7264, __c227, 0) as any as S.Schema<EnvironmentVersionsCreateOrUpdateResponse>,
+  input: __S(7232, __c226, 0) as any as S.Schema<EnvironmentVersionsCreateOrUpdateRequest>,
+  output: __S(7296, __c228, 0) as any as S.Schema<EnvironmentVersionsCreateOrUpdateResponse>,
   errors: [],
   serviceErrors: AzureServiceErrors,
   protocol: AzureProtocol,
@@ -15700,8 +15704,8 @@ export const FeaturesetContainersCreateOrUpdate: API.OperationMethod<
   FeaturesetContainersCreateOrUpdateError,
   AzureOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(7328, __c229, 0) as any as S.Schema<FeaturesetContainersCreateOrUpdateRequest>,
-  output: __S(7360, __c230, 0) as any as S.Schema<FeaturesetContainersCreateOrUpdateResponse>,
+  input: __S(7360, __c230, 0) as any as S.Schema<FeaturesetContainersCreateOrUpdateRequest>,
+  output: __S(7392, __c231, 0) as any as S.Schema<FeaturesetContainersCreateOrUpdateResponse>,
   errors: [],
   serviceErrors: AzureServiceErrors,
   protocol: AzureProtocol,
@@ -15718,8 +15722,8 @@ export const FeaturesetVersionsBackfill: API.OperationMethod<
   FeaturesetVersionsBackfillError,
   AzureOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(7393, __c231, 1) as any as S.Schema<FeaturesetVersionsBackfillRequest>,
-  output: __S(7394, __c231, 2) as any as S.Schema<FeaturesetVersionBackfillResponse>,
+  input: __S(7425, __c232, 1) as any as S.Schema<FeaturesetVersionsBackfillRequest>,
+  output: __S(7426, __c232, 2) as any as S.Schema<FeaturesetVersionBackfillResponse>,
   errors: [],
   serviceErrors: AzureServiceErrors,
   protocol: AzureProtocol,
@@ -15736,8 +15740,8 @@ export const FeaturesetVersionsCreateOrUpdate: API.OperationMethod<
   FeaturesetVersionsCreateOrUpdateError,
   AzureOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(7457, __c233, 1) as any as S.Schema<FeaturesetVersionsCreateOrUpdateRequest>,
-  output: __S(7458, __c233, 2) as any as S.Schema<FeaturesetVersionsCreateOrUpdateResponse>,
+  input: __S(7489, __c234, 1) as any as S.Schema<FeaturesetVersionsCreateOrUpdateRequest>,
+  output: __S(7490, __c234, 2) as any as S.Schema<FeaturesetVersionsCreateOrUpdateResponse>,
   errors: [],
   serviceErrors: AzureServiceErrors,
   protocol: AzureProtocol,
@@ -15754,10 +15758,10 @@ export const FeaturestoreEntityContainersCreateOrUpdate: API.OperationMethod<
   FeaturestoreEntityContainersCreateOrUpdateError,
   AzureOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(7584, __c237, 0) as any as S.Schema<FeaturestoreEntityContainersCreateOrUpdateRequest>,
+  input: __S(7616, __c238, 0) as any as S.Schema<FeaturestoreEntityContainersCreateOrUpdateRequest>,
   output: __S(
-    7360,
-    __c230,
+    7392,
+    __c231,
     0,
   ) as any as S.Schema<FeaturestoreEntityContainersCreateOrUpdateResponse>,
   errors: [],
@@ -15776,8 +15780,8 @@ export const FeaturestoreEntityVersionsCreateOrUpdate: API.OperationMethod<
   FeaturestoreEntityVersionsCreateOrUpdateError,
   AzureOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(7745, __c242, 1) as any as S.Schema<FeaturestoreEntityVersionsCreateOrUpdateRequest>,
-  output: __S(7746, __c242, 2) as any as S.Schema<FeaturestoreEntityVersionsCreateOrUpdateResponse>,
+  input: __S(7777, __c243, 1) as any as S.Schema<FeaturestoreEntityVersionsCreateOrUpdateRequest>,
+  output: __S(7778, __c243, 2) as any as S.Schema<FeaturestoreEntityVersionsCreateOrUpdateResponse>,
   errors: [],
   serviceErrors: AzureServiceErrors,
   protocol: AzureProtocol,
@@ -15794,8 +15798,8 @@ export const GetBatchDeployment: API.OperationMethod<
   GetBatchDeploymentError,
   AzureOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(7808, __c244, 0) as any as S.Schema<GetBatchDeploymentRequest>,
-  output: __S(7840, __c245, 0) as any as S.Schema<GetBatchDeploymentResponse>,
+  input: __S(7840, __c245, 0) as any as S.Schema<GetBatchDeploymentRequest>,
+  output: __S(7872, __c246, 0) as any as S.Schema<GetBatchDeploymentResponse>,
   errors: [],
   serviceErrors: AzureServiceErrors,
   protocol: AzureProtocol,
@@ -15812,8 +15816,8 @@ export const GetBatchEndpoint: API.OperationMethod<
   GetBatchEndpointError,
   AzureOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(7872, __c246, 0) as any as S.Schema<GetBatchEndpointRequest>,
-  output: __S(7904, __c247, 0) as any as S.Schema<GetBatchEndpointResponse>,
+  input: __S(7904, __c247, 0) as any as S.Schema<GetBatchEndpointRequest>,
+  output: __S(7936, __c248, 0) as any as S.Schema<GetBatchEndpointResponse>,
   errors: [],
   serviceErrors: AzureServiceErrors,
   protocol: AzureProtocol,
@@ -15830,8 +15834,8 @@ export const GetCapabilityHost: API.OperationMethod<
   GetCapabilityHostError,
   AzureOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(7936, __c248, 0) as any as S.Schema<GetCapabilityHostRequest>,
-  output: __S(7968, __c249, 0) as any as S.Schema<GetCapabilityHostResponse>,
+  input: __S(7968, __c249, 0) as any as S.Schema<GetCapabilityHostRequest>,
+  output: __S(8000, __c250, 0) as any as S.Schema<GetCapabilityHostResponse>,
   errors: [],
   serviceErrors: AzureServiceErrors,
   protocol: AzureProtocol,
@@ -15848,7 +15852,7 @@ export const GetCodeContainer: API.OperationMethod<
   GetCodeContainerError,
   AzureOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(8000, __c250, 0) as any as S.Schema<GetCodeContainerRequest>,
+  input: __S(8032, __c251, 0) as any as S.Schema<GetCodeContainerRequest>,
   output: __S(6624, __c207, 0) as any as S.Schema<GetCodeContainerResponse>,
   errors: [],
   serviceErrors: AzureServiceErrors,
@@ -15866,8 +15870,8 @@ export const GetCodeVersion: API.OperationMethod<
   GetCodeVersionError,
   AzureOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(8032, __c251, 0) as any as S.Schema<GetCodeVersionRequest>,
-  output: __S(7680, __c240, 0) as any as S.Schema<GetCodeVersionResponse>,
+  input: __S(8064, __c252, 0) as any as S.Schema<GetCodeVersionRequest>,
+  output: __S(7712, __c241, 0) as any as S.Schema<GetCodeVersionResponse>,
   errors: [],
   serviceErrors: AzureServiceErrors,
   protocol: AzureProtocol,
@@ -15884,7 +15888,7 @@ export const GetComponentContainer: API.OperationMethod<
   GetComponentContainerError,
   AzureOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(8064, __c252, 0) as any as S.Schema<GetComponentContainerRequest>,
+  input: __S(8096, __c253, 0) as any as S.Schema<GetComponentContainerRequest>,
   output: __S(6624, __c207, 0) as any as S.Schema<GetComponentContainerResponse>,
   errors: [],
   serviceErrors: AzureServiceErrors,
@@ -15902,8 +15906,8 @@ export const GetComponentVersion: API.OperationMethod<
   GetComponentVersionError,
   AzureOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(8096, __c253, 0) as any as S.Schema<GetComponentVersionRequest>,
-  output: __S(8864, __c277, 0) as any as S.Schema<GetComponentVersionResponse>,
+  input: __S(8128, __c254, 0) as any as S.Schema<GetComponentVersionRequest>,
+  output: __S(8896, __c278, 0) as any as S.Schema<GetComponentVersionResponse>,
   errors: [],
   serviceErrors: AzureServiceErrors,
   protocol: AzureProtocol,
@@ -15920,8 +15924,8 @@ export const GetCompute: API.OperationMethod<
   GetComputeError,
   AzureOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(8128, __c254, 0) as any as S.Schema<GetComputeRequest>,
-  output: __S(8160, __c255, 0) as any as S.Schema<GetComputeResponse>,
+  input: __S(8160, __c255, 0) as any as S.Schema<GetComputeRequest>,
+  output: __S(8192, __c256, 0) as any as S.Schema<GetComputeResponse>,
   errors: [],
   serviceErrors: AzureServiceErrors,
   protocol: AzureProtocol,
@@ -15938,7 +15942,7 @@ export const GetDataContainer: API.OperationMethod<
   GetDataContainerError,
   AzureOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(8192, __c256, 0) as any as S.Schema<GetDataContainerRequest>,
+  input: __S(8224, __c257, 0) as any as S.Schema<GetDataContainerRequest>,
   output: __S(1280, __c40, 0) as any as S.Schema<GetDataContainerResponse>,
   errors: [],
   serviceErrors: AzureServiceErrors,
@@ -15956,7 +15960,7 @@ export const GetDatastore: API.OperationMethod<
   GetDatastoreError,
   AzureOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(8256, __c258, 0) as any as S.Schema<GetDatastoreRequest>,
+  input: __S(8288, __c259, 0) as any as S.Schema<GetDatastoreRequest>,
   output: __S(1837, __c57, 13) as any as S.Schema<GetDatastoreResponse>,
   errors: [],
   serviceErrors: AzureServiceErrors,
@@ -15974,7 +15978,7 @@ export const GetDataVersion: API.OperationMethod<
   GetDataVersionError,
   AzureOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(8288, __c259, 0) as any as S.Schema<GetDataVersionRequest>,
+  input: __S(8320, __c260, 0) as any as S.Schema<GetDataVersionRequest>,
   output: __S(2304, __c72, 0) as any as S.Schema<GetDataVersionResponse>,
   errors: [],
   serviceErrors: AzureServiceErrors,
@@ -15992,7 +15996,7 @@ export const GetEnvironmentContainer: API.OperationMethod<
   GetEnvironmentContainerError,
   AzureOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(8320, __c260, 0) as any as S.Schema<GetEnvironmentContainerRequest>,
+  input: __S(8352, __c261, 0) as any as S.Schema<GetEnvironmentContainerRequest>,
   output: __S(6624, __c207, 0) as any as S.Schema<GetEnvironmentContainerResponse>,
   errors: [],
   serviceErrors: AzureServiceErrors,
@@ -16010,8 +16014,8 @@ export const GetEnvironmentVersion: API.OperationMethod<
   GetEnvironmentVersionError,
   AzureOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(8352, __c261, 0) as any as S.Schema<GetEnvironmentVersionRequest>,
-  output: __S(7264, __c227, 0) as any as S.Schema<GetEnvironmentVersionResponse>,
+  input: __S(8384, __c262, 0) as any as S.Schema<GetEnvironmentVersionRequest>,
+  output: __S(7296, __c228, 0) as any as S.Schema<GetEnvironmentVersionResponse>,
   errors: [],
   serviceErrors: AzureServiceErrors,
   protocol: AzureProtocol,
@@ -16028,8 +16032,8 @@ export const GetFeature: API.OperationMethod<
   GetFeatureError,
   AzureOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(8384, __c262, 0) as any as S.Schema<GetFeatureRequest>,
-  output: __S(8417, __c263, 1) as any as S.Schema<GetFeatureResponse>,
+  input: __S(8416, __c263, 0) as any as S.Schema<GetFeatureRequest>,
+  output: __S(8449, __c264, 1) as any as S.Schema<GetFeatureResponse>,
   errors: [],
   serviceErrors: AzureServiceErrors,
   protocol: AzureProtocol,
@@ -16046,7 +16050,7 @@ export const GetFeaturesetContainerEntity: API.OperationMethod<
   GetFeaturesetContainerEntityError,
   AzureOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(8448, __c264, 0) as any as S.Schema<GetFeaturesetContainerEntityRequest>,
+  input: __S(8480, __c265, 0) as any as S.Schema<GetFeaturesetContainerEntityRequest>,
   output: __S(6624, __c207, 0) as any as S.Schema<GetFeaturesetContainerEntityResponse>,
   errors: [],
   serviceErrors: AzureServiceErrors,
@@ -16064,8 +16068,8 @@ export const GetFeaturesetVersion: API.OperationMethod<
   GetFeaturesetVersionError,
   AzureOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(8480, __c265, 0) as any as S.Schema<GetFeaturesetVersionRequest>,
-  output: __S(8512, __c266, 0) as any as S.Schema<GetFeaturesetVersionResponse>,
+  input: __S(8512, __c266, 0) as any as S.Schema<GetFeaturesetVersionRequest>,
+  output: __S(8544, __c267, 0) as any as S.Schema<GetFeaturesetVersionResponse>,
   errors: [],
   serviceErrors: AzureServiceErrors,
   protocol: AzureProtocol,
@@ -16082,7 +16086,7 @@ export const GetFeaturestoreEntityContainerEntity: API.OperationMethod<
   GetFeaturestoreEntityContainerEntityError,
   AzureOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(8544, __c267, 0) as any as S.Schema<GetFeaturestoreEntityContainerEntityRequest>,
+  input: __S(8576, __c268, 0) as any as S.Schema<GetFeaturestoreEntityContainerEntityRequest>,
   output: __S(6624, __c207, 0) as any as S.Schema<GetFeaturestoreEntityContainerEntityResponse>,
   errors: [],
   serviceErrors: AzureServiceErrors,
@@ -16100,8 +16104,8 @@ export const GetFeaturestoreEntityVersion: API.OperationMethod<
   GetFeaturestoreEntityVersionError,
   AzureOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(8576, __c268, 0) as any as S.Schema<GetFeaturestoreEntityVersionRequest>,
-  output: __S(8608, __c269, 0) as any as S.Schema<GetFeaturestoreEntityVersionResponse>,
+  input: __S(8608, __c269, 0) as any as S.Schema<GetFeaturestoreEntityVersionRequest>,
+  output: __S(8640, __c270, 0) as any as S.Schema<GetFeaturestoreEntityVersionResponse>,
   errors: [],
   serviceErrors: AzureServiceErrors,
   protocol: AzureProtocol,
@@ -16118,8 +16122,8 @@ export const GetJob: API.OperationMethod<
   GetJobError,
   AzureOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(8640, __c270, 0) as any as S.Schema<GetJobRequest>,
-  output: __S(8768, __c274, 0) as any as S.Schema<GetJobResponse>,
+  input: __S(8672, __c271, 0) as any as S.Schema<GetJobRequest>,
+  output: __S(8800, __c275, 0) as any as S.Schema<GetJobResponse>,
   errors: [],
   serviceErrors: AzureServiceErrors,
   protocol: AzureProtocol,
@@ -16136,8 +16140,8 @@ export const GetManagedNetworkSettingsRule: API.OperationMethod<
   GetManagedNetworkSettingsRuleError,
   AzureOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(8928, __c279, 0) as any as S.Schema<GetManagedNetworkSettingsRuleRequest>,
-  output: __S(8992, __c281, 0) as any as S.Schema<GetManagedNetworkSettingsRuleResponse>,
+  input: __S(8960, __c280, 0) as any as S.Schema<GetManagedNetworkSettingsRuleRequest>,
+  output: __S(9024, __c282, 0) as any as S.Schema<GetManagedNetworkSettingsRuleResponse>,
   errors: [],
   serviceErrors: AzureServiceErrors,
   protocol: AzureProtocol,
@@ -16154,8 +16158,8 @@ export const GetMarketplaceSubscription: API.OperationMethod<
   GetMarketplaceSubscriptionError,
   AzureOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(9024, __c282, 0) as any as S.Schema<GetMarketplaceSubscriptionRequest>,
-  output: __S(9056, __c283, 0) as any as S.Schema<GetMarketplaceSubscriptionResponse>,
+  input: __S(9056, __c283, 0) as any as S.Schema<GetMarketplaceSubscriptionRequest>,
+  output: __S(9088, __c284, 0) as any as S.Schema<GetMarketplaceSubscriptionResponse>,
   errors: [],
   serviceErrors: AzureServiceErrors,
   protocol: AzureProtocol,
@@ -16172,7 +16176,7 @@ export const GetModelContainer: API.OperationMethod<
   GetModelContainerError,
   AzureOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(9120, __c285, 0) as any as S.Schema<GetModelContainerRequest>,
+  input: __S(9152, __c286, 0) as any as S.Schema<GetModelContainerRequest>,
   output: __S(6624, __c207, 0) as any as S.Schema<GetModelContainerResponse>,
   errors: [],
   serviceErrors: AzureServiceErrors,
@@ -16190,8 +16194,8 @@ export const GetModelVersion: API.OperationMethod<
   GetModelVersionError,
   AzureOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(9152, __c286, 0) as any as S.Schema<GetModelVersionRequest>,
-  output: __S(9184, __c287, 0) as any as S.Schema<GetModelVersionResponse>,
+  input: __S(9184, __c287, 0) as any as S.Schema<GetModelVersionRequest>,
+  output: __S(9216, __c288, 0) as any as S.Schema<GetModelVersionResponse>,
   errors: [],
   serviceErrors: AzureServiceErrors,
   protocol: AzureProtocol,
@@ -16208,8 +16212,8 @@ export const GetOnlineDeployment: API.OperationMethod<
   GetOnlineDeploymentError,
   AzureOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(9248, __c289, 0) as any as S.Schema<GetOnlineDeploymentRequest>,
-  output: __S(9280, __c290, 0) as any as S.Schema<GetOnlineDeploymentResponse>,
+  input: __S(9280, __c290, 0) as any as S.Schema<GetOnlineDeploymentRequest>,
+  output: __S(9312, __c291, 0) as any as S.Schema<GetOnlineDeploymentResponse>,
   errors: [],
   serviceErrors: AzureServiceErrors,
   protocol: AzureProtocol,
@@ -16226,8 +16230,8 @@ export const GetOnlineDeploymentLogs: API.OperationMethod<
   GetOnlineDeploymentLogsError,
   AzureOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(9344, __c292, 0) as any as S.Schema<GetOnlineDeploymentLogsRequest>,
-  output: __S(9345, __c292, 1) as any as S.Schema<DeploymentLogs>,
+  input: __S(9376, __c293, 0) as any as S.Schema<GetOnlineDeploymentLogsRequest>,
+  output: __S(9377, __c293, 1) as any as S.Schema<DeploymentLogs>,
   errors: [],
   serviceErrors: AzureServiceErrors,
   protocol: AzureProtocol,
@@ -16244,8 +16248,8 @@ export const GetOnlineEndpoint: API.OperationMethod<
   GetOnlineEndpointError,
   AzureOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(9376, __c293, 0) as any as S.Schema<GetOnlineEndpointRequest>,
-  output: __S(9408, __c294, 0) as any as S.Schema<GetOnlineEndpointResponse>,
+  input: __S(9408, __c294, 0) as any as S.Schema<GetOnlineEndpointRequest>,
+  output: __S(9440, __c295, 0) as any as S.Schema<GetOnlineEndpointResponse>,
   errors: [],
   serviceErrors: AzureServiceErrors,
   protocol: AzureProtocol,
@@ -16262,8 +16266,8 @@ export const GetOnlineEndpointToken: API.OperationMethod<
   GetOnlineEndpointTokenError,
   AzureOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(9472, __c296, 0) as any as S.Schema<GetOnlineEndpointTokenRequest>,
-  output: __S(9473, __c296, 1) as any as S.Schema<EndpointAuthToken>,
+  input: __S(9504, __c297, 0) as any as S.Schema<GetOnlineEndpointTokenRequest>,
+  output: __S(9505, __c297, 1) as any as S.Schema<EndpointAuthToken>,
   errors: [],
   serviceErrors: AzureServiceErrors,
   protocol: AzureProtocol,
@@ -16280,8 +16284,8 @@ export const GetPrivateEndpointConnection: API.OperationMethod<
   GetPrivateEndpointConnectionError,
   AzureOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(9504, __c297, 0) as any as S.Schema<GetPrivateEndpointConnectionRequest>,
-  output: __S(9539, __c298, 3) as any as S.Schema<GetPrivateEndpointConnectionResponse>,
+  input: __S(9536, __c298, 0) as any as S.Schema<GetPrivateEndpointConnectionRequest>,
+  output: __S(9571, __c299, 3) as any as S.Schema<GetPrivateEndpointConnectionResponse>,
   errors: [],
   serviceErrors: AzureServiceErrors,
   protocol: AzureProtocol,
@@ -16298,8 +16302,8 @@ export const GetRegistry: API.OperationMethod<
   GetRegistryError,
   AzureOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(9568, __c299, 0) as any as S.Schema<GetRegistryRequest>,
-  output: __S(9632, __c301, 0) as any as S.Schema<GetRegistryResponse>,
+  input: __S(9600, __c300, 0) as any as S.Schema<GetRegistryRequest>,
+  output: __S(9664, __c302, 0) as any as S.Schema<GetRegistryResponse>,
   errors: [],
   serviceErrors: AzureServiceErrors,
   protocol: AzureProtocol,
@@ -16316,7 +16320,7 @@ export const GetRegistryCodeContainer: API.OperationMethod<
   GetRegistryCodeContainerError,
   AzureOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(9920, __c310, 0) as any as S.Schema<GetRegistryCodeContainerRequest>,
+  input: __S(9952, __c311, 0) as any as S.Schema<GetRegistryCodeContainerRequest>,
   output: __S(6624, __c207, 0) as any as S.Schema<GetRegistryCodeContainerResponse>,
   errors: [],
   serviceErrors: AzureServiceErrors,
@@ -16334,8 +16338,8 @@ export const GetRegistryCodeVersion: API.OperationMethod<
   GetRegistryCodeVersionError,
   AzureOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(9952, __c311, 0) as any as S.Schema<GetRegistryCodeVersionRequest>,
-  output: __S(7680, __c240, 0) as any as S.Schema<GetRegistryCodeVersionResponse>,
+  input: __S(9984, __c312, 0) as any as S.Schema<GetRegistryCodeVersionRequest>,
+  output: __S(7712, __c241, 0) as any as S.Schema<GetRegistryCodeVersionResponse>,
   errors: [],
   serviceErrors: AzureServiceErrors,
   protocol: AzureProtocol,
@@ -16352,7 +16356,7 @@ export const GetRegistryComponentContainer: API.OperationMethod<
   GetRegistryComponentContainerError,
   AzureOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(9984, __c312, 0) as any as S.Schema<GetRegistryComponentContainerRequest>,
+  input: __S(10016, __c313, 0) as any as S.Schema<GetRegistryComponentContainerRequest>,
   output: __S(6624, __c207, 0) as any as S.Schema<GetRegistryComponentContainerResponse>,
   errors: [],
   serviceErrors: AzureServiceErrors,
@@ -16370,8 +16374,8 @@ export const GetRegistryComponentVersion: API.OperationMethod<
   GetRegistryComponentVersionError,
   AzureOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(10016, __c313, 0) as any as S.Schema<GetRegistryComponentVersionRequest>,
-  output: __S(8864, __c277, 0) as any as S.Schema<GetRegistryComponentVersionResponse>,
+  input: __S(10048, __c314, 0) as any as S.Schema<GetRegistryComponentVersionRequest>,
+  output: __S(8896, __c278, 0) as any as S.Schema<GetRegistryComponentVersionResponse>,
   errors: [],
   serviceErrors: AzureServiceErrors,
   protocol: AzureProtocol,
@@ -16388,7 +16392,7 @@ export const GetRegistryDataContainer: API.OperationMethod<
   GetRegistryDataContainerError,
   AzureOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(10048, __c314, 0) as any as S.Schema<GetRegistryDataContainerRequest>,
+  input: __S(10080, __c315, 0) as any as S.Schema<GetRegistryDataContainerRequest>,
   output: __S(1280, __c40, 0) as any as S.Schema<GetRegistryDataContainerResponse>,
   errors: [],
   serviceErrors: AzureServiceErrors,
@@ -16406,8 +16410,8 @@ export const GetRegistryDataReferenceBlobReferenceSAS: API.OperationMethod<
   GetRegistryDataReferenceBlobReferenceSASError,
   AzureOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(10080, __c315, 0) as any as S.Schema<GetRegistryDataReferenceBlobReferenceSASRequest>,
-  output: __S(10087, __c315, 7) as any as S.Schema<GetBlobReferenceSASResponseDto>,
+  input: __S(10112, __c316, 0) as any as S.Schema<GetRegistryDataReferenceBlobReferenceSASRequest>,
+  output: __S(10118, __c316, 6) as any as S.Schema<GetBlobReferenceSASResponseDto>,
   errors: [],
   serviceErrors: AzureServiceErrors,
   protocol: AzureProtocol,
@@ -16424,7 +16428,7 @@ export const GetRegistryDataVersion: API.OperationMethod<
   GetRegistryDataVersionError,
   AzureOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(10112, __c316, 0) as any as S.Schema<GetRegistryDataVersionRequest>,
+  input: __S(10144, __c317, 0) as any as S.Schema<GetRegistryDataVersionRequest>,
   output: __S(2304, __c72, 0) as any as S.Schema<GetRegistryDataVersionResponse>,
   errors: [],
   serviceErrors: AzureServiceErrors,
@@ -16442,7 +16446,7 @@ export const GetRegistryEnvironmentContainer: API.OperationMethod<
   GetRegistryEnvironmentContainerError,
   AzureOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(10144, __c317, 0) as any as S.Schema<GetRegistryEnvironmentContainerRequest>,
+  input: __S(10176, __c318, 0) as any as S.Schema<GetRegistryEnvironmentContainerRequest>,
   output: __S(6624, __c207, 0) as any as S.Schema<GetRegistryEnvironmentContainerResponse>,
   errors: [],
   serviceErrors: AzureServiceErrors,
@@ -16460,8 +16464,8 @@ export const GetRegistryEnvironmentVersion: API.OperationMethod<
   GetRegistryEnvironmentVersionError,
   AzureOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(10176, __c318, 0) as any as S.Schema<GetRegistryEnvironmentVersionRequest>,
-  output: __S(7264, __c227, 0) as any as S.Schema<GetRegistryEnvironmentVersionResponse>,
+  input: __S(10208, __c319, 0) as any as S.Schema<GetRegistryEnvironmentVersionRequest>,
+  output: __S(7296, __c228, 0) as any as S.Schema<GetRegistryEnvironmentVersionResponse>,
   errors: [],
   serviceErrors: AzureServiceErrors,
   protocol: AzureProtocol,
@@ -16478,7 +16482,7 @@ export const GetRegistryModelContainer: API.OperationMethod<
   GetRegistryModelContainerError,
   AzureOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(10208, __c319, 0) as any as S.Schema<GetRegistryModelContainerRequest>,
+  input: __S(10240, __c320, 0) as any as S.Schema<GetRegistryModelContainerRequest>,
   output: __S(6624, __c207, 0) as any as S.Schema<GetRegistryModelContainerResponse>,
   errors: [],
   serviceErrors: AzureServiceErrors,
@@ -16497,7 +16501,7 @@ export const GetRegistryModelVersion: API.OperationMethod<
   AzureOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(544, __c17, 0) as any as S.Schema<GetRegistryModelVersionRequest>,
-  output: __S(9184, __c287, 0) as any as S.Schema<GetRegistryModelVersionResponse>,
+  output: __S(9216, __c288, 0) as any as S.Schema<GetRegistryModelVersionResponse>,
   errors: [],
   serviceErrors: AzureServiceErrors,
   protocol: AzureProtocol,
@@ -16587,7 +16591,7 @@ export const JobsCreateOrUpdate: API.OperationMethod<
   AzureOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(1024, __c32, 0) as any as S.Schema<JobsCreateOrUpdateRequest>,
-  output: __S(8768, __c274, 0) as any as S.Schema<JobsCreateOrUpdateResponse>,
+  output: __S(8800, __c275, 0) as any as S.Schema<JobsCreateOrUpdateResponse>,
   errors: [],
   serviceErrors: AzureServiceErrors,
   protocol: AzureProtocol,
@@ -18145,7 +18149,7 @@ export const ModelVersionsCreateOrUpdate: API.OperationMethod<
   AzureOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(4000, __c125, 0) as any as S.Schema<ModelVersionsCreateOrUpdateRequest>,
-  output: __S(9184, __c287, 0) as any as S.Schema<ModelVersionsCreateOrUpdateResponse>,
+  output: __S(9216, __c288, 0) as any as S.Schema<ModelVersionsCreateOrUpdateResponse>,
   errors: [],
   serviceErrors: AzureServiceErrors,
   protocol: AzureProtocol,
@@ -18199,7 +18203,7 @@ export const PrivateEndpointConnectionsCreateOrUpdate: API.OperationMethod<
   AzureOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(4129, __c129, 1) as any as S.Schema<PrivateEndpointConnectionsCreateOrUpdateRequest>,
-  output: __S(9539, __c298, 3) as any as S.Schema<PrivateEndpointConnectionsCreateOrUpdateResponse>,
+  output: __S(9571, __c299, 3) as any as S.Schema<PrivateEndpointConnectionsCreateOrUpdateResponse>,
   errors: [],
   serviceErrors: AzureServiceErrors,
   protocol: AzureProtocol,
@@ -18409,7 +18413,7 @@ export const RegistryCodeVersionsCreateOrGetStartPendingUpload: API.OperationMet
     __c143,
     0,
   ) as any as S.Schema<RegistryCodeVersionsCreateOrGetStartPendingUploadRequest>,
-  output: __S(7010, __c219, 2) as any as S.Schema<PendingUploadResponseDto>,
+  output: __S(7009, __c219, 1) as any as S.Schema<PendingUploadResponseDto>,
   errors: [],
   serviceErrors: AzureServiceErrors,
   protocol: AzureProtocol,
@@ -18507,7 +18511,7 @@ export const RegistryDataVersionsCreateOrGetStartPendingUpload: API.OperationMet
     __c149,
     0,
   ) as any as S.Schema<RegistryDataVersionsCreateOrGetStartPendingUploadRequest>,
-  output: __S(7010, __c219, 2) as any as S.Schema<PendingUploadResponseDto>,
+  output: __S(7009, __c219, 1) as any as S.Schema<PendingUploadResponseDto>,
   errors: [],
   serviceErrors: AzureServiceErrors,
   protocol: AzureProtocol,
@@ -18548,8 +18552,8 @@ export const RegistryEnvironmentContainersCreateOrUpdate: API.OperationMethod<
     0,
   ) as any as S.Schema<RegistryEnvironmentContainersCreateOrUpdateRequest>,
   output: __S(
-    7360,
-    __c230,
+    7392,
+    __c231,
     0,
   ) as any as S.Schema<RegistryEnvironmentContainersCreateOrUpdateResponse>,
   errors: [],
@@ -18613,7 +18617,7 @@ export const RegistryModelVersionsCreateOrGetStartPendingUpload: API.OperationMe
     __c154,
     0,
   ) as any as S.Schema<RegistryModelVersionsCreateOrGetStartPendingUploadRequest>,
-  output: __S(7010, __c219, 2) as any as S.Schema<PendingUploadResponseDto>,
+  output: __S(7009, __c219, 1) as any as S.Schema<PendingUploadResponseDto>,
   errors: [],
   serviceErrors: AzureServiceErrors,
   protocol: AzureProtocol,
@@ -18865,7 +18869,7 @@ export const UpdateRegistry: API.OperationMethod<
   AzureOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(5536, __c173, 0) as any as S.Schema<UpdateRegistryRequest>,
-  output: __S(9632, __c301, 0) as any as S.Schema<UpdateRegistryResponse>,
+  output: __S(9664, __c302, 0) as any as S.Schema<UpdateRegistryResponse>,
   errors: [],
   serviceErrors: AzureServiceErrors,
   protocol: AzureProtocol,
@@ -19043,7 +19047,7 @@ function __c0(j: number): any {
             method: "PUT",
             uri: "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.MachineLearningServices/workspaces/{workspaceName}/batchEndpoints/{endpointName}/deployments/{deploymentName}",
             code: 200,
-            apiVersion: "2026-09-01",
+            apiVersion: "2026-11-01",
           }),
         ),
       ).annotate({ identifier: "BatchDeploymentsCreateOrUpdateRequest" });
@@ -19271,7 +19275,7 @@ function __c11(j: number): any {
             method: "PUT",
             uri: "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.MachineLearningServices/workspaces/{workspaceName}/batchEndpoints/{endpointName}",
             code: 200,
-            apiVersion: "2026-09-01",
+            apiVersion: "2026-11-01",
           }),
         ),
       ).annotate({ identifier: "BatchEndpointsCreateOrUpdateRequest" });
@@ -19343,7 +19347,7 @@ function __c14(j: number): any {
             method: "PUT",
             uri: "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.MachineLearningServices/workspaces/{workspaceName}/connections/{connectionName}",
             code: 200,
-            apiVersion: "2026-09-01",
+            apiVersion: "2026-11-01",
           }),
         ),
       ).annotate({ identifier: "CreateWorkspaceConnectionRequest" });
@@ -19839,7 +19843,7 @@ function __c17(j: number): any {
             method: "GET",
             uri: "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.MachineLearningServices/registries/{registryName}/models/{modelName}/versions/{version}",
             code: 200,
-            apiVersion: "2026-09-01",
+            apiVersion: "2026-11-01",
           }),
         ),
       ).annotate({ identifier: "GetRegistryModelVersionRequest" });
@@ -19859,7 +19863,7 @@ function __c18(j: number): any {
             method: "GET",
             uri: "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.MachineLearningServices/workspaces/{workspaceName}/schedules/{name}",
             code: 200,
-            apiVersion: "2026-09-01",
+            apiVersion: "2026-11-01",
           }),
         ),
       ).annotate({ identifier: "GetScheduleRequest" });
@@ -19983,12 +19987,12 @@ function __c20(j: number): any {
     case 15:
       return S.suspend(() =>
         S.Struct({
-          notificationTypes: S.optional(S.NullOr(__S(9696, __c303, 0))),
+          notificationTypes: S.optional(S.NullOr(__S(9728, __c304, 0))),
           properties: S.optional(S.NullOr(__S(64, __c2, 0))),
           signalType: S.String,
           componentId: S.String,
           inputAssets: S.optional(S.NullOr(__S(651, __c20, 11))),
-          inputs: S.optional(S.NullOr(__S(8723, __c272, 19))),
+          inputs: S.optional(S.NullOr(__S(8755, __c273, 19))),
           metricThresholds: __S(654, __c20, 14),
         }),
       ).annotate({ identifier: "CustomMonitoringSignal" });
@@ -20038,7 +20042,7 @@ function __c20(j: number): any {
     case 25:
       return S.suspend(() =>
         S.Struct({
-          notificationTypes: S.optional(S.NullOr(__S(9696, __c303, 0))),
+          notificationTypes: S.optional(S.NullOr(__S(9728, __c304, 0))),
           properties: S.optional(S.NullOr(__S(64, __c2, 0))),
           signalType: S.String,
           featureDataTypeOverride: S.optional(S.NullOr(__S(656, __c20, 16))),
@@ -20061,7 +20065,7 @@ function __c20(j: number): any {
     case 28:
       return S.suspend(() =>
         S.Struct({
-          notificationTypes: S.optional(S.NullOr(__S(9696, __c303, 0))),
+          notificationTypes: S.optional(S.NullOr(__S(9728, __c304, 0))),
           properties: S.optional(S.NullOr(__S(64, __c2, 0))),
           signalType: S.String,
           featureDataTypeOverride: S.optional(S.NullOr(__S(656, __c20, 16))),
@@ -20074,7 +20078,7 @@ function __c20(j: number): any {
     case 29:
       return S.suspend(() =>
         S.Struct({
-          notificationTypes: S.optional(S.NullOr(__S(9696, __c303, 0))),
+          notificationTypes: S.optional(S.NullOr(__S(9728, __c304, 0))),
           properties: S.optional(S.NullOr(__S(64, __c2, 0))),
           signalType: S.String,
           featureDataTypeOverride: S.optional(S.NullOr(__S(656, __c20, 16))),
@@ -20124,7 +20128,7 @@ function __c21(j: number): any {
       return S.suspend(() =>
         S.Struct({
           actionType: S.String,
-          jobDefinition: __S(8739, __c273, 3),
+          jobDefinition: __S(8771, __c274, 3),
         }),
       ).annotate({ identifier: "JobScheduleAction" });
     case 4:
@@ -20140,7 +20144,7 @@ function __c21(j: number): any {
         }),
       ).annotate({ identifier: "CronTrigger" });
     case 6:
-      return S.Union([__S(677, __c21, 5), __S(7488, __c234, 0)]);
+      return S.Union([__S(677, __c21, 5), __S(7520, __c235, 0)]);
     case 7:
       return S.suspend(() =>
         S.Struct({
@@ -20176,7 +20180,7 @@ function __c23(j: number): any {
             method: "GET",
             uri: "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.MachineLearningServices/workspaces/{workspaceName}/serverlessEndpoints/{name}",
             code: 200,
-            apiVersion: "2026-09-01",
+            apiVersion: "2026-11-01",
           }),
         ),
       ).annotate({ identifier: "GetServerlessEndpointRequest" });
@@ -20249,7 +20253,7 @@ function __c26(j: number): any {
             method: "GET",
             uri: "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.MachineLearningServices/workspaces/{workspaceName}",
             code: 200,
-            apiVersion: "2026-09-01",
+            apiVersion: "2026-11-01",
           }),
         ),
       ).annotate({ identifier: "GetWorkspaceRequest" });
@@ -20258,7 +20262,7 @@ function __c26(j: number): any {
 function __c27(j: number): any {
   switch (j) {
     case 0:
-      return S.Array(__S(9539, __c298, 3));
+      return S.Array(__S(9571, __c299, 3));
   }
 }
 function __c28(j: number): any {
@@ -20322,7 +20326,7 @@ function __c29(j: number): any {
         }),
       ).annotate({ identifier: "FeatureStoreSettings" });
     case 5:
-      return S.Record(S.String, __S(8965, __c280, 5));
+      return S.Record(S.String, __S(8997, __c281, 5));
     case 6:
       return S.suspend(() =>
         S.Struct({
@@ -20463,7 +20467,7 @@ function __c31(j: number): any {
             method: "GET",
             uri: "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.MachineLearningServices/workspaces/{workspaceName}/connections/{connectionName}",
             code: 200,
-            apiVersion: "2026-09-01",
+            apiVersion: "2026-11-01",
           }),
         ),
       ).annotate({ identifier: "GetWorkspaceConnectionRequest" });
@@ -20484,7 +20488,7 @@ function __c32(j: number): any {
             method: "PUT",
             uri: "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.MachineLearningServices/workspaces/{workspaceName}/jobs/{id}",
             code: 200,
-            apiVersion: "2026-09-01",
+            apiVersion: "2026-11-01",
           }),
         ),
       ).annotate({ identifier: "JobsCreateOrUpdateRequest" });
@@ -20497,7 +20501,7 @@ function __c33(j: number): any {
         S.Struct({
           endpoint: S.optional(S.NullOr(S.String)),
           jobServiceType: S.optional(S.NullOr(S.String)),
-          nodes: S.optional(S.NullOr(__S(8675, __c271, 3))),
+          nodes: S.optional(S.NullOr(__S(8707, __c272, 3))),
           port: S.optional(S.NullOr(S.Number)),
           properties: S.optional(S.NullOr(__S(64, __c2, 0))),
         }),
@@ -20514,17 +20518,17 @@ function __c33(j: number): any {
           computeId: S.optional(S.NullOr(S.String)),
           displayName: S.optional(S.NullOr(S.String)),
           experimentName: S.optional(S.String),
-          identity: S.optional(S.NullOr(__S(8674, __c271, 2))),
+          identity: S.optional(S.NullOr(__S(8706, __c272, 2))),
           isArchived: S.optional(S.Boolean),
           jobType: S.String,
-          notificationSetting: S.optional(S.NullOr(__S(7554, __c236, 2))),
+          notificationSetting: S.optional(S.NullOr(__S(7586, __c237, 2))),
           services: S.optional(S.NullOr(__S(1057, __c33, 1))),
           environmentId: S.optional(S.NullOr(S.String)),
           environmentVariables: S.optional(S.NullOr(__S(64, __c2, 0))),
-          outputs: S.optional(S.NullOr(__S(8680, __c271, 8))),
-          queueSettings: S.optional(S.NullOr(__S(8681, __c271, 9))),
-          resources: S.optional(__S(8682, __c271, 10)),
-          taskDetails: __S(8716, __c272, 12),
+          outputs: S.optional(S.NullOr(__S(8712, __c272, 8))),
+          queueSettings: S.optional(S.NullOr(__S(8713, __c272, 9))),
+          resources: S.optional(__S(8714, __c272, 10)),
+          taskDetails: __S(8748, __c273, 12),
         }),
       ).annotate({ identifier: "AutoMLJobInput" });
     case 3:
@@ -20537,21 +20541,21 @@ function __c33(j: number): any {
           computeId: S.optional(S.NullOr(S.String)),
           displayName: S.optional(S.NullOr(S.String)),
           experimentName: S.optional(S.String),
-          identity: S.optional(S.NullOr(__S(8674, __c271, 2))),
+          identity: S.optional(S.NullOr(__S(8706, __c272, 2))),
           isArchived: S.optional(S.Boolean),
           jobType: S.String,
-          notificationSetting: S.optional(S.NullOr(__S(7554, __c236, 2))),
+          notificationSetting: S.optional(S.NullOr(__S(7586, __c237, 2))),
           services: S.optional(S.NullOr(__S(1057, __c33, 1))),
           codeId: S.optional(S.NullOr(S.String)),
           command: S.String,
-          distribution: S.optional(S.NullOr(__S(8720, __c272, 16))),
+          distribution: S.optional(S.NullOr(__S(8752, __c273, 16))),
           environmentId: S.String,
           environmentVariables: S.optional(S.NullOr(__S(64, __c2, 0))),
-          inputs: S.optional(S.NullOr(__S(8723, __c272, 19))),
-          limits: S.optional(S.NullOr(__S(8724, __c272, 20))),
-          outputs: S.optional(S.NullOr(__S(8680, __c271, 8))),
-          queueSettings: S.optional(S.NullOr(__S(8681, __c271, 9))),
-          resources: S.optional(__S(8682, __c271, 10)),
+          inputs: S.optional(S.NullOr(__S(8755, __c273, 19))),
+          limits: S.optional(S.NullOr(__S(8756, __c273, 20))),
+          outputs: S.optional(S.NullOr(__S(8712, __c272, 8))),
+          queueSettings: S.optional(S.NullOr(__S(8713, __c272, 9))),
+          resources: S.optional(__S(8714, __c272, 10)),
         }),
       ).annotate({ identifier: "CommandJobInput" });
     case 4:
@@ -20564,14 +20568,14 @@ function __c33(j: number): any {
           computeId: S.optional(S.NullOr(S.String)),
           displayName: S.optional(S.NullOr(S.String)),
           experimentName: S.optional(S.String),
-          identity: S.optional(S.NullOr(__S(8674, __c271, 2))),
+          identity: S.optional(S.NullOr(__S(8706, __c272, 2))),
           isArchived: S.optional(S.Boolean),
           jobType: S.String,
-          notificationSetting: S.optional(S.NullOr(__S(7554, __c236, 2))),
+          notificationSetting: S.optional(S.NullOr(__S(7586, __c237, 2))),
           services: S.optional(S.NullOr(__S(1057, __c33, 1))),
-          inputs: S.optional(S.NullOr(__S(8723, __c272, 19))),
+          inputs: S.optional(S.NullOr(__S(8755, __c273, 19))),
           jobs: S.optional(S.NullOr(__S(288, __c9, 0))),
-          outputs: S.optional(S.NullOr(__S(8680, __c271, 8))),
+          outputs: S.optional(S.NullOr(__S(8712, __c272, 8))),
           settings: S.optional(S.NullOr(S.Unknown)),
           sourceJobId: S.optional(S.NullOr(S.String)),
         }),
@@ -20586,25 +20590,25 @@ function __c33(j: number): any {
           computeId: S.optional(S.NullOr(S.String)),
           displayName: S.optional(S.NullOr(S.String)),
           experimentName: S.optional(S.String),
-          identity: S.optional(S.NullOr(__S(8674, __c271, 2))),
+          identity: S.optional(S.NullOr(__S(8706, __c272, 2))),
           isArchived: S.optional(S.Boolean),
           jobType: S.String,
-          notificationSetting: S.optional(S.NullOr(__S(7554, __c236, 2))),
+          notificationSetting: S.optional(S.NullOr(__S(7586, __c237, 2))),
           services: S.optional(S.NullOr(__S(1057, __c33, 1))),
           archives: S.optional(S.NullOr(__S(6176, __c193, 0))),
           args: S.optional(S.NullOr(S.String)),
           codeId: S.String,
           conf: S.optional(S.NullOr(__S(64, __c2, 0))),
-          entry: __S(8729, __c272, 25),
+          entry: __S(8761, __c273, 25),
           environmentId: S.optional(S.NullOr(S.String)),
           environmentVariables: S.optional(S.NullOr(__S(64, __c2, 0))),
           files: S.optional(S.NullOr(__S(6176, __c193, 0))),
-          inputs: S.optional(S.NullOr(__S(8723, __c272, 19))),
+          inputs: S.optional(S.NullOr(__S(8755, __c273, 19))),
           jars: S.optional(S.NullOr(__S(6176, __c193, 0))),
-          outputs: S.optional(S.NullOr(__S(8680, __c271, 8))),
+          outputs: S.optional(S.NullOr(__S(8712, __c272, 8))),
           pyFiles: S.optional(S.NullOr(__S(6176, __c193, 0))),
-          queueSettings: S.optional(S.NullOr(__S(8681, __c271, 9))),
-          resources: S.optional(S.NullOr(__S(8730, __c272, 26))),
+          queueSettings: S.optional(S.NullOr(__S(8713, __c272, 9))),
+          resources: S.optional(S.NullOr(__S(8762, __c273, 26))),
         }),
       ).annotate({ identifier: "SparkJobInput" });
     case 6:
@@ -20617,20 +20621,20 @@ function __c33(j: number): any {
           computeId: S.optional(S.NullOr(S.String)),
           displayName: S.optional(S.NullOr(S.String)),
           experimentName: S.optional(S.String),
-          identity: S.optional(S.NullOr(__S(8674, __c271, 2))),
+          identity: S.optional(S.NullOr(__S(8706, __c272, 2))),
           isArchived: S.optional(S.Boolean),
           jobType: S.String,
-          notificationSetting: S.optional(S.NullOr(__S(7554, __c236, 2))),
+          notificationSetting: S.optional(S.NullOr(__S(7586, __c237, 2))),
           services: S.optional(S.NullOr(__S(1057, __c33, 1))),
-          earlyTermination: S.optional(S.NullOr(__S(8706, __c272, 2))),
-          inputs: S.optional(S.NullOr(__S(8723, __c272, 19))),
-          limits: S.optional(__S(8732, __c272, 28)),
-          objective: __S(8733, __c272, 29),
-          outputs: S.optional(S.NullOr(__S(8680, __c271, 8))),
-          queueSettings: S.optional(S.NullOr(__S(8681, __c271, 9))),
-          samplingAlgorithm: __S(8736, __c273, 0),
+          earlyTermination: S.optional(S.NullOr(__S(8738, __c273, 2))),
+          inputs: S.optional(S.NullOr(__S(8755, __c273, 19))),
+          limits: S.optional(__S(8764, __c273, 28)),
+          objective: __S(8765, __c273, 29),
+          outputs: S.optional(S.NullOr(__S(8712, __c272, 8))),
+          queueSettings: S.optional(S.NullOr(__S(8713, __c272, 9))),
+          samplingAlgorithm: __S(8768, __c274, 0),
           searchSpace: S.Unknown,
-          trial: __S(8737, __c273, 1),
+          trial: __S(8769, __c274, 1),
         }),
       ).annotate({ identifier: "SweepJobInput" });
     case 7:
@@ -20661,13 +20665,13 @@ function __c34(j: number): any {
             method: "GET",
             uri: "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.MachineLearningServices/workspaces/{workspaceName}/batchEndpoints/{endpointName}/deployments",
             code: 200,
-            apiVersion: "2026-09-01",
+            apiVersion: "2026-11-01",
             nextLink: "nextLink",
           }),
         ),
       ).annotate({ identifier: "ListBatchDeploymentsRequest" });
     case 1:
-      return S.Array(__S(7840, __c245, 0));
+      return S.Array(__S(7872, __c246, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
@@ -20691,7 +20695,7 @@ function __c35(j: number): any {
             method: "POST",
             uri: "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.MachineLearningServices/workspaces/{workspaceName}/batchEndpoints/{endpointName}/listkeys",
             code: 200,
-            apiVersion: "2026-09-01",
+            apiVersion: "2026-11-01",
           }),
         ),
       ).annotate({ identifier: "ListBatchEndpointKeysRequest" });
@@ -20713,13 +20717,13 @@ function __c36(j: number): any {
             method: "GET",
             uri: "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.MachineLearningServices/workspaces/{workspaceName}/batchEndpoints",
             code: 200,
-            apiVersion: "2026-09-01",
+            apiVersion: "2026-11-01",
             nextLink: "nextLink",
           }),
         ),
       ).annotate({ identifier: "ListBatchEndpointsRequest" });
     case 1:
-      return S.Array(__S(7904, __c247, 0));
+      return S.Array(__S(7936, __c248, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
@@ -20743,13 +20747,13 @@ function __c37(j: number): any {
             method: "GET",
             uri: "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.MachineLearningServices/workspaces/{workspaceName}/capabilityHosts",
             code: 200,
-            apiVersion: "2026-09-01",
+            apiVersion: "2026-11-01",
             nextLink: "nextLink",
           }),
         ),
       ).annotate({ identifier: "ListCapabilityHostsRequest" });
     case 1:
-      return S.Array(__S(7968, __c249, 0));
+      return S.Array(__S(8000, __c250, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
@@ -20774,7 +20778,7 @@ function __c38(j: number): any {
             method: "PUT",
             uri: "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.MachineLearningServices/workspaces/{workspaceName}/data/{name}",
             code: 200,
-            apiVersion: "2026-09-01",
+            apiVersion: "2026-11-01",
           }),
         ),
       ).annotate({ identifier: "DataContainersCreateOrUpdateRequest" });
@@ -20839,7 +20843,7 @@ function __c42(j: number): any {
             method: "GET",
             uri: "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.MachineLearningServices/workspaces/{workspaceName}/codes",
             code: 200,
-            apiVersion: "2026-09-01",
+            apiVersion: "2026-11-01",
             nextLink: "nextLink",
           }),
         ),
@@ -20879,7 +20883,7 @@ function __c44(j: number): any {
             method: "GET",
             uri: "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.MachineLearningServices/workspaces/{workspaceName}/codes/{name}/versions",
             code: 200,
-            apiVersion: "2026-09-01",
+            apiVersion: "2026-11-01",
             nextLink: "nextLink",
           }),
         ),
@@ -20889,7 +20893,7 @@ function __c44(j: number): any {
 function __c45(j: number): any {
   switch (j) {
     case 0:
-      return S.Array(__S(7680, __c240, 0));
+      return S.Array(__S(7712, __c241, 0));
     case 1:
       return S.suspend(() =>
         S.Struct({
@@ -20915,7 +20919,7 @@ function __c46(j: number): any {
             method: "GET",
             uri: "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.MachineLearningServices/workspaces/{workspaceName}/components",
             code: 200,
-            apiVersion: "2026-09-01",
+            apiVersion: "2026-11-01",
             nextLink: "nextLink",
           }),
         ),
@@ -20941,7 +20945,7 @@ function __c47(j: number): any {
             method: "GET",
             uri: "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.MachineLearningServices/workspaces/{workspaceName}/components/{name}/versions",
             code: 200,
-            apiVersion: "2026-09-01",
+            apiVersion: "2026-11-01",
             nextLink: "nextLink",
           }),
         ),
@@ -20951,7 +20955,7 @@ function __c47(j: number): any {
 function __c48(j: number): any {
   switch (j) {
     case 0:
-      return S.Array(__S(8864, __c277, 0));
+      return S.Array(__S(8896, __c278, 0));
     case 1:
       return S.suspend(() =>
         S.Struct({
@@ -20976,13 +20980,13 @@ function __c49(j: number): any {
             method: "GET",
             uri: "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.MachineLearningServices/workspaces/{workspaceName}/computes",
             code: 200,
-            apiVersion: "2026-09-01",
+            apiVersion: "2026-11-01",
             nextLink: "nextLink",
           }),
         ),
       ).annotate({ identifier: "ListComputeRequest" });
     case 1:
-      return S.Array(__S(8160, __c255, 0));
+      return S.Array(__S(8192, __c256, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
@@ -21006,7 +21010,7 @@ function __c50(j: number): any {
             method: "POST",
             uri: "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.MachineLearningServices/workspaces/{workspaceName}/computes/{computeName}/listKeys",
             code: 200,
-            apiVersion: "2026-09-01",
+            apiVersion: "2026-11-01",
           }),
         ),
       ).annotate({ identifier: "ListComputeKeysRequest" });
@@ -21014,8 +21018,8 @@ function __c50(j: number): any {
       return S.suspend(() =>
         S.Struct({
           computeType: S.String,
-          userKubeConfig: S.optional(S.String),
-          adminKubeConfig: S.optional(S.String),
+          userKubeConfig: S.optional(S.String.pipe(T.SensitiveValue({}))),
+          adminKubeConfig: S.optional(S.String.pipe(T.SensitiveValue({}))),
           imagePullSecretName: S.optional(S.NullOr(S.String)),
         }),
       ).annotate({ identifier: "AksComputeSecrets" });
@@ -21030,7 +21034,7 @@ function __c50(j: number): any {
       return S.suspend(() =>
         S.Struct({
           computeType: S.String,
-          administratorAccount: S.optional(__S(9792, __c306, 0)),
+          administratorAccount: S.optional(__S(9824, __c307, 0)),
         }),
       ).annotate({ identifier: "VirtualMachineSecrets" });
     case 4:
@@ -21056,7 +21060,7 @@ function __c51(j: number): any {
             method: "POST",
             uri: "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.MachineLearningServices/workspaces/{workspaceName}/computes/{computeName}/listNodes",
             code: 200,
-            apiVersion: "2026-09-01",
+            apiVersion: "2026-11-01",
             nextLink: "nextLink",
           }),
         ),
@@ -21099,7 +21103,7 @@ function __c52(j: number): any {
             method: "GET",
             uri: "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.MachineLearningServices/workspaces/{workspaceName}/data",
             code: 200,
-            apiVersion: "2026-09-01",
+            apiVersion: "2026-11-01",
             nextLink: "nextLink",
           }),
         ),
@@ -21140,7 +21144,7 @@ function __c54(j: number): any {
             method: "GET",
             uri: "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.MachineLearningServices/workspaces/{workspaceName}/datastores",
             code: 200,
-            apiVersion: "2026-09-01",
+            apiVersion: "2026-11-01",
             nextLink: "nextLink",
           }),
         ),
@@ -21172,7 +21176,7 @@ function __c55(j: number): any {
             method: "POST",
             uri: "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.MachineLearningServices/workspaces/{workspaceName}/datastores/{name}/listSecrets",
             code: 200,
-            apiVersion: "2026-09-01",
+            apiVersion: "2026-11-01",
           }),
         ),
       ).annotate({ identifier: "ListDatastoreSecretsRequest" });
@@ -21292,7 +21296,7 @@ function __c56(j: number): any {
             method: "PUT",
             uri: "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.MachineLearningServices/workspaces/{workspaceName}/datastores/{name}",
             code: 200,
-            apiVersion: "2026-09-01",
+            apiVersion: "2026-11-01",
           }),
         ),
       ).annotate({ identifier: "DatastoresCreateOrUpdateRequest" });
@@ -21468,14 +21472,14 @@ function __c58(j: number): any {
       return S.suspend(() =>
         S.Struct({
           secretsType: S.String,
-          key: S.optional(S.NullOr(S.String)),
+          key: S.optional(S.NullOr(S.String).pipe(T.SensitiveValue({}))),
         }),
       ).annotate({ identifier: "AccountKeyDatastoreSecrets" });
     case 1:
       return S.suspend(() =>
         S.Struct({
           secretsType: S.String,
-          certificate: S.optional(S.NullOr(S.String)),
+          certificate: S.optional(S.NullOr(S.String).pipe(T.SensitiveValue({}))),
         }),
       ).annotate({ identifier: "CertificateDatastoreSecrets" });
     case 2:
@@ -21514,7 +21518,7 @@ function __c59(j: number): any {
             method: "GET",
             uri: "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.MachineLearningServices/workspaces/{workspaceName}/data/{name}/versions",
             code: 200,
-            apiVersion: "2026-09-01",
+            apiVersion: "2026-11-01",
             nextLink: "nextLink",
           }),
         ),
@@ -21550,7 +21554,7 @@ function __c61(j: number): any {
             method: "GET",
             uri: "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.MachineLearningServices/workspaces/{workspaceName}/environments",
             code: 200,
-            apiVersion: "2026-09-01",
+            apiVersion: "2026-11-01",
             nextLink: "nextLink",
           }),
         ),
@@ -21576,7 +21580,7 @@ function __c62(j: number): any {
             method: "GET",
             uri: "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.MachineLearningServices/workspaces/{workspaceName}/environments/{name}/versions",
             code: 200,
-            apiVersion: "2026-09-01",
+            apiVersion: "2026-11-01",
             nextLink: "nextLink",
           }),
         ),
@@ -21586,7 +21590,7 @@ function __c62(j: number): any {
 function __c63(j: number): any {
   switch (j) {
     case 0:
-      return S.Array(__S(7264, __c227, 0));
+      return S.Array(__S(7296, __c228, 0));
     case 1:
       return S.suspend(() =>
         S.Struct({
@@ -21618,13 +21622,13 @@ function __c64(j: number): any {
             method: "GET",
             uri: "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.MachineLearningServices/workspaces/{workspaceName}/featuresets/{featuresetName}/versions/{featuresetVersion}/features",
             code: 200,
-            apiVersion: "2026-09-01",
+            apiVersion: "2026-11-01",
             nextLink: "nextLink",
           }),
         ),
       ).annotate({ identifier: "ListFeaturesRequest" });
     case 1:
-      return S.Array(__S(8417, __c263, 1));
+      return S.Array(__S(8449, __c264, 1));
     case 2:
       return S.suspend(() =>
         S.Struct({
@@ -21655,7 +21659,7 @@ function __c65(j: number): any {
             method: "GET",
             uri: "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.MachineLearningServices/workspaces/{workspaceName}/featuresets",
             code: 200,
-            apiVersion: "2026-09-01",
+            apiVersion: "2026-11-01",
             nextLink: "nextLink",
           }),
         ),
@@ -21686,13 +21690,13 @@ function __c66(j: number): any {
             method: "GET",
             uri: "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.MachineLearningServices/workspaces/{workspaceName}/featuresets/{name}/versions",
             code: 200,
-            apiVersion: "2026-09-01",
+            apiVersion: "2026-11-01",
             nextLink: "nextLink",
           }),
         ),
       ).annotate({ identifier: "ListFeaturesetVersionsRequest" });
     case 1:
-      return S.Array(__S(8512, __c266, 0));
+      return S.Array(__S(8544, __c267, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
@@ -21723,7 +21727,7 @@ function __c67(j: number): any {
             method: "GET",
             uri: "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.MachineLearningServices/workspaces/{workspaceName}/featurestoreEntities",
             code: 200,
-            apiVersion: "2026-09-01",
+            apiVersion: "2026-11-01",
             nextLink: "nextLink",
           }),
         ),
@@ -21754,13 +21758,13 @@ function __c68(j: number): any {
             method: "GET",
             uri: "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.MachineLearningServices/workspaces/{workspaceName}/featurestoreEntities/{name}/versions",
             code: 200,
-            apiVersion: "2026-09-01",
+            apiVersion: "2026-11-01",
             nextLink: "nextLink",
           }),
         ),
       ).annotate({ identifier: "ListFeaturestoreEntityVersionsRequest" });
     case 1:
-      return S.Array(__S(8608, __c269, 0));
+      return S.Array(__S(8640, __c270, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
@@ -21789,13 +21793,13 @@ function __c69(j: number): any {
             method: "GET",
             uri: "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.MachineLearningServices/workspaces/{workspaceName}/jobs",
             code: 200,
-            apiVersion: "2026-09-01",
+            apiVersion: "2026-11-01",
             nextLink: "nextLink",
           }),
         ),
       ).annotate({ identifier: "ListJobsRequest" });
     case 1:
-      return S.Array(__S(8768, __c274, 0));
+      return S.Array(__S(8800, __c275, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
@@ -21819,13 +21823,13 @@ function __c70(j: number): any {
             method: "GET",
             uri: "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.MachineLearningServices/workspaces/{workspaceName}/outboundRules",
             code: 200,
-            apiVersion: "2026-09-01",
+            apiVersion: "2026-11-01",
             nextLink: "nextLink",
           }),
         ),
       ).annotate({ identifier: "ListManagedNetworkSettingsRuleRequest" });
     case 1:
-      return S.Array(__S(8992, __c281, 0));
+      return S.Array(__S(9024, __c282, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
@@ -21851,7 +21855,7 @@ function __c71(j: number): any {
             method: "PUT",
             uri: "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.MachineLearningServices/workspaces/{workspaceName}/data/{name}/versions/{version}",
             code: 200,
-            apiVersion: "2026-09-01",
+            apiVersion: "2026-11-01",
           }),
         ),
       ).annotate({ identifier: "DataVersionsCreateOrUpdateRequest" });
@@ -21917,13 +21921,13 @@ function __c74(j: number): any {
             method: "GET",
             uri: "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.MachineLearningServices/workspaces/{workspaceName}/marketplaceSubscriptions",
             code: 200,
-            apiVersion: "2026-09-01",
+            apiVersion: "2026-11-01",
             nextLink: "nextLink",
           }),
         ),
       ).annotate({ identifier: "ListMarketplaceSubscriptionsRequest" });
     case 1:
-      return S.Array(__S(9056, __c283, 0));
+      return S.Array(__S(9088, __c284, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
@@ -21950,7 +21954,7 @@ function __c75(j: number): any {
             method: "GET",
             uri: "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.MachineLearningServices/workspaces/{workspaceName}/models",
             code: 200,
-            apiVersion: "2026-09-01",
+            apiVersion: "2026-11-01",
             nextLink: "nextLink",
           }),
         ),
@@ -21982,7 +21986,7 @@ function __c76(j: number): any {
             method: "GET",
             uri: "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.MachineLearningServices/workspaces/{workspaceName}/models/{name}/versions",
             code: 200,
-            apiVersion: "2026-09-01",
+            apiVersion: "2026-11-01",
             nextLink: "nextLink",
           }),
         ),
@@ -21992,7 +21996,7 @@ function __c76(j: number): any {
 function __c77(j: number): any {
   switch (j) {
     case 0:
-      return S.Array(__S(9184, __c287, 0));
+      return S.Array(__S(9216, __c288, 0));
     case 1:
       return S.suspend(() =>
         S.Struct({
@@ -22020,13 +22024,13 @@ function __c78(j: number): any {
             method: "GET",
             uri: "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.MachineLearningServices/workspaces/{workspaceName}/onlineEndpoints/{endpointName}/deployments",
             code: 200,
-            apiVersion: "2026-09-01",
+            apiVersion: "2026-11-01",
             nextLink: "nextLink",
           }),
         ),
       ).annotate({ identifier: "ListOnlineDeploymentsRequest" });
     case 1:
-      return S.Array(__S(9280, __c290, 0));
+      return S.Array(__S(9312, __c291, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
@@ -22054,7 +22058,7 @@ function __c79(j: number): any {
             method: "GET",
             uri: "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.MachineLearningServices/workspaces/{workspaceName}/onlineEndpoints/{endpointName}/deployments/{deploymentName}/skus",
             code: 200,
-            apiVersion: "2026-09-01",
+            apiVersion: "2026-11-01",
             nextLink: "nextLink",
           }),
         ),
@@ -22108,7 +22112,7 @@ function __c80(j: number): any {
             method: "POST",
             uri: "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.MachineLearningServices/workspaces/{workspaceName}/onlineEndpoints/{endpointName}/listKeys",
             code: 200,
-            apiVersion: "2026-09-01",
+            apiVersion: "2026-11-01",
           }),
         ),
       ).annotate({ identifier: "ListOnlineEndpointKeysRequest" });
@@ -22135,13 +22139,13 @@ function __c81(j: number): any {
             method: "GET",
             uri: "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.MachineLearningServices/workspaces/{workspaceName}/onlineEndpoints",
             code: 200,
-            apiVersion: "2026-09-01",
+            apiVersion: "2026-11-01",
             nextLink: "nextLink",
           }),
         ),
       ).annotate({ identifier: "ListOnlineEndpointsRequest" });
     case 1:
-      return S.Array(__S(9408, __c294, 0));
+      return S.Array(__S(9440, __c295, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
@@ -22162,7 +22166,7 @@ function __c82(j: number): any {
             method: "GET",
             uri: "/providers/Microsoft.MachineLearningServices/operations",
             code: 200,
-            apiVersion: "2026-09-01",
+            apiVersion: "2026-11-01",
             nextLink: "nextLink",
           }),
         ),
@@ -22211,7 +22215,7 @@ function __c83(j: number): any {
             method: "GET",
             uri: "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.MachineLearningServices/workspaces/{workspaceName}/privateEndpointConnections",
             code: 200,
-            apiVersion: "2026-09-01",
+            apiVersion: "2026-11-01",
             nextLink: "nextLink",
           }),
         ),
@@ -22239,7 +22243,7 @@ function __c84(j: number): any {
             method: "GET",
             uri: "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.MachineLearningServices/workspaces/{workspaceName}/privateLinkResources",
             code: 200,
-            apiVersion: "2026-09-01",
+            apiVersion: "2026-11-01",
             nextLink: "nextLink",
           }),
         ),
@@ -22292,7 +22296,7 @@ function __c85(j: number): any {
             method: "DELETE",
             uri: "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.MachineLearningServices/workspaces/{workspaceName}/batchEndpoints/{endpointName}/deployments/{deploymentName}",
             code: 200,
-            apiVersion: "2026-09-01",
+            apiVersion: "2026-11-01",
           }),
         ),
       ).annotate({ identifier: "DeleteBatchDeploymentRequest" });
@@ -22311,7 +22315,7 @@ function __c86(j: number): any {
             method: "GET",
             uri: "/subscriptions/{subscriptionId}/providers/Microsoft.MachineLearningServices/locations/{location}/quotas",
             code: 200,
-            apiVersion: "2026-09-01",
+            apiVersion: "2026-11-01",
             nextLink: "nextLink",
           }),
         ),
@@ -22362,7 +22366,7 @@ function __c88(j: number): any {
             method: "GET",
             uri: "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.MachineLearningServices/registries",
             code: 200,
-            apiVersion: "2026-09-01",
+            apiVersion: "2026-11-01",
             nextLink: "nextLink",
           }),
         ),
@@ -22372,7 +22376,7 @@ function __c88(j: number): any {
 function __c89(j: number): any {
   switch (j) {
     case 0:
-      return S.Array(__S(9632, __c301, 0));
+      return S.Array(__S(9664, __c302, 0));
     case 1:
       return S.suspend(() =>
         S.Struct({
@@ -22394,7 +22398,7 @@ function __c90(j: number): any {
             method: "GET",
             uri: "/subscriptions/{subscriptionId}/providers/Microsoft.MachineLearningServices/registries",
             code: 200,
-            apiVersion: "2026-09-01",
+            apiVersion: "2026-11-01",
             nextLink: "nextLink",
           }),
         ),
@@ -22416,7 +22420,7 @@ function __c91(j: number): any {
             method: "GET",
             uri: "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.MachineLearningServices/registries/{registryName}/codes",
             code: 200,
-            apiVersion: "2026-09-01",
+            apiVersion: "2026-11-01",
             nextLink: "nextLink",
           }),
         ),
@@ -22441,7 +22445,7 @@ function __c92(j: number): any {
             method: "GET",
             uri: "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.MachineLearningServices/registries/{registryName}/codes/{codeName}/versions",
             code: 200,
-            apiVersion: "2026-09-01",
+            apiVersion: "2026-11-01",
             nextLink: "nextLink",
           }),
         ),
@@ -22463,7 +22467,7 @@ function __c93(j: number): any {
             method: "GET",
             uri: "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.MachineLearningServices/registries/{registryName}/components",
             code: 200,
-            apiVersion: "2026-09-01",
+            apiVersion: "2026-11-01",
             nextLink: "nextLink",
           }),
         ),
@@ -22488,7 +22492,7 @@ function __c94(j: number): any {
             method: "GET",
             uri: "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.MachineLearningServices/registries/{registryName}/components/{componentName}/versions",
             code: 200,
-            apiVersion: "2026-09-01",
+            apiVersion: "2026-11-01",
             nextLink: "nextLink",
           }),
         ),
@@ -22511,7 +22515,7 @@ function __c95(j: number): any {
             method: "GET",
             uri: "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.MachineLearningServices/registries/{registryName}/data",
             code: 200,
-            apiVersion: "2026-09-01",
+            apiVersion: "2026-11-01",
             nextLink: "nextLink",
           }),
         ),
@@ -22538,7 +22542,7 @@ function __c96(j: number): any {
             method: "GET",
             uri: "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.MachineLearningServices/registries/{registryName}/data/{name}/versions",
             code: 200,
-            apiVersion: "2026-09-01",
+            apiVersion: "2026-11-01",
             nextLink: "nextLink",
           }),
         ),
@@ -22561,7 +22565,7 @@ function __c97(j: number): any {
             method: "GET",
             uri: "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.MachineLearningServices/registries/{registryName}/environments",
             code: 200,
-            apiVersion: "2026-09-01",
+            apiVersion: "2026-11-01",
             nextLink: "nextLink",
           }),
         ),
@@ -22582,7 +22586,7 @@ function __c98(j: number): any {
             method: "DELETE",
             uri: "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.MachineLearningServices/workspaces/{workspaceName}/batchEndpoints/{endpointName}",
             code: 200,
-            apiVersion: "2026-09-01",
+            apiVersion: "2026-11-01",
           }),
         ),
       ).annotate({ identifier: "DeleteBatchEndpointRequest" });
@@ -22607,7 +22611,7 @@ function __c99(j: number): any {
             method: "GET",
             uri: "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.MachineLearningServices/registries/{registryName}/environments/{environmentName}/versions",
             code: 200,
-            apiVersion: "2026-09-01",
+            apiVersion: "2026-11-01",
             nextLink: "nextLink",
           }),
         ),
@@ -22630,7 +22634,7 @@ function __c100(j: number): any {
             method: "GET",
             uri: "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.MachineLearningServices/registries/{registryName}/models",
             code: 200,
-            apiVersion: "2026-09-01",
+            apiVersion: "2026-11-01",
             nextLink: "nextLink",
           }),
         ),
@@ -22660,7 +22664,7 @@ function __c101(j: number): any {
             method: "GET",
             uri: "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.MachineLearningServices/registries/{registryName}/models/{modelName}/versions",
             code: 200,
-            apiVersion: "2026-09-01",
+            apiVersion: "2026-11-01",
             nextLink: "nextLink",
           }),
         ),
@@ -22683,7 +22687,7 @@ function __c102(j: number): any {
             method: "GET",
             uri: "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.MachineLearningServices/workspaces/{workspaceName}/schedules",
             code: 200,
-            apiVersion: "2026-09-01",
+            apiVersion: "2026-11-01",
             nextLink: "nextLink",
           }),
         ),
@@ -22713,7 +22717,7 @@ function __c103(j: number): any {
             method: "POST",
             uri: "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.MachineLearningServices/workspaces/{workspaceName}/serverlessEndpoints/{name}/listKeys",
             code: 200,
-            apiVersion: "2026-09-01",
+            apiVersion: "2026-11-01",
           }),
         ),
       ).annotate({ identifier: "ListServerlessEndpointKeysRequest" });
@@ -22734,7 +22738,7 @@ function __c104(j: number): any {
             method: "GET",
             uri: "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.MachineLearningServices/workspaces/{workspaceName}/serverlessEndpoints",
             code: 200,
-            apiVersion: "2026-09-01",
+            apiVersion: "2026-11-01",
             nextLink: "nextLink",
           }),
         ),
@@ -22763,7 +22767,7 @@ function __c105(j: number): any {
             method: "GET",
             uri: "/subscriptions/{subscriptionId}/providers/Microsoft.MachineLearningServices/locations/{location}/usages",
             code: 200,
-            apiVersion: "2026-09-01",
+            apiVersion: "2026-11-01",
             nextLink: "nextLink",
           }),
         ),
@@ -22803,7 +22807,7 @@ function __c106(j: number): any {
             method: "GET",
             uri: "/subscriptions/{subscriptionId}/providers/Microsoft.MachineLearningServices/locations/{location}/vmSizes",
             code: 200,
-            apiVersion: "2026-09-01",
+            apiVersion: "2026-11-01",
           }),
         ),
       ).annotate({ identifier: "ListVirtualMachineSizesRequest" });
@@ -22867,7 +22871,7 @@ function __c107(j: number): any {
             method: "GET",
             uri: "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.MachineLearningServices/workspaces",
             code: 200,
-            apiVersion: "2026-09-01",
+            apiVersion: "2026-11-01",
             nextLink: "nextLink",
           }),
         ),
@@ -22902,7 +22906,7 @@ function __c109(j: number): any {
             method: "GET",
             uri: "/subscriptions/{subscriptionId}/providers/Microsoft.MachineLearningServices/workspaces",
             code: 200,
-            apiVersion: "2026-09-01",
+            apiVersion: "2026-11-01",
             nextLink: "nextLink",
           }),
         ),
@@ -22923,7 +22927,7 @@ function __c110(j: number): any {
             method: "DELETE",
             uri: "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.MachineLearningServices/workspaces/{workspaceName}/capabilityHosts/{name}",
             code: 200,
-            apiVersion: "2026-09-01",
+            apiVersion: "2026-11-01",
           }),
         ),
       ).annotate({ identifier: "DeleteCapabilityHostRequest" });
@@ -22946,7 +22950,7 @@ function __c111(j: number): any {
             method: "GET",
             uri: "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.MachineLearningServices/workspaces/{workspaceName}/connections",
             code: 200,
-            apiVersion: "2026-09-01",
+            apiVersion: "2026-11-01",
             nextLink: "nextLink",
           }),
         ),
@@ -22976,7 +22980,7 @@ function __c112(j: number): any {
             method: "POST",
             uri: "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.MachineLearningServices/workspaces/{workspaceName}/connections/{connectionName}/listsecrets",
             code: 200,
-            apiVersion: "2026-09-01",
+            apiVersion: "2026-11-01",
           }),
         ),
       ).annotate({ identifier: "ListWorkspaceConnectionSecretsRequest" });
@@ -22996,7 +23000,7 @@ function __c113(j: number): any {
             method: "GET",
             uri: "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.MachineLearningServices/workspaces/{workspaceName}/features",
             code: 200,
-            apiVersion: "2026-09-01",
+            apiVersion: "2026-11-01",
             nextLink: "nextLink",
           }),
         ),
@@ -23033,7 +23037,7 @@ function __c114(j: number): any {
             method: "POST",
             uri: "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.MachineLearningServices/workspaces/{workspaceName}/listKeys",
             code: 200,
-            apiVersion: "2026-09-01",
+            apiVersion: "2026-11-01",
           }),
         ),
       ).annotate({ identifier: "ListWorkspaceKeysRequest" });
@@ -23090,7 +23094,7 @@ function __c116(j: number): any {
             method: "POST",
             uri: "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.MachineLearningServices/workspaces/{workspaceName}/listNotebookAccessToken",
             code: 200,
-            apiVersion: "2026-09-01",
+            apiVersion: "2026-11-01",
           }),
         ),
       ).annotate({ identifier: "ListWorkspaceNotebookAccessTokenRequest" });
@@ -23122,7 +23126,7 @@ function __c117(j: number): any {
             method: "POST",
             uri: "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.MachineLearningServices/workspaces/{workspaceName}/listNotebookKeys",
             code: 200,
-            apiVersion: "2026-09-01",
+            apiVersion: "2026-11-01",
           }),
         ),
       ).annotate({ identifier: "ListWorkspaceNotebookKeysRequest" });
@@ -23141,7 +23145,7 @@ function __c118(j: number): any {
             method: "GET",
             uri: "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.MachineLearningServices/workspaces/{workspaceName}/outboundNetworkDependenciesEndpoints",
             code: 200,
-            apiVersion: "2026-09-01",
+            apiVersion: "2026-11-01",
           }),
         ),
       ).annotate({ identifier: "ListWorkspaceOutboundNetworkDependenciesEndpointsRequest" });
@@ -23198,7 +23202,7 @@ function __c119(j: number): any {
             method: "POST",
             uri: "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.MachineLearningServices/workspaces/{workspaceName}/listStorageAccountKeys",
             code: 200,
-            apiVersion: "2026-09-01",
+            apiVersion: "2026-11-01",
           }),
         ),
       ).annotate({ identifier: "ListWorkspaceStorageAccountKeysRequest" });
@@ -23225,7 +23229,7 @@ function __c120(j: number): any {
             method: "PUT",
             uri: "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.MachineLearningServices/workspaces/{workspaceName}/outboundRules/{ruleName}",
             code: 200,
-            apiVersion: "2026-09-01",
+            apiVersion: "2026-11-01",
           }),
         ),
       ).annotate({ identifier: "ManagedNetworkSettingsRuleCreateOrUpdateRequest" });
@@ -23236,7 +23240,7 @@ function __c120(j: number): any {
           name: S.optional(S.String),
           type: S.optional(S.String),
           systemData: S.optional(__S(32, __c1, 0)),
-          properties: __S(8965, __c280, 5),
+          properties: __S(8997, __c281, 5),
           location: S.optional(S.String.pipe(T.Header("Location"))),
           retryAfter: S.optional(S.Number.pipe(T.Header("Retry-After"))),
         }),
@@ -23260,7 +23264,7 @@ function __c121(j: number): any {
           category: S.optional(S.String),
           status: S.optional(S.String),
           type: S.String,
-          destination: S.optional(__S(8961, __c280, 1)),
+          destination: S.optional(__S(8993, __c281, 1)),
           fqdns: S.optional(__S(6176, __c193, 0)),
         }),
       ).annotate({ identifier: "PrivateEndpointOutboundRuleInput" });
@@ -23270,7 +23274,7 @@ function __c121(j: number): any {
           category: S.optional(S.String),
           status: S.optional(S.String),
           type: S.String,
-          destination: S.optional(__S(8963, __c280, 3)),
+          destination: S.optional(__S(8995, __c281, 3)),
         }),
       ).annotate({ identifier: "ServiceTagOutboundRuleInput" });
     case 3:
@@ -23298,7 +23302,7 @@ function __c122(j: number): any {
             method: "PUT",
             uri: "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.MachineLearningServices/workspaces/{workspaceName}/marketplaceSubscriptions/{name}",
             code: 200,
-            apiVersion: "2026-09-01",
+            apiVersion: "2026-11-01",
           }),
         ),
       ).annotate({ identifier: "MarketplaceSubscriptionsCreateOrUpdateRequest" });
@@ -23309,7 +23313,7 @@ function __c122(j: number): any {
           name: S.optional(S.String),
           type: S.optional(S.String),
           systemData: S.optional(__S(32, __c1, 0)),
-          properties: __S(9089, __c284, 1),
+          properties: __S(9121, __c285, 1),
           azureAsyncOperation: S.optional(S.String.pipe(T.Header("Azure-AsyncOperation"))),
         }),
       ).annotate({ identifier: "MarketplaceSubscriptionsCreateOrUpdateResponse" });
@@ -23329,7 +23333,7 @@ function __c123(j: number): any {
             method: "DELETE",
             uri: "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.MachineLearningServices/workspaces/{workspaceName}/codes/{name}",
             code: 200,
-            apiVersion: "2026-09-01",
+            apiVersion: "2026-11-01",
           }),
         ),
       ).annotate({ identifier: "DeleteCodeContainerRequest" });
@@ -23350,7 +23354,7 @@ function __c124(j: number): any {
             method: "PUT",
             uri: "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.MachineLearningServices/workspaces/{workspaceName}/models/{name}",
             code: 200,
-            apiVersion: "2026-09-01",
+            apiVersion: "2026-11-01",
           }),
         ),
       ).annotate({ identifier: "ModelContainersCreateOrUpdateRequest" });
@@ -23372,7 +23376,7 @@ function __c125(j: number): any {
             method: "PUT",
             uri: "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.MachineLearningServices/workspaces/{workspaceName}/models/{name}/versions/{version}",
             code: 200,
-            apiVersion: "2026-09-01",
+            apiVersion: "2026-11-01",
           }),
         ),
       ).annotate({ identifier: "ModelVersionsCreateOrUpdateRequest" });
@@ -23388,12 +23392,12 @@ function __c126(j: number): any {
           tags: S.optional(S.NullOr(__S(64, __c2, 0))),
           isAnonymous: S.optional(S.Boolean),
           isArchived: S.optional(S.Boolean),
-          flavors: S.optional(S.NullOr(__S(9217, __c288, 1))),
+          flavors: S.optional(S.NullOr(__S(9249, __c289, 1))),
           jobName: S.optional(S.NullOr(S.String)),
           modelType: S.optional(S.NullOr(S.String)),
           modelUri: S.optional(S.NullOr(S.String)),
           stage: S.optional(S.NullOr(S.String)),
-          datasets: S.optional(S.NullOr(__S(9219, __c288, 3))),
+          datasets: S.optional(S.NullOr(__S(9251, __c289, 3))),
         }),
       ).annotate({ identifier: "ModelVersionPropertiesInput" });
   }
@@ -23409,18 +23413,18 @@ function __c127(j: number): any {
           environmentVariables: S.optional(S.NullOr(__S(64, __c2, 0))),
           properties: S.optional(S.NullOr(__S(64, __c2, 0))),
           appInsightsEnabled: S.optional(S.Boolean),
-          dataCollector: S.optional(S.NullOr(__S(9315, __c291, 3))),
+          dataCollector: S.optional(S.NullOr(__S(9347, __c292, 3))),
           egressPublicNetworkAccess: S.optional(S.String),
           endpointComputeType: S.String,
           instanceType: S.optional(S.NullOr(S.String)),
-          livenessProbe: S.optional(S.NullOr(__S(9316, __c291, 4))),
+          livenessProbe: S.optional(S.NullOr(__S(9348, __c292, 4))),
           model: S.optional(S.NullOr(S.String)),
           modelMountPath: S.optional(S.NullOr(S.String)),
-          readinessProbe: S.optional(S.NullOr(__S(9316, __c291, 4))),
-          requestSettings: S.optional(S.NullOr(__S(9317, __c291, 5))),
-          scaleSettings: S.optional(S.NullOr(__S(9320, __c291, 8))),
-          startupProbe: S.optional(S.NullOr(__S(9316, __c291, 4))),
-          containerResourceRequirements: S.optional(S.NullOr(__S(9322, __c291, 10))),
+          readinessProbe: S.optional(S.NullOr(__S(9348, __c292, 4))),
+          requestSettings: S.optional(S.NullOr(__S(9349, __c292, 5))),
+          scaleSettings: S.optional(S.NullOr(__S(9352, __c292, 8))),
+          startupProbe: S.optional(S.NullOr(__S(9348, __c292, 4))),
+          containerResourceRequirements: S.optional(S.NullOr(__S(9354, __c292, 10))),
         }),
       ).annotate({ identifier: "KubernetesOnlineDeploymentInput" });
     case 1:
@@ -23432,17 +23436,17 @@ function __c127(j: number): any {
           environmentVariables: S.optional(S.NullOr(__S(64, __c2, 0))),
           properties: S.optional(S.NullOr(__S(64, __c2, 0))),
           appInsightsEnabled: S.optional(S.Boolean),
-          dataCollector: S.optional(S.NullOr(__S(9315, __c291, 3))),
+          dataCollector: S.optional(S.NullOr(__S(9347, __c292, 3))),
           egressPublicNetworkAccess: S.optional(S.String),
           endpointComputeType: S.String,
           instanceType: S.optional(S.NullOr(S.String)),
-          livenessProbe: S.optional(S.NullOr(__S(9316, __c291, 4))),
+          livenessProbe: S.optional(S.NullOr(__S(9348, __c292, 4))),
           model: S.optional(S.NullOr(S.String)),
           modelMountPath: S.optional(S.NullOr(S.String)),
-          readinessProbe: S.optional(S.NullOr(__S(9316, __c291, 4))),
-          requestSettings: S.optional(S.NullOr(__S(9317, __c291, 5))),
-          scaleSettings: S.optional(S.NullOr(__S(9320, __c291, 8))),
-          startupProbe: S.optional(S.NullOr(__S(9316, __c291, 4))),
+          readinessProbe: S.optional(S.NullOr(__S(9348, __c292, 4))),
+          requestSettings: S.optional(S.NullOr(__S(9349, __c292, 5))),
+          scaleSettings: S.optional(S.NullOr(__S(9352, __c292, 8))),
+          startupProbe: S.optional(S.NullOr(__S(9348, __c292, 4))),
         }),
       ).annotate({ identifier: "ManagedOnlineDeploymentInput" });
     case 2:
@@ -23466,7 +23470,7 @@ function __c127(j: number): any {
             method: "PUT",
             uri: "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.MachineLearningServices/workspaces/{workspaceName}/onlineEndpoints/{endpointName}/deployments/{deploymentName}",
             code: 200,
-            apiVersion: "2026-09-01",
+            apiVersion: "2026-11-01",
           }),
         ),
       ).annotate({ identifier: "OnlineDeploymentsCreateOrUpdateRequest" });
@@ -23479,7 +23483,7 @@ function __c127(j: number): any {
           systemData: S.optional(__S(32, __c1, 0)),
           tags: S.optional(__S(96, __c3, 0)),
           location: S.String,
-          properties: __S(9325, __c291, 13),
+          properties: __S(9357, __c292, 13),
           identity: S.optional(__S(194, __c6, 2)),
           kind: S.optional(S.String),
           sku: S.optional(__S(224, __c7, 0)),
@@ -23498,9 +23502,9 @@ function __c128(j: number): any {
           keys: S.optional(S.NullOr(__S(416, __c13, 0))),
           properties: S.optional(S.NullOr(__S(64, __c2, 0))),
           compute: S.optional(S.NullOr(S.String)),
-          mirrorTraffic: S.optional(S.NullOr(__S(9440, __c295, 0))),
+          mirrorTraffic: S.optional(S.NullOr(__S(9472, __c296, 0))),
           publicNetworkAccess: S.optional(S.String),
-          traffic: S.optional(S.NullOr(__S(9440, __c295, 0))),
+          traffic: S.optional(S.NullOr(__S(9472, __c296, 0))),
         }),
       ).annotate({ identifier: "OnlineEndpointPropertiesInput" });
     case 1:
@@ -23521,7 +23525,7 @@ function __c128(j: number): any {
             method: "PUT",
             uri: "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.MachineLearningServices/workspaces/{workspaceName}/onlineEndpoints/{endpointName}",
             code: 200,
-            apiVersion: "2026-09-01",
+            apiVersion: "2026-11-01",
           }),
         ),
       ).annotate({ identifier: "OnlineEndpointsCreateOrUpdateRequest" });
@@ -23534,7 +23538,7 @@ function __c128(j: number): any {
           systemData: S.optional(__S(32, __c1, 0)),
           tags: S.optional(__S(96, __c3, 0)),
           location: S.String,
-          properties: __S(9441, __c295, 1),
+          properties: __S(9473, __c296, 1),
           identity: S.optional(__S(194, __c6, 2)),
           kind: S.optional(S.String),
           sku: S.optional(__S(224, __c7, 0)),
@@ -23549,7 +23553,7 @@ function __c129(j: number): any {
       return S.suspend(() =>
         S.Struct({
           privateEndpoint: S.optional(__S(128, __c4, 0)),
-          privateLinkServiceConnectionState: S.optional(__S(9537, __c298, 1)),
+          privateLinkServiceConnectionState: S.optional(__S(9569, __c299, 1)),
         }),
       ).annotate({ identifier: "PrivateEndpointConnectionPropertiesInput" });
     case 1:
@@ -23569,7 +23573,7 @@ function __c129(j: number): any {
             method: "PUT",
             uri: "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.MachineLearningServices/workspaces/{workspaceName}/privateEndpointConnections/{privateEndpointConnectionName}",
             code: 200,
-            apiVersion: "2026-09-01",
+            apiVersion: "2026-11-01",
           }),
         ),
       ).annotate({ identifier: "PrivateEndpointConnectionsCreateOrUpdateRequest" });
@@ -23589,7 +23593,7 @@ function __c130(j: number): any {
             method: "POST",
             uri: "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.MachineLearningServices/workspaces/{workspaceName}/provisionManagedNetwork",
             code: 200,
-            apiVersion: "2026-09-01",
+            apiVersion: "2026-11-01",
           }),
         ),
       ).annotate({ identifier: "ProvisionManagedNetworkProvisionManagedNetworkRequest" });
@@ -23622,7 +23626,7 @@ function __c131(j: number): any {
             method: "POST",
             uri: "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.MachineLearningServices/workspaces/{workspaceName}/codes/{name}/versions/{version}/publish",
             code: 200,
-            apiVersion: "2026-09-01",
+            apiVersion: "2026-11-01",
           }),
         ),
       ).annotate({ identifier: "PublishCodeVersionRequest" });
@@ -23646,7 +23650,7 @@ function __c132(j: number): any {
             method: "POST",
             uri: "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.MachineLearningServices/workspaces/{workspaceName}/components/{name}/versions/{version}/publish",
             code: 200,
-            apiVersion: "2026-09-01",
+            apiVersion: "2026-11-01",
           }),
         ),
       ).annotate({ identifier: "PublishComponentVersionRequest" });
@@ -23670,7 +23674,7 @@ function __c133(j: number): any {
             method: "POST",
             uri: "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.MachineLearningServices/workspaces/{workspaceName}/data/{name}/versions/{version}/publish",
             code: 200,
-            apiVersion: "2026-09-01",
+            apiVersion: "2026-11-01",
           }),
         ),
       ).annotate({ identifier: "PublishDataVersionRequest" });
@@ -23694,7 +23698,7 @@ function __c134(j: number): any {
             method: "POST",
             uri: "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.MachineLearningServices/workspaces/{workspaceName}/environments/{name}/versions/{version}/publish",
             code: 200,
-            apiVersion: "2026-09-01",
+            apiVersion: "2026-11-01",
           }),
         ),
       ).annotate({ identifier: "PublishEnvironmentVersionRequest" });
@@ -23715,7 +23719,7 @@ function __c135(j: number): any {
             method: "DELETE",
             uri: "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.MachineLearningServices/workspaces/{workspaceName}/codes/{name}/versions/{version}",
             code: 200,
-            apiVersion: "2026-09-01",
+            apiVersion: "2026-11-01",
           }),
         ),
       ).annotate({ identifier: "DeleteCodeVersionRequest" });
@@ -23739,7 +23743,7 @@ function __c136(j: number): any {
             method: "POST",
             uri: "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.MachineLearningServices/workspaces/{workspaceName}/models/{name}/versions/{version}/publish",
             code: 200,
-            apiVersion: "2026-09-01",
+            apiVersion: "2026-11-01",
           }),
         ),
       ).annotate({ identifier: "PublishModelVersionRequest" });
@@ -23755,13 +23759,13 @@ function __c137(j: number): any {
           workspaceName: S.String.pipe(T.Label()),
           endpointName: S.String.pipe(T.Label()),
           keyType: S.String,
-          keyValue: S.optional(S.NullOr(S.String)),
+          keyValue: S.optional(S.NullOr(S.String).pipe(T.SensitiveValue({}))),
         }).pipe(
           T.Http({
             method: "POST",
             uri: "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.MachineLearningServices/workspaces/{workspaceName}/onlineEndpoints/{endpointName}/regenerateKeys",
             code: 200,
-            apiVersion: "2026-09-01",
+            apiVersion: "2026-11-01",
           }),
         ),
       ).annotate({ identifier: "RegenerateOnlineEndpointKeysRequest" });
@@ -23777,13 +23781,13 @@ function __c138(j: number): any {
           workspaceName: S.String.pipe(T.Label()),
           name: S.String.pipe(T.Label()),
           keyType: S.String,
-          keyValue: S.optional(S.NullOr(S.String)),
+          keyValue: S.optional(S.NullOr(S.String).pipe(T.SensitiveValue({}))),
         }).pipe(
           T.Http({
             method: "POST",
             uri: "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.MachineLearningServices/workspaces/{workspaceName}/serverlessEndpoints/{name}/regenerateKeys",
             code: 200,
-            apiVersion: "2026-09-01",
+            apiVersion: "2026-11-01",
           }),
         ),
       ).annotate({ identifier: "RegenerateServerlessEndpointKeysRequest" });
@@ -23817,7 +23821,7 @@ function __c139(j: number): any {
             method: "PUT",
             uri: "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.MachineLearningServices/registries/{registryName}",
             code: 200,
-            apiVersion: "2026-09-01",
+            apiVersion: "2026-11-01",
           }),
         ),
       ).annotate({ identifier: "RegistriesCreateOrUpdateRequest" });
@@ -23830,7 +23834,7 @@ function __c139(j: number): any {
           systemData: S.optional(__S(32, __c1, 0)),
           tags: S.optional(__S(96, __c3, 0)),
           location: S.String,
-          properties: __S(9617, __c300, 17),
+          properties: __S(9649, __c301, 17),
           identity: S.optional(__S(194, __c6, 2)),
           kind: S.optional(S.String),
           sku: S.optional(__S(224, __c7, 0)),
@@ -23853,8 +23857,7 @@ function __c140(j: number): any {
         S.Struct({
           groupIds: S.optional(S.NullOr(__S(6176, __c193, 0))),
           privateEndpoint: S.optional(S.NullOr(__S(4480, __c140, 0))),
-          registryPrivateLinkServiceConnectionState: S.optional(S.NullOr(__S(9605, __c300, 5))),
-          provisioningState: S.optional(S.NullOr(S.String)),
+          registryPrivateLinkServiceConnectionState: S.optional(S.NullOr(__S(9637, __c301, 5))),
         }),
       ).annotate({ identifier: "RegistryPrivateEndpointConnectionPropertiesInput" });
     case 2:
@@ -23872,12 +23875,12 @@ function __c140(j: number): any {
         S.Struct({
           discoveryUrl: S.optional(S.NullOr(S.String)),
           intellectualPropertyPublisher: S.optional(S.NullOr(S.String)),
-          managedResourceGroup: S.optional(S.NullOr(__S(9600, __c300, 0))),
-          managedResourceGroupSettings: S.optional(S.NullOr(__S(9603, __c300, 3))),
+          managedResourceGroup: S.optional(S.NullOr(__S(9632, __c301, 0))),
+          managedResourceGroupSettings: S.optional(S.NullOr(__S(9635, __c301, 3))),
           mlFlowRegistryUri: S.optional(S.NullOr(S.String)),
           registryPrivateEndpointConnections: S.optional(S.NullOr(__S(4483, __c140, 3))),
           publicNetworkAccess: S.optional(S.NullOr(S.String)),
-          regionDetails: S.optional(S.NullOr(__S(9616, __c300, 16))),
+          regionDetails: S.optional(S.NullOr(__S(9648, __c301, 16))),
         }),
       ).annotate({ identifier: "RegistryPropertiesInput" });
   }
@@ -23897,7 +23900,7 @@ function __c141(j: number): any {
             method: "PUT",
             uri: "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.MachineLearningServices/registries/{registryName}/codes/{codeName}",
             code: 200,
-            apiVersion: "2026-09-01",
+            apiVersion: "2026-11-01",
           }),
         ),
       ).annotate({ identifier: "RegistryCodeContainersCreateOrUpdateRequest" });
@@ -23935,7 +23938,7 @@ function __c143(j: number): any {
             method: "POST",
             uri: "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.MachineLearningServices/registries/{registryName}/codes/{codeName}/versions/{version}/startPendingUpload",
             code: 200,
-            apiVersion: "2026-09-01",
+            apiVersion: "2026-11-01",
           }),
         ),
       ).annotate({ identifier: "RegistryCodeVersionsCreateOrGetStartPendingUploadRequest" });
@@ -23951,13 +23954,13 @@ function __c144(j: number): any {
           registryName: S.String.pipe(T.Label()),
           codeName: S.String.pipe(T.Label()),
           version: S.String.pipe(T.Label()),
-          properties: __S(7648, __c239, 0),
+          properties: __S(7680, __c240, 0),
         }).pipe(
           T.Http({
             method: "PUT",
             uri: "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.MachineLearningServices/registries/{registryName}/codes/{codeName}/versions/{version}",
             code: 200,
-            apiVersion: "2026-09-01",
+            apiVersion: "2026-11-01",
           }),
         ),
       ).annotate({ identifier: "RegistryCodeVersionsCreateOrUpdateRequest" });
@@ -23968,7 +23971,7 @@ function __c144(j: number): any {
           name: S.optional(S.String),
           type: S.optional(S.String),
           systemData: S.optional(__S(32, __c1, 0)),
-          properties: __S(7712, __c241, 0),
+          properties: __S(7744, __c242, 0),
           azureAsyncOperation: S.optional(S.String.pipe(T.Header("Azure-AsyncOperation"))),
         }),
       ).annotate({ identifier: "RegistryCodeVersionsCreateOrUpdateResponse" });
@@ -23989,7 +23992,7 @@ function __c145(j: number): any {
             method: "PUT",
             uri: "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.MachineLearningServices/registries/{registryName}/components/{componentName}",
             code: 200,
-            apiVersion: "2026-09-01",
+            apiVersion: "2026-11-01",
           }),
         ),
       ).annotate({ identifier: "RegistryComponentContainersCreateOrUpdateRequest" });
@@ -24005,13 +24008,13 @@ function __c146(j: number): any {
           registryName: S.String.pipe(T.Label()),
           componentName: S.String.pipe(T.Label()),
           version: S.String.pipe(T.Label()),
-          properties: __S(8832, __c276, 0),
+          properties: __S(8864, __c277, 0),
         }).pipe(
           T.Http({
             method: "PUT",
             uri: "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.MachineLearningServices/registries/{registryName}/components/{componentName}/versions/{version}",
             code: 200,
-            apiVersion: "2026-09-01",
+            apiVersion: "2026-11-01",
           }),
         ),
       ).annotate({ identifier: "RegistryComponentVersionsCreateOrUpdateRequest" });
@@ -24022,7 +24025,7 @@ function __c146(j: number): any {
           name: S.optional(S.String),
           type: S.optional(S.String),
           systemData: S.optional(__S(32, __c1, 0)),
-          properties: __S(8896, __c278, 0),
+          properties: __S(8928, __c279, 0),
           azureAsyncOperation: S.optional(S.String.pipe(T.Header("Azure-AsyncOperation"))),
         }),
       ).annotate({ identifier: "RegistryComponentVersionsCreateOrUpdateResponse" });
@@ -24043,7 +24046,7 @@ function __c147(j: number): any {
             method: "PUT",
             uri: "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.MachineLearningServices/registries/{registryName}/data/{name}",
             code: 200,
-            apiVersion: "2026-09-01",
+            apiVersion: "2026-11-01",
           }),
         ),
       ).annotate({ identifier: "RegistryDataContainersCreateOrUpdateRequest" });
@@ -24075,7 +24078,7 @@ function __c148(j: number): any {
             method: "DELETE",
             uri: "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.MachineLearningServices/workspaces/{workspaceName}/components/{name}",
             code: 200,
-            apiVersion: "2026-09-01",
+            apiVersion: "2026-11-01",
           }),
         ),
       ).annotate({ identifier: "DeleteComponentContainerRequest" });
@@ -24098,7 +24101,7 @@ function __c149(j: number): any {
             method: "POST",
             uri: "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.MachineLearningServices/registries/{registryName}/data/{name}/versions/{version}/startPendingUpload",
             code: 200,
-            apiVersion: "2026-09-01",
+            apiVersion: "2026-11-01",
           }),
         ),
       ).annotate({ identifier: "RegistryDataVersionsCreateOrGetStartPendingUploadRequest" });
@@ -24120,7 +24123,7 @@ function __c150(j: number): any {
             method: "PUT",
             uri: "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.MachineLearningServices/registries/{registryName}/data/{name}/versions/{version}",
             code: 200,
-            apiVersion: "2026-09-01",
+            apiVersion: "2026-11-01",
           }),
         ),
       ).annotate({ identifier: "RegistryDataVersionsCreateOrUpdateRequest" });
@@ -24153,7 +24156,7 @@ function __c151(j: number): any {
             method: "PUT",
             uri: "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.MachineLearningServices/registries/{registryName}/environments/{environmentName}",
             code: 200,
-            apiVersion: "2026-09-01",
+            apiVersion: "2026-11-01",
           }),
         ),
       ).annotate({ identifier: "RegistryEnvironmentContainersCreateOrUpdateRequest" });
@@ -24169,13 +24172,13 @@ function __c152(j: number): any {
           registryName: S.String.pipe(T.Label()),
           environmentName: S.String.pipe(T.Label()),
           version: S.String.pipe(T.Label()),
-          properties: __S(7232, __c226, 0),
+          properties: __S(7264, __c227, 0),
         }).pipe(
           T.Http({
             method: "PUT",
             uri: "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.MachineLearningServices/registries/{registryName}/environments/{environmentName}/versions/{version}",
             code: 200,
-            apiVersion: "2026-09-01",
+            apiVersion: "2026-11-01",
           }),
         ),
       ).annotate({ identifier: "RegistryEnvironmentVersionsCreateOrUpdateRequest" });
@@ -24186,7 +24189,7 @@ function __c152(j: number): any {
           name: S.optional(S.String),
           type: S.optional(S.String),
           systemData: S.optional(__S(32, __c1, 0)),
-          properties: __S(7299, __c228, 3),
+          properties: __S(7331, __c229, 3),
           azureAsyncOperation: S.optional(S.String.pipe(T.Header("Azure-AsyncOperation"))),
         }),
       ).annotate({ identifier: "RegistryEnvironmentVersionsCreateOrUpdateResponse" });
@@ -24207,7 +24210,7 @@ function __c153(j: number): any {
             method: "PUT",
             uri: "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.MachineLearningServices/registries/{registryName}/models/{modelName}",
             code: 200,
-            apiVersion: "2026-09-01",
+            apiVersion: "2026-11-01",
           }),
         ),
       ).annotate({ identifier: "RegistryModelContainersCreateOrUpdateRequest" });
@@ -24230,7 +24233,7 @@ function __c154(j: number): any {
             method: "POST",
             uri: "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.MachineLearningServices/registries/{registryName}/models/{modelName}/versions/{version}/startPendingUpload",
             code: 200,
-            apiVersion: "2026-09-01",
+            apiVersion: "2026-11-01",
           }),
         ),
       ).annotate({ identifier: "RegistryModelVersionsCreateOrGetStartPendingUploadRequest" });
@@ -24252,7 +24255,7 @@ function __c155(j: number): any {
             method: "PUT",
             uri: "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.MachineLearningServices/registries/{registryName}/models/{modelName}/versions/{version}",
             code: 200,
-            apiVersion: "2026-09-01",
+            apiVersion: "2026-11-01",
           }),
         ),
       ).annotate({ identifier: "RegistryModelVersionsCreateOrUpdateRequest" });
@@ -24263,7 +24266,7 @@ function __c155(j: number): any {
           name: S.optional(S.String),
           type: S.optional(S.String),
           systemData: S.optional(__S(32, __c1, 0)),
-          properties: __S(9220, __c288, 4),
+          properties: __S(9252, __c289, 4),
           azureAsyncOperation: S.optional(S.String.pipe(T.Header("Azure-AsyncOperation"))),
         }),
       ).annotate({ identifier: "RegistryModelVersionsCreateOrUpdateResponse" });
@@ -24288,7 +24291,7 @@ function __c156(j: number): any {
             method: "POST",
             uri: "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.MachineLearningServices/registries/{registryName}/removeRegions",
             code: 200,
-            apiVersion: "2026-09-01",
+            apiVersion: "2026-11-01",
           }),
         ),
       ).annotate({ identifier: "RemoveRegistryRegionsRequest" });
@@ -24301,7 +24304,7 @@ function __c156(j: number): any {
           systemData: S.optional(__S(32, __c1, 0)),
           tags: S.optional(__S(96, __c3, 0)),
           location: S.String,
-          properties: __S(9617, __c300, 17),
+          properties: __S(9649, __c301, 17),
           identity: S.optional(__S(194, __c6, 2)),
           kind: S.optional(S.String),
           sku: S.optional(__S(224, __c7, 0)),
@@ -24325,7 +24328,7 @@ function __c157(j: number): any {
             method: "POST",
             uri: "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.MachineLearningServices/workspaces/{workspaceName}/computes/{computeName}/restart",
             code: 200,
-            apiVersion: "2026-09-01",
+            apiVersion: "2026-11-01",
           }),
         ),
       ).annotate({ identifier: "RestartComputeRequest" });
@@ -24401,7 +24404,7 @@ function __c158(j: number): any {
             method: "PUT",
             uri: "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.MachineLearningServices/workspaces/{workspaceName}/schedules/{name}",
             code: 200,
-            apiVersion: "2026-09-01",
+            apiVersion: "2026-11-01",
           }),
         ),
       ).annotate({ identifier: "SchedulesCreateOrUpdateRequest" });
@@ -24432,7 +24435,7 @@ function __c159(j: number): any {
             method: "POST",
             uri: "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.MachineLearningServices/workspaces/{workspaceName}/jobs/{id}/cancel",
             code: 200,
-            apiVersion: "2026-09-01",
+            apiVersion: "2026-11-01",
           }),
         ),
       ).annotate({ identifier: "CancelJobRequest" });
@@ -24464,7 +24467,7 @@ function __c161(j: number): any {
             method: "DELETE",
             uri: "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.MachineLearningServices/workspaces/{workspaceName}/components/{name}/versions/{version}",
             code: 200,
-            apiVersion: "2026-09-01",
+            apiVersion: "2026-11-01",
           }),
         ),
       ).annotate({ identifier: "DeleteComponentVersionRequest" });
@@ -24498,7 +24501,7 @@ function __c162(j: number): any {
             method: "PUT",
             uri: "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.MachineLearningServices/workspaces/{workspaceName}/serverlessEndpoints/{name}",
             code: 200,
-            apiVersion: "2026-09-01",
+            apiVersion: "2026-11-01",
           }),
         ),
       ).annotate({ identifier: "ServerlessEndpointsCreateOrUpdateRequest" });
@@ -24534,7 +24537,7 @@ function __c163(j: number): any {
             method: "POST",
             uri: "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.MachineLearningServices/workspaces/{workspaceName}/computes/{computeName}/start",
             code: 200,
-            apiVersion: "2026-09-01",
+            apiVersion: "2026-11-01",
           }),
         ),
       ).annotate({ identifier: "StartComputeRequest" });
@@ -24554,7 +24557,7 @@ function __c164(j: number): any {
             method: "POST",
             uri: "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.MachineLearningServices/workspaces/{workspaceName}/computes/{computeName}/stop",
             code: 200,
-            apiVersion: "2026-09-01",
+            apiVersion: "2026-11-01",
           }),
         ),
       ).annotate({ identifier: "StopComputeRequest" });
@@ -24583,7 +24586,7 @@ function __c165(j: number): any {
             method: "PATCH",
             uri: "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.MachineLearningServices/workspaces/{workspaceName}/batchEndpoints/{endpointName}/deployments/{deploymentName}",
             code: 200,
-            apiVersion: "2026-09-01",
+            apiVersion: "2026-11-01",
           }),
         ),
       ).annotate({ identifier: "UpdateBatchDeploymentRequest" });
@@ -24622,7 +24625,7 @@ function __c166(j: number): any {
             method: "PATCH",
             uri: "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.MachineLearningServices/workspaces/{workspaceName}/batchEndpoints/{endpointName}",
             code: 200,
-            apiVersion: "2026-09-01",
+            apiVersion: "2026-11-01",
           }),
         ),
       ).annotate({ identifier: "UpdateBatchEndpointRequest" });
@@ -24661,7 +24664,7 @@ function __c168(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          scaleSettings: S.optional(__S(9827, __c307, 3)),
+          scaleSettings: S.optional(__S(9859, __c308, 3)),
         }),
       ).annotate({ identifier: "ScaleSettingsInformation" });
     case 1:
@@ -24683,7 +24686,7 @@ function __c168(j: number): any {
             method: "PATCH",
             uri: "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.MachineLearningServices/workspaces/{workspaceName}/computes/{computeName}",
             code: 200,
-            apiVersion: "2026-09-01",
+            apiVersion: "2026-11-01",
           }),
         ),
       ).annotate({ identifier: "UpdateComputeRequest" });
@@ -24694,7 +24697,7 @@ function __c168(j: number): any {
           name: S.optional(S.String),
           type: S.optional(S.String),
           systemData: S.optional(__S(32, __c1, 0)),
-          properties: S.optional(__S(9904, __c309, 16)),
+          properties: S.optional(__S(9936, __c310, 16)),
           location: S.optional(S.String),
           tags: S.optional(S.NullOr(__S(96, __c3, 0))),
           sku: S.optional(__S(224, __c7, 0)),
@@ -24722,7 +24725,7 @@ function __c169(j: number): any {
             method: "PATCH",
             uri: "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.MachineLearningServices/workspaces/{workspaceName}/onlineEndpoints/{endpointName}/deployments/{deploymentName}",
             code: 200,
-            apiVersion: "2026-09-01",
+            apiVersion: "2026-11-01",
           }),
         ),
       ).annotate({ identifier: "UpdateOnlineDeploymentRequest" });
@@ -24735,7 +24738,7 @@ function __c169(j: number): any {
           systemData: S.optional(__S(32, __c1, 0)),
           tags: S.optional(__S(96, __c3, 0)),
           location: S.String,
-          properties: __S(9325, __c291, 13),
+          properties: __S(9357, __c292, 13),
           identity: S.optional(__S(194, __c6, 2)),
           kind: S.optional(S.String),
           sku: S.optional(__S(224, __c7, 0)),
@@ -24775,7 +24778,7 @@ function __c171(j: number): any {
             method: "PATCH",
             uri: "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.MachineLearningServices/workspaces/{workspaceName}/onlineEndpoints/{endpointName}",
             code: 200,
-            apiVersion: "2026-09-01",
+            apiVersion: "2026-11-01",
           }),
         ),
       ).annotate({ identifier: "UpdateOnlineEndpointRequest" });
@@ -24788,7 +24791,7 @@ function __c171(j: number): any {
           systemData: S.optional(__S(32, __c1, 0)),
           tags: S.optional(__S(96, __c3, 0)),
           location: S.String,
-          properties: __S(9441, __c295, 1),
+          properties: __S(9473, __c296, 1),
           identity: S.optional(__S(194, __c6, 2)),
           kind: S.optional(S.String),
           sku: S.optional(__S(224, __c7, 0)),
@@ -24822,7 +24825,7 @@ function __c172(j: number): any {
             method: "POST",
             uri: "/subscriptions/{subscriptionId}/providers/Microsoft.MachineLearningServices/locations/{location}/updateQuotas",
             code: 200,
-            apiVersion: "2026-09-01",
+            apiVersion: "2026-11-01",
           }),
         ),
       ).annotate({ identifier: "UpdateQuotasRequest" });
@@ -24863,7 +24866,7 @@ function __c173(j: number): any {
             method: "PATCH",
             uri: "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.MachineLearningServices/registries/{registryName}",
             code: 200,
-            apiVersion: "2026-09-01",
+            apiVersion: "2026-11-01",
           }),
         ),
       ).annotate({ identifier: "UpdateRegistryRequest" });
@@ -24884,7 +24887,7 @@ function __c174(j: number): any {
             method: "DELETE",
             uri: "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.MachineLearningServices/workspaces/{workspaceName}/computes/{computeName}",
             code: 200,
-            apiVersion: "2026-09-01",
+            apiVersion: "2026-11-01",
           }),
         ),
       ).annotate({ identifier: "DeleteComputeRequest" });
@@ -24914,7 +24917,7 @@ function __c175(j: number): any {
             method: "PATCH",
             uri: "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.MachineLearningServices/workspaces/{workspaceName}/serverlessEndpoints/{name}",
             code: 200,
-            apiVersion: "2026-09-01",
+            apiVersion: "2026-11-01",
           }),
         ),
       ).annotate({ identifier: "UpdateServerlessEndpointRequest" });
@@ -24986,7 +24989,7 @@ function __c176(j: number): any {
             method: "PATCH",
             uri: "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.MachineLearningServices/workspaces/{workspaceName}",
             code: 200,
-            apiVersion: "2026-09-01",
+            apiVersion: "2026-11-01",
           }),
         ),
       ).annotate({ identifier: "UpdateWorkspaceRequest" });
@@ -25041,7 +25044,7 @@ function __c178(j: number): any {
             method: "PATCH",
             uri: "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.MachineLearningServices/workspaces/{workspaceName}/connections/{connectionName}",
             code: 200,
-            apiVersion: "2026-09-01",
+            apiVersion: "2026-11-01",
           }),
         ),
       ).annotate({ identifier: "UpdateWorkspaceConnectionRequest" });
@@ -25097,7 +25100,7 @@ function __c179(j: number): any {
             method: "PUT",
             uri: "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.MachineLearningServices/workspaces/{workspaceName}",
             code: 200,
-            apiVersion: "2026-09-01",
+            apiVersion: "2026-11-01",
           }),
         ),
       ).annotate({ identifier: "WorkspacesCreateOrUpdateRequest" });
@@ -25132,7 +25135,7 @@ function __c180(j: number): any {
             method: "POST",
             uri: "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.MachineLearningServices/workspaces/{workspaceName}/diagnose",
             code: 200,
-            apiVersion: "2026-09-01",
+            apiVersion: "2026-11-01",
           }),
         ),
       ).annotate({ identifier: "WorkspacesDiagnoseRequest" });
@@ -25183,7 +25186,7 @@ function __c181(j: number): any {
             method: "POST",
             uri: "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.MachineLearningServices/workspaces/{workspaceName}/prepareNotebook",
             code: 200,
-            apiVersion: "2026-09-01",
+            apiVersion: "2026-11-01",
           }),
         ),
       ).annotate({ identifier: "WorkspacesPrepareNotebookRequest" });
@@ -25213,7 +25216,7 @@ function __c182(j: number): any {
             method: "POST",
             uri: "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.MachineLearningServices/workspaces/{workspaceName}/resyncKeys",
             code: 200,
-            apiVersion: "2026-09-01",
+            apiVersion: "2026-11-01",
           }),
         ),
       ).annotate({ identifier: "WorkspacesResyncKeysRequest" });
@@ -25233,7 +25236,7 @@ function __c183(j: number): any {
             method: "DELETE",
             uri: "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.MachineLearningServices/workspaces/{workspaceName}/data/{name}",
             code: 200,
-            apiVersion: "2026-09-01",
+            apiVersion: "2026-11-01",
           }),
         ),
       ).annotate({ identifier: "DeleteDataContainerRequest" });
@@ -25253,7 +25256,7 @@ function __c184(j: number): any {
             method: "DELETE",
             uri: "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.MachineLearningServices/workspaces/{workspaceName}/datastores/{name}",
             code: 200,
-            apiVersion: "2026-09-01",
+            apiVersion: "2026-11-01",
           }),
         ),
       ).annotate({ identifier: "DeleteDatastoreRequest" });
@@ -25274,7 +25277,7 @@ function __c185(j: number): any {
             method: "DELETE",
             uri: "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.MachineLearningServices/workspaces/{workspaceName}/data/{name}/versions/{version}",
             code: 200,
-            apiVersion: "2026-09-01",
+            apiVersion: "2026-11-01",
           }),
         ),
       ).annotate({ identifier: "DeleteDataVersionRequest" });
@@ -25294,7 +25297,7 @@ function __c186(j: number): any {
             method: "DELETE",
             uri: "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.MachineLearningServices/workspaces/{workspaceName}/environments/{name}",
             code: 200,
-            apiVersion: "2026-09-01",
+            apiVersion: "2026-11-01",
           }),
         ),
       ).annotate({ identifier: "DeleteEnvironmentContainerRequest" });
@@ -25315,7 +25318,7 @@ function __c187(j: number): any {
             method: "DELETE",
             uri: "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.MachineLearningServices/workspaces/{workspaceName}/environments/{name}/versions/{version}",
             code: 200,
-            apiVersion: "2026-09-01",
+            apiVersion: "2026-11-01",
           }),
         ),
       ).annotate({ identifier: "DeleteEnvironmentVersionRequest" });
@@ -25335,7 +25338,7 @@ function __c188(j: number): any {
             method: "DELETE",
             uri: "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.MachineLearningServices/workspaces/{workspaceName}/featuresets/{name}",
             code: 200,
-            apiVersion: "2026-09-01",
+            apiVersion: "2026-11-01",
           }),
         ),
       ).annotate({ identifier: "DeleteFeaturesetContainerRequest" });
@@ -25356,7 +25359,7 @@ function __c189(j: number): any {
             method: "DELETE",
             uri: "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.MachineLearningServices/workspaces/{workspaceName}/featuresets/{name}/versions/{version}",
             code: 200,
-            apiVersion: "2026-09-01",
+            apiVersion: "2026-11-01",
           }),
         ),
       ).annotate({ identifier: "DeleteFeaturesetVersionRequest" });
@@ -25376,7 +25379,7 @@ function __c190(j: number): any {
             method: "DELETE",
             uri: "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.MachineLearningServices/workspaces/{workspaceName}/featurestoreEntities/{name}",
             code: 200,
-            apiVersion: "2026-09-01",
+            apiVersion: "2026-11-01",
           }),
         ),
       ).annotate({ identifier: "DeleteFeaturestoreEntityContainerRequest" });
@@ -25412,7 +25415,7 @@ function __c191(j: number): any {
             method: "PUT",
             uri: "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.MachineLearningServices/workspaces/{workspaceName}/capabilityHosts/{name}",
             code: 200,
-            apiVersion: "2026-09-01",
+            apiVersion: "2026-11-01",
           }),
         ),
       ).annotate({ identifier: "CapabilityHostsCreateOrUpdateRequest" });
@@ -25472,7 +25475,7 @@ function __c194(j: number): any {
             method: "DELETE",
             uri: "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.MachineLearningServices/workspaces/{workspaceName}/featurestoreEntities/{name}/versions/{version}",
             code: 200,
-            apiVersion: "2026-09-01",
+            apiVersion: "2026-11-01",
           }),
         ),
       ).annotate({ identifier: "DeleteFeaturestoreEntityVersionRequest" });
@@ -25492,7 +25495,7 @@ function __c195(j: number): any {
             method: "DELETE",
             uri: "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.MachineLearningServices/workspaces/{workspaceName}/jobs/{id}",
             code: 200,
-            apiVersion: "2026-09-01",
+            apiVersion: "2026-11-01",
           }),
         ),
       ).annotate({ identifier: "DeleteJobRequest" });
@@ -25512,7 +25515,7 @@ function __c196(j: number): any {
             method: "DELETE",
             uri: "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.MachineLearningServices/workspaces/{workspaceName}/outboundRules/{ruleName}",
             code: 200,
-            apiVersion: "2026-09-01",
+            apiVersion: "2026-11-01",
           }),
         ),
       ).annotate({ identifier: "DeleteManagedNetworkSettingsRuleRequest" });
@@ -25532,7 +25535,7 @@ function __c197(j: number): any {
             method: "DELETE",
             uri: "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.MachineLearningServices/workspaces/{workspaceName}/marketplaceSubscriptions/{name}",
             code: 200,
-            apiVersion: "2026-09-01",
+            apiVersion: "2026-11-01",
           }),
         ),
       ).annotate({ identifier: "DeleteMarketplaceSubscriptionRequest" });
@@ -25552,7 +25555,7 @@ function __c198(j: number): any {
             method: "DELETE",
             uri: "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.MachineLearningServices/workspaces/{workspaceName}/models/{name}",
             code: 200,
-            apiVersion: "2026-09-01",
+            apiVersion: "2026-11-01",
           }),
         ),
       ).annotate({ identifier: "DeleteModelContainerRequest" });
@@ -25573,7 +25576,7 @@ function __c199(j: number): any {
             method: "DELETE",
             uri: "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.MachineLearningServices/workspaces/{workspaceName}/models/{name}/versions/{version}",
             code: 200,
-            apiVersion: "2026-09-01",
+            apiVersion: "2026-11-01",
           }),
         ),
       ).annotate({ identifier: "DeleteModelVersionRequest" });
@@ -25594,7 +25597,7 @@ function __c200(j: number): any {
             method: "DELETE",
             uri: "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.MachineLearningServices/workspaces/{workspaceName}/onlineEndpoints/{endpointName}/deployments/{deploymentName}",
             code: 200,
-            apiVersion: "2026-09-01",
+            apiVersion: "2026-11-01",
           }),
         ),
       ).annotate({ identifier: "DeleteOnlineDeploymentRequest" });
@@ -25614,7 +25617,7 @@ function __c201(j: number): any {
             method: "DELETE",
             uri: "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.MachineLearningServices/workspaces/{workspaceName}/onlineEndpoints/{endpointName}",
             code: 200,
-            apiVersion: "2026-09-01",
+            apiVersion: "2026-11-01",
           }),
         ),
       ).annotate({ identifier: "DeleteOnlineEndpointRequest" });
@@ -25634,7 +25637,7 @@ function __c202(j: number): any {
             method: "DELETE",
             uri: "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.MachineLearningServices/workspaces/{workspaceName}/privateEndpointConnections/{privateEndpointConnectionName}",
             code: 200,
-            apiVersion: "2026-09-01",
+            apiVersion: "2026-11-01",
           }),
         ),
       ).annotate({ identifier: "DeletePrivateEndpointConnectionRequest" });
@@ -25653,7 +25656,7 @@ function __c203(j: number): any {
             method: "DELETE",
             uri: "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.MachineLearningServices/registries/{registryName}",
             code: 200,
-            apiVersion: "2026-09-01",
+            apiVersion: "2026-11-01",
           }),
         ),
       ).annotate({ identifier: "DeleteRegistryRequest" });
@@ -25674,7 +25677,7 @@ function __c204(j: number): any {
             method: "PUT",
             uri: "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.MachineLearningServices/workspaces/{workspaceName}/codes/{name}",
             code: 200,
-            apiVersion: "2026-09-01",
+            apiVersion: "2026-11-01",
           }),
         ),
       ).annotate({ identifier: "CodeContainersCreateOrUpdateRequest" });
@@ -25737,7 +25740,7 @@ function __c208(j: number): any {
             method: "DELETE",
             uri: "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.MachineLearningServices/registries/{registryName}/codes/{codeName}",
             code: 200,
-            apiVersion: "2026-09-01",
+            apiVersion: "2026-11-01",
           }),
         ),
       ).annotate({ identifier: "DeleteRegistryCodeContainerRequest" });
@@ -25758,7 +25761,7 @@ function __c209(j: number): any {
             method: "DELETE",
             uri: "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.MachineLearningServices/registries/{registryName}/codes/{codeName}/versions/{version}",
             code: 200,
-            apiVersion: "2026-09-01",
+            apiVersion: "2026-11-01",
           }),
         ),
       ).annotate({ identifier: "DeleteRegistryCodeVersionRequest" });
@@ -25778,7 +25781,7 @@ function __c210(j: number): any {
             method: "DELETE",
             uri: "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.MachineLearningServices/registries/{registryName}/components/{componentName}",
             code: 200,
-            apiVersion: "2026-09-01",
+            apiVersion: "2026-11-01",
           }),
         ),
       ).annotate({ identifier: "DeleteRegistryComponentContainerRequest" });
@@ -25799,7 +25802,7 @@ function __c211(j: number): any {
             method: "DELETE",
             uri: "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.MachineLearningServices/registries/{registryName}/components/{componentName}/versions/{version}",
             code: 200,
-            apiVersion: "2026-09-01",
+            apiVersion: "2026-11-01",
           }),
         ),
       ).annotate({ identifier: "DeleteRegistryComponentVersionRequest" });
@@ -25819,7 +25822,7 @@ function __c212(j: number): any {
             method: "DELETE",
             uri: "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.MachineLearningServices/registries/{registryName}/data/{name}",
             code: 200,
-            apiVersion: "2026-09-01",
+            apiVersion: "2026-11-01",
           }),
         ),
       ).annotate({ identifier: "DeleteRegistryDataContainerRequest" });
@@ -25840,7 +25843,7 @@ function __c213(j: number): any {
             method: "DELETE",
             uri: "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.MachineLearningServices/registries/{registryName}/data/{name}/versions/{version}",
             code: 200,
-            apiVersion: "2026-09-01",
+            apiVersion: "2026-11-01",
           }),
         ),
       ).annotate({ identifier: "DeleteRegistryDataVersionRequest" });
@@ -25860,7 +25863,7 @@ function __c214(j: number): any {
             method: "DELETE",
             uri: "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.MachineLearningServices/registries/{registryName}/environments/{environmentName}",
             code: 200,
-            apiVersion: "2026-09-01",
+            apiVersion: "2026-11-01",
           }),
         ),
       ).annotate({ identifier: "DeleteRegistryEnvironmentContainerRequest" });
@@ -25881,7 +25884,7 @@ function __c215(j: number): any {
             method: "DELETE",
             uri: "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.MachineLearningServices/registries/{registryName}/environments/{environmentName}/versions/{version}",
             code: 200,
-            apiVersion: "2026-09-01",
+            apiVersion: "2026-11-01",
           }),
         ),
       ).annotate({ identifier: "DeleteRegistryEnvironmentVersionRequest" });
@@ -25901,7 +25904,7 @@ function __c216(j: number): any {
             method: "DELETE",
             uri: "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.MachineLearningServices/registries/{registryName}/models/{modelName}",
             code: 200,
-            apiVersion: "2026-09-01",
+            apiVersion: "2026-11-01",
           }),
         ),
       ).annotate({ identifier: "DeleteRegistryModelContainerRequest" });
@@ -25922,7 +25925,7 @@ function __c217(j: number): any {
             method: "DELETE",
             uri: "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.MachineLearningServices/registries/{registryName}/models/{modelName}/versions/{version}",
             code: 200,
-            apiVersion: "2026-09-01",
+            apiVersion: "2026-11-01",
           }),
         ),
       ).annotate({ identifier: "DeleteRegistryModelVersionRequest" });
@@ -25945,7 +25948,7 @@ function __c218(j: number): any {
             method: "POST",
             uri: "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.MachineLearningServices/workspaces/{workspaceName}/codes/{name}/versions/{version}/startPendingUpload",
             code: 200,
-            apiVersion: "2026-09-01",
+            apiVersion: "2026-11-01",
           }),
         ),
       ).annotate({ identifier: "CodeVersionsCreateOrGetStartPendingUploadRequest" });
@@ -25956,22 +25959,15 @@ function __c219(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          credentialType: S.String,
-          sasUri: S.optional(S.NullOr(S.String).pipe(T.SensitiveValue({}))),
-        }),
-      ).annotate({ identifier: "SASCredentialDto" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
           blobUri: S.optional(S.NullOr(S.String)),
-          credential: S.optional(S.NullOr(__S(7008, __c219, 0))),
+          credential: S.optional(S.NullOr(__S(7040, __c220, 0))),
           storageAccountArmId: S.optional(S.NullOr(S.String)),
         }),
       ).annotate({ identifier: "BlobReferenceForConsumptionDto" });
-    case 2:
+    case 1:
       return S.suspend(() =>
         S.Struct({
-          blobReferenceForConsumption: S.optional(S.NullOr(__S(7009, __c219, 1))),
+          blobReferenceForConsumption: S.optional(S.NullOr(__S(7008, __c219, 0))),
           pendingUploadId: S.optional(S.NullOr(S.String)),
           pendingUploadType: S.optional(S.String),
         }),
@@ -25983,19 +25979,10 @@ function __c220(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          subscriptionId: S.String.pipe(T.Label()),
-          resourceGroupName: S.String.pipe(T.Label()),
-          workspaceName: S.String.pipe(T.Label()),
-          name: S.String.pipe(T.Label()),
-        }).pipe(
-          T.Http({
-            method: "DELETE",
-            uri: "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.MachineLearningServices/workspaces/{workspaceName}/schedules/{name}",
-            code: 200,
-            apiVersion: "2026-09-01",
-          }),
-        ),
-      ).annotate({ identifier: "DeleteScheduleRequest" });
+          credentialType: S.String,
+          sasUri: S.optional(S.NullOr(S.String).pipe(T.SensitiveValue({}))),
+        }),
+      ).annotate({ identifier: "SASCredentialDto" });
   }
 }
 function __c221(j: number): any {
@@ -26010,15 +25997,35 @@ function __c221(j: number): any {
         }).pipe(
           T.Http({
             method: "DELETE",
+            uri: "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.MachineLearningServices/workspaces/{workspaceName}/schedules/{name}",
+            code: 200,
+            apiVersion: "2026-11-01",
+          }),
+        ),
+      ).annotate({ identifier: "DeleteScheduleRequest" });
+  }
+}
+function __c222(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          subscriptionId: S.String.pipe(T.Label()),
+          resourceGroupName: S.String.pipe(T.Label()),
+          workspaceName: S.String.pipe(T.Label()),
+          name: S.String.pipe(T.Label()),
+        }).pipe(
+          T.Http({
+            method: "DELETE",
             uri: "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.MachineLearningServices/workspaces/{workspaceName}/serverlessEndpoints/{name}",
             code: 200,
-            apiVersion: "2026-09-01",
+            apiVersion: "2026-11-01",
           }),
         ),
       ).annotate({ identifier: "DeleteServerlessEndpointRequest" });
   }
 }
-function __c222(j: number): any {
+function __c223(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -26032,13 +26039,13 @@ function __c222(j: number): any {
             method: "DELETE",
             uri: "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.MachineLearningServices/workspaces/{workspaceName}",
             code: 200,
-            apiVersion: "2026-09-01",
+            apiVersion: "2026-11-01",
           }),
         ),
       ).annotate({ identifier: "DeleteWorkspaceRequest" });
   }
 }
-function __c223(j: number): any {
+function __c224(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -26052,13 +26059,13 @@ function __c223(j: number): any {
             method: "DELETE",
             uri: "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.MachineLearningServices/workspaces/{workspaceName}/connections/{connectionName}",
             code: 200,
-            apiVersion: "2026-09-01",
+            apiVersion: "2026-11-01",
           }),
         ),
       ).annotate({ identifier: "DeleteWorkspaceConnectionRequest" });
   }
 }
-function __c224(j: number): any {
+function __c225(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -26073,13 +26080,13 @@ function __c224(j: number): any {
             method: "PUT",
             uri: "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.MachineLearningServices/workspaces/{workspaceName}/environments/{name}",
             code: 200,
-            apiVersion: "2026-09-01",
+            apiVersion: "2026-11-01",
           }),
         ),
       ).annotate({ identifier: "EnvironmentContainersCreateOrUpdateRequest" });
   }
 }
-function __c225(j: number): any {
+function __c226(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -26089,19 +26096,19 @@ function __c225(j: number): any {
           workspaceName: S.String.pipe(T.Label()),
           name: S.String.pipe(T.Label()),
           version: S.String.pipe(T.Label()),
-          properties: __S(7232, __c226, 0),
+          properties: __S(7264, __c227, 0),
         }).pipe(
           T.Http({
             method: "PUT",
             uri: "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.MachineLearningServices/workspaces/{workspaceName}/environments/{name}/versions/{version}",
             code: 200,
-            apiVersion: "2026-09-01",
+            apiVersion: "2026-11-01",
           }),
         ),
       ).annotate({ identifier: "EnvironmentVersionsCreateOrUpdateRequest" });
   }
 }
-function __c226(j: number): any {
+function __c227(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -26112,17 +26119,17 @@ function __c226(j: number): any {
           isAnonymous: S.optional(S.Boolean),
           isArchived: S.optional(S.Boolean),
           autoRebuild: S.optional(S.String),
-          build: S.optional(__S(7296, __c228, 0)),
+          build: S.optional(__S(7328, __c229, 0)),
           condaFile: S.optional(S.String),
           image: S.optional(S.String),
-          inferenceConfig: S.optional(__S(7298, __c228, 2)),
+          inferenceConfig: S.optional(__S(7330, __c229, 2)),
           osType: S.optional(S.String),
           stage: S.optional(S.NullOr(S.String)),
         }),
       ).annotate({ identifier: "EnvironmentVersionPropertiesInput" });
   }
 }
-function __c227(j: number): any {
+function __c228(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -26131,12 +26138,12 @@ function __c227(j: number): any {
           name: S.optional(S.String),
           type: S.optional(S.String),
           systemData: S.optional(__S(32, __c1, 0)),
-          properties: __S(7299, __c228, 3),
+          properties: __S(7331, __c229, 3),
         }),
       ).annotate({ identifier: "EnvironmentVersionsCreateOrUpdateResponse" });
   }
 }
-function __c228(j: number): any {
+function __c229(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -26155,10 +26162,10 @@ function __c228(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          livenessRoute: S.optional(__S(7297, __c228, 1)),
-          readinessRoute: S.optional(__S(7297, __c228, 1)),
-          scoringRoute: S.optional(__S(7297, __c228, 1)),
-          startupRoute: S.optional(S.NullOr(__S(7297, __c228, 1))),
+          livenessRoute: S.optional(__S(7329, __c229, 1)),
+          readinessRoute: S.optional(__S(7329, __c229, 1)),
+          scoringRoute: S.optional(__S(7329, __c229, 1)),
+          startupRoute: S.optional(S.NullOr(__S(7329, __c229, 1))),
         }),
       ).annotate({ identifier: "InferenceContainerProperties" });
     case 3:
@@ -26170,11 +26177,11 @@ function __c228(j: number): any {
           isAnonymous: S.optional(S.Boolean),
           isArchived: S.optional(S.Boolean),
           autoRebuild: S.optional(S.String),
-          build: S.optional(__S(7296, __c228, 0)),
+          build: S.optional(__S(7328, __c229, 0)),
           condaFile: S.optional(S.String),
           environmentType: S.optional(S.String),
           image: S.optional(S.String),
-          inferenceConfig: S.optional(__S(7298, __c228, 2)),
+          inferenceConfig: S.optional(__S(7330, __c229, 2)),
           osType: S.optional(S.String),
           provisioningState: S.optional(S.String),
           stage: S.optional(S.NullOr(S.String)),
@@ -26182,7 +26189,7 @@ function __c228(j: number): any {
       ).annotate({ identifier: "EnvironmentVersionProperties" });
   }
 }
-function __c229(j: number): any {
+function __c230(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -26197,13 +26204,13 @@ function __c229(j: number): any {
             method: "PUT",
             uri: "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.MachineLearningServices/workspaces/{workspaceName}/featuresets/{name}",
             code: 200,
-            apiVersion: "2026-09-01",
+            apiVersion: "2026-11-01",
           }),
         ),
       ).annotate({ identifier: "FeaturesetContainersCreateOrUpdateRequest" });
   }
 }
-function __c230(j: number): any {
+function __c231(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -26219,7 +26226,7 @@ function __c230(j: number): any {
       ).annotate({ identifier: "FeaturesetContainersCreateOrUpdateResponse" });
   }
 }
-function __c231(j: number): any {
+function __c232(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -26236,13 +26243,13 @@ function __c231(j: number): any {
           workspaceName: S.String.pipe(T.Label()),
           name: S.String.pipe(T.Label()),
           version: S.String.pipe(T.Label()),
-          dataAvailabilityStatus: S.optional(__S(9696, __c303, 0)),
+          dataAvailabilityStatus: S.optional(__S(9728, __c304, 0)),
           description: S.optional(S.String),
           displayName: S.optional(S.String),
-          featureWindow: S.optional(S.NullOr(__S(7392, __c231, 0))),
+          featureWindow: S.optional(S.NullOr(__S(7424, __c232, 0))),
           jobId: S.optional(S.String),
           properties: S.optional(__S(64, __c2, 0)),
-          resource: S.optional(__S(7424, __c232, 0)),
+          resource: S.optional(__S(7456, __c233, 0)),
           sparkConfiguration: S.optional(__S(64, __c2, 0)),
           tags: S.optional(__S(64, __c2, 0)),
         }).pipe(
@@ -26250,7 +26257,7 @@ function __c231(j: number): any {
             method: "POST",
             uri: "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.MachineLearningServices/workspaces/{workspaceName}/featuresets/{name}/versions/{version}/backfill",
             code: 200,
-            apiVersion: "2026-09-01",
+            apiVersion: "2026-11-01",
           }),
         ),
       ).annotate({ identifier: "FeaturesetVersionsBackfillRequest" });
@@ -26264,7 +26271,7 @@ function __c231(j: number): any {
       ).annotate({ identifier: "FeaturesetVersionBackfillResponse" });
   }
 }
-function __c232(j: number): any {
+function __c233(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -26274,7 +26281,7 @@ function __c232(j: number): any {
       ).annotate({ identifier: "MaterializationComputeResource" });
   }
 }
-function __c233(j: number): any {
+function __c234(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -26285,8 +26292,8 @@ function __c233(j: number): any {
           isAnonymous: S.optional(S.Boolean),
           isArchived: S.optional(S.Boolean),
           entities: S.optional(S.NullOr(__S(6176, __c193, 0))),
-          materializationSettings: S.optional(S.NullOr(__S(7520, __c235, 0))),
-          specification: S.optional(S.NullOr(__S(7521, __c235, 1))),
+          materializationSettings: S.optional(S.NullOr(__S(7552, __c236, 0))),
+          specification: S.optional(S.NullOr(__S(7553, __c236, 1))),
           stage: S.optional(S.NullOr(S.String)),
         }),
       ).annotate({ identifier: "FeaturesetVersionPropertiesInput" });
@@ -26298,13 +26305,13 @@ function __c233(j: number): any {
           workspaceName: S.String.pipe(T.Label()),
           name: S.String.pipe(T.Label()),
           version: S.String.pipe(T.Label()),
-          properties: __S(7456, __c233, 0),
+          properties: __S(7488, __c234, 0),
         }).pipe(
           T.Http({
             method: "PUT",
             uri: "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.MachineLearningServices/workspaces/{workspaceName}/featuresets/{name}/versions/{version}",
             code: 200,
-            apiVersion: "2026-09-01",
+            apiVersion: "2026-11-01",
           }),
         ),
       ).annotate({ identifier: "FeaturesetVersionsCreateOrUpdateRequest" });
@@ -26315,14 +26322,14 @@ function __c233(j: number): any {
           name: S.optional(S.String),
           type: S.optional(S.String),
           systemData: S.optional(__S(32, __c1, 0)),
-          properties: __S(7522, __c235, 2),
+          properties: __S(7554, __c236, 2),
           azureAsyncOperation: S.optional(S.String.pipe(T.Header("Azure-AsyncOperation"))),
           retryAfter: S.optional(S.Number.pipe(T.Header("Retry-After"))),
         }),
       ).annotate({ identifier: "FeaturesetVersionsCreateOrUpdateResponse" });
   }
 }
-function __c234(j: number): any {
+function __c235(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -26333,19 +26340,19 @@ function __c234(j: number): any {
           triggerType: S.String,
           frequency: S.String,
           interval: S.Number,
-          schedule: S.optional(S.NullOr(__S(9728, __c304, 0))),
+          schedule: S.optional(S.NullOr(__S(9760, __c305, 0))),
         }),
       ).annotate({ identifier: "RecurrenceTrigger" });
   }
 }
-function __c235(j: number): any {
+function __c236(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          notification: S.optional(S.NullOr(__S(7554, __c236, 2))),
-          resource: S.optional(S.NullOr(__S(7424, __c232, 0))),
-          schedule: S.optional(S.NullOr(__S(7488, __c234, 0))),
+          notification: S.optional(S.NullOr(__S(7586, __c237, 2))),
+          resource: S.optional(S.NullOr(__S(7456, __c233, 0))),
+          schedule: S.optional(S.NullOr(__S(7520, __c235, 0))),
           sparkConfiguration: S.optional(S.NullOr(__S(64, __c2, 0))),
           storeType: S.optional(S.String),
         }),
@@ -26365,15 +26372,15 @@ function __c235(j: number): any {
           isAnonymous: S.optional(S.Boolean),
           isArchived: S.optional(S.Boolean),
           entities: S.optional(S.NullOr(__S(6176, __c193, 0))),
-          materializationSettings: S.optional(S.NullOr(__S(7520, __c235, 0))),
+          materializationSettings: S.optional(S.NullOr(__S(7552, __c236, 0))),
           provisioningState: S.optional(S.String),
-          specification: S.optional(S.NullOr(__S(7521, __c235, 1))),
+          specification: S.optional(S.NullOr(__S(7553, __c236, 1))),
           stage: S.optional(S.NullOr(S.String)),
         }),
       ).annotate({ identifier: "FeaturesetVersionProperties" });
   }
 }
-function __c236(j: number): any {
+function __c237(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -26383,18 +26390,18 @@ function __c236(j: number): any {
         }),
       ).annotate({ identifier: "AzureDevOpsWebhook" });
     case 1:
-      return S.Record(S.String, /*@__PURE__*/ S.NullOr(__S(7552, __c236, 0)));
+      return S.Record(S.String, /*@__PURE__*/ S.NullOr(__S(7584, __c237, 0)));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          emailOn: S.optional(S.NullOr(__S(9696, __c303, 0))),
+          emailOn: S.optional(S.NullOr(__S(9728, __c304, 0))),
           emails: S.optional(S.NullOr(__S(6176, __c193, 0))),
-          webhooks: S.optional(S.NullOr(__S(7553, __c236, 1))),
+          webhooks: S.optional(S.NullOr(__S(7585, __c237, 1))),
         }),
       ).annotate({ identifier: "NotificationSetting" });
   }
 }
-function __c237(j: number): any {
+function __c238(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -26409,13 +26416,13 @@ function __c237(j: number): any {
             method: "PUT",
             uri: "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.MachineLearningServices/workspaces/{workspaceName}/featurestoreEntities/{name}",
             code: 200,
-            apiVersion: "2026-09-01",
+            apiVersion: "2026-11-01",
           }),
         ),
       ).annotate({ identifier: "FeaturestoreEntityContainersCreateOrUpdateRequest" });
   }
 }
-function __c238(j: number): any {
+function __c239(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -26425,19 +26432,19 @@ function __c238(j: number): any {
           workspaceName: S.String.pipe(T.Label()),
           name: S.String.pipe(T.Label()),
           version: S.String.pipe(T.Label()),
-          properties: __S(7648, __c239, 0),
+          properties: __S(7680, __c240, 0),
         }).pipe(
           T.Http({
             method: "PUT",
             uri: "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.MachineLearningServices/workspaces/{workspaceName}/codes/{name}/versions/{version}",
             code: 200,
-            apiVersion: "2026-09-01",
+            apiVersion: "2026-11-01",
           }),
         ),
       ).annotate({ identifier: "CodeVersionsCreateOrUpdateRequest" });
   }
 }
-function __c239(j: number): any {
+function __c240(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -26452,7 +26459,7 @@ function __c239(j: number): any {
       ).annotate({ identifier: "CodeVersionPropertiesInput" });
   }
 }
-function __c240(j: number): any {
+function __c241(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -26461,12 +26468,12 @@ function __c240(j: number): any {
           name: S.optional(S.String),
           type: S.optional(S.String),
           systemData: S.optional(__S(32, __c1, 0)),
-          properties: __S(7712, __c241, 0),
+          properties: __S(7744, __c242, 0),
         }),
       ).annotate({ identifier: "CodeVersionsCreateOrUpdateResponse" });
   }
 }
-function __c241(j: number): any {
+function __c242(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -26482,7 +26489,7 @@ function __c241(j: number): any {
       ).annotate({ identifier: "CodeVersionProperties" });
   }
 }
-function __c242(j: number): any {
+function __c243(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -26492,7 +26499,7 @@ function __c242(j: number): any {
           tags: S.optional(S.NullOr(__S(64, __c2, 0))),
           isAnonymous: S.optional(S.Boolean),
           isArchived: S.optional(S.Boolean),
-          indexColumns: S.optional(S.NullOr(__S(7777, __c243, 1))),
+          indexColumns: S.optional(S.NullOr(__S(7809, __c244, 1))),
           stage: S.optional(S.NullOr(S.String)),
         }),
       ).annotate({ identifier: "FeaturestoreEntityVersionPropertiesInput" });
@@ -26504,13 +26511,13 @@ function __c242(j: number): any {
           workspaceName: S.String.pipe(T.Label()),
           name: S.String.pipe(T.Label()),
           version: S.String.pipe(T.Label()),
-          properties: __S(7744, __c242, 0),
+          properties: __S(7776, __c243, 0),
         }).pipe(
           T.Http({
             method: "PUT",
             uri: "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.MachineLearningServices/workspaces/{workspaceName}/featurestoreEntities/{name}/versions/{version}",
             code: 200,
-            apiVersion: "2026-09-01",
+            apiVersion: "2026-11-01",
           }),
         ),
       ).annotate({ identifier: "FeaturestoreEntityVersionsCreateOrUpdateRequest" });
@@ -26521,14 +26528,14 @@ function __c242(j: number): any {
           name: S.optional(S.String),
           type: S.optional(S.String),
           systemData: S.optional(__S(32, __c1, 0)),
-          properties: __S(7778, __c243, 2),
+          properties: __S(7810, __c244, 2),
           azureAsyncOperation: S.optional(S.String.pipe(T.Header("Azure-AsyncOperation"))),
           retryAfter: S.optional(S.Number.pipe(T.Header("Retry-After"))),
         }),
       ).annotate({ identifier: "FeaturestoreEntityVersionsCreateOrUpdateResponse" });
   }
 }
-function __c243(j: number): any {
+function __c244(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -26538,7 +26545,7 @@ function __c243(j: number): any {
         }),
       ).annotate({ identifier: "IndexColumn" });
     case 1:
-      return S.Array(__S(7776, __c243, 0));
+      return S.Array(__S(7808, __c244, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
@@ -26547,14 +26554,14 @@ function __c243(j: number): any {
           tags: S.optional(S.NullOr(__S(64, __c2, 0))),
           isAnonymous: S.optional(S.Boolean),
           isArchived: S.optional(S.Boolean),
-          indexColumns: S.optional(S.NullOr(__S(7777, __c243, 1))),
+          indexColumns: S.optional(S.NullOr(__S(7809, __c244, 1))),
           provisioningState: S.optional(S.String),
           stage: S.optional(S.NullOr(S.String)),
         }),
       ).annotate({ identifier: "FeaturestoreEntityVersionProperties" });
   }
 }
-function __c244(j: number): any {
+function __c245(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -26569,13 +26576,13 @@ function __c244(j: number): any {
             method: "GET",
             uri: "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.MachineLearningServices/workspaces/{workspaceName}/batchEndpoints/{endpointName}/deployments/{deploymentName}",
             code: 200,
-            apiVersion: "2026-09-01",
+            apiVersion: "2026-11-01",
           }),
         ),
       ).annotate({ identifier: "GetBatchDeploymentRequest" });
   }
 }
-function __c245(j: number): any {
+function __c246(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -26594,7 +26601,7 @@ function __c245(j: number): any {
       ).annotate({ identifier: "GetBatchDeploymentResponse" });
   }
 }
-function __c246(j: number): any {
+function __c247(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -26608,13 +26615,13 @@ function __c246(j: number): any {
             method: "GET",
             uri: "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.MachineLearningServices/workspaces/{workspaceName}/batchEndpoints/{endpointName}",
             code: 200,
-            apiVersion: "2026-09-01",
+            apiVersion: "2026-11-01",
           }),
         ),
       ).annotate({ identifier: "GetBatchEndpointRequest" });
   }
 }
-function __c247(j: number): any {
+function __c248(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -26633,7 +26640,7 @@ function __c247(j: number): any {
       ).annotate({ identifier: "GetBatchEndpointResponse" });
   }
 }
-function __c248(j: number): any {
+function __c249(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -26647,13 +26654,13 @@ function __c248(j: number): any {
             method: "GET",
             uri: "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.MachineLearningServices/workspaces/{workspaceName}/capabilityHosts/{name}",
             code: 200,
-            apiVersion: "2026-09-01",
+            apiVersion: "2026-11-01",
           }),
         ),
       ).annotate({ identifier: "GetCapabilityHostRequest" });
   }
 }
-function __c249(j: number): any {
+function __c250(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -26667,7 +26674,7 @@ function __c249(j: number): any {
       ).annotate({ identifier: "GetCapabilityHostResponse" });
   }
 }
-function __c250(j: number): any {
+function __c251(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -26681,13 +26688,13 @@ function __c250(j: number): any {
             method: "GET",
             uri: "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.MachineLearningServices/workspaces/{workspaceName}/codes/{name}",
             code: 200,
-            apiVersion: "2026-09-01",
+            apiVersion: "2026-11-01",
           }),
         ),
       ).annotate({ identifier: "GetCodeContainerRequest" });
   }
 }
-function __c251(j: number): any {
+function __c252(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -26702,13 +26709,13 @@ function __c251(j: number): any {
             method: "GET",
             uri: "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.MachineLearningServices/workspaces/{workspaceName}/codes/{name}/versions/{version}",
             code: 200,
-            apiVersion: "2026-09-01",
+            apiVersion: "2026-11-01",
           }),
         ),
       ).annotate({ identifier: "GetCodeVersionRequest" });
   }
 }
-function __c252(j: number): any {
+function __c253(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -26722,13 +26729,13 @@ function __c252(j: number): any {
             method: "GET",
             uri: "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.MachineLearningServices/workspaces/{workspaceName}/components/{name}",
             code: 200,
-            apiVersion: "2026-09-01",
+            apiVersion: "2026-11-01",
           }),
         ),
       ).annotate({ identifier: "GetComponentContainerRequest" });
   }
 }
-function __c253(j: number): any {
+function __c254(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -26743,13 +26750,13 @@ function __c253(j: number): any {
             method: "GET",
             uri: "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.MachineLearningServices/workspaces/{workspaceName}/components/{name}/versions/{version}",
             code: 200,
-            apiVersion: "2026-09-01",
+            apiVersion: "2026-11-01",
           }),
         ),
       ).annotate({ identifier: "GetComponentVersionRequest" });
   }
 }
-function __c254(j: number): any {
+function __c255(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -26763,13 +26770,13 @@ function __c254(j: number): any {
             method: "GET",
             uri: "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.MachineLearningServices/workspaces/{workspaceName}/computes/{computeName}",
             code: 200,
-            apiVersion: "2026-09-01",
+            apiVersion: "2026-11-01",
           }),
         ),
       ).annotate({ identifier: "GetComputeRequest" });
   }
 }
-function __c255(j: number): any {
+function __c256(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -26778,7 +26785,7 @@ function __c255(j: number): any {
           name: S.optional(S.String),
           type: S.optional(S.String),
           systemData: S.optional(__S(32, __c1, 0)),
-          properties: S.optional(__S(9904, __c309, 16)),
+          properties: S.optional(__S(9936, __c310, 16)),
           location: S.optional(S.String),
           tags: S.optional(S.NullOr(__S(96, __c3, 0))),
           sku: S.optional(__S(224, __c7, 0)),
@@ -26787,7 +26794,7 @@ function __c255(j: number): any {
       ).annotate({ identifier: "GetComputeResponse" });
   }
 }
-function __c256(j: number): any {
+function __c257(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -26801,13 +26808,13 @@ function __c256(j: number): any {
             method: "GET",
             uri: "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.MachineLearningServices/workspaces/{workspaceName}/data/{name}",
             code: 200,
-            apiVersion: "2026-09-01",
+            apiVersion: "2026-11-01",
           }),
         ),
       ).annotate({ identifier: "GetDataContainerRequest" });
   }
 }
-function __c257(j: number): any {
+function __c258(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -26822,13 +26829,13 @@ function __c257(j: number): any {
             method: "PUT",
             uri: "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.MachineLearningServices/workspaces/{workspaceName}/components/{name}",
             code: 200,
-            apiVersion: "2026-09-01",
+            apiVersion: "2026-11-01",
           }),
         ),
       ).annotate({ identifier: "ComponentContainersCreateOrUpdateRequest" });
   }
 }
-function __c258(j: number): any {
+function __c259(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -26842,13 +26849,13 @@ function __c258(j: number): any {
             method: "GET",
             uri: "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.MachineLearningServices/workspaces/{workspaceName}/datastores/{name}",
             code: 200,
-            apiVersion: "2026-09-01",
+            apiVersion: "2026-11-01",
           }),
         ),
       ).annotate({ identifier: "GetDatastoreRequest" });
   }
 }
-function __c259(j: number): any {
+function __c260(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -26863,13 +26870,13 @@ function __c259(j: number): any {
             method: "GET",
             uri: "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.MachineLearningServices/workspaces/{workspaceName}/data/{name}/versions/{version}",
             code: 200,
-            apiVersion: "2026-09-01",
+            apiVersion: "2026-11-01",
           }),
         ),
       ).annotate({ identifier: "GetDataVersionRequest" });
   }
 }
-function __c260(j: number): any {
+function __c261(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -26883,13 +26890,13 @@ function __c260(j: number): any {
             method: "GET",
             uri: "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.MachineLearningServices/workspaces/{workspaceName}/environments/{name}",
             code: 200,
-            apiVersion: "2026-09-01",
+            apiVersion: "2026-11-01",
           }),
         ),
       ).annotate({ identifier: "GetEnvironmentContainerRequest" });
   }
 }
-function __c261(j: number): any {
+function __c262(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -26904,13 +26911,13 @@ function __c261(j: number): any {
             method: "GET",
             uri: "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.MachineLearningServices/workspaces/{workspaceName}/environments/{name}/versions/{version}",
             code: 200,
-            apiVersion: "2026-09-01",
+            apiVersion: "2026-11-01",
           }),
         ),
       ).annotate({ identifier: "GetEnvironmentVersionRequest" });
   }
 }
-function __c262(j: number): any {
+function __c263(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -26926,13 +26933,13 @@ function __c262(j: number): any {
             method: "GET",
             uri: "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.MachineLearningServices/workspaces/{workspaceName}/featuresets/{featuresetName}/versions/{featuresetVersion}/features/{featureName}",
             code: 200,
-            apiVersion: "2026-09-01",
+            apiVersion: "2026-11-01",
           }),
         ),
       ).annotate({ identifier: "GetFeatureRequest" });
   }
 }
-function __c263(j: number): any {
+function __c264(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -26951,12 +26958,12 @@ function __c263(j: number): any {
           name: S.optional(S.String),
           type: S.optional(S.String),
           systemData: S.optional(__S(32, __c1, 0)),
-          properties: __S(8416, __c263, 0),
+          properties: __S(8448, __c264, 0),
         }),
       ).annotate({ identifier: "GetFeatureResponse" });
   }
 }
-function __c264(j: number): any {
+function __c265(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -26970,13 +26977,13 @@ function __c264(j: number): any {
             method: "GET",
             uri: "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.MachineLearningServices/workspaces/{workspaceName}/featuresets/{name}",
             code: 200,
-            apiVersion: "2026-09-01",
+            apiVersion: "2026-11-01",
           }),
         ),
       ).annotate({ identifier: "GetFeaturesetContainerEntityRequest" });
   }
 }
-function __c265(j: number): any {
+function __c266(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -26991,13 +26998,13 @@ function __c265(j: number): any {
             method: "GET",
             uri: "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.MachineLearningServices/workspaces/{workspaceName}/featuresets/{name}/versions/{version}",
             code: 200,
-            apiVersion: "2026-09-01",
+            apiVersion: "2026-11-01",
           }),
         ),
       ).annotate({ identifier: "GetFeaturesetVersionRequest" });
   }
 }
-function __c266(j: number): any {
+function __c267(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -27006,12 +27013,12 @@ function __c266(j: number): any {
           name: S.optional(S.String),
           type: S.optional(S.String),
           systemData: S.optional(__S(32, __c1, 0)),
-          properties: __S(7522, __c235, 2),
+          properties: __S(7554, __c236, 2),
         }),
       ).annotate({ identifier: "GetFeaturesetVersionResponse" });
   }
 }
-function __c267(j: number): any {
+function __c268(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -27025,13 +27032,13 @@ function __c267(j: number): any {
             method: "GET",
             uri: "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.MachineLearningServices/workspaces/{workspaceName}/featurestoreEntities/{name}",
             code: 200,
-            apiVersion: "2026-09-01",
+            apiVersion: "2026-11-01",
           }),
         ),
       ).annotate({ identifier: "GetFeaturestoreEntityContainerEntityRequest" });
   }
 }
-function __c268(j: number): any {
+function __c269(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -27046,13 +27053,13 @@ function __c268(j: number): any {
             method: "GET",
             uri: "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.MachineLearningServices/workspaces/{workspaceName}/featurestoreEntities/{name}/versions/{version}",
             code: 200,
-            apiVersion: "2026-09-01",
+            apiVersion: "2026-11-01",
           }),
         ),
       ).annotate({ identifier: "GetFeaturestoreEntityVersionRequest" });
   }
 }
-function __c269(j: number): any {
+function __c270(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -27061,12 +27068,12 @@ function __c269(j: number): any {
           name: S.optional(S.String),
           type: S.optional(S.String),
           systemData: S.optional(__S(32, __c1, 0)),
-          properties: __S(7778, __c243, 2),
+          properties: __S(7810, __c244, 2),
         }),
       ).annotate({ identifier: "GetFeaturestoreEntityVersionResponse" });
   }
 }
-function __c270(j: number): any {
+function __c271(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -27080,13 +27087,13 @@ function __c270(j: number): any {
             method: "GET",
             uri: "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.MachineLearningServices/workspaces/{workspaceName}/jobs/{id}",
             code: 200,
-            apiVersion: "2026-09-01",
+            apiVersion: "2026-11-01",
           }),
         ),
       ).annotate({ identifier: "GetJobRequest" });
   }
 }
-function __c271(j: number): any {
+function __c272(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -27104,7 +27111,7 @@ function __c271(j: number): any {
         }),
       ).annotate({ identifier: "ManagedIdentity" });
     case 2:
-      return S.Union([__S(8672, __c271, 0), __S(8673, __c271, 1), __S(8672, __c271, 0)]);
+      return S.Union([__S(8704, __c272, 0), __S(8705, __c272, 1), __S(8704, __c272, 0)]);
     case 3:
       return S.suspend(() =>
         S.Struct({
@@ -27117,14 +27124,14 @@ function __c271(j: number): any {
           endpoint: S.optional(S.NullOr(S.String)),
           errorMessage: S.optional(S.NullOr(S.String)),
           jobServiceType: S.optional(S.NullOr(S.String)),
-          nodes: S.optional(S.NullOr(__S(8675, __c271, 3))),
+          nodes: S.optional(S.NullOr(__S(8707, __c272, 3))),
           port: S.optional(S.NullOr(S.Number)),
           properties: S.optional(S.NullOr(__S(64, __c2, 0))),
           status: S.optional(S.NullOr(S.String)),
         }),
       ).annotate({ identifier: "JobService" });
     case 5:
-      return S.Record(S.String, /*@__PURE__*/ S.NullOr(__S(8676, __c271, 4)));
+      return S.Record(S.String, /*@__PURE__*/ S.NullOr(__S(8708, __c272, 4)));
     case 6:
       return S.suspend(() =>
         S.Struct({
@@ -27137,15 +27144,15 @@ function __c271(j: number): any {
       ).annotate({ identifier: "CustomModelJobOutput" });
     case 7:
       return S.Union([
-        __S(8678, __c271, 6),
-        __S(8678, __c271, 6),
-        __S(8678, __c271, 6),
-        __S(8678, __c271, 6),
-        __S(8678, __c271, 6),
-        __S(8678, __c271, 6),
+        __S(8710, __c272, 6),
+        __S(8710, __c272, 6),
+        __S(8710, __c272, 6),
+        __S(8710, __c272, 6),
+        __S(8710, __c272, 6),
+        __S(8710, __c272, 6),
       ]);
     case 8:
-      return S.Record(S.String, /*@__PURE__*/ S.NullOr(__S(8679, __c271, 7)));
+      return S.Record(S.String, /*@__PURE__*/ S.NullOr(__S(8711, __c272, 7)));
     case 9:
       return S.suspend(() =>
         S.Struct({
@@ -27180,18 +27187,18 @@ function __c271(j: number): any {
         }),
       ).annotate({ identifier: "ColumnTransformer" });
     case 13:
-      return S.Array(__S(8684, __c271, 12));
+      return S.Array(__S(8716, __c272, 12));
     case 14:
-      return S.Record(S.String, /*@__PURE__*/ S.NullOr(__S(8685, __c271, 13)));
+      return S.Record(S.String, /*@__PURE__*/ S.NullOr(__S(8717, __c272, 13)));
     case 15:
       return S.suspend(() =>
         S.Struct({
           datasetLanguage: S.optional(S.NullOr(S.String)),
-          blockedTransformers: S.optional(S.NullOr(__S(9696, __c303, 0))),
+          blockedTransformers: S.optional(S.NullOr(__S(9728, __c304, 0))),
           columnNameAndTypes: S.optional(S.NullOr(__S(64, __c2, 0))),
           enableDnnFeaturization: S.optional(S.Boolean),
           mode: S.optional(S.String),
-          transformerParams: S.optional(S.NullOr(__S(8686, __c271, 14))),
+          transformerParams: S.optional(S.NullOr(__S(8718, __c272, 14))),
         }),
       ).annotate({ identifier: "TableVerticalFeaturizationSettings" });
     case 16:
@@ -27220,7 +27227,7 @@ function __c271(j: number): any {
         }),
       ).annotate({ identifier: "CustomNCrossValidations" });
     case 19:
-      return S.Union([__S(8689, __c271, 17), __S(8690, __c271, 18)]);
+      return S.Union([__S(8721, __c272, 17), __S(8722, __c272, 18)]);
     case 20:
       return S.suspend(() =>
         S.Struct({
@@ -27238,9 +27245,9 @@ function __c271(j: number): any {
           enableStackEnsemble: S.optional(S.Boolean),
           enableVoteEnsemble: S.optional(S.Boolean),
           ensembleModelDownloadTimeout: S.optional(S.String),
-          stackEnsembleSettings: S.optional(S.NullOr(__S(8692, __c271, 20))),
-          allowedTrainingAlgorithms: S.optional(S.NullOr(__S(9696, __c303, 0))),
-          blockedTrainingAlgorithms: S.optional(S.NullOr(__S(9696, __c303, 0))),
+          stackEnsembleSettings: S.optional(S.NullOr(__S(8724, __c272, 20))),
+          allowedTrainingAlgorithms: S.optional(S.NullOr(__S(9728, __c304, 0))),
+          blockedTrainingAlgorithms: S.optional(S.NullOr(__S(9728, __c304, 0))),
         }),
       ).annotate({ identifier: "ClassificationTrainingSettings" });
     case 22:
@@ -27249,43 +27256,43 @@ function __c271(j: number): any {
           logVerbosity: S.optional(S.String),
           targetColumnName: S.optional(S.NullOr(S.String)),
           taskType: S.String,
-          trainingData: __S(8683, __c271, 11),
+          trainingData: __S(8715, __c272, 11),
           cvSplitColumnNames: S.optional(S.NullOr(__S(6176, __c193, 0))),
-          featurizationSettings: S.optional(S.NullOr(__S(8687, __c271, 15))),
-          limitSettings: S.optional(S.NullOr(__S(8688, __c271, 16))),
-          nCrossValidations: S.optional(S.NullOr(__S(8691, __c271, 19))),
-          testData: S.optional(S.NullOr(__S(8683, __c271, 11))),
+          featurizationSettings: S.optional(S.NullOr(__S(8719, __c272, 15))),
+          limitSettings: S.optional(S.NullOr(__S(8720, __c272, 16))),
+          nCrossValidations: S.optional(S.NullOr(__S(8723, __c272, 19))),
+          testData: S.optional(S.NullOr(__S(8715, __c272, 11))),
           testDataSize: S.optional(S.NullOr(S.Number)),
-          validationData: S.optional(S.NullOr(__S(8683, __c271, 11))),
+          validationData: S.optional(S.NullOr(__S(8715, __c272, 11))),
           validationDataSize: S.optional(S.NullOr(S.Number)),
           weightColumnName: S.optional(S.NullOr(S.String)),
           positiveLabel: S.optional(S.NullOr(S.String)),
           primaryMetric: S.optional(S.String),
-          trainingSettings: S.optional(S.NullOr(__S(8693, __c271, 21))),
+          trainingSettings: S.optional(S.NullOr(__S(8725, __c272, 21))),
         }),
       ).annotate({ identifier: "Classification" });
     case 23:
       return S.suspend(() =>
         S.Struct({
           mode: S.String,
-          values: __S(9760, __c305, 0),
+          values: __S(9792, __c306, 0),
         }),
       ).annotate({ identifier: "CustomTargetLags" });
     case 24:
-      return S.Union([__S(8689, __c271, 17), __S(8695, __c271, 23)]);
+      return S.Union([__S(8721, __c272, 17), __S(8727, __c272, 23)]);
     case 25:
       return S.suspend(() =>
         S.Struct({
           countryOrRegionForHolidays: S.optional(S.NullOr(S.String)),
           cvStepSize: S.optional(S.NullOr(S.Number)),
           featureLags: S.optional(S.String),
-          forecastHorizon: S.optional(__S(8691, __c271, 19)),
+          forecastHorizon: S.optional(__S(8723, __c272, 19)),
           frequency: S.optional(S.NullOr(S.String)),
-          seasonality: S.optional(__S(8691, __c271, 19)),
+          seasonality: S.optional(__S(8723, __c272, 19)),
           shortSeriesHandlingConfig: S.optional(S.String),
           targetAggregateFunction: S.optional(S.String),
-          targetLags: S.optional(S.NullOr(__S(8696, __c271, 24))),
-          targetRollingWindowSize: S.optional(S.NullOr(__S(8691, __c271, 19))),
+          targetLags: S.optional(S.NullOr(__S(8728, __c272, 24))),
+          targetRollingWindowSize: S.optional(S.NullOr(__S(8723, __c272, 19))),
           timeColumnName: S.optional(S.NullOr(S.String)),
           timeSeriesIdColumnNames: S.optional(S.NullOr(__S(6176, __c193, 0))),
           useStl: S.optional(S.String),
@@ -27297,19 +27304,19 @@ function __c271(j: number): any {
           logVerbosity: S.optional(S.String),
           targetColumnName: S.optional(S.NullOr(S.String)),
           taskType: S.String,
-          trainingData: __S(8683, __c271, 11),
+          trainingData: __S(8715, __c272, 11),
           cvSplitColumnNames: S.optional(S.NullOr(__S(6176, __c193, 0))),
-          featurizationSettings: S.optional(S.NullOr(__S(8687, __c271, 15))),
-          limitSettings: S.optional(S.NullOr(__S(8688, __c271, 16))),
-          nCrossValidations: S.optional(S.NullOr(__S(8691, __c271, 19))),
-          testData: S.optional(S.NullOr(__S(8683, __c271, 11))),
+          featurizationSettings: S.optional(S.NullOr(__S(8719, __c272, 15))),
+          limitSettings: S.optional(S.NullOr(__S(8720, __c272, 16))),
+          nCrossValidations: S.optional(S.NullOr(__S(8723, __c272, 19))),
+          testData: S.optional(S.NullOr(__S(8715, __c272, 11))),
           testDataSize: S.optional(S.NullOr(S.Number)),
-          validationData: S.optional(S.NullOr(__S(8683, __c271, 11))),
+          validationData: S.optional(S.NullOr(__S(8715, __c272, 11))),
           validationDataSize: S.optional(S.NullOr(S.Number)),
           weightColumnName: S.optional(S.NullOr(S.String)),
-          forecastingSettings: S.optional(S.NullOr(__S(8697, __c271, 25))),
+          forecastingSettings: S.optional(S.NullOr(__S(8729, __c272, 25))),
           primaryMetric: S.optional(S.String),
-          trainingSettings: S.optional(S.NullOr(__S(8693, __c271, 21))),
+          trainingSettings: S.optional(S.NullOr(__S(8725, __c272, 21))),
         }),
       ).annotate({ identifier: "Forecasting" });
     case 27:
@@ -27321,7 +27328,7 @@ function __c271(j: number): any {
           beta1: S.optional(S.NullOr(S.Number)),
           beta2: S.optional(S.NullOr(S.Number)),
           checkpointFrequency: S.optional(S.NullOr(S.Number)),
-          checkpointModel: S.optional(S.NullOr(__S(8683, __c271, 11))),
+          checkpointModel: S.optional(S.NullOr(__S(8715, __c272, 11))),
           checkpointRunId: S.optional(S.NullOr(S.String)),
           distributed: S.optional(S.NullOr(S.Boolean)),
           earlyStopping: S.optional(S.NullOr(S.Boolean)),
@@ -27391,7 +27398,7 @@ function __c271(j: number): any {
         }),
       ).annotate({ identifier: "ImageModelDistributionSettingsClassification" });
     case 29:
-      return S.Array(__S(8700, __c271, 28));
+      return S.Array(__S(8732, __c272, 28));
     case 30:
       return S.suspend(() =>
         S.Struct({
@@ -27412,7 +27419,7 @@ function __c271(j: number): any {
       ).annotate({ identifier: "BanditPolicy" });
   }
 }
-function __c272(j: number): any {
+function __c273(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -27432,11 +27439,11 @@ function __c272(j: number): any {
         }),
       ).annotate({ identifier: "TruncationSelectionPolicy" });
     case 2:
-      return S.Union([__S(8703, __c271, 31), __S(8704, __c272, 0), __S(8705, __c272, 1)]);
+      return S.Union([__S(8735, __c272, 31), __S(8736, __c273, 0), __S(8737, __c273, 1)]);
     case 3:
       return S.suspend(() =>
         S.Struct({
-          earlyTermination: S.optional(S.NullOr(__S(8706, __c272, 2))),
+          earlyTermination: S.optional(S.NullOr(__S(8738, __c273, 2))),
           samplingAlgorithm: S.String,
         }),
       ).annotate({ identifier: "ImageSweepSettings" });
@@ -27446,12 +27453,12 @@ function __c272(j: number): any {
           logVerbosity: S.optional(S.String),
           targetColumnName: S.optional(S.NullOr(S.String)),
           taskType: S.String,
-          trainingData: __S(8683, __c271, 11),
-          modelSettings: S.optional(S.NullOr(__S(8699, __c271, 27))),
-          searchSpace: S.optional(S.NullOr(__S(8701, __c271, 29))),
-          limitSettings: __S(8702, __c271, 30),
-          sweepSettings: S.optional(S.NullOr(__S(8707, __c272, 3))),
-          validationData: S.optional(S.NullOr(__S(8683, __c271, 11))),
+          trainingData: __S(8715, __c272, 11),
+          modelSettings: S.optional(S.NullOr(__S(8731, __c272, 27))),
+          searchSpace: S.optional(S.NullOr(__S(8733, __c272, 29))),
+          limitSettings: __S(8734, __c272, 30),
+          sweepSettings: S.optional(S.NullOr(__S(8739, __c273, 3))),
+          validationData: S.optional(S.NullOr(__S(8715, __c272, 11))),
           validationDataSize: S.optional(S.NullOr(S.Number)),
           primaryMetric: S.optional(S.String),
         }),
@@ -27465,7 +27472,7 @@ function __c272(j: number): any {
           beta1: S.optional(S.NullOr(S.Number)),
           beta2: S.optional(S.NullOr(S.Number)),
           checkpointFrequency: S.optional(S.NullOr(S.Number)),
-          checkpointModel: S.optional(S.NullOr(__S(8683, __c271, 11))),
+          checkpointModel: S.optional(S.NullOr(__S(8715, __c272, 11))),
           checkpointRunId: S.optional(S.NullOr(S.String)),
           distributed: S.optional(S.NullOr(S.Boolean)),
           earlyStopping: S.optional(S.NullOr(S.Boolean)),
@@ -27553,19 +27560,19 @@ function __c272(j: number): any {
         }),
       ).annotate({ identifier: "ImageModelDistributionSettingsObjectDetection" });
     case 7:
-      return S.Array(__S(8710, __c272, 6));
+      return S.Array(__S(8742, __c273, 6));
     case 8:
       return S.suspend(() =>
         S.Struct({
           logVerbosity: S.optional(S.String),
           targetColumnName: S.optional(S.NullOr(S.String)),
           taskType: S.String,
-          trainingData: __S(8683, __c271, 11),
-          modelSettings: S.optional(S.NullOr(__S(8709, __c272, 5))),
-          searchSpace: S.optional(S.NullOr(__S(8711, __c272, 7))),
-          limitSettings: __S(8702, __c271, 30),
-          sweepSettings: S.optional(S.NullOr(__S(8707, __c272, 3))),
-          validationData: S.optional(S.NullOr(__S(8683, __c271, 11))),
+          trainingData: __S(8715, __c272, 11),
+          modelSettings: S.optional(S.NullOr(__S(8741, __c273, 5))),
+          searchSpace: S.optional(S.NullOr(__S(8743, __c273, 7))),
+          limitSettings: __S(8734, __c272, 30),
+          sweepSettings: S.optional(S.NullOr(__S(8739, __c273, 3))),
+          validationData: S.optional(S.NullOr(__S(8715, __c272, 11))),
           validationDataSize: S.optional(S.NullOr(S.Number)),
           primaryMetric: S.optional(S.String),
         }),
@@ -27576,18 +27583,18 @@ function __c272(j: number): any {
           logVerbosity: S.optional(S.String),
           targetColumnName: S.optional(S.NullOr(S.String)),
           taskType: S.String,
-          trainingData: __S(8683, __c271, 11),
+          trainingData: __S(8715, __c272, 11),
           cvSplitColumnNames: S.optional(S.NullOr(__S(6176, __c193, 0))),
-          featurizationSettings: S.optional(S.NullOr(__S(8687, __c271, 15))),
-          limitSettings: S.optional(S.NullOr(__S(8688, __c271, 16))),
-          nCrossValidations: S.optional(S.NullOr(__S(8691, __c271, 19))),
-          testData: S.optional(S.NullOr(__S(8683, __c271, 11))),
+          featurizationSettings: S.optional(S.NullOr(__S(8719, __c272, 15))),
+          limitSettings: S.optional(S.NullOr(__S(8720, __c272, 16))),
+          nCrossValidations: S.optional(S.NullOr(__S(8723, __c272, 19))),
+          testData: S.optional(S.NullOr(__S(8715, __c272, 11))),
           testDataSize: S.optional(S.NullOr(S.Number)),
-          validationData: S.optional(S.NullOr(__S(8683, __c271, 11))),
+          validationData: S.optional(S.NullOr(__S(8715, __c272, 11))),
           validationDataSize: S.optional(S.NullOr(S.Number)),
           weightColumnName: S.optional(S.NullOr(S.String)),
           primaryMetric: S.optional(S.String),
-          trainingSettings: S.optional(S.NullOr(__S(8693, __c271, 21))),
+          trainingSettings: S.optional(S.NullOr(__S(8725, __c272, 21))),
         }),
       ).annotate({ identifier: "Regression" });
     case 10:
@@ -27602,25 +27609,25 @@ function __c272(j: number): any {
           logVerbosity: S.optional(S.String),
           targetColumnName: S.optional(S.NullOr(S.String)),
           taskType: S.String,
-          trainingData: __S(8683, __c271, 11),
-          featurizationSettings: S.optional(S.NullOr(__S(8714, __c272, 10))),
-          limitSettings: S.optional(S.NullOr(__S(8702, __c271, 30))),
-          validationData: S.optional(S.NullOr(__S(8683, __c271, 11))),
+          trainingData: __S(8715, __c272, 11),
+          featurizationSettings: S.optional(S.NullOr(__S(8746, __c273, 10))),
+          limitSettings: S.optional(S.NullOr(__S(8734, __c272, 30))),
+          validationData: S.optional(S.NullOr(__S(8715, __c272, 11))),
           primaryMetric: S.optional(S.String),
         }),
       ).annotate({ identifier: "TextClassification" });
     case 12:
       return S.Union([
-        __S(8694, __c271, 22),
-        __S(8698, __c271, 26),
-        __S(8708, __c272, 4),
-        __S(8708, __c272, 4),
-        __S(8712, __c272, 8),
-        __S(8712, __c272, 8),
-        __S(8713, __c272, 9),
-        __S(8715, __c272, 11),
-        __S(8715, __c272, 11),
-        __S(8715, __c272, 11),
+        __S(8726, __c272, 22),
+        __S(8730, __c272, 26),
+        __S(8740, __c273, 4),
+        __S(8740, __c273, 4),
+        __S(8744, __c273, 8),
+        __S(8744, __c273, 8),
+        __S(8745, __c273, 9),
+        __S(8747, __c273, 11),
+        __S(8747, __c273, 11),
+        __S(8747, __c273, 11),
       ]);
     case 13:
       return S.suspend(() =>
@@ -27632,18 +27639,18 @@ function __c272(j: number): any {
           computeId: S.optional(S.NullOr(S.String)),
           displayName: S.optional(S.NullOr(S.String)),
           experimentName: S.optional(S.String),
-          identity: S.optional(S.NullOr(__S(8674, __c271, 2))),
+          identity: S.optional(S.NullOr(__S(8706, __c272, 2))),
           isArchived: S.optional(S.Boolean),
           jobType: S.String,
-          notificationSetting: S.optional(S.NullOr(__S(7554, __c236, 2))),
-          services: S.optional(S.NullOr(__S(8677, __c271, 5))),
+          notificationSetting: S.optional(S.NullOr(__S(7586, __c237, 2))),
+          services: S.optional(S.NullOr(__S(8709, __c272, 5))),
           status: S.optional(S.String),
           environmentId: S.optional(S.NullOr(S.String)),
           environmentVariables: S.optional(S.NullOr(__S(64, __c2, 0))),
-          outputs: S.optional(S.NullOr(__S(8680, __c271, 8))),
-          queueSettings: S.optional(S.NullOr(__S(8681, __c271, 9))),
-          resources: S.optional(__S(8682, __c271, 10)),
-          taskDetails: __S(8716, __c272, 12),
+          outputs: S.optional(S.NullOr(__S(8712, __c272, 8))),
+          queueSettings: S.optional(S.NullOr(__S(8713, __c272, 9))),
+          resources: S.optional(__S(8714, __c272, 10)),
+          taskDetails: __S(8748, __c273, 12),
         }),
       ).annotate({ identifier: "AutoMLJob" });
     case 14:
@@ -27662,7 +27669,7 @@ function __c272(j: number): any {
         }),
       ).annotate({ identifier: "TensorFlow" });
     case 16:
-      return S.Union([__S(8718, __c272, 14), __S(8718, __c272, 14), __S(8719, __c272, 15)]);
+      return S.Union([__S(8750, __c273, 14), __S(8750, __c273, 14), __S(8751, __c273, 15)]);
     case 17:
       return S.suspend(() =>
         S.Struct({
@@ -27673,16 +27680,16 @@ function __c272(j: number): any {
       ).annotate({ identifier: "LiteralJobInput" });
     case 18:
       return S.Union([
-        __S(8683, __c271, 11),
-        __S(8721, __c272, 17),
-        __S(8683, __c271, 11),
-        __S(8683, __c271, 11),
-        __S(8683, __c271, 11),
-        __S(8683, __c271, 11),
-        __S(8683, __c271, 11),
+        __S(8715, __c272, 11),
+        __S(8753, __c273, 17),
+        __S(8715, __c272, 11),
+        __S(8715, __c272, 11),
+        __S(8715, __c272, 11),
+        __S(8715, __c272, 11),
+        __S(8715, __c272, 11),
       ]);
     case 19:
-      return S.Record(S.String, /*@__PURE__*/ S.NullOr(__S(8722, __c272, 18)));
+      return S.Record(S.String, /*@__PURE__*/ S.NullOr(__S(8754, __c273, 18)));
     case 20:
       return S.suspend(() =>
         S.Struct({
@@ -27700,23 +27707,23 @@ function __c272(j: number): any {
           computeId: S.optional(S.NullOr(S.String)),
           displayName: S.optional(S.NullOr(S.String)),
           experimentName: S.optional(S.String),
-          identity: S.optional(S.NullOr(__S(8674, __c271, 2))),
+          identity: S.optional(S.NullOr(__S(8706, __c272, 2))),
           isArchived: S.optional(S.Boolean),
           jobType: S.String,
-          notificationSetting: S.optional(S.NullOr(__S(7554, __c236, 2))),
-          services: S.optional(S.NullOr(__S(8677, __c271, 5))),
+          notificationSetting: S.optional(S.NullOr(__S(7586, __c237, 2))),
+          services: S.optional(S.NullOr(__S(8709, __c272, 5))),
           status: S.optional(S.String),
           codeId: S.optional(S.NullOr(S.String)),
           command: S.String,
-          distribution: S.optional(S.NullOr(__S(8720, __c272, 16))),
+          distribution: S.optional(S.NullOr(__S(8752, __c273, 16))),
           environmentId: S.String,
           environmentVariables: S.optional(S.NullOr(__S(64, __c2, 0))),
-          inputs: S.optional(S.NullOr(__S(8723, __c272, 19))),
-          limits: S.optional(S.NullOr(__S(8724, __c272, 20))),
-          outputs: S.optional(S.NullOr(__S(8680, __c271, 8))),
+          inputs: S.optional(S.NullOr(__S(8755, __c273, 19))),
+          limits: S.optional(S.NullOr(__S(8756, __c273, 20))),
+          outputs: S.optional(S.NullOr(__S(8712, __c272, 8))),
           parameters: S.optional(S.NullOr(S.Unknown)),
-          queueSettings: S.optional(S.NullOr(__S(8681, __c271, 9))),
-          resources: S.optional(__S(8682, __c271, 10)),
+          queueSettings: S.optional(S.NullOr(__S(8713, __c272, 9))),
+          resources: S.optional(__S(8714, __c272, 10)),
         }),
       ).annotate({ identifier: "CommandJob" });
     case 22:
@@ -27729,15 +27736,15 @@ function __c272(j: number): any {
           computeId: S.optional(S.NullOr(S.String)),
           displayName: S.optional(S.NullOr(S.String)),
           experimentName: S.optional(S.String),
-          identity: S.optional(S.NullOr(__S(8674, __c271, 2))),
+          identity: S.optional(S.NullOr(__S(8706, __c272, 2))),
           isArchived: S.optional(S.Boolean),
           jobType: S.String,
-          notificationSetting: S.optional(S.NullOr(__S(7554, __c236, 2))),
-          services: S.optional(S.NullOr(__S(8677, __c271, 5))),
+          notificationSetting: S.optional(S.NullOr(__S(7586, __c237, 2))),
+          services: S.optional(S.NullOr(__S(8709, __c272, 5))),
           status: S.optional(S.String),
-          inputs: S.optional(S.NullOr(__S(8723, __c272, 19))),
+          inputs: S.optional(S.NullOr(__S(8755, __c273, 19))),
           jobs: S.optional(S.NullOr(__S(288, __c9, 0))),
-          outputs: S.optional(S.NullOr(__S(8680, __c271, 8))),
+          outputs: S.optional(S.NullOr(__S(8712, __c272, 8))),
           settings: S.optional(S.NullOr(S.Unknown)),
           sourceJobId: S.optional(S.NullOr(S.String)),
         }),
@@ -27757,7 +27764,7 @@ function __c272(j: number): any {
         }),
       ).annotate({ identifier: "SparkJobScalaEntry" });
     case 25:
-      return S.Union([__S(8727, __c272, 23), __S(8728, __c272, 24)]);
+      return S.Union([__S(8759, __c273, 23), __S(8760, __c273, 24)]);
     case 26:
       return S.suspend(() =>
         S.Struct({
@@ -27775,26 +27782,26 @@ function __c272(j: number): any {
           computeId: S.optional(S.NullOr(S.String)),
           displayName: S.optional(S.NullOr(S.String)),
           experimentName: S.optional(S.String),
-          identity: S.optional(S.NullOr(__S(8674, __c271, 2))),
+          identity: S.optional(S.NullOr(__S(8706, __c272, 2))),
           isArchived: S.optional(S.Boolean),
           jobType: S.String,
-          notificationSetting: S.optional(S.NullOr(__S(7554, __c236, 2))),
-          services: S.optional(S.NullOr(__S(8677, __c271, 5))),
+          notificationSetting: S.optional(S.NullOr(__S(7586, __c237, 2))),
+          services: S.optional(S.NullOr(__S(8709, __c272, 5))),
           status: S.optional(S.String),
           archives: S.optional(S.NullOr(__S(6176, __c193, 0))),
           args: S.optional(S.NullOr(S.String)),
           codeId: S.String,
           conf: S.optional(S.NullOr(__S(64, __c2, 0))),
-          entry: __S(8729, __c272, 25),
+          entry: __S(8761, __c273, 25),
           environmentId: S.optional(S.NullOr(S.String)),
           environmentVariables: S.optional(S.NullOr(__S(64, __c2, 0))),
           files: S.optional(S.NullOr(__S(6176, __c193, 0))),
-          inputs: S.optional(S.NullOr(__S(8723, __c272, 19))),
+          inputs: S.optional(S.NullOr(__S(8755, __c273, 19))),
           jars: S.optional(S.NullOr(__S(6176, __c193, 0))),
-          outputs: S.optional(S.NullOr(__S(8680, __c271, 8))),
+          outputs: S.optional(S.NullOr(__S(8712, __c272, 8))),
           pyFiles: S.optional(S.NullOr(__S(6176, __c193, 0))),
-          queueSettings: S.optional(S.NullOr(__S(8681, __c271, 9))),
-          resources: S.optional(S.NullOr(__S(8730, __c272, 26))),
+          queueSettings: S.optional(S.NullOr(__S(8713, __c272, 9))),
+          resources: S.optional(S.NullOr(__S(8762, __c273, 26))),
         }),
       ).annotate({ identifier: "SparkJob" });
     case 28:
@@ -27830,19 +27837,19 @@ function __c272(j: number): any {
       ).annotate({ identifier: "RandomSamplingAlgorithm" });
   }
 }
-function __c273(j: number): any {
+function __c274(j: number): any {
   switch (j) {
     case 0:
-      return S.Union([__S(8734, __c272, 30), __S(8734, __c272, 30), __S(8735, __c272, 31)]);
+      return S.Union([__S(8766, __c273, 30), __S(8766, __c273, 30), __S(8767, __c273, 31)]);
     case 1:
       return S.suspend(() =>
         S.Struct({
           codeId: S.optional(S.NullOr(S.String)),
           command: S.String,
-          distribution: S.optional(S.NullOr(__S(8720, __c272, 16))),
+          distribution: S.optional(S.NullOr(__S(8752, __c273, 16))),
           environmentId: S.String,
           environmentVariables: S.optional(S.NullOr(__S(64, __c2, 0))),
-          resources: S.optional(__S(8682, __c271, 10)),
+          resources: S.optional(__S(8714, __c272, 10)),
         }),
       ).annotate({ identifier: "TrialComponent" });
     case 2:
@@ -27855,34 +27862,34 @@ function __c273(j: number): any {
           computeId: S.optional(S.NullOr(S.String)),
           displayName: S.optional(S.NullOr(S.String)),
           experimentName: S.optional(S.String),
-          identity: S.optional(S.NullOr(__S(8674, __c271, 2))),
+          identity: S.optional(S.NullOr(__S(8706, __c272, 2))),
           isArchived: S.optional(S.Boolean),
           jobType: S.String,
-          notificationSetting: S.optional(S.NullOr(__S(7554, __c236, 2))),
-          services: S.optional(S.NullOr(__S(8677, __c271, 5))),
+          notificationSetting: S.optional(S.NullOr(__S(7586, __c237, 2))),
+          services: S.optional(S.NullOr(__S(8709, __c272, 5))),
           status: S.optional(S.String),
-          earlyTermination: S.optional(S.NullOr(__S(8706, __c272, 2))),
-          inputs: S.optional(S.NullOr(__S(8723, __c272, 19))),
-          limits: S.optional(__S(8732, __c272, 28)),
-          objective: __S(8733, __c272, 29),
-          outputs: S.optional(S.NullOr(__S(8680, __c271, 8))),
-          queueSettings: S.optional(S.NullOr(__S(8681, __c271, 9))),
-          samplingAlgorithm: __S(8736, __c273, 0),
+          earlyTermination: S.optional(S.NullOr(__S(8738, __c273, 2))),
+          inputs: S.optional(S.NullOr(__S(8755, __c273, 19))),
+          limits: S.optional(__S(8764, __c273, 28)),
+          objective: __S(8765, __c273, 29),
+          outputs: S.optional(S.NullOr(__S(8712, __c272, 8))),
+          queueSettings: S.optional(S.NullOr(__S(8713, __c272, 9))),
+          samplingAlgorithm: __S(8768, __c274, 0),
           searchSpace: S.Unknown,
-          trial: __S(8737, __c273, 1),
+          trial: __S(8769, __c274, 1),
         }),
       ).annotate({ identifier: "SweepJob" });
     case 3:
       return S.Union([
-        __S(8717, __c272, 13),
-        __S(8725, __c272, 21),
-        __S(8726, __c272, 22),
-        __S(8731, __c272, 27),
-        __S(8738, __c273, 2),
+        __S(8749, __c273, 13),
+        __S(8757, __c273, 21),
+        __S(8758, __c273, 22),
+        __S(8763, __c273, 27),
+        __S(8770, __c274, 2),
       ]);
   }
 }
-function __c274(j: number): any {
+function __c275(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -27891,12 +27898,12 @@ function __c274(j: number): any {
           name: S.optional(S.String),
           type: S.optional(S.String),
           systemData: S.optional(__S(32, __c1, 0)),
-          properties: __S(8739, __c273, 3),
+          properties: __S(8771, __c274, 3),
         }),
       ).annotate({ identifier: "GetJobResponse" });
   }
 }
-function __c275(j: number): any {
+function __c276(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -27906,19 +27913,19 @@ function __c275(j: number): any {
           workspaceName: S.String.pipe(T.Label()),
           name: S.String.pipe(T.Label()),
           version: S.String.pipe(T.Label()),
-          properties: __S(8832, __c276, 0),
+          properties: __S(8864, __c277, 0),
         }).pipe(
           T.Http({
             method: "PUT",
             uri: "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.MachineLearningServices/workspaces/{workspaceName}/components/{name}/versions/{version}",
             code: 200,
-            apiVersion: "2026-09-01",
+            apiVersion: "2026-11-01",
           }),
         ),
       ).annotate({ identifier: "ComponentVersionsCreateOrUpdateRequest" });
   }
 }
-function __c276(j: number): any {
+function __c277(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -27933,7 +27940,7 @@ function __c276(j: number): any {
       ).annotate({ identifier: "ComponentVersionPropertiesInput" });
   }
 }
-function __c277(j: number): any {
+function __c278(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -27942,12 +27949,12 @@ function __c277(j: number): any {
           name: S.optional(S.String),
           type: S.optional(S.String),
           systemData: S.optional(__S(32, __c1, 0)),
-          properties: __S(8896, __c278, 0),
+          properties: __S(8928, __c279, 0),
         }),
       ).annotate({ identifier: "ComponentVersionsCreateOrUpdateResponse" });
   }
 }
-function __c278(j: number): any {
+function __c279(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -27963,7 +27970,7 @@ function __c278(j: number): any {
       ).annotate({ identifier: "ComponentVersionProperties" });
   }
 }
-function __c279(j: number): any {
+function __c280(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -27977,13 +27984,13 @@ function __c279(j: number): any {
             method: "GET",
             uri: "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.MachineLearningServices/workspaces/{workspaceName}/outboundRules/{ruleName}",
             code: 200,
-            apiVersion: "2026-09-01",
+            apiVersion: "2026-11-01",
           }),
         ),
       ).annotate({ identifier: "GetManagedNetworkSettingsRuleRequest" });
   }
 }
-function __c280(j: number): any {
+function __c281(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -28013,7 +28020,7 @@ function __c280(j: number): any {
           type: S.String,
           errorInformation: S.optional(S.String),
           parentRuleNames: S.optional(__S(6176, __c193, 0)),
-          destination: S.optional(__S(8961, __c280, 1)),
+          destination: S.optional(__S(8993, __c281, 1)),
           fqdns: S.optional(__S(6176, __c193, 0)),
         }),
       ).annotate({ identifier: "PrivateEndpointOutboundRule" });
@@ -28035,14 +28042,14 @@ function __c280(j: number): any {
           type: S.String,
           errorInformation: S.optional(S.String),
           parentRuleNames: S.optional(__S(6176, __c193, 0)),
-          destination: S.optional(__S(8963, __c280, 3)),
+          destination: S.optional(__S(8995, __c281, 3)),
         }),
       ).annotate({ identifier: "ServiceTagOutboundRule" });
     case 5:
-      return S.Union([__S(8960, __c280, 0), __S(8962, __c280, 2), __S(8964, __c280, 4)]);
+      return S.Union([__S(8992, __c281, 0), __S(8994, __c281, 2), __S(8996, __c281, 4)]);
   }
 }
-function __c281(j: number): any {
+function __c282(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -28051,12 +28058,12 @@ function __c281(j: number): any {
           name: S.optional(S.String),
           type: S.optional(S.String),
           systemData: S.optional(__S(32, __c1, 0)),
-          properties: __S(8965, __c280, 5),
+          properties: __S(8997, __c281, 5),
         }),
       ).annotate({ identifier: "GetManagedNetworkSettingsRuleResponse" });
   }
 }
-function __c282(j: number): any {
+function __c283(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -28070,13 +28077,13 @@ function __c282(j: number): any {
             method: "GET",
             uri: "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.MachineLearningServices/workspaces/{workspaceName}/marketplaceSubscriptions/{name}",
             code: 200,
-            apiVersion: "2026-09-01",
+            apiVersion: "2026-11-01",
           }),
         ),
       ).annotate({ identifier: "GetMarketplaceSubscriptionRequest" });
   }
 }
-function __c283(j: number): any {
+function __c284(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -28085,12 +28092,12 @@ function __c283(j: number): any {
           name: S.optional(S.String),
           type: S.optional(S.String),
           systemData: S.optional(__S(32, __c1, 0)),
-          properties: __S(9089, __c284, 1),
+          properties: __S(9121, __c285, 1),
         }),
       ).annotate({ identifier: "GetMarketplaceSubscriptionResponse" });
   }
 }
-function __c284(j: number): any {
+function __c285(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -28103,7 +28110,7 @@ function __c284(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          marketplacePlan: S.optional(S.NullOr(__S(9088, __c284, 0))),
+          marketplacePlan: S.optional(S.NullOr(__S(9120, __c285, 0))),
           marketplaceSubscriptionStatus: S.optional(S.String),
           modelId: S.String,
           provisioningState: S.optional(S.String),
@@ -28111,7 +28118,7 @@ function __c284(j: number): any {
       ).annotate({ identifier: "MarketplaceSubscriptionProperties" });
   }
 }
-function __c285(j: number): any {
+function __c286(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -28125,13 +28132,13 @@ function __c285(j: number): any {
             method: "GET",
             uri: "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.MachineLearningServices/workspaces/{workspaceName}/models/{name}",
             code: 200,
-            apiVersion: "2026-09-01",
+            apiVersion: "2026-11-01",
           }),
         ),
       ).annotate({ identifier: "GetModelContainerRequest" });
   }
 }
-function __c286(j: number): any {
+function __c287(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -28146,13 +28153,13 @@ function __c286(j: number): any {
             method: "GET",
             uri: "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.MachineLearningServices/workspaces/{workspaceName}/models/{name}/versions/{version}",
             code: 200,
-            apiVersion: "2026-09-01",
+            apiVersion: "2026-11-01",
           }),
         ),
       ).annotate({ identifier: "GetModelVersionRequest" });
   }
 }
-function __c287(j: number): any {
+function __c288(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -28161,12 +28168,12 @@ function __c287(j: number): any {
           name: S.optional(S.String),
           type: S.optional(S.String),
           systemData: S.optional(__S(32, __c1, 0)),
-          properties: __S(9220, __c288, 4),
+          properties: __S(9252, __c289, 4),
         }),
       ).annotate({ identifier: "GetModelVersionResponse" });
   }
 }
-function __c288(j: number): any {
+function __c289(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -28175,7 +28182,7 @@ function __c288(j: number): any {
         }),
       ).annotate({ identifier: "FlavorData" });
     case 1:
-      return S.Record(S.String, /*@__PURE__*/ S.NullOr(__S(9216, __c288, 0)));
+      return S.Record(S.String, /*@__PURE__*/ S.NullOr(__S(9248, __c289, 0)));
     case 2:
       return S.suspend(() =>
         S.Struct({
@@ -28184,7 +28191,7 @@ function __c288(j: number): any {
         }),
       ).annotate({ identifier: "DatasetReference" });
     case 3:
-      return S.Array(__S(9218, __c288, 2));
+      return S.Array(__S(9250, __c289, 2));
     case 4:
       return S.suspend(() =>
         S.Struct({
@@ -28193,18 +28200,18 @@ function __c288(j: number): any {
           tags: S.optional(S.NullOr(__S(64, __c2, 0))),
           isAnonymous: S.optional(S.Boolean),
           isArchived: S.optional(S.Boolean),
-          flavors: S.optional(S.NullOr(__S(9217, __c288, 1))),
+          flavors: S.optional(S.NullOr(__S(9249, __c289, 1))),
           jobName: S.optional(S.NullOr(S.String)),
           modelType: S.optional(S.NullOr(S.String)),
           modelUri: S.optional(S.NullOr(S.String)),
           provisioningState: S.optional(S.String),
           stage: S.optional(S.NullOr(S.String)),
-          datasets: S.optional(S.NullOr(__S(9219, __c288, 3))),
+          datasets: S.optional(S.NullOr(__S(9251, __c289, 3))),
         }),
       ).annotate({ identifier: "ModelVersionProperties" });
   }
 }
-function __c289(j: number): any {
+function __c290(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -28219,13 +28226,13 @@ function __c289(j: number): any {
             method: "GET",
             uri: "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.MachineLearningServices/workspaces/{workspaceName}/onlineEndpoints/{endpointName}/deployments/{deploymentName}",
             code: 200,
-            apiVersion: "2026-09-01",
+            apiVersion: "2026-11-01",
           }),
         ),
       ).annotate({ identifier: "GetOnlineDeploymentRequest" });
   }
 }
-function __c290(j: number): any {
+function __c291(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -28236,7 +28243,7 @@ function __c290(j: number): any {
           systemData: S.optional(__S(32, __c1, 0)),
           tags: S.optional(__S(96, __c3, 0)),
           location: S.String,
-          properties: __S(9325, __c291, 13),
+          properties: __S(9357, __c292, 13),
           identity: S.optional(__S(194, __c6, 2)),
           kind: S.optional(S.String),
           sku: S.optional(__S(224, __c7, 0)),
@@ -28244,7 +28251,7 @@ function __c290(j: number): any {
       ).annotate({ identifier: "GetOnlineDeploymentResponse" });
   }
 }
-function __c291(j: number): any {
+function __c292(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -28256,7 +28263,7 @@ function __c291(j: number): any {
         }),
       ).annotate({ identifier: "Collection" });
     case 1:
-      return S.Record(S.String, /*@__PURE__*/ S.NullOr(__S(9312, __c291, 0)));
+      return S.Record(S.String, /*@__PURE__*/ S.NullOr(__S(9344, __c292, 0)));
     case 2:
       return S.suspend(() =>
         S.Struct({
@@ -28266,8 +28273,8 @@ function __c291(j: number): any {
     case 3:
       return S.suspend(() =>
         S.Struct({
-          collections: __S(9313, __c291, 1),
-          requestLogging: S.optional(S.NullOr(__S(9314, __c291, 2))),
+          collections: __S(9345, __c292, 1),
+          requestLogging: S.optional(S.NullOr(__S(9346, __c292, 2))),
           rollingRate: S.optional(S.String),
         }),
       ).annotate({ identifier: "DataCollector" });
@@ -28306,7 +28313,7 @@ function __c291(j: number): any {
         }),
       ).annotate({ identifier: "TargetUtilizationScaleSettings" });
     case 8:
-      return S.Union([__S(9318, __c291, 6), __S(9319, __c291, 7)]);
+      return S.Union([__S(9350, __c292, 6), __S(9351, __c292, 7)]);
     case 9:
       return S.suspend(() =>
         S.Struct({
@@ -28318,8 +28325,8 @@ function __c291(j: number): any {
     case 10:
       return S.suspend(() =>
         S.Struct({
-          containerResourceLimits: S.optional(S.NullOr(__S(9321, __c291, 9))),
-          containerResourceRequests: S.optional(S.NullOr(__S(9321, __c291, 9))),
+          containerResourceLimits: S.optional(S.NullOr(__S(9353, __c292, 9))),
+          containerResourceRequests: S.optional(S.NullOr(__S(9353, __c292, 9))),
         }),
       ).annotate({ identifier: "ContainerResourceRequirements" });
     case 11:
@@ -28331,19 +28338,19 @@ function __c291(j: number): any {
           environmentVariables: S.optional(S.NullOr(__S(64, __c2, 0))),
           properties: S.optional(S.NullOr(__S(64, __c2, 0))),
           appInsightsEnabled: S.optional(S.Boolean),
-          dataCollector: S.optional(S.NullOr(__S(9315, __c291, 3))),
+          dataCollector: S.optional(S.NullOr(__S(9347, __c292, 3))),
           egressPublicNetworkAccess: S.optional(S.String),
           endpointComputeType: S.String,
           instanceType: S.optional(S.NullOr(S.String)),
-          livenessProbe: S.optional(S.NullOr(__S(9316, __c291, 4))),
+          livenessProbe: S.optional(S.NullOr(__S(9348, __c292, 4))),
           model: S.optional(S.NullOr(S.String)),
           modelMountPath: S.optional(S.NullOr(S.String)),
           provisioningState: S.optional(S.String),
-          readinessProbe: S.optional(S.NullOr(__S(9316, __c291, 4))),
-          requestSettings: S.optional(S.NullOr(__S(9317, __c291, 5))),
-          scaleSettings: S.optional(S.NullOr(__S(9320, __c291, 8))),
-          startupProbe: S.optional(S.NullOr(__S(9316, __c291, 4))),
-          containerResourceRequirements: S.optional(S.NullOr(__S(9322, __c291, 10))),
+          readinessProbe: S.optional(S.NullOr(__S(9348, __c292, 4))),
+          requestSettings: S.optional(S.NullOr(__S(9349, __c292, 5))),
+          scaleSettings: S.optional(S.NullOr(__S(9352, __c292, 8))),
+          startupProbe: S.optional(S.NullOr(__S(9348, __c292, 4))),
+          containerResourceRequirements: S.optional(S.NullOr(__S(9354, __c292, 10))),
         }),
       ).annotate({ identifier: "KubernetesOnlineDeployment" });
     case 12:
@@ -28355,25 +28362,25 @@ function __c291(j: number): any {
           environmentVariables: S.optional(S.NullOr(__S(64, __c2, 0))),
           properties: S.optional(S.NullOr(__S(64, __c2, 0))),
           appInsightsEnabled: S.optional(S.Boolean),
-          dataCollector: S.optional(S.NullOr(__S(9315, __c291, 3))),
+          dataCollector: S.optional(S.NullOr(__S(9347, __c292, 3))),
           egressPublicNetworkAccess: S.optional(S.String),
           endpointComputeType: S.String,
           instanceType: S.optional(S.NullOr(S.String)),
-          livenessProbe: S.optional(S.NullOr(__S(9316, __c291, 4))),
+          livenessProbe: S.optional(S.NullOr(__S(9348, __c292, 4))),
           model: S.optional(S.NullOr(S.String)),
           modelMountPath: S.optional(S.NullOr(S.String)),
           provisioningState: S.optional(S.String),
-          readinessProbe: S.optional(S.NullOr(__S(9316, __c291, 4))),
-          requestSettings: S.optional(S.NullOr(__S(9317, __c291, 5))),
-          scaleSettings: S.optional(S.NullOr(__S(9320, __c291, 8))),
-          startupProbe: S.optional(S.NullOr(__S(9316, __c291, 4))),
+          readinessProbe: S.optional(S.NullOr(__S(9348, __c292, 4))),
+          requestSettings: S.optional(S.NullOr(__S(9349, __c292, 5))),
+          scaleSettings: S.optional(S.NullOr(__S(9352, __c292, 8))),
+          startupProbe: S.optional(S.NullOr(__S(9348, __c292, 4))),
         }),
       ).annotate({ identifier: "ManagedOnlineDeployment" });
     case 13:
-      return S.Union([__S(9323, __c291, 11), __S(9324, __c291, 12)]);
+      return S.Union([__S(9355, __c292, 11), __S(9356, __c292, 12)]);
   }
 }
-function __c292(j: number): any {
+function __c293(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -28390,7 +28397,7 @@ function __c292(j: number): any {
             method: "POST",
             uri: "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.MachineLearningServices/workspaces/{workspaceName}/onlineEndpoints/{endpointName}/deployments/{deploymentName}/getLogs",
             code: 200,
-            apiVersion: "2026-09-01",
+            apiVersion: "2026-11-01",
           }),
         ),
       ).annotate({ identifier: "GetOnlineDeploymentLogsRequest" });
@@ -28402,7 +28409,7 @@ function __c292(j: number): any {
       ).annotate({ identifier: "DeploymentLogs" });
   }
 }
-function __c293(j: number): any {
+function __c294(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -28416,13 +28423,13 @@ function __c293(j: number): any {
             method: "GET",
             uri: "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.MachineLearningServices/workspaces/{workspaceName}/onlineEndpoints/{endpointName}",
             code: 200,
-            apiVersion: "2026-09-01",
+            apiVersion: "2026-11-01",
           }),
         ),
       ).annotate({ identifier: "GetOnlineEndpointRequest" });
   }
 }
-function __c294(j: number): any {
+function __c295(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -28433,7 +28440,7 @@ function __c294(j: number): any {
           systemData: S.optional(__S(32, __c1, 0)),
           tags: S.optional(__S(96, __c3, 0)),
           location: S.String,
-          properties: __S(9441, __c295, 1),
+          properties: __S(9473, __c296, 1),
           identity: S.optional(__S(194, __c6, 2)),
           kind: S.optional(S.String),
           sku: S.optional(__S(224, __c7, 0)),
@@ -28441,7 +28448,7 @@ function __c294(j: number): any {
       ).annotate({ identifier: "GetOnlineEndpointResponse" });
   }
 }
-function __c295(j: number): any {
+function __c296(j: number): any {
   switch (j) {
     case 0:
       return S.Record(S.String, S.Number);
@@ -28455,15 +28462,15 @@ function __c295(j: number): any {
           scoringUri: S.optional(S.NullOr(S.String)),
           swaggerUri: S.optional(S.NullOr(S.String)),
           compute: S.optional(S.NullOr(S.String)),
-          mirrorTraffic: S.optional(S.NullOr(__S(9440, __c295, 0))),
+          mirrorTraffic: S.optional(S.NullOr(__S(9472, __c296, 0))),
           provisioningState: S.optional(S.String),
           publicNetworkAccess: S.optional(S.String),
-          traffic: S.optional(S.NullOr(__S(9440, __c295, 0))),
+          traffic: S.optional(S.NullOr(__S(9472, __c296, 0))),
         }),
       ).annotate({ identifier: "OnlineEndpointProperties" });
   }
 }
-function __c296(j: number): any {
+function __c297(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -28477,7 +28484,7 @@ function __c296(j: number): any {
             method: "POST",
             uri: "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.MachineLearningServices/workspaces/{workspaceName}/onlineEndpoints/{endpointName}/token",
             code: 200,
-            apiVersion: "2026-09-01",
+            apiVersion: "2026-11-01",
           }),
         ),
       ).annotate({ identifier: "GetOnlineEndpointTokenRequest" });
@@ -28492,7 +28499,7 @@ function __c296(j: number): any {
       ).annotate({ identifier: "EndpointAuthToken" });
   }
 }
-function __c297(j: number): any {
+function __c298(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -28506,13 +28513,13 @@ function __c297(j: number): any {
             method: "GET",
             uri: "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.MachineLearningServices/workspaces/{workspaceName}/privateEndpointConnections/{privateEndpointConnectionName}",
             code: 200,
-            apiVersion: "2026-09-01",
+            apiVersion: "2026-11-01",
           }),
         ),
       ).annotate({ identifier: "GetPrivateEndpointConnectionRequest" });
   }
 }
-function __c298(j: number): any {
+function __c299(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -28532,8 +28539,8 @@ function __c298(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          privateEndpoint: S.optional(__S(9536, __c298, 0)),
-          privateLinkServiceConnectionState: S.optional(__S(9537, __c298, 1)),
+          privateEndpoint: S.optional(__S(9568, __c299, 0)),
+          privateLinkServiceConnectionState: S.optional(__S(9569, __c299, 1)),
           provisioningState: S.optional(S.String),
         }),
       ).annotate({ identifier: "PrivateEndpointConnectionProperties" });
@@ -28544,7 +28551,7 @@ function __c298(j: number): any {
           name: S.optional(S.String),
           type: S.optional(S.String),
           systemData: S.optional(__S(32, __c1, 0)),
-          properties: S.optional(__S(9538, __c298, 2)),
+          properties: S.optional(__S(9570, __c299, 2)),
           identity: S.optional(__S(194, __c6, 2)),
           sku: S.optional(__S(224, __c7, 0)),
           location: S.optional(S.String),
@@ -28553,7 +28560,7 @@ function __c298(j: number): any {
       ).annotate({ identifier: "GetPrivateEndpointConnectionResponse" });
   }
 }
-function __c299(j: number): any {
+function __c300(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -28566,13 +28573,13 @@ function __c299(j: number): any {
             method: "GET",
             uri: "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.MachineLearningServices/registries/{registryName}",
             code: 200,
-            apiVersion: "2026-09-01",
+            apiVersion: "2026-11-01",
           }),
         ),
       ).annotate({ identifier: "GetRegistryRequest" });
   }
 }
-function __c300(j: number): any {
+function __c301(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -28587,11 +28594,11 @@ function __c300(j: number): any {
         }),
       ).annotate({ identifier: "ManagedResourceGroupAssignedIdentities" });
     case 2:
-      return S.Array(__S(9601, __c300, 1));
+      return S.Array(__S(9633, __c301, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          assignedIdentities: S.optional(S.NullOr(__S(9602, __c300, 2))),
+          assignedIdentities: S.optional(S.NullOr(__S(9634, __c301, 2))),
         }),
       ).annotate({ identifier: "ManagedResourceGroupSettings" });
     case 4:
@@ -28613,8 +28620,8 @@ function __c300(j: number): any {
       return S.suspend(() =>
         S.Struct({
           groupIds: S.optional(S.NullOr(__S(6176, __c193, 0))),
-          privateEndpoint: S.optional(S.NullOr(__S(9604, __c300, 4))),
-          registryPrivateLinkServiceConnectionState: S.optional(S.NullOr(__S(9605, __c300, 5))),
+          privateEndpoint: S.optional(S.NullOr(__S(9636, __c301, 4))),
+          registryPrivateLinkServiceConnectionState: S.optional(S.NullOr(__S(9637, __c301, 5))),
           provisioningState: S.optional(S.NullOr(S.String)),
         }),
       ).annotate({ identifier: "RegistryPrivateEndpointConnectionProperties" });
@@ -28623,32 +28630,32 @@ function __c300(j: number): any {
         S.Struct({
           id: S.optional(S.NullOr(S.String)),
           location: S.optional(S.NullOr(S.String)),
-          properties: S.optional(S.NullOr(__S(9606, __c300, 6))),
+          properties: S.optional(S.NullOr(__S(9638, __c301, 6))),
         }),
       ).annotate({ identifier: "RegistryPrivateEndpointConnection" });
     case 8:
-      return S.Array(__S(9607, __c300, 7));
+      return S.Array(__S(9639, __c301, 7));
     case 9:
       return S.suspend(() =>
         S.Struct({
           acrAccountName: S.optional(S.NullOr(S.String)),
           acrAccountSku: S.optional(S.NullOr(S.String)),
-          armResourceId: S.optional(S.NullOr(__S(9600, __c300, 0))),
+          armResourceId: S.optional(S.NullOr(__S(9632, __c301, 0))),
         }),
       ).annotate({ identifier: "SystemCreatedAcrAccount" });
     case 10:
       return S.suspend(() =>
         S.Struct({
-          systemCreatedAcrAccount: S.optional(S.NullOr(__S(9609, __c300, 9))),
+          systemCreatedAcrAccount: S.optional(S.NullOr(__S(9641, __c301, 9))),
         }),
       ).annotate({ identifier: "AcrDetails" });
     case 11:
-      return S.Array(__S(9610, __c300, 10));
+      return S.Array(__S(9642, __c301, 10));
     case 12:
       return S.suspend(() =>
         S.Struct({
           allowBlobPublicAccess: S.optional(S.Boolean),
-          armResourceId: S.optional(S.NullOr(__S(9600, __c300, 0))),
+          armResourceId: S.optional(S.NullOr(__S(9632, __c301, 0))),
           storageAccountHnsEnabled: S.optional(S.Boolean),
           storageAccountName: S.optional(S.NullOr(S.String)),
           storageAccountType: S.optional(S.NullOr(S.String)),
@@ -28657,37 +28664,37 @@ function __c300(j: number): any {
     case 13:
       return S.suspend(() =>
         S.Struct({
-          systemCreatedStorageAccount: S.optional(S.NullOr(__S(9612, __c300, 12))),
+          systemCreatedStorageAccount: S.optional(S.NullOr(__S(9644, __c301, 12))),
         }),
       ).annotate({ identifier: "StorageAccountDetails" });
     case 14:
-      return S.Array(__S(9613, __c300, 13));
+      return S.Array(__S(9645, __c301, 13));
     case 15:
       return S.suspend(() =>
         S.Struct({
-          acrDetails: S.optional(S.NullOr(__S(9611, __c300, 11))),
+          acrDetails: S.optional(S.NullOr(__S(9643, __c301, 11))),
           location: S.optional(S.NullOr(S.String)),
-          storageAccountDetails: S.optional(S.NullOr(__S(9614, __c300, 14))),
+          storageAccountDetails: S.optional(S.NullOr(__S(9646, __c301, 14))),
         }),
       ).annotate({ identifier: "RegistryRegionArmDetails" });
     case 16:
-      return S.Array(__S(9615, __c300, 15));
+      return S.Array(__S(9647, __c301, 15));
     case 17:
       return S.suspend(() =>
         S.Struct({
           discoveryUrl: S.optional(S.NullOr(S.String)),
           intellectualPropertyPublisher: S.optional(S.NullOr(S.String)),
-          managedResourceGroup: S.optional(S.NullOr(__S(9600, __c300, 0))),
-          managedResourceGroupSettings: S.optional(S.NullOr(__S(9603, __c300, 3))),
+          managedResourceGroup: S.optional(S.NullOr(__S(9632, __c301, 0))),
+          managedResourceGroupSettings: S.optional(S.NullOr(__S(9635, __c301, 3))),
           mlFlowRegistryUri: S.optional(S.NullOr(S.String)),
-          registryPrivateEndpointConnections: S.optional(S.NullOr(__S(9608, __c300, 8))),
+          registryPrivateEndpointConnections: S.optional(S.NullOr(__S(9640, __c301, 8))),
           publicNetworkAccess: S.optional(S.NullOr(S.String)),
-          regionDetails: S.optional(S.NullOr(__S(9616, __c300, 16))),
+          regionDetails: S.optional(S.NullOr(__S(9648, __c301, 16))),
         }),
       ).annotate({ identifier: "RegistryProperties" });
   }
 }
-function __c301(j: number): any {
+function __c302(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -28698,7 +28705,7 @@ function __c301(j: number): any {
           systemData: S.optional(__S(32, __c1, 0)),
           tags: S.optional(__S(96, __c3, 0)),
           location: S.String,
-          properties: __S(9617, __c300, 17),
+          properties: __S(9649, __c301, 17),
           identity: S.optional(__S(194, __c6, 2)),
           kind: S.optional(S.String),
           sku: S.optional(__S(224, __c7, 0)),
@@ -28706,7 +28713,7 @@ function __c301(j: number): any {
       ).annotate({ identifier: "GetRegistryResponse" });
   }
 }
-function __c302(j: number): any {
+function __c303(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -28715,8 +28722,8 @@ function __c302(j: number): any {
           agentCount: S.optional(S.NullOr(S.Number)),
           agentVmSize: S.optional(S.NullOr(S.String)),
           clusterPurpose: S.optional(S.String),
-          sslConfiguration: S.optional(S.NullOr(__S(9824, __c307, 0))),
-          aksNetworkingConfiguration: S.optional(S.NullOr(__S(9825, __c307, 1))),
+          sslConfiguration: S.optional(S.NullOr(__S(9856, __c308, 0))),
+          aksNetworkingConfiguration: S.optional(S.NullOr(__S(9857, __c308, 1))),
           loadBalancerType: S.optional(S.String),
           loadBalancerSubnet: S.optional(S.NullOr(S.String)),
         }),
@@ -28729,7 +28736,7 @@ function __c302(j: number): any {
           description: S.optional(S.NullOr(S.String)),
           resourceId: S.optional(S.NullOr(S.String)),
           disableLocalAuth: S.optional(S.Boolean),
-          properties: S.optional(__S(9664, __c302, 0)),
+          properties: S.optional(__S(9696, __c303, 0)),
         }),
       ).annotate({ identifier: "AKSInput" });
     case 2:
@@ -28738,11 +28745,11 @@ function __c302(j: number): any {
           osType: S.optional(S.String),
           vmSize: S.optional(S.String),
           vmPriority: S.optional(S.String),
-          virtualMachineImage: S.optional(S.NullOr(__S(9826, __c307, 2))),
+          virtualMachineImage: S.optional(S.NullOr(__S(9858, __c308, 2))),
           isolatedNetwork: S.optional(S.Boolean),
-          scaleSettings: S.optional(__S(9827, __c307, 3)),
-          userAccountCredentials: S.optional(S.NullOr(__S(9828, __c307, 4))),
-          subnet: S.optional(S.NullOr(__S(9826, __c307, 2))),
+          scaleSettings: S.optional(__S(9859, __c308, 3)),
+          userAccountCredentials: S.optional(S.NullOr(__S(9860, __c308, 4))),
+          subnet: S.optional(S.NullOr(__S(9858, __c308, 2))),
           remoteLoginPortPublicAccess: S.optional(S.String),
           enableNodePublicIp: S.optional(S.NullOr(S.Boolean)),
           propertyBag: S.optional(S.NullOr(S.Unknown)),
@@ -28756,7 +28763,7 @@ function __c302(j: number): any {
           description: S.optional(S.NullOr(S.String)),
           resourceId: S.optional(S.NullOr(S.String)),
           disableLocalAuth: S.optional(S.Boolean),
-          properties: S.optional(__S(9666, __c302, 2)),
+          properties: S.optional(__S(9698, __c303, 2)),
         }),
       ).annotate({ identifier: "AmlComputeInput" });
     case 4:
@@ -28772,32 +28779,32 @@ function __c302(j: number): any {
           status: S.optional(S.String),
           action: S.optional(S.String),
           triggerType: S.optional(S.String),
-          recurrence: S.optional(__S(9848, __c307, 24)),
-          cron: S.optional(__S(9849, __c307, 25)),
-          schedule: S.optional(__S(9850, __c307, 26)),
+          recurrence: S.optional(__S(9880, __c308, 24)),
+          cron: S.optional(__S(9881, __c308, 25)),
+          schedule: S.optional(__S(9882, __c308, 26)),
         }),
       ).annotate({ identifier: "ComputeStartStopScheduleInput" });
     case 6:
-      return S.Array(__S(9669, __c302, 5));
+      return S.Array(__S(9701, __c303, 5));
     case 7:
       return S.suspend(() =>
         S.Struct({
-          computeStartStop: S.optional(__S(9670, __c302, 6)),
+          computeStartStop: S.optional(__S(9702, __c303, 6)),
         }),
       ).annotate({ identifier: "ComputeSchedulesInput" });
     case 8:
       return S.suspend(() =>
         S.Struct({
           vmSize: S.optional(S.String),
-          subnet: S.optional(S.NullOr(__S(9826, __c307, 2))),
+          subnet: S.optional(S.NullOr(__S(9858, __c308, 2))),
           applicationSharingPolicy: S.optional(S.String),
-          sshSettings: S.optional(S.NullOr(__S(9668, __c302, 4))),
-          customServices: S.optional(S.NullOr(__S(9842, __c307, 18))),
+          sshSettings: S.optional(S.NullOr(__S(9700, __c303, 4))),
+          customServices: S.optional(S.NullOr(__S(9874, __c308, 18))),
           computeInstanceAuthorizationType: S.optional(S.NullOr(S.String)),
           enableSSO: S.optional(S.NullOr(S.Boolean)),
-          personalComputeInstanceSettings: S.optional(S.NullOr(__S(9844, __c307, 20))),
-          setupScripts: S.optional(S.NullOr(__S(9847, __c307, 23))),
-          schedules: S.optional(S.NullOr(__S(9671, __c302, 7))),
+          personalComputeInstanceSettings: S.optional(S.NullOr(__S(9876, __c308, 20))),
+          setupScripts: S.optional(S.NullOr(__S(9879, __c308, 23))),
+          schedules: S.optional(S.NullOr(__S(9703, __c303, 7))),
           idleTimeBeforeShutdown: S.optional(S.String),
           enableNodePublicIp: S.optional(S.NullOr(S.Boolean)),
         }),
@@ -28810,7 +28817,7 @@ function __c302(j: number): any {
           description: S.optional(S.NullOr(S.String)),
           resourceId: S.optional(S.NullOr(S.String)),
           disableLocalAuth: S.optional(S.Boolean),
-          properties: S.optional(__S(9672, __c302, 8)),
+          properties: S.optional(__S(9704, __c303, 8)),
         }),
       ).annotate({ identifier: "ComputeInstanceInput" });
     case 10:
@@ -28831,7 +28838,7 @@ function __c302(j: number): any {
           description: S.optional(S.NullOr(S.String)),
           resourceId: S.optional(S.NullOr(S.String)),
           disableLocalAuth: S.optional(S.Boolean),
-          properties: S.optional(__S(9851, __c307, 27)),
+          properties: S.optional(__S(9883, __c308, 27)),
         }),
       ).annotate({ identifier: "DataLakeAnalyticsInput" });
     case 12:
@@ -28842,7 +28849,7 @@ function __c302(j: number): any {
           description: S.optional(S.NullOr(S.String)),
           resourceId: S.optional(S.NullOr(S.String)),
           disableLocalAuth: S.optional(S.Boolean),
-          properties: S.optional(__S(9852, __c307, 28)),
+          properties: S.optional(__S(9884, __c308, 28)),
         }),
       ).annotate({ identifier: "DatabricksInput" });
     case 13:
@@ -28853,7 +28860,7 @@ function __c302(j: number): any {
           description: S.optional(S.NullOr(S.String)),
           resourceId: S.optional(S.NullOr(S.String)),
           disableLocalAuth: S.optional(S.Boolean),
-          properties: S.optional(__S(9853, __c307, 29)),
+          properties: S.optional(__S(9885, __c308, 29)),
         }),
       ).annotate({ identifier: "HDInsightInput" });
     case 14:
@@ -28864,7 +28871,7 @@ function __c302(j: number): any {
           description: S.optional(S.NullOr(S.String)),
           resourceId: S.optional(S.NullOr(S.String)),
           disableLocalAuth: S.optional(S.Boolean),
-          properties: S.optional(__S(9857, __c308, 1)),
+          properties: S.optional(__S(9889, __c309, 1)),
         }),
       ).annotate({ identifier: "KubernetesInput" });
     case 15:
@@ -28875,7 +28882,7 @@ function __c302(j: number): any {
           description: S.optional(S.NullOr(S.String)),
           resourceId: S.optional(S.NullOr(S.String)),
           disableLocalAuth: S.optional(S.Boolean),
-          properties: S.optional(__S(9860, __c308, 4)),
+          properties: S.optional(__S(9892, __c309, 4)),
         }),
       ).annotate({ identifier: "SynapseSparkInput" });
     case 16:
@@ -28886,21 +28893,21 @@ function __c302(j: number): any {
           description: S.optional(S.NullOr(S.String)),
           resourceId: S.optional(S.NullOr(S.String)),
           disableLocalAuth: S.optional(S.Boolean),
-          properties: S.optional(__S(9861, __c308, 5)),
+          properties: S.optional(__S(9893, __c309, 5)),
         }),
       ).annotate({ identifier: "VirtualMachineInput" });
     case 17:
       return S.Union([
-        __S(9665, __c302, 1),
-        __S(9667, __c302, 3),
-        __S(9673, __c302, 9),
-        __S(9674, __c302, 10),
-        __S(9675, __c302, 11),
-        __S(9676, __c302, 12),
-        __S(9677, __c302, 13),
-        __S(9678, __c302, 14),
-        __S(9679, __c302, 15),
-        __S(9680, __c302, 16),
+        __S(9697, __c303, 1),
+        __S(9699, __c303, 3),
+        __S(9705, __c303, 9),
+        __S(9706, __c303, 10),
+        __S(9707, __c303, 11),
+        __S(9708, __c303, 12),
+        __S(9709, __c303, 13),
+        __S(9710, __c303, 14),
+        __S(9711, __c303, 15),
+        __S(9712, __c303, 16),
       ]);
     case 18:
       return S.suspend(() =>
@@ -28909,7 +28916,7 @@ function __c302(j: number): any {
           resourceGroupName: S.String.pipe(T.Label()),
           workspaceName: S.String.pipe(T.Label()),
           computeName: S.String.pipe(T.Label()),
-          properties: S.optional(__S(9681, __c302, 17)),
+          properties: S.optional(__S(9713, __c303, 17)),
           location: S.optional(S.String),
           tags: S.optional(S.NullOr(__S(96, __c3, 0))),
           sku: S.optional(__S(224, __c7, 0)),
@@ -28919,7 +28926,7 @@ function __c302(j: number): any {
             method: "PUT",
             uri: "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.MachineLearningServices/workspaces/{workspaceName}/computes/{computeName}",
             code: 200,
-            apiVersion: "2026-09-01",
+            apiVersion: "2026-11-01",
           }),
         ),
       ).annotate({ identifier: "ComputeCreateOrUpdateRequest" });
@@ -28930,7 +28937,7 @@ function __c302(j: number): any {
           name: S.optional(S.String),
           type: S.optional(S.String),
           systemData: S.optional(__S(32, __c1, 0)),
-          properties: S.optional(__S(9904, __c309, 16)),
+          properties: S.optional(__S(9936, __c310, 16)),
           location: S.optional(S.String),
           tags: S.optional(S.NullOr(__S(96, __c3, 0))),
           sku: S.optional(__S(224, __c7, 0)),
@@ -28941,32 +28948,32 @@ function __c302(j: number): any {
       ).annotate({ identifier: "ComputeCreateOrUpdateResponse" });
   }
 }
-function __c303(j: number): any {
+function __c304(j: number): any {
   switch (j) {
     case 0:
       return S.Array(S.String);
   }
 }
-function __c304(j: number): any {
+function __c305(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          hours: __S(9760, __c305, 0),
-          minutes: __S(9760, __c305, 0),
-          monthDays: S.optional(S.NullOr(__S(9760, __c305, 0))),
-          weekDays: S.optional(S.NullOr(__S(9696, __c303, 0))),
+          hours: __S(9792, __c306, 0),
+          minutes: __S(9792, __c306, 0),
+          monthDays: S.optional(S.NullOr(__S(9792, __c306, 0))),
+          weekDays: S.optional(S.NullOr(__S(9728, __c304, 0))),
         }),
       ).annotate({ identifier: "ComputeRecurrenceSchedule" });
   }
 }
-function __c305(j: number): any {
+function __c306(j: number): any {
   switch (j) {
     case 0:
       return S.Array(S.Number);
   }
 }
-function __c306(j: number): any {
+function __c307(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -28979,7 +28986,7 @@ function __c306(j: number): any {
       ).annotate({ identifier: "VirtualMachineSshCredentials" });
   }
 }
-function __c307(j: number): any {
+function __c308(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -29045,7 +29052,7 @@ function __c307(j: number): any {
         ),
       ).annotate({ identifier: "EnvironmentVariable" });
     case 7:
-      return S.Record(S.String, __S(9830, __c307, 6));
+      return S.Record(S.String, __S(9862, __c308, 6));
     case 8:
       return S.suspend(() =>
         S.StructWithRest(
@@ -29066,7 +29073,7 @@ function __c307(j: number): any {
         }),
       ).annotate({ identifier: "Endpoint" });
     case 10:
-      return S.Array(__S(9833, __c307, 9));
+      return S.Array(__S(9865, __c308, 9));
     case 11:
       return S.suspend(() =>
         S.Struct({
@@ -29095,13 +29102,13 @@ function __c307(j: number): any {
           source: S.optional(S.String),
           target: S.optional(S.String),
           consistency: S.optional(S.NullOr(S.String)),
-          bind: S.optional(S.NullOr(__S(9835, __c307, 11))),
-          volume: S.optional(S.NullOr(__S(9836, __c307, 12))),
-          tmpfs: S.optional(S.NullOr(__S(9837, __c307, 13))),
+          bind: S.optional(S.NullOr(__S(9867, __c308, 11))),
+          volume: S.optional(S.NullOr(__S(9868, __c308, 12))),
+          tmpfs: S.optional(S.NullOr(__S(9869, __c308, 13))),
         }),
       ).annotate({ identifier: "VolumeDefinition" });
     case 15:
-      return S.Array(__S(9838, __c307, 14));
+      return S.Array(__S(9870, __c308, 14));
     case 16:
       return S.suspend(() =>
         S.Struct({
@@ -29115,18 +29122,18 @@ function __c307(j: number): any {
         S.StructWithRest(
           S.Struct({
             name: S.optional(S.String),
-            image: S.optional(__S(9829, __c307, 5)),
-            environmentVariables: S.optional(__S(9831, __c307, 7)),
-            docker: S.optional(S.NullOr(__S(9832, __c307, 8))),
-            endpoints: S.optional(__S(9834, __c307, 10)),
-            volumes: S.optional(__S(9839, __c307, 15)),
-            kernel: S.optional(__S(9840, __c307, 16)),
+            image: S.optional(__S(9861, __c308, 5)),
+            environmentVariables: S.optional(__S(9863, __c308, 7)),
+            docker: S.optional(S.NullOr(__S(9864, __c308, 8))),
+            endpoints: S.optional(__S(9866, __c308, 10)),
+            volumes: S.optional(__S(9871, __c308, 15)),
+            kernel: S.optional(__S(9872, __c308, 16)),
           }),
           [S.Record(S.String, S.Unknown)],
         ),
       ).annotate({ identifier: "CustomService" });
     case 18:
-      return S.Array(__S(9841, __c307, 17));
+      return S.Array(__S(9873, __c308, 17));
     case 19:
       return S.suspend(() =>
         S.Struct({
@@ -29137,7 +29144,7 @@ function __c307(j: number): any {
     case 20:
       return S.suspend(() =>
         S.Struct({
-          assignedUser: S.optional(__S(9843, __c307, 19)),
+          assignedUser: S.optional(__S(9875, __c308, 19)),
         }),
       ).annotate({ identifier: "PersonalComputeInstanceSettings" });
     case 21:
@@ -29152,14 +29159,14 @@ function __c307(j: number): any {
     case 22:
       return S.suspend(() =>
         S.Struct({
-          startupScript: S.optional(__S(9845, __c307, 21)),
-          creationScript: S.optional(__S(9845, __c307, 21)),
+          startupScript: S.optional(__S(9877, __c308, 21)),
+          creationScript: S.optional(__S(9877, __c308, 21)),
         }),
       ).annotate({ identifier: "ScriptsToExecute" });
     case 23:
       return S.suspend(() =>
         S.Struct({
-          scripts: S.optional(__S(9846, __c307, 22)),
+          scripts: S.optional(__S(9878, __c308, 22)),
         }),
       ).annotate({ identifier: "SetupScripts" });
     case 24:
@@ -29169,7 +29176,7 @@ function __c307(j: number): any {
           interval: S.optional(S.Number),
           startTime: S.optional(S.NullOr(S.String)),
           timeZone: S.optional(S.String),
-          schedule: S.optional(__S(9728, __c304, 0)),
+          schedule: S.optional(__S(9760, __c305, 0)),
         }),
       ).annotate({ identifier: "Recurrence" });
     case 25:
@@ -29206,7 +29213,7 @@ function __c307(j: number): any {
         S.Struct({
           sshPort: S.optional(S.Number),
           address: S.optional(S.String),
-          administratorAccount: S.optional(__S(9792, __c306, 0)),
+          administratorAccount: S.optional(__S(9824, __c307, 0)),
         }),
       ).annotate({ identifier: "HDInsightProperties" });
     case 30:
@@ -29220,15 +29227,15 @@ function __c307(j: number): any {
       return S.suspend(() =>
         S.Struct({
           nodeSelector: S.optional(S.NullOr(__S(64, __c2, 0))),
-          resources: S.optional(__S(9854, __c307, 30)),
+          resources: S.optional(__S(9886, __c308, 30)),
         }),
       ).annotate({ identifier: "InstanceTypeSchema" });
   }
 }
-function __c308(j: number): any {
+function __c309(j: number): any {
   switch (j) {
     case 0:
-      return S.Record(S.String, __S(9855, __c307, 31));
+      return S.Record(S.String, __S(9887, __c308, 31));
     case 1:
       return S.suspend(() =>
         S.Struct({
@@ -29239,7 +29246,7 @@ function __c308(j: number): any {
           vcName: S.optional(S.String),
           namespace: S.optional(S.String),
           defaultInstanceType: S.optional(S.String),
-          instanceTypes: S.optional(__S(9856, __c308, 0)),
+          instanceTypes: S.optional(__S(9888, __c309, 0)),
         }),
       ).annotate({ identifier: "KubernetesProperties" });
     case 2:
@@ -29260,8 +29267,8 @@ function __c308(j: number): any {
     case 4:
       return S.suspend(() =>
         S.Struct({
-          autoScaleProperties: S.optional(__S(9858, __c308, 2)),
-          autoPauseProperties: S.optional(__S(9859, __c308, 3)),
+          autoScaleProperties: S.optional(__S(9890, __c309, 2)),
+          autoPauseProperties: S.optional(__S(9891, __c309, 3)),
           sparkVersion: S.optional(S.String),
           nodeCount: S.optional(S.Number),
           nodeSize: S.optional(S.String),
@@ -29279,12 +29286,12 @@ function __c308(j: number): any {
           sshPort: S.optional(S.Number),
           notebookServerPort: S.optional(S.Number),
           address: S.optional(S.String),
-          administratorAccount: S.optional(__S(9792, __c306, 0)),
+          administratorAccount: S.optional(__S(9824, __c307, 0)),
           isNotebookInstanceCompute: S.optional(S.Boolean),
         }),
       ).annotate({ identifier: "VirtualMachineSchemaProperties" });
     case 6:
-      return S.Array(/*@__PURE__*/ S.suspend(() => __S(9865, __c308, 9)));
+      return S.Array(/*@__PURE__*/ S.suspend(() => __S(9897, __c309, 9)));
     case 7:
       return S.suspend(() =>
         S.Struct({
@@ -29293,25 +29300,25 @@ function __c308(j: number): any {
         }),
       ).annotate({ identifier: "ErrorAdditionalInfo" });
     case 8:
-      return S.Array(__S(9863, __c308, 7));
+      return S.Array(__S(9895, __c309, 7));
     case 9:
       return S.suspend(() =>
         S.Struct({
           code: S.optional(S.String),
           message: S.optional(S.String),
           target: S.optional(S.String),
-          details: S.optional(__S(9862, __c308, 6)),
-          additionalInfo: S.optional(__S(9864, __c308, 8)),
+          details: S.optional(__S(9894, __c309, 6)),
+          additionalInfo: S.optional(__S(9896, __c309, 8)),
         }),
       ).annotate({ identifier: "ErrorDetail" });
     case 10:
       return S.suspend(() =>
         S.Struct({
-          error: S.optional(__S(9865, __c308, 9)),
+          error: S.optional(__S(9897, __c309, 9)),
         }),
       ).annotate({ identifier: "AKSProvisioningErrorsItem" });
     case 11:
-      return S.Array(__S(9866, __c308, 10));
+      return S.Array(__S(9898, __c309, 10));
     case 12:
       return S.suspend(() =>
         S.Struct({
@@ -29321,17 +29328,17 @@ function __c308(j: number): any {
         }),
       ).annotate({ identifier: "SystemService" });
     case 13:
-      return S.Array(__S(9868, __c308, 12));
+      return S.Array(__S(9900, __c309, 12));
     case 14:
       return S.suspend(() =>
         S.Struct({
           clusterFqdn: S.optional(S.NullOr(S.String)),
-          systemServices: S.optional(S.NullOr(__S(9869, __c308, 13))),
+          systemServices: S.optional(S.NullOr(__S(9901, __c309, 13))),
           agentCount: S.optional(S.NullOr(S.Number)),
           agentVmSize: S.optional(S.NullOr(S.String)),
           clusterPurpose: S.optional(S.String),
-          sslConfiguration: S.optional(S.NullOr(__S(9824, __c307, 0))),
-          aksNetworkingConfiguration: S.optional(S.NullOr(__S(9825, __c307, 1))),
+          sslConfiguration: S.optional(S.NullOr(__S(9856, __c308, 0))),
+          aksNetworkingConfiguration: S.optional(S.NullOr(__S(9857, __c308, 1))),
           loadBalancerType: S.optional(S.String),
           loadBalancerSubnet: S.optional(S.NullOr(S.String)),
         }),
@@ -29346,10 +29353,10 @@ function __c308(j: number): any {
           createdOn: S.optional(S.String),
           modifiedOn: S.optional(S.String),
           resourceId: S.optional(S.NullOr(S.String)),
-          provisioningErrors: S.optional(S.NullOr(__S(9867, __c308, 11))),
+          provisioningErrors: S.optional(S.NullOr(__S(9899, __c309, 11))),
           isAttachedCompute: S.optional(S.Boolean),
           disableLocalAuth: S.optional(S.Boolean),
-          properties: S.optional(__S(9870, __c308, 14)),
+          properties: S.optional(__S(9902, __c309, 14)),
         }),
       ).annotate({ identifier: "AKS" });
     case 16:
@@ -29369,18 +29376,18 @@ function __c308(j: number): any {
           osType: S.optional(S.String),
           vmSize: S.optional(S.String),
           vmPriority: S.optional(S.String),
-          virtualMachineImage: S.optional(S.NullOr(__S(9826, __c307, 2))),
+          virtualMachineImage: S.optional(S.NullOr(__S(9858, __c308, 2))),
           isolatedNetwork: S.optional(S.Boolean),
-          scaleSettings: S.optional(__S(9827, __c307, 3)),
-          userAccountCredentials: S.optional(S.NullOr(__S(9828, __c307, 4))),
-          subnet: S.optional(S.NullOr(__S(9826, __c307, 2))),
+          scaleSettings: S.optional(__S(9859, __c308, 3)),
+          userAccountCredentials: S.optional(S.NullOr(__S(9860, __c308, 4))),
+          subnet: S.optional(S.NullOr(__S(9858, __c308, 2))),
           remoteLoginPortPublicAccess: S.optional(S.String),
           allocationState: S.optional(S.String),
           allocationStateTransitionTime: S.optional(S.String),
-          errors: S.optional(S.NullOr(__S(9867, __c308, 11))),
+          errors: S.optional(S.NullOr(__S(9899, __c309, 11))),
           currentNodeCount: S.optional(S.NullOr(S.Number)),
           targetNodeCount: S.optional(S.NullOr(S.Number)),
-          nodeStateCounts: S.optional(S.NullOr(__S(9872, __c308, 16))),
+          nodeStateCounts: S.optional(S.NullOr(__S(9904, __c309, 16))),
           enableNodePublicIp: S.optional(S.NullOr(S.Boolean)),
           propertyBag: S.optional(S.NullOr(S.Unknown)),
         }),
@@ -29395,10 +29402,10 @@ function __c308(j: number): any {
           createdOn: S.optional(S.String),
           modifiedOn: S.optional(S.String),
           resourceId: S.optional(S.NullOr(S.String)),
-          provisioningErrors: S.optional(S.NullOr(__S(9867, __c308, 11))),
+          provisioningErrors: S.optional(S.NullOr(__S(9899, __c309, 11))),
           isAttachedCompute: S.optional(S.Boolean),
           disableLocalAuth: S.optional(S.Boolean),
-          properties: S.optional(__S(9873, __c308, 17)),
+          properties: S.optional(__S(9905, __c309, 17)),
         }),
       ).annotate({ identifier: "AmlCompute" });
     case 19:
@@ -29417,7 +29424,7 @@ function __c308(j: number): any {
           latestPatchTime: S.optional(S.String),
           rebootPending: S.optional(S.Boolean),
           scheduledRebootTime: S.optional(S.String),
-          osPatchingErrors: S.optional(S.NullOr(__S(9867, __c308, 11))),
+          osPatchingErrors: S.optional(S.NullOr(__S(9899, __c309, 11))),
         }),
       ).annotate({ identifier: "OsPatchingStatus" });
     case 21:
@@ -29426,7 +29433,7 @@ function __c308(j: number): any {
           currentImageVersion: S.optional(S.String),
           latestImageVersion: S.optional(S.String),
           isLatestOsImageVersion: S.optional(S.Boolean),
-          osPatchingStatus: S.optional(__S(9876, __c308, 20)),
+          osPatchingStatus: S.optional(__S(9908, __c309, 20)),
         }),
       ).annotate({ identifier: "ImageMetadata" });
     case 22:
@@ -29444,7 +29451,7 @@ function __c308(j: number): any {
         }),
       ).annotate({ identifier: "ComputeInstanceApplication" });
     case 24:
-      return S.Array(__S(9879, __c308, 23));
+      return S.Array(__S(9911, __c309, 23));
     case 25:
       return S.suspend(() =>
         S.Struct({
@@ -29470,17 +29477,17 @@ function __c308(j: number): any {
           status: S.optional(S.String),
           action: S.optional(S.String),
           triggerType: S.optional(S.String),
-          recurrence: S.optional(__S(9848, __c307, 24)),
-          cron: S.optional(__S(9849, __c307, 25)),
-          schedule: S.optional(__S(9850, __c307, 26)),
+          recurrence: S.optional(__S(9880, __c308, 24)),
+          cron: S.optional(__S(9881, __c308, 25)),
+          schedule: S.optional(__S(9882, __c308, 26)),
         }),
       ).annotate({ identifier: "ComputeStartStopSchedule" });
     case 28:
-      return S.Array(__S(9883, __c308, 27));
+      return S.Array(__S(9915, __c309, 27));
     case 29:
       return S.suspend(() =>
         S.Struct({
-          computeStartStop: S.optional(__S(9884, __c308, 28)),
+          computeStartStop: S.optional(__S(9916, __c309, 28)),
         }),
       ).annotate({ identifier: "ComputeSchedules" });
     case 30:
@@ -29494,7 +29501,7 @@ function __c308(j: number): any {
       return S.Array(S.Unknown);
   }
 }
-function __c309(j: number): any {
+function __c310(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -29503,12 +29510,12 @@ function __c309(j: number): any {
           autosave: S.optional(S.String),
           gpu: S.optional(S.String),
           network: S.optional(S.String),
-          environment: S.optional(__S(9886, __c308, 30)),
-          services: S.optional(__S(9887, __c308, 31)),
+          environment: S.optional(__S(9918, __c309, 30)),
+          services: S.optional(__S(9919, __c309, 31)),
         }),
       ).annotate({ identifier: "ComputeInstanceContainer" });
     case 1:
-      return S.Array(__S(9888, __c309, 0));
+      return S.Array(__S(9920, __c310, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
@@ -29519,7 +29526,7 @@ function __c309(j: number): any {
         }),
       ).annotate({ identifier: "ComputeInstanceDataDisk" });
     case 3:
-      return S.Array(__S(9890, __c309, 2));
+      return S.Array(__S(9922, __c310, 2));
     case 4:
       return S.suspend(() =>
         S.Struct({
@@ -29536,7 +29543,7 @@ function __c309(j: number): any {
         }),
       ).annotate({ identifier: "ComputeInstanceDataMount" });
     case 5:
-      return S.Array(__S(9892, __c309, 4));
+      return S.Array(__S(9924, __c310, 4));
     case 6:
       return S.suspend(() =>
         S.Struct({
@@ -29547,28 +29554,28 @@ function __c309(j: number): any {
       return S.suspend(() =>
         S.Struct({
           vmSize: S.optional(S.String),
-          subnet: S.optional(S.NullOr(__S(9826, __c307, 2))),
+          subnet: S.optional(S.NullOr(__S(9858, __c308, 2))),
           applicationSharingPolicy: S.optional(S.String),
-          sshSettings: S.optional(S.NullOr(__S(9875, __c308, 19))),
-          customServices: S.optional(S.NullOr(__S(9842, __c307, 18))),
-          osImageMetadata: S.optional(__S(9877, __c308, 21)),
-          connectivityEndpoints: S.optional(__S(9878, __c308, 22)),
-          applications: S.optional(__S(9880, __c308, 24)),
-          createdBy: S.optional(__S(9881, __c308, 25)),
-          errors: S.optional(__S(9867, __c308, 11)),
+          sshSettings: S.optional(S.NullOr(__S(9907, __c309, 19))),
+          customServices: S.optional(S.NullOr(__S(9874, __c308, 18))),
+          osImageMetadata: S.optional(__S(9909, __c309, 21)),
+          connectivityEndpoints: S.optional(__S(9910, __c309, 22)),
+          applications: S.optional(__S(9912, __c309, 24)),
+          createdBy: S.optional(__S(9913, __c309, 25)),
+          errors: S.optional(__S(9899, __c309, 11)),
           state: S.optional(S.String),
           computeInstanceAuthorizationType: S.optional(S.NullOr(S.String)),
           enableSSO: S.optional(S.NullOr(S.Boolean)),
-          personalComputeInstanceSettings: S.optional(S.NullOr(__S(9844, __c307, 20))),
-          setupScripts: S.optional(S.NullOr(__S(9847, __c307, 23))),
-          lastOperation: S.optional(S.NullOr(__S(9882, __c308, 26))),
-          schedules: S.optional(S.NullOr(__S(9885, __c308, 29))),
+          personalComputeInstanceSettings: S.optional(S.NullOr(__S(9876, __c308, 20))),
+          setupScripts: S.optional(S.NullOr(__S(9879, __c308, 23))),
+          lastOperation: S.optional(S.NullOr(__S(9914, __c309, 26))),
+          schedules: S.optional(S.NullOr(__S(9917, __c309, 29))),
           idleTimeBeforeShutdown: S.optional(S.String),
           enableNodePublicIp: S.optional(S.NullOr(S.Boolean)),
-          containers: S.optional(S.NullOr(__S(9889, __c309, 1))),
-          dataDisks: S.optional(S.NullOr(__S(9891, __c309, 3))),
-          dataMounts: S.optional(S.NullOr(__S(9893, __c309, 5))),
-          versions: S.optional(__S(9894, __c309, 6)),
+          containers: S.optional(S.NullOr(__S(9921, __c310, 1))),
+          dataDisks: S.optional(S.NullOr(__S(9923, __c310, 3))),
+          dataMounts: S.optional(S.NullOr(__S(9925, __c310, 5))),
+          versions: S.optional(__S(9926, __c310, 6)),
         }),
       ).annotate({ identifier: "ComputeInstanceProperties" });
     case 8:
@@ -29581,10 +29588,10 @@ function __c309(j: number): any {
           createdOn: S.optional(S.String),
           modifiedOn: S.optional(S.String),
           resourceId: S.optional(S.NullOr(S.String)),
-          provisioningErrors: S.optional(S.NullOr(__S(9867, __c308, 11))),
+          provisioningErrors: S.optional(S.NullOr(__S(9899, __c309, 11))),
           isAttachedCompute: S.optional(S.Boolean),
           disableLocalAuth: S.optional(S.Boolean),
-          properties: S.optional(__S(9895, __c309, 7)),
+          properties: S.optional(__S(9927, __c310, 7)),
         }),
       ).annotate({ identifier: "ComputeInstance" });
     case 9:
@@ -29597,7 +29604,7 @@ function __c309(j: number): any {
           createdOn: S.optional(S.String),
           modifiedOn: S.optional(S.String),
           resourceId: S.optional(S.NullOr(S.String)),
-          provisioningErrors: S.optional(S.NullOr(__S(9867, __c308, 11))),
+          provisioningErrors: S.optional(S.NullOr(__S(9899, __c309, 11))),
           isAttachedCompute: S.optional(S.Boolean),
           disableLocalAuth: S.optional(S.Boolean),
         }),
@@ -29612,10 +29619,10 @@ function __c309(j: number): any {
           createdOn: S.optional(S.String),
           modifiedOn: S.optional(S.String),
           resourceId: S.optional(S.NullOr(S.String)),
-          provisioningErrors: S.optional(S.NullOr(__S(9867, __c308, 11))),
+          provisioningErrors: S.optional(S.NullOr(__S(9899, __c309, 11))),
           isAttachedCompute: S.optional(S.Boolean),
           disableLocalAuth: S.optional(S.Boolean),
-          properties: S.optional(__S(9851, __c307, 27)),
+          properties: S.optional(__S(9883, __c308, 27)),
         }),
       ).annotate({ identifier: "DataLakeAnalytics" });
     case 11:
@@ -29628,10 +29635,10 @@ function __c309(j: number): any {
           createdOn: S.optional(S.String),
           modifiedOn: S.optional(S.String),
           resourceId: S.optional(S.NullOr(S.String)),
-          provisioningErrors: S.optional(S.NullOr(__S(9867, __c308, 11))),
+          provisioningErrors: S.optional(S.NullOr(__S(9899, __c309, 11))),
           isAttachedCompute: S.optional(S.Boolean),
           disableLocalAuth: S.optional(S.Boolean),
-          properties: S.optional(__S(9852, __c307, 28)),
+          properties: S.optional(__S(9884, __c308, 28)),
         }),
       ).annotate({ identifier: "Databricks" });
     case 12:
@@ -29644,10 +29651,10 @@ function __c309(j: number): any {
           createdOn: S.optional(S.String),
           modifiedOn: S.optional(S.String),
           resourceId: S.optional(S.NullOr(S.String)),
-          provisioningErrors: S.optional(S.NullOr(__S(9867, __c308, 11))),
+          provisioningErrors: S.optional(S.NullOr(__S(9899, __c309, 11))),
           isAttachedCompute: S.optional(S.Boolean),
           disableLocalAuth: S.optional(S.Boolean),
-          properties: S.optional(__S(9853, __c307, 29)),
+          properties: S.optional(__S(9885, __c308, 29)),
         }),
       ).annotate({ identifier: "HDInsight" });
     case 13:
@@ -29660,10 +29667,10 @@ function __c309(j: number): any {
           createdOn: S.optional(S.String),
           modifiedOn: S.optional(S.String),
           resourceId: S.optional(S.NullOr(S.String)),
-          provisioningErrors: S.optional(S.NullOr(__S(9867, __c308, 11))),
+          provisioningErrors: S.optional(S.NullOr(__S(9899, __c309, 11))),
           isAttachedCompute: S.optional(S.Boolean),
           disableLocalAuth: S.optional(S.Boolean),
-          properties: S.optional(__S(9857, __c308, 1)),
+          properties: S.optional(__S(9889, __c309, 1)),
         }),
       ).annotate({ identifier: "Kubernetes" });
     case 14:
@@ -29676,10 +29683,10 @@ function __c309(j: number): any {
           createdOn: S.optional(S.String),
           modifiedOn: S.optional(S.String),
           resourceId: S.optional(S.NullOr(S.String)),
-          provisioningErrors: S.optional(S.NullOr(__S(9867, __c308, 11))),
+          provisioningErrors: S.optional(S.NullOr(__S(9899, __c309, 11))),
           isAttachedCompute: S.optional(S.Boolean),
           disableLocalAuth: S.optional(S.Boolean),
-          properties: S.optional(__S(9860, __c308, 4)),
+          properties: S.optional(__S(9892, __c309, 4)),
         }),
       ).annotate({ identifier: "SynapseSpark" });
     case 15:
@@ -29692,28 +29699,28 @@ function __c309(j: number): any {
           createdOn: S.optional(S.String),
           modifiedOn: S.optional(S.String),
           resourceId: S.optional(S.NullOr(S.String)),
-          provisioningErrors: S.optional(S.NullOr(__S(9867, __c308, 11))),
+          provisioningErrors: S.optional(S.NullOr(__S(9899, __c309, 11))),
           isAttachedCompute: S.optional(S.Boolean),
           disableLocalAuth: S.optional(S.Boolean),
-          properties: S.optional(__S(9861, __c308, 5)),
+          properties: S.optional(__S(9893, __c309, 5)),
         }),
       ).annotate({ identifier: "VirtualMachine" });
     case 16:
       return S.Union([
-        __S(9871, __c308, 15),
-        __S(9874, __c308, 18),
-        __S(9896, __c309, 8),
-        __S(9897, __c309, 9),
-        __S(9898, __c309, 10),
-        __S(9899, __c309, 11),
-        __S(9900, __c309, 12),
-        __S(9901, __c309, 13),
-        __S(9902, __c309, 14),
         __S(9903, __c309, 15),
+        __S(9906, __c309, 18),
+        __S(9928, __c310, 8),
+        __S(9929, __c310, 9),
+        __S(9930, __c310, 10),
+        __S(9931, __c310, 11),
+        __S(9932, __c310, 12),
+        __S(9933, __c310, 13),
+        __S(9934, __c310, 14),
+        __S(9935, __c310, 15),
       ]);
   }
 }
-function __c310(j: number): any {
+function __c311(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -29727,13 +29734,13 @@ function __c310(j: number): any {
             method: "GET",
             uri: "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.MachineLearningServices/registries/{registryName}/codes/{codeName}",
             code: 200,
-            apiVersion: "2026-09-01",
+            apiVersion: "2026-11-01",
           }),
         ),
       ).annotate({ identifier: "GetRegistryCodeContainerRequest" });
   }
 }
-function __c311(j: number): any {
+function __c312(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -29748,13 +29755,13 @@ function __c311(j: number): any {
             method: "GET",
             uri: "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.MachineLearningServices/registries/{registryName}/codes/{codeName}/versions/{version}",
             code: 200,
-            apiVersion: "2026-09-01",
+            apiVersion: "2026-11-01",
           }),
         ),
       ).annotate({ identifier: "GetRegistryCodeVersionRequest" });
   }
 }
-function __c312(j: number): any {
+function __c313(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -29768,13 +29775,13 @@ function __c312(j: number): any {
             method: "GET",
             uri: "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.MachineLearningServices/registries/{registryName}/components/{componentName}",
             code: 200,
-            apiVersion: "2026-09-01",
+            apiVersion: "2026-11-01",
           }),
         ),
       ).annotate({ identifier: "GetRegistryComponentContainerRequest" });
   }
 }
-function __c313(j: number): any {
+function __c314(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -29789,13 +29796,13 @@ function __c313(j: number): any {
             method: "GET",
             uri: "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.MachineLearningServices/registries/{registryName}/components/{componentName}/versions/{version}",
             code: 200,
-            apiVersion: "2026-09-01",
+            apiVersion: "2026-11-01",
           }),
         ),
       ).annotate({ identifier: "GetRegistryComponentVersionRequest" });
   }
 }
-function __c314(j: number): any {
+function __c315(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -29809,13 +29816,13 @@ function __c314(j: number): any {
             method: "GET",
             uri: "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.MachineLearningServices/registries/{registryName}/data/{name}",
             code: 200,
-            apiVersion: "2026-09-01",
+            apiVersion: "2026-11-01",
           }),
         ),
       ).annotate({ identifier: "GetRegistryDataContainerRequest" });
   }
 }
-function __c315(j: number): any {
+function __c316(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -29832,7 +29839,7 @@ function __c315(j: number): any {
             method: "POST",
             uri: "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.MachineLearningServices/registries/{registryName}/datareferences/{name}/versions/{version}",
             code: 200,
-            apiVersion: "2026-09-01",
+            apiVersion: "2026-11-01",
           }),
         ),
       ).annotate({ identifier: "GetRegistryDataReferenceBlobReferenceSASRequest" });
@@ -29862,36 +29869,29 @@ function __c315(j: number): any {
         }),
       ).annotate({ identifier: "ManagedIdentityCredential" });
     case 4:
-      return S.suspend(() =>
-        S.Struct({
-          credentialType: S.String,
-          sasUri: S.optional(S.NullOr(S.String)),
-        }),
-      ).annotate({ identifier: "SASCredential" });
-    case 5:
       return S.Union([
-        __S(10081, __c315, 1),
-        __S(10082, __c315, 2),
-        __S(10083, __c315, 3),
-        __S(10084, __c315, 4),
+        __S(10113, __c316, 1),
+        __S(10114, __c316, 2),
+        __S(10115, __c316, 3),
+        __S(7040, __c220, 0),
       ]);
-    case 6:
+    case 5:
       return S.suspend(() =>
         S.Struct({
           blobUri: S.optional(S.NullOr(S.String)),
-          credential: S.optional(S.NullOr(__S(10085, __c315, 5))),
+          credential: S.optional(S.NullOr(__S(10116, __c316, 4))),
           storageAccountArmId: S.optional(S.NullOr(S.String)),
         }),
       ).annotate({ identifier: "GetBlobReferenceForConsumptionDto" });
-    case 7:
+    case 6:
       return S.suspend(() =>
         S.Struct({
-          blobReferenceForConsumption: S.optional(S.NullOr(__S(10086, __c315, 6))),
+          blobReferenceForConsumption: S.optional(S.NullOr(__S(10117, __c316, 5))),
         }),
       ).annotate({ identifier: "GetBlobReferenceSASResponseDto" });
   }
 }
-function __c316(j: number): any {
+function __c317(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -29906,13 +29906,13 @@ function __c316(j: number): any {
             method: "GET",
             uri: "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.MachineLearningServices/registries/{registryName}/data/{name}/versions/{version}",
             code: 200,
-            apiVersion: "2026-09-01",
+            apiVersion: "2026-11-01",
           }),
         ),
       ).annotate({ identifier: "GetRegistryDataVersionRequest" });
   }
 }
-function __c317(j: number): any {
+function __c318(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -29926,13 +29926,13 @@ function __c317(j: number): any {
             method: "GET",
             uri: "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.MachineLearningServices/registries/{registryName}/environments/{environmentName}",
             code: 200,
-            apiVersion: "2026-09-01",
+            apiVersion: "2026-11-01",
           }),
         ),
       ).annotate({ identifier: "GetRegistryEnvironmentContainerRequest" });
   }
 }
-function __c318(j: number): any {
+function __c319(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -29947,13 +29947,13 @@ function __c318(j: number): any {
             method: "GET",
             uri: "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.MachineLearningServices/registries/{registryName}/environments/{environmentName}/versions/{version}",
             code: 200,
-            apiVersion: "2026-09-01",
+            apiVersion: "2026-11-01",
           }),
         ),
       ).annotate({ identifier: "GetRegistryEnvironmentVersionRequest" });
   }
 }
-function __c319(j: number): any {
+function __c320(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -29967,7 +29967,7 @@ function __c319(j: number): any {
             method: "GET",
             uri: "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.MachineLearningServices/registries/{registryName}/models/{modelName}",
             code: 200,
-            apiVersion: "2026-09-01",
+            apiVersion: "2026-11-01",
           }),
         ),
       ).annotate({ identifier: "GetRegistryModelContainerRequest" });

@@ -19,3 +19,17 @@ packages/core/test/send-redirect.test.ts > undici client a 303 turns a POST into
 packages/core/test/send-redirect.test.ts > undici client a 307 keeps the method and the body
 packages/core/test/send-redirect.test.ts > undici client a 307 with a spent stream body is the response
 packages/core/test/send-redirect.test.ts > undici client after 5 hops the last 3xx is the response
+packages/core/test/send-credentials.test.ts > undici client a successful request sends the real credentials
+packages/core/test/send-credentials.test.ts > undici client a dropped body read as text fails without the credentials
+packages/core/test/send-credentials.test.ts > undici client a dropped body read as json fails without the credentials
+packages/core/test/send-credentials.test.ts > undici client a dropped body read as arrayBuffer fails without the credentials
+packages/core/test/send-credentials.test.ts > undici client a dropped body read as stream fails without the credentials
+packages/core/test/send-credentials.test.ts > undici client a retry sends the original JSON body again
+packages/core/test/send-credentials.test.ts > undici client a retry sends the original form body again
+packages/core/test/send-credentials.test.ts > undici client a retry sends the original text body again
+packages/core/test/send-credentials.test.ts > undici client a retry sends the original raw body again
+packages/core/test/send-credentials.test.ts > undici client a dropped body fails without the URL's path, query and hash
+
+# Bun 1.4.4's `node:http2` sends a `proxy-connection` header, which Node and
+# Bun 1.5.0 refuse in `session.request()`.
+packages/core/test/grpc-transport-headers.test.ts > a header node:http2 refuses is a transport error

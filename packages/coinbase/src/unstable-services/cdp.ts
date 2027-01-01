@@ -38,6 +38,8 @@ export type Metadata = { [key: string]: string | undefined };
 export interface ApproveWalletMandateRequest {
   /** The unique identifier of the mandate to approve. */
   mandateId: string;
+  /** An optional string request header for making requests safely retryable. When included, duplicate requests with the same key will return identical responses. Refer to our [Idempotency docs](https://docs.cdp.coinbase.com/api-reference/v2/idempotency) for more information on using idempotency keys. */
+  xIdempotencyKey?: string | undefined;
   /** The identifier of the chosen option. Must match an `optionId` from the **Get wallet approval options** response. */
   optionId: string;
   /** The processed payloads from the customer, corresponding to the payloads in the selected option. */
@@ -109,6 +111,8 @@ export interface Approval {
 export interface CancelMandateRequest {
   /** The unique identifier of the mandate to cancel. */
   mandateId: string;
+  /** An optional string request header for making requests safely retryable. When included, duplicate requests with the same key will return identical responses. Refer to our [Idempotency docs](https://docs.cdp.coinbase.com/api-reference/v2/idempotency) for more information on using idempotency keys. */
+  xIdempotencyKey?: string | undefined;
   /** An optional human-readable reason for canceling the mandate. */
   reason?: string | undefined;
 }
@@ -408,6 +412,8 @@ export interface Compliance {
   requesterIpAddress?: string | undefined;
 }
 export interface CreateCustomerRequest {
+  /** An optional string request header for making requests safely retryable. When included, duplicate requests with the same key will return identical responses. Refer to our [Idempotency docs](https://docs.cdp.coinbase.com/api-reference/v2/idempotency) for more information on using idempotency keys. */
+  xIdempotencyKey?: string | undefined;
   /** The type of the customer. Required on create; accepted but ignored on update. */
   type: CustomerType | (string & {});
   /** Capabilities to request for the customer. */
@@ -603,6 +609,8 @@ export type CreateDepositDestinationRequest =
   | CreateCryptoDepositDestinationRequest
   | CreateFiatDepositDestinationRequest;
 export interface CreateDepositDestinationRequest2 {
+  /** An optional string request header for making requests safely retryable. When included, duplicate requests with the same key will return identical responses. Refer to our [Idempotency docs](https://docs.cdp.coinbase.com/api-reference/v2/idempotency) for more information on using idempotency keys. */
+  xIdempotencyKey?: string | undefined;
   body: CreateDepositDestinationRequest;
 }
 /** The type of deposit destination. */
@@ -679,6 +687,8 @@ export type CreateDepositDestinationResponse = DepositDestination;
 /** The network on which to perform the swap. */
 export type EvmSwapsNetwork = "base" | "ethereum" | "arbitrum" | "optimism" | "polygon";
 export interface CreateEvmSwapQuoteRequest {
+  /** An optional string request header for making requests safely retryable. When included, duplicate requests with the same key will return identical responses. Refer to our [Idempotency docs](https://docs.cdp.coinbase.com/api-reference/v2/idempotency) for more information on using idempotency keys. */
+  xIdempotencyKey?: string | undefined;
   network: EvmSwapsNetwork | (string & {});
   /** The 0x-prefixed contract address of the token to receive. */
   toToken: string;
@@ -803,6 +813,8 @@ export interface SwapUnavailableResponse {
 export type CreateSwapQuoteResponseWrapper = CreateSwapQuoteResponse | SwapUnavailableResponse;
 export type CreateEvmSwapQuoteResponse = CreateSwapQuoteResponseWrapper;
 export interface CreateMandateRequest {
+  /** An optional string request header for making requests safely retryable. When included, duplicate requests with the same key will return identical responses. Refer to our [Idempotency docs](https://docs.cdp.coinbase.com/api-reference/v2/idempotency) for more information on using idempotency keys. */
+  xIdempotencyKey?: string | undefined;
   /** The unit of account the mandate's `policy` caps are denominated in (e.g., `500` means 500 of this asset). Fixed at creation. This is only the denomination for the limits; the funding `source` may hold a different asset (for example, limits in `usdc` against a `usdt` source). Each authorization's amount is converted into this asset at authorization time to evaluate the caps, so the caps are always enforced in a single denomination. */
   asset: string;
   /** Optional. Omit or send `{}` to default to a Coinbase-configured monthly max. If you set `maxPerPeriod`, include both `amount` and `period`. */
@@ -822,6 +834,8 @@ export interface TopUpCustomerDisplayInput {
   merchantName?: string | undefined;
 }
 export interface CreateTopUpLinkRequest {
+  /** An optional string request header for making requests safely retryable. When included, duplicate requests with the same key will return identical responses. Refer to our [Idempotency docs](https://docs.cdp.coinbase.com/api-reference/v2/idempotency) for more information on using idempotency keys. */
+  xIdempotencyKey?: string | undefined;
   /** The merchant-provided initial suggested net amount to add, denominated in `asset`. The suggestion remains fixed on the created link and is not recomputed from `orderTotalAmount` or the payer's current available balance. The payer can adjust the amount they add in the hosted flow. Fiat fees are outside this value. Positive and nonzero, with at most two fractional digits. */
   topUpAmount: unknown;
   /** The total balance, denominated in `asset`, that the merchant expects the payer to need to complete the order. When supplied, the hosted Top-Up page shows the order total and the payer's current available balance, and computes the remaining shortfall from those values. This live shortfall is presentation context: it is separate from `topUpAmount` and does not replace, change, or limit that fixed suggestion. */
@@ -960,6 +974,8 @@ export interface TravelRule {
   beneficiary?: TravelRuleBeneficiary | undefined;
 }
 export interface CreateTransferRequest {
+  /** An optional string request header for making requests safely retryable. When included, duplicate requests with the same key will return identical responses. Refer to our [Idempotency docs](https://docs.cdp.coinbase.com/api-reference/v2/idempotency) for more information on using idempotency keys. */
+  xIdempotencyKey?: string | undefined;
   source: TransfersAccount;
   target: TransferTarget;
   /** The amount of the transfer, as a decimal string in standard unit denomination of the asset specified by `asset` (e.g., "100.00" for 100 USD, "0.05" for 0.05 ETH). */
@@ -1177,11 +1193,15 @@ export interface X402McpResponse {
 export interface DeleteCustomerRequest {
   /** The ID of the customer. */
   customerId: string;
+  /** An optional string request header for making requests safely retryable. When included, duplicate requests with the same key will return identical responses. Refer to our [Idempotency docs](https://docs.cdp.coinbase.com/api-reference/v2/idempotency) for more information on using idempotency keys. */
+  xIdempotencyKey?: string | undefined;
 }
 export interface DeleteCustomerResponse {}
 export interface DepositToVaultWithEvmAccountRequest {
   /** The 0x-prefixed address of the EVM account to deposit from. */
   address: string;
+  /** An optional string request header for making requests safely retryable. When included, duplicate requests with the same key will return identical responses. Refer to our [Idempotency docs](https://docs.cdp.coinbase.com/api-reference/v2/idempotency) for more information on using idempotency keys. */
+  xIdempotencyKey?: string | undefined;
   vaultId?: string | undefined;
   amount?: string | undefined;
   receiver?: string | undefined;
@@ -1197,6 +1217,8 @@ export type PaymasterContext = { [key: string]: unknown | undefined };
 export interface DepositToVaultWithEvmSmartAccountRequest {
   /** The 0x-prefixed address of the EVM Smart Account to deposit from. */
   address: string;
+  /** An optional string request header for making requests safely retryable. When included, duplicate requests with the same key will return identical responses. Refer to our [Idempotency docs](https://docs.cdp.coinbase.com/api-reference/v2/idempotency) for more information on using idempotency keys. */
+  xIdempotencyKey?: string | undefined;
   vaultId?: string | undefined;
   amount?: string | undefined;
   receiver?: string | undefined;
@@ -1212,6 +1234,8 @@ export interface SmartAccountVaultDepositResponse {
 export interface ExecuteFundTransferRequest {
   /** The ID of the transfer. */
   transferId: string;
+  /** An optional string request header for making requests safely retryable. When included, duplicate requests with the same key will return identical responses. Refer to our [Idempotency docs](https://docs.cdp.coinbase.com/api-reference/v2/idempotency) for more information on using idempotency keys. */
+  xIdempotencyKey?: string | undefined;
 }
 export interface GetCustomerRequest {
   /** The ID of the customer. */
@@ -2009,6 +2033,8 @@ export interface X402DiscoveryResourcesResponse {
 export interface RedeemVaultFeesWithEvmAccountRequest {
   /** The 0x-prefixed address of the EVM account that is the vault's fee recipient. */
   address: string;
+  /** An optional string request header for making requests safely retryable. When included, duplicate requests with the same key will return identical responses. Refer to our [Idempotency docs](https://docs.cdp.coinbase.com/api-reference/v2/idempotency) for more information on using idempotency keys. */
+  xIdempotencyKey?: string | undefined;
   vaultId: string;
   /** The maximum share-price movement tolerated between calldata construction and onchain execution, in basis points. Defaults to 100 bps (1%) when omitted. */
   maxSlippageBps?: number | undefined;
@@ -2021,6 +2047,8 @@ export interface EoaVaultRedeemFeesResponse {
 export interface RedeemVaultFeesWithEvmSmartAccountRequest {
   /** The 0x-prefixed address of the EVM Smart Account that is the vault's fee recipient. */
   address: string;
+  /** An optional string request header for making requests safely retryable. When included, duplicate requests with the same key will return identical responses. Refer to our [Idempotency docs](https://docs.cdp.coinbase.com/api-reference/v2/idempotency) for more information on using idempotency keys. */
+  xIdempotencyKey?: string | undefined;
   vaultId: string;
   /** The maximum share-price movement tolerated between calldata construction and onchain execution, in basis points. Defaults to 100 bps (1%) when omitted. */
   maxSlippageBps?: number | undefined;
@@ -2040,6 +2068,8 @@ export type RevokeWalletMandateRequestSignedPayloadsList = Array<OnchainSignedPa
 export interface RevokeWalletMandateRequest {
   /** The unique identifier of the mandate to revoke. */
   mandateId: string;
+  /** An optional string request header for making requests safely retryable. When included, duplicate requests with the same key will return identical responses. Refer to our [Idempotency docs](https://docs.cdp.coinbase.com/api-reference/v2/idempotency) for more information on using idempotency keys. */
+  xIdempotencyKey?: string | undefined;
   /** The identifier of the chosen option. Must match an `optionId` from the **Get wallet revocation options** response. */
   optionId: string;
   /** The processed payloads from the customer, corresponding to the payloads in the selected option. */
@@ -2658,6 +2688,8 @@ export interface DepositTravelRuleBeneficiary {
 export interface SubmitDepositTravelRuleRequest {
   /** The unique identifier of the transfer. */
   transferId: string;
+  /** An optional string request header for making requests safely retryable. When included, duplicate requests with the same key will return identical responses. Refer to our [Idempotency docs](https://docs.cdp.coinbase.com/api-reference/v2/idempotency) for more information on using idempotency keys. */
+  xIdempotencyKey?: string | undefined;
   /** Indicates whether the user attests that the originating wallet belongs to them. */
   isSelf?: boolean | undefined;
   isIntermediary?: boolean | undefined;
@@ -2734,6 +2766,8 @@ export type UpdateCustomerByIdRequestTaxAttestationsList = Array<UsW9Attestation
 export interface UpdateCustomerByIdRequest {
   /** The ID of the customer. */
   customerId: string;
+  /** An optional string request header for making requests safely retryable. When included, duplicate requests with the same key will return identical responses. Refer to our [Idempotency docs](https://docs.cdp.coinbase.com/api-reference/v2/idempotency) for more information on using idempotency keys. */
+  xIdempotencyKey?: string | undefined;
   /** The type of the customer. Required on create; accepted but ignored on update. */
   type?: CustomerType | (string & {}) | undefined;
   /** Capabilities to request for the customer. */
@@ -3034,6 +3068,8 @@ export interface VerifyX402PaymentResponse {
 export interface WithdrawFromVaultWithEvmAccountRequest {
   /** The 0x-prefixed address of the EVM account to withdraw from. */
   address: string;
+  /** An optional string request header for making requests safely retryable. When included, duplicate requests with the same key will return identical responses. Refer to our [Idempotency docs](https://docs.cdp.coinbase.com/api-reference/v2/idempotency) for more information on using idempotency keys. */
+  xIdempotencyKey?: string | undefined;
   vaultId: string;
   amount?: string | undefined;
   withdrawAll?: boolean | undefined;
@@ -3048,6 +3084,8 @@ export interface EoaVaultWithdrawResponse {
 export interface WithdrawFromVaultWithEvmSmartAccountRequest {
   /** The 0x-prefixed address of the EVM Smart Account to withdraw from. */
   address: string;
+  /** An optional string request header for making requests safely retryable. When included, duplicate requests with the same key will return identical responses. Refer to our [Idempotency docs](https://docs.cdp.coinbase.com/api-reference/v2/idempotency) for more information on using idempotency keys. */
+  xIdempotencyKey?: string | undefined;
   vaultId: string;
   amount?: string | undefined;
   withdrawAll?: boolean | undefined;
@@ -3969,6 +4007,9 @@ function __c0(j: number): any {
       return S.suspend(() =>
         S.Struct({
           mandateId: S.String.pipe(T.Label()),
+          xIdempotencyKey: S.optional(
+            S.String.pipe(T.Header("X-Idempotency-Key"), T.IdempotencyToken()),
+          ),
           optionId: S.String,
           signedPayloads: __S(81, __c5, 1),
           metadata: S.optional(__S(32, __c2, 0)),
@@ -4057,6 +4098,9 @@ function __c7(j: number): any {
       return S.suspend(() =>
         S.Struct({
           mandateId: S.String.pipe(T.Label()),
+          xIdempotencyKey: S.optional(
+            S.String.pipe(T.Header("X-Idempotency-Key"), T.IdempotencyToken()),
+          ),
           reason: S.optional(S.String),
         }).pipe(T.Http({ method: "POST", uri: "/v2/mandates/{mandateId}/cancel", code: 200 })),
       ).annotate({ identifier: "CancelMandateRequest" });
@@ -4126,6 +4170,9 @@ function __c10(j: number): any {
       return S.suspend(() =>
         S.Struct({
           address: S.String.pipe(T.Label()),
+          xIdempotencyKey: S.optional(
+            S.String.pipe(T.Header("X-Idempotency-Key"), T.IdempotencyToken()),
+          ),
           vaultId: S.optional(S.String),
           amount: S.optional(S.String),
           receiver: S.optional(S.String),
@@ -4152,6 +4199,9 @@ function __c12(j: number): any {
       return S.suspend(() =>
         S.Struct({
           address: S.String.pipe(T.Label()),
+          xIdempotencyKey: S.optional(
+            S.String.pipe(T.Header("X-Idempotency-Key"), T.IdempotencyToken()),
+          ),
           vaultId: S.optional(S.String),
           amount: S.optional(S.String),
           receiver: S.optional(S.String),
@@ -4184,6 +4234,9 @@ function __c14(j: number): any {
       return S.suspend(() =>
         S.Struct({
           transferId: S.String.pipe(T.Label()),
+          xIdempotencyKey: S.optional(
+            S.String.pipe(T.Header("X-Idempotency-Key"), T.IdempotencyToken()),
+          ),
         }).pipe(T.Http({ method: "POST", uri: "/v2/transfers/{transferId}/execute", code: 200 })),
       ).annotate({ identifier: "ExecuteFundTransferRequest" });
   }
@@ -4318,6 +4371,9 @@ function __c23(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          xIdempotencyKey: S.optional(
+            S.String.pipe(T.Header("X-Idempotency-Key"), T.IdempotencyToken()),
+          ),
           type: S.String,
           capabilities: S.optional(__S(433, __c27, 1)),
           individual: S.optional(__S(434, __c27, 2)),
@@ -4821,6 +4877,9 @@ function __c42(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          xIdempotencyKey: S.optional(
+            S.String.pipe(T.Header("X-Idempotency-Key"), T.IdempotencyToken()),
+          ),
           body: S.Unknown.pipe(T.HttpBody()),
         }).pipe(T.Http({ method: "POST", uri: "/v2/deposit-destinations", code: 200 })),
       ).annotate({ identifier: "CreateDepositDestinationRequest2" });
@@ -5035,6 +5094,9 @@ function __c53(j: number): any {
       return S.suspend(() =>
         S.Struct({
           address: S.String.pipe(T.Label()),
+          xIdempotencyKey: S.optional(
+            S.String.pipe(T.Header("X-Idempotency-Key"), T.IdempotencyToken()),
+          ),
           vaultId: S.String,
           maxSlippageBps: S.optional(S.Number),
         }).pipe(
@@ -5049,6 +5111,9 @@ function __c54(j: number): any {
       return S.suspend(() =>
         S.Struct({
           address: S.String.pipe(T.Label()),
+          xIdempotencyKey: S.optional(
+            S.String.pipe(T.Header("X-Idempotency-Key"), T.IdempotencyToken()),
+          ),
           vaultId: S.String,
           maxSlippageBps: S.optional(S.Number),
           useCdpPaymaster: S.optional(S.Boolean),
@@ -5069,6 +5134,9 @@ function __c55(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          xIdempotencyKey: S.optional(
+            S.String.pipe(T.Header("X-Idempotency-Key"), T.IdempotencyToken()),
+          ),
           network: S.String,
           toToken: S.String,
           fromToken: S.String,
@@ -5091,6 +5159,9 @@ function __c56(j: number): any {
       return S.suspend(() =>
         S.Struct({
           mandateId: S.String.pipe(T.Label()),
+          xIdempotencyKey: S.optional(
+            S.String.pipe(T.Header("X-Idempotency-Key"), T.IdempotencyToken()),
+          ),
           optionId: S.String,
           signedPayloads: __S(81, __c5, 1),
           reason: S.optional(S.String),
@@ -5189,6 +5260,9 @@ function __c59(j: number): any {
       return S.suspend(() =>
         S.Struct({
           transferId: S.String.pipe(T.Label()),
+          xIdempotencyKey: S.optional(
+            S.String.pipe(T.Header("X-Idempotency-Key"), T.IdempotencyToken()),
+          ),
           isSelf: S.optional(S.Boolean),
           isIntermediary: S.optional(S.Boolean),
           attestVerifiedWalletOwnership: S.optional(S.Boolean),
@@ -5243,6 +5317,9 @@ function __c61(j: number): any {
       return S.suspend(() =>
         S.Struct({
           customerId: S.String.pipe(T.Label()),
+          xIdempotencyKey: S.optional(
+            S.String.pipe(T.Header("X-Idempotency-Key"), T.IdempotencyToken()),
+          ),
           type: S.optional(S.String),
           capabilities: S.optional(__S(433, __c27, 1)),
           individual: S.optional(__S(434, __c27, 2)),
@@ -5334,6 +5411,9 @@ function __c64(j: number): any {
       return S.suspend(() =>
         S.Struct({
           address: S.String.pipe(T.Label()),
+          xIdempotencyKey: S.optional(
+            S.String.pipe(T.Header("X-Idempotency-Key"), T.IdempotencyToken()),
+          ),
           vaultId: S.String,
           amount: S.optional(S.String),
           withdrawAll: S.optional(S.Boolean),
@@ -5351,6 +5431,9 @@ function __c65(j: number): any {
       return S.suspend(() =>
         S.Struct({
           address: S.String.pipe(T.Label()),
+          xIdempotencyKey: S.optional(
+            S.String.pipe(T.Header("X-Idempotency-Key"), T.IdempotencyToken()),
+          ),
           vaultId: S.String,
           amount: S.optional(S.String),
           withdrawAll: S.optional(S.Boolean),
@@ -5374,6 +5457,9 @@ function __c66(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          xIdempotencyKey: S.optional(
+            S.String.pipe(T.Header("X-Idempotency-Key"), T.IdempotencyToken()),
+          ),
           asset: S.String,
           policy: S.optional(__S(129, __c8, 1)),
           expiresAt: S.optional(S.String),
@@ -5390,6 +5476,9 @@ function __c67(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          xIdempotencyKey: S.optional(
+            S.String.pipe(T.Header("X-Idempotency-Key"), T.IdempotencyToken()),
+          ),
           topUpAmount: S.Unknown,
           orderTotalAmount: S.optional(S.Unknown),
           asset: S.Unknown,
@@ -5472,6 +5561,9 @@ function __c68(j: number): any {
     case 5:
       return S.suspend(() =>
         S.Struct({
+          xIdempotencyKey: S.optional(
+            S.String.pipe(T.Header("X-Idempotency-Key"), T.IdempotencyToken()),
+          ),
           source: __S(1088, __c68, 0),
           target: S.Unknown,
           amount: S.String,
@@ -5632,6 +5724,9 @@ function __c73(j: number): any {
       return S.suspend(() =>
         S.Struct({
           customerId: S.String.pipe(T.Label()),
+          xIdempotencyKey: S.optional(
+            S.String.pipe(T.Header("X-Idempotency-Key"), T.IdempotencyToken()),
+          ),
         }).pipe(T.Http({ method: "DELETE", uri: "/v2/customers/{customerId}", code: 200 })),
       ).annotate({ identifier: "DeleteCustomerRequest" });
     case 1:

@@ -34,11 +34,11 @@ export interface GetFolderBudgetRequest {
 }
 export interface GetFolderBudgetResponse {
   /** The number of units available in the folder. */
-  unitBalance?: string | undefined;
+  unitBalance?: bigint | undefined;
   /** The number of units that can be spent per hour. */
-  maxUnitsPerHour?: string | undefined;
+  maxUnitsPerHour?: bigint | undefined;
   /** The number of units that can be spent on one execution. */
-  maxUnitsPerExecution?: string | undefined;
+  maxUnitsPerExecution?: bigint | undefined;
 }
 export interface SetFolderBudgetRequest {
   /** ID of the folder to set a budget for. */
@@ -46,11 +46,11 @@ export interface SetFolderBudgetRequest {
   /** Field mask that specifies which fields of the budget are going to be set. */
   setMask?: string | undefined;
   /** The number of units available in the folder. */
-  unitBalance?: string | undefined;
+  unitBalance?: bigint | undefined;
   /** The number of units that can be spent per hour. */
-  maxUnitsPerHour?: string | undefined;
+  maxUnitsPerHour?: bigint | undefined;
   /** The number of units that can be spent on one execution. */
-  maxUnitsPerExecution?: string | undefined;
+  maxUnitsPerExecution?: bigint | undefined;
 }
 export interface SetFolderBudgetResponse {}
 export type GetFolderBudgetError = YandexCloudOpError;
@@ -108,9 +108,9 @@ function __c0(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          unitBalance: S.optional(S.String),
-          maxUnitsPerHour: S.optional(S.String),
-          maxUnitsPerExecution: S.optional(S.String),
+          unitBalance: S.optional(S.BigInt.pipe(T.BigIntString())),
+          maxUnitsPerHour: S.optional(S.BigInt.pipe(T.BigIntString())),
+          maxUnitsPerExecution: S.optional(S.BigInt.pipe(T.BigIntString())),
         }),
       ).annotate({ identifier: "GetFolderBudgetResponse" });
   }
@@ -122,9 +122,9 @@ function __c1(j: number): any {
         S.Struct({
           folderId: S.String.pipe(T.Label()),
           setMask: S.optional(S.String),
-          unitBalance: S.optional(S.String),
-          maxUnitsPerHour: S.optional(S.String),
-          maxUnitsPerExecution: S.optional(S.String),
+          unitBalance: S.optional(S.BigInt.pipe(T.BigIntString())),
+          maxUnitsPerHour: S.optional(S.BigInt.pipe(T.BigIntString())),
+          maxUnitsPerExecution: S.optional(S.BigInt.pipe(T.BigIntString())),
         }).pipe(
           T.Http({
             method: "POST",

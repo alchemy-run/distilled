@@ -32,6 +32,24 @@ describe("chunksOf", () => {
     const out = await chunks([], 10);
     expect(out.map((c) => [c.index, c.bytes.byteLength, c.last])).toEqual([[0, 0, true]]);
   });
+
+  test.each([
+    { sent: 0, whole: [] },
+    { sent: 5, whole: [] },
+    { sent: 10, whole: [] },
+    { sent: 25, whole: [0] },
+    { sent: 30, whole: [0, 10] },
+  ])("a stream that fails after $sent bytes has no last chunk", async ({ sent, whole }) => {
+    const seen: Array<{ offset: number; last: boolean }> = [];
+    const source = Stream.concat(Stream.make(bytes(sent)), Stream.fail("boom"));
+    const error = await Effect.runPromise(
+      Stream.runForEach(chunksOf(source, 10), ({ offset, last }) =>
+        Effect.sync(() => seen.push({ offset, last })),
+      ).pipe(Effect.flip),
+    );
+    expect(error).toBe("boom");
+    expect(seen).toEqual(whole.map((offset) => ({ offset, last: false })));
+  });
 });
 
 describe("sizeOf and streamOf", () => {

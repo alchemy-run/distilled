@@ -1,10 +1,14 @@
 import * as Cloudflare from "@alchemy.run/cloudflare";
 import * as GitHub from "@alchemy.run/github";
 import * as Alchemy from "alchemy";
+import * as Output from "alchemy/Output";
+import * as RemovalPolicy from "alchemy/RemovalPolicy";
 import * as Config from "effect/Config";
 import * as Effect from "effect/Effect";
 import * as FileSystem from "effect/FileSystem";
+import * as Option from "effect/Option";
 import * as Path from "effect/Path";
+import * as Redacted from "effect/Redacted";
 import { makeSyncScaffold, scaffoldDigest } from "./Scaffold.ts";
 import { mirrorId, repositoryName, SPEC_REPOS } from "./SpecRepos.ts";
 import { loadScaffolds } from "./SpecRepos.ts";
@@ -25,7 +29,7 @@ import { loadScaffolds } from "./SpecRepos.ts";
  * A mirror holds the subset instead, so submoduling it costs what the specs
  * cost.
  *
- * The stack owns two things per repository:
+ * The stack owns three things per repository:
  *
  *   - the repository itself (`GitHub.Repository`), which converges against
  *     the live repository — existing repositories are adopted and their
@@ -33,6 +37,8 @@ import { loadScaffolds } from "./SpecRepos.ts";
  *     `retain`, so nothing here can delete a repository.
  *   - its file set (`SyncScaffold`, an Alchemy Action), which commits the
  *     scaffold and deletes anything else that appears under a managed prefix.
+ *   - the spec-mirror GitHub App's client id and private key, as Actions
+ *     secrets: the mirror files its issues on alchemy-run/distilled as the App.
  *
  * State lives in the remote Cloudflare state store (the same one the alchemy
  * monorepo uses), so every deploy — local or CI — converges the same stack.
@@ -49,6 +55,39 @@ const Owner = Config.String("DISTILLED_REPOS_OWNER").pipe(
   Config.withDefault(""),
   Config.map((owner) => (owner.trim() === "" ? "distilled-mirror" : owner.trim())),
 );
+
+/** An unset Actions secret reaches the workflow as an empty string. */
+const optionalSecret = (name: string) =>
+  Config.Redacted(name).pipe(
+    Config.option,
+    Config.map(Option.filter((value) => Redacted.value(value).trim() !== "")),
+  );
+
+/**
+ * The spec-mirror GitHub App's credentials. A deploy with neither leaves the
+ * mirrors' secrets as they are.
+ */
+const appSecrets = Effect.gen(function* () {
+  const clientId = yield* optionalSecret("SPEC_MIRROR_APP_CLIENT_ID");
+  const privateKey = yield* optionalSecret("SPEC_MIRROR_APP_PRIVATE_KEY");
+  if (Option.isSome(clientId) && Option.isSome(privateKey)) {
+    return [
+      { id: "client-id", name: "SPEC_MIRROR_APP_CLIENT_ID", value: clientId.value },
+      { id: "private-key", name: "SPEC_MIRROR_APP_PRIVATE_KEY", value: privateKey.value },
+    ];
+  }
+  if (Option.isSome(clientId) || Option.isSome(privateKey)) {
+    return yield* Effect.die(
+      new Error(
+        "Set SPEC_MIRROR_APP_CLIENT_ID and SPEC_MIRROR_APP_PRIVATE_KEY together: a mirror needs both to mint a token",
+      ),
+    );
+  }
+  yield* Effect.logWarning(
+    "SPEC_MIRROR_APP_CLIENT_ID and SPEC_MIRROR_APP_PRIVATE_KEY are not set: a new mirror can't file issues",
+  );
+  return [];
+});
 
 /**
  * Fail if a package consumes specs but has no mirror defined, rather than
@@ -89,6 +128,7 @@ export default Alchemy.Stack(
   Effect.gen(function* () {
     const owner = yield* Owner;
     yield* checkCoverage;
+    const secrets = yield* appSecrets;
 
     // The scaffold is read off disk once and reaches the action through its
     // closure, so the state store holds a digest per repository rather than
@@ -142,9 +182,18 @@ export default Alchemy.Stack(
               paths: Object.keys(files).sort(),
               digest: scaffoldDigest(files),
             });
+
+            for (const secret of secrets) {
+              yield* GitHub.Secret(`spec-mirror-app-${secret.id}-${id}`, {
+                owner,
+                repository: Output.map(repository.fullName, (fullName) => fullName.split("/")[1]!),
+                name: secret.name,
+                value: secret.value,
+              }).pipe(RemovalPolicy.retain());
+            }
           }
 
-          return [pkg, repository.htmlUrl] as const;
+          return [id, repository.htmlUrl] as const;
         }),
       ),
       { concurrency: 5 },

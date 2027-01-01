@@ -33,6 +33,7 @@ import {
   TooManyRequests,
   Unauthorized,
   InvalidInput,
+  isRetryableServerStatus,
 } from "@distilled.cloud/core/errors";
 import type {
   DeclaredError,
@@ -55,6 +56,7 @@ import {
   matchTypedError,
   nameOf,
   responseHeaderMembers,
+  uriTemplate,
   withResponseHeaders,
   type ResponseHeaderMember,
 } from "@distilled.cloud/core/protocol-http";
@@ -280,7 +282,7 @@ const httpStatusError = (
       retryAfter: parseRetryAfterForStatus(status, headers),
     });
   }
-  if (status >= 500) {
+  if (isRetryableServerStatus(status)) {
     return new InternalServerError({
       message,
       retryAfter: parseRetryAfterForStatus(status, headers),
@@ -636,7 +638,7 @@ const makeProtocol = <AE, AR>(options: {
               );
             }
           }
-          if (status >= 500) {
+          if (isRetryableServerStatus(status)) {
             return Effect.fail(httpStatusError(errorClasses, status, errorMessage, headers));
           }
 
@@ -764,12 +766,14 @@ const makeProtocol = <AE, AR>(options: {
       return withAuth(context, (auth) => {
         const client = Context.get(context, HttpClient.HttpClient);
         return Effect.flatMap(requestFor(context, auth, input, op.inputAst), (request) =>
-          Effect.flatMap(Send.send(context, client, request), (response) =>
-            Telemetry.phase(
-              context,
-              "cloudflare.decode",
-              decodeResponse(context, response, op.outputAst, op.errors),
-            ),
+          Effect.flatMap(
+            Send.send(context, client, request, undefined, uriTemplate(op.inputAst)),
+            (response) =>
+              Telemetry.phase(
+                context,
+                "cloudflare.decode",
+                decodeResponse(context, response, op.outputAst, op.errors),
+              ),
           ),
         );
       });

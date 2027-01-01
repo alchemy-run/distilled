@@ -12,6 +12,7 @@
 
 import * as EffectConfig from "@distilled.cloud/core/config";
 import { ConfigError } from "@distilled.cloud/core/errors";
+import { baseUrlFromConfig } from "@distilled.cloud/core/protocol-http";
 import * as Context from "effect/Context";
 import * as Effect from "effect/Effect";
 import * as Layer from "effect/Layer";
@@ -67,21 +68,31 @@ export class Credentials
  * a usable key, or a base URL that is not an absolute http(s) URL. For a
  * `Credentials` layer of your own, for example one that rotates keys.
  */
-export const check = (config: Config): Effect.Effect<CheckedConfig, ConfigError> =>
-  // `localhost:8080` parses as a URL with the scheme `localhost:`, so the
-  // scheme is checked too.
-  URL.canParse(config.apiBaseUrl) && /^https?:$/.test(new URL(config.apiBaseUrl).protocol)
-    ? Effect.map(signingKey(Redacted.value(config.apiKeySecret)), (key) => ({
-        apiKeyId: config.apiKeyId,
-        signingKey: key,
-        walletSecret: config.walletSecret,
-        apiBaseUrl: config.apiBaseUrl,
-      }))
-    : Effect.fail(
-        new ConfigError({
-          message: `Coinbase apiBaseUrl must be an absolute URL such as ${DEFAULT_API_BASE_URL}; got ${JSON.stringify(String(config.apiBaseUrl))}`,
-        }),
-      );
+export const check = (config: Config): Effect.Effect<CheckedConfig, ConfigError> => {
+  const apiBaseUrl = baseUrlFromConfig("Coinbase apiBaseUrl", config.apiBaseUrl);
+  if (typeof apiBaseUrl !== "string") return Effect.fail(apiBaseUrl);
+  return Effect.map(signingKey(Redacted.value(config.apiKeySecret)), (key) => ({
+    apiKeyId: config.apiKeyId,
+    signingKey: key,
+    walletSecret: config.walletSecret,
+    apiBaseUrl,
+  }));
+};
+
+/**
+ * The API origin for operations that send no CDP credentials. The
+ * credentials layers set it to their `apiBaseUrl`.
+ */
+export const ApiBaseUrl = /*@__PURE__*/ Context.Reference<Effect.Effect<string>>(
+  "CoinbaseApiBaseUrl",
+  { defaultValue: () => Effect.succeed(DEFAULT_API_BASE_URL) },
+);
+
+const checkedLayer = (checked: CheckedConfig): Layer.Layer<Credentials> =>
+  Layer.mergeAll(
+    Layer.succeed(Credentials, Effect.succeed(checked)),
+    Layer.succeed(ApiBaseUrl, Effect.succeed(checked.apiBaseUrl)),
+  );
 
 /**
  * Credentials from an API key. Building the layer checks them
@@ -91,11 +102,10 @@ export const check = (config: Config): Effect.Effect<CheckedConfig, ConfigError>
 export const fromApiKey = (
   config: Omit<Config, "apiBaseUrl"> & { readonly apiBaseUrl?: string | undefined },
 ): Layer.Layer<Credentials, ConfigError> =>
-  Layer.effect(
-    Credentials,
+  Layer.unwrap(
     Effect.map(
       check({ ...config, apiBaseUrl: config.apiBaseUrl ?? DEFAULT_API_BASE_URL }),
-      (checked) => Effect.succeed(checked),
+      checkedLayer,
     ),
   );
 
@@ -150,9 +160,6 @@ const fromEnvironment: Effect.Effect<Config, ConfigError> = /*@__PURE__*/ Effect
  * the values checked, once: when the layer is built. It fails with
  * `ConfigError` for a missing variable or a secret that is not a usable key.
  */
-export const CredentialsFromEnv: Layer.Layer<Credentials, ConfigError> = /*@__PURE__*/ Layer.effect(
-  Credentials,
-  /*@__PURE__*/ Effect.map(/*@__PURE__*/ Effect.flatMap(fromEnvironment, check), (checked) =>
-    Effect.succeed(checked),
-  ),
+export const CredentialsFromEnv: Layer.Layer<Credentials, ConfigError> = /*@__PURE__*/ Layer.unwrap(
+  /*@__PURE__*/ Effect.map(/*@__PURE__*/ Effect.flatMap(fromEnvironment, check), checkedLayer),
 );

@@ -35,23 +35,23 @@ export interface ResourceGroup {
   /** Determines whether the resource group is user-defined or system-defined: * true - resource group is user-defined; * false - resource group is system-defined. */
   isUserDefined?: boolean | undefined;
   /** References to CONCURRENCY from gp resource group parameter */
-  concurrency?: string | undefined;
+  concurrency?: bigint | undefined;
   /** References to CPU_RATE_LIMIT from gp resource group parameter */
-  cpuRateLimit?: string | undefined;
+  cpuRateLimit?: bigint | undefined;
   /** References to MEMORY_LIMIT from gp resource group parameter */
-  memoryLimit?: string | undefined;
+  memoryLimit?: bigint | undefined;
   /** References to MEMORY_SHARED_QUOTA from gp resource group parameter */
-  memorySharedQuota?: string | undefined;
+  memorySharedQuota?: bigint | undefined;
   /** References to MEMORY_SPILL_RATIO from gp resource group parameter */
-  memorySpillRatio?: string | undefined;
+  memorySpillRatio?: bigint | undefined;
   /** References to CPU_MAX_PERCENT from Apache Cloudberry resource group parameter: The maximum percentage of CPU resources the group can use. */
-  cpuMaxPercent?: string | undefined;
+  cpuMaxPercent?: bigint | undefined;
   /** References to CPU_WEIGHT from Apache Cloudberry resource group parameter: The scheduling priority of the resource group. */
-  cpuWeight?: string | undefined;
+  cpuWeight?: bigint | undefined;
   /** References to MEMORY_QUOTA from Apache Cloudberry resource group parameter: The memory limit (Mb) specified for the resource group. */
-  memoryQuota?: string | undefined;
+  memoryQuota?: bigint | undefined;
   /** References to MIN_COST from Apache Cloudberry resource group parameter: The minimum cost of a query plan to be included in the resource group. */
-  minCost?: string | undefined;
+  minCost?: bigint | undefined;
 }
 export interface CreateResourceGroupRequest {
   /** ID of the Greenplum® cluster. */
@@ -119,7 +119,7 @@ export interface GetAtRevisionRequest {
   /** ID of the Greenplum® cluster. */
   clusterId: string;
   /** Cluster revision. */
-  revision?: string | undefined;
+  revision?: bigint | undefined;
   /** Name of the resource group to get. */
   resourceGroupName?: string | undefined;
 }
@@ -129,23 +129,23 @@ export interface GetAtRevisionResponse {
   /** Determines whether the resource group is user-defined or system-defined: * true - resource group is user-defined; * false - resource group is system-defined. */
   isUserDefined?: boolean | undefined;
   /** References to CONCURRENCY from gp resource group parameter */
-  concurrency?: string | undefined;
+  concurrency?: bigint | undefined;
   /** References to CPU_RATE_LIMIT from gp resource group parameter */
-  cpuRateLimit?: string | undefined;
+  cpuRateLimit?: bigint | undefined;
   /** References to MEMORY_LIMIT from gp resource group parameter */
-  memoryLimit?: string | undefined;
+  memoryLimit?: bigint | undefined;
   /** References to MEMORY_SHARED_QUOTA from gp resource group parameter */
-  memorySharedQuota?: string | undefined;
+  memorySharedQuota?: bigint | undefined;
   /** References to MEMORY_SPILL_RATIO from gp resource group parameter */
-  memorySpillRatio?: string | undefined;
+  memorySpillRatio?: bigint | undefined;
   /** References to CPU_MAX_PERCENT from Apache Cloudberry resource group parameter: The maximum percentage of CPU resources the group can use. */
-  cpuMaxPercent?: string | undefined;
+  cpuMaxPercent?: bigint | undefined;
   /** References to CPU_WEIGHT from Apache Cloudberry resource group parameter: The scheduling priority of the resource group. */
-  cpuWeight?: string | undefined;
+  cpuWeight?: bigint | undefined;
   /** References to MEMORY_QUOTA from Apache Cloudberry resource group parameter: The memory limit (Mb) specified for the resource group. */
-  memoryQuota?: string | undefined;
+  memoryQuota?: bigint | undefined;
   /** References to MIN_COST from Apache Cloudberry resource group parameter: The minimum cost of a query plan to be included in the resource group. */
-  minCost?: string | undefined;
+  minCost?: bigint | undefined;
 }
 export interface ListResourceGroupsRequest {
   /** ID of the Greenplum® cluster. */
@@ -300,20 +300,20 @@ function __c1(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          code: S.Number,
-          message: S.String,
-          details: __S(4, __c1, 0),
+          code: S.Number.pipe(S.withDecodingDefaultKey(0)),
+          message: S.String.pipe(S.withDecodingDefaultKey("")),
+          details: __S(4, __c1, 0).pipe(S.withDecodingDefaultKey([])),
         }),
       ).annotate({ identifier: "Status" });
     case 2:
       return S.suspend(() =>
         S.Struct({
-          id: S.String,
-          description: S.String,
+          id: S.String.pipe(S.withDecodingDefaultKey("")),
+          description: S.String.pipe(S.withDecodingDefaultKey("")),
           createdAt: S.optional(S.String),
-          createdBy: S.String,
+          createdBy: S.String.pipe(S.withDecodingDefaultKey("")),
           modifiedAt: S.optional(S.String),
-          done: S.Boolean,
+          done: S.Boolean.pipe(S.withDecodingDefaultKey(false)),
           metadata: S.optional(S.Unknown),
           error: S.optional(__S(5, __c1, 1)),
           response: S.optional(S.Unknown),
@@ -326,17 +326,17 @@ function __c2(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          name: S.optional(S.String),
+          name: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
           isUserDefined: S.optional(S.Boolean),
-          concurrency: S.optional(S.String),
-          cpuRateLimit: S.optional(S.String),
-          memoryLimit: S.optional(S.String),
-          memorySharedQuota: S.optional(S.String),
-          memorySpillRatio: S.optional(S.String),
-          cpuMaxPercent: S.optional(S.String),
-          cpuWeight: S.optional(S.String),
-          memoryQuota: S.optional(S.String),
-          minCost: S.optional(S.String),
+          concurrency: S.optional(S.BigInt.pipe(T.BigIntString())),
+          cpuRateLimit: S.optional(S.BigInt.pipe(T.BigIntString())),
+          memoryLimit: S.optional(S.BigInt.pipe(T.BigIntString())),
+          memorySharedQuota: S.optional(S.BigInt.pipe(T.BigIntString())),
+          memorySpillRatio: S.optional(S.BigInt.pipe(T.BigIntString())),
+          cpuMaxPercent: S.optional(S.BigInt.pipe(T.BigIntString())),
+          cpuWeight: S.optional(S.BigInt.pipe(T.BigIntString())),
+          memoryQuota: S.optional(S.BigInt.pipe(T.BigIntString())),
+          minCost: S.optional(S.BigInt.pipe(T.BigIntString())),
         }),
       ).annotate({ identifier: "ResourceGroup" });
   }
@@ -365,7 +365,7 @@ function __c4(j: number): any {
       return S.suspend(() =>
         S.Struct({
           clusterId: S.String.pipe(T.Label()),
-          revision: S.optional(S.String.pipe(T.Query())),
+          revision: S.optional(S.BigInt.pipe(T.BigIntString()).pipe(T.Query())),
           resourceGroupName: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
@@ -379,17 +379,17 @@ function __c4(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          name: S.String,
+          name: S.String.pipe(S.withDecodingDefaultKey("")),
           isUserDefined: S.optional(S.Boolean),
-          concurrency: S.optional(S.String),
-          cpuRateLimit: S.optional(S.String),
-          memoryLimit: S.optional(S.String),
-          memorySharedQuota: S.optional(S.String),
-          memorySpillRatio: S.optional(S.String),
-          cpuMaxPercent: S.optional(S.String),
-          cpuWeight: S.optional(S.String),
-          memoryQuota: S.optional(S.String),
-          minCost: S.optional(S.String),
+          concurrency: S.optional(S.BigInt.pipe(T.BigIntString())),
+          cpuRateLimit: S.optional(S.BigInt.pipe(T.BigIntString())),
+          memoryLimit: S.optional(S.BigInt.pipe(T.BigIntString())),
+          memorySharedQuota: S.optional(S.BigInt.pipe(T.BigIntString())),
+          memorySpillRatio: S.optional(S.BigInt.pipe(T.BigIntString())),
+          cpuMaxPercent: S.optional(S.BigInt.pipe(T.BigIntString())),
+          cpuWeight: S.optional(S.BigInt.pipe(T.BigIntString())),
+          memoryQuota: S.optional(S.BigInt.pipe(T.BigIntString())),
+          minCost: S.optional(S.BigInt.pipe(T.BigIntString())),
         }),
       ).annotate({ identifier: "GetAtRevisionResponse" });
   }
@@ -414,7 +414,7 @@ function __c5(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          resourceGroups: __S(21, __c5, 1),
+          resourceGroups: __S(21, __c5, 1).pipe(S.withDecodingDefaultKey([])),
         }),
       ).annotate({ identifier: "ListResourceGroupsResponse" });
   }

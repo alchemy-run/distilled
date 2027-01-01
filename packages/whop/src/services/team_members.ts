@@ -92,7 +92,7 @@ export class NotFound
         /*@__PURE__*/ S.Union([/*@__PURE__*/ S.suspend(() => __S(1, __c0, 1)), S.String]),
       ),
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
-    }).pipe(C.withBadRequestError),
+    }).pipe(C.withNotFoundError),
     [{ status: 404 }],
   )
 {
@@ -102,6 +102,80 @@ export class NotFound
   declare readonly headers?: { readonly [key: string]: string };
 }
 
+/** Permission actions covered by this statement, for example `company:basic:read`. A role can hold the actions `GET /api_keys/permissions` marks `allowed_on_role`. */
+export type CreateAuthorizedRoleRequestPermissionsStatementsItemActionsList = Array<string>;
+/** Resources the statement applies to: the account (`biz_` ID), or a product (`biz_...|prod_...`), app (`biz_...|app_...`), or experience (`biz_...|prod_...|exp_...`) in it. Use `*` for the product, app, or experience ID to match all of them. Defaults to the role's account. */
+export type CreateAuthorizedRoleRequestPermissionsStatementsItemResourcesList = Array<string>;
+export interface CreateAuthorizedRoleRequestPermissionsStatementsItem {
+  /** Permission actions covered by this statement, for example `company:basic:read`. A role can hold the actions `GET /api_keys/permissions` marks `allowed_on_role`. */
+  actions: CreateAuthorizedRoleRequestPermissionsStatementsItemActionsList;
+  /** Whether the actions are granted (`true`) or denied (`false`). */
+  grant: boolean;
+  /** Resources the statement applies to: the account (`biz_` ID), or a product (`biz_...|prod_...`), app (`biz_...|app_...`), or experience (`biz_...|prod_...|exp_...`) in it. Use `*` for the product, app, or experience ID to match all of them. Defaults to the role's account. */
+  resources?: CreateAuthorizedRoleRequestPermissionsStatementsItemResourcesList | undefined;
+}
+/** The role's permission statements, at most 100. Required unless `system_role` is set. */
+export type CreateAuthorizedRoleRequestPermissionsStatementsList =
+  Array<CreateAuthorizedRoleRequestPermissionsStatementsItem>;
+/** System role whose permissions the role also has, on top of `statements`. */
+export type CreateAuthorizedRoleRequestPermissionsSystemRole =
+  | "owner"
+  | "admin"
+  | "moderator"
+  | "sales_manager"
+  | "advertiser";
+/** The role's permissions. */
+export interface CreateAuthorizedRoleRequestPermissions {
+  /** The role's permission statements, at most 100. Required unless `system_role` is set. */
+  statements?: CreateAuthorizedRoleRequestPermissionsStatementsList | undefined;
+  /** System role whose permissions the role also has, on top of `statements`. */
+  system_role?: CreateAuthorizedRoleRequestPermissionsSystemRole | (string & {}) | undefined;
+}
+export interface CreateAuthorizedRoleRequest {
+  /** The account that owns the role, prefixed `biz_`. */
+  account_id: string;
+  /** Custom role name. Lowercase letters, numbers, underscores, and hyphens, at most 100 characters, unique within the account. Uppercase letters are saved in lowercase, and a deleted role's name stays taken. */
+  name: string;
+  /** The role's permissions. */
+  permissions: CreateAuthorizedRoleRequestPermissions;
+  /** A unique key that makes this request safe to retry. See [Idempotent requests](https://docs.whop.com/developer/api/idempotency). */
+  idempotency_key?: string | undefined;
+}
+export type PermissionStatementActionsList = Array<string>;
+export type PermissionStatementResourcesList = Array<string>;
+export interface PermissionStatement {
+  actions: PermissionStatementActionsList;
+  /** Whether the actions are granted (`true`) or denied (`false`). */
+  grant: boolean;
+  resources: PermissionStatementResourcesList;
+}
+export type AuthorizedRolePermissionsStatementsList = Array<PermissionStatement>;
+/** System role whose permissions the role also has, on top of `statements`, or `null`. */
+export type AuthorizedRolePermissionsSystemRole =
+  | "owner"
+  | "admin"
+  | "moderator"
+  | "sales_manager"
+  | "advertiser";
+export interface AuthorizedRolePermissions {
+  statements: AuthorizedRolePermissionsStatementsList;
+  /** System role whose permissions the role also has, on top of `statements`, or `null`. */
+  system_role: AuthorizedRolePermissionsSystemRole | null;
+}
+export interface AuthorizedRole {
+  /** The account that owns the role, prefixed `biz_`. */
+  account_id: string;
+  /** When the role was created, as an ISO 8601 timestamp. */
+  created_at: string;
+  /** Custom role ID, prefixed `aurl_`. */
+  id: string;
+  /** Custom role name. */
+  name: string;
+  /** The role's permissions. */
+  permissions: AuthorizedRolePermissions;
+  /** When the role was last updated, as an ISO 8601 timestamp. */
+  updated_at: string;
+}
 /** The system role to grant. Custom roles cannot be granted through the API. The Partner role provides view-only access. */
 export type CreateTeamMemberRequestRole =
   | "owner"
@@ -220,6 +294,8 @@ export interface TeamMember {
   is_partner: boolean;
   /** The first and last name on the member's approved identity verification, set only when the member has no profile name. Returned to the account's own API key when listing or retrieving a partner account's team members. `null` when the member has a profile name or no approved verification, for invites, on write responses, and for other callers. */
   legal_name: string | null;
+  /** The member's share of the business's partner payouts, as a percent from 0 to 100. `null` until it is set, for invites, and for callers who cannot read shares. An OAuth token needs the `member:payout_share:update` scope. */
+  partner_org_payout_percentage: number | null;
   /** How many team members report to this member, directly and at every level. `null` for invites. */
   reports: TeamReports | null;
   reports_to_chain: TeamMemberReportsToChainList | null;
@@ -236,6 +312,16 @@ export interface TeamMember {
   /** The user behind this team membership. `null` for an invite sent to an email with no Whop account yet. */
   user: UserSummary | null;
 }
+export interface DeleteAuthorizedRoleRequest {
+  /** The custom role ID, prefixed `aurl_`. */
+  id: string;
+}
+export interface DeleteAuthorizedRoleResponse {
+  /** Always `true`: the role was deleted. */
+  deleted: boolean;
+  /** The ID of the deleted role, prefixed `aurl_`. */
+  id: string;
+}
 export interface DeleteTeamMemberRequest {
   /** Team member ID. Accepted members have an ID starting with `ausr_` or `mber_`, and pending invites one starting with `ausri_`. Treat it as opaque. */
   id: string;
@@ -243,9 +329,36 @@ export interface DeleteTeamMemberRequest {
 export interface DeleteTeamMemberResponse {
   success: boolean;
 }
+export interface GetAuthorizedRoleRequest {
+  /** The custom role ID, prefixed `aurl_`. */
+  id: string;
+}
 export interface GetTeamMemberRequest {
   /** Team member ID. Accepted members have an ID starting with `ausr_` or `mber_`, and pending invites one starting with `ausri_`. Treat it as opaque. */
   id: string;
+}
+export interface ListAuthorizedRolesRequest {
+  /** Only roles on this account, prefixed `biz_`. Without it, lists the roles of every account whose team the caller can see. An account API key lists its own account's. */
+  account_id?: string | undefined;
+  /** Number of results to return from the start of the range. */
+  first?: number | undefined;
+  /** Return results after this cursor. Use `page_info.end_cursor` from the previous response to fetch the next page. */
+  after?: string | undefined;
+  /** Number of results to return from the end of the range. */
+  last?: number | undefined;
+  /** Return results before this cursor. Use `page_info.start_cursor` from the previous response to fetch the previous page. */
+  before?: string | undefined;
+}
+export type ListAuthorizedRolesResponseDataList = Array<AuthorizedRole>;
+export interface ListAuthorizedRolesResponsePageInfo {
+  end_cursor: string | null;
+  has_next_page: boolean;
+  has_previous_page: boolean;
+  start_cursor: string | null;
+}
+export interface ListAuthorizedRolesResponse {
+  data: ListAuthorizedRolesResponseDataList;
+  page_info: ListAuthorizedRolesResponsePageInfo;
 }
 export type ListTeamMembersRequestStatus = "joined" | "pending";
 export type ListTeamMembersRequestUserIdsList = Array<string>;
@@ -306,17 +419,49 @@ export interface ListTeamMembersRequest {
   before?: string | undefined;
 }
 export type ListTeamMembersResponseDataList = Array<TeamMember>;
-export interface ListTeamMembersResponsePageInfo {
-  end_cursor: string | null;
-  has_next_page: boolean;
-  has_previous_page: boolean;
-  start_cursor: string | null;
-}
+export type ListTeamMembersResponsePageInfo = ListAuthorizedRolesResponsePageInfo;
 export interface ListTeamMembersResponse {
   data: ListTeamMembersResponseDataList;
-  page_info: ListTeamMembersResponsePageInfo;
+  page_info: ListAuthorizedRolesResponsePageInfo;
 }
-/** The system role to grant. Custom roles cannot be granted through the API. The Partner role provides view-only access. */
+/** Permission actions covered by this statement, for example `company:basic:read`. A role can hold the actions `GET /api_keys/permissions` marks `allowed_on_role`. */
+export type UpdateAuthorizedRoleRequestPermissionsStatementsItemActionsList = Array<string>;
+/** Resources the statement applies to: the account (`biz_` ID), or a product (`biz_...|prod_...`), app (`biz_...|app_...`), or experience (`biz_...|prod_...|exp_...`) in it. Use `*` for the product, app, or experience ID to match all of them. Defaults to the role's account. */
+export type UpdateAuthorizedRoleRequestPermissionsStatementsItemResourcesList = Array<string>;
+export interface UpdateAuthorizedRoleRequestPermissionsStatementsItem {
+  /** Permission actions covered by this statement, for example `company:basic:read`. A role can hold the actions `GET /api_keys/permissions` marks `allowed_on_role`. */
+  actions: UpdateAuthorizedRoleRequestPermissionsStatementsItemActionsList;
+  /** Whether the actions are granted (`true`) or denied (`false`). */
+  grant: boolean;
+  /** Resources the statement applies to: the account (`biz_` ID), or a product (`biz_...|prod_...`), app (`biz_...|app_...`), or experience (`biz_...|prod_...|exp_...`) in it. Use `*` for the product, app, or experience ID to match all of them. Defaults to the role's account. */
+  resources?: UpdateAuthorizedRoleRequestPermissionsStatementsItemResourcesList | undefined;
+}
+/** The role's permission statements, at most 100. Required unless `system_role` is set. */
+export type UpdateAuthorizedRoleRequestPermissionsStatementsList =
+  Array<UpdateAuthorizedRoleRequestPermissionsStatementsItem>;
+/** System role whose permissions the role also has, on top of `statements`. */
+export type UpdateAuthorizedRoleRequestPermissionsSystemRole =
+  | "owner"
+  | "admin"
+  | "moderator"
+  | "sales_manager"
+  | "advertiser";
+/** The role's permissions, replacing its current ones. */
+export interface UpdateAuthorizedRoleRequestPermissions {
+  /** The role's permission statements, at most 100. Required unless `system_role` is set. */
+  statements?: UpdateAuthorizedRoleRequestPermissionsStatementsList | undefined;
+  /** System role whose permissions the role also has, on top of `statements`. */
+  system_role?: UpdateAuthorizedRoleRequestPermissionsSystemRole | (string & {}) | undefined;
+}
+export interface UpdateAuthorizedRoleRequest {
+  /** The custom role ID, prefixed `aurl_`. */
+  id: string;
+  /** Custom role name. Lowercase letters, numbers, underscores, and hyphens, at most 100 characters, unique within the account. Uppercase letters are saved in lowercase, and a deleted role's name stays taken. */
+  name?: string | undefined;
+  /** The role's permissions, replacing its current ones. */
+  permissions?: UpdateAuthorizedRoleRequestPermissions | undefined;
+}
+/** The system role to grant. Send `authorized_role_id` instead to grant a custom role. The Partner role provides view-only access. An OAuth token needs the `member:role:update` scope. */
 export type UpdateTeamMemberRequestRole =
   | "owner"
   | "admin"
@@ -328,8 +473,16 @@ export type UpdateTeamMemberRequestRole =
 export interface UpdateTeamMemberRequest {
   /** Team member ID. Accepted members have an ID starting with `ausr_` or `mber_`, and pending invites one starting with `ausri_`. Treat it as opaque. */
   id: string;
-  /** The system role to grant. Custom roles cannot be granted through the API. The Partner role provides view-only access. */
+  /** The custom role to grant, prefixed `aurl_`. Mutually exclusive with `role`. The caller must be allowed to assign custom roles on the account. An OAuth token needs the `member:role:update` scope. Account API keys cannot send it. */
+  authorized_role_id?: string | undefined;
+  /** The member's share of the business's partner payouts, as a percent from 0 to 100. Cannot exceed the share of the member they report to or fall below any of their direct reports. A member with no manager can hold up to 100. May be sent without `role`. An OAuth token needs the `member:payout_share:update` scope. Account API keys cannot send it. */
+  partner_org_payout_percentage?: number | undefined;
+  /** The ID of the team member this member reports to, starting with `ausr_` or `mber_`. Treat it as opaque. The caller must be allowed to edit every reporting line on the account, or be above the member. An OAuth token needs the `member:reports_to:update` scope. Account API keys cannot send it. May be sent without `role`. */
+  reports_to_id?: string | undefined;
+  /** The system role to grant. Send `authorized_role_id` instead to grant a custom role. The Partner role provides view-only access. An OAuth token needs the `member:role:update` scope. */
   role?: UpdateTeamMemberRequestRole | (string & {}) | undefined;
+  /** The name of the team this member leads, up to 64 characters. Blank or `null` removes it. The caller must be the account owner, the member, or above the member. May be sent without `role`. An OAuth token needs the `member:team_name:update` scope. Account API keys cannot send it. */
+  team_name?: string | null | undefined;
 }
 export interface V1ErrorResponseError {
   /** Machine-readable reason for this specific refusal, such as `bank_warning_not_acknowledged`. Only present when the error carries one. */
@@ -342,6 +495,24 @@ export interface V1ErrorResponseError {
 export interface V1ErrorResponse {
   error: V1ErrorResponseError;
 }
+export type CreateAuthorizedRoleError = BadRequest | Forbidden | NotFound | Conflict | WhopOpError;
+/** Create a custom role Creates a custom role. The caller must hold every permission the role grants. An OAuth token needs the `authorized_role:manage` scope. An API key or a token from an OIDC trust needs `authorized_role:manage` named in its own permissions, because full access does not include it. */
+export const createAuthorizedRole: API.OperationMethod<
+  CreateAuthorizedRoleRequest,
+  AuthorizedRole,
+  CreateAuthorizedRoleError,
+  WhopOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(96, __c6, 0) as any as S.Schema<CreateAuthorizedRoleRequest>,
+  output: __S(147, __c9, 3) as any as S.Schema<AuthorizedRole>,
+  errors: [BadRequest, Forbidden, NotFound, Conflict],
+  serviceErrors: WhopServiceErrors,
+  protocol: WhopProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "CreateAuthorizedRole",
+}));
+
 export type CreateTeamMemberError = BadRequest | Conflict | WhopOpError;
 /** Create Team Member Adds a member to an account's team with a system role. Identify them by exactly one of `user_id` or `email`. If the person has not yet accepted, or the email does not belong to a Whop account yet, an invitation is sent instead and the response is `202` with the pending team member, whose `status` is `pending` and whose id is prefixed `ausri_`. If they already have a pending invite, the request fails with a `400`. Granting the `workforce` role is also allowed with the `bounty:create` scope. */
 export const createTeamMember: API.OperationMethod<
@@ -350,14 +521,32 @@ export const createTeamMember: API.OperationMethod<
   CreateTeamMemberError,
   WhopOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(16, __c1, 0) as any as S.Schema<CreateTeamMemberRequest>,
-  output: __S(43, __c2, 11) as any as S.Schema<TeamMember>,
+  input: __S(160, __c10, 0) as any as S.Schema<CreateTeamMemberRequest>,
+  output: __S(187, __c11, 11) as any as S.Schema<TeamMember>,
   errors: [BadRequest, Conflict],
   serviceErrors: WhopServiceErrors,
   protocol: WhopProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "CreateTeamMember",
+}));
+
+export type DeleteAuthorizedRoleError = Forbidden | NotFound | Conflict | WhopOpError;
+/** Delete a custom role Deletes a custom role and cancels the pending invites that would grant it. A role a team member still has, or an OIDC trust uses, can't be deleted. An OAuth token needs the `authorized_role:manage` scope. An API key or a token from an OIDC trust needs `authorized_role:manage` named in its own permissions, because full access does not include it. */
+export const deleteAuthorizedRole: API.OperationMethod<
+  DeleteAuthorizedRoleRequest,
+  DeleteAuthorizedRoleResponse,
+  DeleteAuthorizedRoleError,
+  WhopOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(192, __c12, 0) as any as S.Schema<DeleteAuthorizedRoleRequest>,
+  output: __S(193, __c12, 1) as any as S.Schema<DeleteAuthorizedRoleResponse>,
+  errors: [Forbidden, NotFound, Conflict],
+  serviceErrors: WhopServiceErrors,
+  protocol: WhopProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "DeleteAuthorizedRole",
 }));
 
 export type DeleteTeamMemberError = BadRequest | Forbidden | NotFound | WhopOpError;
@@ -368,14 +557,32 @@ export const deleteTeamMember: API.OperationMethod<
   DeleteTeamMemberError,
   WhopOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(48, __c3, 0) as any as S.Schema<DeleteTeamMemberRequest>,
-  output: __S(49, __c3, 1) as any as S.Schema<DeleteTeamMemberResponse>,
+  input: __S(208, __c13, 0) as any as S.Schema<DeleteTeamMemberRequest>,
+  output: __S(209, __c13, 1) as any as S.Schema<DeleteTeamMemberResponse>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: WhopServiceErrors,
   protocol: WhopProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "DeleteTeamMember",
+}));
+
+export type GetAuthorizedRoleError = Forbidden | NotFound | WhopOpError;
+/** Retrieve a custom role Retrieves a custom role. */
+export const getAuthorizedRole: API.OperationMethod<
+  GetAuthorizedRoleRequest,
+  AuthorizedRole,
+  GetAuthorizedRoleError,
+  WhopOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(224, __c14, 0) as any as S.Schema<GetAuthorizedRoleRequest>,
+  output: __S(147, __c9, 3) as any as S.Schema<AuthorizedRole>,
+  errors: [Forbidden, NotFound],
+  serviceErrors: WhopServiceErrors,
+  protocol: WhopProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "GetAuthorizedRole",
 }));
 
 export type GetTeamMemberError = NotFound | WhopOpError;
@@ -386,8 +593,8 @@ export const getTeamMember: API.OperationMethod<
   GetTeamMemberError,
   WhopOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(64, __c4, 0) as any as S.Schema<GetTeamMemberRequest>,
-  output: __S(43, __c2, 11) as any as S.Schema<TeamMember>,
+  input: __S(240, __c15, 0) as any as S.Schema<GetTeamMemberRequest>,
+  output: __S(187, __c11, 11) as any as S.Schema<TeamMember>,
   errors: [NotFound],
   serviceErrors: WhopServiceErrors,
   protocol: WhopProtocol,
@@ -395,6 +602,36 @@ export const getTeamMember: API.OperationMethod<
   telemetry: TELEMETRY,
   span: "GetTeamMember",
 }));
+
+export type ListAuthorizedRolesError = BadRequest | Forbidden | NotFound | WhopOpError;
+/** List custom roles Lists custom roles, oldest first. */
+export const listAuthorizedRoles: API.PaginatedOperationMethod<
+  ListAuthorizedRolesRequest,
+  ListAuthorizedRolesResponse,
+  ListAuthorizedRolesError,
+  WhopOpContext,
+  AuthorizedRole
+> = /*@__PURE__*/ API.makePaginated(
+  () => ({
+    input: __S(16, __c1, 0) as any as S.Schema<ListAuthorizedRolesRequest>,
+    output: __S(18, __c1, 2) as any as S.Schema<ListAuthorizedRolesResponse>,
+    errors: [BadRequest, Forbidden, NotFound],
+    serviceErrors: WhopServiceErrors,
+    protocol: WhopProtocol,
+    retry: Retry.Retry,
+    telemetry: TELEMETRY,
+    span: "ListAuthorizedRoles",
+    pagination: {
+      mode: "relay",
+      inputToken: "after",
+      outputToken: "page_info.end_cursor",
+      hasNextPage: "page_info.has_next_page",
+      items: "data",
+      pageSize: "first",
+    } as const,
+  }),
+  paginateRelay,
+) as any;
 
 export type ListTeamMembersError = BadRequest | Forbidden | NotFound | WhopOpError;
 /** List Team Members Lists team members, including pending invites. Pass `account_id` to list one account's team. Without it, a signed-in user can pass `user_id=me` to list their own joined memberships across accounts. The list has one for each account they can read. An API key without `account_id` lists the team of its own account. With `company:basic:read`, a user can list their own joined membership on one account. To do this, pass `status=joined` and their own `user_id` with the account ID. The `bounty:create` scope also allows listing `role=workforce` members. A signed-in Partner without `company:authorized_user:read` lists only their own joined membership and the members who report up to them. A member others report to gets the same list. Neither of them sees pending invites. Members with the view-only Partner role are listed after all other members. */
@@ -406,8 +643,8 @@ export const listTeamMembers: API.PaginatedOperationMethod<
   TeamMember
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(81, __c5, 1) as any as S.Schema<ListTeamMembersRequest>,
-    output: __S(84, __c5, 4) as any as S.Schema<ListTeamMembersResponse>,
+    input: __S(48, __c3, 0) as any as S.Schema<ListTeamMembersRequest>,
+    output: __S(50, __c3, 2) as any as S.Schema<ListTeamMembersResponse>,
     errors: [BadRequest, Forbidden, NotFound],
     serviceErrors: WhopServiceErrors,
     protocol: WhopProtocol,
@@ -426,16 +663,34 @@ export const listTeamMembers: API.PaginatedOperationMethod<
   paginateRelay,
 ) as any;
 
+export type UpdateAuthorizedRoleError = BadRequest | Forbidden | NotFound | Conflict | WhopOpError;
+/** Update a custom role Renames a custom role or replaces its permissions. The caller must hold every permission the role grants, before and after the change. Changing a role an OIDC trust uses also needs `developer:manage_oidc_trust`, and an OAuth token can't change its permissions. An OAuth token needs the `authorized_role:manage` scope. An API key or a token from an OIDC trust needs `authorized_role:manage` named in its own permissions, because full access does not include it. */
+export const updateAuthorizedRole: API.OperationMethod<
+  UpdateAuthorizedRoleRequest,
+  AuthorizedRole,
+  UpdateAuthorizedRoleError,
+  WhopOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(64, __c4, 0) as any as S.Schema<UpdateAuthorizedRoleRequest>,
+  output: __S(147, __c9, 3) as any as S.Schema<AuthorizedRole>,
+  errors: [BadRequest, Forbidden, NotFound, Conflict],
+  serviceErrors: WhopServiceErrors,
+  protocol: WhopProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "UpdateAuthorizedRole",
+}));
+
 export type UpdateTeamMemberError = BadRequest | NotFound | WhopOpError;
-/** Update Team Member Changes a team member's system role. Requires a user session -- account API keys cannot change member roles. The account owner's role cannot be changed, and you cannot change your own role. */
+/** Update Team Member Changes a team member's role, who they report to, their payout share, or the name of the team they lead. Account API keys cannot change member roles. The account owner's role cannot be changed, and you cannot change your own role. An OAuth token needs the scope for each field it sends: `member:role:update`, `member:reports_to:update`, `member:payout_share:update` or `member:team_name:update`. */
 export const updateTeamMember: API.OperationMethod<
   UpdateTeamMemberRequest,
   TeamMember,
   UpdateTeamMemberError,
   WhopOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(96, __c6, 0) as any as S.Schema<UpdateTeamMemberRequest>,
-  output: __S(43, __c2, 11) as any as S.Schema<TeamMember>,
+  input: __S(80, __c5, 0) as any as S.Schema<UpdateTeamMemberRequest>,
+  output: __S(187, __c11, 11) as any as S.Schema<TeamMember>,
   errors: [BadRequest, NotFound],
   serviceErrors: WhopServiceErrors,
   protocol: WhopProtocol,
@@ -468,6 +723,181 @@ function __c1(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          account_id: S.optional(S.String.pipe(T.Query())),
+          first: S.optional(S.Number.pipe(T.Query())),
+          after: S.optional(S.String.pipe(T.Query())),
+          last: S.optional(S.Number.pipe(T.Query())),
+          before: S.optional(S.String.pipe(T.Query())),
+        }).pipe(T.Http({ method: "GET", uri: "/authorized_roles", code: 200 })),
+      ).annotate({ identifier: "ListAuthorizedRolesRequest" });
+    case 1:
+      return S.Array(__S(147, __c9, 3));
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          data: __S(17, __c1, 1),
+          page_info: __S(32, __c2, 0),
+        }),
+      ).annotate({ identifier: "ListAuthorizedRolesResponse" });
+  }
+}
+function __c2(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          end_cursor: S.NullOr(S.String),
+          has_next_page: S.Boolean,
+          has_previous_page: S.Boolean,
+          start_cursor: S.NullOr(S.String),
+        }),
+      ).annotate({ identifier: "ListAuthorizedRolesResponsePageInfo" });
+  }
+}
+function __c3(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          account_id: S.optional(S.String.pipe(T.Query())),
+          status: S.optional(S.String.pipe(T.Query())),
+          user_id: S.optional(S.String.pipe(T.Query())),
+          user_ids: S.optional(__S(128, __c8, 0).pipe(T.Query())),
+          role: S.optional(S.String.pipe(T.Query())),
+          query: S.optional(S.String.pipe(T.Query())),
+          reports_to_id: S.optional(S.String.pipe(T.Query())),
+          direct_reports_min: S.optional(S.Number.pipe(T.Query())),
+          direct_reports_max: S.optional(S.Number.pipe(T.Query())),
+          team_lead_id: S.optional(S.String.pipe(T.Query())),
+          has_referred_businesses: S.optional(S.Boolean.pipe(T.Query())),
+          is_partner: S.optional(S.Boolean.pipe(T.Query())),
+          created_before: S.optional(S.String.pipe(T.Query())),
+          created_after: S.optional(S.String.pipe(T.Query())),
+          order: S.optional(S.String.pipe(T.Query())),
+          direction: S.optional(S.String.pipe(T.Query())),
+          first: S.optional(S.Number.pipe(T.Query())),
+          after: S.optional(S.String.pipe(T.Query())),
+          last: S.optional(S.Number.pipe(T.Query())),
+          before: S.optional(S.String.pipe(T.Query())),
+        }).pipe(T.Http({ method: "GET", uri: "/team_members", code: 200 })),
+      ).annotate({ identifier: "ListTeamMembersRequest" });
+    case 1:
+      return S.Array(__S(187, __c11, 11));
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          data: __S(49, __c3, 1),
+          page_info: __S(32, __c2, 0),
+        }),
+      ).annotate({ identifier: "ListTeamMembersResponse" });
+  }
+}
+function __c4(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          id: S.String.pipe(T.Label()),
+          name: S.optional(S.String),
+          permissions: S.optional(__S(114, __c7, 2)),
+        }).pipe(T.Http({ method: "PATCH", uri: "/authorized_roles/{id}", code: 200 })),
+      ).annotate({ identifier: "UpdateAuthorizedRoleRequest" });
+  }
+}
+function __c5(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          id: S.String.pipe(T.Label()),
+          authorized_role_id: S.optional(S.String),
+          partner_org_payout_percentage: S.optional(S.Number),
+          reports_to_id: S.optional(S.String),
+          role: S.optional(S.String),
+          team_name: S.optional(S.NullOr(S.String)),
+        }).pipe(T.Http({ method: "PATCH", uri: "/team_members/{id}", code: 200 })),
+      ).annotate({ identifier: "UpdateTeamMemberRequest" });
+  }
+}
+function __c6(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          account_id: S.String,
+          name: S.String,
+          permissions: __S(114, __c7, 2),
+          idempotency_key: S.optional(
+            S.String.pipe(T.Header("Idempotency-Key"), T.IdempotencyToken()),
+          ),
+        }).pipe(T.Http({ method: "POST", uri: "/authorized_roles", code: 200 })),
+      ).annotate({ identifier: "CreateAuthorizedRoleRequest" });
+  }
+}
+function __c7(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          actions: __S(128, __c8, 0),
+          grant: S.Boolean,
+          resources: S.optional(__S(128, __c8, 0)),
+        }),
+      ).annotate({ identifier: "CreateAuthorizedRoleRequestPermissionsStatementsItem" });
+    case 1:
+      return S.Array(__S(112, __c7, 0));
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          statements: S.optional(__S(113, __c7, 1)),
+          system_role: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "CreateAuthorizedRoleRequestPermissions" });
+  }
+}
+function __c8(j: number): any {
+  switch (j) {
+    case 0:
+      return S.Array(S.String);
+  }
+}
+function __c9(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          actions: __S(128, __c8, 0),
+          grant: S.Boolean,
+          resources: __S(128, __c8, 0),
+        }),
+      ).annotate({ identifier: "PermissionStatement" });
+    case 1:
+      return S.Array(__S(144, __c9, 0));
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          statements: __S(145, __c9, 1),
+          system_role: S.NullOr(S.String),
+        }),
+      ).annotate({ identifier: "AuthorizedRolePermissions" });
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          account_id: S.String,
+          created_at: S.String,
+          id: S.String,
+          name: S.String,
+          permissions: __S(146, __c9, 2),
+          updated_at: S.String,
+        }),
+      ).annotate({ identifier: "AuthorizedRole" });
+  }
+}
+function __c10(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
           account_id: S.String,
           email: S.optional(S.String),
           role: S.String,
@@ -479,7 +909,7 @@ function __c1(j: number): any {
       ).annotate({ identifier: "CreateTeamMemberRequest" });
   }
 }
-function __c2(j: number): any {
+function __c11(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -489,11 +919,11 @@ function __c2(j: number): any {
         }),
       ).annotate({ identifier: "AccountParentFeesValue" });
     case 1:
-      return S.Record(S.String, __S(32, __c2, 0));
+      return S.Record(S.String, __S(176, __c11, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          fees: S.optional(__S(33, __c2, 1)),
+          fees: S.optional(__S(177, __c11, 1)),
           id: S.String,
           logo_url: S.NullOr(S.String),
           route: S.String,
@@ -521,7 +951,7 @@ function __c2(j: number): any {
         }),
       ).annotate({ identifier: "UserBadge" });
     case 6:
-      return S.Array(__S(37, __c2, 5));
+      return S.Array(__S(181, __c11, 5));
     case 7:
       return S.suspend(() =>
         S.Struct({
@@ -531,10 +961,10 @@ function __c2(j: number): any {
     case 8:
       return S.suspend(() =>
         S.Struct({
-          badges: __S(38, __c2, 6),
+          badges: __S(182, __c11, 6),
           id: S.String,
           name: S.NullOr(S.String),
-          profile_picture: __S(39, __c2, 7),
+          profile_picture: __S(183, __c11, 7),
           username: S.String,
         }),
       ).annotate({ identifier: "UserSummary" });
@@ -544,35 +974,53 @@ function __c2(j: number): any {
           id: S.String,
           legal_name: S.NullOr(S.String),
           team_name: S.NullOr(S.String),
-          user: __S(40, __c2, 8),
+          user: __S(184, __c11, 8),
         }),
       ).annotate({ identifier: "TeamMemberManager" });
     case 10:
-      return S.Array(__S(41, __c2, 9));
+      return S.Array(__S(185, __c11, 9));
     case 11:
       return S.suspend(() =>
         S.Struct({
-          account: __S(34, __c2, 2),
-          authorized_role: S.NullOr(__S(35, __c2, 3)),
+          account: __S(178, __c11, 2),
+          authorized_role: S.NullOr(__S(179, __c11, 3)),
           created_at: S.String,
           email: S.NullOr(S.String),
           id: S.String,
           is_agent: S.Boolean,
           is_partner: S.Boolean,
           legal_name: S.NullOr(S.String),
-          reports: S.NullOr(__S(36, __c2, 4)),
-          reports_to_chain: S.NullOr(__S(42, __c2, 10)),
+          partner_org_payout_percentage: S.NullOr(S.Number),
+          reports: S.NullOr(__S(180, __c11, 4)),
+          reports_to_chain: S.NullOr(__S(186, __c11, 10)),
           reports_to_id: S.NullOr(S.String),
           role: S.String,
           status: S.String,
           team_name: S.NullOr(S.String),
           updated_at: S.String,
-          user: S.NullOr(__S(40, __c2, 8)),
+          user: S.NullOr(__S(184, __c11, 8)),
         }),
       ).annotate({ identifier: "TeamMember" });
   }
 }
-function __c3(j: number): any {
+function __c12(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          id: S.String.pipe(T.Label()),
+        }).pipe(T.Http({ method: "DELETE", uri: "/authorized_roles/{id}", code: 200 })),
+      ).annotate({ identifier: "DeleteAuthorizedRoleRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          deleted: S.Boolean,
+          id: S.String,
+        }),
+      ).annotate({ identifier: "DeleteAuthorizedRoleResponse" });
+  }
+}
+function __c13(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -588,7 +1036,17 @@ function __c3(j: number): any {
       ).annotate({ identifier: "DeleteTeamMemberResponse" });
   }
 }
-function __c4(j: number): any {
+function __c14(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          id: S.String.pipe(T.Label()),
+        }).pipe(T.Http({ method: "GET", uri: "/authorized_roles/{id}", code: 200 })),
+      ).annotate({ identifier: "GetAuthorizedRoleRequest" });
+  }
+}
+function __c15(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -596,66 +1054,6 @@ function __c4(j: number): any {
           id: S.String.pipe(T.Label()),
         }).pipe(T.Http({ method: "GET", uri: "/team_members/{id}", code: 200 })),
       ).annotate({ identifier: "GetTeamMemberRequest" });
-  }
-}
-function __c5(j: number): any {
-  switch (j) {
-    case 0:
-      return S.Array(S.String);
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          account_id: S.optional(S.String.pipe(T.Query())),
-          status: S.optional(S.String.pipe(T.Query())),
-          user_id: S.optional(S.String.pipe(T.Query())),
-          user_ids: S.optional(__S(80, __c5, 0).pipe(T.Query())),
-          role: S.optional(S.String.pipe(T.Query())),
-          query: S.optional(S.String.pipe(T.Query())),
-          reports_to_id: S.optional(S.String.pipe(T.Query())),
-          direct_reports_min: S.optional(S.Number.pipe(T.Query())),
-          direct_reports_max: S.optional(S.Number.pipe(T.Query())),
-          team_lead_id: S.optional(S.String.pipe(T.Query())),
-          has_referred_businesses: S.optional(S.Boolean.pipe(T.Query())),
-          is_partner: S.optional(S.Boolean.pipe(T.Query())),
-          created_before: S.optional(S.String.pipe(T.Query())),
-          created_after: S.optional(S.String.pipe(T.Query())),
-          order: S.optional(S.String.pipe(T.Query())),
-          direction: S.optional(S.String.pipe(T.Query())),
-          first: S.optional(S.Number.pipe(T.Query())),
-          after: S.optional(S.String.pipe(T.Query())),
-          last: S.optional(S.Number.pipe(T.Query())),
-          before: S.optional(S.String.pipe(T.Query())),
-        }).pipe(T.Http({ method: "GET", uri: "/team_members", code: 200 })),
-      ).annotate({ identifier: "ListTeamMembersRequest" });
-    case 2:
-      return S.Array(__S(43, __c2, 11));
-    case 3:
-      return S.suspend(() =>
-        S.Struct({
-          end_cursor: S.NullOr(S.String),
-          has_next_page: S.Boolean,
-          has_previous_page: S.Boolean,
-          start_cursor: S.NullOr(S.String),
-        }),
-      ).annotate({ identifier: "ListTeamMembersResponsePageInfo" });
-    case 4:
-      return S.suspend(() =>
-        S.Struct({
-          data: __S(82, __c5, 2),
-          page_info: __S(83, __c5, 3),
-        }),
-      ).annotate({ identifier: "ListTeamMembersResponse" });
-  }
-}
-function __c6(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          id: S.String.pipe(T.Label()),
-          role: S.optional(S.String),
-        }).pipe(T.Http({ method: "PATCH", uri: "/team_members/{id}", code: 200 })),
-      ).annotate({ identifier: "UpdateTeamMemberRequest" });
   }
 }
 // Schema table: entry i is schema j of builder f, made on first reach.

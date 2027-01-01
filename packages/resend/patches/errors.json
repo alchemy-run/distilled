@@ -1,5 +1,5 @@
 {
-  "description": "Type Resend's errors per operation. The spec declares no errors, so every failure surfaced as a bare status class or UnknownResendError. Each class matches Resend's machine-readable `name` (core's matcher `code` is numeric, so the name is matched as `body: {\"/name\": ...}`), with the status and, where one name covers several cases, the message, from Resend's error reference (api-reference/errors) and the live runs of 2026-10-29. Each operation lists the errors it alone can answer: idempotency, the sending quota, sender and recipient refusals, the not-founds of the resources it addresses, and state refusals. State errors match name, status and message, so they win over the generic class with the same name: a broadcast refuses edits, sends, deletes and cancels by status, and a sent broadcast can never be deleted; an email that is no longer scheduled can't be rescheduled or canceled (EmailNotScheduled); a draft sends once (InboxDraftAlreadySent); an inbox address must be on a domain the team has added (DomainNotInTeam); a domain with no claim answers 404 \"Domain claim not found\" (DomainClaimNotFound). The quota errors carry no httpError, so they get no throttling category and the default retry policy does not wait out a quota that resets at midnight; rate_limit_exceeded stays core's retried TooManyRequests. The errors every operation can answer (auth, validation, resource lock) are declared once, in src/errors.ts.\n\nType deleteSegment's refusal to delete a team's last segment. Resend keeps at least one segment (formerly audience) per team and answers DELETE /segments/{id} with 403 \"Cannot delete last audience.\" when the delete would leave none. The live run of 2026-11-01 also got this answer for a segment that a GET had just reported gone (404 \"Audience not found\"), so a second delete of an already-deleted segment is refused the same way rather than with SegmentNotFound. The run recorded the status and message only, so the matcher takes those and no error name; with two constraints it still outranks the one-constraint ValidationError.\n\nTighten typed error unions from live responses and official docs (2026-12-13). (1) POST /automations/{automation_id}/runs/{run_id}/cancel answered 404 \"Automation not found\" (10/10), 404 \"Automation run not found\" (10/10), and 422 `validation_error` \"This run has already finished.\" live; AutomationsCancelRun now lists AutomationRunNotFound, AutomationNotFound, and AutomationRunAlreadyFinished. (2) POST /domains/{domain_id}/forge answered 404 \"Domain not found\" live, and Resend's error reference (api-reference/errors) and Enable Forge docs (api-reference/domains/enable-forge) document 422 `forge_unavailable` and 422 `return_path_unavailable`; DomainsEnableForge now lists DomainNotFound, ForgeUnavailable, and ReturnPathUnavailable. (3) All 16 nested /inboxes/{inbox_id}/... routes answered 404 \"Inbox not found.\" live for a missing `inbox_id`, previously surfacing as leaf 404 errors; InboxNotFound, InboxLabelNotFound, and InboxThreadNotFound now add message-scoped matchers (\"Inbox not found\", \"Label not found\", \"Thread not found\", cross-checked against Resend's OpenAPI descriptions), all 16 nested routes attach InboxNotFound, addInboxThreadLabels and setInboxThreadLabels attach InboxLabelNotFound, and deleteInboxThreadLabel plus the three thread-email routes attach InboxThreadNotFound. (4) Prune non-applicable errors confirmed unreachable live: remove the five send-only errors from EmailsList, InvalidAttachment from InboxesListDrafts/InboxesGetDraft/InboxesRemoveDraft, and AlreadyExists from SuppressionsBatchRemove.\n\nType retryAutomationRun from Resend's OpenAPI spec (mirror 7639c11, 2026-12-18). The spec documents 422 `validation_error` (\"This run was already retried.\") and 429 `run_quota_exceeded`. The 422 is the service-wide ValidationError, so the operation lists only RunQuotaExceeded; the spec's bare 422 class would clash with that export. Like the sending quotas, RunQuotaExceeded carries no httpError, so the default retry policy does not wait out a plan limit.",
+  "description": "Type Resend's errors per operation. The spec declares no errors, so every failure surfaced as a bare status class or UnknownResendError. Each class matches Resend's machine-readable `name` (core's matcher `code` is numeric, so the name is matched as `body: {\"/name\": ...}`), with the status and, where one name covers several cases, the message, from Resend's error reference (api-reference/errors) and the live runs of 2026-10-29. Each operation lists the errors it alone can answer: idempotency, the sending quota, sender and recipient refusals, the not-founds of the resources it addresses, and state refusals. State errors match name, status and message, so they win over the generic class with the same name: a broadcast refuses edits, sends, deletes and cancels by status, and a sent broadcast can never be deleted; an email that is no longer scheduled can't be rescheduled or canceled (EmailNotScheduled); a draft sends once (InboxDraftAlreadySent); an inbox address must be on a domain the team has added (DomainNotInTeam); a domain with no claim answers 404 \"Domain claim not found\" (DomainClaimNotFound). The quota errors carry no httpError, so they get no throttling category and the default retry policy does not wait out a quota that resets at midnight; rate_limit_exceeded stays core's retried TooManyRequests. The errors every operation can answer (auth, validation, resource lock) are declared once, in src/errors.ts.\n\nType deleteSegment's refusal to delete a team's last segment. Resend keeps at least one segment (formerly audience) per team and answers DELETE /segments/{id} with 403 \"Cannot delete last audience.\" when the delete would leave none. The live run of 2026-11-01 also got this answer for a segment that a GET had just reported gone (404 \"Audience not found\"), so a second delete of an already-deleted segment is refused the same way rather than with SegmentNotFound. The run recorded the status and message only, so the matcher takes those and no error name; with two constraints it still outranks the one-constraint ValidationError.\n\nTighten typed error unions from live responses and official docs (2026-12-13). (1) POST /automations/{automation_id}/runs/{run_id}/cancel answered 404 \"Automation not found\" (10/10), 404 \"Automation run not found\" (10/10), and 422 `validation_error` \"This run has already finished.\" live; AutomationsCancelRun now lists AutomationRunNotFound, AutomationNotFound, and AutomationRunAlreadyFinished. (2) POST /domains/{domain_id}/forge answered 404 \"Domain not found\" live, and Resend's error reference (api-reference/errors) and Enable Forge docs (api-reference/domains/enable-forge) document 422 `forge_unavailable` and 422 `return_path_unavailable`; DomainsEnableForge now lists DomainNotFound, ForgeUnavailable, and ReturnPathUnavailable. (3) All 16 nested /inboxes/{inbox_id}/... routes answered 404 \"Inbox not found.\" live for a missing `inbox_id`, previously surfacing as leaf 404 errors; InboxNotFound, InboxLabelNotFound, and InboxThreadNotFound now add message-scoped matchers (\"Inbox not found\", \"Label not found\", \"Thread not found\", cross-checked against Resend's OpenAPI descriptions), all 16 nested routes attach InboxNotFound, addInboxThreadLabels and setInboxThreadLabels attach InboxLabelNotFound, and deleteInboxThreadLabel plus the three thread-email routes attach InboxThreadNotFound. (4) Prune non-applicable errors confirmed unreachable live: remove the five send-only errors from EmailsList, InvalidAttachment from InboxesListDrafts/InboxesGetDraft/InboxesRemoveDraft, and AlreadyExists from SuppressionsBatchRemove.\n\nType retryAutomationRun from Resend's OpenAPI spec (mirror 7639c11, 2026-12-18). The spec documents 422 `validation_error` (\"This run was already retried.\") and 429 `run_quota_exceeded`. The 422 is the service-wide ValidationError, so the operation lists only RunQuotaExceeded; the spec's bare 422 class would clash with that export. Like the sending quotas, RunQuotaExceeded carries no httpError, so the default retry policy does not wait out a plan limit.\n\nType the security-check not-founds from Resend's OpenAPI spec (mirror 8d0cdc9, 2026-12-23). The spec documents a bare 404 (\"No security check has this ID.\") on GET /security-checks/{security_check_id} and its /findings, and a bare 403 on /findings for member findings the API does not expose. The bare classes would clash with the NotFound and Forbidden exports of src/errors.ts, so both operations list SecurityCheckNotFound, matched like the other not-founds on 404 `not_found`, and the 403 stays with the service-wide errors.",
   "patches": [
     {
       "op": "add",
@@ -3166,6 +3166,49 @@
       "value": [
         {
           "target": "com.resend.api#RunQuotaExceeded"
+        }
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.resend.api#SecurityCheckNotFound",
+      "value": {
+        "type": "structure",
+        "members": {
+          "message": {
+            "target": "smithy.api#String"
+          }
+        },
+        "traits": {
+          "smithy.api#error": "client",
+          "smithy.api#documentation": "No security check has this ID (404 `not_found`).",
+          "com.distilled.openapi#errorMatchers": [
+            {
+              "status": 404,
+              "body": {
+                "/name": "not_found"
+              }
+            }
+          ],
+          "smithy.api#httpError": 404
+        }
+      }
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.resend.api#SecurityChecksGet/errors",
+      "value": [
+        {
+          "target": "com.resend.api#SecurityCheckNotFound"
+        }
+      ]
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.resend.api#SecurityChecksListFindings/errors",
+      "value": [
+        {
+          "target": "com.resend.api#SecurityCheckNotFound"
         }
       ]
     }

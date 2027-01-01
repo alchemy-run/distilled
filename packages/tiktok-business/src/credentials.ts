@@ -22,6 +22,7 @@
 import * as EffectConfig from "@distilled.cloud/core/config";
 import type { Checked } from "@distilled.cloud/core/config";
 import { ConfigError } from "@distilled.cloud/core/errors";
+import { baseUrlFromConfig } from "@distilled.cloud/core/protocol-http";
 import * as Context from "effect/Context";
 import * as Effect from "effect/Effect";
 import * as Layer from "effect/Layer";
@@ -42,33 +43,18 @@ export class Credentials
     "TiktokBusinessCredentials",
   ) {}
 
-/** An absolute http(s) URL with no query or fragment. */
-const isBaseUrl = (value: string): boolean => {
-  if (!URL.canParse(value)) return false;
-  const url = new URL(value);
-  return (
-    (url.protocol === "https:" || url.protocol === "http:") &&
-    url.username === "" &&
-    url.password === "" &&
-    url.search === "" &&
-    url.hash === ""
-  );
-};
-
 /**
  * Check `config`: fails with `ConfigError` for a base URL that is not an
  * absolute http(s) URL without credentials, query or fragment. For a
  * `Credentials` layer of your own, for example one that rotates tokens.
  */
-export const check = (config: Config): Effect.Effect<Checked<Config>, ConfigError> =>
-  isBaseUrl(config.apiBaseUrl)
-    ? // The one place that says a Config is checked.
-      Effect.succeed(config as Checked<Config>)
-    : Effect.fail(
-        new ConfigError({
-          message: `The configured TikTok Business API base URL ${JSON.stringify(String(config.apiBaseUrl))} is not an absolute http(s) URL without credentials, query or fragment`,
-        }),
-      );
+export const check = (config: Config): Effect.Effect<Checked<Config>, ConfigError> => {
+  const apiBaseUrl = baseUrlFromConfig("TikTok Business API base URL", config.apiBaseUrl);
+  // The one place that says a Config is checked.
+  return typeof apiBaseUrl === "string"
+    ? Effect.succeed({ ...config, apiBaseUrl } as Checked<Config>)
+    : Effect.fail(apiBaseUrl);
+};
 
 /** A layer that resolves and checks `config` once, when it is built. */
 const layer = (config: Effect.Effect<Config, ConfigError>): Layer.Layer<Credentials, ConfigError> =>
@@ -76,8 +62,6 @@ const layer = (config: Effect.Effect<Config, ConfigError>): Layer.Layer<Credenti
     Credentials,
     Effect.map(Effect.flatMap(config, check), (checked) => Effect.succeed(checked)),
   );
-
-const trimSlash = (url: string): string => url.replace(/\/+$/, "");
 
 /** Layer from a redacted access token, with an optional base URL. */
 export const fromAccessToken = (config: {
@@ -87,7 +71,7 @@ export const fromAccessToken = (config: {
   layer(
     Effect.succeed({
       accessToken: config.accessToken,
-      apiBaseUrl: trimSlash(config.apiBaseUrl ?? DEFAULT_API_BASE_URL),
+      apiBaseUrl: config.apiBaseUrl ?? DEFAULT_API_BASE_URL,
     }),
   );
 
@@ -115,7 +99,7 @@ export const CredentialsFromEnv: Layer.Layer<Credentials, ConfigError> = /*@__PU
     ),
     /*@__PURE__*/ Effect.map(({ accessToken, apiBaseUrl }): Config => ({
       accessToken,
-      apiBaseUrl: trimSlash(apiBaseUrl),
+      apiBaseUrl,
     })),
   ),
 );

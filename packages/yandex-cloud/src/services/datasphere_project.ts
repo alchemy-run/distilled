@@ -42,9 +42,9 @@ export interface ProjectSettings {
 }
 export interface ProjectLimits {
   /** The number of units that can be spent per hour. */
-  maxUnitsPerHour?: string | undefined;
+  maxUnitsPerHour?: bigint | undefined;
   /** The number of units that can be spent on the one execution. */
-  maxUnitsPerExecution?: string | undefined;
+  maxUnitsPerExecution?: bigint | undefined;
 }
 export interface CreateProjectRequest {
   /** ID of the folder to create a project in. To get the folder ID use a [yandex.cloud.resourcemanager.v1.FolderService.List] request. */
@@ -169,13 +169,13 @@ export interface GetUnitBalanceRequest {
 }
 export interface GetUnitBalanceResponse {
   /** The number of units available to the project. */
-  unitBalance?: string | undefined;
+  unitBalance?: bigint | undefined;
 }
 export interface ListProjectsRequest {
   /** ID of the folder to list projects in. To get the folder ID use a [yandex.cloud.resourcemanager.v1.FolderService.List] request. */
   folderId?: string | undefined;
   /** The maximum number of results per page to return. If the number of available results is larger than [page_size], the service returns a [ListProjectsResponse.next_page_token] that can be used to get the next page of results in subsequent list requests. */
-  pageSize?: string | undefined;
+  pageSize?: bigint | undefined;
   /** Page token. To get the next page of results, set [page_token] to the [ListProjectsResponse.next_page_token] returned by a previous list request. */
   pageToken?: string | undefined;
 }
@@ -230,7 +230,7 @@ export interface SetUnitBalanceRequest {
   /** ID of the project to set the unit balance for. */
   projectId: string;
   /** The number of units available to the project. */
-  unitBalance?: string | undefined;
+  unitBalance?: bigint | undefined;
 }
 export interface SetUnitBalanceResponse {}
 export interface UpdateProjectRequest {
@@ -468,20 +468,20 @@ function __c1(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          code: S.Number,
-          message: S.String,
-          details: __S(4, __c1, 0),
+          code: S.Number.pipe(S.withDecodingDefaultKey(0)),
+          message: S.String.pipe(S.withDecodingDefaultKey("")),
+          details: __S(4, __c1, 0).pipe(S.withDecodingDefaultKey([])),
         }),
       ).annotate({ identifier: "Status" });
     case 2:
       return S.suspend(() =>
         S.Struct({
-          id: S.String,
-          description: S.String,
+          id: S.String.pipe(S.withDecodingDefaultKey("")),
+          description: S.String.pipe(S.withDecodingDefaultKey("")),
           createdAt: S.optional(S.String),
-          createdBy: S.String,
+          createdBy: S.String.pipe(S.withDecodingDefaultKey("")),
           modifiedAt: S.optional(S.String),
-          done: S.Boolean,
+          done: S.Boolean.pipe(S.withDecodingDefaultKey(false)),
           metadata: S.optional(S.Unknown),
           error: S.optional(__S(5, __c1, 1)),
           response: S.optional(S.Unknown),
@@ -500,17 +500,17 @@ function __c3(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          serviceAccountId: S.optional(S.String),
-          subnetId: S.optional(S.String),
-          dataProcClusterId: S.optional(S.String),
-          securityGroupIds: S.optional(__S(8, __c2, 0)),
+          serviceAccountId: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
+          subnetId: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
+          dataProcClusterId: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
+          securityGroupIds: S.optional(__S(8, __c2, 0)).pipe(S.withDecodingDefaultKey([])),
         }),
       ).annotate({ identifier: "ProjectSettings" });
     case 1:
       return S.suspend(() =>
         S.Struct({
-          maxUnitsPerHour: S.optional(S.String),
-          maxUnitsPerExecution: S.optional(S.String),
+          maxUnitsPerHour: S.optional(S.BigInt.pipe(T.BigIntString())),
+          maxUnitsPerExecution: S.optional(S.BigInt.pipe(T.BigIntString())),
         }),
       ).annotate({ identifier: "ProjectLimits" });
   }
@@ -575,11 +575,11 @@ function __c7(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          id: S.String,
-          folderId: S.String,
+          id: S.String.pipe(S.withDecodingDefaultKey("")),
+          folderId: S.String.pipe(S.withDecodingDefaultKey("")),
           createdAt: S.optional(S.String),
-          name: S.String,
-          description: S.String,
+          name: S.String.pipe(S.withDecodingDefaultKey("")),
+          description: S.String.pipe(S.withDecodingDefaultKey("")),
           settings: S.optional(__S(12, __c3, 0)),
           limits: S.optional(__S(13, __c3, 1)),
         }),
@@ -604,7 +604,7 @@ function __c8(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          unitBalance: S.optional(S.String),
+          unitBalance: S.optional(S.BigInt.pipe(T.BigIntString())),
         }),
       ).annotate({ identifier: "GetUnitBalanceResponse" });
   }
@@ -615,7 +615,7 @@ function __c9(j: number): any {
       return S.suspend(() =>
         S.Struct({
           folderId: S.optional(S.String.pipe(T.Query())),
-          pageSize: S.optional(S.String.pipe(T.Query())),
+          pageSize: S.optional(S.BigInt.pipe(T.BigIntString()).pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
@@ -631,8 +631,8 @@ function __c9(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          projects: __S(37, __c9, 1),
-          nextPageToken: S.String,
+          projects: __S(37, __c9, 1).pipe(S.withDecodingDefaultKey([])),
+          nextPageToken: S.String.pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "ListProjectsResponse" });
   }
@@ -660,7 +660,7 @@ function __c11(j: number): any {
       return S.suspend(() =>
         S.Struct({
           projectId: S.String.pipe(T.Label()),
-          unitBalance: S.optional(S.String),
+          unitBalance: S.optional(S.BigInt.pipe(T.BigIntString())),
         }).pipe(
           T.Http({
             method: "POST",

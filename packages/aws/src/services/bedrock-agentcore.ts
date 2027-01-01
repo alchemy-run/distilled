@@ -131,7 +131,7 @@ export class ResourceNotFoundException
     "ResourceNotFoundException",
     { message: /*@__PURE__*/ S.optional(S.String).pipe(/*@__PURE__*/ T.ErrorMessage()) },
     /*@__PURE__*/ T.HttpError(404),
-  ).pipe(C.withBadRequestError) {}
+  ).pipe(C.withNotFoundError) {}
 export class RetryableConflictException
   extends /*@__PURE__*/ S.TaggedError<RetryableConflictException>()(
     "RetryableConflictException",
@@ -449,9 +449,11 @@ export type UserIdentifier =
   | { userToken: redacted.Redacted<string>; userId?: undefined }
   | { userToken?: undefined; userId: string };
 export type RequestUri = string;
+export type CompletionCode = redacted.Redacted<string>;
 export interface CompleteResourceTokenAuthRequest {
   userIdentifier: UserIdentifier;
   sessionUri: string;
+  completionCode?: redacted.Redacted<string> | undefined;
 }
 export interface CompleteResourceTokenAuthResponse {}
 export type ABTestName = string;
@@ -627,10 +629,10 @@ export interface LinkedAccountDeveloperJwt {
   sub: string;
 }
 export interface OAuth2Authentication {
-  sub: string;
+  sub: redacted.Redacted<string>;
   emailAddress?: redacted.Redacted<string> | undefined;
-  name?: string | undefined;
-  username?: string | undefined;
+  name?: redacted.Redacted<string> | undefined;
+  username?: redacted.Redacted<string> | undefined;
 }
 export type LinkedAccountOAuth2 =
   | {
@@ -2795,8 +2797,8 @@ export interface HarnessToolResultBlock {
   type?: HarnessToolUseType | undefined;
 }
 export interface HarnessReasoningTextBlock {
-  text: string;
-  signature?: string | undefined;
+  text: redacted.Redacted<string>;
+  signature?: redacted.Redacted<string> | undefined;
 }
 export type HarnessReasoningContentBlock =
   | { reasoningText: HarnessReasoningTextBlock; redactedContent?: undefined }
@@ -2919,7 +2921,7 @@ export type HarnessToolType =
 export type HarnessRemoteMcpUrl = redacted.Redacted<string>;
 export type HttpHeaderKey = string;
 export type HttpHeaderValue = string;
-export type HttpHeadersMap = { [key: string]: string | undefined };
+export type HttpHeadersMap = { [key: string]: redacted.Redacted<string> | undefined };
 export interface IamCredentialProvider {
   service: string;
   region?: string | undefined;
@@ -2929,7 +2931,7 @@ export type HarnessRemoteMcpOutboundAuth =
   | { awsIam?: undefined; none: Record<string, never> };
 export interface HarnessRemoteMcpConfig {
   url: redacted.Redacted<string>;
-  headers?: { [key: string]: string | undefined } | undefined;
+  headers?: { [key: string]: redacted.Redacted<string> | undefined } | undefined;
   outboundAuth?: HarnessRemoteMcpOutboundAuth | undefined;
 }
 export type HarnessBrowserArn = string;
@@ -3092,9 +3094,9 @@ export type HarnessToolResultBlockDelta =
   | { text?: undefined; json: any };
 export type HarnessToolResultBlocksDelta = HarnessToolResultBlockDelta[];
 export type HarnessReasoningContentBlockDelta =
-  | { text: string; redactedContent?: undefined; signature?: undefined }
+  | { text: redacted.Redacted<string>; redactedContent?: undefined; signature?: undefined }
   | { text?: undefined; redactedContent: redacted.Redacted<Uint8Array>; signature?: undefined }
-  | { text?: undefined; redactedContent?: undefined; signature: string };
+  | { text?: undefined; redactedContent?: undefined; signature: redacted.Redacted<string> };
 export interface HarnessToolResultMetadataBlockDelta {
   metadata: redacted.Redacted<string>;
 }
@@ -7656,7 +7658,11 @@ function __c15(j: number): any {
       ]);
     case 1:
       return S.suspend(() =>
-        S.Struct({ userIdentifier: __S(480, __c15, 0), sessionUri: S.String }).pipe(
+        S.Struct({
+          userIdentifier: __S(480, __c15, 0),
+          sessionUri: S.String,
+          completionCode: S.optional(SensitiveString),
+        }).pipe(
           T.all(
             T.Http({ method: "POST", uri: "/identities/CompleteResourceTokenAuth" }),
             svc,
@@ -7923,10 +7929,10 @@ function __c27(j: number): any {
     case 3:
       return S.suspend(() =>
         S.Struct({
-          sub: S.String,
+          sub: SensitiveString,
           emailAddress: S.optional(SensitiveString),
-          name: S.optional(S.String),
-          username: S.optional(S.String),
+          name: S.optional(SensitiveString),
+          username: S.optional(SensitiveString),
         }),
       ).annotate({ identifier: "OAuth2Authentication" });
     case 4:
@@ -10321,7 +10327,7 @@ function __c82(j: number): any {
       ).annotate({ identifier: "HarnessToolResultBlock" });
     case 4:
       return S.suspend(() =>
-        S.Struct({ text: S.String, signature: S.optional(S.String) }),
+        S.Struct({ text: SensitiveString, signature: S.optional(SensitiveString) }),
       ).annotate({ identifier: "HarnessReasoningTextBlock" });
     case 5:
       return S.Union([
@@ -10413,7 +10419,7 @@ function __c82(j: number): any {
       return S.suspend(() =>
         S.Struct({
           url: SensitiveString,
-          headers: S.optional(__S(576, __c18, 0)),
+          headers: S.optional(__S(2240, __c70, 0)),
           outboundAuth: S.optional(__S(2641, __c82, 17)),
         }),
       ).annotate({ identifier: "HarnessRemoteMcpConfig" });
@@ -10562,9 +10568,9 @@ function __c83(j: number): any {
       });
     case 9:
       return S.Union([
-        /*@__PURE__*/ S.Struct({ text: S.String }),
+        /*@__PURE__*/ S.Struct({ text: SensitiveString }),
         /*@__PURE__*/ S.Struct({ redactedContent: SensitiveBlob }),
-        /*@__PURE__*/ S.Struct({ signature: S.String }),
+        /*@__PURE__*/ S.Struct({ signature: SensitiveString }),
       ]);
     case 10:
       return S.suspend(() => S.Struct({ metadata: SensitiveString })).annotate({

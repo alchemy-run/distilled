@@ -7,7 +7,6 @@ import {
   objectField,
   root,
   rootConnection,
-  rootLeaf,
   rootList,
   scalarField,
   type ErrorSpec,
@@ -557,6 +556,7 @@ export type UserFlagType =
   | "privateDocumentMentionToastDismissed"
   | "addToChatShortcutUsed"
   | "workbenchConnectDeviceDismissed"
+  | "activityDisplayOptionsToastSeen"
   | "all";
 
 /** Operations that can be applied to UserFlagType. */
@@ -805,7 +805,7 @@ export interface AgentSessionCreateOnComment {
   readonly externalUrls?: ReadonlyArray<AgentSessionExternalUrlInput> | null | undefined;
 }
 
-/** Starts your agent on an issue and creates a comment thread for the session. Supply the issue UUID or identifier, such as ENG-123. You can include labeled links to the agent's work outside Linear. */
+/** Starts your agent on an issue without creating a comment thread. Supply the issue UUID or identifier, such as ENG-123. You can include labeled links to the agent's work outside Linear. */
 export interface AgentSessionCreateOnIssue {
   readonly issueId: string;
   readonly externalLink?: string | null | undefined;
@@ -2151,7 +2151,7 @@ export interface InitiativeUpdateInput {
   readonly labelIds?: ReadonlyArray<string> | null | undefined;
 }
 
-/** Changes to an initiative update. Omitted fields remain unchanged. Only the author or a user with workspace entity management permission can edit it. */
+/** Changes to an initiative update. Omitted fields remain unchanged. Only the author, the initiative owner, or a user with workspace entity management permission can edit it. */
 export interface InitiativeUpdateUpdateInput {
   readonly body?: string | null | undefined;
   readonly health?: "onTrack" | "atRisk" | "offTrack" | null | undefined;
@@ -4086,7 +4086,7 @@ export interface ProjectUpdateInput {
   readonly labelIds?: ReadonlyArray<string> | null | undefined;
 }
 
-/** Changes to a published project update. Omitted fields keep their current values. Only the author or a user with permission to manage workspace entities can edit the update. */
+/** Changes to a published project update. Omitted fields keep their current values. Only the author, a project member, or a user with permission to manage workspace entities can edit the update. */
 export interface ProjectUpdateUpdateInput {
   readonly body?: string | null | undefined;
   readonly health?: "onTrack" | "atRisk" | "offTrack" | null | undefined;
@@ -5458,24 +5458,30 @@ export interface WorkspaceResourceSectionUpdateInput {
 }
 
 /** The content of one agent activity. Select __typename and use an inline fragment for the returned content type: thought reports progress, action describes work, response addresses the user, prompt comes from the user, error reports failure, and elicitation asks for input. Each variant also carries its AgentActivityType in type. */
-export type AgentActivityContent =
-  | AgentActivityThoughtContent
-  | AgentActivityActionContent
-  | AgentActivityResponseContent
-  | AgentActivityPromptContent
-  | AgentActivityErrorContent
-  | AgentActivityElicitationContent;
+export interface AgentActivityContent {
+  readonly __typename:
+    | "AgentActivityThoughtContent"
+    | "AgentActivityActionContent"
+    | "AgentActivityResponseContent"
+    | "AgentActivityPromptContent"
+    | "AgentActivityErrorContent"
+    | "AgentActivityElicitationContent";
+}
 
 /** Service-specific metadata for an external entity linked to Linear. */
-export type ExternalEntityInfoMetadata =
-  | ExternalEntityInfoGithubMetadata
-  | ExternalEntityInfoJiraMetadata
-  | ExternalEntitySlackMetadata;
+export interface ExternalEntityInfoMetadata {
+  readonly __typename:
+    | "ExternalEntityInfoGithubMetadata"
+    | "ExternalEntityInfoJiraMetadata"
+    | "ExternalEntitySlackMetadata";
+}
 
 /** The result of looking up a workspace invitation. Pending invitations return OrganizationInviteFullDetailsPayload; accepted or expired invitations return OrganizationAcceptedOrExpiredInviteDetailsPayload with only status. Select __typename and use inline fragments to read the fields available for that result. */
-export type OrganizationInviteDetailsPayload =
-  | OrganizationInviteFullDetailsPayload
-  | OrganizationAcceptedOrExpiredInviteDetailsPayload;
+export interface OrganizationInviteDetailsPayload {
+  readonly __typename:
+    | "OrganizationInviteFullDetailsPayload"
+    | "OrganizationAcceptedOrExpiredInviteDetailsPayload";
+}
 
 /** An access key for CI/CD integrations. Unlike personal API keys, access keys are not tied to a specific user's permissions but are scoped to an organization with specific capabilities and resource access (e.g., specific release pipelines). They support revocation with a grace period, allowing existing deployments to complete before the key becomes fully invalid. */
 export interface AccessKey {
@@ -5535,13 +5541,7 @@ export interface ActorBot {
 export interface AgentActivity {
   readonly agentSession: AgentSession;
   readonly archivedAt: string | null;
-  readonly content:
-    | AgentActivityThoughtContent
-    | AgentActivityActionContent
-    | AgentActivityResponseContent
-    | AgentActivityPromptContent
-    | AgentActivityErrorContent
-    | AgentActivityElicitationContent;
+  readonly content: AgentActivityContent;
   readonly createdAt: string;
   readonly ephemeral: boolean;
   readonly id: string;
@@ -5930,7 +5930,7 @@ export interface AuthResolverResponse {
   readonly lockedOrganizations: ReadonlyArray<AuthOrganization> | null;
   readonly lockedUsers: ReadonlyArray<AuthUser>;
   readonly service: string | null;
-  readonly token: string | null;
+  readonly token: Redacted.Redacted<string> | null;
   readonly users: ReadonlyArray<AuthUser>;
 }
 
@@ -6024,6 +6024,7 @@ export interface Comment {
   readonly resolvingComment: Comment | null;
   readonly resolvingCommentId: string | null;
   readonly resolvingUser: User | null;
+  readonly sourceActor: ActorBot | null;
   readonly syncedWith: ReadonlyArray<ExternalEntityInfo> | null;
   readonly updatedAt: string;
   readonly url: string;
@@ -6940,11 +6941,7 @@ export interface EventTrackingPayload {
 /** A reference from a Linear entity to a Jira issue or epic, GitHub issue, or Slack message. id belongs to the external service; metadata provides the identifiers or links needed to interpret it. This is a reference, not a full copy of the external record or a guarantee that it is still accessible. */
 export interface ExternalEntityInfo {
   readonly id: string;
-  readonly metadata:
-    | ExternalEntityInfoGithubMetadata
-    | ExternalEntityInfoJiraMetadata
-    | ExternalEntitySlackMetadata
-    | null;
+  readonly metadata: ExternalEntityInfoMetadata | null;
   readonly service: "jira" | "github" | "slack";
 }
 
@@ -7140,7 +7137,7 @@ export interface GitHubCommitIntegrationPayload {
   readonly integration: Integration | null;
   readonly lastSyncId: number;
   readonly success: boolean;
-  readonly webhookSecret: string;
+  readonly webhookSecret: Redacted.Redacted<string>;
 }
 
 /** Whether the GitHub Enterprise Server app has connected during setup. */
@@ -7156,7 +7153,7 @@ export interface GitHubEnterpriseServerPayload {
   readonly lastSyncId: number;
   readonly setupUrl: string;
   readonly success: boolean;
-  readonly webhookSecret: string;
+  readonly webhookSecret: Redacted.Redacted<string>;
 }
 
 /** GitHub-specific details that some integration mutations may return alongside the standard payload. Populated only by GitHub-related mutations. */
@@ -7174,7 +7171,7 @@ export interface GitLabIntegrationCreatePayload {
   readonly integration: Integration | null;
   readonly lastSyncId: number;
   readonly success: boolean;
-  readonly webhookSecret: string;
+  readonly webhookSecret: Redacted.Redacted<string>;
 }
 
 /** GitLab connectivity check result, with diagnostic details when the check fails. */
@@ -7922,6 +7919,7 @@ export interface IssueHistory {
   readonly removedFromReleases: ReadonlyArray<Release> | null;
   readonly removedLabelIds: ReadonlyArray<string> | null;
   readonly removedLabels: ReadonlyArray<IssueLabel> | null;
+  readonly sourceActor: ActorBot | null;
   readonly toAssignee: User | null;
   readonly toAssigneeId: string | null;
   readonly toConvertedProject: Project | null;
@@ -8735,9 +8733,9 @@ export interface OAuthApplicationCodingSessionTrustedSource {
 /** The result of creating an OAuth application. */
 export interface OAuthApplicationCreatePayload {
   readonly application: OAuthApplication;
-  readonly clientSecret: string | null;
+  readonly clientSecret: Redacted.Redacted<string> | null;
   readonly success: boolean;
-  readonly webhookSecret: string | null;
+  readonly webhookSecret: Redacted.Redacted<string> | null;
 }
 
 /** The result of an OAuth application mutation. */
@@ -8748,14 +8746,14 @@ export interface OAuthApplicationPayload {
 
 /** The result of rotating an OAuth application's client secret. */
 export interface OAuthApplicationRotateSecretPayload {
-  readonly clientSecret: string;
+  readonly clientSecret: Redacted.Redacted<string>;
   readonly success: boolean;
 }
 
 /** The result of rotating an OAuth application's webhook signing secret. */
 export interface OAuthApplicationRotateWebhookSecretPayload {
   readonly success: boolean;
-  readonly webhookSecret: string;
+  readonly webhookSecret: Redacted.Redacted<string>;
 }
 
 /** A request for a workspace administrator to approve installing an OAuth application with specified scopes. status records the decision on scopes; newlyRequestedScopes tracks additional permissions requested after an earlier approval. Approval permits the installation flow to continue but does not itself return an OAuth token. */
@@ -11308,7 +11306,7 @@ export interface Webhook {
   readonly id: string;
   readonly label: string | null;
   readonly resourceTypes: ReadonlyArray<string>;
-  readonly secret: string | null;
+  readonly secret: Redacted.Redacted<string> | null;
   readonly team: Team | null;
   readonly updatedAt: string;
   readonly url: string | null;
@@ -11348,7 +11346,7 @@ export interface WebhookPayload {
 /** The result of a webhook secret rotation mutation. */
 export interface WebhookRotateSecretPayload {
   readonly lastSyncId: number;
-  readonly secret: string;
+  readonly secret: Redacted.Redacted<string>;
   readonly success: boolean;
 }
 
@@ -14973,7 +14971,7 @@ const AuthResolverResponseFields: TypeMeta["fields"] = {
   ),
   lockedUsers: listField("lockedUsers", AuthUser, undefined, "[AuthUser!]!"),
   service: scalarField("service", { type: "String" }),
-  token: scalarField("token", { type: "String" }),
+  token: scalarField("token", { sensitive: true, type: "String" }),
   users: listField("users", AuthUser, undefined, "[AuthUser!]!"),
 };
 
@@ -15099,6 +15097,7 @@ const CommentFields: TypeMeta["fields"] = {
   resolvingComment: objectField("resolvingComment", Comment, undefined, "Comment"),
   resolvingCommentId: scalarField("resolvingCommentId", { type: "String" }),
   resolvingUser: objectField("resolvingUser", User, undefined, "User"),
+  sourceActor: objectField("sourceActor", ActorBot, undefined, "ActorBot"),
   syncedWith: listField("syncedWith", ExternalEntityInfo, undefined, "[ExternalEntityInfo!]"),
   updatedAt: scalarField("updatedAt", { type: "DateTime!", check: "string" }),
   url: scalarField("url", { type: "String!" }),
@@ -16317,7 +16316,7 @@ const GitHubCommitIntegrationPayloadFields: TypeMeta["fields"] = {
   integration: objectField("integration", Integration, undefined, "Integration"),
   lastSyncId: scalarField("lastSyncId", { type: "Float!" }),
   success: scalarField("success", { type: "Boolean!" }),
-  webhookSecret: scalarField("webhookSecret", { type: "String!" }),
+  webhookSecret: scalarField("webhookSecret", { sensitive: true, type: "String!" }),
 };
 
 const GitHubEnterpriseServerInstallVerificationPayloadFields: TypeMeta["fields"] = {
@@ -16336,7 +16335,7 @@ const GitHubEnterpriseServerPayloadFields: TypeMeta["fields"] = {
   lastSyncId: scalarField("lastSyncId", { type: "Float!" }),
   setupUrl: scalarField("setupUrl", { type: "String!" }),
   success: scalarField("success", { type: "Boolean!" }),
-  webhookSecret: scalarField("webhookSecret", { type: "String!" }),
+  webhookSecret: scalarField("webhookSecret", { sensitive: true, type: "String!" }),
 };
 
 const GitHubIntegrationConnectDetailsFields: TypeMeta["fields"] = {
@@ -16357,7 +16356,7 @@ const GitLabIntegrationCreatePayloadFields: TypeMeta["fields"] = {
   integration: objectField("integration", Integration, undefined, "Integration"),
   lastSyncId: scalarField("lastSyncId", { type: "Float!" }),
   success: scalarField("success", { type: "Boolean!" }),
-  webhookSecret: scalarField("webhookSecret", { type: "String!" }),
+  webhookSecret: scalarField("webhookSecret", { sensitive: true, type: "String!" }),
 };
 
 const GitLabTestConnectionPayloadFields: TypeMeta["fields"] = {
@@ -17357,6 +17356,7 @@ const IssueHistoryFields: TypeMeta["fields"] = {
   removedFromReleases: listField("removedFromReleases", Release, undefined, "[Release!]"),
   removedLabelIds: scalarField("removedLabelIds", { type: "[String!]" }),
   removedLabels: listField("removedLabels", IssueLabel, undefined, "[IssueLabel!]"),
+  sourceActor: objectField("sourceActor", ActorBot, undefined, "ActorBot"),
   toAssignee: objectField("toAssignee", User, undefined, "User"),
   toAssigneeId: scalarField("toAssigneeId", { type: "String" }),
   toConvertedProject: objectField("toConvertedProject", Project, undefined, "Project"),
@@ -18347,9 +18347,9 @@ const OAuthApplicationCodingSessionTrustedSourceFields: TypeMeta["fields"] = {
 
 const OAuthApplicationCreatePayloadFields: TypeMeta["fields"] = {
   application: objectField("application", OAuthApplication, undefined, "OAuthApplication!"),
-  clientSecret: scalarField("clientSecret", { type: "String" }),
+  clientSecret: scalarField("clientSecret", { sensitive: true, type: "String" }),
   success: scalarField("success", { type: "Boolean!" }),
-  webhookSecret: scalarField("webhookSecret", { type: "String" }),
+  webhookSecret: scalarField("webhookSecret", { sensitive: true, type: "String" }),
 };
 
 const OAuthApplicationPayloadFields: TypeMeta["fields"] = {
@@ -18358,13 +18358,13 @@ const OAuthApplicationPayloadFields: TypeMeta["fields"] = {
 };
 
 const OAuthApplicationRotateSecretPayloadFields: TypeMeta["fields"] = {
-  clientSecret: scalarField("clientSecret", { type: "String!" }),
+  clientSecret: scalarField("clientSecret", { sensitive: true, type: "String!" }),
   success: scalarField("success", { type: "Boolean!" }),
 };
 
 const OAuthApplicationRotateWebhookSecretPayloadFields: TypeMeta["fields"] = {
   success: scalarField("success", { type: "Boolean!" }),
-  webhookSecret: scalarField("webhookSecret", { type: "String!" }),
+  webhookSecret: scalarField("webhookSecret", { sensitive: true, type: "String!" }),
 };
 
 const OauthClientApprovalFields: TypeMeta["fields"] = {
@@ -21817,7 +21817,7 @@ const WebhookFields: TypeMeta["fields"] = {
   id: scalarField("id", { type: "ID!" }),
   label: scalarField("label", { type: "String" }),
   resourceTypes: scalarField("resourceTypes", { type: "[String!]!" }),
-  secret: scalarField("secret", { type: "String" }),
+  secret: scalarField("secret", { sensitive: true, type: "String" }),
   team: objectField("team", Team, undefined, "Team"),
   updatedAt: scalarField("updatedAt", { type: "DateTime!", check: "string" }),
   url: scalarField("url", { type: "String" }),
@@ -21852,7 +21852,7 @@ const WebhookPayloadFields: TypeMeta["fields"] = {
 
 const WebhookRotateSecretPayloadFields: TypeMeta["fields"] = {
   lastSyncId: scalarField("lastSyncId", { type: "Float!" }),
-  secret: scalarField("secret", { type: "String!" }),
+  secret: scalarField("secret", { sensitive: true, type: "String!" }),
   success: scalarField("success", { type: "Boolean!" }),
 };
 
@@ -23466,13 +23466,16 @@ export const Linear = {
     }),
   organizationInviteDetails: (args: {
     readonly id: string;
-  }): Query<
-    OrganizationInviteFullDetailsPayload | OrganizationAcceptedOrExpiredInviteDetailsPayload,
-    LinearGlobalError
-  > =>
-    rootLeaf("query", "organizationInviteDetails", false, args, { id: "String!" }, globalErrors, {
-      type: "OrganizationInviteDetailsPayload!",
-    }),
+  }): Query<OrganizationInviteDetailsPayload, LinearGlobalError> =>
+    root(
+      "query",
+      "organizationInviteDetails",
+      OrganizationInviteDetailsPayload,
+      args,
+      { id: "String!" },
+      globalErrors,
+      { type: "OrganizationInviteDetailsPayload!" },
+    ),
   organizationInvites: (args?: {
     readonly before?: string | null | undefined;
     readonly after?: string | null | undefined;
@@ -28787,6 +28790,7 @@ export const Linear = {
       | "privateDocumentMentionToastDismissed"
       | "addToChatShortcutUsed"
       | "workbenchConnectDeviceDismissed"
+      | "activityDisplayOptionsToastSeen"
       | "all";
   }): Query<UserSettingsFlagPayload, LinearGlobalError> =>
     root(
@@ -28893,6 +28897,7 @@ export const Linear = {
           | "privateDocumentMentionToastDismissed"
           | "addToChatShortcutUsed"
           | "workbenchConnectDeviceDismissed"
+          | "activityDisplayOptionsToastSeen"
           | "all"
         >
       | null

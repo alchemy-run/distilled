@@ -68,7 +68,7 @@ export class NotFound
       message: S.String,
       body: /*@__PURE__*/ S.optional(S.Unknown),
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
-    }).pipe(C.withBadRequestError),
+    }).pipe(C.withNotFoundError),
     [{ status: 404 }],
   )
 {
@@ -670,6 +670,16 @@ export interface UserBasic {
   hedgehog_config?: UserBasicHedgehogConfigMap | null | undefined;
   role_at_organization?: UserBasicRoleAtOrganization | null | undefined;
 }
+export interface LogsAlertSameCheck {
+  /** The oldest other enabled alert in the project that runs the same check. */
+  id: string;
+  /** That alert's name. */
+  name: string;
+  /** That alert's page. */
+  url: string;
+  /** How many enabled alerts in the project run this check, this one included. Counting stops at the limit of 5: a create past it is refused. */
+  copies: number;
+}
 export interface LogsAlertConfiguration {
   /** Unique identifier for this alert. */
   id?: string | undefined;
@@ -732,6 +742,8 @@ export interface LogsAlertConfiguration {
   created_by?: UserBasic | null | undefined;
   /** When the alert was last modified. */
   updated_at?: string | null | undefined;
+  /** Set on create when other enabled alerts in the project already run the same check: the same filters, threshold, window and grouping, whatever the names and destinations. Null otherwise. To send one check to more places, add destinations to one alert. A create past 5 copies is refused. */
+  same_check_as: LogsAlertSameCheck | null;
 }
 /** * `critical` - critical * `error` - error * `warning` - warning * `info` - info */
 export type PagerDutySeverityEnum = "critical" | "error" | "warning" | "info";
@@ -2480,6 +2492,8 @@ export interface LogsAlertConfigurationDetail {
   created_by: UserBasic;
   /** When the alert was last modified. */
   updated_at: string | null;
+  /** Set on create when other enabled alerts in the project already run the same check: the same filters, threshold, window and grouping, whatever the names and destinations. Null otherwise. To send one check to more places, add destinations to one alert. A create past 5 copies is refused. */
+  same_check_as: LogsAlertSameCheck | null;
   /** This alert's notification destinations, one entry per destination. Each carries the HogFunction IDs that delete it as a group, and its configuration with credential-bearing URL components removed. */
   destinations: LogsAlertConfigurationDetailDestinationsList;
 }
@@ -5355,6 +5369,7 @@ function __c34(j: number): any {
           created_at: S.String,
           created_by: __S(752, __c47, 0),
           updated_at: S.NullOr(S.String),
+          same_check_as: S.NullOr(__S(774, __c48, 6)),
           destinations: __S(546, __c34, 2),
         }),
       ).annotate({ identifier: "LogsAlertConfigurationDetail" });
@@ -5645,6 +5660,15 @@ function __c48(j: number): any {
       ).annotate({ identifier: "LogsAlertStateInterval" });
     case 5:
       return S.Array(__S(772, __c48, 4));
+    case 6:
+      return S.suspend(() =>
+        S.Struct({
+          id: S.String,
+          name: S.String,
+          url: S.String,
+          copies: S.Number,
+        }),
+      ).annotate({ identifier: "LogsAlertSameCheck" });
   }
 }
 function __c49(j: number): any {
@@ -5683,6 +5707,7 @@ function __c49(j: number): any {
           created_at: S.optional(S.String),
           created_by: S.optional(S.NullOr(__S(752, __c47, 0))),
           updated_at: S.optional(S.NullOr(S.String)),
+          same_check_as: S.NullOr(__S(774, __c48, 6)),
         }),
       ).annotate({ identifier: "LogsAlertConfiguration" });
   }

@@ -81,9 +81,10 @@ export type AnthropicBeta =
   | "google-managed-data-controls-2026-09-01"
   | "mcp-client-2026-11-21"
   | "platform-efs-attestation-2026-11-05"
+  | "resumption-2026-10-08"
+  | "thinking-display-titles-2026-12-01"
   | "user-profiles-billing-2026-10-01"
   | (string & {});
-/** This endpoint is in beta: requests must send `agent-memory-2026-07-22` or `managed-agents-2026-04-01` in this header. */
 export type ArchiveMemoryStoreRequestAnthropicBetaList = Array<AnthropicBeta>;
 export interface ArchiveMemoryStoreRequest {
   /** The ID of the memory store to archive (`memstore_...`). Archiving can't be undone. Archiving a store that is already archived returns it unchanged. */
@@ -95,11 +96,12 @@ export interface ArchiveMemoryStoreRequest {
   /** Optional header to select the Workspace for this request. The value is a Workspace ID (for example, `wrkspc_011CZkZaBF1tNoB5wlCeusgy`). Only needed for credentials that can act on more than one Workspace. A credential that belongs to a specific Workspace may omit it; if sent, it must match that Workspace. */
   anthropicWorkspaceId?: string | undefined;
 }
+export type BetaManagedAgentsMemoryStoreType = "memory_store";
 /** Key-value pairs for your own use, such as the end user that the store belongs to. A store has at most 16 pairs. Keys are 1 to 64 characters long and values at most 512 characters. You can't filter lists by metadata. */
 export type BetaManagedAgentsMemoryStoreMetadataMap = { [key: string]: string | undefined };
 /** A `memory_store`: a named container for agent memories, scoped to a workspace. Attach a store to a session via `resources[]` to mount it as a directory the agent can read and write. */
 export interface BetaManagedAgentsMemoryStore {
-  type: string;
+  type: BetaManagedAgentsMemoryStoreType;
   /** The unique ID of the memory store (`memstore_...`). Use it to attach the store to a session. */
   id: string;
   /** Human-readable name for the store. 1-255 characters. The store's mount-path slug under `/mnt/memory/` is derived from this name. */
@@ -118,7 +120,6 @@ export interface BetaManagedAgentsMemoryStore {
 export type ArchiveMemoryStoreResponse = BetaManagedAgentsMemoryStore;
 /** Whether a `memory` or `memory_version` in the response includes its `content`. Defaults to `full` on retrieve operations and to `basic` on list, create, and update operations. With `full`, list operations return at most 20 items per page. */
 export type BetaManagedAgentsMemoryView = "basic" | "full";
-/** This endpoint is in beta: requests must send `agent-memory-2026-07-22` or `managed-agents-2026-04-01` in this header. */
 export type CreateMemoryRequestAnthropicBetaList = Array<AnthropicBeta>;
 export interface CreateMemoryRequest {
   /** The ID of the memory store to create the memory in (`memstore_...`). */
@@ -135,9 +136,10 @@ export interface CreateMemoryRequest {
   /** The UTF-8 text content of the new memory. Pass `""` to create an empty memory. The maximum size is 100 kB (102,400 bytes). */
   content: string | null;
 }
+export type BetaManagedAgentsMemoryType = "memory";
 /** A text document at a path inside a memory store. `content` is `null` when the response uses `view=basic`. `content_size_bytes` and `content_sha256` are always set, so you can detect changes without fetching the content. To retrieve, update, or delete a memory, pass its ID, which stays the same when its path changes. See the [memory guide](https://platform.claude.com/docs/en/managed-agents/memory#view-and-edit-memories) to learn more about working with memories. */
 export interface BetaManagedAgentsMemory {
-  type: string;
+  type: BetaManagedAgentsMemoryType;
   /** The unique ID of the memory (`mem_...`). It stays the same when the memory's path changes. To retrieve, update, or delete the memory, pass this ID. */
   id: string;
   /** ID of the memory store this memory belongs to (a `memstore_...` value). */
@@ -157,7 +159,6 @@ export interface BetaManagedAgentsMemory {
   /** When the memory was last changed, in RFC 3339. To find out who made the change, look at `created_by` on the memory version that `memory_version_id` references. */
   updated_at: string;
 }
-/** This endpoint is in beta: requests must send `agent-memory-2026-07-22` or `managed-agents-2026-04-01` in this header. */
 export type CreateMemoryStoreRequestAnthropicBetaList = Array<AnthropicBeta>;
 /** Key-value pairs for your own use, such as the end user that the store belongs to. The agent doesn't see them. A store has at most 16 pairs. Keys are 1 to 64 characters long and values at most 512 characters. */
 export type CreateMemoryStoreRequestMetadataMap = { [key: string]: string | undefined };
@@ -176,7 +177,6 @@ export interface CreateMemoryStoreRequest {
   metadata?: CreateMemoryStoreRequestMetadataMap | undefined;
 }
 export type CreateMemoryStoreResponse = BetaManagedAgentsMemoryStore;
-/** This endpoint is in beta: requests must send `agent-memory-2026-07-22` or `managed-agents-2026-04-01` in this header. */
 export type DeleteMemoryRequestAnthropicBetaList = Array<AnthropicBeta>;
 export interface DeleteMemoryRequest {
   /** The ID of the memory store that holds the memory (`memstore_...`). */
@@ -192,13 +192,13 @@ export interface DeleteMemoryRequest {
   /** Optional header to select the Workspace for this request. The value is a Workspace ID (for example, `wrkspc_011CZkZaBF1tNoB5wlCeusgy`). Only needed for credentials that can act on more than one Workspace. A credential that belongs to a specific Workspace may omit it; if sent, it must match that Workspace. */
   anthropicWorkspaceId?: string | undefined;
 }
+export type BetaManagedAgentsDeletedMemoryType = "memory_deleted";
 /** The confirmation that [Delete a Memory](https://platform.claude.com/docs/en/api/beta/memory_stores/memories/delete) returns. Deleting a memory doesn't delete its versions. [List Memory Versions](https://platform.claude.com/docs/en/api/beta/memory_stores/memory_versions/list) returns them while they are retained: each version is kept for at least the version retention period after it was written, unless the store itself is deleted. See the [memory guide](https://platform.claude.com/docs/en/managed-agents/memory#audit-memory-changes) to learn more about how long versions are kept. */
 export interface BetaManagedAgentsDeletedMemory {
-  type: string;
+  type: BetaManagedAgentsDeletedMemoryType;
   /** ID of the deleted memory (a `mem_...` value). */
   id: string;
 }
-/** This endpoint is in beta: requests must send `agent-memory-2026-07-22` or `managed-agents-2026-04-01` in this header. */
 export type DeleteMemoryStoreRequestAnthropicBetaList = Array<AnthropicBeta>;
 export interface DeleteMemoryStoreRequest {
   /** The ID of the memory store to delete (`memstore_...`). Deleting a store also deletes all its memories and memory versions. It can't be undone. */
@@ -210,14 +210,14 @@ export interface DeleteMemoryStoreRequest {
   /** Optional header to select the Workspace for this request. The value is a Workspace ID (for example, `wrkspc_011CZkZaBF1tNoB5wlCeusgy`). Only needed for credentials that can act on more than one Workspace. A credential that belongs to a specific Workspace may omit it; if sent, it must match that Workspace. */
   anthropicWorkspaceId?: string | undefined;
 }
+export type BetaManagedAgentsDeletedMemoryStoreType = "memory_store_deleted";
 /** Confirmation that a `memory_store` was deleted. */
 export interface BetaManagedAgentsDeletedMemoryStore {
-  type: string;
+  type: BetaManagedAgentsDeletedMemoryStoreType;
   /** ID of the deleted memory store (a `memstore_...` identifier). The store and all its memories and versions are no longer retrievable. */
   id: string;
 }
 export type DeleteMemoryStoreResponse = BetaManagedAgentsDeletedMemoryStore;
-/** This endpoint is in beta: requests must send `agent-memory-2026-07-22` or `managed-agents-2026-04-01` in this header. */
 export type GetMemoryRequestAnthropicBetaList = Array<AnthropicBeta>;
 export interface GetMemoryRequest {
   /** The ID of the memory store that holds the memory (`memstore_...`). */
@@ -232,7 +232,6 @@ export interface GetMemoryRequest {
   /** Optional header to select the Workspace for this request. The value is a Workspace ID (for example, `wrkspc_011CZkZaBF1tNoB5wlCeusgy`). Only needed for credentials that can act on more than one Workspace. A credential that belongs to a specific Workspace may omit it; if sent, it must match that Workspace. */
   anthropicWorkspaceId?: string | undefined;
 }
-/** This endpoint is in beta: requests must send `agent-memory-2026-07-22` or `managed-agents-2026-04-01` in this header. */
 export type GetMemoryStoreRequestAnthropicBetaList = Array<AnthropicBeta>;
 export interface GetMemoryStoreRequest {
   /** The ID of the memory store to retrieve (`memstore_...`). */
@@ -245,7 +244,6 @@ export interface GetMemoryStoreRequest {
   anthropicWorkspaceId?: string | undefined;
 }
 export type GetMemoryStoreResponse = BetaManagedAgentsMemoryStore;
-/** This endpoint is in beta: requests must send `agent-memory-2026-07-22` or `managed-agents-2026-04-01` in this header. */
 export type GetMemoryVersionRequestAnthropicBetaList = Array<AnthropicBeta>;
 export interface GetMemoryVersionRequest {
   /** The ID of the memory store that holds the version (`memstore_...`). */
@@ -260,29 +258,34 @@ export interface GetMemoryVersionRequest {
   /** Optional header to select the Workspace for this request. The value is a Workspace ID (for example, `wrkspc_011CZkZaBF1tNoB5wlCeusgy`). Only needed for credentials that can act on more than one Workspace. A credential that belongs to a specific Workspace may omit it; if sent, it must match that Workspace. */
   anthropicWorkspaceId?: string | undefined;
 }
+export type BetaManagedAgentsMemoryVersionType = "memory_version";
 /** The kind of change that a memory version records. Every change to a memory adds one version. If you update a memory and nothing changes, the memory doesn't get a new version. */
 export type BetaManagedAgentsMemoryVersionOperation = "created" | "modified" | "deleted";
+export type BetaManagedAgentsSessionActorType = "session_actor";
 /** An agent acting during a session, for example through the session's mounted filesystem. It names the session itself, not the user or API key that started the session. */
 export interface BetaManagedAgentsSessionActor {
-  type: string;
+  type: BetaManagedAgentsSessionActorType;
   /** ID of the session (a `sesn_...` value). Look up the session via [Retrieve a session](/en/api/beta/sessions/retrieve) for further provenance. */
   session_id: string;
 }
+export type BetaManagedAgentsApiActorType = "api_actor";
 /** A direct caller of the public API, identified by the API key that authenticated the request. */
 export interface BetaManagedAgentsApiActor {
-  type: string;
+  type: BetaManagedAgentsApiActorType;
   /** ID of the API key (an `apikey_...` value). This identifies the key, not the secret. */
   api_key_id: string;
 }
+export type BetaManagedAgentsUserActorType = "user_actor";
 /** A human user, for example acting through the Anthropic Console. */
 export interface BetaManagedAgentsUserActor {
-  type: string;
+  type: BetaManagedAgentsUserActorType;
   /** ID of the user (a `user_...` value). */
   user_id: string;
 }
+export type BetaManagedAgentsServiceAccountActorType = "service_account_actor";
 /** A workload authenticated as a service account, for example via Workload Identity Federation. */
 export interface BetaManagedAgentsServiceAccountActor {
-  type: string;
+  type: BetaManagedAgentsServiceAccountActorType;
   /** ID of the service account (a `svac_...` value). */
   service_account_id: string;
 }
@@ -294,7 +297,7 @@ export type BetaManagedAgentsActor =
   | BetaManagedAgentsServiceAccountActor;
 /** One entry in a memory's history, recording a single change and who made it. Every change to a memory adds one version. Only redaction can change a version after that. Versions belong to the memory store and stay after the memory is deleted. Each version is retained for at least the version retention period after it was written, unless the store itself is deleted. Retrieving a redacted version succeeds, with `content`, `path`, `content_size_bytes`, and `content_sha256` set to `null`. Check `redacted_at` to find out whether a version was redacted. See the [memory guide](https://platform.claude.com/docs/en/managed-agents/memory#audit-memory-changes) to learn more about memory versions. */
 export interface BetaManagedAgentsMemoryVersion {
-  type: string;
+  type: BetaManagedAgentsMemoryVersionType;
   /** Unique identifier for this version (a `memver_...` value). */
   id: string;
   /** ID of the memory store this version belongs to (a `memstore_...` value). */
@@ -320,7 +323,6 @@ export interface BetaManagedAgentsMemoryVersion {
   /** Who redacted this version, or `null` if it has not been redacted. In practice always an `api_actor`, `user_actor`, or `service_account_actor` (agents do not have a redact capability). */
   redacted_by?: BetaManagedAgentsActor | undefined;
 }
-/** This endpoint is in beta: requests must send `agent-memory-2026-07-22` or `managed-agents-2026-04-01` in this header. */
 export type ListMemoriesRequestAnthropicBetaList = Array<AnthropicBeta>;
 export interface ListMemoriesRequest {
   /** The ID of the memory store to list memories from (`memstore_...`). */
@@ -342,9 +344,10 @@ export interface ListMemoriesRequest {
   /** Optional header to select the Workspace for this request. The value is a Workspace ID (for example, `wrkspc_011CZkZaBF1tNoB5wlCeusgy`). Only needed for credentials that can act on more than one Workspace. A credential that belongs to a specific Workspace may omit it; if sent, it must match that Workspace. */
   anthropicWorkspaceId?: string | undefined;
 }
+export type BetaManagedAgentsMemoryPrefixType = "memory_prefix";
 /** A directory marker that [List Memories](https://platform.claude.com/docs/en/api/beta/memory_stores/memories/list) returns instead of the memories below the requested `depth`. It stands for one or more memories whose paths start with `path`. It isn't a stored object and doesn't have an ID. Each marker counts toward the page `limit`. */
 export interface BetaManagedAgentsMemoryPrefix {
-  type: string;
+  type: BetaManagedAgentsMemoryPrefixType;
   /** The rolled-up path prefix, including a trailing `/` (e.g. `/projects/foo/`). Pass this value as `path_prefix` on a subsequent list call to drill into the directory. */
   path: string;
 }
@@ -361,7 +364,6 @@ export interface BetaManagedAgentsListMemoriesResult {
   /** The value to pass as `page` to get the next page, or `null` if there are no more results. */
   next_page?: string | null | undefined;
 }
-/** This endpoint is in beta: requests must send `agent-memory-2026-07-22` or `managed-agents-2026-04-01` in this header. */
 export type ListMemoryStoresRequestAnthropicBetaList = Array<AnthropicBeta>;
 export interface ListMemoryStoresRequest {
   /** Maximum number of stores to return per page. Must be between 1 and 100. Defaults to 20 when omitted. */
@@ -390,7 +392,6 @@ export interface BetaManagedAgentsListMemoryStoresResponse {
   /** The value to pass as `page` to get the next page, or `null` if there are no more results. */
   next_page?: string | null | undefined;
 }
-/** This endpoint is in beta: requests must send `agent-memory-2026-07-22` or `managed-agents-2026-04-01` in this header. */
 export type ListMemoryVersionsRequestAnthropicBetaList = Array<AnthropicBeta>;
 export interface ListMemoryVersionsRequest {
   /** The ID of the memory store whose version history to list (`memstore_...`). */
@@ -431,7 +432,6 @@ export interface BetaManagedAgentsListMemoryVersionsResult {
   /** The value to pass as `page` to get the next page, or `null` if there are no more results. */
   next_page?: string | null | undefined;
 }
-/** This endpoint is in beta: requests must send `agent-memory-2026-07-22` or `managed-agents-2026-04-01` in this header. */
 export type RedactMemoryVersionRequestAnthropicBetaList = Array<AnthropicBeta>;
 export interface RedactMemoryVersionRequest {
   /** The ID of the memory store that holds the version (`memstore_...`). */
@@ -445,11 +445,11 @@ export interface RedactMemoryVersionRequest {
   /** Optional header to select the Workspace for this request. The value is a Workspace ID (for example, `wrkspc_011CZkZaBF1tNoB5wlCeusgy`). Only needed for credentials that can act on more than one Workspace. A credential that belongs to a specific Workspace may omit it; if sent, it must match that Workspace. */
   anthropicWorkspaceId?: string | undefined;
 }
-/** This endpoint is in beta: requests must send `agent-memory-2026-07-22` or `managed-agents-2026-04-01` in this header. */
 export type UpdateMemoryRequestAnthropicBetaList = Array<AnthropicBeta>;
+export type BetaManagedAgentsContentSha256PreconditionType = "content_sha256";
 /** A precondition that applies an update only if the memory's current content has the hash in `content_sha256`. If the hashes differ, the request fails with HTTP status 409. Retrieve the memory and retry. If the memory already has exactly the requested `content` and `path`, the request succeeds even though the hashes differ. */
 export interface BetaManagedAgentsContentSha256Precondition {
-  type: string;
+  type: BetaManagedAgentsContentSha256PreconditionType | (string & {});
   /** Expected `content_sha256` of the stored memory (64 lowercase hexadecimal characters). Typically the `content_sha256` returned by a prior read or list call. Because the server applies no content normalization, clients can also compute this locally as the SHA-256 of the UTF-8 content bytes. */
   content_sha256?: string | undefined;
 }
@@ -472,7 +472,6 @@ export interface UpdateMemoryRequest {
   /** The condition that the memory must meet for the update to apply. Omit it to update unconditionally. If the condition fails, the request fails with HTTP status 409. */
   precondition?: BetaManagedAgentsContentSha256Precondition | undefined;
 }
-/** This endpoint is in beta: requests must send `agent-memory-2026-07-22` or `managed-agents-2026-04-01` in this header. */
 export type UpdateMemoryStoreRequestAnthropicBetaList = Array<AnthropicBeta>;
 export type UpdateMemoryStoreRequestMetadataMap = { [key: string]: string | null | undefined };
 export interface UpdateMemoryStoreRequest {
@@ -501,7 +500,7 @@ export const archiveMemoryStore: API.OperationMethod<
   AnthropicOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(0, __c0, 0) as any as S.Schema<ArchiveMemoryStoreRequest>,
-  output: __S(8, __c2, 0) as any as S.Schema<ArchiveMemoryStoreResponse>,
+  output: __S(16, __c2, 0) as any as S.Schema<ArchiveMemoryStoreResponse>,
   errors: [],
   serviceErrors: AnthropicServiceErrors,
   protocol: AnthropicProtocol,
@@ -518,8 +517,8 @@ export const createMemory: API.OperationMethod<
   CreateMemoryError,
   AnthropicOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(16, __c4, 0) as any as S.Schema<CreateMemoryRequest>,
-  output: __S(20, __c5, 0) as any as S.Schema<BetaManagedAgentsMemory>,
+  input: __S(32, __c4, 0) as any as S.Schema<CreateMemoryRequest>,
+  output: __S(40, __c5, 0) as any as S.Schema<BetaManagedAgentsMemory>,
   errors: [],
   serviceErrors: AnthropicServiceErrors,
   protocol: AnthropicProtocol,
@@ -536,8 +535,8 @@ export const createMemoryStore: API.OperationMethod<
   CreateMemoryStoreError,
   AnthropicOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(40, __c10, 0) as any as S.Schema<CreateMemoryStoreRequest>,
-  output: __S(8, __c2, 0) as any as S.Schema<CreateMemoryStoreResponse>,
+  input: __S(80, __c10, 0) as any as S.Schema<CreateMemoryStoreRequest>,
+  output: __S(16, __c2, 0) as any as S.Schema<CreateMemoryStoreResponse>,
   errors: [],
   serviceErrors: AnthropicServiceErrors,
   protocol: AnthropicProtocol,
@@ -554,8 +553,8 @@ export const deleteMemory: API.OperationMethod<
   DeleteMemoryError,
   AnthropicOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(44, __c11, 0) as any as S.Schema<DeleteMemoryRequest>,
-  output: __S(48, __c12, 0) as any as S.Schema<BetaManagedAgentsDeletedMemory>,
+  input: __S(88, __c11, 0) as any as S.Schema<DeleteMemoryRequest>,
+  output: __S(96, __c12, 0) as any as S.Schema<BetaManagedAgentsDeletedMemory>,
   errors: [],
   serviceErrors: AnthropicServiceErrors,
   protocol: AnthropicProtocol,
@@ -572,8 +571,8 @@ export const deleteMemoryStore: API.OperationMethod<
   DeleteMemoryStoreError,
   AnthropicOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(52, __c13, 0) as any as S.Schema<DeleteMemoryStoreRequest>,
-  output: __S(53, __c13, 1) as any as S.Schema<DeleteMemoryStoreResponse>,
+  input: __S(104, __c13, 0) as any as S.Schema<DeleteMemoryStoreRequest>,
+  output: __S(105, __c13, 1) as any as S.Schema<DeleteMemoryStoreResponse>,
   errors: [],
   serviceErrors: AnthropicServiceErrors,
   protocol: AnthropicProtocol,
@@ -590,8 +589,8 @@ export const getMemory: API.OperationMethod<
   GetMemoryError,
   AnthropicOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(56, __c14, 0) as any as S.Schema<GetMemoryRequest>,
-  output: __S(20, __c5, 0) as any as S.Schema<BetaManagedAgentsMemory>,
+  input: __S(112, __c14, 0) as any as S.Schema<GetMemoryRequest>,
+  output: __S(40, __c5, 0) as any as S.Schema<BetaManagedAgentsMemory>,
   errors: [],
   serviceErrors: AnthropicServiceErrors,
   protocol: AnthropicProtocol,
@@ -608,8 +607,8 @@ export const getMemoryStore: API.OperationMethod<
   GetMemoryStoreError,
   AnthropicOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(60, __c15, 0) as any as S.Schema<GetMemoryStoreRequest>,
-  output: __S(8, __c2, 0) as any as S.Schema<GetMemoryStoreResponse>,
+  input: __S(120, __c15, 0) as any as S.Schema<GetMemoryStoreRequest>,
+  output: __S(16, __c2, 0) as any as S.Schema<GetMemoryStoreResponse>,
   errors: [],
   serviceErrors: AnthropicServiceErrors,
   protocol: AnthropicProtocol,
@@ -626,8 +625,8 @@ export const getMemoryVersion: API.OperationMethod<
   GetMemoryVersionError,
   AnthropicOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(64, __c16, 0) as any as S.Schema<GetMemoryVersionRequest>,
-  output: __S(68, __c17, 0) as any as S.Schema<BetaManagedAgentsMemoryVersion>,
+  input: __S(128, __c16, 0) as any as S.Schema<GetMemoryVersionRequest>,
+  output: __S(141, __c17, 5) as any as S.Schema<BetaManagedAgentsMemoryVersion>,
   errors: [],
   serviceErrors: AnthropicServiceErrors,
   protocol: AnthropicProtocol,
@@ -646,8 +645,8 @@ export const listMemories: API.PaginatedOperationMethod<
   BetaManagedAgentsMemoryListItem
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(72, __c18, 0) as any as S.Schema<ListMemoriesRequest>,
-    output: __S(74, __c18, 2) as any as S.Schema<BetaManagedAgentsListMemoriesResult>,
+    input: __S(144, __c18, 0) as any as S.Schema<ListMemoriesRequest>,
+    output: __S(148, __c18, 4) as any as S.Schema<BetaManagedAgentsListMemoriesResult>,
     errors: [],
     serviceErrors: AnthropicServiceErrors,
     protocol: AnthropicProtocol,
@@ -675,8 +674,8 @@ export const listMemoryStores: API.PaginatedOperationMethod<
   BetaManagedAgentsMemoryStore
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(76, __c19, 0) as any as S.Schema<ListMemoryStoresRequest>,
-    output: __S(78, __c19, 2) as any as S.Schema<BetaManagedAgentsListMemoryStoresResponse>,
+    input: __S(152, __c19, 0) as any as S.Schema<ListMemoryStoresRequest>,
+    output: __S(154, __c19, 2) as any as S.Schema<BetaManagedAgentsListMemoryStoresResponse>,
     errors: [],
     serviceErrors: AnthropicServiceErrors,
     protocol: AnthropicProtocol,
@@ -704,8 +703,8 @@ export const listMemoryVersions: API.PaginatedOperationMethod<
   BetaManagedAgentsMemoryVersion
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(24, __c6, 0) as any as S.Schema<ListMemoryVersionsRequest>,
-    output: __S(26, __c6, 2) as any as S.Schema<BetaManagedAgentsListMemoryVersionsResult>,
+    input: __S(48, __c6, 0) as any as S.Schema<ListMemoryVersionsRequest>,
+    output: __S(50, __c6, 2) as any as S.Schema<BetaManagedAgentsListMemoryVersionsResult>,
     errors: [],
     serviceErrors: AnthropicServiceErrors,
     protocol: AnthropicProtocol,
@@ -731,8 +730,8 @@ export const redactMemoryVersion: API.OperationMethod<
   RedactMemoryVersionError,
   AnthropicOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(28, __c7, 0) as any as S.Schema<RedactMemoryVersionRequest>,
-  output: __S(68, __c17, 0) as any as S.Schema<BetaManagedAgentsMemoryVersion>,
+  input: __S(56, __c7, 0) as any as S.Schema<RedactMemoryVersionRequest>,
+  output: __S(141, __c17, 5) as any as S.Schema<BetaManagedAgentsMemoryVersion>,
   errors: [],
   serviceErrors: AnthropicServiceErrors,
   protocol: AnthropicProtocol,
@@ -749,8 +748,8 @@ export const updateMemory: API.OperationMethod<
   UpdateMemoryError,
   AnthropicOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(33, __c8, 1) as any as S.Schema<UpdateMemoryRequest>,
-  output: __S(20, __c5, 0) as any as S.Schema<BetaManagedAgentsMemory>,
+  input: __S(65, __c8, 1) as any as S.Schema<UpdateMemoryRequest>,
+  output: __S(40, __c5, 0) as any as S.Schema<BetaManagedAgentsMemory>,
   errors: [],
   serviceErrors: AnthropicServiceErrors,
   protocol: AnthropicProtocol,
@@ -767,8 +766,8 @@ export const updateMemoryStore: API.OperationMethod<
   UpdateMemoryStoreError,
   AnthropicOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(37, __c9, 1) as any as S.Schema<UpdateMemoryStoreRequest>,
-  output: __S(8, __c2, 0) as any as S.Schema<UpdateMemoryStoreResponse>,
+  input: __S(73, __c9, 1) as any as S.Schema<UpdateMemoryStoreRequest>,
+  output: __S(16, __c2, 0) as any as S.Schema<UpdateMemoryStoreResponse>,
   errors: [],
   serviceErrors: AnthropicServiceErrors,
   protocol: AnthropicProtocol,
@@ -785,7 +784,7 @@ function __c0(j: number): any {
         S.Struct({
           memory_store_id: S.String.pipe(T.Label()),
           anthropicVersion: S.optional(S.String.pipe(T.Header("anthropic-version"))),
-          anthropicBeta: S.optional(__S(4, __c1, 0).pipe(T.Header("anthropic-beta"))),
+          anthropicBeta: S.optional(__S(8, __c1, 0).pipe(T.Header("anthropic-beta"))),
           anthropicWorkspaceId: S.optional(S.String.pipe(T.Header("anthropic-workspace-id"))),
         }).pipe(
           T.Http({ method: "POST", uri: "/v1/memory_stores/{memory_store_id}/archive", code: 200 }),
@@ -802,7 +801,7 @@ function __c1(j: number): any {
 function __c2(j: number): any {
   switch (j) {
     case 0:
-      return S.suspend(() => __S(13, __c3, 1).pipe(T.RawResponseRoot())).annotate({
+      return S.suspend(() => __S(25, __c3, 1).pipe(T.RawResponseRoot())).annotate({
         identifier: "ArchiveMemoryStoreResponse",
       });
   }
@@ -820,7 +819,7 @@ function __c3(j: number): any {
           description: S.String,
           created_at: S.String,
           updated_at: S.String,
-          metadata: __S(12, __c3, 0),
+          metadata: __S(24, __c3, 0),
           archived_at: S.NullOr(S.String),
         }),
       ).annotate({ identifier: "BetaManagedAgentsMemoryStore" });
@@ -834,7 +833,7 @@ function __c4(j: number): any {
           memory_store_id: S.String.pipe(T.Label()),
           view: S.optional(S.String.pipe(T.Query())),
           anthropicVersion: S.optional(S.String.pipe(T.Header("anthropic-version"))),
-          anthropicBeta: S.optional(__S(4, __c1, 0).pipe(T.Header("anthropic-beta"))),
+          anthropicBeta: S.optional(__S(8, __c1, 0).pipe(T.Header("anthropic-beta"))),
           anthropicWorkspaceId: S.optional(S.String.pipe(T.Header("anthropic-workspace-id"))),
           path: S.String,
           content: S.NullOr(S.String),
@@ -884,7 +883,7 @@ function __c6(j: number): any {
           page: S.optional(S.String.pipe(T.Query())),
           view: S.optional(S.String.pipe(T.Query())),
           anthropicVersion: S.optional(S.String.pipe(T.Header("anthropic-version"))),
-          anthropicBeta: S.optional(__S(4, __c1, 0).pipe(T.Header("anthropic-beta"))),
+          anthropicBeta: S.optional(__S(8, __c1, 0).pipe(T.Header("anthropic-beta"))),
           anthropicWorkspaceId: S.optional(S.String.pipe(T.Header("anthropic-workspace-id"))),
         }).pipe(
           T.Http({
@@ -895,11 +894,11 @@ function __c6(j: number): any {
         ),
       ).annotate({ identifier: "ListMemoryVersionsRequest" });
     case 1:
-      return S.Array(__S(68, __c17, 0));
+      return S.Array(__S(141, __c17, 5));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          data: __S(25, __c6, 1),
+          data: __S(49, __c6, 1),
           next_page: S.optional(S.NullOr(S.String)),
         }),
       ).annotate({ identifier: "BetaManagedAgentsListMemoryVersionsResult" });
@@ -913,7 +912,7 @@ function __c7(j: number): any {
           memory_store_id: S.String.pipe(T.Label()),
           memory_version_id: S.String.pipe(T.Label()),
           anthropicVersion: S.optional(S.String.pipe(T.Header("anthropic-version"))),
-          anthropicBeta: S.optional(__S(4, __c1, 0).pipe(T.Header("anthropic-beta"))),
+          anthropicBeta: S.optional(__S(8, __c1, 0).pipe(T.Header("anthropic-beta"))),
           anthropicWorkspaceId: S.optional(S.String.pipe(T.Header("anthropic-workspace-id"))),
         }).pipe(
           T.Http({
@@ -941,11 +940,11 @@ function __c8(j: number): any {
           memory_id: S.String.pipe(T.Label()),
           view: S.optional(S.String.pipe(T.Query())),
           anthropicVersion: S.optional(S.String.pipe(T.Header("anthropic-version"))),
-          anthropicBeta: S.optional(__S(4, __c1, 0).pipe(T.Header("anthropic-beta"))),
+          anthropicBeta: S.optional(__S(8, __c1, 0).pipe(T.Header("anthropic-beta"))),
           anthropicWorkspaceId: S.optional(S.String.pipe(T.Header("anthropic-workspace-id"))),
           content: S.optional(S.NullOr(S.String)),
           path: S.optional(S.NullOr(S.String)),
-          precondition: S.optional(__S(32, __c8, 0)),
+          precondition: S.optional(__S(64, __c8, 0)),
         }).pipe(
           T.Http({
             method: "POST",
@@ -965,11 +964,11 @@ function __c9(j: number): any {
         S.Struct({
           memory_store_id: S.String.pipe(T.Label()),
           anthropicVersion: S.optional(S.String.pipe(T.Header("anthropic-version"))),
-          anthropicBeta: S.optional(__S(4, __c1, 0).pipe(T.Header("anthropic-beta"))),
+          anthropicBeta: S.optional(__S(8, __c1, 0).pipe(T.Header("anthropic-beta"))),
           anthropicWorkspaceId: S.optional(S.String.pipe(T.Header("anthropic-workspace-id"))),
           name: S.optional(S.NullOr(S.String)),
           description: S.optional(S.NullOr(S.String)),
-          metadata: S.optional(S.NullOr(__S(36, __c9, 0))),
+          metadata: S.optional(S.NullOr(__S(72, __c9, 0))),
         }).pipe(T.Http({ method: "POST", uri: "/v1/memory_stores/{memory_store_id}", code: 200 })),
       ).annotate({ identifier: "UpdateMemoryStoreRequest" });
   }
@@ -980,11 +979,11 @@ function __c10(j: number): any {
       return S.suspend(() =>
         S.Struct({
           anthropicVersion: S.optional(S.String.pipe(T.Header("anthropic-version"))),
-          anthropicBeta: S.optional(__S(4, __c1, 0).pipe(T.Header("anthropic-beta"))),
+          anthropicBeta: S.optional(__S(8, __c1, 0).pipe(T.Header("anthropic-beta"))),
           anthropicWorkspaceId: S.optional(S.String.pipe(T.Header("anthropic-workspace-id"))),
           name: S.String,
           description: S.optional(S.String),
-          metadata: S.optional(__S(12, __c3, 0)),
+          metadata: S.optional(__S(24, __c3, 0)),
         }).pipe(T.Http({ method: "POST", uri: "/v1/memory_stores", code: 200 })),
       ).annotate({ identifier: "CreateMemoryStoreRequest" });
   }
@@ -998,7 +997,7 @@ function __c11(j: number): any {
           memory_id: S.String.pipe(T.Label()),
           expected_content_sha256: S.optional(S.String.pipe(T.Query())),
           anthropicVersion: S.optional(S.String.pipe(T.Header("anthropic-version"))),
-          anthropicBeta: S.optional(__S(4, __c1, 0).pipe(T.Header("anthropic-beta"))),
+          anthropicBeta: S.optional(__S(8, __c1, 0).pipe(T.Header("anthropic-beta"))),
           anthropicWorkspaceId: S.optional(S.String.pipe(T.Header("anthropic-workspace-id"))),
         }).pipe(
           T.Http({
@@ -1028,14 +1027,14 @@ function __c13(j: number): any {
         S.Struct({
           memory_store_id: S.String.pipe(T.Label()),
           anthropicVersion: S.optional(S.String.pipe(T.Header("anthropic-version"))),
-          anthropicBeta: S.optional(__S(4, __c1, 0).pipe(T.Header("anthropic-beta"))),
+          anthropicBeta: S.optional(__S(8, __c1, 0).pipe(T.Header("anthropic-beta"))),
           anthropicWorkspaceId: S.optional(S.String.pipe(T.Header("anthropic-workspace-id"))),
         }).pipe(
           T.Http({ method: "DELETE", uri: "/v1/memory_stores/{memory_store_id}", code: 200 }),
         ),
       ).annotate({ identifier: "DeleteMemoryStoreRequest" });
     case 1:
-      return S.suspend(() => __S(48, __c12, 0).pipe(T.RawResponseRoot())).annotate({
+      return S.suspend(() => __S(96, __c12, 0).pipe(T.RawResponseRoot())).annotate({
         identifier: "DeleteMemoryStoreResponse",
       });
   }
@@ -1049,7 +1048,7 @@ function __c14(j: number): any {
           memory_id: S.String.pipe(T.Label()),
           view: S.optional(S.String.pipe(T.Query())),
           anthropicVersion: S.optional(S.String.pipe(T.Header("anthropic-version"))),
-          anthropicBeta: S.optional(__S(4, __c1, 0).pipe(T.Header("anthropic-beta"))),
+          anthropicBeta: S.optional(__S(8, __c1, 0).pipe(T.Header("anthropic-beta"))),
           anthropicWorkspaceId: S.optional(S.String.pipe(T.Header("anthropic-workspace-id"))),
         }).pipe(
           T.Http({
@@ -1068,7 +1067,7 @@ function __c15(j: number): any {
         S.Struct({
           memory_store_id: S.String.pipe(T.Label()),
           anthropicVersion: S.optional(S.String.pipe(T.Header("anthropic-version"))),
-          anthropicBeta: S.optional(__S(4, __c1, 0).pipe(T.Header("anthropic-beta"))),
+          anthropicBeta: S.optional(__S(8, __c1, 0).pipe(T.Header("anthropic-beta"))),
           anthropicWorkspaceId: S.optional(S.String.pipe(T.Header("anthropic-workspace-id"))),
         }).pipe(T.Http({ method: "GET", uri: "/v1/memory_stores/{memory_store_id}", code: 200 })),
       ).annotate({ identifier: "GetMemoryStoreRequest" });
@@ -1083,7 +1082,7 @@ function __c16(j: number): any {
           memory_version_id: S.String.pipe(T.Label()),
           view: S.optional(S.String.pipe(T.Query())),
           anthropicVersion: S.optional(S.String.pipe(T.Header("anthropic-version"))),
-          anthropicBeta: S.optional(__S(4, __c1, 0).pipe(T.Header("anthropic-beta"))),
+          anthropicBeta: S.optional(__S(8, __c1, 0).pipe(T.Header("anthropic-beta"))),
           anthropicWorkspaceId: S.optional(S.String.pipe(T.Header("anthropic-workspace-id"))),
         }).pipe(
           T.Http({
@@ -1101,6 +1100,41 @@ function __c17(j: number): any {
       return S.suspend(() =>
         S.Struct({
           type: S.String,
+          session_id: S.String,
+        }),
+      ).annotate({ identifier: "BetaManagedAgentsSessionActor" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          type: S.String,
+          api_key_id: S.String,
+        }),
+      ).annotate({ identifier: "BetaManagedAgentsApiActor" });
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          type: S.String,
+          user_id: S.String,
+        }),
+      ).annotate({ identifier: "BetaManagedAgentsUserActor" });
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          type: S.String,
+          service_account_id: S.String,
+        }),
+      ).annotate({ identifier: "BetaManagedAgentsServiceAccountActor" });
+    case 4:
+      return S.Union([
+        __S(136, __c17, 0),
+        __S(137, __c17, 1),
+        __S(138, __c17, 2),
+        __S(139, __c17, 3),
+      ]);
+    case 5:
+      return S.suspend(() =>
+        S.Struct({
+          type: S.String,
           id: S.String,
           memory_store_id: S.String,
           memory_id: S.String,
@@ -1109,10 +1143,10 @@ function __c17(j: number): any {
           content: S.optional(S.NullOr(S.String)),
           content_size_bytes: S.optional(S.NullOr(S.Number)),
           content_sha256: S.optional(S.NullOr(S.String)),
-          created_by: S.optional(S.Unknown),
+          created_by: S.optional(__S(140, __c17, 4)),
           created_at: S.String,
           redacted_at: S.optional(S.NullOr(S.String)),
-          redacted_by: S.optional(S.Unknown),
+          redacted_by: S.optional(__S(140, __c17, 4)),
         }),
       ).annotate({ identifier: "BetaManagedAgentsMemoryVersion" });
   }
@@ -1129,18 +1163,27 @@ function __c18(j: number): any {
           page: S.optional(S.String.pipe(T.Query())),
           view: S.optional(S.String.pipe(T.Query())),
           anthropicVersion: S.optional(S.String.pipe(T.Header("anthropic-version"))),
-          anthropicBeta: S.optional(__S(4, __c1, 0).pipe(T.Header("anthropic-beta"))),
+          anthropicBeta: S.optional(__S(8, __c1, 0).pipe(T.Header("anthropic-beta"))),
           anthropicWorkspaceId: S.optional(S.String.pipe(T.Header("anthropic-workspace-id"))),
         }).pipe(
           T.Http({ method: "GET", uri: "/v1/memory_stores/{memory_store_id}/memories", code: 200 }),
         ),
       ).annotate({ identifier: "ListMemoriesRequest" });
     case 1:
-      return S.Array(S.Unknown);
-    case 2:
       return S.suspend(() =>
         S.Struct({
-          data: __S(73, __c18, 1),
+          type: S.String,
+          path: S.String,
+        }),
+      ).annotate({ identifier: "BetaManagedAgentsMemoryPrefix" });
+    case 2:
+      return S.Union([__S(40, __c5, 0), __S(145, __c18, 1)]);
+    case 3:
+      return S.Array(__S(146, __c18, 2));
+    case 4:
+      return S.suspend(() =>
+        S.Struct({
+          data: __S(147, __c18, 3),
           next_page: S.optional(S.NullOr(S.String)),
         }),
       ).annotate({ identifier: "BetaManagedAgentsListMemoriesResult" });
@@ -1157,16 +1200,16 @@ function __c19(j: number): any {
           created_at_gte_: S.optional(S.String.pipe(T.Query("created_at[gte]"))),
           created_at_lte_: S.optional(S.String.pipe(T.Query("created_at[lte]"))),
           anthropicVersion: S.optional(S.String.pipe(T.Header("anthropic-version"))),
-          anthropicBeta: S.optional(__S(4, __c1, 0).pipe(T.Header("anthropic-beta"))),
+          anthropicBeta: S.optional(__S(8, __c1, 0).pipe(T.Header("anthropic-beta"))),
           anthropicWorkspaceId: S.optional(S.String.pipe(T.Header("anthropic-workspace-id"))),
         }).pipe(T.Http({ method: "GET", uri: "/v1/memory_stores", code: 200 })),
       ).annotate({ identifier: "ListMemoryStoresRequest" });
     case 1:
-      return S.Array(__S(13, __c3, 1));
+      return S.Array(__S(25, __c3, 1));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          data: __S(77, __c19, 1),
+          data: __S(153, __c19, 1),
           next_page: S.optional(S.NullOr(S.String)),
         }),
       ).annotate({ identifier: "BetaManagedAgentsListMemoryStoresResponse" });

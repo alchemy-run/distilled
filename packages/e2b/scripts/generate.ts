@@ -30,6 +30,7 @@ import {
   NULLABLE_TRAIT,
   RAW_RESPONSE_TRAIT,
 } from "@distilled.cloud/dev/codegen/openapi";
+import { PROTO_PRELUDE, TS_PROTO_PRELUDE } from "@distilled.cloud/dev/codegen/prelude";
 
 const SENSITIVE_TRAIT = "smithy.api#sensitive";
 
@@ -64,6 +65,8 @@ const protocolFor = (model: any) => {
 };
 
 const baseSpec: SdkSpec = {
+  prelude: PROTO_PRELUDE,
+  tsPrelude: TS_PROTO_PRELUDE,
   nullableTrait: NULLABLE_TRAIT,
   errorMatchersTrait: ERROR_MATCHERS_TRAIT,
 

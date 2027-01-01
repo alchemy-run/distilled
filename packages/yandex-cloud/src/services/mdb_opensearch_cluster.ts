@@ -35,7 +35,7 @@ export interface Resources {
   /** ID of the preset for computational resources allocated to a host. */
   resourcePresetId?: string | undefined;
   /** Volume of the storage used by the host, in bytes. */
-  diskSize?: string | undefined;
+  diskSize?: bigint | undefined;
   /** Type of the storage used by the host: `network-hdd`, `network-ssd` or `local-ssd`. */
   diskTypeId?: string | undefined;
 }
@@ -43,11 +43,11 @@ export type StringList = Array<string>;
 /** Disk size autoscaling settings. */
 export interface DiskSizeAutoscaling {
   /** Amount of used storage for automatic disk scaling in the maintenance window, 0 means disabled, in percent. */
-  plannedUsageThreshold?: string | undefined;
+  plannedUsageThreshold?: bigint | undefined;
   /** Amount of used storage for immediately automatic disk scaling, 0 means disabled, in percent. */
-  emergencyUsageThreshold?: string | undefined;
+  emergencyUsageThreshold?: bigint | undefined;
   /** Limit on how large the storage for database instances can automatically grow, in bytes. */
-  diskSizeLimit?: string | undefined;
+  diskSizeLimit?: bigint | undefined;
 }
 export interface DashboardsCreateSpecNodeGroup {
   /** Name of the group. */
@@ -55,7 +55,7 @@ export interface DashboardsCreateSpecNodeGroup {
   /** Resources allocated to the hosts. */
   resources?: Resources | undefined;
   /** Number of hosts in the group. */
-  hostsCount?: string | undefined;
+  hostsCount?: bigint | undefined;
   /** IDs of the availability zones the hosts belong to. */
   zoneIds?: StringList | undefined;
   /** IDs of the subnets that the hosts belong to. */
@@ -116,7 +116,7 @@ export interface OpenSearchCreateSpecNodeGroup {
   /** Resources allocated to the hosts. */
   resources?: Resources | undefined;
   /** Number of hosts in the group. */
-  hostsCount?: string | undefined;
+  hostsCount?: bigint | undefined;
   /** IDs of the availability zones the hosts belong to. */
   zoneIds?: StringList | undefined;
   /** IDs of the subnets that the hosts belong to. */
@@ -188,11 +188,11 @@ export type OpenSearchCreateSpecNodeGroupList = Array<OpenSearchCreateSpecNodeGr
 /** OpenSearch server configuration settings. */
 export interface OpenSearchConfig2 {
   /** Defines the maximum product of fields and terms that are queryable simultaneously. Default value: **1024**. Change of the setting is applied with restart. For details, see [OpenSearch documentation](https://docs.opensearch.org/latest/install-and-configure/configuring-opensearch/index-settings/#dynamic-cluster-level-index-settings). */
-  maxClauseCount?: string | undefined;
+  maxClauseCount?: bigint | undefined;
   /** The maximum size of the field data cache. May be specified as an absolute value (for example, 8GB) or a percentage of the node heap (for example, 50%). This setting is dynamic. If you don't specify this setting, the maximum size is 35%. This value should be smaller than the **indices.breaker.fielddata.limit** Change of the setting is applied with restart. For details, see [OpenSearch documentation](https://docs.opensearch.org/latest/install-and-configure/configuring-opensearch/index-settings/#dynamic-cluster-level-index-settings). */
   fielddataCacheSize?: string | undefined;
   /** The maximum number of aggregation buckets allowed in a single response. Default is 65535 Default value: **65535**. Change of the setting is applied with restart. For details, see [OpenSearch documentation](https://docs.opensearch.org/latest/install-and-configure/configuring-opensearch/search-settings). */
-  searchMaxBuckets?: string | undefined;
+  searchMaxBuckets?: bigint | undefined;
   /** Allowed remote hosts Change of the setting is applied with restart. For details, see [OpenSearch documentation](https://docs.opensearch.org/latest/api-reference/document-apis/reindex/#remote-cluster-allow-list). */
   reindexRemoteWhitelist?: string | undefined;
   /** Sets the maximum length allowed for HTTP URLs in the initial request line. URLs exceeding this limit will be rejected. Default is **4kb**. Default value: **4kb**. Change of the setting is applied with restart. For details, see [OpenSearch documentation](https://docs.opensearch.org/latest/install-and-configure/configuring-opensearch/network-settings/#advanced-http-settings). */
@@ -233,14 +233,14 @@ export interface Access {
 /** Hourly based snapshot schedule */
 export interface HourlySnapshotSchedule {
   /** The minute of the hour at which the backup should be created. */
-  minute?: string | undefined;
+  minute?: bigint | undefined;
 }
 /** Daily based snapshot schedule */
 export interface DailySnapshotSchedule {
   /** The hour of the day in UTC timezone at which the backup should be created. */
-  hour?: string | undefined;
+  hour?: bigint | undefined;
   /** The minute of the hour at which the backup should be created. */
-  minute?: string | undefined;
+  minute?: bigint | undefined;
 }
 /** Day of the week */
 export type WeeklySnapshotScheduleWeekDay =
@@ -258,9 +258,9 @@ export interface WeeklySnapshotSchedule {
   /** Day of the week */
   day?: WeeklySnapshotScheduleWeekDay | undefined;
   /** The hour of the day in UTC timezone at which the backup should be created. */
-  hour?: string | undefined;
+  hour?: bigint | undefined;
   /** The minute of the hour at which the backup should be created. */
-  minute?: string | undefined;
+  minute?: bigint | undefined;
 }
 /** Snapshot creation schedule */
 export interface SnapshotSchedule {
@@ -276,7 +276,7 @@ export interface SnapshotManagement {
   /** Snapshot creation schedule */
   snapshotSchedule?: SnapshotSchedule | undefined;
   /** Snapshot max age in days */
-  snapshotMaxAgeDays?: string | undefined;
+  snapshotMaxAgeDays?: bigint | undefined;
 }
 /** OpenSearch audit logs settings. */
 export interface AuditLog {
@@ -343,7 +343,7 @@ export interface WeeklyMaintenanceWindow {
   /** Day of the week. */
   day?: WeeklyMaintenanceWindowWeekDay | undefined;
   /** Hour of the day in the UTC timezone. */
-  hour?: string | undefined;
+  hour?: bigint | undefined;
 }
 /** An OpenSearch cluster maintenance window. Should be defined by either one of the two options. */
 export interface MaintenanceWindow {
@@ -614,7 +614,7 @@ export interface SAMLSettings {
   /** Optional. The attribute in the SAML response where the subject is stored. If not configured, the NameID attribute is used. */
   subjectKey?: string | undefined;
   /** default jwt expiration timeout. */
-  jwtDefaultExpirationTimeout?: string | undefined;
+  jwtDefaultExpirationTimeout?: bigint | undefined;
 }
 export interface GetAuthSettingsResponse {
   /** SAML settings */
@@ -641,7 +641,7 @@ export interface OpenSearchNodeGroup {
   /** Resources allocated to the hosts. */
   resources?: Resources | undefined;
   /** Number of hosts in the group. */
-  hostsCount: string;
+  hostsCount: bigint;
   /** IDs of the availability zones the hosts belong to. */
   zoneIds: StringList;
   /** IDs of the subnets that the hosts belong to. */
@@ -679,7 +679,7 @@ export interface DashboardsNodeGroup {
   /** Resources allocated to the hosts. */
   resources?: Resources | undefined;
   /** Number of hosts in the group. */
-  hostsCount: string;
+  hostsCount: bigint;
   /** IDs of the availability zones the hosts belong to. */
   zoneIds: StringList;
   /** IDs of the subnets that the hosts belong to. */
@@ -782,7 +782,7 @@ export interface ListAccessBindingsRequest {
   /** ID of the resource to list access bindings for. To get the resource ID, use a corresponding List request. For example, use the [yandex.cloud.resourcemanager.v1.CloudService.List] request to get the Cloud resource ID. */
   resourceId: string;
   /** The maximum number of results per page that should be returned. If the number of available results is larger than [page_size], the service returns a [ListAccessBindingsResponse.next_page_token] that can be used to get the next page of results in subsequent list requests. Default value: 100. */
-  pageSize?: string | undefined;
+  pageSize?: bigint | undefined;
   /** Page token. Set [page_token] to the [ListAccessBindingsResponse.next_page_token] returned by a previous list request to get the next page of results. */
   pageToken?: string | undefined;
 }
@@ -812,7 +812,7 @@ export interface ListBackupsRequest {
   /** ID of the OpenSearch cluster. To get the ID, use a [ClusterService.List] request. */
   clusterId: string;
   /** The maximum number of results per page to return. If the number of available results is larger than `page_size`, the service returns a [ListClusterBackupsResponse.next_page_token] that can be used to get the next page of results in subsequent list requests. */
-  pageSize?: string | undefined;
+  pageSize?: bigint | undefined;
   /** Page token. To get the next page of results, set `page_token` to the [ListClusterBackupsResponse.next_page_token] returned by the previous list request. */
   pageToken?: string | undefined;
 }
@@ -832,15 +832,15 @@ export interface Backup {
   /** OpenSearch version used to create the backup. */
   opensearchVersion: string;
   /** Size of the backup in bytes. */
-  sizeBytes: string;
+  sizeBytes: bigint;
   /** The number of indices in the backup. */
-  indicesTotal: string;
+  indicesTotal: bigint;
   /** Size of files which were copied as part of the incremental snapshot. */
-  incrementalSizeBytes: string;
+  incrementalSizeBytes: bigint;
   /** Size of files that are referenced by the snapshot. */
-  totalSizeBytes: string;
+  totalSizeBytes: bigint;
   /** The space amount required to restore from this backup. */
-  freeSpaceRequiredBytes: string;
+  freeSpaceRequiredBytes: bigint;
 }
 export type BackupList = Array<Backup>;
 export interface ListBackupsResponse {
@@ -853,7 +853,7 @@ export interface ListClustersRequest {
   /** ID of the folder to list OpenSearch clusters in. To get the folder ID, use a [yandex.cloud.resourcemanager.v1.FolderService.List] request. */
   folderId?: string | undefined;
   /** The maximum number of results per page to return. If the number of available results is larger than [page_size], the service returns a [ListClustersResponse.next_page_token] that can be used to get the next page of results in subsequent list requests. */
-  pageSize?: string | undefined;
+  pageSize?: bigint | undefined;
   /** Page token. To get the next page of results, set [page_token] to the [ListClustersResponse.next_page_token] returned by the previous list request. */
   pageToken?: string | undefined;
   /** A filter expression that filters resources listed in the response. The expression must specify: 1. The field name. Currently you can only use filtering with the [Cluster.name] field. 2. An `=` operator. 3. The value in double quotes (`"`). Must be 1-63 characters long and match the regular expression `[a-zA-Z0-9_-]+`. */
@@ -913,7 +913,7 @@ export interface ListHostsRequest {
   /** ID of the OpenSearch cluster. To get the OpenSearch cluster ID use a [ClusterService.List] request. */
   clusterId: string;
   /** The maximum number of results per page to return. If the number of available results is larger than [page_size], the service returns a [ListClusterHostsResponse.next_page_token] that can be used to get the next page of results in subsequent list requests. */
-  pageSize?: string | undefined;
+  pageSize?: bigint | undefined;
   /** Page token. To get the next page of results, set [page_token] to the [ListClusterHostsResponse.next_page_token] returned by the previous list request. */
   pageToken?: string | undefined;
 }
@@ -922,27 +922,27 @@ export type HostHealth = "UNKNOWN" | "ALIVE" | "DEAD" | "DEGRADED" | (string & {
 /** CPU usage of the host. */
 export interface HostCPUMetric {
   /** Time of the record. */
-  timestamp: string;
+  timestamp: bigint;
   /** Percentage of the CPU used. */
   used: number;
 }
 /** RAM usage of the host. */
 export interface HostMemoryMetric {
   /** Time of the record. */
-  timestamp: string;
+  timestamp: bigint;
   /** The amount of RAM used, in bytes. */
-  used: string;
+  used: bigint;
   /** Total amount of RAM allocated to the host. */
-  total: string;
+  total: bigint;
 }
 /** Disk usage of the host. */
 export interface HostDiskMetric {
   /** Time of the record. */
-  timestamp: string;
+  timestamp: bigint;
   /** The amount of disk space used, in bytes. */
-  used: string;
+  used: bigint;
   /** Total amount of disk space allocated to the host. */
-  total: string;
+  total: bigint;
 }
 /** Resources used by the host. */
 export interface HostSystemMetrics {
@@ -1000,7 +1000,7 @@ export interface ListLogsRequest {
   /** End timestamp for the logs request. */
   toTime?: string | undefined;
   /** The maximum number of results per page to return. If the number of available results is larger than [page_size], the service returns a [ListClusterLogsResponse.next_page_token] that can be used to get the next page of results in subsequent list requests. */
-  pageSize?: string | undefined;
+  pageSize?: bigint | undefined;
   /** Page token. To get the next page of results, set [page_token] to the [ListClusterLogsResponse.next_page_token] returned by the previous list request. */
   pageToken?: string | undefined;
   /** The service always returns a [ListClusterLogsResponse.next_page_token], even if the current page is empty. */
@@ -1029,7 +1029,7 @@ export interface ListOperationsRequest {
   /** ID of the OpenSearch cluster resource to list operations for. */
   clusterId: string;
   /** The maximum number of results per page to return. If the number of available results is larger than [page_size], the service returns a [ListClusterOperationsResponse.next_page_token] that can be used to get the next page of results in subsequent list requests. */
-  pageSize?: string | undefined;
+  pageSize?: bigint | undefined;
   /** Page token. To get the next page of results, set [page_token] to the [ListClusterOperationsResponse.next_page_token] returned by the previous list request. */
   pageToken?: string | undefined;
 }
@@ -1445,7 +1445,7 @@ export interface DashboardsNodeGroupUpdateSpec {
   /** Resources allocated to the hosts. */
   resources?: Resources | undefined;
   /** Number of hosts in the group. */
-  hostsCount?: string | undefined;
+  hostsCount?: bigint | undefined;
   /** IDs of the availability zones for hosts */
   zoneIds?: StringList | undefined;
   /** IDs of the subnets for hosts */
@@ -1489,7 +1489,7 @@ export interface OpenSearchNodeGroupUpdateSpec {
   /** Resources allocated to the hosts. */
   resources?: Resources | undefined;
   /** Number of hosts in the group. */
-  hostsCount?: string | undefined;
+  hostsCount?: bigint | undefined;
   /** Opensearch roles applicable to the node group. */
   roles?: OpenSearchGroupRoleList | undefined;
   /** IDs of the availability zones for hosts */
@@ -2175,20 +2175,20 @@ function __c1(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          code: S.Number,
-          message: S.String,
-          details: __S(32, __c1, 0),
+          code: S.Number.pipe(S.withDecodingDefaultKey(0)),
+          message: S.String.pipe(S.withDecodingDefaultKey("")),
+          details: __S(32, __c1, 0).pipe(S.withDecodingDefaultKey([])),
         }),
       ).annotate({ identifier: "Status" });
     case 2:
       return S.suspend(() =>
         S.Struct({
-          id: S.String,
-          description: S.String,
+          id: S.String.pipe(S.withDecodingDefaultKey("")),
+          description: S.String.pipe(S.withDecodingDefaultKey("")),
           createdAt: S.optional(S.String),
-          createdBy: S.String,
+          createdBy: S.String.pipe(S.withDecodingDefaultKey("")),
           modifiedAt: S.optional(S.String),
-          done: S.Boolean,
+          done: S.Boolean.pipe(S.withDecodingDefaultKey(false)),
           metadata: S.optional(S.Unknown),
           error: S.optional(__S(33, __c1, 1)),
           response: S.optional(S.Unknown),
@@ -2207,9 +2207,9 @@ function __c3(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          resourcePresetId: S.optional(S.String),
-          diskSize: S.optional(S.String),
-          diskTypeId: S.optional(S.String),
+          resourcePresetId: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
+          diskSize: S.optional(S.BigInt.pipe(T.BigIntString())).pipe(S.withDecodingDefaultKey("0")),
+          diskTypeId: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "Resources" });
   }
@@ -2219,9 +2219,15 @@ function __c4(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          plannedUsageThreshold: S.optional(S.String),
-          emergencyUsageThreshold: S.optional(S.String),
-          diskSizeLimit: S.optional(S.String),
+          plannedUsageThreshold: S.optional(S.BigInt.pipe(T.BigIntString())).pipe(
+            S.withDecodingDefaultKey("0"),
+          ),
+          emergencyUsageThreshold: S.optional(S.BigInt.pipe(T.BigIntString())).pipe(
+            S.withDecodingDefaultKey("0"),
+          ),
+          diskSizeLimit: S.optional(S.BigInt.pipe(T.BigIntString())).pipe(
+            S.withDecodingDefaultKey("0"),
+          ),
         }),
       ).annotate({ identifier: "DiskSizeAutoscaling" });
   }
@@ -2233,7 +2239,7 @@ function __c5(j: number): any {
         S.Struct({
           name: S.optional(S.String),
           resources: S.optional(__S(96, __c3, 0)),
-          hostsCount: S.optional(S.String),
+          hostsCount: S.optional(S.BigInt.pipe(T.BigIntString())),
           zoneIds: S.optional(__S(64, __c2, 0)),
           subnetIds: S.optional(__S(64, __c2, 0)),
           assignPublicIp: S.optional(S.Boolean),
@@ -2273,7 +2279,7 @@ function __c8(j: number): any {
         S.Struct({
           name: S.optional(S.String),
           resources: S.optional(__S(96, __c3, 0)),
-          hostsCount: S.optional(S.String),
+          hostsCount: S.optional(S.BigInt.pipe(T.BigIntString())),
           zoneIds: S.optional(__S(64, __c2, 0)),
           subnetIds: S.optional(__S(64, __c2, 0)),
           assignPublicIp: S.optional(S.Boolean),
@@ -2305,14 +2311,14 @@ function __c10(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          enabled: S.optional(S.Boolean),
-          idpEntityId: S.optional(S.String),
-          idpMetadataFile: S.optional(S.String),
-          spEntityId: S.optional(S.String),
-          dashboardsUrl: S.optional(S.String),
-          rolesKey: S.optional(S.String),
-          subjectKey: S.optional(S.String),
-          jwtDefaultExpirationTimeout: S.optional(S.String),
+          enabled: S.optional(S.Boolean).pipe(S.withDecodingDefaultKey(false)),
+          idpEntityId: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
+          idpMetadataFile: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
+          spEntityId: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
+          dashboardsUrl: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
+          rolesKey: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
+          subjectKey: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
+          jwtDefaultExpirationTimeout: S.optional(S.BigInt.pipe(T.BigIntString())),
         }),
       ).annotate({ identifier: "SAMLSettings" });
     case 1:
@@ -2345,9 +2351,9 @@ function __c12(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          name: S.String,
-          description: S.String,
-          link: S.String,
+          name: S.String.pipe(S.withDecodingDefaultKey("")),
+          description: S.String.pipe(S.withDecodingDefaultKey("")),
+          link: S.String.pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "Monitoring" });
     case 1:
@@ -2355,13 +2361,13 @@ function __c12(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          name: S.String,
+          name: S.String.pipe(S.withDecodingDefaultKey("")),
           resources: S.optional(__S(96, __c3, 0)),
-          hostsCount: S.String,
-          zoneIds: __S(64, __c2, 0),
-          subnetIds: __S(64, __c2, 0),
-          assignPublicIp: S.Boolean,
-          roles: __S(224, __c7, 0),
+          hostsCount: S.BigInt.pipe(T.BigIntString()).pipe(S.withDecodingDefaultKey("0")),
+          zoneIds: __S(64, __c2, 0).pipe(S.withDecodingDefaultKey([])),
+          subnetIds: __S(64, __c2, 0).pipe(S.withDecodingDefaultKey([])),
+          assignPublicIp: S.Boolean.pipe(S.withDecodingDefaultKey(false)),
+          roles: __S(224, __c7, 0).pipe(S.withDecodingDefaultKey([])),
           diskSizeAutoscaling: S.optional(__S(128, __c4, 0)),
         }),
       ).annotate({ identifier: "OpenSearchNodeGroup" });
@@ -2378,23 +2384,23 @@ function __c12(j: number): any {
     case 5:
       return S.suspend(() =>
         S.Struct({
-          plugins: __S(64, __c2, 0),
-          nodeGroups: __S(387, __c12, 3),
+          plugins: __S(64, __c2, 0).pipe(S.withDecodingDefaultKey([])),
+          nodeGroups: __S(387, __c12, 3).pipe(S.withDecodingDefaultKey([])),
           opensearchConfigSet2: S.optional(
             __S(388, __c12, 4).pipe(T.Body("opensearchConfigSet_2")),
           ),
-          keystoreSettings: __S(64, __c2, 0),
+          keystoreSettings: __S(64, __c2, 0).pipe(S.withDecodingDefaultKey([])),
         }),
       ).annotate({ identifier: "OpenSearch" });
     case 6:
       return S.suspend(() =>
         S.Struct({
-          name: S.String,
+          name: S.String.pipe(S.withDecodingDefaultKey("")),
           resources: S.optional(__S(96, __c3, 0)),
-          hostsCount: S.String,
-          zoneIds: __S(64, __c2, 0),
-          subnetIds: __S(64, __c2, 0),
-          assignPublicIp: S.Boolean,
+          hostsCount: S.BigInt.pipe(T.BigIntString()).pipe(S.withDecodingDefaultKey("0")),
+          zoneIds: __S(64, __c2, 0).pipe(S.withDecodingDefaultKey([])),
+          subnetIds: __S(64, __c2, 0).pipe(S.withDecodingDefaultKey([])),
+          assignPublicIp: S.Boolean.pipe(S.withDecodingDefaultKey(false)),
           diskSizeAutoscaling: S.optional(__S(128, __c4, 0)),
         }),
       ).annotate({ identifier: "DashboardsNodeGroup" });
@@ -2403,18 +2409,18 @@ function __c12(j: number): any {
     case 8:
       return S.suspend(() =>
         S.Struct({
-          nodeGroups: __S(391, __c12, 7),
+          nodeGroups: __S(391, __c12, 7).pipe(S.withDecodingDefaultKey([])),
         }),
       ).annotate({ identifier: "Dashboards" });
     case 9:
       return S.suspend(() =>
         S.Struct({
-          version: S.String,
+          version: S.String.pipe(S.withDecodingDefaultKey("")),
           opensearch: S.optional(__S(389, __c12, 5)),
           dashboards: S.optional(__S(392, __c12, 8)),
           access: S.optional(__S(1153, __c36, 1)),
           snapshotManagement: S.optional(__S(1158, __c36, 6)),
-          fullVersion: S.String,
+          fullVersion: S.String.pipe(S.withDecodingDefaultKey("")),
           auditLog: S.optional(__S(1159, __c36, 7)),
           cloudStorage: S.optional(__S(1160, __c36, 8)),
         }),
@@ -2422,7 +2428,7 @@ function __c12(j: number): any {
     case 10:
       return S.suspend(() =>
         S.Struct({
-          info: S.String,
+          info: S.String.pipe(S.withDecodingDefaultKey("")),
           delayedUntil: S.optional(S.String),
           latestMaintenanceTime: S.optional(S.String),
           nextMaintenanceWindowTime: S.optional(S.String),
@@ -2431,26 +2437,26 @@ function __c12(j: number): any {
     case 11:
       return S.suspend(() =>
         S.Struct({
-          id: S.String,
-          folderId: S.String,
+          id: S.String.pipe(S.withDecodingDefaultKey("")),
+          folderId: S.String.pipe(S.withDecodingDefaultKey("")),
           createdAt: S.optional(S.String),
-          name: S.String,
-          description: S.String,
-          labels: __S(1120, __c35, 0),
-          environment: S.String,
-          monitoring: __S(385, __c12, 1),
+          name: S.String.pipe(S.withDecodingDefaultKey("")),
+          description: S.String.pipe(S.withDecodingDefaultKey("")),
+          labels: __S(1120, __c35, 0).pipe(S.withDecodingDefaultKey({})),
+          environment: S.String.pipe(S.withDecodingDefaultKey("ENVIRONMENT_UNSPECIFIED")),
+          monitoring: __S(385, __c12, 1).pipe(S.withDecodingDefaultKey([])),
           config: S.optional(__S(393, __c12, 9)),
-          networkId: S.String,
-          health: S.String,
-          status: S.String,
-          securityGroupIds: __S(64, __c2, 0),
-          serviceAccountId: S.String,
-          deletionProtection: S.Boolean,
+          networkId: S.String.pipe(S.withDecodingDefaultKey("")),
+          health: S.String.pipe(S.withDecodingDefaultKey("HEALTH_UNKNOWN")),
+          status: S.String.pipe(S.withDecodingDefaultKey("STATUS_UNKNOWN")),
+          securityGroupIds: __S(64, __c2, 0).pipe(S.withDecodingDefaultKey([])),
+          serviceAccountId: S.String.pipe(S.withDecodingDefaultKey("")),
+          deletionProtection: S.Boolean.pipe(S.withDecodingDefaultKey(false)),
           maintenanceWindow: S.optional(__S(1163, __c36, 11)),
           plannedOperation: S.optional(__S(394, __c12, 10)),
           diskEncryptionKeyId: S.optional(S.String),
           maintenanceWindows: S.optional(__S(1168, __c36, 16)),
-          isHa: S.Boolean,
+          isHa: S.Boolean.pipe(S.withDecodingDefaultKey(false)),
         }),
       ).annotate({ identifier: "GetClusterResponse" });
   }
@@ -2461,7 +2467,7 @@ function __c13(j: number): any {
       return S.suspend(() =>
         S.Struct({
           resourceId: S.String.pipe(T.Label()),
-          pageSize: S.optional(S.String.pipe(T.Query())),
+          pageSize: S.optional(S.BigInt.pipe(T.BigIntString()).pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
@@ -2475,8 +2481,8 @@ function __c13(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          accessBindings: __S(448, __c14, 0),
-          nextPageToken: S.String,
+          accessBindings: __S(448, __c14, 0).pipe(S.withDecodingDefaultKey([])),
+          nextPageToken: S.String.pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "ListAccessBindingsResponse" });
   }
@@ -2492,16 +2498,16 @@ function __c15(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          id: S.optional(S.String),
-          type: S.optional(S.String),
+          id: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
+          type: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "Subject" });
     case 1:
       return S.suspend(() =>
         S.Struct({
-          roleId: S.optional(S.String),
+          roleId: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
           subject: S.optional(__S(480, __c15, 0)),
-          celExpression: S.optional(S.String),
+          celExpression: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "AccessBinding" });
   }
@@ -2512,7 +2518,7 @@ function __c16(j: number): any {
       return S.suspend(() =>
         S.Struct({
           clusterId: S.String.pipe(T.Label()),
-          pageSize: S.optional(S.String.pipe(T.Query())),
+          pageSize: S.optional(S.BigInt.pipe(T.BigIntString()).pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
@@ -2526,18 +2532,20 @@ function __c16(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          id: S.String,
-          folderId: S.String,
-          sourceClusterId: S.String,
+          id: S.String.pipe(S.withDecodingDefaultKey("")),
+          folderId: S.String.pipe(S.withDecodingDefaultKey("")),
+          sourceClusterId: S.String.pipe(S.withDecodingDefaultKey("")),
           startedAt: S.optional(S.String),
           createdAt: S.optional(S.String),
-          indices: __S(64, __c2, 0),
-          opensearchVersion: S.String,
-          sizeBytes: S.String,
-          indicesTotal: S.String,
-          incrementalSizeBytes: S.String,
-          totalSizeBytes: S.String,
-          freeSpaceRequiredBytes: S.String,
+          indices: __S(64, __c2, 0).pipe(S.withDecodingDefaultKey([])),
+          opensearchVersion: S.String.pipe(S.withDecodingDefaultKey("")),
+          sizeBytes: S.BigInt.pipe(T.BigIntString()).pipe(S.withDecodingDefaultKey("0")),
+          indicesTotal: S.BigInt.pipe(T.BigIntString()).pipe(S.withDecodingDefaultKey("0")),
+          incrementalSizeBytes: S.BigInt.pipe(T.BigIntString()).pipe(S.withDecodingDefaultKey("0")),
+          totalSizeBytes: S.BigInt.pipe(T.BigIntString()).pipe(S.withDecodingDefaultKey("0")),
+          freeSpaceRequiredBytes: S.BigInt.pipe(T.BigIntString()).pipe(
+            S.withDecodingDefaultKey("0"),
+          ),
         }),
       ).annotate({ identifier: "Backup" });
     case 2:
@@ -2545,8 +2553,8 @@ function __c16(j: number): any {
     case 3:
       return S.suspend(() =>
         S.Struct({
-          backups: __S(514, __c16, 2),
-          nextPageToken: S.String,
+          backups: __S(514, __c16, 2).pipe(S.withDecodingDefaultKey([])),
+          nextPageToken: S.String.pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "ListBackupsResponse" });
   }
@@ -2557,7 +2565,7 @@ function __c17(j: number): any {
       return S.suspend(() =>
         S.Struct({
           folderId: S.optional(S.String.pipe(T.Query())),
-          pageSize: S.optional(S.String.pipe(T.Query())),
+          pageSize: S.optional(S.BigInt.pipe(T.BigIntString()).pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
           filter: S.optional(S.String.pipe(T.Query())),
         }).pipe(
@@ -2574,8 +2582,8 @@ function __c17(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          clusters: __S(545, __c17, 1),
-          nextPageToken: S.String,
+          clusters: __S(545, __c17, 1).pipe(S.withDecodingDefaultKey([])),
+          nextPageToken: S.String.pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "ListClustersResponse" });
   }
@@ -2586,7 +2594,7 @@ function __c18(j: number): any {
       return S.suspend(() =>
         S.Struct({
           clusterId: S.String.pipe(T.Label()),
-          pageSize: S.optional(S.String.pipe(T.Query())),
+          pageSize: S.optional(S.BigInt.pipe(T.BigIntString()).pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
@@ -2600,16 +2608,16 @@ function __c18(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          timestamp: S.String,
-          used: S.Number,
+          timestamp: S.BigInt.pipe(T.BigIntString()).pipe(S.withDecodingDefaultKey("0")),
+          used: S.Number.pipe(S.withDecodingDefaultKey(0)),
         }),
       ).annotate({ identifier: "HostCPUMetric" });
     case 2:
       return S.suspend(() =>
         S.Struct({
-          timestamp: S.String,
-          used: S.String,
-          total: S.String,
+          timestamp: S.BigInt.pipe(T.BigIntString()).pipe(S.withDecodingDefaultKey("0")),
+          used: S.BigInt.pipe(T.BigIntString()).pipe(S.withDecodingDefaultKey("0")),
+          total: S.BigInt.pipe(T.BigIntString()).pipe(S.withDecodingDefaultKey("0")),
         }),
       ).annotate({ identifier: "HostMemoryMetric" });
     case 3:
@@ -2623,17 +2631,17 @@ function __c18(j: number): any {
     case 4:
       return S.suspend(() =>
         S.Struct({
-          name: S.String,
-          clusterId: S.String,
-          zoneId: S.String,
+          name: S.String.pipe(S.withDecodingDefaultKey("")),
+          clusterId: S.String.pipe(S.withDecodingDefaultKey("")),
+          zoneId: S.String.pipe(S.withDecodingDefaultKey("")),
           resources: S.optional(__S(96, __c3, 0)),
-          type: S.String,
-          health: S.String,
-          subnetId: S.String,
-          assignPublicIp: S.Boolean,
+          type: S.String.pipe(S.withDecodingDefaultKey("TYPE_UNSPECIFIED")),
+          health: S.String.pipe(S.withDecodingDefaultKey("UNKNOWN")),
+          subnetId: S.String.pipe(S.withDecodingDefaultKey("")),
+          assignPublicIp: S.Boolean.pipe(S.withDecodingDefaultKey(false)),
           system: S.optional(__S(579, __c18, 3)),
-          nodeGroup: S.String,
-          roles: __S(224, __c7, 0),
+          nodeGroup: S.String.pipe(S.withDecodingDefaultKey("")),
+          roles: __S(224, __c7, 0).pipe(S.withDecodingDefaultKey([])),
         }),
       ).annotate({ identifier: "Host" });
     case 5:
@@ -2641,8 +2649,8 @@ function __c18(j: number): any {
     case 6:
       return S.suspend(() =>
         S.Struct({
-          hosts: __S(581, __c18, 5),
-          nextPageToken: S.String,
+          hosts: __S(581, __c18, 5).pipe(S.withDecodingDefaultKey([])),
+          nextPageToken: S.String.pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "ListHostsResponse" });
   }
@@ -2656,7 +2664,7 @@ function __c19(j: number): any {
           columnFilter: S.optional(__S(64, __c2, 0).pipe(T.Query())),
           fromTime: S.optional(S.String.pipe(T.Query())),
           toTime: S.optional(S.String.pipe(T.Query())),
-          pageSize: S.optional(S.String.pipe(T.Query())),
+          pageSize: S.optional(S.BigInt.pipe(T.BigIntString()).pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
           alwaysNextPageToken: S.optional(S.Boolean.pipe(T.Query())),
           filter: S.optional(S.String.pipe(T.Query())),
@@ -2675,7 +2683,7 @@ function __c19(j: number): any {
       return S.suspend(() =>
         S.Struct({
           timestamp: S.optional(S.String),
-          message: __S(1120, __c35, 0),
+          message: __S(1120, __c35, 0).pipe(S.withDecodingDefaultKey({})),
         }),
       ).annotate({ identifier: "LogRecord" });
     case 2:
@@ -2683,8 +2691,8 @@ function __c19(j: number): any {
     case 3:
       return S.suspend(() =>
         S.Struct({
-          logs: __S(610, __c19, 2),
-          nextPageToken: S.String,
+          logs: __S(610, __c19, 2).pipe(S.withDecodingDefaultKey([])),
+          nextPageToken: S.String.pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "ListLogsResponse" });
   }
@@ -2695,7 +2703,7 @@ function __c20(j: number): any {
       return S.suspend(() =>
         S.Struct({
           clusterId: S.String.pipe(T.Label()),
-          pageSize: S.optional(S.String.pipe(T.Query())),
+          pageSize: S.optional(S.BigInt.pipe(T.BigIntString()).pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
@@ -2711,8 +2719,8 @@ function __c20(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          operations: __S(641, __c20, 1),
-          nextPageToken: S.String,
+          operations: __S(641, __c20, 1).pipe(S.withDecodingDefaultKey([])),
+          nextPageToken: S.String.pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "ListOperationsResponse" });
   }
@@ -2990,7 +2998,7 @@ function __c33(j: number): any {
       return S.suspend(() =>
         S.Struct({
           resources: S.optional(__S(96, __c3, 0)),
-          hostsCount: S.optional(S.String),
+          hostsCount: S.optional(S.BigInt.pipe(T.BigIntString())),
           zoneIds: S.optional(__S(64, __c2, 0)),
           subnetIds: S.optional(__S(64, __c2, 0)),
           assignPublicIp: S.optional(S.Boolean),
@@ -3055,39 +3063,39 @@ function __c36(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          maxClauseCount: S.optional(S.String),
-          fielddataCacheSize: S.optional(S.String),
-          searchMaxBuckets: S.optional(S.String),
-          reindexRemoteWhitelist: S.optional(S.String),
+          maxClauseCount: S.optional(S.BigInt.pipe(T.BigIntString())),
+          fielddataCacheSize: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
+          searchMaxBuckets: S.optional(S.BigInt.pipe(T.BigIntString())),
+          reindexRemoteWhitelist: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
           httpMaxInitialLineLength: S.optional(S.String),
         }),
       ).annotate({ identifier: "OpenSearchConfig2" });
     case 1:
       return S.suspend(() =>
         S.Struct({
-          dataTransfer: S.optional(S.Boolean),
-          serverless: S.optional(S.Boolean),
+          dataTransfer: S.optional(S.Boolean).pipe(S.withDecodingDefaultKey(false)),
+          serverless: S.optional(S.Boolean).pipe(S.withDecodingDefaultKey(false)),
         }),
       ).annotate({ identifier: "Access" });
     case 2:
       return S.suspend(() =>
         S.Struct({
-          minute: S.optional(S.String),
+          minute: S.optional(S.BigInt.pipe(T.BigIntString())).pipe(S.withDecodingDefaultKey("0")),
         }),
       ).annotate({ identifier: "HourlySnapshotSchedule" });
     case 3:
       return S.suspend(() =>
         S.Struct({
-          hour: S.optional(S.String),
-          minute: S.optional(S.String),
+          hour: S.optional(S.BigInt.pipe(T.BigIntString())).pipe(S.withDecodingDefaultKey("0")),
+          minute: S.optional(S.BigInt.pipe(T.BigIntString())).pipe(S.withDecodingDefaultKey("0")),
         }),
       ).annotate({ identifier: "DailySnapshotSchedule" });
     case 4:
       return S.suspend(() =>
         S.Struct({
-          day: S.optional(S.String),
-          hour: S.optional(S.String),
-          minute: S.optional(S.String),
+          day: S.optional(S.String).pipe(S.withDecodingDefaultKey("WEEK_DAY_UNSPECIFIED")),
+          hour: S.optional(S.BigInt.pipe(T.BigIntString())).pipe(S.withDecodingDefaultKey("0")),
+          minute: S.optional(S.BigInt.pipe(T.BigIntString())).pipe(S.withDecodingDefaultKey("0")),
         }),
       ).annotate({ identifier: "WeeklySnapshotSchedule" });
     case 5:
@@ -3102,7 +3110,7 @@ function __c36(j: number): any {
       return S.suspend(() =>
         S.Struct({
           snapshotSchedule: S.optional(__S(1157, __c36, 5)),
-          snapshotMaxAgeDays: S.optional(S.String),
+          snapshotMaxAgeDays: S.optional(S.BigInt.pipe(T.BigIntString())),
         }),
       ).annotate({ identifier: "SnapshotManagement" });
     case 7:
@@ -3132,8 +3140,8 @@ function __c36(j: number): any {
     case 10:
       return S.suspend(() =>
         S.Struct({
-          day: S.optional(S.String),
-          hour: S.optional(S.String),
+          day: S.optional(S.String).pipe(S.withDecodingDefaultKey("WEEK_DAY_UNSPECIFIED")),
+          hour: S.optional(S.BigInt.pipe(T.BigIntString())).pipe(S.withDecodingDefaultKey("0")),
         }),
       ).annotate({ identifier: "WeeklyMaintenanceWindow" });
     case 11:
@@ -3146,19 +3154,19 @@ function __c36(j: number): any {
     case 12:
       return S.suspend(() =>
         S.Struct({
-          hours: S.optional(S.Number),
-          minutes: S.optional(S.Number),
-          seconds: S.optional(S.Number),
-          nanos: S.optional(S.Number),
+          hours: S.optional(S.Number).pipe(S.withDecodingDefaultKey(0)),
+          minutes: S.optional(S.Number).pipe(S.withDecodingDefaultKey(0)),
+          seconds: S.optional(S.Number).pipe(S.withDecodingDefaultKey(0)),
+          nanos: S.optional(S.Number).pipe(S.withDecodingDefaultKey(0)),
         }),
       ).annotate({ identifier: "TimeOfDay" });
     case 13:
       return S.suspend(() =>
         S.Struct({
-          day: S.optional(S.String),
+          day: S.optional(S.String).pipe(S.withDecodingDefaultKey("DAY_OF_WEEK_UNSPECIFIED")),
           startTime: S.optional(__S(1164, __c36, 12)),
           duration: S.optional(S.String),
-          allowTemporaryUnavailability: S.optional(S.Boolean),
+          allowTemporaryUnavailability: S.optional(S.Boolean).pipe(S.withDecodingDefaultKey(false)),
         }),
       ).annotate({ identifier: "MaintenanceWindowSlot" });
     case 14:
@@ -3166,7 +3174,7 @@ function __c36(j: number): any {
     case 15:
       return S.suspend(() =>
         S.Struct({
-          slots: S.optional(__S(1166, __c36, 14)),
+          slots: S.optional(__S(1166, __c36, 14)).pipe(S.withDecodingDefaultKey([])),
         }),
       ).annotate({ identifier: "WeeklyMaintenanceSchedule" });
     case 16:
@@ -3233,7 +3241,7 @@ function __c39(j: number): any {
       return S.suspend(() =>
         S.Struct({
           resources: S.optional(__S(96, __c3, 0)),
-          hostsCount: S.optional(S.String),
+          hostsCount: S.optional(S.BigInt.pipe(T.BigIntString())),
           roles: S.optional(__S(224, __c7, 0)),
           zoneIds: S.optional(__S(64, __c2, 0)),
           subnetIds: S.optional(__S(64, __c2, 0)),

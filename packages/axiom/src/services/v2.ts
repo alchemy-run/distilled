@@ -107,7 +107,7 @@ export class NotFound
         ]),
       ),
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
-    }).pipe(C.withBadRequestError),
+    }).pipe(C.withNotFoundError),
     [{ status: 404 }],
   )
 {
@@ -921,8 +921,6 @@ export interface Dashboard {
 }
 /** Existing label IDs; replaces assignments when supplied, clears with [], and preserves them when omitted or null. */
 export type CreateDashboardRequestLabelIdsList = Array<string>;
-/** Required for updates when overwrite is false. Pass back the version value received from the server verbatim (string or number). */
-export type CreateDashboardRequestVersion = string | number;
 export interface CreateDashboardRequest {
   dashboard: Dashboard;
   /** Existing label IDs; replaces assignments when supplied, clears with [], and preserves them when omitted or null. */
@@ -931,8 +929,8 @@ export interface CreateDashboardRequest {
   overwrite?: boolean | undefined;
   /** Stable external dashboard identifier (org-scoped unique). */
   uid?: string | undefined;
-  /** Required for updates when overwrite is false. Pass back the version value received from the server verbatim (string or number). */
-  version?: CreateDashboardRequestVersion | undefined;
+  /** Required for updates when overwrite is false. Pass back the version value received from the server. */
+  version?: bigint | undefined;
 }
 export type DashboardResourceLabelIdsList = Array<string>;
 /** Names of assigned labels, including with exclude=labels; [] when unassigned. */
@@ -964,8 +962,6 @@ export interface Label {
 export type DashboardResourceLabelsList = Array<Label>;
 /** Managed dashboards are saved documents; integration dashboards are read-only and generated for matching datasets. */
 export type DashboardResourceType = "managed" | "integration";
-/** 64-bit server-assigned version (hybrid-logical-clock timestamp). Emitted as either JSON number or JSON string, sometimes exceeding JavaScript Number precision. */
-export type DashboardResourceVersion = string | number;
 export interface DashboardResource {
   /** Creation time, present only for managed dashboards. */
   createdAt?: string | null | undefined;
@@ -987,8 +983,8 @@ export interface DashboardResource {
   updatedBy?: string | null | undefined;
   /** true when the last save came from the MCP server */
   updatedByAgent?: boolean | undefined;
-  /** 64-bit server-assigned version (hybrid-logical-clock timestamp). Emitted as either JSON number or JSON string, sometimes exceeding JavaScript Number precision. */
-  version?: DashboardResourceVersion | null | undefined;
+  /** 64-bit server-assigned version (hybrid-logical-clock timestamp). */
+  version?: bigint | null | undefined;
 }
 export type DashboardWriteResponseStatus = "created" | "updated";
 export interface DashboardWriteResponse {
@@ -2021,8 +2017,6 @@ export interface UpdateCorrelationRequest {
 }
 /** Existing label IDs; replaces assignments when supplied, clears with [], and preserves them when omitted or null. */
 export type UpdateDashboardRequestLabelIdsList = Array<string>;
-/** Required for updates when overwrite is false. Pass back the version value received from the server verbatim (string or number). */
-export type UpdateDashboardRequestVersion = string | number;
 export interface UpdateDashboardRequest {
   uid: string;
   dashboard: Dashboard;
@@ -2030,8 +2024,8 @@ export interface UpdateDashboardRequest {
   labelIds?: UpdateDashboardRequestLabelIdsList | undefined;
   message?: string | undefined;
   overwrite?: boolean | undefined;
-  /** Required for updates when overwrite is false. Pass back the version value received from the server verbatim (string or number). */
-  version?: UpdateDashboardRequestVersion | undefined;
+  /** Required for updates when overwrite is false. Pass back the version value received from the server. */
+  version?: bigint | undefined;
 }
 export interface UpdateFieldForDatasetRequest {
   dataset_id: string;
@@ -4582,7 +4576,7 @@ function __c74(j: number): any {
           labelIds: S.optional(__S(464, __c58, 0)),
           message: S.optional(S.String),
           overwrite: S.optional(S.Boolean),
-          version: S.optional(S.Unknown),
+          version: S.optional(S.BigInt.pipe(T.BigInt("signed"))),
         }).pipe(T.Http({ method: "PUT", uri: "/v2/dashboards/uid/{uid}", code: 200 })),
       ).annotate({ identifier: "UpdateDashboardRequest" });
   }
@@ -4777,7 +4771,7 @@ function __c87(j: number): any {
           message: S.optional(S.String),
           overwrite: S.optional(S.Boolean),
           uid: S.optional(S.String),
-          version: S.optional(S.Unknown),
+          version: S.optional(S.BigInt.pipe(T.BigInt("signed"))),
         }).pipe(T.Http({ method: "POST", uri: "/v2/dashboards", code: 200 })),
       ).annotate({ identifier: "CreateDashboardRequest" });
   }
@@ -4872,7 +4866,7 @@ function __c90(j: number): any {
           updatedAt: S.optional(S.NullOr(S.String)),
           updatedBy: S.optional(S.NullOr(S.String)),
           updatedByAgent: S.optional(S.Boolean),
-          version: S.optional(S.NullOr(S.Unknown)),
+          version: S.optional(S.NullOr(S.BigInt.pipe(T.BigInt("signed")))),
         }),
       ).annotate({ identifier: "DashboardResource" });
   }

@@ -81,9 +81,10 @@ export type AnthropicBeta =
   | "google-managed-data-controls-2026-09-01"
   | "mcp-client-2026-11-21"
   | "platform-efs-attestation-2026-11-05"
+  | "resumption-2026-10-08"
+  | "thinking-display-titles-2026-12-01"
   | "user-profiles-billing-2026-10-01"
   | (string & {});
-/** Optional header to specify the beta version(s) you want to use. */
 export type GetModelRequestAnthropicBetaList = Array<AnthropicBeta>;
 export interface GetModelRequest {
   /** Model identifier or alias. */
@@ -192,6 +193,8 @@ export interface BetaModelCapabilities {
 export type BetaModelInfoLifecycle = "active" | "deprecated" | "retired";
 /** A Claude model line, such as `opus` or `sonnet`. More lines may be added as new values. */
 export type BetaModelLine = "haiku" | "sonnet" | "opus" | "fable" | "mythos";
+/** Object type. For Models, this is always `"model"`. */
+export type BetaModelInfoType = "model";
 export interface BetaModelInfo {
   /** Model IDs this model accepts as `fallbacks[i].model` on the Messages API. An empty list means the `fallbacks` parameter is not supported for this model as primary. */
   allowed_fallback_models: BetaModelInfoAllowedFallbackModelsList | null;
@@ -216,12 +219,10 @@ export interface BetaModelInfo {
   /** RFC 3339 datetime string representing the model's currently scheduled retirement date. The schedule can be revised until retirement occurs; `null` while the model is `active` or while no retirement is scheduled. A past date on a `deprecated` model means retirement is overdue, not that it has occurred: `lifecycle` is the retirement signal. */
   retires_at: string | null;
   /** Object type. For Models, this is always `"model"`. */
-  type: string;
+  type: BetaModelInfoType;
 }
 export type ListModelsRequestLifecycleItem = "active" | "deprecated" | "retired";
-/** Filter the list to models in any of the given lifecycle stages (`active`, `deprecated`, or `retired`). Up to 3 values. When omitted, the list contains the `active` and `deprecated` models; `retired` models appear only when `retired` is requested explicitly. */
 export type ListModelsRequestLifecycleList = Array<ListModelsRequestLifecycleItem | (string & {})>;
-/** Optional header to specify the beta version(s) you want to use. */
 export type ListModelsRequestAnthropicBetaList = Array<AnthropicBeta>;
 export interface ListModelsRequest {
   /** ID of the object to use as a cursor for pagination. When provided, returns the page of results immediately before this object. */

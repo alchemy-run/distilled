@@ -301,14 +301,14 @@ export interface DescribeAcmeAccountRequest {
   AccountUrl: string;
 }
 export type AcmeAccountStatus = "VALID" | "DEACTIVATED" | "REVOKED" | (string & {});
-export type ContactList = string[];
+export type ContactList = redacted.Redacted<string>[];
 export interface AcmeAccount {
   AccountUrl?: string | undefined;
   PublicKeyThumbprint?: string | undefined;
   Status?: AcmeAccountStatus | undefined;
   CreatedAt?: Date | undefined;
   AcmeExternalAccountBindingArn?: string | undefined;
-  Contacts?: string[] | undefined;
+  Contacts?: redacted.Redacted<string>[] | undefined;
 }
 export interface DescribeAcmeAccountResponse {
   AcmeAccount?: AcmeAccount | undefined;
@@ -830,7 +830,7 @@ export interface AcmeAccountSummary {
   Status?: AcmeAccountStatus | undefined;
   CreatedAt?: Date | undefined;
   AcmeExternalAccountBindingArn?: string | undefined;
-  Contacts?: string[] | undefined;
+  Contacts?: redacted.Redacted<string>[] | undefined;
 }
 export type AcmeAccountList = AcmeAccountSummary[];
 export interface ListAcmeAccountsResponse {
@@ -2801,8 +2801,8 @@ export const describeAcmeDomainValidation: API.OperationMethod<
   DescribeAcmeDomainValidationError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(704, __c22, 0) as any as S.Schema<DescribeAcmeDomainValidationRequest>,
-  output: __S(705, __c22, 1) as any as S.Schema<DescribeAcmeDomainValidationResponse>,
+  input: __S(672, __c21, 0) as any as S.Schema<DescribeAcmeDomainValidationRequest>,
+  output: __S(673, __c21, 1) as any as S.Schema<DescribeAcmeDomainValidationResponse>,
   errors: [
     AccessDeniedException,
     InternalServerException,
@@ -2834,8 +2834,8 @@ export const describeAcmeEndpoint: API.OperationMethod<
   DescribeAcmeEndpointError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(800, __c25, 0) as any as S.Schema<DescribeAcmeEndpointRequest>,
-  output: __S(801, __c25, 1) as any as S.Schema<DescribeAcmeEndpointResponse>,
+  input: __S(768, __c24, 0) as any as S.Schema<DescribeAcmeEndpointRequest>,
+  output: __S(769, __c24, 1) as any as S.Schema<DescribeAcmeEndpointResponse>,
   errors: [
     AccessDeniedException,
     InternalServerException,
@@ -2867,7 +2867,7 @@ export const describeAcmeExternalAccountBinding: API.OperationMethod<
   DescribeAcmeExternalAccountBindingError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(864, __c27, 0) as any as S.Schema<DescribeAcmeExternalAccountBindingRequest>,
+  input: __S(832, __c26, 0) as any as S.Schema<DescribeAcmeExternalAccountBindingRequest>,
   output: __S(352, __c11, 0) as any as S.Schema<DescribeAcmeExternalAccountBindingResponse>,
   errors: [
     AccessDeniedException,
@@ -2900,8 +2900,8 @@ export const describeCertificate: API.OperationMethod<
   DescribeCertificateError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(896, __c28, 0) as any as S.Schema<DescribeCertificateRequest>,
-  output: __S(908, __c28, 12) as any as S.Schema<DescribeCertificateResponse>,
+  input: __S(864, __c27, 0) as any as S.Schema<DescribeCertificateRequest>,
+  output: __S(876, __c27, 12) as any as S.Schema<DescribeCertificateResponse>,
   errors: [InvalidArnException, ResourceNotFoundException, ValidationException],
   serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
@@ -4926,7 +4926,7 @@ function __c19(j: number): any {
         ),
       ).annotate({ identifier: "DescribeAcmeAccountRequest" });
     case 1:
-      return S.suspend(() => S.Struct({ AcmeAccount: S.optional(__S(672, __c21, 0)) })).annotate({
+      return S.suspend(() => S.Struct({ AcmeAccount: S.optional(__S(641, __c20, 1)) })).annotate({
         identifier: "DescribeAcmeAccountResponse",
       });
   }
@@ -4934,12 +4934,8 @@ function __c19(j: number): any {
 function __c20(j: number): any {
   switch (j) {
     case 0:
-      return S.Array(S.String);
-  }
-}
-function __c21(j: number): any {
-  switch (j) {
-    case 0:
+      return S.Array(SensitiveString);
+    case 1:
       return S.suspend(() =>
         S.Struct({
           AccountUrl: S.optional(S.String),
@@ -4952,7 +4948,7 @@ function __c21(j: number): any {
       ).annotate({ identifier: "AcmeAccount" });
   }
 }
-function __c22(j: number): any {
+function __c21(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4970,11 +4966,11 @@ function __c22(j: number): any {
       ).annotate({ identifier: "DescribeAcmeDomainValidationRequest" });
     case 1:
       return S.suspend(() =>
-        S.Struct({ AcmeDomainValidation: S.optional(__S(771, __c24, 3)) }),
+        S.Struct({ AcmeDomainValidation: S.optional(__S(739, __c23, 3)) }),
       ).annotate({ identifier: "DescribeAcmeDomainValidationResponse" });
   }
 }
-function __c23(j: number): any {
+function __c22(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4982,18 +4978,18 @@ function __c23(j: number): any {
       ).annotate({ identifier: "ResourceRecord" });
   }
 }
-function __c24(j: number): any {
+function __c23(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           DomainScope: S.optional(__S(160, __c5, 0)),
           HostedZoneId: S.optional(S.String),
-          ResourceRecord: S.optional(__S(736, __c23, 0)),
+          ResourceRecord: S.optional(__S(704, __c22, 0)),
         }),
       ).annotate({ identifier: "DnsPrevalidationDetails" });
     case 1:
-      return S.Union([/*@__PURE__*/ S.Struct({ DnsPrevalidation: __S(768, __c24, 0) })]);
+      return S.Union([/*@__PURE__*/ S.Struct({ DnsPrevalidation: __S(736, __c23, 0) })]);
     case 2:
       return S.suspend(() =>
         S.Struct({ Reason: S.optional(S.String), Message: S.optional(S.String) }),
@@ -5005,16 +5001,16 @@ function __c24(j: number): any {
           AcmeEndpointArn: S.optional(S.String),
           DomainName: S.optional(S.String),
           PrevalidationType: S.optional(S.String),
-          PrevalidationDetails: S.optional(__S(769, __c24, 1)),
+          PrevalidationDetails: S.optional(__S(737, __c23, 1)),
           Status: S.optional(S.String),
-          FailureDetails: S.optional(__S(770, __c24, 2)),
+          FailureDetails: S.optional(__S(738, __c23, 2)),
           CreatedAt: S.optional(S.Date.pipe(T.TimestampFormat("epoch-seconds"))),
           UpdatedAt: S.optional(S.Date.pipe(T.TimestampFormat("epoch-seconds"))),
         }),
       ).annotate({ identifier: "AcmeDomainValidation" });
   }
 }
-function __c25(j: number): any {
+function __c24(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5031,12 +5027,12 @@ function __c25(j: number): any {
         ),
       ).annotate({ identifier: "DescribeAcmeEndpointRequest" });
     case 1:
-      return S.suspend(() => S.Struct({ AcmeEndpoint: S.optional(__S(832, __c26, 0)) })).annotate({
+      return S.suspend(() => S.Struct({ AcmeEndpoint: S.optional(__S(800, __c25, 0)) })).annotate({
         identifier: "DescribeAcmeEndpointResponse",
       });
   }
 }
-function __c26(j: number): any {
+function __c25(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5055,7 +5051,7 @@ function __c26(j: number): any {
       ).annotate({ identifier: "AcmeEndpoint" });
   }
 }
-function __c27(j: number): any {
+function __c26(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5073,7 +5069,7 @@ function __c27(j: number): any {
       ).annotate({ identifier: "DescribeAcmeExternalAccountBindingRequest" });
   }
 }
-function __c28(j: number): any {
+function __c27(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5097,21 +5093,21 @@ function __c28(j: number): any {
       return S.suspend(() =>
         S.Struct({
           DomainName: S.String,
-          ValidationEmails: S.optional(__S(640, __c20, 0)),
+          ValidationEmails: S.optional(__S(896, __c28, 0)),
           ValidationDomain: S.optional(S.String),
           ValidationStatus: S.optional(S.String),
-          ResourceRecord: S.optional(__S(736, __c23, 0)),
-          HttpRedirect: S.optional(__S(897, __c28, 1)),
+          ResourceRecord: S.optional(__S(704, __c22, 0)),
+          HttpRedirect: S.optional(__S(865, __c27, 1)),
           ValidationMethod: S.optional(S.String),
         }),
       ).annotate({ identifier: "DomainValidation" });
     case 3:
-      return S.Array(__S(898, __c28, 2));
+      return S.Array(__S(866, __c27, 2));
     case 4:
       return S.suspend(() =>
         S.Struct({
           RenewalStatus: S.String,
-          DomainValidationOptions: __S(899, __c28, 3),
+          DomainValidationOptions: __S(867, __c27, 3),
           RenewalStatusReason: S.optional(S.String),
           UpdatedAt: S.Date.pipe(T.TimestampFormat("epoch-seconds")),
         }),
@@ -5121,13 +5117,13 @@ function __c28(j: number): any {
         identifier: "KeyUsage",
       });
     case 6:
-      return S.Array(__S(901, __c28, 5));
+      return S.Array(__S(869, __c27, 5));
     case 7:
       return S.suspend(() =>
         S.Struct({ Name: S.optional(S.String), OID: S.optional(S.String) }),
       ).annotate({ identifier: "ExtendedKeyUsage" });
     case 8:
-      return S.Array(__S(903, __c28, 7));
+      return S.Array(__S(871, __c27, 7));
     case 9:
       return S.suspend(() =>
         S.Struct({ From: S.optional(S.String), To: S.optional(S.String) }),
@@ -5137,7 +5133,7 @@ function __c28(j: number): any {
         S.Struct({
           Status: S.optional(S.String),
           Type: S.optional(S.String),
-          DomainValidationMethodUpdateSummary: S.optional(__S(905, __c28, 9)),
+          DomainValidationMethodUpdateSummary: S.optional(__S(873, __c27, 9)),
           RequestedAt: S.optional(S.Date.pipe(T.TimestampFormat("epoch-seconds"))),
           UpdatedAt: S.optional(S.Date.pipe(T.TimestampFormat("epoch-seconds"))),
         }),
@@ -5147,9 +5143,9 @@ function __c28(j: number): any {
         S.Struct({
           CertificateArn: S.optional(S.String),
           DomainName: S.optional(S.String),
-          SubjectAlternativeNames: S.optional(__S(640, __c20, 0)),
+          SubjectAlternativeNames: S.optional(__S(896, __c28, 0)),
           ManagedBy: S.optional(S.String),
-          DomainValidationOptions: S.optional(__S(899, __c28, 3)),
+          DomainValidationOptions: S.optional(__S(867, __c27, 3)),
           Serial: S.optional(S.String),
           Subject: S.optional(S.String),
           Issuer: S.optional(S.String),
@@ -5163,16 +5159,16 @@ function __c28(j: number): any {
           NotAfter: S.optional(S.Date.pipe(T.TimestampFormat("epoch-seconds"))),
           KeyAlgorithm: S.optional(S.String),
           SignatureAlgorithm: S.optional(S.String),
-          InUseBy: S.optional(__S(640, __c20, 0)),
+          InUseBy: S.optional(__S(896, __c28, 0)),
           FailureReason: S.optional(S.String),
           Type: S.optional(S.String),
-          RenewalSummary: S.optional(__S(900, __c28, 4)),
-          KeyUsages: S.optional(__S(902, __c28, 6)),
-          ExtendedKeyUsages: S.optional(__S(904, __c28, 8)),
+          RenewalSummary: S.optional(__S(868, __c27, 4)),
+          KeyUsages: S.optional(__S(870, __c27, 6)),
+          ExtendedKeyUsages: S.optional(__S(872, __c27, 8)),
           CertificateAuthorityArn: S.optional(S.String),
           RenewalEligibility: S.optional(S.String),
           Options: S.optional(__S(928, __c29, 0)),
-          UpdateSummary: S.optional(__S(906, __c28, 10)),
+          UpdateSummary: S.optional(__S(874, __c27, 10)),
           CertificateKeyPairOrigin: S.optional(S.String),
           AcmeEndpointArn: S.optional(S.String),
           AcmeAccountId: S.optional(S.String),
@@ -5181,9 +5177,15 @@ function __c28(j: number): any {
         }),
       ).annotate({ identifier: "CertificateDetail" });
     case 12:
-      return S.suspend(() => S.Struct({ Certificate: S.optional(__S(907, __c28, 11)) })).annotate({
+      return S.suspend(() => S.Struct({ Certificate: S.optional(__S(875, __c27, 11)) })).annotate({
         identifier: "DescribeCertificateResponse",
       });
+  }
+}
+function __c28(j: number): any {
+  switch (j) {
+    case 0:
+      return S.Array(S.String);
   }
 }
 function __c29(j: number): any {
@@ -5320,14 +5322,14 @@ function __c36(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
-        S.Struct({ Mode: S.String, Regions: S.optional(__S(640, __c20, 0)) }),
+        S.Struct({ Mode: S.String, Regions: S.optional(__S(896, __c28, 0)) }),
       ).annotate({ identifier: "RegionalScope" });
     case 1:
       return S.suspend(() =>
         S.Struct({
           Mode: S.String,
-          OrganizationalUnitIds: S.optional(__S(640, __c20, 0)),
-          AccountIds: S.optional(__S(640, __c20, 0)),
+          OrganizationalUnitIds: S.optional(__S(896, __c28, 0)),
+          AccountIds: S.optional(__S(896, __c28, 0)),
         }),
       ).annotate({ identifier: "AccountScope" });
     case 2:
@@ -5525,7 +5527,7 @@ function __c40(j: number): any {
         ),
       ).annotate({ identifier: "ListAcmeAccountsRequest" });
     case 1:
-      return S.Array(__S(672, __c21, 0));
+      return S.Array(__S(641, __c20, 1));
     case 2:
       return S.suspend(() =>
         S.Struct({
@@ -5556,7 +5558,7 @@ function __c41(j: number): any {
         ),
       ).annotate({ identifier: "ListAcmeDomainValidationsRequest" });
     case 1:
-      return S.Array(__S(771, __c24, 3));
+      return S.Array(__S(739, __c23, 3));
     case 2:
       return S.suspend(() =>
         S.Struct({
@@ -5583,7 +5585,7 @@ function __c42(j: number): any {
         ),
       ).annotate({ identifier: "ListAcmeEndpointsRequest" });
     case 1:
-      return S.Array(__S(832, __c26, 0));
+      return S.Array(__S(800, __c25, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
@@ -5647,12 +5649,12 @@ function __c44(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          ValidationEmails: S.optional(__S(640, __c20, 0)),
+          ValidationEmails: S.optional(__S(896, __c28, 0)),
           ValidationDomain: S.optional(S.String),
         }),
       ).annotate({ identifier: "EmailValidationChallenge" });
     case 2:
-      return S.suspend(() => S.Struct({ ResourceRecord: S.optional(__S(736, __c23, 0)) })).annotate(
+      return S.suspend(() => S.Struct({ ResourceRecord: S.optional(__S(704, __c22, 0)) })).annotate(
         { identifier: "DnsValidationChallenge" },
       );
     case 3:
@@ -5727,7 +5729,7 @@ function __c45(j: number): any {
         S.Struct({
           CertificateArn: S.optional(S.String),
           DomainName: S.optional(S.String),
-          SubjectAlternativeNameSummaries: S.optional(__S(640, __c20, 0)),
+          SubjectAlternativeNameSummaries: S.optional(__S(896, __c28, 0)),
           HasAdditionalSubjectAlternativeNames: S.optional(S.Boolean),
           Status: S.optional(S.String),
           Type: S.optional(S.String),
@@ -6160,7 +6162,7 @@ function __c58(j: number): any {
         S.Struct({
           DomainName: S.String,
           ValidationMethod: S.optional(S.String),
-          SubjectAlternativeNames: S.optional(__S(640, __c20, 0)),
+          SubjectAlternativeNames: S.optional(__S(896, __c28, 0)),
           IdempotencyToken: S.optional(S.String),
           DomainValidationOptions: S.optional(__S(1857, __c58, 1)),
           Options: S.optional(__S(928, __c29, 0)),
@@ -6418,7 +6420,7 @@ function __c66(j: number): any {
       return S.suspend(() =>
         S.Struct({
           CommonName: S.optional(S.String),
-          DomainComponents: S.optional(__S(640, __c20, 0)),
+          DomainComponents: S.optional(__S(896, __c28, 0)),
           Country: S.optional(S.String),
           CustomAttributes: S.optional(__S(2123, __c66, 11)),
           DistinguishedNameQualifier: S.optional(S.String),
@@ -6595,7 +6597,7 @@ function __c67(j: number): any {
       return S.suspend(() =>
         S.Struct({
           Subject: S.optional(S.String),
-          Identifiers: __S(640, __c20, 0),
+          Identifiers: __S(896, __c28, 0),
           HasAdditionalIdentifiers: S.optional(S.Boolean),
         }),
       ).annotate({ identifier: "InventoryCertificateIdentity" });
@@ -6616,7 +6618,7 @@ function __c67(j: number): any {
           SerialNumber: S.String,
           NotBefore: S.Date.pipe(T.TimestampFormat("epoch-seconds")),
           NotAfter: S.Date.pipe(T.TimestampFormat("epoch-seconds")),
-          SubjectAlternativeNames: __S(640, __c20, 0),
+          SubjectAlternativeNames: __S(896, __c28, 0),
           KeyAlgorithm: S.String,
           IssuanceType: S.String,
           SignatureAlgorithm: S.optional(S.String),
@@ -6672,7 +6674,7 @@ function __c69(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
-        S.Struct({ ResourceArn: S.String, TagKeys: __S(640, __c20, 0) }).pipe(
+        S.Struct({ ResourceArn: S.String, TagKeys: __S(896, __c28, 0) }).pipe(
           T.all(
             T.Http({ method: "POST", uri: "/" }),
             svc,

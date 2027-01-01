@@ -93,7 +93,7 @@ export class NotFound
         /*@__PURE__*/ S.Union([/*@__PURE__*/ S.suspend(() => __S(1, __c0, 1)), S.String]),
       ),
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
-    }).pipe(C.withBadRequestError),
+    }).pipe(C.withNotFoundError),
     [{ status: 404 }],
   )
 {
@@ -134,7 +134,7 @@ export type CreateDirectSetupIntentRequestMetadataMap = { [key: string]: string 
 /** The card's raw fields. Sent to the vault host and tokenized before it reaches Whop; Whop's servers never receive the number. */
 export interface CreateDirectSetupIntentRequestPaymentMethodCardDetails {
   /** The card security code. */
-  cvc?: string | undefined;
+  cvc?: Redacted.Redacted<string> | undefined;
   /** The expiry month. */
   exp_month: number;
   /** The four-digit expiry year. */
@@ -560,6 +560,8 @@ export interface PaymentVoucherInstructions {
 }
 /** Always `qr`: a code the buyer scans with their banking app. */
 export type PaymentQrInstructionsKind = "qr";
+/** How to show `qr_code`. `text` means draw a QR code from it. `png_base64` means it is a base64-encoded PNG image. Show it as it is. Present whenever `qr_code` is. */
+export type PaymentQrQrFormat = "text" | "png_base64";
 export interface PaymentQr {
   /** Exactly what the buyer must pay, in the charged currency. */
   amount?: Money | undefined;
@@ -571,10 +573,10 @@ export interface PaymentQr {
   expires_at?: string | undefined;
   /** An account key the buyer can pay to directly (Colombia's Bre-B llave), for apps that take a key instead of a scan. */
   key?: string | undefined;
-  /** The QR code's contents, ready to render as a scannable image. `qr_format` says how it is encoded. */
+  /** The QR code to show the buyer. `qr_format` says how to show it. */
   qr_code?: string | undefined;
-  /** How `qr_code` is encoded. */
-  qr_format?: string | undefined;
+  /** How to show `qr_code`. `text` means draw a QR code from it. `png_base64` means it is a base64-encoded PNG image. Show it as it is. Present whenever `qr_code` is. */
+  qr_format?: PaymentQrQrFormat | undefined;
 }
 export interface PaymentQrInstructions {
   /** Always `qr`: a code the buyer scans with their banking app. */
@@ -928,7 +930,7 @@ function __c1(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          cvc: S.optional(S.String),
+          cvc: S.optional(S.String.pipe(T.SensitiveValue({}))),
           exp_month: S.Number,
           exp_year: S.Number,
           number: S.String,

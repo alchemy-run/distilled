@@ -242,6 +242,7 @@ export interface QuotaInfo {
   CycleUsed?: string | undefined;
   StartTime?: string | undefined;
   ExpireTime?: string | undefined;
+  MonthStartDay?: number | undefined;
 }
 export type QuotaInfoList = Array<QuotaInfo>;
 export interface DescribeApiKeyResponse {
@@ -304,6 +305,7 @@ export interface ApiKeyDetail {
   Creator?: string | undefined;
   QuotaSet?: QuotaInfoList | undefined;
   QuotaStatus?: string | undefined;
+  WorkspaceId?: string | undefined;
 }
 export type ApiKeyDetailList = Array<ApiKeyDetail>;
 export interface DescribeApiKeyListResponse {
@@ -535,6 +537,8 @@ export interface DescribeModelQuotaResponse {
   TPMOutputReserveLimit?: number | undefined;
   TPMInputReservePostPaidLimit?: number | undefined;
   TPMOutputReservePostPaidLimit?: number | undefined;
+  FlexEnabled?: boolean | undefined;
+  FlexTpmLimit?: number | undefined;
   RequestId?: string | undefined;
 }
 export interface DescribeTokenPlanRequest {
@@ -621,6 +625,8 @@ export interface TokenPlanApiKeyInfo {
   UpdatedAt?: string | undefined;
   TPM?: number | undefined;
   ProductType?: string | undefined;
+  IpWhitelist?: StringList | undefined;
+  OverageEnabled?: boolean | undefined;
 }
 export interface SubPackageBalance {
   ExclusiveQuota?: string | undefined;
@@ -779,6 +785,8 @@ export interface DescribeTokenPlanPersonalPackageResponse {
   OutputToken?: number | undefined;
   InputToken?: number | undefined;
   CacheToken?: number | undefined;
+  CacheWrite5mToken?: number | undefined;
+  CacheWrite1hToken?: number | undefined;
   RequestId?: string | undefined;
 }
 export interface DescribeUsageRankListRequest {
@@ -1768,6 +1776,7 @@ function __c8(j: number): any {
           CycleUsed: S.optional(S.String),
           StartTime: S.optional(S.String),
           ExpireTime: S.optional(S.String),
+          MonthStartDay: S.optional(S.Number),
         }),
       ).annotate({ identifier: "QuotaInfo" });
     case 1:
@@ -1810,6 +1819,7 @@ function __c9(j: number): any {
           Creator: S.optional(S.String),
           QuotaSet: S.optional(__S(129, __c8, 1)),
           QuotaStatus: S.optional(S.String),
+          WorkspaceId: S.optional(S.String),
         }),
       ).annotate({ identifier: "ApiKeyDetail" });
     case 2:
@@ -2227,6 +2237,8 @@ function __c19(j: number): any {
           TPMOutputReserveLimit: S.optional(S.Number),
           TPMInputReservePostPaidLimit: S.optional(S.Number),
           TPMOutputReservePostPaidLimit: S.optional(S.Number),
+          FlexEnabled: S.optional(S.Boolean),
+          FlexTpmLimit: S.optional(S.Number),
           RequestId: S.optional(S.String),
         }),
       ).annotate({ identifier: "DescribeModelQuotaResponse" });
@@ -2361,6 +2373,8 @@ function __c23(j: number): any {
           UpdatedAt: S.optional(S.String),
           TPM: S.optional(S.Number),
           ProductType: S.optional(S.String),
+          IpWhitelist: S.optional(__S(48, __c3, 0)),
+          OverageEnabled: S.optional(S.Boolean),
         }),
       ).annotate({ identifier: "TokenPlanApiKeyInfo" });
     case 2:
@@ -2612,6 +2626,8 @@ function __c29(j: number): any {
           OutputToken: S.optional(S.Number),
           InputToken: S.optional(S.Number),
           CacheToken: S.optional(S.Number),
+          CacheWrite5mToken: S.optional(S.Number),
+          CacheWrite1hToken: S.optional(S.Number),
           RequestId: S.optional(S.String),
         }),
       ).annotate({ identifier: "DescribeTokenPlanPersonalPackageResponse" });

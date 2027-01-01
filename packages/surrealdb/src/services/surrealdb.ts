@@ -483,8 +483,8 @@ function __c0(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          nS: S.optional(S.String.pipe(T.Header("NS"))),
-          dB: S.optional(S.String.pipe(T.Header("DB"))),
+          nS: S.optional(S.String.pipe(T.Header("Surreal-NS"))),
+          dB: S.optional(S.String.pipe(T.Header("Surreal-DB"))),
           body: S.String.pipe(T.HttpBody()),
         }).pipe(T.Http({ method: "POST", uri: "/sql", code: 200 })),
       ).annotate({ identifier: "CreateSqlRequest" });
@@ -502,8 +502,8 @@ function __c2(j: number): any {
       return S.suspend(() =>
         S.Struct({
           table: S.String.pipe(T.Label()),
-          nS: S.optional(S.String.pipe(T.Header("NS"))),
-          dB: S.optional(S.String.pipe(T.Header("DB"))),
+          nS: S.optional(S.String.pipe(T.Header("Surreal-NS"))),
+          dB: S.optional(S.String.pipe(T.Header("Surreal-DB"))),
         }).pipe(T.Http({ method: "DELETE", uri: "/key/{table}", code: 200 })),
       ).annotate({ identifier: "DeleteKeyRequest" });
   }
@@ -514,8 +514,8 @@ function __c3(j: number): any {
       return S.suspend(() =>
         S.Struct({
           table: S.String.pipe(T.Label()),
-          nS: S.optional(S.String.pipe(T.Header("NS"))),
-          dB: S.optional(S.String.pipe(T.Header("DB"))),
+          nS: S.optional(S.String.pipe(T.Header("Surreal-NS"))),
+          dB: S.optional(S.String.pipe(T.Header("Surreal-DB"))),
           body: __S(32, __c4, 0).pipe(T.HttpBody()),
         }).pipe(T.Http({ method: "PUT", uri: "/key/{table}", code: 200 })),
       ).annotate({ identifier: "PutKeyRequest" });
@@ -535,8 +535,8 @@ function __c5(j: number): any {
           table: S.String.pipe(T.Label()),
           id: S.String.pipe(T.Label()),
           tags: S.optional(S.String.pipe(T.Query())),
-          nS: S.optional(S.String.pipe(T.Header("NS"))),
-          dB: S.optional(S.String.pipe(T.Header("DB"))),
+          nS: S.optional(S.String.pipe(T.Header("Surreal-NS"))),
+          dB: S.optional(S.String.pipe(T.Header("Surreal-DB"))),
           body: __S(32, __c4, 0).pipe(T.HttpBody()),
         }).pipe(T.Http({ method: "PUT", uri: "/key/{table}/{id}", code: 200 })),
       ).annotate({ identifier: "PutKeyByIdRequest" });
@@ -548,8 +548,8 @@ function __c6(j: number): any {
       return S.suspend(() =>
         S.Struct({
           table: S.String.pipe(T.Label()),
-          nS: S.optional(S.String.pipe(T.Header("NS"))),
-          dB: S.optional(S.String.pipe(T.Header("DB"))),
+          nS: S.optional(S.String.pipe(T.Header("Surreal-NS"))),
+          dB: S.optional(S.String.pipe(T.Header("Surreal-DB"))),
           body: __S(32, __c4, 0).pipe(T.HttpBody()),
         }).pipe(T.Http({ method: "POST", uri: "/key/{table}", code: 200 })),
       ).annotate({ identifier: "UpdateKeyRequest" });
@@ -562,8 +562,8 @@ function __c7(j: number): any {
         S.Struct({
           table: S.String.pipe(T.Label()),
           id: S.String.pipe(T.Label()),
-          nS: S.optional(S.String.pipe(T.Header("NS"))),
-          dB: S.optional(S.String.pipe(T.Header("DB"))),
+          nS: S.optional(S.String.pipe(T.Header("Surreal-NS"))),
+          dB: S.optional(S.String.pipe(T.Header("Surreal-DB"))),
           body: __S(32, __c4, 0).pipe(T.HttpBody()),
         }).pipe(T.Http({ method: "POST", uri: "/key/{table}/{id}", code: 200 })),
       ).annotate({ identifier: "UpdateKeyByIdRequest" });
@@ -576,8 +576,8 @@ function __c8(j: number): any {
         S.Struct({
           table: S.String.pipe(T.Label()),
           id: S.String.pipe(T.Label()),
-          nS: S.optional(S.String.pipe(T.Header("NS"))),
-          dB: S.optional(S.String.pipe(T.Header("DB"))),
+          nS: S.optional(S.String.pipe(T.Header("Surreal-NS"))),
+          dB: S.optional(S.String.pipe(T.Header("Surreal-DB"))),
           body: __S(32, __c4, 0).pipe(T.HttpBody()),
         }).pipe(T.Http({ method: "PATCH", uri: "/key/{table}/{id}", code: 200 })),
       ).annotate({ identifier: "UpdateKeyByIdRequest2" });
@@ -589,8 +589,8 @@ function __c9(j: number): any {
       return S.suspend(() =>
         S.Struct({
           table: S.String.pipe(T.Label()),
-          nS: S.optional(S.String.pipe(T.Header("NS"))),
-          dB: S.optional(S.String.pipe(T.Header("DB"))),
+          nS: S.optional(S.String.pipe(T.Header("Surreal-NS"))),
+          dB: S.optional(S.String.pipe(T.Header("Surreal-DB"))),
           body: __S(32, __c4, 0).pipe(T.HttpBody()),
         }).pipe(T.Http({ method: "PATCH", uri: "/key/{table}", code: 200 })),
       ).annotate({ identifier: "UpdateKeyByTableRequest" });
@@ -603,8 +603,8 @@ function __c10(j: number): any {
         S.Struct({
           table: S.String.pipe(T.Label()),
           id: S.String.pipe(T.Label()),
-          nS: S.optional(S.String.pipe(T.Header("NS"))),
-          dB: S.optional(S.String.pipe(T.Header("DB"))),
+          nS: S.optional(S.String.pipe(T.Header("Surreal-NS"))),
+          dB: S.optional(S.String.pipe(T.Header("Surreal-DB"))),
         }).pipe(T.Http({ method: "DELETE", uri: "/key/{table}/{id}", code: 200 })),
       ).annotate({ identifier: "DeleteKeyByIdRequest" });
   }
@@ -614,8 +614,8 @@ function __c11(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          nS: S.optional(S.String.pipe(T.Header("NS"))),
-          dB: S.optional(S.String.pipe(T.Header("DB"))),
+          nS: S.optional(S.String.pipe(T.Header("Surreal-NS"))),
+          dB: S.optional(S.String.pipe(T.Header("Surreal-DB"))),
         }).pipe(T.Http({ method: "GET", uri: "/export", code: 200 })),
       ).annotate({ identifier: "GetExportRequest" });
   }
@@ -637,8 +637,8 @@ function __c13(j: number): any {
           limit: S.optional(S.Number.pipe(T.Query())),
           start: S.optional(S.Number.pipe(T.Query())),
           fields: S.optional(S.String.pipe(T.Query())),
-          nS: S.optional(S.String.pipe(T.Header("NS"))),
-          dB: S.optional(S.String.pipe(T.Header("DB"))),
+          nS: S.optional(S.String.pipe(T.Header("Surreal-NS"))),
+          dB: S.optional(S.String.pipe(T.Header("Surreal-DB"))),
         }).pipe(T.Http({ method: "GET", uri: "/key/{table}", code: 200 })),
       ).annotate({ identifier: "GetKeyRequest" });
   }
@@ -650,8 +650,8 @@ function __c14(j: number): any {
         S.Struct({
           table: S.String.pipe(T.Label()),
           id: S.String.pipe(T.Label()),
-          nS: S.optional(S.String.pipe(T.Header("NS"))),
-          dB: S.optional(S.String.pipe(T.Header("DB"))),
+          nS: S.optional(S.String.pipe(T.Header("Surreal-NS"))),
+          dB: S.optional(S.String.pipe(T.Header("Surreal-DB"))),
         }).pipe(T.Http({ method: "GET", uri: "/key/{table}/{id}", code: 200 })),
       ).annotate({ identifier: "GetKeyByIdRequest" });
     case 1:
@@ -700,8 +700,8 @@ function __c17(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          nS: S.optional(S.String.pipe(T.Header("NS"))),
-          dB: S.optional(S.String.pipe(T.Header("DB"))),
+          nS: S.optional(S.String.pipe(T.Header("Surreal-NS"))),
+          dB: S.optional(S.String.pipe(T.Header("Surreal-DB"))),
           body: S.String.pipe(T.HttpBody()),
         }).pipe(T.Http({ method: "POST", uri: "/import", code: 200 })),
       ).annotate({ identifier: "ImportRequest" });

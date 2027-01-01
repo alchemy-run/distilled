@@ -1,5 +1,6 @@
 import * as API from "@distilled.cloud/core/api";
 import * as Category from "@distilled.cloud/core/category";
+import type { ConfigError } from "@distilled.cloud/core/errors";
 import * as ResponseValidation from "@distilled.cloud/core/response-validation";
 import * as S from "@distilled.cloud/core/schema-lite";
 import * as Duration from "effect/Duration";
@@ -43,7 +44,16 @@ import {
   ObservabilityDestinationCreateFailed,
 } from "../src/services/observability.ts";
 import { sendStreamRecords } from "../src/services/pipelines.ts";
-import { createAssetUpload } from "../src/services/workers.ts";
+import {
+  GlobalRateLimitNotEntitled,
+  InvalidRateLimitCharacteristics,
+  updateEntrypointForZone,
+} from "../src/services/rulesets.ts";
+import {
+  type BindingItemOutput,
+  createAssetUpload,
+  getLegacyScriptAndVersionSettings,
+} from "../src/services/workers.ts";
 import { getZone, InvalidZoneIdentifier } from "../src/services/zones.ts";
 import * as T from "../src/traits.ts";
 import {
@@ -87,11 +97,14 @@ const fakeHttp = (reply: Reply) => {
 const run = <A, E>(
   operation: Effect.Effect<A, E, CloudflareOpContext>,
   reply: Reply,
-  credentials: Layer.Layer<Credentials> = token,
+  credentials: Layer.Layer<Credentials, ConfigError> = token,
 ) => {
   const http = fakeHttp(reply);
   const promise = Effect.runPromise(
-    operation.pipe(Retry.none, Effect.provide(Layer.mergeAll(http.layer, credentials))),
+    operation.pipe(
+      Retry.none,
+      Effect.provide(Layer.mergeAll(http.layer, Layer.orDie(credentials))),
+    ),
   );
   return { requests: http.requests, promise };
 };
@@ -217,6 +230,42 @@ describe("envelope unwrapping", () => {
   test("struct outputs are read from `result`, wire names mapped to camelCase", async () => {
     const result = await succeed(getNamespace(ns), { body: envelope(namespace) });
     expect(result).toEqual({ id: "ns", title: "kv", supportsUrlEncoding: true });
+  });
+
+  // The spec states the access-token variant's rules as `anyOf: [{ not: { required } }, …]`
+  // beside its properties. Read as a union, it was `unknown`, and so was every binding.
+  test("a Worker's bindings are typed, and each GCP federated credential keeps its members", async () => {
+    const gcp = {
+      name: "GCP",
+      type: "federated_credential",
+      provider: "gcp",
+      workload_identity_provider: "projects/1/locations/global/workloadIdentityPools/p/providers/c",
+      service_account: "orders@p.iam.gserviceaccount.com",
+    };
+    const settings = await succeed(
+      getLegacyScriptAndVersionSettings({ accountId: "acc", scriptName: "api" }),
+      {
+        body: envelope({
+          bindings: [
+            { ...gcp, scopes: ["https://www.googleapis.com/auth/cloud-platform"] },
+            { ...gcp, target_url: "https://orders-1.us-central1.run.app" },
+          ],
+        }),
+      },
+    );
+    const typed: unknown extends BindingItemOutput ? false : true = true;
+    expect(typed).toBe(true);
+    const expected = {
+      name: "GCP",
+      type: "federated_credential",
+      provider: "gcp",
+      workloadIdentityProvider: gcp.workload_identity_provider,
+      serviceAccount: gcp.service_account,
+    };
+    expect(settings.bindings).toEqual([
+      { ...expected, scopes: ["https://www.googleapis.com/auth/cloud-platform"] },
+      { ...expected, targetUrl: "https://orders-1.us-central1.run.app" },
+    ]);
   });
 
   test("a body without `result` is treated as the payload itself", async () => {
@@ -486,6 +535,27 @@ describe("status and throttling fallbacks", () => {
       body: errorEnvelope([{ code: 424242, message: "You have been rate limited" }]),
     });
     expect(error).toBeInstanceOf(TooManyRequests);
+  });
+
+  test("a rejected rate limiting rule is a typed error, not throttling", async () => {
+    const update = updateEntrypointForZone({ zoneId: "zone", rulesetPhase: "http_ratelimit" });
+    const invalid = await failWith(update, {
+      status: 400,
+      body: errorEnvelope([
+        {
+          message:
+            "'[ip.src]' is not a valid value for characteristics because characteristics field is missing 'cf.colo.id', this is required as ratelimiting counting is processed at colocation level only",
+        },
+      ]),
+    });
+    expect(invalid).toBeInstanceOf(InvalidRateLimitCharacteristics);
+    const notEntitled = await failWith(update, {
+      status: 400,
+      body: errorEnvelope([
+        { message: "not entitled to use global replication scope for ratelimiting" },
+      ]),
+    });
+    expect(notEntitled).toBeInstanceOf(GlobalRateLimitNotEntitled);
   });
 
   test("429 with a non-JSON body is TooManyRequests with the raw text as message", async () => {

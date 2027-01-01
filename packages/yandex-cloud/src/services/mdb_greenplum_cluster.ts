@@ -100,7 +100,7 @@ export interface GreenplumConfig {
   /** Time to start the daily backup, in the UTC timezone. */
   backupWindowStart?: TimeOfDay | undefined;
   /** Retention policy of automated backups. */
-  backupRetainPeriodDays?: string | undefined;
+  backupRetainPeriodDays?: bigint | undefined;
   /** Access policy for external services. */
   access?: Access | undefined;
   /** ID of the availability zone the cluster belongs to. To get a list of available zones, use the [yandex.cloud.compute.v1.ZoneService.List] request. */
@@ -116,7 +116,7 @@ export interface Resources {
   /** ID of the preset for computational resources allocated to a host. Available presets are listed in the [documentation](/docs/managed-greenplum/concepts/instance-types). */
   resourcePresetId?: string | undefined;
   /** Volume of the storage used by the host, in bytes. */
-  diskSize?: string | undefined;
+  diskSize?: bigint | undefined;
   /** Type of the storage used by the host: `network-ssd` or `local-ssd`. */
   diskTypeId?: string | undefined;
 }
@@ -148,7 +148,7 @@ export interface WeeklyMaintenanceWindow {
   /** Day of the week. */
   day?: WeeklyMaintenanceWindowWeekDay | undefined;
   /** Hour of the day in the UTC timezone. */
-  hour?: string | undefined;
+  hour?: bigint | undefined;
 }
 export interface MaintenanceWindow {
   /** An any-time maintenance window. */
@@ -192,21 +192,21 @@ export type GPAutostatsMode =
   | (string & {});
 export interface GreenplumConfig6 {
   /** Maximum number of inbound connections on master segment */
-  maxConnections?: string | undefined;
+  maxConnections?: bigint | undefined;
   /** Specify the maximum size of WAL files that replication slots are allowed to retain in the pg_wal directory at checkpoint time. https://www.postgresql.org/docs/current/runtime-config-replication.html */
-  maxSlotWalKeepSize?: string | undefined;
+  maxSlotWalKeepSize?: bigint | undefined;
   /** Sets the maximum total disk size that all running queries are allowed to use for creating temporary spill files at each segment. The default value is 0, which means a limit is not enforced. https://docs.greenplum.org/6-5/ref_guide/config_params/guc-list.html#gp_workfile_limit_per_segment */
-  gpWorkfileLimitPerSegment?: string | undefined;
+  gpWorkfileLimitPerSegment?: bigint | undefined;
   /** Sets the maximum disk size an individual query is allowed to use for creating temporary spill files at each segment. The default value is 0, which means a limit is not enforced. https://docs.greenplum.org/6-5/ref_guide/config_params/guc-list.html#gp_workfile_limit_per_query */
-  gpWorkfileLimitPerQuery?: string | undefined;
+  gpWorkfileLimitPerQuery?: bigint | undefined;
   /** Sets the maximum number of temporary spill files (also known as workfiles) allowed per query per segment. Spill files are created when executing a query that requires more memory than it is allocated. The current query is terminated when the limit is exceeded. Set the value to 0 (zero) to allow an unlimited number of spill files. master session reload https://docs.greenplum.org/6-5/ref_guide/config_params/guc-list.html#gp_workfile_limit_files_per_query Default value is 10000 */
-  gpWorkfileLimitFilesPerQuery?: string | undefined;
+  gpWorkfileLimitFilesPerQuery?: bigint | undefined;
   /** Sets the maximum number of transactions that can be in the "prepared" state simultaneously https://www.postgresql.org/docs/9.6/runtime-config-resource.html */
-  maxPreparedTransactions?: string | undefined;
+  maxPreparedTransactions?: bigint | undefined;
   /** Specifies whether the temporary files created, when a hash aggregation or hash join operation spills to disk, are compressed. https://docs.greenplum.org/6-5/ref_guide/config_params/guc-list.html#gp_workfile_compression */
   gpWorkfileCompression?: boolean | undefined;
   /** Sets the maximum memory limit for a query. Helps avoid out-of-memory errors on a segment host during query processing as a result of setting statement_mem too high. Taking into account the configuration of a single segment host, calculate max_statement_mem as follows: (seghost_physical_memory) / (average_number_concurrent_queries) When changing both max_statement_mem and statement_mem, max_statement_mem must be changed first, or listed first in the postgresql.conf file. https://greenplum.docs.pivotal.io/6-19/ref_guide/config_params/guc-list.html#max_statement_mem Default value is 2097152000 (2000MB) */
-  maxStatementMem?: string | undefined;
+  maxStatementMem?: bigint | undefined;
   /** Controls which SQL statements are logged. DDL logs all data definition commands like CREATE, ALTER, and DROP commands. MOD logs all DDL statements, plus INSERT, UPDATE, DELETE, TRUNCATE, and COPY FROM. PREPARE and EXPLAIN ANALYZE statements are also logged if their contained command is of an appropriate type. https://docs.greenplum.org/6-5/ref_guide/config_params/guc-list.html#log_statement Default value is ddl */
   logStatement?: LogStatement | undefined;
   /** https://techdocs.broadcom.com/us/en/vmware-tanzu/data-solutions/tanzu-greenplum/6/greenplum-database/ref_guide-config_params-guc-list.html#gp_add_column_inherits_table_setting */
@@ -220,63 +220,63 @@ export interface GreenplumConfig6 {
   /** Controls the amount of detail written in the server log for each message that is logged. https://techdocs.broadcom.com/us/en/vmware-tanzu/data-solutions/tanzu-greenplum/6/greenplum-database/ref_guide-config_params-guc-list.html#log_error_verbosity */
   logErrorVerbosity?: LogErrorVerbosity | undefined;
   /** Logs the statement and its duration on a single log line if its duration is greater than or equal to the specified number of milliseconds. Setting this to 0 will print all statements and their durations. -1 deactivates the feature. For example, if you set it to 250 then all SQL statements that run 250ms or longer will be logged. Enabling this option can be useful in tracking down unoptimized queries in your applications. https://techdocs.broadcom.com/us/en/vmware-tanzu/data-solutions/tanzu-greenplum/6/greenplum-database/ref_guide-config_params-guc-list.html#log_min_duration_statement */
-  logMinDurationStatement?: string | undefined;
+  logMinDurationStatement?: bigint | undefined;
   /** Controls which message levels are written to the server log. Each level includes all the levels that follow it. The later the level, the fewer messages are sent to the log. https://techdocs.broadcom.com/us/en/vmware-tanzu/data-solutions/tanzu-greenplum/6/greenplum-database/ref_guide-config_params-guc-list.html#log_min_messages */
   logMinMessages?: LogLevelMessage | undefined;
   /** For each query, write total performance statistics of the query parser, planner, and executor to the server log. This is a crude profiling instrument. https://techdocs.broadcom.com/us/en/vmware-tanzu/data-solutions/tanzu-greenplum/6/greenplum-database/ref_guide-config_params-guc-list.html#log_statement_stats */
   logStatementStats?: boolean | undefined;
   /** Sets the amount of memory a Greenplum Database master instance uses for shared memory buffers. https://techdocs.broadcom.com/us/en/vmware-tanzu/data-solutions/tanzu-greenplum/6/greenplum-database/ref_guide-config_params-guc-list.html#shared_buffers */
-  masterSharedBuffers?: string | undefined;
+  masterSharedBuffers?: bigint | undefined;
   /** Sets the amount of memory a Greenplum Database segment instance uses for shared memory buffers. https://techdocs.broadcom.com/us/en/vmware-tanzu/data-solutions/tanzu-greenplum/6/greenplum-database/ref_guide-config_params-guc-list.html#shared_buffers */
-  segmentSharedBuffers?: string | undefined;
+  segmentSharedBuffers?: bigint | undefined;
   /** The shared lock table is created with room to describe locks on max_locks_per_transaction * (max_connections + max_prepared_transactions) objects, so no more than this many distinct objects can be locked at any one time. This is not a hard limit on the number of locks taken by any one transaction, but rather a maximum average value. https://techdocs.broadcom.com/us/en/vmware-tanzu/data-solutions/tanzu-greenplum/6/greenplum-database/ref_guide-config_params-guc-list.html#max_locks_per_transaction */
-  maxLocksPerTransaction?: string | undefined;
+  maxLocksPerTransaction?: bigint | undefined;
   /** Controls whether the Greenplum Database Global Deadlock Detector is enabled to manage concurrent UPDATE and DELETE operations on heap tables to improve performance. See Inserting, Updating, and Deleting Datain the Greenplum Database Administrator Guide. The default is off, the Global Deadlock Detector is deactivated. If the Global Deadlock Detector is deactivated (the default), Greenplum Database runs concurrent update and delete operations on a heap table serially. If the Global Deadlock Detector is enabled, concurrent updates are permitted and the Global Deadlock Detector determines when a deadlock exists, and breaks the deadlock by cancelling one or more backend processes associated with the youngest transaction(s) involved. https://techdocs.broadcom.com/us/en/vmware-tanzu/data-solutions/tanzu-greenplum/6/greenplum-database/ref_guide-config_params-guc-list.html#gp_enable_global_deadlock_detector */
   gpEnableGlobalDeadlockDetector?: boolean | undefined;
   /** Specifies the executing interval (in seconds) of the global deadlock detector background worker process. https://techdocs.broadcom.com/us/en/vmware-tanzu/data-solutions/tanzu-greenplum/6/greenplum-database/ref_guide-config_params-guc-list.html#gp_global_deadlock_detector_period */
-  gpGlobalDeadlockDetectorPeriod?: string | undefined;
+  gpGlobalDeadlockDetectorPeriod?: bigint | undefined;
   /** Max amount of slice-processes for one query in one segment. https://techdocs.broadcom.com/us/en/vmware-tanzu/data-solutions/tanzu-greenplum/6/greenplum-database/ref_guide-config_params-guc-list.html#gp_max_slices */
-  gpMaxSlices?: string | undefined;
+  gpMaxSlices?: bigint | undefined;
   /** Define amount of working processes in segment, that keeping in warm cash after end of query for usage again in next queries. https://techdocs.broadcom.com/us/en/vmware-tanzu/data-solutions/tanzu-greenplum/6/greenplum-database/ref_guide-config_params-guc-list.html#gp_cached_segworkers_threshold */
-  gpCachedSegworkersThreshold?: string | undefined;
+  gpCachedSegworkersThreshold?: bigint | undefined;
   /** Max time (in ms) which query will wait lock free on object https://techdocs.broadcom.com/us/en/vmware-tanzu/data-solutions/tanzu-greenplum/6/greenplum-database/ref_guide-config_params-guc-list.html#lock_timeout */
-  lockTimeout?: string | undefined;
+  lockTimeout?: bigint | undefined;
   /** Max time (in ms) which session can idle in open transaction https://postgrespro.ru/docs/postgrespro/current/runtime-config-client#GUC-IDLE-IN-TRANSACTION-SESSION-TIMEOUT */
-  idleInTransactionSessionTimeout?: string | undefined;
+  idleInTransactionSessionTimeout?: bigint | undefined;
   /** Percent of utilized Greenplum Database vmem that triggers the termination of queries. https://techdocs.broadcom.com/us/en/vmware-tanzu/data-solutions/tanzu-greenplum/6/greenplum-database/ref_guide-config_params-guc-list.html#runaway_detector_activation_percent */
-  runawayDetectorActivationPercent?: string | undefined;
+  runawayDetectorActivationPercent?: bigint | undefined;
   /** Set memory limit (in MB) for working process. If a query executor process consumes more than this configured amount, then the process will not be cached for use in subsequent queries after the process completes. https://techdocs.broadcom.com/us/en/vmware-tanzu/data-solutions/tanzu-greenplum/6/greenplum-database/ref_guide-config_params-guc-list.html#gp_vmem_protect_segworker_cache_limit */
-  gpVmemProtectSegworkerCacheLimit?: string | undefined;
+  gpVmemProtectSegworkerCacheLimit?: bigint | undefined;
   /** Forces ZSTD lib use Greenplum memory allocation system. */
   gpEnableZstdMemoryAccounting?: boolean | undefined;
   /** Specifies the total maximum uncompressed size of a query execution plan multiplied by the number of Motion operators (slices) in the plan. https://techdocs.broadcom.com/us/en/vmware-tanzu/data-solutions/tanzu-greenplum/6/greenplum-database/ref_guide-config_params-guc-list.html#gp_max_plan_size */
-  gpMaxPlanSize?: string | undefined;
+  gpMaxPlanSize?: bigint | undefined;
   /** Specifies the mode for triggering automatic statistics collection after DML. https://techdocs.broadcom.com/us/en/vmware-tanzu/data-solutions/tanzu-greenplum/6/greenplum-database/ref_guide-config_params-guc-list.html#gp_autostats_mode */
   gpAutostatsMode?: GPAutostatsMode | undefined;
   /** Specifies the threshold for automatic statistics collection when gp_autostats_mode is set to on_change. https://techdocs.broadcom.com/us/en/vmware-tanzu/data-solutions/tanzu-greenplum/6/greenplum-database/ref_guide-config_params-guc-list.html#gp_autostats_on_change_threshold */
-  gpAutostatsOnChangeThreshold?: string | undefined;
+  gpAutostatsOnChangeThreshold?: bigint | undefined;
   /** Identifies the maximum percentage of system memory resources to allocate to resource groups on each Greenplum Database segment node. https://techdocs.broadcom.com/us/en/vmware-tanzu/data-solutions/tanzu-greenplum/6/greenplum-database/ref_guide-config_params-guc-list.html#gp_resource_group_memory_limit */
   gpResourceGroupMemoryLimit?: number | undefined;
   /** Sets the number of bytes reserved to store the text of the currently executing command. https://techdocs.broadcom.com/us/en/vmware-tanzu/data-solutions/tanzu-greenplum/6/greenplum-database/ref_guide-config_params-guc-list.html#track_activity_query_size */
-  trackActivityQuerySize?: string | undefined;
+  trackActivityQuerySize?: bigint | undefined;
 }
 export interface DBMSConfig {
   /** The maximum number of concurrent connections to the database server. https://cloudberry.apache.org/docs/config-params-guc-list/#max_connections */
-  maxConnections?: string | undefined;
+  maxConnections?: bigint | undefined;
   /** Sets the maximum size in megabytes of Write-Ahead Logging (WAL) files on disk per segment instance that can be reserved when Cloudberry streams data to the mirror segment instance or standby coordinator to keep it synchronized with the corresponding primary segment instance or coordinator. https://www.postgresql.org/docs/14/runtime-config-replication.html#GUC-MAX-SLOT-WAL-KEEP-SIZE */
-  maxSlotWalKeepSize?: string | undefined;
+  maxSlotWalKeepSize?: bigint | undefined;
   /** Sets the maximum total disk size that all running queries are allowed to use for creating temporary spill files at each segment. The default value is 0, which means a limit is not enforced. https://techdocs.broadcom.com/us/en/vmware-tanzu/data-solutions/tanzu-greenplum/7/greenplum-database/ref_guide-config_params-guc-list.html#gp_workfile_limit_per_segment */
-  gpWorkfileLimitPerSegment?: string | undefined;
+  gpWorkfileLimitPerSegment?: bigint | undefined;
   /** Sets the maximum disk size an individual query is allowed to use for creating temporary spill files at each segment. The default value is 0, which means a limit is not enforced. https://techdocs.broadcom.com/us/en/vmware-tanzu/data-solutions/tanzu-greenplum/7/greenplum-database/ref_guide-config_params-guc-list.html#gp_workfile_limit_per_query */
-  gpWorkfileLimitPerQuery?: string | undefined;
+  gpWorkfileLimitPerQuery?: bigint | undefined;
   /** Sets the maximum number of temporary spill files (also known as workfiles) allowed per query per segment. Spill files are created when executing a query that requires more memory than it is allocated. The current query is terminated when the limit is exceeded. Set the value to 0 (zero) to allow an unlimited number of spill files. master session reload https://techdocs.broadcom.com/us/en/vmware-tanzu/data-solutions/tanzu-greenplum/7/greenplum-database/ref_guide-config_params-guc-list.html#gp_workfile_limit_files_per_query Default value is 10000 */
-  gpWorkfileLimitFilesPerQuery?: string | undefined;
+  gpWorkfileLimitFilesPerQuery?: bigint | undefined;
   /** Sets the maximum number of transactions that can be in the "prepared" state simultaneously https://www.postgresql.org/docs/14/runtime-config-resource.html#GUC-MAX-PREPARED-TRANSACTIONS */
-  maxPreparedTransactions?: string | undefined;
+  maxPreparedTransactions?: bigint | undefined;
   /** Specifies whether the temporary files created, when a hash aggregation or hash join operation spills to disk, are compressed. https://techdocs.broadcom.com/us/en/vmware-tanzu/data-solutions/tanzu-greenplum/7/greenplum-database/ref_guide-config_params-guc-list.html#gp_workfile_compression */
   gpWorkfileCompression?: boolean | undefined;
   /** Sets the maximum memory limit for a query. Helps avoid out-of-memory errors on a segment host during query processing as a result of setting statement_mem too high. Taking into account the configuration of a single segment host, calculate max_statement_mem as follows: (seghost_physical_memory) / (average_number_concurrent_queries) When changing both max_statement_mem and statement_mem, max_statement_mem must be changed first, or listed first in the postgresql.conf file. https://techdocs.broadcom.com/us/en/vmware-tanzu/data-solutions/tanzu-greenplum/7/greenplum-database/ref_guide-config_params-guc-list.html#max_statement_mem Default value is 2097152000 (2000MB) */
-  maxStatementMem?: string | undefined;
+  maxStatementMem?: bigint | undefined;
   /** Controls which SQL statements are logged. DDL logs all data definition commands like CREATE, ALTER, and DROP commands. MOD logs all DDL statements, plus INSERT, UPDATE, DELETE, TRUNCATE, and COPY FROM. PREPARE and EXPLAIN ANALYZE statements are also logged if their contained command is of an appropriate type. https://www.postgresql.org/docs/14/runtime-config-logging.html#GUC-LOG-STATEMENT Default value is ddl */
   logStatement?: LogStatement | undefined;
   /** This outputs a line to the server log detailing each successful connection. Some client programs, like psql, attempt to connect twice while determining if a password is required, so duplicate "connection received" messages do not always indicate a problem. https://www.postgresql.org/docs/14/runtime-config-logging.html#GUC-LOG-CONNECTIONS */
@@ -288,47 +288,47 @@ export interface DBMSConfig {
   /** Controls the amount of detail written in the server log for each message that is logged. https://www.postgresql.org/docs/14/runtime-config-logging.html#GUC-LOG-ERROR-VERBOSITY */
   logErrorVerbosity?: LogErrorVerbosity | undefined;
   /** Logs the statement and its duration on a single log line if its duration is greater than or equal to the specified number of milliseconds. Setting this to 0 will print all statements and their durations. -1 deactivates the feature. For example, if you set it to 250 then all SQL statements that run 250ms or longer will be logged. Enabling this option can be useful in tracking down unoptimized queries in your applications. https://www.postgresql.org/docs/14/runtime-config-logging.html#GUC-LOG-MIN-DURATION-STATEMENT */
-  logMinDurationStatement?: string | undefined;
+  logMinDurationStatement?: bigint | undefined;
   /** Controls which message levels are written to the server log. Each level includes all the levels that follow it. The later the level, the fewer messages are sent to the log. https://www.postgresql.org/docs/14/runtime-config-logging.html#GUC-LOG-MIN-MESSAGES */
   logMinMessages?: LogLevelMessage | undefined;
   /** For each query, write total performance statistics of the query parser, planner, and executor to the server log. This is a crude profiling instrument. https://www.postgresql.org/docs/14/runtime-config-statistics.html#RUNTIME-CONFIG-STATISTICS-MONITOR */
   logStatementStats?: boolean | undefined;
   /** Sets the amount of memory a Cloudberry Database coordinator instance uses for shared memory buffers. https://www.postgresql.org/docs/14/runtime-config-resource.html#GUC-SHARED-BUFFERS */
-  masterSharedBuffers?: string | undefined;
+  masterSharedBuffers?: bigint | undefined;
   /** Sets the amount of memory a Cloudberry Database segment instance uses for shared memory buffers. https://www.postgresql.org/docs/14/runtime-config-resource.html#GUC-SHARED-BUFFERS */
-  segmentSharedBuffers?: string | undefined;
+  segmentSharedBuffers?: bigint | undefined;
   /** The shared lock table is created with room to describe locks on max_locks_per_transaction * (max_connections + max_prepared_transactions) objects, so no more than this many distinct objects can be locked at any one time. This is not a hard limit on the number of locks taken by any one transaction, but rather a maximum average value. https://www.postgresql.org/docs/14/runtime-config-locks.html#GUC-MAX-LOCKS-PER-TRANSACTION */
-  maxLocksPerTransaction?: string | undefined;
+  maxLocksPerTransaction?: bigint | undefined;
   /** Controls whether the Cloudberry Database Global Deadlock Detector is enabled to manage concurrent UPDATE and DELETE operations on heap tables to improve performance. See Inserting, Updating, and Deleting Datain the Cloudberry Database Administrator Guide. The default is off, the Global Deadlock Detector is deactivated. If the Global Deadlock Detector is deactivated (the default), Cloudberry Database runs concurrent update and delete operations on a heap table serially. If the Global Deadlock Detector is enabled, concurrent updates are permitted and the Global Deadlock Detector determines when a deadlock exists, and breaks the deadlock by cancelling one or more backend processes associated with the youngest transaction(s) involved. https://cloudberry.apache.org/docs/operate-with-data/transactional-concurrency-control#global-deadlock-detector */
   gpEnableGlobalDeadlockDetector?: boolean | undefined;
   /** Specifies the executing interval (in seconds) of the global deadlock detector background worker process. https://cloudberry.apache.org/docs/operate-with-data/transactional-concurrency-control#global-deadlock-detector */
-  gpGlobalDeadlockDetectorPeriod?: string | undefined;
+  gpGlobalDeadlockDetectorPeriod?: bigint | undefined;
   /** Max amount of slice-processes for one query in one segment. https://techdocs.broadcom.com/us/en/vmware-tanzu/data-solutions/tanzu-greenplum/6/greenplum-database/ref_guide-config_params-guc-list.html#gp_max_slices */
-  gpMaxSlices?: string | undefined;
+  gpMaxSlices?: bigint | undefined;
   /** Define amount of working processes in segment, that keeping in warm cash after end of query for usage again in next queries. https://techdocs.broadcom.com/us/en/vmware-tanzu/data-solutions/tanzu-greenplum/6/greenplum-database/ref_guide-config_params-guc-list.html#gp_cached_segworkers_threshold */
-  gpCachedSegworkersThreshold?: string | undefined;
+  gpCachedSegworkersThreshold?: bigint | undefined;
   /** Max time (in ms) which query will wait lock free on object https://www.postgresql.org/docs/14/runtime-config-client.html#GUC-LOCK-TIMEOUT */
-  lockTimeout?: string | undefined;
+  lockTimeout?: bigint | undefined;
   /** Max time (in ms) which session can idle in open transaction https://postgrespro.ru/docs/postgrespro/current/runtime-config-client#GUC-IDLE-IN-TRANSACTION-SESSION-TIMEOUT */
-  idleInTransactionSessionTimeout?: string | undefined;
+  idleInTransactionSessionTimeout?: bigint | undefined;
   /** Percent of utilized Cloudberry Database vmem that triggers the termination of queries. https://cloudberry.apache.org/docs/performance/manage-resources-using-resource-groups#configure-automatic-query-termination-based-on-memory-usage */
-  runawayDetectorActivationPercent?: string | undefined;
+  runawayDetectorActivationPercent?: bigint | undefined;
   /** Set memory limit (in MB) for working process. If a query executor process consumes more than this configured amount, then the process will not be cached for use in subsequent queries after the process completes. https://techdocs.broadcom.com/us/en/vmware-tanzu/data-solutions/tanzu-greenplum/6/greenplum-database/ref_guide-config_params-guc-list.html#gp_vmem_protect_segworker_cache_limit */
-  gpVmemProtectSegworkerCacheLimit?: string | undefined;
+  gpVmemProtectSegworkerCacheLimit?: bigint | undefined;
   /** Forces ZSTD lib use Greenplum memory allocation system. */
   gpEnableZstdMemoryAccounting?: boolean | undefined;
   /** Specifies the total maximum uncompressed size of a query execution plan multiplied by the number of Motion operators (slices) in the plan. https://techdocs.broadcom.com/us/en/vmware-tanzu/data-solutions/tanzu-greenplum/6/greenplum-database/ref_guide-config_params-guc-list.html#gp_max_plan_size */
-  gpMaxPlanSize?: string | undefined;
+  gpMaxPlanSize?: bigint | undefined;
   /** Specifies the mode for triggering automatic statistics collection after DML. https://cloudberry.apache.org/docs/performance/update-stats-using-analyze#configure-automatic-statistics-collection */
   gpAutostatsMode?: GPAutostatsMode | undefined;
   /** Specifies the threshold for automatic statistics collection when gp_autostats_mode is set to on_change. https://cloudberry.apache.org/docs/performance/update-stats-using-analyze#configure-automatic-statistics-collection */
-  gpAutostatsOnChangeThreshold?: string | undefined;
+  gpAutostatsOnChangeThreshold?: bigint | undefined;
   /** Identifies the maximum percentage of system memory resources to allocate to resource groups on each Greenplum Database segment node. https://techdocs.broadcom.com/us/en/vmware-tanzu/data-solutions/tanzu-greenplum/6/greenplum-database/ref_guide-config_params-guc-list.html#gp_resource_group_memory_limit */
   gpResourceGroupMemoryLimit?: number | undefined;
   /** https://techdocs.broadcom.com/us/en/vmware-tanzu/data-solutions/tanzu-greenplum/6/greenplum-database/ref_guide-config_params-guc-list.html#gp_add_column_inherits_table_setting */
   gpAddColumnInheritsTableSetting?: boolean | undefined;
   /** Sets the number of bytes reserved to store the text of the currently executing command. https://techdocs.broadcom.com/us/en/vmware-tanzu/data-solutions/tanzu-greenplum/6/greenplum-database/ref_guide-config_params-guc-list.html#track_activity_query_size */
-  trackActivityQuerySize?: string | undefined;
+  trackActivityQuerySize?: bigint | undefined;
 }
 export type ConnectionPoolerConfigPoolMode =
   | "POOL_MODE_UNSPECIFIED"
@@ -339,20 +339,20 @@ export interface ConnectionPoolerConfig {
   /** Odyssey® route [server pool mode](https://github.com/yandex/odyssey/blob/master/docs/configuration/rules.md#pool). Default is session mode. */
   mode?: ConnectionPoolerConfigPoolMode | undefined;
   /** Odyssey® server [pool size](https://github.com/yandex/odyssey/blob/master/docs/configuration/rules.md#pool_size). The number of servers in the server pool. Clients are placed in a wait queue when all servers are busy. Set to zero to disable the limit. */
-  size?: string | undefined;
+  size?: bigint | undefined;
   /** Odyssey® [client pool idle timeout](https://github.com/yandex/odyssey/blob/master/docs/configuration/rules.md#pool_client_idle_timeout), in seconds. Drop stale client connection after this much seconds of idleness, which is not in transaction. Set to zero to disable. */
-  clientIdleTimeout?: string | undefined;
+  clientIdleTimeout?: bigint | undefined;
   /** Odyssey® [client pool idle in transaction timeout](https://github.com/yandex/odyssey/blob/master/docs/configuration/rules.md#pool_idle_in_transaction_timeout), in seconds. Drop client connection in transaction after this much seconds of idleness. Set to zero to disable. */
-  idleInTransactionTimeout?: string | undefined;
+  idleInTransactionTimeout?: bigint | undefined;
   /** Enables cleanup of server connections when they are returned to the connection pool. */
   poolDiscard?: boolean | undefined;
 }
 /** Start time for background activity */
 export interface BackgroundActivityStartAt {
   /** hours */
-  hours?: string | undefined;
+  hours?: bigint | undefined;
   /** minutes */
-  minutes?: string | undefined;
+  minutes?: bigint | undefined;
 }
 export type BackgroundActivityStartAtList = Array<BackgroundActivityStartAt>;
 /** Enables scripts that collects tables sizes to `*_sizes` tables in `mdb_toolkit` schema. */
@@ -365,15 +365,15 @@ export interface AnalyzeAndVacuum {
   /** Time when analyze will start */
   start?: BackgroundActivityStartAt | undefined;
   /** Maximum duration of the `ANALYZE` operation, in seconds. The default value is `36000`. As soon as this period expires, the `ANALYZE` operation will be forced to terminate. */
-  analyzeTimeout?: string | undefined;
+  analyzeTimeout?: bigint | undefined;
   /** Maximum duration of the `VACUUM` operation, in seconds. The default value is `36000`. As soon as this period expires, the `VACUUM` operation will be forced to terminate. */
-  vacuumTimeout?: string | undefined;
+  vacuumTimeout?: bigint | undefined;
 }
 export interface QueryKiller {
   /** Use query killer or not */
   enable?: boolean | undefined;
   /** Maximum duration for this type of queries (in seconds). */
-  maxAge?: string | undefined;
+  maxAge?: bigint | undefined;
   /** Ignore these users when considering queries to terminate */
   ignoreUsers?: StringList | undefined;
 }
@@ -396,23 +396,23 @@ export interface BackgroundActivitiesConfig {
 }
 export interface PXFConfig {
   /** Timeout for connection to the Apache Tomcat® server when making read requests. Specify values in seconds. */
-  connectionTimeout?: string | undefined;
+  connectionTimeout?: bigint | undefined;
   /** Timeout for connection to the Apache Tomcat® server when making write requests. Specify the values in seconds. */
-  uploadTimeout?: string | undefined;
+  uploadTimeout?: bigint | undefined;
   /** Maximum number of the Apache Tomcat® threads. To prevent situations when requests get stuck or fail due to running out of memory or malfunctioning of the Java garbage collector, specify the number of the Apache Tomcat® threads. Learn more about adjusting the number of threads in the [VMware Greenplum® Platform Extension Framework](https://techdocs.broadcom.com/us/en/vmware-tanzu/data-solutions/tanzu-greenplum-platform-extension-framework/6-9/gp-pxf/cfg_mem.html) documentation. */
-  maxThreads?: string | undefined;
+  maxThreads?: bigint | undefined;
   /** Determines whether the timeout for core streaming threads is permitted. */
   poolAllowCoreThreadTimeout?: boolean | undefined;
   /** Number of core streaming threads per pool. */
-  poolCoreSize?: string | undefined;
+  poolCoreSize?: bigint | undefined;
   /** Maximum number of requests you can add to a pool queue for core streaming threads. If `0`, no pool queue is generated. */
-  poolQueueCapacity?: string | undefined;
+  poolQueueCapacity?: bigint | undefined;
   /** Maximum allowed number of core streaming threads. */
-  poolMaxSize?: string | undefined;
+  poolMaxSize?: bigint | undefined;
   /** Initial size, in megabytes, of the JVM heap for the PXF daemon. */
-  xmx?: string | undefined;
+  xmx?: bigint | undefined;
   /** Maximum size, in megabytes, of the JVM heap for the PXF daemon. */
-  xms?: string | undefined;
+  xms?: bigint | undefined;
 }
 /** Configuration of greenplum and odyssey */
 export interface ConfigSpec {
@@ -498,11 +498,11 @@ export interface CreateClusterRequest {
   /** Configuration of the Greenplum® segment subcluster. */
   segmentConfig?: SegmentSubclusterConfigSpec | undefined;
   /** Number of hosts in the master subcluster. */
-  masterHostCount?: string | undefined;
+  masterHostCount?: bigint | undefined;
   /** Number of segments per host. */
-  segmentInHost?: string | undefined;
+  segmentInHost?: bigint | undefined;
   /** Number of hosts in the segment subcluster. */
-  segmentHostCount?: string | undefined;
+  segmentHostCount?: bigint | undefined;
   /** Owner user name. */
   userName?: string | undefined;
   /** Owner user password. */
@@ -582,13 +582,13 @@ export interface ExpandClusterRequest {
   /** ID of the Greenplum Cluster resource to update. To get the Greenplum cluster ID, use a [ClusterService.List] request. */
   clusterId: string;
   /** Number of hosts for add to the segment subcluster */
-  segmentHostCount?: string | undefined;
+  segmentHostCount?: bigint | undefined;
   /** Number of segments per host to add */
-  addSegmentsPerHostCount?: string | undefined;
+  addSegmentsPerHostCount?: bigint | undefined;
   /** Redistribute duration, in seconds */
-  duration?: string | undefined;
+  duration?: bigint | undefined;
   /** Redistribute process parallelism, 0 - for automatic detection */
-  parallel?: string | undefined;
+  parallel?: bigint | undefined;
   /** Deny all client connections during the expand operation */
   closeCluster?: boolean | undefined;
   /** Perform redistribution process by small chunks as background activity */
@@ -729,11 +729,11 @@ export interface GetClusterResponse {
   /** Configuration of the Greenplum® segment subcluster. */
   segmentConfig?: SegmentSubclusterConfig | undefined;
   /** Number of hosts in the master subcluster. */
-  masterHostCount: string;
+  masterHostCount: bigint;
   /** Number of hosts in the segment subcluster. */
-  segmentHostCount: string;
+  segmentHostCount: bigint;
   /** Number of segments per host. */
-  segmentInHost: string;
+  segmentInHost: bigint;
   /** ID of the cloud network that the cluster belongs to. */
   networkId: string;
   /** Aggregated cluster health. */
@@ -773,7 +773,7 @@ export interface ListAccessBindingsRequest {
   /** ID of the resource to list access bindings for. To get the resource ID, use a corresponding List request. For example, use the [yandex.cloud.resourcemanager.v1.CloudService.List] request to get the Cloud resource ID. */
   resourceId: string;
   /** The maximum number of results per page that should be returned. If the number of available results is larger than [page_size], the service returns a [ListAccessBindingsResponse.next_page_token] that can be used to get the next page of results in subsequent list requests. Default value: 100. */
-  pageSize?: string | undefined;
+  pageSize?: bigint | undefined;
   /** Page token. Set [page_token] to the [ListAccessBindingsResponse.next_page_token] returned by a previous list request to get the next page of results. */
   pageToken?: string | undefined;
 }
@@ -803,7 +803,7 @@ export interface ListBackupsRequest {
   /** ID of the Greenplum® cluster. To get the Greenplum® cluster ID use a [ClusterService.List] request. */
   clusterId: string;
   /** The maximum number of results per page to return. If the number of available results is larger than [page_size], the service returns a [ListClusterBackupsResponse.next_page_token] that can be used to get the next page of results in subsequent list requests. */
-  pageSize?: string | undefined;
+  pageSize?: bigint | undefined;
   /** Page token. To get the next page of results, set [page_token] to the [ListClusterBackupsResponse.next_page_token] returned by the previous list request. */
   pageToken?: string | undefined;
 }
@@ -829,15 +829,15 @@ export interface Backup {
   /** Time when the backup operation was started. */
   startedAt?: string | undefined;
   /** Size of the backup in bytes. */
-  size: string;
+  size: bigint;
   /** How this backup was created (manual/automatic/etc...). */
   type: BackupBackupCreationType;
   /** Method of backup creation. */
   method: BackupBackupMethod;
   /** Size of the journal associated with backup, in bytes. */
-  journalSize: string;
+  journalSize: bigint;
   /** Size of data added by this backup to storage shared between backups, in bytes. This value may change when backups are deleted and shared data is attributed to another backup. */
-  sharedSize: string;
+  sharedSize: bigint;
 }
 export type BackupList = Array<Backup>;
 export interface ListBackupsResponse {
@@ -850,7 +850,7 @@ export interface ListClustersRequest {
   /** ID of the folder to list Greenplum® clusters in. To get the folder ID, use a [yandex.cloud.resourcemanager.v1.FolderService.List] request. */
   folderId?: string | undefined;
   /** The maximum number of results per page to return. If the number of available results is larger than [page_size], the service returns a [ListClustersResponse.next_page_token] that can be used to get the next page of results in subsequent list requests. */
-  pageSize?: string | undefined;
+  pageSize?: bigint | undefined;
   /** Page token. To get the next page of results, set [page_token] to the [ListClustersResponse.next_page_token] returned by the previous list request. */
   pageToken?: string | undefined;
   /** A filter expression that filters resources listed in the response. The expression must specify: 1. The field name. Currently you can only use filtering with the [Cluster.name] field. 2. An `=` operator. 3. The value in double quotes (`"`). Must be 1-63 characters long and match the regular expression `[a-zA-Z0-9_-]+`. */
@@ -881,11 +881,11 @@ export interface Cluster {
   /** Configuration of the Greenplum® segment subcluster. */
   segmentConfig?: SegmentSubclusterConfig | undefined;
   /** Number of hosts in the master subcluster. */
-  masterHostCount: string;
+  masterHostCount: bigint;
   /** Number of hosts in the segment subcluster. */
-  segmentHostCount: string;
+  segmentHostCount: bigint;
   /** Number of segments per host. */
-  segmentInHost: string;
+  segmentInHost: bigint;
   /** ID of the cloud network that the cluster belongs to. */
   networkId: string;
   /** Aggregated cluster health. */
@@ -946,7 +946,7 @@ export interface ListLogsRequest {
   /** End timestamp for the logs request. */
   toTime?: string | undefined;
   /** The maximum number of results per page to return. If the number of available results is larger than [page_size], the service returns a [ListClusterLogsResponse.next_page_token] that can be used to get the next page of results in subsequent list requests. */
-  pageSize?: string | undefined;
+  pageSize?: bigint | undefined;
   /** Page token. To get the next page of results, set [page_token] to the [ListClusterLogsResponse.next_page_token] returned by the previous list request. */
   pageToken?: string | undefined;
   /** The service always returns a [ListClusterLogsResponse.next_page_token], even if the current page is empty. */
@@ -971,7 +971,7 @@ export interface ListMasterHostsRequest {
   /** ID of the Greenplum® cluster. To get the Greenplum® cluster ID use a [ClusterService.List] request. */
   clusterId: string;
   /** The maximum number of results per page to return. If the number of available results is larger than [page_size], the service returns a [ListClusterHostsResponse.next_page_token] that can be used to get the next page of results in subsequent list requests. */
-  pageSize?: string | undefined;
+  pageSize?: bigint | undefined;
   /** Page token. To get the next page of results, set [page_token] to the [ListClusterHostsResponse.next_page_token] returned by the previous list request. */
   pageToken?: string | undefined;
 }
@@ -1007,7 +1007,7 @@ export interface ListOperationsRequest {
   /** ID of the Greenplum® cluster resource to list operations for. */
   clusterId: string;
   /** The maximum number of results per page to return. If the number of available results is larger than [page_size], the service returns a [ListClusterOperationsResponse.next_page_token] that can be used to get the next page of results in subsequent list requests. */
-  pageSize?: string | undefined;
+  pageSize?: bigint | undefined;
   /** Page token. To get the next page of results, set [page_token] to the [ListClusterOperationsResponse.next_page_token] returned by the previous list request. */
   pageToken?: string | undefined;
 }
@@ -1043,7 +1043,7 @@ export interface ListSegmentHostsRequest {
   /** ID of the Greenplum® cluster. To get the Greenplum® cluster ID use a [ClusterService.List] request. */
   clusterId: string;
   /** The maximum number of results per page to return. If the number of available results is larger than [page_size], the service returns a [ListClusterHostsResponse.next_page_token] that can be used to get the next page of results in subsequent list requests. */
-  pageSize?: string | undefined;
+  pageSize?: bigint | undefined;
   /** Page token. To get the next page of results, set [page_token] to the [ListClusterHostsResponse.next_page_token] returned by the previous list request. */
   pageToken?: string | undefined;
 }
@@ -1157,9 +1157,9 @@ export interface RestoreClusterRequest {
   /** Deprecated. Use maintenance_windows instead. A Greenplum® cluster maintenance window. Should be defined by either one of the two options. */
   maintenanceWindow?: MaintenanceWindow | undefined;
   /** Number of segment hosts */
-  segmentHostCount?: string | undefined;
+  segmentHostCount?: bigint | undefined;
   /** Number of segments on each host */
-  segmentInHost?: string | undefined;
+  segmentInHost?: bigint | undefined;
   /** Maintenance windows. */
   maintenanceWindows?: MaintenanceWindows | undefined;
   /** List of databases and tables to restore */
@@ -1174,6 +1174,8 @@ export interface RestoreClusterRequest {
   restoreHba?: boolean | undefined;
   /** Service account that will be used to access a Yandex Cloud resources */
   serviceAccountId?: string | undefined;
+  /** Logging configuration for the restored cluster. */
+  logging?: LoggingConfig | undefined;
   /** ID of the key to encrypt cluster disks. */
   diskEncryptionKeyId?: string | undefined;
 }
@@ -1822,20 +1824,20 @@ function __c1(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          code: S.Number,
-          message: S.String,
-          details: __S(16, __c1, 0),
+          code: S.Number.pipe(S.withDecodingDefaultKey(0)),
+          message: S.String.pipe(S.withDecodingDefaultKey("")),
+          details: __S(16, __c1, 0).pipe(S.withDecodingDefaultKey([])),
         }),
       ).annotate({ identifier: "Status" });
     case 2:
       return S.suspend(() =>
         S.Struct({
-          id: S.String,
-          description: S.String,
+          id: S.String.pipe(S.withDecodingDefaultKey("")),
+          description: S.String.pipe(S.withDecodingDefaultKey("")),
           createdAt: S.optional(S.String),
-          createdBy: S.String,
+          createdBy: S.String.pipe(S.withDecodingDefaultKey("")),
           modifiedAt: S.optional(S.String),
-          done: S.Boolean,
+          done: S.Boolean.pipe(S.withDecodingDefaultKey(false)),
           metadata: S.optional(S.Unknown),
           error: S.optional(__S(17, __c1, 1)),
           response: S.optional(S.Unknown),
@@ -1856,9 +1858,9 @@ function __c2(j: number): any {
           config: S.optional(__S(80, __c5, 0)),
           masterConfig: S.optional(__S(81, __c5, 1)),
           segmentConfig: S.optional(__S(81, __c5, 1)),
-          masterHostCount: S.optional(S.String),
-          segmentInHost: S.optional(S.String),
-          segmentHostCount: S.optional(S.String),
+          masterHostCount: S.optional(S.BigInt.pipe(T.BigIntString())),
+          segmentInHost: S.optional(S.BigInt.pipe(T.BigIntString())),
+          segmentHostCount: S.optional(S.BigInt.pipe(T.BigIntString())),
           userName: S.optional(S.String),
           userPassword: S.optional(S.String.pipe(T.SensitiveValue({}))),
           networkId: S.optional(S.String),
@@ -1872,7 +1874,7 @@ function __c2(j: number): any {
           masterHostGroupIds: S.optional(__S(97, __c6, 1)),
           segmentHostGroupIds: S.optional(__S(97, __c6, 1)),
           serviceAccountId: S.optional(S.String),
-          logging: S.optional(__S(94, __c5, 14)),
+          logging: S.optional(__S(73, __c4, 9)),
           diskEncryptionKeyId: S.optional(S.String),
         }).pipe(
           T.Http({
@@ -1904,20 +1906,20 @@ function __c4(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          hours: S.optional(S.Number),
-          minutes: S.optional(S.Number),
-          seconds: S.optional(S.Number),
-          nanos: S.optional(S.Number),
+          hours: S.optional(S.Number).pipe(S.withDecodingDefaultKey(0)),
+          minutes: S.optional(S.Number).pipe(S.withDecodingDefaultKey(0)),
+          seconds: S.optional(S.Number).pipe(S.withDecodingDefaultKey(0)),
+          nanos: S.optional(S.Number).pipe(S.withDecodingDefaultKey(0)),
         }),
       ).annotate({ identifier: "TimeOfDay" });
     case 1:
       return S.suspend(() =>
         S.Struct({
-          dataLens: S.optional(S.Boolean),
-          webSql: S.optional(S.Boolean),
-          dataTransfer: S.optional(S.Boolean),
-          yandexQuery: S.optional(S.Boolean),
-          trino: S.optional(S.Boolean),
+          dataLens: S.optional(S.Boolean).pipe(S.withDecodingDefaultKey(false)),
+          webSql: S.optional(S.Boolean).pipe(S.withDecodingDefaultKey(false)),
+          dataTransfer: S.optional(S.Boolean).pipe(S.withDecodingDefaultKey(false)),
+          yandexQuery: S.optional(S.Boolean).pipe(S.withDecodingDefaultKey(false)),
+          trino: S.optional(S.Boolean).pipe(S.withDecodingDefaultKey(false)),
         }),
       ).annotate({ identifier: "Access" });
     case 2:
@@ -1925,8 +1927,8 @@ function __c4(j: number): any {
     case 3:
       return S.suspend(() =>
         S.Struct({
-          day: S.optional(S.String),
-          hour: S.optional(S.String),
+          day: S.optional(S.String).pipe(S.withDecodingDefaultKey("WEEK_DAY_UNSPECIFIED")),
+          hour: S.optional(S.BigInt.pipe(T.BigIntString())).pipe(S.withDecodingDefaultKey("0")),
         }),
       ).annotate({ identifier: "WeeklyMaintenanceWindow" });
     case 4:
@@ -1939,10 +1941,10 @@ function __c4(j: number): any {
     case 5:
       return S.suspend(() =>
         S.Struct({
-          day: S.optional(S.String),
+          day: S.optional(S.String).pipe(S.withDecodingDefaultKey("DAY_OF_WEEK_UNSPECIFIED")),
           startTime: S.optional(__S(64, __c4, 0)),
           duration: S.optional(S.String),
-          allowTemporaryUnavailability: S.optional(S.Boolean),
+          allowTemporaryUnavailability: S.optional(S.Boolean).pipe(S.withDecodingDefaultKey(false)),
         }),
       ).annotate({ identifier: "MaintenanceWindowSlot" });
     case 6:
@@ -1950,7 +1952,7 @@ function __c4(j: number): any {
     case 7:
       return S.suspend(() =>
         S.Struct({
-          slots: S.optional(__S(70, __c4, 6)),
+          slots: S.optional(__S(70, __c4, 6)).pipe(S.withDecodingDefaultKey([])),
         }),
       ).annotate({ identifier: "WeeklyMaintenanceSchedule" });
     case 8:
@@ -1960,6 +1962,17 @@ function __c4(j: number): any {
           weeklyMaintenanceSchedule: S.optional(__S(71, __c4, 7)),
         }),
       ).annotate({ identifier: "MaintenanceWindows" });
+    case 9:
+      return S.suspend(() =>
+        S.Struct({
+          enabled: S.optional(S.Boolean).pipe(S.withDecodingDefaultKey(false)),
+          folderId: S.optional(S.String),
+          logGroupId: S.optional(S.String),
+          commandCenterEnabled: S.optional(S.Boolean).pipe(S.withDecodingDefaultKey(false)),
+          greenplumEnabled: S.optional(S.Boolean).pipe(S.withDecodingDefaultKey(false)),
+          poolerEnabled: S.optional(S.Boolean).pipe(S.withDecodingDefaultKey(false)),
+        }),
+      ).annotate({ identifier: "LoggingConfig" });
   }
 }
 function __c5(j: number): any {
@@ -1967,14 +1980,14 @@ function __c5(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          version: S.optional(S.String),
+          version: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
           backupWindowStart: S.optional(__S(64, __c4, 0)),
-          backupRetainPeriodDays: S.optional(S.String),
+          backupRetainPeriodDays: S.optional(S.BigInt.pipe(T.BigIntString())),
           access: S.optional(__S(65, __c4, 1)),
-          zoneId: S.optional(S.String),
-          subnetId: S.optional(S.String),
-          assignPublicIp: S.optional(S.Boolean),
-          fullVersion: S.optional(S.String),
+          zoneId: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
+          subnetId: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
+          assignPublicIp: S.optional(S.Boolean).pipe(S.withDecodingDefaultKey(false)),
+          fullVersion: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "GreenplumConfig" });
     case 1:
@@ -1986,96 +1999,112 @@ function __c5(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          maxConnections: S.optional(S.String),
-          maxSlotWalKeepSize: S.optional(S.String),
-          gpWorkfileLimitPerSegment: S.optional(S.String),
-          gpWorkfileLimitPerQuery: S.optional(S.String),
-          gpWorkfileLimitFilesPerQuery: S.optional(S.String),
-          maxPreparedTransactions: S.optional(S.String),
+          maxConnections: S.optional(S.BigInt.pipe(T.BigIntString())),
+          maxSlotWalKeepSize: S.optional(S.BigInt.pipe(T.BigIntString())),
+          gpWorkfileLimitPerSegment: S.optional(S.BigInt.pipe(T.BigIntString())),
+          gpWorkfileLimitPerQuery: S.optional(S.BigInt.pipe(T.BigIntString())),
+          gpWorkfileLimitFilesPerQuery: S.optional(S.BigInt.pipe(T.BigIntString())),
+          maxPreparedTransactions: S.optional(S.BigInt.pipe(T.BigIntString())),
           gpWorkfileCompression: S.optional(S.Boolean),
-          maxStatementMem: S.optional(S.String),
-          logStatement: S.optional(S.String),
+          maxStatementMem: S.optional(S.BigInt.pipe(T.BigIntString())),
+          logStatement: S.optional(S.String).pipe(
+            S.withDecodingDefaultKey("LOG_STATEMENT_UNSPECIFIED"),
+          ),
           gpAddColumnInheritsTableSetting: S.optional(S.Boolean),
           logConnections: S.optional(S.Boolean),
           logDisconnections: S.optional(S.Boolean),
           logHostname: S.optional(S.Boolean),
-          logErrorVerbosity: S.optional(S.String),
-          logMinDurationStatement: S.optional(S.String),
-          logMinMessages: S.optional(S.String),
+          logErrorVerbosity: S.optional(S.String).pipe(
+            S.withDecodingDefaultKey("LOG_ERROR_VERBOSITY_UNSPECIFIED"),
+          ),
+          logMinDurationStatement: S.optional(S.BigInt.pipe(T.BigIntString())),
+          logMinMessages: S.optional(S.String).pipe(
+            S.withDecodingDefaultKey("LOG_LEVEL_MESSAGE_UNSPECIFIED"),
+          ),
           logStatementStats: S.optional(S.Boolean),
-          masterSharedBuffers: S.optional(S.String),
-          segmentSharedBuffers: S.optional(S.String),
-          maxLocksPerTransaction: S.optional(S.String),
+          masterSharedBuffers: S.optional(S.BigInt.pipe(T.BigIntString())),
+          segmentSharedBuffers: S.optional(S.BigInt.pipe(T.BigIntString())),
+          maxLocksPerTransaction: S.optional(S.BigInt.pipe(T.BigIntString())),
           gpEnableGlobalDeadlockDetector: S.optional(S.Boolean),
-          gpGlobalDeadlockDetectorPeriod: S.optional(S.String),
-          gpMaxSlices: S.optional(S.String),
-          gpCachedSegworkersThreshold: S.optional(S.String),
-          lockTimeout: S.optional(S.String),
-          idleInTransactionSessionTimeout: S.optional(S.String),
-          runawayDetectorActivationPercent: S.optional(S.String),
-          gpVmemProtectSegworkerCacheLimit: S.optional(S.String),
+          gpGlobalDeadlockDetectorPeriod: S.optional(S.BigInt.pipe(T.BigIntString())),
+          gpMaxSlices: S.optional(S.BigInt.pipe(T.BigIntString())),
+          gpCachedSegworkersThreshold: S.optional(S.BigInt.pipe(T.BigIntString())),
+          lockTimeout: S.optional(S.BigInt.pipe(T.BigIntString())),
+          idleInTransactionSessionTimeout: S.optional(S.BigInt.pipe(T.BigIntString())),
+          runawayDetectorActivationPercent: S.optional(S.BigInt.pipe(T.BigIntString())),
+          gpVmemProtectSegworkerCacheLimit: S.optional(S.BigInt.pipe(T.BigIntString())),
           gpEnableZstdMemoryAccounting: S.optional(S.Boolean),
-          gpMaxPlanSize: S.optional(S.String),
-          gpAutostatsMode: S.optional(S.String),
-          gpAutostatsOnChangeThreshold: S.optional(S.String),
+          gpMaxPlanSize: S.optional(S.BigInt.pipe(T.BigIntString())),
+          gpAutostatsMode: S.optional(S.String).pipe(
+            S.withDecodingDefaultKey("GP_AUTOSTATS_MODE_UNSPECIFIED"),
+          ),
+          gpAutostatsOnChangeThreshold: S.optional(S.BigInt.pipe(T.BigIntString())),
           gpResourceGroupMemoryLimit: S.optional(S.Number),
-          trackActivityQuerySize: S.optional(S.String),
+          trackActivityQuerySize: S.optional(S.BigInt.pipe(T.BigIntString())),
         }),
       ).annotate({ identifier: "GreenplumConfig6" });
     case 3:
       return S.suspend(() =>
         S.Struct({
-          maxConnections: S.optional(S.String),
-          maxSlotWalKeepSize: S.optional(S.String),
-          gpWorkfileLimitPerSegment: S.optional(S.String),
-          gpWorkfileLimitPerQuery: S.optional(S.String),
-          gpWorkfileLimitFilesPerQuery: S.optional(S.String),
-          maxPreparedTransactions: S.optional(S.String),
+          maxConnections: S.optional(S.BigInt.pipe(T.BigIntString())),
+          maxSlotWalKeepSize: S.optional(S.BigInt.pipe(T.BigIntString())),
+          gpWorkfileLimitPerSegment: S.optional(S.BigInt.pipe(T.BigIntString())),
+          gpWorkfileLimitPerQuery: S.optional(S.BigInt.pipe(T.BigIntString())),
+          gpWorkfileLimitFilesPerQuery: S.optional(S.BigInt.pipe(T.BigIntString())),
+          maxPreparedTransactions: S.optional(S.BigInt.pipe(T.BigIntString())),
           gpWorkfileCompression: S.optional(S.Boolean),
-          maxStatementMem: S.optional(S.String),
-          logStatement: S.optional(S.String),
+          maxStatementMem: S.optional(S.BigInt.pipe(T.BigIntString())),
+          logStatement: S.optional(S.String).pipe(
+            S.withDecodingDefaultKey("LOG_STATEMENT_UNSPECIFIED"),
+          ),
           logConnections: S.optional(S.Boolean),
           logDisconnections: S.optional(S.Boolean),
           logHostname: S.optional(S.Boolean),
-          logErrorVerbosity: S.optional(S.String),
-          logMinDurationStatement: S.optional(S.String),
-          logMinMessages: S.optional(S.String),
+          logErrorVerbosity: S.optional(S.String).pipe(
+            S.withDecodingDefaultKey("LOG_ERROR_VERBOSITY_UNSPECIFIED"),
+          ),
+          logMinDurationStatement: S.optional(S.BigInt.pipe(T.BigIntString())),
+          logMinMessages: S.optional(S.String).pipe(
+            S.withDecodingDefaultKey("LOG_LEVEL_MESSAGE_UNSPECIFIED"),
+          ),
           logStatementStats: S.optional(S.Boolean),
-          masterSharedBuffers: S.optional(S.String),
-          segmentSharedBuffers: S.optional(S.String),
-          maxLocksPerTransaction: S.optional(S.String),
+          masterSharedBuffers: S.optional(S.BigInt.pipe(T.BigIntString())),
+          segmentSharedBuffers: S.optional(S.BigInt.pipe(T.BigIntString())),
+          maxLocksPerTransaction: S.optional(S.BigInt.pipe(T.BigIntString())),
           gpEnableGlobalDeadlockDetector: S.optional(S.Boolean),
-          gpGlobalDeadlockDetectorPeriod: S.optional(S.String),
-          gpMaxSlices: S.optional(S.String),
-          gpCachedSegworkersThreshold: S.optional(S.String),
-          lockTimeout: S.optional(S.String),
-          idleInTransactionSessionTimeout: S.optional(S.String),
-          runawayDetectorActivationPercent: S.optional(S.String),
-          gpVmemProtectSegworkerCacheLimit: S.optional(S.String),
+          gpGlobalDeadlockDetectorPeriod: S.optional(S.BigInt.pipe(T.BigIntString())),
+          gpMaxSlices: S.optional(S.BigInt.pipe(T.BigIntString())),
+          gpCachedSegworkersThreshold: S.optional(S.BigInt.pipe(T.BigIntString())),
+          lockTimeout: S.optional(S.BigInt.pipe(T.BigIntString())),
+          idleInTransactionSessionTimeout: S.optional(S.BigInt.pipe(T.BigIntString())),
+          runawayDetectorActivationPercent: S.optional(S.BigInt.pipe(T.BigIntString())),
+          gpVmemProtectSegworkerCacheLimit: S.optional(S.BigInt.pipe(T.BigIntString())),
           gpEnableZstdMemoryAccounting: S.optional(S.Boolean),
-          gpMaxPlanSize: S.optional(S.String),
-          gpAutostatsMode: S.optional(S.String),
-          gpAutostatsOnChangeThreshold: S.optional(S.String),
+          gpMaxPlanSize: S.optional(S.BigInt.pipe(T.BigIntString())),
+          gpAutostatsMode: S.optional(S.String).pipe(
+            S.withDecodingDefaultKey("GP_AUTOSTATS_MODE_UNSPECIFIED"),
+          ),
+          gpAutostatsOnChangeThreshold: S.optional(S.BigInt.pipe(T.BigIntString())),
           gpResourceGroupMemoryLimit: S.optional(S.Number),
           gpAddColumnInheritsTableSetting: S.optional(S.Boolean),
-          trackActivityQuerySize: S.optional(S.String),
+          trackActivityQuerySize: S.optional(S.BigInt.pipe(T.BigIntString())),
         }),
       ).annotate({ identifier: "DBMSConfig" });
     case 4:
       return S.suspend(() =>
         S.Struct({
-          mode: S.optional(S.String),
-          size: S.optional(S.String),
-          clientIdleTimeout: S.optional(S.String),
-          idleInTransactionTimeout: S.optional(S.String),
+          mode: S.optional(S.String).pipe(S.withDecodingDefaultKey("POOL_MODE_UNSPECIFIED")),
+          size: S.optional(S.BigInt.pipe(T.BigIntString())),
+          clientIdleTimeout: S.optional(S.BigInt.pipe(T.BigIntString())),
+          idleInTransactionTimeout: S.optional(S.BigInt.pipe(T.BigIntString())),
           poolDiscard: S.optional(S.Boolean),
         }),
       ).annotate({ identifier: "ConnectionPoolerConfig" });
     case 5:
       return S.suspend(() =>
         S.Struct({
-          hours: S.optional(S.String),
-          minutes: S.optional(S.String),
+          hours: S.optional(S.BigInt.pipe(T.BigIntString())).pipe(S.withDecodingDefaultKey("0")),
+          minutes: S.optional(S.BigInt.pipe(T.BigIntString())).pipe(S.withDecodingDefaultKey("0")),
         }),
       ).annotate({ identifier: "BackgroundActivityStartAt" });
     case 6:
@@ -2083,23 +2112,23 @@ function __c5(j: number): any {
     case 7:
       return S.suspend(() =>
         S.Struct({
-          starts: S.optional(__S(86, __c5, 6)),
+          starts: S.optional(__S(86, __c5, 6)).pipe(S.withDecodingDefaultKey([])),
         }),
       ).annotate({ identifier: "TableSizes" });
     case 8:
       return S.suspend(() =>
         S.Struct({
           start: S.optional(__S(85, __c5, 5)),
-          analyzeTimeout: S.optional(S.String),
-          vacuumTimeout: S.optional(S.String),
+          analyzeTimeout: S.optional(S.BigInt.pipe(T.BigIntString())),
+          vacuumTimeout: S.optional(S.BigInt.pipe(T.BigIntString())),
         }),
       ).annotate({ identifier: "AnalyzeAndVacuum" });
     case 9:
       return S.suspend(() =>
         S.Struct({
           enable: S.optional(S.Boolean),
-          maxAge: S.optional(S.String),
-          ignoreUsers: S.optional(__S(97, __c6, 1)),
+          maxAge: S.optional(S.BigInt.pipe(T.BigIntString())),
+          ignoreUsers: S.optional(__S(97, __c6, 1)).pipe(S.withDecodingDefaultKey([])),
         }),
       ).annotate({ identifier: "QueryKiller" });
     case 10:
@@ -2121,34 +2150,23 @@ function __c5(j: number): any {
     case 12:
       return S.suspend(() =>
         S.Struct({
-          connectionTimeout: S.optional(S.String),
-          uploadTimeout: S.optional(S.String),
-          maxThreads: S.optional(S.String),
+          connectionTimeout: S.optional(S.BigInt.pipe(T.BigIntString())),
+          uploadTimeout: S.optional(S.BigInt.pipe(T.BigIntString())),
+          maxThreads: S.optional(S.BigInt.pipe(T.BigIntString())),
           poolAllowCoreThreadTimeout: S.optional(S.Boolean),
-          poolCoreSize: S.optional(S.String),
-          poolQueueCapacity: S.optional(S.String),
-          poolMaxSize: S.optional(S.String),
-          xmx: S.optional(S.String),
-          xms: S.optional(S.String),
+          poolCoreSize: S.optional(S.BigInt.pipe(T.BigIntString())),
+          poolQueueCapacity: S.optional(S.BigInt.pipe(T.BigIntString())),
+          poolMaxSize: S.optional(S.BigInt.pipe(T.BigIntString())),
+          xmx: S.optional(S.BigInt.pipe(T.BigIntString())),
+          xms: S.optional(S.BigInt.pipe(T.BigIntString())),
         }),
       ).annotate({ identifier: "PXFConfig" });
     case 13:
       return S.suspend(() =>
         S.Struct({
-          enable: S.optional(S.Boolean),
+          enable: S.optional(S.Boolean).pipe(S.withDecodingDefaultKey(false)),
         }),
       ).annotate({ identifier: "CloudStorage" });
-    case 14:
-      return S.suspend(() =>
-        S.Struct({
-          enabled: S.optional(S.Boolean),
-          folderId: S.optional(S.String),
-          logGroupId: S.optional(S.String),
-          commandCenterEnabled: S.optional(S.Boolean),
-          greenplumEnabled: S.optional(S.Boolean),
-          poolerEnabled: S.optional(S.Boolean),
-        }),
-      ).annotate({ identifier: "LoggingConfig" });
   }
 }
 function __c6(j: number): any {
@@ -2164,9 +2182,9 @@ function __c7(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          resourcePresetId: S.optional(S.String),
-          diskSize: S.optional(S.String),
-          diskTypeId: S.optional(S.String),
+          resourcePresetId: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
+          diskSize: S.optional(S.BigInt.pipe(T.BigIntString())).pipe(S.withDecodingDefaultKey("0")),
+          diskTypeId: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "Resources" });
   }
@@ -2177,7 +2195,7 @@ function __c8(j: number): any {
       return S.suspend(() =>
         S.Struct({
           clusterId: S.String.pipe(T.Label()),
-          pageSize: S.optional(S.String.pipe(T.Query())),
+          pageSize: S.optional(S.BigInt.pipe(T.BigIntString()).pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
@@ -2193,8 +2211,8 @@ function __c8(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          operations: __S(129, __c8, 1),
-          nextPageToken: S.String,
+          operations: __S(129, __c8, 1).pipe(S.withDecodingDefaultKey([])),
+          nextPageToken: S.String.pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "ListOperationsResponse" });
   }
@@ -2205,7 +2223,7 @@ function __c9(j: number): any {
       return S.suspend(() =>
         S.Struct({
           clusterId: S.String.pipe(T.Label()),
-          pageSize: S.optional(S.String.pipe(T.Query())),
+          pageSize: S.optional(S.BigInt.pipe(T.BigIntString()).pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
@@ -2285,8 +2303,8 @@ function __c12(j: number): any {
           deletionProtection: S.optional(S.Boolean),
           hostGroupIds: S.optional(__S(97, __c6, 1)),
           maintenanceWindow: S.optional(__S(68, __c4, 4)),
-          segmentHostCount: S.optional(S.String),
-          segmentInHost: S.optional(S.String),
+          segmentHostCount: S.optional(S.BigInt.pipe(T.BigIntString())),
+          segmentInHost: S.optional(S.BigInt.pipe(T.BigIntString())),
           maintenanceWindows: S.optional(__S(72, __c4, 8)),
           restoreOnly: S.optional(__S(97, __c6, 1)),
           masterHostGroupIds: S.optional(__S(97, __c6, 1)),
@@ -2294,6 +2312,7 @@ function __c12(j: number): any {
           restorePxf: S.optional(S.Boolean),
           restoreHba: S.optional(S.Boolean),
           serviceAccountId: S.optional(S.String),
+          logging: S.optional(__S(73, __c4, 9)),
           diskEncryptionKeyId: S.optional(S.String),
         }).pipe(
           T.Http({
@@ -2407,7 +2426,7 @@ function __c17(j: number): any {
           cloudStorage: S.optional(__S(93, __c5, 13)),
           maintenanceWindows: S.optional(__S(72, __c4, 8)),
           serviceAccountId: S.optional(S.String),
-          logging: S.optional(__S(94, __c5, 14)),
+          logging: S.optional(__S(73, __c4, 9)),
         }).pipe(
           T.Http({
             method: "PATCH",
@@ -2442,10 +2461,10 @@ function __c19(j: number): any {
       return S.suspend(() =>
         S.Struct({
           clusterId: S.String.pipe(T.Label()),
-          segmentHostCount: S.optional(S.String),
-          addSegmentsPerHostCount: S.optional(S.String),
-          duration: S.optional(S.String),
-          parallel: S.optional(S.String),
+          segmentHostCount: S.optional(S.BigInt.pipe(T.BigIntString())),
+          addSegmentsPerHostCount: S.optional(S.BigInt.pipe(T.BigIntString())),
+          duration: S.optional(S.BigInt.pipe(T.BigIntString())),
+          parallel: S.optional(S.BigInt.pipe(T.BigIntString())),
           closeCluster: S.optional(S.Boolean),
           delayRedistribution: S.optional(S.Boolean),
         }).pipe(
@@ -2481,9 +2500,9 @@ function __c21(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          name: S.String,
-          description: S.String,
-          link: S.String,
+          name: S.String.pipe(S.withDecodingDefaultKey("")),
+          description: S.String.pipe(S.withDecodingDefaultKey("")),
+          link: S.String.pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "Monitoring" });
     case 1:
@@ -2491,7 +2510,7 @@ function __c21(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          info: S.String,
+          info: S.String.pipe(S.withDecodingDefaultKey("")),
           delayedUntil: S.optional(S.String),
         }),
       ).annotate({ identifier: "MaintenanceOperation" });
@@ -2540,36 +2559,36 @@ function __c21(j: number): any {
     case 8:
       return S.suspend(() =>
         S.Struct({
-          id: S.String,
-          folderId: S.String,
+          id: S.String.pipe(S.withDecodingDefaultKey("")),
+          folderId: S.String.pipe(S.withDecodingDefaultKey("")),
           createdAt: S.optional(S.String),
-          name: S.String,
+          name: S.String.pipe(S.withDecodingDefaultKey("")),
           config: S.optional(__S(80, __c5, 0)),
-          description: S.String,
-          labels: __S(96, __c6, 0),
-          environment: S.String,
-          monitoring: __S(337, __c21, 1),
+          description: S.String.pipe(S.withDecodingDefaultKey("")),
+          labels: __S(96, __c6, 0).pipe(S.withDecodingDefaultKey({})),
+          environment: S.String.pipe(S.withDecodingDefaultKey("ENVIRONMENT_UNSPECIFIED")),
+          monitoring: __S(337, __c21, 1).pipe(S.withDecodingDefaultKey([])),
           masterConfig: S.optional(__S(81, __c5, 1)),
           segmentConfig: S.optional(__S(81, __c5, 1)),
-          masterHostCount: S.String,
-          segmentHostCount: S.String,
-          segmentInHost: S.String,
-          networkId: S.String,
-          health: S.String,
-          status: S.String,
+          masterHostCount: S.BigInt.pipe(T.BigIntString()).pipe(S.withDecodingDefaultKey("0")),
+          segmentHostCount: S.BigInt.pipe(T.BigIntString()).pipe(S.withDecodingDefaultKey("0")),
+          segmentInHost: S.BigInt.pipe(T.BigIntString()).pipe(S.withDecodingDefaultKey("0")),
+          networkId: S.String.pipe(S.withDecodingDefaultKey("")),
+          health: S.String.pipe(S.withDecodingDefaultKey("HEALTH_UNKNOWN")),
+          status: S.String.pipe(S.withDecodingDefaultKey("STATUS_UNKNOWN")),
           maintenanceWindow: S.optional(__S(68, __c4, 4)),
           plannedOperation: S.optional(__S(338, __c21, 2)),
-          securityGroupIds: __S(97, __c6, 1),
-          userName: S.String,
-          deletionProtection: S.Boolean,
-          hostGroupIds: __S(97, __c6, 1),
+          securityGroupIds: __S(97, __c6, 1).pipe(S.withDecodingDefaultKey([])),
+          userName: S.String.pipe(S.withDecodingDefaultKey("")),
+          deletionProtection: S.Boolean.pipe(S.withDecodingDefaultKey(false)),
+          hostGroupIds: __S(97, __c6, 1).pipe(S.withDecodingDefaultKey([])),
           clusterConfig: S.optional(__S(343, __c21, 7)),
           cloudStorage: S.optional(__S(93, __c5, 13)),
-          masterHostGroupIds: __S(97, __c6, 1),
-          segmentHostGroupIds: __S(97, __c6, 1),
-          serviceAccountId: S.String,
-          logging: S.optional(__S(94, __c5, 14)),
-          isHa: S.Boolean,
+          masterHostGroupIds: __S(97, __c6, 1).pipe(S.withDecodingDefaultKey([])),
+          segmentHostGroupIds: __S(97, __c6, 1).pipe(S.withDecodingDefaultKey([])),
+          serviceAccountId: S.String.pipe(S.withDecodingDefaultKey("")),
+          logging: S.optional(__S(73, __c4, 9)),
+          isHa: S.Boolean.pipe(S.withDecodingDefaultKey(false)),
           maintenanceWindows: S.optional(__S(72, __c4, 8)),
         }),
       ).annotate({ identifier: "GetClusterResponse" });
@@ -2581,7 +2600,7 @@ function __c22(j: number): any {
       return S.suspend(() =>
         S.Struct({
           resourceId: S.String.pipe(T.Label()),
-          pageSize: S.optional(S.String.pipe(T.Query())),
+          pageSize: S.optional(S.BigInt.pipe(T.BigIntString()).pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
@@ -2595,8 +2614,8 @@ function __c22(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          accessBindings: __S(368, __c23, 0),
-          nextPageToken: S.String,
+          accessBindings: __S(368, __c23, 0).pipe(S.withDecodingDefaultKey([])),
+          nextPageToken: S.String.pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "ListAccessBindingsResponse" });
   }
@@ -2612,16 +2631,16 @@ function __c24(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          id: S.optional(S.String),
-          type: S.optional(S.String),
+          id: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
+          type: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "Subject" });
     case 1:
       return S.suspend(() =>
         S.Struct({
-          roleId: S.optional(S.String),
+          roleId: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
           subject: S.optional(__S(384, __c24, 0)),
-          celExpression: S.optional(S.String),
+          celExpression: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "AccessBinding" });
   }
@@ -2632,7 +2651,7 @@ function __c25(j: number): any {
       return S.suspend(() =>
         S.Struct({
           clusterId: S.String.pipe(T.Label()),
-          pageSize: S.optional(S.String.pipe(T.Query())),
+          pageSize: S.optional(S.BigInt.pipe(T.BigIntString()).pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
@@ -2646,16 +2665,16 @@ function __c25(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          id: S.String,
-          folderId: S.String,
+          id: S.String.pipe(S.withDecodingDefaultKey("")),
+          folderId: S.String.pipe(S.withDecodingDefaultKey("")),
           createdAt: S.optional(S.String),
-          sourceClusterId: S.String,
+          sourceClusterId: S.String.pipe(S.withDecodingDefaultKey("")),
           startedAt: S.optional(S.String),
-          size: S.String,
-          type: S.String,
-          method: S.String,
-          journalSize: S.String,
-          sharedSize: S.String,
+          size: S.BigInt.pipe(T.BigIntString()).pipe(S.withDecodingDefaultKey("0")),
+          type: S.String.pipe(S.withDecodingDefaultKey("BACKUP_CREATION_TYPE_UNSPECIFIED")),
+          method: S.String.pipe(S.withDecodingDefaultKey("BACKUP_METHOD_UNSPECIFIED")),
+          journalSize: S.BigInt.pipe(T.BigIntString()).pipe(S.withDecodingDefaultKey("0")),
+          sharedSize: S.BigInt.pipe(T.BigIntString()).pipe(S.withDecodingDefaultKey("0")),
         }),
       ).annotate({ identifier: "Backup" });
     case 2:
@@ -2663,8 +2682,8 @@ function __c25(j: number): any {
     case 3:
       return S.suspend(() =>
         S.Struct({
-          backups: __S(402, __c25, 2),
-          nextPageToken: S.String,
+          backups: __S(402, __c25, 2).pipe(S.withDecodingDefaultKey([])),
+          nextPageToken: S.String.pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "ListBackupsResponse" });
   }
@@ -2675,7 +2694,7 @@ function __c26(j: number): any {
       return S.suspend(() =>
         S.Struct({
           folderId: S.optional(S.String.pipe(T.Query())),
-          pageSize: S.optional(S.String.pipe(T.Query())),
+          pageSize: S.optional(S.BigInt.pipe(T.BigIntString()).pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
           filter: S.optional(S.String.pipe(T.Query())),
         }).pipe(
@@ -2692,8 +2711,8 @@ function __c26(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          clusters: __S(417, __c26, 1),
-          nextPageToken: S.String,
+          clusters: __S(417, __c26, 1).pipe(S.withDecodingDefaultKey([])),
+          nextPageToken: S.String.pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "ListClustersResponse" });
   }
@@ -2708,7 +2727,7 @@ function __c27(j: number): any {
           serviceType: S.optional(S.String.pipe(T.Query())),
           fromTime: S.optional(S.String.pipe(T.Query())),
           toTime: S.optional(S.String.pipe(T.Query())),
-          pageSize: S.optional(S.String.pipe(T.Query())),
+          pageSize: S.optional(S.BigInt.pipe(T.BigIntString()).pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
           alwaysNextPageToken: S.optional(S.Boolean.pipe(T.Query())),
           filter: S.optional(S.String.pipe(T.Query())),
@@ -2725,7 +2744,7 @@ function __c27(j: number): any {
       return S.suspend(() =>
         S.Struct({
           timestamp: S.optional(S.String),
-          message: __S(96, __c6, 0),
+          message: __S(96, __c6, 0).pipe(S.withDecodingDefaultKey({})),
         }),
       ).annotate({ identifier: "LogRecord" });
     case 2:
@@ -2733,8 +2752,8 @@ function __c27(j: number): any {
     case 3:
       return S.suspend(() =>
         S.Struct({
-          logs: __S(434, __c27, 2),
-          nextPageToken: S.String,
+          logs: __S(434, __c27, 2).pipe(S.withDecodingDefaultKey([])),
+          nextPageToken: S.String.pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "ListLogsResponse" });
   }
@@ -2745,7 +2764,7 @@ function __c28(j: number): any {
       return S.suspend(() =>
         S.Struct({
           clusterId: S.String.pipe(T.Label()),
-          pageSize: S.optional(S.String.pipe(T.Query())),
+          pageSize: S.optional(S.BigInt.pipe(T.BigIntString()).pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
@@ -2763,14 +2782,14 @@ function __c29(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          name: S.String,
-          clusterId: S.String,
-          zoneId: S.String,
-          type: S.String,
+          name: S.String.pipe(S.withDecodingDefaultKey("")),
+          clusterId: S.String.pipe(S.withDecodingDefaultKey("")),
+          zoneId: S.String.pipe(S.withDecodingDefaultKey("")),
+          type: S.String.pipe(S.withDecodingDefaultKey("TYPE_UNSPECIFIED")),
           resources: S.optional(__S(112, __c7, 0)),
-          health: S.String,
-          subnetId: S.String,
-          assignPublicIp: S.Boolean,
+          health: S.String.pipe(S.withDecodingDefaultKey("UNKNOWN")),
+          subnetId: S.String.pipe(S.withDecodingDefaultKey("")),
+          assignPublicIp: S.Boolean.pipe(S.withDecodingDefaultKey(false)),
         }),
       ).annotate({ identifier: "Host" });
     case 1:
@@ -2778,8 +2797,8 @@ function __c29(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          hosts: __S(465, __c29, 1),
-          nextPageToken: S.String,
+          hosts: __S(465, __c29, 1).pipe(S.withDecodingDefaultKey([])),
+          nextPageToken: S.String.pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "ListMasterHostsResponse" });
   }

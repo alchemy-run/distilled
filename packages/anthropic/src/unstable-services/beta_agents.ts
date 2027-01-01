@@ -81,9 +81,10 @@ export type AnthropicBeta =
   | "google-managed-data-controls-2026-09-01"
   | "mcp-client-2026-11-21"
   | "platform-efs-attestation-2026-11-05"
+  | "resumption-2026-10-08"
+  | "thinking-display-titles-2026-12-01"
   | "user-profiles-billing-2026-10-01"
   | (string & {});
-/** This endpoint is in beta: requests must send `managed-agents-2026-04-01` in this header. */
 export type ArchiveAgentRequestAnthropicBetaList = Array<AnthropicBeta>;
 export interface ArchiveAgentRequest {
   /** Unique identifier of the agent to archive. */
@@ -95,8 +96,11 @@ export interface ArchiveAgentRequest {
   /** Optional header to select the Workspace for this request. The value is a Workspace ID (for example, `wrkspc_011CZkZaBF1tNoB5wlCeusgy`). Only needed for credentials that can act on more than one Workspace. A credential that belongs to a specific Workspace may omit it; if sent, it must match that Workspace. */
   anthropicWorkspaceId?: string | undefined;
 }
+export type BetaManagedAgentsAgentType = "agent";
 /** The model that will power your agent. See [models](https://docs.anthropic.com/en/docs/models-overview) for additional details and options. */
 export type BetaManagedAgentsModel =
+  | "claude-opus-5-6"
+  | "claude-sonnet-5-6"
   | "claude-fable-5-2"
   | "claude-haiku-5-5"
   | "claude-sonnet-5-5"
@@ -115,25 +119,38 @@ export type BetaManagedAgentsModel =
   | "claude-opus-4-5-20251101"
   | (string & {});
 export type BetaManagedAgentsSpeed = "standard" | "fast";
+export type BetaManagedAgentsEffortLowType = "low";
 /** Low effort. Favors latency over reasoning depth. */
 export interface BetaManagedAgentsEffortLow {
-  type: string;
+  type: BetaManagedAgentsEffortLowType;
 }
+export type BetaManagedAgentsEffortMediumType = "medium";
 /** Medium effort. Balances latency and reasoning depth. */
-export type BetaManagedAgentsEffortMedium = BetaManagedAgentsEffortLow;
+export interface BetaManagedAgentsEffortMedium {
+  type: BetaManagedAgentsEffortMediumType;
+}
+export type BetaManagedAgentsEffortHighType = "high";
 /** High effort. Favors reasoning depth. */
-export type BetaManagedAgentsEffortHigh = BetaManagedAgentsEffortLow;
+export interface BetaManagedAgentsEffortHigh {
+  type: BetaManagedAgentsEffortHighType;
+}
+export type BetaManagedAgentsEffortXhighType = "xhigh";
 /** Extra-high effort. Not all models accept this level. */
-export type BetaManagedAgentsEffortXhigh = BetaManagedAgentsEffortLow;
+export interface BetaManagedAgentsEffortXhigh {
+  type: BetaManagedAgentsEffortXhighType;
+}
+export type BetaManagedAgentsEffortMaxType = "max";
 /** Maximum effort. Favors reasoning depth over latency. */
-export type BetaManagedAgentsEffortMax = BetaManagedAgentsEffortLow;
+export interface BetaManagedAgentsEffortMax {
+  type: BetaManagedAgentsEffortMaxType;
+}
 /** How hard Claude works on each turn. Sets `output_config.effort` on every Messages call the session makes. */
 export type BetaManagedAgentsEffort =
   | BetaManagedAgentsEffortLow
-  | BetaManagedAgentsEffortLow
-  | BetaManagedAgentsEffortLow
-  | BetaManagedAgentsEffortLow
-  | BetaManagedAgentsEffortLow;
+  | BetaManagedAgentsEffortMedium
+  | BetaManagedAgentsEffortHigh
+  | BetaManagedAgentsEffortXhigh
+  | BetaManagedAgentsEffortMax;
 /** Model identifier and configuration. */
 export interface BetaManagedAgentsModelConfig {
   id: BetaManagedAgentsModel;
@@ -144,53 +161,111 @@ export interface BetaManagedAgentsModelConfig {
   /** Geographic region for model inference. When unset, requests fall through to the workspace's default_inference_geo. */
   inference_geo?: string | undefined;
 }
+export type BetaManagedAgentsAgentToolset20260401Type = "agent_toolset_20260401";
+export type BetaManagedAgentsAlwaysAllowPolicyType = "always_allow";
 /** Tool calls are automatically approved without user confirmation. */
-export type BetaManagedAgentsAlwaysAllowPolicy = BetaManagedAgentsEffortLow;
+export interface BetaManagedAgentsAlwaysAllowPolicy {
+  type: BetaManagedAgentsAlwaysAllowPolicyType;
+}
+export type BetaManagedAgentsAlwaysAskPolicyType = "always_ask";
 /** Tool calls require user confirmation before execution. */
-export type BetaManagedAgentsAlwaysAskPolicy = BetaManagedAgentsEffortLow;
+export interface BetaManagedAgentsAlwaysAskPolicy {
+  type: BetaManagedAgentsAlwaysAskPolicyType;
+}
+export type BetaManagedAgentsAutoPolicyType = "auto";
 /** The server decides each tool call individually: it judges, from the tool, its input, and the session content so far, whether the call is safe to execute or high-risk, and evaluates it to allow when judged safe and to deny when judged high-risk. A call the server cannot reach a judgement on evaluates to ask, or for some causes to deny, for example when the organization is out of credits or has reached a spend limit. */
-export type BetaManagedAgentsAutoPolicy = BetaManagedAgentsEffortLow;
+export interface BetaManagedAgentsAutoPolicy {
+  type: BetaManagedAgentsAutoPolicyType;
+}
 /** Permission policy for tool execution. */
 export type BetaManagedAgentsPermissionPolicy =
-  | BetaManagedAgentsEffortLow
-  | BetaManagedAgentsEffortLow
-  | BetaManagedAgentsEffortLow;
+  | BetaManagedAgentsAlwaysAllowPolicy
+  | BetaManagedAgentsAlwaysAskPolicy
+  | BetaManagedAgentsAutoPolicy;
 /** Resolved default configuration for agent tools. */
 export interface BetaManagedAgentsAgentToolsetDefaultConfig {
   enabled: boolean;
   permission_policy: BetaManagedAgentsPermissionPolicy;
 }
+export type BetaManagedAgentsBashToolConfigType = "bash";
+export type BetaManagedAgentsBashToolConfigName = "bash";
 /** Configuration for the bash tool. */
 export interface BetaManagedAgentsBashToolConfig {
-  type: string;
-  name: string;
+  type: BetaManagedAgentsBashToolConfigType;
+  name: BetaManagedAgentsBashToolConfigName;
   enabled: boolean;
   permission_policy: BetaManagedAgentsPermissionPolicy;
 }
+export type BetaManagedAgentsEditToolConfigType = "edit";
+export type BetaManagedAgentsEditToolConfigName = "edit";
 /** Configuration for the edit tool. */
-export type BetaManagedAgentsEditToolConfig = BetaManagedAgentsBashToolConfig;
+export interface BetaManagedAgentsEditToolConfig {
+  type: BetaManagedAgentsEditToolConfigType;
+  name: BetaManagedAgentsEditToolConfigName;
+  enabled: boolean;
+  permission_policy: BetaManagedAgentsPermissionPolicy;
+}
+export type BetaManagedAgentsReadToolConfigType = "read";
+export type BetaManagedAgentsReadToolConfigName = "read";
 /** Configuration for the read tool. */
-export type BetaManagedAgentsReadToolConfig = BetaManagedAgentsBashToolConfig;
+export interface BetaManagedAgentsReadToolConfig {
+  type: BetaManagedAgentsReadToolConfigType;
+  name: BetaManagedAgentsReadToolConfigName;
+  enabled: boolean;
+  permission_policy: BetaManagedAgentsPermissionPolicy;
+}
+export type BetaManagedAgentsWriteToolConfigType = "write";
+export type BetaManagedAgentsWriteToolConfigName = "write";
 /** Configuration for the write tool. */
-export type BetaManagedAgentsWriteToolConfig = BetaManagedAgentsBashToolConfig;
+export interface BetaManagedAgentsWriteToolConfig {
+  type: BetaManagedAgentsWriteToolConfigType;
+  name: BetaManagedAgentsWriteToolConfigName;
+  enabled: boolean;
+  permission_policy: BetaManagedAgentsPermissionPolicy;
+}
+export type BetaManagedAgentsGlobToolConfigType = "glob";
+export type BetaManagedAgentsGlobToolConfigName = "glob";
 /** Configuration for the glob tool. */
-export type BetaManagedAgentsGlobToolConfig = BetaManagedAgentsBashToolConfig;
+export interface BetaManagedAgentsGlobToolConfig {
+  type: BetaManagedAgentsGlobToolConfigType;
+  name: BetaManagedAgentsGlobToolConfigName;
+  enabled: boolean;
+  permission_policy: BetaManagedAgentsPermissionPolicy;
+}
+export type BetaManagedAgentsGrepToolConfigType = "grep";
+export type BetaManagedAgentsGrepToolConfigName = "grep";
 /** Configuration for the grep tool. */
-export type BetaManagedAgentsGrepToolConfig = BetaManagedAgentsBashToolConfig;
+export interface BetaManagedAgentsGrepToolConfig {
+  type: BetaManagedAgentsGrepToolConfigType;
+  name: BetaManagedAgentsGrepToolConfigName;
+  enabled: boolean;
+  permission_policy: BetaManagedAgentsPermissionPolicy;
+}
+export type BetaManagedAgentsWebFetchToolConfigType = "web_fetch";
+export type BetaManagedAgentsWebFetchToolConfigName = "web_fetch";
 export type BetaManagedAgentsWebFetchToolConfigAllowedDomainsList = Array<string>;
 export type BetaManagedAgentsWebFetchToolConfigBlockedDomainsList = Array<string>;
+export type BetaManagedAgentsWebFetchUrlSourceAllType = "all";
 /** Every URL from this source may be fetched. This is the default. */
-export type BetaManagedAgentsWebFetchUrlSourceAll = BetaManagedAgentsEffortLow;
+export interface BetaManagedAgentsWebFetchUrlSourceAll {
+  type: BetaManagedAgentsWebFetchUrlSourceAllType;
+}
+export type BetaManagedAgentsWebFetchUrlSourceNoneType = "none";
 /** This source contributes no URLs that may be fetched. */
-export type BetaManagedAgentsWebFetchUrlSourceNone = BetaManagedAgentsEffortLow;
+export interface BetaManagedAgentsWebFetchUrlSourceNone {
+  type: BetaManagedAgentsWebFetchUrlSourceNoneType;
+}
 /** Whether URLs in the text of user messages may be fetched. */
 export type BetaManagedAgentsWebFetchUrlSourceUserInput =
-  | BetaManagedAgentsEffortLow
-  | BetaManagedAgentsEffortLow;
+  | BetaManagedAgentsWebFetchUrlSourceAll
+  | BetaManagedAgentsWebFetchUrlSourceNone;
+export type BetaManagedAgentsWebFetchUrlSourceOnlyType = "only";
+/** Must be "tool_reference". */
+export type BetaManagedAgentsWebFetchUrlSourceToolReferenceType = "tool_reference";
 /** Names one tool in an only or except list. */
 export interface BetaManagedAgentsWebFetchUrlSourceToolReference {
   /** Must be "tool_reference". */
-  type: string;
+  type: BetaManagedAgentsWebFetchUrlSourceToolReferenceType | (string & {});
   /** Name of the tool. Compared exactly, so upper and lower case letters are different. */
   name: string;
 }
@@ -199,23 +274,24 @@ export type BetaManagedAgentsWebFetchUrlSourceOnlyToolsList =
   Array<BetaManagedAgentsWebFetchUrlSourceToolReference>;
 /** Only the named tools' results contribute URLs that may be fetched. */
 export interface BetaManagedAgentsWebFetchUrlSourceOnly {
-  type: string;
+  type: BetaManagedAgentsWebFetchUrlSourceOnlyType;
   /** The tools whose results contribute. Between 1 and 128 entries, each with a different name. An empty list is rejected; use "none" to allow no tool's results. */
   tools: BetaManagedAgentsWebFetchUrlSourceOnlyToolsList;
 }
+export type BetaManagedAgentsWebFetchUrlSourceExceptType = "except";
 /** The tools whose results do not contribute. Between 1 and 128 entries, each with a different name. An empty list is rejected; use "all" to leave out no tool's results. */
 export type BetaManagedAgentsWebFetchUrlSourceExceptToolsList =
   Array<BetaManagedAgentsWebFetchUrlSourceToolReference>;
 /** Every tool's results contribute URLs that may be fetched, except the named tools' results. */
 export interface BetaManagedAgentsWebFetchUrlSourceExcept {
-  type: string;
+  type: BetaManagedAgentsWebFetchUrlSourceExceptType;
   /** The tools whose results do not contribute. Between 1 and 128 entries, each with a different name. An empty list is rejected; use "all" to leave out no tool's results. */
   tools: BetaManagedAgentsWebFetchUrlSourceExceptToolsList;
 }
 /** Which tools' results contribute URLs that may be fetched. */
 export type BetaManagedAgentsWebFetchUrlSourceToolFilter =
-  | BetaManagedAgentsEffortLow
-  | BetaManagedAgentsEffortLow
+  | BetaManagedAgentsWebFetchUrlSourceAll
+  | BetaManagedAgentsWebFetchUrlSourceNone
   | BetaManagedAgentsWebFetchUrlSourceOnly
   | BetaManagedAgentsWebFetchUrlSourceExcept;
 /** Which sources contribute URLs the web_fetch tool may fetch. A key that is null was not set and allows every URL from that source. */
@@ -229,8 +305,8 @@ export interface BetaManagedAgentsWebFetchUrlSources {
 }
 /** Configuration for the web_fetch tool. */
 export interface BetaManagedAgentsWebFetchToolConfig {
-  type: string;
-  name: string;
+  type: BetaManagedAgentsWebFetchToolConfigType;
+  name: BetaManagedAgentsWebFetchToolConfigName;
   enabled: boolean;
   permission_policy: BetaManagedAgentsPermissionPolicy;
   allowed_domains?: BetaManagedAgentsWebFetchToolConfigAllowedDomainsList | undefined;
@@ -239,12 +315,16 @@ export interface BetaManagedAgentsWebFetchToolConfig {
   /** Which sources contribute URLs the tool may fetch, always in the object form. Null when not set, which allows every source. */
   url_sources: BetaManagedAgentsWebFetchUrlSources | null;
 }
+export type BetaManagedAgentsWebSearchToolConfigType = "web_search";
+export type BetaManagedAgentsWebSearchToolConfigName = "web_search";
 export type BetaManagedAgentsWebSearchToolConfigAllowedDomainsList = Array<string>;
 export type BetaManagedAgentsWebSearchToolConfigBlockedDomainsList = Array<string>;
+/** Location precision. Only "approximate" is supported. */
+export type BetaManagedAgentsUserLocationType = "approximate";
 /** Approximate user location for search result localization. */
 export interface BetaManagedAgentsUserLocation {
   /** Location precision. Only "approximate" is supported. */
-  type: string;
+  type: BetaManagedAgentsUserLocationType | (string & {});
   /** City name. */
   city?: string | null | undefined;
   /** Region or state name. */
@@ -256,8 +336,8 @@ export interface BetaManagedAgentsUserLocation {
 }
 /** Configuration for the web_search tool. */
 export interface BetaManagedAgentsWebSearchToolConfig {
-  type: string;
-  name: string;
+  type: BetaManagedAgentsWebSearchToolConfigType;
+  name: BetaManagedAgentsWebSearchToolConfigName;
   enabled: boolean;
   permission_policy: BetaManagedAgentsPermissionPolicy;
   allowed_domains?: BetaManagedAgentsWebSearchToolConfigAllowedDomainsList | undefined;
@@ -267,20 +347,21 @@ export interface BetaManagedAgentsWebSearchToolConfig {
 /** Configuration for a specific agent tool. */
 export type BetaManagedAgentsAgentToolConfigUnion =
   | BetaManagedAgentsBashToolConfig
-  | BetaManagedAgentsBashToolConfig
-  | BetaManagedAgentsBashToolConfig
-  | BetaManagedAgentsBashToolConfig
-  | BetaManagedAgentsBashToolConfig
-  | BetaManagedAgentsBashToolConfig
+  | BetaManagedAgentsEditToolConfig
+  | BetaManagedAgentsReadToolConfig
+  | BetaManagedAgentsWriteToolConfig
+  | BetaManagedAgentsGlobToolConfig
+  | BetaManagedAgentsGrepToolConfig
   | BetaManagedAgentsWebFetchToolConfig
   | BetaManagedAgentsWebSearchToolConfig;
 export type BetaManagedAgentsAgentToolset20260401ConfigsList =
   Array<BetaManagedAgentsAgentToolConfigUnion>;
 export interface BetaManagedAgentsAgentToolset20260401 {
-  type: string;
+  type: BetaManagedAgentsAgentToolset20260401Type;
   default_config: BetaManagedAgentsAgentToolsetDefaultConfig;
   configs: BetaManagedAgentsAgentToolset20260401ConfigsList;
 }
+export type BetaManagedAgentsMCPToolsetType = "mcp_toolset";
 /** Resolved default configuration for all tools from an MCP server. */
 export type BetaManagedAgentsMCPToolsetDefaultConfig = BetaManagedAgentsAgentToolsetDefaultConfig;
 /** Resolved configuration for a specific MCP tool. */
@@ -291,25 +372,27 @@ export interface BetaManagedAgentsMCPToolConfig {
 }
 export type BetaManagedAgentsMCPToolsetConfigsList = Array<BetaManagedAgentsMCPToolConfig>;
 export interface BetaManagedAgentsMCPToolset {
-  type: string;
+  type: BetaManagedAgentsMCPToolsetType;
   mcp_server_name: string;
   default_config: BetaManagedAgentsAgentToolsetDefaultConfig;
   configs: BetaManagedAgentsMCPToolsetConfigsList;
 }
+export type BetaManagedAgentsCustomToolType = "custom";
 export type BetaManagedAgentsCustomToolInputSchemaPropertiesMap = {
   [key: string]: unknown | undefined;
 };
 export type BetaManagedAgentsCustomToolInputSchemaRequiredList = Array<string>;
+export type BetaManagedAgentsCustomToolInputSchemaType = "object";
 /** JSON Schema for custom tool input parameters. */
 export interface BetaManagedAgentsCustomToolInputSchema {
   properties?: BetaManagedAgentsCustomToolInputSchemaPropertiesMap | null | undefined;
   required?: BetaManagedAgentsCustomToolInputSchemaRequiredList | null | undefined;
-  type: string;
+  type: BetaManagedAgentsCustomToolInputSchemaType | (string & {});
   [key: string]: unknown;
 }
 /** A custom tool as returned in API responses. */
 export interface BetaManagedAgentsCustomTool {
-  type: string;
+  type: BetaManagedAgentsCustomToolType;
   name: string;
   description: string;
   input_schema: BetaManagedAgentsCustomToolInputSchema;
@@ -322,36 +405,44 @@ export type BetaManagedAgentsAgentTool =
   | BetaManagedAgentsMCPToolset
   | BetaManagedAgentsCustomTool;
 export type BetaManagedAgentsAgentToolsList = Array<BetaManagedAgentsAgentTool>;
+export type BetaManagedAgentsMCPServerURLDefinitionType = "url";
 /** URL-based MCP server connection as returned in API responses. */
 export interface BetaManagedAgentsMCPServerURLDefinition {
-  type: string;
+  type: BetaManagedAgentsMCPServerURLDefinitionType;
   name: string;
   url: string;
 }
 export type BetaManagedAgentsAgentMcpServersList = Array<BetaManagedAgentsMCPServerURLDefinition>;
+export type BetaManagedAgentsAnthropicSkillType = "anthropic";
 /** A resolved Anthropic-managed skill. */
 export interface BetaManagedAgentsAnthropicSkill {
-  type: string;
+  type: BetaManagedAgentsAnthropicSkillType;
   skill_id: string;
   version: string;
 }
+export type BetaManagedAgentsCustomSkillType = "custom";
 /** A resolved user-created custom skill. */
-export type BetaManagedAgentsCustomSkill = BetaManagedAgentsAnthropicSkill;
+export interface BetaManagedAgentsCustomSkill {
+  type: BetaManagedAgentsCustomSkillType;
+  skill_id: string;
+  version: string;
+}
 /** Resolved skill as returned in API responses. */
-export type BetaManagedAgentsSkill =
-  | BetaManagedAgentsAnthropicSkill
-  | BetaManagedAgentsAnthropicSkill;
+export type BetaManagedAgentsSkill = BetaManagedAgentsAnthropicSkill | BetaManagedAgentsCustomSkill;
 export type BetaManagedAgentsAgentSkillsList = Array<BetaManagedAgentsSkill>;
 export type BetaManagedAgentsAgentMetadataMap = { [key: string]: string | undefined };
+export type BetaManagedAgentsMultiagentCoordinatorType = "coordinator";
+export type BetaManagedAgentsAgentReferenceType = "agent";
 /** A resolved agent reference with a concrete version. */
 export interface BetaManagedAgentsAgentReference {
-  type: string;
+  type: BetaManagedAgentsAgentReferenceType;
   id: string;
   version: number;
 }
+export type BetaManagedAgentsAdvisorType = "advisor";
 /** Platform advisor roster entry: a model the session's primary thread may consult mid-turn. */
 export interface BetaManagedAgentsAdvisor {
-  type: string;
+  type: BetaManagedAgentsAdvisorType;
   /** The advisor model id. */
   model: string;
 }
@@ -364,63 +455,86 @@ export type BetaManagedAgentsMultiagentCoordinatorAgentsList =
   Array<BetaManagedAgentsMultiagentRosterEntry>;
 /** Resolved coordinator topology with a concrete agent roster. */
 export interface BetaManagedAgentsMultiagentCoordinator {
-  type: string;
+  type: BetaManagedAgentsMultiagentCoordinatorType;
   /** Agents the coordinator may spawn as session threads, each resolved to a specific version. */
   agents: BetaManagedAgentsMultiagentCoordinatorAgentsList;
 }
+export type BetaManagedAgentsMultiagent20261001Type = "multiagent_20261001";
+export type BetaManagedAgentsMultiagentWorkflowsEnabledType = "enabled";
+export type BetaManagedAgentsMultiagentInlineAgentsEnabledType = "enabled";
 /** The agent can define inline agents. */
-export type BetaManagedAgentsMultiagentInlineAgentsEnabled = BetaManagedAgentsEffortLow;
+export interface BetaManagedAgentsMultiagentInlineAgentsEnabled {
+  type: BetaManagedAgentsMultiagentInlineAgentsEnabledType;
+}
+export type BetaManagedAgentsMultiagentInlineAgentsDisabledType = "disabled";
 /** The agent cannot define inline agents. */
-export type BetaManagedAgentsMultiagentInlineAgentsDisabled = BetaManagedAgentsEffortLow;
+export interface BetaManagedAgentsMultiagentInlineAgentsDisabled {
+  type: BetaManagedAgentsMultiagentInlineAgentsDisabledType;
+}
 /** Whether the agent can define inline agents. The agent defines an inline agent itself, in a workflow run's plan or when it spawns a session thread, and the inline agent is not saved. */
 export type BetaManagedAgentsMultiagentInlineAgents =
-  | BetaManagedAgentsEffortLow
-  | BetaManagedAgentsEffortLow;
+  | BetaManagedAgentsMultiagentInlineAgentsEnabled
+  | BetaManagedAgentsMultiagentInlineAgentsDisabled;
 /** Predefined agents, which are saved agents that a run's plan can use, each resolved to a specific version. */
 export type BetaManagedAgentsMultiagentWorkflowsEnabledPredefinedAgentsList =
   Array<BetaManagedAgentsAgentReference>;
 /** The agent can start workflow runs. */
 export interface BetaManagedAgentsMultiagentWorkflowsEnabled {
-  type: string;
+  type: BetaManagedAgentsMultiagentWorkflowsEnabledType;
   /** Whether a run's plan can define inline agents, which are not saved. */
   inline_agents: BetaManagedAgentsMultiagentInlineAgents;
   /** Predefined agents, which are saved agents that a run's plan can use, each resolved to a specific version. */
   predefined_agents: BetaManagedAgentsMultiagentWorkflowsEnabledPredefinedAgentsList;
 }
+export type BetaManagedAgentsMultiagentWorkflowsDisabledType = "disabled";
 /** The agent cannot start workflow runs. */
-export type BetaManagedAgentsMultiagentWorkflowsDisabled = BetaManagedAgentsEffortLow;
+export interface BetaManagedAgentsMultiagentWorkflowsDisabled {
+  type: BetaManagedAgentsMultiagentWorkflowsDisabledType;
+}
 /** Whether the agent can start workflow runs. */
 export type BetaManagedAgentsMultiagentWorkflows =
   | BetaManagedAgentsMultiagentWorkflowsEnabled
-  | BetaManagedAgentsEffortLow;
+  | BetaManagedAgentsMultiagentWorkflowsDisabled;
+export type BetaManagedAgentsMultiagentSubagentsEnabledType = "enabled";
 /** Predefined agents, which are saved agents that this agent can spawn as session threads, each resolved to a specific version. */
 export type BetaManagedAgentsMultiagentSubagentsEnabledPredefinedAgentsList =
   Array<BetaManagedAgentsAgentReference>;
 /** The agent can spawn session threads. */
 export interface BetaManagedAgentsMultiagentSubagentsEnabled {
-  type: string;
+  type: BetaManagedAgentsMultiagentSubagentsEnabledType;
   /** Whether the agent can define inline agents, which are not saved, when it spawns session threads. */
   inline_agents: BetaManagedAgentsMultiagentInlineAgents;
   /** Predefined agents, which are saved agents that this agent can spawn as session threads, each resolved to a specific version. */
   predefined_agents: BetaManagedAgentsMultiagentSubagentsEnabledPredefinedAgentsList;
 }
+export type BetaManagedAgentsMultiagentSubagentsDisabledType = "disabled";
 /** The agent cannot spawn session threads. */
-export type BetaManagedAgentsMultiagentSubagentsDisabled = BetaManagedAgentsEffortLow;
+export interface BetaManagedAgentsMultiagentSubagentsDisabled {
+  type: BetaManagedAgentsMultiagentSubagentsDisabledType;
+}
 /** Whether the agent can spawn session threads. */
 export type BetaManagedAgentsMultiagentSubagents =
   | BetaManagedAgentsMultiagentSubagentsEnabled
-  | BetaManagedAgentsEffortLow;
+  | BetaManagedAgentsMultiagentSubagentsDisabled;
+export type BetaManagedAgentsMultiagentAdvisorEnabledType = "enabled";
 /** The session's primary thread can consult `model` mid-turn. */
-export type BetaManagedAgentsMultiagentAdvisorEnabled = BetaManagedAgentsAdvisor;
+export interface BetaManagedAgentsMultiagentAdvisorEnabled {
+  type: BetaManagedAgentsMultiagentAdvisorEnabledType;
+  /** The advisor model id. */
+  model: string;
+}
+export type BetaManagedAgentsMultiagentAdvisorDisabledType = "disabled";
 /** The agent has no advisor. */
-export type BetaManagedAgentsMultiagentAdvisorDisabled = BetaManagedAgentsEffortLow;
+export interface BetaManagedAgentsMultiagentAdvisorDisabled {
+  type: BetaManagedAgentsMultiagentAdvisorDisabledType;
+}
 /** Whether the session's primary thread can consult an advisor model. */
 export type BetaManagedAgentsMultiagentAdvisor =
-  | BetaManagedAgentsAdvisor
-  | BetaManagedAgentsEffortLow;
+  | BetaManagedAgentsMultiagentAdvisorEnabled
+  | BetaManagedAgentsMultiagentAdvisorDisabled;
 /** Resolved multiagent configuration with three members, each enabled or disabled on its own. */
 export interface BetaManagedAgentsMultiagent20261001 {
-  type: string;
+  type: BetaManagedAgentsMultiagent20261001Type;
   /** Whether the agent can start workflow runs. */
   workflows: BetaManagedAgentsMultiagentWorkflows;
   /** Whether the agent can spawn session threads. */
@@ -432,21 +546,25 @@ export interface BetaManagedAgentsMultiagent20261001 {
 export type BetaManagedAgentsMultiagent =
   | BetaManagedAgentsMultiagentCoordinator
   | BetaManagedAgentsMultiagent20261001;
+export type BetaManagedAgentsAwsRoleExecutionIdentityType = "aws_role";
 /** An AWS IAM role principal as returned in API responses. */
 export interface BetaManagedAgentsAwsRoleExecutionIdentity {
-  type: string;
+  type: BetaManagedAgentsAwsRoleExecutionIdentityType;
   /** The IAM role's ARN. */
   role_arn: string;
 }
+export type BetaManagedAgentsServiceAccountExecutionIdentityType = "service_account";
 /** The Anthropic-managed service account as returned in API responses. */
-export type BetaManagedAgentsServiceAccountExecutionIdentity = BetaManagedAgentsEffortLow;
+export interface BetaManagedAgentsServiceAccountExecutionIdentity {
+  type: BetaManagedAgentsServiceAccountExecutionIdentityType;
+}
 /** Execution principal for runs of this agent as returned in API responses. */
 export type BetaManagedAgentsExecutionIdentity =
   | BetaManagedAgentsAwsRoleExecutionIdentity
-  | BetaManagedAgentsEffortLow;
+  | BetaManagedAgentsServiceAccountExecutionIdentity;
 /** A Managed Agents `agent`. */
 export interface BetaManagedAgentsAgent {
-  type: string;
+  type: BetaManagedAgentsAgentType;
   id: string;
   /** The agent's current version. Starts at 1 and increments when the agent is modified. */
   version: number;
@@ -467,11 +585,13 @@ export interface BetaManagedAgentsAgent {
   /** Execution principal for runs of this agent. Always present; `{"type": "service_account"}` when runs carry no customer-named principal. */
   execution_identity: BetaManagedAgentsExecutionIdentity;
 }
-/** This endpoint is in beta: requests must send `managed-agents-2026-04-01` in this header. */
 export type CreateAgentRequestAnthropicBetaList = Array<AnthropicBeta>;
 /** How hard Claude works on each turn. Higher levels favor reasoning depth over latency. Not all models accept every level; invalid combinations are rejected at create time. */
 export type BetaManagedAgentsEffortLevel = "low" | "medium" | "high" | "xhigh" | "max";
-export type BetaManagedAgentsEffortParams = BetaManagedAgentsEffortLevel | BetaManagedAgentsEffort;
+export type BetaManagedAgentsEffortParams =
+  | BetaManagedAgentsEffortLevel
+  | (string & {})
+  | BetaManagedAgentsEffort;
 /** An object that defines additional configuration control over model use */
 export interface BetaManagedAgentsModelConfigParams {
   id: BetaManagedAgentsModel;
@@ -485,6 +605,7 @@ export interface BetaManagedAgentsModelConfigParams {
 export type BetaManagedAgentsModelParams =
   | BetaManagedAgentsModel
   | BetaManagedAgentsModelConfigParams;
+export type BetaManagedAgentsAgentToolset20260401ParamsType = "agent_toolset_20260401";
 /** Default configuration for all tools in a toolset. */
 export interface BetaManagedAgentsAgentToolsetDefaultConfigParams {
   /** Whether tools are enabled and available to Claude by default. Defaults to true if not specified. */
@@ -492,66 +613,87 @@ export interface BetaManagedAgentsAgentToolsetDefaultConfigParams {
   /** Default permission policy for tools. Controls whether tool calls are auto-approved or require confirmation. */
   permission_policy?: BetaManagedAgentsPermissionPolicy | null | undefined;
 }
+export type BetaManagedAgentsBashToolConfigParamsType = "bash";
+/** Must be "bash". */
+export type BetaManagedAgentsBashToolConfigParamsName = "bash";
 /** Configuration override for the bash tool. */
 export interface BetaManagedAgentsBashToolConfigParams {
-  type?: string | undefined;
+  type?: BetaManagedAgentsBashToolConfigParamsType | (string & {}) | undefined;
   /** Must be "bash". */
-  name: string;
+  name: BetaManagedAgentsBashToolConfigParamsName;
   /** Whether this tool is enabled and available to Claude. Overrides the default_config setting. */
   enabled?: boolean | null | undefined;
   /** Permission policy for this tool. Controls whether tool calls are auto-approved or require confirmation. */
   permission_policy?: BetaManagedAgentsPermissionPolicy | null | undefined;
 }
+export type BetaManagedAgentsEditToolConfigParamsType = "edit";
+/** Must be "edit". */
+export type BetaManagedAgentsEditToolConfigParamsName = "edit";
 /** Configuration override for the edit tool. */
 export interface BetaManagedAgentsEditToolConfigParams {
-  type?: string | undefined;
+  type?: BetaManagedAgentsEditToolConfigParamsType | (string & {}) | undefined;
   /** Must be "edit". */
-  name: string;
+  name: BetaManagedAgentsEditToolConfigParamsName;
   /** Whether this tool is enabled and available to Claude. Overrides the default_config setting. */
   enabled?: boolean | null | undefined;
   /** Permission policy for this tool. Controls whether tool calls are auto-approved or require confirmation. */
   permission_policy?: BetaManagedAgentsPermissionPolicy | null | undefined;
 }
+export type BetaManagedAgentsReadToolConfigParamsType = "read";
+/** Must be "read". */
+export type BetaManagedAgentsReadToolConfigParamsName = "read";
 /** Configuration override for the read tool. */
 export interface BetaManagedAgentsReadToolConfigParams {
-  type?: string | undefined;
+  type?: BetaManagedAgentsReadToolConfigParamsType | (string & {}) | undefined;
   /** Must be "read". */
-  name: string;
+  name: BetaManagedAgentsReadToolConfigParamsName;
   /** Whether this tool is enabled and available to Claude. Overrides the default_config setting. */
   enabled?: boolean | null | undefined;
   /** Permission policy for this tool. Controls whether tool calls are auto-approved or require confirmation. */
   permission_policy?: BetaManagedAgentsPermissionPolicy | null | undefined;
 }
+export type BetaManagedAgentsWriteToolConfigParamsType = "write";
+/** Must be "write". */
+export type BetaManagedAgentsWriteToolConfigParamsName = "write";
 /** Configuration override for the write tool. */
 export interface BetaManagedAgentsWriteToolConfigParams {
-  type?: string | undefined;
+  type?: BetaManagedAgentsWriteToolConfigParamsType | (string & {}) | undefined;
   /** Must be "write". */
-  name: string;
+  name: BetaManagedAgentsWriteToolConfigParamsName;
   /** Whether this tool is enabled and available to Claude. Overrides the default_config setting. */
   enabled?: boolean | null | undefined;
   /** Permission policy for this tool. Controls whether tool calls are auto-approved or require confirmation. */
   permission_policy?: BetaManagedAgentsPermissionPolicy | null | undefined;
 }
+export type BetaManagedAgentsGlobToolConfigParamsType = "glob";
+/** Must be "glob". */
+export type BetaManagedAgentsGlobToolConfigParamsName = "glob";
 /** Configuration override for the glob tool. */
 export interface BetaManagedAgentsGlobToolConfigParams {
-  type?: string | undefined;
+  type?: BetaManagedAgentsGlobToolConfigParamsType | (string & {}) | undefined;
   /** Must be "glob". */
-  name: string;
+  name: BetaManagedAgentsGlobToolConfigParamsName;
   /** Whether this tool is enabled and available to Claude. Overrides the default_config setting. */
   enabled?: boolean | null | undefined;
   /** Permission policy for this tool. Controls whether tool calls are auto-approved or require confirmation. */
   permission_policy?: BetaManagedAgentsPermissionPolicy | null | undefined;
 }
+export type BetaManagedAgentsGrepToolConfigParamsType = "grep";
+/** Must be "grep". */
+export type BetaManagedAgentsGrepToolConfigParamsName = "grep";
 /** Configuration override for the grep tool. */
 export interface BetaManagedAgentsGrepToolConfigParams {
-  type?: string | undefined;
+  type?: BetaManagedAgentsGrepToolConfigParamsType | (string & {}) | undefined;
   /** Must be "grep". */
-  name: string;
+  name: BetaManagedAgentsGrepToolConfigParamsName;
   /** Whether this tool is enabled and available to Claude. Overrides the default_config setting. */
   enabled?: boolean | null | undefined;
   /** Permission policy for this tool. Controls whether tool calls are auto-approved or require confirmation. */
   permission_policy?: BetaManagedAgentsPermissionPolicy | null | undefined;
 }
+export type BetaManagedAgentsWebFetchToolConfigParamsType = "web_fetch";
+/** Must be "web_fetch". */
+export type BetaManagedAgentsWebFetchToolConfigParamsName = "web_fetch";
 /** Only fetch URLs whose host is one of these domains or a subdomain of one. Each entry is a plain hostname like "docs.example.com" (no scheme, port, or path). At most 64 entries; an empty list is rejected (omit the field instead). Cannot be combined with blocked_domains. */
 export type BetaManagedAgentsWebFetchToolConfigParamsAllowedDomainsList = Array<string>;
 /** Never fetch URLs whose host is one of these domains or a subdomain of one. Each entry is a plain hostname like "ads.example.com" (no scheme, port, or path). At most 64 entries; an empty list is rejected (omit the field instead). Cannot be combined with allowed_domains. */
@@ -561,10 +703,12 @@ export type BetaManagedAgentsWebFetchUrlSourceShorthand = "all" | "none";
 /** Whether URLs in the text of user messages may be fetched. Accepts the string "all" or "none", or the object {"type": "all"} or {"type": "none"}. Responses use the object form. */
 export type BetaManagedAgentsWebFetchUrlSourceUserInputParams =
   | BetaManagedAgentsWebFetchUrlSourceShorthand
+  | (string & {})
   | BetaManagedAgentsWebFetchUrlSourceUserInput;
 /** Which tools' results contribute URLs that may be fetched. Accepts the string "all" or "none", or an object whose type is "all", "none", "only" or "except". Responses use the object form. */
 export type BetaManagedAgentsWebFetchUrlSourceToolFilterParams =
   | BetaManagedAgentsWebFetchUrlSourceShorthand
+  | (string & {})
   | BetaManagedAgentsWebFetchUrlSourceToolFilter;
 /** Which sources contribute URLs the web_fetch tool may fetch. When web_fetch is limited to URLs the conversation has already shown the model (in a user message, a custom tool's result, or an earlier web_search or web_fetch result), each key narrows one of those sources and defaults to "all". Setting all three keys to "none" is rejected. */
 export interface BetaManagedAgentsWebFetchUrlSourcesParams {
@@ -577,9 +721,9 @@ export interface BetaManagedAgentsWebFetchUrlSourcesParams {
 }
 /** Configuration override for the web_fetch tool. */
 export interface BetaManagedAgentsWebFetchToolConfigParams {
-  type?: string | undefined;
+  type?: BetaManagedAgentsWebFetchToolConfigParamsType | (string & {}) | undefined;
   /** Must be "web_fetch". */
-  name: string;
+  name: BetaManagedAgentsWebFetchToolConfigParamsName;
   /** Whether this tool is enabled and available to Claude. Overrides the default_config setting. */
   enabled?: boolean | null | undefined;
   /** Permission policy for this tool. Controls whether tool calls are auto-approved or require confirmation. */
@@ -593,15 +737,18 @@ export interface BetaManagedAgentsWebFetchToolConfigParams {
   /** Which sources contribute URLs the tool may fetch. Omit to allow every source. */
   url_sources?: BetaManagedAgentsWebFetchUrlSourcesParams | null | undefined;
 }
+export type BetaManagedAgentsWebSearchToolConfigParamsType = "web_search";
+/** Must be "web_search". */
+export type BetaManagedAgentsWebSearchToolConfigParamsName = "web_search";
 /** Only return search results whose host is one of these domains or a subdomain of one. Each entry is a plain hostname like "docs.example.com" (no scheme or port; an optional path suffix is accepted). At most 64 entries; an empty list is rejected (omit the field instead). Cannot be combined with blocked_domains. */
 export type BetaManagedAgentsWebSearchToolConfigParamsAllowedDomainsList = Array<string>;
 /** Never return search results whose host is one of these domains or a subdomain of one. Each entry is a plain hostname like "ads.example.com" (no scheme or port; an optional path suffix is accepted). At most 64 entries; an empty list is rejected (omit the field instead). Cannot be combined with allowed_domains. */
 export type BetaManagedAgentsWebSearchToolConfigParamsBlockedDomainsList = Array<string>;
 /** Configuration override for the web_search tool. */
 export interface BetaManagedAgentsWebSearchToolConfigParams {
-  type?: string | undefined;
+  type?: BetaManagedAgentsWebSearchToolConfigParamsType | (string & {}) | undefined;
   /** Must be "web_search". */
-  name: string;
+  name: BetaManagedAgentsWebSearchToolConfigParamsName;
   /** Whether this tool is enabled and available to Claude. Overrides the default_config setting. */
   enabled?: boolean | null | undefined;
   /** Permission policy for this tool. Controls whether tool calls are auto-approved or require confirmation. */
@@ -628,12 +775,13 @@ export type BetaManagedAgentsAgentToolset20260401ParamsConfigsList =
   Array<BetaManagedAgentsAgentToolConfigUnionParams>;
 /** Configuration for built-in agent tools. Use this to enable or disable groups of tools available to the agent. */
 export interface BetaManagedAgentsAgentToolset20260401Params {
-  type: string;
+  type: BetaManagedAgentsAgentToolset20260401ParamsType;
   /** Default configuration applied to all tools in this set. */
   default_config?: BetaManagedAgentsAgentToolsetDefaultConfigParams | null | undefined;
   /** Per-tool configuration overrides. */
   configs?: BetaManagedAgentsAgentToolset20260401ParamsConfigsList | undefined;
 }
+export type BetaManagedAgentsMCPToolsetParamsType = "mcp_toolset";
 /** Default configuration for all tools from an MCP server. */
 export interface BetaManagedAgentsMCPToolsetDefaultConfigParams {
   /** Whether tools are enabled by default. Defaults to true if not specified. */
@@ -655,7 +803,7 @@ export type BetaManagedAgentsMCPToolsetParamsConfigsList =
   Array<BetaManagedAgentsMCPToolConfigParams>;
 /** Configuration for tools from an MCP server defined in `mcp_servers`. */
 export interface BetaManagedAgentsMCPToolsetParams {
-  type: string;
+  type: BetaManagedAgentsMCPToolsetParamsType;
   /** Name of the MCP server. Must match a server name from the mcp_servers array. 1-255 characters. */
   mcp_server_name: string;
   /** Default configuration for all tools from this server. */
@@ -663,9 +811,10 @@ export interface BetaManagedAgentsMCPToolsetParams {
   /** Per-tool configuration overrides. */
   configs?: BetaManagedAgentsMCPToolsetParamsConfigsList | undefined;
 }
+export type BetaManagedAgentsCustomToolParamsType = "custom";
 /** A custom tool that the API client runs rather than the agent. Calls reach the client as `agent.custom_tool_use` events, and each event says what the client does next. The tool's `permission_policy` sets how the server decides each call: it allows the call (`always_allow`), asks for a `user.tool_confirmation` first (`always_ask`), or judges each call and can allow it, ask or refuse it (`auto`). */
 export interface BetaManagedAgentsCustomToolParams {
-  type: string;
+  type: BetaManagedAgentsCustomToolParamsType;
   /** Unique name for the tool. 1-128 characters; letters, digits, underscores, and hyphens. */
   name: string;
   /** Description of what the tool does, shown to the agent to help it decide when to use the tool. */
@@ -682,9 +831,10 @@ export type BetaManagedAgentsAgentToolParams =
   | BetaManagedAgentsCustomToolParams;
 /** Tool configurations available to the agent. Maximum of 256 tools across all toolsets allowed. */
 export type CreateAgentRequestToolsList = Array<BetaManagedAgentsAgentToolParams>;
+export type BetaManagedAgentsURLMCPServerParamsType = "url";
 /** URL-based MCP server connection. */
 export interface BetaManagedAgentsURLMCPServerParams {
-  type: string;
+  type: BetaManagedAgentsURLMCPServerParamsType | (string & {});
   /** Unique name for this server, referenced by mcp_toolset configurations. 1-255 characters. */
   name: string;
   /** Endpoint URL for the MCP server. */
@@ -692,17 +842,19 @@ export interface BetaManagedAgentsURLMCPServerParams {
 }
 /** MCP servers this agent connects to. Maximum 20. Names must be unique within the array. Every server must be referenced by an `mcp_toolset` in `tools`; unreferenced servers are rejected. See the [MCP connector guide](https://platform.claude.com/docs/en/managed-agents/mcp-connector). */
 export type CreateAgentRequestMcpServersList = Array<BetaManagedAgentsURLMCPServerParams>;
+export type BetaManagedAgentsAnthropicSkillParamsType = "anthropic";
 /** An Anthropic-managed skill. */
 export interface BetaManagedAgentsAnthropicSkillParams {
-  type: string;
+  type: BetaManagedAgentsAnthropicSkillParamsType;
   /** Identifier of the Anthropic skill (e.g., "xlsx"). */
   skill_id: string;
   /** Version to pin. Defaults to latest if omitted. */
   version?: string | null | undefined;
 }
+export type BetaManagedAgentsCustomSkillParamsType = "custom";
 /** A user-created custom skill. */
 export interface BetaManagedAgentsCustomSkillParams {
-  type: string;
+  type: BetaManagedAgentsCustomSkillParamsType;
   /** Tagged ID of the custom skill (e.g., "skill_01XJ5..."). */
   skill_id: string;
   /** Version to pin. Defaults to latest if omitted. */
@@ -716,25 +868,31 @@ export type BetaManagedAgentsSkillParams =
 export type CreateAgentRequestSkillsList = Array<BetaManagedAgentsSkillParams>;
 /** Arbitrary key-value metadata. Maximum 16 pairs, keys up to 64 chars, values up to 512 chars. */
 export type CreateAgentRequestMetadataMap = { [key: string]: string | undefined };
+export type BetaManagedAgentsMultiagentCoordinatorParamsType = "coordinator";
+export type BetaManagedAgentsAgentParamsType = "agent";
 /** Specification for an Agent. Provide a specific `version` or use the short-form `agent="agent_id"` for the most recent version */
 export interface BetaManagedAgentsAgentParams {
-  type: string;
+  type: BetaManagedAgentsAgentParamsType;
   /** The `agent` ID. */
   id: string;
   /** The specific `agent` version to use. Omit to use the latest version. Must be at least 1 if specified. */
   version?: number | undefined;
 }
+export type BetaManagedAgentsMultiagentSelfParamsType = "self";
 /** Sentinel roster entry meaning "the agent that owns this configuration". Resolved server-side to a concrete agent reference. */
-export type BetaManagedAgentsMultiagentSelfParams = BetaManagedAgentsEffortLow;
+export interface BetaManagedAgentsMultiagentSelfParams {
+  type: BetaManagedAgentsMultiagentSelfParamsType;
+}
+export type BetaManagedAgentsAdvisorParamsType = "advisor";
 /** Platform advisor roster entry: a model the session's primary thread may consult mid-turn. At most one per roster; the entry occupies the roster name `anthropic.advisor`. */
 export interface BetaManagedAgentsAdvisorParams {
-  type: string;
+  type: BetaManagedAgentsAdvisorParamsType;
   /** A Claude model id. The model must be permitted as an advisor for this agent's model. */
   model: string;
 }
 export type BetaManagedAgentsMultiagentRosterEntryParamsCase1 =
   | BetaManagedAgentsAgentParams
-  | BetaManagedAgentsEffortLow
+  | BetaManagedAgentsMultiagentSelfParams
   | BetaManagedAgentsAdvisorParams;
 /** An entry in a multiagent roster: an agent ID string, a versioned agent reference, or `self`. */
 export type BetaManagedAgentsMultiagentRosterEntryParams =
@@ -745,21 +903,29 @@ export type BetaManagedAgentsMultiagentCoordinatorParamsAgentsList =
   Array<BetaManagedAgentsMultiagentRosterEntryParams>;
 /** Recommendation: use `multiagent_20261001` instead of `coordinator`. A coordinator topology: the session's primary thread orchestrates work by spawning session threads, each running an agent drawn from the `agents` roster. */
 export interface BetaManagedAgentsMultiagentCoordinatorParams {
-  type: string;
+  type: BetaManagedAgentsMultiagentCoordinatorParamsType;
   /** Agents the coordinator may spawn as session threads. 1-20 entries. Each entry is an agent ID string, a versioned `{"type":"agent","id","version"}` reference, or `{"type":"self"}` to allow recursive self-invocation. Entries must reference distinct agents (after resolving `self` and string forms); at most one `self`. Referenced agents must exist, must not be archived, and must not themselves have `multiagent` set (depth limit 1). */
   agents: BetaManagedAgentsMultiagentCoordinatorParamsAgentsList;
 }
+export type BetaManagedAgentsMultiagent20261001ParamsType = "multiagent_20261001";
+export type BetaManagedAgentsMultiagentWorkflowsEnabledParamsType = "enabled";
+export type BetaManagedAgentsMultiagentInlineAgentsEnabledParamsType = "enabled";
 /** The agent can define inline agents. */
-export type BetaManagedAgentsMultiagentInlineAgentsEnabledParams = BetaManagedAgentsEffortLow;
+export interface BetaManagedAgentsMultiagentInlineAgentsEnabledParams {
+  type: BetaManagedAgentsMultiagentInlineAgentsEnabledParamsType;
+}
+export type BetaManagedAgentsMultiagentInlineAgentsDisabledParamsType = "disabled";
 /** The agent cannot define inline agents. */
-export type BetaManagedAgentsMultiagentInlineAgentsDisabledParams = BetaManagedAgentsEffortLow;
+export interface BetaManagedAgentsMultiagentInlineAgentsDisabledParams {
+  type: BetaManagedAgentsMultiagentInlineAgentsDisabledParamsType;
+}
 /** Whether the agent can define inline agents. The agent defines an inline agent itself, in a workflow run's plan or when it spawns a session thread, and the inline agent is not saved. */
 export type BetaManagedAgentsMultiagentInlineAgentsParams =
-  | BetaManagedAgentsEffortLow
-  | BetaManagedAgentsEffortLow;
+  | BetaManagedAgentsMultiagentInlineAgentsEnabledParams
+  | BetaManagedAgentsMultiagentInlineAgentsDisabledParams;
 export type BetaManagedAgentsMultiagentPredefinedAgentParamsCase1 =
   | BetaManagedAgentsAgentParams
-  | BetaManagedAgentsEffortLow;
+  | BetaManagedAgentsMultiagentSelfParams;
 /** One agent in a `predefined_agents` list. It is an agent ID string, an `agent` reference with an optional `version`, or `self` for the agent that owns this configuration. */
 export type BetaManagedAgentsMultiagentPredefinedAgentParams =
   | string
@@ -768,7 +934,7 @@ export type BetaManagedAgentsMultiagentWorkflowsEnabledParamsPredefinedAgentsLis
   Array<BetaManagedAgentsMultiagentPredefinedAgentParams>;
 /** The agent can start workflow runs. Each run follows a plan, a program that the agent writes. A plan can use predefined agents, which are the saved agents in `predefined_agents`, and inline agents, which it defines itself and which are not saved. If `inline_agents` is disabled, `predefined_agents` must name at least one agent. */
 export interface BetaManagedAgentsMultiagentWorkflowsEnabledParams {
-  type: string;
+  type: BetaManagedAgentsMultiagentWorkflowsEnabledParamsType;
   /** Whether a run's plan can define inline agents. Defaults to enabled. */
   inline_agents?: BetaManagedAgentsMultiagentInlineAgentsParams | null | undefined;
   /** Predefined agents that a run's plan can use. At most 20. Defaults to null. Null and an empty list both mean no predefined agents. This list is separate from `subagents.predefined_agents`, and an agent in one list is not added to the other. */
@@ -777,17 +943,21 @@ export interface BetaManagedAgentsMultiagentWorkflowsEnabledParams {
     | null
     | undefined;
 }
+export type BetaManagedAgentsMultiagentWorkflowsDisabledParamsType = "disabled";
 /** The agent cannot start workflow runs. */
-export type BetaManagedAgentsMultiagentWorkflowsDisabledParams = BetaManagedAgentsEffortLow;
+export interface BetaManagedAgentsMultiagentWorkflowsDisabledParams {
+  type: BetaManagedAgentsMultiagentWorkflowsDisabledParamsType;
+}
 /** Whether the agent can start workflow runs. */
 export type BetaManagedAgentsMultiagentWorkflowsParams =
   | BetaManagedAgentsMultiagentWorkflowsEnabledParams
-  | BetaManagedAgentsEffortLow;
+  | BetaManagedAgentsMultiagentWorkflowsDisabledParams;
+export type BetaManagedAgentsMultiagentSubagentsEnabledParamsType = "enabled";
 export type BetaManagedAgentsMultiagentSubagentsEnabledParamsPredefinedAgentsList =
   Array<BetaManagedAgentsMultiagentPredefinedAgentParams>;
 /** The agent can spawn session threads. Each thread runs a predefined agent, which is a saved agent in `predefined_agents`, or an inline agent, which the agent defines when it spawns the thread and which is not saved. If `inline_agents` is disabled, `predefined_agents` must name at least one agent. */
 export interface BetaManagedAgentsMultiagentSubagentsEnabledParams {
-  type: string;
+  type: BetaManagedAgentsMultiagentSubagentsEnabledParamsType;
   /** Whether the agent can define inline agents when it spawns session threads. Defaults to enabled. */
   inline_agents?: BetaManagedAgentsMultiagentInlineAgentsParams | null | undefined;
   /** Predefined agents that this agent can spawn as session threads. At most 20. Defaults to null. Null and an empty list both mean no predefined agents. This list is separate from `workflows.predefined_agents`, and an agent in one list is not added to the other. */
@@ -796,23 +966,34 @@ export interface BetaManagedAgentsMultiagentSubagentsEnabledParams {
     | null
     | undefined;
 }
+export type BetaManagedAgentsMultiagentSubagentsDisabledParamsType = "disabled";
 /** The agent cannot spawn session threads. */
-export type BetaManagedAgentsMultiagentSubagentsDisabledParams = BetaManagedAgentsEffortLow;
+export interface BetaManagedAgentsMultiagentSubagentsDisabledParams {
+  type: BetaManagedAgentsMultiagentSubagentsDisabledParamsType;
+}
 /** Whether the agent can spawn session threads. */
 export type BetaManagedAgentsMultiagentSubagentsParams =
   | BetaManagedAgentsMultiagentSubagentsEnabledParams
-  | BetaManagedAgentsEffortLow;
+  | BetaManagedAgentsMultiagentSubagentsDisabledParams;
+export type BetaManagedAgentsMultiagentAdvisorEnabledParamsType = "enabled";
 /** The session's primary thread can consult `model` mid-turn. */
-export type BetaManagedAgentsMultiagentAdvisorEnabledParams = BetaManagedAgentsAdvisorParams;
+export interface BetaManagedAgentsMultiagentAdvisorEnabledParams {
+  type: BetaManagedAgentsMultiagentAdvisorEnabledParamsType;
+  /** A Claude model id. The model must be permitted as an advisor for this agent's model. */
+  model: string;
+}
+export type BetaManagedAgentsMultiagentAdvisorDisabledParamsType = "disabled";
 /** The agent has no advisor. */
-export type BetaManagedAgentsMultiagentAdvisorDisabledParams = BetaManagedAgentsEffortLow;
+export interface BetaManagedAgentsMultiagentAdvisorDisabledParams {
+  type: BetaManagedAgentsMultiagentAdvisorDisabledParamsType;
+}
 /** Whether the session's primary thread can consult an advisor model. */
 export type BetaManagedAgentsMultiagentAdvisorParams =
-  | BetaManagedAgentsAdvisorParams
-  | BetaManagedAgentsEffortLow;
+  | BetaManagedAgentsMultiagentAdvisorEnabledParams
+  | BetaManagedAgentsMultiagentAdvisorDisabledParams;
 /** Multiagent configuration with three members, each enabled or disabled on its own. On an update, if the agent's stored `multiagent` also has type `multiagent_20261001`, this configuration is merged into the stored one, level by level, instead of replacing it. A key that the update omits keeps its stored value. A key sent as null takes its default, on create as well, so `"workflows": null` enables workflows. An object sent with a `type` other than the stored one replaces the stored object, and the keys that it omits take their defaults. A `predefined_agents` list that is sent replaces the stored list. Every object that is sent needs its `type`, and an enabled `advisor` needs its `model`. Other validation applies to the merged result. */
 export interface BetaManagedAgentsMultiagent20261001Params {
-  type: string;
+  type: BetaManagedAgentsMultiagent20261001ParamsType;
   /** Whether the agent can start workflow runs. Defaults to enabled. */
   workflows?: BetaManagedAgentsMultiagentWorkflowsParams | null | undefined;
   /** Whether the agent can spawn session threads. Defaults to enabled. */
@@ -824,18 +1005,22 @@ export interface BetaManagedAgentsMultiagent20261001Params {
 export type BetaManagedAgentsMultiagentParams =
   | BetaManagedAgentsMultiagentCoordinatorParams
   | BetaManagedAgentsMultiagent20261001Params;
+export type BetaManagedAgentsAwsRoleExecutionIdentityParamsType = "aws_role";
 /** An AWS IAM role principal. */
 export interface BetaManagedAgentsAwsRoleExecutionIdentityParams {
-  type: string;
+  type: BetaManagedAgentsAwsRoleExecutionIdentityParamsType;
   /** The IAM role's ARN, e.g. "arn:aws:iam::123456789012:role/my-agent-runner". Maximum 2048 characters. */
   role_arn: string;
 }
+export type BetaManagedAgentsServiceAccountExecutionIdentityParamsType = "service_account";
 /** The Anthropic-managed service account -- the default execution principal. Carries no identifier. */
-export type BetaManagedAgentsServiceAccountExecutionIdentityParams = BetaManagedAgentsEffortLow;
+export interface BetaManagedAgentsServiceAccountExecutionIdentityParams {
+  type: BetaManagedAgentsServiceAccountExecutionIdentityParamsType;
+}
 /** Execution principal for runs of this agent: `service_account` (the default) or `aws_role`. */
 export type BetaManagedAgentsExecutionIdentityParams =
   | BetaManagedAgentsAwsRoleExecutionIdentityParams
-  | BetaManagedAgentsEffortLow;
+  | BetaManagedAgentsServiceAccountExecutionIdentityParams;
 export interface CreateAgentRequest {
   /** The version of the Claude API you want to use. Read more about versioning and our version history [here](https://platform.claude.com/docs/en/api/versioning). */
   anthropicVersion?: string | undefined;
@@ -864,7 +1049,6 @@ export interface CreateAgentRequest {
   /** Execution principal for runs of this agent. Omitting it, sending null, or sending `{"type": "service_account"}` stores the default. */
   execution_identity?: BetaManagedAgentsExecutionIdentityParams | null | undefined;
 }
-/** This endpoint is in beta: requests must send `managed-agents-2026-04-01` in this header. */
 export type GetAgentRequestAnthropicBetaList = Array<AnthropicBeta>;
 export interface GetAgentRequest {
   /** Unique identifier of the agent to retrieve. */
@@ -878,7 +1062,6 @@ export interface GetAgentRequest {
   /** Optional header to select the Workspace for this request. The value is a Workspace ID (for example, `wrkspc_011CZkZaBF1tNoB5wlCeusgy`). Only needed for credentials that can act on more than one Workspace. A credential that belongs to a specific Workspace may omit it; if sent, it must match that Workspace. */
   anthropicWorkspaceId?: string | undefined;
 }
-/** This endpoint is in beta: requests must send `managed-agents-2026-04-01` in this header. */
 export type ListAgentsRequestAnthropicBetaList = Array<AnthropicBeta>;
 export interface ListAgentsRequest {
   /** Maximum results per page. Default 20, maximum 100. */
@@ -907,7 +1090,6 @@ export interface BetaManagedAgentsListAgents {
   /** Opaque cursor for the next page. Null when no more results. */
   next_page?: string | null | undefined;
 }
-/** This endpoint is in beta: requests must send `managed-agents-2026-04-01` in this header. */
 export type ListAgentVersionsRequestAnthropicBetaList = Array<AnthropicBeta>;
 export interface ListAgentVersionsRequest {
   /** Agent ID to list versions for. */
@@ -932,7 +1114,6 @@ export interface BetaManagedAgentsListAgentVersions {
   /** Opaque cursor for the next page. Null when no more results. */
   next_page?: string | null | undefined;
 }
-/** This endpoint is in beta: requests must send `managed-agents-2026-04-01` in this header. */
 export type UpdateAgentRequestAnthropicBetaList = Array<AnthropicBeta>;
 export type UpdateAgentRequestToolsList = Array<BetaManagedAgentsAgentToolParams>;
 export type UpdateAgentRequestMcpServersList = Array<BetaManagedAgentsURLMCPServerParams>;
@@ -979,7 +1160,7 @@ export const archiveAgent: API.OperationMethod<
   AnthropicOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(0, __c0, 0) as any as S.Schema<ArchiveAgentRequest>,
-  output: __S(15, __c1, 7) as any as S.Schema<BetaManagedAgentsAgent>,
+  output: __S(79, __c2, 15) as any as S.Schema<BetaManagedAgentsAgent>,
   errors: [],
   serviceErrors: AnthropicServiceErrors,
   protocol: AnthropicProtocol,
@@ -996,8 +1177,8 @@ export const createAgent: API.OperationMethod<
   CreateAgentError,
   AnthropicOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(16, __c2, 0) as any as S.Schema<CreateAgentRequest>,
-  output: __S(15, __c1, 7) as any as S.Schema<BetaManagedAgentsAgent>,
+  input: __S(96, __c3, 0) as any as S.Schema<CreateAgentRequest>,
+  output: __S(79, __c2, 15) as any as S.Schema<BetaManagedAgentsAgent>,
   errors: [],
   serviceErrors: AnthropicServiceErrors,
   protocol: AnthropicProtocol,
@@ -1014,8 +1195,8 @@ export const getAgent: API.OperationMethod<
   GetAgentError,
   AnthropicOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(32, __c4, 0) as any as S.Schema<GetAgentRequest>,
-  output: __S(15, __c1, 7) as any as S.Schema<BetaManagedAgentsAgent>,
+  input: __S(192, __c6, 0) as any as S.Schema<GetAgentRequest>,
+  output: __S(79, __c2, 15) as any as S.Schema<BetaManagedAgentsAgent>,
   errors: [],
   serviceErrors: AnthropicServiceErrors,
   protocol: AnthropicProtocol,
@@ -1034,8 +1215,8 @@ export const listAgents: API.PaginatedOperationMethod<
   BetaManagedAgentsAgent
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(40, __c5, 0) as any as S.Schema<ListAgentsRequest>,
-    output: __S(49, __c6, 1) as any as S.Schema<BetaManagedAgentsListAgents>,
+    input: __S(224, __c7, 0) as any as S.Schema<ListAgentsRequest>,
+    output: __S(257, __c8, 1) as any as S.Schema<BetaManagedAgentsListAgents>,
     errors: [],
     serviceErrors: AnthropicServiceErrors,
     protocol: AnthropicProtocol,
@@ -1063,8 +1244,8 @@ export const listAgentVersions: API.PaginatedOperationMethod<
   BetaManagedAgentsAgent
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(56, __c7, 0) as any as S.Schema<ListAgentVersionsRequest>,
-    output: __S(49, __c6, 1) as any as S.Schema<BetaManagedAgentsListAgentVersions>,
+    input: __S(288, __c9, 0) as any as S.Schema<ListAgentVersionsRequest>,
+    output: __S(257, __c8, 1) as any as S.Schema<BetaManagedAgentsListAgentVersions>,
     errors: [],
     serviceErrors: AnthropicServiceErrors,
     protocol: AnthropicProtocol,
@@ -1090,8 +1271,8 @@ export const updateAgent: API.OperationMethod<
   UpdateAgentError,
   AnthropicOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(65, __c8, 1) as any as S.Schema<UpdateAgentRequest>,
-  output: __S(15, __c1, 7) as any as S.Schema<BetaManagedAgentsAgent>,
+  input: __S(321, __c10, 1) as any as S.Schema<UpdateAgentRequest>,
+  output: __S(79, __c2, 15) as any as S.Schema<BetaManagedAgentsAgent>,
   errors: [],
   serviceErrors: AnthropicServiceErrors,
   protocol: AnthropicProtocol,
@@ -1108,7 +1289,7 @@ function __c0(j: number): any {
         S.Struct({
           agent_id: S.String.pipe(T.Label()),
           anthropicVersion: S.optional(S.String.pipe(T.Header("anthropic-version"))),
-          anthropicBeta: S.optional(__S(8, __c1, 0).pipe(T.Header("anthropic-beta"))),
+          anthropicBeta: S.optional(__S(32, __c1, 0).pipe(T.Header("anthropic-beta"))),
           anthropicWorkspaceId: S.optional(S.String.pipe(T.Header("anthropic-workspace-id"))),
         }).pipe(T.Http({ method: "POST", uri: "/v1/agents/{agent_id}/archive", code: 200 })),
       ).annotate({ identifier: "ArchiveAgentRequest" });
@@ -1121,15 +1302,177 @@ function __c1(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
+          type: S.String,
+        }),
+      ).annotate({ identifier: "BetaManagedAgentsEffortLow" });
+    case 2:
+      return S.Union([
+        __S(33, __c1, 1),
+        __S(33, __c1, 1),
+        __S(33, __c1, 1),
+        __S(33, __c1, 1),
+        __S(33, __c1, 1),
+      ]);
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
           id: S.String,
           speed: S.optional(S.String),
-          effort: S.optional(S.Unknown),
+          effort: S.optional(__S(34, __c1, 2)),
           inference_geo: S.optional(S.String),
         }),
       ).annotate({ identifier: "BetaManagedAgentsModelConfig" });
-    case 2:
-      return S.Array(S.Unknown);
-    case 3:
+    case 4:
+      return S.Union([__S(33, __c1, 1), __S(33, __c1, 1), __S(33, __c1, 1)]);
+    case 5:
+      return S.suspend(() =>
+        S.Struct({
+          enabled: S.Boolean,
+          permission_policy: __S(36, __c1, 4),
+        }),
+      ).annotate({ identifier: "BetaManagedAgentsAgentToolsetDefaultConfig" });
+    case 6:
+      return S.suspend(() =>
+        S.Struct({
+          type: S.String,
+          name: S.String,
+          enabled: S.Boolean,
+          permission_policy: __S(36, __c1, 4),
+        }),
+      ).annotate({ identifier: "BetaManagedAgentsBashToolConfig" });
+    case 7:
+      return S.Array(S.String);
+    case 8:
+      return S.Union([__S(33, __c1, 1), __S(33, __c1, 1)]);
+    case 9:
+      return S.suspend(() =>
+        S.Struct({
+          type: S.String,
+          name: S.String,
+        }),
+      ).annotate({ identifier: "BetaManagedAgentsWebFetchUrlSourceToolReference" });
+    case 10:
+      return S.Array(__S(41, __c1, 9));
+    case 11:
+      return S.suspend(() =>
+        S.Struct({
+          type: S.String,
+          tools: __S(42, __c1, 10),
+        }),
+      ).annotate({ identifier: "BetaManagedAgentsWebFetchUrlSourceOnly" });
+    case 12:
+      return S.Union([__S(33, __c1, 1), __S(33, __c1, 1), __S(43, __c1, 11), __S(43, __c1, 11)]);
+    case 13:
+      return S.suspend(() =>
+        S.Struct({
+          user_input: S.NullOr(__S(40, __c1, 8)),
+          client_tool_results: S.NullOr(__S(44, __c1, 12)),
+          server_tool_results: S.NullOr(__S(44, __c1, 12)),
+        }),
+      ).annotate({ identifier: "BetaManagedAgentsWebFetchUrlSources" });
+    case 14:
+      return S.suspend(() =>
+        S.Struct({
+          type: S.String,
+          name: S.String,
+          enabled: S.Boolean,
+          permission_policy: __S(36, __c1, 4),
+          allowed_domains: S.optional(__S(39, __c1, 7)),
+          blocked_domains: S.optional(__S(39, __c1, 7)),
+          max_content_tokens: S.optional(S.NullOr(S.Number)),
+          url_sources: S.NullOr(__S(45, __c1, 13)),
+        }),
+      ).annotate({ identifier: "BetaManagedAgentsWebFetchToolConfig" });
+    case 15:
+      return S.suspend(() =>
+        S.Struct({
+          type: S.String,
+          city: S.optional(S.NullOr(S.String)),
+          region: S.optional(S.NullOr(S.String)),
+          country: S.optional(S.NullOr(S.String)),
+          timezone: S.optional(S.NullOr(S.String)),
+        }),
+      ).annotate({ identifier: "BetaManagedAgentsUserLocation" });
+    case 16:
+      return S.suspend(() =>
+        S.Struct({
+          type: S.String,
+          name: S.String,
+          enabled: S.Boolean,
+          permission_policy: __S(36, __c1, 4),
+          allowed_domains: S.optional(__S(39, __c1, 7)),
+          blocked_domains: S.optional(__S(39, __c1, 7)),
+          user_location: S.optional(S.NullOr(__S(47, __c1, 15))),
+        }),
+      ).annotate({ identifier: "BetaManagedAgentsWebSearchToolConfig" });
+    case 17:
+      return S.Union([
+        __S(38, __c1, 6),
+        __S(38, __c1, 6),
+        __S(38, __c1, 6),
+        __S(38, __c1, 6),
+        __S(38, __c1, 6),
+        __S(38, __c1, 6),
+        __S(46, __c1, 14),
+        __S(48, __c1, 16),
+      ]);
+    case 18:
+      return S.Array(__S(49, __c1, 17));
+    case 19:
+      return S.suspend(() =>
+        S.Struct({
+          type: S.String,
+          default_config: __S(37, __c1, 5),
+          configs: __S(50, __c1, 18),
+        }),
+      ).annotate({ identifier: "BetaManagedAgentsAgentToolset20260401" });
+    case 20:
+      return S.suspend(() =>
+        S.Struct({
+          name: S.String,
+          enabled: S.Boolean,
+          permission_policy: __S(36, __c1, 4),
+        }),
+      ).annotate({ identifier: "BetaManagedAgentsMCPToolConfig" });
+    case 21:
+      return S.Array(__S(52, __c1, 20));
+    case 22:
+      return S.suspend(() =>
+        S.Struct({
+          type: S.String,
+          mcp_server_name: S.String,
+          default_config: __S(37, __c1, 5),
+          configs: __S(53, __c1, 21),
+        }),
+      ).annotate({ identifier: "BetaManagedAgentsMCPToolset" });
+    case 23:
+      return S.Record(S.String, S.Unknown);
+    case 24:
+      return S.suspend(() =>
+        S.StructWithRest(
+          S.Struct({
+            properties: S.optional(S.NullOr(__S(55, __c1, 23))),
+            required: S.optional(S.NullOr(__S(39, __c1, 7))),
+            type: S.String,
+          }),
+          [S.Record(S.String, S.Unknown)],
+        ),
+      ).annotate({ identifier: "BetaManagedAgentsCustomToolInputSchema" });
+    case 25:
+      return S.suspend(() =>
+        S.Struct({
+          type: S.String,
+          name: S.String,
+          description: S.String,
+          input_schema: __S(56, __c1, 24),
+          permission_policy: S.optional(__S(36, __c1, 4)),
+        }),
+      ).annotate({ identifier: "BetaManagedAgentsCustomTool" });
+    case 26:
+      return S.Union([__S(51, __c1, 19), __S(54, __c1, 22), __S(57, __c1, 25)]);
+    case 27:
+      return S.Array(__S(58, __c1, 26));
+    case 28:
       return S.suspend(() =>
         S.Struct({
           type: S.String,
@@ -1137,13 +1480,87 @@ function __c1(j: number): any {
           url: S.String,
         }),
       ).annotate({ identifier: "BetaManagedAgentsMCPServerURLDefinition" });
-    case 4:
-      return S.Array(__S(11, __c1, 3));
-    case 5:
-      return S.Array(S.Unknown);
-    case 6:
+    case 29:
+      return S.Array(__S(60, __c1, 28));
+    case 30:
+      return S.suspend(() =>
+        S.Struct({
+          type: S.String,
+          skill_id: S.String,
+          version: S.String,
+        }),
+      ).annotate({ identifier: "BetaManagedAgentsAnthropicSkill" });
+    case 31:
+      return S.Union([__S(62, __c1, 30), __S(62, __c1, 30)]);
+  }
+}
+function __c2(j: number): any {
+  switch (j) {
+    case 0:
+      return S.Array(__S(63, __c1, 31));
+    case 1:
       return S.Record(S.String, S.String);
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          type: S.String,
+          id: S.String,
+          version: S.Number,
+        }),
+      ).annotate({ identifier: "BetaManagedAgentsAgentReference" });
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          type: S.String,
+          model: S.String,
+        }),
+      ).annotate({ identifier: "BetaManagedAgentsAdvisor" });
+    case 4:
+      return S.Union([__S(66, __c2, 2), __S(67, __c2, 3)]);
+    case 5:
+      return S.Array(__S(68, __c2, 4));
+    case 6:
+      return S.suspend(() =>
+        S.Struct({
+          type: S.String,
+          agents: __S(69, __c2, 5),
+        }),
+      ).annotate({ identifier: "BetaManagedAgentsMultiagentCoordinator" });
     case 7:
+      return S.Array(__S(66, __c2, 2));
+    case 8:
+      return S.suspend(() =>
+        S.Struct({
+          type: S.String,
+          inline_agents: __S(40, __c1, 8),
+          predefined_agents: __S(71, __c2, 7),
+        }),
+      ).annotate({ identifier: "BetaManagedAgentsMultiagentWorkflowsEnabled" });
+    case 9:
+      return S.Union([__S(72, __c2, 8), __S(33, __c1, 1)]);
+    case 10:
+      return S.Union([__S(67, __c2, 3), __S(33, __c1, 1)]);
+    case 11:
+      return S.suspend(() =>
+        S.Struct({
+          type: S.String,
+          workflows: __S(73, __c2, 9),
+          subagents: __S(73, __c2, 9),
+          advisor: __S(74, __c2, 10),
+        }),
+      ).annotate({ identifier: "BetaManagedAgentsMultiagent20261001" });
+    case 12:
+      return S.Union([__S(70, __c2, 6), __S(75, __c2, 11)]);
+    case 13:
+      return S.suspend(() =>
+        S.Struct({
+          type: S.String,
+          role_arn: S.String,
+        }),
+      ).annotate({ identifier: "BetaManagedAgentsAwsRoleExecutionIdentity" });
+    case 14:
+      return S.Union([__S(77, __c2, 13), __S(33, __c1, 1)]);
+    case 15:
       return S.suspend(() =>
         S.Struct({
           type: S.String,
@@ -1151,52 +1568,232 @@ function __c1(j: number): any {
           version: S.Number,
           name: S.String,
           description: S.NullOr(S.String),
-          model: __S(9, __c1, 1),
+          model: __S(35, __c1, 3),
           system: S.NullOr(S.String),
-          tools: __S(10, __c1, 2),
-          mcp_servers: __S(12, __c1, 4),
-          skills: __S(13, __c1, 5),
-          metadata: __S(14, __c1, 6),
+          tools: __S(59, __c1, 27),
+          mcp_servers: __S(61, __c1, 29),
+          skills: __S(64, __c2, 0),
+          metadata: __S(65, __c2, 1),
           created_at: S.String,
           updated_at: S.String,
           archived_at: S.NullOr(S.String),
-          multiagent: S.NullOr(S.Unknown),
-          execution_identity: S.Unknown,
+          multiagent: S.NullOr(__S(76, __c2, 12)),
+          execution_identity: __S(78, __c2, 14),
         }),
       ).annotate({ identifier: "BetaManagedAgentsAgent" });
-  }
-}
-function __c2(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          anthropicVersion: S.optional(S.String.pipe(T.Header("anthropic-version"))),
-          anthropicBeta: S.optional(__S(8, __c1, 0).pipe(T.Header("anthropic-beta"))),
-          anthropicWorkspaceId: S.optional(S.String.pipe(T.Header("anthropic-workspace-id"))),
-          name: S.String,
-          model: S.Unknown,
-          description: S.optional(S.NullOr(S.String)),
-          system: S.optional(S.NullOr(S.String)),
-          tools: S.optional(__S(24, __c3, 0)),
-          mcp_servers: S.optional(__S(12, __c1, 4)),
-          skills: S.optional(__S(25, __c3, 1)),
-          metadata: S.optional(__S(14, __c1, 6)),
-          multiagent: S.optional(S.NullOr(S.Unknown)),
-          execution_identity: S.optional(S.NullOr(S.Unknown)),
-        }).pipe(T.Http({ method: "POST", uri: "/v1/agents", code: 200 })),
-      ).annotate({ identifier: "CreateAgentRequest" });
   }
 }
 function __c3(j: number): any {
   switch (j) {
     case 0:
-      return S.Array(S.Unknown);
-    case 1:
-      return S.Array(S.Unknown);
+      return S.suspend(() =>
+        S.Struct({
+          anthropicVersion: S.optional(S.String.pipe(T.Header("anthropic-version"))),
+          anthropicBeta: S.optional(__S(32, __c1, 0).pipe(T.Header("anthropic-beta"))),
+          anthropicWorkspaceId: S.optional(S.String.pipe(T.Header("anthropic-workspace-id"))),
+          name: S.String,
+          model: __S(130, __c4, 2),
+          description: S.optional(S.NullOr(S.String)),
+          system: S.optional(S.NullOr(S.String)),
+          tools: S.optional(__S(146, __c4, 18)),
+          mcp_servers: S.optional(__S(61, __c1, 29)),
+          skills: S.optional(__S(149, __c4, 21)),
+          metadata: S.optional(__S(65, __c2, 1)),
+          multiagent: S.optional(S.NullOr(__S(161, __c5, 1))),
+          execution_identity: S.optional(S.NullOr(__S(78, __c2, 14))),
+        }).pipe(T.Http({ method: "POST", uri: "/v1/agents", code: 200 })),
+      ).annotate({ identifier: "CreateAgentRequest" });
   }
 }
 function __c4(j: number): any {
+  switch (j) {
+    case 0:
+      return S.Union([S.String, __S(34, __c1, 2)]);
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          id: S.String,
+          speed: S.optional(S.NullOr(S.String)),
+          effort: S.optional(S.NullOr(__S(128, __c4, 0))),
+          inference_geo: S.optional(S.NullOr(S.String)),
+        }),
+      ).annotate({ identifier: "BetaManagedAgentsModelConfigParams" });
+    case 2:
+      return S.Union([S.String, __S(129, __c4, 1)]);
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          enabled: S.optional(S.NullOr(S.Boolean)),
+          permission_policy: S.optional(S.NullOr(__S(36, __c1, 4))),
+        }),
+      ).annotate({ identifier: "BetaManagedAgentsAgentToolsetDefaultConfigParams" });
+    case 4:
+      return S.suspend(() =>
+        S.Struct({
+          type: S.optional(S.String),
+          name: S.String,
+          enabled: S.optional(S.NullOr(S.Boolean)),
+          permission_policy: S.optional(S.NullOr(__S(36, __c1, 4))),
+        }),
+      ).annotate({ identifier: "BetaManagedAgentsBashToolConfigParams" });
+    case 5:
+      return S.Union([S.String, __S(40, __c1, 8)]);
+    case 6:
+      return S.Union([S.String, __S(44, __c1, 12)]);
+    case 7:
+      return S.suspend(() =>
+        S.Struct({
+          user_input: S.optional(S.NullOr(__S(133, __c4, 5))),
+          client_tool_results: S.optional(S.NullOr(__S(134, __c4, 6))),
+          server_tool_results: S.optional(S.NullOr(__S(134, __c4, 6))),
+        }),
+      ).annotate({ identifier: "BetaManagedAgentsWebFetchUrlSourcesParams" });
+    case 8:
+      return S.suspend(() =>
+        S.Struct({
+          type: S.optional(S.String),
+          name: S.String,
+          enabled: S.optional(S.NullOr(S.Boolean)),
+          permission_policy: S.optional(S.NullOr(__S(36, __c1, 4))),
+          allowed_domains: S.optional(__S(39, __c1, 7)),
+          blocked_domains: S.optional(__S(39, __c1, 7)),
+          max_content_tokens: S.optional(S.NullOr(S.Number)),
+          url_sources: S.optional(S.NullOr(__S(135, __c4, 7))),
+        }),
+      ).annotate({ identifier: "BetaManagedAgentsWebFetchToolConfigParams" });
+    case 9:
+      return S.suspend(() =>
+        S.Struct({
+          type: S.optional(S.String),
+          name: S.String,
+          enabled: S.optional(S.NullOr(S.Boolean)),
+          permission_policy: S.optional(S.NullOr(__S(36, __c1, 4))),
+          allowed_domains: S.optional(__S(39, __c1, 7)),
+          blocked_domains: S.optional(__S(39, __c1, 7)),
+          user_location: S.optional(S.NullOr(__S(47, __c1, 15))),
+        }),
+      ).annotate({ identifier: "BetaManagedAgentsWebSearchToolConfigParams" });
+    case 10:
+      return S.Union([
+        __S(132, __c4, 4),
+        __S(132, __c4, 4),
+        __S(132, __c4, 4),
+        __S(132, __c4, 4),
+        __S(132, __c4, 4),
+        __S(132, __c4, 4),
+        __S(136, __c4, 8),
+        __S(137, __c4, 9),
+      ]);
+    case 11:
+      return S.Array(__S(138, __c4, 10));
+    case 12:
+      return S.suspend(() =>
+        S.Struct({
+          type: S.String,
+          default_config: S.optional(S.NullOr(__S(131, __c4, 3))),
+          configs: S.optional(__S(139, __c4, 11)),
+        }),
+      ).annotate({ identifier: "BetaManagedAgentsAgentToolset20260401Params" });
+    case 13:
+      return S.suspend(() =>
+        S.Struct({
+          name: S.String,
+          enabled: S.optional(S.NullOr(S.Boolean)),
+          permission_policy: S.optional(S.NullOr(__S(36, __c1, 4))),
+        }),
+      ).annotate({ identifier: "BetaManagedAgentsMCPToolConfigParams" });
+    case 14:
+      return S.Array(__S(141, __c4, 13));
+    case 15:
+      return S.suspend(() =>
+        S.Struct({
+          type: S.String,
+          mcp_server_name: S.String,
+          default_config: S.optional(S.NullOr(__S(131, __c4, 3))),
+          configs: S.optional(__S(142, __c4, 14)),
+        }),
+      ).annotate({ identifier: "BetaManagedAgentsMCPToolsetParams" });
+    case 16:
+      return S.suspend(() =>
+        S.Struct({
+          type: S.String,
+          name: S.String,
+          description: S.String,
+          input_schema: __S(56, __c1, 24),
+          permission_policy: S.optional(S.NullOr(__S(36, __c1, 4))),
+        }),
+      ).annotate({ identifier: "BetaManagedAgentsCustomToolParams" });
+    case 17:
+      return S.Union([__S(140, __c4, 12), __S(143, __c4, 15), __S(144, __c4, 16)]);
+    case 18:
+      return S.Array(__S(145, __c4, 17));
+    case 19:
+      return S.suspend(() =>
+        S.Struct({
+          type: S.String,
+          skill_id: S.String,
+          version: S.optional(S.NullOr(S.String)),
+        }),
+      ).annotate({ identifier: "BetaManagedAgentsAnthropicSkillParams" });
+    case 20:
+      return S.Union([__S(147, __c4, 19), __S(147, __c4, 19)]);
+    case 21:
+      return S.Array(__S(148, __c4, 20));
+    case 22:
+      return S.suspend(() =>
+        S.Struct({
+          type: S.String,
+          id: S.String,
+          version: S.optional(S.Number),
+        }),
+      ).annotate({ identifier: "BetaManagedAgentsAgentParams" });
+    case 23:
+      return S.Union([__S(150, __c4, 22), __S(33, __c1, 1), __S(67, __c2, 3)]);
+    case 24:
+      return S.Union([S.String, __S(151, __c4, 23)]);
+    case 25:
+      return S.Array(__S(152, __c4, 24));
+    case 26:
+      return S.suspend(() =>
+        S.Struct({
+          type: S.String,
+          agents: __S(153, __c4, 25),
+        }),
+      ).annotate({ identifier: "BetaManagedAgentsMultiagentCoordinatorParams" });
+    case 27:
+      return S.Union([__S(150, __c4, 22), __S(33, __c1, 1)]);
+    case 28:
+      return S.Union([S.String, __S(155, __c4, 27)]);
+    case 29:
+      return S.Array(__S(156, __c4, 28));
+    case 30:
+      return S.suspend(() =>
+        S.Struct({
+          type: S.String,
+          inline_agents: S.optional(S.NullOr(__S(40, __c1, 8))),
+          predefined_agents: S.optional(S.NullOr(__S(157, __c4, 29))),
+        }),
+      ).annotate({ identifier: "BetaManagedAgentsMultiagentWorkflowsEnabledParams" });
+    case 31:
+      return S.Union([__S(158, __c4, 30), __S(33, __c1, 1)]);
+  }
+}
+function __c5(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          type: S.String,
+          workflows: S.optional(S.NullOr(__S(159, __c4, 31))),
+          subagents: S.optional(S.NullOr(__S(159, __c4, 31))),
+          advisor: S.optional(S.NullOr(__S(74, __c2, 10))),
+        }),
+      ).annotate({ identifier: "BetaManagedAgentsMultiagent20261001Params" });
+    case 1:
+      return S.Union([__S(154, __c4, 26), __S(160, __c5, 0)]);
+  }
+}
+function __c6(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1204,13 +1801,13 @@ function __c4(j: number): any {
           agent_id: S.String.pipe(T.Label()),
           version: S.optional(S.Number.pipe(T.Query())),
           anthropicVersion: S.optional(S.String.pipe(T.Header("anthropic-version"))),
-          anthropicBeta: S.optional(__S(8, __c1, 0).pipe(T.Header("anthropic-beta"))),
+          anthropicBeta: S.optional(__S(32, __c1, 0).pipe(T.Header("anthropic-beta"))),
           anthropicWorkspaceId: S.optional(S.String.pipe(T.Header("anthropic-workspace-id"))),
         }).pipe(T.Http({ method: "GET", uri: "/v1/agents/{agent_id}", code: 200 })),
       ).annotate({ identifier: "GetAgentRequest" });
   }
 }
-function __c5(j: number): any {
+function __c7(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1221,26 +1818,26 @@ function __c5(j: number): any {
           created_at_lte_: S.optional(S.String.pipe(T.Query("created_at[lte]"))),
           include_archived: S.optional(S.Boolean.pipe(T.Query())),
           anthropicVersion: S.optional(S.String.pipe(T.Header("anthropic-version"))),
-          anthropicBeta: S.optional(__S(8, __c1, 0).pipe(T.Header("anthropic-beta"))),
+          anthropicBeta: S.optional(__S(32, __c1, 0).pipe(T.Header("anthropic-beta"))),
           anthropicWorkspaceId: S.optional(S.String.pipe(T.Header("anthropic-workspace-id"))),
         }).pipe(T.Http({ method: "GET", uri: "/v1/agents", code: 200 })),
       ).annotate({ identifier: "ListAgentsRequest" });
   }
 }
-function __c6(j: number): any {
+function __c8(j: number): any {
   switch (j) {
     case 0:
-      return S.Array(__S(15, __c1, 7));
+      return S.Array(__S(79, __c2, 15));
     case 1:
       return S.suspend(() =>
         S.Struct({
-          data: __S(48, __c6, 0),
+          data: __S(256, __c8, 0),
           next_page: S.optional(S.NullOr(S.String)),
         }),
       ).annotate({ identifier: "BetaManagedAgentsListAgents" });
   }
 }
-function __c7(j: number): any {
+function __c9(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1249,13 +1846,13 @@ function __c7(j: number): any {
           limit: S.optional(S.Number.pipe(T.Query())),
           page: S.optional(S.String.pipe(T.Query())),
           anthropicVersion: S.optional(S.String.pipe(T.Header("anthropic-version"))),
-          anthropicBeta: S.optional(__S(8, __c1, 0).pipe(T.Header("anthropic-beta"))),
+          anthropicBeta: S.optional(__S(32, __c1, 0).pipe(T.Header("anthropic-beta"))),
           anthropicWorkspaceId: S.optional(S.String.pipe(T.Header("anthropic-workspace-id"))),
         }).pipe(T.Http({ method: "GET", uri: "/v1/agents/{agent_id}/versions", code: 200 })),
       ).annotate({ identifier: "ListAgentVersionsRequest" });
   }
 }
-function __c8(j: number): any {
+function __c10(j: number): any {
   switch (j) {
     case 0:
       return S.Record(S.String, /*@__PURE__*/ S.NullOr(S.String));
@@ -1264,19 +1861,19 @@ function __c8(j: number): any {
         S.Struct({
           agent_id: S.String.pipe(T.Label()),
           anthropicVersion: S.optional(S.String.pipe(T.Header("anthropic-version"))),
-          anthropicBeta: S.optional(__S(8, __c1, 0).pipe(T.Header("anthropic-beta"))),
+          anthropicBeta: S.optional(__S(32, __c1, 0).pipe(T.Header("anthropic-beta"))),
           anthropicWorkspaceId: S.optional(S.String.pipe(T.Header("anthropic-workspace-id"))),
           version: S.optional(S.Number),
           name: S.optional(S.String),
           description: S.optional(S.NullOr(S.String)),
-          model: S.optional(S.Unknown),
+          model: S.optional(__S(130, __c4, 2)),
           system: S.optional(S.NullOr(S.String)),
-          tools: S.optional(S.NullOr(__S(24, __c3, 0))),
-          mcp_servers: S.optional(S.NullOr(__S(12, __c1, 4))),
-          skills: S.optional(S.NullOr(__S(25, __c3, 1))),
-          metadata: S.optional(S.NullOr(__S(64, __c8, 0))),
-          multiagent: S.optional(S.NullOr(S.Unknown)),
-          execution_identity: S.optional(S.NullOr(S.Unknown)),
+          tools: S.optional(S.NullOr(__S(146, __c4, 18))),
+          mcp_servers: S.optional(S.NullOr(__S(61, __c1, 29))),
+          skills: S.optional(S.NullOr(__S(149, __c4, 21))),
+          metadata: S.optional(S.NullOr(__S(320, __c10, 0))),
+          multiagent: S.optional(S.NullOr(__S(161, __c5, 1))),
+          execution_identity: S.optional(S.NullOr(__S(78, __c2, 14))),
         }).pipe(T.Http({ method: "POST", uri: "/v1/agents/{agent_id}", code: 200 })),
       ).annotate({ identifier: "UpdateAgentRequest" });
   }

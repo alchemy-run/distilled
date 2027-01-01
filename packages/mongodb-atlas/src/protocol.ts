@@ -24,7 +24,7 @@
  *             from the standard hint headers on retryable statuses.
  */
 
-import { InternalServerError } from "@distilled.cloud/core/errors";
+import { InternalServerError, isRetryableServerStatus } from "@distilled.cloud/core/errors";
 import type {
   DecodeArgs,
   EncodeArgs,
@@ -184,8 +184,8 @@ const decode = ({ response, outputAst, errors: errorClasses }: DecodeArgs) =>
         );
       }
 
-      // 3. Any other 5xx -> retryable server error.
-      if (status >= 500) {
+      // 3. Any other retryable 5xx -> retryable server error.
+      if (isRetryableServerStatus(status)) {
         return yield* Effect.fail(
           new InternalServerError({
             message,

@@ -68,7 +68,7 @@ export class NotFound
       message: S.String,
       body: /*@__PURE__*/ S.optional(S.Unknown),
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
-    }).pipe(C.withBadRequestError),
+    }).pipe(C.withNotFoundError),
     [{ status: 404 }],
   )
 {
@@ -178,6 +178,8 @@ export interface CreateDrainRequestDeliveryCase0 {
   headers: CreateDrainRequestDeliveryCase0HeadersMap;
   secret?: Redacted.Redacted<string> | undefined;
   auth?: CreateDrainRequestDeliveryCase0Auth | undefined;
+  /** Whether the drain's deliveries egress from Vercel's static IPs for the drain's region instead of shared egress, so the destination can allowlist them. The static IPs are shared across Vercel customers, so the destination must still verify the drain's signature or OIDC token. Only supported for `http` and `otlphttp` deliveries. Defaults to `false`. */
+  staticIp?: boolean | undefined;
 }
 export interface CreateDrainRequestDeliveryCase1Endpoint {
   traces: string;
@@ -196,6 +198,8 @@ export interface CreateDrainRequestDeliveryCase1 {
   headers: CreateDrainRequestDeliveryCase1HeadersMap;
   secret?: Redacted.Redacted<string> | undefined;
   auth?: CreateDrainRequestDeliveryCase1Auth | undefined;
+  /** Whether the drain's deliveries egress from Vercel's static IPs for the drain's region instead of shared egress, so the destination can allowlist them. The static IPs are shared across Vercel customers, so the destination must still verify the drain's signature or OIDC token. Only supported for `http` and `otlphttp` deliveries. Defaults to `false`. */
+  staticIp?: boolean | undefined;
 }
 export type CreateDrainRequestDeliveryCase2Encoding = "json" | "ndjson";
 export type CreateDrainRequestDeliveryCase2Compression = "gzip" | "none";
@@ -316,7 +320,7 @@ export interface CreateDrainResponseBodyCase0DeliveryCase0SecretCase1 {
   kind: CreateDrainResponseBodyCase0DeliveryCase0SecretCase1Kind;
 }
 export type CreateDrainResponseBodyCase0DeliveryCase0Secret =
-  | string
+  | Redacted.Redacted<string>
   | CreateDrainResponseBodyCase0DeliveryCase0SecretCase1;
 export type CreateDrainResponseBodyCase0DeliveryCase0Type = "http";
 export interface CreateDrainResponseBodyCase0DeliveryCase0 {
@@ -366,7 +370,7 @@ export interface CreateDrainResponseBodyCase0DeliveryCase1SecretCase1 {
   kind: CreateDrainResponseBodyCase0DeliveryCase1SecretCase1Kind;
 }
 export type CreateDrainResponseBodyCase0DeliveryCase1Secret =
-  | string
+  | Redacted.Redacted<string>
   | CreateDrainResponseBodyCase0DeliveryCase1SecretCase1;
 export type CreateDrainResponseBodyCase0DeliveryCase1Type = "otlphttp";
 export interface CreateDrainResponseBodyCase0DeliveryCase1 {
@@ -475,7 +479,7 @@ export type CreateDrainResponseBodyCase0Source =
 export type CreateDrainResponseBodyCase0Status = "disabled" | "enabled" | "errored";
 export type CreateDrainResponseBodyCase0DeliveryStatsState = "failing" | "healthy" | "unknown";
 export type CreateDrainResponseBodyCase0DeliveryStatsWindow = "24h";
-/** Delivery health of a drain over the last 24 hours, counted on finished deliveries (a delivery saved by an automatic retry counts once, as delivered): `failing` when more than 5 deliveries failed and they are at least 1% of all finished deliveries, `healthy` otherwise, and `unknown` when no delivery finished in the window. */
+/** Delivery health of a drain over the last 24 hours, counted on finished deliveries (a delivery saved by an automatic retry counts once, as delivered): `failing` when every finished delivery failed, or when more than 5 deliveries failed and they are at least 1% of all finished deliveries, `healthy` otherwise, and `unknown` when no delivery finished in the window. */
 export interface CreateDrainResponseBodyCase0DeliveryStats {
   /** Finished deliveries in the window: delivered plus finally failed. */
   attempts: number;
@@ -561,7 +565,7 @@ export interface CreateDrainResponseBodyCase0 {
   status?: CreateDrainResponseBodyCase0Status | undefined;
   teamId?: string | null | undefined;
   updatedAt: number;
-  /** Delivery health of a drain over the last 24 hours, counted on finished deliveries (a delivery saved by an automatic retry counts once, as delivered): `failing` when more than 5 deliveries failed and they are at least 1% of all finished deliveries, `healthy` otherwise, and `unknown` when no delivery finished in the window. */
+  /** Delivery health of a drain over the last 24 hours, counted on finished deliveries (a delivery saved by an automatic retry counts once, as delivered): `failing` when every finished delivery failed, or when more than 5 deliveries failed and they are at least 1% of all finished deliveries, `healthy` otherwise, and `unknown` when no delivery finished in the window. */
   deliveryStats?: CreateDrainResponseBodyCase0DeliveryStats | undefined;
   /** Whether Vercel may pause the drain when most of its deliveries keep failing for 3 days. Owners get failure emails either way. */
   enableAutoPause?: boolean | undefined;
@@ -602,7 +606,7 @@ export interface CreateDrainResponseBodyCase1DeliveryCase0SecretCase1 {
   kind: CreateDrainResponseBodyCase1DeliveryCase0SecretCase1Kind;
 }
 export type CreateDrainResponseBodyCase1DeliveryCase0Secret =
-  | string
+  | Redacted.Redacted<string>
   | CreateDrainResponseBodyCase1DeliveryCase0SecretCase1;
 export type CreateDrainResponseBodyCase1DeliveryCase0Type = "http";
 export interface CreateDrainResponseBodyCase1DeliveryCase0 {
@@ -652,7 +656,7 @@ export interface CreateDrainResponseBodyCase1DeliveryCase1SecretCase1 {
   kind: CreateDrainResponseBodyCase1DeliveryCase1SecretCase1Kind;
 }
 export type CreateDrainResponseBodyCase1DeliveryCase1Secret =
-  | string
+  | Redacted.Redacted<string>
   | CreateDrainResponseBodyCase1DeliveryCase1SecretCase1;
 export type CreateDrainResponseBodyCase1DeliveryCase1Type = "otlphttp";
 export interface CreateDrainResponseBodyCase1DeliveryCase1 {
@@ -752,7 +756,7 @@ export type CreateDrainResponseBodyCase1Source =
 export type CreateDrainResponseBodyCase1Status = "disabled" | "enabled" | "errored";
 export type CreateDrainResponseBodyCase1DeliveryStatsState = "failing" | "healthy" | "unknown";
 export type CreateDrainResponseBodyCase1DeliveryStatsWindow = "24h";
-/** Delivery health of a drain over the last 24 hours, counted on finished deliveries (a delivery saved by an automatic retry counts once, as delivered): `failing` when more than 5 deliveries failed and they are at least 1% of all finished deliveries, `healthy` otherwise, and `unknown` when no delivery finished in the window. */
+/** Delivery health of a drain over the last 24 hours, counted on finished deliveries (a delivery saved by an automatic retry counts once, as delivered): `failing` when every finished delivery failed, or when more than 5 deliveries failed and they are at least 1% of all finished deliveries, `healthy` otherwise, and `unknown` when no delivery finished in the window. */
 export interface CreateDrainResponseBodyCase1DeliveryStats {
   /** Finished deliveries in the window: delivered plus finally failed. */
   attempts: number;
@@ -855,7 +859,7 @@ export interface CreateDrainResponseBodyCase1 {
   status?: CreateDrainResponseBodyCase1Status | undefined;
   teamId?: string | null | undefined;
   updatedAt: number;
-  /** Delivery health of a drain over the last 24 hours, counted on finished deliveries (a delivery saved by an automatic retry counts once, as delivered): `failing` when more than 5 deliveries failed and they are at least 1% of all finished deliveries, `healthy` otherwise, and `unknown` when no delivery finished in the window. */
+  /** Delivery health of a drain over the last 24 hours, counted on finished deliveries (a delivery saved by an automatic retry counts once, as delivered): `failing` when every finished delivery failed, or when more than 5 deliveries failed and they are at least 1% of all finished deliveries, `healthy` otherwise, and `unknown` when no delivery finished in the window. */
   deliveryStats?: CreateDrainResponseBodyCase1DeliveryStats | undefined;
   /** Whether Vercel may pause the drain when most of its deliveries keep failing for 3 days. Owners get failure emails either way. */
   enableAutoPause?: boolean | undefined;
@@ -919,7 +923,9 @@ export type GetDrainResponseDeliveryCase0SecretCase1Kind = "INTEGRATION_SECRET";
 export interface GetDrainResponseDeliveryCase0SecretCase1 {
   kind: GetDrainResponseDeliveryCase0SecretCase1Kind;
 }
-export type GetDrainResponseDeliveryCase0Secret = string | GetDrainResponseDeliveryCase0SecretCase1;
+export type GetDrainResponseDeliveryCase0Secret =
+  | Redacted.Redacted<string>
+  | GetDrainResponseDeliveryCase0SecretCase1;
 export type GetDrainResponseDeliveryCase0Type = "http";
 export interface GetDrainResponseDeliveryCase0 {
   auth?: GetDrainResponseDeliveryCase0Auth | undefined;
@@ -964,7 +970,9 @@ export type GetDrainResponseDeliveryCase1SecretCase1Kind = "INTEGRATION_SECRET";
 export interface GetDrainResponseDeliveryCase1SecretCase1 {
   kind: GetDrainResponseDeliveryCase1SecretCase1Kind;
 }
-export type GetDrainResponseDeliveryCase1Secret = string | GetDrainResponseDeliveryCase1SecretCase1;
+export type GetDrainResponseDeliveryCase1Secret =
+  | Redacted.Redacted<string>
+  | GetDrainResponseDeliveryCase1SecretCase1;
 export type GetDrainResponseDeliveryCase1Type = "otlphttp";
 export interface GetDrainResponseDeliveryCase1 {
   auth?: GetDrainResponseDeliveryCase1Auth | undefined;
@@ -1060,7 +1068,7 @@ export type GetDrainResponseSource = GetDrainResponseSourceCase0 | GetDrainRespo
 export type GetDrainResponseStatus = "disabled" | "enabled" | "errored";
 export type GetDrainResponseDeliveryStatsState = "failing" | "healthy" | "unknown";
 export type GetDrainResponseDeliveryStatsWindow = "24h";
-/** Delivery health of a drain over the last 24 hours, counted on finished deliveries (a delivery saved by an automatic retry counts once, as delivered): `failing` when more than 5 deliveries failed and they are at least 1% of all finished deliveries, `healthy` otherwise, and `unknown` when no delivery finished in the window. */
+/** Delivery health of a drain over the last 24 hours, counted on finished deliveries (a delivery saved by an automatic retry counts once, as delivered): `failing` when every finished delivery failed, or when more than 5 deliveries failed and they are at least 1% of all finished deliveries, `healthy` otherwise, and `unknown` when no delivery finished in the window. */
 export interface GetDrainResponseDeliveryStats {
   /** Finished deliveries in the window: delivered plus finally failed. */
   attempts: number;
@@ -1144,7 +1152,7 @@ export interface GetDrainResponse {
   status?: GetDrainResponseStatus | undefined;
   teamId?: string | null | undefined;
   updatedAt: number;
-  /** Delivery health of a drain over the last 24 hours, counted on finished deliveries (a delivery saved by an automatic retry counts once, as delivered): `failing` when more than 5 deliveries failed and they are at least 1% of all finished deliveries, `healthy` otherwise, and `unknown` when no delivery finished in the window. */
+  /** Delivery health of a drain over the last 24 hours, counted on finished deliveries (a delivery saved by an automatic retry counts once, as delivered): `failing` when every finished delivery failed, or when more than 5 deliveries failed and they are at least 1% of all finished deliveries, `healthy` otherwise, and `unknown` when no delivery finished in the window. */
   deliveryStats?: GetDrainResponseDeliveryStats | undefined;
   /** Whether Vercel may pause the drain when most of its deliveries keep failing for 3 days. Owners get failure emails either way. */
   enableAutoPause?: boolean | undefined;
@@ -1197,7 +1205,7 @@ export interface GetDrainsResponseDrainsCase0ItemDeliveryCase0SecretCase1 {
   kind: GetDrainsResponseDrainsCase0ItemDeliveryCase0SecretCase1Kind;
 }
 export type GetDrainsResponseDrainsCase0ItemDeliveryCase0Secret =
-  | string
+  | Redacted.Redacted<string>
   | GetDrainsResponseDrainsCase0ItemDeliveryCase0SecretCase1;
 export type GetDrainsResponseDrainsCase0ItemDeliveryCase0Type = "http";
 export interface GetDrainsResponseDrainsCase0ItemDeliveryCase0 {
@@ -1247,7 +1255,7 @@ export interface GetDrainsResponseDrainsCase0ItemDeliveryCase1SecretCase1 {
   kind: GetDrainsResponseDrainsCase0ItemDeliveryCase1SecretCase1Kind;
 }
 export type GetDrainsResponseDrainsCase0ItemDeliveryCase1Secret =
-  | string
+  | Redacted.Redacted<string>
   | GetDrainsResponseDrainsCase0ItemDeliveryCase1SecretCase1;
 export type GetDrainsResponseDrainsCase0ItemDeliveryCase1Type = "otlphttp";
 export interface GetDrainsResponseDrainsCase0ItemDeliveryCase1 {
@@ -1351,7 +1359,7 @@ export type GetDrainsResponseDrainsCase0ItemSource =
 export type GetDrainsResponseDrainsCase0ItemStatus = "disabled" | "enabled" | "errored";
 export type GetDrainsResponseDrainsCase0ItemDeliveryStatsState = "failing" | "healthy" | "unknown";
 export type GetDrainsResponseDrainsCase0ItemDeliveryStatsWindow = "24h";
-/** Delivery health of a drain over the last 24 hours, counted on finished deliveries (a delivery saved by an automatic retry counts once, as delivered): `failing` when more than 5 deliveries failed and they are at least 1% of all finished deliveries, `healthy` otherwise, and `unknown` when no delivery finished in the window. */
+/** Delivery health of a drain over the last 24 hours, counted on finished deliveries (a delivery saved by an automatic retry counts once, as delivered): `failing` when every finished delivery failed, or when more than 5 deliveries failed and they are at least 1% of all finished deliveries, `healthy` otherwise, and `unknown` when no delivery finished in the window. */
 export interface GetDrainsResponseDrainsCase0ItemDeliveryStats {
   /** Finished deliveries in the window: delivered plus finally failed. */
   attempts: number;
@@ -1437,7 +1445,7 @@ export interface GetDrainsResponseDrainsCase0Item {
   status?: GetDrainsResponseDrainsCase0ItemStatus | undefined;
   teamId?: string | null | undefined;
   updatedAt: number;
-  /** Delivery health of a drain over the last 24 hours, counted on finished deliveries (a delivery saved by an automatic retry counts once, as delivered): `failing` when more than 5 deliveries failed and they are at least 1% of all finished deliveries, `healthy` otherwise, and `unknown` when no delivery finished in the window. */
+  /** Delivery health of a drain over the last 24 hours, counted on finished deliveries (a delivery saved by an automatic retry counts once, as delivered): `failing` when every finished delivery failed, or when more than 5 deliveries failed and they are at least 1% of all finished deliveries, `healthy` otherwise, and `unknown` when no delivery finished in the window. */
   deliveryStats?: GetDrainsResponseDrainsCase0ItemDeliveryStats | undefined;
   /** Whether Vercel may pause the drain when most of its deliveries keep failing for 3 days. Owners get failure emails either way. */
   enableAutoPause?: boolean | undefined;
@@ -1479,7 +1487,7 @@ export interface GetDrainsResponseDrainsCase1ItemDeliveryCase0SecretCase1 {
   kind: GetDrainsResponseDrainsCase1ItemDeliveryCase0SecretCase1Kind;
 }
 export type GetDrainsResponseDrainsCase1ItemDeliveryCase0Secret =
-  | string
+  | Redacted.Redacted<string>
   | GetDrainsResponseDrainsCase1ItemDeliveryCase0SecretCase1;
 export type GetDrainsResponseDrainsCase1ItemDeliveryCase0Type = "http";
 export interface GetDrainsResponseDrainsCase1ItemDeliveryCase0 {
@@ -1529,7 +1537,7 @@ export interface GetDrainsResponseDrainsCase1ItemDeliveryCase1SecretCase1 {
   kind: GetDrainsResponseDrainsCase1ItemDeliveryCase1SecretCase1Kind;
 }
 export type GetDrainsResponseDrainsCase1ItemDeliveryCase1Secret =
-  | string
+  | Redacted.Redacted<string>
   | GetDrainsResponseDrainsCase1ItemDeliveryCase1SecretCase1;
 export type GetDrainsResponseDrainsCase1ItemDeliveryCase1Type = "otlphttp";
 export interface GetDrainsResponseDrainsCase1ItemDeliveryCase1 {
@@ -1633,7 +1641,7 @@ export type GetDrainsResponseDrainsCase1ItemSource =
 export type GetDrainsResponseDrainsCase1ItemStatus = "disabled" | "enabled" | "errored";
 export type GetDrainsResponseDrainsCase1ItemDeliveryStatsState = "failing" | "healthy" | "unknown";
 export type GetDrainsResponseDrainsCase1ItemDeliveryStatsWindow = "24h";
-/** Delivery health of a drain over the last 24 hours, counted on finished deliveries (a delivery saved by an automatic retry counts once, as delivered): `failing` when more than 5 deliveries failed and they are at least 1% of all finished deliveries, `healthy` otherwise, and `unknown` when no delivery finished in the window. */
+/** Delivery health of a drain over the last 24 hours, counted on finished deliveries (a delivery saved by an automatic retry counts once, as delivered): `failing` when every finished delivery failed, or when more than 5 deliveries failed and they are at least 1% of all finished deliveries, `healthy` otherwise, and `unknown` when no delivery finished in the window. */
 export interface GetDrainsResponseDrainsCase1ItemDeliveryStats {
   /** Finished deliveries in the window: delivered plus finally failed. */
   attempts: number;
@@ -1736,7 +1744,7 @@ export interface GetDrainsResponseDrainsCase1Item {
   status?: GetDrainsResponseDrainsCase1ItemStatus | undefined;
   teamId?: string | null | undefined;
   updatedAt: number;
-  /** Delivery health of a drain over the last 24 hours, counted on finished deliveries (a delivery saved by an automatic retry counts once, as delivered): `failing` when more than 5 deliveries failed and they are at least 1% of all finished deliveries, `healthy` otherwise, and `unknown` when no delivery finished in the window. */
+  /** Delivery health of a drain over the last 24 hours, counted on finished deliveries (a delivery saved by an automatic retry counts once, as delivered): `failing` when every finished delivery failed, or when more than 5 deliveries failed and they are at least 1% of all finished deliveries, `healthy` otherwise, and `unknown` when no delivery finished in the window. */
   deliveryStats?: GetDrainsResponseDrainsCase1ItemDeliveryStats | undefined;
   /** Whether Vercel may pause the drain when most of its deliveries keep failing for 3 days. Owners get failure emails either way. */
   enableAutoPause?: boolean | undefined;
@@ -1773,6 +1781,8 @@ export interface TestDrainRequestDeliveryCase0 {
   headers: TestDrainRequestDeliveryCase0HeadersMap;
   secret?: Redacted.Redacted<string> | undefined;
   auth?: TestDrainRequestDeliveryCase0Auth | undefined;
+  /** Whether the drain's deliveries egress from Vercel's static IPs for the drain's region instead of shared egress, so the destination can allowlist them. The static IPs are shared across Vercel customers, so the destination must still verify the drain's signature or OIDC token. Only supported for `http` and `otlphttp` deliveries. Defaults to `false`. */
+  staticIp?: boolean | undefined;
 }
 export type TestDrainRequestDeliveryCase1Endpoint = CreateDrainRequestDeliveryCase1Endpoint;
 export type TestDrainRequestDeliveryCase1Encoding = "proto" | "json";
@@ -1789,6 +1799,8 @@ export interface TestDrainRequestDeliveryCase1 {
   headers: TestDrainRequestDeliveryCase1HeadersMap;
   secret?: Redacted.Redacted<string> | undefined;
   auth?: TestDrainRequestDeliveryCase1Auth | undefined;
+  /** Whether the drain's deliveries egress from Vercel's static IPs for the drain's region instead of shared egress, so the destination can allowlist them. The static IPs are shared across Vercel customers, so the destination must still verify the drain's signature or OIDC token. Only supported for `http` and `otlphttp` deliveries. Defaults to `false`. */
+  staticIp?: boolean | undefined;
 }
 export type TestDrainRequestDeliveryCase2Encoding = "json" | "ndjson";
 export type TestDrainRequestDeliveryCase2Compression = "gzip" | "none";
@@ -1901,6 +1913,8 @@ export interface UpdateDrainRequestDeliveryCase0 {
   headers: UpdateDrainRequestDeliveryCase0HeadersMap;
   secret?: Redacted.Redacted<string> | undefined;
   auth?: UpdateDrainRequestDeliveryCase0Auth | undefined;
+  /** Whether the drain's deliveries egress from Vercel's static IPs for the drain's region instead of shared egress, so the destination can allowlist them. The static IPs are shared across Vercel customers, so the destination must still verify the drain's signature or OIDC token. Only supported for `http` and `otlphttp` deliveries. Defaults to `false`. */
+  staticIp?: boolean | undefined;
 }
 export type UpdateDrainRequestDeliveryCase1Endpoint = CreateDrainRequestDeliveryCase1Endpoint;
 export type UpdateDrainRequestDeliveryCase1Encoding = "proto" | "json";
@@ -1917,6 +1931,8 @@ export interface UpdateDrainRequestDeliveryCase1 {
   headers: UpdateDrainRequestDeliveryCase1HeadersMap;
   secret?: Redacted.Redacted<string> | undefined;
   auth?: UpdateDrainRequestDeliveryCase1Auth | undefined;
+  /** Whether the drain's deliveries egress from Vercel's static IPs for the drain's region instead of shared egress, so the destination can allowlist them. The static IPs are shared across Vercel customers, so the destination must still verify the drain's signature or OIDC token. Only supported for `http` and `otlphttp` deliveries. Defaults to `false`. */
+  staticIp?: boolean | undefined;
 }
 export type UpdateDrainRequestDeliveryCase2Encoding = "json" | "ndjson";
 export type UpdateDrainRequestDeliveryCase2Compression = "gzip" | "none";
@@ -2030,7 +2046,7 @@ export interface UpdateDrainResponseBodyCase0DeliveryCase0SecretCase1 {
   kind: UpdateDrainResponseBodyCase0DeliveryCase0SecretCase1Kind;
 }
 export type UpdateDrainResponseBodyCase0DeliveryCase0Secret =
-  | string
+  | Redacted.Redacted<string>
   | UpdateDrainResponseBodyCase0DeliveryCase0SecretCase1;
 export type UpdateDrainResponseBodyCase0DeliveryCase0Type = "http";
 export interface UpdateDrainResponseBodyCase0DeliveryCase0 {
@@ -2080,7 +2096,7 @@ export interface UpdateDrainResponseBodyCase0DeliveryCase1SecretCase1 {
   kind: UpdateDrainResponseBodyCase0DeliveryCase1SecretCase1Kind;
 }
 export type UpdateDrainResponseBodyCase0DeliveryCase1Secret =
-  | string
+  | Redacted.Redacted<string>
   | UpdateDrainResponseBodyCase0DeliveryCase1SecretCase1;
 export type UpdateDrainResponseBodyCase0DeliveryCase1Type = "otlphttp";
 export interface UpdateDrainResponseBodyCase0DeliveryCase1 {
@@ -2180,7 +2196,7 @@ export type UpdateDrainResponseBodyCase0Source =
 export type UpdateDrainResponseBodyCase0Status = "disabled" | "enabled" | "errored";
 export type UpdateDrainResponseBodyCase0DeliveryStatsState = "failing" | "healthy" | "unknown";
 export type UpdateDrainResponseBodyCase0DeliveryStatsWindow = "24h";
-/** Delivery health of a drain over the last 24 hours, counted on finished deliveries (a delivery saved by an automatic retry counts once, as delivered): `failing` when more than 5 deliveries failed and they are at least 1% of all finished deliveries, `healthy` otherwise, and `unknown` when no delivery finished in the window. */
+/** Delivery health of a drain over the last 24 hours, counted on finished deliveries (a delivery saved by an automatic retry counts once, as delivered): `failing` when every finished delivery failed, or when more than 5 deliveries failed and they are at least 1% of all finished deliveries, `healthy` otherwise, and `unknown` when no delivery finished in the window. */
 export interface UpdateDrainResponseBodyCase0DeliveryStats {
   /** Finished deliveries in the window: delivered plus finally failed. */
   attempts: number;
@@ -2266,7 +2282,7 @@ export interface UpdateDrainResponseBodyCase0 {
   status?: UpdateDrainResponseBodyCase0Status | undefined;
   teamId?: string | null | undefined;
   updatedAt: number;
-  /** Delivery health of a drain over the last 24 hours, counted on finished deliveries (a delivery saved by an automatic retry counts once, as delivered): `failing` when more than 5 deliveries failed and they are at least 1% of all finished deliveries, `healthy` otherwise, and `unknown` when no delivery finished in the window. */
+  /** Delivery health of a drain over the last 24 hours, counted on finished deliveries (a delivery saved by an automatic retry counts once, as delivered): `failing` when every finished delivery failed, or when more than 5 deliveries failed and they are at least 1% of all finished deliveries, `healthy` otherwise, and `unknown` when no delivery finished in the window. */
   deliveryStats?: UpdateDrainResponseBodyCase0DeliveryStats | undefined;
   /** Whether Vercel may pause the drain when most of its deliveries keep failing for 3 days. Owners get failure emails either way. */
   enableAutoPause?: boolean | undefined;
@@ -2307,7 +2323,7 @@ export interface UpdateDrainResponseBodyCase1DeliveryCase0SecretCase1 {
   kind: UpdateDrainResponseBodyCase1DeliveryCase0SecretCase1Kind;
 }
 export type UpdateDrainResponseBodyCase1DeliveryCase0Secret =
-  | string
+  | Redacted.Redacted<string>
   | UpdateDrainResponseBodyCase1DeliveryCase0SecretCase1;
 export type UpdateDrainResponseBodyCase1DeliveryCase0Type = "http";
 export interface UpdateDrainResponseBodyCase1DeliveryCase0 {
@@ -2357,7 +2373,7 @@ export interface UpdateDrainResponseBodyCase1DeliveryCase1SecretCase1 {
   kind: UpdateDrainResponseBodyCase1DeliveryCase1SecretCase1Kind;
 }
 export type UpdateDrainResponseBodyCase1DeliveryCase1Secret =
-  | string
+  | Redacted.Redacted<string>
   | UpdateDrainResponseBodyCase1DeliveryCase1SecretCase1;
 export type UpdateDrainResponseBodyCase1DeliveryCase1Type = "otlphttp";
 export interface UpdateDrainResponseBodyCase1DeliveryCase1 {
@@ -2457,7 +2473,7 @@ export type UpdateDrainResponseBodyCase1Source =
 export type UpdateDrainResponseBodyCase1Status = "disabled" | "enabled" | "errored";
 export type UpdateDrainResponseBodyCase1DeliveryStatsState = "failing" | "healthy" | "unknown";
 export type UpdateDrainResponseBodyCase1DeliveryStatsWindow = "24h";
-/** Delivery health of a drain over the last 24 hours, counted on finished deliveries (a delivery saved by an automatic retry counts once, as delivered): `failing` when more than 5 deliveries failed and they are at least 1% of all finished deliveries, `healthy` otherwise, and `unknown` when no delivery finished in the window. */
+/** Delivery health of a drain over the last 24 hours, counted on finished deliveries (a delivery saved by an automatic retry counts once, as delivered): `failing` when every finished delivery failed, or when more than 5 deliveries failed and they are at least 1% of all finished deliveries, `healthy` otherwise, and `unknown` when no delivery finished in the window. */
 export interface UpdateDrainResponseBodyCase1DeliveryStats {
   /** Finished deliveries in the window: delivered plus finally failed. */
   attempts: number;
@@ -2560,7 +2576,7 @@ export interface UpdateDrainResponseBodyCase1 {
   status?: UpdateDrainResponseBodyCase1Status | undefined;
   teamId?: string | null | undefined;
   updatedAt: number;
-  /** Delivery health of a drain over the last 24 hours, counted on finished deliveries (a delivery saved by an automatic retry counts once, as delivered): `failing` when more than 5 deliveries failed and they are at least 1% of all finished deliveries, `healthy` otherwise, and `unknown` when no delivery finished in the window. */
+  /** Delivery health of a drain over the last 24 hours, counted on finished deliveries (a delivery saved by an automatic retry counts once, as delivered): `failing` when every finished delivery failed, or when more than 5 deliveries failed and they are at least 1% of all finished deliveries, `healthy` otherwise, and `unknown` when no delivery finished in the window. */
   deliveryStats?: UpdateDrainResponseBodyCase1DeliveryStats | undefined;
   /** Whether Vercel may pause the drain when most of its deliveries keep failing for 3 days. Owners get failure emails either way. */
   enableAutoPause?: boolean | undefined;
@@ -2580,8 +2596,8 @@ export const createDrain: API.OperationMethod<
   CreateDrainError,
   VercelOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1, __c0, 1) as any as S.Schema<CreateDrainRequest>,
-  output: __S(2, __c0, 2) as any as S.Schema<CreateDrainResponse>,
+  input: __S(0, __c0, 0) as any as S.Schema<CreateDrainRequest>,
+  output: __S(175, __c5, 15) as any as S.Schema<CreateDrainResponse>,
   errors: [BadRequest, PaymentRequired, Forbidden, NotFound],
   serviceErrors: VercelServiceErrors,
   protocol: VercelProtocol,
@@ -2598,8 +2614,8 @@ export const deleteDrain: API.OperationMethod<
   DeleteDrainError,
   VercelOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(32, __c4, 0) as any as S.Schema<DeleteDrainRequest>,
-  output: __S(33, __c4, 1) as any as S.Schema<DeleteDrainResponse>,
+  input: __S(192, __c6, 0) as any as S.Schema<DeleteDrainRequest>,
+  output: __S(193, __c6, 1) as any as S.Schema<DeleteDrainResponse>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: VercelServiceErrors,
   protocol: VercelProtocol,
@@ -2616,8 +2632,8 @@ export const getDrain: API.OperationMethod<
   GetDrainError,
   VercelOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(44, __c5, 4) as any as S.Schema<GetDrainRequest>,
-  output: __S(46, __c5, 6) as any as S.Schema<GetDrainResponse>,
+  input: __S(224, __c7, 0) as any as S.Schema<GetDrainRequest>,
+  output: __S(91, __c2, 27) as any as S.Schema<GetDrainResponse>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: VercelServiceErrors,
   protocol: VercelProtocol,
@@ -2634,8 +2650,8 @@ export const getDrains: API.OperationMethod<
   GetDrainsError,
   VercelOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(48, __c6, 0) as any as S.Schema<GetDrainsRequest>,
-  output: __S(49, __c6, 1) as any as S.Schema<GetDrainsResponse>,
+  input: __S(256, __c8, 0) as any as S.Schema<GetDrainsRequest>,
+  output: __S(260, __c8, 4) as any as S.Schema<GetDrainsResponse>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: VercelServiceErrors,
   protocol: VercelProtocol,
@@ -2652,8 +2668,8 @@ export const testDrain: API.OperationMethod<
   TestDrainError,
   VercelOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(56, __c7, 0) as any as S.Schema<TestDrainRequest>,
-  output: __S(57, __c7, 1) as any as S.Schema<TestDrainResponse>,
+  input: __S(288, __c9, 0) as any as S.Schema<TestDrainRequest>,
+  output: __S(291, __c9, 3) as any as S.Schema<TestDrainResponse>,
   errors: [BadRequest, PaymentRequired, Forbidden, NotFound],
   serviceErrors: VercelServiceErrors,
   protocol: VercelProtocol,
@@ -2670,8 +2686,8 @@ export const updateDrain: API.OperationMethod<
   UpdateDrainError,
   VercelOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(64, __c8, 0) as any as S.Schema<UpdateDrainRequest>,
-  output: __S(65, __c8, 1) as any as S.Schema<UpdateDrainResponse>,
+  input: __S(321, __c10, 1) as any as S.Schema<UpdateDrainRequest>,
+  output: __S(175, __c5, 15) as any as S.Schema<UpdateDrainResponse>,
   errors: [BadRequest, PaymentRequired, Forbidden, NotFound],
   serviceErrors: VercelServiceErrors,
   protocol: VercelProtocol,
@@ -2686,41 +2702,313 @@ function __c0(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          version: S.String,
-          filter: S.Unknown,
-        }),
-      ).annotate({ identifier: "CreateDrainRequestFilter" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
           includeSecrets: S.optional(S.Boolean.pipe(T.Query())),
           teamId: S.optional(S.String.pipe(T.Query())),
           slug: S.optional(S.String.pipe(T.Query())),
           name: S.String,
           projects: S.String,
-          projectIds: S.optional(__S(8, __c1, 0)),
-          filter: S.optional(__S(0, __c0, 0)),
-          schemas: __S(17, __c2, 1),
-          delivery: S.optional(S.Unknown),
-          sampling: S.optional(__S(25, __c3, 1)),
-          transforms: S.optional(__S(27, __c3, 3)),
-          source: S.optional(S.Unknown),
+          projectIds: S.optional(__S(64, __c2, 0)),
+          filter: S.optional(__S(164, __c5, 4)),
+          schemas: __S(129, __c4, 1),
+          delivery: S.optional(__S(136, __c4, 8)),
+          sampling: S.optional(__S(166, __c5, 6)),
+          transforms: S.optional(__S(168, __c5, 8)),
+          source: S.optional(__S(173, __c5, 13)),
           enableAutoPause: S.optional(S.Boolean),
         }).pipe(T.Http({ method: "POST", uri: "/v1/drains", code: 200 })),
       ).annotate({ identifier: "CreateDrainRequest" });
-    case 2:
-      return S.suspend(() => S.Unknown.pipe(T.RawResponseRoot())).annotate({
-        identifier: "CreateDrainResponse",
-      });
   }
 }
 function __c1(j: number): any {
   switch (j) {
     case 0:
-      return S.Array(S.String);
+      return S.Record(S.String, S.String);
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          traces: S.String,
+        }),
+      ).annotate({ identifier: "CreateDrainRequestDeliveryCase1Endpoint" });
   }
 }
 function __c2(j: number): any {
+  switch (j) {
+    case 0:
+      return S.Array(S.String);
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          ids: S.optional(__S(64, __c2, 0)),
+        }),
+      ).annotate({ identifier: "CreateDrainRequestFilterFilterCase0Project" });
+    case 2:
+      return S.Array(S.String);
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          environments: S.optional(__S(66, __c2, 2)),
+        }),
+      ).annotate({ identifier: "CreateDrainRequestFilterFilterCase0Deployment" });
+    case 4:
+      return S.suspend(() =>
+        S.Struct({
+          audience: S.optional(S.String),
+          mode: S.String,
+          type: S.String,
+        }),
+      ).annotate({ identifier: "CreateDrainResponseBodyCase0DeliveryCase0AuthCase0" });
+    case 5:
+      return S.suspend(() =>
+        S.Struct({
+          audience: S.optional(S.String),
+          authorizationDetails: S.optional(S.String),
+          clientId: S.optional(S.String),
+          mode: S.String,
+          resource: S.optional(S.String),
+          scope: S.optional(S.String),
+          tokenUrl: S.String,
+          type: S.String,
+        }),
+      ).annotate({ identifier: "CreateDrainResponseBodyCase0DeliveryCase0AuthCase1" });
+    case 6:
+      return S.Union([__S(68, __c2, 4), __S(69, __c2, 5)]);
+    case 7:
+      return S.suspend(() =>
+        S.Struct({
+          kind: S.String,
+        }),
+      ).annotate({ identifier: "CreateDrainResponseBodyCase0DeliveryCase0SecretCase1" });
+    case 8:
+      return S.Union([
+        /*@__PURE__*/ S.String.pipe(/*@__PURE__*/ T.SensitiveValue({})),
+        __S(71, __c2, 7),
+      ]);
+    case 9:
+      return S.suspend(() =>
+        S.Struct({
+          auth: S.optional(__S(70, __c2, 6)),
+          compression: S.optional(S.String),
+          encoding: S.String,
+          endpoint: S.String,
+          headers: __S(32, __c1, 0),
+          secret: S.optional(__S(72, __c2, 8)),
+          staticIp: S.optional(S.Boolean),
+          type: S.String,
+        }),
+      ).annotate({ identifier: "CreateDrainResponseBodyCase0DeliveryCase0" });
+    case 10:
+      return S.suspend(() =>
+        S.Struct({
+          auth: S.optional(__S(70, __c2, 6)),
+          encoding: S.String,
+          endpoint: __S(33, __c1, 1),
+          headers: __S(32, __c1, 0),
+          secret: S.optional(__S(72, __c2, 8)),
+          staticIp: S.optional(S.Boolean),
+          type: S.String,
+        }),
+      ).annotate({ identifier: "CreateDrainResponseBodyCase0DeliveryCase1" });
+    case 11:
+      return S.suspend(() =>
+        S.Struct({
+          endpoint: S.String,
+          table: S.String,
+          type: S.String,
+        }),
+      ).annotate({ identifier: "CreateDrainResponseBodyCase0DeliveryCase2" });
+    case 12:
+      return S.suspend(() =>
+        S.Struct({
+          compression: S.String,
+          encoding: S.String,
+          endpoint: S.String,
+          fileStructure: S.String,
+          kmsKeyId: S.optional(S.String),
+          objectAcl: S.optional(S.String),
+          region: S.String,
+          roleArn: S.String,
+          serverSideEncryption: S.optional(S.String),
+          type: S.String,
+        }),
+      ).annotate({ identifier: "CreateDrainResponseBodyCase0DeliveryCase3" });
+    case 13:
+      return S.suspend(() =>
+        S.Struct({
+          target: S.String,
+          type: S.String,
+        }),
+      ).annotate({ identifier: "CreateDrainResponseBodyCase0DeliveryCase4" });
+    case 14:
+      return S.Union([
+        __S(73, __c2, 9),
+        __S(74, __c2, 10),
+        __S(75, __c2, 11),
+        __S(76, __c2, 12),
+        __S(77, __c2, 13),
+      ]);
+    case 15:
+      return S.suspend(() =>
+        S.Struct({
+          env: S.optional(S.String),
+          rate: S.Number,
+          requestPath: S.optional(S.String),
+          type: S.String,
+        }),
+      ).annotate({ identifier: "CreateDrainResponseBodyCase0SamplingItem" });
+    case 16:
+      return S.Array(__S(79, __c2, 15));
+    case 17:
+      return S.suspend(() =>
+        S.Struct({
+          ai_gateway: S.optional(S.Unknown),
+          analytics: S.optional(S.Unknown),
+          audit_log: S.optional(S.Unknown),
+          cdn_request: S.optional(S.Unknown),
+          connect: S.optional(S.Unknown),
+          log: S.optional(S.Unknown),
+          speed_insights: S.optional(S.Unknown),
+          trace: S.optional(S.Unknown),
+        }),
+      ).annotate({ identifier: "CreateDrainResponseBodyCase0Schemas" });
+    case 18:
+      return S.suspend(() =>
+        S.Struct({
+          defaultFor: S.optional(S.String),
+          kind: S.String,
+        }),
+      ).annotate({ identifier: "CreateDrainResponseBodyCase0SourceCase0" });
+    case 19:
+      return S.suspend(() =>
+        S.Struct({
+          externalResourceId: S.optional(S.String),
+          integrationConfigurationId: S.String,
+          integrationId: S.String,
+          kind: S.String,
+          resourceId: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "CreateDrainResponseBodyCase0SourceCase1" });
+    case 20:
+      return S.Union([__S(82, __c2, 18), __S(83, __c2, 19)]);
+    case 21:
+      return S.suspend(() =>
+        S.Struct({
+          attempts: S.Number,
+          failures: S.Number,
+          state: S.String,
+          totalFailedDeliveries: S.Number,
+          totalRetriedDeliveries: S.Number,
+          totalSuccessfulDeliveries: S.Number,
+          window: S.String,
+        }),
+      ).annotate({ identifier: "CreateDrainResponseBodyCase0DeliveryStats" });
+    case 22:
+      return S.suspend(() =>
+        S.Struct({
+          legacy_excludeCachedStaticAssetLogs: S.optional(S.Boolean),
+          sources: S.optional(__S(66, __c2, 2)),
+        }),
+      ).annotate({ identifier: "CreateDrainResponseBodyCase0FilterV2FilterCase0Log" });
+    case 23:
+      return S.suspend(() =>
+        S.Struct({
+          deployment: S.optional(__S(67, __c2, 3)),
+          log: S.optional(__S(86, __c2, 22)),
+          project: S.optional(__S(65, __c2, 1)),
+          type: S.String,
+        }),
+      ).annotate({ identifier: "CreateDrainResponseBodyCase0FilterV2FilterCase0" });
+    case 24:
+      return S.suspend(() =>
+        S.Struct({
+          text: S.String,
+          type: S.String,
+        }),
+      ).annotate({ identifier: "CreateDrainResponseBodyCase0FilterV2FilterCase1" });
+    case 25:
+      return S.Union([__S(87, __c2, 23), __S(88, __c2, 24), __S(88, __c2, 24)]);
+    case 26:
+      return S.suspend(() =>
+        S.Struct({
+          filter: __S(89, __c2, 25),
+          version: S.String,
+        }),
+      ).annotate({ identifier: "CreateDrainResponseBodyCase0FilterV2" });
+    case 27:
+      return S.suspend(() =>
+        S.Struct({
+          createdAt: S.Number,
+          delivery: __S(78, __c2, 14),
+          disabledAt: S.optional(S.Number),
+          disabledBy: S.optional(S.String),
+          disabledReason: S.optional(S.String),
+          firstErrorTimestamp: S.optional(S.Number),
+          id: S.String,
+          name: S.String,
+          ownerId: S.String,
+          projectIds: S.optional(__S(64, __c2, 0)),
+          sampling: S.optional(__S(80, __c2, 16)),
+          schemas: __S(81, __c2, 17),
+          source: __S(84, __c2, 20),
+          status: S.optional(S.String),
+          teamId: S.optional(S.NullOr(S.String)),
+          updatedAt: S.Number,
+          deliveryStats: S.optional(__S(85, __c2, 21)),
+          enableAutoPause: S.optional(S.Boolean),
+          filterV2: S.optional(__S(90, __c2, 26)),
+        }),
+      ).annotate({ identifier: "CreateDrainResponseBodyCase0" });
+  }
+}
+function __c3(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          access: S.String,
+          managedBy: S.String,
+        }),
+      ).annotate({ identifier: "CreateDrainResponseBodyCase1ProjectAccessCase0" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          access: S.String,
+          projectIds: __S(64, __c2, 0),
+          managedBy: S.String,
+        }),
+      ).annotate({ identifier: "CreateDrainResponseBodyCase1ProjectAccessCase1" });
+    case 2:
+      return S.Union([__S(96, __c3, 0), __S(97, __c3, 1)]);
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          createdAt: S.Number,
+          delivery: __S(78, __c2, 14),
+          disabledAt: S.optional(S.Number),
+          disabledBy: S.optional(S.String),
+          disabledReason: S.optional(S.String),
+          firstErrorTimestamp: S.optional(S.Number),
+          id: S.String,
+          name: S.String,
+          ownerId: S.String,
+          projectIds: S.optional(__S(64, __c2, 0)),
+          sampling: S.optional(__S(80, __c2, 16)),
+          schemas: __S(81, __c2, 17),
+          source: __S(84, __c2, 20),
+          status: S.optional(S.String),
+          teamId: S.optional(S.NullOr(S.String)),
+          updatedAt: S.Number,
+          deliveryStats: S.optional(__S(85, __c2, 21)),
+          enableAutoPause: S.optional(S.Boolean),
+          filterV2: S.optional(__S(90, __c2, 26)),
+          integrationConfigurationUri: S.optional(S.String),
+          integrationIcon: S.optional(S.String),
+          integrationWebsite: S.optional(S.String),
+          projectAccess: S.optional(__S(98, __c3, 2)),
+        }),
+      ).annotate({ identifier: "CreateDrainResponseBodyCase1" });
+  }
+}
+function __c4(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2729,12 +3017,108 @@ function __c2(j: number): any {
         }),
       ).annotate({ identifier: "CreateDrainRequestSchemasValue" });
     case 1:
-      return S.Record(S.String, __S(16, __c2, 0));
+      return S.Record(S.String, __S(128, __c4, 0));
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          type: S.String,
+          mode: S.String,
+          audience: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "CreateDrainRequestDeliveryCase0AuthCase0" });
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          type: S.String,
+          mode: S.String,
+          tokenUrl: S.String,
+          audience: S.optional(S.String),
+          clientId: S.optional(S.String),
+          scope: S.optional(S.String),
+          resource: S.optional(S.String),
+          authorizationDetails: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "CreateDrainRequestDeliveryCase0AuthCase1" });
+    case 4:
+      return S.Union([__S(130, __c4, 2), __S(131, __c4, 3)]);
+    case 5:
+      return S.suspend(() =>
+        S.Struct({
+          type: S.String,
+          endpoint: S.String,
+          compression: S.optional(S.String),
+          encoding: S.String,
+          headers: __S(32, __c1, 0),
+          secret: S.optional(S.String.pipe(T.SensitiveValue({}))),
+          auth: S.optional(__S(132, __c4, 4)),
+          staticIp: S.optional(S.Boolean),
+        }),
+      ).annotate({ identifier: "CreateDrainRequestDeliveryCase0" });
+    case 6:
+      return S.suspend(() =>
+        S.Struct({
+          type: S.String,
+          endpoint: __S(33, __c1, 1),
+          encoding: S.String,
+          headers: __S(32, __c1, 0),
+          secret: S.optional(S.String.pipe(T.SensitiveValue({}))),
+          auth: S.optional(__S(132, __c4, 4)),
+          staticIp: S.optional(S.Boolean),
+        }),
+      ).annotate({ identifier: "CreateDrainRequestDeliveryCase1" });
+    case 7:
+      return S.suspend(() =>
+        S.Struct({
+          type: S.String,
+          endpoint: S.String,
+          encoding: S.String,
+          compression: S.String,
+          fileStructure: S.String,
+          roleArn: S.String,
+          region: S.String,
+          serverSideEncryption: S.optional(S.String),
+          kmsKeyId: S.optional(S.String),
+          objectAcl: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "CreateDrainRequestDeliveryCase2" });
+    case 8:
+      return S.Union([__S(133, __c4, 5), __S(134, __c4, 6), __S(135, __c4, 7)]);
   }
 }
-function __c3(j: number): any {
+function __c5(j: number): any {
   switch (j) {
     case 0:
+      return S.suspend(() =>
+        S.Struct({
+          sources: S.optional(__S(66, __c2, 2)),
+        }),
+      ).annotate({ identifier: "CreateDrainRequestFilterFilterCase0Log" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          type: S.String,
+          project: S.optional(__S(65, __c2, 1)),
+          log: S.optional(__S(160, __c5, 0)),
+          deployment: S.optional(__S(67, __c2, 3)),
+        }),
+      ).annotate({ identifier: "CreateDrainRequestFilterFilterCase0" });
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          type: S.String,
+          text: S.String,
+        }),
+      ).annotate({ identifier: "CreateDrainRequestFilterFilterCase1" });
+    case 3:
+      return S.Union([__S(161, __c5, 1), __S(162, __c5, 2), __S(162, __c5, 2)]);
+    case 4:
+      return S.suspend(() =>
+        S.Struct({
+          version: S.String,
+          filter: __S(163, __c5, 3),
+        }),
+      ).annotate({ identifier: "CreateDrainRequestFilter" });
+    case 5:
       return S.suspend(() =>
         S.Struct({
           type: S.String,
@@ -2743,19 +3127,49 @@ function __c3(j: number): any {
           requestPath: S.optional(S.String),
         }),
       ).annotate({ identifier: "CreateDrainRequestSamplingItem" });
-    case 1:
-      return S.Array(__S(24, __c3, 0));
-    case 2:
+    case 6:
+      return S.Array(__S(165, __c5, 5));
+    case 7:
       return S.suspend(() =>
         S.Struct({
           id: S.String,
         }),
       ).annotate({ identifier: "CreateDrainRequestTransformsItem" });
-    case 3:
-      return S.Array(__S(26, __c3, 2));
+    case 8:
+      return S.Array(__S(167, __c5, 7));
+    case 9:
+      return S.suspend(() =>
+        S.Struct({
+          kind: S.optional(S.String),
+          externalResourceId: S.String,
+        }),
+      ).annotate({ identifier: "CreateDrainRequestSourceCase0Case0" });
+    case 10:
+      return S.suspend(() =>
+        S.Struct({
+          kind: S.optional(S.String),
+          resourceId: S.String,
+        }),
+      ).annotate({ identifier: "CreateDrainRequestSourceCase0Case1" });
+    case 11:
+      return S.suspend(() =>
+        S.Struct({
+          kind: S.String,
+        }),
+      ).annotate({ identifier: "CreateDrainRequestSourceCase0Case2" });
+    case 12:
+      return S.Union([__S(169, __c5, 9), __S(170, __c5, 10), __S(171, __c5, 11)]);
+    case 13:
+      return S.Union([__S(172, __c5, 12), __S(171, __c5, 11)]);
+    case 14:
+      return S.Union([__S(91, __c2, 27), __S(99, __c3, 3)]);
+    case 15:
+      return S.suspend(() => __S(174, __c5, 14).pipe(T.RawResponseRoot())).annotate({
+        identifier: "CreateDrainResponse",
+      });
   }
 }
-function __c4(j: number): any {
+function __c6(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2769,45 +3183,9 @@ function __c4(j: number): any {
       return S.suspend(() => S.Struct({})).annotate({ identifier: "DeleteDrainResponse" });
   }
 }
-function __c5(j: number): any {
+function __c7(j: number): any {
   switch (j) {
     case 0:
-      return S.suspend(() =>
-        S.Struct({
-          env: S.optional(S.String),
-          rate: S.Number,
-          requestPath: S.optional(S.String),
-          type: S.String,
-        }),
-      ).annotate({ identifier: "CreateDrainResponseBodyCase0SamplingItem" });
-    case 1:
-      return S.Array(__S(40, __c5, 0));
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
-          ai_gateway: S.optional(S.Unknown),
-          analytics: S.optional(S.Unknown),
-          audit_log: S.optional(S.Unknown),
-          cdn_request: S.optional(S.Unknown),
-          connect: S.optional(S.Unknown),
-          log: S.optional(S.Unknown),
-          speed_insights: S.optional(S.Unknown),
-          trace: S.optional(S.Unknown),
-        }),
-      ).annotate({ identifier: "CreateDrainResponseBodyCase0Schemas" });
-    case 3:
-      return S.suspend(() =>
-        S.Struct({
-          attempts: S.Number,
-          failures: S.Number,
-          state: S.String,
-          totalFailedDeliveries: S.Number,
-          totalRetriedDeliveries: S.Number,
-          totalSuccessfulDeliveries: S.Number,
-          window: S.String,
-        }),
-      ).annotate({ identifier: "CreateDrainResponseBodyCase0DeliveryStats" });
-    case 4:
       return S.suspend(() =>
         S.Struct({
           id: S.String.pipe(T.Label()),
@@ -2818,40 +3196,9 @@ function __c5(j: number): any {
           slug: S.optional(S.String.pipe(T.Query())),
         }).pipe(T.Http({ method: "GET", uri: "/v1/drains/{id}", code: 200 })),
       ).annotate({ identifier: "GetDrainRequest" });
-    case 5:
-      return S.suspend(() =>
-        S.Struct({
-          filter: S.Unknown,
-          version: S.String,
-        }),
-      ).annotate({ identifier: "GetDrainResponseFilterV2" });
-    case 6:
-      return S.suspend(() =>
-        S.Struct({
-          createdAt: S.Number,
-          delivery: S.Unknown,
-          disabledAt: S.optional(S.Number),
-          disabledBy: S.optional(S.String),
-          disabledReason: S.optional(S.String),
-          firstErrorTimestamp: S.optional(S.Number),
-          id: S.String,
-          name: S.String,
-          ownerId: S.String,
-          projectIds: S.optional(__S(8, __c1, 0)),
-          sampling: S.optional(__S(41, __c5, 1)),
-          schemas: __S(42, __c5, 2),
-          source: S.Unknown,
-          status: S.optional(S.String),
-          teamId: S.optional(S.NullOr(S.String)),
-          updatedAt: S.Number,
-          deliveryStats: S.optional(__S(43, __c5, 3)),
-          enableAutoPause: S.optional(S.Boolean),
-          filterV2: S.optional(__S(45, __c5, 5)),
-        }),
-      ).annotate({ identifier: "GetDrainResponse" });
   }
 }
-function __c6(j: number): any {
+function __c8(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2865,33 +3212,51 @@ function __c6(j: number): any {
         }).pipe(T.Http({ method: "GET", uri: "/v1/drains", code: 200 })),
       ).annotate({ identifier: "GetDrainsRequest" });
     case 1:
+      return S.Array(__S(91, __c2, 27));
+    case 2:
+      return S.Array(__S(99, __c3, 3));
+    case 3:
+      return S.Union([__S(257, __c8, 1), __S(258, __c8, 2)]);
+    case 4:
       return S.suspend(() =>
         S.Struct({
-          drains: S.Unknown,
+          drains: __S(259, __c8, 3),
         }),
       ).annotate({ identifier: "GetDrainsResponse" });
   }
 }
-function __c7(j: number): any {
+function __c9(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           teamId: S.optional(S.String.pipe(T.Query())),
           slug: S.optional(S.String.pipe(T.Query())),
-          schemas: __S(17, __c2, 1),
-          delivery: S.Unknown,
+          schemas: __S(129, __c4, 1),
+          delivery: __S(136, __c4, 8),
         }).pipe(T.Http({ method: "POST", uri: "/v1/drains/test", code: 200 })),
       ).annotate({ identifier: "TestDrainRequest" });
     case 1:
-      return S.suspend(() => S.Unknown.pipe(T.RawResponseRoot())).annotate({
+      return S.suspend(() =>
+        S.Struct({
+          endpoint: S.String,
+          error: S.String,
+          status: S.String,
+        }),
+      ).annotate({ identifier: "TestDrainResponseBodyCase1" });
+    case 2:
+      return S.Union([S.Unknown, __S(289, __c9, 1)]);
+    case 3:
+      return S.suspend(() => __S(290, __c9, 2).pipe(T.RawResponseRoot())).annotate({
         identifier: "TestDrainResponse",
       });
   }
 }
-function __c8(j: number): any {
+function __c10(j: number): any {
   switch (j) {
     case 0:
+      return S.Union([S.String, __S(164, __c5, 4)]);
+    case 1:
       return S.suspend(() =>
         S.Struct({
           id: S.String.pipe(T.Label()),
@@ -2900,21 +3265,17 @@ function __c8(j: number): any {
           slug: S.optional(S.String.pipe(T.Query())),
           name: S.optional(S.String),
           projects: S.optional(S.String),
-          projectIds: S.optional(S.NullOr(__S(8, __c1, 0))),
-          filter: S.optional(S.Unknown),
-          schemas: S.optional(__S(17, __c2, 1)),
-          delivery: S.optional(S.Unknown),
-          sampling: S.optional(S.NullOr(__S(25, __c3, 1))),
-          transforms: S.optional(S.NullOr(__S(27, __c3, 3))),
+          projectIds: S.optional(S.NullOr(__S(64, __c2, 0))),
+          filter: S.optional(__S(320, __c10, 0)),
+          schemas: S.optional(__S(129, __c4, 1)),
+          delivery: S.optional(__S(136, __c4, 8)),
+          sampling: S.optional(S.NullOr(__S(166, __c5, 6))),
+          transforms: S.optional(S.NullOr(__S(168, __c5, 8))),
           status: S.optional(S.String),
-          source: S.optional(S.Unknown),
+          source: S.optional(__S(173, __c5, 13)),
           enableAutoPause: S.optional(S.Boolean),
         }).pipe(T.Http({ method: "PATCH", uri: "/v1/drains/{id}", code: 200 })),
       ).annotate({ identifier: "UpdateDrainRequest" });
-    case 1:
-      return S.suspend(() => S.Unknown.pipe(T.RawResponseRoot())).annotate({
-        identifier: "UpdateDrainResponse",
-      });
   }
 }
 // Schema table: entry i is schema j of builder f, made on first reach.

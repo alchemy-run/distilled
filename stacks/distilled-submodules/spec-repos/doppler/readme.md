@@ -1,10 +1,10 @@
 # spec-mirror-doppler
 
-A git mirror of Doppler's REST API, assembled from the per-operation OpenAPI
-snippets published on [docs.doppler.com](https://docs.doppler.com/llms.txt).
-Doppler does not ship a first-party OpenAPI file; each reference page inlines
-a path-level OpenAPI 3.1 snippet. The fetch script snapshots those vendor
-pages and merges them into `specs/openapi.json`.
+A git mirror of Doppler's OpenAPI documents, listed in [docs.doppler.com/.well-known/api-catalog](https://docs.doppler.com/.well-known/api-catalog):
+
+- `specs/core.json` — https://docs.doppler.com/openapi/core.json
+- `specs/share.json` — https://docs.doppler.com/openapi/share.json
+- `specs/audit-api.json` — https://docs.doppler.com/openapi/audit-api.json
 
 The mirror is updated every 24 hours and is designed to be used as a stable git submodule.
 

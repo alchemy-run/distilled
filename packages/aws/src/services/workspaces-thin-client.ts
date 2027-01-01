@@ -131,7 +131,7 @@ export class ResourceNotFoundException
       resourceType: /*@__PURE__*/ S.optional(S.String),
     },
     /*@__PURE__*/ T.HttpError(404),
-  ).pipe(C.withBadRequestError) {}
+  ).pipe(C.withNotFoundError) {}
 export class ServiceQuotaExceededException
   extends /*@__PURE__*/ S.TaggedError<ServiceQuotaExceededException>()(
     "ServiceQuotaExceededException",
@@ -209,10 +209,10 @@ export type SoftwareSetUpdateMode = "USE_LATEST" | "USE_DESIRED" | (string & {})
 export type SoftwareSetId = string;
 export type KmsKeyArn = string;
 export type ClientToken = string;
-export type TagsMap = { [key: string]: string | undefined };
+export type TagsMap = { [key: string]: redacted.Redacted<string> | undefined };
 export type DeviceCreationTagKey = string;
 export type DeviceCreationTagValue = string;
-export type DeviceCreationTagsMap = { [key: string]: string | undefined };
+export type DeviceCreationTagsMap = { [key: string]: redacted.Redacted<string> | undefined };
 export interface CreateEnvironmentRequest {
   name?: redacted.Redacted<string> | undefined;
   desktopArn: string;
@@ -223,8 +223,8 @@ export interface CreateEnvironmentRequest {
   desiredSoftwareSetId?: string | undefined;
   kmsKeyArn?: string | undefined;
   clientToken?: string | undefined;
-  tags?: { [key: string]: string | undefined } | undefined;
-  deviceCreationTags?: { [key: string]: string | undefined } | undefined;
+  tags?: { [key: string]: redacted.Redacted<string> | undefined } | undefined;
+  deviceCreationTags?: { [key: string]: redacted.Redacted<string> | undefined } | undefined;
 }
 export type EnvironmentId = string;
 export type DesktopType = "workspaces" | "appstream" | "workspaces-web" | (string & {});
@@ -336,7 +336,7 @@ export interface Environment {
   updatedAt?: Date | undefined;
   arn?: string | undefined;
   kmsKeyArn?: string | undefined;
-  deviceCreationTags?: { [key: string]: string | undefined } | undefined;
+  deviceCreationTags?: { [key: string]: redacted.Redacted<string> | undefined } | undefined;
 }
 export interface GetEnvironmentResponse {
   environment?: Environment | undefined;
@@ -421,17 +421,17 @@ export interface ListTagsForResourceRequest {
   resourceArn: string;
 }
 export interface ListTagsForResourceResponse {
-  tags?: { [key: string]: string | undefined } | undefined;
+  tags?: { [key: string]: redacted.Redacted<string> | undefined } | undefined;
 }
 export interface TagResourceRequest {
   resourceArn: string;
-  tags: { [key: string]: string | undefined };
+  tags: { [key: string]: redacted.Redacted<string> | undefined };
 }
 export interface TagResourceResponse {}
-export type TagKeys = string[];
+export type TagKeys = redacted.Redacted<string>[];
 export interface UntagResourceRequest {
   resourceArn: string;
-  tagKeys: string[];
+  tagKeys: redacted.Redacted<string>[];
 }
 export interface UntagResourceResponse {}
 export interface UpdateDeviceRequest {
@@ -453,7 +453,7 @@ export interface UpdateEnvironmentRequest {
   maintenanceWindow?: MaintenanceWindow | undefined;
   softwareSetUpdateMode?: SoftwareSetUpdateMode | undefined;
   desiredSoftwareSetId?: string | undefined;
-  deviceCreationTags?: { [key: string]: string | undefined } | undefined;
+  deviceCreationTags?: { [key: string]: redacted.Redacted<string> | undefined } | undefined;
 }
 export interface UpdateEnvironmentResponse {
   environment?: EnvironmentSummary | undefined;
@@ -1323,7 +1323,7 @@ function __c9(j: number): any {
 function __c10(j: number): any {
   switch (j) {
     case 0:
-      return S.Array(S.String);
+      return S.Array(SensitiveString);
     case 1:
       return S.suspend(() =>
         S.Struct({
@@ -1458,7 +1458,7 @@ function __c16(j: number): any {
 function __c17(j: number): any {
   switch (j) {
     case 0:
-      return S.Record(S.String, /*@__PURE__*/ S.String.pipe(S.optional));
+      return S.Record(S.String, /*@__PURE__*/ SensitiveString.pipe(S.optional));
   }
 }
 function __c18(j: number): any {

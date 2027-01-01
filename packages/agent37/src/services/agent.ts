@@ -113,7 +113,7 @@ export interface CreateResponseRequest {
   files?: CreateResponseRequestFilesList | undefined;
   /** Continue an existing conversation. Omit it to start a new one; the response returns the new session's id. The harness owns sessions and creates one on first use, so an id it has not seen simply starts a fresh thread under that id rather than erroring. The exception is a harness that issues its own session ids: `codex`, `grok`, `opencode` and `pi` reject a first turn on an id they did not issue with `400 validation_error` (`param: session_id`), so on those four always start a thread by omitting `session_id` and reuse the id the response returns. */
   session_id?: string | undefined;
-  /** Stream the turn as Server-Sent Events instead of one JSON body. `createResponse.stream(input)` sends it for you and emits each `AgentStreamEvent`; a plain call with it set fails to decode the stream. */
+  /** Stream the turn as Server-Sent Events instead of one JSON body. Only `createResponse.stream(input)` sends it, and emits each `AgentStreamEvent`; the plain call's input leaves it out. */
   stream?: boolean | undefined;
   /** The LLM to run this turn on, an id from `GET /v1/models` (on OpenClaw the ids are `provider/model`). On Hermes it applies to this turn only: omit it and the turn runs on the instance's default model, whatever earlier turns chose. On OpenClaw a named model is written to the session and sticks for the turns that follow; a turn that omits it leaves the session's model as is. A `model` OpenClaw does not allow (an id outside `GET /v1/models`) never starts the turn: the response settles with `status: "failed"` and `error.code` `agent_error`, with OpenClaw's reason in `message`, and the session keeps its previous model. See Models. */
   model?: string | undefined;
@@ -475,7 +475,7 @@ export const createDirectory: API.OperationMethod<
 export type CreateResponseError = Agent37AgentOpError;
 /** Send a message Run a turn through an agent template, stream or return its result, and continue the conversation. */
 export const createResponse: API.StreamableOperationMethod<
-  CreateResponseRequest,
+  Omit<CreateResponseRequest, "stream">,
   AgentResponse,
   CreateResponseError,
   Agent37AgentOpContext,
@@ -549,7 +549,7 @@ export const downloadArchive: API.OperationMethod<
 }));
 
 export type GetHealthError = Agent37AgentOpError;
-/** Health `GET /v1/health` returns `{ "ok": true, "agent": "hermes", "healthy": true, "hermes": true }`. `ok` is true whenever the gateway is up; `agent` is the harness that was probed, and `healthy` reports whether that harness behind it is reachable. By default it probes the instance's configured harness; pass `?agent=`, `hermes`, `openclaw`, `claude-code`, `codex`, `grok`, `opencode`, or `pi`, to probe a specific one (an unknown value is `400 validation_error`, and an empty value is the same as omitting it). An unreachable or unprovisioned harness reports as `healthy: false` with a `200`; so does `claude-code` until a Claude account is connected, `codex` until an OpenAI account is connected, and `grok` until an xAI key is set. When Hermes is probed, the body also carries a `hermes` field mirroring `healthy`, kept for backward compatibility; other harnesses omit it. Use it as a readiness probe after create or start: the create call returns as soon as the instance's computer is up, while the agent inside is still booting, and a start that boots the instance fresh (a stopped instance, or a wake that has to rebuild it because the checkpoint could not be restored or the instance was moved to another host or to cold storage) returns `running` the same way, before the agent is ready. Poll until `healthy` is `true` before sending work; `ok` alone only tells you the gateway is answering. */
+/** Health `GET /v1/health` returns `{ "ok": true, "agent": "hermes", "healthy": true, "hermes": true }`. `ok` is true whenever the gateway is up; `agent` is the harness that was probed, and `healthy` reports whether that harness behind it is reachable. By default it probes the instance's configured harness; pass `?agent=`, `hermes`, `openclaw`, `claude-code`, `codex`, `grok`, `opencode`, or `pi`, to probe a specific one (an unknown value is `400 validation_error`, and an empty value is the same as omitting it). An unreachable or unprovisioned harness reports as `healthy: false` with a `200`; so does `claude-code` until a Claude account is connected, `codex` until an OpenAI account is connected, and `grok` until an xAI key is set. When Hermes is probed, the body also carries a `hermes` field mirroring `healthy`, kept for backward compatibility; other harnesses omit it. Use it as a readiness probe after create or start: the create call returns as soon as the instance's computer is up, while the agent inside is still booting, and a start that boots the instance fresh (a stopped instance, or the rare wake that boots fresh) returns `running` the same way, before the agent is ready. Poll until `healthy` is `true` before sending work; `ok` alone only tells you the gateway is answering. */
 export const getHealth: API.OperationMethod<
   GetHealthRequest,
   AgentHealth,

@@ -1,0 +1,24 @@
+{
+  "description": "The console events route is a live Server-Sent-Event stream (\"SSE, read only \u2026 send Accept: text/event-stream\" in its own description), but the spec declares its 200 without a content type. Generated as is, it is a call with an empty result that drops the stream. Remove it, like every route the spec does mark text/event-stream.",
+  "patches": [
+    {
+      "op": "test",
+      "path": "/shapes/com.entire.cell.live_sessions#LiveSessions/operations/1",
+      "value": {
+        "target": "com.entire.cell.live_sessions#LiveSessionConsoleEvents"
+      }
+    },
+    {
+      "op": "remove",
+      "path": "/shapes/com.entire.cell.live_sessions#LiveSessions/operations/1"
+    },
+    {
+      "op": "remove",
+      "path": "/shapes/com.entire.cell.live_sessions#LiveSessionConsoleEvents"
+    },
+    {
+      "op": "remove",
+      "path": "/shapes/com.entire.cell.live_sessions#LiveSessionConsoleEventsRequest"
+    }
+  ]
+}

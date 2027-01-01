@@ -1130,6 +1130,8 @@ export interface ActorsQueryResponse {
 }
 export type AccountPersonsActorsQuerySelectList = Array<string>;
 export interface QueryLogTags {
+  /** `<canvas id>:<source version id>` of the canvas that runs this query, if any. */
+  canvasRef?: string | null | undefined;
   /** Name of the query, preferably unique. For example web_analytics_vitals */
   name?: string | null | undefined;
   /** Short id of the saved Web analytics filter preset this query was run under, if any. */
@@ -2926,6 +2928,7 @@ function __c16(j: number): any {
     case 8:
       return S.suspend(() =>
         S.Struct({
+          canvasRef: S.optional(S.NullOr(S.String)),
           name: S.optional(S.NullOr(S.String)),
           presetId: S.optional(S.NullOr(S.String)),
           productKey: S.optional(S.NullOr(S.String)),

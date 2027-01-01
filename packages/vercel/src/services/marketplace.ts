@@ -85,7 +85,7 @@ export class NotFound
       message: S.String,
       body: /*@__PURE__*/ S.optional(S.Unknown),
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
-    }).pipe(C.withBadRequestError),
+    }).pipe(C.withNotFoundError),
     [{ status: 404 }],
   )
 {
@@ -207,6 +207,26 @@ export interface GetIntegrationResourceRequest {
   /** The ID provided by the 3rd party provider for the given resource */
   resourceId: string;
 }
+export type GetIntegrationResourceResponseCallerClaimsClaimRulesItemAllowedClaimsList =
+  Array<string>;
+export type GetIntegrationResourceResponseCallerClaimsClaimRulesItemWhenUserRoleItem =
+  | "ADMIN"
+  | "USER";
+export type GetIntegrationResourceResponseCallerClaimsClaimRulesItemWhenUserRoleList =
+  Array<GetIntegrationResourceResponseCallerClaimsClaimRulesItemWhenUserRoleItem>;
+export interface GetIntegrationResourceResponseCallerClaimsClaimRulesItemWhen {
+  user_role?: GetIntegrationResourceResponseCallerClaimsClaimRulesItemWhenUserRoleList | undefined;
+}
+export interface GetIntegrationResourceResponseCallerClaimsClaimRulesItem {
+  allowedClaims: GetIntegrationResourceResponseCallerClaimsClaimRulesItemAllowedClaimsList;
+  when?: GetIntegrationResourceResponseCallerClaimsClaimRulesItemWhen | undefined;
+}
+export type GetIntegrationResourceResponseCallerClaimsClaimRulesList =
+  Array<GetIntegrationResourceResponseCallerClaimsClaimRulesItem>;
+/** The rules for the claims a team member may set when minting a resource token for this resource with a user token */
+export interface GetIntegrationResourceResponseCallerClaims {
+  claimRules?: GetIntegrationResourceResponseCallerClaimsClaimRulesList | undefined;
+}
 /** The credential types the resource accepts: `static` for long-lived secrets, `oidc` for Vercel resource OIDC tokens */
 export type GetIntegrationResourceResponseCredentialTypesItem = "oidc" | "static";
 /** The credential types the resource accepts: `static` for long-lived secrets, `oidc` for Vercel resource OIDC tokens */
@@ -233,11 +253,17 @@ export type GetIntegrationResourceResponseCustomClaimsClaimRulesItemClaimsMap = 
 export type GetIntegrationResourceResponseCustomClaimsClaimRulesItemWhenEnvironmentList =
   Array<string>;
 export type GetIntegrationResourceResponseCustomClaimsClaimRulesItemWhenRoleList = Array<string>;
+export type GetIntegrationResourceResponseCustomClaimsClaimRulesItemWhenUserRoleItem =
+  | "ADMIN"
+  | "USER";
+export type GetIntegrationResourceResponseCustomClaimsClaimRulesItemWhenUserRoleList =
+  Array<GetIntegrationResourceResponseCustomClaimsClaimRulesItemWhenUserRoleItem>;
 export interface GetIntegrationResourceResponseCustomClaimsClaimRulesItemWhen {
   environment?:
     | GetIntegrationResourceResponseCustomClaimsClaimRulesItemWhenEnvironmentList
     | undefined;
   role?: GetIntegrationResourceResponseCustomClaimsClaimRulesItemWhenRoleList | undefined;
+  user_role?: GetIntegrationResourceResponseCustomClaimsClaimRulesItemWhenUserRoleList | undefined;
 }
 export interface GetIntegrationResourceResponseCustomClaimsClaimRulesItem {
   claims: GetIntegrationResourceResponseCustomClaimsClaimRulesItemClaimsMap;
@@ -308,6 +334,8 @@ export type GetIntegrationResourceResponseStatus =
 export interface GetIntegrationResourceResponse {
   /** The ID of the billing plan the resource is subscribed to, if applicable */
   billingPlanId?: string | undefined;
+  /** The rules for the claims a team member may set when minting a resource token for this resource with a user token */
+  callerClaims?: GetIntegrationResourceResponseCallerClaims | undefined;
   /** The credential types the resource accepts: `static` for long-lived secrets, `oidc` for Vercel resource OIDC tokens */
   credentialTypes: GetIntegrationResourceResponseCredentialTypesList;
   /** Where `credentialTypes` come from: `resource` when the resource has its own, `integration` for the integration's default, `global` for Vercel's default. Unless `resource`, the resource follows that default and Update Resource can set its own. */
@@ -614,11 +642,16 @@ export type ImportResourceRequestCustomClaimsRolesList = Array<string>;
 export type ImportResourceRequestCustomClaimsClaimRulesItemWhenRoleList = Array<string>;
 /** Applies only when the token is minted for one of these environments: `production`, `preview`, `development`, or a custom environment slug. A custom environment also matches `preview`. */
 export type ImportResourceRequestCustomClaimsClaimRulesItemWhenEnvironmentList = Array<string>;
+export type ImportResourceRequestCustomClaimsClaimRulesItemWhenUserRoleItem = "ADMIN" | "USER";
+export type ImportResourceRequestCustomClaimsClaimRulesItemWhenUserRoleList = Array<
+  ImportResourceRequestCustomClaimsClaimRulesItemWhenUserRoleItem | (string & {})
+>;
 export interface ImportResourceRequestCustomClaimsClaimRulesItemWhen {
   /** Applies only when the token is minted for one of these roles. */
   role?: ImportResourceRequestCustomClaimsClaimRulesItemWhenRoleList | undefined;
   /** Applies only when the token is minted for one of these environments: `production`, `preview`, `development`, or a custom environment slug. A custom environment also matches `preview`. */
   environment?: ImportResourceRequestCustomClaimsClaimRulesItemWhenEnvironmentList | undefined;
+  user_role?: ImportResourceRequestCustomClaimsClaimRulesItemWhenUserRoleList | undefined;
 }
 export type ImportResourceRequestCustomClaimsClaimRulesItemClaimsValueCase0 =
   | string
@@ -649,6 +682,28 @@ export interface ImportResourceRequestCustomClaims {
   /** Ordered rules resolved at mint time. Later rules win and shallow-merge over earlier ones. */
   claimRules?: ImportResourceRequestCustomClaimsClaimRulesList | undefined;
 }
+export type ImportResourceRequestCallerClaimsClaimRulesItemWhenUserRoleItem = "ADMIN" | "USER";
+export type ImportResourceRequestCallerClaimsClaimRulesItemWhenUserRoleList = Array<
+  ImportResourceRequestCallerClaimsClaimRulesItemWhenUserRoleItem | (string & {})
+>;
+export interface ImportResourceRequestCallerClaimsClaimRulesItemWhen {
+  user_role?: ImportResourceRequestCallerClaimsClaimRulesItemWhenUserRoleList | undefined;
+}
+/** Names of the claims a caller may set when the rule applies. [Standard claims](https://vercel.com/docs/integrations/create-integration/oidc-resource-tokens/claims#standard-claims) cannot be allowed. */
+export type ImportResourceRequestCallerClaimsClaimRulesItemAllowedClaimsList = Array<string>;
+export interface ImportResourceRequestCallerClaimsClaimRulesItem {
+  when?: ImportResourceRequestCallerClaimsClaimRulesItemWhen | undefined;
+  /** Names of the claims a caller may set when the rule applies. [Standard claims](https://vercel.com/docs/integrations/create-integration/oidc-resource-tokens/claims#standard-claims) cannot be allowed. */
+  allowedClaims: ImportResourceRequestCallerClaimsClaimRulesItemAllowedClaimsList;
+}
+/** Rules that decide which claims a team member can set. A team member can set a claim when a rule names it and either has no `when` or has a `when.user_role` that includes the team member's role on the installation. */
+export type ImportResourceRequestCallerClaimsClaimRulesList =
+  Array<ImportResourceRequestCallerClaimsClaimRulesItem>;
+/** Claims that can be set when minting a resource token with a user token. A claim set by the caller replaces the value given by custom claims. Never applies to tokens minted with a deployment or project OIDC token. */
+export interface ImportResourceRequestCallerClaims {
+  /** Rules that decide which claims a team member can set. A team member can set a claim when a rule names it and either has no `when` or has a `when.user_role` that includes the team member's role on the installation. */
+  claimRules?: ImportResourceRequestCallerClaimsClaimRulesList | undefined;
+}
 export interface ImportResourceRequest {
   integrationConfigurationId: string;
   resourceId: string;
@@ -663,6 +718,8 @@ export interface ImportResourceRequest {
   secrets?: ImportResourceRequestSecretsList | undefined;
   /** Custom claims embedded in the resource tokens Vercel mints for this resource. */
   customClaims?: ImportResourceRequestCustomClaims | undefined;
+  /** Claims that can be set when minting a resource token with a user token. A claim set by the caller replaces the value given by custom claims. Never applies to tokens minted with a deployment or project OIDC token. */
+  callerClaims?: ImportResourceRequestCallerClaims | undefined;
 }
 export interface ImportResourceResponse {
   name: string;
@@ -1043,11 +1100,16 @@ export type UpdateResourceRequestCustomClaimsRolesList = Array<string>;
 export type UpdateResourceRequestCustomClaimsClaimRulesItemWhenRoleList = Array<string>;
 /** Applies only when the token is minted for one of these environments: `production`, `preview`, `development`, or a custom environment slug. A custom environment also matches `preview`. */
 export type UpdateResourceRequestCustomClaimsClaimRulesItemWhenEnvironmentList = Array<string>;
+export type UpdateResourceRequestCustomClaimsClaimRulesItemWhenUserRoleItem = "ADMIN" | "USER";
+export type UpdateResourceRequestCustomClaimsClaimRulesItemWhenUserRoleList = Array<
+  UpdateResourceRequestCustomClaimsClaimRulesItemWhenUserRoleItem | (string & {})
+>;
 export interface UpdateResourceRequestCustomClaimsClaimRulesItemWhen {
   /** Applies only when the token is minted for one of these roles. */
   role?: UpdateResourceRequestCustomClaimsClaimRulesItemWhenRoleList | undefined;
   /** Applies only when the token is minted for one of these environments: `production`, `preview`, `development`, or a custom environment slug. A custom environment also matches `preview`. */
   environment?: UpdateResourceRequestCustomClaimsClaimRulesItemWhenEnvironmentList | undefined;
+  user_role?: UpdateResourceRequestCustomClaimsClaimRulesItemWhenUserRoleList | undefined;
 }
 export type UpdateResourceRequestCustomClaimsClaimRulesItemClaimsValueCase0 =
   | string
@@ -1078,6 +1140,28 @@ export interface UpdateResourceRequestCustomClaims {
   /** Ordered rules resolved at mint time. Later rules win and shallow-merge over earlier ones. */
   claimRules?: UpdateResourceRequestCustomClaimsClaimRulesList | undefined;
 }
+export type UpdateResourceRequestCallerClaimsClaimRulesItemWhenUserRoleItem = "ADMIN" | "USER";
+export type UpdateResourceRequestCallerClaimsClaimRulesItemWhenUserRoleList = Array<
+  UpdateResourceRequestCallerClaimsClaimRulesItemWhenUserRoleItem | (string & {})
+>;
+export interface UpdateResourceRequestCallerClaimsClaimRulesItemWhen {
+  user_role?: UpdateResourceRequestCallerClaimsClaimRulesItemWhenUserRoleList | undefined;
+}
+/** Names of the claims a caller may set when the rule applies. [Standard claims](https://vercel.com/docs/integrations/create-integration/oidc-resource-tokens/claims#standard-claims) cannot be allowed. */
+export type UpdateResourceRequestCallerClaimsClaimRulesItemAllowedClaimsList = Array<string>;
+export interface UpdateResourceRequestCallerClaimsClaimRulesItem {
+  when?: UpdateResourceRequestCallerClaimsClaimRulesItemWhen | undefined;
+  /** Names of the claims a caller may set when the rule applies. [Standard claims](https://vercel.com/docs/integrations/create-integration/oidc-resource-tokens/claims#standard-claims) cannot be allowed. */
+  allowedClaims: UpdateResourceRequestCallerClaimsClaimRulesItemAllowedClaimsList;
+}
+/** Rules that decide which claims a team member can set. A team member can set a claim when a rule names it and either has no `when` or has a `when.user_role` that includes the team member's role on the installation. */
+export type UpdateResourceRequestCallerClaimsClaimRulesList =
+  Array<UpdateResourceRequestCallerClaimsClaimRulesItem>;
+/** Claims that can be set when minting a resource token with a user token. A claim set by the caller replaces the value given by custom claims. Never applies to tokens minted with a deployment or project OIDC token. */
+export interface UpdateResourceRequestCallerClaims {
+  /** Rules that decide which claims a team member can set. A team member can set a claim when a rule names it and either has no `when` or has a `when.user_role` that includes the team member's role on the installation. */
+  claimRules?: UpdateResourceRequestCallerClaimsClaimRulesList | undefined;
+}
 export type UpdateResourceRequestCredentialTypesItem = "static" | "oidc";
 /** The credential types the resource accepts: `static` for long-lived secrets, `oidc` for Vercel resource OIDC tokens. Can be set freely while the resource has none. After that, only to confirm a change Vercel requested with a secrets rotation, once it is complete. Without `static`, all long-lived secrets must be expired and removed, and no new ones minted or injected. */
 export type UpdateResourceRequestCredentialTypesList = Array<
@@ -1096,6 +1180,8 @@ export interface UpdateResourceRequest {
   secrets?: UpdateResourceRequestSecrets | undefined;
   /** Custom claims embedded in the resource tokens Vercel mints for this resource. */
   customClaims?: UpdateResourceRequestCustomClaims | undefined;
+  /** Claims that can be set when minting a resource token with a user token. A claim set by the caller replaces the value given by custom claims. Never applies to tokens minted with a deployment or project OIDC token. */
+  callerClaims?: UpdateResourceRequestCallerClaims | undefined;
   /** The credential types the resource accepts: `static` for long-lived secrets, `oidc` for Vercel resource OIDC tokens. Can be set freely while the resource has none. After that, only to confirm a change Vercel requested with a secrets rotation, once it is complete. Without `static`, all long-lived secrets must be expired and removed, and no new ones minted or injected. */
   credentialTypes?: UpdateResourceRequestCredentialTypesList | undefined;
 }
@@ -1127,8 +1213,8 @@ export const createEvent: API.OperationMethod<
   CreateEventError,
   VercelOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(432, __c27, 0) as any as S.Schema<CreateEventRequest>,
-  output: __S(448, __c28, 0) as any as S.Schema<CreateEventResponse>,
+  input: __S(451, __c28, 3) as any as S.Schema<CreateEventRequest>,
+  output: __S(464, __c29, 0) as any as S.Schema<CreateEventResponse>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: VercelServiceErrors,
   protocol: VercelProtocol,
@@ -1150,13 +1236,13 @@ export const createInstallationsByIntegrationConfigurationIdResourcesByResourceI
   VercelOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    466,
-    __c29,
+    482,
+    __c30,
     2,
   ) as any as S.Schema<CreateInstallationsByIntegrationConfigurationIdResourcesByResourceIdExperimentationItemsRequest>,
   output: __S(
-    448,
-    __c28,
+    464,
+    __c29,
     0,
   ) as any as S.Schema<CreateInstallationsByIntegrationConfigurationIdResourcesByResourceIdExperimentationItemsResponse>,
   errors: [BadRequest, Forbidden, NotFound],
@@ -1180,13 +1266,13 @@ export const deleteInstallationResourceExperimentationItem: API.OperationMethod<
   VercelOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    480,
-    __c30,
+    496,
+    __c31,
     0,
   ) as any as S.Schema<DeleteInstallationResourceExperimentationItemRequest>,
   output: __S(
-    448,
-    __c28,
+    464,
+    __c29,
     0,
   ) as any as S.Schema<DeleteInstallationResourceExperimentationItemResponse>,
   errors: [BadRequest, Forbidden, NotFound],
@@ -1205,8 +1291,8 @@ export const deleteIntegrationResource: API.OperationMethod<
   DeleteIntegrationResourceError,
   VercelOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(496, __c31, 0) as any as S.Schema<DeleteIntegrationResourceRequest>,
-  output: __S(448, __c28, 0) as any as S.Schema<DeleteIntegrationResourceResponse>,
+  input: __S(512, __c32, 0) as any as S.Schema<DeleteIntegrationResourceRequest>,
+  output: __S(464, __c29, 0) as any as S.Schema<DeleteIntegrationResourceResponse>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: VercelServiceErrors,
   protocol: VercelProtocol,
@@ -1223,8 +1309,8 @@ export const finalizeInstallation: API.OperationMethod<
   FinalizeInstallationError,
   VercelOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(512, __c32, 0) as any as S.Schema<FinalizeInstallationRequest>,
-  output: __S(448, __c28, 0) as any as S.Schema<FinalizeInstallationResponse>,
+  input: __S(528, __c33, 0) as any as S.Schema<FinalizeInstallationRequest>,
+  output: __S(464, __c29, 0) as any as S.Schema<FinalizeInstallationResponse>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: VercelServiceErrors,
   protocol: VercelProtocol,
@@ -1241,8 +1327,8 @@ export const getAccountInfo: API.OperationMethod<
   GetAccountInfoError,
   VercelOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(528, __c33, 0) as any as S.Schema<GetAccountInfoRequest>,
-  output: __S(531, __c33, 3) as any as S.Schema<GetAccountInfoResponse>,
+  input: __S(544, __c34, 0) as any as S.Schema<GetAccountInfoRequest>,
+  output: __S(547, __c34, 3) as any as S.Schema<GetAccountInfoResponse>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: VercelServiceErrors,
   protocol: VercelProtocol,
@@ -1269,9 +1355,9 @@ export const getInstallationResourceExperimentationGlobalConfig: API.OperationMe
     0,
   ) as any as S.Schema<GetInstallationResourceExperimentationGlobalConfigRequest>,
   output: __S(
-    17,
+    20,
     __c1,
-    1,
+    4,
   ) as any as S.Schema<GetInstallationResourceExperimentationGlobalConfigResponse>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: VercelServiceErrors,
@@ -1290,7 +1376,7 @@ export const getIntegrationResource: API.OperationMethod<
   VercelOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(32, __c2, 0) as any as S.Schema<GetIntegrationResourceRequest>,
-  output: __S(41, __c2, 9) as any as S.Schema<GetIntegrationResourceResponse>,
+  output: __S(44, __c2, 12) as any as S.Schema<GetIntegrationResourceResponse>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: VercelServiceErrors,
   protocol: VercelProtocol,
@@ -1308,7 +1394,7 @@ export const getIntegrationResources: API.OperationMethod<
   VercelOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(96, __c6, 0) as any as S.Schema<GetIntegrationResourcesRequest>,
-  output: __S(102, __c6, 6) as any as S.Schema<GetIntegrationResourcesResponse>,
+  output: __S(101, __c6, 5) as any as S.Schema<GetIntegrationResourcesResponse>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: VercelServiceErrors,
   protocol: VercelProtocol,
@@ -1371,8 +1457,8 @@ export const headInstallationResourceExperimentationGlobalConfig: API.OperationM
     0,
   ) as any as S.Schema<HeadInstallationResourceExperimentationGlobalConfigRequest>,
   output: __S(
-    448,
-    __c28,
+    464,
+    __c29,
     0,
   ) as any as S.Schema<HeadInstallationResourceExperimentationGlobalConfigResponse>,
   errors: [BadRequest, Forbidden, NotFound],
@@ -1391,8 +1477,8 @@ export const importResource: API.OperationMethod<
   ImportResourceError,
   VercelOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(165, __c10, 5) as any as S.Schema<ImportResourceRequest>,
-  output: __S(209, __c13, 1) as any as S.Schema<ImportResourceResponse>,
+  input: __S(160, __c10, 0) as any as S.Schema<ImportResourceRequest>,
+  output: __S(218, __c13, 10) as any as S.Schema<ImportResourceResponse>,
   errors: [BadRequest, Forbidden, NotFound, Conflict],
   serviceErrors: VercelServiceErrors,
   protocol: VercelProtocol,
@@ -1420,9 +1506,9 @@ export const replaceInstallationsByIntegrationConfigurationIdResourcesByResource
     0,
   ) as any as S.Schema<ReplaceInstallationsByIntegrationConfigurationIdResourcesByResourceIdExperimentationGlobalConfigRequest>,
   output: __S(
-    17,
+    20,
     __c1,
-    1,
+    4,
   ) as any as S.Schema<ReplaceInstallationsByIntegrationConfigurationIdResourcesByResourceIdExperimentationGlobalConfigResponse>,
   errors: [BadRequest, Forbidden, NotFound, Conflict],
   serviceErrors: VercelServiceErrors,
@@ -1486,8 +1572,8 @@ export const submitBillingData: API.OperationMethod<
   SubmitBillingDataError,
   VercelOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(290, __c18, 2) as any as S.Schema<SubmitBillingDataRequest>,
-  output: __S(448, __c28, 0) as any as S.Schema<SubmitBillingDataResponse>,
+  input: __S(296, __c18, 8) as any as S.Schema<SubmitBillingDataRequest>,
+  output: __S(464, __c29, 0) as any as S.Schema<SubmitBillingDataResponse>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: VercelServiceErrors,
   protocol: VercelProtocol,
@@ -1523,7 +1609,7 @@ export const submitPrepaymentBalances: API.OperationMethod<
   VercelOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(338, __c21, 2) as any as S.Schema<SubmitPrepaymentBalancesRequest>,
-  output: __S(448, __c28, 0) as any as S.Schema<SubmitPrepaymentBalancesResponse>,
+  output: __S(464, __c29, 0) as any as S.Schema<SubmitPrepaymentBalancesResponse>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: VercelServiceErrors,
   protocol: VercelProtocol,
@@ -1541,7 +1627,7 @@ export const updateInstallation: API.OperationMethod<
   VercelOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(352, __c22, 0) as any as S.Schema<UpdateInstallationRequest>,
-  output: __S(448, __c28, 0) as any as S.Schema<UpdateInstallationResponse>,
+  output: __S(464, __c29, 0) as any as S.Schema<UpdateInstallationResponse>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: VercelServiceErrors,
   protocol: VercelProtocol,
@@ -1563,13 +1649,13 @@ export const updateInstallationsByIntegrationConfigurationIdResourcesByResourceI
   VercelOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    368,
-    __c23,
+    384,
+    __c24,
     0,
   ) as any as S.Schema<UpdateInstallationsByIntegrationConfigurationIdResourcesByResourceIdExperimentationItemsByItemIdRequest>,
   output: __S(
-    448,
-    __c28,
+    464,
+    __c29,
     0,
   ) as any as S.Schema<UpdateInstallationsByIntegrationConfigurationIdResourcesByResourceIdExperimentationItemsByItemIdResponse>,
   errors: [BadRequest, Forbidden, NotFound],
@@ -1588,8 +1674,8 @@ export const updateInvoice: API.OperationMethod<
   UpdateInvoiceError,
   VercelOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(385, __c24, 1) as any as S.Schema<UpdateInvoiceRequest>,
-  output: __S(448, __c28, 0) as any as S.Schema<UpdateInvoiceResponse>,
+  input: __S(401, __c25, 1) as any as S.Schema<UpdateInvoiceRequest>,
+  output: __S(464, __c29, 0) as any as S.Schema<UpdateInvoiceResponse>,
   errors: [BadRequest, Forbidden, NotFound, Conflict],
   serviceErrors: VercelServiceErrors,
   protocol: VercelProtocol,
@@ -1606,8 +1692,8 @@ export const updateResource: API.OperationMethod<
   UpdateResourceError,
   VercelOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(404, __c25, 4) as any as S.Schema<UpdateResourceRequest>,
-  output: __S(209, __c13, 1) as any as S.Schema<UpdateResourceResponse>,
+  input: __S(420, __c26, 4) as any as S.Schema<UpdateResourceRequest>,
+  output: __S(218, __c13, 10) as any as S.Schema<UpdateResourceResponse>,
   errors: [BadRequest, Forbidden, NotFound, Conflict],
   serviceErrors: VercelServiceErrors,
   protocol: VercelProtocol,
@@ -1629,8 +1715,8 @@ export const updateResourceSecretsById: API.OperationMethod<
   UpdateResourceSecretsByIdError,
   VercelOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(416, __c26, 0) as any as S.Schema<UpdateResourceSecretsByIdRequest>,
-  output: __S(448, __c28, 0) as any as S.Schema<UpdateResourceSecretsByIdResponse>,
+  input: __S(432, __c27, 0) as any as S.Schema<UpdateResourceSecretsByIdRequest>,
+  output: __S(464, __c29, 0) as any as S.Schema<UpdateResourceSecretsByIdResponse>,
   errors: [BadRequest, Forbidden, NotFound, Conflict],
   serviceErrors: VercelServiceErrors,
   protocol: VercelProtocol,
@@ -1660,12 +1746,21 @@ function __c0(j: number): any {
 function __c1(j: number): any {
   switch (j) {
     case 0:
-      return S.Record(S.String, /*@__PURE__*/ S.NullOr(S.Unknown));
+      return S.Record(
+        S.String,
+        /*@__PURE__*/ S.suspend(() => __S(18, __c1, 2)),
+      );
     case 1:
+      return S.Array(/*@__PURE__*/ S.suspend(() => __S(18, __c1, 2)));
+    case 2:
+      return S.Union([S.String, S.Number, __S(16, __c1, 0), __S(17, __c1, 1), S.Boolean]);
+    case 3:
+      return S.Record(S.String, /*@__PURE__*/ S.NullOr(__S(18, __c1, 2)));
+    case 4:
       return S.suspend(() =>
         S.Struct({
           digest: S.String,
-          items: __S(16, __c1, 0),
+          items: __S(19, __c1, 3),
           purpose: S.optional(S.String),
           updatedAt: S.Number,
         }),
@@ -1688,61 +1783,78 @@ function __c2(j: number): any {
         ),
       ).annotate({ identifier: "GetIntegrationResourceRequest" });
     case 1:
-      return S.Record(S.String, /*@__PURE__*/ S.NullOr(S.Unknown));
+      return S.suspend(() =>
+        S.Struct({
+          allowedClaims: __S(64, __c4, 0),
+          when: S.optional(__S(81, __c5, 1)),
+        }),
+      ).annotate({ identifier: "GetIntegrationResourceResponseCallerClaimsClaimRulesItem" });
     case 2:
+      return S.Array(__S(33, __c2, 1));
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          claimRules: S.optional(__S(34, __c2, 2)),
+        }),
+      ).annotate({ identifier: "GetIntegrationResourceResponseCallerClaims" });
+    case 4:
+      return S.Union([S.String, S.Number, __S(64, __c4, 0), S.Boolean]);
+    case 5:
+      return S.Record(S.String, /*@__PURE__*/ S.NullOr(__S(36, __c2, 4)));
+    case 6:
       return S.suspend(() =>
         S.Struct({
           environment: S.optional(__S(64, __c4, 0)),
           role: S.optional(__S(64, __c4, 0)),
+          user_role: S.optional(__S(80, __c5, 0)),
         }),
       ).annotate({ identifier: "GetIntegrationResourceResponseCustomClaimsClaimRulesItemWhen" });
-    case 3:
+    case 7:
       return S.suspend(() =>
         S.Struct({
-          claims: __S(33, __c2, 1),
-          when: S.optional(__S(34, __c2, 2)),
+          claims: __S(37, __c2, 5),
+          when: S.optional(__S(38, __c2, 6)),
         }),
       ).annotate({ identifier: "GetIntegrationResourceResponseCustomClaimsClaimRulesItem" });
-    case 4:
-      return S.Array(__S(35, __c2, 3));
-    case 5:
+    case 8:
+      return S.Array(__S(39, __c2, 7));
+    case 9:
       return S.suspend(() =>
         S.Struct({
-          claimRules: S.optional(__S(36, __c2, 4)),
+          claimRules: S.optional(__S(40, __c2, 8)),
           defaultRole: S.optional(S.String),
           roles: S.optional(__S(64, __c4, 0)),
         }),
       ).annotate({ identifier: "GetIntegrationResourceResponseCustomClaims" });
-    case 6:
-      return S.Record(S.String, S.Unknown);
-    case 7:
+    case 10:
       return S.suspend(() =>
         S.Struct({
           edgeConfigId: S.optional(S.String),
           globalConfigId: S.optional(S.String),
         }),
       ).annotate({ identifier: "GetIntegrationResourceResponseProtocolSettingsExperimentation" });
-    case 8:
+    case 11:
       return S.suspend(() =>
         S.Struct({
-          authentication: S.optional(__S(51, __c3, 3)),
-          experimentation: S.optional(__S(39, __c2, 7)),
+          authentication: S.optional(__S(54, __c3, 6)),
+          experimentation: S.optional(__S(42, __c2, 10)),
         }),
       ).annotate({ identifier: "GetIntegrationResourceResponseProtocolSettings" });
-    case 9:
+    case 12:
       return S.suspend(() =>
         S.Struct({
           billingPlanId: S.optional(S.String),
+          callerClaims: S.optional(__S(35, __c2, 3)),
           credentialTypes: __S(80, __c5, 0),
           credentialTypesSource: S.String,
-          customClaims: S.optional(__S(37, __c2, 5)),
+          customClaims: S.optional(__S(41, __c2, 9)),
           id: S.String,
           internalId: S.String,
-          metadata: S.optional(__S(38, __c2, 6)),
+          metadata: S.optional(__S(50, __c3, 2)),
           name: S.String,
-          notification: S.optional(__S(48, __c3, 0)),
+          notification: S.optional(__S(51, __c3, 3)),
           productId: S.String,
-          protocolSettings: S.optional(__S(40, __c2, 8)),
+          protocolSettings: S.optional(__S(43, __c2, 11)),
           status: S.optional(S.String),
         }),
       ).annotate({ identifier: "GetIntegrationResourceResponse" });
@@ -1751,6 +1863,12 @@ function __c2(j: number): any {
 function __c3(j: number): any {
   switch (j) {
     case 0:
+      return S.Array(S.Number);
+    case 1:
+      return S.Union([S.String, S.Number, __S(64, __c4, 0), __S(48, __c3, 0), S.Boolean]);
+    case 2:
+      return S.Record(S.String, __S(49, __c3, 1));
+    case 3:
       return S.suspend(() =>
         S.Struct({
           href: S.optional(S.String),
@@ -1759,7 +1877,7 @@ function __c3(j: number): any {
           title: S.String,
         }),
       ).annotate({ identifier: "GetIntegrationResourceResponseNotification" });
-    case 1:
+    case 4:
       return S.suspend(() =>
         S.Struct({
           target: S.String,
@@ -1768,12 +1886,12 @@ function __c3(j: number): any {
       ).annotate({
         identifier: "GetIntegrationResourceResponseProtocolSettingsAuthenticationAppUrlsItem",
       });
-    case 2:
-      return S.Array(__S(49, __c3, 1));
-    case 3:
+    case 5:
+      return S.Array(__S(52, __c3, 4));
+    case 6:
       return S.suspend(() =>
         S.Struct({
-          appUrls: S.optional(__S(50, __c3, 2)),
+          appUrls: S.optional(__S(53, __c3, 5)),
         }),
       ).annotate({ identifier: "GetIntegrationResourceResponseProtocolSettingsAuthentication" });
   }
@@ -1788,6 +1906,12 @@ function __c5(j: number): any {
   switch (j) {
     case 0:
       return S.Array(S.String);
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          user_role: S.optional(__S(80, __c5, 0)),
+        }),
+      ).annotate({ identifier: "GetIntegrationResourceResponseCallerClaimsClaimRulesItemWhen" });
   }
 }
 function __c6(j: number): any {
@@ -1805,8 +1929,6 @@ function __c6(j: number): any {
         ),
       ).annotate({ identifier: "GetIntegrationResourcesRequest" });
     case 1:
-      return S.Record(S.String, S.Unknown);
-    case 2:
       return S.suspend(() =>
         S.Struct({
           edgeConfigId: S.optional(S.String),
@@ -1818,33 +1940,33 @@ function __c6(j: number): any {
       ).annotate({
         identifier: "GetIntegrationResourcesResponseResourcesItemProtocolSettingsExperimentation",
       });
-    case 3:
+    case 2:
       return S.suspend(() =>
         S.Struct({
-          authentication: S.optional(__S(51, __c3, 3)),
-          experimentation: S.optional(__S(98, __c6, 2)),
+          authentication: S.optional(__S(54, __c3, 6)),
+          experimentation: S.optional(__S(97, __c6, 1)),
         }),
       ).annotate({ identifier: "GetIntegrationResourcesResponseResourcesItemProtocolSettings" });
-    case 4:
+    case 3:
       return S.suspend(() =>
         S.Struct({
           billingPlanId: S.optional(S.String),
           internalId: S.String,
-          metadata: S.optional(__S(97, __c6, 1)),
+          metadata: S.optional(__S(50, __c3, 2)),
           name: S.String,
-          notification: S.optional(__S(48, __c3, 0)),
+          notification: S.optional(__S(51, __c3, 3)),
           partnerId: S.String,
           productId: S.String,
-          protocolSettings: S.optional(__S(99, __c6, 3)),
+          protocolSettings: S.optional(__S(98, __c6, 2)),
           status: S.optional(S.String),
         }),
       ).annotate({ identifier: "GetIntegrationResourcesResponseResourcesItem" });
+    case 4:
+      return S.Array(__S(99, __c6, 3));
     case 5:
-      return S.Array(__S(100, __c6, 4));
-    case 6:
       return S.suspend(() =>
         S.Struct({
-          resources: __S(101, __c6, 5),
+          resources: __S(100, __c6, 4),
         }),
       ).annotate({ identifier: "GetIntegrationResourcesResponse" });
   }
@@ -1978,34 +2100,6 @@ function __c10(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          level: S.String,
-          title: S.String,
-          message: S.optional(S.String),
-          href: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "ImportResourceRequestNotification" });
-    case 1:
-      return S.Record(S.String, S.Unknown);
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
-          when: S.optional(__S(208, __c13, 0)),
-          claims: __S(161, __c10, 1),
-        }),
-      ).annotate({ identifier: "ImportResourceRequestCustomClaimsClaimRulesItem" });
-    case 3:
-      return S.Array(__S(162, __c10, 2));
-    case 4:
-      return S.suspend(() =>
-        S.Struct({
-          roles: S.optional(__S(64, __c4, 0)),
-          defaultRole: S.optional(S.String),
-          claimRules: S.optional(__S(163, __c10, 3)),
-        }),
-      ).annotate({ identifier: "ImportResourceRequestCustomClaims" });
-    case 5:
-      return S.suspend(() =>
-        S.Struct({
           integrationConfigurationId: S.String.pipe(T.Label()),
           resourceId: S.String.pipe(T.Label()),
           ownership: S.optional(S.String),
@@ -2014,10 +2108,11 @@ function __c10(j: number): any {
           status: S.String,
           metadata: S.optional(__S(176, __c11, 0)),
           billingPlan: S.optional(__S(194, __c12, 2)),
-          notification: S.optional(__S(160, __c10, 0)),
+          notification: S.optional(__S(195, __c12, 3)),
           extras: S.optional(__S(176, __c11, 0)),
           secrets: S.optional(__S(226, __c14, 2)),
-          customClaims: S.optional(__S(164, __c10, 4)),
+          customClaims: S.optional(__S(214, __c13, 6)),
+          callerClaims: S.optional(__S(217, __c13, 9)),
         }).pipe(
           T.Http({
             method: "PUT",
@@ -2062,6 +2157,15 @@ function __c12(j: number): any {
           [S.Record(S.String, S.Unknown)],
         ),
       ).annotate({ identifier: "ImportResourceRequestBillingPlan" });
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          level: S.String,
+          title: S.String,
+          message: S.optional(S.String),
+          href: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "ImportResourceRequestNotification" });
   }
 }
 function __c13(j: number): any {
@@ -2071,9 +2175,48 @@ function __c13(j: number): any {
         S.Struct({
           role: S.optional(__S(64, __c4, 0)),
           environment: S.optional(__S(64, __c4, 0)),
+          user_role: S.optional(__S(80, __c5, 0)),
         }),
       ).annotate({ identifier: "ImportResourceRequestCustomClaimsClaimRulesItemWhen" });
     case 1:
+      return S.Union([S.String, S.Number, S.Boolean]);
+    case 2:
+      return S.Union([__S(209, __c13, 1), __S(64, __c4, 0)]);
+    case 3:
+      return S.Record(S.String, __S(210, __c13, 2));
+    case 4:
+      return S.suspend(() =>
+        S.Struct({
+          when: S.optional(__S(208, __c13, 0)),
+          claims: __S(211, __c13, 3),
+        }),
+      ).annotate({ identifier: "ImportResourceRequestCustomClaimsClaimRulesItem" });
+    case 5:
+      return S.Array(__S(212, __c13, 4));
+    case 6:
+      return S.suspend(() =>
+        S.Struct({
+          roles: S.optional(__S(64, __c4, 0)),
+          defaultRole: S.optional(S.String),
+          claimRules: S.optional(__S(213, __c13, 5)),
+        }),
+      ).annotate({ identifier: "ImportResourceRequestCustomClaims" });
+    case 7:
+      return S.suspend(() =>
+        S.Struct({
+          when: S.optional(__S(81, __c5, 1)),
+          allowedClaims: __S(64, __c4, 0),
+        }),
+      ).annotate({ identifier: "ImportResourceRequestCallerClaimsClaimRulesItem" });
+    case 8:
+      return S.Array(__S(215, __c13, 7));
+    case 9:
+      return S.suspend(() =>
+        S.Struct({
+          claimRules: S.optional(__S(216, __c13, 8)),
+        }),
+      ).annotate({ identifier: "ImportResourceRequestCallerClaims" });
+    case 10:
       return S.suspend(() =>
         S.Struct({
           name: S.String,
@@ -2183,6 +2326,46 @@ function __c18(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          billingPlanId: S.String,
+          resourceId: S.optional(S.String),
+          start: S.optional(S.String),
+          end: S.optional(S.String),
+          name: S.String,
+          details: S.optional(S.String),
+          price: S.String,
+          quantity: S.Number,
+          units: S.String,
+          total: S.String,
+        }),
+      ).annotate({ identifier: "SubmitBillingDataRequestBillingCase0Item" });
+    case 1:
+      return S.Array(__S(288, __c18, 0));
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          billingPlanId: S.String,
+          resourceId: S.optional(S.String),
+          start: S.optional(S.String),
+          end: S.optional(S.String),
+          name: S.String,
+          details: S.optional(S.String),
+          amount: S.String,
+        }),
+      ).annotate({ identifier: "SubmitBillingDataRequestBillingCase1DiscountsItem" });
+    case 3:
+      return S.Array(__S(290, __c18, 2));
+    case 4:
+      return S.suspend(() =>
+        S.Struct({
+          items: __S(289, __c18, 1),
+          discounts: S.optional(__S(291, __c18, 3)),
+        }),
+      ).annotate({ identifier: "SubmitBillingDataRequestBillingCase1" });
+    case 5:
+      return S.Union([__S(289, __c18, 1), __S(292, __c18, 4)]);
+    case 6:
+      return S.suspend(() =>
+        S.Struct({
           resourceId: S.optional(S.String),
           name: S.String,
           type: S.String,
@@ -2192,17 +2375,17 @@ function __c18(j: number): any {
           planValue: S.optional(S.Number),
         }),
       ).annotate({ identifier: "SubmitBillingDataRequestUsageItem" });
-    case 1:
-      return S.Array(__S(288, __c18, 0));
-    case 2:
+    case 7:
+      return S.Array(__S(294, __c18, 6));
+    case 8:
       return S.suspend(() =>
         S.Struct({
           integrationConfigurationId: S.String.pipe(T.Label()),
           timestamp: S.String,
           eod: S.String,
           period: __S(304, __c19, 0),
-          billing: S.Unknown,
-          usage: __S(289, __c18, 1),
+          billing: __S(293, __c18, 5),
+          usage: __S(295, __c18, 7),
         }).pipe(
           T.Http({
             method: "POST",
@@ -2332,7 +2515,7 @@ function __c22(j: number): any {
           status: S.optional(S.String),
           externalId: S.optional(S.String),
           billingPlan: S.optional(__S(194, __c12, 2)),
-          notification: S.optional(S.Unknown),
+          notification: S.optional(__S(368, __c23, 0)),
         }).pipe(
           T.Http({
             method: "PATCH",
@@ -2344,6 +2527,12 @@ function __c22(j: number): any {
   }
 }
 function __c23(j: number): any {
+  switch (j) {
+    case 0:
+      return S.Union([__S(195, __c12, 3), S.String]);
+  }
+}
+function __c24(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2372,7 +2561,7 @@ function __c23(j: number): any {
       });
   }
 }
-function __c24(j: number): any {
+function __c25(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2387,7 +2576,7 @@ function __c24(j: number): any {
         S.Struct({
           integrationConfigurationId: S.String.pipe(T.Label()),
           invoiceId: S.String.pipe(T.Label()),
-          body: __S(384, __c24, 0).pipe(T.HttpBody()),
+          body: __S(400, __c25, 0).pipe(T.HttpBody()),
         }).pipe(
           T.Http({
             method: "POST",
@@ -2398,27 +2587,28 @@ function __c24(j: number): any {
       ).annotate({ identifier: "UpdateInvoiceRequest" });
   }
 }
-function __c25(j: number): any {
+function __c26(j: number): any {
   switch (j) {
     case 0:
-      return S.Record(S.String, S.Unknown);
+      return S.suspend(() =>
+        S.Struct({
+          name: S.String,
+          value: S.String,
+          prefix: S.optional(S.String),
+          environmentOverrides: S.optional(__S(224, __c14, 0)),
+        }),
+      ).annotate({ identifier: "UpdateResourceRequestSecretsCase0Item" });
     case 1:
-      return S.suspend(() =>
-        S.Struct({
-          when: S.optional(__S(208, __c13, 0)),
-          claims: __S(400, __c25, 0),
-        }),
-      ).annotate({ identifier: "UpdateResourceRequestCustomClaimsClaimRulesItem" });
+      return S.Array(__S(416, __c26, 0));
     case 2:
-      return S.Array(__S(401, __c25, 1));
-    case 3:
       return S.suspend(() =>
         S.Struct({
-          roles: S.optional(__S(64, __c4, 0)),
-          defaultRole: S.optional(S.String),
-          claimRules: S.optional(__S(402, __c25, 2)),
+          secrets: __S(226, __c14, 2),
+          partial: S.optional(S.Boolean),
         }),
-      ).annotate({ identifier: "UpdateResourceRequestCustomClaims" });
+      ).annotate({ identifier: "UpdateResourceRequestSecretsCase1" });
+    case 3:
+      return S.Union([__S(417, __c26, 1), __S(418, __c26, 2)]);
     case 4:
       return S.suspend(() =>
         S.Struct({
@@ -2429,10 +2619,11 @@ function __c25(j: number): any {
           status: S.optional(S.String),
           metadata: S.optional(__S(176, __c11, 0)),
           billingPlan: S.optional(__S(194, __c12, 2)),
-          notification: S.optional(S.Unknown),
+          notification: S.optional(__S(368, __c23, 0)),
           extras: S.optional(__S(176, __c11, 0)),
-          secrets: S.optional(S.Unknown),
-          customClaims: S.optional(__S(403, __c25, 3)),
+          secrets: S.optional(__S(419, __c26, 3)),
+          customClaims: S.optional(__S(214, __c13, 6)),
+          callerClaims: S.optional(__S(217, __c13, 9)),
           credentialTypes: S.optional(__S(80, __c5, 0)),
         }).pipe(
           T.Http({
@@ -2444,7 +2635,7 @@ function __c25(j: number): any {
       ).annotate({ identifier: "UpdateResourceRequest" });
   }
 }
-function __c26(j: number): any {
+function __c27(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2464,13 +2655,30 @@ function __c26(j: number): any {
       ).annotate({ identifier: "UpdateResourceSecretsByIdRequest" });
   }
 }
-function __c27(j: number): any {
+function __c28(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          type: S.String,
+          billingPlanId: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "CreateEventRequestEventCase0" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          type: S.String,
+          productId: S.optional(S.String),
+          resourceId: S.String,
+        }),
+      ).annotate({ identifier: "CreateEventRequestEventCase1" });
+    case 2:
+      return S.Union([__S(448, __c28, 0), __S(449, __c28, 1)]);
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
           integrationConfigurationId: S.String.pipe(T.Label()),
-          event: S.Unknown,
+          event: __S(450, __c28, 2),
         }).pipe(
           T.Http({
             method: "POST",
@@ -2481,13 +2689,13 @@ function __c27(j: number): any {
       ).annotate({ identifier: "CreateEventRequest" });
   }
 }
-function __c28(j: number): any {
+function __c29(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() => S.Struct({})).annotate({ identifier: "CreateEventResponse" });
   }
 }
-function __c29(j: number): any {
+function __c30(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2507,13 +2715,13 @@ function __c29(j: number): any {
           "CreateInstallationsByIntegrationConfigurationIdResourcesByResourceIdExperimentationItemsRequestItemsItem",
       });
     case 1:
-      return S.Array(__S(464, __c29, 0));
+      return S.Array(__S(480, __c30, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
           integrationConfigurationId: S.String.pipe(T.Label()),
           resourceId: S.String.pipe(T.Label()),
-          items: __S(465, __c29, 1),
+          items: __S(481, __c30, 1),
         }).pipe(
           T.Http({
             method: "POST",
@@ -2527,7 +2735,7 @@ function __c29(j: number): any {
       });
   }
 }
-function __c30(j: number): any {
+function __c31(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2545,7 +2753,7 @@ function __c30(j: number): any {
       ).annotate({ identifier: "DeleteInstallationResourceExperimentationItemRequest" });
   }
 }
-function __c31(j: number): any {
+function __c32(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2562,7 +2770,7 @@ function __c31(j: number): any {
       ).annotate({ identifier: "DeleteIntegrationResourceRequest" });
   }
 }
-function __c32(j: number): any {
+function __c33(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2578,7 +2786,7 @@ function __c32(j: number): any {
       ).annotate({ identifier: "FinalizeInstallationRequest" });
   }
 }
-function __c33(j: number): any {
+function __c34(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2600,12 +2808,12 @@ function __c33(j: number): any {
         }),
       ).annotate({ identifier: "GetAccountInfoResponseContact" });
     case 2:
-      return S.Array(__S(529, __c33, 1));
+      return S.Array(__S(545, __c34, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          contact: S.NullOr(__S(529, __c33, 1)),
-          contacts: __S(530, __c33, 2),
+          contact: S.NullOr(__S(545, __c34, 1)),
+          contacts: __S(546, __c34, 2),
           name: S.optional(S.String),
           url: S.String,
         }),

@@ -22,6 +22,7 @@
 import { toBase64 } from "@distilled.cloud/core/base64";
 import * as EffectConfig from "@distilled.cloud/core/config";
 import { ConfigError } from "@distilled.cloud/core/errors";
+import { checkBaseUrl } from "@distilled.cloud/core/protocol-http";
 import { reveal } from "@distilled.cloud/core/redacted";
 import { responseStatusOf } from "@distilled.cloud/core/response-status";
 import { lenient } from "@distilled.cloud/core/response-validation";
@@ -196,26 +197,29 @@ const cachedTokenLayer = (
  */
 export const fromClientCredentials = (
   config: ClientCredentialsConfig,
-): Layer.Layer<Credentials, never, HttpClient.HttpClient> => {
-  const resolveWith = cachedTokenEffect({
-    clientId: config.clientId,
-    clientSecret: config.clientSecret,
-    apiBaseUrl: config.apiBaseUrl ?? DEFAULT_API_BASE_URL,
-  });
-  return Layer.effect(Credentials, Effect.map(HttpClient.HttpClient, resolveWith));
-};
+): Layer.Layer<Credentials, ConfigError, HttpClient.HttpClient> =>
+  cachedTokenLayer(
+    Effect.map(
+      checkBaseUrl("MongoDB Atlas apiBaseUrl", config.apiBaseUrl ?? DEFAULT_API_BASE_URL),
+      (apiBaseUrl) => ({
+        clientId: config.clientId,
+        clientSecret: config.clientSecret,
+        apiBaseUrl,
+      }),
+    ),
+  );
 
 /** Layer from an already-obtained bearer access token. */
 export const fromAccessToken = (config: {
   readonly accessToken: Redacted.Redacted<string>;
   readonly apiBaseUrl?: string;
-}): Layer.Layer<Credentials> =>
-  Layer.succeed(
+}): Layer.Layer<Credentials, ConfigError> =>
+  Layer.effect(
     Credentials,
-    Effect.succeed({
-      accessToken: config.accessToken,
-      apiBaseUrl: config.apiBaseUrl ?? DEFAULT_API_BASE_URL,
-    }),
+    Effect.map(
+      checkBaseUrl("MongoDB Atlas apiBaseUrl", config.apiBaseUrl ?? DEFAULT_API_BASE_URL),
+      (apiBaseUrl) => Effect.succeed({ accessToken: config.accessToken, apiBaseUrl }),
+    ),
   );
 
 /**
@@ -238,7 +242,10 @@ export const fromEnv = (): Layer.Layer<Credentials, ConfigError, HttpClient.Http
       return {
         clientId,
         clientSecret: Redacted.make(clientSecret),
-        apiBaseUrl: (yield* EffectConfig.get("MONGODB_ATLAS_API_BASE_URL")) ?? DEFAULT_API_BASE_URL,
+        apiBaseUrl: yield* checkBaseUrl(
+          "MONGODB_ATLAS_API_BASE_URL",
+          (yield* EffectConfig.get("MONGODB_ATLAS_API_BASE_URL")) ?? DEFAULT_API_BASE_URL,
+        ),
       };
     }),
   );

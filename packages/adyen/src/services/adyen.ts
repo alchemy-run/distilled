@@ -628,7 +628,7 @@ export interface CardDonations {
   checkoutAttemptId?: string | undefined;
   cupsecureplus_smscode?: string | undefined;
   /** The card verification code. Only collect raw card data if you are [fully PCI compliant](https://docs.adyen.com/development-resources/pci-dss-compliance-guide). */
-  cvc?: string | undefined;
+  cvc?: Redacted.Redacted<string> | undefined;
   /** Only include this for JSON Web Encryption (JWE) implementations. The JWE-encrypted card details. */
   encryptedCard?: string | undefined;
   /** The encrypted card number. */
@@ -1600,7 +1600,7 @@ export interface CheckoutForwardRequestOptions {
 export type CheckoutForwardRequestCardType = "scheme";
 export interface CheckoutForwardRequestCard {
   /** The [card verification code](https://docs.adyen.com/payments-fundamentals/payment-glossary#card-security-code-cvc-cvv-cid) (1-20 characters). Depending on the card brand, it is also known as: * CVV2/CVC2 - length: 3 digits * CID - length: 4 digits */
-  cvc?: string | undefined;
+  cvc?: Redacted.Redacted<string> | undefined;
   /** The encrypted card number. */
   encryptedCardNumber?: string | undefined;
   /** The encrypted expiryMonth */
@@ -2134,7 +2134,7 @@ export interface CardDetails {
   checkoutAttemptId?: string | undefined;
   cupsecureplus_smscode?: string | undefined;
   /** The card verification code. Only collect raw card data if you are [fully PCI compliant](https://docs.adyen.com/development-resources/pci-dss-compliance-guide). */
-  cvc?: string | undefined;
+  cvc?: Redacted.Redacted<string> | undefined;
   /** Only include this for JSON Web Encryption (JWE) implementations. The JWE-encrypted card details. */
   encryptedCard?: string | undefined;
   /** The encrypted card number. */
@@ -3516,8 +3516,12 @@ export type WeChatPayDetailsType = "wechatpay" | "wechatpay_pos";
 export interface WeChatPayDetails {
   /** The checkout attempt identifier. */
   checkoutAttemptId?: string | undefined;
+  /** This is the `recurringDetailReference` returned in the response when you created the token. */
+  recurringDetailReference?: string | undefined;
   /** Base64-encoded JSON object containing SDK related parameters required by the SDK */
   sdkData?: string | undefined;
+  /** This is the `recurringDetailReference` returned in the response when you created the token. */
+  storedPaymentMethodId?: string | undefined;
   /** **wechatpay** */
   type?: WeChatPayDetailsType | (string & {}) | undefined;
 }
@@ -5550,7 +5554,7 @@ export interface PaymentMethodToStore {
   /** Secondary brand of the card. For example: **plastix**, **hmclub**. */
   brand?: string | undefined;
   /** The card verification code. Only collect raw card data if you are [fully PCI compliant](https://docs.adyen.com/development-resources/pci-dss-compliance-guide). */
-  cvc?: string | undefined;
+  cvc?: Redacted.Redacted<string> | undefined;
   /** The encrypted card. */
   encryptedCard?: string | undefined;
   /** The encrypted card number. */
@@ -7089,7 +7093,7 @@ function __c10(j: number): any {
           brand: S.optional(S.String),
           checkoutAttemptId: S.optional(S.String),
           cupsecureplus_smscode: S.optional(S.String.pipe(T.Body("cupsecureplus.smscode"))),
-          cvc: S.optional(S.String),
+          cvc: S.optional(S.String.pipe(T.SensitiveValue({}))),
           encryptedCard: S.optional(S.String),
           encryptedCardNumber: S.optional(S.String),
           encryptedExpiryMonth: S.optional(S.String),
@@ -8142,7 +8146,7 @@ function __c28(j: number): any {
       return S.suspend(() =>
         S.Struct({
           brand: S.optional(S.String),
-          cvc: S.optional(S.String),
+          cvc: S.optional(S.String.pipe(T.SensitiveValue({}))),
           encryptedCard: S.optional(S.String),
           encryptedCardNumber: S.optional(S.String),
           encryptedExpiryMonth: S.optional(S.String),
@@ -9223,7 +9227,7 @@ function __c62(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          cvc: S.optional(S.String),
+          cvc: S.optional(S.String.pipe(T.SensitiveValue({}))),
           encryptedCardNumber: S.optional(S.String),
           encryptedExpiryMonth: S.optional(S.String),
           encryptedExpiryYear: S.optional(S.String),

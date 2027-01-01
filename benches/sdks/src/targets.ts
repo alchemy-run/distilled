@@ -22,7 +22,7 @@
  */
 
 import { existsSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
-import { join } from "node:path";
+import { basename, join } from "node:path";
 import { BENCH_DIR, PACKAGES, readJson } from "./util.ts";
 
 /**
@@ -129,13 +129,18 @@ const parseRequired = (source: string, request: string): Record<string, unknown>
   return required;
 };
 
+/** Generated modules under a package's `src/services`, subdirectories included. */
+const serviceFiles = (dir: string): string[] =>
+  readdirSync(dir, { recursive: true, encoding: "utf8" })
+    .filter((f) => f.endsWith(".ts") && basename(f) !== "index.ts")
+    .sort();
+
 /** Every operation in a package, with its required input members. */
 export const listOperations = (pkg: string): OpInfo[] => {
   const dir = join(PACKAGES, pkg, "src", "services");
   if (!existsSync(dir)) return [];
   const ops: OpInfo[] = [];
-  for (const file of readdirSync(dir).sort()) {
-    if (!file.endsWith(".ts") || file === "index.ts") continue;
+  for (const file of serviceFiles(dir)) {
     const source = readFileSync(join(dir, file), "utf8");
     const family = AWS_FAMILY_RE.exec(source)?.[1];
     for (const m of source.matchAll(OP_RE)) {
@@ -170,8 +175,7 @@ export const countOperations = (pkg: string): { services: number; operations: nu
   if (!existsSync(dir)) return { services: 0, operations: 0 };
   let services = 0;
   let operations = 0;
-  for (const file of readdirSync(dir)) {
-    if (!file.endsWith(".ts") || file === "index.ts") continue;
+  for (const file of serviceFiles(dir)) {
     services++;
     operations += readFileSync(join(dir, file), "utf8").match(OP_RE)?.length ?? 0;
   }

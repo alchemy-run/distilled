@@ -16,7 +16,8 @@ import type { ScaffoldFiles } from "./Scaffold.ts";
  * with the subset, so cloning this monorepo stops being a multi-gigabyte
  * operation.
  *
- * The per-repository fetch script lives in `spec-repos/<package>/`. Each one is
+ * The per-repository fetch script lives in `spec-repos/<package>/` (or the
+ * entry's `source`). Each one is
  * written against ITS upstream — a raw file download, a sparse partial clone, a
  * REST endpoint, a GraphQL introspection — because the upstreams have nothing
  * in common. The shared scaffolding (workflow, tsconfig, gitignore) is in
@@ -25,8 +26,16 @@ import type { ScaffoldFiles } from "./Scaffold.ts";
 export interface SpecRepo {
   /** Directory under `packages/` this mirror feeds. */
   readonly package: string;
-  /** Stable mirror identity when the package directory is renamed. Defaults to package. */
+  /**
+   * Stable mirror identity when the package directory is renamed, or when the
+   * package reads several mirrors. Defaults to package.
+   */
   readonly mirror?: string;
+  /**
+   * Directory under `spec-repos/` that holds the fetch script, for a package
+   * that reads several mirrors. Defaults to package.
+   */
+  readonly source?: string;
   /**
    * Why this mirror has no fetch machinery yet. A blocked mirror still gets
    * its repository — so its settings and state stay converged — but no
@@ -38,17 +47,22 @@ export interface SpecRepo {
 /** Stable identity for repository and scaffold logical IDs. */
 export const mirrorId = (specRepo: SpecRepo) => specRepo.mirror ?? specRepo.package;
 
+/** Directory under `spec-repos/` that holds a mirror's fetch script. */
+export const sourceDir = (specRepo: SpecRepo) => specRepo.source ?? specRepo.package;
+
 /** Repository name for a mirror. */
 export const repositoryName = (specRepo: SpecRepo) => `spec-mirror-${mirrorId(specRepo)}`;
 
 export const SPEC_REPOS: readonly SpecRepo[] = [
   { package: "acme" },
+  { package: "acp" },
   { package: "adyen" },
   // Agent37 publishes no machine-readable description; the mirror saves the
   // Markdown twins of the agent37.com/docs/agents-api pages.
   { package: "agent37" },
   { package: "anthropic" },
   { package: "apache-superset" },
+  { package: "app-store-connect" },
   { package: "archil" },
   { package: "argocd" },
   { package: "attio" },
@@ -74,6 +88,7 @@ export const SPEC_REPOS: readonly SpecRepo[] = [
   { package: "clickhouse-cloud" },
   { package: "cloudflare" },
   { package: "clowder" },
+  { package: "codex" },
   { package: "coinbase" },
   { package: "coinflow" },
   { package: "confluence" },
@@ -102,7 +117,8 @@ export const SPEC_REPOS: readonly SpecRepo[] = [
   { package: "gitlab" },
   { package: "google", mirror: "gcp" },
   { package: "grafana" },
-  { package: "grafana-cloud" },
+  // grafana.com, the account API, is a separate description.
+  { package: "grafana", mirror: "grafana-cloud", source: "grafana-cloud" },
   { package: "growthbook" },
   { package: "gusto" },
   { package: "hashnode" },
@@ -113,9 +129,11 @@ export const SPEC_REPOS: readonly SpecRepo[] = [
   { package: "iceberg" },
   { package: "infisical" },
   { package: "inngest" },
+  { package: "instabox" },
   { package: "intercom" },
   { package: "jira" },
   { package: "kalshi" },
+  { package: "keenable" },
   { package: "kubernetes" },
   { package: "launchdarkly" },
   { package: "limrun" },
@@ -130,11 +148,15 @@ export const SPEC_REPOS: readonly SpecRepo[] = [
   { package: "mcp-registry" },
   { package: "meilisearch" },
   { package: "mercury" },
-  { package: "meta-business" },
+  // Meta publishes each product's description on its own, so meta reads three.
+  { package: "meta", mirror: "meta-business", source: "meta-business" },
   // Markdown twins of the developers.facebook.com/documentation/threads pages.
-  { package: "meta-threads" },
+  { package: "meta", mirror: "meta-threads", source: "meta-threads" },
+  { package: "meta", mirror: "whatsapp", source: "whatsapp" },
   { package: "metabase" },
-  { package: "microsoft-graph" },
+  { package: "microsoft", mirror: "microsoft-graph" },
+  // OpenAPI-generated v13 REST client from BingAds/BingAds-Python-SDK.
+  { package: "microsoft-ads" },
   { package: "mongodb-atlas" },
   { package: "modal" },
   { package: "modrinth" },
@@ -152,7 +174,9 @@ export const SPEC_REPOS: readonly SpecRepo[] = [
   { package: "npm" },
   { package: "okta" },
   { package: "onepassword" },
+  { package: "openai" },
   { package: "opencode" },
+  { package: "openrouter" },
   { package: "opensearch" },
   { package: "ovh" },
   { package: "paypal" },
@@ -178,13 +202,17 @@ export const SPEC_REPOS: readonly SpecRepo[] = [
   { package: "render" },
   { package: "resend" },
   { package: "revenuecat" },
+  // A running Rex server describes its API; the mirror starts the stable one.
+  { package: "rex" },
   { package: "rivet" },
   // RunReveal serves its OpenAPI document only to signed-in callers; the
-  // mirror saves what its official CLI's `runreveal openapi` writes.
+  // mirror reads the copy embedded in its official CLI.
   { package: "runreveal" },
   { package: "s2" },
   { package: "scaleway" },
   { package: "sentry" },
+  { package: "seqera" },
+  { package: "shopify" },
   { package: "shotstack" },
   // Slack publishes no OpenAPI document; the mirror snapshots the JSON twins
   // of the docs.slack.dev reference pages.
@@ -201,6 +229,7 @@ export const SPEC_REPOS: readonly SpecRepo[] = [
   { package: "stripe" },
   { package: "supabase" },
   { package: "surrealdb" },
+  { package: "surrealdb-cloud" },
   { package: "tailscale" },
   { package: "technitium" },
   // Telegram publishes no machine-readable description; the mirror saves the
@@ -234,12 +263,10 @@ export const SPEC_REPOS: readonly SpecRepo[] = [
   // Markdown twins of the Official Account API reference pages, in Chinese
   // and in English.
   { package: "wechat", mirror: "wechat-official-account" },
-  { package: "whatsapp" },
   { package: "whop" },
   { package: "workos" },
+  // X API v2 OpenAPI plus Markdown twins of the docs.x.com/x-ads-api pages.
   { package: "x" },
-  // Markdown twins of the docs.x.com/x-ads-api pages.
-  { package: "x-ads" },
   { package: "xata" },
   { package: "yandex-cloud" },
   { package: "zendesk" },
@@ -305,14 +332,14 @@ export const loadScaffolds = Effect.gen(function* () {
     if (specRepo.blocked !== undefined) continue;
     const files: Record<string, string> = { ...shared };
     for (const [source, target] of PER_REPO) {
-      files[target] = yield* read("spec-repos", specRepo.package, source);
+      files[target] = yield* read("spec-repos", sourceDir(specRepo), source);
     }
-    const models = path.join(import.meta.dirname, "spec-repos", specRepo.package, MODELS[0]);
+    const models = path.join(import.meta.dirname, "spec-repos", sourceDir(specRepo), MODELS[0]);
     if (yield* fs.exists(models)) {
       for (const name of (yield* fs.readDirectory(models)).sort()) {
         files[`${MODELS[1]}/${name}`] = yield* read(
           "spec-repos",
-          specRepo.package,
+          sourceDir(specRepo),
           MODELS[0],
           name,
         );

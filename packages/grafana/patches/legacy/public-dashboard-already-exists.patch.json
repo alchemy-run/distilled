@@ -1,0 +1,41 @@
+{
+  "description": "Grafana keeps one public dashboard per dashboard. On Grafana 13.4.0 (OSS, 2026-12-18), `POST /api/dashboards/uid/{dashboardUid}/public-dashboards` for a dashboard that has one answers 400 `{\"statusCode\":400,\"messageId\":\"publicdashboards.dashboardIsPublic\",\"message\":\"Dashboard is already public\"}`, the same status as an invalid share type (`publicdashboards.invalidShareType`), so `PublicDashboardAlreadyExists` matches the `messageId`.",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/shapes/com.grafana.api#PublicDashboardAlreadyExists",
+      "value": {
+        "type": "structure",
+        "members": {
+          "message": {
+            "target": "smithy.api#String"
+          },
+          "messageId": {
+            "target": "smithy.api#String"
+          }
+        },
+        "traits": {
+          "smithy.api#error": "client",
+          "smithy.api#httpError": 400,
+          "distilled.errors#categories": ["AlreadyExistsError"],
+          "smithy.api#documentation": "The dashboard already has a public dashboard; Grafana keeps one per dashboard.",
+          "com.distilled.openapi#errorMatchers": [
+            {
+              "status": 400,
+              "body": {
+                "/messageId": "publicdashboards.dashboardIsPublic"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.grafana.api#CreatePublicDashboard/errors/-",
+      "value": {
+        "target": "com.grafana.api#PublicDashboardAlreadyExists"
+      }
+    }
+  ]
+}

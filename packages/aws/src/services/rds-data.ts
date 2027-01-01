@@ -114,7 +114,7 @@ export class DatabaseNotFoundException
     "DatabaseNotFoundException",
     { message: /*@__PURE__*/ S.optional(S.String).pipe(/*@__PURE__*/ T.ErrorMessage()) },
     /*@__PURE__*/ T.HttpError(404),
-  ).pipe(C.withBadRequestError) {}
+  ).pipe(C.withNotFoundError) {}
 export class DatabaseResumingException
   extends /*@__PURE__*/ S.TaggedError<DatabaseResumingException>()(
     "DatabaseResumingException",
@@ -162,7 +162,7 @@ export class NotFoundException
     "NotFoundException",
     { message: /*@__PURE__*/ S.optional(S.String).pipe(/*@__PURE__*/ T.ErrorMessage()) },
     /*@__PURE__*/ T.HttpError(404),
-  ).pipe(C.withBadRequestError) {}
+  ).pipe(C.withNotFoundError) {}
 export class SecretsErrorException
   extends /*@__PURE__*/ S.TaggedError<SecretsErrorException>()(
     "SecretsErrorException",
@@ -189,7 +189,7 @@ export class TransactionNotFoundException
     "TransactionNotFoundException",
     { message: /*@__PURE__*/ S.optional(S.String).pipe(/*@__PURE__*/ T.ErrorMessage()) },
     /*@__PURE__*/ T.HttpError(404),
-  ).pipe(C.withBadRequestError) {}
+  ).pipe(C.withNotFoundError) {}
 export class UnsupportedResultException
   extends /*@__PURE__*/ S.TaggedError<UnsupportedResultException>()(
     "UnsupportedResultException",

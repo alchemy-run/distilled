@@ -91,7 +91,7 @@ export interface ListSkusRequest {
   /** A filter expression that filters resources listed in the response. The expression must specify: 1. The field name. Currently you can use filtering only on the [yandex.cloud.billing.v1.Sku.id] and [yandex.cloud.billing.v1.Sku.service_id] field. 2. An `=` operator. 3. The value in double quotes (`"`). Must be 3-63 characters long and match the regular expression `[a-z][-a-z0-9]{1,61}[a-z0-9]`. E.g. `filter=serviceId="dn28hpu6268356q0j8mk"`. */
   filter?: string | undefined;
   /** The maximum number of results per page to return. If the number of available results is larger than [page_size], the service returns a [ListSkusResponse.next_page_token] that can be used to get the next page of results in subsequent list requests. */
-  pageSize?: string | undefined;
+  pageSize?: bigint | undefined;
   /** Page token. To get the next page of results, set [page_token] to the [ListSkusResponse.next_page_token] returned by a previous list request. */
   pageToken?: string | undefined;
 }
@@ -188,9 +188,9 @@ function __c1(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          startPricingQuantity: S.String,
-          unitPrice: S.String,
-          currency: S.String,
+          startPricingQuantity: S.String.pipe(S.withDecodingDefaultKey("")),
+          unitPrice: S.String.pipe(S.withDecodingDefaultKey("")),
+          currency: S.String.pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "Rate" });
     case 1:
@@ -198,7 +198,7 @@ function __c1(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          rates: __S(9, __c1, 1),
+          rates: __S(9, __c1, 1).pipe(S.withDecodingDefaultKey([])),
         }),
       ).annotate({ identifier: "PricingExpression" });
     case 3:
@@ -206,9 +206,9 @@ function __c1(j: number): any {
     case 4:
       return S.suspend(() =>
         S.Struct({
-          type: S.String,
+          type: S.String.pipe(S.withDecodingDefaultKey("PRICING_VERSION_TYPE_UNSPECIFIED")),
           effectiveTime: S.optional(S.String),
-          pricingExpressions: __S(11, __c1, 3),
+          pricingExpressions: __S(11, __c1, 3).pipe(S.withDecodingDefaultKey([])),
         }),
       ).annotate({ identifier: "PricingVersion" });
     case 5:
@@ -216,12 +216,12 @@ function __c1(j: number): any {
     case 6:
       return S.suspend(() =>
         S.Struct({
-          id: S.String,
-          name: S.String,
-          description: S.String,
-          serviceId: S.String,
-          pricingUnit: S.String,
-          pricingVersions: __S(13, __c1, 5),
+          id: S.String.pipe(S.withDecodingDefaultKey("")),
+          name: S.String.pipe(S.withDecodingDefaultKey("")),
+          description: S.String.pipe(S.withDecodingDefaultKey("")),
+          serviceId: S.String.pipe(S.withDecodingDefaultKey("")),
+          pricingUnit: S.String.pipe(S.withDecodingDefaultKey("")),
+          pricingVersions: __S(13, __c1, 5).pipe(S.withDecodingDefaultKey([])),
         }),
       ).annotate({ identifier: "GetSkuResponse" });
   }
@@ -234,7 +234,7 @@ function __c2(j: number): any {
           currency: S.optional(S.String.pipe(T.Query())),
           billingAccountId: S.optional(S.String.pipe(T.Query())),
           filter: S.optional(S.String.pipe(T.Query())),
-          pageSize: S.optional(S.String.pipe(T.Query())),
+          pageSize: S.optional(S.BigInt.pipe(T.BigIntString()).pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
@@ -250,8 +250,8 @@ function __c2(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          skus: __S(17, __c2, 1),
-          nextPageToken: S.String,
+          skus: __S(17, __c2, 1).pipe(S.withDecodingDefaultKey([])),
+          nextPageToken: S.String.pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "ListSkusResponse" });
   }

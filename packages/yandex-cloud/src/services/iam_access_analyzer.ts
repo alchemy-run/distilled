@@ -34,7 +34,7 @@ export interface ListSubjectAccessBindingsRequest {
   /** OrganizationId to search access bindings in. */
   organizationId?: string | undefined;
   /** The maximum number of results per page to return. If the number of available results is larger than [page_size], the service returns a [ListSubjectAccessBindingsResponse.next_page_token] that can be used to get the next page of results in subsequent list requests. Default value: 100 */
-  pageSize?: string | undefined;
+  pageSize?: bigint | undefined;
   /** Page token. To get the next page of results, set [page_token] to the [ListSubjectAccessBindingsResponse.next_page_token] returned by a previous list request. */
   pageToken?: string | undefined;
 }
@@ -96,7 +96,7 @@ function __c0(j: number): any {
         S.Struct({
           subjectId: S.optional(S.String.pipe(T.Query())),
           organizationId: S.optional(S.String.pipe(T.Query())),
-          pageSize: S.optional(S.String.pipe(T.Query())),
+          pageSize: S.optional(S.BigInt.pipe(T.BigIntString()).pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
@@ -110,16 +110,16 @@ function __c0(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          id: S.String,
-          type: S.String,
+          id: S.String.pipe(S.withDecodingDefaultKey("")),
+          type: S.String.pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "Resource" });
     case 2:
       return S.suspend(() =>
         S.Struct({
-          roleId: S.String,
+          roleId: S.String.pipe(S.withDecodingDefaultKey("")),
           resource: S.optional(__S(1, __c0, 1)),
-          subjectId: S.String,
+          subjectId: S.String.pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "SubjectAccessBinding" });
     case 3:
@@ -127,8 +127,8 @@ function __c0(j: number): any {
     case 4:
       return S.suspend(() =>
         S.Struct({
-          subjectAccessBindings: __S(3, __c0, 3),
-          nextPageToken: S.String,
+          subjectAccessBindings: __S(3, __c0, 3).pipe(S.withDecodingDefaultKey([])),
+          nextPageToken: S.String.pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "ListSubjectAccessBindingsResponse" });
   }

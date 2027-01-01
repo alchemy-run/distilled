@@ -1,0 +1,10 @@
+{
+  "description": "The organization invite code is a capability to join that organization, not an ordinary identifier.",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/shapes/com.instabox.orgs#OrgInviteCode/members/code/traits/smithy.api#sensitive",
+      "value": {}
+    }
+  ]
+}

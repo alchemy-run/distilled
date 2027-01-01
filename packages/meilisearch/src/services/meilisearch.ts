@@ -60,7 +60,7 @@ export class NotFound
         /*@__PURE__*/ S.Union([/*@__PURE__*/ S.suspend(() => __S(0, __c0, 0)), S.String]),
       ),
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
-    }).pipe(C.withBadRequestError),
+    }).pipe(C.withNotFoundError),
     [{ status: 404 }],
   )
 {
@@ -879,7 +879,7 @@ export interface DeleteAllRequest {
 export interface DeleteAllResponse {}
 export interface DeleteApiKeyRequest {
   /** The `uid` or `key` field of an existing API key. */
-  key: string;
+  key: Redacted.Redacted<string>;
 }
 export interface DeleteApiKeyResponse {}
 export interface DeletechatRequest {
@@ -1531,7 +1531,7 @@ export interface SettingsUnchecked {
 }
 export interface GetApiKeyRequest {
   /** The `uid` or `key` field of an existing API key. */
-  key: string;
+  key: Redacted.Redacted<string>;
 }
 export interface GetBatchRequest {
   /** The unique batch identifier. */
@@ -3264,7 +3264,7 @@ export interface MultiSearchWithPostResponse {
 }
 export interface PatchApiKeyRequest {
   /** The `uid` or `key` field of an existing API key. */
-  key: string;
+  key: Redacted.Redacted<string>;
   /** A new description for the API key. Pass `null` to remove the existing description. Useful for documenting the purpose or usage of the key. */
   description?: string | null | undefined;
   /** A new human-readable name for the API key. Pass `null` to remove the existing name. Use this to identify keys by purpose, such as "Production Search Key" or "CI/CD Indexing Key". */
@@ -4441,7 +4441,7 @@ export const deleteApiKey: API.OperationMethod<
   protocol: MeilisearchProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
-  span: "DeleteApiKey",
+  span: { op: "DeleteApiKey", input: { key: [] } },
 }));
 
 export type DeletechatError = NotFound | MeilisearchOpError;
@@ -5035,7 +5035,7 @@ export const getApiKey: API.OperationMethod<
   protocol: MeilisearchProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
-  span: "GetApiKey",
+  span: { op: "GetApiKey", input: { key: [] } },
 }));
 
 export type GetBatchError = NotFound | MeilisearchOpError;
@@ -5985,7 +5985,7 @@ export const patchApiKey: API.OperationMethod<
   protocol: MeilisearchProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
-  span: "PatchApiKey",
+  span: { op: "PatchApiKey", input: { key: [] } },
 }));
 
 export type PatchchatError = NotFound | MeilisearchOpError;
@@ -7140,7 +7140,7 @@ function __c7(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          key: S.String.pipe(T.Label()),
+          key: S.String.pipe(T.Label(), T.SensitiveValue({})),
           description: S.optional(S.NullOr(S.String)),
           name: S.optional(S.NullOr(S.String)),
         }).pipe(T.Http({ method: "PATCH", uri: "/keys/{key}", code: 200 })),
@@ -8153,7 +8153,7 @@ function __c62(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          key: S.String.pipe(T.Label()),
+          key: S.String.pipe(T.Label(), T.SensitiveValue({})),
         }).pipe(T.Http({ method: "DELETE", uri: "/keys/{key}", code: 200 })),
       ).annotate({ identifier: "DeleteApiKeyRequest" });
   }
@@ -9136,7 +9136,7 @@ function __c120(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          key: S.String.pipe(T.Label()),
+          key: S.String.pipe(T.Label(), T.SensitiveValue({})),
         }).pipe(T.Http({ method: "GET", uri: "/keys/{key}", code: 200 })),
       ).annotate({ identifier: "GetApiKeyRequest" });
   }

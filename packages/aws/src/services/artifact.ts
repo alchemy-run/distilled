@@ -161,7 +161,7 @@ export class ResourceNotFoundException
       resourceType: S.String,
     },
     /*@__PURE__*/ T.HttpError(404),
-  ).pipe(C.withBadRequestError) {}
+  ).pipe(C.withNotFoundError) {}
 export class ServiceQuotaExceededException
   extends /*@__PURE__*/ S.TaggedError<ServiceQuotaExceededException>()(
     "ServiceQuotaExceededException",
@@ -213,7 +213,7 @@ export interface InquiryFileContent {
   content: Uint8Array;
 }
 export type InquiryContent =
-  | { query: string; fileContent?: undefined }
+  | { query: redacted.Redacted<string>; fileContent?: undefined }
   | { query?: undefined; fileContent: InquiryFileContent };
 export type IdempotentClientToken = string;
 export type InquirySupportMode = "AI_ONLY" | (string & {});
@@ -1591,7 +1591,7 @@ function __c17(j: number): any {
       ).annotate({ identifier: "InquiryFileContent" });
     case 1:
       return S.Union([
-        /*@__PURE__*/ S.Struct({ query: S.String }),
+        /*@__PURE__*/ S.Struct({ query: SensitiveString }),
         /*@__PURE__*/ S.Struct({ fileContent: __S(136, __c17, 0) }),
       ]);
     case 2:

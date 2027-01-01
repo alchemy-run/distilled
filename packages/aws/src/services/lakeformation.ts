@@ -123,7 +123,7 @@ export class ExpiredException
     "ExpiredException",
     { message: /*@__PURE__*/ S.optional(S.String).pipe(/*@__PURE__*/ T.ErrorMessage()) },
     /*@__PURE__*/ T.HttpError(410),
-  ).pipe(C.withBadRequestError) {}
+  ).pipe(C.withNotFoundError) {}
 export class FederationSourceException
   extends /*@__PURE__*/ S.TaggedError<FederationSourceException>()("FederationSourceException", {
     FederationSourceErrorCode: /*@__PURE__*/ S.optional(
@@ -437,7 +437,7 @@ export type IAMRoleArn = string;
 export type IAMSAMLProviderArn = string;
 export type CredentialTimeoutDurationSecondInteger = number;
 export interface AssumeDecoratedRoleWithSAMLRequest {
-  SAMLAssertion: string;
+  SAMLAssertion: redacted.Redacted<string>;
   RoleArn: string;
   PrincipalArn: string;
   DurationSeconds?: number | undefined;
@@ -928,8 +928,8 @@ export interface GetTemporaryGlueFunctionCredentialsRequest {
 }
 export interface GetTemporaryGlueFunctionCredentialsResponse {
   AccessKeyId?: string | undefined;
-  SecretAccessKey?: string | undefined;
-  SessionToken?: string | undefined;
+  SecretAccessKey?: redacted.Redacted<string> | undefined;
+  SessionToken?: redacted.Redacted<string> | undefined;
   Expiration?: Date | undefined;
 }
 export type ValueStringList = string[];
@@ -2857,7 +2857,7 @@ export const getTemporaryGlueFunctionCredentials: API.OperationMethod<
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(1120, __c70, 0) as any as S.Schema<GetTemporaryGlueFunctionCredentialsRequest>,
-  output: __S(1121, __c70, 1) as any as S.Schema<GetTemporaryGlueFunctionCredentialsResponse>,
+  output: __S(288, __c18, 0) as any as S.Schema<GetTemporaryGlueFunctionCredentialsResponse>,
   errors: [
     AccessDeniedException,
     EntityNotFoundException,
@@ -4309,7 +4309,7 @@ function __c17(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          SAMLAssertion: S.String,
+          SAMLAssertion: SensitiveString,
           RoleArn: S.String,
           PrincipalArn: S.String,
           DurationSeconds: S.optional(S.Number),
@@ -5351,15 +5351,6 @@ function __c70(j: number): any {
           ),
         ),
       ).annotate({ identifier: "GetTemporaryGlueFunctionCredentialsRequest" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          AccessKeyId: S.optional(S.String),
-          SecretAccessKey: S.optional(S.String),
-          SessionToken: S.optional(S.String),
-          Expiration: S.optional(S.Date.pipe(T.TimestampFormat("epoch-seconds"))),
-        }),
-      ).annotate({ identifier: "GetTemporaryGlueFunctionCredentialsResponse" });
   }
 }
 function __c71(j: number): any {

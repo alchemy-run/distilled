@@ -1,5 +1,5 @@
 {
-  "name": "meta-threads-spec",
+  "name": "meta-spec",
   "private": true,
   "type": "module",
   "scripts": {
@@ -11,12 +11,12 @@
     "check": "pnpm run tsc && pnpm run lint && pnpm run fmt:check"
   },
   "dependencies": {
-    "@typescript/native-preview": "latest"
+    "@typescript/native-preview": "7.0.0-dev.20260707.2"
   },
   "devDependencies": {
-    "@types/node": "^24.0.0",
-    "oxfmt": "0.21.0",
-    "oxlint": "1.36.0"
+    "@types/node": "24.19.5",
+    "oxfmt": "0.85.0",
+    "oxlint": "1.100.0"
   },
-  "packageManager": "pnpm@12.9.1"
+  "packageManager": "pnpm@12.31.0"
 }
