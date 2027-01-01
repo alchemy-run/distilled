@@ -32,7 +32,7 @@ export class BadRequest
       code: S.Number,
       message: S.String,
       body: /*@__PURE__*/ S.optional(
-        /*@__PURE__*/ S.Union([/*@__PURE__*/ S.suspend(() => __S(10, __c0, 10)), S.String]),
+        /*@__PURE__*/ S.Union([/*@__PURE__*/ S.suspend(() => __S(14, __c0, 14)), S.String]),
       ),
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }).pipe(C.withBadRequestError),
@@ -51,7 +51,7 @@ export class Forbidden
       code: S.Number,
       message: S.String,
       body: /*@__PURE__*/ S.optional(
-        /*@__PURE__*/ S.Union([/*@__PURE__*/ S.suspend(() => __S(10, __c0, 10)), S.String]),
+        /*@__PURE__*/ S.Union([/*@__PURE__*/ S.suspend(() => __S(14, __c0, 14)), S.String]),
       ),
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }).pipe(C.withAuthError),
@@ -87,7 +87,7 @@ export class PaymentRequired
       code: S.Number,
       message: S.String,
       body: /*@__PURE__*/ S.optional(
-        /*@__PURE__*/ S.Union([/*@__PURE__*/ S.suspend(() => __S(10, __c0, 10)), S.String]),
+        /*@__PURE__*/ S.Union([/*@__PURE__*/ S.suspend(() => __S(14, __c0, 14)), S.String]),
       ),
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }).pipe(C.withQuotaError),
@@ -106,7 +106,7 @@ export class UnprocessableEntity
       code: S.Number,
       message: S.String,
       body: /*@__PURE__*/ S.optional(
-        /*@__PURE__*/ S.Union([/*@__PURE__*/ S.suspend(() => __S(10, __c0, 10)), S.String]),
+        /*@__PURE__*/ S.Union([/*@__PURE__*/ S.suspend(() => __S(14, __c0, 14)), S.String]),
       ),
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }).pipe(C.withBadRequestError),
@@ -923,8 +923,8 @@ export const queryObservabilityMetrics: API.OperationMethod<
   QueryObservabilityMetricsError,
   VercelOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(41, __c1, 9) as any as S.Schema<QueryObservabilityMetricsRequest>,
-  output: __S(56, __c1, 24) as any as S.Schema<QueryObservabilityMetricsResponse>,
+  input: __S(44, __c1, 12) as any as S.Schema<QueryObservabilityMetricsRequest>,
+  output: __S(58, __c1, 26) as any as S.Schema<QueryObservabilityMetricsResponse>,
   errors: [BadRequest, PaymentRequired, Forbidden, UnprocessableEntity],
   serviceErrors: VercelServiceErrors,
   protocol: VercelProtocol,
@@ -977,6 +977,8 @@ export const updateObservabilityMetricMetadata: API.OperationMethod<
 function __c0(j: number): any {
   switch (j) {
     case 0:
+      return S.Array(S.String);
+    case 1:
       return S.suspend(() =>
         S.Struct({
           event: S.String,
@@ -984,7 +986,30 @@ function __c0(j: number): any {
           sampled: S.optional(S.Boolean),
         }),
       ).annotate({ identifier: "QueryObservabilityMetricsResponseMetaOutputsValueCase0Source" });
-    case 1:
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          kind: S.String,
+          metric: S.String,
+          aggregation: S.String,
+          per: S.optional(S.String),
+          normalize: S.optional(S.String),
+          unit: S.String,
+          source: __S(1, __c0, 1),
+        }),
+      ).annotate({ identifier: "QueryObservabilityMetricsResponseMetaOutputsValueCase0" });
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          kind: S.String,
+          dependsOn: __S(0, __c0, 0),
+        }),
+      ).annotate({ identifier: "QueryObservabilityMetricsResponseMetaOutputsValueCase1" });
+    case 4:
+      return S.Union([__S(2, __c0, 2), __S(3, __c0, 3)]);
+    case 5:
+      return S.Record(S.String, __S(4, __c0, 4));
+    case 6:
       return S.suspend(() =>
         S.Struct({
           total: S.Number,
@@ -992,59 +1017,57 @@ function __c0(j: number): any {
           reset: S.Number,
         }),
       ).annotate({ identifier: "ObservabilityApiErrorResponseErrorLimit" });
-    case 2:
+    case 7:
       return S.suspend(() =>
         S.Struct({
           path: S.String,
           message: S.String,
         }),
       ).annotate({ identifier: "ObservabilityApiErrorResponseErrorIssuesItem" });
-    case 3:
-      return S.Array(__S(2, __c0, 2));
-    case 4:
+    case 8:
+      return S.Array(__S(7, __c0, 7));
+    case 9:
       return S.suspend(() =>
         S.Struct({
           code: S.String,
           message: S.String,
           reason: S.optional(S.String),
           availableFrom: S.optional(S.String),
-          limit: S.optional(__S(1, __c0, 1)),
-          issues: S.optional(__S(3, __c0, 3)),
+          limit: S.optional(__S(6, __c0, 6)),
+          issues: S.optional(__S(8, __c0, 8)),
           queryId: S.optional(S.String),
         }),
       ).annotate({ identifier: "ObservabilityApiErrorResponseError" });
-    case 5:
-      return S.Record(S.String, S.Unknown);
-    case 6:
-      return S.Array(__S(0, __c0, 0));
-    case 7:
+    case 10:
+      return S.Array(__S(1, __c0, 1));
+    case 11:
       return S.suspend(() =>
         S.Struct({
           elapsedMs: S.Number,
         }),
       ).annotate({ identifier: "ObservabilityApiErrorResponseMetaStatistics" });
-    case 8:
+    case 12:
       return S.suspend(() =>
         S.Struct({
           queryId: S.String,
-          source: __S(0, __c0, 0),
+          source: __S(1, __c0, 1),
           resultKind: S.String,
         }),
       ).annotate({ identifier: "ObservabilityApiErrorResponseMetaTimeout" });
-    case 9:
+    case 13:
       return S.suspend(() =>
         S.Struct({
           outputs: __S(5, __c0, 5),
-          sources: __S(6, __c0, 6),
-          statistics: __S(7, __c0, 7),
-          timeout: S.optional(__S(8, __c0, 8)),
+          sources: __S(10, __c0, 10),
+          statistics: __S(11, __c0, 11),
+          timeout: S.optional(__S(12, __c0, 12)),
         }),
       ).annotate({ identifier: "ObservabilityApiErrorResponseMeta" });
-    case 10:
+    case 14:
       return S.suspend(() =>
         S.Struct({
-          error: __S(4, __c0, 4),
-          meta: S.optional(__S(9, __c0, 9)),
+          error: __S(9, __c0, 9),
+          meta: S.optional(__S(13, __c0, 13)),
         }),
       ).annotate({ identifier: "ObservabilityApiErrorResponse" });
   }
@@ -1060,96 +1083,115 @@ function __c1(j: number): any {
         }),
       ).annotate({ identifier: "QueryObservabilityMetricsRequestCalendarBucket" });
     case 1:
-      return S.Record(S.String, S.Unknown);
+      return S.suspend(() =>
+        S.Struct({
+          metric: S.String,
+          aggregation: S.String,
+          per: S.optional(S.String),
+          normalize: S.optional(S.String),
+          filter: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "QueryObservabilityMetricsRequestMetricsValueCase0" });
     case 2:
-      return S.Record(S.String, S.String);
+      return S.suspend(() =>
+        S.Struct({
+          metric: S.String,
+          aggregation: S.String,
+          dimensions: __S(0, __c0, 0),
+          filter: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "QueryObservabilityMetricsRequestMetricsValueCase1" });
     case 3:
+      return S.Union([__S(33, __c1, 1), __S(34, __c1, 2), __S(34, __c1, 2)]);
+    case 4:
+      return S.Record(S.String, __S(35, __c1, 3));
+    case 5:
+      return S.Record(S.String, S.String);
+    case 6:
       return S.suspend(() =>
         S.Struct({
           metric: S.String,
           direction: S.String,
         }),
       ).annotate({ identifier: "QueryObservabilityMetricsRequestOrderByItem" });
-    case 4:
-      return S.Array(__S(35, __c1, 3));
-    case 5:
+    case 7:
+      return S.Array(__S(38, __c1, 6));
+    case 8:
       return S.suspend(() =>
         S.Struct({
-          by: __S(288, __c9, 0),
+          by: __S(0, __c0, 0),
           limit: S.Number,
         }),
       ).annotate({ identifier: "QueryObservabilityMetricsRequestRowLimitPerGroup" });
-    case 6:
+    case 9:
       return S.suspend(() =>
         S.Struct({
           limit: S.Number,
           mode: S.optional(S.String),
           remainder: S.optional(S.String),
-          rankBy: __S(36, __c1, 4),
+          rankBy: __S(39, __c1, 7),
         }),
       ).annotate({ identifier: "QueryObservabilityMetricsRequestSeriesSelection" });
-    case 7:
+    case 10:
       return S.suspend(() =>
         S.Struct({
           ownerId: S.String,
-          projectIds: S.optional(__S(288, __c9, 0)),
+          projectIds: S.optional(__S(0, __c0, 0)),
         }),
       ).annotate({ identifier: "QueryObservabilityMetricsRequestScope" });
-    case 8:
+    case 11:
       return S.suspend(() =>
         S.Struct({
           start: S.String,
           end: S.String,
         }),
       ).annotate({ identifier: "QueryObservabilityMetricsRequestTimeRange" });
-    case 9:
+    case 12:
       return S.suspend(() =>
         S.Struct({
           teamId: S.String.pipe(T.Query()),
           bucketSeconds: S.optional(S.Number),
           calendarBucket: S.optional(__S(32, __c1, 0)),
-          groupBy: S.optional(__S(288, __c9, 0)),
+          groupBy: S.optional(__S(0, __c0, 0)),
           filter: S.optional(S.String),
-          metrics: __S(33, __c1, 1),
-          formulas: S.optional(__S(34, __c1, 2)),
-          outputs: S.optional(__S(288, __c9, 0)),
+          metrics: __S(36, __c1, 4),
+          formulas: S.optional(__S(37, __c1, 5)),
+          outputs: S.optional(__S(0, __c0, 0)),
           rowLimit: S.optional(S.Number),
-          orderBy: S.optional(__S(36, __c1, 4)),
-          rowLimitPerGroup: S.optional(__S(37, __c1, 5)),
-          seriesSelection: S.optional(__S(38, __c1, 6)),
-          scope: __S(39, __c1, 7),
-          timeRange: __S(40, __c1, 8),
+          orderBy: S.optional(__S(39, __c1, 7)),
+          rowLimitPerGroup: S.optional(__S(40, __c1, 8)),
+          seriesSelection: S.optional(__S(41, __c1, 9)),
+          scope: __S(42, __c1, 10),
+          timeRange: __S(43, __c1, 11),
           cursor: S.optional(S.String),
         }).pipe(T.Http({ method: "POST", uri: "/v1/observability/metrics", code: 200 })),
       ).annotate({ identifier: "QueryObservabilityMetricsRequest" });
-    case 10:
+    case 13:
       return S.Record(S.String, /*@__PURE__*/ S.NullOr(S.String));
-    case 11:
+    case 14:
       return S.Record(S.String, /*@__PURE__*/ S.NullOr(S.Number));
-    case 12:
+    case 15:
       return S.suspend(() =>
         S.Struct({
           timestamp: S.String,
-          dimensions: __S(42, __c1, 10),
-          values: __S(43, __c1, 11),
+          dimensions: __S(45, __c1, 13),
+          values: __S(46, __c1, 14),
           isRemainder: S.optional(S.Boolean),
         }),
       ).annotate({ identifier: "QueryObservabilityMetricsResponseSeriesItem" });
-    case 13:
-      return S.Array(__S(44, __c1, 12));
-    case 14:
+    case 16:
+      return S.Array(__S(47, __c1, 15));
+    case 17:
       return S.suspend(() =>
         S.Struct({
-          dimensions: __S(42, __c1, 10),
-          values: __S(43, __c1, 11),
+          dimensions: __S(45, __c1, 13),
+          values: __S(46, __c1, 14),
           isRemainder: S.optional(S.Boolean),
         }),
       ).annotate({ identifier: "QueryObservabilityMetricsResponseSummaryItem" });
-    case 15:
-      return S.Array(__S(46, __c1, 14));
-    case 16:
-      return S.Record(S.String, S.Unknown);
-    case 17:
+    case 18:
+      return S.Array(__S(49, __c1, 17));
+    case 19:
       return S.suspend(() =>
         S.Struct({
           elapsedMs: S.Number,
@@ -1158,47 +1200,47 @@ function __c1(j: number): any {
           bytesRead: S.Number,
         }),
       ).annotate({ identifier: "QueryObservabilityMetricsResponseMetaSourcesItemStatistics" });
-    case 18:
+    case 20:
       return S.suspend(() =>
         S.Struct({
           event: S.String,
           kind: S.String,
           sampled: S.optional(S.Boolean),
-          statistics: __S(49, __c1, 17),
+          statistics: __S(51, __c1, 19),
         }),
       ).annotate({ identifier: "QueryObservabilityMetricsResponseMetaSourcesItem" });
-    case 19:
-      return S.Array(__S(50, __c1, 18));
-    case 20:
+    case 21:
+      return S.Array(__S(52, __c1, 20));
+    case 22:
       return S.suspend(() =>
         S.Struct({
           id: S.String,
           name: S.String,
         }),
       ).annotate({ identifier: "QueryObservabilityMetricsResponseMetaProjectsItem" });
-    case 21:
-      return S.Array(__S(52, __c1, 20));
-    case 22:
-      return S.Array(__S(40, __c1, 8));
     case 23:
+      return S.Array(__S(54, __c1, 22));
+    case 24:
+      return S.Array(__S(43, __c1, 11));
+    case 25:
       return S.suspend(() =>
         S.Struct({
-          outputs: __S(48, __c1, 16),
-          sources: __S(51, __c1, 19),
-          statistics: S.optional(__S(49, __c1, 17)),
-          projects: S.optional(__S(53, __c1, 21)),
-          excludedIntervals: S.optional(__S(54, __c1, 22)),
-          effectiveTimeRange: S.optional(__S(40, __c1, 8)),
+          outputs: __S(5, __c0, 5),
+          sources: __S(53, __c1, 21),
+          statistics: S.optional(__S(51, __c1, 19)),
+          projects: S.optional(__S(55, __c1, 23)),
+          excludedIntervals: S.optional(__S(56, __c1, 24)),
+          effectiveTimeRange: S.optional(__S(43, __c1, 11)),
         }),
       ).annotate({ identifier: "QueryObservabilityMetricsResponseMeta" });
-    case 24:
+    case 26:
       return S.suspend(() =>
         S.Struct({
-          series: S.optional(__S(45, __c1, 13)),
-          summary: __S(47, __c1, 15),
-          pagination: S.optional(__S(289, __c9, 1)),
+          series: S.optional(__S(48, __c1, 16)),
+          summary: __S(50, __c1, 18),
+          pagination: S.optional(__S(288, __c9, 0)),
           queryId: S.String,
-          meta: __S(55, __c1, 23),
+          meta: __S(57, __c1, 25),
         }),
       ).annotate({ identifier: "QueryObservabilityMetricsResponse" });
   }
@@ -1337,7 +1379,7 @@ function __c8(j: number): any {
       return S.suspend(() =>
         S.Struct({
           teamId: S.String.pipe(T.Query()),
-          projectId: S.optional(__S(288, __c9, 0).pipe(T.Query())),
+          projectId: S.optional(__S(0, __c0, 0).pipe(T.Query())),
           search: S.optional(S.String.pipe(T.Query())),
           activeSince: S.optional(S.String.pipe(T.Query())),
           limit: S.optional(S.Number.pipe(T.Query())),
@@ -1349,8 +1391,8 @@ function __c8(j: number): any {
       return S.suspend(() =>
         S.Struct({
           metric: S.String,
-          attributes: __S(288, __c9, 0),
-          pagination: __S(289, __c9, 1),
+          attributes: __S(0, __c0, 0),
+          pagination: __S(288, __c9, 0),
         }),
       ).annotate({ identifier: "ListObservabilityMetricAttributesResponse" });
   }
@@ -1358,8 +1400,6 @@ function __c8(j: number): any {
 function __c9(j: number): any {
   switch (j) {
     case 0:
-      return S.Array(S.String);
-    case 1:
       return S.suspend(() =>
         S.Struct({
           hasMore: S.Boolean,
@@ -1374,7 +1414,7 @@ function __c10(j: number): any {
       return S.suspend(() =>
         S.Struct({
           teamId: S.String.pipe(T.Query()),
-          projectId: S.optional(__S(288, __c9, 0).pipe(T.Query())),
+          projectId: S.optional(__S(0, __c0, 0).pipe(T.Query())),
           search: S.optional(S.String.pipe(T.Query())),
           activeSince: S.optional(S.String.pipe(T.Query())),
           limit: S.optional(S.Number.pipe(T.Query())),
@@ -1389,8 +1429,8 @@ function __c10(j: number): any {
           kind: S.String,
           description: S.String,
           unit: S.String,
-          aggregations: __S(288, __c9, 0),
-          dimensions: __S(288, __c9, 0),
+          aggregations: __S(0, __c0, 0),
+          dimensions: __S(0, __c0, 0),
         }),
       ).annotate({ identifier: "ListObservabilityMetricsResponseMetricsItem" });
     case 2:
@@ -1399,7 +1439,7 @@ function __c10(j: number): any {
       return S.suspend(() =>
         S.Struct({
           metrics: __S(322, __c10, 2),
-          pagination: __S(289, __c9, 1),
+          pagination: __S(288, __c9, 0),
         }),
       ).annotate({ identifier: "ListObservabilityMetricsResponse" });
   }

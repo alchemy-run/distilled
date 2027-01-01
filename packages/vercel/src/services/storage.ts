@@ -538,7 +538,7 @@ export const createStorageStoresBlob: API.OperationMethod<
   VercelOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(0, __c0, 0) as any as S.Schema<CreateStorageStoresBlobRequest>,
-  output: __S(4, __c0, 4) as any as S.Schema<CreateStorageStoresBlobResponse>,
+  output: __S(2, __c0, 2) as any as S.Schema<CreateStorageStoresBlobResponse>,
   errors: [BadRequest, PaymentRequired, Forbidden, NotFound, Conflict],
   serviceErrors: VercelServiceErrors,
   protocol: VercelProtocol,
@@ -560,8 +560,8 @@ export const deleteStorageStoresBlob: API.OperationMethod<
   DeleteStorageStoresBlobError,
   VercelOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(16, __c2, 0) as any as S.Schema<DeleteStorageStoresBlobRequest>,
-  output: __S(17, __c2, 1) as any as S.Schema<DeleteStorageStoresBlobResponse>,
+  input: __S(32, __c2, 0) as any as S.Schema<DeleteStorageStoresBlobRequest>,
+  output: __S(33, __c2, 1) as any as S.Schema<DeleteStorageStoresBlobResponse>,
   errors: [BadRequest, Forbidden, NotFound, Conflict],
   serviceErrors: VercelServiceErrors,
   protocol: VercelProtocol,
@@ -578,8 +578,8 @@ export const getStorageStore: API.OperationMethod<
   GetStorageStoreError,
   VercelOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(24, __c3, 0) as any as S.Schema<GetStorageStoreRequest>,
-  output: __S(28, __c3, 4) as any as S.Schema<GetStorageStoreResponse>,
+  input: __S(48, __c3, 0) as any as S.Schema<GetStorageStoreRequest>,
+  output: __S(50, __c3, 2) as any as S.Schema<GetStorageStoreResponse>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: VercelServiceErrors,
   protocol: VercelProtocol,
@@ -605,22 +605,8 @@ function __c0(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          owners: S.optional(__S(8, __c1, 0)),
-          providers: S.Unknown,
-          repos: S.optional(__S(8, __c1, 0)),
-        }),
-      ).annotate({ identifier: "CreateStorageStoresBlobResponseStoreProjectFilterGit" });
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
-          git: S.optional(__S(1, __c0, 1)),
-        }),
-      ).annotate({ identifier: "CreateStorageStoresBlobResponseStoreProjectFilter" });
-    case 3:
-      return S.suspend(() =>
-        S.Struct({
-          projectFilter: S.optional(__S(2, __c0, 2)),
-          projectsMetadata: __S(13, __c1, 5),
+          projectFilter: S.optional(__S(20, __c1, 4)),
+          projectsMetadata: __S(25, __c1, 9),
           status: S.NullOr(S.String),
           totalConnectedProjects: S.optional(S.Number),
           usageQuotaExceeded: S.Boolean,
@@ -644,10 +630,10 @@ function __c0(j: number): any {
           updatedAt: S.NullOr(S.Number),
         }),
       ).annotate({ identifier: "CreateStorageStoresBlobResponseStore" });
-    case 4:
+    case 2:
       return S.suspend(() =>
         S.Struct({
-          store: S.NullOr(__S(3, __c0, 3)),
+          store: S.NullOr(__S(1, __c0, 1)),
         }),
       ).annotate({ identifier: "CreateStorageStoresBlobResponse" });
   }
@@ -657,32 +643,50 @@ function __c1(j: number): any {
     case 0:
       return S.Array(S.String);
     case 1:
+      return S.Array(S.String);
+    case 2:
+      return S.Union([__S(17, __c1, 1), S.String]);
+    case 3:
       return S.suspend(() =>
         S.Struct({
-          environments: __S(8, __c1, 0),
+          owners: S.optional(__S(16, __c1, 0)),
+          providers: __S(18, __c1, 2),
+          repos: S.optional(__S(16, __c1, 0)),
+        }),
+      ).annotate({ identifier: "CreateStorageStoresBlobResponseStoreProjectFilterGit" });
+    case 4:
+      return S.suspend(() =>
+        S.Struct({
+          git: S.optional(__S(19, __c1, 3)),
+        }),
+      ).annotate({ identifier: "CreateStorageStoresBlobResponseStoreProjectFilter" });
+    case 5:
+      return S.suspend(() =>
+        S.Struct({
+          environments: __S(16, __c1, 0),
           slug: S.String,
         }),
       ).annotate({
         identifier:
           "CreateStorageStoresBlobResponseStoreProjectsMetadataItemDeploymentsActionsItem",
       });
-    case 2:
-      return S.Array(__S(9, __c1, 1));
-    case 3:
+    case 6:
+      return S.Array(__S(21, __c1, 5));
+    case 7:
       return S.suspend(() =>
         S.Struct({
-          actions: __S(10, __c1, 2),
+          actions: __S(22, __c1, 6),
           required: S.Boolean,
         }),
       ).annotate({
         identifier: "CreateStorageStoresBlobResponseStoreProjectsMetadataItemDeployments",
       });
-    case 4:
+    case 8:
       return S.suspend(() =>
         S.Struct({
-          deployments: S.optional(__S(11, __c1, 3)),
-          environments: __S(8, __c1, 0),
-          environmentVariables: __S(8, __c1, 0),
+          deployments: S.optional(__S(23, __c1, 7)),
+          environments: __S(16, __c1, 0),
+          environmentVariables: __S(16, __c1, 0),
           envVarPrefix: S.NullOr(S.String),
           framework: S.optional(S.NullOr(S.String)),
           id: S.String,
@@ -693,8 +697,8 @@ function __c1(j: number): any {
           secretsOutdated: S.optional(S.Boolean),
         }),
       ).annotate({ identifier: "CreateStorageStoresBlobResponseStoreProjectsMetadataItem" });
-    case 5:
-      return S.Array(__S(12, __c1, 4));
+    case 9:
+      return S.Array(__S(24, __c1, 8));
   }
 }
 function __c2(j: number): any {
@@ -730,22 +734,8 @@ function __c3(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          owners: S.optional(__S(8, __c1, 0)),
-          providers: S.Unknown,
-          repos: S.optional(__S(8, __c1, 0)),
-        }),
-      ).annotate({ identifier: "GetStorageStoreResponseStoreProjectFilterGit" });
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
-          git: S.optional(__S(25, __c3, 1)),
-        }),
-      ).annotate({ identifier: "GetStorageStoreResponseStoreProjectFilter" });
-    case 3:
-      return S.suspend(() =>
-        S.Struct({
-          projectFilter: S.optional(__S(26, __c3, 2)),
-          projectsMetadata: __S(13, __c1, 5),
+          projectFilter: S.optional(__S(20, __c1, 4)),
+          projectsMetadata: __S(25, __c1, 9),
           status: S.NullOr(S.String),
           totalConnectedProjects: S.optional(S.Number),
           usageQuotaExceeded: S.Boolean,
@@ -762,10 +752,10 @@ function __c3(j: number): any {
           updatedAt: S.NullOr(S.Number),
         }),
       ).annotate({ identifier: "GetStorageStoreResponseStore" });
-    case 4:
+    case 2:
       return S.suspend(() =>
         S.Struct({
-          store: __S(27, __c3, 3),
+          store: __S(49, __c3, 1),
         }),
       ).annotate({ identifier: "GetStorageStoreResponse" });
   }
