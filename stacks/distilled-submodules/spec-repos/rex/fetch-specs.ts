@@ -57,7 +57,8 @@ const run = (command: string, args: readonly string[], env?: NodeJS.ProcessEnv):
 
 const getOverSocket = (socketPath: string, path: string): Promise<string> =>
   new Promise((resolve, reject) => {
-    request({ socketPath, path, timeout: TIMEOUT_MS }, (response) => {
+    const signal = AbortSignal.timeout(TIMEOUT_MS);
+    request({ socketPath, path, signal }, (response) => {
       const chunks: Buffer[] = [];
       response.on("data", (chunk: Buffer) => chunks.push(chunk));
       response.on("error", reject);
@@ -67,9 +68,6 @@ const getOverSocket = (socketPath: string, path: string): Promise<string> =>
           : reject(new Error(`GET ${path} answered ${response.statusCode}`)),
       );
     })
-      .on("timeout", function () {
-        this.destroy(new Error(`GET ${path} timed out`));
-      })
       .on("error", reject)
       .end();
   });
