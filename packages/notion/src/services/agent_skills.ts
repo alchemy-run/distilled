@@ -50,6 +50,8 @@ export interface ListPluginsRequest {
   page_size?: number | undefined;
   start_cursor?: string | undefined;
 }
+/** Always `list` */
+export type ListPluginsResponseObject = "list";
 export interface ListPluginsResponseResultsItem {
   id: string;
   name: string;
@@ -58,23 +60,27 @@ export interface ListPluginsResponseResultsItem {
   version_id: string;
 }
 export type ListPluginsResponseResultsList = Array<ListPluginsResponseResultsItem>;
+/** Always `plugin` */
+export type ListPluginsResponseType = "plugin";
 export interface ListPluginsResponse {
   /** Always `list` */
-  object: string;
+  object: ListPluginsResponseObject;
   results: ListPluginsResponseResultsList;
   next_cursor: string | null;
   has_more: boolean;
   /** Always `plugin` */
-  type: string;
+  type: ListPluginsResponseType;
 }
 export interface UploadSkillRequest {
   id: string;
   /** The skill directory as a gzip-compressed tar archive (maximum 20 MiB). */
   file: unknown;
 }
+/** Import committed. */
+export type UploadSkillResponseStatus = "completed";
 export interface UploadSkillResponse {
   /** Import committed. */
-  status: string;
+  status: UploadSkillResponseStatus;
   /** Updated skill page. */
   page_id: string;
   /** Content version of the uploaded skill. Matches `version_id` from GET /v1/ai/skills/{id} until the skill changes. */

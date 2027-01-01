@@ -296,6 +296,7 @@ export interface GetDatasetLeaderboardRequest {
   max_params?: string | undefined;
   base_model?: string | undefined;
 }
+export type GetDatasetLeaderboardResponseBodyItemAuthorCase0Type = "org";
 export type GetDatasetLeaderboardResponseBodyItemAuthorCase0Plan =
   | "team"
   | "enterprise"
@@ -311,10 +312,12 @@ export interface GetDatasetLeaderboardResponseBodyItemAuthorCase0 {
   isHfAdmin: boolean;
   isMod: boolean;
   followerCount?: number | undefined;
-  type: string;
+  type: GetDatasetLeaderboardResponseBodyItemAuthorCase0Type;
   plan?: GetDatasetLeaderboardResponseBodyItemAuthorCase0Plan | undefined;
   isUserFollowing?: boolean | undefined;
 }
+export type GetDatasetLeaderboardResponseBodyItemAuthorCase1Type = "user";
+export type GetDatasetLeaderboardResponseBodyItemAuthorCase1PrimaryOrgType = "org";
 export type GetDatasetLeaderboardResponseBodyItemAuthorCase1PrimaryOrgPlan =
   | "team"
   | "enterprise"
@@ -330,7 +333,7 @@ export interface GetDatasetLeaderboardResponseBodyItemAuthorCase1PrimaryOrg {
   avatarUrl: string;
   fullname: string;
   name: string;
-  type: string;
+  type: GetDatasetLeaderboardResponseBodyItemAuthorCase1PrimaryOrgType;
   isHf: boolean;
   isFollowing?: boolean | undefined;
   plan?: GetDatasetLeaderboardResponseBodyItemAuthorCase1PrimaryOrgPlan | undefined;
@@ -349,7 +352,7 @@ export interface GetDatasetLeaderboardResponseBodyItemAuthorCase1 {
   isHfAdmin: boolean;
   isMod: boolean;
   followerCount?: number | undefined;
-  type: string;
+  type: GetDatasetLeaderboardResponseBodyItemAuthorCase1Type;
   isPro: boolean;
   isUserFollowing?: boolean | undefined;
   primaryOrg?: GetDatasetLeaderboardResponseBodyItemAuthorCase1PrimaryOrg | undefined;
@@ -357,6 +360,7 @@ export interface GetDatasetLeaderboardResponseBodyItemAuthorCase1 {
 export type GetDatasetLeaderboardResponseBodyItemAuthor =
   | GetDatasetLeaderboardResponseBodyItemAuthorCase0
   | GetDatasetLeaderboardResponseBodyItemAuthorCase1;
+export type GetDatasetLeaderboardResponseBodyItemSourceAuthorCase0Type = "org";
 export type GetDatasetLeaderboardResponseBodyItemSourceAuthorCase0Plan =
   | "team"
   | "enterprise"
@@ -372,10 +376,12 @@ export interface GetDatasetLeaderboardResponseBodyItemSourceAuthorCase0 {
   isHfAdmin: boolean;
   isMod: boolean;
   followerCount?: number | undefined;
-  type: string;
+  type: GetDatasetLeaderboardResponseBodyItemSourceAuthorCase0Type;
   plan?: GetDatasetLeaderboardResponseBodyItemSourceAuthorCase0Plan | undefined;
   isUserFollowing?: boolean | undefined;
 }
+export type GetDatasetLeaderboardResponseBodyItemSourceAuthorCase1Type = "user";
+export type GetDatasetLeaderboardResponseBodyItemSourceAuthorCase1PrimaryOrgType = "org";
 export type GetDatasetLeaderboardResponseBodyItemSourceAuthorCase1PrimaryOrgPlan =
   | "team"
   | "enterprise"
@@ -391,7 +397,7 @@ export interface GetDatasetLeaderboardResponseBodyItemSourceAuthorCase1PrimaryOr
   avatarUrl: string;
   fullname: string;
   name: string;
-  type: string;
+  type: GetDatasetLeaderboardResponseBodyItemSourceAuthorCase1PrimaryOrgType;
   isHf: boolean;
   isFollowing?: boolean | undefined;
   plan?: GetDatasetLeaderboardResponseBodyItemSourceAuthorCase1PrimaryOrgPlan | undefined;
@@ -410,7 +416,7 @@ export interface GetDatasetLeaderboardResponseBodyItemSourceAuthorCase1 {
   isHfAdmin: boolean;
   isMod: boolean;
   followerCount?: number | undefined;
-  type: string;
+  type: GetDatasetLeaderboardResponseBodyItemSourceAuthorCase1Type;
   isPro: boolean;
   isUserFollowing?: boolean | undefined;
   primaryOrg?: GetDatasetLeaderboardResponseBodyItemSourceAuthorCase1PrimaryOrg | undefined;
@@ -627,6 +633,7 @@ export type ListAccessRequestsResponseBodyItemUserOrgsList =
 export interface ListAccessRequestsResponseBodyItemUserServiceAccount {
   orgName?: string | undefined;
 }
+export type ListAccessRequestsResponseBodyItemUserType = "user";
 export type ListAccessRequestsResponseBodyItemUserVerifiedOrgNamesList = Array<string>;
 /** Absent when the requester's profile is not shared */
 export interface ListAccessRequestsResponseBodyItemUser {
@@ -655,7 +662,7 @@ export interface ListAccessRequestsResponseBodyItemUser {
   primaryOrgAvatarUrl?: string | undefined;
   /** Present when the requester is a service account acting for an organization */
   serviceAccount?: ListAccessRequestsResponseBodyItemUserServiceAccount | undefined;
-  type: string;
+  type: ListAccessRequestsResponseBodyItemUserType;
   email?: string | undefined;
   verifiedOrgNames: ListAccessRequestsResponseBodyItemUserVerifiedOrgNamesList;
 }
@@ -671,6 +678,7 @@ export interface ListAccessRequestsResponseBodyItemGrantedByCase0ServiceAccount 
   orgAvatarUrl: string;
   description?: string | undefined;
 }
+export type ListAccessRequestsResponseBodyItemGrantedByCase0Type = "user";
 export interface ListAccessRequestsResponseBodyItemGrantedByCase0 {
   /** A hex string of 24 characters representing an ObjectId. */
   _id: string;
@@ -697,7 +705,7 @@ export interface ListAccessRequestsResponseBodyItemGrantedByCase0 {
   primaryOrgAvatarUrl?: string | undefined;
   /** Set when the user is a service account */
   serviceAccount?: ListAccessRequestsResponseBodyItemGrantedByCase0ServiceAccount | undefined;
-  type: string;
+  type: ListAccessRequestsResponseBodyItemGrantedByCase0Type;
   email?: string | undefined;
 }
 export type ListAccessRequestsResponseBodyItemGrantedBy =
@@ -1023,6 +1031,8 @@ export interface ListLargeFilesRequest {
   sort?: ListLargeFilesRequestSort | (string & {}) | undefined;
   xet?: string | undefined;
 }
+export type ListLargeFilesResponseBodyItemPusherType = "user";
+export type ListLargeFilesResponseBodyItemPusherPrimaryOrgType = "org";
 export type ListLargeFilesResponseBodyItemPusherPrimaryOrgPlan =
   | "team"
   | "enterprise"
@@ -1038,7 +1048,7 @@ export interface ListLargeFilesResponseBodyItemPusherPrimaryOrg {
   avatarUrl: string;
   fullname: string;
   name: string;
-  type: string;
+  type: ListLargeFilesResponseBodyItemPusherPrimaryOrgType;
   isHf: boolean;
   isFollowing?: boolean | undefined;
   plan?: ListLargeFilesResponseBodyItemPusherPrimaryOrgPlan | undefined;
@@ -1057,7 +1067,7 @@ export interface ListLargeFilesResponseBodyItemPusher {
   isHfAdmin: boolean;
   isMod: boolean;
   followerCount?: number | undefined;
-  type: string;
+  type: ListLargeFilesResponseBodyItemPusherType;
   isPro: boolean;
   isUserFollowing?: boolean | undefined;
   primaryOrg?: ListLargeFilesResponseBodyItemPusherPrimaryOrg | undefined;
@@ -1370,13 +1380,15 @@ export interface RequestAccessRequest {
   body?: RequestAccessRequestBodyMap | undefined;
 }
 export interface RequestAccessResponse {}
+/** Returns json information about the XET file info - if the file is a xet file */
+export type ResolveFileRequestAccept = "application/vnd.xet-fileinfo+json";
 export interface ResolveFileRequest {
   namespace: string;
   repo: string;
   rev: string;
   path: string;
   range?: string | undefined;
-  accept?: string | undefined;
+  accept?: ResolveFileRequestAccept | (string & {}) | undefined;
 }
 export interface ResolveFileResponse {
   /** The XET hash of the file */
@@ -1390,13 +1402,15 @@ export interface ResolveFileResponse {
   /** The size of the file */
   size: number;
 }
+/** Returns json information about the XET file info - if the file is a xet file */
+export type ResolveFileCachedRequestAccept = "application/vnd.xet-fileinfo+json";
 export interface ResolveFileCachedRequest {
   namespace: string;
   repo: string;
   rev: string;
   path: string;
   range?: string | undefined;
-  accept?: string | undefined;
+  accept?: ResolveFileCachedRequestAccept | (string & {}) | undefined;
 }
 export interface ResolveFileCachedResponse {
   /** The XET hash of the file */

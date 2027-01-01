@@ -1753,26 +1753,14 @@ export interface BetaResponseCompactionBlock {
 export interface BetaResponseFallbackHopInfo {
   model: Model;
 }
-/** The request could enable cyber harm, such as malware or exploit development. Benign cybersecurity work can also trigger this category. */
-export type BetaRefusalCategoryCase0 = "cyber";
-/** The request could enable biological harm, such as dangerous lab methods. Beneficial life sciences work can also trigger this category. */
-export type BetaRefusalCategoryCase1 = "bio";
-/** The request may involve work that could speed up frontier AI development. Adjacent AI research work can also trigger this category. */
-export type BetaRefusalCategoryCase2 = "frontier_llm";
-/** The request asks the model to reproduce its internal reasoning in the response text. To get reasoning in a structured form instead, use [adaptive thinking](https://platform.claude.com/docs/en/build-with-claude/adaptive-thinking). */
-export type BetaRefusalCategoryCase3 = "reasoning_extraction";
-/** The request could be related to an area that was determined as harmful. Benign work might sometimes trigger this category. */
-export type BetaRefusalCategoryCase4 = "general_harms";
-/** The request could help with research aimed at breaking widely used cryptography deployed in real-world systems, including legacy or deprecated schemes, or at solving the math problems that this cryptography relies on. Benign math and cybersecurity work can also trigger this category. */
-export type BetaRefusalCategoryCase5 = "cryptanalysis";
 /** The policy category that triggered a refusal. */
 export type BetaRefusalCategory =
-  | BetaRefusalCategoryCase0
-  | BetaRefusalCategoryCase1
-  | BetaRefusalCategoryCase2
-  | BetaRefusalCategoryCase3
-  | BetaRefusalCategoryCase4
-  | BetaRefusalCategoryCase5;
+  | "cyber"
+  | "bio"
+  | "frontier_llm"
+  | "reasoning_extraction"
+  | "general_harms"
+  | "cryptanalysis";
 export type BetaFallbackRefusalTriggerType = "refusal";
 /** The `from` model declined for policy reasons. */
 export interface BetaFallbackRefusalTrigger {
@@ -2569,7 +2557,7 @@ export const getReviewItem: API.OperationMethod<
   AnthropicOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(96, __c3, 0) as any as S.Schema<GetReviewItemRequest>,
-  output: __S(251, __c7, 27) as any as S.Schema<BetaComplianceReviewItem>,
+  output: __S(250, __c7, 26) as any as S.Schema<BetaComplianceReviewItem>,
   errors: [],
   serviceErrors: AnthropicServiceErrors,
   protocol: AnthropicProtocol,
@@ -3609,24 +3597,22 @@ function __c6(j: number): any {
         }),
       ).annotate({ identifier: "BetaResponseFallbackHopInfo" });
     case 11:
-      return S.Union([S.String, S.String, S.String, S.String, S.String, S.String]);
-    case 12:
       return S.suspend(() =>
         S.Struct({
-          category: S.NullOr(__S(203, __c6, 11)),
+          category: S.NullOr(S.String),
           type: S.String,
         }),
       ).annotate({ identifier: "BetaFallbackRefusalTrigger" });
-    case 13:
+    case 12:
       return S.suspend(() =>
         S.Struct({
           from: __S(202, __c6, 10),
           to: __S(202, __c6, 10),
-          trigger: __S(204, __c6, 12),
+          trigger: __S(203, __c6, 11),
           type: S.String,
         }),
       ).annotate({ identifier: "BetaResponseFallbackBlock" });
-    case 14:
+    case 13:
       return S.suspend(() =>
         S.Struct({
           description: S.optional(S.String),
@@ -3634,17 +3620,17 @@ function __c6(j: number): any {
           name: S.String,
         }),
       ).annotate({ identifier: "BetaResponseMCPTool" });
+    case 14:
+      return S.Array(__S(205, __c6, 13));
     case 15:
-      return S.Array(__S(206, __c6, 14));
-    case 16:
       return S.suspend(() =>
         S.Struct({
           mcp_server_name: S.String,
-          tools: __S(207, __c6, 15),
+          tools: __S(206, __c6, 14),
           type: S.String,
         }),
       ).annotate({ identifier: "BetaResponseMCPToolListingBlock" });
-    case 17:
+    case 16:
       return S.Union([
         __S(109, __c3, 13),
         __S(110, __c3, 14),
@@ -3662,19 +3648,19 @@ function __c6(j: number): any {
         __S(156, __c4, 28),
         __S(132, __c4, 4),
         __S(201, __c6, 9),
-        __S(205, __c6, 13),
-        __S(208, __c6, 16),
+        __S(204, __c6, 12),
+        __S(207, __c6, 15),
       ]);
+    case 17:
+      return S.Array(__S(208, __c6, 16));
     case 18:
-      return S.Array(__S(209, __c6, 17));
-    case 19:
       return S.suspend(() =>
         S.Struct({
           thinking: S.String,
           type: S.String,
         }),
       ).annotate({ identifier: "BetaIncompleteThinkingBlock" });
-    case 20:
+    case 19:
       return S.suspend(() =>
         S.Struct({
           caller: S.optional(__S(113, __c3, 17)),
@@ -3685,7 +3671,7 @@ function __c6(j: number): any {
           type: S.String,
         }),
       ).annotate({ identifier: "BetaIncompleteToolUseBlock" });
-    case 21:
+    case 20:
       return S.suspend(() =>
         S.Struct({
           caller: S.optional(__S(113, __c3, 17)),
@@ -3695,7 +3681,7 @@ function __c6(j: number): any {
           type: S.String,
         }),
       ).annotate({ identifier: "BetaIncompleteServerToolUseBlock" });
-    case 22:
+    case 21:
       return S.suspend(() =>
         S.Struct({
           name: S.String,
@@ -3705,50 +3691,50 @@ function __c6(j: number): any {
           type: S.String,
         }),
       ).annotate({ identifier: "BetaIncompleteMCPToolUseBlock" });
-    case 23:
+    case 22:
       return S.Union([
         __S(109, __c3, 13),
+        __S(210, __c6, 18),
         __S(211, __c6, 19),
         __S(212, __c6, 20),
         __S(213, __c6, 21),
-        __S(214, __c6, 22),
       ]);
+    case 23:
+      return S.Array(__S(214, __c6, 22));
     case 24:
-      return S.Array(__S(215, __c6, 23));
-    case 25:
       return S.suspend(() =>
         S.Struct({
           token: S.String.pipe(T.SensitiveValue({})),
           type: S.String,
         }),
       ).annotate({ identifier: "BetaResumptionAvailableOnOtherModel" });
+    case 25:
+      return S.Union([__S(216, __c6, 24), __S(33, __c1, 1)]);
     case 26:
-      return S.Union([__S(217, __c6, 25), __S(33, __c1, 1)]);
-    case 27:
       return S.suspend(() =>
         S.Struct({
-          category: S.NullOr(__S(203, __c6, 11)),
+          category: S.NullOr(S.String),
           explanation: S.NullOr(S.String),
           fallback_credit_token: S.NullOr(S.String).pipe(T.SensitiveValue({})),
           fallback_has_prefill_claim: S.NullOr(S.Boolean),
           recommended_model: S.NullOr(S.String),
-          resumption: S.NullOr(__S(218, __c6, 26)),
+          resumption: S.NullOr(__S(217, __c6, 25)),
           type: S.String,
         }),
       ).annotate({ identifier: "BetaRefusalStopDetails" });
-    case 28:
+    case 27:
       return S.suspend(() =>
         S.Struct({
-          resumption: __S(218, __c6, 26),
+          resumption: __S(217, __c6, 25),
           type: S.String,
         }),
       ).annotate({ identifier: "BetaPauseStopDetails" });
-    case 29:
+    case 28:
       return S.Union([
+        __S(218, __c6, 26),
         __S(219, __c6, 27),
-        __S(220, __c6, 28),
-        __S(220, __c6, 28),
-        __S(220, __c6, 28),
+        __S(219, __c6, 27),
+        __S(219, __c6, 27),
         __S(33, __c1, 1),
         __S(33, __c1, 1),
         __S(33, __c1, 1),
@@ -3756,14 +3742,14 @@ function __c6(j: number): any {
         __S(33, __c1, 1),
         __S(33, __c1, 1),
       ]);
-    case 30:
+    case 29:
       return S.suspend(() =>
         S.Struct({
           ephemeral_1h_input_tokens: S.Number,
           ephemeral_5m_input_tokens: S.Number,
         }),
       ).annotate({ identifier: "BetaCacheCreation" });
-    case 31:
+    case 30:
       return S.suspend(() =>
         S.Struct({
           reason: S.String,
@@ -3771,22 +3757,22 @@ function __c6(j: number): any {
           type: S.String,
         }),
       ).annotate({ identifier: "BetaFallbackCreditNotApplied" });
+    case 31:
+      return S.Union([__S(33, __c1, 1), __S(222, __c6, 30)]);
   }
 }
 function __c7(j: number): any {
   switch (j) {
     case 0:
-      return S.Union([__S(33, __c1, 1), __S(223, __c6, 31)]);
+      return S.suspend(() =>
+        S.Struct({
+          status: __S(223, __c6, 31),
+        }),
+      ).annotate({ identifier: "BetaFallbackCreditUsage" });
     case 1:
       return S.suspend(() =>
         S.Struct({
-          status: __S(224, __c7, 0),
-        }),
-      ).annotate({ identifier: "BetaFallbackCreditUsage" });
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
-          cache_creation: S.NullOr(__S(222, __c6, 30)),
+          cache_creation: S.NullOr(__S(221, __c6, 29)),
           cache_creation_input_tokens: S.Number,
           cache_read_input_tokens: S.Number,
           input_tokens: S.Number,
@@ -3795,10 +3781,10 @@ function __c7(j: number): any {
           type: S.String,
         }),
       ).annotate({ identifier: "BetaMessageIterationUsage" });
-    case 3:
+    case 2:
       return S.suspend(() =>
         S.Struct({
-          cache_creation: S.NullOr(__S(222, __c6, 30)),
+          cache_creation: S.NullOr(__S(221, __c6, 29)),
           cache_creation_input_tokens: S.Number,
           cache_read_input_tokens: S.Number,
           input_tokens: S.Number,
@@ -3806,10 +3792,10 @@ function __c7(j: number): any {
           type: S.String,
         }),
       ).annotate({ identifier: "BetaCompactionIterationUsage" });
-    case 4:
+    case 3:
       return S.suspend(() =>
         S.Struct({
-          cache_creation: S.NullOr(__S(222, __c6, 30)),
+          cache_creation: S.NullOr(__S(221, __c6, 29)),
           cache_creation_input_tokens: S.Number,
           cache_read_input_tokens: S.Number,
           input_tokens: S.Number,
@@ -3818,41 +3804,41 @@ function __c7(j: number): any {
           type: S.String,
         }),
       ).annotate({ identifier: "BetaAdvisorMessageIterationUsage" });
+    case 4:
+      return S.Union([__S(225, __c7, 1), __S(226, __c7, 2), __S(227, __c7, 3), __S(227, __c7, 3)]);
     case 5:
-      return S.Union([__S(226, __c7, 2), __S(227, __c7, 3), __S(228, __c7, 4), __S(228, __c7, 4)]);
+      return S.Array(__S(228, __c7, 4));
     case 6:
-      return S.Array(__S(229, __c7, 5));
-    case 7:
       return S.suspend(() =>
         S.Struct({
           thinking_tokens: S.Number,
         }),
       ).annotate({ identifier: "BetaOutputTokensDetails" });
-    case 8:
+    case 7:
       return S.suspend(() =>
         S.Struct({
           web_fetch_requests: S.Number,
           web_search_requests: S.Number,
         }),
       ).annotate({ identifier: "BetaServerToolUsage" });
-    case 9:
+    case 8:
       return S.suspend(() =>
         S.Struct({
-          cache_creation: S.NullOr(__S(222, __c6, 30)),
+          cache_creation: S.NullOr(__S(221, __c6, 29)),
           cache_creation_input_tokens: S.NullOr(S.Number),
           cache_read_input_tokens: S.NullOr(S.Number),
-          fallback_credit: S.NullOr(__S(225, __c7, 1)),
+          fallback_credit: S.NullOr(__S(224, __c7, 0)),
           inference_geo: S.NullOr(S.String),
           input_tokens: S.Number,
-          iterations: S.NullOr(__S(230, __c7, 6)),
+          iterations: S.NullOr(__S(229, __c7, 5)),
           output_tokens: S.Number,
-          output_tokens_details: S.NullOr(__S(231, __c7, 7)),
-          server_tool_use: S.NullOr(__S(232, __c7, 8)),
+          output_tokens_details: S.NullOr(__S(230, __c7, 6)),
+          server_tool_use: S.NullOr(__S(231, __c7, 7)),
           service_tier: S.NullOr(S.String),
           speed: S.NullOr(S.String),
         }),
       ).annotate({ identifier: "BetaUsage" });
-    case 10:
+    case 9:
       return S.suspend(() =>
         S.Struct({
           path: S.String,
@@ -3860,33 +3846,33 @@ function __c7(j: number): any {
           type: S.String,
         }),
       ).annotate({ identifier: "BetaThinkingDroppedInputTransformation" });
+    case 10:
+      return S.Union([__S(233, __c7, 9), __S(233, __c7, 9)]);
     case 11:
-      return S.Union([__S(234, __c7, 10), __S(234, __c7, 10)]);
+      return S.Array(__S(234, __c7, 10));
     case 12:
-      return S.Array(__S(235, __c7, 11));
-    case 13:
       return S.suspend(() =>
         S.Struct({
           cache_missed_input_tokens: S.Number,
           type: S.String,
         }),
       ).annotate({ identifier: "BetaCacheMissModelChanged" });
-    case 14:
+    case 13:
       return S.Union([
-        __S(237, __c7, 13),
-        __S(237, __c7, 13),
-        __S(237, __c7, 13),
-        __S(237, __c7, 13),
+        __S(236, __c7, 12),
+        __S(236, __c7, 12),
+        __S(236, __c7, 12),
+        __S(236, __c7, 12),
         __S(33, __c1, 1),
         __S(33, __c1, 1),
       ]);
-    case 15:
+    case 14:
       return S.suspend(() =>
         S.Struct({
-          cache_miss_reason: S.NullOr(__S(238, __c7, 14)),
+          cache_miss_reason: S.NullOr(__S(237, __c7, 13)),
         }),
       ).annotate({ identifier: "BetaDiagnostics" });
-    case 16:
+    case 15:
       return S.suspend(() =>
         S.Struct({
           cleared_input_tokens: S.Number,
@@ -3894,7 +3880,7 @@ function __c7(j: number): any {
           type: S.String,
         }),
       ).annotate({ identifier: "BetaResponseClearToolUses20250919Edit" });
-    case 17:
+    case 16:
       return S.suspend(() =>
         S.Struct({
           cleared_input_tokens: S.Number,
@@ -3902,17 +3888,17 @@ function __c7(j: number): any {
           type: S.String,
         }),
       ).annotate({ identifier: "BetaResponseClearThinking20251015Edit" });
+    case 17:
+      return S.Union([__S(239, __c7, 15), __S(240, __c7, 16)]);
     case 18:
-      return S.Union([__S(240, __c7, 16), __S(241, __c7, 17)]);
+      return S.Array(__S(241, __c7, 17));
     case 19:
-      return S.Array(__S(242, __c7, 18));
-    case 20:
       return S.suspend(() =>
         S.Struct({
-          applied_edits: __S(243, __c7, 19),
+          applied_edits: __S(242, __c7, 18),
         }),
       ).annotate({ identifier: "BetaResponseContextManagement" });
-    case 21:
+    case 20:
       return S.suspend(() =>
         S.Struct({
           skill_id: S.String,
@@ -3920,53 +3906,53 @@ function __c7(j: number): any {
           version: S.String,
         }),
       ).annotate({ identifier: "BetaContainerSkill" });
+    case 21:
+      return S.Array(__S(244, __c7, 20));
     case 22:
-      return S.Array(__S(245, __c7, 21));
-    case 23:
       return S.suspend(() =>
         S.Struct({
           expires_at: S.String,
           id: S.String,
-          skills: S.NullOr(__S(246, __c7, 22)),
+          skills: S.NullOr(__S(245, __c7, 21)),
         }),
       ).annotate({ identifier: "BetaContainer" });
-    case 24:
+    case 23:
       return S.suspend(() =>
         S.Struct({
           id: S.String,
           type: S.String,
           role: S.String,
-          content: __S(210, __c6, 18),
-          incomplete_content: S.optional(__S(216, __c6, 24)),
+          content: __S(209, __c6, 17),
+          incomplete_content: S.optional(__S(215, __c6, 23)),
           model: S.String,
           stop_reason: S.NullOr(S.String),
           stop_sequence: S.NullOr(S.String),
-          stop_details: S.NullOr(__S(221, __c6, 29)),
-          usage: __S(233, __c7, 9),
-          input_transformations: S.optional(S.NullOr(__S(236, __c7, 12))),
-          diagnostics: S.NullOr(__S(239, __c7, 15)),
-          context_management: S.NullOr(__S(244, __c7, 20)),
-          container: S.NullOr(__S(247, __c7, 23)),
+          stop_details: S.NullOr(__S(220, __c6, 28)),
+          usage: __S(232, __c7, 8),
+          input_transformations: S.optional(S.NullOr(__S(235, __c7, 11))),
+          diagnostics: S.NullOr(__S(238, __c7, 14)),
+          context_management: S.NullOr(__S(243, __c7, 19)),
+          container: S.NullOr(__S(246, __c7, 22)),
         }),
       ).annotate({ identifier: "BetaMessage" });
-    case 25:
+    case 24:
       return S.suspend(() =>
         S.Struct({
           type: S.String,
           request: __S(101, __c3, 5),
-          response: S.NullOr(__S(248, __c7, 24)),
+          response: S.NullOr(__S(247, __c7, 23)),
         }),
       ).annotate({ identifier: "BetaComplianceReviewCreateMessageContent" });
-    case 26:
+    case 25:
       return S.suspend(() =>
         S.Struct({
           type: S.String,
           model: S.NullOr(S.String),
-          content: S.NullOr(__S(249, __c7, 25)),
+          content: S.NullOr(__S(248, __c7, 24)),
           content_unavailable_reason: S.NullOr(__S(180, __c5, 20)),
         }),
       ).annotate({ identifier: "BetaComplianceReviewMessageDetails" });
-    case 27:
+    case 26:
       return S.suspend(() =>
         S.Struct({
           type: S.String,
@@ -3978,7 +3964,7 @@ function __c7(j: number): any {
           actor: S.NullOr(__S(100, __c3, 4)),
           user_profile_id: S.NullOr(S.String),
           read_reason: __S(33, __c1, 1),
-          details: __S(250, __c7, 26),
+          details: __S(249, __c7, 25),
         }),
       ).annotate({ identifier: "BetaComplianceReviewItem" });
   }

@@ -1085,12 +1085,13 @@ export type ListAvailableOrgPolicyConstraintsFoldersError =
   | Conflict
   | GcpOpError;
 /** Lists `Constraints` that could be applied on the specified resource. */
-export const listAvailableOrgPolicyConstraintsFolders: API.OperationMethod<
+export const listAvailableOrgPolicyConstraintsFolders: API.PaginatedOperationMethod<
   ListAvailableOrgPolicyConstraintsFoldersRequest,
   ListAvailableOrgPolicyConstraintsResponse,
   ListAvailableOrgPolicyConstraintsFoldersError,
-  GcpOpContext
-> = /*@__PURE__*/ API.make(() => ({
+  GcpOpContext,
+  ListAvailableOrgPolicyConstraintsResponse
+> = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(152, __c19, 0) as any as S.Schema<ListAvailableOrgPolicyConstraintsFoldersRequest>,
   output: __S(163, __c20, 3) as any as S.Schema<ListAvailableOrgPolicyConstraintsResponse>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
@@ -1099,7 +1100,8 @@ export const listAvailableOrgPolicyConstraintsFolders: API.OperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListAvailableOrgPolicyConstraintsFolders",
-}));
+  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+})) as any;
 
 export type ListAvailableOrgPolicyConstraintsOrganizationsError =
   | NotFound
@@ -1108,12 +1110,13 @@ export type ListAvailableOrgPolicyConstraintsOrganizationsError =
   | Conflict
   | GcpOpError;
 /** Lists `Constraints` that could be applied on the specified resource. */
-export const listAvailableOrgPolicyConstraintsOrganizations: API.OperationMethod<
+export const listAvailableOrgPolicyConstraintsOrganizations: API.PaginatedOperationMethod<
   ListAvailableOrgPolicyConstraintsOrganizationsRequest,
   ListAvailableOrgPolicyConstraintsResponse,
   ListAvailableOrgPolicyConstraintsOrganizationsError,
-  GcpOpContext
-> = /*@__PURE__*/ API.make(() => ({
+  GcpOpContext,
+  ListAvailableOrgPolicyConstraintsResponse
+> = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(
     176,
     __c22,
@@ -1126,7 +1129,8 @@ export const listAvailableOrgPolicyConstraintsOrganizations: API.OperationMethod
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListAvailableOrgPolicyConstraintsOrganizations",
-}));
+  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+})) as any;
 
 export type ListAvailableOrgPolicyConstraintsProjectsError =
   | NotFound
@@ -1135,12 +1139,13 @@ export type ListAvailableOrgPolicyConstraintsProjectsError =
   | Conflict
   | GcpOpError;
 /** Lists `Constraints` that could be applied on the specified resource. */
-export const listAvailableOrgPolicyConstraintsProjects: API.OperationMethod<
+export const listAvailableOrgPolicyConstraintsProjects: API.PaginatedOperationMethod<
   ListAvailableOrgPolicyConstraintsProjectsRequest,
   ListAvailableOrgPolicyConstraintsResponse,
   ListAvailableOrgPolicyConstraintsProjectsError,
-  GcpOpContext
-> = /*@__PURE__*/ API.make(() => ({
+  GcpOpContext,
+  ListAvailableOrgPolicyConstraintsResponse
+> = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(184, __c23, 0) as any as S.Schema<ListAvailableOrgPolicyConstraintsProjectsRequest>,
   output: __S(163, __c20, 3) as any as S.Schema<ListAvailableOrgPolicyConstraintsResponse>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
@@ -1149,7 +1154,8 @@ export const listAvailableOrgPolicyConstraintsProjects: API.OperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListAvailableOrgPolicyConstraintsProjects",
-}));
+  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+})) as any;
 
 export type ListLiensError = NotFound | Forbidden | GcpOpError;
 /** Lists all Liens applied to the `parent` resource. Callers of this method will require permission on the `parent` resource. For example, a Lien with a `parent` of `projects/1234` requires permission `resourcemanager.projects.get`. */
@@ -1173,12 +1179,13 @@ export const listLiens: API.PaginatedOperationMethod<
 
 export type ListOrgPoliciesFoldersError = NotFound | Forbidden | BadRequest | Conflict | GcpOpError;
 /** Lists all the `Policies` set for a particular resource. */
-export const listOrgPoliciesFolders: API.OperationMethod<
+export const listOrgPoliciesFolders: API.PaginatedOperationMethod<
   ListOrgPoliciesFoldersRequest,
   ListOrgPoliciesResponse,
   ListOrgPoliciesFoldersError,
-  GcpOpContext
-> = /*@__PURE__*/ API.make(() => ({
+  GcpOpContext,
+  ListOrgPoliciesResponse
+> = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(200, __c25, 0) as any as S.Schema<ListOrgPoliciesFoldersRequest>,
   output: __S(209, __c26, 1) as any as S.Schema<ListOrgPoliciesResponse>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
@@ -1187,7 +1194,8 @@ export const listOrgPoliciesFolders: API.OperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListOrgPoliciesFolders",
-}));
+  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+})) as any;
 
 export type ListOrgPoliciesOrganizationsError =
   | NotFound
@@ -1196,12 +1204,13 @@ export type ListOrgPoliciesOrganizationsError =
   | Conflict
   | GcpOpError;
 /** Lists all the `Policies` set for a particular resource. */
-export const listOrgPoliciesOrganizations: API.OperationMethod<
+export const listOrgPoliciesOrganizations: API.PaginatedOperationMethod<
   ListOrgPoliciesOrganizationsRequest,
   ListOrgPoliciesResponse,
   ListOrgPoliciesOrganizationsError,
-  GcpOpContext
-> = /*@__PURE__*/ API.make(() => ({
+  GcpOpContext,
+  ListOrgPoliciesResponse
+> = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(216, __c27, 0) as any as S.Schema<ListOrgPoliciesOrganizationsRequest>,
   output: __S(209, __c26, 1) as any as S.Schema<ListOrgPoliciesResponse>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
@@ -1210,7 +1219,8 @@ export const listOrgPoliciesOrganizations: API.OperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListOrgPoliciesOrganizations",
-}));
+  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+})) as any;
 
 export type ListOrgPoliciesProjectsError =
   | NotFound
@@ -1219,12 +1229,13 @@ export type ListOrgPoliciesProjectsError =
   | Conflict
   | GcpOpError;
 /** Lists all the `Policies` set for a particular resource. */
-export const listOrgPoliciesProjects: API.OperationMethod<
+export const listOrgPoliciesProjects: API.PaginatedOperationMethod<
   ListOrgPoliciesProjectsRequest,
   ListOrgPoliciesResponse,
   ListOrgPoliciesProjectsError,
-  GcpOpContext
-> = /*@__PURE__*/ API.make(() => ({
+  GcpOpContext,
+  ListOrgPoliciesResponse
+> = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(224, __c28, 0) as any as S.Schema<ListOrgPoliciesProjectsRequest>,
   output: __S(209, __c26, 1) as any as S.Schema<ListOrgPoliciesResponse>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
@@ -1233,7 +1244,8 @@ export const listOrgPoliciesProjects: API.OperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListOrgPoliciesProjects",
-}));
+  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+})) as any;
 
 export type ListProjectsError = NotFound | Forbidden | GcpOpError;
 /** Lists Projects that the caller has the `resourcemanager.projects.get` permission on and satisfy the specified filter. This method returns Projects in an unspecified order. This method is eventually consistent with project mutations; this means that a newly created project may not appear in the results or recent updates to an existing project may not be reflected in the results. To retrieve the latest state of a project, use the GetProject method. NOTE: If the request filter contains a `parent.type` and `parent.id` and the caller has the `resourcemanager.projects.list` permission on the parent, the results will be drawn from an alternate index which provides more consistent results. In future versions of this API, this List method will be split into List and Search to properly capture the behavioral difference. */
@@ -1257,12 +1269,13 @@ export const listProjects: API.PaginatedOperationMethod<
 
 export type SearchOrganizationsError = NotFound | Forbidden | BadRequest | Conflict | GcpOpError;
 /** Searches Organization resources that are visible to the user and satisfy the specified filter. This method returns Organizations in an unspecified order. New Organizations do not necessarily appear at the end of the results. Search will only return organizations on which the user has the permission `resourcemanager.organizations.get` or has super admin privileges. */
-export const searchOrganizations: API.OperationMethod<
+export const searchOrganizations: API.PaginatedOperationMethod<
   SearchOrganizationsRequest_,
   SearchOrganizationsResponse,
   SearchOrganizationsError,
-  GcpOpContext
-> = /*@__PURE__*/ API.make(() => ({
+  GcpOpContext,
+  SearchOrganizationsResponse
+> = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(241, __c30, 1) as any as S.Schema<SearchOrganizationsRequest_>,
   output: __S(243, __c30, 3) as any as S.Schema<SearchOrganizationsResponse>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
@@ -1271,7 +1284,8 @@ export const searchOrganizations: API.OperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "SearchOrganizations",
-}));
+  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+})) as any;
 
 export type SetIamPolicyOrganizationsError =
   | NotFound

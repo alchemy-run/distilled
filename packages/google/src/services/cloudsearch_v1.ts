@@ -1654,7 +1654,7 @@ export interface SearchByViewUrlDebugDatasourcesItemsRequest extends SearchItems
 export interface SearchItemsByViewUrlResponse {
   /** Token to retrieve the next page of results, or empty if there are no more results in the list. */
   nextPageToken?: string | undefined;
-  items?: ItemList | undefined;
+  items: ItemList;
 }
 /** Options to interpret user query. */
 export interface QueryInterpretationOptions {
@@ -2953,12 +2953,13 @@ export type SearchByViewUrlDebugDatasourcesItemsError =
   | InsufficientScopes
   | GcpOpError;
 /** Fetches the item whose viewUrl exactly matches that of the URL provided in the request. **Note:** This API requires an admin account to execute. */
-export const searchByViewUrlDebugDatasourcesItems: API.OperationMethod<
+export const searchByViewUrlDebugDatasourcesItems: API.PaginatedOperationMethod<
   SearchByViewUrlDebugDatasourcesItemsRequest,
   SearchItemsByViewUrlResponse,
   SearchByViewUrlDebugDatasourcesItemsError,
-  GcpOpContext
-> = /*@__PURE__*/ API.make(() => ({
+  GcpOpContext,
+  Item
+> = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(1441, __c45, 1) as any as S.Schema<SearchByViewUrlDebugDatasourcesItemsRequest>,
   output: __S(1442, __c45, 2) as any as S.Schema<SearchItemsByViewUrlResponse>,
   errors: [NotFound, Forbidden, BadRequest, Conflict, InsufficientScopes],
@@ -2967,7 +2968,8 @@ export const searchByViewUrlDebugDatasourcesItems: API.OperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "SearchByViewUrlDebugDatasourcesItems",
-}));
+  pagination: { inputToken: "pageToken", outputToken: "nextPageToken", items: "items" } as const,
+})) as any;
 
 export type SearchQueryError =
   | NotFound
@@ -4672,7 +4674,7 @@ function __c45(j: number): any {
       return S.suspend(() =>
         S.Struct({
           nextPageToken: S.optional(S.String),
-          items: S.optional(__S(1056, __c33, 0)),
+          items: __S(1056, __c33, 0),
         }),
       ).annotate({ identifier: "SearchItemsByViewUrlResponse" });
   }

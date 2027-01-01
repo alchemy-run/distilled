@@ -838,12 +838,13 @@ export type QueryDomainsDomainStatsError =
   | InsufficientScopes
   | GcpOpError;
 /** Retrieves a list of domain statistics for a given domain and time period. Returns statistics only for dates where data is available. Returns PERMISSION_DENIED if you don't have permission to access DomainStats for the domain. */
-export const queryDomainsDomainStats: API.OperationMethod<
+export const queryDomainsDomainStats: API.PaginatedOperationMethod<
   QueryDomainsDomainStatsRequest,
   QueryDomainStatsResponse,
   QueryDomainsDomainStatsError,
-  GcpOpContext
-> = /*@__PURE__*/ API.make(() => ({
+  GcpOpContext,
+  QueryDomainStatsResponse
+> = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(224, __c7, 0) as any as S.Schema<QueryDomainsDomainStatsRequest>,
   output: __S(336, __c10, 16) as any as S.Schema<QueryDomainStatsResponse>,
   errors: [NotFound, Forbidden, BadRequest, Conflict, InsufficientScopes],
@@ -852,7 +853,8 @@ export const queryDomainsDomainStats: API.OperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "QueryDomainsDomainStats",
-}));
+  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+})) as any;
 
 export type VerifyDomainsError =
   | NotFound

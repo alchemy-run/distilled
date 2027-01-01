@@ -892,6 +892,7 @@ export interface FeatureFlagsCreateStaticCohortForFlagCreateRequest {
 }
 export type PropertyGroupOperatorEnum = "AND" | "OR";
 export type BehavioralFilterBytecodeList = Array<unknown>;
+export type BehavioralFilterType = "behavioral";
 export type BehavioralFilterKey = string | number;
 export type BehavioralFilterSeqEvent = string | number;
 export type EventPropFilterTypeEnum = "event" | "element";
@@ -901,8 +902,9 @@ export interface EventPropFilter {
   value: unknown;
   operator?: string | null | undefined;
 }
+export type HogQLFilterType = "hogql";
 export interface HogQLFilter {
-  type: string;
+  type: HogQLFilterType;
   key: string;
   value?: unknown | undefined;
 }
@@ -912,7 +914,7 @@ export interface BehavioralFilter {
   bytecode?: BehavioralFilterBytecodeList | null | undefined;
   bytecode_error?: string | null | undefined;
   conditionHash?: string | null | undefined;
-  type: string;
+  type: BehavioralFilterType;
   key: BehavioralFilterKey;
   value: string;
   event_type: string;
@@ -932,27 +934,31 @@ export interface BehavioralFilter {
   explicit_datetime_to?: string | null | undefined;
 }
 export type CohortFilterBytecodeList = Array<unknown>;
+export type CohortFilterType = "cohort";
+export type CohortFilterKey = "id";
 export interface CohortFilter {
   bytecode?: CohortFilterBytecodeList | null | undefined;
   bytecode_error?: string | null | undefined;
   conditionHash?: string | null | undefined;
-  type: string;
-  key: string;
+  type: CohortFilterType;
+  key: CohortFilterKey;
   value: number;
   negation?: boolean | undefined;
 }
 export type PersonFilterBytecodeList = Array<unknown>;
+export type PersonFilterType = "person";
 export interface PersonFilter {
   operator?: string | null | undefined;
   value?: unknown | undefined;
   bytecode?: PersonFilterBytecodeList | null | undefined;
   bytecode_error?: string | null | undefined;
   conditionHash?: string | null | undefined;
-  type: string;
+  type: PersonFilterType;
   key: string;
   negation?: boolean | undefined;
 }
 export type PersonMetadataFilterBytecodeList = Array<unknown>;
+export type PersonMetadataFilterType = "person_metadata";
 /** Filter on a top-level persons-table column (e.g. created_at) rather than the properties JSON. The matching key must be one of PERSON_METADATA_FIELDS. */
 export interface PersonMetadataFilter {
   operator?: string | null | undefined;
@@ -960,7 +966,7 @@ export interface PersonMetadataFilter {
   bytecode?: PersonMetadataFilterBytecodeList | null | undefined;
   bytecode_error?: string | null | undefined;
   conditionHash?: string | null | undefined;
-  type: string;
+  type: PersonMetadataFilterType;
   key: string;
   negation?: boolean | undefined;
 }

@@ -503,12 +503,13 @@ export const patchFolders: API.OperationMethod<
 
 export type SearchFoldersError = NotFound | Forbidden | BadRequest | Conflict | GcpOpError;
 /** Search for folders that match specific filter criteria. Search provides an eventually consistent view of the folders a user has access to which meet the specified filter criteria. This will only return folders on which the caller has the permission `resourcemanager.folders.get`. */
-export const searchFolders: API.OperationMethod<
+export const searchFolders: API.PaginatedOperationMethod<
   SearchFoldersRequest_,
   SearchFoldersResponse,
   SearchFoldersError,
-  GcpOpContext
-> = /*@__PURE__*/ API.make(() => ({
+  GcpOpContext,
+  SearchFoldersResponse
+> = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(17, __c2, 1) as any as S.Schema<SearchFoldersRequest_>,
   output: __S(129, __c16, 1) as any as S.Schema<SearchFoldersResponse>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
@@ -517,7 +518,8 @@ export const searchFolders: API.OperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "SearchFolders",
-}));
+  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+})) as any;
 
 export type SetIamPolicyFoldersError = NotFound | Forbidden | BadRequest | Conflict | GcpOpError;
 /** Sets the access control policy on a Folder, replacing any existing policy. The `resource` field should be the Folder's resource name, e.g. "folders/1234". The caller must have `resourcemanager.folders.setIamPolicy` permission on the identified folder. */

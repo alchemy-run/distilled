@@ -1416,12 +1416,13 @@ export type SearchForAlertProjectsJobsError =
   | Conflict
   | GcpOpError;
 /** Searches for jobs using the provided SearchJobsRequest. This API call is intended for the use case of targeting passive job seekers (for example, job seekers who have signed up to receive email alerts about potential job opportunities), and has different algorithmic adjustments that are targeted to passive job seekers. This call constrains the visibility of jobs present in the database, and only returns jobs the caller has permission to search against. */
-export const searchForAlertProjectsJobs: API.OperationMethod<
+export const searchForAlertProjectsJobs: API.PaginatedOperationMethod<
   SearchForAlertProjectsJobsRequest,
   SearchJobsResponse,
   SearchForAlertProjectsJobsError,
-  GcpOpContext
-> = /*@__PURE__*/ API.make(() => ({
+  GcpOpContext,
+  SearchJobsResponse
+> = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(224, __c7, 0) as any as S.Schema<SearchForAlertProjectsJobsRequest>,
   output: __S(289, __c9, 1) as any as S.Schema<SearchJobsResponse>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
@@ -1430,16 +1431,18 @@ export const searchForAlertProjectsJobs: API.OperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "SearchForAlertProjectsJobs",
-}));
+  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+})) as any;
 
 export type SearchProjectsJobsError = NotFound | Forbidden | BadRequest | Conflict | GcpOpError;
 /** Searches for jobs using the provided SearchJobsRequest. This call constrains the visibility of jobs present in the database, and only returns jobs that the caller has permission to search against. */
-export const searchProjectsJobs: API.OperationMethod<
+export const searchProjectsJobs: API.PaginatedOperationMethod<
   SearchProjectsJobsRequest,
   SearchJobsResponse,
   SearchProjectsJobsError,
-  GcpOpContext
-> = /*@__PURE__*/ API.make(() => ({
+  GcpOpContext,
+  SearchJobsResponse
+> = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(320, __c10, 0) as any as S.Schema<SearchProjectsJobsRequest>,
   output: __S(289, __c9, 1) as any as S.Schema<SearchJobsResponse>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
@@ -1448,7 +1451,8 @@ export const searchProjectsJobs: API.OperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "SearchProjectsJobs",
-}));
+  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+})) as any;
 
 // Schema builders: each runs one schema initializer, on that schema's first use.
 function __c0(j: number): any {

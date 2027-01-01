@@ -1449,12 +1449,13 @@ export type ListCollectionIdsProjectsDatabasesDocumentsError =
   | Conflict
   | GcpOpError;
 /** Lists all the collection IDs underneath a document. */
-export const listCollectionIdsProjectsDatabasesDocuments: API.OperationMethod<
+export const listCollectionIdsProjectsDatabasesDocuments: API.PaginatedOperationMethod<
   ListCollectionIdsProjectsDatabasesDocumentsRequest,
   ListCollectionIdsResponse,
   ListCollectionIdsProjectsDatabasesDocumentsError,
-  GcpOpContext
-> = /*@__PURE__*/ API.make(() => ({
+  GcpOpContext,
+  ListCollectionIdsResponse
+> = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(145, __c9, 1) as any as S.Schema<ListCollectionIdsProjectsDatabasesDocumentsRequest>,
   output: __S(146, __c9, 2) as any as S.Schema<ListCollectionIdsResponse>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
@@ -1463,7 +1464,8 @@ export const listCollectionIdsProjectsDatabasesDocuments: API.OperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListCollectionIdsProjectsDatabasesDocuments",
-}));
+  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+})) as any;
 
 export type ListDocumentsProjectsDatabasesDocumentsError = NotFound | Forbidden | GcpOpError;
 /** Lists documents. */
@@ -1563,12 +1565,13 @@ export type PartitionQueryProjectsDatabasesDocumentsError =
   | Conflict
   | GcpOpError;
 /** Partitions a query by returning partition cursors that can be used to run the query in parallel. The returned partition cursors are split points that can be used by RunQuery as starting/end points for the query results. */
-export const partitionQueryProjectsDatabasesDocuments: API.OperationMethod<
+export const partitionQueryProjectsDatabasesDocuments: API.PaginatedOperationMethod<
   PartitionQueryProjectsDatabasesDocumentsRequest,
   PartitionQueryResponse,
   PartitionQueryProjectsDatabasesDocumentsError,
-  GcpOpContext
-> = /*@__PURE__*/ API.make(() => ({
+  GcpOpContext,
+  PartitionQueryResponse
+> = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(257, __c16, 1) as any as S.Schema<PartitionQueryProjectsDatabasesDocumentsRequest>,
   output: __S(259, __c16, 3) as any as S.Schema<PartitionQueryResponse>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
@@ -1577,7 +1580,8 @@ export const partitionQueryProjectsDatabasesDocuments: API.OperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "PartitionQueryProjectsDatabasesDocuments",
-}));
+  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+})) as any;
 
 export type PatchProjectsDatabasesDocumentsError =
   | NotFound

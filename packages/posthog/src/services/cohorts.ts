@@ -105,6 +105,7 @@ export interface CohortsRemovePersonFromStaticCohortPartialUpdateRequest {
 export interface CohortsRemovePersonFromStaticCohortPartialUpdateResponse {}
 export type PropertyGroupOperatorEnum = "AND" | "OR";
 export type BehavioralFilterBytecodeList = Array<unknown>;
+export type BehavioralFilterType = "behavioral";
 export type BehavioralFilterKey = string | number;
 export type BehavioralFilterSeqEvent = string | number;
 export type EventPropFilterTypeEnum = "event" | "element";
@@ -114,8 +115,9 @@ export interface EventPropFilter {
   value?: unknown | undefined;
   operator?: string | null | undefined;
 }
+export type HogQLFilterType = "hogql";
 export interface HogQLFilter {
-  type?: string | undefined;
+  type?: HogQLFilterType | (string & {}) | undefined;
   key?: string | undefined;
   value?: unknown | undefined;
 }
@@ -125,7 +127,7 @@ export interface BehavioralFilter {
   bytecode?: BehavioralFilterBytecodeList | null | undefined;
   bytecode_error?: string | null | undefined;
   conditionHash?: string | null | undefined;
-  type?: string | undefined;
+  type?: BehavioralFilterType | (string & {}) | undefined;
   key?: BehavioralFilterKey | undefined;
   value?: string | undefined;
   event_type?: string | undefined;
@@ -145,27 +147,31 @@ export interface BehavioralFilter {
   explicit_datetime_to?: string | null | undefined;
 }
 export type CohortFilterBytecodeList = Array<unknown>;
+export type CohortFilterType = "cohort";
+export type CohortFilterKey = "id";
 export interface CohortFilter {
   bytecode?: CohortFilterBytecodeList | null | undefined;
   bytecode_error?: string | null | undefined;
   conditionHash?: string | null | undefined;
-  type?: string | undefined;
-  key?: string | undefined;
+  type?: CohortFilterType | (string & {}) | undefined;
+  key?: CohortFilterKey | (string & {}) | undefined;
   value?: number | undefined;
   negation?: boolean | undefined;
 }
 export type PersonFilterBytecodeList = Array<unknown>;
+export type PersonFilterType = "person";
 export interface PersonFilter {
   operator?: string | null | undefined;
   value?: unknown | undefined;
   bytecode?: PersonFilterBytecodeList | null | undefined;
   bytecode_error?: string | null | undefined;
   conditionHash?: string | null | undefined;
-  type?: string | undefined;
+  type?: PersonFilterType | (string & {}) | undefined;
   key?: string | undefined;
   negation?: boolean | undefined;
 }
 export type PersonMetadataFilterBytecodeList = Array<unknown>;
+export type PersonMetadataFilterType = "person_metadata";
 /** Filter on a top-level persons-table column (e.g. created_at) rather than the properties JSON. The matching key must be one of PERSON_METADATA_FIELDS. */
 export interface PersonMetadataFilter {
   operator?: string | null | undefined;
@@ -173,7 +179,7 @@ export interface PersonMetadataFilter {
   bytecode?: PersonMetadataFilterBytecodeList | null | undefined;
   bytecode_error?: string | null | undefined;
   conditionHash?: string | null | undefined;
-  type: string;
+  type: PersonMetadataFilterType;
   key: string;
   negation?: boolean | undefined;
 }
@@ -559,6 +565,8 @@ export interface SerializedMatchedRecording {
 }
 /** Recordings that matched the query. Empty unless the endpoint asks for them. */
 export type SerializedPersonActorMatchedRecordingsList = Array<SerializedMatchedRecording>;
+/** Marks this actor as a person. */
+export type SerializedPersonActorType = "person";
 /** The person's distinct IDs, newest first. */
 export type SerializedPersonActorDistinctIdsList = Array<string>;
 export interface SerializedPersonActor {
@@ -573,7 +581,7 @@ export interface SerializedPersonActor {
   /** The actor's value at the data point it was queried for. Null unless the query computes one. */
   value_at_data_point: number | null;
   /** Marks this actor as a person. */
-  type: string;
+  type: SerializedPersonActorType;
   /** The person's UUID. Same value as `id`. */
   uuid: string;
   /** Display name, resolved from the person's properties or distinct IDs. */

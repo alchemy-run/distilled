@@ -99,7 +99,7 @@ for (const { model: name, dir, namespace, serviceName } of VERSIONS) {
   const schemas: Record<string, any> = read("schema.json").$defs;
   const model = convertMessagesToSmithy(
     { schemas, messages: messagesOf(schemas) },
-    { namespace, serviceName, constEnums: true },
+    { namespace, serviceName },
   );
   if (/-(alpha|beta|rc)\b/.test(read("release.json").tag)) markUnstable(model);
   writeModel(path.join(root, `.generated-specs/${name}.json`), model);

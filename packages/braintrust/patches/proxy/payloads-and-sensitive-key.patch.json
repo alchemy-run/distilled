@@ -1,5 +1,5 @@
 {
-  "description": "Add open httpPayload request bodies to AI Proxy endpoints omitted by upstream OpenAPI, restore greedy path label on ProxyPath, and mark temporary proxy credential key sensitive. Expose the x-bt-endpoint-name routing header on model calls, as used by the official braintrustdata/braintrust-proxy source (ENDPOINT_NAME_HEADER), so callers can pin a test-owned Azure endpoint without forwarding endpoint_name into the upstream JSON body.",
+  "description": "Give the AI Proxy operations a request body, a greedy fallback path, a redacted credential key and the endpoint-name header. Body: the spec declares the proxied bodies as untyped schemas, so each operation takes an open `body` payload (whatever the provider endpoint takes). Path: the spec routes `POST /v1/proxy/{path+}` with a path parameter literally named `path+` (the API Gateway spelling of a greedy segment); the converter reads it as an ordinary label `{path_}`, which percent-encodes every `/`, and the hosted API answered `POST /v1/proxy/chat%2Fcompletions` with 405 `Method POST not supported` (2026-11-12), while the greedy label reaches the provider. Credential key: the spec says the temporary key can access the proxy on behalf of the caller for a limited time (the hosted API answers this route 405, so this one is from the spec alone). Endpoint name: send the proxy's `x-bt-endpoint-name` header from an optional `endpoint_name` member on every model call. The proxy reads it on `createProxyAuto`, `createProxyChatCompletion` and `createProxyByPath`. The spec declares no headers on the proxy routes. The proxy reads it: braintrustdata/braintrust-proxy `packages/proxy/src/proxy.ts` (a8ebcc8) L172 `export const ENDPOINT_NAME_HEADER = \"x-bt-endpoint-name\"`, L546 reads it from the request headers, and L747-748 keep only the org secret with that name (`secrets.filter((s) => s.name === endpointName)`). Observed live 2026-12-19 against api.braintrust.dev with two throwaway org AI secrets of type openai, `distilled-p3-ep-a` (bogus key ending `1111`) and `distilled-p3-ep-b` (ending `2222`): `POST /v1/proxy/chat/completions` with `x-bt-endpoint-name: distilled-p3-ep-a` answers 401 `Incorrect API key provided: sk-disti*****************1111`, and with `distilled-p3-ep-b` the same 401 ending `2222`; `POST /v1/proxy/auto` and `POST /v1/proxy/responses` (the `{path+}` route) follow the header the same way; and a name no secret has answers 404 `Braintrust gateway error: no provider named 'distilled-p3-ep-missing' configured for org '…' (requested via x-bt-endpoint-name)` on all three. `POST /v1/proxy/embeddings` and `POST /v1/proxy/completions` ignore the header on the hosted API: `a`, `b` and the missing name all answered 401 with the key ending `2222`. `createProxyCompletion` and `createProxyEmbedding` keep the member anyway, as the package already had it: sending the header is harmless there, and removing it would break callers.",
   "patches": [
     {
       "op": "add",
@@ -8,7 +8,7 @@
     },
     {
       "op": "add",
-      "path": "/shapes/dev.braintrust.proxy#ProxyAutoRequest",
+      "path": "/shapes/dev.braintrust.proxy#CreateProxyAutoRequest",
       "value": {
         "type": "structure",
         "members": {
@@ -23,7 +23,7 @@
             "target": "smithy.api#String",
             "traits": {
               "smithy.api#httpHeader": "x-bt-endpoint-name",
-              "smithy.api#documentation": "Name of the configured AI provider endpoint to use."
+              "smithy.api#documentation": "Use only the AI secret with this name (`x-bt-endpoint-name`). Without it the proxy may try every secret configured for the model's provider."
             }
           }
         },
@@ -35,11 +35,11 @@
     {
       "op": "replace",
       "path": "/shapes/dev.braintrust.proxy#Proxyauto/input/target",
-      "value": "dev.braintrust.proxy#ProxyAutoRequest"
+      "value": "dev.braintrust.proxy#CreateProxyAutoRequest"
     },
     {
       "op": "add",
-      "path": "/shapes/dev.braintrust.proxy#ProxyChatCompletionsRequest",
+      "path": "/shapes/dev.braintrust.proxy#CreateProxyChatCompletionRequest",
       "value": {
         "type": "structure",
         "members": {
@@ -54,7 +54,7 @@
             "target": "smithy.api#String",
             "traits": {
               "smithy.api#httpHeader": "x-bt-endpoint-name",
-              "smithy.api#documentation": "Name of the configured AI provider endpoint to use."
+              "smithy.api#documentation": "Use only the AI secret with this name (`x-bt-endpoint-name`). Without it the proxy may try every secret configured for the model's provider."
             }
           }
         },
@@ -66,11 +66,11 @@
     {
       "op": "replace",
       "path": "/shapes/dev.braintrust.proxy#ProxychatCompletions/input/target",
-      "value": "dev.braintrust.proxy#ProxyChatCompletionsRequest"
+      "value": "dev.braintrust.proxy#CreateProxyChatCompletionRequest"
     },
     {
       "op": "add",
-      "path": "/shapes/dev.braintrust.proxy#ProxyCompletionsRequest",
+      "path": "/shapes/dev.braintrust.proxy#CreateProxyCompletionRequest",
       "value": {
         "type": "structure",
         "members": {
@@ -85,7 +85,7 @@
             "target": "smithy.api#String",
             "traits": {
               "smithy.api#httpHeader": "x-bt-endpoint-name",
-              "smithy.api#documentation": "Name of the configured AI provider endpoint to use."
+              "smithy.api#documentation": "Name of the configured AI provider endpoint to use (`x-bt-endpoint-name`). The hosted API ignores it on this route (observed 2026-12-19)."
             }
           }
         },
@@ -97,11 +97,11 @@
     {
       "op": "replace",
       "path": "/shapes/dev.braintrust.proxy#Proxycompletions/input/target",
-      "value": "dev.braintrust.proxy#ProxyCompletionsRequest"
+      "value": "dev.braintrust.proxy#CreateProxyCompletionRequest"
     },
     {
       "op": "add",
-      "path": "/shapes/dev.braintrust.proxy#ProxyEmbeddingsRequest",
+      "path": "/shapes/dev.braintrust.proxy#CreateProxyEmbeddingRequest",
       "value": {
         "type": "structure",
         "members": {
@@ -116,7 +116,7 @@
             "target": "smithy.api#String",
             "traits": {
               "smithy.api#httpHeader": "x-bt-endpoint-name",
-              "smithy.api#documentation": "Name of the configured AI provider endpoint to use."
+              "smithy.api#documentation": "Name of the configured AI provider endpoint to use (`x-bt-endpoint-name`). The hosted API ignores it on this route (observed 2026-12-19)."
             }
           }
         },
@@ -128,7 +128,7 @@
     {
       "op": "replace",
       "path": "/shapes/dev.braintrust.proxy#Proxyembeddings/input/target",
-      "value": "dev.braintrust.proxy#ProxyEmbeddingsRequest"
+      "value": "dev.braintrust.proxy#CreateProxyEmbeddingRequest"
     },
     {
       "op": "replace",
@@ -143,6 +143,17 @@
         "traits": {
           "smithy.api#httpPayload": {},
           "smithy.api#documentation": "JSON request payload forwarded to the Braintrust AI Proxy"
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/dev.braintrust.proxy#ProxyPathRequest/members/endpoint_name",
+      "value": {
+        "target": "smithy.api#String",
+        "traits": {
+          "smithy.api#httpHeader": "x-bt-endpoint-name",
+          "smithy.api#documentation": "Use only the AI secret with this name (`x-bt-endpoint-name`). Without it the proxy may try every secret configured for the model's provider."
         }
       }
     }

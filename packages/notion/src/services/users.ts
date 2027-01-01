@@ -26,6 +26,10 @@ const TELEMETRY = {
 } as const;
 
 export interface GetSelfRequest {}
+/** The user object type name. */
+export type GetSelfResponseObject = "user";
+/** Indicates this user is a person. */
+export type GetSelfResponseType = "person";
 /** Details about the person, when the `type` of the user is `person`. */
 export interface GetSelfResponsePerson {
   /** The email of the person. */
@@ -33,26 +37,34 @@ export interface GetSelfResponsePerson {
   /** Whether the person's email is verified. */
   email_verified?: boolean | undefined;
 }
+/** Always `user` */
+export type BotInfoResponseOwnerCase0Type = "user";
+/** The user object type name. */
+export type BotInfoResponseOwnerCase0UserCase0Object = "user";
+/** The type of the user. */
+export type BotInfoResponseOwnerCase0UserCase0Type = "person";
 /** The person info of the user. */
 export type BotInfoResponseOwnerCase0UserCase0Person = GetSelfResponsePerson;
 export interface BotInfoResponseOwnerCase0UserCase0 {
   /** The ID of the user. */
   id: string;
   /** The user object type name. */
-  object: string;
+  object: BotInfoResponseOwnerCase0UserCase0Object;
   /** The name of the user. */
   name: string | null;
   /** The avatar URL of the user. */
   avatar_url: string | null;
   /** The type of the user. */
-  type: string;
+  type: BotInfoResponseOwnerCase0UserCase0Type;
   /** The person info of the user. */
   person: GetSelfResponsePerson;
 }
+/** Always `user` */
+export type PartialUserObjectResponseObject = "user";
 export interface PartialUserObjectResponse {
   id: string;
   /** Always `user` */
-  object: string;
+  object: PartialUserObjectResponseObject;
 }
 /** Details about the owner of the bot, when the `type` of the owner is `user`. This means the bot is for a integration. */
 export type BotInfoResponseOwnerCase0User =
@@ -60,13 +72,15 @@ export type BotInfoResponseOwnerCase0User =
   | PartialUserObjectResponse;
 export interface BotInfoResponseOwnerCase0 {
   /** Always `user` */
-  type: string;
+  type: BotInfoResponseOwnerCase0Type;
   /** Details about the owner of the bot, when the `type` of the owner is `user`. This means the bot is for a integration. */
   user: BotInfoResponseOwnerCase0User;
 }
+/** Always `workspace` */
+export type BotInfoResponseOwnerCase1Type = "workspace";
 export interface BotInfoResponseOwnerCase1 {
   /** Always `workspace` */
-  type: string;
+  type: BotInfoResponseOwnerCase1Type;
   /** Details about the owner of the bot, when the `type` of the owner is `workspace`. This means the bot is for an internal integration. */
   workspace: boolean;
 }
@@ -93,7 +107,7 @@ export interface GetSelfResponse {
   /** The ID of the user. */
   id: string;
   /** The user object type name. */
-  object: string;
+  object: GetSelfResponseObject;
   /** The name of the user. */
   name: string | null;
   /** The avatar URL of the user. */
@@ -101,7 +115,7 @@ export interface GetSelfResponse {
   /** The ID of the Custom Agent this bot acts for. Only present when the user is a Custom Agent's bot. */
   agent_id?: string | undefined;
   /** Indicates this user is a person. */
-  type?: string | undefined;
+  type?: GetSelfResponseType | undefined;
   /** Details about the person, when the `type` of the user is `person`. */
   person?: GetSelfResponsePerson | undefined;
   /** Details about the bot, when the `type` of the user is `bot`. */
@@ -110,6 +124,10 @@ export interface GetSelfResponse {
 export interface GetUserRequest {
   user_id: string;
 }
+/** The user object type name. */
+export type GetUserResponseObject = "user";
+/** Indicates this user is a person. */
+export type GetUserResponseType = "person";
 /** Details about the person, when the `type` of the user is `person`. */
 export type GetUserResponsePerson = GetSelfResponsePerson;
 /** Details about the bot, when the `type` of the user is `bot`. */
@@ -118,7 +136,7 @@ export interface GetUserResponse {
   /** The ID of the user. */
   id: string;
   /** The user object type name. */
-  object: string;
+  object: GetUserResponseObject;
   /** The name of the user. */
   name: string | null;
   /** The avatar URL of the user. */
@@ -126,7 +144,7 @@ export interface GetUserResponse {
   /** The ID of the Custom Agent this bot acts for. Only present when the user is a Custom Agent's bot. */
   agent_id?: string | undefined;
   /** Indicates this user is a person. */
-  type?: string | undefined;
+  type?: GetUserResponseType | undefined;
   /** Details about the person, when the `type` of the user is `person`. */
   person?: GetSelfResponsePerson | undefined;
   /** Details about the bot, when the `type` of the user is `bot`. */
@@ -136,6 +154,12 @@ export interface ListUsersRequest {
   start_cursor?: string | undefined;
   page_size?: number | undefined;
 }
+export type ListUsersResponseType = "user";
+export type ListUsersResponseObject = "list";
+/** The user object type name. */
+export type UserObjectResponseObject = "user";
+/** Indicates this user is a person. */
+export type UserObjectResponseType = "person";
 /** Details about the person, when the `type` of the user is `person`. */
 export type UserObjectResponsePerson = GetSelfResponsePerson;
 /** Details about the bot, when the `type` of the user is `bot`. */
@@ -144,7 +168,7 @@ export interface UserObjectResponse {
   /** The ID of the user. */
   id: string;
   /** The user object type name. */
-  object: string;
+  object: UserObjectResponseObject;
   /** The name of the user. */
   name: string | null;
   /** The avatar URL of the user. */
@@ -152,7 +176,7 @@ export interface UserObjectResponse {
   /** The ID of the Custom Agent this bot acts for. Only present when the user is a Custom Agent's bot. */
   agent_id?: string | undefined;
   /** Indicates this user is a person. */
-  type?: string | undefined;
+  type?: UserObjectResponseType | undefined;
   /** Details about the person, when the `type` of the user is `person`. */
   person?: GetSelfResponsePerson | undefined;
   /** Details about the bot, when the `type` of the user is `bot`. */
@@ -160,9 +184,9 @@ export interface UserObjectResponse {
 }
 export type ListUsersResponseResultsList = Array<UserObjectResponse>;
 export interface ListUsersResponse {
-  type: string;
+  type: ListUsersResponseType;
   user: unknown;
-  object: string;
+  object: ListUsersResponseObject;
   next_cursor: string | null;
   has_more: boolean;
   results: ListUsersResponseResultsList;

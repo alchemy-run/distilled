@@ -133,28 +133,39 @@ describe("generating an operation that streams when asked", () => {
   });
 });
 
-test("constEnums reads a string const as a type of one value", () => {
-  const event = (type: string) => ({
-    type: "object",
-    properties: { type: { type: "string", const: type } },
-    required: ["type"],
-  });
-  const doc = spec({ oneOf: [event("delta"), event("done")] });
-  const typeOf = (constEnums: boolean) => {
-    const { shapes } = convertOpenApiToSmithy(doc, {
+describe("string constants", () => {
+  const values = (shape: any) =>
+    Object.values<any>(shape.members).map((m) => m.traits["smithy.api#enumValue"]);
+  const convert = (message: unknown) =>
+    convertOpenApiToSmithy(spec(message), {
       namespace: ns,
       serviceName: "Chat",
       streamWhen: [{ stream: true }],
-      constEnums,
+    }).shapes;
+
+  test("a const is a type of one value", () => {
+    const event = (type: string) => ({
+      type: "object",
+      properties: { type: { type: "string", const: type } },
+      required: ["type"],
     });
+    const shapes = convert({ oneOf: [event("delta"), event("done")] });
     const union = shapes[`${ns}#CreateChatStreamItem`];
-    return Object.values<any>(union.members).map((m) => {
-      const target = shapes[m.target].members.type.target;
-      return Object.values<any>(shapes[target]?.members ?? {}).map(
-        (v) => v.traits["smithy.api#enumValue"],
-      );
+    expect(
+      Object.values<any>(union.members).map((m) =>
+        values(shapes[shapes[m.target].members.type.target]),
+      ),
+    ).toEqual([["delta"], ["done"]]);
+  });
+
+  test("a list of consts is one enum", () => {
+    const shapes = convert({
+      type: "object",
+      properties: { mode: { oneOf: [{ const: "cancel" }, { const: "stop" }, { type: "null" }] } },
+      required: ["mode"],
     });
-  };
-  expect(typeOf(true)).toEqual([["delta"], ["done"]]);
-  expect(typeOf(false)).toEqual([[], []]);
+    const mode = shapes[shapes[`${ns}#CreateChatStreamItem`].members.mode.target];
+    expect(mode.type).toBe("enum");
+    expect(values(mode)).toEqual(["cancel", "stop"]);
+  });
 });

@@ -1386,7 +1386,15 @@ export const generateService = (model: any, spec: SdkSpec): GeneratedService => 
         (profileNames.length === 1 ? profileNames[0] : undefined);
       const profile = profileName ? spec.paginationProfiles![profileName] : undefined;
       if (!profile) continue;
-      const inNames = new Set(memberInfos(shapes[op.def.__input] ?? {}).map((m) => m.tsName));
+      // An inlined request body's fields are input members too (a POST
+      // list method takes its page token in the body).
+      const inNames = new Set(
+        memberInfos(shapes[op.def.__input] ?? {}).flatMap((m) =>
+          SPREAD_TRAIT in m.traits
+            ? memberInfos(shapes[m.target] ?? {}).map((b) => b.tsName)
+            : [m.tsName],
+        ),
+      );
       const outNames = new Set(memberInfos(shapes[op.def.__output] ?? {}).map((m) => m.tsName));
       const { ok, itemsRoot } = validatePaginated({
         trait: pg,

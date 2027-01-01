@@ -1289,6 +1289,7 @@ export interface CreateEnvironmentRequest {
   /** When true or omitted, the new environment passes nothing of yours into its sandboxes (no GitHub access, no secrets, no credentials). Send false to pass them. */
   safeForThirdParties?: boolean | undefined;
 }
+export type SandboxEnvironmentListResponseType = "environments.list";
 /** `open`: no limit, also for a sandbox whose own policy is unset. `deny`: no connection. `allow`: only the entries of `allow`. */
 export type EnvironmentNetworkPolicyMode = "open" | "deny" | "allow";
 /** With mode `allow`, 1 to 100 entries, as in a sandbox policy. Empty or omitted with any other mode. */
@@ -1396,7 +1397,7 @@ export interface SandboxEnvironment {
 export type SandboxEnvironmentListResponseEnvironmentsList = Array<SandboxEnvironment>;
 export interface SandboxEnvironmentListResponse {
   ok?: boolean | undefined;
-  type?: string | undefined;
+  type?: SandboxEnvironmentListResponseType | undefined;
   environments: SandboxEnvironmentListResponseEnvironmentsList;
 }
 export interface CreateFolderRequest {
@@ -2192,12 +2193,13 @@ export interface DeleteSandboxSnapshotsResponse {
 export interface DeleteSavedSnapshotRequest {
   name: string;
 }
+export type DeleteSavedSnapshotResponseStatus = "deleted";
 export interface DeleteSavedSnapshotResponse {
   ok: boolean;
   /** Stable success envelope discriminator added by v1. */
   type: string;
   name: string;
-  status: string;
+  status: DeleteSavedSnapshotResponseStatus;
 }
 export interface DeleteSnapshotRequest {
   /** Snapshot id returned by the snapshot list/latest calls. */
@@ -4989,11 +4991,12 @@ export interface SaveSavedSnapshotRequest {
   /** Save the files exactly as they are on disk at one moment. The sandbox's programs and containers are frozen for the time of the save, then run again. The sandbox keeps this setting: every later stop and saved snapshot of it is exact too. */
   exact?: boolean | undefined;
 }
+export type SaveSavedSnapshotResponseStatus = "saving";
 export interface SaveSavedSnapshotResponse {
   ok: boolean;
   /** Stable success envelope discriminator added by v1. */
   type: string;
-  status: string;
+  status: SaveSavedSnapshotResponseStatus;
   snapshot: SavedSnapshot;
 }
 export interface SearchFilesRequest {
@@ -5531,6 +5534,8 @@ export interface UpdateCredentialProfileResponse {
   success: boolean;
   profile: CredentialProfile;
 }
+/** Required when enabling and must exactly equal `delete archived sandbox data`. */
+export type UpdateDataRetentionRequestConfirmation = "delete archived sandbox data";
 export interface UpdateDataRetentionRequest {
   enabled?: boolean | undefined;
   /** Turn snapshots off for every sandbox created from now on. Existing sandboxes keep their setting. While on, a create or fork that passes `snapshots: true` is refused with 409 `snapshots_off_for_account`. */
@@ -5538,7 +5543,7 @@ export interface UpdateDataRetentionRequest {
   /** Turn monitoring off for every sandbox created from now on. Existing sandboxes keep their setting. While on, a create or fork that passes `monitoring: true` is refused with 409 `monitoring_off_for_account`. */
   monitoringOff?: boolean | undefined;
   /** Required when enabling and must exactly equal `delete archived sandbox data`. */
-  confirmation?: string | undefined;
+  confirmation?: UpdateDataRetentionRequestConfirmation | (string & {}) | undefined;
 }
 export interface UpdateDataRetentionResponse {
   ok: boolean;

@@ -1903,12 +1903,13 @@ export type ToolsProjectsLocationsConnectionsError =
   | Conflict
   | GcpOpError;
 /** Lists all available tools with POST. */
-export const toolsProjectsLocationsConnections: API.OperationMethod<
+export const toolsProjectsLocationsConnections: API.PaginatedOperationMethod<
   ToolsProjectsLocationsConnectionsRequest,
   ListToolsResponse,
   ToolsProjectsLocationsConnectionsError,
-  GcpOpContext
-> = /*@__PURE__*/ API.make(() => ({
+  GcpOpContext,
+  ListToolsResponse
+> = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(233, __c29, 1) as any as S.Schema<ToolsProjectsLocationsConnectionsRequest>,
   output: __S(211, __c26, 3) as any as S.Schema<ListToolsResponse>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
@@ -1917,7 +1918,8 @@ export const toolsProjectsLocationsConnections: API.OperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ToolsProjectsLocationsConnections",
-}));
+  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+})) as any;
 
 export type UpdateEntitiesWithConditionsProjectsLocationsConnectionsEntityTypesEntitiesError =
   | NotFound

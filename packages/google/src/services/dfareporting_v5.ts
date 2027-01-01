@@ -12112,12 +12112,13 @@ export type QueryReportDataError =
   | InsufficientScopes
   | GcpOpError;
 /** Executes an ad-hoc query and returns structured JSON payload data. */
-export const queryReportData: API.OperationMethod<
+export const queryReportData: API.PaginatedOperationMethod<
   QueryReportDataRequest,
   ReportDataResponse,
   QueryReportDataError,
-  GcpOpContext
-> = /*@__PURE__*/ API.make(() => ({
+  GcpOpContext,
+  ReportDataResponse
+> = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(3363, __c105, 3) as any as S.Schema<QueryReportDataRequest>,
   output: __S(3368, __c105, 8) as any as S.Schema<ReportDataResponse>,
   errors: [NotFound, Forbidden, BadRequest, Conflict, InsufficientScopes],
@@ -12126,7 +12127,8 @@ export const queryReportData: API.OperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "QueryReportData",
-}));
+  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+})) as any;
 
 export type QueryReportsCompatibleFieldsError =
   | NotFound

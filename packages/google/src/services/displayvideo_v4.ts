@@ -14623,12 +14623,13 @@ export type SearchTargetingTypesTargetingOptionsError =
   | InsufficientScopes
   | GcpOpError;
 /** Searches for targeting options of a given type based on the given search terms. */
-export const searchTargetingTypesTargetingOptions: API.OperationMethod<
+export const searchTargetingTypesTargetingOptions: API.PaginatedOperationMethod<
   SearchTargetingTypesTargetingOptionsRequest,
   SearchTargetingOptionsResponse,
   SearchTargetingTypesTargetingOptionsError,
-  GcpOpContext
-> = /*@__PURE__*/ API.make(() => ({
+  GcpOpContext,
+  SearchTargetingOptionsResponse
+> = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(3812, __c119, 4) as any as S.Schema<SearchTargetingTypesTargetingOptionsRequest>,
   output: __S(3813, __c119, 5) as any as S.Schema<SearchTargetingOptionsResponse>,
   errors: [NotFound, Forbidden, BadRequest, Conflict, InsufficientScopes],
@@ -14637,7 +14638,8 @@ export const searchTargetingTypesTargetingOptions: API.OperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "SearchTargetingTypesTargetingOptions",
-}));
+  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+})) as any;
 
 export type UploadAdvertisersAdAssetsError =
   | NotFound

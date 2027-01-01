@@ -5212,12 +5212,13 @@ export type BatchGetReviewsAccountsLocationsError =
   | Conflict
   | GcpOpError;
 /** Returns the paginated list of reviews for all specified locations. This operation is only valid if the specified locations are verified. *Note:* Reviews are limited to a batch size of 200 `location_names` per call. */
-export const batchGetReviewsAccountsLocations: API.OperationMethod<
+export const batchGetReviewsAccountsLocations: API.PaginatedOperationMethod<
   BatchGetReviewsAccountsLocationsRequest,
   BatchGetReviewsResponse,
   BatchGetReviewsAccountsLocationsError,
-  GcpOpContext
-> = /*@__PURE__*/ API.make(() => ({
+  GcpOpContext,
+  BatchGetReviewsResponse
+> = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(3553, __c111, 1) as any as S.Schema<BatchGetReviewsAccountsLocationsRequest>,
   output: __S(3556, __c111, 4) as any as S.Schema<BatchGetReviewsResponse>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
@@ -5226,7 +5227,8 @@ export const batchGetReviewsAccountsLocations: API.OperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "BatchGetReviewsAccountsLocations",
-}));
+  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+})) as any;
 
 export type ClearAssociationAccountsLocationsError =
   | NotFound

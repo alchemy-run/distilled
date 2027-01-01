@@ -3249,12 +3249,13 @@ export type ListDocumentsProjectsLocationsProcessorsDatasetError =
   | Conflict
   | GcpOpError;
 /** Returns a list of documents present in the dataset. */
-export const listDocumentsProjectsLocationsProcessorsDataset: API.OperationMethod<
+export const listDocumentsProjectsLocationsProcessorsDataset: API.PaginatedOperationMethod<
   ListDocumentsProjectsLocationsProcessorsDatasetRequest,
   GoogleCloudDocumentaiV1beta3ListDocumentsResponse,
   ListDocumentsProjectsLocationsProcessorsDatasetError,
-  GcpOpContext
-> = /*@__PURE__*/ API.make(() => ({
+  GcpOpContext,
+  GoogleCloudDocumentaiV1beta3ListDocumentsResponse
+> = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(
     1153,
     __c36,
@@ -3267,7 +3268,8 @@ export const listDocumentsProjectsLocationsProcessorsDataset: API.OperationMetho
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListDocumentsProjectsLocationsProcessorsDataset",
-}));
+  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+})) as any;
 
 export type ListProjectsLocationsError = NotFound | Forbidden | GcpOpError;
 /** Lists information about the supported locations for this service. This method lists locations based on the resource scope provided in the ListLocationsRequest.name field: * **Global locations**: If `name` is empty, the method lists the public locations available to all projects. * **Project-specific locations**: If `name` follows the format `projects/{project}`, the method lists locations visible to that specific project. This includes public, private, or other project-specific locations enabled for the project. For gRPC and client library implementations, the resource name is passed as the `name` field. For direct service calls, the resource name is incorporated into the request path based on the specific service implementation and version. */

@@ -894,12 +894,13 @@ export type FindByIdentifierPartnersDevicesError =
   | Conflict
   | GcpOpError;
 /** Finds devices by hardware identifiers, such as IMEI. */
-export const findByIdentifierPartnersDevices: API.OperationMethod<
+export const findByIdentifierPartnersDevices: API.PaginatedOperationMethod<
   FindByIdentifierPartnersDevicesRequest,
   FindDevicesByDeviceIdentifierResponse,
   FindByIdentifierPartnersDevicesError,
-  GcpOpContext
-> = /*@__PURE__*/ API.make(() => ({
+  GcpOpContext,
+  FindDevicesByDeviceIdentifierResponse
+> = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(5, __c1, 1) as any as S.Schema<FindByIdentifierPartnersDevicesRequest>,
   output: __S(6, __c1, 2) as any as S.Schema<FindDevicesByDeviceIdentifierResponse>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
@@ -908,7 +909,8 @@ export const findByIdentifierPartnersDevices: API.OperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "FindByIdentifierPartnersDevices",
-}));
+  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+})) as any;
 
 export type FindByOwnerPartnersDevicesError =
   | NotFound
@@ -917,12 +919,13 @@ export type FindByOwnerPartnersDevicesError =
   | Conflict
   | GcpOpError;
 /** Finds devices claimed for customers. The results only contain devices registered to the reseller that's identified by the `partnerId` argument. The customer's devices purchased from other resellers don't appear in the results. */
-export const findByOwnerPartnersDevices: API.OperationMethod<
+export const findByOwnerPartnersDevices: API.PaginatedOperationMethod<
   FindByOwnerPartnersDevicesRequest,
   FindDevicesByOwnerResponse,
   FindByOwnerPartnersDevicesError,
-  GcpOpContext
-> = /*@__PURE__*/ API.make(() => ({
+  GcpOpContext,
+  FindDevicesByOwnerResponse
+> = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(18, __c4, 2) as any as S.Schema<FindByOwnerPartnersDevicesRequest>,
   output: __S(19, __c4, 3) as any as S.Schema<FindDevicesByOwnerResponse>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
@@ -931,7 +934,8 @@ export const findByOwnerPartnersDevices: API.OperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "FindByOwnerPartnersDevices",
-}));
+  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+})) as any;
 
 export type GetCustomersConfigurationsError =
   | NotFound

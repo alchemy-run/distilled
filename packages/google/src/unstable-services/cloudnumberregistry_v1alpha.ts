@@ -2084,12 +2084,13 @@ export type SearchIpResourcesProjectsLocationsRegistryBooksError =
   | ServiceDisabled
   | GcpOpError;
 /** Searches IP resources in a given RegistryBook. */
-export const searchIpResourcesProjectsLocationsRegistryBooks: API.OperationMethod<
+export const searchIpResourcesProjectsLocationsRegistryBooks: API.PaginatedOperationMethod<
   SearchIpResourcesProjectsLocationsRegistryBooksRequest,
   SearchIpResourcesResponse,
   SearchIpResourcesProjectsLocationsRegistryBooksError,
-  GcpOpContext
-> = /*@__PURE__*/ API.make(() => ({
+  GcpOpContext,
+  SearchIpResourcesResponse
+> = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(
     401,
     __c50,
@@ -2102,7 +2103,8 @@ export const searchIpResourcesProjectsLocationsRegistryBooks: API.OperationMetho
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "SearchIpResourcesProjectsLocationsRegistryBooks",
-}));
+  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+})) as any;
 
 // Schema builders: each runs one schema initializer, on that schema's first use.
 function __c0(j: number): any {

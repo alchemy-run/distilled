@@ -139,16 +139,20 @@ export interface CreateServiceAccountTokenResponse {
   token: Redacted.Redacted<string>;
   tokenInfo: CreateServiceAccountTokenResponseTokenInfo;
 }
+export type CreateServiceAccountTrustedPublisherRequestClaimsValueCase0Kind = "eq";
 export interface CreateServiceAccountTrustedPublisherRequestClaimsValueCase0 {
-  kind: string;
+  kind: CreateServiceAccountTrustedPublisherRequestClaimsValueCase0Kind;
   value: string;
 }
-export type CreateServiceAccountTrustedPublisherRequestClaimsValueCase1 =
-  CreateServiceAccountTrustedPublisherRequestClaimsValueCase0;
+export type CreateServiceAccountTrustedPublisherRequestClaimsValueCase1Kind = "prefix";
+export interface CreateServiceAccountTrustedPublisherRequestClaimsValueCase1 {
+  kind: CreateServiceAccountTrustedPublisherRequestClaimsValueCase1Kind;
+  value: string;
+}
 /** The claim must equal `value` (`eq`) or start with it (`prefix`). */
 export type CreateServiceAccountTrustedPublisherRequestClaimsValue =
   | CreateServiceAccountTrustedPublisherRequestClaimsValueCase0
-  | CreateServiceAccountTrustedPublisherRequestClaimsValueCase0;
+  | CreateServiceAccountTrustedPublisherRequestClaimsValueCase1;
 /** Claims the OIDC token must match, by claim name. At least one is required. */
 export type CreateServiceAccountTrustedPublisherRequestClaimsMap = {
   [key: string]: CreateServiceAccountTrustedPublisherRequestClaimsValue | undefined;
@@ -170,17 +174,24 @@ export interface CreateServiceAccountTrustedPublisherRequest {
   /** Scopes granted to matching tokens on top of `gated-repos` (read the gated repos the account has access to). */
   capabilities?: CreateServiceAccountTrustedPublisherRequestCapabilitiesList | undefined;
 }
-export type CreateServiceAccountTrustedPublisherResponseClaimsValueCase0 =
-  CreateServiceAccountTrustedPublisherRequestClaimsValueCase0;
-export type CreateServiceAccountTrustedPublisherResponseClaimsValueCase1 =
-  CreateServiceAccountTrustedPublisherRequestClaimsValueCase0;
+export type CreateServiceAccountTrustedPublisherResponseClaimsValueCase0Kind = "eq";
+export interface CreateServiceAccountTrustedPublisherResponseClaimsValueCase0 {
+  kind: CreateServiceAccountTrustedPublisherResponseClaimsValueCase0Kind;
+  value: string;
+}
+export type CreateServiceAccountTrustedPublisherResponseClaimsValueCase1Kind = "prefix";
+export interface CreateServiceAccountTrustedPublisherResponseClaimsValueCase1 {
+  kind: CreateServiceAccountTrustedPublisherResponseClaimsValueCase1Kind;
+  value: string;
+}
 /** The claim must equal `value` (`eq`) or start with it (`prefix`). */
 export type CreateServiceAccountTrustedPublisherResponseClaimsValue =
-  | CreateServiceAccountTrustedPublisherRequestClaimsValueCase0
-  | CreateServiceAccountTrustedPublisherRequestClaimsValueCase0;
+  | CreateServiceAccountTrustedPublisherResponseClaimsValueCase0
+  | CreateServiceAccountTrustedPublisherResponseClaimsValueCase1;
 export type CreateServiceAccountTrustedPublisherResponseClaimsMap = {
   [key: string]: CreateServiceAccountTrustedPublisherResponseClaimsValue | undefined;
 };
+export type CreateServiceAccountTrustedPublisherResponseConfiguredByCase0Type = "org";
 export type CreateServiceAccountTrustedPublisherResponseConfiguredByCase0Plan =
   | "team"
   | "enterprise"
@@ -196,10 +207,12 @@ export interface CreateServiceAccountTrustedPublisherResponseConfiguredByCase0 {
   isHfAdmin: boolean;
   isMod: boolean;
   followerCount?: number | undefined;
-  type: string;
+  type: CreateServiceAccountTrustedPublisherResponseConfiguredByCase0Type;
   plan?: CreateServiceAccountTrustedPublisherResponseConfiguredByCase0Plan | undefined;
   isUserFollowing?: boolean | undefined;
 }
+export type CreateServiceAccountTrustedPublisherResponseConfiguredByCase1Type = "user";
+export type CreateServiceAccountTrustedPublisherResponseConfiguredByCase1PrimaryOrgType = "org";
 export type CreateServiceAccountTrustedPublisherResponseConfiguredByCase1PrimaryOrgPlan =
   | "team"
   | "enterprise"
@@ -215,7 +228,7 @@ export interface CreateServiceAccountTrustedPublisherResponseConfiguredByCase1Pr
   avatarUrl: string;
   fullname: string;
   name: string;
-  type: string;
+  type: CreateServiceAccountTrustedPublisherResponseConfiguredByCase1PrimaryOrgType;
   isHf: boolean;
   isFollowing?: boolean | undefined;
   plan?: CreateServiceAccountTrustedPublisherResponseConfiguredByCase1PrimaryOrgPlan | undefined;
@@ -236,7 +249,7 @@ export interface CreateServiceAccountTrustedPublisherResponseConfiguredByCase1 {
   isHfAdmin: boolean;
   isMod: boolean;
   followerCount?: number | undefined;
-  type: string;
+  type: CreateServiceAccountTrustedPublisherResponseConfiguredByCase1Type;
   isPro: boolean;
   isUserFollowing?: boolean | undefined;
   primaryOrg?: CreateServiceAccountTrustedPublisherResponseConfiguredByCase1PrimaryOrg | undefined;
@@ -377,17 +390,24 @@ export interface ListServiceAccountTrustedPublishersRequest {
   name: string;
   serviceAccountId: string;
 }
-export type ListServiceAccountTrustedPublishersResponseBodyItemClaimsValueCase0 =
-  CreateServiceAccountTrustedPublisherRequestClaimsValueCase0;
-export type ListServiceAccountTrustedPublishersResponseBodyItemClaimsValueCase1 =
-  CreateServiceAccountTrustedPublisherRequestClaimsValueCase0;
+export type ListServiceAccountTrustedPublishersResponseBodyItemClaimsValueCase0Kind = "eq";
+export interface ListServiceAccountTrustedPublishersResponseBodyItemClaimsValueCase0 {
+  kind: ListServiceAccountTrustedPublishersResponseBodyItemClaimsValueCase0Kind;
+  value: string;
+}
+export type ListServiceAccountTrustedPublishersResponseBodyItemClaimsValueCase1Kind = "prefix";
+export interface ListServiceAccountTrustedPublishersResponseBodyItemClaimsValueCase1 {
+  kind: ListServiceAccountTrustedPublishersResponseBodyItemClaimsValueCase1Kind;
+  value: string;
+}
 /** The claim must equal `value` (`eq`) or start with it (`prefix`). */
 export type ListServiceAccountTrustedPublishersResponseBodyItemClaimsValue =
-  | CreateServiceAccountTrustedPublisherRequestClaimsValueCase0
-  | CreateServiceAccountTrustedPublisherRequestClaimsValueCase0;
+  | ListServiceAccountTrustedPublishersResponseBodyItemClaimsValueCase0
+  | ListServiceAccountTrustedPublishersResponseBodyItemClaimsValueCase1;
 export type ListServiceAccountTrustedPublishersResponseBodyItemClaimsMap = {
   [key: string]: ListServiceAccountTrustedPublishersResponseBodyItemClaimsValue | undefined;
 };
+export type ListServiceAccountTrustedPublishersResponseBodyItemConfiguredByCase0Type = "org";
 export type ListServiceAccountTrustedPublishersResponseBodyItemConfiguredByCase0Plan =
   | "team"
   | "enterprise"
@@ -403,10 +423,13 @@ export interface ListServiceAccountTrustedPublishersResponseBodyItemConfiguredBy
   isHfAdmin: boolean;
   isMod: boolean;
   followerCount?: number | undefined;
-  type: string;
+  type: ListServiceAccountTrustedPublishersResponseBodyItemConfiguredByCase0Type;
   plan?: ListServiceAccountTrustedPublishersResponseBodyItemConfiguredByCase0Plan | undefined;
   isUserFollowing?: boolean | undefined;
 }
+export type ListServiceAccountTrustedPublishersResponseBodyItemConfiguredByCase1Type = "user";
+export type ListServiceAccountTrustedPublishersResponseBodyItemConfiguredByCase1PrimaryOrgType =
+  "org";
 export type ListServiceAccountTrustedPublishersResponseBodyItemConfiguredByCase1PrimaryOrgPlan =
   | "team"
   | "enterprise"
@@ -422,7 +445,7 @@ export interface ListServiceAccountTrustedPublishersResponseBodyItemConfiguredBy
   avatarUrl: string;
   fullname: string;
   name: string;
-  type: string;
+  type: ListServiceAccountTrustedPublishersResponseBodyItemConfiguredByCase1PrimaryOrgType;
   isHf: boolean;
   isFollowing?: boolean | undefined;
   plan?:
@@ -445,7 +468,7 @@ export interface ListServiceAccountTrustedPublishersResponseBodyItemConfiguredBy
   isHfAdmin: boolean;
   isMod: boolean;
   followerCount?: number | undefined;
-  type: string;
+  type: ListServiceAccountTrustedPublishersResponseBodyItemConfiguredByCase1Type;
   isPro: boolean;
   isUserFollowing?: boolean | undefined;
   primaryOrg?:

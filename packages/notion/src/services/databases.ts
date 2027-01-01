@@ -71,6 +71,8 @@ export interface AnnotationRequest {
   /** The color of the text. */
   color?: ApiColor | (string & {}) | undefined;
 }
+/** Always `text` */
+export type RichTextItemRequestType = "text";
 export interface RichTextItemRequestTextLink {
   /** The URL of the link. */
   url: string;
@@ -82,18 +84,24 @@ export interface RichTextItemRequestText {
   /** An object with information about any inline link in this text, if included. */
   link?: RichTextItemRequestTextLink | null | undefined;
 }
+/** Always `user` */
+export type RichTextItemRequestMentionCase0Type = "user";
+/** The user object type name. */
+export type PartialUserObjectRequestObject = "user";
 export interface PartialUserObjectRequest {
   /** The ID of the user. */
   id: string;
   /** The user object type name. */
-  object?: string | undefined;
+  object?: PartialUserObjectRequestObject | (string & {}) | undefined;
 }
 export interface RichTextItemRequestMentionCase0 {
   /** Always `user` */
-  type?: string | undefined;
+  type?: RichTextItemRequestMentionCase0Type | (string & {}) | undefined;
   /** Details of the user mention. */
   user: PartialUserObjectRequest;
 }
+/** Always `date` */
+export type RichTextItemRequestMentionCase1Type = "date";
 export interface DateRequest {
   /** The start date of the date object. */
   start: string;
@@ -104,10 +112,12 @@ export interface DateRequest {
 }
 export interface RichTextItemRequestMentionCase1 {
   /** Always `date` */
-  type?: string | undefined;
+  type?: RichTextItemRequestMentionCase1Type | (string & {}) | undefined;
   /** Details of the date mention. */
   date: DateRequest;
 }
+/** Always `page` */
+export type RichTextItemRequestMentionCase2Type = "page";
 /** Details of the page mention. */
 export interface RichTextItemRequestMentionCase2Page {
   /** The ID of the page in the mention. */
@@ -115,10 +125,12 @@ export interface RichTextItemRequestMentionCase2Page {
 }
 export interface RichTextItemRequestMentionCase2 {
   /** Always `page` */
-  type?: string | undefined;
+  type?: RichTextItemRequestMentionCase2Type | (string & {}) | undefined;
   /** Details of the page mention. */
   page: RichTextItemRequestMentionCase2Page;
 }
+/** Always `database` */
+export type RichTextItemRequestMentionCase3Type = "database";
 /** Details of the database mention. */
 export interface RichTextItemRequestMentionCase3Database {
   /** The ID of the database in the mention. */
@@ -126,35 +138,45 @@ export interface RichTextItemRequestMentionCase3Database {
 }
 export interface RichTextItemRequestMentionCase3 {
   /** Always `database` */
-  type?: string | undefined;
+  type?: RichTextItemRequestMentionCase3Type | (string & {}) | undefined;
   /** Details of the database mention. */
   database: RichTextItemRequestMentionCase3Database;
 }
+/** Always `template_mention` */
+export type RichTextItemRequestMentionCase4Type = "template_mention";
+/** Always `template_mention_date` */
+export type TemplateMentionDateTemplateMentionRequestType = "template_mention_date";
 /** The date of the template mention. */
 export type TemplateMentionDateTemplateMentionRequestTemplateMentionDate = "today" | "now";
 export interface TemplateMentionDateTemplateMentionRequest {
   /** Always `template_mention_date` */
-  type?: string | undefined;
+  type?: TemplateMentionDateTemplateMentionRequestType | (string & {}) | undefined;
   /** The date of the template mention. */
   template_mention_date:
     | TemplateMentionDateTemplateMentionRequestTemplateMentionDate
     | (string & {});
 }
+/** Always `template_mention_user` */
+export type TemplateMentionUserTemplateMentionRequestType = "template_mention_user";
+/** The user of the template mention. */
+export type TemplateMentionUserTemplateMentionRequestTemplateMentionUser = "me";
 export interface TemplateMentionUserTemplateMentionRequest {
   /** Always `template_mention_user` */
-  type?: string | undefined;
+  type?: TemplateMentionUserTemplateMentionRequestType | (string & {}) | undefined;
   /** The user of the template mention. */
-  template_mention_user: string;
+  template_mention_user: TemplateMentionUserTemplateMentionRequestTemplateMentionUser;
 }
 export type TemplateMentionRequest =
   | TemplateMentionDateTemplateMentionRequest
   | TemplateMentionUserTemplateMentionRequest;
 export interface RichTextItemRequestMentionCase4 {
   /** Always `template_mention` */
-  type?: string | undefined;
+  type?: RichTextItemRequestMentionCase4Type | (string & {}) | undefined;
   /** Details of the template mention. */
   template_mention: TemplateMentionRequest;
 }
+/** Always `custom_emoji` */
+export type RichTextItemRequestMentionCase5Type = "custom_emoji";
 /** Details of the custom emoji mention. */
 export interface RichTextItemRequestMentionCase5CustomEmoji {
   /** The ID of the custom emoji. */
@@ -166,7 +188,7 @@ export interface RichTextItemRequestMentionCase5CustomEmoji {
 }
 export interface RichTextItemRequestMentionCase5 {
   /** Always `custom_emoji` */
-  type?: string | undefined;
+  type?: RichTextItemRequestMentionCase5Type | (string & {}) | undefined;
   /** Details of the custom emoji mention. */
   custom_emoji: RichTextItemRequestMentionCase5CustomEmoji;
 }
@@ -187,7 +209,7 @@ export interface RichTextItemRequest {
   /** All rich text objects contain an annotations object that sets the styling for the rich text. */
   annotations?: AnnotationRequest | undefined;
   /** Always `text` */
-  type?: string | undefined;
+  type?: RichTextItemRequestType | (string & {}) | undefined;
   /** If a rich text object's type value is `text`, then the corresponding text field contains an object including the text content and any inline link. */
   text?: RichTextItemRequestText | undefined;
   /** Mention objects represent an inline mention of a database, date, link preview mention, page, template mention, or user. A mention is created in the Notion UI when a user types `@` followed by the name of the reference. */
@@ -199,6 +221,8 @@ export interface RichTextItemRequest {
 export type CreateDatabaseRequestTitleList = Array<RichTextItemRequest>;
 /** The description of the database. */
 export type CreateDatabaseRequestDescriptionList = Array<RichTextItemRequest>;
+/** Always `number` */
+export type PropertyConfigurationRequestType = "number";
 export interface PropertyConfigurationRequestNumber {
   format?: string | undefined;
 }
@@ -247,6 +271,8 @@ export interface StatusPropertyConfigRequest {
   /** The initial status options. If not provided, defaults are created. */
   options?: StatusOptionRequestArray | undefined;
 }
+/** Always `single_property` */
+export type PropertyConfigurationRequestRelationType = "single_property";
 export interface PropertyConfigurationRequestRelationDualProperty {
   synced_property_id?: string | undefined;
   synced_property_name?: string | undefined;
@@ -254,7 +280,7 @@ export interface PropertyConfigurationRequestRelationDualProperty {
 export interface PropertyConfigurationRequestRelation {
   data_source_id: string;
   /** Always `single_property` */
-  type?: string | undefined;
+  type?: PropertyConfigurationRequestRelationType | (string & {}) | undefined;
   single_property?: unknown | undefined;
   dual_property?: PropertyConfigurationRequestRelationDualProperty | undefined;
 }
@@ -298,7 +324,7 @@ export interface PropertyConfigurationRequest {
   /** The description of the property. */
   description?: string | null | undefined;
   /** Always `number` */
-  type?: string | undefined;
+  type?: PropertyConfigurationRequestType | (string & {}) | undefined;
   number?: PropertyConfigurationRequestNumber | undefined;
   formula?: PropertyConfigurationRequestFormula | undefined;
   select?: PropertyConfigurationRequestSelect | undefined;
@@ -336,36 +362,46 @@ export interface InitialDataSourceRequest {
 }
 /** Create a typed database with Notion's canonical schema. One of `tasks`, `projects`, or `skills`. Cannot be combined with `initial_data_source`. When `title` is omitted, the database is named after the type. */
 export type CreateDatabaseRequestDatabaseType = "tasks" | "projects" | "skills";
+/** Always `file_upload` */
+export type FileUploadPageIconRequestType = "file_upload";
 export interface FileUploadPageIconRequestFileUpload {
   /** ID of a FileUpload object that has the status `uploaded`. */
   id: string;
 }
 export interface FileUploadPageIconRequest {
   /** Always `file_upload` */
-  type?: string | undefined;
+  type?: FileUploadPageIconRequestType | (string & {}) | undefined;
   file_upload: FileUploadPageIconRequestFileUpload;
 }
+/** Always `emoji` */
+export type EmojiPageIconRequestType = "emoji";
 export interface EmojiPageIconRequest {
   /** Always `emoji` */
-  type?: string | undefined;
+  type?: EmojiPageIconRequestType | (string & {}) | undefined;
   /** An emoji character. */
   emoji: string;
 }
+/** Always `external` */
+export type ExternalPageIconRequestType = "external";
 export interface ExternalPageIconRequestExternal {
   /** The URL of the external file. */
   url: string;
 }
 export interface ExternalPageIconRequest {
   /** Always `external` */
-  type?: string | undefined;
+  type?: ExternalPageIconRequestType | (string & {}) | undefined;
   external: ExternalPageIconRequestExternal;
 }
+/** Always `custom_emoji` */
+export type CustomEmojiPageIconRequestType = "custom_emoji";
 export type CustomEmojiPageIconRequestCustomEmoji = RichTextItemRequestMentionCase5CustomEmoji;
 export interface CustomEmojiPageIconRequest {
   /** Always `custom_emoji` */
-  type?: string | undefined;
+  type?: CustomEmojiPageIconRequestType | (string & {}) | undefined;
   custom_emoji: RichTextItemRequestMentionCase5CustomEmoji;
 }
+/** Always `icon` */
+export type IconPageIconRequestType = "icon";
 /** One of: `gray`, `lightgray`, `brown`, `yellow`, `orange`, `green`, `blue`, `purple`, `pink`, `red` */
 export type NoticonColor =
   | "gray"
@@ -387,7 +423,7 @@ export interface IconPageIconRequestIcon {
 }
 export interface IconPageIconRequest {
   /** Always `icon` */
-  type?: string | undefined;
+  type?: IconPageIconRequestType | (string & {}) | undefined;
   /** A Notion native icon, specified by name and optional color. */
   icon: IconPageIconRequestIcon;
 }
@@ -397,19 +433,23 @@ export type PageIconRequest =
   | ExternalPageIconRequest
   | CustomEmojiPageIconRequest
   | IconPageIconRequest;
+/** Always `file_upload` */
+export type FileUploadPageCoverRequestType = "file_upload";
 /** The file upload for the cover. */
 export type FileUploadPageCoverRequestFileUpload = FileUploadPageIconRequestFileUpload;
 export interface FileUploadPageCoverRequest {
   /** Always `file_upload` */
-  type?: string | undefined;
+  type?: FileUploadPageCoverRequestType | (string & {}) | undefined;
   /** The file upload for the cover. */
   file_upload: FileUploadPageIconRequestFileUpload;
 }
+/** Always `external` */
+export type ExternalPageCoverRequestType = "external";
 /** External URL for the cover. */
 export type ExternalPageCoverRequestExternal = ExternalPageIconRequestExternal;
 export interface ExternalPageCoverRequest {
   /** Always `external` */
-  type?: string | undefined;
+  type?: ExternalPageCoverRequestType | (string & {}) | undefined;
   /** External URL for the cover. */
   external: ExternalPageIconRequestExternal;
 }
@@ -434,12 +474,16 @@ export interface CreateDatabaseRequest {
   /** Whether to show the data source title above the database's views. Matches the Show data source title toggle in the Notion app. Defaults to true. Full-page databases with one data source don't show this title. */
   show_data_source_title?: boolean | undefined;
 }
+/** The database object type name. */
+export type PartialDatabaseObjectResponseObject = "database";
 export interface PartialDatabaseObjectResponse {
   /** The database object type name. */
-  object: string;
+  object: PartialDatabaseObjectResponseObject;
   /** The ID of the database. */
   id: string;
 }
+/** The database object type name. */
+export type DatabaseObjectResponseObject = "database";
 export interface AnnotationResponse {
   bold: boolean;
   italic: boolean;
@@ -448,6 +492,8 @@ export interface AnnotationResponse {
   code: boolean;
   color: ApiColor;
 }
+/** Always `text` */
+export type RichTextItemResponseType = "text";
 export type RichTextItemResponseTextLink = RichTextItemRequestTextLink;
 /** If a rich text object's type value is `text`, then the corresponding text field contains an object including the text content and any inline link. */
 export interface RichTextItemResponseText {
@@ -456,11 +502,19 @@ export interface RichTextItemResponseText {
   /** An object with information about any inline link in this text, if included. */
   link: RichTextItemRequestTextLink | null;
 }
+/** Always `user` */
+export type RichTextItemResponseMentionCase0Type = "user";
+/** Always `user` */
+export type PartialUserObjectResponseObject = "user";
 export interface PartialUserObjectResponse {
   id: string;
   /** Always `user` */
-  object: string;
+  object: PartialUserObjectResponseObject;
 }
+/** The user object type name. */
+export type UserObjectResponseObject = "user";
+/** Indicates this user is a person. */
+export type UserObjectResponseType = "person";
 /** Details about the person, when the `type` of the user is `person`. */
 export interface UserObjectResponsePerson {
   /** The email of the person. */
@@ -468,19 +522,25 @@ export interface UserObjectResponsePerson {
   /** Whether the person's email is verified. */
   email_verified?: boolean | undefined;
 }
+/** Always `user` */
+export type BotInfoResponseOwnerCase0Type = "user";
+/** The user object type name. */
+export type BotInfoResponseOwnerCase0UserCase0Object = "user";
+/** The type of the user. */
+export type BotInfoResponseOwnerCase0UserCase0Type = "person";
 /** The person info of the user. */
 export type BotInfoResponseOwnerCase0UserCase0Person = UserObjectResponsePerson;
 export interface BotInfoResponseOwnerCase0UserCase0 {
   /** The ID of the user. */
   id: string;
   /** The user object type name. */
-  object: string;
+  object: BotInfoResponseOwnerCase0UserCase0Object;
   /** The name of the user. */
   name: string | null;
   /** The avatar URL of the user. */
   avatar_url: string | null;
   /** The type of the user. */
-  type: string;
+  type: BotInfoResponseOwnerCase0UserCase0Type;
   /** The person info of the user. */
   person: UserObjectResponsePerson;
 }
@@ -490,13 +550,15 @@ export type BotInfoResponseOwnerCase0User =
   | PartialUserObjectResponse;
 export interface BotInfoResponseOwnerCase0 {
   /** Always `user` */
-  type: string;
+  type: BotInfoResponseOwnerCase0Type;
   /** Details about the owner of the bot, when the `type` of the owner is `user`. This means the bot is for a integration. */
   user: BotInfoResponseOwnerCase0User;
 }
+/** Always `workspace` */
+export type BotInfoResponseOwnerCase1Type = "workspace";
 export interface BotInfoResponseOwnerCase1 {
   /** Always `workspace` */
-  type: string;
+  type: BotInfoResponseOwnerCase1Type;
   /** Details about the owner of the bot, when the `type` of the owner is `workspace`. This means the bot is for an internal integration. */
   workspace: boolean;
 }
@@ -523,7 +585,7 @@ export interface UserObjectResponse {
   /** The ID of the user. */
   id: string;
   /** The user object type name. */
-  object: string;
+  object: UserObjectResponseObject;
   /** The name of the user. */
   name: string | null;
   /** The avatar URL of the user. */
@@ -531,7 +593,7 @@ export interface UserObjectResponse {
   /** The ID of the Custom Agent this bot acts for. Only present when the user is a Custom Agent's bot. */
   agent_id?: string | undefined;
   /** Indicates this user is a person. */
-  type?: string | undefined;
+  type?: UserObjectResponseType | undefined;
   /** Details about the person, when the `type` of the user is `person`. */
   person?: UserObjectResponsePerson | undefined;
   /** Details about the bot, when the `type` of the user is `bot`. */
@@ -540,10 +602,12 @@ export interface UserObjectResponse {
 export type UserValueResponse = PartialUserObjectResponse | UserObjectResponse;
 export interface RichTextItemResponseMentionCase0 {
   /** Always `user` */
-  type: string;
+  type: RichTextItemResponseMentionCase0Type;
   /** Details of the user mention. */
   user: UserValueResponse;
 }
+/** Always `date` */
+export type RichTextItemResponseMentionCase1Type = "date";
 export interface DateResponse {
   /** The start date of the date object. */
   start: string;
@@ -554,20 +618,24 @@ export interface DateResponse {
 }
 export interface RichTextItemResponseMentionCase1 {
   /** Always `date` */
-  type: string;
+  type: RichTextItemResponseMentionCase1Type;
   /** Details of the date mention. */
   date: DateResponse;
 }
+/** Always `link_preview` */
+export type RichTextItemResponseMentionCase2Type = "link_preview";
 export interface LinkPreviewMentionResponse {
   /** The URL of the link preview mention. */
   url: string;
 }
 export interface RichTextItemResponseMentionCase2 {
   /** Always `link_preview` */
-  type: string;
+  type: RichTextItemResponseMentionCase2Type;
   /** Details of the link preview mention. */
   link_preview: LinkPreviewMentionResponse;
 }
+/** Always `link_mention` */
+export type RichTextItemResponseMentionCase3Type = "link_mention";
 export interface LinkMentionResponse {
   /** The href of the link mention. */
   href: string;
@@ -594,49 +662,63 @@ export interface LinkMentionResponse {
 }
 export interface RichTextItemResponseMentionCase3 {
   /** Always `link_mention` */
-  type: string;
+  type: RichTextItemResponseMentionCase3Type;
   /** Details of the link mention. */
   link_mention: LinkMentionResponse;
 }
+/** Always `page` */
+export type RichTextItemResponseMentionCase4Type = "page";
 /** Details of the page mention. */
 export type RichTextItemResponseMentionCase4Page = RichTextItemRequestMentionCase2Page;
 export interface RichTextItemResponseMentionCase4 {
   /** Always `page` */
-  type: string;
+  type: RichTextItemResponseMentionCase4Type;
   /** Details of the page mention. */
   page: RichTextItemRequestMentionCase2Page;
 }
+/** Always `database` */
+export type RichTextItemResponseMentionCase5Type = "database";
 /** Details of the database mention. */
 export type RichTextItemResponseMentionCase5Database = RichTextItemRequestMentionCase3Database;
 export interface RichTextItemResponseMentionCase5 {
   /** Always `database` */
-  type: string;
+  type: RichTextItemResponseMentionCase5Type;
   /** Details of the database mention. */
   database: RichTextItemRequestMentionCase3Database;
 }
+/** Always `template_mention` */
+export type RichTextItemResponseMentionCase6Type = "template_mention";
+/** Always `template_mention_date` */
+export type TemplateMentionDateTemplateMentionResponseType = "template_mention_date";
 /** The date of the template mention. */
 export type TemplateMentionDateTemplateMentionResponseTemplateMentionDate = "today" | "now";
 export interface TemplateMentionDateTemplateMentionResponse {
   /** Always `template_mention_date` */
-  type: string;
+  type: TemplateMentionDateTemplateMentionResponseType;
   /** The date of the template mention. */
   template_mention_date: TemplateMentionDateTemplateMentionResponseTemplateMentionDate;
 }
+/** Always `template_mention_user` */
+export type TemplateMentionUserTemplateMentionResponseType = "template_mention_user";
+/** The user of the template mention. */
+export type TemplateMentionUserTemplateMentionResponseTemplateMentionUser = "me";
 export interface TemplateMentionUserTemplateMentionResponse {
   /** Always `template_mention_user` */
-  type: string;
+  type: TemplateMentionUserTemplateMentionResponseType;
   /** The user of the template mention. */
-  template_mention_user: string;
+  template_mention_user: TemplateMentionUserTemplateMentionResponseTemplateMentionUser;
 }
 export type TemplateMentionResponse =
   | TemplateMentionDateTemplateMentionResponse
   | TemplateMentionUserTemplateMentionResponse;
 export interface RichTextItemResponseMentionCase6 {
   /** Always `template_mention` */
-  type: string;
+  type: RichTextItemResponseMentionCase6Type;
   /** Details of the template mention. */
   template_mention: TemplateMentionResponse;
 }
+/** Always `custom_emoji` */
+export type RichTextItemResponseMentionCase7Type = "custom_emoji";
 export interface CustomEmojiResponse {
   /** The ID of the custom emoji. */
   id: string;
@@ -647,7 +729,7 @@ export interface CustomEmojiResponse {
 }
 export interface RichTextItemResponseMentionCase7 {
   /** Always `custom_emoji` */
-  type: string;
+  type: RichTextItemResponseMentionCase7Type;
   /** Details of the custom emoji mention. */
   custom_emoji: CustomEmojiResponse;
 }
@@ -671,7 +753,7 @@ export interface RichTextItemResponse {
   /** All rich text objects contain an annotations object that sets the styling for the rich text. */
   annotations: AnnotationResponse;
   /** Always `text` */
-  type?: string | undefined;
+  type?: RichTextItemResponseType | undefined;
   /** If a rich text object's type value is `text`, then the corresponding text field contains an object including the text content and any inline link. */
   text?: RichTextItemResponseText | undefined;
   /** Mention objects represent an inline mention of a database, date, link preview mention, page, template mention, or user. A mention is created in the Notion UI when a user types `@` followed by the name of the reference. */
@@ -683,27 +765,35 @@ export interface RichTextItemResponse {
 export type DatabaseObjectResponseTitleList = Array<RichTextItemResponse>;
 /** The description of the database. */
 export type DatabaseObjectResponseDescriptionList = Array<RichTextItemResponse>;
+/** The parent type. */
+export type PageIdParentForBlockBasedObjectResponseType = "page_id";
 export interface PageIdParentForBlockBasedObjectResponse {
   /** The parent type. */
-  type: string;
+  type: PageIdParentForBlockBasedObjectResponseType;
   /** The ID of the parent page. */
   page_id: string;
 }
+/** The parent type. */
+export type WorkspaceParentForBlockBasedObjectResponseType = "workspace";
 export interface WorkspaceParentForBlockBasedObjectResponse {
   /** The parent type. */
-  type: string;
+  type: WorkspaceParentForBlockBasedObjectResponseType;
   /** Always true for workspace parent. */
   workspace: boolean;
 }
+/** The parent type. */
+export type DatabaseParentResponseType = "database_id";
 export interface DatabaseParentResponse {
   /** The parent type. */
-  type: string;
+  type: DatabaseParentResponseType;
   /** The ID of the parent database. */
   database_id: string;
 }
+/** The parent type. */
+export type BlockIdParentForBlockBasedObjectResponseType = "block_id";
 export interface BlockIdParentForBlockBasedObjectResponse {
   /** The parent type. */
-  type: string;
+  type: BlockIdParentForBlockBasedObjectResponseType;
   /** The ID of the parent block. */
   block_id: string;
 }
@@ -781,8 +871,12 @@ export interface DataSourceReferenceResponseSyncMetadataExternalDatabaseSync {
 }
 /** The provider of a legacy synced data source: Jira or Salesforce. Values are case-sensitive. */
 export type DataSourceReferenceResponseSyncMetadataExternalCollectionType = "Jira" | "Salesforce";
+/** Always `row_limit_exceeded` */
+export type DataSourceReferenceResponseSyncMetadataSyncStateSyncingCase1 = "row_limit_exceeded";
 /** Stored legacy sync state: true means syncing, false means not syncing, and row_limit_exceeded means the row limit stopped syncing. False does not guarantee a successful sync. */
-export type DataSourceReferenceResponseSyncMetadataSyncStateSyncing = boolean | string;
+export type DataSourceReferenceResponseSyncMetadataSyncStateSyncing =
+  | boolean
+  | DataSourceReferenceResponseSyncMetadataSyncStateSyncingCase1;
 /** Stored state for a legacy synced data source. Missing or invalid timestamps are omitted. This is not a live health check. */
 export interface DataSourceReferenceResponseSyncMetadataSyncState {
   /** Stored legacy sync state: true means syncing, false means not syncing, and row_limit_exceeded means the row limit stopped syncing. False does not guarantee a successful sync. */
@@ -825,12 +919,16 @@ export interface DataSourceReferenceResponse {
 }
 /** The data sources of the database. */
 export type DatabaseObjectResponseDataSourcesList = Array<DataSourceReferenceResponse>;
+/** Type of icon. In this case, an emoji. */
+export type EmojiPageIconResponseType = "emoji";
 export interface EmojiPageIconResponse {
   /** Type of icon. In this case, an emoji. */
-  type: string;
+  type: EmojiPageIconResponseType;
   /** The emoji character used as the icon. */
   emoji: string;
 }
+/** Type of icon. In this case, a file. */
+export type FilePageIconResponseType = "file";
 export interface InternalFileResponse {
   /** The URL of the file. */
   url: string;
@@ -839,10 +937,12 @@ export interface InternalFileResponse {
 }
 export interface FilePageIconResponse {
   /** Type of icon. In this case, a file. */
-  type: string;
+  type: FilePageIconResponseType;
   /** The file URL for the icon. */
   file: InternalFileResponse;
 }
+/** Type of icon. In this case, an external URL. */
+export type ExternalPageIconResponseType = "external";
 /** The external URL for the icon. */
 export interface ExternalPageIconResponseExternal {
   /** The URL of the external file or resource. */
@@ -850,16 +950,20 @@ export interface ExternalPageIconResponseExternal {
 }
 export interface ExternalPageIconResponse {
   /** Type of icon. In this case, an external URL. */
-  type: string;
+  type: ExternalPageIconResponseType;
   /** The external URL for the icon. */
   external: ExternalPageIconResponseExternal;
 }
+/** Type of icon. In this case, a custom emoji. */
+export type CustomEmojiPageIconResponseType = "custom_emoji";
 export interface CustomEmojiPageIconResponse {
   /** Type of icon. In this case, a custom emoji. */
-  type: string;
+  type: CustomEmojiPageIconResponseType;
   /** The custom emoji details for the icon. */
   custom_emoji: CustomEmojiResponse;
 }
+/** Type of icon. In this case, a Notion native icon. */
+export type IconPageIconResponseType = "icon";
 export interface NoticonIconResponse {
   /** The name of the Notion icon (e.g. pizza, meeting, home). See the Notion icon picker for valid names. */
   name: string;
@@ -868,7 +972,7 @@ export interface NoticonIconResponse {
 }
 export interface IconPageIconResponse {
   /** Type of icon. In this case, a Notion native icon. */
-  type: string;
+  type: IconPageIconResponseType;
   /** The Notion native icon, specified by name and color. */
   icon: NoticonIconResponse;
 }
@@ -878,24 +982,28 @@ export type PageIconResponse =
   | ExternalPageIconResponse
   | CustomEmojiPageIconResponse
   | IconPageIconResponse;
+/** Type of cover. In this case, a file. */
+export type FilePageCoverResponseType = "file";
 export interface FilePageCoverResponse {
   /** Type of cover. In this case, a file. */
-  type: string;
+  type: FilePageCoverResponseType;
   /** The file URL for the cover. */
   file: InternalFileResponse;
 }
+/** Type of cover. In this case, an external URL. */
+export type ExternalPageCoverResponseType = "external";
 /** The external URL for the cover. */
 export type ExternalPageCoverResponseExternal = ExternalPageIconResponseExternal;
 export interface ExternalPageCoverResponse {
   /** Type of cover. In this case, an external URL. */
-  type: string;
+  type: ExternalPageCoverResponseType;
   /** The external URL for the cover. */
   external: ExternalPageIconResponseExternal;
 }
 export type PageCoverResponse = FilePageCoverResponse | ExternalPageCoverResponse;
 export interface DatabaseObjectResponse {
   /** The database object type name. */
-  object: string;
+  object: DatabaseObjectResponseObject;
   /** The ID of the database. */
   id: string;
   /** The title of the database. */

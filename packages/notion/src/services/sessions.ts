@@ -30,6 +30,8 @@ export interface CancelSessionRequest {
   /** A session event identifying the turn to cancel. If omitted, cancels the current nonterminal turn. */
   event_id?: string | undefined;
 }
+/** Always `session` */
+export type SessionObjectResponseObject = "session";
 /** One of: `queued`, `in_progress`, `requires_action`, `completed`, `failed`, `canceled`, `terminated` */
 export type SessionObjectResponseStatus =
   | "queued"
@@ -61,7 +63,7 @@ export interface SessionObjectResponseError {
 }
 export interface SessionObjectResponse {
   /** Always `session` */
-  object: string;
+  object: SessionObjectResponseObject;
   id: string;
   agent_id: string;
   title: string;
@@ -75,6 +77,8 @@ export interface SessionObjectResponse {
 export interface GetSessionRequest {
   session_id: string;
 }
+/** Always `session` */
+export type GetSessionResponseObject = "session";
 /** One of: `queued`, `in_progress`, `requires_action`, `completed`, `failed`, `canceled`, `terminated` */
 export type GetSessionResponseStatus =
   | "queued"
@@ -96,14 +100,18 @@ export interface GetSessionResponseAgentVersion {
   number: number;
   published_at: string;
 }
+/** Always `auto` */
+export type GetSessionResponseModelsCase0Type = "auto";
 export interface GetSessionResponseModelsCase0 {
   /** Always `auto` */
-  type: string;
+  type: GetSessionResponseModelsCase0Type;
 }
+/** Always `pinned` */
+export type GetSessionResponseModelsCase1Type = "pinned";
 export type GetSessionResponseModelsCase1IdsList = Array<string | null>;
 export interface GetSessionResponseModelsCase1 {
   /** Always `pinned` */
-  type: string;
+  type: GetSessionResponseModelsCase1Type;
   ids: GetSessionResponseModelsCase1IdsList;
 }
 export type GetSessionResponseModels =
@@ -116,7 +124,7 @@ export type GetSessionResponseChatUserEmailsList = Array<string>;
 export type GetSessionResponseToolTypesList = Array<string>;
 export interface GetSessionResponse {
   /** Always `session` */
-  object: string;
+  object: GetSessionResponseObject;
   id: string;
   agent_id: string;
   title: string;
@@ -277,14 +285,26 @@ export interface QuerySessionEventsRequest {
   /** The number of events to return. Maximum: 100. */
   page_size?: number | undefined;
 }
+/** Always `list` */
+export type QuerySessionEventsResponseObject = "list";
+/** Always `session_event` */
+export type QuerySessionEventsResponseType = "session_event";
+/** Always `session_event` */
+export type QuerySessionEventsResponseResultsItemCase0Object = "session_event";
+/** Always `user.message` */
+export type QuerySessionEventsResponseResultsItemCase0Type = "user.message";
+/** Always `text` */
+export type QuerySessionEventsResponseResultsItemCase0ContentItemCase0Type = "text";
 export interface QuerySessionEventsResponseResultsItemCase0ContentItemCase0 {
   /** Always `text` */
-  type: string;
+  type: QuerySessionEventsResponseResultsItemCase0ContentItemCase0Type;
   text: string;
 }
+/** Always `file` */
+export type QuerySessionEventsResponseResultsItemCase0ContentItemCase1Type = "file";
 export interface QuerySessionEventsResponseResultsItemCase0ContentItemCase1 {
   /** Always `file` */
-  type: string;
+  type: QuerySessionEventsResponseResultsItemCase0ContentItemCase1Type;
   name: string;
   content_type: string;
   url: string;
@@ -307,24 +327,41 @@ export type QuerySessionEventsResponseResultsItemCase0MetadataMap = {
 };
 export interface QuerySessionEventsResponseResultsItemCase0 {
   /** Always `session_event` */
-  object: string;
+  object: QuerySessionEventsResponseResultsItemCase0Object;
   id: string;
   session_id: string;
   sequence: number;
   created_at: string;
   /** Always `user.message` */
-  type: string;
+  type: QuerySessionEventsResponseResultsItemCase0Type;
   content: QuerySessionEventsResponseResultsItemCase0ContentList;
   created_by: QuerySessionEventsResponseResultsItemCase0CreatedBy | null;
   metadata: QuerySessionEventsResponseResultsItemCase0MetadataMap | null;
 }
-export type QuerySessionEventsResponseResultsItemCase1ContentItemCase0 =
-  QuerySessionEventsResponseResultsItemCase0ContentItemCase0;
-export type QuerySessionEventsResponseResultsItemCase1ContentItemCase1 =
-  QuerySessionEventsResponseResultsItemCase0ContentItemCase1;
+/** Always `session_event` */
+export type QuerySessionEventsResponseResultsItemCase1Object = "session_event";
+/** Always `agent.message` */
+export type QuerySessionEventsResponseResultsItemCase1Type = "agent.message";
+/** Always `text` */
+export type QuerySessionEventsResponseResultsItemCase1ContentItemCase0Type = "text";
+export interface QuerySessionEventsResponseResultsItemCase1ContentItemCase0 {
+  /** Always `text` */
+  type: QuerySessionEventsResponseResultsItemCase1ContentItemCase0Type;
+  text: string;
+}
+/** Always `file` */
+export type QuerySessionEventsResponseResultsItemCase1ContentItemCase1Type = "file";
+export interface QuerySessionEventsResponseResultsItemCase1ContentItemCase1 {
+  /** Always `file` */
+  type: QuerySessionEventsResponseResultsItemCase1ContentItemCase1Type;
+  name: string;
+  content_type: string;
+  url: string;
+  expiry_time?: string | undefined;
+}
 export type QuerySessionEventsResponseResultsItemCase1ContentItem =
-  | QuerySessionEventsResponseResultsItemCase0ContentItemCase0
-  | QuerySessionEventsResponseResultsItemCase0ContentItemCase1;
+  | QuerySessionEventsResponseResultsItemCase1ContentItemCase0
+  | QuerySessionEventsResponseResultsItemCase1ContentItemCase1;
 export type QuerySessionEventsResponseResultsItemCase1ContentList =
   Array<QuerySessionEventsResponseResultsItemCase1ContentItem>;
 /** One of: `user`, `bot` */
@@ -339,56 +376,77 @@ export interface QuerySessionEventsResponseResultsItemCase1Metadata {
 }
 export interface QuerySessionEventsResponseResultsItemCase1 {
   /** Always `session_event` */
-  object: string;
+  object: QuerySessionEventsResponseResultsItemCase1Object;
   id: string;
   session_id: string;
   sequence: number;
   created_at: string;
   /** Always `agent.message` */
-  type: string;
+  type: QuerySessionEventsResponseResultsItemCase1Type;
   content: QuerySessionEventsResponseResultsItemCase1ContentList;
   created_by: QuerySessionEventsResponseResultsItemCase1CreatedBy | null;
   metadata: QuerySessionEventsResponseResultsItemCase1Metadata | null;
 }
-export type QuerySessionEventsResponseResultsItemCase2ContentItem =
-  QuerySessionEventsResponseResultsItemCase0ContentItemCase0;
+/** Always `session_event` */
+export type QuerySessionEventsResponseResultsItemCase2Object = "session_event";
+/** Always `agent.thinking` */
+export type QuerySessionEventsResponseResultsItemCase2Type = "agent.thinking";
+/** Always `text` */
+export type QuerySessionEventsResponseResultsItemCase2ContentItemType = "text";
+export interface QuerySessionEventsResponseResultsItemCase2ContentItem {
+  /** Always `text` */
+  type: QuerySessionEventsResponseResultsItemCase2ContentItemType;
+  text: string;
+}
 export type QuerySessionEventsResponseResultsItemCase2ContentList =
-  Array<QuerySessionEventsResponseResultsItemCase0ContentItemCase0>;
+  Array<QuerySessionEventsResponseResultsItemCase2ContentItem>;
 export interface QuerySessionEventsResponseResultsItemCase2 {
   /** Always `session_event` */
-  object: string;
+  object: QuerySessionEventsResponseResultsItemCase2Object;
   id: string;
   session_id: string;
   sequence: number;
   created_at: string;
   /** Always `agent.thinking` */
-  type: string;
+  type: QuerySessionEventsResponseResultsItemCase2Type;
   content: QuerySessionEventsResponseResultsItemCase2ContentList;
 }
+/** Always `session_event` */
+export type QuerySessionEventsResponseResultsItemCase3Object = "session_event";
+/** Always `agent.tool_use` */
+export type QuerySessionEventsResponseResultsItemCase3Type = "agent.tool_use";
 export interface QuerySessionEventsResponseResultsItemCase3 {
   /** Always `session_event` */
-  object: string;
+  object: QuerySessionEventsResponseResultsItemCase3Object;
   id: string;
   session_id: string;
   sequence: number;
   created_at: string;
   /** Always `agent.tool_use` */
-  type: string;
+  type: QuerySessionEventsResponseResultsItemCase3Type;
   tool_name: string;
 }
+/** Always `session_event` */
+export type QuerySessionEventsResponseResultsItemCase4Object = "session_event";
+/** Always `agent.tool_result` */
+export type QuerySessionEventsResponseResultsItemCase4Type = "agent.tool_result";
 export interface QuerySessionEventsResponseResultsItemCase4 {
   /** Always `session_event` */
-  object: string;
+  object: QuerySessionEventsResponseResultsItemCase4Object;
   id: string;
   session_id: string;
   sequence: number;
   created_at: string;
   /** Always `agent.tool_result` */
-  type: string;
+  type: QuerySessionEventsResponseResultsItemCase4Type;
   tool_use_id: string;
   tool_name: string;
   is_error: boolean;
 }
+/** Always `session_event` */
+export type QuerySessionEventsResponseResultsItemCase5Object = "session_event";
+/** Always `session.status` */
+export type QuerySessionEventsResponseResultsItemCase5Type = "session.status";
 /** One of: `requires_action`, `completed`, `failed`, `canceled`, `terminated` */
 export type QuerySessionEventsResponseResultsItemCase5Status =
   | "requires_action"
@@ -417,13 +475,13 @@ export type QuerySessionEventsResponseResultsItemCase5RequiredActionsList =
 export type QuerySessionEventsResponseResultsItemCase5Error = SessionObjectResponseError;
 export interface QuerySessionEventsResponseResultsItemCase5 {
   /** Always `session_event` */
-  object: string;
+  object: QuerySessionEventsResponseResultsItemCase5Object;
   id: string;
   session_id: string;
   sequence: number;
   created_at: string;
   /** Always `session.status` */
-  type: string;
+  type: QuerySessionEventsResponseResultsItemCase5Type;
   /** One of: `requires_action`, `completed`, `failed`, `canceled`, `terminated` */
   status: QuerySessionEventsResponseResultsItemCase5Status;
   required_actions?: QuerySessionEventsResponseResultsItemCase5RequiredActionsList | undefined;
@@ -439,9 +497,9 @@ export type QuerySessionEventsResponseResultsItem =
 export type QuerySessionEventsResponseResultsList = Array<QuerySessionEventsResponseResultsItem>;
 export interface QuerySessionEventsResponse {
   /** Always `list` */
-  object: string;
+  object: QuerySessionEventsResponseObject;
   /** Always `session_event` */
-  type: string;
+  type: QuerySessionEventsResponseType;
   session_event: unknown;
   results: QuerySessionEventsResponseResultsList;
   has_more: boolean;
@@ -598,6 +656,12 @@ export interface QuerySessionsRequest {
   /** The number of sessions to return. Maximum: 100. */
   page_size?: number | undefined;
 }
+/** Always `list` */
+export type QuerySessionsResponseObject = "list";
+/** Always `session` */
+export type QuerySessionsResponseType = "session";
+/** Always `session` */
+export type QuerySessionsResponseResultsItemObject = "session";
 /** One of: `queued`, `in_progress`, `requires_action`, `completed`, `failed`, `canceled`, `terminated` */
 export type QuerySessionsResponseResultsItemStatus =
   | "queued"
@@ -615,15 +679,22 @@ export interface QuerySessionsResponseResultsItemCreatedBy {
   type: QuerySessionsResponseResultsItemCreatedByType;
 }
 export type QuerySessionsResponseResultsItemAgentVersion = GetSessionResponseAgentVersion;
-export type QuerySessionsResponseResultsItemModelsCase0 = GetSessionResponseModelsCase0;
+/** Always `auto` */
+export type QuerySessionsResponseResultsItemModelsCase0Type = "auto";
+export interface QuerySessionsResponseResultsItemModelsCase0 {
+  /** Always `auto` */
+  type: QuerySessionsResponseResultsItemModelsCase0Type;
+}
+/** Always `pinned` */
+export type QuerySessionsResponseResultsItemModelsCase1Type = "pinned";
 export type QuerySessionsResponseResultsItemModelsCase1IdsList = Array<string | null>;
 export interface QuerySessionsResponseResultsItemModelsCase1 {
   /** Always `pinned` */
-  type: string;
+  type: QuerySessionsResponseResultsItemModelsCase1Type;
   ids: QuerySessionsResponseResultsItemModelsCase1IdsList;
 }
 export type QuerySessionsResponseResultsItemModels =
-  | GetSessionResponseModelsCase0
+  | QuerySessionsResponseResultsItemModelsCase0
   | QuerySessionsResponseResultsItemModelsCase1;
 /** One of: `approve`, `reject` */
 export type QuerySessionsResponseResultsItemRequiredActionsItemOptionsItemId = "approve" | "reject";
@@ -647,7 +718,7 @@ export type QuerySessionsResponseResultsItemChatUserEmailsList = Array<string>;
 export type QuerySessionsResponseResultsItemToolTypesList = Array<string>;
 export interface QuerySessionsResponseResultsItem {
   /** Always `session` */
-  object: string;
+  object: QuerySessionsResponseResultsItemObject;
   id: string;
   agent_id: string;
   title: string;
@@ -674,9 +745,9 @@ export interface QuerySessionsResponseResultsItem {
 export type QuerySessionsResponseResultsList = Array<QuerySessionsResponseResultsItem>;
 export interface QuerySessionsResponse {
   /** Always `list` */
-  object: string;
+  object: QuerySessionsResponseObject;
   /** Always `session` */
-  type: string;
+  type: QuerySessionsResponseType;
   session: unknown;
   /** Sessions found in this bounded scan. Access filtering can leave this array empty while has_more is true. */
   results: QuerySessionsResponseResultsList;
@@ -690,10 +761,12 @@ export type UpdateSessionRequestBodyCase0AgentId = "notion_ai" | (string & {});
 export interface UpdateSessionRequestBodyCase0AttachmentsItemFileUpload {
   id: string;
 }
+/** Always `file_upload` */
+export type UpdateSessionRequestBodyCase0AttachmentsItemType = "file_upload";
 export interface UpdateSessionRequestBodyCase0AttachmentsItem {
   file_upload: UpdateSessionRequestBodyCase0AttachmentsItemFileUpload;
   /** Always `file_upload` */
-  type?: string | undefined;
+  type?: UpdateSessionRequestBodyCase0AttachmentsItemType | (string & {}) | undefined;
   name?: string | undefined;
 }
 export type UpdateSessionRequestBodyCase0AttachmentsList =

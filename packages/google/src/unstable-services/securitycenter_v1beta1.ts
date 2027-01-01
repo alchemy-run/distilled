@@ -637,12 +637,13 @@ export type GroupOrganizationsAssetsError =
   | BadRequest
   | Conflict
   | GcpOpError;
-export const groupOrganizationsAssets: API.OperationMethod<
+export const groupOrganizationsAssets: API.PaginatedOperationMethod<
   GroupOrganizationsAssetsRequest,
   GroupAssetsResponse,
   GroupOrganizationsAssetsError,
-  GcpOpContext
-> = /*@__PURE__*/ API.make(() => ({
+  GcpOpContext,
+  GroupAssetsResponse
+> = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(25, __c3, 1) as any as S.Schema<GroupOrganizationsAssetsRequest>,
   output: __S(26, __c3, 2) as any as S.Schema<GroupAssetsResponse>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
@@ -651,7 +652,8 @@ export const groupOrganizationsAssets: API.OperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "GroupOrganizationsAssets",
-}));
+  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+})) as any;
 
 export type GroupOrganizationsSourcesFindingsError =
   | NotFound
@@ -659,12 +661,13 @@ export type GroupOrganizationsSourcesFindingsError =
   | BadRequest
   | Conflict
   | GcpOpError;
-export const groupOrganizationsSourcesFindings: API.OperationMethod<
+export const groupOrganizationsSourcesFindings: API.PaginatedOperationMethod<
   GroupOrganizationsSourcesFindingsRequest,
   GroupFindingsResponse,
   GroupOrganizationsSourcesFindingsError,
-  GcpOpContext
-> = /*@__PURE__*/ API.make(() => ({
+  GcpOpContext,
+  GroupFindingsResponse
+> = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(41, __c5, 1) as any as S.Schema<GroupOrganizationsSourcesFindingsRequest>,
   output: __S(42, __c5, 2) as any as S.Schema<GroupFindingsResponse>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
@@ -673,7 +676,8 @@ export const groupOrganizationsSourcesFindings: API.OperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "GroupOrganizationsSourcesFindings",
-}));
+  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+})) as any;
 
 export type ListOrganizationsAssetsError = NotFound | Forbidden | GcpOpError;
 export const listOrganizationsAssets: API.PaginatedOperationMethod<

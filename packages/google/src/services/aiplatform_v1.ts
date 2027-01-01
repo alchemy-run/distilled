@@ -36982,12 +36982,13 @@ export type ExportTensorboardTimeSeriesProjectsLocationsTensorboardsExperimentsR
   | Conflict
   | GcpOpError;
 /** Exports a TensorboardTimeSeries' data. Data is returned in paginated responses. */
-export const exportTensorboardTimeSeriesProjectsLocationsTensorboardsExperimentsRunsTimeSeries: API.OperationMethod<
+export const exportTensorboardTimeSeriesProjectsLocationsTensorboardsExperimentsRunsTimeSeries: API.PaginatedOperationMethod<
   ExportTensorboardTimeSeriesProjectsLocationsTensorboardsExperimentsRunsTimeSeriesRequest,
   GoogleCloudAiplatformV1ExportTensorboardTimeSeriesDataResponse,
   ExportTensorboardTimeSeriesProjectsLocationsTensorboardsExperimentsRunsTimeSeriesError,
-  GcpOpContext
-> = /*@__PURE__*/ API.make(() => ({
+  GcpOpContext,
+  GoogleCloudAiplatformV1ExportTensorboardTimeSeriesDataResponse
+> = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(
     24449,
     __c764,
@@ -37004,7 +37005,8 @@ export const exportTensorboardTimeSeriesProjectsLocationsTensorboardsExperiments
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ExportTensorboardTimeSeriesProjectsLocationsTensorboardsExperimentsRunsTimeSeries",
-}));
+  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+})) as any;
 
 export type FetchFeatureValuesProjectsLocationsFeatureOnlineStoresFeatureViewsError =
   | NotFound
@@ -50160,12 +50162,13 @@ export type SearchModelDeploymentMonitoringStatsAnomaliesProjectsLocationsModelD
   | Conflict
   | GcpOpError;
 /** Searches Model Monitoring Statistics generated within a given time window. */
-export const searchModelDeploymentMonitoringStatsAnomaliesProjectsLocationsModelDeploymentMonitoringJobs: API.OperationMethod<
+export const searchModelDeploymentMonitoringStatsAnomaliesProjectsLocationsModelDeploymentMonitoringJobs: API.PaginatedOperationMethod<
   SearchModelDeploymentMonitoringStatsAnomaliesProjectsLocationsModelDeploymentMonitoringJobsRequest,
   GoogleCloudAiplatformV1SearchModelDeploymentMonitoringStatsAnomaliesResponse,
   SearchModelDeploymentMonitoringStatsAnomaliesProjectsLocationsModelDeploymentMonitoringJobsError,
-  GcpOpContext
-> = /*@__PURE__*/ API.make(() => ({
+  GcpOpContext,
+  GoogleCloudAiplatformV1SearchModelDeploymentMonitoringStatsAnomaliesResponse
+> = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(
     99,
     __c3,
@@ -50182,7 +50185,8 @@ export const searchModelDeploymentMonitoringStatsAnomaliesProjectsLocationsModel
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "SearchModelDeploymentMonitoringStatsAnomaliesProjectsLocationsModelDeploymentMonitoringJobs",
-}));
+  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+})) as any;
 
 export type SearchNearestEntitiesProjectsLocationsFeatureOnlineStoresFeatureViewsError =
   | NotFound
@@ -50242,12 +50246,13 @@ export type SearchProjectsLocationsMigratableResourcesError =
   | Conflict
   | GcpOpError;
 /** Searches all of the resources in automl.googleapis.com, datalabeling.googleapis.com and ml.googleapis.com that can be migrated to Vertex AI's given location. */
-export const searchProjectsLocationsMigratableResources: API.OperationMethod<
+export const searchProjectsLocationsMigratableResources: API.PaginatedOperationMethod<
   SearchProjectsLocationsMigratableResourcesRequest,
   GoogleCloudAiplatformV1SearchMigratableResourcesResponse,
   SearchProjectsLocationsMigratableResourcesError,
-  GcpOpContext
-> = /*@__PURE__*/ API.make(() => ({
+  GcpOpContext,
+  GoogleCloudAiplatformV1SearchMigratableResourcesResponse
+> = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(193, __c6, 1) as any as S.Schema<SearchProjectsLocationsMigratableResourcesRequest>,
   output: __S(
     202,
@@ -50260,7 +50265,8 @@ export const searchProjectsLocationsMigratableResources: API.OperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "SearchProjectsLocationsMigratableResources",
-}));
+  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+})) as any;
 
 export type ServerStreamingPredictProjectsLocationsEndpointsError =
   | NotFound

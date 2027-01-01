@@ -653,6 +653,8 @@ export interface ListLargeFilesRequest {
   sort?: ListLargeFilesRequestSort | (string & {}) | undefined;
   xet?: string | undefined;
 }
+export type ListLargeFilesResponseBodyItemPusherType = "user";
+export type ListLargeFilesResponseBodyItemPusherPrimaryOrgType = "org";
 export type ListLargeFilesResponseBodyItemPusherPrimaryOrgPlan =
   | "team"
   | "enterprise"
@@ -668,7 +670,7 @@ export interface ListLargeFilesResponseBodyItemPusherPrimaryOrg {
   avatarUrl: string;
   fullname: string;
   name: string;
-  type: string;
+  type: ListLargeFilesResponseBodyItemPusherPrimaryOrgType;
   isHf: boolean;
   isFollowing?: boolean | undefined;
   plan?: ListLargeFilesResponseBodyItemPusherPrimaryOrgPlan | undefined;
@@ -687,7 +689,7 @@ export interface ListLargeFilesResponseBodyItemPusher {
   isHfAdmin: boolean;
   isMod: boolean;
   followerCount?: number | undefined;
-  type: string;
+  type: ListLargeFilesResponseBodyItemPusherType;
   isPro: boolean;
   isUserFollowing?: boolean | undefined;
   primaryOrg?: ListLargeFilesResponseBodyItemPusherPrimaryOrg | undefined;
@@ -1058,13 +1060,15 @@ export type ListVariablesResponseBodyMap = {
   [key: string]: ListVariablesResponseBodyValue | undefined;
 };
 export type ListVariablesResponse = ListVariablesResponseBodyMap;
+/** Returns json information about the XET file info - if the file is a xet file */
+export type ResolveFileRequestAccept = "application/vnd.xet-fileinfo+json";
 export interface ResolveFileRequest {
   namespace: string;
   repo: string;
   rev: string;
   path: string;
   range?: string | undefined;
-  accept?: string | undefined;
+  accept?: ResolveFileRequestAccept | (string & {}) | undefined;
 }
 export interface ResolveFileResponse {
   /** The XET hash of the file */
@@ -1078,13 +1082,15 @@ export interface ResolveFileResponse {
   /** The size of the file */
   size: number;
 }
+/** Returns json information about the XET file info - if the file is a xet file */
+export type ResolveFileCachedRequestAccept = "application/vnd.xet-fileinfo+json";
 export interface ResolveFileCachedRequest {
   namespace: string;
   repo: string;
   rev: string;
   path: string;
   range?: string | undefined;
-  accept?: string | undefined;
+  accept?: ResolveFileCachedRequestAccept | (string & {}) | undefined;
 }
 export interface ResolveFileCachedResponse {
   /** The XET hash of the file */

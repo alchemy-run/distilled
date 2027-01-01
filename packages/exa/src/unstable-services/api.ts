@@ -146,6 +146,8 @@ export interface CancelBatchRequest {
   /** Required beta token for the Batch API. */
   exaBeta: CancelBatchRequestExaBeta | (string & {});
 }
+/** The object type, always `batch`. */
+export type BatchObject = "batch";
 /** Lifecycle status of the batch. */
 export type BatchStatus = "in_progress" | "completed" | "cancelling" | "cancelled" | "expired";
 export interface BatchRequestCounts {
@@ -162,7 +164,7 @@ export interface Batch {
   /** Batch ID. New batch IDs are returned with the `batch_` prefix. */
   id: string;
   /** The object type, always `batch`. */
-  object: string;
+  object: BatchObject;
   status: BatchStatus;
   requestCounts: BatchRequestCounts;
   /** When the batch was created. */
@@ -188,6 +190,8 @@ export interface CreateApiKeyRequest {
   /** Spending limit per billing cycle in USD, with up to two decimal places. Omit for no budget. `null` is treated as omitted. */
   budgetDollars?: number | null | undefined;
 }
+/** The object type, always `api_key`. */
+export type ApiKeyWithSecretObject = "api_key";
 /** The secret replaced by an earlier rotation, which keeps working during its grace period. */
 export interface ApiKeyPreviousSecret {
   expiresAt: string | null;
@@ -197,7 +201,7 @@ export interface ApiKeyWithSecret {
   /** API key ID. Stays the same across rotations. Treat it as opaque. */
   id: string;
   /** The object type, always `api_key`. */
-  object: string;
+  object: ApiKeyWithSecretObject;
   /** The current secret with all but its start and end masked, for recognizing the key. `null` for keys whose secret has no redacted form. */
   redactedSecret: string | null;
   /** Display name. Not unique. */
@@ -218,6 +222,8 @@ export interface ApiKeyWithSecret {
 }
 /** Required beta token for the Batch API. */
 export type CreateBatchRequestExaBeta = "batches-2026-06-06";
+/** HTTP method of the batched request. */
+export type BatchRequestItemMethod = "POST";
 /** Target API route for the request. */
 export type BatchRequestItemUrl = "/search" | "/agent/runs";
 export type JsonValueCase3List = Array<JsonValue>;
@@ -230,7 +236,7 @@ export interface BatchRequestItem {
   /** Your unique handle for this request; keys the result and must be unique in the batch. */
   customId: string;
   /** HTTP method of the batched request. */
-  method: string;
+  method: BatchRequestItemMethod | (string & {});
   /** Target API route for the request. */
   url: BatchRequestItemUrl | (string & {});
   /** Request body for the target route. Must be a JSON object; `stream: true` is not allowed. */
@@ -256,12 +262,14 @@ export interface DeleteApiKeyRequest {
   /** Beta tokens, comma-separated. Must include `admin-api-2026-12-09`. */
   exaBeta: string;
 }
+/** The object type, always `api_key.deleted`. */
+export type DeletedApiKeyObject = "api_key.deleted";
 /** Confirmation that the API key was deleted. Requests with it are refused within seconds. */
 export interface DeletedApiKey {
   /** The ID of the deleted api_key. */
   id: string;
   /** The object type, always `api_key.deleted`. */
-  object: string;
+  object: DeletedApiKeyObject;
   /** Always `true` for a successful delete. */
   deleted: boolean;
 }
@@ -273,11 +281,13 @@ export interface DeleteBatchRequest {
   /** Required beta token for the Batch API. */
   exaBeta: DeleteBatchRequestExaBeta | (string & {});
 }
+/** The object type, always `batch.deleted`. */
+export type DeletedBatchObject = "batch.deleted";
 export interface DeletedBatch {
   /** ID of the deleted batch. */
   id: string;
   /** The object type, always `batch.deleted`. */
-  object: string;
+  object: DeletedBatchObject;
   /** Always `true` for a successful delete. */
   deleted: boolean;
 }
@@ -287,12 +297,14 @@ export interface GetApiKeyRequest {
   /** Beta tokens, comma-separated. Must include `admin-api-2026-12-09`. */
   exaBeta: string;
 }
+/** The object type, always `api_key`. */
+export type ApiKeyObject = "api_key";
 /** An API key of your team. Never includes its secret. */
 export interface ApiKey {
   /** API key ID. Stays the same across rotations. Treat it as opaque. */
   id: string;
   /** The object type, always `api_key`. */
-  object: string;
+  object: ApiKeyObject;
   /** The current secret with all but its start and end masked, for recognizing the key. `null` for keys whose secret has no redacted form. */
   redactedSecret: string | null;
   /** Display name. Not unique. */
@@ -368,17 +380,23 @@ export interface GetCostsRequest {
   /** Beta tokens, comma-separated. Must include `admin-api-2026-12-09`. */
   exaBeta: string;
 }
+/** The object type, always `list`. */
+export type CostsObject = "list";
+/** Always `user`. */
+export type UsageUserActorType = "user";
 /** A team member. */
 export interface UsageUserActor {
   /** Always `user`. */
-  type: string;
+  type: UsageUserActorType;
   /** The user ID, as stored. Treat it as opaque. */
   id: string;
 }
+/** Always `api_key`. */
+export type UsageApiKeyActorType = "api_key";
 /** A team API key, including keys a member created. */
 export interface UsageApiKeyActor {
   /** Always `api_key`. */
-  type: string;
+  type: UsageApiKeyActorType;
   /** The API key ID, as stored. Treat it as opaque. */
   id: string;
 }
@@ -409,7 +427,7 @@ export type CostsDataList = Array<CostRow>;
 /** A page of daily costs for the team. */
 export interface Costs {
   /** The object type, always `list`. */
-  object?: string | undefined;
+  object?: CostsObject | undefined;
   /** The page of results. */
   data?: CostsDataList | undefined;
   /** Whether more results exist beyond this page. */
@@ -449,6 +467,8 @@ export interface GetUsageRequest {
   /** Beta tokens, comma-separated. Must include `admin-api-2026-12-09`. */
   exaBeta: string;
 }
+/** The object type, always `list`. */
+export type UsageObject = "list";
 /** Request count for one day and group. Rows are sorted by `startTime`, then by the `groupBy` dimensions in request order. Groups with nothing to report are omitted. */
 export interface UsageRow {
   /** The midnight Pacific time (America/Los_Angeles, the billing calendar) that starts the row's day, inclusive. An RFC 3339 date-time in whole seconds with the Pacific offset in force at that midnight, such as `2026-10-01T00:00:00-07:00` for October 1 and `2026-12-01T00:00:00-08:00` for December 1. Its date is the Pacific calendar day the row covers. Unlike the API's other timestamps, which are UTC with a trailing `Z`, it keeps the Pacific offset so the date reads as the day the row covers. */
@@ -467,7 +487,7 @@ export type UsageDataList = Array<UsageRow>;
 /** A page of daily request counts for the team. */
 export interface Usage {
   /** The object type, always `list`. */
-  object: string;
+  object: UsageObject;
   /** The page of results. */
   data: UsageDataList;
   /** Whether more results exist beyond this page. */
@@ -481,12 +501,14 @@ export interface ListApiKeysRequest {
   /** Beta tokens, comma-separated. Must include `admin-api-2026-12-09`. */
   exaBeta: string;
 }
+/** The object type, always `list`. */
+export type ApiKeyListObject = "list";
 /** The page of results. */
 export type ApiKeyListDataList = Array<ApiKey>;
 /** A page of API keys. */
 export interface ApiKeyList {
   /** The object type, always `list`. */
-  object: string;
+  object: ApiKeyListObject;
   /** The page of results. */
   data: ApiKeyListDataList;
   /** Whether more results exist beyond this page. */
@@ -494,20 +516,24 @@ export interface ApiKeyList {
   /** Opaque cursor for the next page. `null` when there are no further pages. */
   nextCursor: string | null;
 }
+/** Return only completed batches, ordered by expiry. Send it on every page request when paginating. */
+export type ListBatchesRequestStatus = "completed";
 /** Required beta token for the Batch API. */
 export type ListBatchesRequestExaBeta = "batches-2026-06-06";
 export interface ListBatchesRequest {
   cursor?: string | undefined;
   limit?: number | undefined;
-  status?: string | undefined;
+  status?: ListBatchesRequestStatus | (string & {}) | undefined;
   /** Required beta token for the Batch API. */
   exaBeta: ListBatchesRequestExaBeta | (string & {});
 }
+/** The object type, always `list`. */
+export type BatchListObject = "list";
 /** The page of batches, newest first. */
 export type BatchListDataList = Array<Batch>;
 export interface BatchList {
   /** The object type, always `list`. */
-  object: string;
+  object: BatchListObject;
   /** The page of batches, newest first. */
   data: BatchListDataList;
   /** Whether there are more results */

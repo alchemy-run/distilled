@@ -5404,12 +5404,13 @@ export type GroupFoldersAssetsError =
   | SecurityCommandCenterLegacyDisabled
   | ServiceDisabled
   | GcpOpError;
-export const groupFoldersAssets: API.OperationMethod<
+export const groupFoldersAssets: API.PaginatedOperationMethod<
   GroupFoldersAssetsRequest,
   GroupAssetsResponse,
   GroupFoldersAssetsError,
-  GcpOpContext
-> = /*@__PURE__*/ API.make(() => ({
+  GcpOpContext,
+  GroupAssetsResponse
+> = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(5952, __c186, 0) as any as S.Schema<GroupFoldersAssetsRequest>,
   output: __S(6017, __c188, 1) as any as S.Schema<GroupAssetsResponse>,
   errors: [
@@ -5425,7 +5426,8 @@ export const groupFoldersAssets: API.OperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "GroupFoldersAssets",
-}));
+  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+})) as any;
 
 export type GroupFoldersSourcesFindingsError =
   | NotFound
@@ -5435,12 +5437,13 @@ export type GroupFoldersSourcesFindingsError =
   | SecurityCommandCenterLegacyDisabled
   | ServiceDisabled
   | GcpOpError;
-export const groupFoldersSourcesFindings: API.OperationMethod<
+export const groupFoldersSourcesFindings: API.PaginatedOperationMethod<
   GroupFoldersSourcesFindingsRequest,
   GroupFindingsResponse,
   GroupFoldersSourcesFindingsError,
-  GcpOpContext
-> = /*@__PURE__*/ API.make(() => ({
+  GcpOpContext,
+  GroupFindingsResponse
+> = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(6080, __c190, 0) as any as S.Schema<GroupFoldersSourcesFindingsRequest>,
   output: __S(6113, __c191, 1) as any as S.Schema<GroupFindingsResponse>,
   errors: [
@@ -5456,7 +5459,8 @@ export const groupFoldersSourcesFindings: API.OperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "GroupFoldersSourcesFindings",
-}));
+  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+})) as any;
 
 export type GroupOrganizationsAssetsError =
   | NotFound
@@ -5466,12 +5470,13 @@ export type GroupOrganizationsAssetsError =
   | SecurityCommandCenterLegacyDisabled
   | ServiceDisabled
   | GcpOpError;
-export const groupOrganizationsAssets: API.OperationMethod<
+export const groupOrganizationsAssets: API.PaginatedOperationMethod<
   GroupOrganizationsAssetsRequest,
   GroupAssetsResponse,
   GroupOrganizationsAssetsError,
-  GcpOpContext
-> = /*@__PURE__*/ API.make(() => ({
+  GcpOpContext,
+  GroupAssetsResponse
+> = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(6144, __c192, 0) as any as S.Schema<GroupOrganizationsAssetsRequest>,
   output: __S(6017, __c188, 1) as any as S.Schema<GroupAssetsResponse>,
   errors: [
@@ -5487,7 +5492,8 @@ export const groupOrganizationsAssets: API.OperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "GroupOrganizationsAssets",
-}));
+  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+})) as any;
 
 export type GroupOrganizationsSourcesFindingsError =
   | NotFound
@@ -5497,12 +5503,13 @@ export type GroupOrganizationsSourcesFindingsError =
   | SecurityCommandCenterLegacyDisabled
   | ServiceDisabled
   | GcpOpError;
-export const groupOrganizationsSourcesFindings: API.OperationMethod<
+export const groupOrganizationsSourcesFindings: API.PaginatedOperationMethod<
   GroupOrganizationsSourcesFindingsRequest,
   GroupFindingsResponse,
   GroupOrganizationsSourcesFindingsError,
-  GcpOpContext
-> = /*@__PURE__*/ API.make(() => ({
+  GcpOpContext,
+  GroupFindingsResponse
+> = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(6176, __c193, 0) as any as S.Schema<GroupOrganizationsSourcesFindingsRequest>,
   output: __S(6113, __c191, 1) as any as S.Schema<GroupFindingsResponse>,
   errors: [
@@ -5518,7 +5525,8 @@ export const groupOrganizationsSourcesFindings: API.OperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "GroupOrganizationsSourcesFindings",
-}));
+  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+})) as any;
 
 export type GroupProjectsAssetsError =
   | NotFound
@@ -5528,12 +5536,13 @@ export type GroupProjectsAssetsError =
   | SecurityCommandCenterLegacyDisabled
   | ServiceDisabled
   | GcpOpError;
-export const groupProjectsAssets: API.OperationMethod<
+export const groupProjectsAssets: API.PaginatedOperationMethod<
   GroupProjectsAssetsRequest,
   GroupAssetsResponse,
   GroupProjectsAssetsError,
-  GcpOpContext
-> = /*@__PURE__*/ API.make(() => ({
+  GcpOpContext,
+  GroupAssetsResponse
+> = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(6208, __c194, 0) as any as S.Schema<GroupProjectsAssetsRequest>,
   output: __S(6017, __c188, 1) as any as S.Schema<GroupAssetsResponse>,
   errors: [
@@ -5549,7 +5558,8 @@ export const groupProjectsAssets: API.OperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "GroupProjectsAssets",
-}));
+  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+})) as any;
 
 export type GroupProjectsSourcesFindingsError =
   | NotFound
@@ -5559,12 +5569,13 @@ export type GroupProjectsSourcesFindingsError =
   | SecurityCommandCenterLegacyDisabled
   | ServiceDisabled
   | GcpOpError;
-export const groupProjectsSourcesFindings: API.OperationMethod<
+export const groupProjectsSourcesFindings: API.PaginatedOperationMethod<
   GroupProjectsSourcesFindingsRequest,
   GroupFindingsResponse,
   GroupProjectsSourcesFindingsError,
-  GcpOpContext
-> = /*@__PURE__*/ API.make(() => ({
+  GcpOpContext,
+  GroupFindingsResponse
+> = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(6240, __c195, 0) as any as S.Schema<GroupProjectsSourcesFindingsRequest>,
   output: __S(6113, __c191, 1) as any as S.Schema<GroupFindingsResponse>,
   errors: [
@@ -5580,7 +5591,8 @@ export const groupProjectsSourcesFindings: API.OperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "GroupProjectsSourcesFindings",
-}));
+  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+})) as any;
 
 export type ListDescendantFoldersEventThreatDetectionSettingsCustomModulesError =
   | NotFound

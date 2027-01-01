@@ -14638,12 +14638,13 @@ export type SearchLiteProjectsLocationsCollectionsDataStoresServingConfigsError 
   | Conflict
   | GcpOpError;
 /** Performs a search. Similar to the SearchService.Search method, but a lite version that allows API key for authentication, where OAuth and IAM checks are not required. Only public website search is supported by this method. If data stores and engines not associated with public website search are specified, a `FAILED_PRECONDITION` error is returned. This method can be used for easy onboarding without having to implement an authentication backend. However, it is strongly recommended to use SearchService.Search instead with required OAuth and IAM checks to provide better data security. */
-export const searchLiteProjectsLocationsCollectionsDataStoresServingConfigs: API.OperationMethod<
+export const searchLiteProjectsLocationsCollectionsDataStoresServingConfigs: API.PaginatedOperationMethod<
   SearchLiteProjectsLocationsCollectionsDataStoresServingConfigsRequest,
   GoogleCloudDiscoveryengineV1betaSearchResponse,
   SearchLiteProjectsLocationsCollectionsDataStoresServingConfigsError,
-  GcpOpContext
-> = /*@__PURE__*/ API.make(() => ({
+  GcpOpContext,
+  GoogleCloudDiscoveryengineV1betaSearchResponse
+> = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(
     6880,
     __c215,
@@ -14656,7 +14657,8 @@ export const searchLiteProjectsLocationsCollectionsDataStoresServingConfigs: API
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "SearchLiteProjectsLocationsCollectionsDataStoresServingConfigs",
-}));
+  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+})) as any;
 
 export type SearchLiteProjectsLocationsCollectionsEnginesServingConfigsError =
   | NotFound
@@ -14665,12 +14667,13 @@ export type SearchLiteProjectsLocationsCollectionsEnginesServingConfigsError =
   | Conflict
   | GcpOpError;
 /** Performs a search. Similar to the SearchService.Search method, but a lite version that allows API key for authentication, where OAuth and IAM checks are not required. Only public website search is supported by this method. If data stores and engines not associated with public website search are specified, a `FAILED_PRECONDITION` error is returned. This method can be used for easy onboarding without having to implement an authentication backend. However, it is strongly recommended to use SearchService.Search instead with required OAuth and IAM checks to provide better data security. */
-export const searchLiteProjectsLocationsCollectionsEnginesServingConfigs: API.OperationMethod<
+export const searchLiteProjectsLocationsCollectionsEnginesServingConfigs: API.PaginatedOperationMethod<
   SearchLiteProjectsLocationsCollectionsEnginesServingConfigsRequest,
   GoogleCloudDiscoveryengineV1betaSearchResponse,
   SearchLiteProjectsLocationsCollectionsEnginesServingConfigsError,
-  GcpOpContext
-> = /*@__PURE__*/ API.make(() => ({
+  GcpOpContext,
+  GoogleCloudDiscoveryengineV1betaSearchResponse
+> = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(
     6976,
     __c218,
@@ -14683,7 +14686,8 @@ export const searchLiteProjectsLocationsCollectionsEnginesServingConfigs: API.Op
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "SearchLiteProjectsLocationsCollectionsEnginesServingConfigs",
-}));
+  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+})) as any;
 
 export type SearchLiteProjectsLocationsDataStoresServingConfigsError =
   | NotFound
@@ -14692,12 +14696,13 @@ export type SearchLiteProjectsLocationsDataStoresServingConfigsError =
   | Conflict
   | GcpOpError;
 /** Performs a search. Similar to the SearchService.Search method, but a lite version that allows API key for authentication, where OAuth and IAM checks are not required. Only public website search is supported by this method. If data stores and engines not associated with public website search are specified, a `FAILED_PRECONDITION` error is returned. This method can be used for easy onboarding without having to implement an authentication backend. However, it is strongly recommended to use SearchService.Search instead with required OAuth and IAM checks to provide better data security. */
-export const searchLiteProjectsLocationsDataStoresServingConfigs: API.OperationMethod<
+export const searchLiteProjectsLocationsDataStoresServingConfigs: API.PaginatedOperationMethod<
   SearchLiteProjectsLocationsDataStoresServingConfigsRequest,
   GoogleCloudDiscoveryengineV1betaSearchResponse,
   SearchLiteProjectsLocationsDataStoresServingConfigsError,
-  GcpOpContext
-> = /*@__PURE__*/ API.make(() => ({
+  GcpOpContext,
+  GoogleCloudDiscoveryengineV1betaSearchResponse
+> = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(
     7008,
     __c219,
@@ -14710,7 +14715,8 @@ export const searchLiteProjectsLocationsDataStoresServingConfigs: API.OperationM
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "SearchLiteProjectsLocationsDataStoresServingConfigs",
-}));
+  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+})) as any;
 
 export type SearchProjectsLocationsCollectionsDataStoresServingConfigsError =
   | NotFound
@@ -14719,12 +14725,13 @@ export type SearchProjectsLocationsCollectionsDataStoresServingConfigsError =
   | Conflict
   | GcpOpError;
 /** Performs a search. */
-export const searchProjectsLocationsCollectionsDataStoresServingConfigs: API.OperationMethod<
+export const searchProjectsLocationsCollectionsDataStoresServingConfigs: API.PaginatedOperationMethod<
   SearchProjectsLocationsCollectionsDataStoresServingConfigsRequest,
   GoogleCloudDiscoveryengineV1betaSearchResponse,
   SearchProjectsLocationsCollectionsDataStoresServingConfigsError,
-  GcpOpContext
-> = /*@__PURE__*/ API.make(() => ({
+  GcpOpContext,
+  GoogleCloudDiscoveryengineV1betaSearchResponse
+> = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(
     7040,
     __c220,
@@ -14737,7 +14744,8 @@ export const searchProjectsLocationsCollectionsDataStoresServingConfigs: API.Ope
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "SearchProjectsLocationsCollectionsDataStoresServingConfigs",
-}));
+  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+})) as any;
 
 export type SearchProjectsLocationsCollectionsEnginesServingConfigsError =
   | NotFound
@@ -14746,12 +14754,13 @@ export type SearchProjectsLocationsCollectionsEnginesServingConfigsError =
   | Conflict
   | GcpOpError;
 /** Performs a search. */
-export const searchProjectsLocationsCollectionsEnginesServingConfigs: API.OperationMethod<
+export const searchProjectsLocationsCollectionsEnginesServingConfigs: API.PaginatedOperationMethod<
   SearchProjectsLocationsCollectionsEnginesServingConfigsRequest,
   GoogleCloudDiscoveryengineV1betaSearchResponse,
   SearchProjectsLocationsCollectionsEnginesServingConfigsError,
-  GcpOpContext
-> = /*@__PURE__*/ API.make(() => ({
+  GcpOpContext,
+  GoogleCloudDiscoveryengineV1betaSearchResponse
+> = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(
     7072,
     __c221,
@@ -14764,7 +14773,8 @@ export const searchProjectsLocationsCollectionsEnginesServingConfigs: API.Operat
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "SearchProjectsLocationsCollectionsEnginesServingConfigs",
-}));
+  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+})) as any;
 
 export type SearchProjectsLocationsDataStoresServingConfigsError =
   | NotFound
@@ -14773,12 +14783,13 @@ export type SearchProjectsLocationsDataStoresServingConfigsError =
   | Conflict
   | GcpOpError;
 /** Performs a search. */
-export const searchProjectsLocationsDataStoresServingConfigs: API.OperationMethod<
+export const searchProjectsLocationsDataStoresServingConfigs: API.PaginatedOperationMethod<
   SearchProjectsLocationsDataStoresServingConfigsRequest,
   GoogleCloudDiscoveryengineV1betaSearchResponse,
   SearchProjectsLocationsDataStoresServingConfigsError,
-  GcpOpContext
-> = /*@__PURE__*/ API.make(() => ({
+  GcpOpContext,
+  GoogleCloudDiscoveryengineV1betaSearchResponse
+> = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(
     7104,
     __c222,
@@ -14791,7 +14802,8 @@ export const searchProjectsLocationsDataStoresServingConfigs: API.OperationMetho
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "SearchProjectsLocationsDataStoresServingConfigs",
-}));
+  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+})) as any;
 
 export type SetDedicatedCrawlRateProjectsLocationsError =
   | NotFound

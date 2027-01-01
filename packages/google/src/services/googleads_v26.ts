@@ -30170,12 +30170,13 @@ export type GenerateKeywordIdeasCustomersError =
   | Conflict
   | GcpOpError;
 /** Returns a list of keyword ideas. List of thrown errors: [AuthenticationError]() [AuthorizationError]() [CollectionSizeError]() [HeaderError]() [InternalError]() [KeywordPlanIdeaError]() [QuotaError]() [RequestError]() */
-export const generateKeywordIdeasCustomers: API.OperationMethod<
+export const generateKeywordIdeasCustomers: API.PaginatedOperationMethod<
   GenerateKeywordIdeasCustomersRequest,
   GoogleAdsGoogleadsV26Services__GenerateKeywordIdeaResponse,
   GenerateKeywordIdeasCustomersError,
-  GcpOpContext
-> = /*@__PURE__*/ API.make(() => ({
+  GcpOpContext,
+  GoogleAdsGoogleadsV26Services__GenerateKeywordIdeaResponse
+> = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(4900, __c153, 4) as any as S.Schema<GenerateKeywordIdeasCustomersRequest>,
   output: __S(
     4907,
@@ -30188,7 +30189,8 @@ export const generateKeywordIdeasCustomers: API.OperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "GenerateKeywordIdeasCustomers",
-}));
+  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+})) as any;
 
 export type GeneratePMaxDraftCampaignCustomersSmartCampaignSettingsError =
   | NotFound
@@ -33526,12 +33528,13 @@ export type SearchCustomersGoogleAdsError =
   | Conflict
   | GcpOpError;
 /** Returns all rows that match the search query. Uses pagination (`next_page_token`) with up to 10,000 rows per page. For result sets larger than 10,000 rows, prefer GoogleAdsService.SearchStream. To build and validate queries, use the [Google Ads Query Builder](https://developers.google.com/google-ads/api/fields/latest/overview_query_builder). List of thrown errors: [AuthenticationError]() [AuthorizationError]() [ChangeEventError]() [ChangeStatusError]() [ClickViewError]() [HeaderError]() [InternalError]() [QueryError]() [QuotaError]() [RequestError]() */
-export const searchCustomersGoogleAds: API.OperationMethod<
+export const searchCustomersGoogleAds: API.PaginatedOperationMethod<
   SearchCustomersGoogleAdsRequest,
   GoogleAdsGoogleadsV26Services__SearchGoogleAdsResponse,
   SearchCustomersGoogleAdsError,
-  GcpOpContext
-> = /*@__PURE__*/ API.make(() => ({
+  GcpOpContext,
+  GoogleAdsGoogleadsV26Services__SearchGoogleAdsResponse
+> = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(2754, __c86, 2) as any as S.Schema<SearchCustomersGoogleAdsRequest>,
   output: __S(
     2755,
@@ -33544,16 +33547,18 @@ export const searchCustomersGoogleAds: API.OperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "SearchCustomersGoogleAds",
-}));
+  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+})) as any;
 
 export type SearchGoogleAdsFieldsError = NotFound | Forbidden | BadRequest | Conflict | GcpOpError;
 /** Returns all fields that match the search query. List of thrown errors: [AuthenticationError]() [AuthorizationError]() [HeaderError]() [InternalError]() [QueryError]() [QuotaError]() [RequestError]() */
-export const searchGoogleAdsFields: API.OperationMethod<
+export const searchGoogleAdsFields: API.PaginatedOperationMethod<
   SearchGoogleAdsFieldsRequest,
   GoogleAdsGoogleadsV26Services__SearchGoogleAdsFieldsResponse,
   SearchGoogleAdsFieldsError,
-  GcpOpContext
-> = /*@__PURE__*/ API.make(() => ({
+  GcpOpContext,
+  GoogleAdsGoogleadsV26Services__SearchGoogleAdsFieldsResponse
+> = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(3073, __c96, 1) as any as S.Schema<SearchGoogleAdsFieldsRequest>,
   output: __S(
     3075,
@@ -33566,7 +33571,8 @@ export const searchGoogleAdsFields: API.OperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "SearchGoogleAdsFields",
-}));
+  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+})) as any;
 
 export type SearchStreamCustomersGoogleAdsError =
   | NotFound

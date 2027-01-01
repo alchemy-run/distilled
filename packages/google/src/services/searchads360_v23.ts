@@ -23359,12 +23359,13 @@ export type SearchCustomersSearchAds360Error =
   | Conflict
   | GcpOpError;
 /** Returns all rows that match the search query. List of thrown errors: [AuthenticationError]() [AuthorizationError]() [ChangeEventError]() [ChangeStatusError]() [ClickViewError]() [HeaderError]() [InternalError]() [QueryError]() [QuotaError]() [RequestError]() */
-export const searchCustomersSearchAds360: API.OperationMethod<
+export const searchCustomersSearchAds360: API.PaginatedOperationMethod<
   SearchCustomersSearchAds360Request,
   GoogleAdsSearchads360V23Services__SearchSearchAds360Response,
   SearchCustomersSearchAds360Error,
-  GcpOpContext
-> = /*@__PURE__*/ API.make(() => ({
+  GcpOpContext,
+  GoogleAdsSearchads360V23Services__SearchSearchAds360Response
+> = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(10210, __c319, 2) as any as S.Schema<SearchCustomersSearchAds360Request>,
   output: __S(
     10443,
@@ -23377,7 +23378,8 @@ export const searchCustomersSearchAds360: API.OperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "SearchCustomersSearchAds360",
-}));
+  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+})) as any;
 
 export type SearchSearchAds360FieldsError =
   | NotFound
@@ -23386,12 +23388,13 @@ export type SearchSearchAds360FieldsError =
   | Conflict
   | GcpOpError;
 /** Returns all fields that match the search [query](https://developers.google.com/search-ads/reporting/concepts/field-service#use_a_query_to_get_field_details). List of thrown errors: [AuthenticationError]() [AuthorizationError]() [HeaderError]() [InternalError]() [QueryError]() [QuotaError]() [RequestError]() */
-export const searchSearchAds360Fields: API.OperationMethod<
+export const searchSearchAds360Fields: API.PaginatedOperationMethod<
   SearchSearchAds360FieldsRequest,
   GoogleAdsSearchads360V23Services__SearchSearchAds360FieldsResponse,
   SearchSearchAds360FieldsError,
-  GcpOpContext
-> = /*@__PURE__*/ API.make(() => ({
+  GcpOpContext,
+  GoogleAdsSearchads360V23Services__SearchSearchAds360FieldsResponse
+> = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(10529, __c329, 1) as any as S.Schema<SearchSearchAds360FieldsRequest>,
   output: __S(
     10531,
@@ -23404,7 +23407,8 @@ export const searchSearchAds360Fields: API.OperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "SearchSearchAds360Fields",
-}));
+  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+})) as any;
 
 export type SuggestGeoTargetConstantsError =
   | NotFound

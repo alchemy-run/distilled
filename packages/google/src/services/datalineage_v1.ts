@@ -777,12 +777,13 @@ export type BatchSearchLinkProcessesProjectsLocationsError =
   | Conflict
   | GcpOpError;
 /** Retrieve information about LineageProcesses associated with specific links. LineageProcesses are transformation pipelines that result in data flowing from **source** to **target** assets. Links between assets represent this operation. If you have specific link names, you can use this method to verify which LineageProcesses contribute to creating those links. See the SearchLinks method for more information on how to retrieve link name. You can retrieve the LineageProcess information in every project where you have the `datalineage.events.get` permission. The project provided in the URL is used for Billing and Quota. */
-export const batchSearchLinkProcessesProjectsLocations: API.OperationMethod<
+export const batchSearchLinkProcessesProjectsLocations: API.PaginatedOperationMethod<
   BatchSearchLinkProcessesProjectsLocationsRequest,
   GoogleCloudDatacatalogLineageV1BatchSearchLinkProcessesResponse,
   BatchSearchLinkProcessesProjectsLocationsError,
-  GcpOpContext
-> = /*@__PURE__*/ API.make(() => ({
+  GcpOpContext,
+  GoogleCloudDatacatalogLineageV1BatchSearchLinkProcessesResponse
+> = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(401, __c25, 1) as any as S.Schema<BatchSearchLinkProcessesProjectsLocationsRequest>,
   output: __S(
     406,
@@ -795,7 +796,8 @@ export const batchSearchLinkProcessesProjectsLocations: API.OperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "BatchSearchLinkProcessesProjectsLocations",
-}));
+  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+})) as any;
 
 export type CancelProjectsLocationsOperationsError =
   | NotFound
@@ -1426,12 +1428,13 @@ export type SearchLinksProjectsLocationsError =
   | Conflict
   | GcpOpError;
 /** Retrieve a list of links connected to a specific asset. Links represent the data flow between **source** (upstream) and **target** (downstream) assets in transformation pipelines. Links are stored in the same project as the Lineage Events that create them. You can retrieve links in every project where you have the `datalineage.events.get` permission. The project provided in the URL is used for Billing and Quota. */
-export const searchLinksProjectsLocations: API.OperationMethod<
+export const searchLinksProjectsLocations: API.PaginatedOperationMethod<
   SearchLinksProjectsLocationsRequest,
   GoogleCloudDatacatalogLineageV1SearchLinksResponse,
   SearchLinksProjectsLocationsError,
-  GcpOpContext
-> = /*@__PURE__*/ API.make(() => ({
+  GcpOpContext,
+  GoogleCloudDatacatalogLineageV1SearchLinksResponse
+> = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(385, __c24, 1) as any as S.Schema<SearchLinksProjectsLocationsRequest>,
   output: __S(388, __c24, 4) as any as S.Schema<GoogleCloudDatacatalogLineageV1SearchLinksResponse>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
@@ -1440,7 +1443,8 @@ export const searchLinksProjectsLocations: API.OperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "SearchLinksProjectsLocations",
-}));
+  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+})) as any;
 
 // Schema builders: each runs one schema initializer, on that schema's first use.
 function __c0(j: number): any {

@@ -5448,12 +5448,13 @@ export type SearchResourcesProjectsLocationsError =
   | ApiHubNotProvisioned
   | GcpOpError;
 /** Search across API-Hub resources. */
-export const searchResourcesProjectsLocations: API.OperationMethod<
+export const searchResourcesProjectsLocations: API.PaginatedOperationMethod<
   SearchResourcesProjectsLocationsRequest,
   GoogleCloudApihubV1SearchResourcesResponse,
   SearchResourcesProjectsLocationsError,
-  GcpOpContext
-> = /*@__PURE__*/ API.make(() => ({
+  GcpOpContext,
+  GoogleCloudApihubV1SearchResourcesResponse
+> = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(161, __c5, 1) as any as S.Schema<SearchResourcesProjectsLocationsRequest>,
   output: __S(165, __c5, 5) as any as S.Schema<GoogleCloudApihubV1SearchResourcesResponse>,
   errors: [NotFound, Forbidden, BadRequest, Conflict, ApiHubNotProvisioned],
@@ -5462,7 +5463,8 @@ export const searchResourcesProjectsLocations: API.OperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "SearchResourcesProjectsLocations",
-}));
+  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+})) as any;
 
 export type UpdateStyleGuideProjectsLocationsPluginsError =
   | NotFound

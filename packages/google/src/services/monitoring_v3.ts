@@ -3603,12 +3603,13 @@ export type QueryProjectsTimeSeriesError =
   | Conflict
   | GcpOpError;
 /** Queries time series by using Monitoring Query Language (MQL). We recommend using PromQL instead of MQL. For more information about the status of MQL, see the MQL deprecation notice (https://cloud.google.com/stackdriver/docs/deprecations/mql). */
-export const queryProjectsTimeSeries: API.OperationMethod<
+export const queryProjectsTimeSeries: API.PaginatedOperationMethod<
   QueryProjectsTimeSeriesRequest,
   QueryTimeSeriesResponse,
   QueryProjectsTimeSeriesError,
-  GcpOpContext
-> = /*@__PURE__*/ API.make(() => ({
+  GcpOpContext,
+  QueryTimeSeriesResponse
+> = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(2241, __c70, 1) as any as S.Schema<QueryProjectsTimeSeriesRequest>,
   output: __S(2252, __c70, 12) as any as S.Schema<QueryTimeSeriesResponse>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
@@ -3617,7 +3618,8 @@ export const queryProjectsTimeSeries: API.OperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "QueryProjectsTimeSeries",
-}));
+  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+})) as any;
 
 export type SendVerificationCodeProjectsNotificationChannelsError =
   | NotFound
