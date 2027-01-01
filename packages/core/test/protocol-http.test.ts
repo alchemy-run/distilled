@@ -2,7 +2,7 @@ import * as Effect from "effect/Effect";
 import * as Redacted from "effect/Redacted";
 import { describe, expect, test } from "vitest";
 import { InvalidInput } from "../src/errors.ts";
-import { buildRequest, mapKeys } from "../src/protocol-http.ts";
+import { buildRequest, mapKeys, originFromConfig } from "../src/protocol-http.ts";
 import { SensitiveValue, wrapSensitive } from "../src/protocol-rest.ts";
 import * as S from "../src/schema.ts";
 import * as T from "../src/trait.ts";
@@ -537,5 +537,31 @@ describe("key dictionary spellings", () => {
       id: "1",
       scriptName: "w",
     });
+  });
+});
+
+describe("originFromConfig", () => {
+  const refusal = (value: string) => {
+    const origin = originFromConfig("Base URL", value);
+    return typeof origin === "string" ? origin : origin.message;
+  };
+
+  test("a refusal quotes the value without its user and password", () => {
+    for (const [value, quoted] of [
+      ["https://admin:hunter2@acme.com", "https://acme.com"],
+      ["https://hunter2@acme.com/api", "https://acme.com/api"],
+      ["admin:hunter2@acme.com", "acme.com"],
+      ["https://admin:hunter2@acme.com:port", "https://acme.com:port"],
+      ["https://admin:hun/ter2@acme.com", "https://acme.com"],
+      ["https://admin:hun@ter2@acme.com", "https://acme.com"],
+      ["ftp://admin:hunter2@acme.com", "ftp://acme.com"],
+    ] as const) {
+      expect(refusal(value)).toContain(`Base URL ${JSON.stringify(quoted)} `);
+      expect(refusal(value)).not.toMatch(/admin|hun|ter2/);
+    }
+  });
+
+  test("a refusal keeps a path that starts with @", () => {
+    expect(refusal("https://mastodon.social/@me")).toContain('"https://mastodon.social/@me"');
   });
 });
