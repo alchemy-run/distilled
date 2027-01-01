@@ -12815,7 +12815,7 @@ export const cancelDeployment: API.OperationMethod<
   VercelOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(224, __c7, 0) as any as S.Schema<CancelDeploymentRequest>,
-  output: __S(264, __c8, 8) as any as S.Schema<CancelDeploymentResponse>,
+  output: __S(388, __c12, 4) as any as S.Schema<CancelDeploymentResponse>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: VercelServiceErrors,
   protocol: VercelProtocol,
@@ -12838,8 +12838,8 @@ export const createDeployment: API.OperationMethod<
   CreateDeploymentError,
   VercelOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(355, __c11, 3) as any as S.Schema<CreateDeploymentRequest>,
-  output: __S(356, __c11, 4) as any as S.Schema<CreateDeploymentResponse>,
+  input: __S(622, __c19, 14) as any as S.Schema<CreateDeploymentRequest>,
+  output: __S(624, __c19, 16) as any as S.Schema<CreateDeploymentResponse>,
   errors: [BadRequest, PaymentRequired, Forbidden, NotFound, Conflict],
   serviceErrors: VercelServiceErrors,
   protocol: VercelProtocol,
@@ -12856,8 +12856,8 @@ export const deleteDeployment: API.OperationMethod<
   DeleteDeploymentError,
   VercelOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(384, __c12, 0) as any as S.Schema<DeleteDeploymentRequest>,
-  output: __S(385, __c12, 1) as any as S.Schema<DeleteDeploymentResponse>,
+  input: __S(704, __c22, 0) as any as S.Schema<DeleteDeploymentRequest>,
+  output: __S(705, __c22, 1) as any as S.Schema<DeleteDeploymentResponse>,
   errors: [BadRequest, Forbidden, NotFound, Conflict],
   serviceErrors: VercelServiceErrors,
   protocol: VercelProtocol,
@@ -12874,8 +12874,8 @@ export const getDeployment: API.OperationMethod<
   GetDeploymentError,
   VercelOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(416, __c13, 0) as any as S.Schema<GetDeploymentRequest>,
-  output: __S(417, __c13, 1) as any as S.Schema<GetDeploymentResponse>,
+  input: __S(736, __c23, 0) as any as S.Schema<GetDeploymentRequest>,
+  output: __S(739, __c23, 3) as any as S.Schema<GetDeploymentResponse>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: VercelServiceErrors,
   protocol: VercelProtocol,
@@ -12893,7 +12893,7 @@ export const getDeploymentEvents: API.OperationMethod<
   VercelOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(0, __c0, 0) as any as S.Schema<GetDeploymentEventsRequest>,
-  output: __S(2, __c0, 2) as any as S.Schema<GetDeploymentEventsResponse>,
+  output: __S(10, __c0, 10) as any as S.Schema<GetDeploymentEventsResponse>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: VercelServiceErrors,
   protocol: VercelProtocol,
@@ -12934,7 +12934,7 @@ export const getDeployments: API.OperationMethod<
   VercelOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(96, __c3, 0) as any as S.Schema<GetDeploymentsRequest>,
-  output: __S(107, __c3, 11) as any as S.Schema<GetDeploymentsResponse>,
+  output: __S(104, __c3, 8) as any as S.Schema<GetDeploymentsResponse>,
   errors: [BadRequest, Forbidden, NotFound, UnprocessableEntity],
   serviceErrors: VercelServiceErrors,
   protocol: VercelProtocol,
@@ -12973,7 +12973,7 @@ export const updateIntegrationDeploymentAction: API.OperationMethod<
   UpdateIntegrationDeploymentActionError,
   VercelOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(161, __c5, 1) as any as S.Schema<UpdateIntegrationDeploymentActionRequest>,
+  input: __S(172, __c5, 12) as any as S.Schema<UpdateIntegrationDeploymentActionRequest>,
   output: __S(64, __c2, 0) as any as S.Schema<UpdateIntegrationDeploymentActionResponse>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: VercelServiceErrors,
@@ -12992,7 +12992,7 @@ export const uploadFile: API.OperationMethod<
   VercelOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(192, __c6, 0) as any as S.Schema<UploadFileRequest>,
-  output: __S(193, __c6, 1) as any as S.Schema<UploadFileResponse>,
+  output: __S(195, __c6, 3) as any as S.Schema<UploadFileResponse>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: VercelServiceErrors,
   protocol: VercelProtocol,
@@ -13014,7 +13014,7 @@ function __c0(j: number): any {
           name: S.optional(S.String.pipe(T.Query())),
           since: S.optional(S.Number.pipe(T.Query())),
           until: S.optional(S.Number.pipe(T.Query())),
-          statusCode: S.optional(S.Unknown.pipe(T.Query())),
+          statusCode: S.optional(__S(640, __c20, 0).pipe(T.Query())),
           delimiter: S.optional(S.Number.pipe(T.Query())),
           builds: S.optional(S.Number.pipe(T.Query())),
           teamId: S.optional(S.String.pipe(T.Query())),
@@ -13022,9 +13022,97 @@ function __c0(j: number): any {
         }).pipe(T.Http({ method: "GET", uri: "/v3/deployments/{idOrUrl}/events", code: 200 })),
       ).annotate({ identifier: "GetDeploymentEventsRequest" });
     case 1:
-      return S.Array(S.Unknown);
+      return S.suspend(() =>
+        S.Struct({
+          entrypoint: S.optional(S.String),
+          name: S.String,
+          path: S.optional(S.String),
+          readyState: S.optional(S.String),
+          serviceName: S.optional(S.String),
+          step: S.optional(S.String),
+          type: S.String,
+        }),
+      ).annotate({ identifier: "GetDeploymentEventsResponseBodyItemCase0PayloadInfo" });
     case 2:
-      return S.suspend(() => __S(1, __c0, 1).pipe(T.RawResponseRoot())).annotate({
+      return S.suspend(() =>
+        S.Struct({
+          cacheId: S.optional(S.String),
+          clientIp: S.optional(S.String),
+          host: S.String,
+          lambdaRegion: S.optional(S.String),
+          method: S.String,
+          path: S.optional(S.String),
+          pathType: S.optional(S.String),
+          pathTypeVariant: S.optional(S.String),
+          referer: S.optional(S.String),
+          region: S.optional(S.String),
+          responseByteSize: S.optional(S.Number),
+          scheme: S.optional(S.String),
+          statusCode: S.optional(S.Number),
+          timestamp: S.Number,
+          userAgent: S.optional(__S(480, __c15, 0)),
+          vercelCache: S.optional(S.String),
+          vercelId: S.optional(S.String),
+          wafAction: S.optional(S.String),
+          wafRuleId: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "GetDeploymentEventsResponseBodyItemCase0PayloadProxy" });
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          created: S.optional(S.Number),
+          date: S.Number,
+          deploymentId: S.String,
+          id: S.String,
+          info: S.optional(__S(1, __c0, 1)),
+          proxy: S.optional(__S(2, __c0, 2)),
+          requestId: S.optional(S.String),
+          serial: S.String,
+          statusCode: S.optional(S.Number),
+          text: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "GetDeploymentEventsResponseBodyItemCase0Payload" });
+    case 4:
+      return S.suspend(() =>
+        S.Struct({
+          created: S.Number,
+          payload: __S(3, __c0, 3),
+          type: S.String,
+        }),
+      ).annotate({ identifier: "GetDeploymentEventsResponseBodyItemCase0" });
+    case 5:
+      return S.suspend(() =>
+        S.Struct({
+          created: S.Number,
+          date: S.Number,
+          deploymentId: S.String,
+          id: S.String,
+          info: __S(1, __c0, 1),
+          level: S.optional(S.String),
+          serial: S.String,
+          text: S.optional(S.String),
+          type: S.String,
+        }),
+      ).annotate({ identifier: "GetDeploymentEventsResponseBodyItemCase1" });
+    case 6:
+      return S.suspend(() =>
+        S.Struct({
+          date: S.Number,
+          deploymentId: S.String,
+          type: S.String,
+          alias: __S(480, __c15, 0),
+          aliasError: S.NullOr(__S(448, __c14, 0)),
+          aliasWarning: S.NullOr(__S(416, __c13, 0)),
+        }),
+      ).annotate({ identifier: "GetDeploymentEventsResponseBodyItemCase2Case2" });
+    case 7:
+      return S.Union([__S(4, __c0, 4), __S(5, __c0, 5), __S(6, __c0, 6)]);
+    case 8:
+      return S.Union([__S(4, __c0, 4), __S(5, __c0, 5), __S(7, __c0, 7)]);
+    case 9:
+      return S.Array(__S(8, __c0, 8));
+    case 10:
+      return S.suspend(() => __S(9, __c0, 9).pipe(T.RawResponseRoot())).annotate({
         identifier: "GetDeploymentEventsResponse",
       });
   }
@@ -13060,8 +13148,8 @@ function __c3(j: number): any {
           from: S.optional(S.Number.pipe(T.Query())),
           limit: S.optional(S.Number.pipe(T.Query())),
           projectId: S.optional(S.String.pipe(T.Query())),
-          projectIds: S.optional(__S(288, __c9, 0).pipe(T.Query())),
-          ids: S.optional(__S(288, __c9, 0).pipe(T.Query())),
+          projectIds: S.optional(__S(480, __c15, 0).pipe(T.Query())),
+          ids: S.optional(__S(480, __c15, 0).pipe(T.Query())),
           target: S.optional(S.String.pipe(T.Query())),
           to: S.optional(S.Number.pipe(T.Query())),
           users: S.optional(S.String.pipe(T.Query())),
@@ -13079,23 +13167,6 @@ function __c3(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          id: S.Unknown,
-          login: S.String,
-          provider: S.optional(S.String),
-          type: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "GetDeploymentsResponseDeploymentsItemAttributionGitUser" });
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
-          commitMeta: S.optional(__S(290, __c9, 2)),
-          gitUser: S.optional(__S(97, __c3, 1)),
-          vercelUser: S.optional(__S(291, __c9, 3)),
-        }),
-      ).annotate({ identifier: "GetDeploymentsResponseDeploymentsItemAttribution" });
-    case 3:
-      return S.suspend(() =>
-        S.Struct({
           email: S.optional(S.String),
           githubLogin: S.optional(S.String),
           gitlabLogin: S.optional(S.String),
@@ -13105,21 +13176,21 @@ function __c3(j: number): any {
           username: S.optional(S.String),
         }),
       ).annotate({ identifier: "GetDeploymentsResponseDeploymentsItemCreator" });
-    case 4:
+    case 2:
       return S.suspend(() =>
         S.Struct({
           id: S.String,
           slug: S.optional(S.String),
         }),
       ).annotate({ identifier: "GetDeploymentsResponseDeploymentsItemCustomEnvironment" });
-    case 5:
+    case 3:
       return S.suspend(() =>
         S.Struct({
           onCommit: S.Boolean,
           onPullRequest: S.Boolean,
         }),
       ).annotate({ identifier: "GetDeploymentsResponseDeploymentsItemProjectSettingsGitComments" });
-    case 6:
+    case 4:
       return S.suspend(() =>
         S.Struct({
           buildCommand: S.optional(S.NullOr(S.String)),
@@ -13128,7 +13199,7 @@ function __c3(j: number): any {
           customerSupportCodeVisibility: S.optional(S.Boolean),
           devCommand: S.optional(S.NullOr(S.String)),
           framework: S.optional(S.NullOr(S.String)),
-          gitComments: S.optional(__S(101, __c3, 5)),
+          gitComments: S.optional(__S(99, __c3, 3)),
           gitForkProtection: S.optional(S.Boolean),
           gitLFS: S.optional(S.Boolean),
           installCommand: S.optional(S.NullOr(S.String)),
@@ -13137,75 +13208,65 @@ function __c3(j: number): any {
           rootDirectory: S.optional(S.NullOr(S.String)),
           skipGitConnectDuringLink: S.optional(S.Boolean),
           sourceFilesOutsideRootDirectory: S.optional(S.Boolean),
-          speedInsights: S.optional(__S(299, __c9, 11)),
-          vercelFlags: S.optional(__S(300, __c9, 12)),
-          webAnalytics: S.optional(__S(301, __c9, 13)),
+          speedInsights: S.optional(__S(547, __c17, 3)),
+          vercelFlags: S.optional(__S(548, __c17, 4)),
+          webAnalytics: S.optional(__S(549, __c17, 5)),
         }),
       ).annotate({ identifier: "GetDeploymentsResponseDeploymentsItemProjectSettings" });
-    case 7:
+    case 5:
       return S.suspend(() =>
         S.Struct({
-          blockCode: S.String,
-          gitProvider: S.optional(S.String),
-          gitUserId: S.optional(S.Unknown),
-          isVerified: S.optional(S.Boolean),
-          userId: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "GetDeploymentsResponseDeploymentsItemSeatBlock" });
-    case 8:
-      return S.suspend(() =>
-        S.Struct({
-          aliasAssigned: S.optional(S.NullOr(S.Unknown)),
-          aliasError: S.optional(S.NullOr(__S(289, __c9, 1))),
-          attribution: S.optional(__S(98, __c3, 2)),
+          aliasAssigned: S.optional(S.NullOr(__S(512, __c16, 0))),
+          aliasError: S.optional(S.NullOr(__S(448, __c14, 0))),
+          attribution: S.optional(__S(517, __c16, 5)),
           buildingAt: S.optional(S.Number),
-          checks: S.optional(__S(293, __c9, 5)),
+          checks: S.optional(__S(519, __c16, 7)),
           checksConclusion: S.optional(S.String),
           checksState: S.optional(S.String),
           connectBuildsEnabled: S.optional(S.Boolean),
           connectConfigurationId: S.optional(S.String),
           created: S.Number,
           createdAt: S.Number,
-          creator: __S(99, __c3, 3),
-          customEnvironment: S.optional(__S(100, __c3, 4)),
+          creator: __S(97, __c3, 1),
+          customEnvironment: S.optional(__S(98, __c3, 2)),
           defaultRoute: S.optional(S.String),
           deleted: S.optional(S.Number),
           errorCode: S.optional(S.String),
           errorMessage: S.optional(S.NullOr(S.String)),
           expiration: S.optional(S.Number),
-          gitSource: S.optional(S.Unknown),
+          gitSource: S.optional(__S(540, __c16, 28)),
           id: S.String,
           inspectorUrl: S.NullOr(S.String),
           isRollbackCandidate: S.optional(S.NullOr(S.Boolean)),
-          manualProvisioning: S.optional(__S(294, __c9, 6)),
-          meta: S.optional(__S(320, __c10, 0)),
+          manualProvisioning: S.optional(__S(541, __c16, 29)),
+          meta: S.optional(__S(542, __c16, 30)),
           name: S.String,
           oomReport: S.optional(S.String),
           ownerId: S.String,
           passiveConnectConfigurationId: S.optional(S.String),
-          platform: S.optional(__S(298, __c9, 10)),
+          platform: S.optional(__S(546, __c17, 2)),
           prebuilt: S.optional(S.Boolean),
           projectId: S.String,
-          projectSettings: S.optional(__S(102, __c3, 6)),
+          projectSettings: S.optional(__S(100, __c3, 4)),
           proposedExpiration: S.optional(S.Number),
           ready: S.optional(S.Number),
           readyState: S.String,
           readySubstate: S.optional(S.String),
-          seatBlock: S.optional(__S(103, __c3, 7)),
+          seatBlock: S.optional(__S(550, __c17, 6)),
           softDeletedByRetention: S.optional(S.Boolean),
           source: S.optional(S.String),
           state: S.optional(S.String),
           target: S.optional(S.NullOr(S.String)),
-          team: __S(302, __c9, 14),
+          team: __S(551, __c17, 7),
           type: S.String,
           uid: S.String,
           undeleted: S.optional(S.Number),
           url: S.String,
         }),
       ).annotate({ identifier: "GetDeploymentsResponseDeploymentsItem" });
-    case 9:
-      return S.Array(__S(104, __c3, 8));
-    case 10:
+    case 6:
+      return S.Array(__S(101, __c3, 5));
+    case 7:
       return S.suspend(() =>
         S.Struct({
           count: S.Number,
@@ -13213,11 +13274,11 @@ function __c3(j: number): any {
           prev: S.NullOr(S.Number),
         }),
       ).annotate({ identifier: "Pagination" });
-    case 11:
+    case 8:
       return S.suspend(() =>
         S.Struct({
-          deployments: __S(105, __c3, 9),
-          pagination: __S(106, __c3, 10),
+          deployments: __S(102, __c3, 6),
+          pagination: __S(103, __c3, 7),
         }),
       ).annotate({ identifier: "GetDeploymentsResponse" });
   }
@@ -13256,8 +13317,62 @@ function __c4(j: number): any {
 function __c5(j: number): any {
   switch (j) {
     case 0:
-      return S.Array(S.Unknown);
+      return S.suspend(() =>
+        S.Struct({
+          name: S.String,
+          value: S.String.pipe(T.SensitiveValue({})),
+        }),
+      ).annotate({
+        identifier: "UpdateIntegrationDeploymentActionRequestOutcomesItemCase0SecretsItem",
+      });
     case 1:
+      return S.Array(__S(160, __c5, 0));
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          kind: S.String,
+          secrets: __S(161, __c5, 1),
+        }),
+      ).annotate({ identifier: "UpdateIntegrationDeploymentActionRequestOutcomesItemCase0" });
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          role: S.optional(__S(480, __c15, 0)),
+          environment: S.optional(__S(480, __c15, 0)),
+          user_role: S.optional(__S(576, __c18, 0)),
+        }),
+      ).annotate({
+        identifier: "UpdateIntegrationDeploymentActionRequestOutcomesItemCase1ClaimRulesItemWhen",
+      });
+    case 4:
+      return S.Union([S.String, S.Number, S.Boolean]);
+    case 5:
+      return S.Union([__S(164, __c5, 4), __S(480, __c15, 0)]);
+    case 6:
+      return S.Record(S.String, __S(165, __c5, 5));
+    case 7:
+      return S.suspend(() =>
+        S.Struct({
+          when: S.optional(__S(163, __c5, 3)),
+          claims: __S(166, __c5, 6),
+        }),
+      ).annotate({
+        identifier: "UpdateIntegrationDeploymentActionRequestOutcomesItemCase1ClaimRulesItem",
+      });
+    case 8:
+      return S.Array(__S(167, __c5, 7));
+    case 9:
+      return S.suspend(() =>
+        S.Struct({
+          kind: S.String,
+          claimRules: __S(168, __c5, 8),
+        }),
+      ).annotate({ identifier: "UpdateIntegrationDeploymentActionRequestOutcomesItemCase1" });
+    case 10:
+      return S.Union([__S(162, __c5, 2), __S(169, __c5, 9)]);
+    case 11:
+      return S.Array(__S(170, __c5, 10));
+    case 12:
       return S.suspend(() =>
         S.Struct({
           deploymentId: S.String.pipe(T.Label()),
@@ -13267,7 +13382,7 @@ function __c5(j: number): any {
           status: S.optional(S.String),
           statusText: S.optional(S.String),
           statusUrl: S.optional(S.String),
-          outcomes: S.optional(__S(160, __c5, 0)),
+          outcomes: S.optional(__S(171, __c5, 11)),
         }).pipe(
           T.Http({
             method: "PATCH",
@@ -13292,7 +13407,15 @@ function __c6(j: number): any {
         }).pipe(T.Http({ method: "POST", uri: "/v2/files", code: 200 })),
       ).annotate({ identifier: "UploadFileRequest" });
     case 1:
-      return S.suspend(() => S.Unknown.pipe(T.RawResponseRoot())).annotate({
+      return S.suspend(() =>
+        S.Struct({
+          urls: __S(480, __c15, 0),
+        }),
+      ).annotate({ identifier: "UploadFileResponseBodyCase0" });
+    case 2:
+      return S.Union([__S(193, __c6, 1), S.Unknown]);
+    case 3:
+      return S.suspend(() => __S(194, __c6, 2).pipe(T.RawResponseRoot())).annotate({
         identifier: "UploadFileResponse",
       });
   }
@@ -13307,86 +13430,86 @@ function __c7(j: number): any {
           slug: S.optional(S.String.pipe(T.Query())),
         }).pipe(T.Http({ method: "PATCH", uri: "/v12/deployments/{id}/cancel", code: 200 })),
       ).annotate({ identifier: "CancelDeploymentRequest" });
+  }
+}
+function __c8(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          enabled: S.Boolean,
+        }),
+      ).annotate({ identifier: "CancelDeploymentResponseAtprotoCase0" });
     case 1:
       return S.suspend(() =>
         S.Struct({
-          action: S.optional(S.String),
-          code: S.String,
-          link: S.optional(S.String),
-          message: S.String,
+          collections: __S(480, __c15, 0),
+          dids: S.optional(__S(480, __c15, 0)),
+          kinds: S.optional(__S(576, __c18, 0)),
+          path: S.String,
         }),
-      ).annotate({ identifier: "CancelDeploymentResponseAliasWarning" });
+      ).annotate({ identifier: "CancelDeploymentResponseAtprotoCase1Subscription" });
     case 2:
-      return S.Array(S.String);
-    case 3:
       return S.suspend(() =>
         S.Struct({
-          id: S.Unknown,
-          login: S.String,
-          provider: S.optional(S.String),
-          type: S.optional(S.String),
+          enabled: S.Boolean,
+          subscription: __S(257, __c8, 1),
         }),
-      ).annotate({ identifier: "CancelDeploymentResponseAttributionGitUser" });
+      ).annotate({ identifier: "CancelDeploymentResponseAtprotoCase1" });
+    case 3:
+      return S.Union([__S(256, __c8, 0), __S(258, __c8, 2)]);
     case 4:
       return S.suspend(() =>
         S.Struct({
-          commitMeta: S.optional(__S(290, __c9, 2)),
-          gitUser: S.optional(__S(227, __c7, 3)),
-          vercelUser: S.optional(__S(291, __c9, 3)),
-        }),
-      ).annotate({ identifier: "CancelDeploymentResponseAttribution" });
-    case 5:
-      return S.suspend(() =>
-        S.Struct({
-          env: __S(288, __c9, 0),
+          env: __S(480, __c15, 0),
         }),
       ).annotate({ identifier: "CancelDeploymentResponseBuild" });
-    case 6:
+    case 5:
       return S.Record(S.String, S.Unknown);
-    case 7:
+    case 6:
       return S.suspend(() =>
         S.Struct({
-          config: S.optional(__S(230, __c7, 6)),
+          config: S.optional(__S(261, __c8, 5)),
           src: S.optional(S.String),
           use: S.String,
         }),
       ).annotate({ identifier: "CancelDeploymentResponseBuildsItem" });
+    case 7:
+      return S.Array(__S(262, __c8, 6));
     case 8:
-      return S.Array(__S(231, __c7, 7));
-    case 9:
       return S.suspend(() =>
         S.Struct({
           configuration: S.optional(S.String),
         }),
       ).annotate({ identifier: "CancelDeploymentResponseConfigResourceConfigBuildQueue" });
-    case 10:
+    case 9:
       return S.suspend(() =>
         S.Struct({
           purchaseType: S.optional(S.NullOr(S.String)),
         }),
       ).annotate({ identifier: "CancelDeploymentResponseConfigResourceConfigBuildMachine" });
-    case 11:
+    case 10:
       return S.suspend(() =>
         S.Struct({
-          buildQueue: S.optional(__S(233, __c7, 9)),
+          buildQueue: S.optional(__S(264, __c8, 8)),
           elasticConcurrency: S.optional(S.String),
-          buildMachine: S.optional(__S(234, __c7, 10)),
+          buildMachine: S.optional(__S(265, __c8, 9)),
         }),
       ).annotate({ identifier: "CancelDeploymentResponseConfigResourceConfig" });
-    case 12:
+    case 11:
       return S.suspend(() =>
         S.Struct({
           functionMemoryType: S.String,
           functionTimeout: S.NullOr(S.Number),
           functionType: S.String,
           isUsingActiveCPU: S.optional(S.Boolean),
-          resourceConfig: S.optional(__S(235, __c7, 11)),
+          resourceConfig: S.optional(__S(266, __c8, 10)),
           secureComputeFallbackRegion: S.NullOr(S.String),
           secureComputePrimaryRegion: S.NullOr(S.String),
           version: S.optional(S.Number),
         }),
       ).annotate({ identifier: "CancelDeploymentResponseConfig" });
-    case 13:
+    case 12:
       return S.suspend(() =>
         S.Struct({
           avatar: S.optional(S.String),
@@ -13396,16 +13519,76 @@ function __c7(j: number): any {
           username: S.optional(S.String),
         }),
       ).annotate({ identifier: "CancelDeploymentResponseCreator" });
-    case 14:
+    case 13:
       return S.suspend(() =>
         S.Struct({
           path: S.String,
           schedule: S.String,
         }),
       ).annotate({ identifier: "CancelDeploymentResponseCronsItem" });
+    case 14:
+      return S.Array(__S(269, __c8, 13));
     case 15:
-      return S.Array(__S(238, __c7, 14));
+      return S.suspend(() =>
+        S.Struct({
+          pattern: S.String,
+          type: S.String,
+        }),
+      ).annotate({ identifier: "CancelDeploymentResponseCustomEnvironmentCase0BranchMatcher" });
     case 16:
+      return S.suspend(() =>
+        S.Struct({
+          domain: S.String,
+          reason: S.String,
+          type: S.String,
+          value: S.String,
+        }),
+      ).annotate({
+        identifier: "CancelDeploymentResponseCustomEnvironmentCase0DomainsItemVerificationItem",
+      });
+    case 17:
+      return S.Array(__S(272, __c8, 16));
+    case 18:
+      return S.suspend(() =>
+        S.Struct({
+          apexName: S.String,
+          createdAt: S.optional(S.Number),
+          customEnvironmentId: S.optional(S.NullOr(S.String)),
+          gitBranch: S.optional(S.NullOr(S.String)),
+          name: S.String,
+          projectId: S.String,
+          redirect: S.optional(S.NullOr(S.String)),
+          redirectStatusCode: S.optional(S.NullOr(S.Number)),
+          updatedAt: S.optional(S.Number),
+          verification: S.optional(__S(273, __c8, 17)),
+          verified: S.Boolean,
+        }),
+      ).annotate({ identifier: "CancelDeploymentResponseCustomEnvironmentCase0DomainsItem" });
+    case 19:
+      return S.Array(__S(274, __c8, 18));
+    case 20:
+      return S.suspend(() =>
+        S.Struct({
+          branchMatcher: S.optional(__S(271, __c8, 15)),
+          createdAt: S.Number,
+          currentDeploymentAliases: S.optional(__S(480, __c15, 0)),
+          description: S.optional(S.String),
+          domains: S.optional(__S(275, __c8, 19)),
+          id: S.String,
+          slug: S.String,
+          type: S.String,
+          updatedAt: S.Number,
+        }),
+      ).annotate({ identifier: "CancelDeploymentResponseCustomEnvironmentCase0" });
+    case 21:
+      return S.suspend(() =>
+        S.Struct({
+          id: S.String,
+        }),
+      ).annotate({ identifier: "CancelDeploymentResponseCustomEnvironmentCase1" });
+    case 22:
+      return S.Union([__S(276, __c8, 20), __S(277, __c8, 21)]);
+    case 23:
       return S.suspend(() =>
         S.Struct({
           endTime: S.optional(S.Number),
@@ -13417,50 +13600,226 @@ function __c7(j: number): any {
           timeToReady: S.optional(S.Number),
         }),
       ).annotate({ identifier: "CancelDeploymentResponseDuration" });
-    case 17:
+    case 24:
+      return S.Array(/*@__PURE__*/ S.suspend(() => __S(282, __c8, 26)));
+    case 25:
+      return S.Record(
+        S.String,
+        /*@__PURE__*/ S.suspend(() => __S(282, __c8, 26)),
+      );
+    case 26:
+      return S.Union([S.String, S.Number, __S(280, __c8, 24), __S(281, __c8, 25), S.Boolean]);
+    case 27:
+      return S.suspend(() =>
+        S.Struct({
+          label: S.optional(S.String),
+          value: S.NullOr(__S(282, __c8, 26)),
+        }),
+      ).annotate({ identifier: "CancelDeploymentResponseFlagsCase0DefinitionsValueOptionsItem" });
+    case 28:
+      return S.Array(__S(283, __c8, 27));
+    case 29:
+      return S.suspend(() =>
+        S.Struct({
+          description: S.optional(S.String),
+          options: S.optional(__S(284, __c8, 28)),
+          url: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "CancelDeploymentResponseFlagsCase0DefinitionsValue" });
+    case 30:
+      return S.Record(S.String, __S(285, __c8, 29));
+    case 31:
+      return S.suspend(() =>
+        S.Struct({
+          definitions: __S(286, __c8, 30),
+        }),
+      ).annotate({ identifier: "CancelDeploymentResponseFlagsCase0" });
+  }
+}
+function __c9(j: number): any {
+  switch (j) {
+    case 0:
+      return S.Array(S.Unknown);
+    case 1:
+      return S.Union([__S(287, __c8, 31), __S(288, __c9, 0)]);
+    case 2:
       return S.suspend(() =>
         S.Struct({
           mode: S.String,
         }),
       ).annotate({ identifier: "CancelDeploymentResponseFunctionsValueAffinity" });
-    case 18:
-      return S.Array(S.Unknown);
-    case 19:
-      return S.Array(S.Unknown);
-    case 20:
+    case 3:
+      return S.Union([S.Number, S.String]);
+    case 4:
       return S.suspend(() =>
         S.Struct({
-          affinity: S.optional(__S(241, __c7, 17)),
+          consumer: S.String,
+          initialDelaySeconds: S.optional(S.Number),
+          maxConcurrency: S.optional(S.Number),
+          maxDeliveries: S.optional(S.Number),
+          retryAfterSeconds: S.optional(S.Number),
+          topic: S.String,
+          type: S.String,
+        }),
+      ).annotate({
+        identifier: "CancelDeploymentResponseFunctionsValueExperimentalTriggersItemCase0",
+      });
+    case 5:
+      return S.suspend(() =>
+        S.Struct({
+          initialDelaySeconds: S.optional(S.Number),
+          maxConcurrency: S.optional(S.Number),
+          maxDeliveries: S.optional(S.Number),
+          retryAfterSeconds: S.optional(S.Number),
+          topic: S.String,
+          type: S.String,
+        }),
+      ).annotate({
+        identifier: "CancelDeploymentResponseFunctionsValueExperimentalTriggersItemCase1",
+      });
+    case 6:
+      return S.suspend(() =>
+        S.Struct({
+          type: S.String,
+        }),
+      ).annotate({
+        identifier: "CancelDeploymentResponseFunctionsValueExperimentalTriggersItemCase2",
+      });
+    case 7:
+      return S.Union([__S(292, __c9, 4), __S(293, __c9, 5), __S(294, __c9, 6), __S(294, __c9, 6)]);
+    case 8:
+      return S.Array(__S(295, __c9, 7));
+    case 9:
+      return S.suspend(() =>
+        S.Struct({
+          affinity: S.optional(__S(290, __c9, 2)),
           architecture: S.optional(S.String),
           excludeFiles: S.optional(S.String),
-          functionFailoverRegions: S.optional(__S(288, __c9, 0)),
+          functionFailoverRegions: S.optional(__S(480, __c15, 0)),
           includeFiles: S.optional(S.String),
           installCommand: S.optional(S.String),
           maxConcurrency: S.optional(S.Number),
-          maxDuration: S.optional(S.Unknown),
+          maxDuration: S.optional(__S(291, __c9, 3)),
           memory: S.optional(S.Number),
           perimeter: S.optional(S.String),
-          regions: S.optional(__S(288, __c9, 0)),
+          regions: S.optional(__S(480, __c15, 0)),
           runtime: S.optional(S.String),
           supportsCancellation: S.optional(S.Boolean),
-          experimentalTriggers: S.optional(__S(242, __c7, 18)),
-          triggers: S.optional(__S(243, __c7, 19)),
+          experimentalTriggers: S.optional(__S(296, __c9, 8)),
+          triggers: S.optional(__S(296, __c9, 8)),
         }),
       ).annotate({ identifier: "CancelDeploymentResponseFunctionsValue" });
-    case 21:
-      return S.Record(S.String, __S(244, __c7, 20));
-    case 22:
+    case 10:
+      return S.Record(S.String, __S(297, __c9, 9));
+    case 11:
+      return S.suspend(() =>
+        S.Struct({
+          defaultBranch: S.String,
+          name: S.String,
+          namespace: S.String,
+          ownerType: S.String,
+          path: S.String,
+          private: S.Boolean,
+          projectId: S.Number,
+          type: S.String,
+          url: S.String,
+        }),
+      ).annotate({ identifier: "CancelDeploymentResponseGitRepoCase0" });
+    case 12:
+      return S.suspend(() =>
+        S.Struct({
+          defaultBranch: S.String,
+          name: S.String,
+          org: S.String,
+          ownerType: S.String,
+          path: S.String,
+          private: S.Boolean,
+          repo: S.String,
+          repoId: S.Number,
+          repoOwnerId: S.Number,
+          type: S.String,
+        }),
+      ).annotate({ identifier: "CancelDeploymentResponseGitRepoCase1" });
+    case 13:
+      return S.suspend(() =>
+        S.Struct({
+          defaultBranch: S.String,
+          name: S.String,
+          owner: S.String,
+          ownerType: S.String,
+          path: S.String,
+          private: S.Boolean,
+          repoUuid: S.String,
+          slug: S.String,
+          type: S.String,
+          workspaceUuid: S.String,
+        }),
+      ).annotate({ identifier: "CancelDeploymentResponseGitRepoCase2" });
+    case 14:
+      return S.suspend(() =>
+        S.Struct({
+          defaultBranch: S.String,
+          name: S.String,
+          org: S.String,
+          ownerType: S.String,
+          path: S.String,
+          private: S.Boolean,
+          repo: S.String,
+          type: S.String,
+        }),
+      ).annotate({ identifier: "CancelDeploymentResponseGitRepoCase3" });
+    case 15:
+      return S.suspend(() =>
+        S.Struct({
+          defaultBranch: S.String,
+          name: S.String,
+          owner: S.String,
+          ownerType: S.String,
+          path: S.String,
+          private: S.Boolean,
+          repo: S.String,
+          repoId: S.String,
+          type: S.String,
+        }),
+      ).annotate({ identifier: "CancelDeploymentResponseGitRepoCase4" });
+    case 16:
+      return S.suspend(() =>
+        S.Struct({
+          apiBaseUrl: S.optional(S.String),
+          cloneUrl: S.optional(S.String),
+          defaultBranch: S.String,
+          entireCloneUrl: S.optional(S.String),
+          name: S.String,
+          owner: S.String,
+          ownerType: S.String,
+          path: S.String,
+          private: S.Boolean,
+          repo: S.String,
+          repoId: S.String,
+          type: S.String,
+        }),
+      ).annotate({ identifier: "CancelDeploymentResponseGitRepoCase5" });
+    case 17:
+      return S.Union([
+        __S(299, __c9, 11),
+        __S(300, __c9, 12),
+        __S(301, __c9, 13),
+        __S(302, __c9, 14),
+        __S(303, __c9, 15),
+        __S(304, __c9, 16),
+      ]);
+    case 18:
       return S.suspend(() =>
         S.Struct({
           pathname: S.optional(S.String),
           search: S.optional(S.String),
         }),
       ).annotate({ identifier: "CancelDeploymentResponseImagesLocalPatternsItem" });
-    case 23:
-      return S.Array(__S(246, __c7, 22));
-    case 24:
+    case 19:
+      return S.Array(__S(306, __c9, 18));
+    case 20:
       return S.Array(S.Number);
-    case 25:
+    case 21:
       return S.suspend(() =>
         S.Struct({
           hostname: S.String,
@@ -13470,24 +13829,24 @@ function __c7(j: number): any {
           search: S.optional(S.String),
         }),
       ).annotate({ identifier: "CancelDeploymentResponseImagesRemotePatternsItem" });
-    case 26:
-      return S.Array(__S(249, __c7, 25));
-    case 27:
+    case 22:
+      return S.Array(__S(309, __c9, 21));
+    case 23:
       return S.suspend(() =>
         S.Struct({
           contentDispositionType: S.optional(S.String),
           contentSecurityPolicy: S.optional(S.String),
           dangerouslyAllowSVG: S.optional(S.Boolean),
-          domains: S.optional(__S(288, __c9, 0)),
-          formats: S.optional(__S(226, __c7, 2)),
-          localPatterns: S.optional(__S(247, __c7, 23)),
+          domains: S.optional(__S(480, __c15, 0)),
+          formats: S.optional(__S(576, __c18, 0)),
+          localPatterns: S.optional(__S(307, __c9, 19)),
           minimumCacheTTL: S.optional(S.Number),
-          qualities: S.optional(__S(248, __c7, 24)),
-          remotePatterns: S.optional(__S(250, __c7, 26)),
-          sizes: S.optional(__S(248, __c7, 24)),
+          qualities: S.optional(__S(308, __c9, 20)),
+          remotePatterns: S.optional(__S(310, __c9, 22)),
+          sizes: S.optional(__S(308, __c9, 20)),
         }),
       ).annotate({ identifier: "CancelDeploymentResponseImages" });
-    case 28:
+    case 24:
       return S.suspend(() =>
         S.Struct({
           claimedAt: S.optional(S.Number),
@@ -13499,16 +13858,16 @@ function __c7(j: number): any {
           status: S.String,
         }),
       ).annotate({ identifier: "CancelDeploymentResponseIntegrations" });
-    case 29:
+    case 25:
       return S.suspend(() =>
         S.Struct({
           functionName: S.String,
           path: S.String,
         }),
       ).annotate({ identifier: "CancelDeploymentResponseLambdasItemOutputItem" });
-    case 30:
-      return S.Array(__S(253, __c7, 29));
-    case 31:
+    case 26:
+      return S.Array(__S(313, __c9, 25));
+    case 27:
       return S.suspend(() =>
         S.Struct({
           createdAt: S.optional(S.Number),
@@ -13516,16 +13875,37 @@ function __c7(j: number): any {
           id: S.String,
           readyState: S.optional(S.String),
           readyStateAt: S.optional(S.Number),
-          output: __S(254, __c7, 30),
+          output: __S(314, __c9, 26),
         }),
       ).annotate({ identifier: "CancelDeploymentResponseLambdasItem" });
+    case 28:
+      return S.Array(__S(315, __c9, 27));
+    case 29:
+      return S.suspend(() =>
+        S.Struct({
+          defaultAppProjectName: S.String,
+          defaultRoute: S.optional(S.String),
+          groupIds: __S(480, __c15, 0),
+          isDefaultApp: S.optional(S.Boolean),
+        }),
+      ).annotate({ identifier: "CancelDeploymentResponseMicrofrontendsCase0" });
+    case 30:
+      return S.suspend(() =>
+        S.Struct({
+          defaultAppProjectName: S.String,
+          defaultRoute: S.optional(S.String),
+          groupIds: __S(480, __c15, 0),
+          isDefaultApp: S.Boolean,
+          mfeConfigUploadState: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "CancelDeploymentResponseMicrofrontendsCase1" });
+    case 31:
+      return S.Union([__S(317, __c9, 29), __S(318, __c9, 30)]);
   }
 }
-function __c8(j: number): any {
+function __c10(j: number): any {
   switch (j) {
     case 0:
-      return S.Array(__S(255, __c7, 31));
-    case 1:
       return S.suspend(() =>
         S.Struct({
           aud: S.String,
@@ -13533,7 +13913,7 @@ function __c8(j: number): any {
           deployment_id: S.optional(S.String),
           environment: S.String,
           iss: S.String,
-          mfe_group_ids: S.optional(__S(288, __c9, 0)),
+          mfe_group_ids: S.optional(__S(480, __c15, 0)),
           owner: S.String,
           owner_id: S.String,
           plan: S.optional(S.String),
@@ -13544,7 +13924,7 @@ function __c8(j: number): any {
           sub: S.String,
         }),
       ).annotate({ identifier: "CancelDeploymentResponseOidcTokenClaims" });
-    case 2:
+    case 1:
       return S.suspend(() =>
         S.Struct({
           framework: S.optional(S.NullOr(S.String)),
@@ -13552,7 +13932,7 @@ function __c8(j: number): any {
           name: S.String,
         }),
       ).annotate({ identifier: "CancelDeploymentResponseProject" });
-    case 3:
+    case 2:
       return S.suspend(() =>
         S.Struct({
           buildCommand: S.optional(S.NullOr(S.String)),
@@ -13562,143 +13942,678 @@ function __c8(j: number): any {
           installCommand: S.optional(S.NullOr(S.String)),
           nodeVersion: S.optional(S.String),
           outputDirectory: S.optional(S.NullOr(S.String)),
-          speedInsights: S.optional(__S(299, __c9, 11)),
-          vercelFlags: S.optional(__S(300, __c9, 12)),
-          webAnalytics: S.optional(__S(301, __c9, 13)),
+          speedInsights: S.optional(__S(547, __c17, 3)),
+          vercelFlags: S.optional(__S(548, __c17, 4)),
+          webAnalytics: S.optional(__S(549, __c17, 5)),
         }),
       ).annotate({ identifier: "CancelDeploymentResponseProjectSettings" });
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          machineSelectionType: S.String,
+          purchaseType: S.optional(S.String),
+          architecture: S.optional(S.String),
+          cores: S.optional(S.Number),
+          defaultPurchaseType: S.optional(S.String),
+          memory: S.optional(S.Number),
+          selectionSource: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "CancelDeploymentResponseResourceConfigBuildMachineCase0" });
     case 4:
       return S.suspend(() =>
         S.Struct({
-          buildMachine: S.optional(S.Unknown),
+          machineSelectionType: S.optional(S.String),
+          purchaseType: S.optional(S.String),
+          architecture: S.optional(S.String),
+          cores: S.optional(S.Number),
+          defaultPurchaseType: S.optional(S.String),
+          memory: S.optional(S.Number),
+          selectionSource: S.optional(S.String),
         }),
-      ).annotate({ identifier: "CancelDeploymentResponseResourceConfig" });
+      ).annotate({ identifier: "CancelDeploymentResponseResourceConfigBuildMachineCase1" });
     case 5:
-      return S.Array(S.Unknown);
+      return S.Union([__S(323, __c10, 3), __S(324, __c10, 4)]);
     case 6:
       return S.suspend(() =>
         S.Struct({
-          blockCode: S.String,
-          gitProvider: S.optional(S.String),
-          gitUserId: S.optional(S.Unknown),
-          isVerified: S.optional(S.Boolean),
-          userId: S.optional(S.String),
+          buildMachine: S.optional(__S(325, __c10, 5)),
         }),
-      ).annotate({ identifier: "CancelDeploymentResponseSeatBlock" });
+      ).annotate({ identifier: "CancelDeploymentResponseResourceConfig" });
     case 7:
-      return S.Array(S.Unknown);
+      return S.suspend(() =>
+        S.Struct({
+          path: S.optional(S.String),
+          service: S.String,
+          type: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "CancelDeploymentResponseRoutesItemCase0DestinationCase1" });
+    case 8:
+      return S.Union([S.String, __S(327, __c10, 7)]);
+    case 9:
+      return S.suspend(() =>
+        S.Struct({
+          eq: S.optional(__S(514, __c16, 2)),
+          gt: S.optional(S.Number),
+          gte: S.optional(S.Number),
+          inc: S.optional(__S(480, __c15, 0)),
+          lt: S.optional(S.Number),
+          lte: S.optional(S.Number),
+          neq: S.optional(S.String),
+          ninc: S.optional(__S(480, __c15, 0)),
+          pre: S.optional(S.String),
+          re: S.optional(S.String),
+          suf: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "CancelDeploymentResponseRoutesItemCase0HasItemCase0ValueCase1" });
+    case 10:
+      return S.Union([S.String, __S(329, __c10, 9)]);
+    case 11:
+      return S.suspend(() =>
+        S.Struct({
+          type: S.String,
+          value: __S(330, __c10, 10),
+        }),
+      ).annotate({ identifier: "CancelDeploymentResponseRoutesItemCase0HasItemCase0" });
+    case 12:
+      return S.suspend(() =>
+        S.Struct({
+          key: S.String,
+          type: S.String,
+          value: S.optional(__S(330, __c10, 10)),
+        }),
+      ).annotate({ identifier: "CancelDeploymentResponseRoutesItemCase0HasItemCase1" });
+    case 13:
+      return S.Union([__S(331, __c10, 11), __S(332, __c10, 12)]);
+    case 14:
+      return S.Array(__S(333, __c10, 13));
+    case 15:
+      return S.suspend(() =>
+        S.Struct({
+          cookie: S.optional(S.String),
+          redirect: S.optional(__S(542, __c16, 30)),
+        }),
+      ).annotate({ identifier: "CancelDeploymentResponseRoutesItemCase0Locale" });
+    case 16:
+      return S.suspend(() =>
+        S.Struct({
+          action: S.String,
+        }),
+      ).annotate({ identifier: "CancelDeploymentResponseRoutesItemCase0Mitigate" });
+    case 17:
+      return S.Union([S.String, __S(480, __c15, 0)]);
+    case 18:
+      return S.suspend(() =>
+        S.Struct({
+          eq: S.optional(__S(514, __c16, 2)),
+          gt: S.optional(S.Number),
+          gte: S.optional(S.Number),
+          inc: S.optional(__S(480, __c15, 0)),
+          lt: S.optional(S.Number),
+          lte: S.optional(S.Number),
+          neq: S.optional(S.String),
+          ninc: S.optional(__S(480, __c15, 0)),
+          pre: S.optional(S.String),
+          suf: S.optional(S.String),
+        }),
+      ).annotate({
+        identifier: "CancelDeploymentResponseRoutesItemCase0TransformsItemCase0TargetKeyCase1",
+      });
+    case 19:
+      return S.Union([S.String, __S(338, __c10, 18)]);
+    case 20:
+      return S.suspend(() =>
+        S.Struct({
+          key: __S(339, __c10, 19),
+        }),
+      ).annotate({
+        identifier: "CancelDeploymentResponseRoutesItemCase0TransformsItemCase0Target",
+      });
+    case 21:
+      return S.suspend(() =>
+        S.Struct({
+          args: S.optional(__S(337, __c10, 17)),
+          env: S.optional(__S(480, __c15, 0)),
+          op: S.String,
+          target: __S(340, __c10, 20),
+          type: S.String,
+        }),
+      ).annotate({ identifier: "CancelDeploymentResponseRoutesItemCase0TransformsItemCase0" });
+    case 22:
+      return S.suspend(() =>
+        S.Struct({
+          args: S.String,
+          env: S.optional(__S(480, __c15, 0)),
+          fallback: S.optional(S.Boolean),
+          op: S.String,
+          type: S.String,
+        }),
+      ).annotate({ identifier: "CancelDeploymentResponseRoutesItemCase0TransformsItemCase1" });
+    case 23:
+      return S.Union([__S(341, __c10, 21), __S(342, __c10, 22)]);
+    case 24:
+      return S.Array(__S(343, __c10, 23));
+    case 25:
+      return S.suspend(() =>
+        S.Struct({
+          caseSensitive: S.optional(S.Boolean),
+          check: S.optional(S.Boolean),
+          continue: S.optional(S.Boolean),
+          dest: S.optional(S.String),
+          destination: S.optional(__S(328, __c10, 8)),
+          env: S.optional(__S(480, __c15, 0)),
+          has: S.optional(__S(334, __c10, 14)),
+          headers: S.optional(__S(542, __c16, 30)),
+          important: S.optional(S.Boolean),
+          locale: S.optional(__S(335, __c10, 15)),
+          methods: S.optional(__S(480, __c15, 0)),
+          middleware: S.optional(S.Number),
+          middlewarePath: S.optional(S.String),
+          middlewareRawSrc: S.optional(__S(480, __c15, 0)),
+          missing: S.optional(__S(334, __c10, 14)),
+          mitigate: S.optional(__S(336, __c10, 16)),
+          override: S.optional(S.Boolean),
+          respectOriginCacheControl: S.optional(S.Boolean),
+          source: S.optional(S.String),
+          src: S.String,
+          status: S.optional(S.Number),
+          statusCode: S.optional(S.Number),
+          transforms: S.optional(__S(344, __c10, 24)),
+        }),
+      ).annotate({ identifier: "CancelDeploymentResponseRoutesItemCase0" });
+    case 26:
+      return S.suspend(() =>
+        S.Struct({
+          dest: S.optional(S.String),
+          handle: S.String,
+          src: S.optional(S.String),
+          status: S.optional(S.Number),
+        }),
+      ).annotate({ identifier: "CancelDeploymentResponseRoutesItemCase1" });
+    case 27:
+      return S.suspend(() =>
+        S.Struct({
+          continue: S.Boolean,
+          middleware: S.Number,
+          src: S.String,
+        }),
+      ).annotate({ identifier: "CancelDeploymentResponseRoutesItemCase2" });
+    case 28:
+      return S.Union([__S(345, __c10, 25), __S(346, __c10, 26), __S(347, __c10, 27)]);
+    case 29:
+      return S.Array(__S(348, __c10, 28));
+    case 30:
+      return S.suspend(() =>
+        S.Struct({
+          env: S.String,
+          format: S.String,
+          service: S.String,
+          type: S.optional(S.String),
+        }),
+      ).annotate({
+        identifier: "CancelDeploymentResponseServicesItemCase0BuilderConfigDaemonBindingsItem",
+      });
+    case 31:
+      return S.Array(__S(350, __c10, 30));
+  }
+}
+function __c11(j: number): any {
+  switch (j) {
+    case 0:
+      return S.Record(S.String, S.Number);
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          name: S.String,
+          value: S.String,
+        }),
+      ).annotate({
+        identifier:
+          "CancelDeploymentResponseServicesItemCase0BuilderConfigDaemonLivenessProbeHttpGetHttpHeadersItem",
+      });
+    case 2:
+      return S.Array(__S(353, __c11, 1));
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          host: S.optional(S.String),
+          httpHeaders: S.optional(__S(354, __c11, 2)),
+          path: S.optional(S.String),
+          port: S.Number,
+          scheme: S.optional(S.String),
+        }),
+      ).annotate({
+        identifier:
+          "CancelDeploymentResponseServicesItemCase0BuilderConfigDaemonLivenessProbeHttpGet",
+      });
+    case 4:
+      return S.suspend(() =>
+        S.Struct({
+          failureThreshold: S.optional(S.Number),
+          httpGet: __S(355, __c11, 3),
+          initialDelaySeconds: S.optional(S.Number),
+          periodSeconds: S.optional(S.Number),
+          successThreshold: S.optional(S.Number),
+          timeoutSeconds: S.optional(S.Number),
+        }),
+      ).annotate({
+        identifier: "CancelDeploymentResponseServicesItemCase0BuilderConfigDaemonLivenessProbe",
+      });
+    case 5:
+      return S.suspend(() =>
+        S.Struct({
+          memory: S.String,
+        }),
+      ).annotate({
+        identifier: "CancelDeploymentResponseServicesItemCase0BuilderConfigDaemonResourcesRequests",
+      });
+    case 6:
+      return S.suspend(() =>
+        S.Struct({
+          requests: __S(357, __c11, 5),
+        }),
+      ).annotate({
+        identifier: "CancelDeploymentResponseServicesItemCase0BuilderConfigDaemonResources",
+      });
+    case 7:
+      return S.suspend(() =>
+        S.Struct({
+          bindings: S.optional(__S(351, __c10, 31)),
+          command: S.optional(__S(480, __c15, 0)),
+          entrypoint: S.optional(S.String),
+          image: S.optional(S.String),
+          instances: S.optional(__S(352, __c11, 0)),
+          livenessProbe: S.optional(__S(356, __c11, 4)),
+          perimeter: S.optional(S.String),
+          replicas: S.optional(__S(352, __c11, 0)),
+          resources: S.optional(__S(358, __c11, 6)),
+          root: S.optional(S.String),
+          terminationGracePeriodSeconds: S.optional(S.Number),
+          buildTarget: S.optional(S.String),
+          name: S.String,
+        }),
+      ).annotate({ identifier: "CancelDeploymentResponseServicesItemCase0BuilderConfigDaemon" });
     case 8:
       return S.suspend(() =>
         S.Struct({
-          alias: S.optional(__S(288, __c9, 0)),
+          affinity: S.optional(__S(290, __c9, 2)),
+          architecture: S.optional(S.String),
+          excludeFiles: S.optional(S.String),
+          experimentalTriggers: S.optional(__S(296, __c9, 8)),
+          functionFailoverRegions: S.optional(__S(480, __c15, 0)),
+          includeFiles: S.optional(S.String),
+          installCommand: S.optional(S.String),
+          maxConcurrency: S.optional(S.Number),
+          maxDuration: S.optional(__S(291, __c9, 3)),
+          memory: S.optional(S.Number),
+          perimeter: S.optional(S.String),
+          regions: S.optional(__S(480, __c15, 0)),
+          runtime: S.optional(S.String),
+          supportsCancellation: S.optional(S.Boolean),
+          triggers: S.optional(__S(296, __c9, 8)),
+        }),
+      ).annotate({
+        identifier: "CancelDeploymentResponseServicesItemCase0BuilderConfigFunctionsValue",
+      });
+    case 9:
+      return S.Record(S.String, __S(360, __c11, 8));
+    case 10:
+      return S.suspend(() =>
+        S.Struct({
+          autoExposeSystemEnvs: S.optional(S.Boolean),
+          buildCommand: S.optional(S.NullOr(S.String)),
+          commandForIgnoringBuildStep: S.optional(S.NullOr(S.String)),
+          createdAt: S.optional(S.Number),
+          devCommand: S.optional(S.NullOr(S.String)),
+          directoryListing: S.optional(S.Boolean),
+          framework: S.optional(S.NullOr(S.String)),
+          gitForkProtection: S.optional(S.Boolean),
+          installCommand: S.optional(S.NullOr(S.String)),
+          monorepoManager: S.optional(S.NullOr(S.String)),
+          nodeVersion: S.optional(S.String),
+          outputDirectory: S.optional(S.NullOr(S.String)),
+          rootDirectory: S.optional(S.NullOr(S.String)),
+          sourceFilesOutsideRootDirectory: S.optional(S.Boolean),
+          vercelFlags: S.optional(__S(548, __c17, 4)),
+        }),
+      ).annotate({
+        identifier: "CancelDeploymentResponseServicesItemCase0BuilderConfigProjectSettings",
+      });
+    case 11:
+      return S.suspend(() =>
+        S.Struct({
+          files: __S(480, __c15, 0),
+        }),
+      ).annotate({
+        identifier: "CancelDeploymentResponseServicesItemCase0BuilderConfigSchedulesEntrypoint",
+      });
+    case 12:
+      return S.suspend(() =>
+        S.Struct({
+          module: S.String,
+        }),
+      ).annotate({
+        identifier: "CancelDeploymentResponseServicesItemCase0BuilderConfigSchedulesModule",
+      });
+    case 13:
+      return S.suspend(() =>
+        S.Struct({
+          buildCommand: S.optional(S.String),
+          buildpack: S.optional(S.String),
+          bundle: S.optional(S.Boolean),
+          bunVersion: S.optional(S.String),
+          daemon: S.optional(__S(359, __c11, 7)),
+          debug: S.optional(S.Boolean),
+          devCommand: S.optional(S.String),
+          excludeFiles: S.optional(__S(337, __c10, 17)),
+          framework: S.optional(S.NullOr(S.String)),
+          functions: S.optional(__S(361, __c11, 9)),
+          helpers: S.optional(S.Boolean),
+          import: S.optional(__S(542, __c16, 30)),
+          includeFiles: S.optional(__S(337, __c10, 17)),
+          installCommand: S.optional(S.String),
+          ldsflags: S.optional(S.String),
+          maxLambdaSize: S.optional(S.String),
+          middleware: S.optional(S.Boolean),
+          middlewareMatcher: S.optional(__S(337, __c10, 17)),
+          middlewareRuntime: S.optional(S.String),
+          nodeVersion: S.optional(S.String),
+          outputDirectory: S.optional(S.String),
+          projectSettings: S.optional(__S(362, __c11, 10)),
+          publishContainerImages: S.optional(S.Boolean),
+          rust: S.optional(S.String),
+          schedulesEntrypoint: S.optional(__S(363, __c11, 11)),
+          schedulesModule: S.optional(__S(364, __c11, 12)),
+          serviceName: S.optional(S.String),
+          zeroConfig: S.optional(S.Boolean),
+        }),
+      ).annotate({ identifier: "CancelDeploymentResponseServicesItemCase0BuilderConfig" });
+    case 14:
+      return S.suspend(() =>
+        S.Struct({
+          config: S.optional(__S(365, __c11, 13)),
+          src: S.optional(S.String),
+          use: S.String,
+        }),
+      ).annotate({ identifier: "CancelDeploymentResponseServicesItemCase0Builder" });
+    case 15:
+      return S.suspend(() =>
+        S.Struct({
+          service: S.String,
+          type: S.String,
+        }),
+      ).annotate({ identifier: "CancelDeploymentResponseServicesItemCase0EnvValue" });
+    case 16:
+      return S.Record(S.String, __S(367, __c11, 15));
+    case 17:
+      return S.suspend(() =>
+        S.Struct({
+          initialDelaySeconds: S.optional(S.Number),
+          retryAfterSeconds: S.optional(S.Number),
+          topic: S.String,
+        }),
+      ).annotate({ identifier: "CancelDeploymentResponseServicesItemCase0TopicsCase1Item" });
+    case 18:
+      return S.Array(__S(369, __c11, 17));
+    case 19:
+      return S.Union([__S(480, __c15, 0), __S(370, __c11, 18)]);
+    case 20:
+      return S.suspend(() =>
+        S.Struct({
+          buildCommand: S.optional(S.String),
+          builder: __S(366, __c11, 14),
+          entrypoint: S.optional(S.String),
+          env: S.optional(__S(368, __c11, 16)),
+          framework: S.optional(S.String),
+          group: S.optional(S.String),
+          handlerFunction: S.optional(S.String),
+          installCommand: S.optional(S.String),
+          name: S.String,
+          preDeployCommand: S.optional(S.String),
+          routePrefix: S.optional(S.String),
+          routePrefixSource: S.optional(S.String),
+          runtime: S.optional(S.String),
+          schedule: S.optional(__S(337, __c10, 17)),
+          schema: S.String,
+          subdomain: S.optional(S.String),
+          topics: S.optional(__S(371, __c11, 19)),
+          trigger: S.optional(S.String),
+          type: S.String,
+          workspace: S.String,
+        }),
+      ).annotate({ identifier: "CancelDeploymentResponseServicesItemCase0" });
+    case 21:
+      return S.suspend(() =>
+        S.Struct({
+          key: S.String,
+          value: S.String,
+        }),
+      ).annotate({ identifier: "CancelDeploymentResponseServicesItemCase1HeadersItemHeadersItem" });
+    case 22:
+      return S.Array(__S(373, __c11, 21));
+    case 23:
+      return S.suspend(() =>
+        S.Struct({
+          has: S.optional(__S(334, __c10, 14)),
+          headers: __S(374, __c11, 22),
+          missing: S.optional(__S(334, __c10, 14)),
+          source: S.String,
+        }),
+      ).annotate({ identifier: "CancelDeploymentResponseServicesItemCase1HeadersItem" });
+    case 24:
+      return S.Array(__S(375, __c11, 23));
+    case 25:
+      return S.suspend(() =>
+        S.Struct({
+          entrypoint: S.String,
+          matcher: S.optional(__S(337, __c10, 17)),
+        }),
+      ).annotate({ identifier: "CancelDeploymentResponseServicesItemCase1Proxy" });
+    case 26:
+      return S.suspend(() =>
+        S.Struct({
+          destination: S.String,
+          env: S.optional(__S(480, __c15, 0)),
+          has: S.optional(__S(334, __c10, 14)),
+          missing: S.optional(__S(334, __c10, 14)),
+          permanent: S.optional(S.Boolean),
+          source: S.String,
+          statusCode: S.optional(S.Number),
+        }),
+      ).annotate({ identifier: "CancelDeploymentResponseServicesItemCase1RedirectsItem" });
+    case 27:
+      return S.Array(__S(378, __c11, 26));
+    case 28:
+      return S.Array(__S(342, __c10, 22));
+    case 29:
+      return S.suspend(() =>
+        S.Struct({
+          destination: __S(328, __c10, 8),
+          env: S.optional(__S(480, __c15, 0)),
+          has: S.optional(__S(334, __c10, 14)),
+          missing: S.optional(__S(334, __c10, 14)),
+          respectOriginCacheControl: S.optional(S.Boolean),
+          source: S.String,
+          statusCode: S.optional(S.Number),
+          transforms: S.optional(__S(380, __c11, 28)),
+        }),
+      ).annotate({ identifier: "CancelDeploymentResponseServicesItemCase1RewritesItem" });
+    case 30:
+      return S.Array(__S(381, __c11, 29));
+    case 31:
+      return S.Union([__S(345, __c10, 25), __S(346, __c10, 26)]);
+  }
+}
+function __c12(j: number): any {
+  switch (j) {
+    case 0:
+      return S.Array(__S(383, __c11, 31));
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          bindings: S.optional(__S(351, __c10, 31)),
+          buildCommand: S.optional(S.String),
+          builder: __S(366, __c11, 14),
+          cleanUrls: S.optional(S.Boolean),
+          command: S.optional(__S(480, __c15, 0)),
+          devCommand: S.optional(S.String),
+          entrypoint: S.optional(S.String),
+          framework: S.optional(S.String),
+          functions: S.optional(__S(361, __c11, 9)),
+          headers: S.optional(__S(376, __c11, 24)),
+          ignoreCommand: S.optional(S.String),
+          image: S.optional(S.String),
+          installCommand: S.optional(S.String),
+          name: S.String,
+          outputDirectory: S.optional(S.String),
+          proxy: S.optional(__S(377, __c11, 25)),
+          redirects: S.optional(__S(379, __c11, 27)),
+          rewrites: S.optional(__S(382, __c11, 30)),
+          root: S.String,
+          routes: S.optional(__S(384, __c12, 0)),
+          runtime: S.optional(S.String),
+          schema: S.String,
+          trailingSlash: S.optional(S.Boolean),
+        }),
+      ).annotate({ identifier: "CancelDeploymentResponseServicesItemCase1" });
+    case 2:
+      return S.Union([__S(372, __c11, 20), __S(385, __c12, 1)]);
+    case 3:
+      return S.Array(__S(386, __c12, 2));
+    case 4:
+      return S.suspend(() =>
+        S.Struct({
+          alias: S.optional(__S(480, __c15, 0)),
           aliasAssigned: S.Boolean,
-          aliasAssignedAt: S.optional(S.NullOr(S.Unknown)),
-          aliasError: S.optional(S.NullOr(__S(289, __c9, 1))),
+          aliasAssignedAt: S.optional(S.NullOr(__S(512, __c16, 0))),
+          aliasError: S.optional(S.NullOr(__S(448, __c14, 0))),
           aliasFinal: S.optional(S.NullOr(S.String)),
-          aliasWarning: S.optional(S.NullOr(__S(225, __c7, 1))),
+          aliasWarning: S.optional(S.NullOr(__S(416, __c13, 0))),
           alwaysRefuseToBuild: S.optional(S.Boolean),
-          atproto: S.optional(S.Unknown),
-          attribution: S.optional(__S(228, __c7, 4)),
+          atproto: S.optional(__S(259, __c8, 3)),
+          attribution: S.optional(__S(517, __c16, 5)),
           autoAssignCustomDomains: S.optional(S.Boolean),
-          automaticAliases: S.optional(__S(288, __c9, 0)),
+          automaticAliases: S.optional(__S(480, __c15, 0)),
           bootedAt: S.Number,
-          build: __S(229, __c7, 5),
-          buildArtifactUrls: S.optional(__S(288, __c9, 0)),
+          build: __S(260, __c8, 4),
+          buildArtifactUrls: S.optional(__S(480, __c15, 0)),
           buildContainerFinishedAt: S.optional(S.Number),
           buildErrorAt: S.optional(S.Number),
           buildingAt: S.Number,
-          builds: S.optional(__S(232, __c7, 8)),
+          builds: S.optional(__S(263, __c8, 7)),
           buildSkipped: S.Boolean,
           canceledAt: S.optional(S.Number),
-          checks: S.optional(__S(293, __c9, 5)),
+          checks: S.optional(__S(519, __c16, 7)),
           checksConclusion: S.optional(S.String),
           checksState: S.optional(S.String),
-          config: S.optional(__S(236, __c7, 12)),
+          config: S.optional(__S(267, __c8, 11)),
           connectBuildsEnabled: S.optional(S.Boolean),
           connectConfigurationId: S.optional(S.String),
           createdAt: S.Number,
           createdIn: S.String,
-          creator: __S(237, __c7, 13),
-          crons: S.optional(__S(239, __c7, 15)),
-          customEnvironment: S.optional(S.Unknown),
+          creator: __S(268, __c8, 12),
+          crons: S.optional(__S(270, __c8, 14)),
+          customEnvironment: S.optional(__S(278, __c8, 22)),
           defaultRoute: S.optional(S.String),
           deletedAt: S.optional(S.NullOr(S.Number)),
-          duration: __S(240, __c7, 16),
-          env: __S(288, __c9, 0),
+          duration: __S(279, __c8, 23),
+          env: __S(480, __c15, 0),
           errorCode: S.optional(S.String),
           errorLink: S.optional(S.String),
           errorMessage: S.optional(S.NullOr(S.String)),
           errorStep: S.optional(S.String),
-          flags: S.optional(S.Unknown),
-          functions: S.optional(S.NullOr(__S(245, __c7, 21))),
-          gitRepo: S.optional(S.NullOr(S.Unknown)),
-          gitSource: S.optional(S.Unknown),
+          flags: S.optional(__S(289, __c9, 1)),
+          functions: S.optional(S.NullOr(__S(298, __c9, 10))),
+          gitRepo: S.optional(S.NullOr(__S(305, __c9, 17))),
+          gitSource: S.optional(__S(540, __c16, 28)),
           id: S.String,
-          images: S.optional(__S(251, __c7, 27)),
+          images: S.optional(__S(311, __c9, 23)),
           initReadyAt: S.optional(S.Number),
           inspectorUrl: S.NullOr(S.String),
-          integrations: S.optional(__S(252, __c7, 28)),
+          integrations: S.optional(__S(312, __c9, 24)),
           isFirstBranchDeployment: S.optional(S.Boolean),
           isInConcurrentBuildsQueue: S.Boolean,
           isInstantStatic: S.optional(S.Boolean),
           isInSystemBuildsQueue: S.Boolean,
-          lambdas: S.optional(__S(256, __c8, 0)),
-          manualProvisioning: S.optional(__S(294, __c9, 6)),
-          meta: __S(320, __c10, 0),
-          microfrontends: S.optional(S.Unknown),
+          lambdas: S.optional(__S(316, __c9, 28)),
+          manualProvisioning: S.optional(__S(541, __c16, 29)),
+          meta: __S(542, __c16, 30),
+          microfrontends: S.optional(__S(319, __c9, 31)),
           monorepoManager: S.optional(S.NullOr(S.String)),
           name: S.String,
           nodeVersion: S.optional(S.String),
-          oidcTokenClaims: S.optional(__S(257, __c8, 1)),
+          oidcTokenClaims: S.optional(__S(320, __c10, 0)),
           oomReport: S.optional(S.String),
           originCacheRegion: S.optional(S.String),
           ownerId: S.String,
           passiveConnectConfigurationId: S.optional(S.String),
-          passiveRegions: S.optional(__S(288, __c9, 0)),
+          passiveRegions: S.optional(__S(480, __c15, 0)),
           plan: S.String,
-          platform: S.optional(__S(298, __c9, 10)),
+          platform: S.optional(__S(546, __c17, 2)),
           prebuilt: S.optional(S.Boolean),
           previewCommentsEnabled: S.optional(S.Boolean),
-          project: S.optional(__S(258, __c8, 2)),
+          project: S.optional(__S(321, __c10, 1)),
           projectId: S.String,
-          projectSettings: __S(259, __c8, 3),
+          projectSettings: __S(322, __c10, 2),
           public: S.Boolean,
           ready: S.optional(S.Number),
           readyState: S.String,
           readyStateReason: S.optional(S.String),
           readySubstate: S.optional(S.String),
-          regions: __S(288, __c9, 0),
-          resourceConfig: S.optional(__S(260, __c8, 4)),
-          routes: S.NullOr(__S(261, __c8, 5)),
-          seatBlock: S.optional(__S(262, __c8, 6)),
-          services: S.optional(__S(263, __c8, 7)),
+          regions: __S(480, __c15, 0),
+          resourceConfig: S.optional(__S(326, __c10, 6)),
+          routes: S.NullOr(__S(349, __c10, 29)),
+          seatBlock: S.optional(__S(550, __c17, 6)),
+          services: S.optional(__S(387, __c12, 3)),
           softDeletedByRetention: S.optional(S.Boolean),
           source: S.optional(S.String),
           status: S.String,
           target: S.optional(S.NullOr(S.String)),
-          team: S.optional(__S(302, __c9, 14)),
+          team: S.optional(__S(551, __c17, 7)),
           type: S.String,
           undeletedAt: S.optional(S.Number),
           url: S.String,
-          userAliases: S.optional(__S(288, __c9, 0)),
+          userAliases: S.optional(__S(480, __c15, 0)),
           userConfiguredDeploymentId: S.optional(S.String),
           version: S.Number,
         }),
       ).annotate({ identifier: "CancelDeploymentResponse" });
   }
 }
-function __c9(j: number): any {
+function __c13(j: number): any {
   switch (j) {
     case 0:
-      return S.Array(S.String);
-    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          action: S.optional(S.String),
+          code: S.String,
+          link: S.optional(S.String),
+          message: S.String,
+        }),
+      ).annotate({ identifier: "CancelDeploymentResponseAliasWarning" });
+  }
+}
+function __c14(j: number): any {
+  switch (j) {
+    case 0:
       return S.suspend(() =>
         S.Struct({
           code: S.String,
           message: S.String,
         }),
       ).annotate({ identifier: "CancelDeploymentResponseAliasError" });
-    case 2:
+  }
+}
+function __c15(j: number): any {
+  switch (j) {
+    case 0:
+      return S.Array(S.String);
+  }
+}
+function __c16(j: number): any {
+  switch (j) {
+    case 0:
+      return S.Union([S.Number, S.Boolean]);
+    case 1:
       return S.suspend(() =>
         S.Struct({
           email: S.optional(S.String),
@@ -13706,15 +14621,34 @@ function __c9(j: number): any {
           name: S.optional(S.String),
         }),
       ).annotate({ identifier: "CancelDeploymentResponseAttributionCommitMeta" });
+    case 2:
+      return S.Union([S.String, S.Number]);
     case 3:
       return S.suspend(() =>
         S.Struct({
+          id: __S(514, __c16, 2),
+          login: S.String,
+          provider: S.optional(S.String),
+          type: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "CancelDeploymentResponseAttributionGitUser" });
+    case 4:
+      return S.suspend(() =>
+        S.Struct({
           id: S.String,
-          teamRoles: S.optional(__S(288, __c9, 0)),
+          teamRoles: S.optional(__S(480, __c15, 0)),
           username: S.String,
         }),
       ).annotate({ identifier: "CancelDeploymentResponseAttributionVercelUser" });
-    case 4:
+    case 5:
+      return S.suspend(() =>
+        S.Struct({
+          commitMeta: S.optional(__S(513, __c16, 1)),
+          gitUser: S.optional(__S(515, __c16, 3)),
+          vercelUser: S.optional(__S(516, __c16, 4)),
+        }),
+      ).annotate({ identifier: "CancelDeploymentResponseAttribution" });
+    case 6:
       return S.suspend(() =>
         S.Struct({
           completedAt: S.optional(S.Number),
@@ -13722,49 +14656,305 @@ function __c9(j: number): any {
           state: S.String,
         }),
       ).annotate({ identifier: "CancelDeploymentResponseChecksDeploymentAlias" });
-    case 5:
+    case 7:
       return S.suspend(() =>
         S.Struct({
-          deployment_alias: __S(292, __c9, 4).pipe(T.Body("deployment-alias")),
+          deployment_alias: __S(518, __c16, 6).pipe(T.Body("deployment-alias")),
         }),
       ).annotate({ identifier: "CancelDeploymentResponseChecks" });
-    case 6:
+    case 8:
+      return S.suspend(() =>
+        S.Struct({
+          prId: S.optional(S.NullOr(S.Number)),
+          ref: S.optional(S.NullOr(S.String)),
+          repoId: __S(514, __c16, 2),
+          sha: S.optional(S.String),
+          type: S.String,
+        }),
+      ).annotate({ identifier: "CancelDeploymentResponseGitSourceCase0" });
+    case 9:
+      return S.suspend(() =>
+        S.Struct({
+          org: S.String,
+          prId: S.optional(S.NullOr(S.Number)),
+          ref: S.optional(S.NullOr(S.String)),
+          repo: S.String,
+          sha: S.optional(S.String),
+          type: S.String,
+        }),
+      ).annotate({ identifier: "CancelDeploymentResponseGitSourceCase1" });
+    case 10:
+      return S.suspend(() =>
+        S.Struct({
+          host: S.String,
+          prId: S.optional(S.NullOr(S.Number)),
+          ref: S.optional(S.NullOr(S.String)),
+          repoId: __S(514, __c16, 2),
+          sha: S.optional(S.String),
+          type: S.String,
+        }),
+      ).annotate({ identifier: "CancelDeploymentResponseGitSourceCase2" });
+    case 11:
+      return S.suspend(() =>
+        S.Struct({
+          host: S.String,
+          org: S.String,
+          prId: S.optional(S.NullOr(S.Number)),
+          ref: S.optional(S.NullOr(S.String)),
+          repo: S.String,
+          sha: S.optional(S.String),
+          type: S.String,
+        }),
+      ).annotate({ identifier: "CancelDeploymentResponseGitSourceCase3" });
+    case 12:
+      return S.suspend(() =>
+        S.Struct({
+          prId: S.optional(S.NullOr(S.Number)),
+          projectId: __S(514, __c16, 2),
+          ref: S.optional(S.NullOr(S.String)),
+          sha: S.optional(S.String),
+          type: S.String,
+        }),
+      ).annotate({ identifier: "CancelDeploymentResponseGitSourceCase6" });
+    case 13:
+      return S.suspend(() =>
+        S.Struct({
+          prId: S.optional(S.NullOr(S.Number)),
+          ref: S.optional(S.NullOr(S.String)),
+          repoUuid: S.String,
+          sha: S.optional(S.String),
+          type: S.String,
+          workspaceUuid: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "CancelDeploymentResponseGitSourceCase7" });
+    case 14:
+      return S.suspend(() =>
+        S.Struct({
+          owner: S.String,
+          prId: S.optional(S.NullOr(S.Number)),
+          ref: S.optional(S.NullOr(S.String)),
+          sha: S.optional(S.String),
+          slug: S.String,
+          type: S.String,
+        }),
+      ).annotate({ identifier: "CancelDeploymentResponseGitSourceCase8" });
+    case 15:
+      return S.suspend(() =>
+        S.Struct({
+          date: S.String,
+          email: S.String,
+          name: S.String,
+        }),
+      ).annotate({ identifier: "CancelDeploymentResponseGitSourceCase9CommitMetadataAuthor" });
+    case 16:
+      return S.suspend(() =>
+        S.Struct({
+          author: __S(527, __c16, 15),
+          committer: __S(527, __c16, 15),
+          message: S.String,
+        }),
+      ).annotate({ identifier: "CancelDeploymentResponseGitSourceCase9CommitMetadata" });
+    case 17:
+      return S.suspend(() =>
+        S.Struct({
+          commitMetadata: S.optional(__S(528, __c16, 16)),
+          org: S.optional(S.String),
+          prId: S.optional(S.NullOr(S.Number)),
+          ref: S.optional(S.NullOr(S.String)),
+          repo: S.optional(S.String),
+          repoId: S.String,
+          repoPushedAt: S.optional(S.Number),
+          sha: S.String,
+          type: S.String,
+        }),
+      ).annotate({ identifier: "CancelDeploymentResponseGitSourceCase9" });
+    case 18:
+      return S.suspend(() =>
+        S.Struct({
+          owner: S.optional(S.String),
+          prId: S.optional(S.NullOr(S.Number)),
+          ref: S.optional(S.NullOr(S.String)),
+          repo: S.optional(S.String),
+          repoId: S.String,
+          sha: S.optional(S.String),
+          type: S.String,
+        }),
+      ).annotate({ identifier: "CancelDeploymentResponseGitSourceCase10" });
+    case 19:
+      return S.suspend(() =>
+        S.Struct({
+          apiBaseUrl: S.optional(S.String),
+          cloneUrl: S.optional(S.String),
+          entireCloneUrl: S.optional(S.String),
+          owner: S.optional(S.String),
+          path: S.optional(S.String),
+          prId: S.optional(S.NullOr(S.Number)),
+          ref: S.optional(S.NullOr(S.String)),
+          repo: S.optional(S.String),
+          repoId: S.String,
+          sha: S.optional(S.String),
+          type: S.String,
+        }),
+      ).annotate({ identifier: "CancelDeploymentResponseGitSourceCase11" });
+    case 20:
+      return S.suspend(() =>
+        S.Struct({
+          gitUrl: S.String,
+          ref: S.String,
+          sha: S.String,
+          type: S.String,
+        }),
+      ).annotate({ identifier: "CancelDeploymentResponseGitSourceCase12" });
+    case 21:
+      return S.suspend(() =>
+        S.Struct({
+          org: S.optional(S.String),
+          ref: S.String,
+          repo: S.optional(S.String),
+          repoId: S.Number,
+          sha: S.String,
+          type: S.String,
+        }),
+      ).annotate({ identifier: "CancelDeploymentResponseGitSourceCase13" });
+    case 22:
+      return S.suspend(() =>
+        S.Struct({
+          host: S.String,
+          org: S.optional(S.String),
+          ref: S.String,
+          repo: S.optional(S.String),
+          repoId: S.Number,
+          sha: S.String,
+          type: S.String,
+        }),
+      ).annotate({ identifier: "CancelDeploymentResponseGitSourceCase14" });
+    case 23:
+      return S.suspend(() =>
+        S.Struct({
+          projectId: S.Number,
+          ref: S.String,
+          sha: S.String,
+          type: S.String,
+        }),
+      ).annotate({ identifier: "CancelDeploymentResponseGitSourceCase16" });
+    case 24:
+      return S.suspend(() =>
+        S.Struct({
+          owner: S.optional(S.String),
+          ref: S.String,
+          repoUuid: S.String,
+          sha: S.String,
+          slug: S.optional(S.String),
+          type: S.String,
+          workspaceUuid: S.String,
+        }),
+      ).annotate({ identifier: "CancelDeploymentResponseGitSourceCase17" });
+    case 25:
+      return S.suspend(() =>
+        S.Struct({
+          commitMetadata: S.optional(__S(528, __c16, 16)),
+          org: S.String,
+          ref: S.String,
+          repo: S.String,
+          repoId: S.optional(S.String),
+          repoPushedAt: S.optional(S.Number),
+          sha: S.String,
+          type: S.String,
+        }),
+      ).annotate({ identifier: "CancelDeploymentResponseGitSourceCase18" });
+    case 26:
+      return S.suspend(() =>
+        S.Struct({
+          owner: S.String,
+          ref: S.String,
+          repo: S.String,
+          repoId: S.String,
+          sha: S.String,
+          type: S.String,
+        }),
+      ).annotate({ identifier: "CancelDeploymentResponseGitSourceCase19" });
+    case 27:
+      return S.suspend(() =>
+        S.Struct({
+          apiBaseUrl: S.optional(S.String),
+          cloneUrl: S.optional(S.String),
+          entireCloneUrl: S.optional(S.String),
+          owner: S.String,
+          path: S.optional(S.String),
+          ref: S.String,
+          repo: S.String,
+          repoId: S.String,
+          sha: S.String,
+          type: S.String,
+        }),
+      ).annotate({ identifier: "CancelDeploymentResponseGitSourceCase20" });
+    case 28:
+      return S.Union([
+        __S(520, __c16, 8),
+        __S(521, __c16, 9),
+        __S(522, __c16, 10),
+        __S(523, __c16, 11),
+        __S(520, __c16, 8),
+        __S(521, __c16, 9),
+        __S(524, __c16, 12),
+        __S(525, __c16, 13),
+        __S(526, __c16, 14),
+        __S(529, __c16, 17),
+        __S(530, __c16, 18),
+        __S(531, __c16, 19),
+        __S(532, __c16, 20),
+        __S(533, __c16, 21),
+        __S(534, __c16, 22),
+        __S(533, __c16, 21),
+        __S(535, __c16, 23),
+        __S(536, __c16, 24),
+        __S(537, __c16, 25),
+        __S(538, __c16, 26),
+        __S(539, __c16, 27),
+      ]);
+    case 29:
       return S.suspend(() =>
         S.Struct({
           completedAt: S.optional(S.Number),
           state: S.String,
         }),
       ).annotate({ identifier: "CancelDeploymentResponseManualProvisioning" });
-    case 7:
+    case 30:
+      return S.Record(S.String, S.String);
+    case 31:
       return S.suspend(() =>
         S.Struct({
           avatar: S.optional(S.String),
           name: S.String,
         }),
       ).annotate({ identifier: "CancelDeploymentResponsePlatformCreator" });
-    case 8:
+  }
+}
+function __c17(j: number): any {
+  switch (j) {
+    case 0:
       return S.suspend(() =>
         S.Struct({
           type: S.String,
           value: S.String,
         }),
       ).annotate({ identifier: "CancelDeploymentResponsePlatformOrigin" });
-    case 9:
+    case 1:
       return S.suspend(() =>
         S.Struct({
           name: S.String,
         }),
       ).annotate({ identifier: "CancelDeploymentResponsePlatformSource" });
-    case 10:
+    case 2:
       return S.suspend(() =>
         S.Struct({
-          creator: __S(295, __c9, 7),
-          meta: S.optional(__S(320, __c10, 0)),
-          origin: __S(296, __c9, 8),
-          source: __S(297, __c9, 9),
+          creator: __S(543, __c16, 31),
+          meta: S.optional(__S(542, __c16, 30)),
+          origin: __S(544, __c17, 0),
+          source: __S(545, __c17, 1),
         }),
       ).annotate({ identifier: "CancelDeploymentResponsePlatform" });
-    case 11:
+    case 3:
       return S.suspend(() =>
         S.Struct({
           canceledAt: S.optional(S.Number),
@@ -13776,13 +14966,13 @@ function __c9(j: number): any {
           paidAt: S.optional(S.Number),
         }),
       ).annotate({ identifier: "CancelDeploymentResponseProjectSettingsSpeedInsights" });
-    case 12:
+    case 4:
       return S.suspend(() =>
         S.Struct({
           enabledAt: S.optional(S.Number),
         }),
       ).annotate({ identifier: "CancelDeploymentResponseProjectSettingsVercelFlags" });
-    case 13:
+    case 5:
       return S.suspend(() =>
         S.Struct({
           canceledAt: S.optional(S.Number),
@@ -13792,7 +14982,17 @@ function __c9(j: number): any {
           id: S.String,
         }),
       ).annotate({ identifier: "CancelDeploymentResponseProjectSettingsWebAnalytics" });
-    case 14:
+    case 6:
+      return S.suspend(() =>
+        S.Struct({
+          blockCode: S.String,
+          gitProvider: S.optional(S.String),
+          gitUserId: S.optional(__S(514, __c16, 2)),
+          isVerified: S.optional(S.Boolean),
+          userId: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "CancelDeploymentResponseSeatBlock" });
+    case 7:
       return S.suspend(() =>
         S.Struct({
           avatar: S.optional(S.String),
@@ -13803,17 +15003,35 @@ function __c9(j: number): any {
       ).annotate({ identifier: "CancelDeploymentResponseTeam" });
   }
 }
-function __c10(j: number): any {
+function __c18(j: number): any {
   switch (j) {
     case 0:
-      return S.Record(S.String, S.String);
+      return S.Array(S.String);
   }
 }
-function __c11(j: number): any {
+function __c19(j: number): any {
   switch (j) {
     case 0:
-      return S.Array(S.Unknown);
+      return S.suspend(() =>
+        S.Struct({
+          data: S.String,
+          encoding: S.optional(S.String),
+          file: S.String,
+        }),
+      ).annotate({ identifier: "CreateDeploymentRequestFilesItemCase0" });
     case 1:
+      return S.suspend(() =>
+        S.Struct({
+          file: S.String,
+          sha: S.optional(S.String),
+          size: S.optional(S.Number),
+        }),
+      ).annotate({ identifier: "CreateDeploymentRequestFilesItemCase1" });
+    case 2:
+      return S.Union([__S(608, __c19, 0), __S(609, __c19, 1)]);
+    case 3:
+      return S.Array(__S(610, __c19, 2));
+    case 4:
       return S.suspend(() =>
         S.Struct({
           remoteUrl: S.optional(S.String),
@@ -13830,7 +15048,87 @@ function __c11(j: number): any {
           rootDirectory: S.optional(S.String),
         }),
       ).annotate({ identifier: "CreateDeploymentRequestGitMetadata" });
-    case 2:
+    case 5:
+      return S.suspend(() =>
+        S.Struct({
+          type: S.String,
+          repoId: S.String,
+          sha: S.String,
+        }),
+      ).annotate({ identifier: "CreateDeploymentRequestGitSourceCase0" });
+    case 6:
+      return S.suspend(() =>
+        S.Struct({
+          ref: S.String,
+          repoId: __S(640, __c20, 0),
+          sha: S.optional(S.String),
+          type: S.String,
+        }),
+      ).annotate({ identifier: "CreateDeploymentRequestGitSourceCase1" });
+    case 7:
+      return S.suspend(() =>
+        S.Struct({
+          org: S.String,
+          ref: S.String,
+          repo: S.String,
+          sha: S.optional(S.String),
+          type: S.String,
+        }),
+      ).annotate({ identifier: "CreateDeploymentRequestGitSourceCase2" });
+    case 8:
+      return S.suspend(() =>
+        S.Struct({
+          projectId: __S(640, __c20, 0),
+          ref: S.String,
+          sha: S.optional(S.String),
+          type: S.String,
+        }),
+      ).annotate({ identifier: "CreateDeploymentRequestGitSourceCase5" });
+    case 9:
+      return S.suspend(() =>
+        S.Struct({
+          ref: S.String,
+          repoUuid: S.String,
+          sha: S.optional(S.String),
+          type: S.String,
+          workspaceUuid: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "CreateDeploymentRequestGitSourceCase6" });
+    case 10:
+      return S.suspend(() =>
+        S.Struct({
+          owner: S.String,
+          ref: S.String,
+          sha: S.optional(S.String),
+          slug: S.String,
+          type: S.String,
+        }),
+      ).annotate({ identifier: "CreateDeploymentRequestGitSourceCase7" });
+    case 11:
+      return S.suspend(() =>
+        S.Struct({
+          owner: S.optional(S.String),
+          ref: S.String,
+          repo: S.optional(S.String),
+          repoId: S.String,
+          sha: S.optional(S.String),
+          type: S.String,
+        }),
+      ).annotate({ identifier: "CreateDeploymentRequestGitSourceCase8" });
+    case 12:
+      return S.Union([
+        __S(613, __c19, 5),
+        __S(614, __c19, 6),
+        __S(615, __c19, 7),
+        __S(614, __c19, 6),
+        __S(615, __c19, 7),
+        __S(616, __c19, 8),
+        __S(617, __c19, 9),
+        __S(618, __c19, 10),
+        __S(619, __c19, 11),
+        __S(619, __c19, 11),
+      ]);
+    case 13:
       return S.suspend(() =>
         S.Struct({
           buildCommand: S.optional(S.NullOr(S.String)),
@@ -13846,7 +15144,7 @@ function __c11(j: number): any {
           sourceFilesOutsideRootDirectory: S.optional(S.Boolean),
         }),
       ).annotate({ identifier: "CreateDeploymentRequestProjectSettings" });
-    case 3:
+    case 14:
       return S.suspend(() =>
         S.Struct({
           forceNew: S.optional(S.String.pipe(T.Query())),
@@ -13856,26 +15154,53 @@ function __c11(j: number): any {
           buildMachine: S.optional(S.String),
           customEnvironmentSlugOrId: S.optional(S.String),
           deploymentId: S.optional(S.String),
-          files: S.optional(__S(352, __c11, 0)),
+          files: S.optional(__S(611, __c19, 3)),
           gitAccessToken: S.optional(S.String.pipe(T.SensitiveValue({}))),
-          gitMetadata: S.optional(__S(353, __c11, 1)),
-          gitSource: S.optional(S.Unknown),
-          meta: S.optional(__S(320, __c10, 0)),
+          gitMetadata: S.optional(__S(612, __c19, 4)),
+          gitSource: S.optional(__S(620, __c19, 12)),
+          meta: S.optional(__S(542, __c16, 30)),
           monorepoManager: S.optional(S.NullOr(S.String)),
           name: S.String,
           project: S.optional(S.String),
-          projectSettings: S.optional(__S(354, __c11, 2)),
+          projectSettings: S.optional(__S(621, __c19, 13)),
           target: S.optional(S.String),
           withLatestCommit: S.optional(S.Boolean),
         }).pipe(T.Http({ method: "POST", uri: "/v13/deployments", code: 200 })),
       ).annotate({ identifier: "CreateDeploymentRequest" });
-    case 4:
-      return S.suspend(() => S.Unknown.pipe(T.RawResponseRoot())).annotate({
+    case 15:
+      return S.Union([__S(672, __c21, 0), __S(388, __c12, 4)]);
+    case 16:
+      return S.suspend(() => __S(623, __c19, 15).pipe(T.RawResponseRoot())).annotate({
         identifier: "CreateDeploymentResponse",
       });
   }
 }
-function __c12(j: number): any {
+function __c20(j: number): any {
+  switch (j) {
+    case 0:
+      return S.Union([S.Number, S.String]);
+  }
+}
+function __c21(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          alias: S.optional(__S(480, __c15, 0)),
+          aliasAssigned: S.Boolean,
+          aliasError: S.optional(S.NullOr(__S(448, __c14, 0))),
+          aliasWarning: S.optional(S.NullOr(__S(416, __c13, 0))),
+          duration: __S(279, __c8, 23),
+          errorCode: S.optional(S.String),
+          errorMessage: S.optional(S.NullOr(S.String)),
+          id: S.String,
+          readyState: S.String,
+          target: S.optional(S.NullOr(S.String)),
+        }),
+      ).annotate({ identifier: "CreateDeploymentResponseBodyCase0" });
+  }
+}
+function __c22(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -13895,7 +15220,7 @@ function __c12(j: number): any {
       ).annotate({ identifier: "DeleteDeploymentResponse" });
   }
 }
-function __c13(j: number): any {
+function __c23(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -13907,7 +15232,72 @@ function __c13(j: number): any {
         }).pipe(T.Http({ method: "GET", uri: "/v13/deployments/{idOrUrl}", code: 200 })),
       ).annotate({ identifier: "GetDeploymentRequest" });
     case 1:
-      return S.suspend(() => S.Unknown.pipe(T.RawResponseRoot())).annotate({
+      return S.suspend(() =>
+        S.Struct({
+          alias: S.optional(__S(480, __c15, 0)),
+          aliasAssigned: S.Boolean,
+          aliasError: S.optional(S.NullOr(__S(448, __c14, 0))),
+          aliasFinal: S.optional(S.NullOr(S.String)),
+          aliasWarning: S.optional(S.NullOr(__S(416, __c13, 0))),
+          autoAssignCustomDomains: S.optional(S.Boolean),
+          automaticAliases: S.optional(__S(480, __c15, 0)),
+          bootedAt: S.Number,
+          buildContainerFinishedAt: S.optional(S.Number),
+          buildErrorAt: S.optional(S.Number),
+          buildingAt: S.Number,
+          buildSkipped: S.Boolean,
+          canceledAt: S.optional(S.Number),
+          checksConclusion: S.optional(S.String),
+          checksState: S.optional(S.String),
+          createdAt: S.Number,
+          creator: __S(268, __c8, 12),
+          customEnvironment: S.optional(__S(278, __c8, 22)),
+          defaultRoute: S.optional(S.String),
+          deletedAt: S.optional(S.NullOr(S.Number)),
+          duration: __S(279, __c8, 23),
+          errorCode: S.optional(S.String),
+          errorLink: S.optional(S.String),
+          errorMessage: S.optional(S.NullOr(S.String)),
+          errorStep: S.optional(S.String),
+          gitSource: S.optional(__S(540, __c16, 28)),
+          id: S.String,
+          initReadyAt: S.optional(S.Number),
+          isFirstBranchDeployment: S.optional(S.Boolean),
+          lambdas: S.optional(__S(316, __c9, 28)),
+          manualProvisioning: S.optional(__S(541, __c16, 29)),
+          meta: __S(542, __c16, 30),
+          name: S.String,
+          nodeVersion: S.optional(S.String),
+          oidcTokenClaims: S.optional(__S(320, __c10, 0)),
+          oomReport: S.optional(S.String),
+          originCacheRegion: S.optional(S.String),
+          passiveRegions: S.optional(__S(480, __c15, 0)),
+          prebuilt: S.optional(S.Boolean),
+          previewCommentsEnabled: S.optional(S.Boolean),
+          project: S.optional(__S(321, __c10, 1)),
+          public: S.Boolean,
+          ready: S.optional(S.Number),
+          readyState: S.String,
+          readyStateReason: S.optional(S.String),
+          readySubstate: S.optional(S.String),
+          regions: __S(480, __c15, 0),
+          softDeletedByRetention: S.optional(S.Boolean),
+          source: S.optional(S.String),
+          status: S.String,
+          target: S.optional(S.NullOr(S.String)),
+          team: S.optional(__S(551, __c17, 7)),
+          type: S.String,
+          undeletedAt: S.optional(S.Number),
+          url: S.String,
+          userAliases: S.optional(__S(480, __c15, 0)),
+          userConfiguredDeploymentId: S.optional(S.String),
+          version: S.Number,
+        }),
+      ).annotate({ identifier: "GetDeploymentResponseBodyCase2" });
+    case 2:
+      return S.Union([__S(672, __c21, 0), __S(388, __c12, 4), __S(737, __c23, 1)]);
+    case 3:
+      return S.suspend(() => __S(738, __c23, 2).pipe(T.RawResponseRoot())).annotate({
         identifier: "GetDeploymentResponse",
       });
   }

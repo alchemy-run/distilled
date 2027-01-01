@@ -3914,7 +3914,7 @@ export interface PersonsBulkDeleteCreateRequest {
   distinct_ids?: PersonsBulkDeleteCreateRequestDistinctIdsList | undefined;
   /** If true, queue deletion of all events associated with these persons. */
   delete_events?: boolean | undefined;
-  /** If true, queue deletion of all recordings associated with these persons. */
+  /** If true, queue deletion of all recordings associated with these persons. Requires editor access to session replay, and the session_recording:write scope when using an API key. */
   delete_recordings?: boolean | undefined;
   /** If true, keep the person records but delete their events and recordings. */
   keep_person?: boolean | undefined;

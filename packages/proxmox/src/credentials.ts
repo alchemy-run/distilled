@@ -17,6 +17,7 @@
 
 import * as EffectConfig from "@distilled.cloud/core/config";
 import { ConfigError } from "@distilled.cloud/core/errors";
+import { baseUrlFromConfig } from "@distilled.cloud/core/protocol-http";
 import * as Context from "effect/Context";
 import * as Effect from "effect/Effect";
 import * as Layer from "effect/Layer";
@@ -40,20 +41,16 @@ export class Credentials
  * sent over plain HTTP or to another path.
  */
 const apiRoot = (endpoint: string): Effect.Effect<string, ConfigError> => {
-  const url = URL.canParse(endpoint) ? new URL(endpoint) : undefined;
-  if (!url || url.protocol !== "https:" || url.username || url.password || url.search || url.hash) {
-    return Effect.fail(
-      new ConfigError({
-        message: "Proxmox endpoint must be an HTTPS URL without credentials, query or fragment",
-      }),
-    );
-  }
-  const path = url.pathname.replace(/\/+$/, "");
-  if (path !== "" && path !== "/api2/json") {
-    return Effect.fail(new ConfigError({ message: "Proxmox endpoint path must be /api2/json" }));
-  }
-  url.pathname = "/api2/json";
-  return Effect.succeed(url.href);
+  const url = baseUrlFromConfig("Proxmox endpoint", endpoint);
+  if (typeof url !== "string") return Effect.fail(url);
+  const root = url.replace(/\/api2\/json$/, "");
+  return /^https:\/\/[^/]+$/.test(root)
+    ? Effect.succeed(`${root}/api2/json`)
+    : Effect.fail(
+        new ConfigError({
+          message: "Proxmox endpoint must use https:// and have no path other than /api2/json",
+        }),
+      );
 };
 
 const resolve = (config: Config): Effect.Effect<Config, ConfigError> =>

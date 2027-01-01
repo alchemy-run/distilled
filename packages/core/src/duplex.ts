@@ -37,7 +37,7 @@ import * as Socket from "effect/socket/Socket";
 import * as Stream from "effect/Stream";
 import { unwrapRedactedDeep } from "./plain-values.ts";
 import { mapKeys, matchTypedError } from "./protocol-http.ts";
-import { checkResponse } from "./response-validation.ts";
+import { checkResponse, SchemaMismatch, withholdActual } from "./response-validation.ts";
 import * as Lite from "./schema-lite-typed.ts";
 import { wrapSensitive } from "./sensitive.ts";
 import { closeOf, type Frame } from "./websocket.ts";
@@ -248,13 +248,20 @@ const decode = <E>(
   body: unknown,
   onInvalid: (invalid: InvalidMessage) => E,
 ): Effect.Effect<unknown, E> =>
-  Effect.withFiber((fiber) => {
-    const value = mapKeys(schema.ast, body, "decode", undefined, true);
-    const cause = checkResponse(fiber.context as Context.Context<any>, schema.ast, value);
-    return cause === undefined
-      ? Effect.succeed(wrapSensitive(schema.ast, value))
-      : Effect.fail(onInvalid({ type, body, cause }));
-  });
+  Effect.withFiber((fiber) =>
+    Effect.flatten(
+      Effect.try({
+        try: (): Effect.Effect<unknown, E> => {
+          const value = mapKeys(schema.ast, body, "decode", undefined, true);
+          const cause = checkResponse(fiber.context as Context.Context<any>, schema.ast, value);
+          return cause === undefined
+            ? Effect.succeed(wrapSensitive(schema.ast, value))
+            : Effect.fail(onInvalid({ type, body, cause }));
+        },
+        catch: (cause) => onInvalid({ type, body, cause }),
+      }),
+    ),
+  );
 
 const passThrough = (tag: string) =>
   Rpc.make(tag, { payload: Schema.Unknown, success: Schema.Unknown, error: Schema.Unknown });
@@ -396,9 +403,16 @@ export const open = <E, R = never>(
         (ask: Ask) =>
         (body: unknown): Effect.Effect<Answer, never, R> =>
           Effect.matchEffect(
-            decode(ask.input, ask.type, body, ({ cause }) => String(cause)),
+            decode(ask.input, ask.type, body, ({ cause }) => cause),
             {
-              onFailure: (message) => Effect.succeed<Answer>({ _tag: "InvalidPayload", message }),
+              onFailure: (cause) =>
+                Effect.as(
+                  Effect.logWarning(
+                    `Refused a ${ask.type} request that can't be read`,
+                    cause instanceof SchemaMismatch ? withholdActual(cause) : cause,
+                  ),
+                  { _tag: "InvalidPayload", message: String(cause) } as Answer,
+                ),
               onSuccess: (input) =>
                 Effect.suspend(() => handlers[ask.key]!(input)).pipe(
                   Effect.flatMap((value) =>
@@ -486,6 +500,12 @@ export const open = <E, R = never>(
       }
     }).pipe(
       Effect.catch((error: E | Cause.Done) => end(Cause.isDone(error) ? undefined : { error })),
+      Effect.catchDefect((cause) =>
+        Effect.andThen(
+          Effect.logWarning("Closed the connection: reading a message crashed", cause),
+          end({ error: onInvalid({ type: "incoming", body: undefined, cause }) }),
+        ),
+      ),
       Effect.forkScoped,
     );
 

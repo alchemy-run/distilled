@@ -31,6 +31,7 @@ import { toBase64 } from "@distilled.cloud/core/base64";
 import * as EffectConfig from "@distilled.cloud/core/config";
 import type { Checked } from "@distilled.cloud/core/config";
 import { ConfigError } from "@distilled.cloud/core/errors";
+import { baseUrlFromConfig } from "@distilled.cloud/core/protocol-http";
 import { reveal } from "@distilled.cloud/core/redacted";
 import { responseStatusOf } from "@distilled.cloud/core/response-status";
 import { lenient } from "@distilled.cloud/core/response-validation";
@@ -91,17 +92,11 @@ export class Credentials
  * gets tokens from your own store.
  */
 export const check = (config: Config): Effect.Effect<Checked<Config>, ConfigError> => {
-  const url = URL.parse(config.baseUrl);
-  if (url === null || (url.protocol !== "https:" && url.protocol !== "http:")) {
-    return Effect.fail(
-      new ConfigError({ message: `Confluence base URL is not an http(s) URL: ${config.baseUrl}` }),
-    );
-  }
+  const baseUrl = baseUrlFromConfig("Confluence base URL", config.baseUrl);
   // The one place that says a Config is checked.
-  return Effect.succeed({
-    ...config,
-    baseUrl: config.baseUrl.replace(/\/+$/, ""),
-  } as Checked<Config>);
+  return typeof baseUrl === "string"
+    ? Effect.succeed({ ...config, baseUrl } as Checked<Config>)
+    : Effect.fail(baseUrl);
 };
 
 /**
@@ -208,15 +203,13 @@ const exchangeFailed = (reason: string, status?: number) =>
   });
 
 const tokenBaseUrlOf = (tokenUrl: string): Effect.Effect<string, ConfigError> => {
-  const trimmed = tokenUrl.replace(/\/+$/, "");
-  const url = URL.parse(trimmed);
-  return url !== null &&
-    (url.protocol === "https:" || url.protocol === "http:") &&
-    trimmed.endsWith(TOKEN_PATH)
-    ? Effect.succeed(trimmed.slice(0, -TOKEN_PATH.length))
+  const url = baseUrlFromConfig("Confluence OAuth token URL", tokenUrl);
+  if (typeof url !== "string") return Effect.fail(url);
+  return url.endsWith(TOKEN_PATH)
+    ? Effect.succeed(url.slice(0, -TOKEN_PATH.length))
     : Effect.fail(
         new ConfigError({
-          message: `Confluence OAuth token URL is not an http(s) URL ending in ${TOKEN_PATH}: ${tokenUrl}`,
+          message: `Confluence OAuth token URL must end in ${TOKEN_PATH}: ${url}`,
         }),
       );
 };

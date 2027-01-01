@@ -127,6 +127,8 @@ export interface CreateExternalDataSourceRequest {
 export interface ExternalDataSourceCreateResponse {
   /** ID of the created external data source. */
   id: string;
+  /** A concern about the login that the source uses, such as a superuser role, and what to do about it. Only present when there is one. Show it to the user. */
+  login_warning?: string | undefined;
 }
 export interface CatalogDescriptionHint {
   /** The table, named exactly as external-data-sources-db-schema lists it for this source. */
@@ -441,6 +443,8 @@ export interface SourceSetupResponse {
   id: string;
   /** Outcome of automatic webhook registration. Only present for sources that support webhooks (e.g. Stripe) and have webhook-capable tables. */
   webhook?: SourceSetupWebhook | undefined;
+  /** A concern about the login that the source uses, such as a superuser role, and what to do about it. Only present when there is one. Show it to the user. */
+  login_warning?: string | undefined;
 }
 /** Optional fnmatch-style globs (`*` and `?` wildcards) restricting which newly discovered schema names auto-sync, matched case-insensitively against both the qualified and bare table name. Null or empty means every new schema qualifies. Only used when `auto_sync_new_schemas` is true. */
 export type CreateExternalDataSourcesSourcePrefixRequestAutoSyncSchemaPatternsList = Array<string>;
@@ -2860,6 +2864,7 @@ function __c7(j: number): any {
         S.Struct({
           id: S.String,
           webhook: S.optional(__S(128, __c8, 0)),
+          login_warning: S.optional(S.String),
         }),
       ).annotate({ identifier: "SourceSetupResponse" });
   }
@@ -3835,6 +3840,7 @@ function __c40(j: number): any {
       return S.suspend(() =>
         S.Struct({
           id: S.String,
+          login_warning: S.optional(S.String),
         }),
       ).annotate({ identifier: "ExternalDataSourceCreateResponse" });
   }

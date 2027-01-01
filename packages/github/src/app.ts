@@ -34,6 +34,8 @@
  */
 
 import { fromBase64, toBase64Url } from "@distilled.cloud/core/base64";
+import type { ConfigError } from "@distilled.cloud/core/errors";
+import { baseUrlFromConfig } from "@distilled.cloud/core/protocol-http";
 import { refreshing } from "@distilled.cloud/core/token-cache";
 import * as Effect from "effect/Effect";
 import * as FetchHttpClient from "effect/http/FetchHttpClient";
@@ -208,17 +210,25 @@ const REFRESH_WINDOW_MS = 60_000;
  * share one mint.
  */
 const refreshingLayer = (
-  mint: Effect.Effect<Minted, GithubAppAuthError, HttpClient.HttpClient>,
-): Layer.Layer<Credentials> =>
-  Layer.succeed(
+  config: AppConfig,
+  mint: (endpoint: AppEndpoint) => Effect.Effect<Minted, GithubAppAuthError, HttpClient.HttpClient>,
+): Layer.Layer<Credentials, ConfigError> => {
+  const apiBaseUrl = baseUrlFromConfig(
+    "GitHub apiBaseUrl",
+    config.apiBaseUrl ?? DEFAULT_API_BASE_URL,
+  );
+  if (typeof apiBaseUrl !== "string") return Layer.effect(Credentials, Effect.fail(apiBaseUrl));
+  const endpoint = { apiBaseUrl, userAgent: config.userAgent ?? DEFAULT_USER_AGENT };
+  return Layer.succeed(
     Credentials,
-    refreshing(withHttpClient(mint), (minted) => minted.expiresAt - REFRESH_WINDOW_MS, {
+    refreshing(withHttpClient(mint(endpoint)), (minted) => minted.expiresAt - REFRESH_WINDOW_MS, {
       onTimeout: (timeoutMs) =>
         new GithubAppAuthError({
           message: `GitHub App installation token request timed out after ${timeoutMs / 1000} s`,
         }),
     }).pipe(Effect.map((minted) => minted.config)),
   );
+};
 
 /**
  * Run `effect` with the calling fiber's `HttpClient` (an operation always
@@ -233,10 +243,7 @@ const withHttpClient = <A, E>(
       : Effect.provide(effect, FetchHttpClient.layer),
   );
 
-const endpoint = (config: AppConfig) => ({
-  apiBaseUrl: config.apiBaseUrl ?? DEFAULT_API_BASE_URL,
-  userAgent: config.userAgent ?? DEFAULT_USER_AGENT,
-});
+type AppEndpoint = Pick<Config, "apiBaseUrl" | "userAgent">;
 
 /**
  * Authenticate as the App itself, with its JWT, minted again shortly before
@@ -244,10 +251,10 @@ const endpoint = (config: AppConfig) => ({
  * `apps.listInstallations`, `apps.createInstallationAccessToken`); repository
  * endpoints need {@link installationCredentials}.
  */
-export const appCredentials = (config: AppConfig): Layer.Layer<Credentials> =>
-  refreshingLayer(
+export const appCredentials = (config: AppConfig): Layer.Layer<Credentials, ConfigError> =>
+  refreshingLayer(config, (endpoint) =>
     Effect.map(appJwt(config), (token) => ({
-      config: { token, ...endpoint(config) },
+      config: { token, ...endpoint },
       expiresAt: Date.now() + JWT_LIFETIME_SECONDS * 1000,
     })),
   );
@@ -260,8 +267,10 @@ export const appCredentials = (config: AppConfig): Layer.Layer<Credentials> =>
  * key) fails the operation with `GithubAppAuthError`, the API error as its
  * `cause`.
  */
-export const installationCredentials = (config: InstallationConfig): Layer.Layer<Credentials> =>
-  refreshingLayer(
+export const installationCredentials = (
+  config: InstallationConfig,
+): Layer.Layer<Credentials, ConfigError> =>
+  refreshingLayer(config, (endpoint) =>
     Effect.gen(function* () {
       const jwt = yield* appJwt(config);
       const minted = yield* createInstallationAccessToken({
@@ -270,7 +279,7 @@ export const installationCredentials = (config: InstallationConfig): Layer.Layer
         repository_ids: config.repositoryIds ? [...config.repositoryIds] : undefined,
         permissions: config.permissions,
       }).pipe(
-        Effect.provideService(Credentials, Effect.succeed({ token: jwt, ...endpoint(config) })),
+        Effect.provideService(Credentials, Effect.succeed({ token: jwt, ...endpoint })),
         Effect.mapError(
           (cause) =>
             new GithubAppAuthError({
@@ -284,7 +293,7 @@ export const installationCredentials = (config: InstallationConfig): Layer.Layer
       return {
         config: {
           token: Redacted.isRedacted(minted.token) ? minted.token : Redacted.make(minted.token),
-          ...endpoint(config),
+          ...endpoint,
           issuedAt: Date.now(),
         },
         expiresAt: Date.parse(minted.expires_at),

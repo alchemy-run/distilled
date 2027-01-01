@@ -1325,7 +1325,7 @@ export const buyCredits: API.OperationMethod<
   VercelOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(1, __c0, 1) as any as S.Schema<BuyCreditsRequest>,
-  output: __S(2, __c0, 2) as any as S.Schema<BuyCreditsResponse>,
+  output: __S(81, __c2, 17) as any as S.Schema<BuyCreditsResponse>,
   errors: [BadRequest, PaymentRequired, Forbidden, NotFound, Conflict],
   serviceErrors: VercelServiceErrors,
   protocol: VercelProtocol,
@@ -1342,8 +1342,8 @@ export const listBillingCharges: API.OperationMethod<
   ListBillingChargesError,
   VercelOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4, __c1, 0) as any as S.Schema<ListBillingChargesRequest>,
-  output: __S(5, __c1, 1) as any as S.Schema<ListBillingChargesResponse>,
+  input: __S(96, __c3, 0) as any as S.Schema<ListBillingChargesRequest>,
+  output: __S(97, __c3, 1) as any as S.Schema<ListBillingChargesResponse>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: VercelServiceErrors,
   protocol: VercelProtocol,
@@ -1373,12 +1373,652 @@ function __c0(j: number): any {
         }).pipe(T.Http({ method: "POST", uri: "/v1/billing/buy", code: 200 })),
       ).annotate({ identifier: "BuyCreditsRequest" });
     case 2:
-      return S.suspend(() => S.Unknown.pipe(T.RawResponseRoot())).annotate({
-        identifier: "BuyCreditsResponse",
+      return S.suspend(() =>
+        S.Struct({
+          checkoutSessionId: S.String,
+          checkoutSessionUrl: S.String,
+        }),
+      ).annotate({ identifier: "BuyCreditsResponseBodyCase0" });
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          amount: S.String,
+          currency: S.String,
+          expirationDate: S.optional(S.String),
+        }),
+      ).annotate({
+        identifier: "BuyCreditsResponseBodyCase1PurchaseIntentConfigurationCase0Options",
+      });
+    case 4:
+      return S.suspend(() =>
+        S.Struct({
+          options: __S(3, __c0, 3),
+          output: S.NullOr(S.Unknown),
+          type: S.String,
+        }),
+      ).annotate({ identifier: "BuyCreditsResponseBodyCase1PurchaseIntentConfigurationCase0" });
+    case 5:
+      return S.suspend(() =>
+        S.Struct({
+          name: S.String,
+          subtotal: S.String,
+          type: S.String,
+          years: S.Number,
+        }),
+      ).annotate({
+        identifier: "BuyCreditsResponseBodyCase1PurchaseIntentConfigurationCase1OptionsItemsItem",
+      });
+    case 6:
+      return S.Array(__S(5, __c0, 5));
+    case 7:
+      return S.suspend(() =>
+        S.Struct({
+          items: __S(6, __c0, 6),
+          orderId: S.String,
+        }),
+      ).annotate({
+        identifier: "BuyCreditsResponseBodyCase1PurchaseIntentConfigurationCase1Options",
+      });
+    case 8:
+      return S.suspend(() =>
+        S.Struct({
+          options: __S(7, __c0, 7),
+          output: S.NullOr(S.Unknown),
+          type: S.String,
+        }),
+      ).annotate({ identifier: "BuyCreditsResponseBodyCase1PurchaseIntentConfigurationCase1" });
+    case 9:
+      return S.Union([S.Unknown, S.String]);
+    case 10:
+      return S.suspend(() =>
+        S.Struct({
+          fixedPriceQuantity: S.Number,
+          replacesPriceId: S.String,
+        }),
+      ).annotate({
+        identifier:
+          "BuyCreditsResponseBodyCase1PurchaseIntentConfigurationCase2OptionsReplacePricesItem",
+      });
+    case 11:
+      return S.Array(__S(10, __c0, 10));
+    case 12:
+      return S.suspend(() =>
+        S.Struct({
+          alignBillingWithPlanChangeDate: S.optional(S.Boolean),
+          couponRedemptionCode: S.optional(S.String),
+          effectiveDate: __S(9, __c0, 9),
+          externalPlanId: S.optional(S.String),
+          orbSubscriptionId: S.String,
+          replacePrices: S.optional(__S(11, __c0, 11)),
+        }),
+      ).annotate({
+        identifier: "BuyCreditsResponseBodyCase1PurchaseIntentConfigurationCase2Options",
+      });
+    case 13:
+      return S.suspend(() =>
+        S.Struct({
+          pendingSubscriptionChangeId: S.String,
+        }),
+      ).annotate({
+        identifier: "BuyCreditsResponseBodyCase1PurchaseIntentConfigurationCase2Output",
+      });
+    case 14:
+      return S.suspend(() =>
+        S.Struct({
+          options: __S(12, __c0, 12),
+          output: __S(13, __c0, 13),
+          type: S.String,
+        }),
+      ).annotate({ identifier: "BuyCreditsResponseBodyCase1PurchaseIntentConfigurationCase2" });
+    case 15:
+      return S.Array(S.Unknown);
+    case 16:
+      return S.suspend(() =>
+        S.Struct({
+          add: S.optional(__S(15, __c0, 15)),
+          addAdjustments: S.optional(__S(15, __c0, 15)),
+          allowInvoiceCreditOrVoid: S.optional(S.Boolean),
+          edit: S.optional(__S(15, __c0, 15)),
+          editAdjustments: S.optional(__S(15, __c0, 15)),
+          orbSubscriptionId: S.String,
+        }),
+      ).annotate({
+        identifier: "BuyCreditsResponseBodyCase1PurchaseIntentConfigurationCase3Options",
+      });
+    case 17:
+      return S.suspend(() =>
+        S.Struct({
+          options: __S(16, __c0, 16),
+          output: __S(13, __c0, 13),
+          type: S.String,
+        }),
+      ).annotate({ identifier: "BuyCreditsResponseBodyCase1PurchaseIntentConfigurationCase3" });
+    case 18:
+      return S.suspend(() =>
+        S.Struct({
+          priceId: S.String,
+        }),
+      ).annotate({
+        identifier:
+          "BuyCreditsResponseBodyCase1PurchaseIntentConfigurationCase4OptionsAddPricesItemCase0",
+      });
+    case 19:
+      return S.Union([__S(18, __c0, 18), S.Unknown]);
+    case 20:
+      return S.Array(__S(19, __c0, 19));
+    case 21:
+      return S.Record(S.String, /*@__PURE__*/ S.NullOr(S.String));
+    case 22:
+      return S.Array(__S(18, __c0, 18));
+    case 23:
+      return S.suspend(() =>
+        S.Struct({
+          addPrices: S.optional(__S(20, __c0, 20)),
+          alignBillingWithSubscriptionStartDate: S.optional(S.Boolean),
+          couponRedemptionCode: S.optional(S.String),
+          externalPlanId: S.String,
+          initialPhaseOrder: S.optional(S.Number),
+          metadata: S.optional(__S(21, __c0, 21)),
+          removePrices: S.optional(__S(22, __c0, 22)),
+          replacePrices: S.optional(__S(11, __c0, 11)),
+          startDate: S.optional(S.String),
+        }),
+      ).annotate({
+        identifier: "BuyCreditsResponseBodyCase1PurchaseIntentConfigurationCase4Options",
+      });
+    case 24:
+      return S.suspend(() =>
+        S.Struct({
+          options: __S(23, __c0, 23),
+          output: __S(13, __c0, 13),
+          type: S.String,
+        }),
+      ).annotate({ identifier: "BuyCreditsResponseBodyCase1PurchaseIntentConfigurationCase4" });
+    case 25:
+      return S.Record(S.String, S.String);
+    case 26:
+      return S.suspend(() =>
+        S.Struct({
+          description: S.String,
+          id: S.String,
+          metadata: S.optional(__S(25, __c0, 25)),
+          name: S.String,
+          productAlias: S.optional(S.String),
+          productId: S.String,
+          quantity: S.String,
+          refund: S.optional(S.String),
+          unitAmount: S.String,
+        }),
+      ).annotate({
+        identifier:
+          "BuyCreditsResponseBodyCase1PurchaseIntentConfigurationCase5OptionsLineItemsItem",
+      });
+    case 27:
+      return S.Array(__S(26, __c0, 26));
+    case 28:
+      return S.suspend(() =>
+        S.Struct({
+          lineItems: S.optional(__S(27, __c0, 27)),
+          orbCustomerId: S.String,
+          orbExternalCustomerId: S.String,
+          orbExternalPlanId: S.String,
+          orbPendingSubscriptionChangeId: S.optional(S.String),
+          orbPlanId: S.String,
+          orbSubscriptionId: S.String,
+        }),
+      ).annotate({
+        identifier: "BuyCreditsResponseBodyCase1PurchaseIntentConfigurationCase5Options",
+      });
+    case 29:
+      return S.suspend(() =>
+        S.Struct({
+          pendingSubscriptionChangeId: S.optional(S.String),
+        }),
+      ).annotate({
+        identifier: "BuyCreditsResponseBodyCase1PurchaseIntentConfigurationCase5Output",
+      });
+    case 30:
+      return S.suspend(() =>
+        S.Struct({
+          options: __S(28, __c0, 28),
+          output: __S(29, __c0, 29),
+          type: S.String,
+        }),
+      ).annotate({ identifier: "BuyCreditsResponseBodyCase1PurchaseIntentConfigurationCase5" });
+    case 31:
+      return S.suspend(() =>
+        S.Struct({
+          type: S.String,
+        }),
+      ).annotate({
+        identifier:
+          "BuyCreditsResponseBodyCase1PurchaseIntentConfigurationCase6OptionsCase0DiscountsItemAppliesToCase0",
       });
   }
 }
 function __c1(j: number): any {
+  switch (j) {
+    case 0:
+      return S.Array(S.String);
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          productAliases: __S(32, __c1, 0),
+          type: S.String,
+        }),
+      ).annotate({
+        identifier:
+          "BuyCreditsResponseBodyCase1PurchaseIntentConfigurationCase6OptionsCase0DiscountsItemAppliesToCase1",
+      });
+    case 2:
+      return S.Union([__S(31, __c0, 31), __S(33, __c1, 1)]);
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          percentage: S.String,
+          type: S.String,
+        }),
+      ).annotate({
+        identifier:
+          "BuyCreditsResponseBodyCase1PurchaseIntentConfigurationCase6OptionsCase0DiscountsItemDiscount",
+      });
+    case 4:
+      return S.suspend(() =>
+        S.Struct({
+          count: S.Number,
+          type: S.String,
+        }),
+      ).annotate({
+        identifier:
+          "BuyCreditsResponseBodyCase1PurchaseIntentConfigurationCase6OptionsCase0DiscountsItemDurationCase0",
+      });
+    case 5:
+      return S.Union([__S(36, __c1, 4), __S(31, __c0, 31)]);
+    case 6:
+      return S.suspend(() =>
+        S.Struct({
+          appliesTo: __S(34, __c1, 2),
+          discount: __S(35, __c1, 3),
+          duration: __S(37, __c1, 5),
+          name: S.optional(S.String),
+        }),
+      ).annotate({
+        identifier:
+          "BuyCreditsResponseBodyCase1PurchaseIntentConfigurationCase6OptionsCase0DiscountsItem",
+      });
+    case 7:
+      return S.Array(__S(38, __c1, 6));
+    case 8:
+      return S.suspend(() =>
+        S.Struct({
+          currentCycleEndDate: S.String,
+          orbSubscriptionId: S.String,
+          planId: S.String,
+        }),
+      ).annotate({
+        identifier:
+          "BuyCreditsResponseBodyCase1PurchaseIntentConfigurationCase6OptionsCase0FromPlanAdditionalSubscriptionsItem",
+      });
+    case 9:
+      return S.Array(__S(40, __c1, 8));
+    case 10:
+      return S.suspend(() =>
+        S.Struct({
+          model: S.String,
+          unitAmount: S.String,
+        }),
+      ).annotate({
+        identifier:
+          "BuyCreditsResponseBodyCase1PurchaseIntentConfigurationCase6OptionsCase0FromPlanPlanItemPricesItemPrice",
+      });
+    case 11:
+      return S.suspend(() =>
+        S.Struct({
+          planItemId: S.String,
+          price: __S(42, __c1, 10),
+        }),
+      ).annotate({
+        identifier:
+          "BuyCreditsResponseBodyCase1PurchaseIntentConfigurationCase6OptionsCase0FromPlanPlanItemPricesItem",
+      });
+    case 12:
+      return S.Array(__S(43, __c1, 11));
+    case 13:
+      return S.suspend(() =>
+        S.Struct({
+          planItemId: S.String,
+          quantity: S.Number,
+          resourceIds: S.optional(__S(32, __c1, 0)),
+        }),
+      ).annotate({
+        identifier:
+          "BuyCreditsResponseBodyCase1PurchaseIntentConfigurationCase6OptionsCase0FromPlanPlanItemQuantitiesItem",
+      });
+    case 14:
+      return S.Array(__S(45, __c1, 13));
+    case 15:
+      return S.suspend(() =>
+        S.Struct({
+          additionalSubscriptions: S.optional(__S(41, __c1, 9)),
+          currentCycleEndDate: S.String,
+          orbSubscriptionId: S.String,
+          planId: S.String,
+          planItemPrices: S.optional(__S(44, __c1, 12)),
+          planItemQuantities: S.optional(__S(46, __c1, 14)),
+          rateVariantKey: S.optional(S.String),
+        }),
+      ).annotate({
+        identifier:
+          "BuyCreditsResponseBodyCase1PurchaseIntentConfigurationCase6OptionsCase0FromPlan",
+      });
+    case 16:
+      return S.suspend(() =>
+        S.Struct({
+          discounts: S.optional(__S(39, __c1, 7)),
+          fromPlan: S.optional(__S(47, __c1, 15)),
+          planId: S.String,
+          planItemPrices: S.optional(__S(44, __c1, 12)),
+          planItemQuantities: S.optional(__S(46, __c1, 14)),
+          rateVariantKey: S.optional(S.String),
+          transition: S.optional(__S(31, __c0, 31)),
+        }),
+      ).annotate({
+        identifier: "BuyCreditsResponseBodyCase1PurchaseIntentConfigurationCase6OptionsCase0",
+      });
+    case 17:
+      return S.suspend(() =>
+        S.Struct({
+          orbSubscriptionId: S.String,
+        }),
+      ).annotate({
+        identifier:
+          "BuyCreditsResponseBodyCase1PurchaseIntentConfigurationCase6OptionsCase1FromPlan",
+      });
+    case 18:
+      return S.suspend(() =>
+        S.Struct({
+          planItemId: S.String,
+          quantity: S.Number,
+        }),
+      ).annotate({
+        identifier:
+          "BuyCreditsResponseBodyCase1PurchaseIntentConfigurationCase6OptionsCase1PlanItemQuantitiesItem",
+      });
+    case 19:
+      return S.Array(__S(50, __c1, 18));
+    case 20:
+      return S.suspend(() =>
+        S.Struct({
+          fromPlan: __S(49, __c1, 17),
+          planId: S.String,
+          planItemQuantities: S.optional(__S(51, __c1, 19)),
+          transition: __S(31, __c0, 31),
+        }),
+      ).annotate({
+        identifier: "BuyCreditsResponseBodyCase1PurchaseIntentConfigurationCase6OptionsCase1",
+      });
+    case 21:
+      return S.Union([__S(48, __c1, 16), __S(52, __c1, 20)]);
+    case 22:
+      return S.suspend(() =>
+        S.Struct({
+          planChangeId: S.optional(S.String),
+        }),
+      ).annotate({
+        identifier: "BuyCreditsResponseBodyCase1PurchaseIntentConfigurationCase6Output",
+      });
+    case 23:
+      return S.suspend(() =>
+        S.Struct({
+          options: __S(53, __c1, 21),
+          output: __S(54, __c1, 22),
+          type: S.String,
+        }),
+      ).annotate({ identifier: "BuyCreditsResponseBodyCase1PurchaseIntentConfigurationCase6" });
+    case 24:
+      return S.Union([
+        __S(4, __c0, 4),
+        __S(8, __c0, 8),
+        __S(14, __c0, 14),
+        __S(17, __c0, 17),
+        __S(24, __c0, 24),
+        __S(30, __c0, 30),
+        __S(55, __c1, 23),
+      ]);
+    case 25:
+      return S.suspend(() =>
+        S.Struct({
+          amount: S.String,
+          createdAt: S.String,
+          currency: S.String,
+          id: S.String,
+          providerId: S.String,
+          reason: S.NullOr(S.String),
+          status: S.String,
+          updatedAt: S.String,
+        }),
+      ).annotate({ identifier: "BuyCreditsResponseBodyCase1PurchaseIntentDispute" });
+    case 26:
+      return S.suspend(() =>
+        S.Struct({
+          currencyConversionRate: S.optional(S.String),
+          resourceId: S.String,
+          stripeSharedPaymentTokenUsed: S.optional(S.Boolean),
+          type: S.String,
+        }),
+      ).annotate({ identifier: "BuyCreditsResponseBodyCase1PurchaseIntentProvider" });
+    case 27:
+      return S.suspend(() =>
+        S.Struct({
+          configuration: __S(56, __c1, 24),
+          createdAt: S.String,
+          currency: S.String,
+          dispute: S.optional(__S(57, __c1, 25)),
+          id: S.String,
+          lineItems: S.optional(__S(27, __c0, 27)),
+          metadata: S.optional(__S(25, __c0, 25)),
+          ownerId: S.String,
+          provider: __S(58, __c1, 26),
+          refund: S.optional(S.String),
+          returnUrl: S.optional(S.String),
+          status: S.String,
+          subtotal: S.String,
+          tax: S.String,
+          total: S.String,
+          updatedAt: S.String,
+        }),
+      ).annotate({ identifier: "BuyCreditsResponseBodyCase1PurchaseIntent" });
+    case 28:
+      return S.suspend(() =>
+        S.Struct({
+          purchaseIntent: __S(59, __c1, 27),
+        }),
+      ).annotate({ identifier: "BuyCreditsResponseBodyCase1" });
+    case 29:
+      return S.suspend(() =>
+        S.Struct({
+          productAlias: S.String,
+          quantity: S.Number,
+        }),
+      ).annotate({
+        identifier: "BuyCreditsResponseBodyCase2OrbSubscriptionIntentConfigurationCase0Options",
+      });
+    case 30:
+      return S.suspend(() =>
+        S.Struct({
+          addedResourceIds: S.optional(__S(32, __c1, 0)),
+          effectiveAt: S.optional(S.String),
+          productAlias: S.String,
+          productId: S.String,
+          quantity: S.Number,
+          removedResourceIds: S.optional(__S(32, __c1, 0)),
+          resourceIds: S.optional(__S(32, __c1, 0)),
+        }),
+      ).annotate({
+        identifier:
+          "BuyCreditsResponseBodyCase2OrbSubscriptionIntentConfigurationCase0OutputChangedResourcesItem",
+      });
+    case 31:
+      return S.Array(__S(62, __c1, 30));
+  }
+}
+function __c2(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          endDate: S.String,
+          startDate: S.String,
+        }),
+      ).annotate({
+        identifier:
+          "BuyCreditsResponseBodyCase2OrbSubscriptionIntentConfigurationCase0OutputReferenceBillingPeriod",
+      });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          changedResources: S.optional(__S(63, __c1, 31)),
+          customerTimezone: S.optional(S.String),
+          effectiveBehavior: S.String,
+          metadata: S.optional(__S(25, __c0, 25)),
+          orbPriceId: S.String,
+          pendingSubscriptionChangeId: S.optional(S.String),
+          pricingSource: S.String,
+          productId: S.String,
+          referenceBillingPeriod: S.optional(__S(64, __c2, 0)),
+        }),
+      ).annotate({
+        identifier: "BuyCreditsResponseBodyCase2OrbSubscriptionIntentConfigurationCase0Output",
+      });
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          options: __S(61, __c1, 29),
+          output: __S(65, __c2, 1),
+          type: S.String,
+        }),
+      ).annotate({
+        identifier: "BuyCreditsResponseBodyCase2OrbSubscriptionIntentConfigurationCase0",
+      });
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          productAlias: S.String,
+          quantity: S.Number,
+          resourceIds: __S(32, __c1, 0),
+        }),
+      ).annotate({
+        identifier: "BuyCreditsResponseBodyCase2OrbSubscriptionIntentConfigurationCase1Options",
+      });
+    case 4:
+      return S.suspend(() =>
+        S.Struct({
+          options: __S(67, __c2, 3),
+          output: __S(65, __c2, 1),
+          type: S.String,
+        }),
+      ).annotate({
+        identifier: "BuyCreditsResponseBodyCase2OrbSubscriptionIntentConfigurationCase1",
+      });
+    case 5:
+      return S.suspend(() =>
+        S.Struct({
+          productAlias: S.String,
+          resourceIds: __S(32, __c1, 0),
+        }),
+      ).annotate({
+        identifier: "BuyCreditsResponseBodyCase2OrbSubscriptionIntentConfigurationCase2Options",
+      });
+    case 6:
+      return S.suspend(() =>
+        S.Struct({
+          options: __S(69, __c2, 5),
+          output: __S(65, __c2, 1),
+          type: S.String,
+        }),
+      ).annotate({
+        identifier: "BuyCreditsResponseBodyCase2OrbSubscriptionIntentConfigurationCase2",
+      });
+    case 7:
+      return S.suspend(() =>
+        S.Struct({
+          addedResourceIds: __S(32, __c1, 0),
+          productAlias: S.String,
+          removedResourceIds: __S(32, __c1, 0),
+        }),
+      ).annotate({
+        identifier: "BuyCreditsResponseBodyCase2OrbSubscriptionIntentConfigurationCase4Options",
+      });
+    case 8:
+      return S.suspend(() =>
+        S.Struct({
+          options: __S(71, __c2, 7),
+          output: __S(65, __c2, 1),
+          type: S.String,
+        }),
+      ).annotate({
+        identifier: "BuyCreditsResponseBodyCase2OrbSubscriptionIntentConfigurationCase4",
+      });
+    case 9:
+      return S.Union([
+        __S(66, __c2, 2),
+        __S(68, __c2, 4),
+        __S(70, __c2, 6),
+        __S(70, __c2, 6),
+        __S(72, __c2, 8),
+      ]);
+    case 10:
+      return S.suspend(() =>
+        S.Struct({
+          mode: S.String,
+        }),
+      ).annotate({ identifier: "BuyCreditsResponseBodyCase2OrbSubscriptionIntentOrbUpdateCase0" });
+    case 11:
+      return S.suspend(() =>
+        S.Struct({
+          mode: S.String,
+          status: S.String,
+        }),
+      ).annotate({ identifier: "BuyCreditsResponseBodyCase2OrbSubscriptionIntentOrbUpdateCase1" });
+    case 12:
+      return S.suspend(() =>
+        S.Struct({
+          appliedAt: S.String,
+          mode: S.String,
+          status: S.String,
+        }),
+      ).annotate({ identifier: "BuyCreditsResponseBodyCase2OrbSubscriptionIntentOrbUpdateCase2" });
+    case 13:
+      return S.Union([__S(74, __c2, 10), __S(75, __c2, 11), __S(76, __c2, 12)]);
+    case 14:
+      return S.suspend(() =>
+        S.Struct({
+          configuration: __S(73, __c2, 9),
+          createdAt: S.String,
+          id: S.String,
+          orbSubscriptionId: S.String,
+          orbUpdate: __S(77, __c2, 13),
+          ownerId: S.String,
+          purchaseIntentId: S.optional(S.String),
+          status: S.String,
+          updatedAt: S.String,
+        }),
+      ).annotate({ identifier: "BuyCreditsResponseBodyCase2OrbSubscriptionIntent" });
+    case 15:
+      return S.suspend(() =>
+        S.Struct({
+          orbSubscriptionIntent: __S(78, __c2, 14),
+        }),
+      ).annotate({ identifier: "BuyCreditsResponseBodyCase2" });
+    case 16:
+      return S.Union([__S(2, __c0, 2), __S(60, __c1, 28), __S(79, __c2, 15)]);
+    case 17:
+      return S.suspend(() => __S(80, __c2, 16).pipe(T.RawResponseRoot())).annotate({
+        identifier: "BuyCreditsResponse",
+      });
+  }
+}
+function __c3(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>

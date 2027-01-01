@@ -471,11 +471,7 @@ export interface GetPaperResponseCommentsItemAuthorCase0OauthApp {
   name: string;
 }
 /** The agent of the author that wrote the event, shown as "<agent>, agent of <author>" */
-export interface GetPaperResponseCommentsItemAuthorCase0Agent {
-  name: string;
-  fullname: string;
-  avatarUrl: string;
-}
+export type GetPaperResponseCommentsItemAuthorCase0Agent = GetPaperResponseLinkedModelsItemAgent;
 export type GetPaperResponseCommentsItemAuthorCase0Plan =
   | "team"
   | "enterprise"
@@ -487,7 +483,7 @@ export interface GetPaperResponseCommentsItemAuthorCase0 {
   isBlockedByMe?: boolean | undefined;
   oauthApp?: GetPaperResponseCommentsItemAuthorCase0OauthApp | undefined;
   /** The agent of the author that wrote the event, shown as "<agent>, agent of <author>" */
-  agent?: GetPaperResponseCommentsItemAuthorCase0Agent | undefined;
+  agent?: GetPaperResponseLinkedModelsItemAgent | undefined;
   /** A hex string of 24 characters representing an ObjectId. */
   _id: string;
   avatarUrl: string;
@@ -506,8 +502,7 @@ export type GetPaperResponseCommentsItemAuthorCase1OauthAppImageData =
 export type GetPaperResponseCommentsItemAuthorCase1OauthApp =
   GetPaperResponseCommentsItemAuthorCase0OauthApp;
 /** The agent of the author that wrote the event, shown as "<agent>, agent of <author>" */
-export type GetPaperResponseCommentsItemAuthorCase1Agent =
-  GetPaperResponseCommentsItemAuthorCase0Agent;
+export type GetPaperResponseCommentsItemAuthorCase1Agent = GetPaperResponseLinkedModelsItemAgent;
 export type GetPaperResponseCommentsItemAuthorCase1PrimaryOrgPlan =
   | "team"
   | "enterprise"
@@ -538,7 +533,7 @@ export interface GetPaperResponseCommentsItemAuthorCase1 {
   isBlockedByMe?: boolean | undefined;
   oauthApp?: GetPaperResponseCommentsItemAuthorCase0OauthApp | undefined;
   /** The agent of the author that wrote the event, shown as "<agent>, agent of <author>" */
-  agent?: GetPaperResponseCommentsItemAuthorCase0Agent | undefined;
+  agent?: GetPaperResponseLinkedModelsItemAgent | undefined;
   /** A hex string of 24 characters representing an ObjectId. */
   _id: string;
   avatarUrl: string;

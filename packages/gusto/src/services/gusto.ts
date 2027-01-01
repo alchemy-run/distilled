@@ -40,10 +40,10 @@ export class Conflict
       body: /*@__PURE__*/ S.optional(
         /*@__PURE__*/ S.Union([
           /*@__PURE__*/ S.suspend(() => __S(51, __c3, 3)),
+          /*@__PURE__*/ S.suspend(() => __S(34, __c2, 2)),
           /*@__PURE__*/ S.suspend(() => __S(16, __c1, 0)),
           /*@__PURE__*/ S.suspend(() => __S(55, __c3, 7)),
           /*@__PURE__*/ S.suspend(() => __S(55, __c3, 7)),
-          /*@__PURE__*/ S.suspend(() => __S(34, __c2, 2)),
           /*@__PURE__*/ S.suspend(() => __S(34, __c2, 2)),
           S.String,
         ]),
@@ -57,10 +57,10 @@ export class Conflict
   declare readonly message: string;
   declare readonly body?:
     | PeopleBatchConflictError
+    | ConflictErrorObject
     | UnprocessableEntityErrorObject
     | PayrollBatchConflictError
     | PayrollDigestConflictError
-    | ConflictErrorObject
     | NotFoundErrorObject
     | string;
   declare readonly headers?: { readonly [key: string]: string };
@@ -2639,6 +2639,8 @@ export interface EmbeddedTimeOffRequestPreview {
   /** Whether the time off policy provides unlimited time off. */
   unlimited: boolean;
 }
+/** Type of entity associated with the time sheet. */
+export type CreateCompanyTimeTrackingTimeSheetRequestEntityType = "Employee" | "Contractor";
 /** Metadata associated with the time sheet. Key-value pairs of arbitrary data. Both keys and values must be strings. */
 export type CreateCompanyTimeTrackingTimeSheetRequestMetadataMap = {
   [key: string]: string | undefined;
@@ -2650,12 +2652,11 @@ export type CreateCompanyTimeTrackingTimeSheetRequestEntriesItemPayClassificatio
   | "Double overtime";
 export interface CreateCompanyTimeTrackingTimeSheetRequestEntriesItem {
   /** Hours worked for this pay classification. Should be passed as number with up to 3 decimal places. */
-  hours_worked?: number | undefined;
+  hours_worked: number;
   /** Pay classification for the entry. */
-  pay_classification?:
+  pay_classification:
     | CreateCompanyTimeTrackingTimeSheetRequestEntriesItemPayClassification
-    | (string & {})
-    | undefined;
+    | (string & {});
 }
 /** Entries associated with the time sheet. */
 export type CreateCompanyTimeTrackingTimeSheetRequestEntriesList =
@@ -2666,8 +2667,8 @@ export interface CreateCompanyTimeTrackingTimeSheetRequest {
   /** Unique identifier of the entity associated with the time sheet. */
   entity_uuid: string;
   /** Type of entity associated with the time sheet. */
-  entity_type: string;
-  /** Unique identifier of the job for which time is tracked. */
+  entity_type: CreateCompanyTimeTrackingTimeSheetRequestEntityType | (string & {});
+  /** Unique identifier of the job for which time is tracked. Required for employees. Must be omitted for contractors. */
   job_uuid?: string | undefined;
   /** Time zone of where the time is tracked. */
   time_zone: string;
@@ -2715,11 +2716,11 @@ export interface TimeSheet {
   /** The current version of the object. See the [versioning guide](https://docs.gusto.com/app-integrations/docs/idempotency) for information on how to use this field. */
   version?: string | undefined;
   /** Unique identifier of the job for which time was reported. */
-  job_uuid?: string | undefined;
+  job_uuid?: string | null | undefined;
   /** The start time of the shift. */
   shift_started_at?: string | undefined;
   /** The end time of the shift. If the shift is still ongoing this field will be null. */
-  shift_ended_at?: string | undefined;
+  shift_ended_at?: string | null | undefined;
   /** Datetime for when time sheet was created. */
   created_at?: string | undefined;
   /** Datetime for when time sheet was updated. */
@@ -2727,48 +2728,117 @@ export interface TimeSheet {
   /** Datetime for when time sheet was synced to payroll. Null if the time sheet has not yet been synced to payroll. */
   synced_to_payroll_at?: string | null | undefined;
   /** Metadata associated with the time sheet. Key-value pairs of arbitrary data. Both keys and values must be strings. */
-  metadata?: TimeSheetMetadataMap | undefined;
+  metadata?: TimeSheetMetadataMap | null | undefined;
   /** Entries associated with the time sheet. */
   entries?: TimeSheetEntriesList | undefined;
 }
-/** The action to apply to every time sheet in the batch. One batch has only one action. - `create`: Create new time sheets. Each item takes the same fields as [POST /v1/companies/{company_uuid}/time_tracking/time_sheets](ref:post-companies-company_uuid-time_tracking-time_sheets), plus `external_id`. - `update`: Update existing time sheets. Each item requires `external_id`, `uuid` and `version`. All other fields are optional, and only the fields you send are changed. */
-export type CreateCompanyTimeTrackingTimeSheetsBatchRequestBatchAction = "create" | "update";
-/** Type of entity associated with the time sheet. Required when `batch_action` is `create`. Ignored when `batch_action` is `update`. */
-export type CreateCompanyTimeTrackingTimeSheetsBatchRequestTimeSheetsItemEntityType =
-  | "Employee"
-  | "Contractor";
-/** Status of the time sheet. When `batch_action` is `create`, one of `approved` or `pending`. When `batch_action` is `update`, one of `approved`, `pending` or `rejected`. */
-export type CreateCompanyTimeTrackingTimeSheetsBatchRequestTimeSheetsItemStatus =
+/** Create new time sheets. This is the default. */
+export type TimeSheetsBatchCreateActionBodyBatchAction = "create";
+/** Type of entity associated with the time sheet. */
+export type TimeSheetsBatchCreateActionBodyTimeSheetsItemEntityType = "Employee" | "Contractor";
+/** Status of the time sheet. Defaults to `approved`. */
+export type TimeSheetsBatchCreateActionBodyTimeSheetsItemStatus = "approved" | "pending";
+/** Metadata associated with the time sheet. Key-value pairs of arbitrary data. Both keys and values must be strings. */
+export type TimeSheetsBatchCreateActionBodyTimeSheetsItemMetadataMap = {
+  [key: string]: string | undefined;
+};
+/** Pay classification for the entry. */
+export type TimeSheetsBatchCreateActionBodyTimeSheetsItemEntriesItemPayClassification =
+  | "Regular"
+  | "Overtime"
+  | "Double overtime";
+export interface TimeSheetsBatchCreateActionBodyTimeSheetsItemEntriesItem {
+  /** Hours worked for this pay classification. Should be passed as number with up to 3 decimal places. */
+  hours_worked: number;
+  /** Pay classification for the entry. */
+  pay_classification:
+    | TimeSheetsBatchCreateActionBodyTimeSheetsItemEntriesItemPayClassification
+    | (string & {});
+}
+/** Entries associated with the time sheet. */
+export type TimeSheetsBatchCreateActionBodyTimeSheetsItemEntriesList =
+  Array<TimeSheetsBatchCreateActionBodyTimeSheetsItemEntriesItem>;
+export interface TimeSheetsBatchCreateActionBodyTimeSheetsItemBreaksItem {
+  /** ISO 8601 timestamp of when the break was started. */
+  start_time: string;
+  /** ISO 8601 timestamp of when the break was ended. Required when `shift_ended_at` is set. */
+  end_time?: string | undefined;
+  /** Unique identifier of the break rule that applies to this break. */
+  break_rule_uuid?: string | undefined;
+}
+/** Breaks taken during the shift. */
+export type TimeSheetsBatchCreateActionBodyTimeSheetsItemBreaksList =
+  Array<TimeSheetsBatchCreateActionBodyTimeSheetsItemBreaksItem>;
+export interface TimeSheetsBatchCreateActionBodyTimeSheetsItem {
+  /** Your identifier for this item. It must be unique in the batch. Use it to match each item to its result in `results`. */
+  external_id: string;
+  /** Unique identifier of the employee or contractor associated with the time sheet. */
+  entity_uuid: string;
+  /** Type of entity associated with the time sheet. */
+  entity_type: TimeSheetsBatchCreateActionBodyTimeSheetsItemEntityType | (string & {});
+  /** Unique identifier of the job for which time is tracked. Required for employees. Must be omitted for contractors. */
+  job_uuid?: string | undefined;
+  /** Time zone of where the time is tracked. */
+  time_zone: string;
+  /** ISO 8601 timestamp of when the shift was started. */
+  shift_started_at: string;
+  /** ISO 8601 timestamp of when the shift was ended. If the shift is still ongoing you can omit this field. */
+  shift_ended_at?: string | null | undefined;
+  /** Status of the time sheet. Defaults to `approved`. */
+  status?: TimeSheetsBatchCreateActionBodyTimeSheetsItemStatus | (string & {}) | undefined;
+  /** Metadata associated with the time sheet. Key-value pairs of arbitrary data. Both keys and values must be strings. */
+  metadata?: TimeSheetsBatchCreateActionBodyTimeSheetsItemMetadataMap | undefined;
+  /** Entries associated with the time sheet. */
+  entries?: TimeSheetsBatchCreateActionBodyTimeSheetsItemEntriesList | undefined;
+  /** Breaks taken during the shift. */
+  breaks?: TimeSheetsBatchCreateActionBodyTimeSheetsItemBreaksList | undefined;
+}
+/** The time sheets to create. Each `external_id` must be unique in the batch. For each employee or contractor, the shifts in the batch must not overlap. */
+export type TimeSheetsBatchCreateActionBodyTimeSheetsList =
+  Array<TimeSheetsBatchCreateActionBodyTimeSheetsItem>;
+/** Request body for creating a batch of time sheets. */
+export interface TimeSheetsBatchCreateActionBody {
+  /** A unique key for this batch, generated by the partner. It must be unique per company for your application. A request that reuses a key is rejected, so a batch is never processed twice. */
+  idempotency_key: string;
+  /** Create new time sheets. This is the default. */
+  batch_action?: TimeSheetsBatchCreateActionBodyBatchAction | (string & {}) | undefined;
+  /** The time sheets to create. Each `external_id` must be unique in the batch. For each employee or contractor, the shifts in the batch must not overlap. */
+  time_sheets: TimeSheetsBatchCreateActionBodyTimeSheetsList;
+}
+/** Update existing time sheets. Only the fields you send are changed. */
+export type TimeSheetsBatchUpdateActionBodyBatchAction = "update";
+/** Status of the time sheet. */
+export type TimeSheetsBatchUpdateActionBodyTimeSheetsItemStatus =
   | "approved"
   | "pending"
   | "rejected";
 /** Metadata associated with the time sheet. Key-value pairs of arbitrary data. Both keys and values must be strings. */
-export type CreateCompanyTimeTrackingTimeSheetsBatchRequestTimeSheetsItemMetadataMap = {
+export type TimeSheetsBatchUpdateActionBodyTimeSheetsItemMetadataMap = {
   [key: string]: string | undefined;
 };
 /** Pay classification for the entry. */
-export type CreateCompanyTimeTrackingTimeSheetsBatchRequestTimeSheetsItemEntriesItemPayClassification =
+export type TimeSheetsBatchUpdateActionBodyTimeSheetsItemEntriesItemPayClassification =
   | "Regular"
   | "Overtime"
   | "Double overtime";
-export interface CreateCompanyTimeTrackingTimeSheetsBatchRequestTimeSheetsItemEntriesItem {
-  /** Unique identifier of an existing entry. Use only when `batch_action` is `update`. */
+export interface TimeSheetsBatchUpdateActionBodyTimeSheetsItemEntriesItem {
+  /** Unique identifier of an existing entry. */
   uuid?: string | undefined;
   /** Hours worked for this pay classification. Should be passed as number with up to 3 decimal places. */
   hours_worked?: number | undefined;
   /** Pay classification for the entry. */
   pay_classification?:
-    | CreateCompanyTimeTrackingTimeSheetsBatchRequestTimeSheetsItemEntriesItemPayClassification
+    | TimeSheetsBatchUpdateActionBodyTimeSheetsItemEntriesItemPayClassification
     | (string & {})
     | undefined;
-  /** Set to `true` with `uuid` to delete the entry. Use only when `batch_action` is `update`. */
+  /** Set to `true` with `uuid` to delete the entry. */
   _destroy?: boolean | undefined;
 }
 /** Entries associated with the time sheet. */
-export type CreateCompanyTimeTrackingTimeSheetsBatchRequestTimeSheetsItemEntriesList =
-  Array<CreateCompanyTimeTrackingTimeSheetsBatchRequestTimeSheetsItemEntriesItem>;
-export interface CreateCompanyTimeTrackingTimeSheetsBatchRequestTimeSheetsItemBreaksItem {
-  /** Unique identifier of an existing break. Use only when `batch_action` is `update`. */
+export type TimeSheetsBatchUpdateActionBodyTimeSheetsItemEntriesList =
+  Array<TimeSheetsBatchUpdateActionBodyTimeSheetsItemEntriesItem>;
+export interface TimeSheetsBatchUpdateActionBodyTimeSheetsItemBreaksItem {
+  /** Unique identifier of an existing break. */
   uuid?: string | undefined;
   /** ISO 8601 timestamp of when the break was started. Required for a new break. */
   start_time?: string | undefined;
@@ -2776,61 +2846,56 @@ export interface CreateCompanyTimeTrackingTimeSheetsBatchRequestTimeSheetsItemBr
   end_time?: string | undefined;
   /** Unique identifier of the break rule that applies to this break. */
   break_rule_uuid?: string | undefined;
-  /** Set to `true` with `uuid` to delete the break. Use only when `batch_action` is `update`. */
+  /** Set to `true` with `uuid` to delete the break. */
   _destroy?: boolean | undefined;
 }
 /** Breaks taken during the shift. */
-export type CreateCompanyTimeTrackingTimeSheetsBatchRequestTimeSheetsItemBreaksList =
-  Array<CreateCompanyTimeTrackingTimeSheetsBatchRequestTimeSheetsItemBreaksItem>;
-export interface CreateCompanyTimeTrackingTimeSheetsBatchRequestTimeSheetsItem {
+export type TimeSheetsBatchUpdateActionBodyTimeSheetsItemBreaksList =
+  Array<TimeSheetsBatchUpdateActionBodyTimeSheetsItemBreaksItem>;
+export interface TimeSheetsBatchUpdateActionBodyTimeSheetsItem {
   /** Your identifier for this item. It must be unique in the batch. Use it to match each item to its result in `results`. */
   external_id: string;
-  /** Unique identifier of the time sheet to update. Required when `batch_action` is `update`. */
-  uuid?: string | undefined;
-  /** The current version of the time sheet to update. Required when `batch_action` is `update`. See the [versioning guide](https://docs.gusto.com/app-integrations/docs/idempotency) for information on how to use this field. */
-  version?: string | undefined;
-  /** Unique identifier of the employee or contractor associated with the time sheet. Required when `batch_action` is `create`. Ignored when `batch_action` is `update`. */
-  entity_uuid?: string | undefined;
-  /** Type of entity associated with the time sheet. Required when `batch_action` is `create`. Ignored when `batch_action` is `update`. */
-  entity_type?:
-    | CreateCompanyTimeTrackingTimeSheetsBatchRequestTimeSheetsItemEntityType
-    | (string & {})
-    | undefined;
-  /** Unique identifier of the job for which time is tracked. Required for employees. Must be omitted for contractors. */
+  /** Unique identifier of the time sheet to update. */
+  uuid: string;
+  /** The current version of the time sheet to update. See the [versioning guide](https://docs.gusto.com/app-integrations/docs/idempotency) for information on how to use this field. */
+  version: string;
+  /** Unique identifier of the job for which time was tracked. Currently is only supported for employees. */
   job_uuid?: string | undefined;
-  /** Time zone of where the time is tracked. Required when `batch_action` is `create`. */
+  /** Time zone of where the time is tracked. */
   time_zone?: string | undefined;
-  /** ISO 8601 timestamp of when the shift was started. Required when `batch_action` is `create`. */
+  /** ISO 8601 timestamp of when the shift was started. */
   shift_started_at?: string | undefined;
-  /** ISO 8601 timestamp of when the shift was ended. If the shift is still ongoing you can omit this field. */
-  shift_ended_at?: string | undefined;
-  /** Status of the time sheet. When `batch_action` is `create`, one of `approved` or `pending`. When `batch_action` is `update`, one of `approved`, `pending` or `rejected`. */
-  status?:
-    | CreateCompanyTimeTrackingTimeSheetsBatchRequestTimeSheetsItemStatus
-    | (string & {})
-    | undefined;
+  /** ISO 8601 timestamp of when the shift was ended. If the shift is still ongoing this will be null. */
+  shift_ended_at?: string | null | undefined;
+  /** Status of the time sheet. */
+  status?: TimeSheetsBatchUpdateActionBodyTimeSheetsItemStatus | (string & {}) | undefined;
   /** Metadata associated with the time sheet. Key-value pairs of arbitrary data. Both keys and values must be strings. */
-  metadata?: CreateCompanyTimeTrackingTimeSheetsBatchRequestTimeSheetsItemMetadataMap | undefined;
+  metadata?: TimeSheetsBatchUpdateActionBodyTimeSheetsItemMetadataMap | undefined;
   /** Entries associated with the time sheet. */
-  entries?: CreateCompanyTimeTrackingTimeSheetsBatchRequestTimeSheetsItemEntriesList | undefined;
+  entries?: TimeSheetsBatchUpdateActionBodyTimeSheetsItemEntriesList | undefined;
   /** Breaks taken during the shift. */
-  breaks?: CreateCompanyTimeTrackingTimeSheetsBatchRequestTimeSheetsItemBreaksList | undefined;
+  breaks?: TimeSheetsBatchUpdateActionBodyTimeSheetsItemBreaksList | undefined;
 }
-/** The time sheets to create or update. Each `external_id` must be unique in the batch. For each employee or contractor, the shifts in the batch must not overlap. */
-export type CreateCompanyTimeTrackingTimeSheetsBatchRequestTimeSheetsList =
-  Array<CreateCompanyTimeTrackingTimeSheetsBatchRequestTimeSheetsItem>;
+/** The time sheets to update. Each `external_id` must be unique in the batch. For each employee or contractor, the shifts in the batch must not overlap. */
+export type TimeSheetsBatchUpdateActionBodyTimeSheetsList =
+  Array<TimeSheetsBatchUpdateActionBodyTimeSheetsItem>;
+/** Request body for updating a batch of time sheets. */
+export interface TimeSheetsBatchUpdateActionBody {
+  /** A unique key for this batch, generated by the partner. It must be unique per company for your application. A request that reuses a key is rejected, so a batch is never processed twice. */
+  idempotency_key: string;
+  /** Update existing time sheets. Only the fields you send are changed. */
+  batch_action: TimeSheetsBatchUpdateActionBodyBatchAction;
+  /** The time sheets to update. Each `external_id` must be unique in the batch. For each employee or contractor, the shifts in the batch must not overlap. */
+  time_sheets: TimeSheetsBatchUpdateActionBodyTimeSheetsList;
+}
+/** Request body for creating or updating a batch of time sheets. */
+export type TimeSheetsBatchCreateBody =
+  | TimeSheetsBatchCreateActionBody
+  | TimeSheetsBatchUpdateActionBody;
 export interface CreateCompanyTimeTrackingTimeSheetsBatchRequest {
   /** The UUID of the company */
   company_uuid: string;
-  /** A unique key for this batch, generated by the partner. It must be unique per company for your application. A request that reuses a key is rejected, so a batch is never processed twice. */
-  idempotency_key: string;
-  /** The action to apply to every time sheet in the batch. One batch has only one action. - `create`: Create new time sheets. Each item takes the same fields as [POST /v1/companies/{company_uuid}/time_tracking/time_sheets](ref:post-companies-company_uuid-time_tracking-time_sheets), plus `external_id`. - `update`: Update existing time sheets. Each item requires `external_id`, `uuid` and `version`. All other fields are optional, and only the fields you send are changed. */
-  batch_action?:
-    | CreateCompanyTimeTrackingTimeSheetsBatchRequestBatchAction
-    | (string & {})
-    | undefined;
-  /** The time sheets to create or update. Each `external_id` must be unique in the batch. For each employee or contractor, the shifts in the batch must not overlap. */
-  time_sheets: CreateCompanyTimeTrackingTimeSheetsBatchRequestTimeSheetsList;
+  body: TimeSheetsBatchCreateBody;
 }
 export interface CreateCompanyTimeTrackingTimeSheetsBatchResponse {}
 /** Bank account type */
@@ -8625,7 +8690,7 @@ export interface PayrollSync {
   /** The kind of payroll sync. - `regular`: A regular payroll sync */
   kind?: PayrollSyncKind | undefined;
   /** Unique identifier of the pay schedule associated with this sync. */
-  pay_schedule_uuid?: string | undefined;
+  pay_schedule_uuid?: string | null | undefined;
   /** The start date of the pay period per ISO 8601 format. */
   pay_period_start_date?: string | undefined;
   /** The end date of the pay period per ISO 8601 format. */
@@ -11455,6 +11520,8 @@ export interface PutTimeTrackingTimeSheetRequestEntriesItem {
     | PutTimeTrackingTimeSheetRequestEntriesItemPayClassification
     | (string & {})
     | undefined;
+  /** Set to `true` with `uuid` to delete the entry. */
+  _destroy?: boolean | undefined;
 }
 /** Entries associated with the time sheet. */
 export type PutTimeTrackingTimeSheetRequestEntriesList =
@@ -11464,10 +11531,6 @@ export interface PutTimeTrackingTimeSheetRequest {
   time_sheet_uuid: string;
   /** The current version of the object. See the [versioning guide](https://docs.gusto.com/embedded-payroll/docs/idempotency) for information on how to use this field. */
   version: string;
-  /** Unique identifier of the entity associated with the time sheet. */
-  entity_uuid?: string | undefined;
-  /** Type of entity associated with the time sheet. */
-  entity_type?: string | undefined;
   /** Unique identifier of the job for which time was tracked. Currently is only supported for employees. */
   job_uuid?: string | undefined;
   /** Time zone of where the time was tracked. */
@@ -11475,7 +11538,7 @@ export interface PutTimeTrackingTimeSheetRequest {
   /** The start time of the shift. Timestamp should be in ISO8601 */
   shift_started_at?: string | undefined;
   /** The end time of the shift. If the shift is still ongoing this will be null. */
-  shift_ended_at?: string | undefined;
+  shift_ended_at?: string | null | undefined;
   /** Metadata associated with the time sheet. Key-value pairs of arbitrary data. Both keys and values must be strings. */
   metadata?: PutTimeTrackingTimeSheetRequestMetadataMap | undefined;
   /** Entries associated with the time sheet. */
@@ -12029,6 +12092,19 @@ export type PeopleBatchConflictErrorErrorsList = Array<PeopleBatchConflictErrorE
 export interface PeopleBatchConflictError {
   errors?: PeopleBatchConflictErrorErrorsList | undefined;
 }
+export interface ConflictErrorObjectErrorsItem {
+  /** Specifies where the error occurs. Typically this key identifies the attribute/parameter related to the error. */
+  error_key: string;
+  /** Specifies the type of error. The category provides error groupings and can be used to build custom error handling in your integration. */
+  category: string;
+  /** Provides details about the error - generally this message can be surfaced to an end user. */
+  message?: string | undefined;
+}
+export type ConflictErrorObjectErrorsList = Array<ConflictErrorObjectErrorsItem>;
+/** Conflict This may happen when the resource version provided does not match the current version -- retrieve the latest version and retry -- or when the request conflicts with another in-progress operation on the same resource. See the [Errors Categories](https://docs.gusto.com/embedded-payroll/docs/error-categories) guide for more details. */
+export interface ConflictErrorObject {
+  errors: ConflictErrorObjectErrorsList;
+}
 export type UnprocessableEntityErrorObjectErrorsList = Array<EntityErrorObject>;
 /** Unprocessable Entity This may happen when the body of your request contains errors such as `invalid_attribute_value`, or the request fails due to an `invalid_operation`. See the [Errors Categories](https://docs.gusto.com/embedded-payroll/docs/error-categories) guide for more details. */
 export interface UnprocessableEntityErrorObject {
@@ -12069,19 +12145,6 @@ export type PayrollDigestConflictErrorErrorsList = Array<PayrollDigestConflictEr
 /** Error response when a payroll digest idempotency key has already been used by the same partner. */
 export interface PayrollDigestConflictError {
   errors?: PayrollDigestConflictErrorErrorsList | undefined;
-}
-export interface ConflictErrorObjectErrorsItem {
-  /** Specifies where the error occurs. Typically this key identifies the attribute/parameter related to the error. */
-  error_key: string;
-  /** Specifies the type of error. The category provides error groupings and can be used to build custom error handling in your integration. */
-  category: string;
-  /** Provides details about the error - generally this message can be surfaced to an end user. */
-  message?: string | undefined;
-}
-export type ConflictErrorObjectErrorsList = Array<ConflictErrorObjectErrorsItem>;
-/** Conflict This may happen when the resource version provided does not match the current version -- retrieve the latest version and retry -- or when the request conflicts with another in-progress operation on the same resource. See the [Errors Categories](https://docs.gusto.com/embedded-payroll/docs/error-categories) guide for more details. */
-export interface ConflictErrorObject {
-  errors: ConflictErrorObjectErrorsList;
 }
 export type NotFoundErrorObjectErrorsItem = ConflictErrorObjectErrorsItem;
 export type NotFoundErrorObjectErrorsList = Array<ConflictErrorObjectErrorsItem>;
@@ -12623,7 +12686,11 @@ export const createCompanyTimeOffRequestsPreview: API.OperationMethod<
   span: "CreateCompanyTimeOffRequestsPreview",
 }));
 
-export type CreateCompanyTimeTrackingTimeSheetError = NotFound | UnprocessableEntity | GustoOpError;
+export type CreateCompanyTimeTrackingTimeSheetError =
+  | NotFound
+  | Conflict
+  | UnprocessableEntity
+  | GustoOpError;
 /** Create a time sheet Create a time sheet for a company. Time sheets represent the time worked by an employee or contractor for a given time range. Hours are classified by pay classification, and can be regular, overtime, or double overtime. scope: `time_sheet:write` */
 export const createCompanyTimeTrackingTimeSheet: API.OperationMethod<
   CreateCompanyTimeTrackingTimeSheetRequest,
@@ -12633,7 +12700,7 @@ export const createCompanyTimeTrackingTimeSheet: API.OperationMethod<
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(4994, __c312, 2) as any as S.Schema<CreateCompanyTimeTrackingTimeSheetRequest>,
   output: __S(5010, __c313, 2) as any as S.Schema<TimeSheet>,
-  errors: [NotFound, UnprocessableEntity],
+  errors: [NotFound, Conflict, UnprocessableEntity],
   serviceErrors: GustoServiceErrors,
   protocol: GustoProtocol,
   retry: Retry.Retry,
@@ -12652,7 +12719,7 @@ export const createCompanyTimeTrackingTimeSheetsBatch: API.OperationMethod<
   CreateCompanyTimeTrackingTimeSheetsBatchError,
   GustoOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(5190, __c324, 6) as any as S.Schema<CreateCompanyTimeTrackingTimeSheetsBatchRequest>,
+  input: __S(5184, __c324, 0) as any as S.Schema<CreateCompanyTimeTrackingTimeSheetsBatchRequest>,
   output: __S(2528, __c158, 0) as any as S.Schema<CreateCompanyTimeTrackingTimeSheetsBatchResponse>,
   errors: [NotFound, UnprocessableEntity],
   serviceErrors: GustoServiceErrors,
@@ -23405,7 +23472,7 @@ function __c189(j: number): any {
           company_uuid: S.optional(S.String),
           status: S.optional(S.String),
           kind: S.optional(S.String),
-          pay_schedule_uuid: S.optional(S.String),
+          pay_schedule_uuid: S.optional(S.NullOr(S.String)),
           pay_period_start_date: S.optional(S.String),
           pay_period_end_date: S.optional(S.String),
           submitted_at: S.optional(S.String),
@@ -26381,8 +26448,8 @@ function __c312(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          hours_worked: S.optional(S.Number),
-          pay_classification: S.optional(S.String),
+          hours_worked: S.Number,
+          pay_classification: S.String,
         }),
       ).annotate({ identifier: "CreateCompanyTimeTrackingTimeSheetRequestEntriesItem" });
     case 1:
@@ -26431,13 +26498,13 @@ function __c313(j: number): any {
           entity_type: S.optional(S.String),
           entity_uuid: S.optional(S.String),
           version: S.optional(S.String),
-          job_uuid: S.optional(S.String),
+          job_uuid: S.optional(S.NullOr(S.String)),
           shift_started_at: S.optional(S.String),
-          shift_ended_at: S.optional(S.String),
+          shift_ended_at: S.optional(S.NullOr(S.String)),
           created_at: S.optional(S.String),
           updated_at: S.optional(S.String),
           synced_to_payroll_at: S.optional(S.NullOr(S.String)),
-          metadata: S.optional(__S(4224, __c264, 0)),
+          metadata: S.optional(S.NullOr(__S(4224, __c264, 0))),
           entries: S.optional(__S(5009, __c313, 1)),
         }),
       ).annotate({ identifier: "TimeSheet" });
@@ -26488,8 +26555,9 @@ function __c316(j: number): any {
           uuid: S.optional(S.String),
           hours_worked: S.optional(S.Number),
           pay_classification: S.optional(S.String),
+          _destroy: S.optional(S.Boolean),
         }),
-      ).annotate({ identifier: "PutTimeTrackingTimeSheetRequestEntriesItem" });
+      ).annotate({ identifier: "TimeSheetsBatchUpdateActionBodyTimeSheetsItemEntriesItem" });
     case 1:
       return S.Array(__S(5056, __c316, 0));
     case 2:
@@ -26497,12 +26565,10 @@ function __c316(j: number): any {
         S.Struct({
           time_sheet_uuid: S.String.pipe(T.Label()),
           version: S.String,
-          entity_uuid: S.optional(S.String),
-          entity_type: S.optional(S.String),
           job_uuid: S.optional(S.String),
           time_zone: S.optional(S.String),
           shift_started_at: S.optional(S.String),
-          shift_ended_at: S.optional(S.String),
+          shift_ended_at: S.optional(S.NullOr(S.String)),
           metadata: S.optional(__S(4224, __c264, 0)),
           entries: S.optional(__S(5057, __c316, 1)),
         }).pipe(
@@ -26675,57 +26741,8 @@ function __c324(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          uuid: S.optional(S.String),
-          hours_worked: S.optional(S.Number),
-          pay_classification: S.optional(S.String),
-          _destroy: S.optional(S.Boolean),
-        }),
-      ).annotate({
-        identifier: "CreateCompanyTimeTrackingTimeSheetsBatchRequestTimeSheetsItemEntriesItem",
-      });
-    case 1:
-      return S.Array(__S(5184, __c324, 0));
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
-          uuid: S.optional(S.String),
-          start_time: S.optional(S.String),
-          end_time: S.optional(S.String),
-          break_rule_uuid: S.optional(S.String),
-          _destroy: S.optional(S.Boolean),
-        }),
-      ).annotate({
-        identifier: "CreateCompanyTimeTrackingTimeSheetsBatchRequestTimeSheetsItemBreaksItem",
-      });
-    case 3:
-      return S.Array(__S(5186, __c324, 2));
-    case 4:
-      return S.suspend(() =>
-        S.Struct({
-          external_id: S.String,
-          uuid: S.optional(S.String),
-          version: S.optional(S.String),
-          entity_uuid: S.optional(S.String),
-          entity_type: S.optional(S.String),
-          job_uuid: S.optional(S.String),
-          time_zone: S.optional(S.String),
-          shift_started_at: S.optional(S.String),
-          shift_ended_at: S.optional(S.String),
-          status: S.optional(S.String),
-          metadata: S.optional(__S(4224, __c264, 0)),
-          entries: S.optional(__S(5185, __c324, 1)),
-          breaks: S.optional(__S(5187, __c324, 3)),
-        }),
-      ).annotate({ identifier: "CreateCompanyTimeTrackingTimeSheetsBatchRequestTimeSheetsItem" });
-    case 5:
-      return S.Array(__S(5188, __c324, 4));
-    case 6:
-      return S.suspend(() =>
-        S.Struct({
           company_uuid: S.String.pipe(T.Label()),
-          idempotency_key: S.String,
-          batch_action: S.optional(S.String),
-          time_sheets: __S(5189, __c324, 5),
+          body: S.Unknown.pipe(T.HttpBody()),
         }).pipe(
           T.Http({
             method: "POST",

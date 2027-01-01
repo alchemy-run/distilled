@@ -17,8 +17,8 @@
 import * as Context from "effect/Context";
 import * as Layer from "effect/Layer";
 
-/** 16 MiB. */
-export const DEFAULT_MAX_MESSAGE_BYTES = 16 * 1024 * 1024;
+/** 100 MiB. */
+export const DEFAULT_MAX_MESSAGE_BYTES = 100 * 1024 * 1024;
 
 export class MaxMessageBytes
   extends /*@__PURE__*/ Context.Service<MaxMessageBytes, number>()(

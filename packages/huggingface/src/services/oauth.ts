@@ -48,7 +48,7 @@ export type GetUserInfoResponseHardwareItemsList = Array<GetUserInfoResponseHard
 export interface GetUserInfoResponseAgent {
   /** ID of the agent */
   sub: string;
-  /** Full name of the agent */
+  /** Username of the agent */
   name: string;
   /** Username of the agent */
   preferred_username: string;

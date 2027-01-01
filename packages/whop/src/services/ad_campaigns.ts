@@ -262,6 +262,8 @@ export interface AdCampaign {
   click_through_rate: number;
   /** The number of clicks. */
   clicks: number;
+  /** Comments on the ad in this period, as reported. Zero when none were reported. */
+  comments: number;
   /** USD value attributed to complete-registration events. Sums the value sent with each event, normalized to USD; events without a value contribute 0. */
   completed_registration_value: number;
   /** Whop pixel-attributed complete-registration events, last-click. */
@@ -323,6 +325,8 @@ export interface AdCampaign {
   lead_value: number;
   /** Whop pixel-attributed leads, last-click. */
   leads: number;
+  /** Likes on the ad in this period, as reported. Zero when none were reported. */
+  likes: number;
   /** Page views on your destination from people who clicked the ad, recorded by the Whop pixel. Counted the same way on every ad platform. */
   link_clicks: number;
   /** When the campaign next turns on or off for its `delivery_schedule`, as an ISO 8601 timestamp. While it's off, `delivery_status` is `off_schedule` and Whop pauses the campaign. `null` when it has no schedule. */
@@ -347,6 +351,8 @@ export interface AdCampaign {
   schedule_value: number;
   /** Whop pixel-attributed schedule events, last-click. */
   schedules: number;
+  /** Shares of the ad in this period, as reported. Zero when none were reported. */
+  shares: number;
   special_ad_categories: AdCampaignSpecialAdCategoriesList;
   /** The amount charged, in spend_currency. */
   spend: number;
@@ -1047,6 +1053,7 @@ function __c5(j: number): any {
           campaign_type: S.String,
           click_through_rate: S.Number,
           clicks: S.Number,
+          comments: S.Number,
           completed_registration_value: S.Number,
           completed_registrations: S.Number,
           contact_value: S.Number,
@@ -1078,6 +1085,7 @@ function __c5(j: number): any {
           issues: __S(88, __c5, 8),
           lead_value: S.Number,
           leads: S.Number,
+          likes: S.Number,
           link_clicks: S.Number,
           next_schedule_change_at: S.NullOr(S.String),
           objective: S.NullOr(S.String),
@@ -1090,6 +1098,7 @@ function __c5(j: number): any {
           return_on_ad_spend: S.Number,
           schedule_value: S.Number,
           schedules: S.Number,
+          shares: S.Number,
           special_ad_categories: __S(89, __c5, 9),
           spend: S.Number,
           spend_currency: S.NullOr(S.String),

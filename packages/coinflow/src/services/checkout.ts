@@ -1710,6 +1710,8 @@ export interface GooglePaymentsApiAddress {
   sortingCode?: string | undefined;
   /** The phone number. This field will only be present if the caller requested that a phone number be returned. */
   phoneNumber?: string | undefined;
+  /** The ISO 3166-2 administrative area ISO 3166-2 administrative area corresponding to administrativeArea. Only present if the shipping or billing address format is FULL-ISO3166. */
+  iso3166AdministrativeArea?: string | undefined;
 }
 export interface DecryptedGooglePayRequest {
   merchantId: string;
@@ -1772,7 +1774,6 @@ export type CoinflowBlockchain =
   | "polygon"
   | "base"
   | "arbitrum"
-  | "monad"
   | "tempo"
   | "user";
 export type MerchantStyle = "rounded" | "sharp" | "pill";
@@ -1933,8 +1934,10 @@ export interface GetCheckoutJwtTokenRequest {
   statementDescriptor?: string | undefined;
   l2l3Data?: L2L3Data | undefined;
   expiresIn?: CheckoutJwtExpiresIn | undefined;
-  /** (Optional) The language the checkout page opens in, as a language code: `en`, `es-ES`, `es-419`, `pt-BR`, `pt-PT`, `it`, `ko` or `ja`. `es` opens Spanish for Spain and `pt` opens Brazilian Portuguese. Codes with a region, such as `ko-KR`, open in the closest supported language. Languages that are not supported open in English. Available starting with checkout v3. Earlier versions open in English. */
+  /** (Optional) The language the checkout page opens in, such as `ko`. Available starting with checkout v3. Earlier versions, and languages that are not supported, open in English. Supported languages: https://docs.coinflow.cash/guides/checkout/implementation-overview/getting-started-with-implementation#checkout-language */
   lang?: string | undefined;
+  /** (Optional) Hides the language selector at the bottom of the checkout page. Applies to checkout v3; earlier versions have no selector. */
+  hideLanguageSelector?: boolean | undefined;
 }
 export interface CheckoutGetCheckoutJwtTokenResponse200 {
   /** Any type */
@@ -2011,24 +2014,17 @@ export interface GetCheckoutLinkRequest {
   statementDescriptor?: string | undefined;
   l2l3Data?: L2L3Data | undefined;
   expiresIn?: CheckoutJwtExpiresIn | undefined;
-  /** (Optional) The language the checkout page opens in, as a language code: `en`, `es-ES`, `es-419`, `pt-BR`, `pt-PT`, `it`, `ko` or `ja`. `es` opens Spanish for Spain and `pt` opens Brazilian Portuguese. Codes with a region, such as `ko-KR`, open in the closest supported language. Languages that are not supported open in English. Available starting with checkout v3. Earlier versions open in English. */
+  /** (Optional) The language the checkout page opens in, such as `ko`. Available starting with checkout v3. Earlier versions, and languages that are not supported, open in English. Supported languages: https://docs.coinflow.cash/guides/checkout/implementation-overview/getting-started-with-implementation#checkout-language */
   lang?: string | undefined;
+  /** (Optional) Hides the language selector at the bottom of the checkout page. Applies to checkout v3; earlier versions have no selector. */
+  hideLanguageSelector?: boolean | undefined;
   /** The external identifier of the end user - see https://docs.coinflow.cash/api-reference/api-reference/authentication/get-session-key */
   authUserId: string;
 }
 export interface CheckoutGetCheckoutLinkResponse200 {
   link: string;
 }
-export type Blockchain =
-  | "solana"
-  | "eth"
-  | "polygon"
-  | "base"
-  | "user"
-  | "arbitrum"
-  | "stellar"
-  | "monad"
-  | "tempo";
+export type Blockchain = "solana" | "eth" | "polygon" | "base" | "user" | "arbitrum" | "tempo";
 export interface SingleDestination {
   destination: string;
   blockchain: Blockchain | (string & {});
@@ -2364,6 +2360,8 @@ export interface GooglePaymentsApiAssuranceDetails {
   /** If true, indicates that identification and verifications (ID&V) was performed on the returned payment credential. If false, the same risk-based authentication can be performed as you would for card transactions. This risk-based authentication can include, but not limited to, step-up with 3D Secure protocol if applicable. */
   cardHolderAuthenticated?: boolean | undefined;
 }
+/** Enum string for the card funding source of the selected payment method. Options: - `UNKNOWN`: The funding source is unknown. - `CREDIT`: The card is a credit card. - `DEBIT`: The card is a debit card. - `PREPAID`: The card is a prepaid card. */
+export type GooglePaymentsApiCardFundingSource = "UNKNOWN" | "CREDIT" | "DEBIT" | "PREPAID";
 /** Data for a [[PaymentMethodType|`PaymentMethodType.CARD`]] payment method. */
 export interface GooglePaymentsApiCardInfo {
   assuranceDetails?: GooglePaymentsApiAssuranceDetails | undefined;
@@ -2371,6 +2369,7 @@ export interface GooglePaymentsApiCardInfo {
   /** The details about the card. This value will be generally the last 4 digits of the card. These details **should not** be displayed to the buyer, but can be used when the details of a buyer's card are needed. An example would be for customer support to help the buyer identify the card used for this transaction. For a user-visible description, use [[PaymentMethodData.description|`PaymentMethodData.description`]] instead. */
   cardDetails: string;
   billingAddress?: GooglePaymentsApiAddress | undefined;
+  cardFundingSource?: GooglePaymentsApiCardFundingSource | (string & {}) | undefined;
 }
 /** Payment method tokenization type enum string. Options: - `PAYMENT_GATEWAY`: Tokenize a payment response to be consumed or charged by a specified third-party gateway service. - `DIRECT`: Tokenize to be consumed/charged directly by the merchant. */
 export type GooglePaymentsApiPaymentMethodTokenizationType = "PAYMENT_GATEWAY" | "DIRECT";
@@ -2384,7 +2383,7 @@ export interface GooglePaymentsApiPaymentMethodTokenizationData {
 export interface GooglePaymentsApiPaymentMethodData {
   type: GooglePaymentsApiPaymentMethodType | (string & {});
   info?: GooglePaymentsApiCardInfo | undefined;
-  /** User-facing message to describe the payment method funding this transaction. You are required to show this message to the buyer as confirmation of their funding source. Please refer to the [documentation](https://developers.google.com/pay/api/|documentation) for more information. **IMPORTANT:** Do not attempt to parse the contents of this string as the format, contents, and length may change at any time. If you need additional details, see [[PaymentMethodData.info|`PaymentMethodData.info`]]. */
+  /** User-facing message to describe the payment method funding this transaction. You are required to show this message to the buyer as confirmation of their funding source. **IMPORTANT:** Do not attempt to parse the contents of this string as the format, contents, and length may change at any time. If you need additional details, see [[PaymentMethodData.info|`PaymentMethodData.info`]]. */
   description?: string | undefined;
   tokenizationData: GooglePaymentsApiPaymentMethodTokenizationData;
 }
@@ -4831,6 +4830,7 @@ function __c25(j: number): any {
           postalCode: S.String,
           sortingCode: S.optional(S.String),
           phoneNumber: S.optional(S.String),
+          iso3166AdministrativeArea: S.optional(S.String),
         }),
       ).annotate({ identifier: "GooglePaymentsApiAddress" });
   }
@@ -4940,6 +4940,7 @@ function __c29(j: number): any {
           l2l3Data: S.optional(S.Unknown),
           expiresIn: S.optional(S.Unknown),
           lang: S.optional(S.String),
+          hideLanguageSelector: S.optional(S.Boolean),
         }).pipe(T.Http({ method: "POST", uri: "/checkout/jwt-token", code: 200 })),
       ).annotate({ identifier: "GetCheckoutJwtTokenRequest" });
     case 1:
@@ -5018,6 +5019,7 @@ function __c31(j: number): any {
           l2l3Data: S.optional(S.Unknown),
           expiresIn: S.optional(S.Unknown),
           lang: S.optional(S.String),
+          hideLanguageSelector: S.optional(S.Boolean),
           authUserId: S.String.pipe(T.Header("x-coinflow-auth-user-id")),
         }).pipe(T.Http({ method: "POST", uri: "/checkout/link", code: 200 })),
       ).annotate({ identifier: "GetCheckoutLinkRequest" });
@@ -5277,6 +5279,7 @@ function __c37(j: number): any {
           cardNetwork: S.String,
           cardDetails: S.String,
           billingAddress: S.optional(__S(400, __c25, 0)),
+          cardFundingSource: S.optional(S.String),
         }),
       ).annotate({ identifier: "GooglePaymentsApiCardInfo" });
     case 2:

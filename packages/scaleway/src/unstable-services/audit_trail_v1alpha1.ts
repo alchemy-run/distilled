@@ -520,7 +520,7 @@ export type ScalewayResourceV1ResourceType =
   | "account_account"
   | "account_mailing_list_subscription"
   | "account_phone_validation"
-  | "account_mfa"
+  | "account_mfa_otp"
   | "account_contract_signature"
   | "apple_silicon_server"
   | "apple_silicon_connectivity_diagnostic"

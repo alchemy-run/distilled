@@ -11,6 +11,7 @@
 
 import * as Config from "@distilled.cloud/core/config";
 import { ConfigError } from "@distilled.cloud/core/errors";
+import { checkBaseUrl } from "@distilled.cloud/core/protocol-http";
 import { refreshing } from "@distilled.cloud/core/token-cache";
 import * as Context from "effect/Context";
 import * as Data from "effect/Data";
@@ -182,22 +183,31 @@ export const ApiBaseUrl = /*@__PURE__*/ Context.Reference<Effect.Effect<string>>
   { defaultValue: () => Effect.succeed(DEFAULT_API_BASE_URL) },
 );
 
-const withApiBaseUrl = <E>(
-  credentials: Layer.Layer<Credentials, E>,
-  apiBaseUrl: string,
-): Layer.Layer<Credentials, E> =>
-  Layer.mergeAll(credentials, Layer.succeed(ApiBaseUrl, Effect.succeed(apiBaseUrl)));
+const withApiBaseUrl = (
+  given: string,
+  credentials: (apiBaseUrl: string) => Effect.Effect<ResolvedCredentials, OAuthRefreshError>,
+): Layer.Layer<Credentials, ConfigError> =>
+  Layer.unwrap(
+    Effect.map(checkBaseUrl("Cloudflare apiBaseUrl", given), (apiBaseUrl) =>
+      Layer.mergeAll(
+        Layer.succeed(Credentials, credentials(apiBaseUrl)),
+        Layer.succeed(ApiBaseUrl, Effect.succeed(apiBaseUrl)),
+      ),
+    ),
+  );
 
-const fromResolved = (credentials: ResolvedCredentials): Layer.Layer<Credentials> =>
-  withApiBaseUrl(Layer.succeed(Credentials, Effect.succeed(credentials)), credentials.apiBaseUrl);
+const fromResolved = (credentials: ResolvedCredentials): Layer.Layer<Credentials, ConfigError> =>
+  withApiBaseUrl(credentials.apiBaseUrl, (apiBaseUrl) =>
+    Effect.succeed({ ...credentials, apiBaseUrl }),
+  );
 
-export const fromApiToken = (config: ApiTokenConfig): Layer.Layer<Credentials> =>
+export const fromApiToken = (config: ApiTokenConfig): Layer.Layer<Credentials, ConfigError> =>
   fromResolved(apiTokenCredentials(config));
 
-export const fromApiKey = (config: ApiKeyConfig): Layer.Layer<Credentials> =>
+export const fromApiKey = (config: ApiKeyConfig): Layer.Layer<Credentials, ConfigError> =>
   fromResolved(apiKeyCredentials(config));
 
-export const fromOAuth = (provider: OAuthProvider): Layer.Layer<Credentials> => {
+export const fromOAuth = (provider: OAuthProvider): Layer.Layer<Credentials, ConfigError> => {
   let currentCredentials: OAuthConfig | undefined;
 
   const resolve = Effect.gen(function* () {
@@ -216,9 +226,9 @@ export const fromOAuth = (provider: OAuthProvider): Layer.Layer<Credentials> => 
     return oauthCredentials(credentials, provider.apiBaseUrl, provider.accountId);
   });
 
-  return withApiBaseUrl(
-    Layer.succeed(Credentials, createCachedCredentialsEffect(resolve)),
-    resolveApiBaseUrl(provider.apiBaseUrl),
+  const cached = createCachedCredentialsEffect(resolve);
+  return withApiBaseUrl(resolveApiBaseUrl(provider.apiBaseUrl), (apiBaseUrl) =>
+    Effect.map(cached, (credentials) => ({ ...credentials, apiBaseUrl })),
   );
 };
 
@@ -327,5 +337,5 @@ export const formatHeaders = (credentials: ResolvedCredentials): Record<string, 
 export const credentials = (config: {
   readonly apiToken: Redacted.Redacted<string>;
   readonly baseUrl?: string;
-}): Layer.Layer<Credentials> =>
+}): Layer.Layer<Credentials, ConfigError> =>
   fromApiToken({ apiToken: config.apiToken, apiBaseUrl: config.baseUrl });

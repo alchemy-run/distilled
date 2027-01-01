@@ -785,6 +785,8 @@ export interface DescribeTokenPlanPersonalPackageResponse {
   OutputToken?: number | undefined;
   InputToken?: number | undefined;
   CacheToken?: number | undefined;
+  CacheWrite5mToken?: number | undefined;
+  CacheWrite1hToken?: number | undefined;
   RequestId?: string | undefined;
 }
 export interface DescribeUsageRankListRequest {
@@ -2624,6 +2626,8 @@ function __c29(j: number): any {
           OutputToken: S.optional(S.Number),
           InputToken: S.optional(S.Number),
           CacheToken: S.optional(S.Number),
+          CacheWrite5mToken: S.optional(S.Number),
+          CacheWrite1hToken: S.optional(S.Number),
           RequestId: S.optional(S.String),
         }),
       ).annotate({ identifier: "DescribeTokenPlanPersonalPackageResponse" });

@@ -189,16 +189,7 @@ export type Currency =
   | "SHP"
   | "SSP"
   | "VES";
-export type Blockchain =
-  | "solana"
-  | "eth"
-  | "polygon"
-  | "base"
-  | "user"
-  | "arbitrum"
-  | "stellar"
-  | "monad"
-  | "tempo";
+export type Blockchain = "solana" | "eth" | "polygon" | "base" | "user" | "arbitrum" | "tempo";
 export type WatchlistStatus = "Unknown" | "UnderReview" | "Passed" | "Blocked";
 export interface UserWithdrawerResponseWalletsItems {
   blockchain: Blockchain;

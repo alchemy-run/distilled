@@ -24,7 +24,7 @@
 import * as EffectConfig from "@distilled.cloud/core/config";
 import type { Checked } from "@distilled.cloud/core/config";
 import { ConfigError } from "@distilled.cloud/core/errors";
-import { checkLabel } from "@distilled.cloud/core/protocol-http";
+import { checkBaseUrl, checkLabel } from "@distilled.cloud/core/protocol-http";
 import * as Context from "effect/Context";
 import * as Effect from "effect/Effect";
 import * as Layer from "effect/Layer";
@@ -62,13 +62,14 @@ export class Credentials
 export const check = (config: Config): Effect.Effect<Checked<Config>, ConfigError> =>
   checkLabel("apiVersion", config.apiVersion).pipe(
     // The one place that says a Config is checked.
-    Effect.as(config as Checked<Config>),
     Effect.mapError(
       () =>
         new ConfigError({
           message: `The configured Graph API version ${JSON.stringify(String(config.apiVersion))} cannot be a URL path segment`,
         }),
     ),
+    Effect.andThen(checkBaseUrl("Meta apiBaseUrl", config.apiBaseUrl)),
+    Effect.map((apiBaseUrl) => ({ ...config, apiBaseUrl }) as Checked<Config>),
   );
 
 /** A layer that resolves and checks `config` once, when it is built. */
@@ -77,8 +78,6 @@ const layer = (config: Effect.Effect<Config, ConfigError>): Layer.Layer<Credenti
     Credentials,
     Effect.map(Effect.flatMap(config, check), (checked) => Effect.succeed(checked)),
   );
-
-const trimSlash = (url: string): string => url.replace(/\/+$/, "");
 
 /** Layer from a redacted access token, with an optional version and base URL. */
 export const fromAccessToken = (config: {
@@ -90,7 +89,7 @@ export const fromAccessToken = (config: {
     Effect.succeed({
       accessToken: config.accessToken,
       apiVersion: config.apiVersion ?? DEFAULT_API_VERSION,
-      apiBaseUrl: trimSlash(config.apiBaseUrl ?? DEFAULT_API_BASE_URL),
+      apiBaseUrl: config.apiBaseUrl ?? DEFAULT_API_BASE_URL,
     }),
   );
 
@@ -122,7 +121,7 @@ export const CredentialsFromEnv: Layer.Layer<Credentials, ConfigError> = /*@__PU
     /*@__PURE__*/ Effect.map(({ accessToken, apiVersion, apiBaseUrl }): Config => ({
       accessToken,
       apiVersion,
-      apiBaseUrl: trimSlash(apiBaseUrl),
+      apiBaseUrl,
     })),
   ),
 );

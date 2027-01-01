@@ -1549,10 +1549,15 @@ export type SandboxState =
   | "cancelled";
 /** The labels set at create or fork. Empty when none were set. */
 export type SandboxLabelsMap = { [key: string]: string | undefined };
-/** `degraded` when the machine is alive but Boat cannot fully reach it (for example a firewall rule inside the sandbox blocks the tunnel). The sandbox keeps running. */
+/** `degraded` when Boat cannot fully reach the machine (for example a firewall rule inside the sandbox blocks the tunnel, or the machine is off), or when the sandbox is in `error`. */
 export type SandboxHealth = "ok" | "degraded";
-/** Only when the request has `include=healthCode`. Structured code for why the sandbox is degraded (`host_disk_full`, `tunnel_blocked`, `agent_silent`, `restoring`), or null when `health` is `ok`. */
-export type SandboxHealthCode = "host_disk_full" | "tunnel_blocked" | "agent_silent" | "restoring";
+/** Only when the request has `include=healthCode`. Structured code for why the sandbox is degraded (`host_disk_full`, `tunnel_blocked`, `agent_silent`, `unreachable`, `restoring`), or null when `health` is `ok` or no code applies. */
+export type SandboxHealthCode =
+  | "host_disk_full"
+  | "tunnel_blocked"
+  | "agent_silent"
+  | "unreachable"
+  | "restoring";
 export interface SandboxHydration {
   /** Restore step: `dvol` (docker volumes), `sysdelta` (system files), `images` (saved docker images), `hydrating` (the home directory), `reconciling` (the last check). `degraded` and `stuck` mean a step failed and is retried. */
   phase: string;
@@ -1675,11 +1680,11 @@ export interface Sandbox {
   stoppedAt?: string | null | undefined;
   /** The labels set at create or fork. Empty when none were set. */
   labels?: SandboxLabelsMap | undefined;
-  /** `degraded` when the machine is alive but Boat cannot fully reach it (for example a firewall rule inside the sandbox blocks the tunnel). The sandbox keeps running. */
+  /** `degraded` when Boat cannot fully reach the machine (for example a firewall rule inside the sandbox blocks the tunnel, or the machine is off), or when the sandbox is in `error`. */
   health?: SandboxHealth | undefined;
-  /** Why the sandbox is degraded, or null. */
+  /** Why the sandbox is degraded, or null. In `error` with no other cause, the text of `error`. */
   healthReason?: string | null | undefined;
-  /** Only when the request has `include=healthCode`. Structured code for why the sandbox is degraded (`host_disk_full`, `tunnel_blocked`, `agent_silent`, `restoring`), or null when `health` is `ok`. */
+  /** Only when the request has `include=healthCode`. Structured code for why the sandbox is degraded (`host_disk_full`, `tunnel_blocked`, `agent_silent`, `unreachable`, `restoring`), or null when `health` is `ok` or no code applies. */
   healthCode?: SandboxHealthCode | null | undefined;
   /** When the sandbox became degraded, or null. */
   degradedSince?: string | null | undefined;
@@ -2149,7 +2154,7 @@ export interface DeleteSandboxRequest {
 export type DeletionOperationKind = "sandbox" | "snapshot";
 export type DeletionOperationReason = "explicit" | "zdr" | "account";
 export type DeletionOperationStatus = "pending" | "processing" | "blocked" | "completed";
-/** What the background purge is doing. The target is already gone from every list, restore and fork once the operation exists. `waiting_for_uploads`: stored data is erased once the last upload URL issued for it expires (`expectedBy`). `retrying`: a transient fault, retried automatically. `completed`: a newer snapshot, a fork or a saved snapshot made from it keeps the data it reads, until that is deleted too. */
+/** What the background purge is doing. The target is already gone from every list, restore and fork once the operation exists. `waiting_for_uploads`: the last stored files are erased once the last upload or restore link issued for them expires (`expectedBy`). `retrying`: a transient fault, retried automatically. `completed`: a newer snapshot, a fork or a saved snapshot made from it keeps the data it reads, until that is deleted too. */
 export type DeletionOperationStage = "removing" | "waiting_for_uploads" | "retrying" | "completed";
 export interface DeletionOperation {
   id: string;
@@ -2157,7 +2162,7 @@ export interface DeletionOperation {
   targetId: string;
   reason: DeletionOperationReason;
   status: DeletionOperationStatus;
-  /** What the background purge is doing. The target is already gone from every list, restore and fork once the operation exists. `waiting_for_uploads`: stored data is erased once the last upload URL issued for it expires (`expectedBy`). `retrying`: a transient fault, retried automatically. `completed`: a newer snapshot, a fork or a saved snapshot made from it keeps the data it reads, until that is deleted too. */
+  /** What the background purge is doing. The target is already gone from every list, restore and fork once the operation exists. `waiting_for_uploads`: the last stored files are erased once the last upload or restore link issued for them expires (`expectedBy`). `retrying`: a transient fault, retried automatically. `completed`: a newer snapshot, a fork or a saved snapshot made from it keeps the data it reads, until that is deleted too. */
   stage?: DeletionOperationStage | undefined;
   /** When `waiting_for_uploads` ends. */
   expectedBy?: string | null | undefined;
@@ -6258,7 +6263,7 @@ export const createUploadUrl: API.OperationMethod<
 }));
 
 export type CreateWebhookError = BadRequest | Conflict | BoatOpError;
-/** Create webhook Registers an account-wide endpoint for sandbox lifecycle events. The endpoint must use HTTPS on port 443 and resolve only to public addresses. Redirects are not followed during delivery. The signing secret is returned only in this response. An account can register at most 10 unique endpoint URLs. */
+/** Create webhook Registers an endpoint for the lifecycle events of the sandboxes that your account created, in your personal account and in every organization. It does not get the events of the sandboxes that other members of an organization created. The endpoint must use HTTPS on port 443 and resolve only to public addresses. Redirects are not followed during delivery. The signing secret is returned only in this response. An account can register at most 10 unique endpoint URLs. */
 export const createWebhook: API.OperationMethod<
   CreateWebhookRequest,
   CreateWebhookResponse,
@@ -7737,7 +7742,7 @@ export const listSnapshotShares: API.OperationMethod<
 }));
 
 export type ListWebhooksError = BoatOpError;
-/** List webhooks Lists account-wide sandbox lifecycle webhook endpoints. Signing secrets are never included. */
+/** List webhooks Lists the webhook endpoints of your account. Each one gets the lifecycle events of the sandboxes that your account created. Signing secrets are never included. */
 export const listWebhooks: API.OperationMethod<
   ListWebhooksRequest,
   ListWebhooksResponse,

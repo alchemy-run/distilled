@@ -10,6 +10,7 @@
 
 import * as EffectConfig from "@distilled.cloud/core/config";
 import type { ConfigError } from "@distilled.cloud/core/errors";
+import { checkBaseUrl } from "@distilled.cloud/core/protocol-http";
 import * as Context from "effect/Context";
 import * as Effect from "effect/Effect";
 import * as Layer from "effect/Layer";
@@ -34,14 +35,18 @@ export const fromPassword = (config: {
   readonly password?: Redacted.Redacted<string>;
   readonly username?: string;
   readonly apiBaseUrl?: string;
-}): Layer.Layer<Credentials> =>
-  Layer.succeed(
+}): Layer.Layer<Credentials, ConfigError> =>
+  Layer.effect(
     Credentials,
-    Effect.succeed({
-      username: config.username ?? DEFAULT_USERNAME,
-      password: config.password !== undefined ? config.password : undefined,
-      apiBaseUrl: config.apiBaseUrl ?? DEFAULT_API_BASE_URL,
-    }),
+    Effect.map(
+      checkBaseUrl("Opencode apiBaseUrl", config.apiBaseUrl ?? DEFAULT_API_BASE_URL),
+      (apiBaseUrl) =>
+        Effect.succeed({
+          username: config.username ?? DEFAULT_USERNAME,
+          password: config.password !== undefined ? config.password : undefined,
+          apiBaseUrl,
+        }),
+    ),
   );
 
 /**
@@ -58,7 +63,10 @@ export const CredentialsFromEnv: Layer.Layer<Credentials, ConfigError> = /*@__PU
     return Effect.succeed({
       username,
       password: password ? Redacted.make(password) : undefined,
-      apiBaseUrl: (yield* EffectConfig.get("OPENCODE_API_BASE_URL")) ?? DEFAULT_API_BASE_URL,
+      apiBaseUrl: yield* checkBaseUrl(
+        "OPENCODE_API_BASE_URL",
+        (yield* EffectConfig.get("OPENCODE_API_BASE_URL")) ?? DEFAULT_API_BASE_URL,
+      ),
     });
   }),
 );

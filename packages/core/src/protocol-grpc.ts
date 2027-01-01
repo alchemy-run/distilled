@@ -45,7 +45,7 @@ import * as Context from "effect/Context";
 import * as Duration from "effect/Duration";
 import * as Effect from "effect/Effect";
 import * as HttpClient from "effect/http/HttpClient";
-import type * as HttpClientError from "effect/http/HttpClientError";
+import * as HttpClientError from "effect/http/HttpClientError";
 import * as HttpClientRequest from "effect/http/HttpClientRequest";
 import * as HttpClientResponse from "effect/http/HttpClientResponse";
 import * as Stream from "effect/Stream";
@@ -54,6 +54,7 @@ import { GRPC_HTTP_STATUS, GRPC_STATUS_NAMES } from "./grpc-status.ts";
 import { GrpcTransport, hasTrailers, trailersOf } from "./grpc-transport.ts";
 import * as MaxMessageBytes from "./max-message-bytes.ts";
 import {
+  concatBytes,
   decodeMessageOrThrow,
   encodeMessageOrThrow,
   frame,
@@ -146,7 +147,7 @@ export interface GrpcProtocolOptions<
   /**
    * The largest message the server may send, when neither the call's
    * `maxMessageBytes` nor the `MaxMessageBytes` layer sets one. Default
-   * `DEFAULT_MAX_MESSAGE_BYTES` (16 MiB). See `max-message-bytes.ts`.
+   * `DEFAULT_MAX_MESSAGE_BYTES` (100 MiB). See `max-message-bytes.ts`.
    */
   readonly maxMessageBytes?: number;
 }
@@ -271,6 +272,10 @@ const grpcTimeout = (ms: number): string => {
 };
 
 type DecodeArgs = Omit<ProtocolDecodeArgs, "response">;
+
+/** A response with no body at all (a trailers-only reply over `fetch`). */
+const isEmptyBody = (error: unknown): error is HttpClientError.HttpClientError =>
+  HttpClientError.isHttpClientError(error) && error.reason._tag === "EmptyBodyError";
 
 /** The options {@link grpcMethods} reads; the REST methods read the rest. */
 interface GrpcOptions<ParseError, StatusError> {
@@ -553,6 +558,33 @@ const grpcMethods = <RestError, Requirements, ParseError, StatusError>(
       ? parseFailure(undefined, cause.message)
       : badFrame(args, response, cause);
 
+  /**
+   * The frames of a body read to its end, or to the first frame over the
+   * size limit, which fails at once. A malformed frame is kept, so the
+   * status in the trailers can win over it.
+   */
+  const readFrames = (response: HttpClientResponse.HttpClientResponse, reader: FrameReader) => {
+    const frames: Uint8Array[] = [];
+    const chunks: Uint8Array[] = [];
+    let malformed: unknown;
+    return Stream.runForEach(response.stream, (chunk): Effect.Effect<void, ParseError> => {
+      if (chunk.length === 0) return Effect.void;
+      chunks.push(chunk);
+      if (malformed !== undefined) return Effect.void;
+      try {
+        // oxlint-disable-next-line distilled/or-throw -- runs for every chunk, so no Effect.try step: the catch below keeps or fails with the frame's error
+        for (const payload of reader.pushOrThrow(chunk)) frames.push(payload);
+      } catch (cause) {
+        if (cause instanceof FrameTooLargeError) return parseFailure(undefined, cause.message);
+        malformed = cause;
+      }
+      return Effect.void;
+    }).pipe(
+      Effect.catchIf(isEmptyBody, () => Effect.void),
+      Effect.map(() => ({ frames, chunks, malformed })),
+    );
+  };
+
   /** Decode a whole reply (its body read to the end), with the limit in scope. */
   const decode = (args: ProtocolDecodeArgs): Effect.Effect<unknown, Failure, Requirements> =>
     Effect.withFiber((fiber) =>
@@ -575,23 +607,19 @@ const grpcMethods = <RestError, Requirements, ParseError, StatusError>(
     if (!method) return sdkFailure(`no gRPC descriptor for ${request.url}`);
     // A body or trailers read that fails (reset or abort mid-body) fails the
     // call with its `HttpClientError`, a protocol error.
-    return Effect.flatMap(response.arrayBuffer, (buffer) =>
+    const reader = new FrameReader(limit);
+    return Effect.flatMap(readFrames(response, reader), ({ frames, chunks, malformed }) =>
       Effect.flatMap(
         trailersOf(response),
         (trailers): Effect.Effect<unknown, Failure, Requirements> => {
-          const reader = new FrameReader(limit);
-          let frames: Uint8Array[];
-          try {
-            // oxlint-disable-next-line distilled/or-throw -- per-call path, so no Effect.try step: the catch below fails with the frame's error
-            frames = reader.pushOrThrow(new Uint8Array(buffer));
-          } catch (cause) {
+          if (malformed !== undefined) {
             return Effect.flatMap(endOf(args, response, trailers, true), () =>
-              frameFailure(args, response, cause),
+              badFrame(args, response, malformed),
             );
           }
           const all = { ...trailers, ...reader.trailers };
           return Effect.flatMap(
-            endOf(args, response, all, buffer.byteLength > 0),
+            endOf(args, response, all, chunks.length > 0),
             (): Effect.Effect<unknown, Failure, Requirements> => {
               if (reader.rest !== 0) return badFrame(args, response, "truncated gRPC frame");
               const [, responseType, stream] = method;
@@ -612,7 +640,7 @@ const grpcMethods = <RestError, Requirements, ParseError, StatusError>(
                   : // oxlint-disable-next-line distilled/or-throw -- per-call path, so no Effect.try step: the catch below fails with the SDK's parse error
                     decodeMessageOrThrow(d, responseType, frames[0]!);
               } catch (cause) {
-                return parseFailure(buffer, cause);
+                return parseFailure(concatBytes(chunks).slice().buffer, cause);
               }
               return succeedWith(args, request, headers, value);
             },

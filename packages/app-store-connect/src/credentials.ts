@@ -13,6 +13,7 @@
 import { fromBase64, toBase64Url } from "@distilled.cloud/core/base64";
 import * as EffectConfig from "@distilled.cloud/core/config";
 import { ConfigError, SdkError } from "@distilled.cloud/core/errors";
+import { baseUrlFromConfig } from "@distilled.cloud/core/protocol-http";
 import { refreshing } from "@distilled.cloud/core/token-cache";
 import * as Context from "effect/Context";
 import * as Effect from "effect/Effect";
@@ -115,23 +116,16 @@ const sign = (config: ApiKeyConfig, key: CryptoKey): Effect.Effect<Signed, SdkEr
       }),
   });
 
-const checkBaseUrl = (apiBaseUrl: string): Effect.Effect<string, ConfigError> => {
-  const url = URL.parse(apiBaseUrl);
-  return url !== null && (url.protocol === "https:" || url.protocol === "http:")
-    ? Effect.succeed(apiBaseUrl.replace(/\/+$/, ""))
-    : Effect.fail(
-        new ConfigError({
-          message: `App Store Connect base URL is not an http(s) URL: ${apiBaseUrl}`,
-        }),
-      );
-};
-
 const make = (config: ApiKeyConfig): Effect.Effect<Effect.Effect<Config, SdkError>, ConfigError> =>
   Effect.gen(function* () {
     if (config.keyId === "") {
       return yield* new ConfigError({ message: "An App Store Connect API key ID is required" });
     }
-    const apiBaseUrl = yield* checkBaseUrl(config.apiBaseUrl ?? DEFAULT_API_BASE_URL);
+    const apiBaseUrl = baseUrlFromConfig(
+      "App Store Connect base URL",
+      config.apiBaseUrl ?? DEFAULT_API_BASE_URL,
+    );
+    if (typeof apiBaseUrl !== "string") return yield* apiBaseUrl;
     const key = yield* importKey(config);
     return refreshing(sign(config, key), (signed) => signed.expiresAt - REFRESH_WINDOW_MS, {
       onTimeout: (timeoutMs) =>
