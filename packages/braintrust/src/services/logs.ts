@@ -100,7 +100,24 @@ export type FeedbackResponseSchemaStatus = "success";
 export interface FeedbackResponseSchema {
   status: FeedbackResponseSchemaStatus;
 }
-export interface CreateProjectLogFetchRequest {
+export type ExportOtelTracesRequestResourceSpansList = Array<unknown>;
+export interface ExportOtelTracesRequest {
+  /** Where the spans are logged: `project_id:<id>`, `project_name:<name>` or `experiment_id:<id>`. */
+  parent: string;
+  /** OTLP/JSON `ResourceSpans`, as in an `ExportTraceServiceRequest`. */
+  resourceSpans: ExportOtelTracesRequestResourceSpansList;
+}
+export interface ExportOtelTracesPartialSuccess {
+  /** How many spans were rejected. 0 with an `errorMessage` is a warning on a full acceptance. */
+  rejectedSpans?: number | undefined;
+  /** Why spans were rejected, or a warning. */
+  errorMessage?: string | undefined;
+}
+export interface ExportOtelTracesResponse {
+  /** Present when the server rejected some spans or has a warning. Absent when every span was accepted. */
+  partialSuccess?: ExportOtelTracesPartialSuccess | undefined;
+}
+export interface FetchProjectLogEventsRequest {
   /** Project id */
   project_id: string;
   limit?: number | null | undefined;
@@ -326,6 +343,18 @@ export interface FetchProjectLogsEventsResponse {
   /** Pagination cursor Pass this string directly as the `cursor` param to your next fetch request to get the next page of results. Not provided if the returned result set is empty. */
   cursor?: string | null | undefined;
 }
+export interface GetProjectLogEventsRequest {
+  /** Project id */
+  project_id: string;
+  /** Limit the number of traces fetched Fetch queries may be paginated if the total result size is expected to be large (e.g. project_logs which accumulate over a long time). Note that fetch queries only support pagination in descending time order (from latest to earliest `_xact_id`). Furthermore, later pages may return rows which showed up in earlier pages, except with an earlier `_xact_id`. This happens because pagination occurs over the whole version history of the event log. You will most likely want to exclude any such duplicate, outdated rows (by `id`) from your combined result set. The `limit` parameter controls the number of full traces to return. So you may end up with more individual rows than the specified limit if you are fetching events containing traces. */
+  limit?: number | undefined;
+  /** DEPRECATION NOTICE: The manually-constructed pagination cursor is deprecated in favor of the explicit 'cursor' returned by object fetch requests. Please prefer the 'cursor' argument going forwards. Together, `max_xact_id` and `max_root_span_id` form a pagination cursor Since a paginated fetch query returns results in order from latest to earliest, the cursor for the next page can be found as the row with the minimum (earliest) value of the tuple `(_xact_id, root_span_id)`. See the documentation of `limit` for an overview of paginating fetch queries. */
+  max_xact_id?: string | undefined;
+  /** DEPRECATION NOTICE: The manually-constructed pagination cursor is deprecated in favor of the explicit 'cursor' returned by object fetch requests. Please prefer the 'cursor' argument going forwards. Together, `max_xact_id` and `max_root_span_id` form a pagination cursor Since a paginated fetch query returns results in order from latest to earliest, the cursor for the next page can be found as the row with the minimum (earliest) value of the tuple `(_xact_id, root_span_id)`. See the documentation of `limit` for an overview of paginating fetch queries. */
+  max_root_span_id?: string | undefined;
+  /** Retrieve a snapshot of events from a past time The version id is essentially a filter on the latest event transaction id. You can use the `max_xact_id` returned by a past fetch as the version to reproduce that exact fetch. */
+  version?: string | undefined;
+}
 /** A dictionary of numeric values (between 0 and 1) to log. The scores should give you a variety of signals that help you determine how accurate the outputs are compared to what you expect and diagnose failures. For example, a summarization app might have one score that tells you how accurate the summary is, and another that measures the word similarity between the generated and ground truth summary. The word similarity score could help you determine whether the summarization was covering similar concepts or not. You can use these scores to help you sort, filter, and compare logs. */
 export type InsertProjectLogsEventScoresMap = { [key: string]: number | null | undefined };
 /** A dictionary with additional data about the test example, model outputs, or just about anything else that's relevant, that you can use to help find and analyze examples later. For example, you could log the `prompt`, example's `id`, or anything else that would be useful to slice/dice later. The values in `metadata` can be any JSON-serializable type, but its keys must be strings */
@@ -397,47 +426,18 @@ export interface InsertProjectLogsEvent {
   span_parents?: InsertProjectLogsEventSpanParentsList | null | undefined;
 }
 /** A list of project logs events to insert */
-export type CreateProjectLogInsertRequestEventsList = Array<InsertProjectLogsEvent>;
-export interface CreateProjectLogInsertRequest {
+export type InsertProjectLogEventsRequestEventsList = Array<InsertProjectLogsEvent>;
+export interface InsertProjectLogEventsRequest {
   /** Project id */
   project_id: string;
   /** A list of project logs events to insert */
-  events: CreateProjectLogInsertRequestEventsList;
+  events: InsertProjectLogEventsRequestEventsList;
 }
 /** The ids of all rows that were inserted, aligning one-to-one with the rows provided as input */
 export type InsertEventsResponseRowIdsList = Array<string>;
 export interface InsertEventsResponse {
   /** The ids of all rows that were inserted, aligning one-to-one with the rows provided as input */
   row_ids: InsertEventsResponseRowIdsList;
-}
-export type ExportOtelTracesRequestResourceSpansList = Array<unknown>;
-export interface ExportOtelTracesRequest {
-  /** Where the spans are logged: `project_id:<id>`, `project_name:<name>` or `experiment_id:<id>`. */
-  parent: string;
-  /** OTLP/JSON `ResourceSpans`, as in an `ExportTraceServiceRequest`. */
-  resourceSpans: ExportOtelTracesRequestResourceSpansList;
-}
-export interface ExportOtelTracesPartialSuccess {
-  /** How many spans were rejected. 0 with an `errorMessage` is a warning on a full acceptance. */
-  rejectedSpans?: number | undefined;
-  /** Why spans were rejected, or a warning. */
-  errorMessage?: string | undefined;
-}
-export interface ExportOtelTracesResponse {
-  /** Present when the server rejected some spans or has a warning. Absent when every span was accepted. */
-  partialSuccess?: ExportOtelTracesPartialSuccess | undefined;
-}
-export interface GetProjectLogFetchRequest {
-  /** Project id */
-  project_id: string;
-  /** Limit the number of traces fetched Fetch queries may be paginated if the total result size is expected to be large (e.g. project_logs which accumulate over a long time). Note that fetch queries only support pagination in descending time order (from latest to earliest `_xact_id`). Furthermore, later pages may return rows which showed up in earlier pages, except with an earlier `_xact_id`. This happens because pagination occurs over the whole version history of the event log. You will most likely want to exclude any such duplicate, outdated rows (by `id`) from your combined result set. The `limit` parameter controls the number of full traces to return. So you may end up with more individual rows than the specified limit if you are fetching events containing traces. */
-  limit?: number | undefined;
-  /** DEPRECATION NOTICE: The manually-constructed pagination cursor is deprecated in favor of the explicit 'cursor' returned by object fetch requests. Please prefer the 'cursor' argument going forwards. Together, `max_xact_id` and `max_root_span_id` form a pagination cursor Since a paginated fetch query returns results in order from latest to earliest, the cursor for the next page can be found as the row with the minimum (earliest) value of the tuple `(_xact_id, root_span_id)`. See the documentation of `limit` for an overview of paginating fetch queries. */
-  max_xact_id?: string | undefined;
-  /** DEPRECATION NOTICE: The manually-constructed pagination cursor is deprecated in favor of the explicit 'cursor' returned by object fetch requests. Please prefer the 'cursor' argument going forwards. Together, `max_xact_id` and `max_root_span_id` form a pagination cursor Since a paginated fetch query returns results in order from latest to earliest, the cursor for the next page can be found as the row with the minimum (earliest) value of the tuple `(_xact_id, root_span_id)`. See the documentation of `limit` for an overview of paginating fetch queries. */
-  max_root_span_id?: string | undefined;
-  /** Retrieve a snapshot of events from a past time The version id is essentially a filter on the latest event transaction id. You can use the `max_xact_id` returned by a past fetch as the version to reproduce that exact fetch. */
-  version?: string | undefined;
 }
 export type CreateProjectLogFeedbackError = BadRequest | Forbidden | BraintrustOpError;
 /** Feedback for project logs events Log feedback for a set of project logs events */
@@ -457,24 +457,42 @@ export const createProjectLogFeedback: API.OperationMethod<
   span: "CreateProjectLogFeedback",
 }));
 
-export type CreateProjectLogFetchError = BadRequest | Forbidden | BraintrustOpError;
+export type ExportOtelTracesError = BadRequest | Forbidden | BraintrustOpError;
+/** Export OpenTelemetry traces Log OTLP spans, with their own trace and span IDs and timestamps, to a project or an experiment. A `partialSuccess` in the response means the server rejected `rejectedSpans` of them; OTLP does not say which. */
+export const exportOtelTraces: API.OperationMethod<
+  ExportOtelTracesRequest,
+  ExportOtelTracesResponse,
+  ExportOtelTracesError,
+  BraintrustOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(48, __c3, 0) as any as S.Schema<ExportOtelTracesRequest>,
+  output: __S(50, __c3, 2) as any as S.Schema<ExportOtelTracesResponse>,
+  errors: [BadRequest, Forbidden],
+  serviceErrors: BraintrustServiceErrors,
+  protocol: BraintrustProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "ExportOtelTraces",
+}));
+
+export type FetchProjectLogEventsError = BadRequest | Forbidden | BraintrustOpError;
 /** Fetch project logs (POST form) Fetch the events in a project logs. Equivalent to the GET form of the same path, but with the parameters in the request body rather than in the URL query. For more complex queries, use the `POST /btql` endpoint. */
-export const createProjectLogFetch: API.PaginatedOperationMethod<
-  CreateProjectLogFetchRequest,
+export const fetchProjectLogEvents: API.PaginatedOperationMethod<
+  FetchProjectLogEventsRequest,
   FetchProjectLogsEventsResponse,
-  CreateProjectLogFetchError,
+  FetchProjectLogEventsError,
   BraintrustOpContext,
   ProjectLogsEvent
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(24, __c3, 0) as any as S.Schema<CreateProjectLogFetchRequest>,
-    output: __S(53, __c6, 5) as any as S.Schema<FetchProjectLogsEventsResponse>,
+    input: __S(80, __c5, 0) as any as S.Schema<FetchProjectLogEventsRequest>,
+    output: __S(104, __c6, 8) as any as S.Schema<FetchProjectLogsEventsResponse>,
     errors: [BadRequest, Forbidden],
     serviceErrors: BraintrustServiceErrors,
     protocol: BraintrustProtocol,
     retry: Retry.Retry,
     telemetry: TELEMETRY,
-    span: "CreateProjectLogFetch",
+    span: "FetchProjectLogEvents",
     pagination: {
       mode: "cursor",
       inputToken: "cursor",
@@ -486,58 +504,40 @@ export const createProjectLogFetch: API.PaginatedOperationMethod<
   paginateCursor,
 ) as any;
 
-export type CreateProjectLogInsertError = BadRequest | Forbidden | BraintrustOpError;
-/** Insert project logs events Insert a set of events into the project logs */
-export const createProjectLogInsert: API.OperationMethod<
-  CreateProjectLogInsertRequest,
-  InsertEventsResponse,
-  CreateProjectLogInsertError,
-  BraintrustOpContext
-> = /*@__PURE__*/ API.make(() => ({
-  input: __S(61, __c7, 5) as any as S.Schema<CreateProjectLogInsertRequest>,
-  output: __S(62, __c7, 6) as any as S.Schema<InsertEventsResponse>,
-  errors: [BadRequest, Forbidden],
-  serviceErrors: BraintrustServiceErrors,
-  protocol: BraintrustProtocol,
-  retry: Retry.Retry,
-  telemetry: TELEMETRY,
-  span: "CreateProjectLogInsert",
-}));
-
-export type ExportOtelTracesError = BadRequest | Forbidden | BraintrustOpError;
-/** Export OpenTelemetry traces Log OTLP spans, with their own trace and span IDs and timestamps, to a project or an experiment. A `partialSuccess` in the response means the server rejected `rejectedSpans` of them; OTLP does not say which. */
-export const exportOtelTraces: API.OperationMethod<
-  ExportOtelTracesRequest,
-  ExportOtelTracesResponse,
-  ExportOtelTracesError,
-  BraintrustOpContext
-> = /*@__PURE__*/ API.make(() => ({
-  input: __S(64, __c8, 0) as any as S.Schema<ExportOtelTracesRequest>,
-  output: __S(66, __c8, 2) as any as S.Schema<ExportOtelTracesResponse>,
-  errors: [BadRequest, Forbidden],
-  serviceErrors: BraintrustServiceErrors,
-  protocol: BraintrustProtocol,
-  retry: Retry.Retry,
-  telemetry: TELEMETRY,
-  span: "ExportOtelTraces",
-}));
-
-export type GetProjectLogFetchError = BadRequest | Forbidden | BraintrustOpError;
+export type GetProjectLogEventsError = BadRequest | Forbidden | BraintrustOpError;
 /** Fetch project logs (GET form) Fetch the events in a project logs. Equivalent to the POST form of the same path, but with the parameters in the URL query rather than in the request body. For more complex queries, use the `POST /btql` endpoint. */
-export const getProjectLogFetch: API.OperationMethod<
-  GetProjectLogFetchRequest,
+export const getProjectLogEvents: API.OperationMethod<
+  GetProjectLogEventsRequest,
   FetchProjectLogsEventsResponse,
-  GetProjectLogFetchError,
+  GetProjectLogEventsError,
   BraintrustOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(72, __c9, 0) as any as S.Schema<GetProjectLogFetchRequest>,
-  output: __S(53, __c6, 5) as any as S.Schema<FetchProjectLogsEventsResponse>,
+  input: __S(128, __c8, 0) as any as S.Schema<GetProjectLogEventsRequest>,
+  output: __S(104, __c6, 8) as any as S.Schema<FetchProjectLogsEventsResponse>,
   errors: [BadRequest, Forbidden],
   serviceErrors: BraintrustServiceErrors,
   protocol: BraintrustProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
-  span: "GetProjectLogFetch",
+  span: "GetProjectLogEvents",
+}));
+
+export type InsertProjectLogEventsError = BadRequest | Forbidden | BraintrustOpError;
+/** Insert project logs events Insert a set of events into the project logs */
+export const insertProjectLogEvents: API.OperationMethod<
+  InsertProjectLogEventsRequest,
+  InsertEventsResponse,
+  InsertProjectLogEventsError,
+  BraintrustOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(149, __c9, 5) as any as S.Schema<InsertProjectLogEventsRequest>,
+  output: __S(150, __c9, 6) as any as S.Schema<InsertEventsResponse>,
+  errors: [BadRequest, Forbidden],
+  serviceErrors: BraintrustServiceErrors,
+  protocol: BraintrustProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "InsertProjectLogEvents",
 }));
 
 // Schema builders: each runs one schema initializer, on that schema's first use.
@@ -547,12 +547,12 @@ function __c0(j: number): any {
       return S.suspend(() =>
         S.Struct({
           id: S.String,
-          scores: S.optional(S.NullOr(__S(8, __c1, 0))),
+          scores: S.optional(S.NullOr(__S(32, __c2, 0))),
           expected: S.optional(S.Unknown),
           comment: S.optional(S.NullOr(S.String)),
-          metadata: S.optional(S.NullOr(__S(16, __c2, 0))),
+          metadata: S.optional(S.NullOr(__S(16, __c1, 0))),
           source: S.optional(S.NullOr(S.String)),
-          tags: S.optional(S.NullOr(__S(9, __c1, 1))),
+          tags: S.optional(S.NullOr(__S(33, __c2, 1))),
         }),
       ).annotate({ identifier: "FeedbackProjectLogsItem" });
     case 1:
@@ -577,18 +577,48 @@ function __c0(j: number): any {
 function __c1(j: number): any {
   switch (j) {
     case 0:
-      return S.Record(S.String, /*@__PURE__*/ S.NullOr(S.Number));
-    case 1:
-      return S.Array(S.String);
+      return S.Record(S.String, S.Unknown);
   }
 }
 function __c2(j: number): any {
   switch (j) {
     case 0:
-      return S.Record(S.String, S.Unknown);
+      return S.Record(S.String, /*@__PURE__*/ S.NullOr(S.Number));
+    case 1:
+      return S.Array(S.String);
   }
 }
 function __c3(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          parent: S.String.pipe(T.Header("x-bt-parent")),
+          resourceSpans: __S(64, __c4, 0),
+        }).pipe(T.Http({ method: "POST", uri: "/otel/v1/traces", code: 200 })),
+      ).annotate({ identifier: "ExportOtelTracesRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          rejectedSpans: S.optional(S.Number),
+          errorMessage: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "ExportOtelTracesPartialSuccess" });
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          partialSuccess: S.optional(__S(49, __c3, 1)),
+        }),
+      ).annotate({ identifier: "ExportOtelTracesResponse" });
+  }
+}
+function __c4(j: number): any {
+  switch (j) {
+    case 0:
+      return S.Array(S.Unknown);
+  }
+}
+function __c5(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -600,16 +630,87 @@ function __c3(j: number): any {
           max_root_span_id: S.optional(S.NullOr(S.String)),
           version: S.optional(S.NullOr(S.String)),
         }).pipe(T.Http({ method: "POST", uri: "/v1/project_logs/{project_id}/fetch", code: 200 })),
-      ).annotate({ identifier: "CreateProjectLogFetchRequest" });
+      ).annotate({ identifier: "FetchProjectLogEventsRequest" });
   }
 }
-function __c4(j: number): any {
+function __c6(j: number): any {
   switch (j) {
     case 0:
-      return S.Array(S.Unknown);
+      return S.suspend(() =>
+        S.Struct({
+          type: S.String,
+          id: S.String,
+          version: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "SavedFunctionIdCase0" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          type: S.String,
+          name: S.String,
+          function_type: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "SavedFunctionIdCase1" });
+    case 2:
+      return S.Union([__S(96, __c6, 0), __S(97, __c6, 1)]);
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          id: S.String,
+          label: S.optional(S.String),
+          confidence: S.optional(S.NullOr(S.Number)),
+          metadata: S.optional(S.NullOr(__S(16, __c1, 0))),
+          source: S.optional(S.NullOr(__S(98, __c6, 2))),
+        }),
+      ).annotate({ identifier: "ProjectLogsEventClassificationsValueItem" });
+    case 4:
+      return S.Array(__S(99, __c6, 3));
+    case 5:
+      return S.Record(S.String, __S(100, __c6, 4));
+    case 6:
+      return S.suspend(() =>
+        S.Struct({
+          id: S.String,
+          _xact_id: S.String,
+          _pagination_key: S.optional(S.NullOr(S.String)),
+          created: S.String,
+          org_id: S.String,
+          project_id: S.String,
+          log_id: S.String,
+          input: S.optional(S.Unknown),
+          output: S.optional(S.Unknown),
+          expected: S.optional(S.Unknown),
+          error: S.optional(S.Unknown),
+          scores: S.optional(S.NullOr(__S(32, __c2, 0))),
+          metadata: S.optional(S.NullOr(__S(112, __c7, 0))),
+          tags: S.optional(S.NullOr(__S(33, __c2, 1))),
+          metrics: S.optional(S.NullOr(__S(113, __c7, 1))),
+          context: S.optional(S.NullOr(__S(114, __c7, 2))),
+          span_id: S.String,
+          span_parents: S.optional(S.NullOr(__S(33, __c2, 1))),
+          root_span_id: S.String,
+          is_root: S.optional(S.NullOr(S.Boolean)),
+          span_attributes: S.optional(S.NullOr(__S(115, __c7, 3))),
+          origin: S.optional(S.NullOr(__S(116, __c7, 4))),
+          comments: S.optional(S.NullOr(__S(64, __c4, 0))),
+          audit_data: S.optional(S.NullOr(__S(64, __c4, 0))),
+          _async_scoring_state: S.optional(S.Unknown),
+          facets: S.optional(S.NullOr(__S(117, __c7, 5))),
+          classifications: S.optional(S.NullOr(__S(101, __c6, 5))),
+        }),
+      ).annotate({ identifier: "ProjectLogsEvent" });
+    case 7:
+      return S.Array(__S(102, __c6, 6));
+    case 8:
+      return S.suspend(() =>
+        S.Struct({
+          events: __S(103, __c6, 7),
+          cursor: S.optional(S.NullOr(S.String)),
+        }),
+      ).annotate({ identifier: "FetchProjectLogsEventsResponse" });
   }
 }
-function __c5(j: number): any {
+function __c7(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -675,147 +776,7 @@ function __c5(j: number): any {
       return S.Record(S.String, /*@__PURE__*/ S.NullOr(S.String));
   }
 }
-function __c6(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          id: S.String,
-          label: S.optional(S.String),
-          confidence: S.optional(S.NullOr(S.Number)),
-          metadata: S.optional(S.NullOr(__S(16, __c2, 0))),
-          source: S.optional(S.NullOr(S.Unknown)),
-        }),
-      ).annotate({ identifier: "ProjectLogsEventClassificationsValueItem" });
-    case 1:
-      return S.Array(__S(48, __c6, 0));
-    case 2:
-      return S.Record(S.String, __S(49, __c6, 1));
-    case 3:
-      return S.suspend(() =>
-        S.Struct({
-          id: S.String,
-          _xact_id: S.String,
-          _pagination_key: S.optional(S.NullOr(S.String)),
-          created: S.String,
-          org_id: S.String,
-          project_id: S.String,
-          log_id: S.String,
-          input: S.optional(S.Unknown),
-          output: S.optional(S.Unknown),
-          expected: S.optional(S.Unknown),
-          error: S.optional(S.Unknown),
-          scores: S.optional(S.NullOr(__S(8, __c1, 0))),
-          metadata: S.optional(S.NullOr(__S(40, __c5, 0))),
-          tags: S.optional(S.NullOr(__S(9, __c1, 1))),
-          metrics: S.optional(S.NullOr(__S(41, __c5, 1))),
-          context: S.optional(S.NullOr(__S(42, __c5, 2))),
-          span_id: S.String,
-          span_parents: S.optional(S.NullOr(__S(9, __c1, 1))),
-          root_span_id: S.String,
-          is_root: S.optional(S.NullOr(S.Boolean)),
-          span_attributes: S.optional(S.NullOr(__S(43, __c5, 3))),
-          origin: S.optional(S.NullOr(__S(44, __c5, 4))),
-          comments: S.optional(S.NullOr(__S(32, __c4, 0))),
-          audit_data: S.optional(S.NullOr(__S(32, __c4, 0))),
-          _async_scoring_state: S.optional(S.Unknown),
-          facets: S.optional(S.NullOr(__S(45, __c5, 5))),
-          classifications: S.optional(S.NullOr(__S(50, __c6, 2))),
-        }),
-      ).annotate({ identifier: "ProjectLogsEvent" });
-    case 4:
-      return S.Array(__S(51, __c6, 3));
-    case 5:
-      return S.suspend(() =>
-        S.Struct({
-          events: __S(52, __c6, 4),
-          cursor: S.optional(S.NullOr(S.String)),
-        }),
-      ).annotate({ identifier: "FetchProjectLogsEventsResponse" });
-  }
-}
-function __c7(j: number): any {
-  switch (j) {
-    case 0:
-      return S.Array(__S(9, __c1, 1));
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          path: __S(9, __c1, 1),
-          delete: __S(32, __c4, 0),
-        }),
-      ).annotate({ identifier: "InsertProjectLogsEventArrayDeleteItem" });
-    case 2:
-      return S.Array(__S(57, __c7, 1));
-    case 3:
-      return S.suspend(() =>
-        S.Struct({
-          input: S.optional(S.Unknown),
-          output: S.optional(S.Unknown),
-          expected: S.optional(S.Unknown),
-          error: S.optional(S.Unknown),
-          scores: S.optional(S.NullOr(__S(8, __c1, 0))),
-          metadata: S.optional(S.NullOr(__S(40, __c5, 0))),
-          tags: S.optional(S.NullOr(__S(9, __c1, 1))),
-          metrics: S.optional(S.NullOr(__S(41, __c5, 1))),
-          context: S.optional(S.NullOr(__S(42, __c5, 2))),
-          span_attributes: S.optional(S.NullOr(__S(43, __c5, 3))),
-          id: S.optional(S.NullOr(S.String)),
-          created: S.optional(S.NullOr(S.String)),
-          origin: S.optional(S.NullOr(__S(44, __c5, 4))),
-          facets: S.optional(S.NullOr(__S(45, __c5, 5))),
-          _object_delete: S.optional(S.NullOr(S.Boolean)),
-          _is_merge: S.optional(S.NullOr(S.Boolean)),
-          _merge_paths: S.optional(S.NullOr(__S(56, __c7, 0))),
-          _array_delete: S.optional(S.NullOr(__S(58, __c7, 2))),
-          _parent_id: S.optional(S.NullOr(S.String)),
-          span_id: S.optional(S.NullOr(S.String)),
-          root_span_id: S.optional(S.NullOr(S.String)),
-          span_parents: S.optional(S.NullOr(__S(9, __c1, 1))),
-        }),
-      ).annotate({ identifier: "InsertProjectLogsEvent" });
-    case 4:
-      return S.Array(__S(59, __c7, 3));
-    case 5:
-      return S.suspend(() =>
-        S.Struct({
-          project_id: S.String.pipe(T.Label()),
-          events: __S(60, __c7, 4),
-        }).pipe(T.Http({ method: "POST", uri: "/v1/project_logs/{project_id}/insert", code: 200 })),
-      ).annotate({ identifier: "CreateProjectLogInsertRequest" });
-    case 6:
-      return S.suspend(() =>
-        S.Struct({
-          row_ids: __S(9, __c1, 1),
-        }),
-      ).annotate({ identifier: "InsertEventsResponse" });
-  }
-}
 function __c8(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          parent: S.String.pipe(T.Header("x-bt-parent")),
-          resourceSpans: __S(32, __c4, 0),
-        }).pipe(T.Http({ method: "POST", uri: "/otel/v1/traces", code: 200 })),
-      ).annotate({ identifier: "ExportOtelTracesRequest" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          rejectedSpans: S.optional(S.Number),
-          errorMessage: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "ExportOtelTracesPartialSuccess" });
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
-          partialSuccess: S.optional(__S(65, __c8, 1)),
-        }),
-      ).annotate({ identifier: "ExportOtelTracesResponse" });
-  }
-}
-function __c9(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -826,7 +787,64 @@ function __c9(j: number): any {
           max_root_span_id: S.optional(S.String.pipe(T.Query())),
           version: S.optional(S.String.pipe(T.Query())),
         }).pipe(T.Http({ method: "GET", uri: "/v1/project_logs/{project_id}/fetch", code: 200 })),
-      ).annotate({ identifier: "GetProjectLogFetchRequest" });
+      ).annotate({ identifier: "GetProjectLogEventsRequest" });
+  }
+}
+function __c9(j: number): any {
+  switch (j) {
+    case 0:
+      return S.Array(__S(33, __c2, 1));
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          path: __S(33, __c2, 1),
+          delete: __S(64, __c4, 0),
+        }),
+      ).annotate({ identifier: "InsertProjectLogsEventArrayDeleteItem" });
+    case 2:
+      return S.Array(__S(145, __c9, 1));
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          input: S.optional(S.Unknown),
+          output: S.optional(S.Unknown),
+          expected: S.optional(S.Unknown),
+          error: S.optional(S.Unknown),
+          scores: S.optional(S.NullOr(__S(32, __c2, 0))),
+          metadata: S.optional(S.NullOr(__S(112, __c7, 0))),
+          tags: S.optional(S.NullOr(__S(33, __c2, 1))),
+          metrics: S.optional(S.NullOr(__S(113, __c7, 1))),
+          context: S.optional(S.NullOr(__S(114, __c7, 2))),
+          span_attributes: S.optional(S.NullOr(__S(115, __c7, 3))),
+          id: S.optional(S.NullOr(S.String)),
+          created: S.optional(S.NullOr(S.String)),
+          origin: S.optional(S.NullOr(__S(116, __c7, 4))),
+          facets: S.optional(S.NullOr(__S(117, __c7, 5))),
+          _object_delete: S.optional(S.NullOr(S.Boolean)),
+          _is_merge: S.optional(S.NullOr(S.Boolean)),
+          _merge_paths: S.optional(S.NullOr(__S(144, __c9, 0))),
+          _array_delete: S.optional(S.NullOr(__S(146, __c9, 2))),
+          _parent_id: S.optional(S.NullOr(S.String)),
+          span_id: S.optional(S.NullOr(S.String)),
+          root_span_id: S.optional(S.NullOr(S.String)),
+          span_parents: S.optional(S.NullOr(__S(33, __c2, 1))),
+        }),
+      ).annotate({ identifier: "InsertProjectLogsEvent" });
+    case 4:
+      return S.Array(__S(147, __c9, 3));
+    case 5:
+      return S.suspend(() =>
+        S.Struct({
+          project_id: S.String.pipe(T.Label()),
+          events: __S(148, __c9, 4),
+        }).pipe(T.Http({ method: "POST", uri: "/v1/project_logs/{project_id}/insert", code: 200 })),
+      ).annotate({ identifier: "InsertProjectLogEventsRequest" });
+    case 6:
+      return S.suspend(() =>
+        S.Struct({
+          row_ids: __S(33, __c2, 1),
+        }),
+      ).annotate({ identifier: "InsertEventsResponse" });
   }
 }
 // Schema table: entry i is schema j of builder f, made on first reach.

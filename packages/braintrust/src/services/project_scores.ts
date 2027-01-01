@@ -235,14 +235,19 @@ export interface DeleteProjectScoreRequest {
   /** ProjectScore id */
   project_score_id: string;
 }
+export interface GetProjectScoreRequest {
+  /** ProjectScore id */
+  project_score_id: string;
+}
 export type IdsCase1List = Array<string>;
 /** Filter search results to a particular set of object IDs. To specify a list of IDs, include the query param multiple times */
 export type Ids = string | IdsCase1List;
-export type GetProjectScoreRequestScoreTypeCase1List = Array<unknown>;
-export type GetProjectScoreRequestScoreType =
+export type ListProjectScoresRequestScoreTypeCase1List = Array<unknown>;
+export type ListProjectScoresRequestScoreType =
   | ProjectScoreType
-  | GetProjectScoreRequestScoreTypeCase1List;
-export interface GetProjectScoreRequest {
+  | (string & {})
+  | ListProjectScoresRequestScoreTypeCase1List;
+export interface ListProjectScoresRequest {
   /** Limit the number of objects to return */
   limit?: number | undefined;
   /** Pagination cursor id. For example, if the final item in the last page you fetched had an id of `foo`, pass `starting_after=foo` to fetch the next page. Note: you may only pass one of `starting_after` and `ending_before` */
@@ -260,19 +265,15 @@ export interface GetProjectScoreRequest {
   /** Filter search results to within a particular organization */
   org_name?: string | undefined;
   /** Filter by score type. To specify multiple types, include the query param multiple times */
-  score_type?: GetProjectScoreRequestScoreType | undefined;
+  score_type?: ListProjectScoresRequestScoreType | undefined;
 }
 /** A list of project score objects */
-export type GetProjectScoreResponseObjectsList = Array<ProjectScore>;
-export interface GetProjectScoreResponse {
+export type ListProjectScoresResponseObjectsList = Array<ProjectScore>;
+export interface ListProjectScoresResponse {
   /** A list of project score objects */
-  objects: GetProjectScoreResponseObjectsList;
+  objects: ListProjectScoresResponseObjectsList;
 }
-export interface GetProjectScoreByProjectScoreIdRequest {
-  /** ProjectScore id */
-  project_score_id: string;
-}
-export interface PutProjectScoreRequest {
+export interface ReplaceProjectScoreRequest {
   /** Unique identifier for the project that the project score belongs under */
   project_id: string;
   /** Name of the project score */
@@ -303,7 +304,7 @@ export const createProjectScore: API.OperationMethod<
   BraintrustOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(0, __c0, 0) as any as S.Schema<CreateProjectScoreRequest>,
-  output: __S(25, __c1, 9) as any as S.Schema<ProjectScore>,
+  output: __S(49, __c1, 17) as any as S.Schema<ProjectScore>,
   errors: [BadRequest, Forbidden],
   serviceErrors: BraintrustServiceErrors,
   protocol: BraintrustProtocol,
@@ -320,8 +321,8 @@ export const deleteProjectScore: API.OperationMethod<
   DeleteProjectScoreError,
   BraintrustOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(32, __c2, 0) as any as S.Schema<DeleteProjectScoreRequest>,
-  output: __S(25, __c1, 9) as any as S.Schema<ProjectScore>,
+  input: __S(64, __c2, 0) as any as S.Schema<DeleteProjectScoreRequest>,
+  output: __S(49, __c1, 17) as any as S.Schema<ProjectScore>,
   errors: [BadRequest, Forbidden],
   serviceErrors: BraintrustServiceErrors,
   protocol: BraintrustProtocol,
@@ -331,23 +332,41 @@ export const deleteProjectScore: API.OperationMethod<
 }));
 
 export type GetProjectScoreError = BadRequest | Forbidden | BraintrustOpError;
-/** List project scores List out all project scores. The project scores are sorted by creation date, with the most recently-created project scores coming first */
-export const getProjectScore: API.PaginatedOperationMethod<
+/** Get project score Get a project score object by its id */
+export const getProjectScore: API.OperationMethod<
   GetProjectScoreRequest,
-  GetProjectScoreResponse,
+  ProjectScore,
   GetProjectScoreError,
+  BraintrustOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(96, __c3, 0) as any as S.Schema<GetProjectScoreRequest>,
+  output: __S(49, __c1, 17) as any as S.Schema<ProjectScore>,
+  errors: [BadRequest, Forbidden],
+  serviceErrors: BraintrustServiceErrors,
+  protocol: BraintrustProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "GetProjectScore",
+}));
+
+export type ListProjectScoresError = BadRequest | Forbidden | BraintrustOpError;
+/** List project scores List out all project scores. The project scores are sorted by creation date, with the most recently-created project scores coming first */
+export const listProjectScores: API.PaginatedOperationMethod<
+  ListProjectScoresRequest,
+  ListProjectScoresResponse,
+  ListProjectScoresError,
   BraintrustOpContext,
   ProjectScore
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(48, __c3, 0) as any as S.Schema<GetProjectScoreRequest>,
-    output: __S(50, __c3, 2) as any as S.Schema<GetProjectScoreResponse>,
+    input: __S(131, __c4, 3) as any as S.Schema<ListProjectScoresRequest>,
+    output: __S(133, __c4, 5) as any as S.Schema<ListProjectScoresResponse>,
     errors: [BadRequest, Forbidden],
     serviceErrors: BraintrustServiceErrors,
     protocol: BraintrustProtocol,
     retry: Retry.Retry,
     telemetry: TELEMETRY,
-    span: "GetProjectScore",
+    span: "ListProjectScores",
     pagination: {
       mode: "keyset",
       inputToken: "starting_after",
@@ -359,40 +378,22 @@ export const getProjectScore: API.PaginatedOperationMethod<
   paginateKeyset,
 ) as any;
 
-export type GetProjectScoreByProjectScoreIdError = BadRequest | Forbidden | BraintrustOpError;
-/** Get project score Get a project score object by its id */
-export const getProjectScoreByProjectScoreId: API.OperationMethod<
-  GetProjectScoreByProjectScoreIdRequest,
-  ProjectScore,
-  GetProjectScoreByProjectScoreIdError,
-  BraintrustOpContext
-> = /*@__PURE__*/ API.make(() => ({
-  input: __S(64, __c4, 0) as any as S.Schema<GetProjectScoreByProjectScoreIdRequest>,
-  output: __S(25, __c1, 9) as any as S.Schema<ProjectScore>,
-  errors: [BadRequest, Forbidden],
-  serviceErrors: BraintrustServiceErrors,
-  protocol: BraintrustProtocol,
-  retry: Retry.Retry,
-  telemetry: TELEMETRY,
-  span: "GetProjectScoreByProjectScoreId",
-}));
-
-export type PutProjectScoreError = BadRequest | Forbidden | BraintrustOpError;
+export type ReplaceProjectScoreError = BadRequest | Forbidden | BraintrustOpError;
 /** Create or replace project score Create or replace project score. If there is an existing project score in the project with the same name as the one specified in the request, will replace the existing project score with the provided fields */
-export const putProjectScore: API.OperationMethod<
-  PutProjectScoreRequest,
+export const replaceProjectScore: API.OperationMethod<
+  ReplaceProjectScoreRequest,
   ProjectScore,
-  PutProjectScoreError,
+  ReplaceProjectScoreError,
   BraintrustOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(80, __c5, 0) as any as S.Schema<PutProjectScoreRequest>,
-  output: __S(25, __c1, 9) as any as S.Schema<ProjectScore>,
+  input: __S(160, __c5, 0) as any as S.Schema<ReplaceProjectScoreRequest>,
+  output: __S(49, __c1, 17) as any as S.Schema<ProjectScore>,
   errors: [BadRequest, Forbidden],
   serviceErrors: BraintrustServiceErrors,
   protocol: BraintrustProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
-  span: "PutProjectScore",
+  span: "ReplaceProjectScore",
 }));
 
 export type UpdateProjectScoreError = BadRequest | Forbidden | BraintrustOpError;
@@ -403,8 +404,8 @@ export const updateProjectScore: API.OperationMethod<
   UpdateProjectScoreError,
   BraintrustOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(96, __c6, 0) as any as S.Schema<UpdateProjectScoreRequest>,
-  output: __S(25, __c1, 9) as any as S.Schema<ProjectScore>,
+  input: __S(192, __c6, 0) as any as S.Schema<UpdateProjectScoreRequest>,
+  output: __S(49, __c1, 17) as any as S.Schema<ProjectScore>,
   errors: [BadRequest, Forbidden],
   serviceErrors: BraintrustServiceErrors,
   protocol: BraintrustProtocol,
@@ -423,8 +424,8 @@ function __c0(j: number): any {
           name: S.String,
           description: S.optional(S.NullOr(S.String)),
           score_type: S.String,
-          categories: S.optional(S.NullOr(S.Unknown)),
-          config: S.optional(S.NullOr(__S(24, __c1, 8))),
+          categories: S.optional(S.NullOr(__S(36, __c1, 4))),
+          config: S.optional(S.NullOr(__S(48, __c1, 16))),
         }).pipe(T.Http({ method: "POST", uri: "/v1/project_score", code: 200 })),
       ).annotate({ identifier: "CreateProjectScoreRequest" });
   }
@@ -432,15 +433,28 @@ function __c0(j: number): any {
 function __c1(j: number): any {
   switch (j) {
     case 0:
-      return S.Array(S.String);
-    case 1:
       return S.suspend(() =>
         S.Struct({
-          users: S.optional(S.NullOr(__S(16, __c1, 0))),
-          groups: S.optional(S.NullOr(__S(16, __c1, 0))),
+          name: S.String,
+          value: S.Number,
+        }),
+      ).annotate({ identifier: "ProjectScoreCategory" });
+    case 1:
+      return S.Array(__S(32, __c1, 0));
+    case 2:
+      return S.Record(S.String, S.Number);
+    case 3:
+      return S.Array(S.String);
+    case 4:
+      return S.Union([__S(33, __c1, 1), __S(34, __c1, 2), __S(35, __c1, 3)]);
+    case 5:
+      return S.suspend(() =>
+        S.Struct({
+          users: S.optional(S.NullOr(__S(35, __c1, 3))),
+          groups: S.optional(S.NullOr(__S(35, __c1, 3))),
         }),
       ).annotate({ identifier: "ProjectScoreConfigVisibility" });
-    case 2:
+    case 6:
       return S.suspend(() =>
         S.Struct({
           type: S.optional(S.String),
@@ -450,51 +464,77 @@ function __c1(j: number): any {
           function_type: S.optional(S.String),
         }),
       ).annotate({ identifier: "OnlineScoreConfigScorersItem" });
-    case 3:
-      return S.Array(__S(18, __c1, 2));
-    case 4:
+    case 7:
+      return S.Array(__S(38, __c1, 6));
+    case 8:
+      return S.suspend(() =>
+        S.Struct({
+          type: S.String,
+        }),
+      ).annotate({ identifier: "SpanScope" });
+    case 9:
+      return S.suspend(() =>
+        S.Struct({
+          type: S.String,
+          idle_seconds: S.optional(S.Number),
+        }),
+      ).annotate({ identifier: "TraceScope" });
+    case 10:
+      return S.suspend(() =>
+        S.Struct({
+          type: S.String,
+          group_by: S.String,
+          interval_seconds: S.optional(S.Number),
+          max_traces: S.optional(S.Number),
+          placement: S.String,
+          idle_seconds: S.optional(S.Number),
+        }),
+      ).annotate({ identifier: "GroupScope" });
+    case 11:
+      return S.Union([__S(40, __c1, 8), __S(41, __c1, 9), __S(42, __c1, 10)]);
+    case 12:
       return S.suspend(() =>
         S.Struct({
           status: S.optional(S.String),
           service_tier: S.optional(S.String),
           sampling_rate: S.Number,
-          scorers: __S(19, __c1, 3),
+          scorers: __S(39, __c1, 7),
           btql_filter: S.optional(S.NullOr(S.String)),
           apply_to_root_span: S.optional(S.NullOr(S.Boolean)),
-          apply_to_span_names: S.optional(S.NullOr(__S(16, __c1, 0))),
+          apply_to_span_names: S.optional(S.NullOr(__S(35, __c1, 3))),
           skip_logging: S.optional(S.NullOr(S.Boolean)),
-          scope: S.optional(S.NullOr(S.Unknown)),
+          scope: S.optional(S.NullOr(__S(43, __c1, 11))),
         }),
       ).annotate({ identifier: "OnlineScoreConfig" });
-    case 5:
+    case 13:
       return S.suspend(() =>
         S.Struct({
-          clauses: S.optional(S.NullOr(__S(16, __c1, 0))),
-          subspan_clauses: S.optional(S.NullOr(__S(16, __c1, 0))),
-          trace_clauses: S.optional(S.NullOr(__S(16, __c1, 0))),
+          clauses: S.optional(S.NullOr(__S(35, __c1, 3))),
+          subspan_clauses: S.optional(S.NullOr(__S(35, __c1, 3))),
+          trace_clauses: S.optional(S.NullOr(__S(35, __c1, 3))),
         }),
       ).annotate({ identifier: "ProjectScoreConditionWhen" });
-    case 6:
+    case 14:
       return S.suspend(() =>
         S.Struct({
-          when: __S(21, __c1, 5),
+          when: __S(45, __c1, 13),
           behavior: S.optional(S.String),
         }),
       ).annotate({ identifier: "ProjectScoreCondition" });
-    case 7:
+    case 15:
       return S.Array(S.String);
-    case 8:
+    case 16:
       return S.suspend(() =>
         S.Struct({
           multi_select: S.optional(S.NullOr(S.Boolean)),
           destination: S.optional(S.NullOr(S.String)),
-          visibility: S.optional(S.NullOr(__S(17, __c1, 1))),
-          online: S.optional(S.NullOr(__S(20, __c1, 4))),
-          condition: S.optional(S.NullOr(__S(22, __c1, 6))),
-          object_types: S.optional(S.NullOr(__S(23, __c1, 7))),
+          visibility: S.optional(S.NullOr(__S(37, __c1, 5))),
+          online: S.optional(S.NullOr(__S(44, __c1, 12))),
+          condition: S.optional(S.NullOr(__S(46, __c1, 14))),
+          object_types: S.optional(S.NullOr(__S(47, __c1, 15))),
         }),
       ).annotate({ identifier: "ProjectScoreConfig" });
-    case 9:
+    case 17:
       return S.suspend(() =>
         S.Struct({
           id: S.String,
@@ -504,8 +544,8 @@ function __c1(j: number): any {
           name: S.String,
           description: S.optional(S.NullOr(S.String)),
           score_type: S.String,
-          categories: S.optional(S.NullOr(S.Unknown)),
-          config: S.optional(S.NullOr(__S(24, __c1, 8))),
+          categories: S.optional(S.NullOr(__S(36, __c1, 4))),
+          config: S.optional(S.NullOr(__S(48, __c1, 16))),
           position: S.optional(S.NullOr(S.String)),
         }),
       ).annotate({ identifier: "ProjectScore" });
@@ -528,35 +568,41 @@ function __c3(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          limit: S.optional(S.Number.pipe(T.Query())),
-          starting_after: S.optional(S.String.pipe(T.Query())),
-          ending_before: S.optional(S.String.pipe(T.Query())),
-          ids: S.optional(S.Unknown.pipe(T.Query())),
-          project_score_name: S.optional(S.String.pipe(T.Query())),
-          project_name: S.optional(S.String.pipe(T.Query())),
-          project_id: S.optional(S.String.pipe(T.Query())),
-          org_name: S.optional(S.String.pipe(T.Query())),
-          score_type: S.optional(S.Unknown.pipe(T.Query())),
-        }).pipe(T.Http({ method: "GET", uri: "/v1/project_score", code: 200 })),
+          project_score_id: S.String.pipe(T.Label()),
+        }).pipe(T.Http({ method: "GET", uri: "/v1/project_score/{project_score_id}", code: 200 })),
       ).annotate({ identifier: "GetProjectScoreRequest" });
-    case 1:
-      return S.Array(__S(25, __c1, 9));
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
-          objects: __S(49, __c3, 1),
-        }),
-      ).annotate({ identifier: "GetProjectScoreResponse" });
   }
 }
 function __c4(j: number): any {
   switch (j) {
     case 0:
+      return S.Union([S.String, __S(35, __c1, 3)]);
+    case 1:
+      return S.Array(S.Unknown);
+    case 2:
+      return S.Union([S.String, __S(129, __c4, 1)]);
+    case 3:
       return S.suspend(() =>
         S.Struct({
-          project_score_id: S.String.pipe(T.Label()),
-        }).pipe(T.Http({ method: "GET", uri: "/v1/project_score/{project_score_id}", code: 200 })),
-      ).annotate({ identifier: "GetProjectScoreByProjectScoreIdRequest" });
+          limit: S.optional(S.Number.pipe(T.Query())),
+          starting_after: S.optional(S.String.pipe(T.Query())),
+          ending_before: S.optional(S.String.pipe(T.Query())),
+          ids: S.optional(__S(128, __c4, 0).pipe(T.Query())),
+          project_score_name: S.optional(S.String.pipe(T.Query())),
+          project_name: S.optional(S.String.pipe(T.Query())),
+          project_id: S.optional(S.String.pipe(T.Query())),
+          org_name: S.optional(S.String.pipe(T.Query())),
+          score_type: S.optional(__S(130, __c4, 2).pipe(T.Query())),
+        }).pipe(T.Http({ method: "GET", uri: "/v1/project_score", code: 200 })),
+      ).annotate({ identifier: "ListProjectScoresRequest" });
+    case 4:
+      return S.Array(__S(49, __c1, 17));
+    case 5:
+      return S.suspend(() =>
+        S.Struct({
+          objects: __S(132, __c4, 4),
+        }),
+      ).annotate({ identifier: "ListProjectScoresResponse" });
   }
 }
 function __c5(j: number): any {
@@ -568,10 +614,10 @@ function __c5(j: number): any {
           name: S.String,
           description: S.optional(S.NullOr(S.String)),
           score_type: S.String,
-          categories: S.optional(S.NullOr(S.Unknown)),
-          config: S.optional(S.NullOr(__S(24, __c1, 8))),
+          categories: S.optional(S.NullOr(__S(36, __c1, 4))),
+          config: S.optional(S.NullOr(__S(48, __c1, 16))),
         }).pipe(T.Http({ method: "PUT", uri: "/v1/project_score", code: 200 })),
-      ).annotate({ identifier: "PutProjectScoreRequest" });
+      ).annotate({ identifier: "ReplaceProjectScoreRequest" });
   }
 }
 function __c6(j: number): any {
@@ -583,8 +629,8 @@ function __c6(j: number): any {
           name: S.optional(S.NullOr(S.String)),
           description: S.optional(S.NullOr(S.String)),
           score_type: S.optional(S.NullOr(S.String)),
-          categories: S.optional(S.NullOr(S.Unknown)),
-          config: S.optional(S.NullOr(__S(24, __c1, 8))),
+          categories: S.optional(S.NullOr(__S(36, __c1, 4))),
+          config: S.optional(S.NullOr(__S(48, __c1, 16))),
         }).pipe(
           T.Http({ method: "PATCH", uri: "/v1/project_score/{project_score_id}", code: 200 }),
         ),
